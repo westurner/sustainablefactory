@@ -12,23 +12,26 @@ description: "An arXiv-ready MyST Markdown formal verification and applied quant
 - **Primary External Attribution:**
   - Nicolas Boullé, Diana Halikias, Samuel E. Otto, & Alex Townsend (2026), *"A zero-one law for one-shot system identification"*, *Proceedings of the National Academy of Sciences* (`PNAS`) **123**(47), e2624491123 {cite:p}`boulle2026zeroone`, and companion manuscript *"One-shot identification of analytic systems"* {cite:p}`boulle2026oneshot_full`.
 - **Written Implementation Plan:**
-  - [Written Plan: Quantum-Causal Grassmannian One-Shot System Identification (`QCI-OSID`)](quantum-causal-one-shot-system-identification-plan.md) (`OSID-1`–`OSID-6`)
-- **Companion Causal & Operator-Learning Papers:**
+  - [Written Plan: Quantum-Causal Grassmannian One-Shot System Identification (`QCI-OSID`)](quantum-causal-one-shot-system-identification-plan.md) (`OSID-1`–`OSID-6` & `OSID-TQ-1`–`OSID-TQ-5`)
+- **Companion Causal, Simulator, & Operator-Learning Papers:**
   - [Grassmannian Geometry of Quantum Causal Inference, Counterfactual Semantics, Constructor Theory, and the Mpemba / Entropy-Siphoning Laws](grassmannian-quantum-causal-inference-mpemba-paper.md)
   - [Quantum Causal Grassmannian Transformers, JEV vs. $\operatorname{do}$-Calculus Decision Models, Tautological Fiber Bundles, and Spatiotemporal Video Generation](grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md)
   - [Beyond $6{,}400\times$ Volumetric Efficiency: Jeffrey's Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging & Surgical Navigation, and Quantum Causal Semantic GraphRAG](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md)
   - [Quantum Causal Next-Concept Modeling (`QCI-NCM`): Coarse-to-Fine Parallel LLM Inference, Multiscale Residual Counterfactuals, Plücker/`VRC` Constraint Coupling, and Pressed-`LHAT` Scale-Selective Steering Hardware](grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md)
+  - [A High-Performance Rust/PyO3 Quantum Simulator Backend for Tequila Powered by Complex Grassmannians, Plabic `VRC`, Madelung Hydrodynamics, and Quantum Causal Inference](grassmannian-tequila-rust-pyo3-quantum-simulator-paper.md)
 - **Formal Verification & Computational Artifacts:**
   - `Signals` Lean 4 Library (`3,837` Lake jobs via `make signals_build`, zero `sorry`):
-    - {download}`src/signals/Signals/QuantumCausalInference.lean <../src/signals/Signals/QuantumCausalInference.lean>` (Section 16: `qci_osid_cauchy_binet_hankel_do_qfim_and_landauer_identities`; Section 16.1: `qci_osid_literature_benchmarks_duffing_elliptic_qi_ranard_and_switch_identities`)
+    - {download}`src/signals/Signals/QuantumCausalInference.lean <../src/signals/Signals/QuantumCausalInference.lean>` (Section 16: `qci_osid_cauchy_binet_hankel_do_qfim_and_landauer_identities`; Section 16.1: `qci_osid_literature_benchmarks_duffing_elliptic_qi_ranard_and_switch_identities`; Section 16.2: `qci_osid_tequila_backend_advantages_and_disadvantages_identities`)
     - {download}`src/signals/Signals/Pending.lean <../src/signals/Signals/Pending.lean>` (`OneShotQuantumSysIdPendingBoundary`, `BanachZeroOneAnalyticCertificate`, `NoisyDoProbeCalibrationCertificate`, `QuantumSwitchInterferometricProbeCertificate`, `.ofCertificates`, `.solved_of_certificates`, and `osid_finite_certs_do_not_close_banach_or_lab_gates`)
     - {download}`src/signals/SignalsPending.lean <../src/signals/SignalsPending.lean>`, {download}`src/signals/SignalsTests.lean <../src/signals/SignalsTests.lean>`, {download}`src/signals/SignalsPendingTests.lean <../src/signals/SignalsPendingTests.lean>`
-  - `signals-numerical-adapter` Rust + PyO3 (`maturin`) Extension (`quantum_causal_inference` unit tests `7/7` passing):
-    - {download}`src/signals/numerical_adapter/src/quantum_causal_inference.rs <../src/signals/numerical_adapter/src/quantum_causal_inference.rs>` (Sections 11 & 11.1: `wias_column_pivoted_qr_solve`, `audit_osid_allen_cahn_pde`, `audit_osid_lorenz_ode`, `audit_osid_matrix_circulant_hankel_and_switch`, `audit_osid_noisy_jeffrey_qfim_landauer`, `audit_osid_duffing_oscillator`, `audit_osid_2d_pdes_allen_cahn_elliptic_ns`, `audit_osid_qi_ranard_hamiltonian`, `audit_osid_zhao_and_goswami_literature_benchmarks`)
+  - `signals-numerical-adapter` Rust + PyO3 (`maturin`) Extension (`quantum_causal_inference` & `tequila_simulator` unit tests passing):
+    - {download}`src/signals/numerical_adapter/src/quantum_causal_inference.rs <../src/signals/numerical_adapter/src/quantum_causal_inference.rs>` (Sections 11 & 11.1)
+    - {download}`src/signals/numerical_adapter/src/tequila_simulator.rs <../src/signals/numerical_adapter/src/tequila_simulator.rs>` (`RustFastCircuit`, `RustFastHamiltonianSet`, 128-bit sparse Plücker engine, `natural_gradient_compiled`, `py_mcweeny_purify_density_matrix`, `py_simulate_quantum_trajectories_mcwf_msb`)
     - {download}`src/signals/numerical_adapter/src/lib.rs <../src/signals/numerical_adapter/src/lib.rs>` (`py_audit_qci_one_shot_sysid`, `py_audit_qci_one_shot_sysid_literature_benchmarks`)
-  - Python + SymPy + 45-Digit `mpmath` + PyO3 Verification Suite (`4/4` `pytest` tests passing):
-    - {download}`sustainablefactory/one_shot_sysid.py <../sustainablefactory/one_shot_sysid.py>`
-    - {download}`tests/test_one_shot_sysid_sympy_pyo3.py <../tests/test_one_shot_sysid_sympy_pyo3.py>`
+  - Python + Tequila + SymPy + 45-Digit `mpmath` + PyO3 Verification Suite (`6/6` `pytest` tests passing in `test_one_shot_sysid_sympy_pyo3.py` & `7/7` in `test_tequila_signals_backend.py`):
+    - {download}`src/signals/numerical_adapter/python/signals_numerical_adapter/one_shot_sysid.py <../src/signals/numerical_adapter/python/signals_numerical_adapter/one_shot_sysid.py>` (`signals_numerical_adapter.one_shot_sysid`)
+    - {download}`src/tequila/src/tequila/simulators/simulator_signals.py <../src/tequila/src/tequila/simulators/simulator_signals.py>` & {download}`sustainablefactory/tequila_signals_backend.py <../sustainablefactory/tequila_signals_backend.py>`
+    - {download}`tests/test_one_shot_sysid_sympy_pyo3.py <../tests/test_one_shot_sysid_sympy_pyo3.py>` & {download}`tests/test_tequila_signals_backend.py <../tests/test_tequila_signals_backend.py>`
 
 ---
 
@@ -190,7 +193,39 @@ To anchor `QCI-OSID` directly against published numerical and experimental check
 
 ---
 
-## 5. Epistemic Boundary (`Signals.Pending.OneShotQuantumSysIdPendingBoundary`)
+## 5. Integrating `QCI-OSID` with `Tequila` and the `signals` / `grassmann` Rust Backend (`OSID-TQ`)
+
+Connecting standalone `QCI-OSID` (`quantum_causal_inference.rs`) to **Tequila** {cite:p}`tequila2021,kottmann2021direct` via our native Rust/PyO3 **`signals` / `grassmann` backend** (`BackendCircuitSignals`, `BackendExpectationValueSignals`, `RustFastCircuit`, `RustFastHamiltonianSet`, and `signals_numerical_adapter.one_shot_sysid`) transforms symbolic quantum circuits, variational eigenstates (`tq.minimize`), Quantum Switch interferometers, and 128-bit sparse Plücker chemistry states into end-to-end `QCI-OSID` probes. Rather than invoking ad-hoc `sys.path` overrides, `requirements.txt` uses PEP 660 editable installs (`-e .`, `-e ./src/tequila`, `-e ./src/signals/numerical_adapter`) so `tequila.simulators.simulator_api` automatically exposes `"signals"` and `"grassmann"` across every Python entrypoint.
+
+```{mermaid}
+flowchart LR
+    T1["Tequila Symbolic IR\nQCircuit, QubitHamiltonian,\nExpectationValue, tq.minimize"] -->|"Editable install\n-e ./src/tequila"| T2["BackendCircuitSignals\nRustFastCircuit + RustFastHamiltonianSet\n(No CNOT decomposition overhead)"]
+    T2 -->|"128-bit Sparse Plücker\n(n ≤ 126, O(2^{n_occ}))"| T3["126-Qubit HCB-SPA OSID\n1,024 B vs 2^{130} B dense\nErr = 2.22e-16"]
+    T2 -->|"QFIM = 4 g_FS +\nRayon batched {L_i, L_j}"| T4["VQE -> Qi–Ranard / Bairey OSID\nExact err = 2.38e-6\nShot noise: 1/λ_2 Davis–Kahan"]
+    T2 -->|"Noisy Kraus / MCWF +\nMcWeeny 3ρ^2 - 2ρ^3"| T5["Pure vs Mixed Dichotomy\nPure p>1/2 healed (0.846 -> 0.556 rad)\nGibbs p<1/2 distorted (+0.06825)"]
+```
+
+### 5.1 Advantages vs. Disadvantages & Lean 4 Formalization (`Master Theorem 11.2`)
+
+Section 16.2 of `Signals.QuantumCausalInference` (`qci_osid_tequila_backend_advantages_and_disadvantages_identities`) formalizes the fundamental scaling, noise, and spectral boundaries governing Tequila + `signals`/`grassmann` `OSID` integration:
+
+1. **128-Bit Sparse Plücker Scaling Advantage (`osidTequilaSparsePluckerBytes`):** Dense statevectors scale as $16 \cdot 2^n$ bytes (`osidTequilaStatevectorBytes`) and density matrices as $16 \cdot 4^n$ bytes (`osidTequilaDensityMatrixBytes`, hitting memory limits around $n \lesssim 12$), whereas particle-conserving `HCB-SPA` circuits on $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n)$ require only $16 \cdot 2^{n_{\mathrm{occ}}}$ bytes. Lean 4 proves strict separation `sparseBytes < statevecBytes < densityBytes` for $n_{\mathrm{occ}} < n$ (`6 < 126`).
+2. **Batched `RustFastHamiltonianSet` & Native Multi-Control Compilation:** `tequila_osid_single_eigenstate_recovery` deduplicates $\{L_i, L_j\}/2$ and $i[L_m, \mathcal{O}_j]$ observables into one `RustFastHamiltonianSet` (`32` unique terms on our 6-term 3-qubit chain) and executes all expectations in a single Rayon-parallelized FFI call without CNOT decomposition ladders.
+3. **Disadvantage 1 — Davis–Kahan $1/\lambda_2(v)$ Shot-Noise Amplification (`osidTequilaShotCountRequired`):** Finite-shot sampling introduces $\mathcal{O}(1/\sqrt{S})$ noise $\Delta M$, amplifying projective angle error by $\epsilon \sigma_1 / (\lambda_2 \sqrt{S})$. Lean 4 proves that inverting the Davis–Kahan bound yields $S_{\mathrm{req}} = \bigl(\sigma_1 N / (\lambda_2 \theta_{\mathrm{target}})\bigr)^2$, so halving the spectral gap $\lambda_2$ forces a **$4\times$ shot penalty** (whereas classical PDE/ODE `WIAS` quadrature attains $10^{-11}\text{–}10^{-15}$ without shot variance).
+4. **Disadvantage 2 — Pure-State Healing vs. Mixed/Thermal State Distortion (`osidTequilaMcWeenyPoly`):** The McWeeny cubic polynomial $f(p) = 3p^2 - 2p^3$ satisfies $p < f(p) < 1$ on $p \in (\tfrac{1}{2}, 1)$ (healing weakly depolarized pure eigenstates), **but reverses to $0 < f(p) < p$ on $p \in (0, \tfrac{1}{2})$** (`osid_tequila_mcweeny_pure_vs_mixed_dichotomy`), skewing genuine mixed/Gibbs spectra toward rank-1 projectors and corrupting thermal-state `OSID`.
+5. **Disadvantage 3 — Discrete Qubit Domain & Non-Unitary Gates:** Tequila is specialized to discrete $2^n$ qubit spaces (not continuous Sobolev/Banach PDEs like `Duffing` or `Navier–Stokes`, which remain far cheaper in classical weak-form `CPQR`), and non-unitary `CausalDo` / `NonlinearKerr` gates lie outside Tequila's standard two-term unitary parameter-shift gradient rule.
+
+| Tequila-OSID Workflow (`signals_numerical_adapter.one_shot_sysid`) | Key Advantage / Disadvantage Tested | Measured Result (`signals` / `grassmann` / `symbolic`) |
+| --- | --- | --- |
+| **2-Qubit Pair Cross-Backend Parity** (`tequila_osid_single_eigenstate_recovery`) | Native `ExpPauli`/`CNOT` compilation vs. reference `symbolic` | $\lambda_1 < 10^{-13}$, $\lambda_2 = 1.000000$, max coeff err $< 10^{-13}$ across `signals`, `grassmann`, & `symbolic` |
+| **3-Qubit VQE $\to$ `QCI-OSID` + `QFIM = 4 g_FS`** (`tequila_osid_vqe_davis_kahan_audit`) | Exact `tq.minimize` + `compute_natural_gradient` vs. shot-noise $1/\lambda_2$ penalty | $E_{\mathrm{VQE}}$ err $1.76 \times 10^{-13}$; `QFIM / g_FS` $= 4.0$; exact Qi–Ranard err $2.38 \times 10^{-6}$ (Bairey $2.50 \times 10^{-6}$); `4k` shots err `0.837 rad` $\to$ `200k` shots `0.0615 rad` ($>13\times$ drop at $\lambda_2 = 0.01788$) |
+| **2-Qubit $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Quantum Switch `QCircuit`** (`tequila_osid_quantum_switch_circuit`) | 1-shot control-qubit readout $\langle Z_0\rangle = E_+ - E_-$ | $\delta_{\mathrm{signals}} = \delta_{\mathrm{grassmann}} = \delta_{\mathrm{symbolic}} = 0.5000000000000003$; $E_+ = 0.75$, $E_- = 0.25$, ratio $1/3$ |
+| **126-Qubit Sparse Plücker `HCB-SPA` `OSID`** (`tequila_osid_sparse_plucker_126qubit_audit`) | Breaking the $2^{126}$ dense memory wall (`qulacs`/`cirq`/`qiskit`) | $n = 126$, support $= 64$, **`1,024` B** vs. $2^{130}$ dense B; $\lambda_1 = 4.44 \times 10^{-16}$, $\lambda_2 = 1.0$, max scaled err **$2.22 \times 10^{-16}$** |
+| **McWeeny Pure-Eigenstate vs. Gibbs Audit** (`tequila_osid_noisy_mcweeny_pure_vs_mixed_audit`) | Pure-state healing + `MCWF` heralding vs. mixed-state distortion | Depolarized ($p=0.08$): purity `0.7935` $\to$ `0.9993`, `OSID` err **`0.846 rad` $\to$ `0.556 rad`** (`MCWF` heralded `-1.6775` vs. ensemble `-1.4700`); Gibbs `diag(0.65, 0.35)` distorted to `diag(0.71825, 0.28175)` (trace shift **`0.06825`**) |
+
+---
+
+## 6. Epistemic Boundary (`Signals.Pending.OneShotQuantumSysIdPendingBoundary`)
 
 In strict alignment with `AGENTS.md` and our seven-boundary closure architecture ({download}`src/signals/Signals/Pending.lean <../src/signals/Signals/Pending.lean>`), `OneShotQuantumSysIdPendingBoundary` separates what our Lean 4, Rust/PyO3, and `mpmath` stack **proves** from three open external obligations:
 
