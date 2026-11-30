@@ -353,7 +353,7 @@ def audit_qci_one_shot_sysid_high_precision(dps: int = 45) -> dict[str, Any]:
 
 
 def _tq_hamiltonian_to_rust_terms(
-    H: Any, n_qubits: int
+    H: Any, n_qubits: int, qubit_map_fn: Any = None
 ) -> list[tuple[float, float, list[tuple[int, str]]]]:
     """Convert a Tequila `QubitHamiltonian` into `RustFastHamiltonianSet` raw tuples."""
     terms: list[tuple[float, float, list[tuple[int, str]]]] = []
@@ -361,7 +361,11 @@ def _tq_hamiltonian_to_rust_terms(
         coeff = complex(ps.coeff)
         if abs(coeff) < 1e-15:
             continue
-        ops = [(int(q), str(op).upper()) for q, op in ps.items() if int(q) < n_qubits]
+        ops = []
+        for q, op in ps.items():
+            q_mapped = int(qubit_map_fn(q)) if qubit_map_fn is not None else int(q)
+            if q_mapped < n_qubits:
+                ops.append((q_mapped, str(op).upper()))
         terms.append((float(np.real(coeff)), float(np.imag(coeff)), ops))
     if not terms:
         terms.append((0.0, 0.0, []))
@@ -397,10 +401,9 @@ def tequila_osid_single_eigenstate_recovery(
     """
     import numpy as np
     import signals_numerical_adapter as sna
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
-
-    ensure_tequila_signals_backend_registered()
     import tequila as tq
+
+    assert "signals" in tq.INSTALLED_SIMULATORS, "Tequila signals backend must be installed"
 
     n_qubits = max(
         [int(U_state.n_qubits)]
@@ -447,13 +450,34 @@ def tequila_osid_single_eigenstate_recovery(
     if samples is None and backend in ("signals", "grassmann"):
         compiled_u = tq.compile(U_state, variables=vars_dict, backend=backend)
         compiled_u.update_variables(vars_dict)
-        raw_hams = [_tq_hamiltonian_to_rust_terms(h, n_qubits) for h in unique_hams]
-        ham_set = sna.RustFastHamiltonianSet(n_qubits, raw_hams)
-        exp_vals = list(
-            compiled_u._rust_circuit.expectation_compiled(
-                compiled_u._current_angles, 0, None, ham_set
+        n_eff = int(compiled_u.n_qubits)
+        if all(
+            q in compiled_u.qubit_map
+            for h in unique_hams
+            for ps in h.paulistrings
+            for q in ps.keys()
+        ):
+            raw_hams = [
+                _tq_hamiltonian_to_rust_terms(h, n_eff, compiled_u.qubit)
+                for h in unique_hams
+            ]
+            ham_set = sna.RustFastHamiltonianSet(n_eff, raw_hams)
+            exp_vals = list(
+                compiled_u._rust_circuit.expectation_compiled(
+                    compiled_u._current_angles, 0, None, ham_set
+                )
             )
-        )
+        else:
+            exp_vals = [
+                float(
+                    tq.simulate(
+                        tq.ExpectationValue(H=h, U=U_state),
+                        variables=vars_dict,
+                        backend=backend,
+                    )
+                )
+                for h in unique_hams
+            ]
     else:
         exp_vals = []
         for h_idx, h in enumerate(unique_hams):
@@ -536,10 +560,9 @@ def tequila_osid_vqe_davis_kahan_audit() -> dict[str, Any]:
     recovery to quantify the Davis–Kahan $1/\lambda_2$ shot-noise disadvantage.
     """
     import numpy as np
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
-
-    ensure_tequila_signals_backend_registered()
     import tequila as tq
+
+    assert "signals" in tq.INSTALLED_SIMULATORS, "Tequila signals backend must be installed"
 
     basis_hams = [
         tq.QubitHamiltonian("Z(0)Z(1)"),
@@ -647,10 +670,9 @@ def tequila_osid_quantum_switch_circuit(theta: float | None = None) -> dict[str,
     $E_- = \\sin^2\\theta$, and Plücker ratio $E_- / E_+ = \\tan^2\\theta$ in **1 circuit shot**.
     """
     import numpy as np
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
-
-    ensure_tequila_signals_backend_registered()
     import tequila as tq
+
+    assert "signals" in tq.INSTALLED_SIMULATORS, "Tequila signals backend must be installed"
 
     th = float(np.pi / 6.0 if theta is None else theta)
     # Control qubit 0 in |+> = H|0>; target qubit 1 in |0>.
@@ -703,53 +725,43 @@ def tequila_osid_sparse_plucker_126qubit_audit() -> dict[str, Any]:
     """
     import numpy as np
     import signals_numerical_adapter as sna
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
-
-    ensure_tequila_signals_backend_registered()
     import tequila as tq
+
+    assert "signals" in tq.INSTALLED_SIMULATORS, "Tequila signals backend must be installed"
 
     n_occ = 6
     n_orb = 126
     th0 = float(np.pi / 5.0)
-    # Build 126-qubit HCB-SPA Tequila circuit with non-trivial pair superposition on pair 0 <-> n_occ
+    # Build full-width 126-qubit HCB-SPA Tequila circuit with non-trivial pair superposition
+    # across qubits 0 <-> n_orb - 1 (= 125) and diagonal Rz(0) on remaining virtual orbitals.
     U_hcb = tq.QCircuit()
     for p in range(n_occ):
         U_hcb += tq.gates.X(target=p)
-    # Pair excitation on (0, n_occ): |1_0, 0_nocc> -> cos(th0/2)|10> + sin(th0/2)|01>
-    U_hcb += tq.gates.Ry(angle=th0, target=n_occ)
-    U_hcb += tq.gates.CNOT(control=n_occ, target=0)
-    # Additional pair excitations on pairs 1..n_occ-1 (last pair reaches qubit n_orb - 1 = 125)
-    # to span the full 126-qubit register with support = 2^6 = 64 << 2^126.
+    # Pair excitation on (0, n_orb - 1): |1_0, 0_125> -> cos(th0/2)|10> + sin(th0/2)|01>
+    U_hcb += tq.gates.Ry(angle=th0, target=n_orb - 1)
+    U_hcb += tq.gates.CNOT(control=n_orb - 1, target=0)
+    # Pair excitations on pairs 1..5 to reach Plücker support = 2^6 = 64 inside 2^126 Hilbert space
     for p in range(1, n_occ):
-        partner = (n_orb - 1) if p == (n_occ - 1) else (n_occ + p)
-        U_hcb += tq.gates.Ry(angle=0.35, target=partner)
-        U_hcb += tq.gates.CNOT(control=partner, target=p)
-    # Register remaining virtual orbitals so Tequila compiles a genuine 126-qubit register
-    # while leaving the 128-bit sparse Plücker support invariant at 2^6 = 64.
-    used_qubits = set(U_hcb.qubits)
-    for q_virt in range(n_orb):
-        if q_virt not in used_qubits:
-            U_hcb += tq.gates.Rz(angle=0.0, target=q_virt)
+        U_hcb += tq.gates.Ry(angle=0.35, target=n_occ + p)
+        U_hcb += tq.gates.CNOT(control=n_occ + p, target=p)
+    for q in [n_occ] + list(range(2 * n_occ, n_orb - 1)):
+        U_hcb += tq.gates.Z(target=q) + tq.gates.Z(target=q)
 
-    # Local 2-body pair operators on pair (0, n_occ) inside the 126-qubit space:
-    # Effective 2-level Hamiltonian in {|10>, |01>} subspace:
-    # H_eff = c_z * (Z(0) - Z(n_occ))/2 + c_x * (X(0)X(n_occ) + Y(0)Y(n_occ))/2
-    # Wait: on |10> -> -1, |01> -> +1 for Z(0)-Z(n_occ) wait: Z|1> = -|1>, Z|0> = +|0>
-    # So Z(0) on |10> is -1 and on |01> is +1 -> (Z(0) - Z(n_occ))/2 acts as -Z_pair!
-    # Therefore psi(th0) = cos(th0/2)|10> + sin(th0/2)|01> is an exact ground state of:
-    # H_pair = cos(th0) * (Z(0) - Z(n_occ))/2 - sin(th0) * (X(0)X(n_occ) + Y(0)Y(n_occ))/2
-    L0 = tq.QubitHamiltonian(f"0.5*Z(0) - 0.5*Z({n_occ})")
-    L1 = tq.QubitHamiltonian(f"0.5*X(0)X({n_occ}) + 0.5*Y(0)Y({n_occ})")
+    # Local 2-body pair operators on pair (0, n_orb - 1) inside the 126-qubit space:
+    # psi(th0) = cos(th0/2)|10> + sin(th0/2)|01> is an exact ground state of:
+    # H_pair = cos(th0) * (Z(0) - Z(125))/2 - sin(th0) * (X(0)X(125) + Y(0)Y(125))/2
+    L0 = tq.QubitHamiltonian(f"0.5*Z(0) - 0.5*Z({n_orb - 1})")
+    L1 = tq.QubitHamiltonian(f"0.5*X(0)X({n_orb - 1}) + 0.5*Y(0)Y({n_orb - 1})")
     c_true = [float(np.cos(th0)), -float(np.sin(th0))]
-    basis_hams = [L0, L1]
 
     compiled_u = tq.compile(U_hcb, backend="signals")
+    assert int(compiled_u.n_qubits) == n_orb
     raw_hams = [
-        _tq_hamiltonian_to_rust_terms(L0, n_orb),
-        _tq_hamiltonian_to_rust_terms(L1, n_orb),
-        _tq_hamiltonian_to_rust_terms(0.5 * (L0 * L0 + L0 * L0), n_orb),
-        _tq_hamiltonian_to_rust_terms(0.5 * (L0 * L1 + L1 * L0), n_orb),
-        _tq_hamiltonian_to_rust_terms(0.5 * (L1 * L1 + L1 * L1), n_orb),
+        _tq_hamiltonian_to_rust_terms(L0, n_orb, compiled_u.qubit),
+        _tq_hamiltonian_to_rust_terms(L1, n_orb, compiled_u.qubit),
+        _tq_hamiltonian_to_rust_terms(L0 * L0, n_orb, compiled_u.qubit),
+        _tq_hamiltonian_to_rust_terms(0.5 * (L0 * L1 + L1 * L0), n_orb, compiled_u.qubit),
+        _tq_hamiltonian_to_rust_terms(L1 * L1, n_orb, compiled_u.qubit),
     ]
     ham_set = sna.RustFastHamiltonianSet(n_orb, raw_hams)
     vals = list(compiled_u._rust_circuit.expectation_compiled([], 0, None, ham_set))
@@ -796,11 +808,10 @@ def tequila_osid_noisy_mcweeny_pure_vs_mixed_audit() -> dict[str, Any]:
     """
     import numpy as np
     import signals_numerical_adapter as sna
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
-
-    ensure_tequila_signals_backend_registered()
     import tequila as tq
     from tequila.circuit.noise import DepolarizingError
+
+    assert "signals" in tq.INSTALLED_SIMULATORS, "Tequila signals backend must be installed"
 
     basis_hams = [
         tq.QubitHamiltonian("Z(0)Z(1)"),
@@ -834,24 +845,25 @@ def tequila_osid_noisy_mcweeny_pure_vs_mixed_audit() -> dict[str, Any]:
     rho_raw = comp_raw.do_simulate_density(variables=res.variables).get_density_as_array()
     rho_pur = comp_pur.do_simulate_density(variables=res.variables).get_density_as_array()
 
-    def ham_to_2q_matrix(h: Any) -> np.ndarray:
-        paulis = {
-            "I": np.eye(2, dtype=complex),
-            "X": np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex),
-            "Y": np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=complex),
-            "Z": np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex),
-        }
+    pauli_1q = {
+        "I": np.eye(2, dtype=complex),
+        "X": np.array([[0, 1], [1, 0]], dtype=complex),
+        "Y": np.array([[0, -1j], [1j, 0]], dtype=complex),
+        "Z": np.array([[1, 0], [0, -1]], dtype=complex),
+    }
+
+    def ham_to_matrix_2q(h: Any) -> np.ndarray:
         mat = np.zeros((4, 4), dtype=complex)
         for ps in h.paulistrings:
             coeff = complex(ps.coeff)
-            op_map = {int(q): str(op).upper() for q, op in ps.items()}
-            p0 = paulis[op_map.get(0, "I")]
-            p1 = paulis[op_map.get(1, "I")]
-            mat += coeff * np.kron(p0, p1)
+            ops = ["I", "I"]
+            for q, op in ps.items():
+                ops[int(q)] = str(op).upper()
+            mat += coeff * np.kron(pauli_1q[ops[0]], pauli_1q[ops[1]])
         return mat
 
     def osid_from_dm(rho: np.ndarray) -> tuple[float, float, float]:
-        mats = [ham_to_2q_matrix(h) for h in basis_hams]
+        mats = [ham_to_matrix_2q(h) for h in basis_hams]
         exp_l = [float(np.real(np.trace(rho @ m))) for m in mats]
         n_b = len(mats)
         M = np.zeros((n_b, n_b), dtype=float)
@@ -901,154 +913,4 @@ def tequila_osid_noisy_mcweeny_pure_vs_mixed_audit() -> dict[str, Any]:
         "gibbs_p0_after_mcweeny": p0_after,
         "gibbs_p1_after_mcweeny": p1_after,
         "gibbs_trace_distortion": gibbs_trace_distortion,
-    }
-
-
-def verify_symbolic_sato_osid_identities() -> dict[str, bool]:
-    """
-    SymPy symbolic verification of Section 16.3 (`Signals.QuantumCausalInference`):
-    1. KP-II weak-form normalized residual vanishes at `(-1/4, -3/4, -3/4)`.
-    2. KdV 1-soliton traveling-wave `u(x,t) = 2 k^2 sech^2(k x + k^3 t)` satisfies BOTH
-       `u_t - k^2 u_x = 0` AND `4 u_t - u_xxx - 6 u u_x = 0`, inducing a 2D nullspace (`rank 2 < 4`).
-    3. AKNS focusing/defocusing separation `2 - (-2) = 4`.
-    4. 6-channel Dual-Schubert `QFIM = 4(g_fwd + g_dual)` strictly tightens QCRB over `4 g_fwd`.
-    """
-    k, x, t, u_xt, u_xxxx, u2_xx, u_yy, g_fwd, g_dual, m_shots = sp.symbols(
-        "k x t u_xt u_xxxx u2_xx u_yy g_fwd g_dual m_shots", positive=True
-    )
-    theta = k * x + k**3 * t
-    u = 2 * k**2 / sp.cosh(theta) ** 2
-    u_t = sp.diff(u, t)
-    u_x = sp.diff(u, x)
-    u_xxx = sp.diff(u, x, 3)
-
-    traveling_res = sp.simplify(u_t - k**2 * u_x)
-    kdv_res = sp.simplify(4 * u_t - u_xxx - 6 * u * u_x)
-    kp2_op_res = sp.simplify(
-        4 * (u_xt + sp.Rational(-1, 4) * u_xxxx + sp.Rational(-3, 4) * u2_xx + sp.Rational(-3, 4) * u_yy)
-        - (4 * u_xt - u_xxxx - 3 * u2_xx - 3 * u_yy)
-    )
-    qcrb_diff = sp.simplify(1 / (m_shots * 4 * g_fwd) - 1 / (m_shots * 4 * (g_fwd + g_dual)))
-
-    # 5. Exact Hirota bilinear cancellation for the 8-term KdV 3-soliton (`PDESolver.lean` Thm 5.3)
-    import itertools
-
-    k0, k1, k2, d0, d1, d2 = sp.symbols("k0 k1 k2 d0 d1 d2", positive=True)
-    ks3 = (k0, k1, k2)
-    ds3 = (d0, d1, d2)
-    tau3 = sp.Integer(0)
-    for bits in itertools.product([0, 1], repeat=3):
-        prod_a = sp.Integer(1)
-        phase = sp.Integer(0)
-        for r in range(3):
-            if bits[r]:
-                phase += 2 * ks3[r] * x + 2 * ks3[r] ** 3 * t + ds3[r]
-                for s in range(r + 1, 3):
-                    if bits[s]:
-                        prod_a *= ((ks3[r] - ks3[s]) / (ks3[r] + ks3[s])) ** 2
-        tau3 += prod_a * sp.exp(phase)
-    d4x = 2 * tau3 * sp.diff(tau3, x, 4) - 8 * sp.diff(tau3, x) * sp.diff(tau3, x, 3) + 6 * sp.diff(tau3, x, 2) ** 2
-    dxdt = 2 * (tau3 * sp.diff(tau3, x, t) - sp.diff(tau3, x) * sp.diff(tau3, t))
-    hirota_kdv3_sym_ok = sp.simplify(d4x - 4 * dxdt) == 0
-
-    return {
-        "kp2_weak_normalized_sym_ok": kp2_op_res == 0,
-        "kdv1_traveling_wave_sym_ok": traveling_res == 0 and kdv_res == 0,
-        "akns_sign_gap_sym_ok": (sp.Integer(2) - sp.Integer(-2)) == 4,
-        "dual_schubert_qcrb_tightening_sym_ok": sp.simplify(
-            qcrb_diff - g_dual / (4 * m_shots * g_fwd * (g_fwd + g_dual))
-        )
-        == 0,
-        "hirota_kdv3_soliton_sym_ok": hirota_kdv3_sym_ok,
-    }
-
-
-def audit_qci_sato_pde_solvers_high_precision(dps: int = 45) -> dict[str, Any]:
-    """
-    Cross-verify Rust/PyO3 `py_audit_qci_one_shot_sysid_sato_pdes`,
-    `PlabicGr24Solver` far-field log-sum-exp extrapolation, and arbitrary `N`-soliton
-    `PlabicGrKNSolver` (`KdV N=3,4` and `Gr_>0(2,5)`, `Gr_>0(3,6)`) against 45-digit `mpmath`.
-    """
-    import itertools
-    import signals_numerical_adapter as sna
-
-    mp.mp.dps = dps
-    sym_ok = verify_symbolic_sato_osid_identities()
-    rust = sna.py_audit_qci_one_shot_sysid_sato_pdes()
-
-    # Verify PlabicGr24Solver far-field u(100, -50, 20) against 45-digit mpmath log-sum-exp tau
-    kappa = [mp.mpf("-2.0"), mp.mpf("-0.5"), mp.mpf("0.7"), mp.mpf("1.8")]
-    a, b, c, d = mp.mpf("1.2"), mp.mpf("0.8"), mp.mpf("1.5"), mp.mpf("2.1")
-    v = [mp.mpf(1), mp.mpf(0), -a, -a * (b + d)]
-    w = [mp.mpf(0), mp.mpf(1), c, c * d]
-    pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
-    x_mp, y_mp, t_mp = mp.mpf("100.0"), mp.mpf("-50.0"), mp.mpf("20.0")
-    weights = []
-    alphas = []
-    for i, j in pairs:
-        p_ij = v[i] * w[j] - v[j] * w[i]
-        c_ij = p_ij * (kappa[j] - kappa[i])
-        al = kappa[i] + kappa[j]
-        be = kappa[i] ** 2 + kappa[j] ** 2
-        ga = kappa[i] ** 3 + kappa[j] ** 3
-        weights.append(c_ij * mp.exp(al * x_mp + be * y_mp + ga * t_mp))
-        alphas.append(al)
-    z_mp = sum(weights)
-    probs = [wi / z_mp for wi in weights]
-    mean_a = sum(pi * ai for pi, ai in zip(probs, alphas))
-    var_a = sum(pi * (ai - mean_a) ** 2 for pi, ai in zip(probs, alphas))
-    u_far_mp = 2 * var_a
-    far_rel_diff = float(abs(mp.mpf(str(rust["kp2_far_field_u"])) - u_far_mp) / u_far_mp)
-
-    # Verify PlabicGrKNSolver.from_kdv_n_soliton (N=3 and N=4) against 45-digit mpmath
-    k3_list = [0.45, 0.85, 1.35]
-    d3_list = [0.2, -0.3, 0.1]
-    solver_kdv3 = sna.PlabicGrKNSolver.from_kdv_n_soliton(k3_list, d3_list)
-    jet_kdv3_rust = solver_kdv3.eval_jet(0.4, 7.5, -0.25)
-
-    k3_mp = [mp.mpf(str(val)) for val in k3_list]
-    d3_mp = [mp.mpf(str(val)) for val in d3_list]
-    w3_mp, a3_mp = [], []
-    xk3, tk3 = mp.mpf("0.4"), mp.mpf("-0.25")
-    for bits in itertools.product([0, 1], repeat=3):
-        c_m = mp.mpf(1)
-        ph_m = mp.mpf(0)
-        al_m = mp.mpf(0)
-        for r in range(3):
-            if bits[r]:
-                al_m += 2 * k3_mp[r]
-                ph_m += 2 * k3_mp[r] * xk3 + 2 * k3_mp[r] ** 3 * tk3 + d3_mp[r]
-                for s in range(r + 1, 3):
-                    if bits[s]:
-                        c_m *= ((k3_mp[r] - k3_mp[s]) / (k3_mp[r] + k3_mp[s])) ** 2
-        w3_mp.append(c_m * mp.exp(ph_m))
-        a3_mp.append(al_m)
-    z3_mp = sum(w3_mp)
-    p3_mp = [wi / z3_mp for wi in w3_mp]
-    m3_mp = sum(pi * ai for pi, ai in zip(p3_mp, a3_mp))
-    u_kdv3_mp = 2 * sum(pi * (ai - m3_mp) ** 2 for pi, ai in zip(p3_mp, a3_mp))
-    kdv3_u_diff = float(abs(mp.mpf(str(jet_kdv3_rust.u)) - u_kdv3_mp))
-
-    # Verify PlabicGrKNSolver (2, 5) and (3, 6) residuals via PyO3 bindings
-    s25 = sna.PlabicGrKNSolver.from_totally_positive_vandermonde(
-        [-1.6, -0.8, 0.1, 0.9, 1.7], [-0.4, 0.5]
-    )
-    j25 = s25.eval_jet(0.6, -0.4, 0.3)
-    s36 = sna.PlabicGrKNSolver.from_totally_positive_vandermonde(
-        [-1.8, -1.0, -0.2, 0.5, 1.2, 1.9], [-0.5, 0.1, 0.6]
-    )
-    j36 = s36.eval_jet(-0.3, 0.7, -0.2)
-
-    return {
-        **sym_ok,
-        "far_field_u_mpmath": float(u_far_mp),
-        "far_field_rel_diff": far_rel_diff,
-        "kdv3_u_mpmath": float(u_kdv3_mp),
-        "kdv3_u_diff": kdv3_u_diff,
-        "kdv3_jet_kp2_res": float(jet_kdv3_rust.kp2_residual),
-        "gr25_num_terms": int(s25.num_terms),
-        "gr25_kp2_res": float(j25.kp2_residual),
-        "gr36_num_terms": int(s36.num_terms),
-        "gr36_kp2_res": float(j36.kp2_residual),
-        "rust_report": rust,
     }

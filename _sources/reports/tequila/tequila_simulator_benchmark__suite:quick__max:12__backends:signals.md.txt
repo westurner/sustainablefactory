@@ -1,0 +1,37 @@
+### Table 1: Dense $2^n$ Parametrized Circuit + Pauli Hamiltonian Scaling
+
+| Qubits $n$ | $2^n$ | Terms $M$ | Backend | Status | Median (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 4 | 16 | 16 | `signals` | OK | 0.178 | 1.00x | 2.919638 |
+| 6 | 64 | 24 | `signals` | OK | 0.213 | 1.00x | 5.113512 |
+| 10 | 1024 | 40 | `signals` | OK | 0.350 | 1.00x | 13.033999 |
+
+### Table 2: High-$n$ Dense $2^n$ Statevector Hardware RAM Ceiling
+
+| Qubits $n$ | Statevector (GiB) | Backend | Status | Cold (ms) | Warm (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 12 | 0.0001 | `signals` | OK | 0.30 | 0.18 | 1.00x | 5.727970 |
+| 14 | 0.0002 | `signals` | OK | 2.20 | 0.55 | 1.00x | 6.682261 |
+
+### Table 3: Particle-Number-Conserving `HCB-SPA` / `MRA-PNO` Chemistry Scaling ($n \le 126$ Qubits)
+
+| Active Space | Qubits $n$ | Support $\|\mathrm{supp}\|$ | Backend | Status | Median (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 6 | 4 | `signals` | OK | 0.037 | 1.00x | -25.379441 |
+| $\mathrm{Gr}_{\mathbb{C}}(4,14)$ | 14 | 16 | `signals` | OK | 0.067 | 1.00x | -117.674525 |
+| $\mathrm{Gr}_{\mathbb{C}}(6,64)$ | 64 | 64 | `signals` | OK | 0.353 | 1.00x | -166.144938 |
+| $\mathrm{Gr}_{\mathbb{C}}(8,126)$ | 126 | 256 | `signals` | OK | 1.210 | 1.00x | -158.569069 |
+
+### Table 4: Full VQE BFGS Optimization (`tq.minimize`) & Wavefunction Simulation
+
+| Backend | Status | VQE `tq.minimize` (ms) | Wavefunction (ms) | Sampling (ms) | Speedup vs `signals` | $E_{\mathrm{opt}}$ (Ha) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `signals` | OK | 147.711 | 0.933 | 0.538 | 1.00x | -1.40998396 |
+
+### Table 5: Grassmannian Plücker Fermionic Determinant ($\det$) vs. Bosonic Permanent ($\operatorname{perm}$)
+
+| Manifold | $2^{n_{\mathrm{orb}}}$ | $\binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}}$ | Compression | $\det$ Norm$^2$ | $\det$ (ms) | $\operatorname{perm}$ (ms) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\mathrm{Gr}_{\mathbb{C}}(2,4)$ | 16 | 6 | 2.67x | 1.000000 | 0.007 | 0.002 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 64 | 15 | 4.27x | 1.000000 | 0.004 | 0.002 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,10)$ | 1024 | 45 | 22.76x | 1.000000 | 0.006 | 0.004 |

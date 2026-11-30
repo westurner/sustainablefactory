@@ -5856,12 +5856,12 @@ class MadnessTequilaVRCQuantumChemistryEngine:
         """
         from tequila.circuit import gates
         from tequila.quantumchemistry import ParametersQC
-        from tequila.quantumchemistry import madness_interface
         from tequila.quantumchemistry.madness_interface import (
             QuantumChemistryMadness,
         )
+        import tequila.quantumchemistry.madness_interface as _madness_iface
 
-        madness_iface_file = Path(madness_interface.__file__)
+        madness_iface_file = Path(_madness_iface.__file__)
         source_text = (
             madness_iface_file.read_text(encoding="utf-8")
             if madness_iface_file.exists()

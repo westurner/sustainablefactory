@@ -205667,38 +205667,24 @@
           },
           {
             "ids": [
-              "tequila-signals-grassmann-backend-integration-osid-tq-architecture-trade-offs-empirical-benchmarks"
+              "integrating-qci-osid-with-tequila-and-the-signals-grassmann-rust-backend-osid-tq"
             ],
             "level": 2,
-            "title": "5. Tequila & signals / grassmann Backend Integration (OSID-TQ): Architecture, Trade-Offs, & Empirical Benchmarks"
+            "title": "5. Integrating QCI-OSID with Tequila and the signals / grassmann Rust Backend (OSID-TQ)"
           },
           {
             "ids": [
-              "formal-advantages-vs-disadvantages-trade-offs-master-theorem-11-2"
+              "advantages-vs-disadvantages-lean-4-formalization-master-theorem-11-2"
             ],
             "level": 3,
-            "title": "5.1 Formal Advantages vs. Disadvantages Trade-Offs (Master Theorem 11.2)"
-          },
-          {
-            "ids": [
-              "empirical-tequila-osid-verification-ledger-7-7-7-7-pytest-passing"
-            ],
-            "level": 3,
-            "title": "5.2 Empirical Tequila-OSID Verification Ledger (7/7 + 7/7 Pytest Passing)"
-          },
-          {
-            "ids": [
-              "sato-grassmannian-mathrm-gr-ge-0-k-n-arbitrary-n-soliton-pde-solvers-kp-ii-kdv-akns-6-channel-qfim-conditioning-in-qci-osid"
-            ],
-            "level": 2,
-            "title": "6. Sato Grassmannian \\mathrm{Gr}_{\\ge 0}(k,n) & Arbitrary N-Soliton PDE Solvers (KP-II, KdV, AKNS) + 6-Channel QFIM Conditioning in QCI-OSID"
+            "title": "5.1 Advantages vs. Disadvantages & Lean 4 Formalization (Master Theorem 11.2)"
           },
           {
             "ids": [
               "epistemic-boundary-signals-pending-oneshotquantumsysidpendingboundary"
             ],
             "level": 2,
-            "title": "7. Epistemic Boundary (Signals.Pending.OneShotQuantumSysIdPendingBoundary)"
+            "title": "6. Epistemic Boundary (Signals.Pending.OneShotQuantumSysIdPendingBoundary)"
           },
           {
             "ids": [
@@ -210649,13 +210635,6 @@
           },
           {
             "ids": [
-              "part-iii-sato-grassmannian-mathrm-gr-ge-0-k-n-arbitrary-n-soliton-integration-osid-sato"
-            ],
-            "level": 2,
-            "title": "4. Part III: Sato Grassmannian \\mathrm{Gr}_{\\ge 0}(k, n) & Arbitrary N-Soliton Integration (OSID-SATO)"
-          },
-          {
-            "ids": [
               "references"
             ],
             "level": 2,
@@ -210925,6 +210904,52 @@
       "source": "references.md",
       "title": "References",
       "url": "references.html"
+    },
+    {
+      "children": [],
+      "docname": "reports/tequila/tequila_simulator_benchmark__suite:quick__max:12__backends:signals",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "table-1-dense-2-n-parametrized-circuit-pauli-hamiltonian-scaling"
+            ],
+            "level": 1,
+            "title": "Table 1: Dense 2^n Parametrized Circuit + Pauli Hamiltonian Scaling"
+          },
+          {
+            "ids": [
+              "table-2-high-n-dense-2-n-statevector-hardware-ram-ceiling"
+            ],
+            "level": 1,
+            "title": "Table 2: High-n Dense 2^n Statevector Hardware RAM Ceiling"
+          },
+          {
+            "ids": [
+              "table-3-particle-number-conserving-hcb-spa-mra-pno-chemistry-scaling-n-le-126-qubits"
+            ],
+            "level": 1,
+            "title": "Table 3: Particle-Number-Conserving HCB-SPA / MRA-PNO Chemistry Scaling (n \\le 126 Qubits)"
+          },
+          {
+            "ids": [
+              "table-4-full-vqe-bfgs-optimization-tq-minimize-wavefunction-simulation"
+            ],
+            "level": 1,
+            "title": "Table 4: Full VQE BFGS Optimization (tq.minimize) & Wavefunction Simulation"
+          },
+          {
+            "ids": [
+              "table-5-grassmannian-plucker-fermionic-determinant-det-vs-bosonic-permanent-operatorname-perm"
+            ],
+            "level": 1,
+            "title": "Table 5: Grassmannian Pl\u00fccker Fermionic Determinant (\\det) vs. Bosonic Permanent (\\operatorname{perm})"
+          }
+        ]
+      },
+      "source": "reports/tequila/tequila_simulator_benchmark__suite:quick__max:12__backends:signals.md",
+      "title": "Table 1: Dense 2^n Parametrized Circuit + Pauli Hamiltonian Scaling",
+      "url": "reports/tequila/tequila_simulator_benchmark__suite%3Aquick__max%3A12__backends%3Asignals.html"
     },
     {
       "children": [],

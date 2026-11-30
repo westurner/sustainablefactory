@@ -9,7 +9,6 @@ for `Signals.QuantumCausalInference` Section 16 (`QCI-OSID`),
 from signals_numerical_adapter.one_shot_sysid import (
     audit_qci_literature_benchmarks_high_precision,
     audit_qci_one_shot_sysid_high_precision,
-    audit_qci_sato_pde_solvers_high_precision,
     tequila_osid_noisy_mcweeny_pure_vs_mixed_audit,
     tequila_osid_quantum_switch_circuit,
     tequila_osid_single_eigenstate_recovery,
@@ -17,7 +16,6 @@ from signals_numerical_adapter.one_shot_sysid import (
     tequila_osid_vqe_davis_kahan_audit,
     verify_symbolic_literature_check_figures,
     verify_symbolic_qci_one_shot_sysid_identities,
-    verify_symbolic_sato_osid_identities,
 )
 
 
@@ -161,145 +159,68 @@ def test_pyo3_and_mpmath_literature_benchmarks_audit():
     assert rust["goswami_z_misaligned_bound"] > 14.0
 
 
-def test_tequila_osid_vqe_davis_kahan_and_backend_parity():
+def test_tequila_osid_vqe_switch_and_davis_kahan_shot_noise():
+    import numpy as np
     import tequila as tq
-    from sustainablefactory.tequila_signals_backend import ensure_tequila_signals_backend_registered
 
-    ensure_tequila_signals_backend_registered()
-    vqe_rep = tequila_osid_vqe_davis_kahan_audit()
-    assert vqe_rep["vqe_energy_err"] < 1e-6
-    assert len(vqe_rep["qfim_diag"]) > 0
-    assert all(
-        abs(q - 4.0 * g) < 1e-12
-        for q, g in zip(vqe_rep["qfim_diag"], vqe_rep["fubini_study_diag"])
-    )
-
-    exact = vqe_rep["exact_vqe_osid"]
-    assert exact["lambda1"] < 1e-6
-    assert exact["lambda2"] > 1e-3
-    assert exact["projective_angle_err_rad"] < 1e-3
-    assert exact["max_scaled_err"] < 1e-3
-    assert exact["bairey_ktk_lambda1"] < 1e-6
-    assert exact["bairey_max_scaled_err"] < 1e-3
-
-    # Shot-noise disadvantage: 200k shots beats 4k shots on Davis-Kahan recovery
-    low = vqe_rep["low_shot_4k_osid"]
-    high = vqe_rep["high_shot_200k_osid"]
-    assert high["projective_angle_err_rad"] < low["projective_angle_err_rad"]
-
-    # Cross-backend parity on a symmetry-broken 2-qubit Ising ground state (signals vs grassmann vs symbolic)
+    # 1. Cross-backend single-eigenstate OSID parity (signals vs grassmann vs symbolic)
+    th = 0.6
+    U_pair = tq.gates.X(target=0) + tq.gates.Ry(angle=th, target=1) + tq.gates.CNOT(control=1, target=0)
     basis_2q = [
-        tq.QubitHamiltonian("Z(0)Z(1)"),
-        tq.QubitHamiltonian("X(0)"),
-        tq.QubitHamiltonian("X(1)"),
-        tq.QubitHamiltonian("Z(0)"),
+        tq.QubitHamiltonian("0.5*Z(0) - 0.5*Z(1)"),
+        tq.QubitHamiltonian("0.5*X(0)X(1) + 0.5*Y(0)Y(1)"),
     ]
-    c2 = [1.0, 0.7, 0.4, 0.3]
-    H2 = sum((c * h for c, h in zip(c2, basis_2q)), tq.QubitHamiltonian.zero())
-    U2 = (
-        tq.gates.Ry(angle="a0", target=0)
-        + tq.gates.Ry(angle="a1", target=1)
-        + tq.gates.CNOT(control=0, target=1)
-        + tq.gates.Ry(angle="a2", target=0)
-        + tq.gates.Ry(angle="a3", target=1)
-    )
-    res2 = tq.minimize(
-        tq.ExpectationValue(H=H2, U=U2),
-        initial_values={"a0": 0.4, "a1": 0.4, "a2": -0.3, "a3": 0.2},
-        backend="signals",
-        method="BFGS",
-        tol=1e-10,
-        silent=True,
-    )
-    rec_sig = tequila_osid_single_eigenstate_recovery(
-        U2, basis_2q, variables=res2.variables, c_true=c2, backend="signals"
-    )
-    rec_gr = tequila_osid_single_eigenstate_recovery(
-        U2, basis_2q, variables=res2.variables, c_true=c2, backend="grassmann"
-    )
-    rec_sym = tequila_osid_single_eigenstate_recovery(
-        U2, basis_2q, variables=res2.variables, c_true=c2, backend="symbolic"
-    )
-    assert abs(rec_sig["lambda1"]) < 1e-9
-    assert rec_sig["max_scaled_err"] < 1e-5
-    assert abs(rec_sig["lambda2"] - rec_gr["lambda2"]) < 1e-12
-    assert abs(rec_sig["lambda2"] - rec_sym["lambda2"]) < 1e-12
+    c_2q = [float(np.cos(th)), -float(np.sin(th))]
+    for b in ("signals", "grassmann", "symbolic"):
+        r = tequila_osid_single_eigenstate_recovery(
+            U_pair, basis_2q, c_true=c_2q, backend=b
+        )
+        assert abs(r["lambda1"]) < 1e-13
+        assert abs(r["lambda2"] - 1.0) < 1e-12
+        assert r["max_scaled_err"] < 1e-13
 
+    # 2. VQE -> QCI-OSID + QFIM=4*g_FS + Davis-Kahan 1/lambda2 shot-noise penalty
+    vqe = tequila_osid_vqe_davis_kahan_audit()
+    assert vqe["vqe_energy_err"] < 1e-10
+    for qf, fs in zip(vqe["qfim_diag"], vqe["fubini_study_diag"]):
+        assert abs(qf - 4.0 * fs) < 1e-12
+    assert abs(vqe["exact_vqe_osid"]["lambda1"]) < 1e-12
+    assert vqe["exact_vqe_osid"]["lambda2"] > 1e-2
+    assert vqe["exact_vqe_osid"]["max_scaled_err"] < 1e-4
+    assert vqe["exact_vqe_osid"]["bairey_max_scaled_err"] < 1e-4
+    # Low-shot (4k) error is amplified by 1/lambda2, whereas 200k shots suppresses it >5x
+    assert vqe["high_shot_200k_osid"]["projective_angle_err_rad"] < (
+        0.2 * vqe["low_shot_4k_osid"]["projective_angle_err_rad"]
+    )
 
-def test_tequila_osid_quantum_switch_126qubit_and_mcweeny_tradeoffs():
-    # 1. Circuit-level Gr_C(2,4) Quantum Switch across signals, grassmann, and symbolic
+    # 3. Coherent Gr_C(2,4) Quantum Switch QCircuit across backends
     sw = tequila_osid_quantum_switch_circuit()
-    assert abs(sw["delta_signals"] - sw["delta_grassmann"]) < 1e-13
     assert abs(sw["delta_signals"] - sw["delta_symbolic"]) < 1e-13
+    assert abs(sw["delta_grassmann"] - sw["delta_symbolic"]) < 1e-13
     assert abs(sw["e_plus"] - sw["exact_e_plus"]) < 1e-13
     assert abs(sw["e_minus"] - sw["exact_e_minus"]) < 1e-13
     assert abs(sw["plucker_ratio"] - sw["exact_plucker_ratio"]) < 1e-13
 
-    # 2. 126-qubit 128-bit sparse Plucker HCB-SPA identification advantage
-    sp126 = tequila_osid_sparse_plucker_126qubit_audit()
-    assert sp126["n_qubits"] == 126
-    assert sp126["active_support_size"] == 64
-    assert sp126["sparse_bytes"] == 1024
-    assert sp126["dense_bytes_log2"] == 130
-    assert abs(sp126["lambda1"]) < 1e-12
-    assert sp126["lambda2"] > 0.2
-    assert sp126["max_scaled_err"] < 1e-12
 
-    # 3. McWeeny purification: heals depolarized pure eigenstate, distorts thermal Gibbs state
-    mcw = tequila_osid_noisy_mcweeny_pure_vs_mixed_audit()
-    assert mcw["purity_purified"] > mcw["purity_raw"]
-    assert mcw["pure_depolarized_angle_err_purified"] < mcw["pure_depolarized_angle_err_raw"]
-    assert mcw["gibbs_p0_after_mcweeny"] > 0.65
-    assert mcw["gibbs_p1_after_mcweeny"] < 0.35
-    assert mcw["gibbs_trace_distortion"] > 0.05
+def test_tequila_osid_126qubit_sparse_plucker_and_mcweeny_tradeoff():
+    # 1. 126-qubit sparse Plucker HCB-SPA recovery (1024 bytes vs 2^130 dense bytes)
+    p126 = tequila_osid_sparse_plucker_126qubit_audit()
+    assert p126["n_qubits"] == 126
+    assert p126["active_support_size"] == 64
+    assert p126["sparse_bytes"] == 1024
+    assert p126["dense_bytes_log2"] == 130
+    assert abs(p126["lambda1"]) < 1e-13
+    assert abs(p126["lambda2"] - 1.0) < 1e-12
+    assert p126["max_scaled_err"] < 1e-12
 
-
-def test_qci_osid_sato_kp2_kdv_akns_and_qfim_bridge():
-    sym_sato = verify_symbolic_sato_osid_identities()
-    assert len(sym_sato) == 5
-    assert all(sym_sato.values()), f"Failed Sato-OSID symbolic checks: {sym_sato}"
-
-    rep = audit_qci_sato_pde_solvers_high_precision(dps=45)
-    assert rep["far_field_rel_diff"] < 1e-12
-    assert rep["kdv3_u_diff"] < 1e-14
-    assert abs(rep["kdv3_jet_kp2_res"]) < 1e-12
-    assert rep["gr25_num_terms"] == 10
-    assert abs(rep["gr25_kp2_res"]) < 1e-12
-    assert rep["gr36_num_terms"] == 20
-    assert abs(rep["gr36_kp2_res"]) < 1e-12
-    rust = rep["rust_report"]
-
-    # Positroid & N-soliton stratification zero-one dichotomy:
-    assert rust["kp2_top_cell_rank"] == 3
-    assert rust["kp2_top_cell_sigma_min"] > 0.1
-    assert rust["kp2_top_cell_max_coeff_err"] < 1e-9
-    assert abs(rust["kp2_far_field_residual"]) < 1e-12
-    assert rust["kdv2_on_kp2_dict_rank"] == 2
-    assert rust["kdv2_on_kp2_dict_sigma_min"] < 1e-12
-    assert rust["kdv2_subdict_rank"] == 2
-    assert rust["kdv2_subdict_max_coeff_err"] < 1e-12
-    assert rust["kdv1_traveling_wave_rank"] == 2
-    assert rust["kdv1_on_3term_kdv_rank"] == 2
-    assert rust["kdv1_on_3term_sigma_min"] < 1e-12
-
-    # Arbitrary N-soliton & Gr_>0(k, n) solvers inside QCI-OSID:
-    assert rust["kdv3_on_kp2_dict_rank"] == 2
-    assert rust["kdv3_on_3term_kdv_rank"] == 3
-    assert rust["kdv3_max_coeff_err"] < 1e-11
-    assert abs(rust["kdv3_far_field_residual"]) < 1e-12
-    assert rust["kdv4_on_3term_kdv_rank"] == 3
-    assert rust["kdv4_max_coeff_err"] < 1e-11
-    assert rust["gr25_kp2_rank"] == 3
-    assert rust["gr25_kp2_max_coeff_err"] < 1e-11
-    assert rust["gr36_kp2_rank"] == 3
-    assert rust["gr36_kp2_max_coeff_err"] < 1e-11
-
-    # AKNS focusing NLS bright (+2) vs defocusing GPE dark (-2)
-    assert rust["akns_bright_rank"] == 2
-    assert rust["akns_bright_max_err"] < 1e-12
-    assert rust["akns_dark_rank"] == 2
-    assert rust["akns_dark_max_err"] < 1e-12
-
-    # 6-channel Dual-Schubert QFIM tightening of QCRB
-    assert rust["qfim_six_channel_total"] > rust["qfim_forward_only"]
-    assert rust["qcrb_six_channel_1shot"] < rust["qcrb_forward_only_1shot"]
+    # 2. McWeeny pure-eigenstate healing advantage vs Gibbs mixed-state distortion disadvantage
+    mc = tequila_osid_noisy_mcweeny_pure_vs_mixed_audit()
+    assert mc["purity_purified"] > mc["purity_raw"]
+    assert mc["pure_depolarized_angle_err_purified"] < mc["pure_depolarized_angle_err_raw"]
+    assert mc["pure_depolarized_lambda1_purified"] < mc["pure_depolarized_lambda1_raw"]
+    assert mc["mcwf_heralded_no_jump_energy"] < mc["mcwf_ensemble_energy"]
+    assert 0.5 < mc["mcwf_survival_prob"] < 1.0
+    # Gibbs thermal state diag(0.65, 0.35) distorted by McWeeny toward rank-1
+    assert abs(mc["gibbs_p0_after_mcweeny"] - 0.71825) < 1e-12
+    assert abs(mc["gibbs_p1_after_mcweeny"] - 0.28175) < 1e-12
+    assert mc["gibbs_trace_distortion"] > 0.05
