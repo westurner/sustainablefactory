@@ -10071,4 +10071,21 @@ example (w_hs_sq det_w g_fs_ray : ℝ) (hw : 0 ≤ w_hs_sq) :
     (by norm_num) (by norm_num) (by norm_num) hlt
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1⟩
 
+example (m0 v : ℝ) (hm0 : 0 < m0) (hv : 0 < v) :
+    Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 0 1 10 = 1 ∧
+      Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 1 1 10 = 0 ∧
+      Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 10 1 10 = 0 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.innerExtremalCoreLapse x 1 10) 0 1 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.innerExtremalCoreLapse x 1 10) 0 0 ∧
+      Signals.QuantumGravitySufficiency.poissonIsraelInternalMass m0 0 v = m0 ∧
+      Signals.QuantumGravitySufficiency.bmvEntanglementPhase 1 1 1 1 1 1 <
+        Signals.QuantumGravitySufficiency.gr24OperatorBmvBranchPhase 1 1 1 1 1 1 1 := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_inner_extremal_collapse_and_operator_bmv_identities
+    1 10 0 10 1 m0 1 v 1 1 1 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hm0 (by norm_num) hv (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.2.2.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests

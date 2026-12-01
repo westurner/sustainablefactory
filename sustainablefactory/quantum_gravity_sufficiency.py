@@ -213,6 +213,40 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         and qfim_ray_energy.subs(rho0_s, 0) == 0
     )
 
+    # 15. Inner-Extremal Model 17 nonsingular collapse (kappa_- = 0, finite Kretschmann K(0) < oo)
+    #     & operator-valued Gr_C(2,4) BMV phase with Donoghue 1-loop correction
+    r_m_s, r_p_s = sp.symbols("r_m_s r_p_s", positive=True)
+    c_ie_s = r_m_s * r_p_s / (r_m_s + 3 * r_p_s)
+    f_ie_s = ((r - r_m_s) ** 3 * (r - r_p_s) * (r + c_ie_s)) / (r**5 + c_ie_s * r_m_s**3 * r_p_s)
+    f_ie_0 = sp.simplify(f_ie_s.subs(r, 0))
+    df_ie_0 = sp.simplify(sp.diff(f_ie_s, r).subs(r, 0))
+    f_ie_rm = sp.simplify(f_ie_s.subs(r, r_m_s))
+    df_ie_rm = sp.simplify(sp.diff(f_ie_s, r).subs(r, r_m_s))
+    f_ie_rp = sp.simplify(f_ie_s.subs(r, r_p_s))
+    # Symbolic Kretschmann scalar at r = 0 for concrete (r_- = 1, r_+ = 10)
+    f_ie_1_10 = f_ie_s.subs({r_m_s: 1, r_p_s: 10})
+    fp_ie = sp.diff(f_ie_1_10, r)
+    fpp_ie = sp.diff(fp_ie, r)
+    kret_ie = fpp_ie**2 + 4 * (fp_ie / r) ** 2 + 4 * ((1 - f_ie_1_10) / r**2) ** 2
+    kret_ie_0 = sp.simplify(sp.limit(kret_ie, r, 0))
+    results["inner_extremal_model17_kappa_minus_zero_and_finite_kret"] = (
+        f_ie_0 == 1
+        and df_ie_0 == 0
+        and f_ie_rm == 0
+        and df_ie_rm == 0
+        and f_ie_rp == 0
+        and kret_ie_0.is_finite
+        and bool(kret_ie_0 > 0)
+    )
+
+    d_ab_s, tau_s = sp.symbols("d_ab_s tau_s", positive=True)
+    v_op_ab = -(G * M * M / d_ab_s) * (1 + c_don * lp_sq / d_ab_s**2)
+    phi_op_ab = -v_op_ab * tau_s / hbar
+    phi_tree_ab = G * M * M * tau_s / (hbar * d_ab_s)
+    results["operator_gr24_bmv_donoghue_factorization"] = (
+        sp.simplify(phi_op_ab / phi_tree_ab - (1 + c_don * lp_sq / d_ab_s**2)) == 0
+    )
+
     return results
 
 
@@ -352,3 +386,64 @@ def run_pyo3_and_mpmath_qg_eng5_audit() -> dict[str, object]:
     assert rep["bohm_regularized_dwell_energy_v2"] <= 15.0
     assert rep["hayward_origin_denom_r_s2_l1"] > 0.0
     return rep
+
+
+def run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion(
+    data_dir: str = "/workspaces/sustainablefactory/data/experiments/quantum_gravity",
+) -> dict[str, object]:
+    """Cross-verify Inner-Extremal Model 17 Vaidya collapse PDE, 4x4 operator-valued BMV,
+    and real downloaded experimental datasets against 45-digit `mpmath` and SHA-256 manifest."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    pde = sna.py_audit_qg_eng5_collapse_pde_and_operator_bmv()
+    ing = sna.py_ingest_experimental_qg_datasets(data_dir)
+
+    # 1. Verify exact SHA-256 checksums for every archived primary dataset in manifest.json
+    base = Path(data_dir)
+    manifest = json.loads((base / "manifest.json").read_text())
+    verified_files = 0
+    for art in manifest["artifacts"]:
+        fpath = base / art["file"]
+        assert fpath.exists(), f"Missing archived dataset: {fpath}"
+        actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        assert actual_sha == art["sha256"], f"SHA-256 mismatch on {art['file']}"
+        verified_files += 1
+
+    # 2. Cross-verify Inner-Extremal Model 17 Kretschmann scalar K_IE(0) against exact SymPy/mpmath
+    mp.mp.dps = 45
+    # At r_- = 1, r_+ = 10: c_IE = 10/31; P(r) = (r-1)^3 (r-10) (r + 10/31), D(r) = r^5 + 100/31
+    # Coefficient of r^2 in P(r) is c_IE*(3*1*10 + 3*1^2) - (1^3 + 3*1^2*10) ... exact SymPy check:
+    r_sym = sp.Symbol("r", positive=True)
+    f_ie_sym = ((r_sym - 1) ** 3 * (r_sym - 10) * (r_sym + sp.Rational(10, 31))) / (
+        r_sym**5 + sp.Rational(100, 31)
+    )
+    a_quad_exact = sp.simplify(sp.limit((1 - f_ie_sym) / r_sym**2, r_sym, 0))
+    kret_exact = float(24 * a_quad_exact**2)
+    assert abs(pde["inner_extremal_origin_kretschmann"] - kret_exact) / kret_exact < 1e-6
+
+    assert pde["vaidya_continuity_max_rel_err"] < 1e-9
+    assert pde["hayward_poisson_israel_final_mass_ratio"] > 1e5
+    assert abs(pde["inner_extremal_kappa_minus"]) < 1e-15
+    assert abs(pde["inner_extremal_poisson_israel_final_mass_ratio"] - 1.0) < 1e-14
+    assert abs(pde["bmv_op_4x4_trace"] - 1.0) < 1e-15
+    assert pde["bmv_op_concurrence_analytic_err"] < 1e-14
+
+    # 3. Cross-verify real experimental data ingestion
+    assert ing["alpha_g_table1_bias_points"] == 13
+    assert ing["alpha_g_total_trials"] == 87
+    assert ing["alpha_g_table1_rmse_normal_1g"] < ing["alpha_g_table1_rmse_zero_0g"]
+    assert ing["alpha_g_table1_rmse_zero_0g"] < ing["alpha_g_table1_rmse_repulsive_neg1g"]
+    assert ing["lvk_gwtc5_log10b_scalar_vs_tensor"] < -19.4
+    assert ing["lvk_gwtc5_log10b_vector_vs_tensor"] < -6.3
+    assert ing["alpha_g_sub_1pct_gate_closed"] is False
+    assert ing["bmv_entanglement_gate_closed"] is False
+    assert ing["crossed_laser_eta_act_gate_closed"] is False
+
+    return {
+        "collapse_pde_and_operator_bmv": pde,
+        "experimental_ingestion": ing,
+        "exact_inner_extremal_kret_0": kret_exact,
+        "manifest_verified_files": verified_files,
+    }

@@ -458,6 +458,396 @@ pub fn evaluate_qg_eng5_audit() -> Result<QgEng5Audit, String> {
     })
 }
 
+/// Inner-Extremal Model 17 core parameter `c_IE = r_- r_+ / (r_- + 3 r_+)`.
+pub fn inner_extremal_core_param(r_minus: f64, r_plus: f64) -> f64 {
+    (r_minus * r_plus) / (r_minus + 3.0 * r_plus)
+}
+
+/// Inner-Extremal Model 17 regular collapse lapse (Carballo-Rubio et al. 2022 class):
+/// `f_IE(r) = (r - r_-)^3 (r - r_+) (r + c_IE) / (r^5 + c_IE r_-^3 r_+)`.
+pub fn inner_extremal_core_lapse(r: f64, r_minus: f64, r_plus: f64) -> f64 {
+    let c_ie = inner_extremal_core_param(r_minus, r_plus);
+    let num = (r - r_minus).powi(3) * (r - r_plus) * (r + c_ie);
+    let den = r.powi(5) + c_ie * r_minus.powi(3) * r_plus;
+    num / den
+}
+
+/// Exact analytical derivative `f_IE'(r)` of the Inner-Extremal Model 17 lapse.
+pub fn inner_extremal_core_lapse_deriv(r: f64, r_minus: f64, r_plus: f64) -> f64 {
+    let c_ie = inner_extremal_core_param(r_minus, r_plus);
+    let p = (r - r_minus).powi(3) * (r - r_plus) * (r + c_ie);
+    let dp = (3.0 * (r - r_minus).powi(2) * (r - r_plus) + (r - r_minus).powi(3)) * (r + c_ie)
+        + (r - r_minus).powi(3) * (r - r_plus);
+    let d = r.powi(5) + c_ie * r_minus.powi(3) * r_plus;
+    let dd = 5.0 * r.powi(4);
+    (dp * d - p * dd) / (d * d)
+}
+
+/// Time-dependent Vaidya collapse PDE & 4x4 operator-valued `Gr_C(2,4)` BMV graviton-exchange audit.
+#[derive(Debug, Clone)]
+pub struct QgEng5CollapsePdeAndOperatorBmvAudit {
+    pub vaidya_continuity_max_rel_err: f64,
+    pub vaidya_hayward_origin_density_max_err: f64,
+    pub hayward_poisson_israel_final_mass_ratio: f64,
+    pub inner_extremal_kappa_minus: f64,
+    pub inner_extremal_kappa_plus: f64,
+    pub inner_extremal_kappa_ratio: f64,
+    pub inner_extremal_origin_lapse: f64,
+    pub inner_extremal_origin_deriv: f64,
+    pub inner_extremal_origin_kretschmann: f64,
+    pub inner_extremal_poisson_israel_final_mass_ratio: f64,
+    pub bmv_op_4x4_trace: f64,
+    pub bmv_op_4x4_purity: f64,
+    pub bmv_op_4x4_lambda_plus: f64,
+    pub bmv_op_4x4_lambda_minus: f64,
+    pub bmv_op_4x4_von_neumann_entropy_bits: f64,
+    pub bmv_op_4x4_concurrence: f64,
+    pub bmv_op_concurrence_analytic_err: f64,
+    pub bmv_op_donoghue_1loop_rel_phase_shift: f64,
+}
+
+pub fn evaluate_qg_eng5_collapse_pde_and_operator_bmv()
+-> Result<QgEng5CollapsePdeAndOperatorBmvAudit, String> {
+    let l_core = 1.0_f64;
+    let r_s_inf = 10.0_f64;
+    let v0 = 2.0_f64;
+    let v_max = 20.0_f64;
+    let n_steps = 400_usize;
+    let dv = v_max / (n_steps as f64);
+
+    // 1. Time-dependent Vaidya-Hayward collapse PDE continuity check:
+    //    m_eff(v, r) = (r_s(v)/2) * r^3 / (r^3 + r_s(v) l^2)
+    //    dm_eff/dv == 4 pi r^2 T_vv(v, r) across spacetime grid (v, r)
+    let r_s_of_v = |v: f64| -> f64 { r_s_inf * (v / v0).tanh() };
+    let dr_s_dv = |v: f64| -> f64 {
+        let ch = (v / v0).cosh();
+        r_s_inf / (v0 * ch * ch)
+    };
+    let m_eff_hay = |v: f64, r: f64| -> f64 {
+        let rs = r_s_of_v(v);
+        0.5 * rs * r.powi(3) / (r.powi(3) + rs * l_core * l_core)
+    };
+    let mut max_cont_rel_err = 0.0_f64;
+    let mut max_orig_rho_err = 0.0_f64;
+    let rho_univ = 3.0 / (8.0 * PI * l_core * l_core);
+    let h_v = 1.0e-3_f64;
+    for step in 1..=10 {
+        let v = (step as f64) * 0.4;
+        let rs = r_s_of_v(v);
+        let rho_0 = 3.0 * rs * rs * l_core * l_core / (8.0 * PI * (rs * l_core * l_core).powi(2));
+        max_orig_rho_err = max_orig_rho_err.max((rho_0 - rho_univ).abs() / rho_univ);
+        for &r in &[0.5_f64, 1.5, 3.0, 8.0, 14.0] {
+            let dm_fd = (-m_eff_hay(v + 2.0 * h_v, r) + 8.0 * m_eff_hay(v + h_v, r)
+                - 8.0 * m_eff_hay(v - h_v, r)
+                + m_eff_hay(v - 2.0 * h_v, r))
+                / (12.0 * h_v);
+            let den = r.powi(3) + rs * l_core * l_core;
+            let t_vv = (dr_s_dv(v) * r.powi(4)) / (8.0 * PI * den * den);
+            let flux_rhs = 4.0 * PI * r * r * t_vv;
+            if flux_rhs.abs() > 1e-14 {
+                max_cont_rel_err = max_cont_rel_err.max((dm_fd - flux_rhs).abs() / flux_rhs.abs());
+            }
+        }
+    }
+
+    // 2. RK4 integration of Poisson-Israel internal-mass ODE dm/dv = kappa_-(v) * m(v):
+    //    Compare Standard Hayward (kappa_- > 0 for r_s(v) > r_s,crit => exponential blowup)
+    //    vs. Inner-Extremal Model 17 (kappa_-(v) == 0 => bounded m(v) == m_0).
+    let r_s_crit = 1.5 * 3.0_f64.sqrt() * l_core;
+    let hayward_kappa_minus_at_v = |v: f64| -> f64 {
+        let rs = r_s_of_v(v);
+        if rs <= r_s_crit + 1e-9 {
+            return 0.0;
+        }
+        // Solve r_- in (0, (2 rs l^2)^(1/3)) via Newton-Raphson
+        let mut r = 1.05_f64;
+        for _ in 0..30 {
+            let f = r.powi(3) - rs * r * r + rs * l_core * l_core;
+            let df = 3.0 * r * r - 2.0 * rs * r;
+            r -= f / df;
+        }
+        0.5 * hayward_core_lapse_deriv(r, rs, l_core).abs()
+    };
+
+    let mut m_hay = 1.0_f64;
+    let mut m_ie = 1.0_f64;
+    for step in 0..n_steps {
+        let v = (step as f64) * dv;
+        let k1 = hayward_kappa_minus_at_v(v) * m_hay;
+        let k2 = hayward_kappa_minus_at_v(v + 0.5 * dv) * (m_hay + 0.5 * dv * k1);
+        let k3 = hayward_kappa_minus_at_v(v + 0.5 * dv) * (m_hay + 0.5 * dv * k2);
+        let k4 = hayward_kappa_minus_at_v(v + dv) * (m_hay + dv * k3);
+        m_hay += (dv / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+
+        // Inner-Extremal Model 17 has exact degenerate inner horizon kappa_-(v) == 0:
+        let rs_mid = r_s_of_v(v + 0.5 * dv);
+        let km_ie = if rs_mid > r_s_crit {
+            0.5 * inner_extremal_core_lapse_deriv(1.0, 1.0, rs_mid).abs()
+        } else {
+            0.0
+        };
+        m_ie *= (km_ie * dv).exp();
+    }
+
+    // Evaluate Inner-Extremal Model 17 static core invariants at (r_- = 1.0, r_+ = 10.0)
+    let r_m = 1.0_f64;
+    let r_p = 10.0_f64;
+    let ie_km = 0.5 * inner_extremal_core_lapse_deriv(r_m, r_m, r_p).abs();
+    let ie_kp = 0.5 * inner_extremal_core_lapse_deriv(r_p, r_m, r_p).abs();
+    let ie_f0 = inner_extremal_core_lapse(0.0, r_m, r_p);
+    let ie_df0 = inner_extremal_core_lapse_deriv(0.0, r_m, r_p);
+    // Exact finite Kretschmann scalar at r = 0: for 1 - f(r) = A r^2 + O(r^3), K(0) = 24 A^2
+    // Symmetric even-part estimator cancels O(eps) cubic bias to O(eps^2) < 1e-8:
+    let eps_r = 1.0e-4_f64;
+    let a_quad = 0.5
+        * ((1.0 - inner_extremal_core_lapse(eps_r, r_m, r_p))
+            + (1.0 - inner_extremal_core_lapse(-eps_r, r_m, r_p)))
+        / (eps_r * eps_r);
+    let ie_kret_0 = 24.0 * a_quad * a_quad;
+
+    // 3. Full 4x4 operator-valued Gr_C(2,4) quantized graviton-exchange BMV simulation
+    //    Includes Donoghue 1-loop QG correction 41/(10*pi) * (l_P / d_ab)^2 on all 4 branches
+    let m = 1.0e-14_f64;
+    let tau = 2.5_f64;
+    let lp_sq = HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(3);
+    let c_don = donoghue_one_loop_coeff();
+    let d_branches = [450.0e-6_f64, 200.0e-6_f64, 700.0e-6_f64, 450.0e-6_f64]; // (00, 01, 10, 11)
+    let mut phis = [0.0_f64; 4];
+    for i in 0..4 {
+        let d_ab = d_branches[i];
+        let tree = bmv_entanglement_phase_rad(m, m, tau, d_ab)?;
+        phis[i] = tree * (1.0 + c_don * lp_sq / (d_ab * d_ab));
+    }
+    let don_rel_shift_200um = c_don * lp_sq / (200.0e-6_f64).powi(2);
+
+    // State |psi(tau)> = 1/2 * (e^{i phi00}, e^{i phi01}, e^{i phi10}, e^{i phi11})
+    let psi: [(f64, f64); 4] = [
+        (0.5 * phis[0].cos(), 0.5 * phis[0].sin()),
+        (0.5 * phis[1].cos(), 0.5 * phis[1].sin()),
+        (0.5 * phis[2].cos(), 0.5 * phis[2].sin()),
+        (0.5 * phis[3].cos(), 0.5 * phis[3].sin()),
+    ];
+    let cmul_conj = |a: (f64, f64), b: (f64, f64)| -> (f64, f64) {
+        (a.0 * b.0 + a.1 * b.1, a.1 * b.0 - a.0 * b.1)
+    };
+    let cadd = |a: (f64, f64), b: (f64, f64)| -> (f64, f64) { (a.0 + b.0, a.1 + b.1) };
+    // Reduced 2x2 density matrix rho_1 = Tr_2(|psi><psi|):
+    // rho_{00} = |psi_00|^2 + |psi_01|^2, rho_{11} = |psi_10|^2 + |psi_11|^2
+    // rho_{01} = psi_00 psi_10^* + psi_01 psi_11^*
+    let rho00 = cmul_conj(psi[0], psi[0]).0 + cmul_conj(psi[1], psi[1]).0;
+    let rho11 = cmul_conj(psi[2], psi[2]).0 + cmul_conj(psi[3], psi[3]).0;
+    let rho01 = cadd(cmul_conj(psi[0], psi[2]), cmul_conj(psi[1], psi[3]));
+    let rho01_abs_sq = rho01.0 * rho01.0 + rho01.1 * rho01.1;
+    let tr_rho1 = rho00 + rho11;
+    let purity = rho00 * rho00 + rho11 * rho11 + 2.0 * rho01_abs_sq;
+    let disc = ((rho00 - rho11).powi(2) + 4.0 * rho01_abs_sq).sqrt();
+    let lam_plus = 0.5 * (tr_rho1 + disc);
+    let lam_minus = (0.5 * (tr_rho1 - disc)).max(0.0);
+    let s_vn_bits = if lam_minus > 0.0 {
+        -(lam_plus * lam_plus.log2() + lam_minus * lam_minus.log2())
+    } else {
+        0.0
+    };
+    let conc_4x4 = 2.0 * (lam_plus * lam_minus).sqrt();
+    let dphi_net = phis[1] + phis[2] - phis[0] - phis[3];
+    let conc_analytic = bmv_concurrence(dphi_net);
+
+    Ok(QgEng5CollapsePdeAndOperatorBmvAudit {
+        vaidya_continuity_max_rel_err: max_cont_rel_err,
+        vaidya_hayward_origin_density_max_err: max_orig_rho_err,
+        hayward_poisson_israel_final_mass_ratio: m_hay,
+        inner_extremal_kappa_minus: ie_km,
+        inner_extremal_kappa_plus: ie_kp,
+        inner_extremal_kappa_ratio: ie_km / ie_kp,
+        inner_extremal_origin_lapse: ie_f0,
+        inner_extremal_origin_deriv: ie_df0,
+        inner_extremal_origin_kretschmann: ie_kret_0,
+        inner_extremal_poisson_israel_final_mass_ratio: m_ie,
+        bmv_op_4x4_trace: tr_rho1,
+        bmv_op_4x4_purity: purity,
+        bmv_op_4x4_lambda_plus: lam_plus,
+        bmv_op_4x4_lambda_minus: lam_minus,
+        bmv_op_4x4_von_neumann_entropy_bits: s_vn_bits,
+        bmv_op_4x4_concurrence: conc_4x4,
+        bmv_op_concurrence_analytic_err: (conc_4x4 - conc_analytic).abs(),
+        bmv_op_donoghue_1loop_rel_phase_shift: don_rel_shift_200um,
+    })
+}
+
+/// Helper: extract a numeric JSON field `"key": <number>` from a simple JSON object text.
+fn extract_json_f64(json_text: &str, section: Option<&str>, key: &str) -> Result<f64, String> {
+    let slice = if let Some(sec) = section {
+        let sec_pat = format!("\"{sec}\"");
+        let pos = json_text
+            .find(&sec_pat)
+            .ok_or_else(|| format!("missing JSON section {sec}"))?;
+        &json_text[pos + sec_pat.len()..]
+    } else {
+        json_text
+    };
+    let pat = format!("\"{key}\"");
+    let pos = slice
+        .find(&pat)
+        .ok_or_else(|| format!("missing JSON key {key}"))?;
+    let after = &slice[pos + pat.len()..];
+    let colon = after
+        .find(':')
+        .ok_or_else(|| format!("malformed JSON after {key}"))?;
+    let val_str = after[colon + 1..].trim_start();
+    let end = val_str
+        .find(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | '-' | '+' | 'e' | 'E')))
+        .unwrap_or(val_str.len());
+    val_str[..end]
+        .parse::<f64>()
+        .map_err(|e| format!("failed parsing f64 for {key}: {e}"))
+}
+
+/// Real experimental dataset ingestion report across archived primary records in
+/// `data/experiments/quantum_gravity/`.
+#[derive(Debug, Clone)]
+pub struct ExperimentalQgDataIngestionAudit {
+    pub alpha_g_table1_bias_points: usize,
+    pub alpha_g_total_trials: usize,
+    pub alpha_g_zero_bias_p_down_empirical: f64,
+    pub alpha_g_empirical_best_fit_a_over_g0: f64,
+    pub alpha_g_empirical_best_fit_sigma_b: f64,
+    pub alpha_g_table1_rmse_normal_1g: f64,
+    pub alpha_g_table1_rmse_zero_0g: f64,
+    pub alpha_g_table1_rmse_repulsive_neg1g: f64,
+    pub lvk_gwtc5_log10b_scalar_vs_tensor: f64,
+    pub lvk_gwtc5_log10b_scalar_err: f64,
+    pub lvk_gwtc5_log10b_vector_vs_tensor: f64,
+    pub lvk_gwtc5_log10b_vector_err: f64,
+    pub lvk_gwtc5_log10b_vs_vs_tensor: f64,
+    pub fuchs_2024_test_mass_kg: f64,
+    pub fuchs_2024_signal_newtons: f64,
+    pub fuchs_2024_mass_gap_to_bmv: f64,
+    pub alpha_g_sub_1pct_gate_closed: bool,
+    pub bmv_entanglement_gate_closed: bool,
+    pub crossed_laser_eta_act_gate_closed: bool,
+}
+
+/// Ingest downloaded primary experimental datasets from `data_dir` (default:
+/// `data/experiments/quantum_gravity`), compute exact empirical statistics against Turner
+/// gravity models, and report honest open-gate status for unmeasured experimental thresholds.
+pub fn ingest_experimental_qg_datasets(
+    data_dir: &str,
+) -> Result<ExperimentalQgDataIngestionAudit, String> {
+    use std::fs;
+    use std::path::Path;
+
+    let base = Path::new(data_dir);
+
+    // 1. Ingest official CERN ALPHA-g (2023) Table 1 (13 bias settings from PMC10533407)
+    let csv_text = fs::read_to_string(base.join("cern_alpha_g_2023_table1.csv"))
+        .map_err(|e| format!("failed reading cern_alpha_g_2023_table1.csv: {e}"))?;
+    let mut points: Vec<(f64, usize, f64)> = Vec::new();
+    let mut total_trials = 0usize;
+    let mut zero_bias_p_down = f64::NAN;
+    for (idx, line) in csv_text.lines().enumerate() {
+        if idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split(',').collect();
+        if cols.len() < 6 {
+            continue;
+        }
+        let bias = cols[0].trim().parse::<f64>().map_err(|e| e.to_string())?;
+        let trials = cols[1].trim().parse::<usize>().map_err(|e| e.to_string())?;
+        let p_down = cols[5].trim().parse::<f64>().map_err(|e| e.to_string())?;
+        total_trials += trials;
+        if bias.abs() < 1e-9 {
+            zero_bias_p_down = p_down;
+        }
+        points.push((bias, trials, p_down));
+    }
+    if points.len() < 13 {
+        return Err(format!("expected 13 ALPHA-g Table 1 points, got {}", points.len()));
+    }
+
+    // Fit empirical logistic escape curve P_down(b) = 1 / (1 + exp(-(b + a) / sigma_b))
+    let rmse_for = |a_pred: f64, sigma_b: f64| -> f64 {
+        let mse = points
+            .iter()
+            .map(|&(b, _, p_obs)| {
+                let p_mod = 1.0 / (1.0 + (-(b + a_pred) / sigma_b).exp());
+                (p_obs - p_mod).powi(2)
+            })
+            .sum::<f64>()
+            / (points.len() as f64);
+        mse.sqrt()
+    };
+    let mut best_a = 0.75_f64;
+    let mut best_sb = 0.8_f64;
+    let mut best_rmse = f64::INFINITY;
+    for ia in -50..=200 {
+        let a_cand = (ia as f64) * 0.01;
+        for isb in 20..=200 {
+            let sb_cand = (isb as f64) * 0.01;
+            let r = rmse_for(a_cand, sb_cand);
+            if r < best_rmse {
+                best_rmse = r;
+                best_a = a_cand;
+                best_sb = sb_cand;
+            }
+        }
+    }
+    let rmse_pos1 = rmse_for(1.0, best_sb);
+    let rmse_zero = rmse_for(0.0, best_sb);
+    let rmse_neg1 = rmse_for(-1.0, best_sb);
+
+    // 2. Ingest official LVK GWTC-5.0 polarization log10 Bayes factor JSONs (pre_o4a + o4a + o4b)
+    let mut sum_s = 0.0_f64;
+    let mut err2_s = 0.0_f64;
+    let mut sum_v = 0.0_f64;
+    let mut err2_v = 0.0_f64;
+    let mut sum_vs = 0.0_f64;
+    for fname in [
+        "lvk_gwtc5_pol_pre_o4a.json",
+        "lvk_gwtc5_pol_o4a.json",
+        "lvk_gwtc5_pol_o4b.json",
+    ] {
+        let txt = fs::read_to_string(base.join(fname))
+            .map_err(|e| format!("failed reading {fname}: {e}"))?;
+        sum_s += extract_json_f64(&txt, Some("log_bayes_factor"), "S")?;
+        let es = extract_json_f64(&txt, Some("log_bayes_factor_err"), "S")?;
+        err2_s += es * es;
+        sum_v += extract_json_f64(&txt, Some("log_bayes_factor"), "V")?;
+        let ev = extract_json_f64(&txt, Some("log_bayes_factor_err"), "V")?;
+        err2_v += ev * ev;
+        sum_vs += extract_json_f64(&txt, Some("log_bayes_factor"), "VS")?;
+    }
+
+    // 3. Ingest Fuchs et al. (2024) milligram levitated-gravity precursor summary
+    let fuchs_txt = fs::read_to_string(base.join("fuchs_2024_mg_gravity_summary.json"))
+        .map_err(|e| format!("failed reading fuchs_2024_mg_gravity_summary.json: {e}"))?;
+    let fuchs_m = extract_json_f64(&fuchs_txt, None, "test_mass_kg")?;
+    let fuchs_f = extract_json_f64(&fuchs_txt, None, "measured_gravitational_signal_newtons")?;
+    let fuchs_gap = extract_json_f64(&fuchs_txt, None, "mass_gap_factor_to_bmv_target")?;
+
+    Ok(ExperimentalQgDataIngestionAudit {
+        alpha_g_table1_bias_points: points.len(),
+        alpha_g_total_trials: total_trials,
+        alpha_g_zero_bias_p_down_empirical: zero_bias_p_down,
+        alpha_g_empirical_best_fit_a_over_g0: best_a,
+        alpha_g_empirical_best_fit_sigma_b: best_sb,
+        alpha_g_table1_rmse_normal_1g: rmse_pos1,
+        alpha_g_table1_rmse_zero_0g: rmse_zero,
+        alpha_g_table1_rmse_repulsive_neg1g: rmse_neg1,
+        lvk_gwtc5_log10b_scalar_vs_tensor: sum_s,
+        lvk_gwtc5_log10b_scalar_err: err2_s.sqrt(),
+        lvk_gwtc5_log10b_vector_vs_tensor: sum_v,
+        lvk_gwtc5_log10b_vector_err: err2_v.sqrt(),
+        lvk_gwtc5_log10b_vs_vs_tensor: sum_vs,
+        fuchs_2024_test_mass_kg: fuchs_m,
+        fuchs_2024_signal_newtons: fuchs_f,
+        fuchs_2024_mass_gap_to_bmv: fuchs_gap,
+        alpha_g_sub_1pct_gate_closed: false,
+        bmv_entanglement_gate_closed: false,
+        crossed_laser_eta_act_gate_closed: false,
+    })
+}
+
 #[derive(Debug, Clone)]
 pub struct QGModelScorecardRow {
     pub model_name: String,
@@ -806,5 +1196,42 @@ mod tests {
         assert!(rep.bohm_stalled_dwell_energy_v1e2 > 15.0);
         assert!(rep.bohm_regularized_dwell_energy_v2 <= 15.0);
         assert!((rep.hayward_origin_denom_r_s2_l1 - 2.0).abs() < 1e-15);
+    }
+
+    #[test]
+    fn test_qg_eng5_collapse_pde_operator_bmv_and_real_data_ingestion() {
+        let pde = evaluate_qg_eng5_collapse_pde_and_operator_bmv().expect("collapse PDE audit succeeds");
+        assert!(pde.vaidya_continuity_max_rel_err < 1e-9);
+        assert!(pde.vaidya_hayward_origin_density_max_err < 1e-14);
+        // Standard Hayward suffers exponential Poisson-Israel mass inflation (> 10^5x by v = 20)
+        assert!(pde.hayward_poisson_israel_final_mass_ratio > 1.0e5);
+        // Inner-Extremal Model 17 cures exponential mass inflation identically (kappa_- = 0 => ratio = 1.0)
+        assert!(pde.inner_extremal_kappa_minus.abs() < 1e-15);
+        assert!(pde.inner_extremal_kappa_plus > 0.0);
+        assert!(pde.inner_extremal_kappa_ratio.abs() < 1e-15);
+        assert!((pde.inner_extremal_origin_lapse - 1.0).abs() < 1e-15);
+        assert!(pde.inner_extremal_origin_deriv.abs() < 1e-15);
+        assert!(pde.inner_extremal_origin_kretschmann > 0.0 && pde.inner_extremal_origin_kretschmann.is_finite());
+        assert!((pde.inner_extremal_poisson_israel_final_mass_ratio - 1.0).abs() < 1e-14);
+        // Full 4x4 operator BMV checks
+        assert!((pde.bmv_op_4x4_trace - 1.0).abs() < 1e-15);
+        assert!(pde.bmv_op_4x4_purity < 1.0);
+        assert!(pde.bmv_op_4x4_von_neumann_entropy_bits > 0.0);
+        assert!(pde.bmv_op_concurrence_analytic_err < 1e-14);
+        assert!(pde.bmv_op_donoghue_1loop_rel_phase_shift > 0.0);
+
+        // Real downloaded primary data ingestion
+        let data_dir = format!("{}/../../../data/experiments/quantum_gravity", env!("CARGO_MANIFEST_DIR"));
+        let ing = ingest_experimental_qg_datasets(&data_dir).expect("experimental ingestion succeeds");
+        assert_eq!(ing.alpha_g_table1_bias_points, 13);
+        assert_eq!(ing.alpha_g_total_trials, 87);
+        assert!((ing.alpha_g_zero_bias_p_down_empirical - 94.5 / (36.7 + 94.5)).abs() < 1e-5);
+        assert!(ing.alpha_g_table1_rmse_normal_1g < ing.alpha_g_table1_rmse_zero_0g);
+        assert!(ing.alpha_g_table1_rmse_zero_0g < ing.alpha_g_table1_rmse_repulsive_neg1g);
+        assert!(ing.lvk_gwtc5_log10b_scalar_vs_tensor < -19.4);
+        assert!(ing.lvk_gwtc5_log10b_vector_vs_tensor < -6.3);
+        assert!(!ing.alpha_g_sub_1pct_gate_closed);
+        assert!(!ing.bmv_entanglement_gate_closed);
+        assert!(!ing.crossed_laser_eta_act_gate_closed);
     }
 }

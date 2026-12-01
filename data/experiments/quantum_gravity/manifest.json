@@ -1,0 +1,117 @@
+{
+  "created_utc": "2026-12-01",
+  "epistemic_gate_status": {
+    "alpha_g_2023_ingested": true,
+    "alpha_g_sub_1pct_achieved_in_literature": false,
+    "fuchs_2024_mg_gravity_precursor_ingested": true,
+    "bmv_entanglement_observed_in_literature": false,
+    "lvk_gwtc5_spin2_polarization_ingested": true,
+    "crossed_laser_gravitational_eta_act_measured_in_literature": false
+  },
+  "artifacts": [
+    {
+      "file": "cern_alpha_g_2023_PMC10533407.xml",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC10533407&retmode=xml",
+      "doi": "10.1038/s41586-023-06527-1",
+      "description": "Anderson et al. (ALPHA Collaboration), Nature 621, 716-722 (2023) PMC JATS XML",
+      "bytes": 201953,
+      "sha256": "352b3a3008ed2c89cd8360b127afde0335dfd519a3f0de470aed86bb44456a8b"
+    },
+    {
+      "file": "cern_alpha_g_2023_table1.csv",
+      "source_url": "derived_from:cern_alpha_g_2023_PMC10533407.xml",
+      "doi": "10.1038/s41586-023-06527-1",
+      "description": "Extracted 13-point CERN ALPHA-g Table 1 release trial counts",
+      "bytes": 526,
+      "sha256": "10901ea4d51717f2593af74be9101773a509c13456bb7ad4a9084d6f41e168e7"
+    },
+    {
+      "file": "fuchs_2024_mg_gravity_PMC10889343.xml",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC10889343&retmode=xml",
+      "doi": "10.1126/sciadv.adk2949",
+      "description": "Fuchs et al., Science Advances 10, eadk2949 (2024) PMC JATS XML",
+      "bytes": 96683,
+      "sha256": "953e3c1170dd50d4ed60a116a685f84ee17bff2e87c7cd4272704bc50a183091"
+    },
+    {
+      "file": "fuchs_2024_zenodo_10300430_metadata.json",
+      "source_url": "https://zenodo.org/api/records/10300430",
+      "doi": "10.5281/zenodo.10300430",
+      "description": "Zenodo metadata for Fuchs et al. (2024) lock-in datasets",
+      "bytes": 5703,
+      "sha256": "7260a034b561c340c44121a25d15ad10635896a8ce8e63360df13faa21587e00"
+    },
+    {
+      "file": "fuchs_2024_mg_gravity_summary.json",
+      "source_url": "derived_from:fuchs_2024_mg_gravity_PMC10889343.xml",
+      "doi": "10.1126/sciadv.adk2949",
+      "description": "Structured milligram levitated gravity precursor parameters",
+      "bytes": 698,
+      "sha256": "e24022e36344208681d62157a6dca477e080aade88c03e5b7e6fb97a8af6890b"
+    },
+    {
+      "file": "lvk_gwtc5_tgr_README.md",
+      "source_url": "https://zenodo.org/api/records/21454847/files/README.md/content",
+      "doi": "10.5281/zenodo.21454847",
+      "description": "LVK GWTC-5.0 Tests of General Relativity README",
+      "bytes": 804,
+      "sha256": "cc59b935bb75d3959d7b63ccb3fb1fea206acb5cb18334c8e1beb7629b1dc448"
+    },
+    {
+      "file": "lvk_gwtc5_tgr_POL.tar.gz",
+      "source_url": "https://zenodo.org/api/records/21454847/files/POL.tar.gz/content",
+      "doi": "10.5281/zenodo.21454847",
+      "description": "LVK GWTC-5.0 polarization log Bayes factor archive",
+      "bytes": 14199,
+      "sha256": "b3028109f3bfeb041724db6de8e94ccc56559fc99254a052f3fe1ed1be4b365e"
+    },
+    {
+      "file": "lvk_gwtc5_pol_pre_o4a.json",
+      "source_url": "derived_from:lvk_gwtc5_tgr_POL.tar.gz",
+      "doi": "10.5281/zenodo.21454847",
+      "description": "LVK pre-O4a polarization log Bayes factors",
+      "bytes": 367,
+      "sha256": "e4ec6d55c7261564d8b31af4a95da599d01672a32190e948ee91f2b544b610d5"
+    },
+    {
+      "file": "lvk_gwtc5_pol_o4a.json",
+      "source_url": "derived_from:lvk_gwtc5_tgr_POL.tar.gz",
+      "doi": "10.5281/zenodo.21454847",
+      "description": "LVK O4a polarization log Bayes factors",
+      "bytes": 365,
+      "sha256": "7aa09fda0d692b6f17f4a26f7659ff1531b0ed7f04660b27c7ac23830423004b"
+    },
+    {
+      "file": "lvk_gwtc5_pol_o4b.json",
+      "source_url": "derived_from:lvk_gwtc5_tgr_POL.tar.gz",
+      "doi": "10.5281/zenodo.21454847",
+      "description": "LVK O4b polarization log Bayes factors",
+      "bytes": 366,
+      "sha256": "ae2ffc0ed000eb4adefd648d8e06ea3f5e297f6a3b2c9c7042115bb2c5c7f553"
+    },
+    {
+      "file": "microscope_2022_crossref.json",
+      "source_url": "https://api.crossref.org/works/10.1103/PhysRevLett.129.121102",
+      "doi": "10.1103/PhysRevLett.129.121102",
+      "description": "MICROSCOPE Final WEP Crossref metadata",
+      "bytes": 19452,
+      "sha256": "44ea6a18986865d02d89c5f411a153f9375bed4589b0f2111b01d57460c49a83"
+    },
+    {
+      "file": "atlas_2019_lbl_crossref.json",
+      "source_url": "https://api.crossref.org/works/10.1103/PhysRevLett.123.052001",
+      "doi": "10.1103/PhysRevLett.123.052001",
+      "description": "ATLAS Light-by-Light QED scattering Crossref metadata",
+      "bytes": 402616,
+      "sha256": "e817ae53e0d083017af2bc23fbf909d99bfe88b46463c6c17042f5490e2f05e5"
+    },
+    {
+      "file": "carballo_rubio_2022_crossref.json",
+      "source_url": "https://api.crossref.org/works/10.1007/JHEP09(2022)118",
+      "doi": "10.1007/JHEP09(2022)118",
+      "description": "Carballo-Rubio et al. (2022) Inner-extremal regular black holes Crossref metadata",
+      "bytes": 14053,
+      "sha256": "88b6bea2f62a1876dd5221a106275bf1118a394948a5bc1b136760dfc8b9f7a1"
+    }
+  ]
+}

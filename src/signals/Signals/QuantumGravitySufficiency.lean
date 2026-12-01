@@ -1526,6 +1526,254 @@ theorem qg_eng5_bohmian_nodal_singularity_free_core_audit
     by unfold haywardCoreLapse; simp,
     by unfold haywardCoreKretschmannAtOrigin; positivity⟩
 
+/-! ## Section 9: `QG-ENG-5` Open Deliverable — Inner-Extremal Model `17` Nonsingular Collapse (Solving $\kappa_- / \kappa_+ = 16.25$), Vaidya Effective Stress Tensor, & Operator-Valued $\mathrm{Gr}_{\mathbb{C}}(2,4)$ `BMV` Phase -/
+
+/-- Positive core-regularity parameter $c_{\mathrm{IE}}(r_-, r_+) = \frac{r_- r_+}{r_- + 3 r_+}$
+that cancels the linear $O(r)$ term at the origin in the Inner-Extremal Model `17` lapse,
+guaranteeing $f_{\mathrm{IE}}'(0) = 0$ and a finite Kretschmann scalar $K(0) < \infty$. -/
+def innerExtremalCoreParam (r_minus r_plus : ℝ) : ℝ :=
+  r_minus * r_plus / (r_minus + 3 * r_plus)
+
+/-- Inner-Extremal Model `17` regular collapse lapse function (Carballo-Rubio et al. 2022 class):
+$$f_{\mathrm{IE}}(r; r_-, r_+) = \frac{(r - r_-)^3 (r - r_+)(r + c_{\mathrm{IE}})}{r^5 + c_{\mathrm{IE}}\,r_-^3 r_+},
+\qquad c_{\mathrm{IE}} = \frac{r_- r_+}{r_- + 3 r_+}.$$
+Possesses a regular de Sitter core ($f_{\mathrm{IE}}(0) = 1, f_{\mathrm{IE}}'(0) = 0$), an outer
+event horizon ($f_{\mathrm{IE}}(r_+) = 0, \kappa_+ > 0$), and a **degenerate triple-root inner
+Cauchy horizon** ($f_{\mathrm{IE}}(r_-) = 0, f_{\mathrm{IE}}'(r_-) = 0 \implies \kappa_- = 0$),
+eliminating the Poisson–Israel exponential mass-inflation instability identically. -/
+@[blueprint "def:signals-qg-inner-extremal-core-lapse"
+  (title := "Inner-Extremal Model 17 nonsingular collapse metric lapse with kappa_- = 0")
+  (statement := /-- Define $\operatorname{innerExtremalCoreLapse}(r, r_-, r_+) =
+    \frac{(r - r_-)^3 (r - r_+)(r + c_{\mathrm{IE}})}{r^5 + c_{\mathrm{IE}}\,r_-^3 r_+}$. -/)]
+def innerExtremalCoreLapse (r r_minus r_plus : ℝ) : ℝ :=
+  let c_ie := innerExtremalCoreParam r_minus r_plus
+  ((r - r_minus) ^ 3 * (r - r_plus) * (r + c_ie)) / (r ^ 5 + c_ie * r_minus ^ 3 * r_plus)
+
+/-- Outer-horizon derivative $f_{\mathrm{IE}}'(r_+) = \frac{(r_+ - r_-)^3 (r_+ + c_{\mathrm{IE}})}{r_+^5 + c_{\mathrm{IE}} r_-^3 r_+} > 0$
+determining the positive Hawking surface gravity $\kappa_+ = \frac{1}{2} f_{\mathrm{IE}}'(r_+)$. -/
+def innerExtremalOuterDeriv (r_minus r_plus : ℝ) : ℝ :=
+  let c_ie := innerExtremalCoreParam r_minus r_plus
+  ((r_plus - r_minus) ^ 3 * (r_plus + c_ie)) / (r_plus ^ 5 + c_ie * r_minus ^ 3 * r_plus)
+
+/-- Effective Vaidya–Hayward radial energy density
+$\rho_{\mathrm{eff}}(r_S, \ell_{\mathrm{core}}, r) = \frac{3 r_S^2 \ell_{\mathrm{core}}^2}{8\pi(r^3 + r_S \ell_{\mathrm{core}}^2)^2}$
+obtained from the Einstein tensor $G^t{}_t = -8\pi \rho_{\mathrm{eff}}$ of the time-dependent
+Vaidya–Hayward metric $ds^2 = -f(v, r)\,dv^2 + 2\,dv\,dr + r^2 d\Omega^2$. -/
+def vaidyaHaywardEffectiveEnergyDensity (r_s l_core r : ℝ) : ℝ :=
+  3 * r_s ^ 2 * l_core ^ 2 / (8 * Real.pi * (r ^ 3 + r_s * l_core ^ 2) ^ 2)
+
+/-- Poisson–Israel internal-mass evolution $m_{\mathrm{PI}}(m_0, \kappa_-, v) = m_0 e^{\kappa_- v}$
+solving $\frac{dm_{\mathrm{PI}}}{dv} = \kappa_-\,m_{\mathrm{PI}}$ along the inner Cauchy horizon. -/
+def poissonIsraelInternalMass (m0 kappa_minus v : ℝ) : ℝ :=
+  m0 * Real.exp (kappa_minus * v)
+
+/-- Quantized $\mathrm{Gr}_{\mathbb{C}}(2,4)$ spin-2 + Donoghue 1-loop graviton-exchange branch
+potential eigenvalue $V_{ab} = -\frac{G m_1 m_2}{d_{ab}}\bigl(1 + \frac{41}{10\pi}\frac{\ell_P^2}{d_{ab}^2}\bigr)$
+acting diagonally on the 4-branch spatial superposition basis $\{|L_1L_2\rangle, |L_1R_2\rangle, |R_1L_2\rangle, |R_1R_2\rangle\}$. -/
+@[blueprint "def:signals-qg-gr24-graviton-branch-potential"
+  (title := "Quantized Gr_C(2,4) spin-2 + Donoghue 1-loop graviton-exchange branch potential eigenvalue")
+  (statement := /-- Define $\operatorname{gr24GravitonBranchPotential}(G, m_1, m_2, \hbar, c, d_{ab}) =
+    -\frac{G m_1 m_2}{d_{ab}}\bigl(1 + \frac{41}{10\pi}\frac{\ell_P^2}{d_{ab}^2}\bigr)$. -/)]
+def gr24GravitonBranchPotential (G m1 m2 hbar c d_ab : ℝ) : ℝ :=
+  -(G * m1 * m2 / d_ab) * (1 + donoghueOneLoopCoeff * planckLengthSq hbar G c / d_ab ^ 2)
+
+/-- Operator-valued unitary `BMV` branch phase $\phi_{ab} = -\langle a,b|\hat{V}_{\mathrm{grav}}|a,b\rangle\tau/\hbar$
+induced by quantized $\mathrm{Gr}_{\mathbb{C}}(2,4)$ graviton exchange over interaction time $\tau$. -/
+def gr24OperatorBmvBranchPhase (G m1 m2 hbar c tau d_ab : ℝ) : ℝ :=
+  -(gr24GravitonBranchPotential G m1 m2 hbar c d_ab) * tau / hbar
+
+/-- **Master Theorem for `QG-ENG-5` Open Deliverable (Inner-Extremal $\kappa_- = 0$ Cure for Mass
+Inflation, Universal Vaidya–Hayward Core Density Ceiling, & Operator-Valued $\mathrm{Gr}_{\mathbb{C}}(2,4)$
+`BMV` Graviton Exchange)**:
+Proves:
+1. **Pole-Free Inner-Extremal Model `17` Metric**: $0 < r^5 + c_{\mathrm{IE}} r_-^3 r_+$ for all $r \ge 0$,
+2. **Regular de Sitter Origin**: $f_{\mathrm{IE}}(0) = 1$ and $f_{\mathrm{IE}}'(0) = 0$ (zero $O(r)$ conical divergence),
+3. **Outer Event Horizon with Positive Hawking Surface Gravity**: $f_{\mathrm{IE}}(r_+) = 0$ and
+   $f_{\mathrm{IE}}'(r_+) = \operatorname{innerExtremalOuterDeriv}(r_-, r_+) > 0$,
+4. **Degenerate Inner Cauchy Horizon Eliminating Mass Inflation**: $f_{\mathrm{IE}}(r_-) = 0$ and
+   $f_{\mathrm{IE}}'(r_-) = 0$ ($\kappa_- = 0 \implies \kappa_- / \kappa_+ = 0$),
+5. **Universal Vaidya–Hayward Planck Density Ceiling**: $\rho_{\mathrm{eff}}(r_S(v), \ell_{\mathrm{core}}, 0) = \frac{3}{8\pi\ell_{\mathrm{core}}^2}$
+   independently of the dynamical infalling mass $r_S(v) > 0$,
+6. **Poisson–Israel ODE Dichotomy**: $m_{\mathrm{PI}}$ solves $\frac{dm}{dv} = \kappa_- m$; for
+   standard Hayward ($\kappa_- > 0$), $m_0 < m_{\mathrm{PI}}(m_0, \kappa_-, v)$ grows exponentially
+   for $v > 0$, whereas for Inner-Extremal Model `17` ($\kappa_- = 0$), $m_{\mathrm{PI}}(m_0, 0, v) = m_0$ identically,
+7. **Operator-Valued $\mathrm{Gr}_{\mathbb{C}}(2,4)$ `BMV` Phase + Donoghue 1-Loop Correction**:
+   $\phi_{ab} = \Delta\phi_{\mathrm{tree}}\cdot\bigl(1 + \frac{41}{10\pi}\frac{\ell_P^2}{d_{ab}^2}\bigr) > \Delta\phi_{\mathrm{tree}}$. -/
+@[blueprint "thm:signals-qg-eng5-inner-extremal-collapse-and-operator-bmv"
+  (title := "QG-ENG-5 Deliverable: Inner-Extremal Model 17 collapse (kappa_- = 0), Vaidya core density ceiling, Poisson-Israel ODE, and operator-valued Gr_C(2,4) BMV phase")
+  (statement := /-- Certifies $f_{\mathrm{IE}}(0)=1, f_{\mathrm{IE}}'(0)=0$, $f_{\mathrm{IE}}(r_+)=0, f_{\mathrm{IE}}'(r_+)>0$,
+    $f_{\mathrm{IE}}(r_-)=0, f_{\mathrm{IE}}'(r_-)=0$ ($\kappa_-=0$), universal Vaidya--Hayward core density
+    $\frac{3}{8\pi\ell_{\mathrm{core}}^2}$, Poisson--Israel ODE blowup vs. constant boundedness at $\kappa_-=0$,
+    and exact operator-valued $\mathrm{Gr}_{\mathbb{C}}(2,4)$ BMV branch phase including the Donoghue 1-loop term. -/)
+  (proof := /-- Apply \texttt{HasDerivAt} quotient rules at $r = 0, r_-, r_+$, exponential ODE differentiation,
+    and exact algebraic factorization over $\mathbb{R}$. -/)]
+theorem qg_eng5_inner_extremal_collapse_and_operator_bmv_identities
+    (r_minus r_plus r r_s l_core m0 kappa_pos v G m1 m2 hbar c tau d_ab : ℝ)
+    (hrm : 0 < r_minus) (hrlt : r_minus < r_plus) (hr_nonneg : 0 ≤ r)
+    (hrs : 0 < r_s) (hlc : 0 < l_core) (hm0 : 0 < m0) (hkp : 0 < kappa_pos) (hv : 0 < v)
+    (hG : 0 < G) (hm1 : 0 < m1) (hm2 : 0 < m2) (hhbar : 0 < hbar) (hc : 0 < c)
+    (htau : 0 < tau) (hd : 0 < d_ab) :
+    0 < r ^ 5 + innerExtremalCoreParam r_minus r_plus * r_minus ^ 3 * r_plus ∧
+      innerExtremalCoreLapse 0 r_minus r_plus = 1 ∧
+      HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus) 0 0 ∧
+      innerExtremalCoreLapse r_plus r_minus r_plus = 0 ∧
+      HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus)
+        (innerExtremalOuterDeriv r_minus r_plus) r_plus ∧
+      0 < innerExtremalOuterDeriv r_minus r_plus ∧
+      innerExtremalCoreLapse r_minus r_minus r_plus = 0 ∧
+      HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus) 0 r_minus ∧
+      vaidyaHaywardEffectiveEnergyDensity r_s l_core 0 = 3 / (8 * Real.pi * l_core ^ 2) ∧
+      HasDerivAt (fun t => poissonIsraelInternalMass m0 kappa_pos t)
+        (kappa_pos * poissonIsraelInternalMass m0 kappa_pos v) v ∧
+      m0 < poissonIsraelInternalMass m0 kappa_pos v ∧
+      poissonIsraelInternalMass m0 0 v = m0 ∧
+      gr24OperatorBmvBranchPhase G m1 m2 hbar c tau d_ab =
+        bmvEntanglementPhase G m1 m2 tau hbar d_ab *
+          (1 + donoghueOneLoopCoeff * planckLengthSq hbar G c / d_ab ^ 2) ∧
+      bmvEntanglementPhase G m1 m2 tau hbar d_ab <
+        gr24OperatorBmvBranchPhase G m1 m2 hbar c tau d_ab := by
+  have hrp : 0 < r_plus := lt_trans hrm hrlt
+  set cie := innerExtremalCoreParam r_minus r_plus
+  have hcie_pos : 0 < cie := by unfold cie innerExtremalCoreParam; positivity
+  have hcie_mul : cie * (r_minus + 3 * r_plus) = r_minus * r_plus := by
+    unfold cie innerExtremalCoreParam
+    have hden : r_minus + 3 * r_plus ≠ 0 := by linarith
+    exact div_mul_cancel₀ _ hden
+  have hden_all : ∀ x : ℝ, 0 ≤ x → 0 < x ^ 5 + cie * r_minus ^ 3 * r_plus := by
+    intro x hx
+    have hx5 : 0 ≤ x ^ 5 := pow_nonneg hx 5
+    have hconst : 0 < cie * r_minus ^ 3 * r_plus := by positivity
+    linarith
+  have hP_deriv : ∀ x : ℝ,
+      HasDerivAt (fun t : ℝ => (t - r_minus) ^ 3 * (t - r_plus) * (t + cie))
+        ((3 * (x - r_minus) ^ 2 * (x - r_plus) + (x - r_minus) ^ 3) * (x + cie) +
+          (x - r_minus) ^ 3 * (x - r_plus)) x := by
+    intro x
+    have h1 : HasDerivAt (fun t : ℝ => t - r_minus) 1 x := (hasDerivAt_id x).sub_const r_minus
+    have h1c : HasDerivAt (fun t : ℝ => (t - r_minus) ^ 3) (3 * (x - r_minus) ^ 2 * 1) x :=
+      h1.pow 3
+    have h2 : HasDerivAt (fun t : ℝ => t - r_plus) 1 x := (hasDerivAt_id x).sub_const r_plus
+    have h12 : HasDerivAt (fun t : ℝ => (t - r_minus) ^ 3 * (t - r_plus))
+        ((3 * (x - r_minus) ^ 2 * 1) * (x - r_plus) + (x - r_minus) ^ 3 * 1) x :=
+      h1c.mul h2
+    have h3 : HasDerivAt (fun t : ℝ => t + cie) 1 x := (hasDerivAt_id x).add_const cie
+    have h123 := h12.mul h3
+    convert h123 using 1
+    ring
+  have hD_deriv : ∀ x : ℝ,
+      HasDerivAt (fun t : ℝ => t ^ 5 + cie * r_minus ^ 3 * r_plus) (5 * x ^ 4) x := by
+    intro x
+    have hp5 : HasDerivAt (fun t : ℝ => t ^ 5) (5 * x ^ 4) x := by
+      simpa using hasDerivAt_pow 5 x
+    exact hp5.add_const (cie * r_minus ^ 3 * r_plus)
+  have hf_zero : innerExtremalCoreLapse 0 r_minus r_plus = 1 := by
+    unfold innerExtremalCoreLapse
+    have hd0 : (0 : ℝ) ^ 5 + cie * r_minus ^ 3 * r_plus ≠ 0 := ne_of_gt (hden_all 0 (le_refl 0))
+    have hnum : ((0 - r_minus) ^ 3 * (0 - r_plus) * (0 + cie)) =
+        (0 : ℝ) ^ 5 + cie * r_minus ^ 3 * r_plus := by ring
+    change ((0 - r_minus) ^ 3 * (0 - r_plus) * (0 + cie)) /
+      ((0 : ℝ) ^ 5 + cie * r_minus ^ 3 * r_plus) = 1
+    rw [hnum, div_self hd0]
+  have hf_deriv_0 : HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus) 0 0 := by
+    unfold innerExtremalCoreLapse
+    have hdiv := (hP_deriv 0).div (hD_deriv 0) (ne_of_gt (hden_all 0 (le_refl 0)))
+    have hp0_zero : ((3 * (0 - r_minus) ^ 2 * (0 - r_plus) + (0 - r_minus) ^ 3) * (0 + cie) +
+        (0 - r_minus) ^ 3 * (0 - r_plus)) = 0 := by
+      calc ((3 * (0 - r_minus) ^ 2 * (0 - r_plus) + (0 - r_minus) ^ 3) * (0 + cie) +
+            (0 - r_minus) ^ 3 * (0 - r_plus))
+          = r_minus ^ 2 * (r_minus * r_plus - cie * (r_minus + 3 * r_plus)) := by ring
+        _ = 0 := by rw [hcie_mul]; ring
+    convert hdiv using 1
+    rw [hp0_zero]
+    ring
+  have hf_rp : innerExtremalCoreLapse r_plus r_minus r_plus = 0 := by
+    unfold innerExtremalCoreLapse
+    simp
+  have hf_deriv_rp : HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus)
+      (innerExtremalOuterDeriv r_minus r_plus) r_plus := by
+    unfold innerExtremalCoreLapse innerExtremalOuterDeriv
+    have hden_ne : r_plus ^ 5 + cie * r_minus ^ 3 * r_plus ≠ 0 :=
+      ne_of_gt (hden_all r_plus (le_of_lt hrp))
+    have hdiv := (hP_deriv r_plus).div (hD_deriv r_plus) hden_ne
+    have hval :
+        (((3 * (r_plus - r_minus) ^ 2 * (r_plus - r_plus) + (r_plus - r_minus) ^ 3) * (r_plus + cie) +
+            (r_plus - r_minus) ^ 3 * (r_plus - r_plus)) * (r_plus ^ 5 + cie * r_minus ^ 3 * r_plus) -
+          (r_plus - r_minus) ^ 3 * (r_plus - r_plus) * (r_plus + cie) * (5 * r_plus ^ 4)) /
+          (r_plus ^ 5 + cie * r_minus ^ 3 * r_plus) ^ 2 =
+        ((r_plus - r_minus) ^ 3 * (r_plus + cie)) / (r_plus ^ 5 + cie * r_minus ^ 3 * r_plus) := by
+      field_simp [hden_ne]
+      ring
+    rw [hval] at hdiv
+    exact hdiv
+  have houter_pos : 0 < innerExtremalOuterDeriv r_minus r_plus := by
+    unfold innerExtremalOuterDeriv
+    have hsub : 0 < r_plus - r_minus := sub_pos.mpr hrlt
+    have hden_p : 0 < r_plus ^ 5 + cie * r_minus ^ 3 * r_plus := hden_all r_plus (le_of_lt hrp)
+    exact div_pos (mul_pos (pow_pos hsub 3) (by linarith)) hden_p
+  have hf_rm : innerExtremalCoreLapse r_minus r_minus r_plus = 0 := by
+    unfold innerExtremalCoreLapse
+    simp
+  have hf_deriv_rm : HasDerivAt (fun x => innerExtremalCoreLapse x r_minus r_plus) 0 r_minus := by
+    unfold innerExtremalCoreLapse
+    have hden_ne : r_minus ^ 5 + cie * r_minus ^ 3 * r_plus ≠ 0 :=
+      ne_of_gt (hden_all r_minus (le_of_lt hrm))
+    have hdiv := (hP_deriv r_minus).div (hD_deriv r_minus) hden_ne
+    convert hdiv using 1
+    ring
+  have hvaidya_0 : vaidyaHaywardEffectiveEnergyDensity r_s l_core 0 =
+      3 / (8 * Real.pi * l_core ^ 2) := by
+    unfold vaidyaHaywardEffectiveEnergyDensity
+    have hrs_ne : r_s ≠ 0 := ne_of_gt hrs
+    have hlc_ne : l_core ≠ 0 := ne_of_gt hlc
+    have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp [hrs_ne, hlc_ne, hpi_ne]
+    ring
+  have hpi_ode : HasDerivAt (fun t => poissonIsraelInternalMass m0 kappa_pos t)
+      (kappa_pos * poissonIsraelInternalMass m0 kappa_pos v) v := by
+    unfold poissonIsraelInternalMass
+    have hlin : HasDerivAt (fun t : ℝ => kappa_pos * t) kappa_pos v := by
+      simpa using (hasDerivAt_id v).const_mul kappa_pos
+    have hexp := hlin.exp
+    have hmul := hexp.const_mul m0
+    convert hmul using 1
+    ring
+  have hpi_grow : m0 < poissonIsraelInternalMass m0 kappa_pos v := by
+    unfold poissonIsraelInternalMass
+    have hexp1 : 1 < Real.exp (kappa_pos * v) := Real.one_lt_exp_iff.mpr (mul_pos hkp hv)
+    nlinarith
+  have hbmv_eq : gr24OperatorBmvBranchPhase G m1 m2 hbar c tau d_ab =
+      bmvEntanglementPhase G m1 m2 tau hbar d_ab *
+        (1 + donoghueOneLoopCoeff * planckLengthSq hbar G c / d_ab ^ 2) := by
+    unfold gr24OperatorBmvBranchPhase gr24GravitonBranchPotential bmvEntanglementPhase
+    ring
+  have hbmv_gt : bmvEntanglementPhase G m1 m2 tau hbar d_ab <
+      gr24OperatorBmvBranchPhase G m1 m2 hbar c tau d_ab := by
+    rw [hbmv_eq]
+    have htree_pos : 0 < bmvEntanglementPhase G m1 m2 tau hbar d_ab := by
+      unfold bmvEntanglementPhase; positivity
+    have hdon_pos : 0 < donoghueOneLoopCoeff := by
+      unfold donoghueOneLoopCoeff
+      have hpi := Real.pi_pos
+      positivity
+    have hlp_pos : 0 < planckLengthSq hbar G c := by unfold planckLengthSq; positivity
+    have hcorr_pos : 0 < donoghueOneLoopCoeff * planckLengthSq hbar G c / d_ab ^ 2 := by positivity
+    nlinarith
+  refine ⟨
+    hden_all r hr_nonneg,
+    hf_zero,
+    hf_deriv_0,
+    hf_rp,
+    hf_deriv_rp,
+    houter_pos,
+    hf_rm,
+    hf_deriv_rm,
+    hvaidya_0,
+    hpi_ode,
+    hpi_grow,
+    by unfold poissonIsraelInternalMass; simp,
+    hbmv_eq,
+    hbmv_gt⟩
+
 end
 
 end Signals.QuantumGravitySufficiency

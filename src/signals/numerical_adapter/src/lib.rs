@@ -1847,6 +1847,69 @@ fn py_audit_qg_eng5<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng5_collapse_pde_and_operator_bmv<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_qg_eng5_collapse_pde_and_operator_bmv()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("vaidya_continuity_max_rel_err", rep.vaidya_continuity_max_rel_err)?;
+    d.set_item("vaidya_hayward_origin_density_max_err", rep.vaidya_hayward_origin_density_max_err)?;
+    d.set_item("hayward_poisson_israel_final_mass_ratio", rep.hayward_poisson_israel_final_mass_ratio)?;
+    d.set_item("inner_extremal_kappa_minus", rep.inner_extremal_kappa_minus)?;
+    d.set_item("inner_extremal_kappa_plus", rep.inner_extremal_kappa_plus)?;
+    d.set_item("inner_extremal_kappa_ratio", rep.inner_extremal_kappa_ratio)?;
+    d.set_item("inner_extremal_origin_lapse", rep.inner_extremal_origin_lapse)?;
+    d.set_item("inner_extremal_origin_deriv", rep.inner_extremal_origin_deriv)?;
+    d.set_item("inner_extremal_origin_kretschmann", rep.inner_extremal_origin_kretschmann)?;
+    d.set_item(
+        "inner_extremal_poisson_israel_final_mass_ratio",
+        rep.inner_extremal_poisson_israel_final_mass_ratio,
+    )?;
+    d.set_item("bmv_op_4x4_trace", rep.bmv_op_4x4_trace)?;
+    d.set_item("bmv_op_4x4_purity", rep.bmv_op_4x4_purity)?;
+    d.set_item("bmv_op_4x4_lambda_plus", rep.bmv_op_4x4_lambda_plus)?;
+    d.set_item("bmv_op_4x4_lambda_minus", rep.bmv_op_4x4_lambda_minus)?;
+    d.set_item("bmv_op_4x4_von_neumann_entropy_bits", rep.bmv_op_4x4_von_neumann_entropy_bits)?;
+    d.set_item("bmv_op_4x4_concurrence", rep.bmv_op_4x4_concurrence)?;
+    d.set_item("bmv_op_concurrence_analytic_err", rep.bmv_op_concurrence_analytic_err)?;
+    d.set_item("bmv_op_donoghue_1loop_rel_phase_shift", rep.bmv_op_donoghue_1loop_rel_phase_shift)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_ingest_experimental_qg_datasets<'py>(
+    py: Python<'py>,
+    data_dir: String,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::ingest_experimental_qg_datasets(&data_dir)
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("alpha_g_table1_bias_points", rep.alpha_g_table1_bias_points)?;
+    d.set_item("alpha_g_total_trials", rep.alpha_g_total_trials)?;
+    d.set_item("alpha_g_zero_bias_p_down_empirical", rep.alpha_g_zero_bias_p_down_empirical)?;
+    d.set_item("alpha_g_empirical_best_fit_a_over_g0", rep.alpha_g_empirical_best_fit_a_over_g0)?;
+    d.set_item("alpha_g_empirical_best_fit_sigma_b", rep.alpha_g_empirical_best_fit_sigma_b)?;
+    d.set_item("alpha_g_table1_rmse_normal_1g", rep.alpha_g_table1_rmse_normal_1g)?;
+    d.set_item("alpha_g_table1_rmse_zero_0g", rep.alpha_g_table1_rmse_zero_0g)?;
+    d.set_item("alpha_g_table1_rmse_repulsive_neg1g", rep.alpha_g_table1_rmse_repulsive_neg1g)?;
+    d.set_item("lvk_gwtc5_log10b_scalar_vs_tensor", rep.lvk_gwtc5_log10b_scalar_vs_tensor)?;
+    d.set_item("lvk_gwtc5_log10b_scalar_err", rep.lvk_gwtc5_log10b_scalar_err)?;
+    d.set_item("lvk_gwtc5_log10b_vector_vs_tensor", rep.lvk_gwtc5_log10b_vector_vs_tensor)?;
+    d.set_item("lvk_gwtc5_log10b_vector_err", rep.lvk_gwtc5_log10b_vector_err)?;
+    d.set_item("lvk_gwtc5_log10b_vs_vs_tensor", rep.lvk_gwtc5_log10b_vs_vs_tensor)?;
+    d.set_item("fuchs_2024_test_mass_kg", rep.fuchs_2024_test_mass_kg)?;
+    d.set_item("fuchs_2024_signal_newtons", rep.fuchs_2024_signal_newtons)?;
+    d.set_item("fuchs_2024_mass_gap_to_bmv", rep.fuchs_2024_mass_gap_to_bmv)?;
+    d.set_item("alpha_g_sub_1pct_gate_closed", rep.alpha_g_sub_1pct_gate_closed)?;
+    d.set_item("bmv_entanglement_gate_closed", rep.bmv_entanglement_gate_closed)?;
+    d.set_item("crossed_laser_eta_act_gate_closed", rep.crossed_laser_eta_act_gate_closed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -1970,6 +2033,11 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_qg_eng1_eng2, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_eng3_eng4, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_eng5, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng5_collapse_pde_and_operator_bmv,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_ingest_experimental_qg_datasets, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;

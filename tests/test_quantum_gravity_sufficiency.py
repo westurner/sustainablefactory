@@ -9,6 +9,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
     run_pyo3_and_mpmath_qg_eng1_eng2_audit,
     run_pyo3_and_mpmath_qg_eng3_eng4_audit,
     run_pyo3_and_mpmath_qg_eng5_audit,
+    run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion,
     run_pyo3_and_mpmath_qg_sufficiency_audit,
     verify_symbolic_quantum_gravity_sufficiency_identities,
 )
@@ -16,7 +17,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 26
+    assert len(results) == 28
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -94,3 +95,18 @@ def test_pyo3_and_mpmath_qg_eng5_audit():
     assert abs(rep["bohm_dual_schubert_saddle_cushion"] - 5.0) < 1e-14
     assert rep["bohm_sk_evanescent_speed_err"] < 1e-14
     assert rep["bohm_regularized_dwell_energy_v2"] <= 15.0 < rep["bohm_stalled_dwell_energy_v1e2"]
+
+
+def test_pyo3_and_mpmath_qg_eng5_collapse_pde_and_real_data_ingestion():
+    out = run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion()
+    assert out["manifest_verified_files"] == 13
+    pde = out["collapse_pde_and_operator_bmv"]
+    ing = out["experimental_ingestion"]
+    assert pde["hayward_poisson_israel_final_mass_ratio"] > 1e5
+    assert abs(pde["inner_extremal_poisson_israel_final_mass_ratio"] - 1.0) < 1e-14
+    assert abs(pde["inner_extremal_kappa_ratio"]) < 1e-15
+    assert pde["bmv_op_4x4_von_neumann_entropy_bits"] > 0.0
+    assert ing["alpha_g_table1_bias_points"] == 13
+    assert ing["alpha_g_total_trials"] == 87
+    assert ing["lvk_gwtc5_log10b_scalar_vs_tensor"] < -19.4
+    assert ing["lvk_gwtc5_log10b_vector_vs_tensor"] < -6.3
