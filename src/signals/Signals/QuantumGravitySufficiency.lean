@@ -2276,6 +2276,127 @@ theorem qg7_lorentz_superluminal_vs_subluminal_dispersion_and_liv_identities
     by unfold lhaasoQuadraticLivLowerBoundEp; norm_num,
     by unfold lhaasoLinearLivLowerBoundEp; norm_num⟩
 
+/-! ## Section 13: Quasi-de Sitter vs. Exact de Sitter / FLRW Idealizations, Laniakea Anisotropic Flow, Kantowski–Sachs vs. Local de Sitter Black-Hole Interiors, & Superfluid Horizon UV Cutoff -/
+
+/-- Slow-roll quasi-de Sitter CMB scalar spectral index $n_s(\epsilon, \eta) = 1 - 6\epsilon + 2\eta$.
+Exact de Sitter corresponds to $\epsilon = \eta = 0 \implies n_s = 1$; observed cosmology exhibits
+a strict red tilt $n_s \approx 0.965 < 1$ (`Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, lines 18–33). -/
+@[blueprint "def:signals-qg-slow-roll-spectral-index"
+  (title := "Quasi-de Sitter slow-roll scalar spectral index n_s")
+  (statement := /-- Define $\operatorname{slowRollSpectralIndex}(\epsilon, \eta) = 1 - 6\epsilon + 2\eta$. -/)]
+def slowRollSpectralIndex (eps eta : ℝ) : ℝ :=
+  1 - 6 * eps + 2 * eta
+
+/-- Effective locally inferred Hubble rate $H_{\mathrm{loc}}(H_0, \delta_{\mathrm{aniso}}) = H_0 (1 + \delta_{\mathrm{aniso}})$
+incorporating triaxial Laniakea peculiar-velocity backreaction ($\delta_{\mathrm{aniso}} \approx 0.02\text{--}0.03$,
+$\Delta H_0 \approx 0.6\text{--}1.4\text{ km/s/Mpc}$; `Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, lines 35–47). -/
+def laniakeaAnisotropicHubble (H0 delta_aniso : ℝ) : ℝ :=
+  H0 * (1 + delta_aniso)
+
+/-- Pure classical Schwarzschild lapse $f_{\mathrm{Schw}}(r, r_S) = 1 - r_S / r$.
+Inside the horizon ($0 < r < r_S$), $f_{\mathrm{Schw}} < 0$, flipping $(t, r)$ signature into a
+vacuum anisotropic **Kantowski–Sachs** collapsing cylinder rather than isotropic de Sitter space. -/
+def schwarzschildMetricLapse (r r_s : ℝ) : ℝ :=
+  1 - r_s / r
+
+/-- Local de Sitter core lapse $f_{\mathrm{dS}}(r, \ell) = 1 - r^2 / \ell^2$ approximated by
+regular UV cores (Hayward, Inner-Extremal Model `17a`, Mazur–Mottola gravastar) at $r \ll \ell$. -/
+def localDeSitterCoreLapse (r l_core : ℝ) : ℝ :=
+  1 - r ^ 2 / l_core ^ 2
+
+/-- Superfluid healing-length-regulated horizon entanglement entropy
+$S_{\mathrm{SF}}(A, \xi, c_{\mathrm{sf}}) = c_{\mathrm{sf}} \frac{A}{\xi^2}$
+with non-universal microscopic prefactor $c_{\mathrm{sf}} > 0$ (`Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, lines 49–62). -/
+def superfluidHorizonEntanglementEntropy (area xi c_sf : ℝ) : ℝ :=
+  c_sf * area / xi ^ 2
+
+/-- **Master Theorem for Section 13 (Idealized de Sitter / FLRW Audit, Kantowski–Sachs vs. Local de Sitter
+Black-Hole Interiors, & Superfluid UV Cutoff)**:
+Proves simultaneously:
+1. **Exact de Sitter vs. Quasi-de Sitter Red Tilt**: $n_s(0, 0) = 1$, whereas any slow-roll phase with
+   $\eta < 3\epsilon$ satisfies $n_s(\epsilon, \eta) < 1$ strictly;
+2. **Laniakea Local Anisotropic Expansion Bias**: For $\delta_{\mathrm{aniso}} > 0$ and $H_0 > 0$,
+   $H_0 < H_{\mathrm{loc}}(H_0, \delta_{\mathrm{aniso}})$ (breaking exact local homogeneous FLRW);
+3. **Classical Schwarzschild Interior Is *Not* de Sitter (Kantowski–Sachs Signature Flip)**:
+   For $0 < r < r_S$, $f_{\mathrm{Schw}}(r, r_S) < 0$, whereas a local de Sitter core at $0 \le r < \ell$
+   satisfies $0 < f_{\mathrm{dS}}(r, \ell) \le 1$;
+4. **Hayward Regular Core Approaches Local de Sitter From Above**:
+   For $r > 0, r_S > 0, \ell > 0$, $f_{\mathrm{dS}}(r, \ell) < f_{\mathrm{Hayward}}(r, r_S, \ell)$ and
+   $f_{\mathrm{Hayward}}(r, r_S, \ell) - f_{\mathrm{dS}}(r, \ell) = \frac{r^5}{\ell^2 (r^3 + r_S \ell^2)} > 0$
+   (proving $f_{\mathrm{Hayward}}(r) = 1 - r^2/\ell^2 + O(r^5)$ near $r = 0$);
+5. **Superfluid Horizon Entanglement vs. Universal Bekenstein–Hawking $1/4$ Law**:
+   $S_{\mathrm{SF}}(A, \xi, c_{\mathrm{sf}}) = \frac{A}{4\ell_P^2} \iff c_{\mathrm{sf}} \ell_P^2 = \xi^2 / 4$,
+   proving that recovering the universal $1/4$ prefactor requires a Sakharov induced-gravity matching
+   relation tying $G_{\mathrm{eff}}$ (i.e. $\ell_P^2$) directly to $\xi^2 / (4 c_{\mathrm{sf}})$. -/
+@[blueprint "thm:signals-qg-cosmology-bh-interior-and-superfluid-cutoff"
+  (title := "Quasi-de Sitter red tilt, Laniakea anisotropic bias, Kantowski-Sachs vs. local de Sitter BH interiors, and superfluid UV cutoff")
+  (statement := /-- Certifies $n_s(0,0)=1$ vs. $n_s(\epsilon,\eta) < 1$ ($\eta < 3\epsilon$), Laniakea local
+    Hubble bias $H_0 < H_{\mathrm{loc}}$, Kantowski--Sachs interior signature flip $f_{\mathrm{Schw}}(r) < 0$
+    vs. regular local de Sitter core $0 < f_{\mathrm{dS}}(r) < f_{\mathrm{Hayward}}(r)$ with $O(r^5)$ residual,
+    and Sakharov induced-gravity matching $S_{\mathrm{SF}} = A/(4\ell_P^2) \iff c_{\mathrm{sf}}\ell_P^2 = \xi^2/4$. -/)
+  (proof := /-- Apply exact rational identities and positivity of $r, r_S, \ell, A, \xi, \ell_P^2$. -/)]
+theorem qg_idealized_desitter_bh_interior_and_superfluid_cutoff_identities
+    (eps eta H0 delta_aniso r_int r_s r_core l_core area xi c_sf lP_sq : ℝ)
+    (hRedTilt : eta < 3 * eps)
+    (hH0 : 0 < H0) (hDelta : 0 < delta_aniso)
+    (hr_int_pos : 0 < r_int) (hr_int_lt : r_int < r_s)
+    (hr_core_pos : 0 < r_core) (hr_core_lt : r_core < l_core)
+    (hArea : 0 < area) (hxi : 0 < xi) (hlP : 0 < lP_sq) :
+    slowRollSpectralIndex 0 0 = 1 ∧
+      slowRollSpectralIndex eps eta < 1 ∧
+      H0 < laniakeaAnisotropicHubble H0 delta_aniso ∧
+      schwarzschildMetricLapse r_int r_s < 0 ∧
+      0 < localDeSitterCoreLapse r_core l_core ∧
+      haywardCoreLapse r_core r_s l_core - localDeSitterCoreLapse r_core l_core =
+        r_core ^ 5 / (l_core ^ 2 * (r_core ^ 3 + r_s * l_core ^ 2)) ∧
+      localDeSitterCoreLapse r_core l_core < haywardCoreLapse r_core r_s l_core ∧
+      (superfluidHorizonEntanglementEntropy area xi c_sf = area / (4 * lP_sq) ↔
+        c_sf * lP_sq = xi ^ 2 / 4) := by
+  have hrs_pos : 0 < r_s := lt_trans hr_int_pos hr_int_lt
+  have hl_pos : 0 < l_core := lt_trans hr_core_pos hr_core_lt
+  have hSchwNeg : schwarzschildMetricLapse r_int r_s < 0 := by
+    unfold schwarzschildMetricLapse
+    have hgt1 : 1 < r_s / r_int := (one_lt_div hr_int_pos).mpr hr_int_lt
+    linarith
+  have hDsPos : 0 < localDeSitterCoreLapse r_core l_core := by
+    unfold localDeSitterCoreLapse
+    have hsq_lt : r_core ^ 2 < l_core ^ 2 := by nlinarith
+    have hlt1 : r_core ^ 2 / l_core ^ 2 < 1 := (div_lt_one (sq_pos_of_pos hl_pos)).mpr hsq_lt
+    linarith
+  have hHayDiff :
+      haywardCoreLapse r_core r_s l_core - localDeSitterCoreLapse r_core l_core =
+        r_core ^ 5 / (l_core ^ 2 * (r_core ^ 3 + r_s * l_core ^ 2)) := by
+    unfold haywardCoreLapse localDeSitterCoreLapse
+    have hl2_ne : l_core ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt hl_pos)
+    have hden_ne : r_core ^ 3 + r_s * l_core ^ 2 ≠ 0 := by positivity
+    field_simp [hl2_ne, hden_ne]
+    ring
+  have hHayGt : localDeSitterCoreLapse r_core l_core < haywardCoreLapse r_core r_s l_core := by
+    have hpos : 0 < r_core ^ 5 / (l_core ^ 2 * (r_core ^ 3 + r_s * l_core ^ 2)) := by positivity
+    linarith [hHayDiff]
+  have hSakharov :
+      superfluidHorizonEntanglementEntropy area xi c_sf = area / (4 * lP_sq) ↔
+        c_sf * lP_sq = xi ^ 2 / 4 := by
+    unfold superfluidHorizonEntanglementEntropy
+    have hxi2_ne : xi ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt hxi)
+    have h4lP_ne : 4 * lP_sq ≠ 0 := by positivity
+    have hA_ne : area ≠ 0 := ne_of_gt hArea
+    rw [div_eq_div_iff hxi2_ne h4lP_ne]
+    constructor
+    · intro h
+      have h1 : area * (4 * (c_sf * lP_sq)) = area * xi ^ 2 := by linarith
+      have h2 : 4 * (c_sf * lP_sq) = xi ^ 2 := mul_left_cancel₀ hA_ne h1
+      linarith
+    · intro h
+      have h2 : 4 * (c_sf * lP_sq) = xi ^ 2 := by linarith
+      calc
+        c_sf * area * (4 * lP_sq) = area * (4 * (c_sf * lP_sq)) := by ring
+        _ = area * xi ^ 2 := by rw [h2]
+  exact ⟨by unfold slowRollSpectralIndex; norm_num,
+    by unfold slowRollSpectralIndex; linarith,
+    by unfold laniakeaAnisotropicHubble; nlinarith,
+    hSchwNeg, hDsPos, hHayDiff, hHayGt, hSakharov⟩
+
 end
 
 end Signals.QuantumGravitySufficiency

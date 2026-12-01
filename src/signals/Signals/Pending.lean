@@ -11841,4 +11841,80 @@ theorem HawkingGrassmannianSynthesisContract.sato_polarized_hilbert_space_bridge
     h_sato.1,
     h_sato.2.1⟩
 
+/-! ## Section 41: Pending Boundaries for Black-Hole Interior Cosmology, Ambient ENZ-Diamond Superradiant Lasers, Synthetic Optical Zel'dovich Metasurfaces, & Solar-Pumped Superabsorption / GSA Hardware -/
+
+/-- Epistemic boundary separating classical Kantowski–Sachs Schwarzschild interior collapse
+from speculative black-hole-interior / torsion-bounce cosmology hypotheses (Pathria 1972;
+Frolov–Markov–Mukhanov 1990; Popławski 2010). Requires explicit core bounce regularization,
+CMB isotropy/flatness compatibility, and parity/rotation bounds before promotion. -/
+structure BlackHoleInteriorCosmologyHypothesis where
+  coreBounceRegularized : Prop
+  cmbIsotropyAndFlatnessCompatible : Prop
+  parityAndCosmicRotationBounded : Prop
+  empiricalDistinguisherObserved : Prop
+
+/-- A black-hole-interior cosmology claim is closed only when all four physical and
+observational gates are jointly discharged. -/
+def BlackHoleInteriorCosmologyHypothesis.allGatesClosed
+    (h : BlackHoleInteriorCosmologyHypothesis) : Prop :=
+  h.coreBounceRegularized ∧ h.cmbIsotropyAndFlatnessCompatible ∧
+    h.parityAndCosmicRotationBounded ∧ h.empiricalDistinguisherObserved
+
+/-- Epistemic boundary for integrating room-temperature $532\text{ nm}$ NV-diamond superradiant
+masing (Wu et al. 2026 `arXiv:2608.23748v1`) with thin-film ENZ / `rGO-polyCBD-SS-Lignin`
+and holographically patterned `sp3_diamond` photonic chips. Requires measured room-temperature
+$T_2^*$, active thermal dissipation, cavity $Q$, loss-regularized $\varepsilon_i > 0$, and a
+complete optical-pump-to-output power ledger. -/
+structure ENZSuperradiantDiamondLaserHypothesis where
+  measuredT2StarSeconds : ℝ
+  measuredT2Star_pos : 0 < measuredT2StarSeconds
+  measuredCavityQ : ℝ
+  measuredCavityQ_pos : 0 < measuredCavityQ
+  enzImaginaryLoss : ℝ
+  enzImaginaryLoss_pos : 0 < enzImaginaryLoss
+  pumpPowerWatts : ℝ
+  outputPowerWatts : ℝ
+  passivePowerLedger : outputPowerWatts ≤ pumpPowerWatts
+  thermalStabilityVerified : Prop
+
+/-- Epistemic boundary for synthetic rotating optical/THz Zel'dovich & Penrose metasurfaces
+(Moussa & Alù 2022; Braidotti et al. 2024). Enforces external modulation/mechanical shaft drive
+accounting ($\Delta P_{\mathrm{drive}} + \Delta P_{\mathrm{EM}} \ge 0$) so superradiant wave
+gain is never misattributed to free vacuum energy. -/
+structure SyntheticOpticalZeldovichMetasurfaceHypothesis where
+  signalFreqRadPerSec : ℝ
+  azimuthalOrder : ℝ
+  effectiveRotationRateRadPerSec : ℝ
+  signalFreq_pos : 0 < signalFreqRadPerSec
+  zeldovichConditionMet : signalFreqRadPerSec < azimuthalOrder * effectiveRotationRateRadPerSec
+  externalDrivePowerWatts : ℝ
+  emExtractedPowerWatts : ℝ
+  drivePowerAccounting : emExtractedPowerWatts ≤ externalDrivePowerWatts
+  calibratedNegativeResistanceMeasured : Prop
+
+/-- Epistemic boundary for sunlight-pumped CW longitudinal $E_z$, Graphene Saturable Absorber
+(GSA) mode-locking, and cooperative time-reversed superabsorption (Yang et al. 2021 /
+`arXiv:1906.06477v2`) in bio-polymer / `rGO-Vitrimer` architectures. Keeps incoherent broadband
+sunlight strictly separated from coherent phase-locked $|-\alpha\rangle_f$ superabsorption and
+enforces non-saturable loss $\alpha_{\mathrm{ns}} > 0$ and photothermal creep ceilings. -/
+structure SolarPumpedSuperabsorptionGSAHypothesis where
+  solarIrradianceWPerCm2 : ℝ
+  gsaSaturationIntensityWPerCm2 : ℝ
+  gsaNonSaturableLoss : ℝ
+  gsaNonSaturableLoss_pos : 0 < gsaNonSaturableLoss
+  intermediateCoherentGainStagePresent : Prop
+  phaseLockedInputCoherenceVerified : Prop
+  photothermalCreepBelowThreshold : Prop
+
+/-- Proves that any passive ENZ-diamond superradiant laser or synthetic Zel'dovich metasurface
+cannot exceed its supplied optical pump or external modulation/shaft drive power. -/
+theorem superradiance_pending_power_conservation_bounds
+    (hLaser : ENZSuperradiantDiamondLaserHypothesis)
+    (hZeld : SyntheticOpticalZeldovichMetasurfaceHypothesis) :
+    hLaser.outputPowerWatts ≤ hLaser.pumpPowerWatts ∧
+      hZeld.emExtractedPowerWatts ≤ hZeld.externalDrivePowerWatts ∧
+      hZeld.signalFreqRadPerSec <
+        hZeld.azimuthalOrder * hZeld.effectiveRotationRateRadPerSec :=
+  ⟨hLaser.passivePowerLedger, hZeld.drivePowerAccounting, hZeld.zeldovichConditionMet⟩
+
 end Signals.Pending

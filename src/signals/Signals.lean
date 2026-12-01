@@ -44,5 +44,6 @@ import Signals.SatoGrassmannian
 import Signals.Scattering
 import Signals.Saser
 import Signals.SolitonBus
+import Signals.Superradiance
 import Signals.Units
 import Signals.YangMillsHiggsCPT

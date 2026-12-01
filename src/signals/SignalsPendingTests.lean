@@ -7889,4 +7889,13 @@ example {width height sampleCount : ℕ}
   SignalsPending.hawking_synthesis_to_sato_polarized_hilbert_space_bridge
     contract v w hp23 t₁ t₂ t₃ h_entropy_sato
 
+example
+    (hLaser : Signals.Pending.ENZSuperradiantDiamondLaserHypothesis)
+    (hZeld : Signals.Pending.SyntheticOpticalZeldovichMetasurfaceHypothesis) :
+    hLaser.outputPowerWatts ≤ hLaser.pumpPowerWatts ∧
+      hZeld.emExtractedPowerWatts ≤ hZeld.externalDrivePowerWatts ∧
+      hZeld.signalFreqRadPerSec <
+        hZeld.azimuthalOrder * hZeld.effectiveRotationRateRadPerSec :=
+  Signals.Pending.superradiance_pending_power_conservation_bounds hLaser hZeld
+
 end SignalsPendingTests
