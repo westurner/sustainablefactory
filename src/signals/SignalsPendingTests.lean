@@ -7898,4 +7898,16 @@ example
         hZeld.azimuthalOrder * hZeld.effectiveRotationRateRadPerSec :=
   Signals.Pending.superradiance_pending_power_conservation_bounds hLaser hZeld
 
+example
+    (hBat : Signals.Pending.IodineSuperabsorptiveBatteryHypothesis)
+    (hLhat : Signals.Pending.LhatSuperradiantShgOpaHypothesis)
+    (hHpbh : Signals.Pending.SuperradiantHeatPumpBatteryHeaterHypothesis) :
+    hBat.achievedSpecificEnergyWhPerKg ≤ hBat.nernstSpecificEnergyCeilingWhPerKg ∧
+      hBat.chargeTransferYield ≤ 1 ∧
+      hLhat.opaOutputSignalPowerWatts ≤ hLhat.opaInputSignalPowerWatts + hLhat.opaPumpPowerWatts ∧
+      hHpbh.measuredHeatingCop ≤
+        hHpbh.hotReservoirTempK / (hHpbh.hotReservoirTempK - hHpbh.coldReservoirTempK) ∧
+      hHpbh.heatDeliveredWatts ≤ hHpbh.coldHeatExtractedWatts + hHpbh.totalDrivePowerWatts :=
+  Signals.Pending.shg_opa_iodine_lhat_heatpump_pending_bounds hBat hLhat hHpbh
+
 end SignalsPendingTests

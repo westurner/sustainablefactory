@@ -10251,4 +10251,27 @@ example (ce cg : ℂ) (v w δ α g Jm Jz : ℝ) :
     ce cg v w δ α g Jm Jz
   exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
+example (m_num s_in q_c p_drive : ℝ) :
+    1 < Signals.Superradiance.shgOpaSqueezedCoupling 1 1 ∧
+      Signals.Superradiance.squeezedSuperabsorptionCompleteTime 4 (1 / 2) 10 1 1 <
+        Signals.Superradiance.superabsorptionCompleteTime 4 (1 / 2) 10 1 ∧
+      Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
+          (Real.log 4 / 2) m_num (2 * 30) s_in =
+        Signals.Superradiance.lhatBraggDiffractionEfficiency m_num 30 * s_in ∧
+      Signals.Superradiance.superradiantRadiativeQuantumEfficiency 1 1 1 <
+        Signals.Superradiance.superradiantRadiativeQuantumEfficiency 10 1 1 ∧
+      Signals.Superradiance.carnotHeatingCop 273 333 = 111 / 20 ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 = 1221 / 400 ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 := by
+  have h := Signals.Superradiance.shg_opa_iodine_lhat_and_superradiant_heatpump_battery_heater_identities
+    4 (1 / 2) 10 1 1 m_num 30 s_in (4 / 5) 100 10 1 1 (99 / 100) 100 105 273 333 (11 / 20)
+    q_c p_drive 50 (4 / 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.1⟩
+
 end SignalsTests

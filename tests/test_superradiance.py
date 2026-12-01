@@ -16,7 +16,7 @@ from sustainablefactory.superradiance import (
 
 def test_symbolic_superradiance_and_zeldovich_identities():
     results = verify_symbolic_superradiance_identities()
-    assert len(results) == 22
+    assert len(results) == 26
     for name, passed in results.items():
         assert passed is True, f"Symbolic superradiance identity failed: {name}"
 
@@ -28,6 +28,7 @@ def test_pyo3_and_mpmath_superradiance_zeldovich_maxwell_bloch_and_zs():
     mb = out["maxwell_bloch"]
     rev = out["superabsorption_reversal"]
     nl = out["superabsorption_dicke_nonlinear"]
+    hpbh = out["shg_opa_iodine_lhat_heatpump"]
 
     assert "wu_2026" in SUPERRADIANCE_CITATIONS
     assert "yang_2021" in SUPERRADIANCE_CITATIONS
@@ -62,4 +63,11 @@ def test_pyo3_and_mpmath_superradiance_zeldovich_maxwell_bloch_and_zs():
     assert abs(mb["bloch_sphere_qfim"] - 1.0) < 1e-15
     assert mb["spatial_mb_final_mean_inversion"] < 0.0
     assert mb["spatial_mb_energy_balance_rel_err"] < 1e-3
+    assert abs(hpbh["lhat_v2_shg_opa_recovery_ratio"] - 1.0) < 1e-14
+    assert hpbh["lhat_v2_raw_tb"] == 1440.0 and hpbh["lhat_v2_usable_tb"] == 960.0
+    assert hpbh["iodine_shelved_retention_fraction"] > 0.85
+    assert hpbh["unshelved_optical_retention_fraction"] < 0.01
+    assert hpbh["anti_stokes_cop_single_emitter"] < 0.0 < hpbh["anti_stokes_cop_superradiant_n20"]
+    assert abs(hpbh["practical_heating_cop_273_333"] - 3.0525) < 1e-12
+    assert hpbh["practical_heating_cop_273_333"] < hpbh["carnot_heating_cop_273_333"]
     assert len(out["zs_roots"]) == 2

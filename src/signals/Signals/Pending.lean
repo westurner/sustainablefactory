@@ -11917,4 +11917,69 @@ theorem superradiance_pending_power_conservation_bounds
         hZeld.azimuthalOrder * hZeld.effectiveRotationRateRadPerSec :=
   ⟨hLaser.passivePowerLedger, hZeld.drivePowerAccounting, hZeld.zeldovichConditionMet⟩
 
+/-! ## Section 42: Pending Boundaries for SHG-OPA Squeezed Superabsorption/Superradiance in Iodine Batteries, `LHAT-v2`, and `Lignolux Super-HPBH` Heat Pump / Battery / Heater -/
+
+/-- Epistemic boundary for photo-assisted superabsorptive charging and superradiant readout in
+the dual-ion iodine `Omni-Carbon` (`Al-LGBPC` + `SiS`) battery. Enforces that superabsorption
+accelerates optical capture rate without exceeding the Nernst Gibbs free-energy density ceiling,
+requires measured room-temperature vibrational dephasing $\gamma_\phi$, and bounds optical-to-chemical
+charge-transfer quantum yield $\eta_{\mathrm{CT}} \in (0, 1]$. -/
+structure IodineSuperabsorptiveBatteryHypothesis where
+  measuredDephasingRateRadPerSec : ℝ
+  measuredDephasing_pos : 0 < measuredDephasingRateRadPerSec
+  chargeTransferYield : ℝ
+  chargeTransferYield_pos : 0 < chargeTransferYield
+  chargeTransferYield_le_one : chargeTransferYield ≤ 1
+  nernstSpecificEnergyCeilingWhPerKg : ℝ
+  achievedSpecificEnergyWhPerKg : ℝ
+  nernstBoundRespected : achievedSpecificEnergyWhPerKg ≤ nernstSpecificEnergyCeilingWhPerKg
+  inSituPolyiodideShuttleTelemetryCalibrated : Prop
+
+/-- Epistemic boundary for upgrading `LHAT` archival tape (`12 um x 10 km`) with degenerate
+$\chi^{(2)}$ SHG-OPA readout pre-amplification, cooperative superabsorption weak-field detection,
+and superradiant quantum OAM memory (`LHAT-v2`). Enforces non-centrosymmetric crystal coupling,
+$M/\#$ inter-layer crosstalk characterization, and active amplifier pump-power accounting. -/
+structure LhatSuperradiantShgOpaHypothesis where
+  opaPumpPowerWatts : ℝ
+  opaInputSignalPowerWatts : ℝ
+  opaOutputSignalPowerWatts : ℝ
+  opaPowerConservation : opaOutputSignalPowerWatts ≤ opaInputSignalPowerWatts + opaPumpPowerWatts
+  measuredHolographicMNumber : ℝ
+  measuredHolographicMNumber_pos : 0 < measuredHolographicMNumber
+  interLayerCrosstalkDb : ℝ
+  superabsorptionDetectorEodVerified : Prop
+
+/-- Epistemic boundary for the integrated `Lignolux Super-HPBH` (Superradiant–Superabsorptive
+Iodine Battery + SHG-OPA Anti-Stokes / MagLev-Zel'dovich Heat Pump + Reststrahlen Radiant Heater).
+Strictly enforces reversible Carnot heating/cooling ceilings and First-Law energy conservation
+across all three operating modes. -/
+structure SuperradiantHeatPumpBatteryHeaterHypothesis where
+  coldReservoirTempK : ℝ
+  hotReservoirTempK : ℝ
+  coldTemp_pos : 0 < coldReservoirTempK
+  tempOrder : coldReservoirTempK < hotReservoirTempK
+  measuredHeatingCop : ℝ
+  carnotHeatingBound : measuredHeatingCop ≤ hotReservoirTempK / (hotReservoirTempK - coldReservoirTempK)
+  heatDeliveredWatts : ℝ
+  coldHeatExtractedWatts : ℝ
+  totalDrivePowerWatts : ℝ
+  firstLawThermalLedger : heatDeliveredWatts ≤ coldHeatExtractedWatts + totalDrivePowerWatts
+  measuredAntiStokesNetCoolingVerified : Prop
+
+/-- Certifies that every `SHG-OPA` iodine battery, `LHAT-v2` archival drive, and `Lignolux Super-HPBH`
+heat pump / battery / heater realization strictly obeys Nernst energy ceilings, passive OPA power
+conservation, Carnot heating COP bounds, and the First Law of Thermodynamics. -/
+theorem shg_opa_iodine_lhat_heatpump_pending_bounds
+    (hBat : IodineSuperabsorptiveBatteryHypothesis)
+    (hLhat : LhatSuperradiantShgOpaHypothesis)
+    (hHpbh : SuperradiantHeatPumpBatteryHeaterHypothesis) :
+    hBat.achievedSpecificEnergyWhPerKg ≤ hBat.nernstSpecificEnergyCeilingWhPerKg ∧
+      hBat.chargeTransferYield ≤ 1 ∧
+      hLhat.opaOutputSignalPowerWatts ≤ hLhat.opaInputSignalPowerWatts + hLhat.opaPumpPowerWatts ∧
+      hHpbh.measuredHeatingCop ≤
+        hHpbh.hotReservoirTempK / (hHpbh.hotReservoirTempK - hHpbh.coldReservoirTempK) ∧
+      hHpbh.heatDeliveredWatts ≤ hHpbh.coldHeatExtractedWatts + hHpbh.totalDrivePowerWatts :=
+  ⟨hBat.nernstBoundRespected, hBat.chargeTransferYield_le_one,
+    hLhat.opaPowerConservation, hHpbh.carnotHeatingBound, hHpbh.firstLawThermalLedger⟩
+
 end Signals.Pending

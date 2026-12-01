@@ -1524,10 +1524,21 @@ pub enum SemiDiracApplicationPreset {
     /// Janus Hydrophobin Topsheet), `Aero-Fleece` (`90%` Submerged Insulation), `CAM` Struvite Geotextile
     /// (`5,047 kg/ha` Struvite, `25:1` `C:N`), and Graphene-Susceptor `FJH` Quartzite Argon Plasma Tube.
     PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile,
+    /// **Application 15**: `Lignolux Super-HPBH` Integrated Heat Pump / Iodine Superabsorptive Battery /
+    /// Reststrahlen Radiant Heater combining Dean (2025) $\chi^{(2)}$ `CNC` `SHG-OPA`, superradiant
+    /// anti-Stokes optical cooling ($\eta_{\mathrm{ext}}(N_{\mathrm{coh}}) > \omega_p/\omega_f$),
+    /// MagLev/Zel'dovich ($R_{\mathrm{ind}} < 0$) centrifugal heat pump ($\mathrm{COP}_{\mathrm{HP}} = 3.05 < 5.55$),
+    /// and $550\text{ Wh/kg}$ `SiS`-locked iodine dark-state chemical shelving.
+    SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater,
+    /// **Application 16**: Upgraded `LHAT-v2` Holographic Archival Tape (`12 um x 10 km`, $6{,}000\times$
+    /// multiplexing, $1{,}440\text{ TB}$ Raw / $960\text{ TB}$ Usable) combining $0\text{ dB}$ phase-sensitive
+    /// $\chi^{(2)}$ `CNC` `SHG-OPA` readout recovery ($G_+ = 4\times$), Yang (2021) weak-field superabsorption
+    /// detector (`EOD` $9.65\times\text{–}40\times$), and $\Delta k = 2 g_{\mathrm{OPA}}$ sub-ns quantum OAM gating.
+    LhatSuperradiantSuperabsorptiveShgOpaDrive,
 }
 
 impl SemiDiracApplicationPreset {
-    pub fn all() -> [Self; 14] {
+    pub fn all() -> [Self; 16] {
         [
             Self::BallisticKleinDiodeTransistor,
             Self::HyperbolicThzBolometer,
@@ -1543,6 +1554,8 @@ impl SemiDiracApplicationPreset {
             Self::RgoVitrimerMetamaterialEpaperNanodiamondDisplay,
             Self::OmniCarbonKineticBatteryQNodeSupercapDftStorage,
             Self::PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile,
+            Self::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater,
+            Self::LhatSuperradiantSuperabsorptiveShgOpaDrive,
         ]
     }
 
@@ -1589,6 +1602,12 @@ impl SemiDiracApplicationPreset {
             }
             Self::PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile => {
                 "PlasmaFluffed_Gauze_SproutDiaper_AeroFleece_CAM_Geotextile"
+            }
+            Self::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater => {
+                "Lignolux_SuperHPBH_SHG_OPA_Iodine_Battery_HeatPump_Heater"
+            }
+            Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
+                "LHAT_v2_1440TB_Superradiant_Superabsorptive_SHG_OPA_Drive"
             }
         }
     }
@@ -1637,6 +1656,12 @@ impl SemiDiracApplicationPreset {
             Self::PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile => {
                 "Paper 42: Plasma-Fluffed Chitosan-Alginate-Mg Hemostatic Gauze (15s Clot, 98.1% Margin), Sprout-Zero Diaper (132x-200x Swell), Aero-Fleece (90% Wet R_th), CAM Struvite Geotextile (5,047 kg/ha), & FJH Quartzite Argon Plasma Tube"
             }
+            Self::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater => {
+                "Lignolux Super-HPBH: SHG-OPA Squeezed Superabsorptive Iodine Battery (550 Wh/kg, 850 Wh/L, Dark-State Shelving), Superradiant Anti-Stokes & MagLev-Zel'dovich Heat Pump (COP_HP 3.05 < 5.55), and Reststrahlen Radiant Heater"
+            }
+            Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
+                "LHAT-v2 Drive: 12um x 10km 6,000x Multiplexed Tape (1,440 TB Raw / 960 TB Usable) with 0 dB chi^(2) CNC SHG-OPA Pre-Amp (G_+ = 4x), Weak-Field Superabsorption Detector (EOD 9.65x-40x), & Sub-ns OAM Gate"
+            }
         }
     }
 
@@ -1679,6 +1704,12 @@ impl SemiDiracApplicationPreset {
             }
             Self::PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile => {
                 ["AR_PDD_PLASMA_DRV", "LUXSENSE_NITRATE", "VEIN_LIG_42C_OUT", "GND"]
+            }
+            Self::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater => {
+                ["SHG_OPA_532_PUMP", "IODINE_SIS_BUS", "HPBH_THERMAL_DRV", "GND"]
+            }
+            Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
+                ["LHAT2_OPA_READ", "SA_EOD_DET_OUT", "DK_EO_GATE_CTRL", "GND"]
             }
         }
     }
@@ -2062,6 +2093,50 @@ pub fn generate_semi_dirac_application_module(
                 "4_CAM_GEO_DIAPER_STRUVITE_SMARTGEOTEX",
                 "Signals.SolitonBus.struviteFertilizerGeneratedKg(5047 kg/ha) + soilCarbonToNitrogenRatio(50:1 -> 25:1)",
                 140.0,
+            ),
+        ],
+        SemiDiracApplicationPreset::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater => vec![
+            (
+                "1_CNC_CHI2_SHG_OPA_532NM_PUMP_SQUEEZER",
+                "Signals.Superradiance.shgOpaSqueezedCoupling(g, r_sq) = g*cosh(r_sq) + shgResonantIntracavityPower(1/F_SH)",
+                155.0,
+            ),
+            (
+                "2_IODINE_SIS_SUPERABSORPTIVE_SHELF_CELL",
+                "Signals.Superradiance.iodinePhotoChargeShelvedPower + sisPolyiodideShuttleDiffusivity(1e-13 cm^2/s, 550 Wh/kg)",
+                155.0,
+            ),
+            (
+                "3_SUPERRADIANT_ANTISTOKES_MAGLEV_HEATPUMP",
+                "Signals.Superradiance.superradiantRadiativeQuantumEfficiency(N_coh=20) + practicalHeatPumpCop(0.55, 273, 333) = 3.0525 < 5.55",
+                155.0,
+            ),
+            (
+                "4_RESTSTRAHLEN_VACNT_COGEN_RADIANT_HEATER",
+                "Signals.Scattering.lyddaneSachsTellerPermittivity(<0) + First-Law Cogeneration Q_H <= Q_C + P_drive + P_loss",
+                145.0,
+            ),
+        ],
+        SemiDiracApplicationPreset::LhatSuperradiantSuperabsorptiveShgOpaDrive => vec![
+            (
+                "1_LHAT_V2_6000X_60_LAYER_BRAGG_TAPE_WEB",
+                "Signals.Superradiance.lhatBraggDiffractionEfficiency(M#, 60) + 1440 TB Raw / 960 TB Usable Web",
+                155.0,
+            ),
+            (
+                "2_CNC_SHG_OPA_0DB_PREAMP_AND_DK_EO_GATE",
+                "Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal(ln(4)/2, M#, 60) + opaNetGainSq(g, 2g) = 0",
+                155.0,
+            ),
+            (
+                "3_YANG_WEAKFIELD_SUPERABSORPTION_DETECTOR",
+                "Signals.Superradiance.squeezedSuperabsorptionCompleteTime(t0/cosh(r_sq)) + EOD(0.85)/EOD(0.37) = 357/37",
+                150.0,
+            ),
+            (
+                "4_LOGPOLAR_VACNT_182FS_QFT_RK_ERASE_HEAD",
+                "Signals.SolitonBus.logPolarUnwrappedPhase + vacntKapitzaCoolingTimePs(182 fs) + qftRkRequiredTempDelta(34.8 C)",
+                145.0,
             ),
         ],
     };

@@ -2103,6 +2103,51 @@ fn py_simulate_grassmannian_maxwell_bloch_sit_and_enz<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_shg_opa_iodine_lhat_heatpump<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::evaluate_shg_opa_iodine_lhat_heatpump_audit();
+    let d = PyDict::new(py);
+    d.set_item("squeezed_coupling_boost_r1", rep.squeezed_coupling_boost_r1)?;
+    d.set_item(
+        "squeezed_superabsorption_time_ratio_r1",
+        rep.squeezed_superabsorption_time_ratio_r1,
+    )?;
+    d.set_item("lhat_v1_multiplex", rep.lhat_v1_multiplex)?;
+    d.set_item("lhat_v2_multiplex", rep.lhat_v2_multiplex)?;
+    d.set_item("lhat_v2_raw_tb", rep.lhat_v2_raw_tb)?;
+    d.set_item("lhat_v2_usable_tb", rep.lhat_v2_usable_tb)?;
+    d.set_item("lhat_v2_shg_opa_recovery_ratio", rep.lhat_v2_shg_opa_recovery_ratio)?;
+    d.set_item(
+        "iodine_shelved_retention_fraction",
+        rep.iodine_shelved_retention_fraction,
+    )?;
+    d.set_item(
+        "unshelved_optical_retention_fraction",
+        rep.unshelved_optical_retention_fraction,
+    )?;
+    d.set_item(
+        "iodine_shelving_energy_balance_err",
+        rep.iodine_shelving_energy_balance_err,
+    )?;
+    d.set_item("optical_qe_single_emitter", rep.optical_qe_single_emitter)?;
+    d.set_item("optical_qe_superradiant_n20", rep.optical_qe_superradiant_n20)?;
+    d.set_item(
+        "anti_stokes_cop_single_emitter",
+        rep.anti_stokes_cop_single_emitter,
+    )?;
+    d.set_item(
+        "anti_stokes_cop_superradiant_n20",
+        rep.anti_stokes_cop_superradiant_n20,
+    )?;
+    d.set_item("carnot_heating_cop_273_333", rep.carnot_heating_cop_273_333)?;
+    d.set_item("carnot_cooling_cop_273_333", rep.carnot_cooling_cop_273_333)?;
+    d.set_item("practical_heating_cop_273_333", rep.practical_heating_cop_273_333)?;
+    d.set_item("cogen_total_heat_delivered_w", rep.cogen_total_heat_delivered_w)?;
+    d.set_item("cogen_first_law_ceiling_w", rep.cogen_first_law_ceiling_w)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (x, psi_re_batch, psi_im_batch, v_bg, c_s, n_grid=160, eps=2e-2))]
 fn py_boffetta_osborne_zs_extract(
     py: Python<'_>,
@@ -2280,6 +2325,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_simulate_grassmannian_maxwell_bloch_sit_and_enz,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_shg_opa_iodine_lhat_heatpump,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;

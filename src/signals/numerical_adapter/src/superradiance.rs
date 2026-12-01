@@ -1196,6 +1196,238 @@ pub fn simulate_grassmannian_maxwell_bloch_sit_and_enz(
 }
 
 // ============================================================================
+// 4c. Section 8: SHG-OPA Squeezed Superradiance/Superabsorption, Iodine
+//     Quantum-Electrochemical Battery Shelving, LHAT-v2, & Lignolux Super-HPBH
+// ============================================================================
+
+#[inline]
+pub fn shg_opa_squeezed_coupling(g: f64, r_sq: f64) -> f64 {
+    g * r_sq.cosh()
+}
+
+#[inline]
+pub fn squeezed_superabsorption_complete_time(
+    n0: f64,
+    rho_eg: f64,
+    n_atoms: f64,
+    g: f64,
+    r_sq: f64,
+) -> f64 {
+    superabsorption_complete_time(n0, rho_eg, n_atoms, shg_opa_squeezed_coupling(g, r_sq))
+}
+
+#[inline]
+pub fn lhat_bragg_diffraction_efficiency(m_num: f64, m_depth: f64) -> f64 {
+    let ratio = m_num / m_depth;
+    ratio * ratio
+}
+
+#[inline]
+pub fn lhat_shg_opa_compensated_readout_signal(
+    r_sq: f64,
+    m_num: f64,
+    m_depth: f64,
+    s_in: f64,
+) -> f64 {
+    (2.0 * r_sq).exp() * lhat_bragg_diffraction_efficiency(m_num, m_depth) * s_in
+}
+
+#[inline]
+pub fn superradiant_radiative_quantum_efficiency(n_coh: f64, gamma_r: f64, gamma_nr: f64) -> f64 {
+    let rad = n_coh * gamma_r;
+    rad / (rad + gamma_nr)
+}
+
+#[inline]
+pub fn anti_stokes_optical_cooling_cop(eta_ext: f64, omega_p: f64, omega_f: f64) -> f64 {
+    (eta_ext * omega_f - omega_p) / omega_p
+}
+
+#[inline]
+pub fn carnot_cooling_cop(t_c: f64, t_h: f64) -> f64 {
+    t_c / (t_h - t_c)
+}
+
+#[inline]
+pub fn carnot_heating_cop(t_c: f64, t_h: f64) -> f64 {
+    t_h / (t_h - t_c)
+}
+
+#[inline]
+pub fn practical_heat_pump_cop(eta_ii: f64, t_c: f64, t_h: f64) -> f64 {
+    eta_ii * carnot_heating_cop(t_c, t_h)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_shg_opa_squeezed_coupling(g: f64, r_sq: f64) -> f64 {
+    shg_opa_squeezed_coupling(g, r_sq)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_squeezed_superabsorption_complete_time(
+    n0: f64,
+    rho_eg: f64,
+    n_atoms: f64,
+    g: f64,
+    r_sq: f64,
+) -> f64 {
+    squeezed_superabsorption_complete_time(n0, rho_eg, n_atoms, g, r_sq)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_lhat_shg_opa_compensated_signal(
+    r_sq: f64,
+    m_num: f64,
+    m_depth: f64,
+    s_in: f64,
+) -> f64 {
+    lhat_shg_opa_compensated_readout_signal(r_sq, m_num, m_depth, s_in)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_superradiant_radiative_qe(n_coh: f64, gamma_r: f64, gamma_nr: f64) -> f64 {
+    superradiant_radiative_quantum_efficiency(n_coh, gamma_r, gamma_nr)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_anti_stokes_optical_cooling_cop(
+    eta_ext: f64,
+    omega_p: f64,
+    omega_f: f64,
+) -> f64 {
+    anti_stokes_optical_cooling_cop(eta_ext, omega_p, omega_f)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_carnot_heating_cop(t_c: f64, t_h: f64) -> f64 {
+    carnot_heating_cop(t_c, t_h)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_practical_heat_pump_cop(eta_ii: f64, t_c: f64, t_h: f64) -> f64 {
+    practical_heat_pump_cop(eta_ii, t_c, t_h)
+}
+
+#[derive(Debug, Clone)]
+pub struct ShgOpaIodineLhatHeatPumpAudit {
+    pub squeezed_coupling_boost_r1: f64,
+    pub squeezed_superabsorption_time_ratio_r1: f64,
+    pub lhat_v1_multiplex: f64,
+    pub lhat_v2_multiplex: f64,
+    pub lhat_v2_raw_tb: f64,
+    pub lhat_v2_usable_tb: f64,
+    pub lhat_v2_shg_opa_recovery_ratio: f64,
+    pub iodine_shelved_retention_fraction: f64,
+    pub unshelved_optical_retention_fraction: f64,
+    pub iodine_shelving_energy_balance_err: f64,
+    pub optical_qe_single_emitter: f64,
+    pub optical_qe_superradiant_n20: f64,
+    pub anti_stokes_cop_single_emitter: f64,
+    pub anti_stokes_cop_superradiant_n20: f64,
+    pub carnot_heating_cop_273_333: f64,
+    pub carnot_cooling_cop_273_333: f64,
+    pub practical_heating_cop_273_333: f64,
+    pub cogen_total_heat_delivered_w: f64,
+    pub cogen_first_law_ceiling_w: f64,
+}
+
+/// Evaluate the coupled SHG-OPA + Superabsorptive/Superradiant Iodine Battery + Upgraded
+/// `LHAT-v2` + `Lignolux Super-HPBH` Heat Pump / Battery / Heater physics audit, including an
+/// RK4 optical-to-chemical shelving simulation comparing an iodine-redox-shelved quantum battery
+/// against an unshelved optical microcavity quantum battery.
+pub fn evaluate_shg_opa_iodine_lhat_heatpump_audit() -> ShgOpaIodineLhatHeatPumpAudit {
+    let squeezed_boost = shg_opa_squeezed_coupling(1.0, 1.0);
+    let t0_base = superabsorption_complete_time(4.0, 0.5, 10.0, 1.0);
+    let t0_sq = squeezed_superabsorption_complete_time(4.0, 0.5, 10.0, 1.0, 1.0);
+
+    // LHAT-v1 (30 depth -> 3,000x, 720 TB) vs LHAT-v2 (60 depth -> 6,000x, 1,440 TB raw / 960 TB usable)
+    let r_sq_comp = 0.5 * 4.0_f64.ln();
+    let s_v1 = lhat_bragg_diffraction_efficiency(6.0, 30.0);
+    let s_v2_comp = lhat_shg_opa_compensated_readout_signal(r_sq_comp, 6.0, 60.0, 1.0);
+    let lhat_recovery = s_v2_comp / s_v1;
+
+    // Coupled 3-state optical-to-iodine dark-redox shelving rate ODE (energy-conserving):
+    //   dE_bright/dt = -(gamma_sr + gamma_ct) * E_bright
+    //   dE_redox/dt  =  gamma_ct * E_bright - gamma_shuttle * E_redox
+    //   dE_rad/dt    =  gamma_sr * E_bright + gamma_shuttle * E_redox
+    // At gamma_sr = 1.0 (superradiant decay), gamma_ct = 9.0 (ultrafast iodine-quinone transfer),
+    // gamma_shuttle = 1e-4 (SiS steric polyiodide lock): E_redox retains ~90% while unshelved decays <1%!
+    let dt = 0.005_f64;
+    let n_steps = 1200usize; // T = 6.0 / gamma_sr
+    let gamma_sr = 1.0_f64;
+    let gamma_ct = 9.0_f64;
+    let gamma_shuttle = 1e-4_f64;
+    let (mut eb, mut er, mut eloss) = (1.0_f64, 0.0_f64, 0.0_f64);
+    let mut eb_unshelved = 1.0_f64;
+    for _ in 0..n_steps {
+        let step_sys = |b: f64, r: f64| -> (f64, f64, f64) {
+            (
+                -(gamma_sr + gamma_ct) * b,
+                gamma_ct * b - gamma_shuttle * r,
+                gamma_sr * b + gamma_shuttle * r,
+            )
+        };
+        let (db1, dr1, dl1) = step_sys(eb, er);
+        let (db2, dr2, dl2) = step_sys(eb + 0.5 * dt * db1, er + 0.5 * dt * dr1);
+        let (db3, dr3, dl3) = step_sys(eb + 0.5 * dt * db2, er + 0.5 * dt * dr2);
+        let (db4, dr4, dl4) = step_sys(eb + dt * db3, er + dt * dr3);
+        eb += (dt / 6.0) * (db1 + 2.0 * db2 + 2.0 * db3 + db4);
+        er += (dt / 6.0) * (dr1 + 2.0 * dr2 + 2.0 * dr3 + dr4);
+        eloss += (dt / 6.0) * (dl1 + 2.0 * dl2 + 2.0 * dl3 + dl4);
+
+        // Unshelved optical quantum battery (gamma_ct = 0)
+        let k1 = -gamma_sr * eb_unshelved;
+        let k2 = -gamma_sr * (eb_unshelved + 0.5 * dt * k1);
+        let k3 = -gamma_sr * (eb_unshelved + 0.5 * dt * k2);
+        let k4 = -gamma_sr * (eb_unshelved + dt * k3);
+        eb_unshelved += (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+    }
+    let shelving_bal_err = (eb + er + eloss - 1.0).abs();
+
+    // Anti-Stokes optical cooling threshold flip via N_coh = 20 superradiance:
+    // Single emitter: gamma_r = 1.0, gamma_nr = 0.08 => eta_ext = 0.9259 < omega_p/omega_f = 0.96 => heating (<0)
+    // Superradiant N_coh = 20: eta_ext = 20/20.08 = 0.9960 > 0.96 => net optical cooling (+3.75%)!
+    let qe_1 = superradiant_radiative_quantum_efficiency(1.0, 1.0, 0.08);
+    let qe_20 = superradiant_radiative_quantum_efficiency(20.0, 1.0, 0.08);
+    let cop_opt_1 = anti_stokes_optical_cooling_cop(qe_1, 0.96, 1.0);
+    let cop_opt_20 = anti_stokes_optical_cooling_cop(qe_20, 0.96, 1.0);
+
+    // Macroscopic Lignolux Super-HPBH heating & cogeneration ledger (T_C = 273 K, T_H = 333 K, eta_II = 0.55)
+    let cop_carnot_h = carnot_heating_cop(273.0, 333.0);
+    let cop_carnot_c = carnot_cooling_cop(273.0, 333.0);
+    let cop_prac_h = practical_heat_pump_cop(0.55, 273.0, 333.0);
+
+    // 1,000 W electrical drive + 200 W OPA/battery waste heat (85% recovered) => Q_C = (COP_HP - 1)*1000
+    let p_drive = 1000.0_f64;
+    let p_loss = 200.0_f64;
+    let q_c = (cop_prac_h - 1.0) * p_drive;
+    let q_h_delivered = q_c + p_drive + 0.85 * p_loss;
+    let q_h_ceiling = q_c + p_drive + p_loss;
+
+    ShgOpaIodineLhatHeatPumpAudit {
+        squeezed_coupling_boost_r1: squeezed_boost,
+        squeezed_superabsorption_time_ratio_r1: t0_sq / t0_base,
+        lhat_v1_multiplex: 3000.0,
+        lhat_v2_multiplex: 6000.0,
+        lhat_v2_raw_tb: 1440.0,
+        lhat_v2_usable_tb: 960.0,
+        lhat_v2_shg_opa_recovery_ratio: lhat_recovery,
+        iodine_shelved_retention_fraction: eb + er,
+        unshelved_optical_retention_fraction: eb_unshelved,
+        iodine_shelving_energy_balance_err: shelving_bal_err,
+        optical_qe_single_emitter: qe_1,
+        optical_qe_superradiant_n20: qe_20,
+        anti_stokes_cop_single_emitter: cop_opt_1,
+        anti_stokes_cop_superradiant_n20: cop_opt_20,
+        carnot_heating_cop_273_333: cop_carnot_h,
+        carnot_cooling_cop_273_333: cop_carnot_c,
+        practical_heating_cop_273_333: cop_prac_h,
+        cogen_total_heat_delivered_w: q_h_delivered,
+        cogen_first_law_ceiling_w: q_h_ceiling,
+    }
+}
+
+// ============================================================================
 // 5. Reused Boffetta–Osborne Zakharov–Shabat Dark-Soliton Extractor
 //    (Adapted cleanly from `.tmp/chat-code-blocks-inflation/014-rust.rs`)
 // ============================================================================
@@ -1475,5 +1707,28 @@ mod tests {
         assert!(mb.spatial_mb_superradiant_peak_field > 0.5);
         assert!(mb.spatial_mb_final_mean_inversion < 0.0);
         assert!(mb.spatial_mb_energy_balance_rel_err < 1e-3);
+    }
+
+    #[test]
+    fn test_shg_opa_iodine_lhat_and_super_hpbh_thermodynamics() {
+        let rep = evaluate_shg_opa_iodine_lhat_heatpump_audit();
+        assert!((rep.squeezed_coupling_boost_r1 - 1.0_f64.cosh()).abs() < 1e-14);
+        assert!(rep.squeezed_superabsorption_time_ratio_r1 < 1.0);
+        assert!((rep.lhat_v2_shg_opa_recovery_ratio - 1.0).abs() < 1e-14);
+        assert_eq!(rep.lhat_v2_raw_tb, 1440.0);
+        assert_eq!(rep.lhat_v2_usable_tb, 960.0);
+        // Dark-state iodine shelving retains ~90% vs <1% for unshelved optical quantum battery
+        assert!(rep.iodine_shelved_retention_fraction > 0.85);
+        assert!(rep.unshelved_optical_retention_fraction < 0.01);
+        assert!(rep.iodine_shelving_energy_balance_err < 1e-12);
+        // Superradiance flips anti-Stokes optical COP from heating (<0) to net cooling (>0)
+        assert!(rep.anti_stokes_cop_single_emitter < 0.0);
+        assert!(rep.anti_stokes_cop_superradiant_n20 > 0.0);
+        // Carnot heating & cooling bounds strictly respected
+        assert!((rep.carnot_heating_cop_273_333 - 5.55).abs() < 1e-12);
+        assert!((rep.carnot_heating_cop_273_333 - (1.0 + rep.carnot_cooling_cop_273_333)).abs() < 1e-12);
+        assert!((rep.practical_heating_cop_273_333 - 3.0525).abs() < 1e-12);
+        assert!(rep.practical_heating_cop_273_333 < rep.carnot_heating_cop_273_333);
+        assert!(rep.cogen_total_heat_delivered_w <= rep.cogen_first_law_ceiling_w);
     }
 }

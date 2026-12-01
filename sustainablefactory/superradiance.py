@@ -145,6 +145,32 @@ def verify_symbolic_superradiance_identities() -> dict[str, bool]:
         and sp.simplify(2 * jm_d * djm_d + 2 * jz_d * djz_d) == 0
     )
 
+    # 8. Section 8: SHG-OPA squeezed coupling, LHAT-v2 Bragg recovery, & Super-HPBH Carnot thermodynamics
+    r_sq_s, m_num_s, m_dep_s, s_in_s = sp.symbols("r_sq_s m_num_s m_dep_s s_in_s", positive=True)
+    results["shg_opa_squeezed_coupling_ge_one"] = (
+        float(sp.cosh(1) - 1) > 0.0
+        and sp.simplify(sp.cosh(r_sq_s) ** 2 - sp.sinh(r_sq_s) ** 2 - 1) == 0
+    )
+    lhat_v1_eff = (m_num_s / m_dep_s) ** 2
+    lhat_v2_eff = (m_num_s / (2 * m_dep_s)) ** 2
+    lhat_v2_comp = sp.exp(2 * (sp.log(4) / 2)) * lhat_v2_eff * s_in_s
+    results["lhat_v2_shg_opa_exact_4x_depth_recovery"] = (
+        sp.simplify(lhat_v2_comp - lhat_v1_eff * s_in_s) == 0
+    )
+    n_coh_s, gr_s, gnr_s = sp.symbols("n_coh_s gr_s gnr_s", positive=True)
+    eta_sr = (n_coh_s * gr_s) / (n_coh_s * gr_s + gnr_s)
+    results["superradiant_qe_strictly_increasing_in_n_coh"] = (
+        sp.simplify(sp.diff(eta_sr, n_coh_s) - gr_s * gnr_s / (n_coh_s * gr_s + gnr_s) ** 2) == 0
+    )
+    T_c_s, T_h_s = sp.symbols("T_c_s T_h_s", positive=True)
+    cop_h = T_h_s / (T_h_s - T_c_s)
+    cop_c = T_c_s / (T_h_s - T_c_s)
+    results["carnot_heating_cooling_duality_exact"] = (
+        sp.simplify(cop_h - (1 + cop_c)) == 0
+        and cop_h.subs({T_c_s: 273, T_h_s: 333}) == sp.Rational(111, 20)
+        and (sp.Rational(11, 20) * cop_h.subs({T_c_s: 273, T_h_s: 333})) == sp.Rational(1221, 400)
+    )
+
     # 7. Reused SymPy Defocusing Zakharov-Shabat zero-curvature & dark-soliton proof (007-python.py)
     x_s, t_s = sp.symbols("x_s t_s", real=True)
     lam_s, s_c = sp.symbols("lam_s s_c", real=True, positive=True)
@@ -214,6 +240,7 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
     sa_rev = sna.py_simulate_superabsorption_reversal(1.0, 0.5, 10.0, 0.2, 0.0, 2.0, 400)
     sa_nl = sna.py_simulate_superabsorption_dicke_nonlinear_reversal(1.0, 10.0, 0.2, 0.0, 2.0, 1600)
     mb = sna.py_simulate_grassmannian_maxwell_bloch_sit_and_enz(1.0, 1.0, 0.0, 0.1)
+    hpbh = sna.py_audit_shg_opa_iodine_lhat_heatpump()
 
     # 45-digit mpmath reference values
     penrose_eff_mp = 1 - 1 / mp.sqrt(2)
@@ -221,6 +248,9 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
     bog_kmax_mp = mp.sqrt(2 * (mp.sqrt(1 + 4) - 1))
     eod_ratio_mp = mp.mpf(357) / 37
     bhl_spacing_mp = mp.pi / mp.sqrt(3)
+    cosh1_mp = mp.cosh(1)
+    carnot_hp_mp = mp.mpf(111) / 20
+    prac_hp_mp = mp.mpf(1221) / 400
 
     checks = {
         "penrose_eff_rel_err": abs(rep["penrose_max_rotational_efficiency"] - float(penrose_eff_mp))
@@ -235,6 +265,14 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
         / float(eod_ratio_mp),
         "bhl_spacing_rel_err": abs(rep["bhl_mode_spacing_v1_cin0_5"] - float(bhl_spacing_mp))
         / float(bhl_spacing_mp),
+        "shg_opa_cosh1_rel_err": abs(hpbh["squeezed_coupling_boost_r1"] - float(cosh1_mp))
+        / float(cosh1_mp),
+        "carnot_hp_273_333_rel_err": abs(hpbh["carnot_heating_cop_273_333"] - float(carnot_hp_mp))
+        / float(carnot_hp_mp),
+        "practical_hp_273_333_rel_err": abs(
+            hpbh["practical_heating_cop_273_333"] - float(prac_hp_mp)
+        )
+        / float(prac_hp_mp),
     }
     for key, err in checks.items():
         assert err < 1e-13, f"45-digit mpmath vs Rust mismatch on {key}: {err}"
@@ -251,6 +289,12 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
     assert mb["bloch_norm_max_err"] < 1e-10
     assert abs(mb["enz_rabi_boost_factor"] - 10.0) < 1e-14
     assert mb["spatial_mb_energy_balance_rel_err"] < 1e-3
+    assert abs(hpbh["lhat_v2_shg_opa_recovery_ratio"] - 1.0) < 1e-14
+    assert hpbh["iodine_shelved_retention_fraction"] > 0.85
+    assert hpbh["unshelved_optical_retention_fraction"] < 0.01
+    assert hpbh["anti_stokes_cop_single_emitter"] < 0.0 < hpbh["anti_stokes_cop_superradiant_n20"]
+    assert hpbh["practical_heating_cop_273_333"] < hpbh["carnot_heating_cop_273_333"]
+    assert hpbh["cogen_total_heat_delivered_w"] <= hpbh["cogen_first_law_ceiling_w"]
 
     # Cross-check parallel Rayon Boffetta-Osborne ZS dark-soliton extraction via PyO3
     c_s, v_bg = 1.5, -1.0
@@ -276,6 +320,7 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
         "superabsorption_reversal": sa_rev,
         "superabsorption_dicke_nonlinear": sa_nl,
         "maxwell_bloch": mb,
+        "shg_opa_iodine_lhat_heatpump": hpbh,
         "zs_roots": zs_roots,
         "mpmath_rel_errors": checks,
     }
