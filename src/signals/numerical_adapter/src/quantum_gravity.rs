@@ -321,6 +321,143 @@ pub fn evaluate_qg_eng3_eng4_audit() -> Result<QgEng3Eng4Audit, String> {
     })
 }
 
+/// Exact derivative `f'(r)` of the Hayward metric lapse `f(r) = 1 - r_s r^2 / (r^3 + r_s l_core^2)`.
+pub fn hayward_core_lapse_deriv(r: f64, r_s: f64, l_core: f64) -> f64 {
+    let den = r.powi(3) + r_s * l_core * l_core;
+    r_s * r * (r.powi(3) - 2.0 * r_s * l_core * l_core) / (den * den)
+}
+
+/// Loop 3 (`QG-ENG-5`) audit: Hayward extremal remnant (`r_S,crit = 3 sqrt(3)/2 l_core`),
+/// sub-extremal horizonless minimum, super-extremal inner/outer horizons & Poisson-Israel
+/// Cauchy-horizon surface gravity ratio `kappa_- / kappa_+`, and full 4-branch BMV purity/witness.
+#[derive(Debug, Clone)]
+pub struct QgEng5Audit {
+    pub hayward_r_s_crit_lp: f64,
+    pub hayward_r_ext_lp: f64,
+    pub hayward_extremal_lapse: f64,
+    pub hayward_extremal_deriv: f64,
+    pub hayward_sub_extremal_min_lapse: f64,
+    pub hayward_super_r_minus_lp: f64,
+    pub hayward_super_r_plus_lp: f64,
+    pub hayward_super_kappa_minus: f64,
+    pub hayward_super_kappa_plus: f64,
+    pub hayward_poisson_israel_kappa_ratio: f64,
+    pub bmv_4branch_net_phase_rad: f64,
+    pub bmv_4branch_concurrence: f64,
+    pub bmv_4branch_reduced_purity: f64,
+    pub bmv_purity_identity_err: f64,
+    pub bmv_witness_v1_ideal: f64,
+    pub bmv_witness_v0_9: f64,
+    pub bmv_witness_classical_locc: f64,
+    pub bohm_naive_scalar_nodal_blowup_rho1e6: f64,
+    pub bohm_kahler_regularized_at_node: f64,
+    pub bohm_kahler_regularized_at_w1: f64,
+    pub bohm_qfim_energy_at_zero_density: f64,
+    pub bohm_dual_schubert_saddle_cushion: f64,
+    pub bohm_sk_evanescent_speed_sq_at_0: f64,
+    pub bohm_sk_evanescent_speed_err: f64,
+    pub bohm_stalled_dwell_energy_v1e2: f64,
+    pub bohm_regularized_dwell_energy_v2: f64,
+    pub hayward_origin_denom_r_s2_l1: f64,
+}
+
+pub fn evaluate_qg_eng5_audit() -> Result<QgEng5Audit, String> {
+    let l_core = 1.0_f64;
+    let s3 = 3.0_f64.sqrt();
+    let r_s_crit = 1.5 * s3 * l_core;
+    let r_ext = s3 * l_core;
+    let ext_lapse = hayward_core_lapse(r_ext, r_s_crit, l_core);
+    let ext_deriv = hayward_core_lapse_deriv(r_ext, r_s_crit, l_core);
+
+    // Sub-extremal r_s = 2.0 < r_s_crit (~2.598): minimum occurs at r_min = (2 r_s l^2)^(1/3)
+    let r_s_sub = 2.0_f64;
+    let r_min_sub = (2.0 * r_s_sub * l_core * l_core).cbrt();
+    let sub_min_lapse = hayward_core_lapse(r_min_sub, r_s_sub, l_core);
+
+    // Super-extremal r_s = 10.0 > r_s_crit: solve cubic r^3 - r_s r^2 + r_s l^2 = 0 by Newton-Raphson
+    let r_s_sup = 10.0_f64;
+    let solve_root = |init: f64| -> f64 {
+        let mut x = init;
+        for _ in 0..40 {
+            let f = x.powi(3) - r_s_sup * x * x + r_s_sup * l_core * l_core;
+            let df = 3.0 * x * x - 2.0 * r_s_sup * x;
+            x -= f / df;
+        }
+        x
+    };
+    let r_minus = solve_root(1.05);
+    let r_plus = solve_root(9.9);
+    let kappa_minus = 0.5 * hayward_core_lapse_deriv(r_minus, r_s_sup, l_core).abs();
+    let kappa_plus = 0.5 * hayward_core_lapse_deriv(r_plus, r_s_sup, l_core).abs();
+
+    // Full 4-branch BMV interferometer (Bose et al. 2017: m = 1e-14 kg, tau = 2.5 s,
+    // separation d = 450 um, arm splitting Delta x = 250 um => closest branch d - Delta x = 200 um)
+    let m = 1.0e-14_f64;
+    let tau = 2.5_f64;
+    let d_center = 450.0e-6_f64;
+    let dx = 250.0e-6_f64;
+    let phi_00 = bmv_entanglement_phase_rad(m, m, tau, d_center)?;
+    let phi_11 = phi_00;
+    let phi_01 = bmv_entanglement_phase_rad(m, m, tau, d_center - dx)?; // 200 um
+    let phi_10 = bmv_entanglement_phase_rad(m, m, tau, d_center + dx)?; // 700 um
+    let net_phi = phi_01 + phi_10 - phi_00 - phi_11;
+    let conc = bmv_concurrence(net_phi);
+    let purity = 0.5 * (1.0 + (0.5 * net_phi).cos().powi(2));
+    let purity_err = (purity - (1.0 - 0.5 * conc * conc)).abs();
+    let w_v1 = 0.5 * (1.0 - (0.5 * net_phi).sin());
+    let w_v09 = 0.5 * (1.0 - 0.9 * (0.5 * net_phi).sin());
+    let w_locc = 0.5;
+
+    // Bohmian nodal-singularity-free core verification (reusing Signals.QuantumTrajectories & DFT)
+    let im_sq = 10.0_f64;
+    let naive_blowup_1e6 = im_sq / (1.0e-6_f64).powi(2); // 1e13 divergence!
+    let kahler_at_node = crate::quantum_trajectories::kahler_regularized_bohm_cushion(im_sq, 0.0, 0.0);
+    let kahler_at_w1 = crate::quantum_trajectories::kahler_regularized_bohm_cushion(im_sq, 1.0, 1.0);
+    let qfim_at_zero = crate::dft_plabic_vrc::projective_qfim_energy_from_ray_metric(1.0, 1.0, 0.0, 3.5);
+    let dual_saddle = crate::quantum_trajectories::dual_schubert_qfim_wormhole_cushion(
+        0.0, 2.0, 1.0, 1.0, 6.0, 1.0, 4.0, 0.5, 0.0,
+    );
+    // Sharoglazova-Klaers 3-channel evanescent speed law at core injection x = 0:
+    // hbar = 1, m = 1, E_abs = 2.5, J_0 = 1.5 => kappa_+ = sqrt(2), kappa_- = sqrt(8)
+    let kp = 2.0_f64.sqrt();
+    let km = 8.0_f64.sqrt();
+    let sk_v_sq = ((km + kp) / 2.0).powi(2) + ((km - kp) / 2.0).powi(2);
+    let sk_err = (sk_v_sq - 5.0).abs();
+    let stalled_dwell = crate::quantum_trajectories::evanescent_throat_stored_energy(1.0, 1.0, 0.01);
+    let reg_dwell = crate::quantum_trajectories::evanescent_throat_stored_energy(1.0, 1.0, 2.0);
+    let hay_orig_denom = 0.0_f64.powi(3) + r_s_sub * l_core * l_core;
+
+    Ok(QgEng5Audit {
+        hayward_r_s_crit_lp: r_s_crit,
+        hayward_r_ext_lp: r_ext,
+        hayward_extremal_lapse: ext_lapse,
+        hayward_extremal_deriv: ext_deriv,
+        hayward_sub_extremal_min_lapse: sub_min_lapse,
+        hayward_super_r_minus_lp: r_minus,
+        hayward_super_r_plus_lp: r_plus,
+        hayward_super_kappa_minus: kappa_minus,
+        hayward_super_kappa_plus: kappa_plus,
+        hayward_poisson_israel_kappa_ratio: kappa_minus / kappa_plus,
+        bmv_4branch_net_phase_rad: net_phi,
+        bmv_4branch_concurrence: conc,
+        bmv_4branch_reduced_purity: purity,
+        bmv_purity_identity_err: purity_err,
+        bmv_witness_v1_ideal: w_v1,
+        bmv_witness_v0_9: w_v09,
+        bmv_witness_classical_locc: w_locc,
+        bohm_naive_scalar_nodal_blowup_rho1e6: naive_blowup_1e6,
+        bohm_kahler_regularized_at_node: kahler_at_node,
+        bohm_kahler_regularized_at_w1: kahler_at_w1,
+        bohm_qfim_energy_at_zero_density: qfim_at_zero,
+        bohm_dual_schubert_saddle_cushion: dual_saddle,
+        bohm_sk_evanescent_speed_sq_at_0: sk_v_sq,
+        bohm_sk_evanescent_speed_err: sk_err,
+        bohm_stalled_dwell_energy_v1e2: stalled_dwell,
+        bohm_regularized_dwell_energy_v2: reg_dwell,
+        hayward_origin_denom_r_s2_l1: hay_orig_denom,
+    })
+}
+
 #[derive(Debug, Clone)]
 pub struct QGModelScorecardRow {
     pub model_name: String,
@@ -643,5 +780,31 @@ mod tests {
         assert!(rep.page_entropy_at_0.abs() < 1e-15);
         assert!(rep.page_entropy_at_1.abs() < 1e-15);
         assert!(rep.page_peak_closed_form_err < 1e-14);
+    }
+
+    #[test]
+    fn test_qg_eng5_hayward_extremal_cauchy_and_bmv_4branch() {
+        let rep = evaluate_qg_eng5_audit().expect("eng5 audit succeeds");
+        assert!((rep.hayward_r_s_crit_lp - 1.5 * 3.0_f64.sqrt()).abs() < 1e-14);
+        assert!(rep.hayward_extremal_lapse.abs() < 1e-14);
+        assert!(rep.hayward_extremal_deriv.abs() < 1e-14);
+        assert!(rep.hayward_sub_extremal_min_lapse > 0.0);
+        assert!(rep.hayward_super_r_minus_lp < rep.hayward_super_r_plus_lp);
+        assert!(rep.hayward_poisson_israel_kappa_ratio > 10.0);
+        assert!(rep.bmv_4branch_net_phase_rad > 0.3);
+        assert!(rep.bmv_purity_identity_err < 1e-15);
+        assert!(rep.bmv_witness_v1_ideal < rep.bmv_witness_v0_9);
+        assert!(rep.bmv_witness_v0_9 < rep.bmv_witness_classical_locc);
+
+        // Bohmian nodal-singularity-free core checks
+        assert!(rep.bohm_naive_scalar_nodal_blowup_rho1e6 > 9.9e12);
+        assert!((rep.bohm_kahler_regularized_at_node - 10.0).abs() < 1e-14);
+        assert!(rep.bohm_kahler_regularized_at_w1 > 0.0 && rep.bohm_kahler_regularized_at_w1 <= 10.0);
+        assert!(rep.bohm_qfim_energy_at_zero_density.abs() < 1e-15);
+        assert!((rep.bohm_dual_schubert_saddle_cushion - 5.0).abs() < 1e-14);
+        assert!(rep.bohm_sk_evanescent_speed_err < 1e-14);
+        assert!(rep.bohm_stalled_dwell_energy_v1e2 > 15.0);
+        assert!(rep.bohm_regularized_dwell_energy_v2 <= 15.0);
+        assert!((rep.hayward_origin_denom_r_s2_l1 - 2.0).abs() < 1e-15);
     }
 }

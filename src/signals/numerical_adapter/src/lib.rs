@@ -1812,6 +1812,41 @@ fn py_audit_qg_eng3_eng4<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng5<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_qg_eng5_audit().map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("hayward_r_s_crit_lp", rep.hayward_r_s_crit_lp)?;
+    d.set_item("hayward_r_ext_lp", rep.hayward_r_ext_lp)?;
+    d.set_item("hayward_extremal_lapse", rep.hayward_extremal_lapse)?;
+    d.set_item("hayward_extremal_deriv", rep.hayward_extremal_deriv)?;
+    d.set_item("hayward_sub_extremal_min_lapse", rep.hayward_sub_extremal_min_lapse)?;
+    d.set_item("hayward_super_r_minus_lp", rep.hayward_super_r_minus_lp)?;
+    d.set_item("hayward_super_r_plus_lp", rep.hayward_super_r_plus_lp)?;
+    d.set_item("hayward_super_kappa_minus", rep.hayward_super_kappa_minus)?;
+    d.set_item("hayward_super_kappa_plus", rep.hayward_super_kappa_plus)?;
+    d.set_item("hayward_poisson_israel_kappa_ratio", rep.hayward_poisson_israel_kappa_ratio)?;
+    d.set_item("bmv_4branch_net_phase_rad", rep.bmv_4branch_net_phase_rad)?;
+    d.set_item("bmv_4branch_concurrence", rep.bmv_4branch_concurrence)?;
+    d.set_item("bmv_4branch_reduced_purity", rep.bmv_4branch_reduced_purity)?;
+    d.set_item("bmv_purity_identity_err", rep.bmv_purity_identity_err)?;
+    d.set_item("bmv_witness_v1_ideal", rep.bmv_witness_v1_ideal)?;
+    d.set_item("bmv_witness_v0_9", rep.bmv_witness_v0_9)?;
+    d.set_item("bmv_witness_classical_locc", rep.bmv_witness_classical_locc)?;
+    d.set_item("bohm_naive_scalar_nodal_blowup_rho1e6", rep.bohm_naive_scalar_nodal_blowup_rho1e6)?;
+    d.set_item("bohm_kahler_regularized_at_node", rep.bohm_kahler_regularized_at_node)?;
+    d.set_item("bohm_kahler_regularized_at_w1", rep.bohm_kahler_regularized_at_w1)?;
+    d.set_item("bohm_qfim_energy_at_zero_density", rep.bohm_qfim_energy_at_zero_density)?;
+    d.set_item("bohm_dual_schubert_saddle_cushion", rep.bohm_dual_schubert_saddle_cushion)?;
+    d.set_item("bohm_sk_evanescent_speed_sq_at_0", rep.bohm_sk_evanescent_speed_sq_at_0)?;
+    d.set_item("bohm_sk_evanescent_speed_err", rep.bohm_sk_evanescent_speed_err)?;
+    d.set_item("bohm_stalled_dwell_energy_v1e2", rep.bohm_stalled_dwell_energy_v1e2)?;
+    d.set_item("bohm_regularized_dwell_energy_v2", rep.bohm_regularized_dwell_energy_v2)?;
+    d.set_item("hayward_origin_denom_r_s2_l1", rep.hayward_origin_denom_r_s2_l1)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -1934,6 +1969,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_eng1_eng2, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_eng3_eng4, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_eng5, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;

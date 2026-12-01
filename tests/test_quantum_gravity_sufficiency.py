@@ -8,6 +8,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
     TEST_DATA_CITATIONS,
     run_pyo3_and_mpmath_qg_eng1_eng2_audit,
     run_pyo3_and_mpmath_qg_eng3_eng4_audit,
+    run_pyo3_and_mpmath_qg_eng5_audit,
     run_pyo3_and_mpmath_qg_sufficiency_audit,
     verify_symbolic_quantum_gravity_sufficiency_identities,
 )
@@ -15,7 +16,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 23
+    assert len(results) == 26
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -78,3 +79,18 @@ def test_pyo3_and_mpmath_qg_eng3_eng4_audit():
     assert rep["sato_fd_max_err"] < 1e-15
     assert -270.0 < rep["solar_bh_log_correction_nats"] < -265.0
     assert 0.597 < rep["page_entropy_at_u_turn"] < 0.598
+
+
+def test_pyo3_and_mpmath_qg_eng5_audit():
+    rep = run_pyo3_and_mpmath_qg_eng5_audit()
+    assert 2.598 < rep["hayward_r_s_crit_lp"] < 2.599
+    assert 1.732 < rep["hayward_r_ext_lp"] < 1.733
+    assert rep["hayward_poisson_israel_kappa_ratio"] > 10.0
+    assert 0.31 < rep["bmv_4branch_net_phase_rad"] < 0.32
+    assert rep["bmv_witness_v0_9"] < 0.5
+    assert rep["bohm_naive_scalar_nodal_blowup_rho1e6"] > 9.9e12
+    assert abs(rep["bohm_kahler_regularized_at_node"] - 10.0) < 1e-14
+    assert abs(rep["bohm_qfim_energy_at_zero_density"]) < 1e-15
+    assert abs(rep["bohm_dual_schubert_saddle_cushion"] - 5.0) < 1e-14
+    assert rep["bohm_sk_evanescent_speed_err"] < 1e-14
+    assert rep["bohm_regularized_dwell_energy_v2"] <= 15.0 < rep["bohm_stalled_dwell_energy_v1e2"]

@@ -184,6 +184,35 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
     )
     results["sato_thermal_fermi_dirac_and_log_bh_deriv"] = (p_th == 0 and ds_qg_da == 0)
 
+    # 13. Loop 3 (QG-ENG-5): Hayward extremal double root & 4-branch BMV purity-concurrence identity
+    rs_crit_sym = sp.Rational(3, 2) * sp.sqrt(3) * l_core
+    r_ext_sym = sp.sqrt(3) * l_core
+    f_hay_ext = f_hay.subs(r_s, rs_crit_sym)
+    f_hay_ext_val = sp.simplify(f_hay_ext.subs(r, r_ext_sym))
+    f_hay_ext_deriv = sp.simplify(sp.diff(f_hay_ext, r).subs(r, r_ext_sym))
+    dphi_sym = sp.symbols("dphi_sym", real=True)
+    purity_sym = (1 + sp.cos(dphi_sym / 2) ** 2) / 2
+    purity_rhs_sym = 1 - sp.sin(dphi_sym / 2) ** 2 / 2
+    results["hayward_extremal_double_root_exact"] = (
+        f_hay_ext_val == 0 and f_hay_ext_deriv == 0
+    )
+    results["bmv_purity_concurrence_exact"] = (
+        sp.simplify(purity_sym - purity_rhs_sym) == 0
+    )
+
+    # 14. Bohmian nodal-singularity-free core audit (naive 1/rho^2 blowup vs Kahler regularization & QFIM=0 at rho=0)
+    im_sq_s, w_hs_s, det_w_s, rho0_s, g_fs_s = sp.symbols(
+        "im_sq_s w_hs_s det_w_s rho0_s g_fs_s", positive=True
+    )
+    naive_nodal = im_sq_s / rho0_s**2
+    kahler_reg = im_sq_s / (1 + w_hs_s + det_w_s**2) ** 2
+    qfim_ray_energy = (hbar**2 / (2 * M)) * rho0_s * g_fs_s
+    results["bohmian_nodal_singularity_eliminated_by_kahler_qfim"] = (
+        sp.limit(naive_nodal, rho0_s, 0, "+") == sp.oo
+        and sp.simplify(kahler_reg.subs({w_hs_s: 0, det_w_s: 0}) - im_sq_s) == 0
+        and qfim_ray_energy.subs(rho0_s, 0) == 0
+    )
+
     return results
 
 
@@ -286,4 +315,40 @@ def run_pyo3_and_mpmath_qg_eng3_eng4_audit() -> dict[str, object]:
     assert abs(rep["page_entropy_at_u_turn"] - float(s_peak_mp)) < 1e-14
     assert abs(rep["page_entropy_at_0"]) < 1e-15
     assert abs(rep["page_entropy_at_1"]) < 1e-15
+    return rep
+
+
+def run_pyo3_and_mpmath_qg_eng5_audit() -> dict[str, object]:
+    """Cross-verify Loop 3 (`QG-ENG-5`) Rust/PyO3 audit against 45-digit `mpmath`."""
+    rep = sna.py_audit_qg_eng5()
+    mp.mp.dps = 45
+    rs_crit_mp = mp.mpf(3) * mp.sqrt(3) / 2
+    assert abs(rep["hayward_r_s_crit_lp"] - float(rs_crit_mp)) < 1e-14
+    assert abs(rep["hayward_extremal_lapse"]) < 1e-14
+    assert abs(rep["hayward_extremal_deriv"]) < 1e-14
+    assert rep["hayward_sub_extremal_min_lapse"] > 0.0
+
+    # Verify both cubic roots r_- and r_+ solve r^3 - 10 r^2 + 10 = 0 to < 1e-13
+    for key in ("hayward_super_r_minus_lp", "hayward_super_r_plus_lp"):
+        rv = mp.mpf(rep[key])
+        assert abs(rv**3 - 10 * rv**2 + 10) < 1e-12
+
+    hbar = mp.mpf("1.054571817e-34")
+    G = mp.mpf("6.67430e-11")
+    m2_tau = mp.mpf("1e-28") * mp.mpf("2.5")
+    phi_net_mp = (G * m2_tau / hbar) * (
+        1 / mp.mpf("200e-6") + 1 / mp.mpf("700e-6") - 2 / mp.mpf("450e-6")
+    )
+    assert abs(rep["bmv_4branch_net_phase_rad"] - float(phi_net_mp)) < 1e-14
+    assert rep["bmv_purity_identity_err"] < 1e-15
+    assert rep["bmv_witness_v1_ideal"] < rep["bmv_witness_v0_9"] < 0.5
+    assert rep["bohm_naive_scalar_nodal_blowup_rho1e6"] > 9.9e12
+    assert abs(rep["bohm_kahler_regularized_at_node"] - 10.0) < 1e-14
+    assert abs(rep["bohm_kahler_regularized_at_w1"] - 10.0 / 9.0) < 1e-14
+    assert abs(rep["bohm_qfim_energy_at_zero_density"]) < 1e-15
+    assert abs(rep["bohm_dual_schubert_saddle_cushion"] - 5.0) < 1e-14
+    assert rep["bohm_sk_evanescent_speed_err"] < 1e-14
+    assert rep["bohm_stalled_dwell_energy_v1e2"] > 15.0
+    assert rep["bohm_regularized_dwell_energy_v2"] <= 15.0
+    assert rep["hayward_origin_denom_r_s2_l1"] > 0.0
     return rep

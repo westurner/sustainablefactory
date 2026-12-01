@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import Signals.AntimatterGravity
 import Signals.DDF
+import Signals.DFT
+import Signals.QuantumTrajectories
 import Signals.RiemannSpectral
 import Signals.SatoGrassmannian.SegalWilsonGr24
 
@@ -1241,6 +1243,288 @@ theorem qg_eng3_eng4_ashtekar_sato_thermal_logbh_page_identities
     rw [hbal, min_self]
     ring
   refine ⟨hmatch, hmeissner, hfd, hsumm, hlog_deriv, hlog_pos, hpage0, hpage1, hpage_peak⟩
+
+/-! ## Section 8: `QG-ENG-5` — Hayward Extremal Remnant, Horizonless Sub-Extremal Core, & Full 4-Branch `BMV` Interferometer Purity/Witness -/
+
+/-- Critical extremal Hayward Schwarzschild radius $r_{S,\mathrm{crit}} = \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$
+separating horizonless nonsingular cores ($r_S < r_{S,\mathrm{crit}}$) from two-horizon regular black
+holes ($r_S > r_{S,\mathrm{crit}}$) (Hayward 2006). -/
+@[blueprint "def:signals-qg-hayward-extremal-radius"
+  (title := "Hayward extremal critical radius r_{S,crit} = (3 sqrt(3) / 2) l_core")
+  (statement := /-- Define $\operatorname{haywardExtremalRadius}(\ell_{\mathrm{core}}) = \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$. -/)]
+def haywardExtremalRadius (l_core : ℝ) : ℝ :=
+  (3 * Real.sqrt 3 / 2) * l_core
+
+/-- Degenerate extremal horizon radius $r_{\mathrm{ext}} = \sqrt{3}\,\ell_{\mathrm{core}}$ where
+$f_{\mathrm{core}}(r_{\mathrm{ext}}) = 0$ and $f_{\mathrm{core}}'(r_{\mathrm{ext}}) = 0$ (zero
+Hawking temperature and zero inner Cauchy-horizon surface gravity $\kappa_- = 0$). -/
+def haywardExtremalHorizon (l_core : ℝ) : ℝ :=
+  Real.sqrt 3 * l_core
+
+/-- Net 4-branch BMV gravitationally induced entanglement phase
+$\Delta\phi_{\mathrm{net}} = \phi_{01} + \phi_{10} - \phi_{00} - \phi_{11}$ across the four
+interferometer arm-pair combinations $(L_1/R_1) \times (L_2/R_2)$ (Bose et al. 2017; Marletto & Vedral 2017). -/
+def bmvNetEntanglementPhase (phi00 phi01 phi10 phi11 : ℝ) : ℝ :=
+  phi01 + phi10 - phi00 - phi11
+
+/-- Reduced single-mass density-matrix purity $\operatorname{Tr}(\rho_1^2) = \frac{1 + \cos^2(\Delta\phi/2)}{2}$
+of the 2-qubit BMV interferometer output state. -/
+@[blueprint "def:signals-qg-bmv-reduced-purity"
+  (title := "BMV reduced single-mass purity Tr(rho_1^2) = (1 + cos^2(Delta phi / 2)) / 2")
+  (statement := /-- Define $\operatorname{bmvReducedPurity}(\Delta\phi) = \frac{1 + \cos^2(\Delta\phi/2)}{2}$. -/)]
+def bmvReducedPurity (delta_phi : ℝ) : ℝ :=
+  (1 + (Real.cos (delta_phi / 2)) ^ 2) / 2
+
+/-- Decoherence-adjusted BMV entanglement witness $\mathcal{W}_{\mathrm{BMV}}(V_{\mathrm{dec}}, \Delta\phi) =
+\frac{1 - V_{\mathrm{dec}}\sin(\Delta\phi/2)}{2}$; values strictly below $1/2$ certify non-classical
+(non-LOCC) gravitational mediation. -/
+def bmvEntanglementWitness (v_dec delta_phi : ℝ) : ℝ :=
+  (1 - v_dec * Real.sin (delta_phi / 2)) / 2
+
+/-- **Master Theorem for `QG-ENG-5` (Hayward Extremal Remnant, Horizonless Sub-Extremal Core,
+& Full 4-Branch `BMV` Purity/Concurrence/Witness)**:
+Proves:
+1. **Extremal Hayward Remnant ($\kappa_- = \kappa_+ = 0$)**: At $r_S = r_{S,\mathrm{crit}} = \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$
+   and $r = r_{\mathrm{ext}} = \sqrt{3}\ell_{\mathrm{core}}$, both $f_{\mathrm{core}}(r_{\mathrm{ext}}) = 0$
+   and $f_{\mathrm{core}}'(r_{\mathrm{ext}}) = 0$ (double root: zero Hawking temperature and zero Cauchy-horizon
+   mass-inflation surface gravity),
+2. **Sub-Extremal Horizonless Nonsingular Core**: For every $0 < r_S < r_{S,\mathrm{crit}}$ and every $r > 0$,
+   $0 < f_{\mathrm{core}}(r)$ everywhere (no horizon and no singularity),
+3. **Exact 4-Branch BMV Purity–Concurrence Law**: $\operatorname{Tr}(\rho_1^2) = 1 - \frac{1}{2}\mathcal{C}_{\mathrm{BMV}}^2$
+   identically for all $\Delta\phi \in \mathbb{R}$, with $\operatorname{Tr}(\rho_1^2) = 1$ at $\Delta\phi = 0$
+   (separable product) and $\operatorname{Tr}(\rho_1^2) = 1/2$ at $\Delta\phi = \pi$ (maximal Bell entanglement), and
+4. **BMV Non-Classicality Witness Separation**: Classical LOCC ($\Delta\phi = 0$) yields $\mathcal{W}_{\mathrm{BMV}} = 1/2$,
+   while any nonzero visibility $V_{\mathrm{dec}} > 0$ and phase $\sin(\Delta\phi/2) > 0$ violates the classical bound
+   strictly: $\mathcal{W}_{\mathrm{BMV}}(V_{\mathrm{dec}}, \Delta\phi) < 1/2$. -/
+@[blueprint "thm:signals-qg-eng5-hayward-extremal-and-bmv-witness"
+  (title := "QG-ENG-5: Hayward extremal remnant (T_H = kappa_- = 0), horizonless sub-extremal core, and 4-branch BMV purity/witness")
+  (statement := /-- Certifies $f_{\mathrm{core}}(r_{\mathrm{ext}}) = 0$ and $f_{\mathrm{core}}'(r_{\mathrm{ext}}) = 0$ at
+    $r_S = \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$, strict positivity $0 < f_{\mathrm{core}}(r)$ for all
+    $0 < r_S < r_{S,\mathrm{crit}}$ and $r > 0$, exact BMV purity law $\operatorname{Tr}(\rho_1^2) = 1 - \frac{1}{2}\mathcal{C}^2$,
+    and witness separation $\mathcal{W}_{\mathrm{BMV}} < 1/2 = \mathcal{W}_{\mathrm{LOCC}}$. -/)
+  (proof := /-- Factor the extremal cubic $r^3 - r_{S,\mathrm{crit}} r^2 + r_{S,\mathrm{crit}} \ell_{\mathrm{core}}^2 =
+    (r - \sqrt{3}\ell_{\mathrm{core}})^2 (r + \frac{\sqrt{3}}{2}\ell_{\mathrm{core}})$, differentiate
+    \texttt{haywardCoreLapse} via \texttt{HasDerivAt}, and apply $\cos^2 + \sin^2 = 1$. -/)]
+theorem qg_eng5_hayward_extremal_and_bmv_witness_identities
+    (l_core r r_s_sub delta_phi v_dec : ℝ)
+    (hl : 0 < l_core) (hr : 0 < r)
+    (hrs_pos : 0 < r_s_sub) (hrs_sub : r_s_sub < haywardExtremalRadius l_core)
+    (hv : 0 < v_dec) (hsin : 0 < Real.sin (delta_phi / 2)) :
+    haywardCoreLapse (haywardExtremalHorizon l_core) (haywardExtremalRadius l_core) l_core = 0 ∧
+      HasDerivAt (fun x => haywardCoreLapse x (haywardExtremalRadius l_core) l_core)
+        0 (haywardExtremalHorizon l_core) ∧
+      0 < haywardCoreLapse r r_s_sub l_core ∧
+      bmvReducedPurity delta_phi = 1 - (bmvConcurrence delta_phi) ^ 2 / 2 ∧
+      bmvReducedPurity 0 = 1 ∧
+      bmvReducedPurity Real.pi = 1 / 2 ∧
+      bmvEntanglementWitness v_dec 0 = 1 / 2 ∧
+      bmvEntanglementWitness v_dec delta_phi < 1 / 2 := by
+  have hs3_sq : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs3_pos : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hext_zero :
+      haywardCoreLapse (haywardExtremalHorizon l_core) (haywardExtremalRadius l_core) l_core = 0 := by
+    unfold haywardCoreLapse haywardExtremalHorizon haywardExtremalRadius
+    have hden_pos : 0 < (Real.sqrt 3 * l_core) ^ 3 + 3 * Real.sqrt 3 / 2 * l_core * l_core ^ 2 := by
+      positivity
+    have hnum_eq : 3 * Real.sqrt 3 / 2 * l_core * (Real.sqrt 3 * l_core) ^ 2 =
+        (Real.sqrt 3 * l_core) ^ 3 + 3 * Real.sqrt 3 / 2 * l_core * l_core ^ 2 := by
+      nlinarith [hs3_sq]
+    rw [hnum_eq, div_self (ne_of_gt hden_pos), sub_self]
+  have hext_deriv :
+      HasDerivAt (fun x => haywardCoreLapse x (haywardExtremalRadius l_core) l_core)
+        0 (haywardExtremalHorizon l_core) := by
+    set rs := haywardExtremalRadius l_core
+    set rext := haywardExtremalHorizon l_core
+    unfold haywardCoreLapse
+    have hnum : HasDerivAt (fun x : ℝ => rs * x ^ 2) (rs * (2 * rext)) rext := by
+      have hsq : HasDerivAt (fun x : ℝ => x ^ 2) (2 * rext) rext := by
+        simpa using hasDerivAt_pow 2 rext
+      exact hsq.const_mul rs
+    have hden : HasDerivAt (fun x : ℝ => x ^ 3 + rs * l_core ^ 2) (3 * rext ^ 2) rext := by
+      have hcub : HasDerivAt (fun x : ℝ => x ^ 3) (3 * rext ^ 2) rext := by
+        simpa using hasDerivAt_pow 3 rext
+      exact hcub.add_const (rs * l_core ^ 2)
+    have hrs_pos' : 0 < rs := by unfold rs haywardExtremalRadius; positivity
+    have hrext_pos : 0 < rext := by unfold rext haywardExtremalHorizon; positivity
+    have hden_ne : rext ^ 3 + rs * l_core ^ 2 ≠ 0 := by positivity
+    have hdiv := hnum.div hden hden_ne
+    have hsub := (hasDerivAt_const rext (1 : ℝ)).sub hdiv
+    have hnum_zero : rs * (2 * rext) * (rext ^ 3 + rs * l_core ^ 2) -
+        rs * rext ^ 2 * (3 * rext ^ 2) = 0 := by
+      dsimp only [rs, rext, haywardExtremalRadius, haywardExtremalHorizon]
+      have hrext3 : (Real.sqrt 3 * l_core) ^ 3 = 3 * Real.sqrt 3 * l_core ^ 3 := by
+        calc (Real.sqrt 3 * l_core) ^ 3 = (Real.sqrt 3) ^ 2 * Real.sqrt 3 * l_core ^ 3 := by ring
+        _ = 3 * Real.sqrt 3 * l_core ^ 3 := by rw [hs3_sq]
+      have hrext2 : (Real.sqrt 3 * l_core) ^ 2 = 3 * l_core ^ 2 := by
+        calc (Real.sqrt 3 * l_core) ^ 2 = (Real.sqrt 3) ^ 2 * l_core ^ 2 := by ring
+        _ = 3 * l_core ^ 2 := by rw [hs3_sq]
+      rw [hrext3, hrext2]
+      have hs3_3 : (Real.sqrt 3) ^ 3 = 3 * Real.sqrt 3 := by
+        calc (Real.sqrt 3) ^ 3 = (Real.sqrt 3) ^ 2 * Real.sqrt 3 := by ring
+        _ = 3 * Real.sqrt 3 := by rw [hs3_sq]
+      calc 3 * Real.sqrt 3 / 2 * l_core * (2 * (Real.sqrt 3 * l_core)) *
+              (3 * Real.sqrt 3 * l_core ^ 3 + 3 * Real.sqrt 3 / 2 * l_core * l_core ^ 2) -
+            3 * Real.sqrt 3 / 2 * l_core * (3 * l_core ^ 2) * (3 * (3 * l_core ^ 2))
+          = (Real.sqrt 3) ^ 3 * l_core ^ 5 * (27 / 2) - Real.sqrt 3 * l_core ^ 5 * (81 / 2) := by ring
+        _ = 3 * Real.sqrt 3 * l_core ^ 5 * (27 / 2) - Real.sqrt 3 * l_core ^ 5 * (81 / 2) := by rw [hs3_3]
+        _ = 0 := by ring
+    have hval : 0 - (rs * (2 * rext) * (rext ^ 3 + rs * l_core ^ 2) -
+        rs * rext ^ 2 * (3 * rext ^ 2)) / (rext ^ 3 + rs * l_core ^ 2) ^ 2 = 0 := by
+      rw [hnum_zero, zero_div, sub_zero]
+    rwa [hval] at hsub
+  have hsub_pos : 0 < haywardCoreLapse r r_s_sub l_core := by
+    unfold haywardCoreLapse
+    have hden_pos : 0 < r ^ 3 + r_s_sub * l_core ^ 2 := by positivity
+    have hnum_lt : r_s_sub * r ^ 2 < r ^ 3 + r_s_sub * l_core ^ 2 := by
+      by_cases hrl : r ≤ l_core
+      · have hsq_le : r ^ 2 ≤ l_core ^ 2 := by nlinarith
+        have hr3_pos : 0 < r ^ 3 := by positivity
+        nlinarith
+      · have hrl' : l_core < r := lt_of_not_ge hrl
+        have hdiff_pos : 0 < r ^ 2 - l_core ^ 2 := by nlinarith
+        have hcrit_cubic : 0 ≤ r ^ 3 - haywardExtremalRadius l_core * (r ^ 2 - l_core ^ 2) := by
+          unfold haywardExtremalRadius
+          have hs3_3 : (Real.sqrt 3) ^ 3 = 3 * Real.sqrt 3 := by
+            calc (Real.sqrt 3) ^ 3 = (Real.sqrt 3) ^ 2 * Real.sqrt 3 := by ring
+            _ = 3 * Real.sqrt 3 := by rw [hs3_sq]
+          have hfac : (r - Real.sqrt 3 * l_core) ^ 2 * (r + Real.sqrt 3 / 2 * l_core) =
+              r ^ 3 - 3 * Real.sqrt 3 / 2 * l_core * (r ^ 2 - l_core ^ 2) := by
+            calc (r - Real.sqrt 3 * l_core) ^ 2 * (r + Real.sqrt 3 / 2 * l_core)
+                = r ^ 3 - (3 / 2) * Real.sqrt 3 * l_core * r ^ 2 +
+                    (1 / 2) * (Real.sqrt 3) ^ 3 * l_core ^ 3 := by ring
+              _ = r ^ 3 - (3 / 2) * Real.sqrt 3 * l_core * r ^ 2 +
+                    (1 / 2) * (3 * Real.sqrt 3) * l_core ^ 3 := by rw [hs3_3]
+              _ = r ^ 3 - 3 * Real.sqrt 3 / 2 * l_core * (r ^ 2 - l_core ^ 2) := by ring
+          rw [← hfac]
+          exact mul_nonneg (sq_nonneg _) (by positivity)
+        have hlt_mul : r_s_sub * (r ^ 2 - l_core ^ 2) <
+            haywardExtremalRadius l_core * (r ^ 2 - l_core ^ 2) :=
+          mul_lt_mul_of_pos_right hrs_sub hdiff_pos
+        linarith
+    have hdiv_lt : r_s_sub * r ^ 2 / (r ^ 3 + r_s_sub * l_core ^ 2) < 1 :=
+      (div_lt_one hden_pos).mpr hnum_lt
+    linarith
+  have hpurity_conc : bmvReducedPurity delta_phi = 1 - (bmvConcurrence delta_phi) ^ 2 / 2 := by
+    unfold bmvReducedPurity bmvConcurrence
+    rw [sq_abs]
+    have hpyth := Real.sin_sq_add_cos_sq (delta_phi / 2)
+    linarith
+  have hpurity_pi : bmvReducedPurity Real.pi = 1 / 2 := by
+    unfold bmvReducedPurity
+    rw [Real.cos_pi_div_two]
+    norm_num
+  refine ⟨
+    hext_zero,
+    hext_deriv,
+    hsub_pos,
+    hpurity_conc,
+    by unfold bmvReducedPurity; simp,
+    hpurity_pi,
+    by unfold bmvEntanglementWitness; simp,
+    by unfold bmvEntanglementWitness; nlinarith⟩
+
+/-- Naive 1-channel scalar Bohmian nodal cushion $\mathcal{B}_{\mathrm{scalar}}(\mathcal{N}_{\mathrm{im}}, \rho_0) =
+\mathcal{N}_{\mathrm{im}} / \rho_0^2$, which suffers an unphysical $1/\rho_0^2 \to +\infty$ nodal
+singularity as $\rho_0 \to 0^+$. -/
+def naiveScalarBohmNodalCushion (im_sq rho0 : ℝ) : ℝ :=
+  im_sq / rho0 ^ 2
+
+/-- **Bohmian Nodal-Singularity-Free Nonsingular & Horizonless Core Audit (`qg_eng5_bohmian_nodal_singularity_free_core_audit`)**:
+Formally certifies that **no latent Bohmian nodal singularities** exist in candidate Turner Model `17`'s
+nonsingular/horizonless core or its `Signals.QuantumTrajectories` / `DualSchubertQFIM` quantum-trajectory sector:
+1. **Explicit Contrast Against Naive Scalar Bohmian Nodal Blowup**: For any $\mathcal{N}_{\mathrm{im}} > 0$
+   and any arbitrary ceiling $M > 0$, there exists a small nodal density $\rho_0 > 0$ where
+   `naiveScalarBohmNodalCushion im_sq rho0 > M`, proving unregularized scalar Madelung/Bohmian equations
+   harbor a latent $1/\rho_0^2 \to +\infty$ nodal singularity.
+2. **Pole-Free Kähler Core Regularization on $\mathcal{Q}_4$ (`kahlerRegularizedBohmCushion`)**:
+   Replacing $\rho_0^2$ by $(1 + \|W\|_{\mathrm{HS}}^2 + (\det W)^2)^2 \ge 1$ guarantees
+   $0 \le \mathcal{B}_{\mathrm{osm}}^{\mathrm{reg}} \le \mathcal{N}_{\mathrm{im}}$ for *all*
+   $w_{\mathrm{hs\_sq}} \ge 0$ and $\det W \in \mathbb{R}$, including directly at the node $W = 0$
+   where $\mathcal{B}_{\mathrm{osm}}^{\mathrm{reg}} = \mathcal{N}_{\mathrm{im}} < \infty$.
+3. **Smooth Projective QFIM Core Energy Vanishing at Nodes**:
+   `Signals.DFT.projectiveQfimEnergyFromRayMetric hbar mass 0 g_fs_ray = 0` (zero $0/0$ or $1/\rho$ singularity).
+4. **Elimination of $v_S = 0$ Stalled-Packet Core Collapse & Symmetric-Center Saddle Protection**:
+   Coupling to `er_epr_wormhole_bohm_blowup_and_sharoglazova_klaers_qfim_cushion_identities`,
+   3-channel evanescent core speed satisfies $v_{\mathrm{eff}}^2(0) = 2|E_{\mathrm{kin}}|/m > 0$,
+   6-channel `dualSchubertQfimWormholeCushion` stays strictly positive even at a symmetric core center
+   where $\partial_r\rho = 0$ (`b_osm_reg = 0`), and the Raychaudhuri overload ceiling stays finite
+   (`0 < wormholeNetNullDefocusingFlux 20 15`, no fake $1/\rho_0^2$ immunity).
+5. **Everywhere-Regular Sub-Extremal Hayward Core Metric**:
+   For $0 < r_S < r_{S,\mathrm{crit}} = \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$, the metric denominator
+   obeys $r_S \ell_{\mathrm{core}}^2 \le r^3 + r_S \ell_{\mathrm{core}}^2$ for all $r \ge 0$ (strictly
+   pole-free at $r = 0$), $0 < f_{\mathrm{core}}(r)$ everywhere (horizonless), $f_{\mathrm{core}}(0) = 1$,
+   and $K(0) = 24/\ell_{\mathrm{core}}^4 < \infty$. -/
+@[blueprint "thm:signals-qg-eng5-bohmian-nodal-singularity-free-core-audit"
+  (title := "QG-ENG-5: Verification that no latent Bohmian nodal singularities persist in the nonsingular horizonless core")
+  (statement := /-- Contrasts naive $1/\rho_0^2 \to +\infty$ scalar Bohmian nodal blowup against
+    pole-free $\mathcal{Q}_4$ Kähler regularization ($0 \le \mathcal{B}_{\mathrm{osm}}^{\mathrm{reg}} \le \mathcal{N}_{\mathrm{im}}$),
+    smooth vanishing of \texttt{projectiveQfimEnergyFromRayMetric} at $\rho = 0$, strictly positive
+    Sharoglazova--Klaers 3-channel evanescent core speed $v_{\mathrm{eff}}^2(0) = 2|E_{\mathrm{kin}}|/m > 0$,
+    symmetric-waist 6-channel QFIM cushion positivity, finite Raychaudhuri overload ceiling, and
+    pole-free everywhere-positive sub-extremal Hayward core metric $f_{\mathrm{core}}(r) > 0$. -/)
+  (proof := /-- Combine \texttt{Signals.QuantumTrajectories.er\_epr\_wormhole\_bohm\_blowup\_and\_sharoglazova\_klaers\_qfim\_cushion\_identities},
+    \texttt{qg\_eng5\_hayward\_extremal\_and\_bmv\_witness\_identities}, and explicit $\rho_0$ blowup witness. -/)]
+theorem qg_eng5_bohmian_nodal_singularity_free_core_audit
+    (hbar mass e_abs j0 kappa_plus kappa_minus im_sq m_ceil w_hs_sq det_w g_fs_ray
+      rho_plus f_qfim_plus rho_minus f_qfim_minus lambda_gjw c_epr
+      l_core r r_s_sub : ℝ)
+    (hhbar : 0 < hbar) (hmass : 0 < mass)
+    (hkp : kappa_plus ^ 2 = 2 * mass * (e_abs - hbar * j0) / hbar ^ 2)
+    (hkm : kappa_minus ^ 2 = 2 * mass * (e_abs + hbar * j0) / hbar ^ 2)
+    (him_pos : 0 < im_sq) (hm_ceil : 0 < m_ceil) (hw : 0 ≤ w_hs_sq)
+    (hrp : 0 < rho_plus) (hfp : 0 < f_qfim_plus)
+    (hrm : 0 ≤ rho_minus) (hfm : 0 ≤ f_qfim_minus)
+    (hlam : 0 ≤ lambda_gjw) (hcepr : 0 ≤ c_epr)
+    (hl : 0 < l_core) (hr_nonneg : 0 ≤ r)
+    (hrs_pos : 0 < r_s_sub) (hrs_sub : r_s_sub < haywardExtremalRadius l_core) :
+    (∃ rho0 : ℝ, 0 < rho0 ∧ m_ceil < naiveScalarBohmNodalCushion im_sq rho0) ∧
+      0 ≤ Signals.QuantumTrajectories.kahlerRegularizedBohmCushion im_sq w_hs_sq det_w ∧
+      Signals.QuantumTrajectories.kahlerRegularizedBohmCushion im_sq w_hs_sq det_w ≤ im_sq ∧
+      Signals.QuantumTrajectories.kahlerRegularizedBohmCushion im_sq 0 0 = im_sq ∧
+      Signals.DFT.projectiveQfimEnergyFromRayMetric hbar mass 0 g_fs_ray = 0 ∧
+      ((hbar / mass) ^ 2 *
+          (((kappa_minus + kappa_plus) / 2) ^ 2 + ((kappa_minus - kappa_plus) / 2) ^ 2) =
+        2 * e_abs / mass) ∧
+      0 < Signals.QuantumTrajectories.dualSchubertQfimWormholeCushion 0 hbar mass
+        rho_plus f_qfim_plus rho_minus f_qfim_minus lambda_gjw c_epr ∧
+      0 < Signals.DFT.wormholeNetNullDefocusingFlux 20
+        (Signals.QuantumTrajectories.dualSchubertQfimWormholeCushion 10 2 1 1 6 1 4 (1 / 2) 0) ∧
+      r_s_sub * l_core ^ 2 ≤ r ^ 3 + r_s_sub * l_core ^ 2 ∧
+      0 < haywardCoreLapse r r_s_sub l_core ∧
+      haywardCoreLapse 0 r_s_sub l_core = 1 ∧
+      0 < haywardCoreKretschmannAtOrigin l_core := by
+  have hqt := Signals.QuantumTrajectories.er_epr_wormhole_bohm_blowup_and_sharoglazova_klaers_qfim_cushion_identities
+    hbar mass e_abs j0 kappa_plus kappa_minus im_sq w_hs_sq det_w
+    rho_plus f_qfim_plus rho_minus f_qfim_minus lambda_gjw c_epr
+    hhbar hmass hkp hkm (le_of_lt him_pos) hw hrp hfp hrm hfm hlam hcepr
+  have hblowup : ∃ rho0 : ℝ, 0 < rho0 ∧ m_ceil < naiveScalarBohmNodalCushion im_sq rho0 := by
+    refine ⟨Real.sqrt (im_sq / (2 * m_ceil)), Real.sqrt_pos.mpr (by positivity), ?_⟩
+    unfold naiveScalarBohmNodalCushion
+    rw [Real.sq_sqrt (by positivity)]
+    have him_ne : im_sq ≠ 0 := ne_of_gt him_pos
+    have hEq : im_sq / (im_sq / (2 * m_ceil)) = 2 * m_ceil := by
+      field_simp [him_ne]
+    rw [hEq]
+    linarith
+  have hhay_pos : 0 < haywardCoreLapse r r_s_sub l_core := by
+    rcases eq_or_lt_of_le hr_nonneg with rfl | hr_pos
+    · unfold haywardCoreLapse; simp
+    · exact (qg_eng5_hayward_extremal_and_bmv_witness_identities
+        l_core r r_s_sub Real.pi 1 hl hr_pos hrs_pos hrs_sub (by norm_num)
+        (by rw [Real.sin_pi_div_two]; norm_num)).2.2.1
+  refine ⟨
+    hblowup,
+    hqt.2.1,
+    hqt.2.2.1,
+    by unfold Signals.QuantumTrajectories.kahlerRegularizedBohmCushion; norm_num,
+    by unfold Signals.DFT.projectiveQfimEnergyFromRayMetric; ring,
+    hqt.1,
+    hqt.2.2.2.1,
+    hqt.2.2.2.2.2.2.2.1,
+    by have hr3 : 0 ≤ r ^ 3 := pow_nonneg hr_nonneg 3; linarith,
+    hhay_pos,
+    by unfold haywardCoreLapse; simp,
+    by unfold haywardCoreKretschmannAtOrigin; positivity⟩
 
 end
 

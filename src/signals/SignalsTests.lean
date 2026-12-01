@@ -10030,4 +10030,45 @@ example (beta_inv_T omega S0 beta_rad : ℝ)
     (by norm_num) (by norm_num) hbetaT homega (by norm_num) hbetaR
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
 
+example (l_core r : ℝ) (hl : 0 < l_core) (hr : 0 < r) :
+    Signals.QuantumGravitySufficiency.haywardCoreLapse
+        (Signals.QuantumGravitySufficiency.haywardExtremalHorizon l_core)
+        (Signals.QuantumGravitySufficiency.haywardExtremalRadius l_core) l_core = 0 ∧
+      0 < Signals.QuantumGravitySufficiency.haywardCoreLapse r l_core l_core ∧
+      Signals.QuantumGravitySufficiency.bmvReducedPurity Real.pi = 1 / 2 ∧
+      Signals.QuantumGravitySufficiency.bmvEntanglementWitness (9 / 10) Real.pi < 1 / 2 := by
+  have hlt : l_core < Signals.QuantumGravitySufficiency.haywardExtremalRadius l_core := by
+    unfold Signals.QuantumGravitySufficiency.haywardExtremalRadius
+    have hs3 : (1 : ℝ) < Real.sqrt 3 := by
+      have h1 : Real.sqrt 1 < Real.sqrt 3 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+      simpa using h1
+    nlinarith
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_hayward_extremal_and_bmv_witness_identities
+    l_core r l_core Real.pi (9 / 10) hl hr hl hlt (by norm_num) (by rw [Real.sin_pi_div_two]; norm_num)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+example (w_hs_sq det_w g_fs_ray : ℝ) (hw : 0 ≤ w_hs_sq) :
+    0 ≤ Signals.QuantumTrajectories.kahlerRegularizedBohmCushion 10 w_hs_sq det_w ∧
+      Signals.QuantumTrajectories.kahlerRegularizedBohmCushion 10 w_hs_sq det_w ≤ 10 ∧
+      Signals.DFT.projectiveQfimEnergyFromRayMetric 1 1 0 g_fs_ray = 0 ∧
+      0 < Signals.QuantumTrajectories.dualSchubertQfimWormholeCushion 0 1 1 1 6 1 4 (1 / 2) 0 ∧
+      0 < Signals.QuantumGravitySufficiency.haywardCoreLapse 0 2 1 := by
+  have hlt : (2 : ℝ) < Signals.QuantumGravitySufficiency.haywardExtremalRadius 1 := by
+    unfold Signals.QuantumGravitySufficiency.haywardExtremalRadius
+    have hs3 : (17 / 10 : ℝ) < Real.sqrt 3 := by
+      have hsq : ((17 / 10 : ℝ) ^ 2) < 3 := by norm_num
+      have h1 : Real.sqrt ((17 / 10 : ℝ) ^ 2) < Real.sqrt 3 := Real.sqrt_lt_sqrt (by norm_num) hsq
+      rwa [Real.sqrt_sq (by norm_num)] at h1
+    nlinarith
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_bohmian_nodal_singularity_free_core_audit
+    1 1 (5 / 2) (3 / 2) (Real.sqrt 2) (Real.sqrt 8) 10 1000 w_hs_sq det_w g_fs_ray
+    1 6 1 4 (1 / 2) 0 1 0 2
+    (by norm_num) (by norm_num)
+    (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
+    (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
+    (by norm_num) (by norm_num) hw
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hlt
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1⟩
+
 end SignalsTests
