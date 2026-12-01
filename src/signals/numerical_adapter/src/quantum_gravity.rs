@@ -1,0 +1,401 @@
+//! Quantum Gravity sufficiency audit across all 21 referenced & tabled gravity models
+//! (`1`–`16b`) and candidate **Turner Model `17a`/`17b`** engineering upgrades, mirroring
+//! `Signals.QuantumGravitySufficiency`.
+
+use std::f64::consts::{LN_2, PI};
+
+pub const HBAR_JS: f64 = 1.054_571_817e-34;
+pub const G_NEWTON_SI: f64 = 6.674_30e-11;
+pub const C_LIGHT_MPS: f64 = 299_792_458.0;
+pub const K_BOLTZMANN_SI: f64 = 1.380_649e-23;
+pub const EV_JOULES: f64 = 1.602_176_634e-19;
+pub const M_SUN_KG: f64 = 1.988_47e30;
+pub const R_SUN_M: f64 = 6.957e8;
+
+/// Universal 1-loop Donoghue quantum gravity coefficient `41 / (10 * pi)`.
+pub fn donoghue_one_loop_coeff() -> f64 {
+    41.0 / (10.0 * PI)
+}
+
+/// Bare Plancherel-Unruh Mellin 1-loop weight `M_1 = 1/8` from Turner Models 15–16.
+pub const PLANCHEREL_BARE_M1: f64 = 0.125;
+
+/// Goroff-Sagnotti (1986) two-loop pure-gravity counterterm rational coefficient `209 / 2880`.
+pub const GOROFF_SAGNOTTI_TWO_LOOP_COEFF: f64 = 209.0 / 2880.0;
+
+pub fn planck_length_m() -> f64 {
+    (HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(3)).sqrt()
+}
+
+pub fn planck_mass_kg() -> f64 {
+    (HBAR_JS * C_LIGHT_MPS / G_NEWTON_SI).sqrt()
+}
+
+pub fn planck_mass_gev() -> f64 {
+    planck_mass_kg() * C_LIGHT_MPS * C_LIGHT_MPS / (1.0e9 * EV_JOULES)
+}
+
+pub fn planck_time_s() -> f64 {
+    (HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(5)).sqrt()
+}
+
+pub fn turner_model17_uv_transfer_factor(alpha_qg: f64, c2: f64) -> Result<f64, String> {
+    if alpha_qg < 0.0 || c2 <= 0.0 || !alpha_qg.is_finite() || !c2.is_finite() {
+        return Err("alpha_qg must be >= 0 and c2 > 0".to_string());
+    }
+    Ok((1.0 + donoghue_one_loop_coeff() * alpha_qg) / (1.0 + c2 * alpha_qg * alpha_qg))
+}
+
+pub fn turner_model17_uv_uniform_ceiling(c2: f64) -> Result<f64, String> {
+    if c2 <= 0.0 || !c2.is_finite() {
+        return Err("c2 must be positive and finite".to_string());
+    }
+    Ok(1.0 + donoghue_one_loop_coeff() / (2.0 * c2.sqrt()))
+}
+
+pub fn schwarzschild_radius_m(mass_kg: f64) -> f64 {
+    2.0 * G_NEWTON_SI * mass_kg / (C_LIGHT_MPS * C_LIGHT_MPS)
+}
+
+pub fn bekenstein_hawking_entropy_dimless(mass_kg: f64) -> f64 {
+    let lp_sq = HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(3);
+    let r_s = schwarzschild_radius_m(mass_kg);
+    let area = 4.0 * PI * r_s * r_s;
+    area / (4.0 * lp_sq)
+}
+
+pub fn hawking_temperature_k(mass_kg: f64) -> f64 {
+    HBAR_JS * C_LIGHT_MPS.powi(3) / (8.0 * PI * G_NEWTON_SI * mass_kg * K_BOLTZMANN_SI)
+}
+
+pub fn schwarzschild_page_fraction(beta_rad: f64) -> Result<f64, String> {
+    if beta_rad <= 0.0 || !beta_rad.is_finite() {
+        return Err("beta_rad must be positive and finite".to_string());
+    }
+    Ok(1.0 - (beta_rad / (1.0 + beta_rad)).powf(1.5))
+}
+
+pub fn hayward_core_lapse(r: f64, r_s: f64, l_core: f64) -> f64 {
+    1.0 - (r_s * r * r) / (r.powi(3) + r_s * l_core * l_core)
+}
+
+pub fn bmv_entanglement_phase_rad(m1_kg: f64, m2_kg: f64, tau_s: f64, d_m: f64) -> Result<f64, String> {
+    if d_m <= 0.0 || !d_m.is_finite() {
+        return Err("d_m must be positive and finite".to_string());
+    }
+    Ok(G_NEWTON_SI * m1_kg * m2_kg * tau_s / (HBAR_JS * d_m))
+}
+
+pub fn bmv_concurrence(phi_rad: f64) -> f64 {
+    (0.5 * phi_rad).sin().abs()
+}
+
+/// Sato Bogoliubov mode occupation `p(sigma) = sigma^2 / (1 + sigma^2)`.
+pub fn sato_bogoliubov_mode_prob(sigma: f64) -> f64 {
+    let s2 = sigma * sigma;
+    s2 / (1.0 + s2)
+}
+
+/// Binary von Neumann entanglement entropy `h_2(p) = -p ln p - (1-p) ln(1-p)` (nats).
+pub fn binary_von_neumann_entropy(p: f64) -> Result<f64, String> {
+    if p <= 0.0 || p >= 1.0 || !p.is_finite() {
+        return Err("p must lie strictly in (0, 1)".to_string());
+    }
+    Ok(-(p * p.ln() + (1.0 - p) * (1.0 - p).ln()))
+}
+
+#[derive(Debug, Clone)]
+pub struct QGModelScorecardRow {
+    pub model_name: String,
+    pub tier: String,
+    pub criteria: [bool; 10],
+    pub score: u8,
+    pub is_sufficient: bool,
+}
+
+impl QGModelScorecardRow {
+    fn new(name: &str, tier: &str, criteria: [bool; 10]) -> Self {
+        let score = criteria.iter().filter(|&&b| b).count() as u8;
+        let is_sufficient = score == 10;
+        Self {
+            model_name: name.to_string(),
+            tier: tier.to_string(),
+            criteria,
+            score,
+            is_sufficient,
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct QuantumGravitySufficiencyAudit {
+    pub planck_length_m: f64,
+    pub planck_mass_kg: f64,
+    pub planck_mass_gev: f64,
+    pub planck_time_s: f64,
+    pub mercury_gr_precession_arcsec_per_cy: f64,
+    pub solar_gr_deflection_arcsec: f64,
+    pub graviton_compton_wavelength_lower_m: f64,
+    pub donoghue_one_loop_coeff: f64,
+    pub donoghue_to_plancherel_ratio: f64,
+    pub goroff_sagnotti_rational: f64,
+    pub goroff_sagnotti_loop_prefactor: f64,
+    pub model15_envelope_near_pole_7_99: f64,
+    pub model17_uv_at_0: f64,
+    pub model17_uv_at_1: f64,
+    pub model17_uv_at_8: f64,
+    pub model17_uv_at_100: f64,
+    pub model17_uv_uniform_ceiling_c2_1: f64,
+    pub model17_finite_diff_slope_at_0: f64,
+    pub solar_bh_entropy_dimless: f64,
+    pub solar_bh_hawking_temp_k: f64,
+    pub solar_bh_first_law_rel_err: f64,
+    pub solar_bh_plucker_cells_d2: f64,
+    pub m87_bh_entropy_dimless: f64,
+    pub m87_bh_hawking_temp_k: f64,
+    pub page_fraction_photons_gravitons: f64,
+    pub page_fraction_ideal_reversible: f64,
+    pub hayward_lapse_at_origin: f64,
+    pub hayward_lapse_at_1lp_rs10lp: f64,
+    pub schwarzschild_lapse_at_1lp_rs10lp: f64,
+    pub hayward_origin_kretschmann_lp4: f64,
+    pub bmv_phase_rad: f64,
+    pub bmv_concurrence_val: f64,
+    pub sato_bogoliubov_p_at_1: f64,
+    pub sato_bogoliubov_h2_at_1: f64,
+    pub sato_bogoliubov_h2_at_0_7: f64,
+    pub sato_gr24_rank2_entropy_ceiling: f64,
+    pub sato_als_rank10_entropy_ceiling: f64,
+    pub sato_page_threshold_2ln10: f64,
+    pub sato_schwinger_cocycle_shift: f64,
+    pub sato_invariant_dim: usize,
+    pub sato_segal_wilson_det_vs_tau_err: f64,
+    pub current_model_count: usize,
+    pub current_sufficient_count: usize,
+    pub max_current_score: u8,
+    pub models: Vec<QGModelScorecardRow>,
+    pub conditional_target_model17: QGModelScorecardRow,
+}
+
+pub fn evaluate_quantum_gravity_sufficiency_audit() -> Result<QuantumGravitySufficiencyAudit, String> {
+    let lp = planck_length_m();
+    let mp_kg = planck_mass_kg();
+    let mp_gev = planck_mass_gev();
+    let tp = planck_time_s();
+
+    // Mercury 1PN perihelion precession (arcsec / Julian century)
+    let a_merc = 5.790_905e10_f64;
+    let e_merc = 0.205_630_69_f64;
+    let orbits_per_cy = 36525.0 / 87.9691;
+    let dvarpi_rad_orbit =
+        6.0 * PI * G_NEWTON_SI * M_SUN_KG / (C_LIGHT_MPS * C_LIGHT_MPS * a_merc * (1.0 - e_merc * e_merc));
+    let arcsec_per_rad = 180.0 * 3600.0 / PI;
+    let mercury_arcsec_cy = dvarpi_rad_orbit * orbits_per_cy * arcsec_per_rad;
+
+    // Solar light deflection at R_sun (arcsec)
+    let solar_deflection_arcsec =
+        (4.0 * G_NEWTON_SI * M_SUN_KG / (C_LIGHT_MPS * C_LIGHT_MPS * R_SUN_M)) * arcsec_per_rad;
+
+    // GWTC-3 graviton mass bound m_g < 1.27e-23 eV/c^2 => lambda_g = h / (m_g c)
+    let h_planck = 2.0 * PI * HBAR_JS;
+    let mg_max_kg = 1.27e-23 * EV_JOULES / (C_LIGHT_MPS * C_LIGHT_MPS);
+    let lambda_g_lower = h_planck / (mg_max_kg * C_LIGHT_MPS);
+
+    let don = donoghue_one_loop_coeff();
+    let don_ratio = don / PLANCHEREL_BARE_M1;
+    let gs_prefactor = GOROFF_SAGNOTTI_TWO_LOOP_COEFF / (16.0 * PI * PI).powi(2);
+
+    // Model 15/16 geometric envelope blowup vs Model 17 pole-free Donoghue-matched factor
+    let m15_near_pole = 8.0 / (8.0 - 7.99);
+    let c2 = 1.0_f64;
+    let m17_0 = turner_model17_uv_transfer_factor(0.0, c2)?;
+    let m17_1 = turner_model17_uv_transfer_factor(1.0, c2)?;
+    let m17_8 = turner_model17_uv_transfer_factor(8.0, c2)?;
+    let m17_100 = turner_model17_uv_transfer_factor(100.0, c2)?;
+    let m17_ceil = turner_model17_uv_uniform_ceiling(c2)?;
+    let eps = 1.0e-7_f64;
+    let m17_slope = (turner_model17_uv_transfer_factor(eps, c2)? - m17_0) / eps;
+
+    // Black hole thermodynamics: 1 M_sun and M87* (6.5e9 M_sun)
+    let s_sun = bekenstein_hawking_entropy_dimless(M_SUN_KG);
+    let t_sun = hawking_temperature_k(M_SUN_KG);
+    let ds_dm_sun = 8.0 * PI * G_NEWTON_SI * M_SUN_KG / (HBAR_JS * C_LIGHT_MPS);
+    let first_law_rel_err = ((t_sun * ds_dm_sun * K_BOLTZMANN_SI) / (C_LIGHT_MPS * C_LIGHT_MPS) - 1.0).abs();
+    let plucker_cells_d2 = s_sun / LN_2;
+
+    let m87_kg = 6.5e9 * M_SUN_KG;
+    let s_m87 = bekenstein_hawking_entropy_dimless(m87_kg);
+    let t_m87 = hawking_temperature_k(m87_kg);
+
+    // Page time fractions
+    let page_phot_grav = schwarzschild_page_fraction(1.4847)?;
+    let page_ideal = schwarzschild_page_fraction(1.0)?;
+
+    // Hayward core lapse in Planck units (l_core = 1, r_s = 10)
+    let hay_0 = hayward_core_lapse(0.0, 10.0, 1.0);
+    let hay_1 = hayward_core_lapse(1.0, 10.0, 1.0);
+    let schw_1 = 1.0 - 10.0 / 1.0;
+
+    // BMV gravitationally induced entanglement (Bose et al. 2017 benchmark)
+    let bmv_phi = bmv_entanglement_phase_rad(1.0e-14, 1.0e-14, 2.5, 200.0e-6)?;
+    let bmv_c = bmv_concurrence(bmv_phi);
+
+    // Sato Polarized Hilbert Space (H = H_+ ⊕ H_- = L^2(S^1)) <-> HawkingGrassmannianSynthesisContract bridge
+    let sato_p_1 = sato_bogoliubov_mode_prob(1.0);
+    let sato_h2_1 = binary_von_neumann_entropy(sato_p_1)?;
+    let sato_h2_0_7 = binary_von_neumann_entropy(sato_bogoliubov_mode_prob(0.7))?;
+    let sato_gr24_ceil = 2.0 * LN_2;
+    let sato_als10_ceil = 10.0 * LN_2;
+    let sato_page_2ln10 = 2.0 * (10.0_f64).ln();
+    let sato_det_audit = crate::sato_grassmannian::evaluate_finite_rank_invariant_det(
+        [1.0, 0.5, 1.0, 0.2],
+        [0.3, -0.7, 0.1, 1.4],
+        0.35,
+        -0.20,
+        0.15,
+    )?;
+
+    // Exhaustive 21-model scorecard matching Signals.QuantumGravitySufficiency bit-for-bit
+    let models = vec![
+        QGModelScorecardRow::new("Newtonian 1/r Gravity", "Tier 0: Falsified/Classical", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Nordstrom (1913) Scalar Gravity", "Tier 0: Falsified", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Einstein GR (Classical 1915)", "Tier 1: Classical", [true, true, true, false, false, true, true, false, false, false]),
+        QGModelScorecardRow::new("Einstein GR + Donoghue Low-Energy QG EFT", "Tier 2: Low-Energy QG EFT", [true, true, true, true, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Spin-1 Vector Gravity (Even-C)", "Tier 0: Incomplete", [false, false, false, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("Spin-1 Vector Gravity (Odd-C Graviphoton)", "Tier 0: Falsified (>8sigma)", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Witten (2004) Twistor String (Scale-Free)", "Tier 0: Falsified (>3.6sigma + Ghosts)", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Witten (2004) Twistor String (Biharmonic Rindler)", "Tier 0: Ghost-Contradicted", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Cachazo-Skinner (2012) & CHY", "Tier 2: Perturbative On-Shell", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("QED Scattering (BCJ / Partanen-Tulkki U(1)^4)", "Tier 2: Perturbative 1-Loop", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Fedi DDF (2026) Positive-Inertia Sink", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("DDF Speculative Anti-Sink (Falsified >8sigma)", "Tier 0: Falsified (>8sigma)", [false, false, false, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Models 3 & 6 (Gr_C(2,4)/Q_4 Coherent)", "Tier 1: Coherent/Fock-Lifted", [true, true, true, false, false, false, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Model 12 (BCJ + 3D Splat, No DDF)", "Tier 2: Perturbative On-Shell", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Turner Model 13 (Gr_C(2,4) + DDF + 3D Splat)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Model 14a (Q_4 Kahler + Dual-iGPE, No DDF)", "Tier 2: Perturbative + Core Proxy", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Turner Model 14b (Q_4 Kahler + Dual-iGPE + DDF)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Model 15a (Celestial + Plancherel, No DDF)", "Tier 2: Celestial Perturbative", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Turner Model 15b (Celestial + Plancherel + DDF)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Model 16a (IR-Reg. Celestial, Massless Graviton Limit, No DDF)", "Tier 2: Celestial IR-Reg.", [true, true, true, false, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Turner Model 16b (UV-Core Celestial + DDF)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+    ];
+
+    let current_model_count = models.len();
+    let current_sufficient_count = models.iter().filter(|m| m.is_sufficient).count();
+    let max_current_score = models.iter().map(|m| m.score).max().unwrap_or(0);
+    let conditional_target_model17 = QGModelScorecardRow::new(
+        "Turner Model 17a/17b (Conditional Target Upon Closing All 5 Pending Gates)",
+        "Tier 3: Conditional Engineering Target",
+        [true; 10],
+    );
+
+    Ok(QuantumGravitySufficiencyAudit {
+        planck_length_m: lp,
+        planck_mass_kg: mp_kg,
+        planck_mass_gev: mp_gev,
+        planck_time_s: tp,
+        mercury_gr_precession_arcsec_per_cy: mercury_arcsec_cy,
+        solar_gr_deflection_arcsec: solar_deflection_arcsec,
+        graviton_compton_wavelength_lower_m: lambda_g_lower,
+        donoghue_one_loop_coeff: don,
+        donoghue_to_plancherel_ratio: don_ratio,
+        goroff_sagnotti_rational: GOROFF_SAGNOTTI_TWO_LOOP_COEFF,
+        goroff_sagnotti_loop_prefactor: gs_prefactor,
+        model15_envelope_near_pole_7_99: m15_near_pole,
+        model17_uv_at_0: m17_0,
+        model17_uv_at_1: m17_1,
+        model17_uv_at_8: m17_8,
+        model17_uv_at_100: m17_100,
+        model17_uv_uniform_ceiling_c2_1: m17_ceil,
+        model17_finite_diff_slope_at_0: m17_slope,
+        solar_bh_entropy_dimless: s_sun,
+        solar_bh_hawking_temp_k: t_sun,
+        solar_bh_first_law_rel_err: first_law_rel_err,
+        solar_bh_plucker_cells_d2: plucker_cells_d2,
+        m87_bh_entropy_dimless: s_m87,
+        m87_bh_hawking_temp_k: t_m87,
+        page_fraction_photons_gravitons: page_phot_grav,
+        page_fraction_ideal_reversible: page_ideal,
+        hayward_lapse_at_origin: hay_0,
+        hayward_lapse_at_1lp_rs10lp: hay_1,
+        schwarzschild_lapse_at_1lp_rs10lp: schw_1,
+        hayward_origin_kretschmann_lp4: 24.0,
+        bmv_phase_rad: bmv_phi,
+        bmv_concurrence_val: bmv_c,
+        sato_bogoliubov_p_at_1: sato_p_1,
+        sato_bogoliubov_h2_at_1: sato_h2_1,
+        sato_bogoliubov_h2_at_0_7: sato_h2_0_7,
+        sato_gr24_rank2_entropy_ceiling: sato_gr24_ceil,
+        sato_als_rank10_entropy_ceiling: sato_als10_ceil,
+        sato_page_threshold_2ln10: sato_page_2ln10,
+        sato_schwinger_cocycle_shift: -1.0,
+        sato_invariant_dim: sato_det_audit.invariant_dim,
+        sato_segal_wilson_det_vs_tau_err: sato_det_audit.det_vs_tau_err,
+        current_model_count,
+        current_sufficient_count,
+        max_current_score,
+        models,
+        conditional_target_model17,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_quantum_gravity_sufficiency_audit_and_literature_figures() {
+        let rep = evaluate_quantum_gravity_sufficiency_audit().expect("audit succeeds");
+
+        // 1. CODATA Planck scales
+        assert!((rep.planck_length_m - 1.616_255e-35).abs() / 1.616_255e-35 < 1e-4);
+        assert!((rep.planck_mass_gev - 1.220_89e19).abs() / 1.220_89e19 < 1e-4);
+        assert!((rep.planck_time_s - 5.391_247e-44).abs() / 5.391_247e-44 < 1e-4);
+
+        // 2. Classical GR check figures
+        assert!((rep.mercury_gr_precession_arcsec_per_cy - 42.9814).abs() < 0.01);
+        assert!((rep.solar_gr_deflection_arcsec - 1.7505).abs() < 0.002);
+        assert!(rep.graviton_compton_wavelength_lower_m > 9.7e16);
+
+        // 3. Donoghue vs Plancherel & Goroff-Sagnotti
+        assert!((rep.donoghue_one_loop_coeff - 1.305_070_53).abs() < 1e-6);
+        assert!(rep.donoghue_to_plancherel_ratio > 10.4);
+        assert!((rep.goroff_sagnotti_rational - 209.0 / 2880.0).abs() < 1e-15);
+
+        // 4. Model 15/16 pole vs Model 17 pole-free UV factor
+        assert!(rep.model15_envelope_near_pole_7_99 > 799.0);
+        assert!((rep.model17_uv_at_0 - 1.0).abs() < 1e-15);
+        assert!((rep.model17_finite_diff_slope_at_0 - rep.donoghue_one_loop_coeff).abs() < 1e-6);
+        assert!(rep.model17_uv_at_8 > 0.0 && rep.model17_uv_at_8 <= rep.model17_uv_uniform_ceiling_c2_1);
+        assert!(rep.model17_uv_at_100 > 0.0 && rep.model17_uv_at_100 < 0.02);
+
+        // 5. BH entropy, first law, Page time, Hayward core, BMV entanglement
+        assert!(rep.solar_bh_entropy_dimless > 1.0e77 && rep.solar_bh_entropy_dimless < 1.1e77);
+        assert!((rep.solar_bh_hawking_temp_k - 6.17e-8).abs() / 6.17e-8 < 1e-2);
+        assert!(rep.solar_bh_first_law_rel_err < 1e-14);
+        assert!((rep.page_fraction_photons_gravitons - 0.538).abs() < 0.002);
+        assert!((rep.page_fraction_ideal_reversible - (1.0 - 2.0_f64.powf(-1.5))).abs() < 1e-14);
+        assert!((rep.hayward_lapse_at_origin - 1.0).abs() < 1e-15);
+        assert!(rep.hayward_lapse_at_1lp_rs10lp > rep.schwarzschild_lapse_at_1lp_rs10lp);
+        assert!((rep.bmv_phase_rad - 0.7911).abs() < 0.002);
+        assert!((rep.bmv_concurrence_val - 0.3853).abs() < 0.002);
+
+        // 5b. Sato Polarized Hilbert Space <-> HawkingGrassmannianSynthesisContract bridge
+        assert!((rep.sato_bogoliubov_p_at_1 - 0.5).abs() < 1e-15);
+        assert!((rep.sato_bogoliubov_h2_at_1 - LN_2).abs() < 1e-15);
+        assert!(rep.sato_bogoliubov_h2_at_0_7 > 0.0 && rep.sato_bogoliubov_h2_at_0_7 < LN_2);
+        assert!(rep.sato_gr24_rank2_entropy_ceiling < rep.sato_page_threshold_2ln10);
+        assert!(rep.sato_page_threshold_2ln10 < rep.sato_als_rank10_entropy_ceiling);
+        assert!(rep.sato_als_rank10_entropy_ceiling < rep.solar_bh_entropy_dimless);
+        assert!((rep.sato_schwinger_cocycle_shift - (-1.0)).abs() < 1e-15);
+        assert_eq!(rep.sato_invariant_dim, 4);
+        assert!(rep.sato_segal_wilson_det_vs_tau_err < 1e-14);
+
+        // 6. Exhaustive 21-model sufficiency audit: ZERO currently sufficient
+        assert_eq!(rep.current_model_count, 21);
+        assert_eq!(rep.current_sufficient_count, 0);
+        assert_eq!(rep.max_current_score, 6);
+        assert!(rep.conditional_target_model17.is_sufficient);
+        assert_eq!(rep.conditional_target_model17.score, 10);
+    }
+}

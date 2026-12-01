@@ -20,6 +20,7 @@ pub mod orbital_splat;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
+pub mod quantum_gravity;
 pub mod quantum_trajectories;
 pub mod riemann_spectral;
 pub mod sato_grassmannian;
@@ -1689,6 +1690,79 @@ fn py_audit_qci_one_shot_sysid_sato_pdes<'py>(py: Python<'py>) -> PyResult<Bound
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("planck_length_m", rep.planck_length_m)?;
+    d.set_item("planck_mass_kg", rep.planck_mass_kg)?;
+    d.set_item("planck_mass_gev", rep.planck_mass_gev)?;
+    d.set_item("planck_time_s", rep.planck_time_s)?;
+    d.set_item("mercury_gr_precession_arcsec_per_cy", rep.mercury_gr_precession_arcsec_per_cy)?;
+    d.set_item("solar_gr_deflection_arcsec", rep.solar_gr_deflection_arcsec)?;
+    d.set_item("graviton_compton_wavelength_lower_m", rep.graviton_compton_wavelength_lower_m)?;
+    d.set_item("donoghue_one_loop_coeff", rep.donoghue_one_loop_coeff)?;
+    d.set_item("donoghue_to_plancherel_ratio", rep.donoghue_to_plancherel_ratio)?;
+    d.set_item("goroff_sagnotti_rational", rep.goroff_sagnotti_rational)?;
+    d.set_item("goroff_sagnotti_loop_prefactor", rep.goroff_sagnotti_loop_prefactor)?;
+    d.set_item("model15_envelope_near_pole_7_99", rep.model15_envelope_near_pole_7_99)?;
+    d.set_item("model17_uv_at_0", rep.model17_uv_at_0)?;
+    d.set_item("model17_uv_at_1", rep.model17_uv_at_1)?;
+    d.set_item("model17_uv_at_8", rep.model17_uv_at_8)?;
+    d.set_item("model17_uv_at_100", rep.model17_uv_at_100)?;
+    d.set_item("model17_uv_uniform_ceiling_c2_1", rep.model17_uv_uniform_ceiling_c2_1)?;
+    d.set_item("model17_finite_diff_slope_at_0", rep.model17_finite_diff_slope_at_0)?;
+    d.set_item("solar_bh_entropy_dimless", rep.solar_bh_entropy_dimless)?;
+    d.set_item("solar_bh_hawking_temp_k", rep.solar_bh_hawking_temp_k)?;
+    d.set_item("solar_bh_first_law_rel_err", rep.solar_bh_first_law_rel_err)?;
+    d.set_item("solar_bh_plucker_cells_d2", rep.solar_bh_plucker_cells_d2)?;
+    d.set_item("m87_bh_entropy_dimless", rep.m87_bh_entropy_dimless)?;
+    d.set_item("m87_bh_hawking_temp_k", rep.m87_bh_hawking_temp_k)?;
+    d.set_item("page_fraction_photons_gravitons", rep.page_fraction_photons_gravitons)?;
+    d.set_item("page_fraction_ideal_reversible", rep.page_fraction_ideal_reversible)?;
+    d.set_item("hayward_lapse_at_origin", rep.hayward_lapse_at_origin)?;
+    d.set_item("hayward_lapse_at_1lp_rs10lp", rep.hayward_lapse_at_1lp_rs10lp)?;
+    d.set_item("schwarzschild_lapse_at_1lp_rs10lp", rep.schwarzschild_lapse_at_1lp_rs10lp)?;
+    d.set_item("hayward_origin_kretschmann_lp4", rep.hayward_origin_kretschmann_lp4)?;
+    d.set_item("bmv_phase_rad", rep.bmv_phase_rad)?;
+    d.set_item("bmv_concurrence_val", rep.bmv_concurrence_val)?;
+    d.set_item("sato_bogoliubov_p_at_1", rep.sato_bogoliubov_p_at_1)?;
+    d.set_item("sato_bogoliubov_h2_at_1", rep.sato_bogoliubov_h2_at_1)?;
+    d.set_item("sato_bogoliubov_h2_at_0_7", rep.sato_bogoliubov_h2_at_0_7)?;
+    d.set_item("sato_gr24_rank2_entropy_ceiling", rep.sato_gr24_rank2_entropy_ceiling)?;
+    d.set_item("sato_als_rank10_entropy_ceiling", rep.sato_als_rank10_entropy_ceiling)?;
+    d.set_item("sato_page_threshold_2ln10", rep.sato_page_threshold_2ln10)?;
+    d.set_item("sato_schwinger_cocycle_shift", rep.sato_schwinger_cocycle_shift)?;
+    d.set_item("sato_invariant_dim", rep.sato_invariant_dim)?;
+    d.set_item("sato_segal_wilson_det_vs_tau_err", rep.sato_segal_wilson_det_vs_tau_err)?;
+    d.set_item("current_model_count", rep.current_model_count)?;
+    d.set_item("current_sufficient_count", rep.current_sufficient_count)?;
+    d.set_item("max_current_score", rep.max_current_score)?;
+
+    let py_models = PyList::empty(py);
+    for row in &rep.models {
+        let md = PyDict::new(py);
+        md.set_item("model_name", &row.model_name)?;
+        md.set_item("tier", &row.tier)?;
+        md.set_item("criteria", row.criteria.to_vec())?;
+        md.set_item("score", row.score)?;
+        md.set_item("is_sufficient", row.is_sufficient)?;
+        py_models.append(md)?;
+    }
+    d.set_item("models", py_models)?;
+
+    let t17 = PyDict::new(py);
+    t17.set_item("model_name", &rep.conditional_target_model17.model_name)?;
+    t17.set_item("tier", &rep.conditional_target_model17.tier)?;
+    t17.set_item("criteria", rep.conditional_target_model17.criteria.to_vec())?;
+    t17.set_item("score", rep.conditional_target_model17.score)?;
+    t17.set_item("is_sufficient", rep.conditional_target_model17.is_sufficient)?;
+    d.set_item("conditional_target_model17", t17)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -1803,6 +1877,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_qci_one_shot_sysid_sato_pdes,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_quantum_gravity_sufficiency,
         m
     )?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;

@@ -2809,4 +2809,53 @@ lemma pending_one_shot_sysid_solved_of_certificates
     (OneShotQuantumSysIdPendingBoundary.ofCertificates c1 c2 c3).allOsidGatesClosed :=
   (OneShotQuantumSysIdPendingBoundary.solved_of_certificates c1 c2 c3).1
 
+@[blueprint "lem:signals-pending-qg-sufficiency-solved"
+  (title := "Constructive closure of QuantumGravitySufficiencyPendingBoundary from verified engineering certificates")
+  (statement := /-- Given verified certificates \texttt{(c1, c2, c3, c4, c5)} for all-loop UV
+    completion, background-independent twistor dynamics, microscopic BH microstates/Page curve,
+    nonsingular collapse, and laboratory BMV/active-photon verification,
+    \texttt{QuantumGravitySufficiencyPendingBoundary.ofCertificates} discharges \texttt{allQgGatesClosed}. -/)
+  (proof := /-- Apply \texttt{QuantumGravitySufficiencyPendingBoundary.solved\_of\_certificates}. -/)
+  (latexEnv := "lemma")]
+lemma pending_quantum_gravity_sufficiency_solved_of_certificates
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (c2 : BackgroundIndependentTwistorCertificate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c4 : NonsingularDynamicCollapseCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates c1 c2 c3 c4 c5).allQgGatesClosed :=
+  (QuantumGravitySufficiencyPendingBoundary.solved_of_certificates c1 c2 c3 c4 c5).1
+
+@[blueprint "lem:signals-pending-hawking-synthesis-sato-hilbert-bridge"
+  (title := "Summary bridge from HawkingGrassmannianSynthesisContract to Sato polarized Hilbert space")
+  (statement := /-- For any \texttt{contract : HawkingGrassmannianSynthesisContract width height sampleCount}
+    with $10\ln 2 < S_{\mathrm{BH}}/k_B$ and big-cell frame $(v, w)$ ($p_{23} \ne 0$),
+    the finite ALS rank entropy ceiling is strictly below $S_{\mathrm{BH}}/k_B$,
+    $\omega(M_{z^{-1}}, M_z) = -1$, and the axiom-free Segal--Wilson determinant on $H_+$
+    equals $\tau_U(t_1, t_2, t_3) / p_{23}$. -/)
+  (proof := /-- Apply \texttt{HawkingGrassmannianSynthesisContract.sato\_polarized\_hilbert\_space\_bridge}. -/)
+  (latexEnv := "lemma")]
+lemma hawking_synthesis_to_sato_polarized_hilbert_space_bridge
+    {width height sampleCount : ℕ}
+    (contract : HawkingGrassmannianSynthesisContract width height sampleCount)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t₁ t₂ t₃ : ℂ)
+    (h_entropy_sato : 10 * Real.log 2 < contract.horizonEntropyNats) :
+    Signals.QuantumGravitySufficiency.satoFiniteRankEntropyCeiling
+        contract.decoding.als.rank.rank < contract.horizonEntropyNats ∧
+      Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle
+          Signals.SatoGrassmannian.CircleL2.hardyPolarization
+          Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE.symm :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle)
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle) = -1 ∧
+      Signals.SatoGrassmannian.DeterminantBundle.finiteRankDet
+        ⟨_, Signals.SatoGrassmannian.SegalWilsonGr24.segalWilson_gr24_op_mem_finiteRank v w t₁ t₂ t₃⟩ =
+        Signals.SatoGrassmannian.HirotaKP.tauU v w t₁ t₂ t₃ /
+          Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 := by
+  have h := contract.sato_polarized_hilbert_space_bridge v w hp23 t₁ t₂ t₃ h_entropy_sato
+  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
 end SignalsPending

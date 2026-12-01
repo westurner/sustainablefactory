@@ -7844,4 +7844,49 @@ example
     (Signals.Pending.OneShotQuantumSysIdPendingBoundary.ofCertificates c1 c2 c3).allOsidGatesClosed :=
   SignalsPending.pending_one_shot_sysid_solved_of_certificates c1 c2 c3
 
+example (c2 : ℝ) (hc2 : 0 < c2) :
+    ¬ ({ auditedModelCount := Signals.QuantumGravitySufficiency.allCurrentTabledModels.length
+         auditedModelCount_eq := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg.1
+         uvStiffnessC2 := c2
+         uvStiffnessC2_pos := hc2
+         goroffSagnottiAllLoopUVClosed := False
+         backgroundIndependentTwistorClosed := False
+         microscopicBHMicrostatesPageClosed := False
+         nonsingularDynamicCollapseClosed := False
+         bmvEntanglementAndActivePhotonLabClosed := False } :
+        Signals.Pending.QuantumGravitySufficiencyPendingBoundary).allQgGatesClosed :=
+  (Signals.Pending.qg_sufficiency_identities_do_not_close_pending_gates c2 hc2).2.2
+
+example
+    (c1 : Signals.Pending.GoroffSagnottiAllLoopUVCertificate)
+    (c2 : Signals.Pending.BackgroundIndependentTwistorCertificate)
+    (c3 : Signals.Pending.MicroscopicBHMicrostatesPageCertificate)
+    (c4 : Signals.Pending.NonsingularDynamicCollapseCertificate)
+    (c5 : Signals.Pending.BmvEntanglementAndActivePhotonCertificate) :
+    (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      c1 c2 c3 c4 c5).allQgGatesClosed :=
+  SignalsPending.pending_quantum_gravity_sufficiency_solved_of_certificates c1 c2 c3 c4 c5
+
+example {width height sampleCount : ℕ}
+    (contract : Signals.Pending.HawkingGrassmannianSynthesisContract width height sampleCount)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t₁ t₂ t₃ : ℂ)
+    (h_entropy_sato : 10 * Real.log 2 < contract.horizonEntropyNats) :
+    Signals.QuantumGravitySufficiency.satoFiniteRankEntropyCeiling
+        contract.decoding.als.rank.rank < contract.horizonEntropyNats ∧
+      Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle
+          Signals.SatoGrassmannian.CircleL2.hardyPolarization
+          Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE.symm :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle)
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle) = -1 ∧
+      Signals.SatoGrassmannian.DeterminantBundle.finiteRankDet
+        ⟨_, Signals.SatoGrassmannian.SegalWilsonGr24.segalWilson_gr24_op_mem_finiteRank v w t₁ t₂ t₃⟩ =
+        Signals.SatoGrassmannian.HirotaKP.tauU v w t₁ t₂ t₃ /
+          Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 :=
+  SignalsPending.hawking_synthesis_to_sato_polarized_hilbert_space_bridge
+    contract v w hp23 t₁ t₂ t₃ h_entropy_sato
+
 end SignalsPendingTests

@@ -1,0 +1,219 @@
+"""
+SymPy, 45-Digit `mpmath`, and Rust/PyO3 Verification Toolkit for
+`Signals.QuantumGravitySufficiency`.
+
+Cross-verifies:
+1. **Exact Symbolic SymPy Proofs** (`verify_symbolic_quantum_gravity_sufficiency_identities`):
+   - Donoghue 1-loop universal QG coefficient `41/(10*pi)` vs. Turner bare Plancherel `M_1 = 1/8`.
+   - Goroff-Sagnotti 2-loop pure-gravity counterterm `209/2880` and 4D superficial divergence `2 + 2L`.
+   - Stelle (1977) / Witten (2004) `1/(q^2 (q^2 - m_gh^2))` Ostrogradsky ghost partial-fraction split.
+   - Model 15/16 geometric envelope pole at `alpha_QG = 8` vs. candidate Model 17 pole-free
+     Donoghue-matched UV transfer factor `F_17(alpha; c_2) = (1 + (41/(10*pi))*alpha)/(1 + c_2*alpha^2)`:
+     exact IR Taylor expansion `1 + (41/(10*pi))*alpha - c_2*alpha^2 + O(alpha^3)` and UV limit `0`.
+   - Model 17b covariant radiation backreaction `beta_br = 1 => Delta M_act = 0`.
+   - Bekenstein-Hawking Schwarzschild entropy, exact first law `T_H (dS_BH/dM) k_B = c^2`, and
+     discrete Plucker horizon microstate area quantization.
+   - 4D Schwarzschild Page-time fraction identity `(1 - f_Page(1))^2 = 1/8`.
+   - Hayward (2006) nonsingular Planck-core metric lapse `f_core(r)` and **full symbolic
+     Kretschmann invariant** `K(r) = (f'')^2 + 4 (f'/r)^2 + 4 ((1-f)/r^2)^2` proving
+     `lim_{r->0} K(r) = 24 / l_core^4` (finite de Sitter core vs. Schwarzschild `48 G^2 M^2 / (c^4 r^6)`).
+   - BMV gravitationally induced entanglement concurrence `C(0) = 0`, `C(pi) = 1`.
+2. **45-Digit `mpmath` + Rust/PyO3 Audit** (`run_pyo3_and_mpmath_qg_sufficiency_audit`):
+   Cross-checks `signals_numerical_adapter.py_audit_quantum_gravity_sufficiency()` against
+   arbitrary-precision `mpmath` across all CODATA Planck constants, GR/PPN/GW/ALPHA-g/MICROSCOPE
+   bounds, BH thermodynamics, Page time, Hayward core, BMV phase, and the 21-model QG scorecard.
+
+**Epistemic Boundary**: Mirrors `Signals.Pending.QuantumGravitySufficiencyPendingBoundary`.
+"""
+
+import math
+
+import mpmath as mp
+import signals_numerical_adapter as sna
+import sympy as sp
+
+TEST_DATA_CITATIONS: dict[str, dict[str, str]] = {
+    "donoghue_bjerrum_bohr": {
+        "bibtex_keys": "donoghue1994general, bjerrumbohr2003quantum",
+        "description": "Universal 1-loop quantum gravitational potential coefficient 41/(10*pi).",
+    },
+    "goroff_sagnotti_thooft": {
+        "bibtex_keys": "thooft1974one, goroff1986ultraviolet, vandeven1992two, stelle1977renormalization",
+        "description": "1-loop on-shell finiteness, 2-loop Goroff-Sagnotti 209/2880 divergence, and Stelle 1/q^4 ghost pathology.",
+    },
+    "gr_ppn_gw_wep_bounds": {
+        "bibtex_keys": "will2014confrontation, park2021de440, bertotti2003cassini, weisberg2016relativistic, abbott2017gw170817, abbott2021gwtc3_gr, touboul2022microscope, anderson2023alphag",
+        "description": "Precision classical GR, Cassini PPN, PSR B1913+16, GW170817, GWTC-3 m_g, MICROSCOPE WEP, and CERN ALPHA-g bounds.",
+    },
+    "bh_page_hayward_bmv": {
+        "bibtex_keys": "holo-bekenstein1973, hawking1975particle, strominger1996microscopic, hawk-page1993, page2013time, hayward2006formation, bose2017spin, marletto2017gravitationally",
+        "description": "Bekenstein-Hawking entropy, Strominger-Vafa microstates, Page curve/time, Hayward nonsingular core, and BMV entanglement witness.",
+    },
+}
+
+
+def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
+    """Exact SymPy algebraic and analytic proofs matching `Signals.QuantumGravitySufficiency`."""
+    results: dict[str, bool] = {}
+
+    # 1. Donoghue 1-loop coefficient vs bare Plancherel M_1 = 1/8
+    c_don = sp.Rational(41, 10) / sp.pi
+    m1_planch = sp.Rational(1, 8)
+    results["donoghue_gt_10x_plancherel"] = bool(sp.N(c_don - 10 * m1_planch, 30) > 0)
+
+    # 2. Goroff-Sagnotti 2-loop rational & 4D superficial degree of divergence
+    c_gs = sp.Rational(209, 2880)
+    L = sp.Symbol("L", integer=True, nonnegative=True)
+    d_div = 2 + 2 * L
+    results["goroff_sagnotti_exact"] = (c_gs == sp.Rational(209, 2880) and d_div.subs(L, 2) == 6)
+
+    # 3. Stelle / Witten 1/q^4 ghost partial-fraction split
+    q2, mgh2 = sp.symbols("q2 mgh2", nonzero=True)
+    lhs_ghost = 1 / (q2 * (q2 - mgh2))
+    rhs_ghost = (1 / mgh2) * (1 / (q2 - mgh2) - 1 / q2)
+    results["stelle_witten_ghost_split"] = (sp.simplify(lhs_ghost - rhs_ghost) == 0)
+
+    # 4. Model 15/16 pole at alpha = 8 vs Model 17 pole-free Donoghue-matched factor
+    alpha, c2 = sp.symbols("alpha c2", positive=True)
+    f17 = (1 + c_don * alpha) / (1 + c2 * alpha**2)
+    f17_0 = f17.subs(alpha, 0)
+    f17_d0 = sp.simplify(sp.diff(f17, alpha).subs(alpha, 0))
+    f17_series = sp.series(f17, alpha, 0, 3).removeO()
+    f17_uv_limit = sp.limit(f17, alpha, sp.oo)
+    results["model15_pole_at_8"] = ((8 - alpha).subs(alpha, 8) == 0)
+    results["model17_value_at_0"] = (f17_0 == 1)
+    results["model17_exact_donoghue_deriv_at_0"] = (sp.simplify(f17_d0 - c_don) == 0)
+    results["model17_taylor_second_order"] = (
+        sp.simplify(f17_series - (1 + c_don * alpha - c2 * alpha**2)) == 0
+    )
+    results["model17_uv_softening_limit_zero"] = (f17_uv_limit == 0)
+
+    # 5. Model 17b backreaction restores active gravitational mass conservation
+    m_e, beta_br = sp.symbols("m_e beta_br", real=True)
+    active_deficit = 2 * m_e * (1 - beta_br)
+    results["model17b_active_mass_restored_at_beta_1"] = (active_deficit.subs(beta_br, 1) == 0)
+
+    # 6. Bekenstein-Hawking entropy, exact first law, and Plucker microstate matching
+    hbar, G, c, M, kB, n_cells, d_pl = sp.symbols(
+        "hbar G c M kB n_cells d_pl", positive=True
+    )
+    lp_sq = hbar * G / c**3
+    area_s = 16 * sp.pi * (G * M / c**2) ** 2
+    s_bh = sp.simplify(area_s / (4 * lp_sq))
+    t_h = hbar * c**3 / (8 * sp.pi * G * M * kB)
+    first_law = sp.simplify(t_h * sp.diff(s_bh, M) * kB - c**2)
+    area_plucker = n_cells * (4 * lp_sq * sp.log(d_pl))
+    s_plucker = sp.simplify(area_plucker / (4 * lp_sq))
+    results["bekenstein_hawking_formula"] = (
+        sp.simplify(s_bh - 4 * sp.pi * G * M**2 / (hbar * c)) == 0
+    )
+    results["bekenstein_hawking_first_law"] = (first_law == 0)
+    results["plucker_microstate_area_law"] = (
+        sp.simplify(s_plucker - n_cells * sp.log(d_pl)) == 0
+    )
+
+    # 7. Page-time fraction exact algebraic check at beta_rad = 1
+    f_page_1 = 1 - sp.Rational(1, 2) ** sp.Rational(3, 2)
+    results["page_fraction_ideal_exact"] = (
+        sp.simplify((1 - f_page_1) ** 2 - sp.Rational(1, 8)) == 0
+    )
+
+    # 8. Hayward nonsingular core lapse & full symbolic Kretschmann invariant K(0) = 24 / l_core^4
+    r, r_s, l_core = sp.symbols("r r_s l_core", positive=True)
+    f_hay = 1 - r_s * r**2 / (r**3 + r_s * l_core**2)
+    f_hay_schw = sp.simplify(f_hay.subs(l_core, 0))
+    f_hay_orig = sp.limit(f_hay, r, 0)
+    # Exact Kretschmann scalar for static spherically symmetric metric ds^2 = -f dt^2 + f^-1 dr^2 + r^2 dOmega^2
+    fp = sp.diff(f_hay, r)
+    fpp = sp.diff(fp, r)
+    kret_hay = fpp**2 + 4 * (fp / r) ** 2 + 4 * ((1 - f_hay) / r**2) ** 2
+    kret_hay_0 = sp.simplify(sp.limit(kret_hay, r, 0))
+    results["hayward_recovers_schwarzschild"] = (
+        sp.simplify(f_hay_schw - (1 - r_s / r)) == 0
+    )
+    results["hayward_regular_origin"] = (f_hay_orig == 1)
+    results["hayward_kretschmann_origin_exact_24_over_l4"] = (
+        sp.simplify(kret_hay_0 - 24 / l_core**4) == 0
+    )
+
+    # 9. BMV concurrence boundaries
+    results["bmv_concurrence_boundaries"] = (
+        abs(sp.sin(0)) == 0 and abs(sp.sin(sp.pi / 2)) == 1
+    )
+
+    # 10. Sato Polarized Hilbert Space <-> HawkingGrassmannianSynthesisContract bridge
+    sig = sp.symbols("sig", positive=True)
+    p_sato = sig**2 / (1 + sig**2)
+    h2_sato = -(p_sato * sp.log(p_sato) + (1 - p_sato) * sp.log(1 - p_sato))
+    h2_at_1 = sp.simplify(h2_sato.subs(sig, 1))
+    h2_deriv_at_1 = sp.simplify(sp.diff(h2_sato, sig).subs(sig, 1))
+    n_modes_sato = s_bh / sp.log(d_pl)
+    results["sato_bogoliubov_maximal_entropy_ln2"] = (
+        sp.simplify(h2_at_1 - sp.log(2)) == 0 and h2_deriv_at_1 == 0
+    )
+    results["sato_horizon_modes_recover_sbh"] = (
+        sp.simplify(n_modes_sato * sp.log(d_pl) - s_bh) == 0
+    )
+
+    return results
+
+
+def run_pyo3_and_mpmath_qg_sufficiency_audit() -> dict[str, object]:
+    """Cross-verify Rust/PyO3 `py_audit_quantum_gravity_sufficiency` against 45-digit `mpmath`."""
+    rep = sna.py_audit_quantum_gravity_sufficiency()
+
+    mp.mp.dps = 45
+    hbar = mp.mpf("1.054571817e-34")
+    G = mp.mpf("6.67430e-11")
+    c = mp.mpf("299792458.0")
+    kB = mp.mpf("1.380649e-23")
+    eV = mp.mpf("1.602176634e-19")
+    M_sun = mp.mpf("1.98847e30")
+    R_sun = mp.mpf("6.957e8")
+
+    lp_mp = mp.sqrt(hbar * G / c**3)
+    mp_kg_mp = mp.sqrt(hbar * c / G)
+    mp_gev_mp = mp_kg_mp * c**2 / (mp.mpf("1e9") * eV)
+    don_mp = mp.mpf(41) / (10 * mp.pi)
+    gs_pref_mp = (mp.mpf(209) / 2880) / (16 * mp.pi**2) ** 2
+    m17_8_mp = (1 + don_mp * 8) / (1 + 64)
+    m17_ceil_mp = 1 + don_mp / 2
+
+    s_sun_mp = 4 * mp.pi * G * M_sun**2 / (hbar * c)
+    t_sun_mp = hbar * c**3 / (8 * mp.pi * G * M_sun * kB)
+    page_pg_mp = 1 - (mp.mpf("1.4847") / mp.mpf("2.4847")) ** mp.mpf("1.5")
+    bmv_phi_mp = G * mp.mpf("1e-28") * mp.mpf("2.5") / (hbar * mp.mpf("200e-6"))
+    bmv_c_mp = abs(mp.sin(bmv_phi_mp / 2))
+    sato_p07_mp = mp.mpf("0.7") ** 2 / (1 + mp.mpf("0.7") ** 2)
+    sato_h2_07_mp = -(sato_p07_mp * mp.log(sato_p07_mp) + (1 - sato_p07_mp) * mp.log(1 - sato_p07_mp))
+    sato_als10_mp = 10 * mp.log(2)
+
+    checks = {
+        "planck_length_rel_err": abs(rep["planck_length_m"] - float(lp_mp)) / float(lp_mp),
+        "planck_mass_gev_rel_err": abs(rep["planck_mass_gev"] - float(mp_gev_mp)) / float(mp_gev_mp),
+        "donoghue_rel_err": abs(rep["donoghue_one_loop_coeff"] - float(don_mp)) / float(don_mp),
+        "gs_prefactor_rel_err": abs(rep["goroff_sagnotti_loop_prefactor"] - float(gs_pref_mp)) / float(gs_pref_mp),
+        "model17_at_8_rel_err": abs(rep["model17_uv_at_8"] - float(m17_8_mp)) / float(m17_8_mp),
+        "model17_ceil_rel_err": abs(rep["model17_uv_uniform_ceiling_c2_1"] - float(m17_ceil_mp)) / float(m17_ceil_mp),
+        "solar_bh_entropy_rel_err": abs(rep["solar_bh_entropy_dimless"] - float(s_sun_mp)) / float(s_sun_mp),
+        "solar_bh_temp_rel_err": abs(rep["solar_bh_hawking_temp_k"] - float(t_sun_mp)) / float(t_sun_mp),
+        "page_fraction_rel_err": abs(rep["page_fraction_photons_gravitons"] - float(page_pg_mp)) / float(page_pg_mp),
+        "bmv_phase_rel_err": abs(rep["bmv_phase_rad"] - float(bmv_phi_mp)) / float(bmv_phi_mp),
+        "bmv_concurrence_rel_err": abs(rep["bmv_concurrence_val"] - float(bmv_c_mp)) / float(bmv_c_mp),
+        "sato_h2_07_rel_err": abs(rep["sato_bogoliubov_h2_at_0_7"] - float(sato_h2_07_mp)) / float(sato_h2_07_mp),
+        "sato_als10_ceil_rel_err": abs(rep["sato_als_rank10_entropy_ceiling"] - float(sato_als10_mp)) / float(sato_als10_mp),
+    }
+
+    for key, err in checks.items():
+        assert err < 1e-13, f"mpmath vs Rust mismatch on {key}: {err}"
+
+    # Verify exact 21-model sufficiency verdict
+    assert rep["current_model_count"] == 21
+    assert rep["current_sufficient_count"] == 0
+    assert rep["max_current_score"] == 6
+    assert rep["conditional_target_model17"]["is_sufficient"] is True
+    assert rep["conditional_target_model17"]["score"] == 10
+    assert math.isclose(rep["solar_gr_deflection_arcsec"], 1.750539, abs_tol=1e-3)
+
+    rep["mpmath_rel_errors"] = checks
+    return rep

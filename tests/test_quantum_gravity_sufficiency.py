@@ -1,0 +1,60 @@
+"""
+Pytest verification suite for Quantum Gravity Sufficiency Audit across all 21
+referenced & tabled gravity models (`1`–`16b`) and candidate Turner Model `17a`/`17b`
+engineering repairs (SymPy + 45-digit `mpmath` + Rust/PyO3).
+"""
+
+from sustainablefactory.quantum_gravity_sufficiency import (
+    TEST_DATA_CITATIONS,
+    run_pyo3_and_mpmath_qg_sufficiency_audit,
+    verify_symbolic_quantum_gravity_sufficiency_identities,
+)
+
+
+def test_symbolic_quantum_gravity_sufficiency_identities():
+    results = verify_symbolic_quantum_gravity_sufficiency_identities()
+    assert len(results) == 19
+    for name, passed in results.items():
+        assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
+
+
+def test_pyo3_and_mpmath_quantum_gravity_sufficiency_audit():
+    rep = run_pyo3_and_mpmath_qg_sufficiency_audit()
+
+    # Every single one of the 21 currently referenced/tabled models fails 10/10 QG sufficiency
+    assert rep["current_model_count"] == 21
+    assert rep["current_sufficient_count"] == 0
+    assert rep["max_current_score"] == 6
+
+    scores_by_name = {row["model_name"]: row["score"] for row in rep["models"]}
+    assert scores_by_name["Einstein GR + Donoghue Low-Energy QG EFT"] == 6
+    assert scores_by_name["Einstein GR (Classical 1915)"] == 5
+    assert scores_by_name["Cachazo-Skinner (2012) & CHY"] == 5
+    assert scores_by_name["QED Scattering (BCJ / Partanen-Tulkki U(1)^4)"] == 5
+    assert scores_by_name["Turner Model 16a (IR-Reg. Celestial, Massless Graviton Limit, No DDF)"] == 5
+    assert scores_by_name["Turner Model 16b (UV-Core Celestial + DDF)"] == 3
+    assert scores_by_name["Fedi DDF (2026) Positive-Inertia Sink"] == 3
+    assert scores_by_name["Witten (2004) Twistor String (Scale-Free)"] == 0
+    assert scores_by_name["DDF Speculative Anti-Sink (Falsified >8sigma)"] == 0
+
+    # Conditional target Model 17 reaches 10/10 only when all 5 Pending gates are discharged
+    assert rep["conditional_target_model17"]["score"] == 10
+    assert rep["conditional_target_model17"]["is_sufficient"] is True
+
+    # Verify check figures from the peer-reviewed literature
+    assert 42.97 < rep["mercury_gr_precession_arcsec_per_cy"] < 42.99
+    assert 1.749 < rep["solar_gr_deflection_arcsec"] < 1.752
+    assert rep["graviton_compton_wavelength_lower_m"] > 9.7e16
+    assert 10.44 < rep["donoghue_to_plancherel_ratio"] < 10.45
+    assert rep["model15_envelope_near_pole_7_99"] > 799.0
+    assert 0.0 < rep["model17_uv_at_8"] <= rep["model17_uv_uniform_ceiling_c2_1"]
+    assert 0.537 < rep["page_fraction_photons_gravitons"] < 0.539
+    assert 0.790 < rep["bmv_phase_rad"] < 0.792
+    assert 0.384 < rep["bmv_concurrence_val"] < 0.386
+    assert rep["sato_schwinger_cocycle_shift"] == -1.0
+    assert rep["sato_invariant_dim"] == 4
+    assert rep["sato_segal_wilson_det_vs_tau_err"] < 1e-14
+    assert rep["sato_gr24_rank2_entropy_ceiling"] < rep["sato_page_threshold_2ln10"]
+    assert rep["sato_page_threshold_2ln10"] < rep["sato_als_rank10_entropy_ceiling"]
+    assert rep["sato_als_rank10_entropy_ceiling"] < rep["solar_bh_entropy_dimless"]
+    assert "donoghue_bjerrum_bohr" in TEST_DATA_CITATIONS

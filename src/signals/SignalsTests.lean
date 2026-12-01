@@ -9976,4 +9976,25 @@ example {N : ℕ} (k_amps δ : Fin N → ℝ) (k3 δ3 : Fin 3 → ℝ)
     k3 δ3 h01 h02 h12 (x : ℂ) (y : ℂ) (t : ℂ)
   exact ⟨hkn.1, (hkdv.1 x y t).1, hkdv.2 (x : ℂ) (y : ℂ) (t : ℂ), h3⟩
 
+example :
+    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 21 ∧
+      (∀ m ∈ Signals.QuantumGravitySufficiency.allCurrentTabledModels,
+        m.isSufficient = false ∧ m.score < 10) ∧
+      Signals.QuantumGravitySufficiency.turner17TargetConditionalProfile.isSufficient = true := by
+  have h := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg
+  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (alpha_qg c2 : ℝ) (ha : 0 ≤ alpha_qg) (hc2 : 0 < c2) :
+    10 * Signals.QuantumGravitySufficiency.plancherelBareM1 <
+        Signals.QuantumGravitySufficiency.donoghueOneLoopCoeff ∧
+      Signals.QuantumGravitySufficiency.model15GeometricEnvelopeDenom 8 = 0 ∧
+      0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor alpha_qg c2 ∧
+      Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor alpha_qg c2 ≤
+        1 + Signals.QuantumGravitySufficiency.donoghueOneLoopCoeff / (2 * Real.sqrt c2) := by
+  have hdon := Signals.QuantumGravitySufficiency.donoghue_coeff_gt_ten_times_plancherel_m1
+  have h17 := Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor_pos_and_bounded
+    alpha_qg c2 ha hc2
+  exact ⟨hdon.1, by unfold Signals.QuantumGravitySufficiency.model15GeometricEnvelopeDenom; ring,
+    h17.1, h17.2⟩
+
 end SignalsTests

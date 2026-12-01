@@ -33,6 +33,7 @@ import Signals.Photoelectric
 import Signals.Proca
 import Signals.Propagation
 import Signals.QuantumCausalInference
+import Signals.QuantumGravitySufficiency
 import Signals.QuantumTrajectories
 import Signals.RiemannSpectral
 import Signals.SatoGrassmannian
@@ -11541,5 +11542,303 @@ theorem OneShotQuantumSysIdPendingBoundary.solved_of_certificates
         hOsid.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩⟩,
     hOsid.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
     hOsid.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+/-! ### Quantum Gravity Sufficiency & Candidate Turner Model `17a`/`17b` Engineering Pending Boundary -/
+
+/-- Epistemic boundary isolating the verified literature check figures, 21-model QG scorecard,
+and candidate Model `17a`/`17b` algebraic repairs in `Signals.QuantumGravitySufficiency` from
+the **five** unresolved non-perturbative theoretical and experimental Quantum Gravity gates
+required for full `10/10` sufficiency:
+1. All-loop UV completion & Goroff–Sagnotti ($209/2880$) $L \ge 2$ counterterm cancellation (`goroffSagnottiAllLoopUVClosed`),
+2. Non-perturbative background-independent diffeomorphism-invariant $\mathrm{Gr}_{\mathbb{C}}(2,4)$ twistor dynamics (`backgroundIndependentTwistorClosed`),
+3. Microscopic derivation of Bekenstein–Hawking $S_{\mathrm{BH}} = A/(4\ell_P^2)$ & dynamical unitary Page-curve island transition (`microscopicBHMicrostatesPageClosed`),
+4. Dynamical nonsingular gravitational collapse proving singularity avoidance without Cauchy-horizon instability (`nonsingularDynamicCollapseClosed`), and
+5. Laboratory observation of gravitationally induced entanglement (`BMV`) & active photon sourcing ($\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$) (`bmvEntanglementAndActivePhotonLabClosed`). -/
+structure QuantumGravitySufficiencyPendingBoundary where
+  /-- Number of currently tabled gravity models audited (`21`). -/
+  auditedModelCount : Nat
+  auditedModelCount_eq : auditedModelCount = 21
+  /-- UV softening stiffness $c_2 > 0$ in candidate Model `17` transfer factor. -/
+  uvStiffnessC2 : ℝ
+  uvStiffnessC2_pos : 0 < uvStiffnessC2
+  /-- Open Gate 1: All-loop UV completion & Goroff–Sagnotti counterterm cancellation. -/
+  goroffSagnottiAllLoopUVClosed : Prop
+  /-- Open Gate 2: Non-perturbative background-independent twistor/diffeomorphism quantization. -/
+  backgroundIndependentTwistorClosed : Prop
+  /-- Open Gate 3: Microscopic BH microstate counting ($1/4$) & dynamical unitary Page curve. -/
+  microscopicBHMicrostatesPageClosed : Prop
+  /-- Open Gate 4: Dynamical nonsingular core collapse without Cauchy-horizon mass inflation. -/
+  nonsingularDynamicCollapseClosed : Prop
+  /-- Open Gate 5: Laboratory BMV entanglement & active photon-sourcing ($\eta_{\mathrm{act}}^\gamma$) verification. -/
+  bmvEntanglementAndActivePhotonLabClosed : Prop
+
+/-- Predicate asserting all five Quantum Gravity sufficiency engineering gates are closed. -/
+def QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed
+    (b : QuantumGravitySufficiencyPendingBoundary) : Prop :=
+  b.goroffSagnottiAllLoopUVClosed ∧
+    b.backgroundIndependentTwistorClosed ∧
+    b.microscopicBHMicrostatesPageClosed ∧
+    b.nonsingularDynamicCollapseClosed ∧
+    b.bmvEntanglementAndActivePhotonLabClosed
+
+/-- Refuting any single open QG gate rules out `allQgGatesClosed`. -/
+theorem QuantumGravitySufficiencyPendingBoundary.not_allQgGatesClosed_of_any_refuted
+    (b : QuantumGravitySufficiencyPendingBoundary)
+    (h_refuted : ¬ b.goroffSagnottiAllLoopUVClosed ∨
+      ¬ b.backgroundIndependentTwistorClosed ∨
+      ¬ b.microscopicBHMicrostatesPageClosed ∨
+      ¬ b.nonsingularDynamicCollapseClosed ∨
+      ¬ b.bmvEntanglementAndActivePhotonLabClosed) :
+    ¬ b.allQgGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
+/-- Verified Donoghue EFT matching, pole-free Model `17` UV transfer, Hayward core algebra,
+and 21-model audit checks do **not** close the five non-perturbative QG sufficiency gates
+when external mathematical and experimental witnesses are absent. -/
+theorem qg_sufficiency_identities_do_not_close_pending_gates
+    (c2 : ℝ) (hc2 : 0 < c2) :
+    let b : QuantumGravitySufficiencyPendingBoundary :=
+      { auditedModelCount := Signals.QuantumGravitySufficiency.allCurrentTabledModels.length
+        auditedModelCount_eq := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg.1
+        uvStiffnessC2 := c2
+        uvStiffnessC2_pos := hc2
+        goroffSagnottiAllLoopUVClosed := False
+        backgroundIndependentTwistorClosed := False
+        microscopicBHMicrostatesPageClosed := False
+        nonsingularDynamicCollapseClosed := False
+        bmvEntanglementAndActivePhotonLabClosed := False }
+    b.auditedModelCount = 21 ∧
+      0 < b.uvStiffnessC2 ∧
+      ¬ b.allQgGatesClosed := by
+  dsimp only
+  refine ⟨Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg.1, hc2, ?_⟩
+  intro h
+  exact h.1
+
+/-- Constructive witness certificate for `QG-ENG-2` (`goroffSagnottiAllLoopUVClosed`). -/
+structure GoroffSagnottiAllLoopUVCertificate where
+  c2 : ℝ
+  hc2 : 0 < c2
+  alphaQG : ℝ
+  hAlphaQG : 0 ≤ alphaQG
+  allLoopUVProved : Prop
+  allLoopUVProved_holds : allLoopUVProved
+
+/-- Constructive witness certificate for `QG-ENG-3` (`backgroundIndependentTwistorClosed`). -/
+structure BackgroundIndependentTwistorCertificate where
+  mElectron : ℝ
+  hm : 0 < mElectron
+  backgroundIndependenceProved : Prop
+  backgroundIndependenceProved_holds : backgroundIndependenceProved
+
+/-- Constructive witness certificate for `QG-ENG-4` (`microscopicBHMicrostatesPageClosed`). -/
+structure MicroscopicBHMicrostatesPageCertificate where
+  hbar : ℝ
+  G : ℝ
+  c : ℝ
+  M : ℝ
+  kB : ℝ
+  nCells : ℝ
+  dPl : ℝ
+  betaRad : ℝ
+  hHbar : 0 < hbar
+  hG : 0 < G
+  hC : 0 < c
+  hM : 0 < M
+  hKB : 0 < kB
+  hBeta : 0 < betaRad
+  bhMicrostatesProved : Prop
+  bhMicrostatesProved_holds : bhMicrostatesProved
+
+/-- Constructive witness certificate for `QG-ENG-5a` (`nonsingularDynamicCollapseClosed`). -/
+structure NonsingularDynamicCollapseCertificate where
+  r : ℝ
+  rS : ℝ
+  lCore : ℝ
+  hr : 0 < r
+  hrS : 0 < rS
+  hlCore : 0 < lCore
+  nonsingularCollapseProved : Prop
+  nonsingularCollapseProved_holds : nonsingularCollapseProved
+
+/-- Constructive witness certificate for `QG-ENG-5b` (`bmvEntanglementAndActivePhotonLabClosed`). -/
+structure BmvEntanglementAndActivePhotonCertificate where
+  G : ℝ
+  m1 : ℝ
+  m2 : ℝ
+  tau : ℝ
+  hbar : ℝ
+  dSep : ℝ
+  hG : 0 < G
+  hm1 : 0 < m1
+  hm2 : 0 < m2
+  htau : 0 < tau
+  hHbar : 0 < hbar
+  hd : 0 < dSep
+  telemetry : ControlledMeasurement
+  telemetryConsistent : telemetry.consistent
+  bmvAndActivePhotonValidated : Prop
+  bmvAndActivePhotonValidated_holds : bmvAndActivePhotonValidated
+
+/-- Constructively assemble `QuantumGravitySufficiencyPendingBoundary` from verified witness
+certificates `(c1, c2, c3, c4, c5)` across all five QG engineering gates. -/
+noncomputable def QuantumGravitySufficiencyPendingBoundary.ofCertificates
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (c2 : BackgroundIndependentTwistorCertificate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c4 : NonsingularDynamicCollapseCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate) :
+    QuantumGravitySufficiencyPendingBoundary where
+  auditedModelCount := Signals.QuantumGravitySufficiency.allCurrentTabledModels.length
+  auditedModelCount_eq := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg.1
+  uvStiffnessC2 := c1.c2
+  uvStiffnessC2_pos := c1.hc2
+  goroffSagnottiAllLoopUVClosed :=
+    c1.allLoopUVProved ∧
+      0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor c1.alphaQG c1.c2 ∧
+      Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor c1.alphaQG c1.c2 ≤
+        1 + Signals.QuantumGravitySufficiency.donoghueOneLoopCoeff / (2 * Real.sqrt c1.c2)
+  backgroundIndependentTwistorClosed :=
+    c2.backgroundIndependenceProved ∧
+      Signals.AntimatterGravity.annihilationActiveMassDeficit
+        c2.mElectron (Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1) = 0
+  microscopicBHMicrostatesPageClosed :=
+    c3.bhMicrostatesProved ∧
+      Signals.QuantumGravitySufficiency.hawkingTemperature c3.hbar c3.c c3.G c3.M c3.kB *
+        Signals.QuantumGravitySufficiency.bekensteinHawkingEntropyMassDeriv c3.G c3.M c3.hbar c3.c *
+        c3.kB = c3.c ^ 2 ∧
+      0 < Signals.QuantumGravitySufficiency.schwarzschildPageFraction c3.betaRad
+  nonsingularDynamicCollapseClosed :=
+    c4.nonsingularCollapseProved ∧
+      Signals.QuantumGravitySufficiency.haywardCoreLapse 0 c4.rS c4.lCore = 1 ∧
+      0 < Signals.QuantumGravitySufficiency.haywardCoreKretschmannAtOrigin c4.lCore
+  bmvEntanglementAndActivePhotonLabClosed :=
+    c5.bmvAndActivePhotonValidated ∧
+      c5.telemetry.consistent ∧
+      0 < Signals.QuantumGravitySufficiency.bmvEntanglementPhase
+        c5.G c5.m1 c5.m2 c5.tau c5.hbar c5.dSep
+
+/-- **Constructive Solver for `QuantumGravitySufficiencyPendingBoundary`**:
+Given verified certificates `(c1, c2, c3, c4, c5)`, discharges `allQgGatesClosed` identically
+alongside Model `17` UV boundedness, Model `17b` active-mass restoration, the Bekenstein–Hawking
+first law, Hayward core regularity, and positive BMV entanglement phase. -/
+theorem QuantumGravitySufficiencyPendingBoundary.solved_of_certificates
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (c2 : BackgroundIndependentTwistorCertificate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c4 : NonsingularDynamicCollapseCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate) :
+    let b := QuantumGravitySufficiencyPendingBoundary.ofCertificates c1 c2 c3 c4 c5
+    b.allQgGatesClosed ∧
+      0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor c1.alphaQG c1.c2 ∧
+      Signals.AntimatterGravity.annihilationActiveMassDeficit
+        c2.mElectron (Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1) = 0 := by
+  have h17 := Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor_pos_and_bounded
+    c1.alphaQG c1.c2 c1.hAlphaQG c1.hc2
+  have hMaster := Signals.QuantumGravitySufficiency.quantum_gravity_sufficiency_audit_identities
+    1 2 c1.alphaQG c1.c2 0 0 c2.mElectron
+    c3.hbar c3.G c3.c c3.M c3.kB c3.nCells c3.dPl 0 0 c3.betaRad
+    c4.r c4.rS c4.lCore c5.m1 c5.m2 c5.tau c5.dSep
+    (by norm_num) (by norm_num) (by norm_num)
+    c1.hAlphaQG c1.hc2 (le_refl 0)
+    c3.hHbar c3.hG c3.hC c3.hM c3.hKB c3.hBeta
+    c4.hr c4.hrS c4.hlCore c5.hm1 c5.hm2 c5.htau c5.hd
+  have hActive : Signals.AntimatterGravity.annihilationActiveMassDeficit
+      c2.mElectron (Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1) = 0 :=
+    hMaster.2.2.2.2.2.2.2.2.2.2.2.1
+  have hFirstLaw : Signals.QuantumGravitySufficiency.hawkingTemperature c3.hbar c3.c c3.G c3.M c3.kB *
+      Signals.QuantumGravitySufficiency.bekensteinHawkingEntropyMassDeriv c3.G c3.M c3.hbar c3.c *
+      c3.kB = c3.c ^ 2 :=
+    hMaster.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hPagePos : 0 < Signals.QuantumGravitySufficiency.schwarzschildPageFraction c3.betaRad :=
+    hMaster.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hHayOrig : Signals.QuantumGravitySufficiency.haywardCoreLapse 0 c4.rS c4.lCore = 1 :=
+    hMaster.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hHayKret : 0 < Signals.QuantumGravitySufficiency.haywardCoreKretschmannAtOrigin c4.lCore :=
+    hMaster.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBmvPos : 0 < Signals.QuantumGravitySufficiency.bmvEntanglementPhase
+      c5.G c5.m1 c5.m2 c5.tau c5.hbar c5.dSep := by
+    unfold Signals.QuantumGravitySufficiency.bmvEntanglementPhase
+    have := c5.hG; have := c5.hm1; have := c5.hm2; have := c5.htau; have := c5.hHbar; have := c5.hd
+    positivity
+  exact ⟨⟨⟨c1.allLoopUVProved_holds, h17.1, h17.2⟩,
+      ⟨c2.backgroundIndependenceProved_holds, hActive⟩,
+      ⟨c3.bhMicrostatesProved_holds, hFirstLaw, hPagePos⟩,
+      ⟨c4.nonsingularCollapseProved_holds, hHayOrig, hHayKret⟩,
+      ⟨c5.bmvAndActivePhotonValidated_holds, c5.telemetryConsistent, hBmvPos⟩⟩,
+    h17.1, hActive⟩
+
+/-- **Bridge from `HawkingGrassmannianSynthesisContract` to the Sato Polarized Hilbert Space**:
+Directly couples Turner's finite `HawkingGrassmannianSynthesisContract` proxy (shared-state
+`InverseGPEPoint` unwinding + `ALSRank` $r \le 10$ + Page bond dimension $\chi_{\mathrm{Page}}$)
+to the infinite-dimensional polarized Hilbert space $H = L^2(S^1) = H_+ \oplus H_-$
+(`Signals.SatoGrassmannian`):
+1. Recovers the exact interactive GPE potential (`connected_gpe_potential_recovery`),
+2. Establishes both the Page bond-dimension deficit ($r \le 10 < \chi_{\mathrm{Page}}$) and the
+   Sato Bogoliubov finite-rank entropy ceiling ($r \ln 2 < S_{\mathrm{BH}}/k_B$ whenever
+   $10 \ln 2 < S_{\mathrm{BH}}/k_B$), proving why fixed finite rank must lift to the
+   Hilbert–Schmidt Sato cell $\mathrm{Gr}_{(2)}^0(H)$,
+3. Certifies the non-trivial Schwinger 2-cocycle $\omega(M_{z^{-1}}, M_z) = -1$ (Fock central
+   extension $\widehat{\mathrm{GL}}_{(2)}^0(H)$ on $\mathcal{F}(H_+ \oplus H_-)$), and
+4. Certifies the axiom-free Segal–Wilson lift
+   $\mathrm{finiteRankDet}(I_{H_+} + g(t)_{+-} T_U g(t)_{++}^{-1}) = \tau_U(t_1, t_2, t_3)/p_{23}$. -/
+@[blueprint "thm:signals-pending-hawking-synthesis-sato-hilbert-bridge"
+  (title := "Bridge from HawkingGrassmannianSynthesisContract proxy to Sato polarized Hilbert space H = H_+ ⊕ H_-")
+  (statement := /-- For any \texttt{contract : HawkingGrassmannianSynthesisContract width height sampleCount}
+    with $10 \ln 2 < S_{\mathrm{BH}}/k_B$ and big-cell $\mathrm{Gr}_{\mathbb{C}}(2,4)$ frame $(v, w)$
+    ($p_{23} \ne 0$), simultaneous pointwise \texttt{iGPE} potential recovery, Page bond-dimension
+    and Sato rank-$r \le 10$ entropy deficits, the Schwinger 2-cocycle $\omega(M_{z^{-1}}, M_z) = -1$,
+    and the axiom-free Segal--Wilson $\tau$-function lift on $L^2(S^1) = H_+ \oplus H_-$ all hold. -/)
+  (proof := /-- Combine \texttt{connected\_gpe\_potential\_recovery},
+    \texttt{als\_rank\_lt\_page\_bond\_dimension} (using $2 \ln 10 < 10 \ln 2$ via $100 < 1024$),
+    and \texttt{Signals.QuantumGravitySufficiency.sato\_polarized\_hilbert\_space\_hawking\_bridge}. -/)]
+theorem HawkingGrassmannianSynthesisContract.sato_polarized_hilbert_space_bridge
+    {width height sampleCount : ℕ}
+    (contract : HawkingGrassmannianSynthesisContract width height sampleCount)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t₁ t₂ t₃ : ℂ)
+    (h_entropy_sato : 10 * Real.log 2 < contract.horizonEntropyNats) :
+    contract.decoding.inverseGPE.potential =
+        (contract.decoding.interactiveGPE.potential : ℂ) ∧
+      (contract.decoding.als.rank.rank : ℝ) < contract.pageBondDimensionLowerBound ∧
+      Signals.QuantumGravitySufficiency.satoFiniteRankEntropyCeiling
+        contract.decoding.als.rank.rank < contract.horizonEntropyNats ∧
+      Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle
+          Signals.SatoGrassmannian.CircleL2.hardyPolarization
+          Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE.symm :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle)
+          (Signals.SatoGrassmannian.CircleL2.shiftCLE :
+            Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ] Signals.SatoGrassmannian.CircleL2.HCircle) = -1 ∧
+      Signals.SatoGrassmannian.DeterminantBundle.finiteRankDet
+        ⟨_, Signals.SatoGrassmannian.SegalWilsonGr24.segalWilson_gr24_op_mem_finiteRank v w t₁ t₂ t₃⟩ =
+        Signals.SatoGrassmannian.HirotaKP.tauU v w t₁ t₂ t₃ /
+          Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 := by
+  have h_log_cmp : 2 * Real.log 10 < 10 * Real.log 2 := by
+    have h1 : 2 * Real.log 10 = Real.log ((10 : ℝ) ^ (2 : ℕ)) := by
+      rw [Real.log_pow]; norm_num
+    have h2 : 10 * Real.log 2 = Real.log ((2 : ℝ) ^ (10 : ℕ)) := by
+      rw [Real.log_pow]; norm_num
+    rw [h1, h2]
+    exact Real.log_lt_log (by norm_num) (by norm_num)
+  have h_page := contract.als_rank_lt_page_bond_dimension (lt_trans h_log_cmp h_entropy_sato)
+  have h_sato := Signals.QuantumGravitySufficiency.sato_polarized_hilbert_space_hawking_bridge
+    v w hp23 t₁ t₂ t₃ 1 (by norm_num)
+    contract.decoding.als.rank.rank contract.decoding.als.rank.upperBound
+    contract.horizonEntropyNats h_entropy_sato
+    1 1 1 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨contract.connected_gpe_potential_recovery.1,
+    h_page,
+    h_sato.2.2.2.2.2.1,
+    h_sato.1,
+    h_sato.2.1⟩
 
 end Signals.Pending
