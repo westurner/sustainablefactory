@@ -155,16 +155,17 @@ $$
 In `Signals.QuantumGravitySufficiency`, we prove four exact analytic properties:
 1. **Exact Classical Limit:** $\mathcal{F}_{17}(0; c_2) = 1$.
 2. **Exact Donoghue 1-Loop Derivative (`turnerModel17UvTransferFactor_hasDerivAt_zero`):** $\mathcal{F}_{17}'(0; c_2) = \frac{41}{10\pi}$, with SymPy Taylor expansion $1 + \frac{41}{10\pi}\alpha_{\mathrm{QG}} - c_2\alpha_{\mathrm{QG}}^2 + O(\alpha_{\mathrm{QG}}^3)$.
-3. **Unconditional Positivity & Global Uniform Bound (`turnerModel17UvTransferFactor_pos_and_bounded`):** For all $\alpha_{\mathrm{QG}} \ge 0$ and $c_2 > 0$,
+3. **Unconditional Positivity & Exact Stationary Peak (`turnerModel17UvTransferFactor_pos_and_bounded`, `qg_eng1_eng2_model17_observables_and_reuter_uv_identities`):** For all $\alpha_{\mathrm{QG}} \ge 0$ and $c_2 > 0$, $\mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2)$ attains its unique positive maximum at
 
    $$
-   0 < \mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) \le 1 + \frac{41}{20\pi\sqrt{c_2}} \approx 1.652535 \quad (c_2 = 1),
+   \alpha_*(c_2) = \frac{\sqrt{1 + c_1^2 / c_2} - 1}{c_1}, \qquad
+   \mathcal{F}_{17}\bigl(\alpha_*(c_2); c_2\bigr) = \frac{1 + \sqrt{1 + c_1^2 / c_2}}{2} \le 1 + \frac{c_1}{2\sqrt{c_2}},
    $$
 
-   taking the completely smooth finite value $\mathcal{F}_{17}(8; 1) = 0.176009$ right where Models `15`/`16` blew up!
-4. **Asymptotic UV Softening:** $\lim_{\alpha_{\mathrm{QG}}\to\infty} \mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) = 0$ ($\mathcal{F}_{17}(100; 1) = 0.013149$).
+   with $c_1 = \frac{41}{10\pi}$ (at $c_2 = 1$: $\alpha_* = 0.493570$, $\mathcal{F}_{17}(\alpha_*; 1) = 1.322072 < 1.652535$, closed-form error `0.0`, taking the completely smooth finite value $\mathcal{F}_{17}(8; 1) = 0.176009$ right where Models `15`/`16` blew up!).
+4. **Asymptotic UV Softening & Weinberg–Reuter Fixed-Point Bridge ({cite:p}`weinberg1979ultraviolet,reuter1998nonperturbative`):** $\lim_{\alpha_{\mathrm{QG}}\to\infty} \mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) = 0$ ($\mathcal{F}_{17}(100; 1) = 0.013149$). Theorem `qg_eng1_eng2_model17_observables_and_reuter_uv_identities` pairs this UV softening with the Weinberg–Reuter 1-loop RG flow $\beta_g(g) = (2 - \eta_N(g))g$, $\eta_N(g) = \frac{B_1 g}{1 - B_2 g}$, proving the exact non-Gaussian UV fixed point $g_* = \frac{2}{B_1 + 2 B_2} > 0$ ($\eta_N(g_*) = 2$, $\beta_g(g_*) = 0$; $g_* = 0.819546$ at $B_1 = 22/(3\pi), B_2 = 1/(6\pi)$) and pole-free running $G(k) = \frac{G_0}{1 + \omega_{\mathrm{AS}} G_0 k^2}$ ($G(1\,M_P)/G_0 = 0.450412$, $G(10\,M_P)/G_0 = 0.008129$, $g(10\,M_P) = 0.812884 < g_*$). At Mercury's orbit, Model `17a` recovers $42.981988''/\text{cy}$ and solar lensing $1.751243''$, while Donoghue's 1-loop correction ($1.0166\times 10^{-91}$) is strictly subdominant to classical 1PN ($7.6499\times 10^{-8}$, ratio $1.3289\times 10^{-84}$) for every separation $r \ge \hbar / (m_{\mathrm{tot}} c)$ above the reduced Compton wavelength.
 
-Crucially, per `AGENTS.md` epistemic discipline, replacing an analytic transfer envelope does **not** by itself prove that the 2-loop Goroff–Sagnotti counterterm $c_{\mathrm{GS}} = \frac{209}{2880}$ cancels dynamically in 4D loop integrals; that non-perturbative proof remains isolated in `GoroffSagnottiAllLoopUVCertificate`.
+Crucially, per `AGENTS.md` epistemic discipline, replacing an analytic transfer envelope or solving a 1-loop RG truncation does **not** by itself prove that the 2-loop Goroff–Sagnotti counterterm $c_{\mathrm{GS}} = \frac{209}{2880}$ cancels dynamically in full non-perturbative 4D loop integrals; that proof remains isolated in `GoroffSagnottiAllLoopUVCertificate`.
 
 ### 4.3 Gap E3: Graviton Mass Bound, Model `17b` Covariant Backreaction, & Background Independence
 

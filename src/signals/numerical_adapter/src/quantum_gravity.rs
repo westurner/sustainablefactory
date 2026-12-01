@@ -104,6 +104,123 @@ pub fn binary_von_neumann_entropy(p: f64) -> Result<f64, String> {
     Ok(-(p * p.ln() + (1.0 - p) * (1.0 - p).ln()))
 }
 
+/// Exact peak location `alpha_*(c2) = (sqrt(1 + c1^2/c2) - 1) / c1` of `F_17(alpha; c2)`.
+pub fn turner_model17_peak_alpha(c2: f64) -> Result<f64, String> {
+    if c2 <= 0.0 || !c2.is_finite() {
+        return Err("c2 must be positive and finite".to_string());
+    }
+    let c1 = donoghue_one_loop_coeff();
+    Ok(((1.0 + c1 * c1 / c2).sqrt() - 1.0) / c1)
+}
+
+/// Weinberg-Reuter 1-loop anomalous dimension `eta_N(g) = B1*g / (1 - B2*g)`.
+pub fn reuter_anomalous_dimension(b1: f64, b2: f64, g: f64) -> f64 {
+    b1 * g / (1.0 - b2 * g)
+}
+
+/// Weinberg-Reuter RG beta function `beta_g(g) = (2 - eta_N(g)) * g`.
+pub fn reuter_beta_function(b1: f64, b2: f64, g: f64) -> f64 {
+    (2.0 - reuter_anomalous_dimension(b1, b2, g)) * g
+}
+
+/// Weinberg-Reuter non-Gaussian UV fixed point `g_* = 2 / (B1 + 2*B2)`.
+pub fn reuter_non_gaussian_fixed_point(b1: f64, b2: f64) -> f64 {
+    2.0 / (b1 + 2.0 * b2)
+}
+
+/// Asymptotic-safety running Newton coupling `G(k) = G0 / (1 + omega_as * G0 * k^2)`.
+pub fn asymptotic_safety_running_g(g0: f64, omega_as: f64, k: f64) -> f64 {
+    g0 / (1.0 + omega_as * g0 * k * k)
+}
+
+/// Loop 1 (`QG-ENG-1` & `QG-ENG-2`) audit: Model 17a/17b observables, Donoghue vs 1PN hierarchy,
+/// exact `F_17` peak, and Weinberg-Reuter UV fixed-point running.
+#[derive(Debug, Clone)]
+pub struct QgEng1Eng2Audit {
+    pub model17a_mercury_arcsec_per_cy: f64,
+    pub model17a_mercury_donoghue_rel_shift: f64,
+    pub model17a_solar_deflection_arcsec: f64,
+    pub donoghue_1loop_at_mercury: f64,
+    pub classical_1pn_at_mercury: f64,
+    pub donoghue_to_1pn_ratio_at_mercury: f64,
+    pub model17_peak_alpha_c2_1: f64,
+    pub model17_peak_value_c2_1: f64,
+    pub model17_peak_closed_form_err: f64,
+    pub model17_peak_deriv_fd: f64,
+    pub reuter_b1: f64,
+    pub reuter_b2: f64,
+    pub reuter_g_star: f64,
+    pub reuter_eta_at_g_star: f64,
+    pub reuter_beta_at_g_star: f64,
+    pub as_g_ratio_at_1_mp: f64,
+    pub as_g_ratio_at_10_mp: f64,
+    pub as_dimensionless_g_at_10_mp: f64,
+    pub as_uv_ceiling_1_over_omega: f64,
+}
+
+pub fn evaluate_qg_eng1_eng2_audit() -> Result<QgEng1Eng2Audit, String> {
+    let a_merc = 5.790_905e10_f64;
+    let e_merc = 0.205_630_69_f64;
+    let orbits_per_cy = 36525.0 / 87.9691;
+    let arcsec_per_rad = 180.0 * 3600.0 / PI;
+    let dvarpi_gr =
+        6.0 * PI * G_NEWTON_SI * M_SUN_KG / (C_LIGHT_MPS * C_LIGHT_MPS * a_merc * (1.0 - e_merc * e_merc))
+            * orbits_per_cy
+            * arcsec_per_rad;
+    let dtheta_gr = (4.0 * G_NEWTON_SI * M_SUN_KG / (C_LIGHT_MPS * C_LIGHT_MPS * R_SUN_M)) * arcsec_per_rad;
+
+    let lp_sq = HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(3);
+    let alpha_merc = lp_sq / (a_merc * a_merc);
+    let f17_merc = turner_model17_uv_transfer_factor(alpha_merc, 1.0)?;
+    let don_merc = donoghue_one_loop_coeff() * alpha_merc;
+    let pn1_merc = 3.0 * G_NEWTON_SI * M_SUN_KG / (a_merc * C_LIGHT_MPS * C_LIGHT_MPS);
+
+    let c2 = 1.0_f64;
+    let c1 = donoghue_one_loop_coeff();
+    let a_star = turner_model17_peak_alpha(c2)?;
+    let f_star = turner_model17_uv_transfer_factor(a_star, c2)?;
+    let f_star_closed = 0.5 * (1.0 + (1.0 + c1 * c1 / c2).sqrt());
+    let h = 1.0e-7_f64;
+    let deriv_fd = (turner_model17_uv_transfer_factor(a_star + h, c2)?
+        - turner_model17_uv_transfer_factor(a_star - h, c2)?)
+        / (2.0 * h);
+
+    // Canonical Reuter (1998) / Litim optimized cutoff 4D Einstein-Hilbert 1-loop values:
+    // B1 = 22 / (3*pi) ~ 2.3343, B2 = 1 / (6*pi) ~ 0.0531 => g_* ~ 0.8195
+    let b1 = 22.0 / (3.0 * PI);
+    let b2 = 1.0 / (6.0 * PI);
+    let g_star = reuter_non_gaussian_fixed_point(b1, b2);
+    let eta_star = reuter_anomalous_dimension(b1, b2, g_star);
+    let beta_star = reuter_beta_function(b1, b2, g_star);
+
+    // Dimensionless Planck-unit running G(k)/G0 with omega_as = 1 / g_star
+    let omega_as = 1.0 / g_star;
+    let g_at_1 = asymptotic_safety_running_g(1.0, omega_as, 1.0);
+    let g_at_10 = asymptotic_safety_running_g(1.0, omega_as, 10.0);
+
+    Ok(QgEng1Eng2Audit {
+        model17a_mercury_arcsec_per_cy: dvarpi_gr * f17_merc,
+        model17a_mercury_donoghue_rel_shift: don_merc,
+        model17a_solar_deflection_arcsec: dtheta_gr,
+        donoghue_1loop_at_mercury: don_merc,
+        classical_1pn_at_mercury: pn1_merc,
+        donoghue_to_1pn_ratio_at_mercury: don_merc / pn1_merc,
+        model17_peak_alpha_c2_1: a_star,
+        model17_peak_value_c2_1: f_star,
+        model17_peak_closed_form_err: (f_star - f_star_closed).abs(),
+        model17_peak_deriv_fd: deriv_fd,
+        reuter_b1: b1,
+        reuter_b2: b2,
+        reuter_g_star: g_star,
+        reuter_eta_at_g_star: eta_star,
+        reuter_beta_at_g_star: beta_star,
+        as_g_ratio_at_1_mp: g_at_1,
+        as_g_ratio_at_10_mp: g_at_10,
+        as_dimensionless_g_at_10_mp: g_at_10 * 100.0,
+        as_uv_ceiling_1_over_omega: 1.0 / omega_as,
+    })
+}
+
 #[derive(Debug, Clone)]
 pub struct QGModelScorecardRow {
     pub model_name: String,
@@ -397,5 +514,20 @@ mod tests {
         assert_eq!(rep.max_current_score, 6);
         assert!(rep.conditional_target_model17.is_sufficient);
         assert_eq!(rep.conditional_target_model17.score, 10);
+    }
+
+    #[test]
+    fn test_qg_eng1_eng2_model17_observables_and_reuter_uv() {
+        let rep = evaluate_qg_eng1_eng2_audit().expect("eng1_eng2 audit succeeds");
+        assert!((rep.model17a_mercury_arcsec_per_cy - 42.981988).abs() < 1e-4);
+        assert!(rep.donoghue_1loop_at_mercury > 0.0 && rep.donoghue_1loop_at_mercury < 1e-90);
+        assert!(rep.donoghue_to_1pn_ratio_at_mercury < 1e-80);
+        assert!(rep.model17_peak_alpha_c2_1 > 0.49 && rep.model17_peak_alpha_c2_1 < 0.50);
+        assert!(rep.model17_peak_closed_form_err < 1e-14);
+        assert!(rep.model17_peak_deriv_fd.abs() < 1e-8);
+        assert!((rep.reuter_eta_at_g_star - 2.0).abs() < 1e-14);
+        assert!(rep.reuter_beta_at_g_star.abs() < 1e-14);
+        assert!(rep.as_g_ratio_at_10_mp < rep.as_g_ratio_at_1_mp);
+        assert!(rep.as_dimensionless_g_at_10_mp < rep.as_uv_ceiling_1_over_omega);
     }
 }

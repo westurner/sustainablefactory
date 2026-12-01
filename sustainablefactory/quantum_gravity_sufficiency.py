@@ -155,6 +155,20 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         sp.simplify(n_modes_sato * sp.log(d_pl) - s_bh) == 0
     )
 
+    # 11. Loop 1 (QG-ENG-1 & QG-ENG-2): exact F_17 peak & Weinberg-Reuter UV fixed point
+    a_star = (sp.sqrt(1 + c_don**2 / c2) - 1) / c_don
+    f17_deriv_at_star = sp.simplify(sp.diff(f17, alpha).subs(alpha, a_star))
+    f17_val_at_star = sp.simplify(f17.subs(alpha, a_star) - (1 + sp.sqrt(1 + c_don**2 / c2)) / 2)
+    b1_s, b2_s, g_s = sp.symbols("b1_s b2_s g_s", positive=True)
+    eta_n = b1_s * g_s / (1 - b2_s * g_s)
+    beta_g = (2 - eta_n) * g_s
+    g_star_s = 2 / (b1_s + 2 * b2_s)
+    results["model17_peak_exact_stationary"] = (f17_deriv_at_star == 0 and f17_val_at_star == 0)
+    results["reuter_fixed_point_exact"] = (
+        sp.simplify(eta_n.subs(g_s, g_star_s) - 2) == 0
+        and sp.simplify(beta_g.subs(g_s, g_star_s)) == 0
+    )
+
     return results
 
 
@@ -216,4 +230,24 @@ def run_pyo3_and_mpmath_qg_sufficiency_audit() -> dict[str, object]:
     assert math.isclose(rep["solar_gr_deflection_arcsec"], 1.750539, abs_tol=1e-3)
 
     rep["mpmath_rel_errors"] = checks
+    return rep
+
+
+def run_pyo3_and_mpmath_qg_eng1_eng2_audit() -> dict[str, object]:
+    """Cross-verify Loop 1 (`QG-ENG-1` & `QG-ENG-2`) Rust/PyO3 audit against 45-digit `mpmath`."""
+    rep = sna.py_audit_qg_eng1_eng2()
+    mp.mp.dps = 45
+    c1 = mp.mpf(41) / (10 * mp.pi)
+    a_star_mp = (mp.sqrt(1 + c1**2) - 1) / c1
+    f_star_mp = (1 + mp.sqrt(1 + c1**2)) / 2
+    b1_mp = mp.mpf(22) / (3 * mp.pi)
+    b2_mp = mp.mpf(1) / (6 * mp.pi)
+    g_star_mp = 2 / (b1_mp + 2 * b2_mp)
+
+    assert abs(rep["model17_peak_alpha_c2_1"] - float(a_star_mp)) < 1e-14
+    assert abs(rep["model17_peak_value_c2_1"] - float(f_star_mp)) < 1e-14
+    assert abs(rep["reuter_g_star"] - float(g_star_mp)) < 1e-14
+    assert abs(rep["reuter_eta_at_g_star"] - 2.0) < 1e-14
+    assert abs(rep["reuter_beta_at_g_star"]) < 1e-14
+    assert rep["as_dimensionless_g_at_10_mp"] < rep["as_uv_ceiling_1_over_omega"]
     return rep

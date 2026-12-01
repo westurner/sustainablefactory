@@ -9997,4 +9997,20 @@ example (alpha_qg c2 : ℝ) (ha : 0 ≤ alpha_qg) (hc2 : 0 < c2) :
   exact ⟨hdon.1, by unfold Signals.QuantumGravitySufficiency.model15GeometricEnvelopeDenom; ring,
     h17.1, h17.2⟩
 
+example (c2 B1 B2 G0 omega_as k : ℝ)
+    (hc2 : 0 < c2) (hB1 : 0 < B1) (hB2 : 0 ≤ B2) (hG0 : 0 < G0) (hOm : 0 < omega_as) :
+    0 < Signals.QuantumGravitySufficiency.turnerModel17PeakAlpha c2 ∧
+      Signals.QuantumGravitySufficiency.reuterAnomalousDimension B1 B2
+        (Signals.QuantumGravitySufficiency.reuterNonGaussianFixedPoint B1 B2) = 2 ∧
+      Signals.QuantumGravitySufficiency.reuterBetaFunction B1 B2
+        (Signals.QuantumGravitySufficiency.reuterNonGaussianFixedPoint B1 B2) = 0 ∧
+      Signals.QuantumGravitySufficiency.asymptoticSafetyRunningG G0 omega_as k * k ^ 2 <
+        1 / omega_as := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng1_eng2_model17_observables_and_reuter_uv_identities
+    1 1 1 c2 1 1 1 1 1 B1 B2 G0 omega_as k
+    hc2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hB1 hB2 hG0 hOm
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests

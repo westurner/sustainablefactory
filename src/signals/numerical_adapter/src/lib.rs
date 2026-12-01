@@ -1763,6 +1763,33 @@ fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng1_eng2<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_qg_eng1_eng2_audit().map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("model17a_mercury_arcsec_per_cy", rep.model17a_mercury_arcsec_per_cy)?;
+    d.set_item("model17a_mercury_donoghue_rel_shift", rep.model17a_mercury_donoghue_rel_shift)?;
+    d.set_item("model17a_solar_deflection_arcsec", rep.model17a_solar_deflection_arcsec)?;
+    d.set_item("donoghue_1loop_at_mercury", rep.donoghue_1loop_at_mercury)?;
+    d.set_item("classical_1pn_at_mercury", rep.classical_1pn_at_mercury)?;
+    d.set_item("donoghue_to_1pn_ratio_at_mercury", rep.donoghue_to_1pn_ratio_at_mercury)?;
+    d.set_item("model17_peak_alpha_c2_1", rep.model17_peak_alpha_c2_1)?;
+    d.set_item("model17_peak_value_c2_1", rep.model17_peak_value_c2_1)?;
+    d.set_item("model17_peak_closed_form_err", rep.model17_peak_closed_form_err)?;
+    d.set_item("model17_peak_deriv_fd", rep.model17_peak_deriv_fd)?;
+    d.set_item("reuter_b1", rep.reuter_b1)?;
+    d.set_item("reuter_b2", rep.reuter_b2)?;
+    d.set_item("reuter_g_star", rep.reuter_g_star)?;
+    d.set_item("reuter_eta_at_g_star", rep.reuter_eta_at_g_star)?;
+    d.set_item("reuter_beta_at_g_star", rep.reuter_beta_at_g_star)?;
+    d.set_item("as_g_ratio_at_1_mp", rep.as_g_ratio_at_1_mp)?;
+    d.set_item("as_g_ratio_at_10_mp", rep.as_g_ratio_at_10_mp)?;
+    d.set_item("as_dimensionless_g_at_10_mp", rep.as_dimensionless_g_at_10_mp)?;
+    d.set_item("as_uv_ceiling_1_over_omega", rep.as_uv_ceiling_1_over_omega)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -1883,6 +1910,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_quantum_gravity_sufficiency,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_eng1_eng2, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;

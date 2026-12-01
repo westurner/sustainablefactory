@@ -807,6 +807,246 @@ theorem sato_polarized_hilbert_space_hawking_bridge
     hceil,
     hmodes⟩
 
+/-! ## Section 6: `QG-ENG-1` & `QG-ENG-2` — Model `17a`/`17b` Observables, Donoghue vs. 1PN Compton Threshold, Exact $\mathcal{F}_{17}$ Peak, & Weinberg–Reuter Asymptotic-Safety UV Fixed Point -/
+
+/-- Candidate **Turner Model `17a` (No DDF, massless graviton $m_g = 0$, $\eta_{\mathrm{act}}^\gamma = 1$)**
+1PN perihelion precession. -/
+def turnerModel17aPrecessionRad
+    (deltaVarpiGR sigma_dev alpha_qg c2 kappa_ir delta_jos : ℝ) : ℝ :=
+  turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaVarpiGR + delta_jos
+
+/-- Candidate **Turner Model `17b` (DDF + covariant backreaction $\beta_{\mathrm{br}}$, $\kappa_{\mathrm{IR}} = \xi_\phi / a$)**
+1PN perihelion precession on `RiverExterior`. -/
+def turnerModel17bPrecessionRad
+    {sub : DDFSubstrate} (re : RiverExterior sub) (orb : PlanetaryOrbit)
+    (sigma_dev alpha_qg c2 xi_phi delta_jos : ℝ) : ℝ :=
+  turnerModel17TransferFactor sigma_dev alpha_qg c2 (xi_phi / orb.semiMajorAxis) *
+    (6 * Real.pi * re.G_phi * re.sourceMass /
+      (sub.c ^ 2 * orb.semiMajorAxis * (1 - orb.eccentricity ^ 2))) + delta_jos
+
+/-- Candidate **Turner Model `17a`** 2.5PN gravitational-wave luminosity with strictly massless
+gravitons ($m_g = 0$, no artificial low-frequency step cutoff, preserving LIGO GWTC-3 bounds). -/
+def turnerModel17aGWLuminosity
+    (p_gw_gr sigma_dev alpha_qg c2 kappa_ir delta_p_jos : ℝ) : ℝ :=
+  turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * p_gw_gr + delta_p_jos
+
+/-- Candidate **Turner Model `17a`** 1PN solar light deflection. -/
+def turnerModel17aLightDeflection
+    (deltaThetaGR sigma_dev alpha_qg c2 kappa_ir delta_theta_jos : ℝ) : ℝ :=
+  turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaThetaGR + delta_theta_jos
+
+/-- Relative 1-loop Donoghue quantum gravitational potential correction
+$\frac{\Delta V_{\mathrm{1\text{-}loop}}}{V_N} = \frac{41}{10\pi}\frac{\ell_P^2}{r^2}$. -/
+def donoghueQuantumPotentialCorrection (hbar G c r : ℝ) : ℝ :=
+  donoghueOneLoopCoeff * (planckLengthSq hbar G c / r ^ 2)
+
+/-- Relative classical 1PN post-Newtonian potential correction
+$\frac{\Delta V_{\mathrm{1PN}}}{V_N} = \frac{3 G m_{\mathrm{tot}}}{r c^2}$. -/
+def classical1PNPotentialCorrection (G m_tot c r : ℝ) : ℝ :=
+  3 * G * m_tot / (r * c ^ 2)
+
+/-- Exact positive peak location $\alpha_*(c_2) = \frac{\sqrt{1 + c_1^2 / c_2} - 1}{c_1}$
+where candidate Model `17`'s UV-softened transfer factor $\mathcal{F}_{17}(\alpha; c_2)$ attains
+its unique stationary maximum $\frac{1 + \sqrt{1 + c_1^2 / c_2}}{2}$ on $(0, \infty)$
+($c_1 = \frac{41}{10\pi}$). -/
+def turnerModel17PeakAlpha (c2 : ℝ) : ℝ :=
+  (Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) - 1) / donoghueOneLoopCoeff
+
+/-- Weinberg–Reuter one-loop asymptotic-safety graviton anomalous dimension
+$\eta_N(g) = \frac{B_1 g}{1 - B_2 g}$ (Reuter 1998; Litim 2004). -/
+@[blueprint "def:signals-qg-reuter-anomalous-dim"
+  (title := "Weinberg-Reuter 1-loop graviton anomalous dimension eta_N(g)")
+  (statement := /-- Define $\operatorname{reuterAnomalousDimension}(B_1, B_2, g) = \frac{B_1 g}{1 - B_2 g}$. -/)]
+def reuterAnomalousDimension (B1 B2 g : ℝ) : ℝ :=
+  B1 * g / (1 - B2 * g)
+
+/-- Dimensionless Newton-coupling RG beta function $\beta_g(g) = (2 - \eta_N(g)) g$. -/
+def reuterBetaFunction (B1 B2 g : ℝ) : ℝ :=
+  (2 - reuterAnomalousDimension B1 B2 g) * g
+
+/-- Non-Gaussian Weinberg–Reuter UV fixed point $g_* = \frac{2}{B_1 + 2 B_2}$ where $\eta_N(g_*) = 2$. -/
+def reuterNonGaussianFixedPoint (B1 B2 : ℝ) : ℝ :=
+  2 / (B1 + 2 * B2)
+
+/-- Asymptotic-safety running Newton coupling $G(k) = \frac{G_0}{1 + \omega_{\mathrm{AS}} G_0 k^2}$,
+interpolating smoothly from $G(0) = G_0$ in the IR to $G(k) \sim 1 / (\omega_{\mathrm{AS}} k^2)$
+in the UV without Landau poles. -/
+@[blueprint "def:signals-qg-asymptotic-safety-running-G"
+  (title := "Asymptotic-safety running Newton coupling G(k) = G_0 / (1 + omega_AS G_0 k^2)")
+  (statement := /-- Define $\operatorname{asymptoticSafetyRunningG}(G_0, \omega_{\mathrm{AS}}, k) = \frac{G_0}{1 + \omega_{\mathrm{AS}} G_0 k^2}$. -/)]
+def asymptoticSafetyRunningG (G0 omega_as k : ℝ) : ℝ :=
+  G0 / (1 + omega_as * G0 * k ^ 2)
+
+/-- **Master Theorem for `QG-ENG-1` & `QG-ENG-2` (Model `17a`/`17b` Observables, Compton-Scale
+Donoghue Subdominance, Exact $\mathcal{F}_{17}$ Peak Stationarity, & Weinberg–Reuter UV Fixed Point)**:
+Proves:
+1. Exact classical GR recovery of Model `17a` precession, GW flux, and solar light deflection
+   at $(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, \kappa_{\mathrm{IR}}, \delta_{\mathrm{Jos}}) = (0, 0, 0, 0)$,
+2. Donoghue 1-loop QG potential correction is strictly positive and strictly smaller than the
+   classical 1PN correction whenever $r \ge \hbar / (m_{\mathrm{tot}} c)$ (above reduced Compton wavelength),
+3. Exact stationary maximum of $\mathcal{F}_{17}(\alpha; c_2)$ at $\alpha_* = \operatorname{turnerModel17PeakAlpha}(c_2) > 0$,
+4. Weinberg–Reuter non-Gaussian UV fixed point $g_* = \frac{2}{B_1 + 2 B_2} > 0$ satisfies
+   $\eta_N(g_*) = 2$ and $\beta_g(g_*) = 0$ identically, and
+5. Asymptotic-safety running coupling $G(k)$ recovers $G_0$ at $k = 0$, obeys $0 < G(k) \le G_0$
+   and $G(k) k^2 < 1/\omega_{\mathrm{AS}}$ for all $k \in \mathbb{R}$. -/
+@[blueprint "thm:signals-qg-eng1-eng2-model17-observables-and-reuter-uv"
+  (title := "QG-ENG-1 & QG-ENG-2: Model 17a/17b GR recovery, Donoghue Compton subdominance, exact F_17 peak, and Weinberg-Reuter UV fixed point")
+  (statement := /-- Certifies exact GR limit of Model 17a observables, Donoghue 1-loop subdominance
+    above the reduced Compton wavelength, exact stationary peak $\mathcal{F}_{17}'(\alpha_*)=0$,
+    Weinberg--Reuter fixed point $\eta_N(g_*)=2, \beta_g(g_*)=0$, and pole-free asymptotic-safety
+    running $0 < G(k) \le G_0$ with $G(k) k^2 < 1/\omega_{\mathrm{AS}}$. -/)
+  (proof := /-- Combine exact calculus (\texttt{HasDerivAt}) at $\alpha_*$, \texttt{donoghue\_coeff\_gt\_ten\_times\_plancherel\_m1},
+    and algebraic simplification over $\mathbb{R}$. -/)]
+theorem qg_eng1_eng2_model17_observables_and_reuter_uv_identities
+    (deltaVarpiGR p_gw_gr deltaThetaGR c2 : ℝ)
+    (hbar G c r m_tot : ℝ)
+    (B1 B2 G0 omega_as k : ℝ)
+    (hc2 : 0 < c2)
+    (hhbar : 0 < hbar) (hG : 0 < G) (hc : 0 < c) (hr : 0 < r) (hm : 0 < m_tot)
+    (hCompton : hbar / (m_tot * c) ≤ r)
+    (hB1 : 0 < B1) (hB2 : 0 ≤ B2) (hG0 : 0 < G0) (hOm : 0 < omega_as) :
+    turnerModel17aPrecessionRad deltaVarpiGR 0 0 c2 0 0 = deltaVarpiGR ∧
+      turnerModel17aGWLuminosity p_gw_gr 0 0 c2 0 0 = p_gw_gr ∧
+      turnerModel17aLightDeflection deltaThetaGR 0 0 c2 0 0 = deltaThetaGR ∧
+      0 < donoghueQuantumPotentialCorrection hbar G c r ∧
+      donoghueQuantumPotentialCorrection hbar G c r < classical1PNPotentialCorrection G m_tot c r ∧
+      0 < turnerModel17PeakAlpha c2 ∧
+      HasDerivAt (fun a => turnerModel17UvTransferFactor a c2) 0 (turnerModel17PeakAlpha c2) ∧
+      0 < reuterNonGaussianFixedPoint B1 B2 ∧
+      reuterAnomalousDimension B1 B2 (reuterNonGaussianFixedPoint B1 B2) = 2 ∧
+      reuterBetaFunction B1 B2 (reuterNonGaussianFixedPoint B1 B2) = 0 ∧
+      asymptoticSafetyRunningG G0 omega_as 0 = G0 ∧
+      0 < asymptoticSafetyRunningG G0 omega_as k ∧
+      asymptoticSafetyRunningG G0 omega_as k ≤ G0 ∧
+      asymptoticSafetyRunningG G0 omega_as k * k ^ 2 < 1 / omega_as := by
+  have hdon_pos : 0 < donoghueOneLoopCoeff := by
+    unfold donoghueOneLoopCoeff
+    have hpi := Real.pi_pos
+    positivity
+  have hdon_lt3 : donoghueOneLoopCoeff < 3 := by
+    have h := donoghue_coeff_gt_ten_times_plancherel_m1.2
+    linarith
+  have htf0 : turnerModel17TransferFactor 0 0 c2 0 = 1 := by
+    unfold turnerModel17TransferFactor celestialSpinTwoCayleyShadowFactor
+      turnerModel17UvTransferFactor celestialIrScreeningFactor
+    norm_num
+  have hdon_sub :
+      donoghueQuantumPotentialCorrection hbar G c r < classical1PNPotentialCorrection G m_tot c r := by
+    unfold donoghueQuantumPotentialCorrection classical1PNPotentialCorrection planckLengthSq
+    have h1 : hbar ≤ r * (m_tot * c) := by
+      rwa [div_le_iff₀ (by positivity)] at hCompton
+    have hratio : hbar * G / c ^ 3 / r ^ 2 ≤ G * m_tot / (r * c ^ 2) := by
+      have hr2 : 0 < r ^ 2 := by positivity
+      have hc3 : 0 < c ^ 3 := by positivity
+      have hrc2 : 0 < r * c ^ 2 := by positivity
+      rw [div_div, div_le_div_iff₀ (by positivity) hrc2]
+      have hmul : hbar * (G * r * c ^ 2) ≤ (r * (m_tot * c)) * (G * r * c ^ 2) :=
+        mul_le_mul_of_nonneg_right h1 (by positivity)
+      nlinarith
+    have hpos_rhs : 0 < G * m_tot / (r * c ^ 2) := by positivity
+    have hmul_lt : donoghueOneLoopCoeff * (G * m_tot / (r * c ^ 2)) <
+        3 * (G * m_tot / (r * c ^ 2)) :=
+      mul_lt_mul_of_pos_right hdon_lt3 hpos_rhs
+    have hmul_le : donoghueOneLoopCoeff * (hbar * G / c ^ 3 / r ^ 2) ≤
+        donoghueOneLoopCoeff * (G * m_tot / (r * c ^ 2)) :=
+      mul_le_mul_of_nonneg_left hratio (le_of_lt hdon_pos)
+    have h3eq : 3 * (G * m_tot / (r * c ^ 2)) = 3 * G * m_tot / (r * c ^ 2) := by ring
+    linarith
+  have hpeak_pos : 0 < turnerModel17PeakAlpha c2 := by
+    unfold turnerModel17PeakAlpha
+    have harg : 1 < 1 + donoghueOneLoopCoeff ^ 2 / c2 := by
+      have : 0 < donoghueOneLoopCoeff ^ 2 / c2 := by positivity
+      linarith
+    have hsqrt : 1 < Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) := by
+      have hsq1 : Real.sqrt 1 < Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) :=
+        Real.sqrt_lt_sqrt (by norm_num) harg
+      simpa using hsq1
+    have hnum : 0 < Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) - 1 := by linarith
+    exact div_pos hnum hdon_pos
+  have hpeak_deriv :
+      HasDerivAt (fun a => turnerModel17UvTransferFactor a c2) 0 (turnerModel17PeakAlpha c2) := by
+    set a0 := turnerModel17PeakAlpha c2
+    unfold turnerModel17UvTransferFactor
+    have hnum : HasDerivAt (fun a : ℝ => 1 + donoghueOneLoopCoeff * a) donoghueOneLoopCoeff a0 := by
+      have h2 : HasDerivAt (fun a : ℝ => donoghueOneLoopCoeff * a) donoghueOneLoopCoeff a0 := by
+        simpa using (hasDerivAt_id a0).const_mul donoghueOneLoopCoeff
+      exact h2.const_add (1 : ℝ)
+    have hden : HasDerivAt (fun a : ℝ => 1 + c2 * a ^ 2) (c2 * (2 * a0)) a0 := by
+      have hsq : HasDerivAt (fun a : ℝ => a ^ 2) (2 * a0) a0 := by
+        simpa using hasDerivAt_pow 2 a0
+      exact (hsq.const_mul c2).const_add (1 : ℝ)
+    have hden_ne : 1 + c2 * a0 ^ 2 ≠ 0 := by positivity
+    have hdiv := hnum.div hden hden_ne
+    have hquad : donoghueOneLoopCoeff * (1 + c2 * a0 ^ 2) -
+        (1 + donoghueOneLoopCoeff * a0) * (c2 * (2 * a0)) = 0 := by
+      have hsq : (Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2)) ^ 2 =
+          1 + donoghueOneLoopCoeff ^ 2 / c2 :=
+        Real.sq_sqrt (by positivity)
+      have ha0_eq : a0 * donoghueOneLoopCoeff + 1 =
+          Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) := by
+        dsimp only [a0, turnerModel17PeakAlpha]
+        have hd_ne : donoghueOneLoopCoeff ≠ 0 := ne_of_gt hdon_pos
+        rw [div_mul_cancel₀ _ hd_ne]
+        ring
+      have hsq_a0 : (a0 * donoghueOneLoopCoeff + 1) ^ 2 = 1 + donoghueOneLoopCoeff ^ 2 / c2 := by
+        rw [ha0_eq, hsq]
+      have hc2_ne : c2 ≠ 0 := ne_of_gt hc2
+      have hmul_c2 : c2 * (a0 * donoghueOneLoopCoeff + 1) ^ 2 =
+          c2 * (1 + donoghueOneLoopCoeff ^ 2 / c2) := congrArg (c2 * ·) hsq_a0
+      have hrhs : c2 * (1 + donoghueOneLoopCoeff ^ 2 / c2) =
+          c2 + donoghueOneLoopCoeff ^ 2 := by
+        field_simp [hc2_ne]
+      rw [hrhs] at hmul_c2
+      have hfactor : donoghueOneLoopCoeff *
+          (donoghueOneLoopCoeff * (1 + c2 * a0 ^ 2) -
+            (1 + donoghueOneLoopCoeff * a0) * (c2 * (2 * a0))) = 0 := by
+        nlinarith [hmul_c2]
+      exact (mul_eq_zero.mp hfactor).resolve_left (ne_of_gt hdon_pos)
+    have hzero : (donoghueOneLoopCoeff * (1 + c2 * a0 ^ 2) -
+        (1 + donoghueOneLoopCoeff * a0) * (c2 * (2 * a0))) / (1 + c2 * a0 ^ 2) ^ 2 = 0 := by
+      rw [hquad, zero_div]
+    rw [hzero] at hdiv
+    exact hdiv
+  have hreuter_eta : reuterAnomalousDimension B1 B2 (reuterNonGaussianFixedPoint B1 B2) = 2 := by
+    unfold reuterAnomalousDimension reuterNonGaussianFixedPoint
+    have hden1 : B1 + 2 * B2 ≠ 0 := by linarith
+    have hEq : 1 - B2 * (2 / (B1 + 2 * B2)) = B1 / (B1 + 2 * B2) := by
+      field_simp [hden1]
+      ring
+    rw [hEq]
+    have hB1ne : B1 ≠ 0 := ne_of_gt hB1
+    field_simp [hden1, hB1ne]
+  have hreuter_beta : reuterBetaFunction B1 B2 (reuterNonGaussianFixedPoint B1 B2) = 0 := by
+    unfold reuterBetaFunction
+    rw [hreuter_eta]
+    ring
+  have has_le : asymptoticSafetyRunningG G0 omega_as k ≤ G0 := by
+    unfold asymptoticSafetyRunningG
+    have hden_pos : 0 < 1 + omega_as * G0 * k ^ 2 := by positivity
+    rw [div_le_iff₀ hden_pos]
+    have hnonneg : 0 ≤ omega_as * G0 * G0 * k ^ 2 := by positivity
+    nlinarith
+  have has_uv : asymptoticSafetyRunningG G0 omega_as k * k ^ 2 < 1 / omega_as := by
+    unfold asymptoticSafetyRunningG
+    have hden_pos : 0 < 1 + omega_as * G0 * k ^ 2 := by positivity
+    rw [div_mul_eq_mul_div, div_lt_div_iff₀ hden_pos hOm]
+    nlinarith [sq_nonneg k]
+  refine ⟨
+    by unfold turnerModel17aPrecessionRad; rw [htf0]; ring,
+    by unfold turnerModel17aGWLuminosity; rw [htf0]; ring,
+    by unfold turnerModel17aLightDeflection; rw [htf0]; ring,
+    by unfold donoghueQuantumPotentialCorrection planckLengthSq; positivity,
+    hdon_sub,
+    hpeak_pos,
+    hpeak_deriv,
+    by unfold reuterNonGaussianFixedPoint; positivity,
+    hreuter_eta,
+    hreuter_beta,
+    by unfold asymptoticSafetyRunningG; norm_num,
+    by unfold asymptoticSafetyRunningG; positivity,
+    has_le,
+    has_uv⟩
+
 end
 
 end Signals.QuantumGravitySufficiency

@@ -6,6 +6,7 @@ engineering repairs (SymPy + 45-digit `mpmath` + Rust/PyO3).
 
 from sustainablefactory.quantum_gravity_sufficiency import (
     TEST_DATA_CITATIONS,
+    run_pyo3_and_mpmath_qg_eng1_eng2_audit,
     run_pyo3_and_mpmath_qg_sufficiency_audit,
     verify_symbolic_quantum_gravity_sufficiency_identities,
 )
@@ -13,7 +14,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 19
+    assert len(results) == 21
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -58,3 +59,12 @@ def test_pyo3_and_mpmath_quantum_gravity_sufficiency_audit():
     assert rep["sato_page_threshold_2ln10"] < rep["sato_als_rank10_entropy_ceiling"]
     assert rep["sato_als_rank10_entropy_ceiling"] < rep["solar_bh_entropy_dimless"]
     assert "donoghue_bjerrum_bohr" in TEST_DATA_CITATIONS
+
+
+def test_pyo3_and_mpmath_qg_eng1_eng2_audit():
+    rep = run_pyo3_and_mpmath_qg_eng1_eng2_audit()
+    assert 42.981 < rep["model17a_mercury_arcsec_per_cy"] < 42.983
+    assert 0.493 < rep["model17_peak_alpha_c2_1"] < 0.494
+    assert 1.322 < rep["model17_peak_value_c2_1"] < 1.323
+    assert 0.819 < rep["reuter_g_star"] < 0.820
+    assert rep["donoghue_to_1pn_ratio_at_mercury"] < 1e-80
