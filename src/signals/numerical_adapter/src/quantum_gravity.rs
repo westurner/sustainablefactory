@@ -703,7 +703,7 @@ fn extract_json_f64(json_text: &str, section: Option<&str>, key: &str) -> Result
 }
 
 /// Real experimental dataset ingestion report across archived primary records in
-/// `data/experiments/quantum_gravity/`.
+/// `src/signals/data/experiments/quantum_gravity/`.
 #[derive(Debug, Clone)]
 pub struct ExperimentalQgDataIngestionAudit {
     pub alpha_g_table1_bias_points: usize,
@@ -728,7 +728,7 @@ pub struct ExperimentalQgDataIngestionAudit {
 }
 
 /// Ingest downloaded primary experimental datasets from `data_dir` (default:
-/// `data/experiments/quantum_gravity`), compute exact empirical statistics against Turner
+/// `src/signals/data/experiments/quantum_gravity`), compute exact empirical statistics against Turner
 /// gravity models, and report honest open-gate status for unmeasured experimental thresholds.
 pub fn ingest_experimental_qg_datasets(
     data_dir: &str,
@@ -1221,7 +1221,7 @@ mod tests {
         assert!(pde.bmv_op_donoghue_1loop_rel_phase_shift > 0.0);
 
         // Real downloaded primary data ingestion
-        let data_dir = format!("{}/../../../data/experiments/quantum_gravity", env!("CARGO_MANIFEST_DIR"));
+        let data_dir = format!("{}/../data/experiments/quantum_gravity", env!("CARGO_MANIFEST_DIR"));
         let ing = ingest_experimental_qg_datasets(&data_dir).expect("experimental ingestion succeeds");
         assert_eq!(ing.alpha_g_table1_bias_points, 13);
         assert_eq!(ing.alpha_g_total_trials, 87);

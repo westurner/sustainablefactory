@@ -389,13 +389,23 @@ def run_pyo3_and_mpmath_qg_eng5_audit() -> dict[str, object]:
 
 
 def run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion(
-    data_dir: str = "/workspaces/sustainablefactory/data/experiments/quantum_gravity",
+    data_dir: str | None = None,
 ) -> dict[str, object]:
     """Cross-verify Inner-Extremal Model 17 Vaidya collapse PDE, 4x4 operator-valued BMV,
     and real downloaded experimental datasets against 45-digit `mpmath` and SHA-256 manifest."""
     import hashlib
     import json
     from pathlib import Path
+
+    if data_dir is None:
+        data_dir = str(
+            Path(__file__).resolve().parent.parent
+            / "src"
+            / "signals"
+            / "data"
+            / "experiments"
+            / "quantum_gravity"
+        )
 
     pde = sna.py_audit_qg_eng5_collapse_pde_and_operator_bmv()
     ing = sna.py_ingest_experimental_qg_datasets(data_dir)
