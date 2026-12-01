@@ -25,6 +25,7 @@ pub mod quantum_trajectories;
 pub mod riemann_spectral;
 pub mod sato_grassmannian;
 pub mod slavnov_dpp;
+pub mod superradiance;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
 pub mod yang_mills_higgs_cpt;
@@ -1910,6 +1911,205 @@ fn py_ingest_experimental_qg_datasets<'py>(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
+    let d = PyDict::new(py);
+    d.set_item("kerr_r_plus_a08_over_rs", rep.kerr_r_plus_a08_over_rs)?;
+    d.set_item("kottler_sds_lapse_deficit", rep.kottler_sds_lapse_deficit)?;
+    d.set_item("eht_shadow_bc_over_rs", rep.eht_shadow_bc_over_rs)?;
+    d.set_item("hayward_first_law_entropy_rp10", rep.hayward_first_law_entropy_rp10)?;
+    d.set_item("reuter_rg_entropy_rp10", rep.reuter_rg_entropy_rp10)?;
+    d.set_item("wald_gb_shift_chi2", rep.wald_gb_shift_chi2)?;
+    d.set_item("sato_4party_cross_cut_entropy", rep.sato_4party_cross_cut_entropy)?;
+    d.set_item("sato_4party_tripartite_info_i3", rep.sato_4party_tripartite_info_i3)?;
+    d.set_item("superluminal_vg_sq_at_half", rep.superluminal_vg_sq_at_half)?;
+    d.set_item("subluminal_vg_sq_at_half", rep.subluminal_vg_sq_at_half)?;
+    d.set_item("subluminal_turning_point_vg_sq", rep.subluminal_turning_point_vg_sq)?;
+    d.set_item("lhaaso_linear_liv_ep", rep.lhaaso_linear_liv_ep)?;
+    d.set_item("lhaaso_quadratic_liv_ep", rep.lhaaso_quadratic_liv_ep)?;
+    d.set_item("slow_roll_ns_quasi_ds", rep.slow_roll_ns_quasi_ds)?;
+    d.set_item("laniakea_h_loc_km_s_mpc", rep.laniakea_h_loc_km_s_mpc)?;
+    d.set_item("kantowski_sachs_interior_lapse", rep.kantowski_sachs_interior_lapse)?;
+    d.set_item("local_ds_core_lapse", rep.local_ds_core_lapse)?;
+    d.set_item("hayward_minus_local_ds_core", rep.hayward_minus_local_ds_core)?;
+    d.set_item("superfluid_sakharov_c_sf_match", rep.superfluid_sakharov_c_sf_match)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_superradiance_and_zeldovich<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::evaluate_superradiance_and_zeldovich_audit();
+    let d = PyDict::new(py);
+    d.set_item("penrose_extremal_mirr_ratio", rep.penrose_extremal_mirr_ratio)?;
+    d.set_item("penrose_max_rotational_efficiency", rep.penrose_max_rotational_efficiency)?;
+    d.set_item("penrose_single_split_max_efficiency", rep.penrose_single_split_max_efficiency)?;
+    d.set_item("zeldovich_superradiant_r2", rep.zeldovich_superradiant_r2)?;
+    d.set_item("zeldovich_absorbed_energy", rep.zeldovich_absorbed_energy)?;
+    d.set_item("zeldovich_absorbed_angmom", rep.zeldovich_absorbed_angmom)?;
+    d.set_item("zeldovich_second_law_margin", rep.zeldovich_second_law_margin)?;
+    d.set_item("braidotti_superradiant_r_ind", rep.braidotti_superradiant_r_ind)?;
+    d.set_item("braidotti_subcritical_r_ind", rep.braidotti_subcritical_r_ind)?;
+    d.set_item("vortex_ergoregion_area_n1", rep.vortex_ergoregion_area_n1)?;
+    d.set_item("vortex_ergoregion_area_n2", rep.vortex_ergoregion_area_n2)?;
+    d.set_item("bogoliubov_kmax", rep.bogoliubov_kmax)?;
+    d.set_item("relativistic_kmax", rep.relativistic_kmax)?;
+    d.set_item("wu_2026_kappa_c_hz_q40k", rep.wu_2026_kappa_c_hz_q40k)?;
+    d.set_item("wu_2026_homogeneous_wth_hz", rep.wu_2026_homogeneous_wth_hz)?;
+    d.set_item("wu_2026_cooperativity_at_wth", rep.wu_2026_cooperativity_at_wth)?;
+    d.set_item("wu_2026_cooperativity_cw_w2_21", rep.wu_2026_cooperativity_cw_w2_21)?;
+    d.set_item("wu_2026_freq_drag_ratio_q25400", rep.wu_2026_freq_drag_ratio_q25400)?;
+    d.set_item("yang_2021_eod_sa", rep.yang_2021_eod_sa)?;
+    d.set_item("yang_2021_eod_oa", rep.yang_2021_eod_oa)?;
+    d.set_item("yang_2021_eod_ratio", rep.yang_2021_eod_ratio)?;
+    d.set_item("yang_2021_t0_ns_n10_n0_1", rep.yang_2021_t0_ns_n10_n0_1)?;
+    d.set_item("yang_2021_weak_field_oa_to_sa_ratio", rep.yang_2021_weak_field_oa_to_sa_ratio)?;
+    d.set_item("gsa_half_bleach_alpha", rep.gsa_half_bleach_alpha)?;
+    d.set_item("gsa_raw_sunlight_unbleached_fraction", rep.gsa_raw_sunlight_unbleached_fraction)?;
+    d.set_item("bhl_mode_spacing_v1_cin0_5", rep.bhl_mode_spacing_v1_cin0_5)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (omega=0.05, v_flow=-1.0, c_out=1.5, c_in=0.5))]
+fn py_solve_bec_step_horizon_smatrix<'py>(
+    py: Python<'py>,
+    omega: f64,
+    v_flow: f64,
+    c_out: f64,
+    c_in: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::solve_bec_step_horizon_smatrix(omega, v_flow, c_out, c_in)
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("omega", rep.omega)?;
+    d.set_item("s_uu_sq", rep.s_uu_sq)?;
+    d.set_item("s_uv_sq", rep.s_uv_sq)?;
+    d.set_item("s_ud_sq", rep.s_ud_sq)?;
+    d.set_item("pseudo_unitarity_max_err", rep.pseudo_unitarity_max_err)?;
+    d.set_item("hawking_row_identity_err", rep.hawking_row_identity_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (g_coll=0.32, kappa_c=0.234, gamma_1=0.000037, gamma_phi=0.056, sigma_inhom=0.0, pump_w=0.05, n_sub=1, dt=0.05, n_steps_on=4000, n_steps_off=200))]
+fn py_simulate_nv_superradiant_mean_field<'py>(
+    py: Python<'py>,
+    g_coll: f64,
+    kappa_c: f64,
+    gamma_1: f64,
+    gamma_phi: f64,
+    sigma_inhom: f64,
+    pump_w: f64,
+    n_sub: usize,
+    dt: f64,
+    n_steps_on: usize,
+    n_steps_off: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::simulate_nv_superradiant_mean_field(
+        g_coll, kappa_c, gamma_1, gamma_phi, sigma_inhom, pump_w, n_sub, dt, n_steps_on, n_steps_off,
+    );
+    let d = PyDict::new(py);
+    d.set_item("final_cavity_amp", rep.final_cavity_amp)?;
+    d.set_item("max_cavity_amp", rep.max_cavity_amp)?;
+    d.set_item("min_late_cavity_amp", rep.min_late_cavity_amp)?;
+    d.set_item("final_collective_sz", rep.final_collective_sz)?;
+    d.set_item("post_switchoff_amp_ratio", rep.post_switchoff_amp_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n0=1.0, rho_eg=0.5, n_atoms=10.0, g_coupling=0.2, gamma_c=0.0, t_max=2.0, n_steps=400))]
+fn py_simulate_superabsorption_reversal<'py>(
+    py: Python<'py>,
+    n0: f64,
+    rho_eg: f64,
+    n_atoms: f64,
+    g_coupling: f64,
+    gamma_c: f64,
+    t_max: f64,
+    n_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::simulate_superabsorption_reversal(
+        n0, rho_eg, n_atoms, g_coupling, gamma_c, t_max, n_steps,
+    );
+    let d = PyDict::new(py);
+    d.set_item("initial_photons", rep.initial_photons)?;
+    d.set_item("min_photons", rep.min_photons)?;
+    d.set_item("t_min_numerical", rep.t_min_numerical)?;
+    d.set_item("t_min_analytic", rep.t_min_analytic)?;
+    d.set_item("final_photons_after_reemission", rep.final_photons_after_reemission)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_p=1.0, eps_air=1.0, eps_r=0.0, eps_i=0.1))]
+fn py_simulate_grassmannian_maxwell_bloch_sit_and_enz<'py>(
+    py: Python<'py>,
+    tau_p: f64,
+    eps_air: f64,
+    eps_r: f64,
+    eps_i: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::simulate_grassmannian_maxwell_bloch_sit_and_enz(
+        tau_p, eps_air, eps_r, eps_i,
+    );
+    let d = PyDict::new(py);
+    d.set_item("sit_pulse_area_rad", rep.sit_pulse_area_rad)?;
+    d.set_item("sit_peak_inversion_w", rep.sit_peak_inversion_w)?;
+    d.set_item("sit_final_inversion_w", rep.sit_final_inversion_w)?;
+    d.set_item("bloch_norm_max_err", rep.bloch_norm_max_err)?;
+    d.set_item("bloch_sphere_qfim", rep.bloch_sphere_qfim)?;
+    d.set_item("bloch_sphere_fubini_study", rep.bloch_sphere_fubini_study)?;
+    d.set_item("enz_rabi_boost_factor", rep.enz_rabi_boost_factor)?;
+    d.set_item("spatial_mb_superradiant_peak_field", rep.spatial_mb_superradiant_peak_field)?;
+    d.set_item("spatial_mb_final_mean_inversion", rep.spatial_mb_final_mean_inversion)?;
+    d.set_item("spatial_mb_energy_balance_rel_err", rep.spatial_mb_energy_balance_rel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (x, psi_re_batch, psi_im_batch, v_bg, c_s, n_grid=160, eps=2e-2))]
+fn py_boffetta_osborne_zs_extract(
+    py: Python<'_>,
+    x: Vec<f64>,
+    psi_re_batch: Vec<Vec<f64>>,
+    psi_im_batch: Vec<Vec<f64>>,
+    v_bg: f64,
+    c_s: f64,
+    n_grid: usize,
+    eps: f64,
+) -> PyResult<Vec<Vec<f64>>> {
+    use rayon::prelude::*;
+    if psi_re_batch.len() != psi_im_batch.len() {
+        return Err(PyValueError::new_err(
+            "psi_re_batch and psi_im_batch must have equal length",
+        ));
+    }
+    let results = py.allow_threads(|| {
+        psi_re_batch
+            .par_iter()
+            .zip(psi_im_batch.par_iter())
+            .map(|(re_row, im_row)| {
+                let psi: Vec<superradiance::C64> = re_row
+                    .iter()
+                    .zip(im_row.iter())
+                    .map(|(&r, &i)| superradiance::C64::new(r, i))
+                    .collect();
+                superradiance::extract_zs_solitons_one_snapshot(&x, &psi, v_bg, c_s, n_grid, eps)
+            })
+            .collect()
+    });
+    Ok(results)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -2038,6 +2238,19 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_ingest_experimental_qg_datasets, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_sections_10_to_13, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_nv_superradiant_mean_field,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_superabsorption_reversal, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_grassmannian_maxwell_bloch_sit_and_enz,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;
