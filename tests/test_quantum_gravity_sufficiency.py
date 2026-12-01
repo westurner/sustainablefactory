@@ -10,6 +10,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
     run_pyo3_and_mpmath_qg_eng3_eng4_audit,
     run_pyo3_and_mpmath_qg_eng5_audit,
     run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion,
+    run_pyo3_and_mpmath_qg_sections_10_to_13_audit,
     run_pyo3_and_mpmath_qg_sufficiency_audit,
     verify_symbolic_quantum_gravity_sufficiency_identities,
 )
@@ -17,7 +18,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 34
+    assert len(results) == 37
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -110,3 +111,15 @@ def test_pyo3_and_mpmath_qg_eng5_collapse_pde_and_real_data_ingestion():
     assert ing["alpha_g_total_trials"] == 87
     assert ing["lvk_gwtc5_log10b_scalar_vs_tensor"] < -19.4
     assert ing["lvk_gwtc5_log10b_vector_vs_tensor"] < -6.3
+
+
+def test_pyo3_and_mpmath_qg_sections_10_to_13_audit():
+    rep = run_pyo3_and_mpmath_qg_sections_10_to_13_audit()
+    assert rep["kerr_r_plus_a08_over_rs"] < 1.0
+    assert rep["sato_4party_tripartite_info_i3"] < -0.109
+    assert rep["superluminal_vg_sq_at_half"] > 1.0 > rep["subluminal_vg_sq_at_half"]
+    assert abs(rep["subluminal_turning_point_vg_sq"]) < 1e-15
+    assert rep["lhaaso_quadratic_liv_ep"] < 1.0 < rep["lhaaso_linear_liv_ep"]
+    assert rep["slow_roll_ns_quasi_ds"] < 1.0
+    assert rep["kantowski_sachs_interior_lapse"] < 0.0 < rep["local_ds_core_lapse"]
+    assert rep["hayward_minus_local_ds_core"] > 0.0

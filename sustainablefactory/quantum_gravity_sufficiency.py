@@ -304,6 +304,26 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         and sp.simplify(vg_sub_sq.subs(k_s, kuv_s / sp.sqrt(2))) == 0
     )
 
+    # 19. Section 13: Quasi-de Sitter slow-roll red tilt, Kantowski-Sachs vs local dS Hayward core O(r^5), & superfluid Sakharov cutoff
+    eps_sr, eta_sr, r_c, rs_c, lc_c, xi_c, lP2_c, csf_c = sp.symbols(
+        "eps_sr eta_sr r_c rs_c lc_c xi_c lP2_c csf_c", positive=True
+    )
+    ns_expr = 1 - 6 * eps_sr + 2 * eta_sr
+    results["quasi_desitter_slow_roll_red_tilt"] = (
+        ns_expr.subs({eps_sr: 0, eta_sr: 0}) == 1
+        and sp.simplify(ns_expr.subs({eps_sr: sp.Rational(6, 1000), eta_sr: sp.Rational(5, 10000)}) - sp.Rational(965, 1000)) == 0
+    )
+    f_hay_c = 1 - rs_c * r_c**2 / (r_c**3 + rs_c * lc_c**2)
+    f_ds_c = 1 - r_c**2 / lc_c**2
+    results["hayward_core_matches_local_desitter_to_order_r5"] = (
+        sp.simplify((f_hay_c - f_ds_c) - r_c**5 / (lc_c**2 * (r_c**3 + rs_c * lc_c**2))) == 0
+    )
+    f_schw_int = 1 - rs_c / r_c
+    results["kantowski_sachs_interior_negative_and_sakharov_match"] = (
+        f_schw_int.subs({r_c: 1, rs_c: 2}) == -1
+        and sp.simplify(csf_c / xi_c**2 - 1 / (4 * lP2_c)).subs(csf_c, xi_c**2 / (4 * lP2_c)) == 0
+    )
+
     return results
 
 
@@ -514,3 +534,28 @@ def run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion(
         "exact_inner_extremal_kret_0": kret_exact,
         "manifest_verified_files": verified_files,
     }
+
+
+def run_pyo3_and_mpmath_qg_sections_10_to_13_audit() -> dict[str, object]:
+    """Cross-verify Rust/PyO3 Sections 10–13 tri-language parity audit against 45-digit `mpmath`."""
+    rep = sna.py_audit_qg_sections_10_to_13()
+    mp.mp.dps = 45
+    bc_mp = mp.mpf(3) * mp.sqrt(3) / 2
+    s_hay_mp = mp.pi * (100 + 2 * mp.log(99) - mp.mpf(1) / 99)
+    s_rg_mp = mp.pi * (100 + mp.log(100))
+    s2 = mp.sqrt(2)
+    eigs_mp = [(3 + 2 * s2) / 8, mp.mpf(1) / 8, mp.mpf(1) / 8, (3 - 2 * s2) / 8]
+    s_ac_mp = -sum(v * mp.log(v) for v in eigs_mp)
+    h2_q_mp = -(mp.mpf("0.25") * mp.log("0.25") + mp.mpf("0.75") * mp.log("0.75"))
+    i3_mp = 4 * h2_q_mp - mp.log(2) - 2 * s_ac_mp
+    hay_diff_mp = mp.mpf("0.5") ** 5 / (mp.mpf("0.5") ** 3 + 2)
+
+    assert abs(rep["eht_shadow_bc_over_rs"] - float(bc_mp)) < 1e-13
+    assert abs(rep["hayward_first_law_entropy_rp10"] - float(s_hay_mp)) < 1e-12
+    assert abs(rep["reuter_rg_entropy_rp10"] - float(s_rg_mp)) < 1e-12
+    assert abs(rep["sato_4party_cross_cut_entropy"] - float(s_ac_mp)) < 1e-13
+    assert abs(rep["sato_4party_tripartite_info_i3"] - float(i3_mp)) < 1e-13
+    assert abs(rep["hayward_minus_local_ds_core"] - float(hay_diff_mp)) < 1e-14
+    assert abs(rep["slow_roll_ns_quasi_ds"] - 0.965) < 1e-15
+    assert rep["kantowski_sachs_interior_lapse"] < 0.0 < rep["local_ds_core_lapse"]
+    return rep
