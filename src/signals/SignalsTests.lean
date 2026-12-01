@@ -10125,4 +10125,14 @@ example :
     1 4 (by norm_num) (by norm_num)
   exact ⟨h.1, by simpa using h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
 
+example :
+    (1 : ℝ) ^ 2 < Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / 2) 1 1 ∧
+      Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / 2) 1 (-1) < (1 : ℝ) ^ 2 ∧
+      Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / Real.sqrt 2) 1 (-1) = 0 ∧
+      Signals.QuantumGravitySufficiency.lhaasoQuadraticLivLowerBoundEp < 1 ∧
+      1 < Signals.QuantumGravitySufficiency.lhaasoLinearLivLowerBoundEp := by
+  have h := Signals.QuantumGravitySufficiency.qg7_lorentz_superluminal_vs_subluminal_dispersion_and_liv_identities
+    1 (1 / 2) 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests

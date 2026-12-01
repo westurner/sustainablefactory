@@ -17,7 +17,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 32
+    assert len(results) == 34
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 

@@ -289,6 +289,21 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
     )
     results["sato_4party_tripartite_information_negative"] = float(i3_sym) < -0.109
 
+    # 18. QG-7 Superluminal (+1) vs Subluminal (-1) quartic dispersion exact group velocity
+    c0_s, k_s, kuv_s, sig_s = sp.symbols("c0_s k_s kuv_s sig_s", positive=True)
+    omega_sup = sp.sqrt(c0_s**2 * k_s**2 * (1 + (k_s / kuv_s) ** 2))
+    vg_sup_sq = sp.simplify(sp.diff(omega_sup, k_s) ** 2)
+    u_s = (k_s / kuv_s) ** 2
+    results["superluminal_dispersion_group_vel_sq_gt_c0_sq"] = (
+        sp.simplify(vg_sup_sq - c0_s**2 - c0_s**2 * u_s * (3 + 4 * u_s) / (1 + u_s)) == 0
+    )
+    omega_sub = sp.sqrt(c0_s**2 * k_s**2 * (1 - (k_s / kuv_s) ** 2))
+    vg_sub_sq = sp.simplify(sp.diff(omega_sub, k_s) ** 2)
+    results["subluminal_dispersion_group_vel_sq_and_turning_point"] = (
+        sp.simplify(c0_s**2 - vg_sub_sq - c0_s**2 * u_s * (3 - 4 * u_s) / (1 - u_s)) == 0
+        and sp.simplify(vg_sub_sq.subs(k_s, kuv_s / sp.sqrt(2))) == 0
+    )
+
     return results
 
 

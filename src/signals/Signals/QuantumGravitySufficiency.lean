@@ -2165,6 +2165,117 @@ theorem sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities
     nlinarith [hsq]
   exact ⟨hcut_lt, hwatanabe, hlm_pos, hlp_pos, hsum, hprod, by decide, by decide, by decide⟩
 
+/-! ## Section 12: `QG-7` Lorentz Invariance — Superluminal vs. Subluminal Analog-Horizon Dispersion, LHAASO `GRB 221009A` Bounds, & Radiative Percolation -/
+
+/-- Quartic Corley–Jacobson / Bogoliubov modified dispersion squared frequency
+$\omega^2(k) = c_0^2 k^2 (1 + \sigma (k / k_{\mathrm{UV}})^2)$ for $\sigma = +1$ (superluminal BEC / DDF)
+or $\sigma = -1$ (subluminal shallow water / lattice). -/
+def modifiedDispersionOmegaSq (c0 k k_uv sigma : ℝ) : ℝ :=
+  c0 ^ 2 * k ^ 2 * (1 + sigma * (k / k_uv) ^ 2)
+
+/-- Exact squared group velocity $v_g^2(k) = (d\omega/dk)^2 = c_0^2 \frac{(1 + 2\sigma u)^2}{1 + \sigma u}$
+where $u = (k / k_{\mathrm{UV}})^2$. -/
+@[blueprint "def:signals-qg-modified-dispersion-group-vel-sq"
+  (title := "Squared group velocity v_g^2(k) for quartic superluminal (+1) and subluminal (-1) dispersion")
+  (statement := /-- Define $\operatorname{modifiedDispersionGroupVelSq}(c_0, k, k_{\mathrm{UV}}, \sigma) =
+    c_0^2 \frac{(1 + 2\sigma (k/k_{\mathrm{UV}})^2)^2}{1 + \sigma (k/k_{\mathrm{UV}})^2}$. -/)]
+def modifiedDispersionGroupVelSq (c0 k k_uv sigma : ℝ) : ℝ :=
+  let u := (k / k_uv) ^ 2
+  c0 ^ 2 * (1 + 2 * sigma * u) ^ 2 / (1 + sigma * u)
+
+/-- LHAASO `GRB 221009A` (Cao et al. 2024, PRL 133, 071501) 95% CL lower bound on linear ($n=1$,
+dimension-5) LIV scale in Planck units: $E_{\mathrm{QG},1} / E_P > 10$. -/
+def lhaasoLinearLivLowerBoundEp : ℝ := 10
+
+/-- LHAASO `GRB 221009A` (Cao et al. 2024, PRL 133, 071501) 95% CL lower bound on quadratic ($n=2$,
+dimension-6, CPT-even quartic $k^4$) LIV scale in Planck units: $E_{\mathrm{QG},2} / E_P > 6 \times 10^{-8}$. -/
+def lhaasoQuadraticLivLowerBoundEp : ℝ := 6 / 100000000
+
+/-- **Master Theorem for `QG-7` Lorentz Invariance & Superluminal vs. Subluminal Analog-Horizon Dispersion**:
+Proves:
+1. **Superluminal ($\sigma = +1$, BEC / `DDF` Bogoliubov) Group Velocity Exceeds $c_0$**:
+   For every $c_0 > 0, k > 0, k_{\mathrm{UV}} > 0$,
+   $v_g^2(k; +1) - c_0^2 = c_0^2 \frac{u (3 + 4 u)}{1 + u} > 0$, so $c_0^2 < v_g^2(k; +1)$,
+   enabling high-$k$ modes to escape from *inside* the acoustic horizon ($|v(r)| > c_0$);
+2. **Subluminal ($\sigma = -1$, Shallow-Water / Lattice) Group Velocity Is Strictly Subluminal**:
+   On the propagating branch $0 < u = (k/k_{\mathrm{UV}})^2 < 1/2$,
+   $c_0^2 - v_g^2(k; -1) = c_0^2 \frac{u (3 - 4 u)}{1 - u} > 0$, so $v_g^2(k; -1) < c_0^2$,
+   and $v_g^2$ hits an exact turning point $v_g^2(k_{\mathrm{UV}}/\sqrt{2}; -1) = 0$ where incoming
+   modes from *outside* the horizon ($|v(r)| < c_0$) bounce and mode-convert into Hawking pairs;
+3. **Exact Low-$k$ Lorentz Recovery**: At $k = 0$, $v_g^2(0; \sigma) = c_0^2$ for both signs;
+4. **Astrophysical LIV Hierarchy (`LHAASO GRB 221009A`)**:
+   $0 < E_{\mathrm{QG},2}^{\min}/E_P = 6\times 10^{-8} < 1 < 10 = E_{\mathrm{QG},1}^{\min}/E_P$,
+   certifying that linear ($n=1$) LIV is already ruled out *above* $E_P$, whereas tree-level
+   quadratic ($n=2$, $k^4$) dispersion at $E_{\mathrm{LV}} \ge E_P$ is not yet ruled out by
+   time-of-flight alone — making radiative percolation into dimension-4 $|\Delta c_i/c|$ (Collins et al. 2004)
+   and PPN preferred-frame parameters ($\alpha_1, \alpha_2$) the decisive low-energy `QG-7` gate. -/
+@[blueprint "thm:signals-qg-lorentz-superluminal-subluminal-liv"
+  (title := "QG-7 Lorentz invariance: superluminal vs. subluminal analog-horizon group velocities and LHAASO LIV hierarchy")
+  (statement := /-- Certifies $c_0^2 < v_g^2(k; +1)$ (superluminal escape from inside the horizon),
+    $v_g^2(k; -1) < c_0^2$ on $0 < (k/k_{\mathrm{UV}})^2 < 1/2$ with turning point $v_g^2(k_{\mathrm{UV}}/\sqrt{2}; -1) = 0$
+    (subluminal bounce outside the horizon), low-$k$ Lorentz recovery $v_g^2(0; \sigma) = c_0^2$,
+    and the LHAASO hierarchy $6\times 10^{-8} < 1 < 10$. -/)
+  (proof := /-- Apply exact rational algebraic identities for $v_g^2 \pm c_0^2$ and positivity of $u = (k/k_{\mathrm{UV}})^2$. -/)]
+theorem qg7_lorentz_superluminal_vs_subluminal_dispersion_and_liv_identities
+    (c0 k k_uv sigma : ℝ)
+    (hc0 : 0 < c0) (hk : 0 < k) (hkuv : 0 < k_uv)
+    (hsub : (k / k_uv) ^ 2 < 1 / 2) :
+    modifiedDispersionGroupVelSq c0 0 k_uv sigma = c0 ^ 2 ∧
+      modifiedDispersionGroupVelSq c0 k k_uv 1 - c0 ^ 2 =
+        c0 ^ 2 * ((k / k_uv) ^ 2 * (3 + 4 * (k / k_uv) ^ 2)) / (1 + (k / k_uv) ^ 2) ∧
+      c0 ^ 2 < modifiedDispersionGroupVelSq c0 k k_uv 1 ∧
+      c0 ^ 2 - modifiedDispersionGroupVelSq c0 k k_uv (-1) =
+        c0 ^ 2 * ((k / k_uv) ^ 2 * (3 - 4 * (k / k_uv) ^ 2)) / (1 - (k / k_uv) ^ 2) ∧
+      modifiedDispersionGroupVelSq c0 k k_uv (-1) < c0 ^ 2 ∧
+      modifiedDispersionGroupVelSq c0 (k_uv / Real.sqrt 2) k_uv (-1) = 0 ∧
+      0 < lhaasoQuadraticLivLowerBoundEp ∧
+      lhaasoQuadraticLivLowerBoundEp < 1 ∧
+      1 < lhaasoLinearLivLowerBoundEp := by
+  set u := (k / k_uv) ^ 2
+  have hu_pos : 0 < u := sq_pos_of_pos (div_pos hk hkuv)
+  have h1pu_pos : 0 < 1 + u := by linarith
+  have h1mu_pos : 0 < 1 - u := by linarith
+  have hsup_eq : modifiedDispersionGroupVelSq c0 k k_uv 1 - c0 ^ 2 =
+      c0 ^ 2 * (u * (3 + 4 * u)) / (1 + u) := by
+    unfold modifiedDispersionGroupVelSq
+    change c0 ^ 2 * (1 + 2 * 1 * u) ^ 2 / (1 + 1 * u) - c0 ^ 2 =
+      c0 ^ 2 * (u * (3 + 4 * u)) / (1 + u)
+    have hne : 1 + u ≠ 0 := ne_of_gt h1pu_pos
+    field_simp [hne]
+    ring
+  have hsup_gt : c0 ^ 2 < modifiedDispersionGroupVelSq c0 k k_uv 1 := by
+    have hdiff_pos : 0 < c0 ^ 2 * (u * (3 + 4 * u)) / (1 + u) := by positivity
+    linarith [hsup_eq]
+  have hsub_eq : c0 ^ 2 - modifiedDispersionGroupVelSq c0 k k_uv (-1) =
+      c0 ^ 2 * (u * (3 - 4 * u)) / (1 - u) := by
+    unfold modifiedDispersionGroupVelSq
+    change c0 ^ 2 - c0 ^ 2 * (1 + 2 * (-1) * u) ^ 2 / (1 + (-1) * u) =
+      c0 ^ 2 * (u * (3 - 4 * u)) / (1 - u)
+    have hne : 1 - u ≠ 0 := ne_of_gt h1mu_pos
+    have h1 : 1 + (-1 : ℝ) * u = 1 - u := by ring
+    rw [h1]
+    field_simp [hne]
+    ring
+  have hsub_lt : modifiedDispersionGroupVelSq c0 k k_uv (-1) < c0 ^ 2 := by
+    have h3m4u : 0 < 3 - 4 * u := by linarith
+    have hdiff_pos : 0 < c0 ^ 2 * (u * (3 - 4 * u)) / (1 - u) := by positivity
+    linarith [hsub_eq]
+  have hturn : modifiedDispersionGroupVelSq c0 (k_uv / Real.sqrt 2) k_uv (-1) = 0 := by
+    unfold modifiedDispersionGroupVelSq
+    have hkuv_ne : k_uv ≠ 0 := ne_of_gt hkuv
+    have hs2_ne : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+    have hfrac : (k_uv / Real.sqrt 2 / k_uv) ^ 2 = 1 / 2 := by
+      have hdiv : k_uv / Real.sqrt 2 / k_uv = 1 / Real.sqrt 2 := by
+        field_simp [hkuv_ne, hs2_ne]
+      rw [hdiv, div_pow, one_pow, Real.sq_sqrt (by norm_num)]
+    rw [hfrac]
+    ring
+  exact ⟨by unfold modifiedDispersionGroupVelSq; simp,
+    hsup_eq, hsup_gt, hsub_eq, hsub_lt, hturn,
+    by unfold lhaasoQuadraticLivLowerBoundEp; norm_num,
+    by unfold lhaasoQuadraticLivLowerBoundEp; norm_num,
+    by unfold lhaasoLinearLivLowerBoundEp; norm_num⟩
+
 end
 
 end Signals.QuantumGravitySufficiency
