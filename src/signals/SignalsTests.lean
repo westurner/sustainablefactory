@@ -10088,4 +10088,26 @@ example (m0 v : ℝ) (hm0 : 0 < m0) (hv : 0 < v) :
   exact ⟨h.2.1, h.2.2.2.2.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (area : ℝ) :
+    Signals.QuantumGravitySufficiency.kerrOuterHorizonRadius 10 (4 / 5) < 10 ∧
+      Signals.QuantumGravitySufficiency.kottlerDeSitterLapse 100 10 (1 / 1000000) <
+        1 - 10 / 100 ∧
+      (3 / 2 : ℝ) * 10 < Signals.QuantumGravitySufficiency.ehtShadowCriticalImpactParam 10 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.haywardFirstLawEntropy x 1 1 0)
+        ((2 * Real.pi * 10 / 1) * ((10 : ℝ) ^ 2 / ((10 : ℝ) ^ 2 - 1 ^ 2)) ^ 2) 10 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.reuterRgImprovedEntropy x 1 1 0)
+        ((2 * Real.pi * 10 / 1) * (1 + 1 * 1 / (10 : ℝ) ^ 2)) 10 ∧
+      area / (4 * 1) < Signals.QuantumGravitySufficiency.waldGaussBonnetEntropy area 1 1 2 := by
+  have hrp_ext : Real.sqrt 3 * 1 < 10 := by
+    have hsq : Real.sqrt 3 < 2 := by
+      rw [show (2 : ℝ) = Real.sqrt 4 by norm_num]
+      exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    linarith
+  have h := Signals.QuantumGravitySufficiency.schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
+    100 10 (4 / 5) (1 / 1000000) 10 1 1 1 0 area 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hrp_ext (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests

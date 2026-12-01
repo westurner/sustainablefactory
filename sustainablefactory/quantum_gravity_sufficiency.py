@@ -247,6 +247,27 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         sp.simplify(phi_op_ab / phi_tree_ab - (1 + c_don * lp_sq / d_ab_s**2)) == 0
     )
 
+    # 16. Hayward trapping-horizon first-law entropy & Weinberg-Reuter RG-improved entropy
+    r_p_h, l_h, om_h = sp.symbols("r_p_h l_h om_h", positive=True)
+    r_s_of_rp = r_p_h**3 / (r_p_h**2 - l_h**2)
+    f_hay_rp = 1 - r_s_of_rp * r**2 / (r**3 + r_s_of_rp * l_h**2)
+    kappa_hay_rp = sp.simplify(sp.Rational(1, 2) * sp.diff(f_hay_rp, r).subs(r, r_p_h))
+    dS_hay_first_law = sp.simplify((sp.pi / lp_sq) * sp.diff(r_s_of_rp, r_p_h) / kappa_hay_rp)
+    S_hay_closed = (sp.pi / lp_sq) * (
+        r_p_h**2
+        + 2 * l_h**2 * sp.log((r_p_h**2 - l_h**2) / l_h**2)
+        - l_h**4 / (r_p_h**2 - l_h**2)
+    )
+    results["hayward_first_law_entropy_exact_derivative"] = (
+        sp.simplify(sp.diff(S_hay_closed, r_p_h) - dS_hay_first_law) == 0
+    )
+
+    S_rg_closed = sp.pi * r_p_h**2 / lp_sq + sp.pi * om_h * sp.log(r_p_h**2 / lp_sq)
+    dS_rg_expected = (2 * sp.pi * r_p_h / lp_sq) * (1 + om_h * lp_sq / r_p_h**2)
+    results["reuter_rg_improved_entropy_exact_derivative"] = (
+        sp.simplify(sp.diff(S_rg_closed, r_p_h) - dS_rg_expected) == 0
+    )
+
     return results
 
 

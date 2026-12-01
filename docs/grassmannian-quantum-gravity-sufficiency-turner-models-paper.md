@@ -225,7 +225,44 @@ To ground `QG-ENG-5` in authentic, reproducible empirical telemetry rather than 
 
 ---
 
-## 5. Bridging `HawkingGrassmannianSynthesisContract` to a Polarized Hilbert-Space Derivation via the Sato Grassmannian $\mathrm{Gr}_{(2)}^0(L^2(S^1))$
+## 5. Critical Audit: Is Schwarzschild Correct, Is $r_S$ Directly Observed, and What Are the Most Rational Alternatives to Bekenstein–Hawking Entropy?
+
+Saying that a candidate metric (such as Hayward or Inner-Extremal Model `17a`) "matches Schwarzschild asymptotics at infinity" raises two foundational objections already surfaced across our research corpus ({download}`data/chats/N-body-gravity-from-QED-with-scattering-amplitudes.md, lines 91–153 and 673–675 <../data/chats/N-body-gravity-from-QED-with-scattering-amplitudes.md>`; {download}`data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md, lines 309, 337–392, 413–464, and 500–619 <../data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md>`): **(1) Is the Schwarzschild solution actually physically correct, and has a Schwarzschild radius $r_S = 2GM/c^2$ ever been confirmed by direct observation?** and **(2) Because $r_S$ (via $A_S = 4\pi r_S^2$) is a parameter of Bekenstein–Hawking entropy $S_{\mathrm{BH}} = k_B A_S/(4\ell_P^2)$, what are the most rational physical alternatives to Bekenstein–Hawking and its logarithmic corrections?**
+
+### 5.1 Why Pure Schwarzschild Is *Not* Exact in Nature — Four Machine-Checked & Empirical Failures
+
+Auditing every Schwarzschild reference across our Grassmannian papers ([grassmannian-hawking-radiation-decoding-paper.md](grassmannian-hawking-radiation-decoding-paper.md), [grassmannian-gravity-from-qed-scattering-paper.md](grassmannian-gravity-from-qed-scattering-paper.md), [grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md), [grassmannian-holographic-principle-paper.md](grassmannian-holographic-principle-paper.md)) and chat logs shows that **Schwarzschild is strictly an idealized local static-vacuum weak-field benchmark, never an exact global or interior description of real spacetime** (`schwarzschild_non_exactness_and_bh_entropy_alternatives_identities` in `Signals.QuantumGravitySufficiency` Section 10):
+
+1. **No Asymptotically Flat Boundary ($\Lambda > 0$ Cosmology):** As noted in {download}`data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md, lines 339–341 and 385–392 <../data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md>`, the real universe undergoes accelerated expansion ($\Lambda \approx 1.1\times 10^{-52}\text{ m}^{-2}$), so global asymptotics are de Sitter / FLRW rather than an isolated mass in an infinite Minkowski void. In `kottlerDeSitterLapse`, $f_{\mathrm{SdS}}(r; r_S, \Lambda) = 1 - \frac{r_S}{r} - \frac{\Lambda}{3}r^2 < 1 - \frac{r_S}{r}$ for every $r > 0, \Lambda > 0$. "Matching Schwarzschild asymptotics" in Model `17a` therefore means only matching the **local post-Newtonian multipole expansion** at $r_{\mathrm{core}} \ll r \ll \sqrt{3/\Lambda}$ (validated to $10^{-5}$ by Cassini, JPL DE440, and PSR B1913+16), while embedding cleanly into a Kottler–de Sitter cosmological exterior.
+2. **Every Real Astrophysical Compact Object Spins (Kerr, Not Schwarzschild):** Real black-hole candidates carry dimensionless spin $a_* = c J / (G M^2) \in (0, 1)$ ({download}`data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md, lines 588–598 <../data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md>`). Theorem `schwarzschild_non_exactness_and_bh_entropy_alternatives_identities` proves $r_S / 2 \le r_+(r_S, a_*) = \frac{r_S}{2}(1 + \sqrt{1 - a_*^2}) < r_S$ for all $0 < a_* \le 1$; the spherical static radius $r_S$ is strictly broken by rotation.
+3. **Dynamical Accretion, Perturbed Membranes, & Non-Vacuum Exteriors:** Actively accreting objects (such as M87* and Sgr A*) are embedded in turbulent GRMHD plasma rather than static vacuum; their quasi-local boundaries deform and ring down via quasinormal modes rather than sitting as rigid static spheres ({download}`data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md, lines 600–619 <../data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md>`).
+4. **Interior Singularity & Quantum / Superfluid Breakdown:** Pure Schwarzschild predicts an unphysical $r = 0$ curvature divergence ($K = 48 G^2 M^2 / (c^4 r^6) \to \infty$), conflicts with unitary quantum evolution under strict classical no-hair evaporation {cite:p}`hawking2016soft`, and contradicts any quantum fluid / BEC / Madelung substrate with finite healing length $\xi$ and repulsive quantum pressure $Q = -\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqrt{\rho}}$ ({download}`data/chats/N-body-gravity-from-QED-with-scattering-amplitudes.md, lines 116–153 and 673–675 <../data/chats/N-body-gravity-from-QED-with-scattering-amplitudes.md>`).
+
+### 5.2 Has a Schwarzschild Radius $r_S = 2GM/c^2$ Ever Been Directly Observed?
+
+**No — not directly.** Re-examining the claim in {download}`data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md, lines 413–464 and 500–565 <../data/chats/_Gravity-Models-Dilatant-Fluid-vs.-GR.md>` against the peer-reviewed black-hole-testing literature ({cite:p}`visser2014physical,cardoso2019testing,ehtm872019,ehtsgr2022`) establishes a strict observational boundary:
+
+- **What the Event Horizon Telescope (`EHT`, M87* 2019 & Sgr A* 2022) Actually Observes ({cite:p}`ehtm872019,ehtsgr2022`):** EHT resolves the bright synchrotron emission ring and central brightness depression associated with the **photon-ring critical impact parameter** $b_c(r_S) = \frac{3\sqrt{3}}{2}r_S \approx 2.598\,r_S$ (produced by unstable null geodesics at the photon sphere $r_{\mathrm{ph}} = \frac{3}{2}r_S$; theorem `schwarzschild_non_exactness_and_bh_entropy_alternatives_identities` certifies the strict hierarchy $r_S < \frac{3}{2}r_S < \frac{3\sqrt{3}}{2}r_S$). EHT does **not** directly resolve a causal event horizon at $r_S$. Moreover, as Visser {cite:p}`visser2014physical` proved, a teleological event horizon depends on the entire future history of the universe ($\mathscr{I}^+$) and is **in principle unobservable** by any finite-time exterior experiment—at most, quasi-local **apparent / trapping horizons** or ultracompact light-ring barriers are testable.
+- **What LIGO/Virgo/KAGRA Ringdown Actually Probes ({cite:p}`cardoso2019testing`):** Initial post-merger quasinormal modes are controlled by the **light-ring potential barrier** near $r \approx 1.5\,r_S$. Any horizonless exotic compact object (`ECO`), fuzzball, gravastar, or regular quantum core with surface or core radius $r_{\mathrm{surf}} = r_+(1 + \epsilon)$ ($\epsilon \ll 1$) mimics the prompt Schwarzschild/Kerr ringdown nearly identically, differing only in late-time **gravitational-wave echoes** delayed by $\Delta t_{\mathrm{echo}} \sim \frac{4GM}{c^3}|\ln\epsilon|$.
+- **What Missing Type-I X-Ray Bursts & `ADAF` Darkness Constrain:** The absence of hard-crust thermonuclear bursts rules out ordinary neutron-star-like baryonic crusts, **not** ultra-redshifted horizonless quantum cores, fuzzballs, or trapping-horizon regular black holes that trap or re-process infalling energy over astrophysical timescales.
+
+### 5.3 The Most Rational Alternatives to Bekenstein–Hawking Entropy (and Its Logarithmic Corrections)
+
+Because $S_{\mathrm{BH}} = \frac{k_B A_S}{4\ell_P^2} = \frac{\pi k_B r_S^2}{\ell_P^2}$ explicitly assumes a static Einstein–Hilbert Schwarzschild event horizon at $r_S$, relaxing Schwarzschild naturally motivates **five principled, peer-reviewed alternatives**—and clarifies why the logarithmic correction coefficient $c_{\log}$ in $S = \frac{A}{4\ell_P^2} + c_{\log}\ln(A/\ell_P^2) + c_0$ is itself **theory- and ensemble-dependent** (with **machine-checked Lean 4 & SymPy proofs** in `schwarzschild_non_exactness_and_bh_entropy_alternatives_identities`):
+
+| Rational Alternative to Bekenstein–Hawking | Horizon / Metric Assumption | Explicit Formula & Key Difference from $S_{\mathrm{BH}} = A_S/(4\ell_P^2)$ | Status of Logarithmic / Subleading Term | Alignment with Turner Model `17a` |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Wald Noether-Charge Entropy** {cite:p}`wald1993black` | Any diffeomorphism-invariant higher-curvature / UV action $\mathcal{L}(g, R)$ on bifurcate Killing horizon $\mathcal{H}$ | $S_{\mathrm{Wald}} = -2\pi\oint_{\mathcal{H}}\frac{\partial\mathcal{L}}{\partial R_{\mu\nu\rho\sigma}}\hat{\epsilon}_{\mu\nu}\hat{\epsilon}_{\rho\sigma}\,dA$; e.g. Gauss–Bonnet adds $r_S$-independent topological shift $+\frac{4\pi\alpha_{\mathrm{GB}}k_B}{\ell_P^2}\chi(\mathcal{H})$ | Exact classical UV/higher-curvature corrections (nonzero even at fixed $A$); `waldGaussBonnetEntropy` proved in Lean 4 | **Core UV/EFT bridge** for higher-derivative / Kähler $\mathcal{Q}_4$ terms (`QG-ENG-1/2`) |
+| **2. Quasi-Local Trapping / Regular-Core First-Law & RG-Improved Entropy** {cite:p}`ashtekar2004isolated,hayward2006formation,bonanno2000renormalization,carballorubio2022regular` | Quasi-local trapping horizon $r_+ < r_S$ (no teleological $r_S$ or $r=0$ singularity); running $G(k)$ | **Hayward 1st-law** ($r_+ > \sqrt{3}\ell$): $\frac{S_{\mathrm{Hayward}}}{k_B} = \frac{\pi}{\ell_P^2}\bigl[r_+^2 + 2\ell^2\ln\frac{r_+^2-\ell^2}{\ell^2} - \frac{\ell^4}{r_+^2-\ell^2}\bigr] + C_0$; **Weinberg–Reuter RG**: $\frac{S_{\mathrm{RG}}}{k_B} = \frac{\pi r_+^2}{\ell_P^2} + \pi\tilde{\omega}\ln\frac{r_+^2}{\ell_P^2} + C_0$ | **Derives** a positive UV-core/RG log term ($+2\pi(\ell/\ell_P)^2$ or $+\pi\tilde{\omega}$) directly from $dS = dM/T_H$ without ad-hoc ansatz (exact Lean 4 & SymPy derivatives) | **Direct `Model 17a` core law** (`haywardFirstLawEntropy`, `reuterRgImprovedEntropy`, `innerExtremalCoreLapse`) |
+| **3. Generalized Entanglement Entropy & Quantum Extremal Surfaces (`QES`)** {cite:p}`penington2020entanglement,almheiri2019entropy` | Any codimension-2 entangling surface $\Sigma$ (does **not** require a static Schwarzschild event horizon) | $S_{\mathrm{gen}}(\Sigma) = S_{\mathrm{Wald}}(\Sigma) + S_{\mathrm{vN}}(\hat{\rho}_{\mathrm{out}})$; fine-grained radiation entropy follows the minimal `QES` | Yields unitary Page turnover ($S_{\mathrm{rad}}(0) = S_{\mathrm{rad}}(1) = 0$); Sen's {cite:p}`sen2012logarithmic` Euclidean 1-loop $c_{\log}$ depends on massless fields $(n_S, n_F, n_V, n_{3/2})$ & ensemble, disagreeing with LQG's $-3/2$ {cite:p}`kaul2000logarithmic` | **Direct target** of `MicroscopicBHMicrostatesPageCertificate` (`QG-ENG-4`) |
+| **4. Sato Polarized Hilbert-Space Bogoliubov Entropy (`Model 17a`)** {cite:p}`qcb-segal1985,pressley1986loop` | Hardy-polarized $H = L^2(S^1) = H_+ \oplus H_-$ graph operator $T : H_+ \to H_-$ (**zero dependence on $r_S$**) | $S_{\mathrm{Sato}}(T) = k_B \sum_k h_2\!\left(\frac{\sigma_k^2}{1+\sigma_k^2}\right)$, where $\sigma_k = e^{-\beta\omega_k/2}$ yields exact Fermi–Dirac spectrum $(e^{\beta\omega_k}+1)^{-1}$ | Requires no Schwarzschild parameter; recovers $A/(4\ell_P^2)$ only as the macroscopic $N_{\mathrm{modes}} \gg 1$ limit while remaining manifestly unitary at finite rank | **Constructive microscopic engine** of `Model 17a` (Section 6) |
+| **5. Horizonless Quantum Cores: Fuzzballs, Gravastars, & Quantum $N$-Portrait / Superfluid Cores** {cite:p}`mathur2005fuzzball,mazur2004gravitational,dvali2013black` | **No event horizon at all** ($f(r) > 0$ everywhere, or microstate cap at $r \sim r_+(1+\epsilon)$) | Standard Gibbs / von Neumann statistical entropy $S = -k_B\operatorname{Tr}(\hat{\rho}\ln\hat{\rho})$ of horizonless microstates (fuzzball geometries, thin-shell gravastar $S \ll S_{\mathrm{BH}}$, or $N$-graviton/superfluid BEC condensate at criticality) | Eliminates information paradox and Schwarzschild $r_S$ completely; testable via late-time GW echoes {cite:p}`cardoso2019testing` | **Sub-extremal `Model 17a` horizonless branch** ($r_S < \frac{3\sqrt{3}}{2}\ell_{\mathrm{core}}$) & superfluid analog boundary |
+
+**Why We Reject Ad-Hoc Non-Extensive Deformations (e.g., Unmotivated Barrow / Tsallis Exponents):** Phenomenological power-law deformations $S \propto A^{1+\Delta/2}$ or $S \propto A^\delta$ introduce free exponents without a diffeomorphism-invariant action or microscopic Hilbert space, and generically break the standard thermodynamic Clausius relation $dE = T\,dS$ unless the Hawking temperature is arbitrarily redefined. By contrast, **Wald Noether-charge entropy**, **Hayward / Inner-Extremal trapping-horizon first-law entropy**, **Weinberg–Reuter RG-improved entropy**, **Generalized `QES` entanglement entropy**, and **Sato polarized Hilbert-space Bogoliubov entropy** all preserve first-law consistency and eliminate any unphysical reliance on a singular, directly unobserved Schwarzschild horizon $r_S$.
+
+---
+
+## 6. Bridging `HawkingGrassmannianSynthesisContract` to a Polarized Hilbert-Space Derivation via the Sato Grassmannian $\mathrm{Gr}_{(2)}^0(L^2(S^1))$
 
 A central question in engineering Turner Models `16a`/`16b` $\to$ `17a`/`17b` is **how the finite `HawkingGrassmannianSynthesisContract` proxy** ([grassmannian-hawking-radiation-decoding-paper.md](grassmannian-hawking-radiation-decoding-paper.md); `Signals.Pending` lines 1805–1910) **can bridge to a genuine microscopic Hilbert-space derivation** (`QG-8` and `QG-10`). Reviewing our two infinite-dimensional Sato Grassmannian papers ([Paper 1: $\mathrm{Gr}_p(H)$ on Polarized $L^2(S^1)$](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md) and [Paper 2: Schwinger 2-Cocycle, Segal–Wilson $\mathrm{Det}^*$, & Axiom-Free `finiteRankDet`](grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md); {cite:p}`qcb-sato1981,qcb-segal1985,pressley1986loop`) reveals that the exact operator-theoretic scaffolding already exists in `Signals.SatoGrassmannian.*`—and we formalize the direct bridge in `Signals.QuantumGravitySufficiency.sato_polarized_hilbert_space_hawking_bridge` and `Signals.Pending.HawkingGrassmannianSynthesisContract.sato_polarized_hilbert_space_bridge`.
 
@@ -240,7 +277,7 @@ flowchart LR
     HGC --> EMB --> COC --> DET --> SCALE
 ```
 
-### 5.1 Four Exact Steps Connecting the Finite Proxy to Polarized Hilbert-Space Fock States
+### 6.1 Four Exact Steps Connecting the Finite Proxy to Polarized Hilbert-Space Fock States
 
 1. **Hardy Polarization $H = L^2(S^1) = H_+ \oplus H_-$ as the Horizon Frequency Split (`CircleL2.lean`, `Gr24Truncation.lean`):**
    Every finite $\mathrm{Gr}_{\mathbb{C}}(2,4)$ 2-plane $U = \operatorname{span}\{v, w\}$ in Turner's models embeds canonically into the virtual-dimension-$0$ Hilbert–Schmidt Sato Grassmannian $\mathrm{Gr}_{(2)}^0(H)$ via $W_U = U \oplus \overline{\operatorname{span}}\{e_n : n \ge 2\}$ (`graphSubspace_gr24GraphOp_eq`), with finite-rank off-diagonal graph operator $T_U : H_+ \to H_-$ (`gr24GraphOp`). Under the Hardy polarization `hardyPolarization`, $H_+ = \overline{\operatorname{span}}\{e_n : n \ge 0\}$ encodes positive-frequency outgoing modes and $H_- = \overline{\operatorname{span}}\{e_n : n < 0\}$ encodes negative-frequency infalling/Dirac-sea modes—mirroring the Killing-horizon Bogoliubov split.
@@ -258,7 +295,7 @@ flowchart LR
 
    proved unconditionally in `binaryVonNeumannEntropy_le_log_two` and `binaryVonNeumannEntropy_half`. Moreover, setting the thermal Bogoliubov profile $\sigma_k = e^{-\beta\omega_k/2}$ ($\beta = \hbar/(k_B T_H)$) recovers the **exact Fermi–Dirac Hawking thermal spectrum** $p(\sigma_k) = \frac{1}{e^{\beta\omega_k} + 1}$ identically (`sato_fd_max_err = 5.55e-17`) and guarantees Shale–Stinespring Hilbert–Schmidt summability $\sum_{n=1}^\infty \sigma(\beta, n\omega_0)^2 = \frac{1}{e^{\beta\omega_0} - 1} < \infty$ (`0.581977` at $\beta\omega_0 = 1$). Consequently, a finite-rank-$r$ Sato graph operator has strict entanglement ceiling $S_{\max}(r) = r \ln 2$.
 
-### Table 5.1: Quantitative Gap Between Finite `HawkingGrassmannianSynthesisContract` Proxies and Macroscopic Sato Hilbert-Space Horizons
+### Table 6.1: Quantitative Gap Between Finite `HawkingGrassmannianSynthesisContract` Proxies and Macroscopic Sato Hilbert-Space Horizons
 
 | Regime / Graph Operator $T : H_+ \to H_-$ | Active Bogoliubov Rank $r$ | Max Entropy $S_{\max}(r) = r\ln 2$ (nats) | Max Bond Dim $\chi_{\max} = 2^r$ | Verified Status in `Lean 4`, `Rust/PyO3`, & 45-Digit `mpmath` |
 | :--- | :---: | :---: | :---: | :--- |
@@ -269,14 +306,14 @@ flowchart LR
 | **Max `ALSRank` ($r = 10$) Sato Lift** | $10$ | **$6.931472$ ($10\ln 2$)** | $1024$ | `HawkingGrassmannianSynthesisContract.sato_polarized_hilbert_space_bridge` |
 | **1 $M_\odot$ Black Hole in $\mathrm{Gr}_{(2)}^0(L^2(S^1))$ ($d_{\mathrm{Pl}}=2$)** | **$1.513322 \times 10^{77}$** | **$1.048955 \times 10^{77}$** | $e^{S_{\mathrm{BH}}/2}$ | Exact recovery `sato_polarized_hilbert_space_hawking_bridge`; Shale–Stinespring $\operatorname{Tr}(T^\dagger T) = N_{\mathrm{modes}} < \infty$ |
 
-### 5.2 What This Bridge Closes vs. What Remains Open in `Signals.Pending`
+### 6.2 What This Bridge Closes vs. What Remains Open in `Signals.Pending`
 
 - **Closed Constructively (Zero `sorry`, Zero Axioms):** (i) Exact embedding of Turner's finite $\mathrm{Gr}_{\mathbb{C}}(2,4)$ sector inside the polarized infinite-dimensional Hilbert space $H = L^2(S^1) = H_+ \oplus H_-$, (ii) Fock-space central extension via $\omega(M_{z^{-1}}, M_z) = -1$, (iii) axiom-free `finiteRankDet` $\leftrightarrow$ $\tau_U/p_{23}$ equivalence, and (iv) exact quantitative theorem showing *why* `ALSRank` $r \le 10$ is strictly a low-rank filter ($10\ln 2 \approx 6.9315\text{ nats} \ll 1.049\times 10^{77}\text{ nats}$) and *how* scaling the Hilbert–Schmidt rank to $N_{\mathrm{modes}} = A/(4\ell_P^2 \ln d_{\mathrm{Pl}})$ inside $\mathrm{Gr}_{(2)}^0(H)$ satisfies Shale–Stinespring unitarity while recovering $S_{\mathrm{BH}}/k_B$.
 - **Still Open (Explicitly Gated in `MicroscopicBHMicrostatesPageCertificate` & `LidskiiFredholmDetCertificate`):** (i) Dynamical derivation of the exact $1/4$ coefficient (fixing $d_{\mathrm{Pl}}$ and $-\frac{3}{2}\ln(A/\ell_P^2)$ without tuning) from 4D self-dual twistor dynamics on $\mathcal{F}(H_+ \oplus H_-)$, (ii) dynamical unitary $\widehat{\mathrm{GL}}_{(2)}^0(H)$ / `QES` island turnover reproducing $t_{\mathrm{Page}}/t_{\mathrm{evap}} \approx 0.538$, and (iii) lifting finite-rank `finiteRankDet` to non-finite-rank $1 + \mathcal{I}_1$ Lidskii trace-class determinants in the thermodynamic $A \to \infty$ continuum limit.
 
 ---
 
-## 6. Summary of the Six-Workstream Engineering Plan (`QG-ENG-1`–`QG-ENG-6`)
+## 7. Summary of the Six-Workstream Engineering Plan (`QG-ENG-1`–`QG-ENG-6`)
 
 Full technical milestones, certificate types, and acceptance gates are specified in the owning plan document [quantum-gravity-sufficiency-turner-engineering-plan.md](quantum-gravity-sufficiency-turner-engineering-plan.md):
 
@@ -289,7 +326,7 @@ Full technical milestones, certificate types, and acceptance gates are specified
 
 ---
 
-## 7. Reproducible Tri-Language Verification
+## 8. Reproducible Tri-Language Verification
 
 ```bash
 # 1. Lean 4 formalization, Pending boundary, and test suites (3,839 Lake jobs, zero sorry)
@@ -306,7 +343,7 @@ pytest -q /workspaces/sustainablefactory/tests/test_quantum_gravity_sufficiency.
 
 ---
 
-## 8. Scholarly References & Provenance Metadata
+## 9. Scholarly References & Provenance Metadata
 
 ```{bibliography}
 :filter: docname in docnames

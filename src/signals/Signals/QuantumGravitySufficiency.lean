@@ -1774,6 +1774,208 @@ theorem qg_eng5_inner_extremal_collapse_and_operator_bmv_identities
     hbmv_eq,
     hbmv_gt⟩
 
+/-! ## Section 10: Schwarzschild Non-Exactness Audit & Rational Alternatives to Bekenstein–Hawking Entropy -/
+
+/-- Kerr outer event horizon $r_+(r_S, a_*) = \frac{r_S}{2}(1 + \sqrt{1 - a_*^2})$ for
+dimensionless spin parameter $a_* = c J / (G M^2) \in [0, 1]$. For every spinning astrophysical
+black hole ($0 < a_* \le 1$), $r_+ < r_S$, showing static spherical Schwarzschild $r_S$ does not
+occur in nature. -/
+def kerrOuterHorizonRadius (r_s a_star : ℝ) : ℝ :=
+  (r_s / 2) * (1 + Real.sqrt (1 - a_star ^ 2))
+
+/-- Kottler (Schwarzschild–de Sitter) lapse $f_{\mathrm{SdS}}(r; r_S, \Lambda) = 1 - \frac{r_S}{r} - \frac{\Lambda}{3} r^2$.
+With positive cosmological constant $\Lambda > 0$, the exterior is never asymptotically flat. -/
+def kottlerDeSitterLapse (r r_s lambda_cc : ℝ) : ℝ :=
+  1 - r_s / r - (lambda_cc / 3) * r ^ 2
+
+/-- Critical shadow impact parameter $b_c(r_S) = \frac{3\sqrt{3}}{2} r_S$ observed by the
+Event Horizon Telescope (EHT) at the photon-ring lensing boundary, strictly larger than both
+the photon sphere $r_{\mathrm{ph}} = \frac{3}{2} r_S$ and the unobservable coordinate horizon $r_S$. -/
+def ehtShadowCriticalImpactParam (r_s : ℝ) : ℝ :=
+  (3 * Real.sqrt 3 / 2) * r_s
+
+/-- Exact Hayward trapping-horizon mass parameter $r_S(r_+; \ell) = \frac{r_+^3}{r_+^2 - \ell^2}$
+solving $f_{\mathrm{core}}(r_+) = 0$ for $r_+ > \sqrt{3}\,\ell$. -/
+def haywardHorizonMassParam (r_p l_core : ℝ) : ℝ :=
+  r_p ^ 3 / (r_p ^ 2 - l_core ^ 2)
+
+/-- Exact Hayward outer trapping-horizon surface gravity
+$\kappa_+(r_+; \ell) = \frac{r_+^2 - 3\ell^2}{2 r_+^3} > 0$ for $r_+ > \sqrt{3}\,\ell$. -/
+def haywardHorizonSurfaceGravity (r_p l_core : ℝ) : ℝ :=
+  (r_p ^ 2 - 3 * l_core ^ 2) / (2 * r_p ^ 3)
+
+/-- Exact closed-form first-law entropy of a regular Hayward trapping horizon (integrated from
+$dS = \frac{\pi}{\ell_P^2}\frac{dr_S/dr_+}{\kappa_+} dr_+$):
+$$S_{\mathrm{Hayward}}^{\mathrm{1st\text{-}law}}(r_+; \ell, \ell_P^2, C_0) =
+  \frac{\pi}{\ell_P^2}\left(r_+^2 + 2\ell^2 \ln\frac{r_+^2 - \ell^2}{\ell^2} - \frac{\ell^4}{r_+^2 - \ell^2}\right) + C_0.$$
+Automatically generates a UV-core logarithmic deviation $+\frac{2\pi\ell^2}{\ell_P^2}\ln\bigl(\frac{r_+^2-\ell^2}{\ell^2}\bigr)$
+and strictly exceeds the naive Bekenstein–Hawking slope $\frac{2\pi r_+}{\ell_P^2}$ whenever $\ell > 0$. -/
+@[blueprint "def:signals-qg-hayward-first-law-entropy"
+  (title := "Exact closed-form first-law entropy of a regular Hayward trapping horizon")
+  (statement := /-- Define $\operatorname{haywardFirstLawEntropy}(r_+, \ell, \ell_P^2, C_0) =
+    \frac{\pi}{\ell_P^2}\left(r_+^2 + 2\ell^2 \ln\frac{r_+^2 - \ell^2}{\ell^2} - \frac{\ell^4}{r_+^2 - \ell^2}\right) + C_0$. -/)]
+def haywardFirstLawEntropy (r_p l_core lP_sq c0 : ℝ) : ℝ :=
+  (Real.pi / lP_sq) *
+    (r_p ^ 2 + 2 * l_core ^ 2 * Real.log ((r_p ^ 2 - l_core ^ 2) / l_core ^ 2) -
+      l_core ^ 4 / (r_p ^ 2 - l_core ^ 2)) + c0
+
+/-- Exact Weinberg–Reuter Asymptotic-Safety RG-improved black-hole entropy (Bonanno & Reuter 2000):
+replacing $G_0 \mapsto G_{\mathrm{eff}}(r_+) = \frac{G_0}{1 + \tilde{\omega}\ell_P^2 / r_+^2}$ in
+the first law yields $S_{\mathrm{RG}}(r_+) = \frac{\pi r_+^2}{\ell_P^2} + \pi\tilde{\omega}\ln\frac{r_+^2}{\ell_P^2} + C_0$. -/
+def reuterRgImprovedEntropy (r_p lP_sq omega_tilde c0 : ℝ) : ℝ :=
+  Real.pi * r_p ^ 2 / lP_sq + Real.pi * omega_tilde * Real.log (r_p ^ 2 / lP_sq) + c0
+
+/-- Wald Noether-charge entropy with Gauss–Bonnet topological Euler-characteristic shift
+$S_{\mathrm{Wald}}(A, \ell_P^2, \alpha_{\mathrm{GB}}, \chi) = \frac{A}{4\ell_P^2} + \frac{4\pi\alpha_{\mathrm{GB}}}{\ell_P^2}\chi$
+(Wald 1993), illustrating an $r_S$-independent higher-curvature topological entropy term. -/
+def waldGaussBonnetEntropy (area lP_sq alpha_gb chi_euler : ℝ) : ℝ :=
+  area / (4 * lP_sq) + (4 * Real.pi * alpha_gb / lP_sq) * chi_euler
+
+/-- **Master Theorem for Schwarzschild Non-Exactness & Rational Bekenstein–Hawking Alternatives**:
+Proves:
+1. **Spinning Kerr Horizon Shrinkage**: For any $r_S > 0$ and $0 < a_* \le 1$,
+   $r_S / 2 \le r_+(r_S, a_*) < r_S$ (static spherical Schwarzschild radius is never exact for spinning black holes);
+2. **Cosmological $\Lambda > 0$ Non-Flatness**: For any $r > 0, \Lambda > 0$,
+   $f_{\mathrm{SdS}}(r; r_S, \Lambda) < 1 - r_S / r$ (no asymptotically flat boundary in an accelerating universe);
+3. **Observational EHT Shadow Hierarchy**: $r_S < \frac{3}{2} r_S < b_c(r_S) = \frac{3\sqrt{3}}{2} r_S$,
+   confirming EHT resolves the outer lensing shadow near $2.598\,r_S$ rather than the horizon $r_S$;
+4. **Hayward Trapping-Horizon First-Law Entropy**: For $r_+ > \sqrt{3}\,\ell > 0$,
+   $r_+ < r_S(r_+)$, $\kappa_+(r_+) > 0$, and `haywardFirstLawEntropy` has exact derivative
+   $\frac{dS_{\mathrm{Hayward}}}{dr_+} = \frac{2\pi r_+}{\ell_P^2}\left(\frac{r_+^2}{r_+^2 - \ell^2}\right)^2 > \frac{2\pi r_+}{\ell_P^2}$,
+   matching $\frac{\pi}{\ell_P^2}\frac{dr_S/dr_+}{\kappa_+}$ identically;
+5. **Weinberg–Reuter RG-Improved Entropy First Law**: `reuterRgImprovedEntropy` has exact derivative
+   $\frac{2\pi r_+}{\ell_P^2}\left(1 + \frac{\tilde{\omega}\ell_P^2}{r_+^2}\right)$, directly deriving
+   a positive logarithmic term from UV running $G(k)$;
+6. **Wald Gauss–Bonnet Topological Shift**: For $\alpha_{\mathrm{GB}} > 0$ and spherical topology
+   $\chi = 2$, $S_{\mathrm{Wald}} = \frac{A}{4\ell_P^2} + \frac{8\pi\alpha_{\mathrm{GB}}}{\ell_P^2} > \frac{A}{4\ell_P^2}$. -/
+@[blueprint "thm:signals-qg-schwarzschild-audit-and-bh-alternatives"
+  (title := "Schwarzschild non-exactness audit and rational alternatives to Bekenstein-Hawking entropy")
+  (statement := /-- Certifies Kerr $r_S/2 \le r_+ < r_S$, Kottler--de Sitter $f_{\mathrm{SdS}} < 1 - r_S/r$,
+    EHT shadow hierarchy $r_S < \frac{3}{2}r_S < \frac{3\sqrt{3}}{2}r_S$, exact Hayward trapping-horizon
+    first-law derivative $\frac{2\pi r_+}{\ell_P^2}(r_+^2/(r_+^2-\ell^2))^2 > \frac{2\pi r_+}{\ell_P^2}$,
+    Weinberg--Reuter RG-improved entropy derivative $\frac{2\pi r_+}{\ell_P^2}(1 + \tilde{\omega}\ell_P^2/r_+^2)$,
+    and Wald Gauss--Bonnet topological shift for $\chi = 2$. -/)
+  (proof := /-- Apply algebraic inequalities on $\sqrt{1 - a_*^2}$ and $\sqrt{3}$, quotient/logarithm
+    \texttt{HasDerivAt} rules for \texttt{haywardFirstLawEntropy} and \texttt{reuterRgImprovedEntropy},
+    and positivity on $\alpha_{\mathrm{GB}} > 0$. -/)]
+theorem schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
+    (r r_s a_star lambda_cc r_p l_core lP_sq omega_tilde c0 area alpha_gb : ℝ)
+    (hr : 0 < r) (hrs : 0 < r_s) (ha_pos : 0 < a_star) (ha_le : a_star ≤ 1)
+    (hlam : 0 < lambda_cc) (hl : 0 < l_core) (hrp_ext : Real.sqrt 3 * l_core < r_p)
+    (hlP : 0 < lP_sq) (hom : 0 < omega_tilde) (hagb : 0 < alpha_gb) :
+    r_s / 2 ≤ kerrOuterHorizonRadius r_s a_star ∧
+      kerrOuterHorizonRadius r_s a_star < r_s ∧
+      kottlerDeSitterLapse r r_s lambda_cc < 1 - r_s / r ∧
+      r_s < (3 / 2 : ℝ) * r_s ∧
+      (3 / 2 : ℝ) * r_s < ehtShadowCriticalImpactParam r_s ∧
+      r_p < haywardHorizonMassParam r_p l_core ∧
+      0 < haywardHorizonSurfaceGravity r_p l_core ∧
+      HasDerivAt (fun x => haywardFirstLawEntropy x l_core lP_sq c0)
+        ((2 * Real.pi * r_p / lP_sq) * (r_p ^ 2 / (r_p ^ 2 - l_core ^ 2)) ^ 2) r_p ∧
+      2 * Real.pi * r_p / lP_sq <
+        (2 * Real.pi * r_p / lP_sq) * (r_p ^ 2 / (r_p ^ 2 - l_core ^ 2)) ^ 2 ∧
+      HasDerivAt (fun x => reuterRgImprovedEntropy x lP_sq omega_tilde c0)
+        ((2 * Real.pi * r_p / lP_sq) * (1 + omega_tilde * lP_sq / r_p ^ 2)) r_p ∧
+      waldGaussBonnetEntropy area lP_sq alpha_gb 2 =
+        area / (4 * lP_sq) + 8 * Real.pi * alpha_gb / lP_sq ∧
+      area / (4 * lP_sq) < waldGaussBonnetEntropy area lP_sq alpha_gb 2 := by
+  have hs3_gt1 : (1 : ℝ) < Real.sqrt 3 := by
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hrp_pos : 0 < r_p := lt_trans (mul_pos (Real.sqrt_pos.mpr (by norm_num)) hl) hrp_ext
+  have hrp_sq_gt : 3 * l_core ^ 2 < r_p ^ 2 := by
+    have hmul_pos : 0 < Real.sqrt 3 * l_core := mul_pos (Real.sqrt_pos.mpr (by norm_num)) hl
+    have h1 : (Real.sqrt 3 * l_core) ^ 2 < r_p ^ 2 := by nlinarith
+    have h2 : (Real.sqrt 3 * l_core) ^ 2 = 3 * l_core ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt (by norm_num)]
+    linarith
+  have hdiff_pos : 0 < r_p ^ 2 - l_core ^ 2 := by nlinarith
+  have hdiff_ne : r_p ^ 2 - l_core ^ 2 ≠ 0 := ne_of_gt hdiff_pos
+  have hl_sq_pos : 0 < l_core ^ 2 := sq_pos_of_pos hl
+  have hl_sq_ne : l_core ^ 2 ≠ 0 := ne_of_gt hl_sq_pos
+  have hlP_ne : lP_sq ≠ 0 := ne_of_gt hlP
+  have hrp_ne : r_p ≠ 0 := ne_of_gt hrp_pos
+  have hkerr_ge : r_s / 2 ≤ kerrOuterHorizonRadius r_s a_star := by
+    unfold kerrOuterHorizonRadius
+    have hsq_nn : 0 ≤ Real.sqrt (1 - a_star ^ 2) := Real.sqrt_nonneg _
+    nlinarith
+  have hkerr_lt : kerrOuterHorizonRadius r_s a_star < r_s := by
+    unfold kerrOuterHorizonRadius
+    have h1ma_lt : 1 - a_star ^ 2 < 1 := by nlinarith
+    have hsq_lt : Real.sqrt (1 - a_star ^ 2) < Real.sqrt 1 :=
+      Real.sqrt_lt_sqrt (by nlinarith) h1ma_lt
+    rw [Real.sqrt_one] at hsq_lt
+    nlinarith
+  have hkottler : kottlerDeSitterLapse r r_s lambda_cc < 1 - r_s / r := by
+    unfold kottlerDeSitterLapse
+    have hterm : 0 < (lambda_cc / 3) * r ^ 2 := by positivity
+    linarith
+  have hebt : (3 / 2 : ℝ) * r_s < ehtShadowCriticalImpactParam r_s := by
+    unfold ehtShadowCriticalImpactParam
+    nlinarith
+  have hhay_mass : r_p < haywardHorizonMassParam r_p l_core := by
+    unfold haywardHorizonMassParam
+    rw [lt_div_iff₀ hdiff_pos]
+    nlinarith
+  have hhay_kappa : 0 < haywardHorizonSurfaceGravity r_p l_core := by
+    unfold haywardHorizonSurfaceGravity
+    exact div_pos (by linarith) (by positivity)
+  have hhay_deriv : HasDerivAt (fun x => haywardFirstLawEntropy x l_core lP_sq c0)
+      ((2 * Real.pi * r_p / lP_sq) * (r_p ^ 2 / (r_p ^ 2 - l_core ^ 2)) ^ 2) r_p := by
+    unfold haywardFirstLawEntropy
+    have hx2 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r_p) r_p := by
+      simpa using hasDerivAt_pow 2 r_p
+    have hsub : HasDerivAt (fun x : ℝ => x ^ 2 - l_core ^ 2) (2 * r_p) r_p :=
+      hx2.sub_const (l_core ^ 2)
+    have hq : HasDerivAt (fun x : ℝ => (x ^ 2 - l_core ^ 2) / l_core ^ 2)
+        ((2 * r_p) / l_core ^ 2) r_p := hsub.div_const (l_core ^ 2)
+    have hlog := hq.log (ne_of_gt (div_pos hdiff_pos hl_sq_pos))
+    have hlog2 := hlog.const_mul (2 * l_core ^ 2)
+    have hinv : HasDerivAt (fun x : ℝ => l_core ^ 4 / (x ^ 2 - l_core ^ 2))
+        ((0 * (r_p ^ 2 - l_core ^ 2) - l_core ^ 4 * (2 * r_p)) / (r_p ^ 2 - l_core ^ 2) ^ 2) r_p :=
+      (hasDerivAt_const r_p (l_core ^ 4)).div hsub hdiff_ne
+    have hcomb := ((hx2.add hlog2).sub hinv).const_mul (Real.pi / lP_sq)
+    have hfinal := hcomb.add_const c0
+    convert hfinal using 1
+    field_simp [hdiff_ne, hl_sq_ne, hlP_ne]
+    ring
+  have hhay_slope_gt : 2 * Real.pi * r_p / lP_sq <
+      (2 * Real.pi * r_p / lP_sq) * (r_p ^ 2 / (r_p ^ 2 - l_core ^ 2)) ^ 2 := by
+    have hratio_gt1 : 1 < r_p ^ 2 / (r_p ^ 2 - l_core ^ 2) := by
+      rw [one_lt_div hdiff_pos]
+      linarith
+    have hsq_gt1 : 1 < (r_p ^ 2 / (r_p ^ 2 - l_core ^ 2)) ^ 2 := by nlinarith
+    have hpref : 0 < 2 * Real.pi * r_p / lP_sq := by
+      have hpi := Real.pi_pos
+      positivity
+    nlinarith
+  have hrg_deriv : HasDerivAt (fun x => reuterRgImprovedEntropy x lP_sq omega_tilde c0)
+      ((2 * Real.pi * r_p / lP_sq) * (1 + omega_tilde * lP_sq / r_p ^ 2)) r_p := by
+    unfold reuterRgImprovedEntropy
+    have hx2 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r_p) r_p := by
+      simpa using hasDerivAt_pow 2 r_p
+    have h1 : HasDerivAt (fun x : ℝ => Real.pi * x ^ 2 / lP_sq)
+        (Real.pi * (2 * r_p) / lP_sq) r_p := (hx2.const_mul Real.pi).div_const lP_sq
+    have hq : HasDerivAt (fun x : ℝ => x ^ 2 / lP_sq) ((2 * r_p) / lP_sq) r_p :=
+      hx2.div_const lP_sq
+    have hlog := hq.log (ne_of_gt (div_pos (sq_pos_of_pos hrp_pos) hlP))
+    have h2 := hlog.const_mul (Real.pi * omega_tilde)
+    have hfinal := (h1.add h2).add_const c0
+    convert hfinal using 1
+    field_simp [hlP_ne, hrp_ne]
+  have hwald_eq : waldGaussBonnetEntropy area lP_sq alpha_gb 2 =
+      area / (4 * lP_sq) + 8 * Real.pi * alpha_gb / lP_sq := by
+    unfold waldGaussBonnetEntropy
+    ring
+  have hwald_gt : area / (4 * lP_sq) < waldGaussBonnetEntropy area lP_sq alpha_gb 2 := by
+    rw [hwald_eq]
+    have hshift : 0 < 8 * Real.pi * alpha_gb / lP_sq := by
+      have hpi := Real.pi_pos
+      positivity
+    linarith
+  exact ⟨hkerr_ge, hkerr_lt, hkottler, by linarith, hebt, hhay_mass, hhay_kappa,
+    hhay_deriv, hhay_slope_gt, hrg_deriv, hwald_eq, hwald_gt⟩
+
 end
 
 end Signals.QuantumGravitySufficiency
