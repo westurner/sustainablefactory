@@ -10110,4 +10110,19 @@ example (area : ℝ) :
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example :
+    Signals.QuantumGravitySufficiency.satoPolarizationCutCeiling 1 <
+        Signals.QuantumGravitySufficiency.satoCrossPolarizationCutCeiling 1 ∧
+      (4 : ℝ) * Signals.QuantumGravitySufficiency.binaryVonNeumannEntropy ((2 * (1 : ℝ)) / (4 : ℝ)) ≤
+        Signals.QuantumGravitySufficiency.satoWatanabeMultiInfoUpperBound 1 4 ∧
+      Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamPlus +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMid +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMid +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMinus = 1 ∧
+      Signals.QuantumGravitySufficiency.classicalSchwarzschildNSProfile.score <
+        Signals.QuantumGravitySufficiency.model17aPrototypeNSProfile.score := by
+  have h := Signals.QuantumGravitySufficiency.sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities
+    1 4 (by norm_num) (by norm_num)
+  exact ⟨h.1, by simpa using h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests

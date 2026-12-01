@@ -1976,6 +1976,195 @@ theorem schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
   exact ⟨hkerr_ge, hkerr_lt, hkottler, by linarith, hebt, hhay_mass, hhay_kappa,
     hhay_deriv, hhay_slope_gt, hrg_deriv, hwald_eq, hwald_gt⟩
 
+/-! ## Section 11: Criteria-Group Decomposition (`Group A` / `Group B` / `Group C: QG-NS1..NS5`) & Sato Finite-Rank-$r$ Multipartite Entanglement Ceilings -/
+
+/-- Three-group classification of Quantum Gravity criteria:
+- `coreEmpiricalEftQuantum` (`Group A`: `QG-1`–`QG-6`, `QG-10`): horizon-agnostic experimental, EFT, spin-2, IR, & Fock/BMV tests;
+- `schwarzschildAnchoredClassicalGR` (`Group B`: `QG-7`, `QG-8`, `QG-9`): criteria formulated around classical GR diffeomorphism geometry, static Schwarzschild $A_S/(4\ell_P^2)$, and $r=0$ Schwarzschild singularity resolution;
+- `nonSchwarzschildRationalAlternative` (`Group C`: `QG-NS1`–`QG-NS5`): non-Schwarzschild criteria for Kerr/de Sitter exteriors, quasi-local/Wald/RG first-law entropy, $r_S$-free multipartite Hilbert unitarity, inner-horizon/nodal regularity, and falsifiable strong-field discriminators. -/
+inductive QGCriteriaGroup
+  | coreEmpiricalEftQuantum
+  | schwarzschildAnchoredClassicalGR
+  | nonSchwarzschildRationalAlternative
+  deriving DecidableEq, Repr
+
+/-- Non-Schwarzschild Rational Alternative criteria profile (`Group C`: `QG-NS1`–`QG-NS5`)
+replacing static Schwarzschild-anchored assumptions (`Group B`: `QG-7..9`) with physically
+observed, coordinate-independent, horizon-agnostic requirements. -/
+structure NonSchwarzschildQGModelProfile where
+  modelName : String
+  /-- `QG-NS1`: Local PPN + spinning Kerr multipoles + accelerating $\Lambda > 0$ Kottler–de Sitter embedding matching EHT $b_c \approx 2.598\,r_S$ & LVK spin-2 polarizations. -/
+  qgNS1_kottlerKerrDynamicExterior : Bool
+  /-- `QG-NS2`: Quasi-local / Wald / regular-core / RG first-law consistency with derived UV/RG logarithmic correction beyond static $A_S/(4\ell_P^2)$. -/
+  qgNS2_quasiLocalFirstLawBeyondBH : Bool
+  /-- `QG-NS3`: $r_S$-free microscopic polarized Hilbert-space entropy & unitary bipartite/multipartite entanglement capacity. -/
+  qgNS3_rSFreeHilbertMultipartiteUnitarity : Bool
+  /-- `QG-NS4`: Dynamical strong-field regularity free of both $r=0$ curvature blowup, Poisson–Israel $\kappa_->0$ mass inflation, and latent Bohmian $1/\rho_0^2$ nodal singularities. -/
+  qgNS4_innerHorizonStabilityZeroBohmNodes : Bool
+  /-- `QG-NS5`: Quantitative falsifiable strong-field & laboratory discriminators (GW echoes, sub-1% `ALPHA-g`, `BMV`, crossed-laser $\eta_{\mathrm{act}}^\gamma$) separating analog BEC $T_H$ from $A/(4\ell_P^2)$. -/
+  qgNS5_falsifiableStrongFieldDiscriminators : Bool
+  deriving DecidableEq, Repr
+
+/-- Score out of 5 on the Non-Schwarzschild Rational Alternative criteria (`Group C`). -/
+def NonSchwarzschildQGModelProfile.score (p : NonSchwarzschildQGModelProfile) : Nat :=
+  (if p.qgNS1_kottlerKerrDynamicExterior then 1 else 0) +
+  (if p.qgNS2_quasiLocalFirstLawBeyondBH then 1 else 0) +
+  (if p.qgNS3_rSFreeHilbertMultipartiteUnitarity then 1 else 0) +
+  (if p.qgNS4_innerHorizonStabilityZeroBohmNodes then 1 else 0) +
+  (if p.qgNS5_falsifiableStrongFieldDiscriminators then 1 else 0)
+
+/-- Classical static Schwarzschild GR fails `QG-NS1` (non-spinning, $\Lambda=0$), `QG-NS3` (no microscopic Hilbert space), and `QG-NS4` ($r=0$ singularity), scoring `1/5` on Group C (only `QG-NS2` via Einstein–Hilbert Wald limit). -/
+def classicalSchwarzschildNSProfile : NonSchwarzschildQGModelProfile :=
+  { modelName := "Classical Static Schwarzschild GR"
+    qgNS1_kottlerKerrDynamicExterior := false
+    qgNS2_quasiLocalFirstLawBeyondBH := true
+    qgNS3_rSFreeHilbertMultipartiteUnitarity := false
+    qgNS4_innerHorizonStabilityZeroBohmNodes := false
+    qgNS5_falsifiableStrongFieldDiscriminators := false }
+
+/-- Candidate Turner Model `17a` (current prototype state): satisfies `QG-NS1` (Kottler/Kerr/EHT/LVK exterior), `QG-NS2` (Hayward/RG/Wald first-law), and `QG-NS5` (falsifiable discriminators) cleanly (`3/5` currently discharged); `QG-NS3` (full non-Gaussian multipartite scrambling) and `QG-NS4` (full 3+1D non-spherical collapse stability) remain explicitly Pending. -/
+def model17aPrototypeNSProfile : NonSchwarzschildQGModelProfile :=
+  { modelName := "Candidate Turner Model 17a (Current Prototype)"
+    qgNS1_kottlerKerrDynamicExterior := true
+    qgNS2_quasiLocalFirstLawBeyondBH := true
+    qgNS3_rSFreeHilbertMultipartiteUnitarity := false
+    qgNS4_innerHorizonStabilityZeroBohmNodes := false
+    qgNS5_falsifiableStrongFieldDiscriminators := true }
+
+/-- Canonical polarization-aligned bipartition entanglement ceiling $S_{\max}^{\mathrm{pol}}(r) = r\ln 2$
+for a rank-$r$ Sato graph operator $T : H_+ \to H_-$ across $H_+ \mid H_-$. -/
+def satoPolarizationCutCeiling (r : ℕ) : ℝ :=
+  (r : ℝ) * Real.log 2
+
+/-- Universal cross-polarization bipartition entanglement ceiling $S_{\max}^{\mathrm{cut}}(r) = 2 r \ln 2$
+for a rank-$r$ Sato graph operator $T : H_+ \to H_-$ across an *arbitrary* spatial bipartition $B \mid \bar{B}$
+that splits both the $r$-dimensional active support in $H_+$ and the $r$-dimensional active support in $H_-$. -/
+@[blueprint "def:signals-qg-sato-cross-polarization-cut-ceiling"
+  (title := "Universal cross-polarization bipartition entanglement ceiling 2 r ln 2 for rank-r Sato states")
+  (statement := /-- Define $\operatorname{satoCrossPolarizationCutCeiling}(r) = 2 r \ln 2$. -/)]
+def satoCrossPolarizationCutCeiling (r : ℕ) : ℝ :=
+  2 * (r : ℝ) * Real.log 2
+
+/-- Tight Watanabe multi-information upper bound $2 r\bigl(1 + \ln\frac{m}{2r}\bigr)$
+bounding the single-mode $m$-party total correlation $I(A_1 : \dots : A_m) = \sum_{j=1}^m S(A_j)$
+when $2r$ active fermionic modes are delocalized across $m > 2r$ spatial modes. -/
+def satoWatanabeMultiInfoUpperBound (r m : ℕ) : ℝ :=
+  2 * (r : ℝ) * (1 + Real.log ((m : ℝ) / (2 * (r : ℝ))))
+
+/-- Exact closed-form 4-party cross-polarization reduced density matrix eigenvalues for a rank-$1$
+Sato graph state ($\sigma = 1, p = 1/2$) symmetrically delocalized ($p_a = p_b = 1/2$) across
+$(H_{+,L}, H_{+,R}, H_{-,L}, H_{-,R})$:
+$\lambda_+ = \frac{3 + 2\sqrt{2}}{8}$, $\lambda_0 = \frac{1}{8}$ (multiplicity $2$),
+$\lambda_- = \frac{3 - 2\sqrt{2}}{8}$. -/
+def satoFourPartyCrossCutLamPlus : ℝ := (3 + 2 * Real.sqrt 2) / 8
+def satoFourPartyCrossCutLamMid : ℝ := 1 / 8
+def satoFourPartyCrossCutLamMinus : ℝ := (3 - 2 * Real.sqrt 2) / 8
+
+/-- Elementary binary-entropy upper bound $h_2(x) \le x(1 - \ln x)$ for all $x \in (0, 1)$,
+yielding the exact logarithmic $O(r\ln m)$ Watanabe multi-information envelope. -/
+theorem binaryVonNeumannEntropy_le_x_one_sub_log (x : ℝ) (_hx0 : 0 < x) (hx1 : x < 1) :
+    binaryVonNeumannEntropy x ≤ x * (1 - Real.log x) := by
+  unfold binaryVonNeumannEntropy
+  have h1mx : 0 < 1 - x := sub_pos.mpr hx1
+  have hinv_pos : 0 < 1 / (1 - x) := div_pos one_pos h1mx
+  have hlog_le : Real.log (1 / (1 - x)) ≤ 1 / (1 - x) - 1 :=
+    Real.log_le_sub_one_of_pos hinv_pos
+  have hlog_neg : Real.log (1 / (1 - x)) = -Real.log (1 - x) := by
+    rw [one_div, Real.log_inv]
+  rw [hlog_neg] at hlog_le
+  have hmul : (1 - x) * (-Real.log (1 - x)) ≤ (1 - x) * (1 / (1 - x) - 1) :=
+    mul_le_mul_of_nonneg_left hlog_le (le_of_lt h1mx)
+  have hrhs : (1 - x) * (1 / (1 - x) - 1) = x := by
+    have hne : 1 - x ≠ 0 := ne_of_gt h1mx
+    field_simp [hne]
+    ring
+  rw [hrhs] at hmul
+  linarith
+
+/-- **Master Theorem for Sato Finite-Rank-$r$ Multipartite Entanglement Ceilings & Group C Non-Schwarzschild Criteria**:
+Proves:
+1. **Polarization vs. Cross-Polarization Ceiling Hierarchy**: For every $r > 0$,
+   $0 < r\ln 2 = S_{\max}^{\mathrm{pol}}(r) < 2 r\ln 2 = S_{\max}^{\mathrm{cut}}(r)$;
+2. **Exact Watanabe Multi-Information Envelope ($O(r\ln m)$)**: For every $r > 0$ and $m > 2r$,
+   $m \cdot h_2\!\left(\frac{2r}{m}\right) \le 2r\left(1 + \ln\frac{m}{2r}\right)$ (showing that
+   while every single bipartition and polarization-aligned GME min-cut stays bounded by $2r\ln 2$ / $r\ln 2$,
+   delocalizing $2r$ active modes across $m$ detectors lets Watanabe total correlation grow as $O(r\ln m)$);
+3. **Exact 4-Party Cross-Cut Spectrum**: The four eigenvalues
+   $(\frac{3+2\sqrt{2}}{8}, \frac{1}{8}, \frac{1}{8}, \frac{3-2\sqrt{2}}{8})$ of $\rho_{AC}$ at
+   $r = 1, \sigma = 1$ are strictly positive, sum to $1$, and satisfy $\lambda_+ \lambda_- = \lambda_0^2 = 1/64$;
+4. **Criteria-Group Separation (`Group C` Scores)**: Classical static Schwarzschild GR scores `1/5` on
+   `Group C` (`QG-NS1`–`QG-NS5`), strictly below candidate Model `17a`'s current prototype score `3/5`
+   (which still keeps `QG-NS3` non-Gaussian scrambling and `QG-NS4` 3+1D collapse stability open). -/
+@[blueprint "thm:signals-qg-sato-multipartite-and-group-c"
+  (title := "Sato finite-rank-r multipartite entanglement ceilings and Group C non-Schwarzschild criteria")
+  (statement := /-- Certifies $r\ln 2 < 2r\ln 2$, Watanabe multi-information bound
+    $m h_2(2r/m) \le 2r(1 + \ln(m/(2r)))$, exact positive unit-trace 4-party cross-cut spectrum
+    with $\lambda_+ \lambda_- = 1/64$, and Group C score separation $1 < 3 < 5$. -/)
+  (proof := /-- Apply \texttt{binaryVonNeumannEntropy\_le\_x\_one\_sub\_log} at $x = 2r/m$,
+    exact algebraic normalization of $\lambda_\pm, \lambda_0$, and \texttt{decide} on Group C scores. -/)]
+theorem sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities
+    (r m : ℕ) (hr : 0 < r) (hm : 2 * r < m) :
+    satoPolarizationCutCeiling r < satoCrossPolarizationCutCeiling r ∧
+      (m : ℝ) * binaryVonNeumannEntropy ((2 * (r : ℝ)) / (m : ℝ)) ≤
+        satoWatanabeMultiInfoUpperBound r m ∧
+      0 < satoFourPartyCrossCutLamMinus ∧
+      0 < satoFourPartyCrossCutLamPlus ∧
+      satoFourPartyCrossCutLamPlus + satoFourPartyCrossCutLamMid +
+        satoFourPartyCrossCutLamMid + satoFourPartyCrossCutLamMinus = 1 ∧
+      satoFourPartyCrossCutLamPlus * satoFourPartyCrossCutLamMinus =
+        satoFourPartyCrossCutLamMid ^ 2 ∧
+      classicalSchwarzschildNSProfile.score = 1 ∧
+      model17aPrototypeNSProfile.score = 3 ∧
+      classicalSchwarzschildNSProfile.score < model17aPrototypeNSProfile.score := by
+  have hr_pos : (0 : ℝ) < (r : ℝ) := Nat.cast_pos.mpr hr
+  have hm_gt : 2 * (r : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by linarith
+  have hx0 : 0 < (2 * (r : ℝ)) / (m : ℝ) := div_pos (by linarith) hm_pos
+  have hx1 : (2 * (r : ℝ)) / (m : ℝ) < 1 := (div_lt_one hm_pos).mpr hm_gt
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hcut_lt : satoPolarizationCutCeiling r < satoCrossPolarizationCutCeiling r := by
+    unfold satoPolarizationCutCeiling satoCrossPolarizationCutCeiling
+    nlinarith
+  have hwatanabe :
+      (m : ℝ) * binaryVonNeumannEntropy ((2 * (r : ℝ)) / (m : ℝ)) ≤
+        satoWatanabeMultiInfoUpperBound r m := by
+    have hstep := binaryVonNeumannEntropy_le_x_one_sub_log _ hx0 hx1
+    have hmul := mul_le_mul_of_nonneg_left hstep (le_of_lt hm_pos)
+    have hlog_inv :
+        -Real.log ((2 * (r : ℝ)) / (m : ℝ)) = Real.log ((m : ℝ) / (2 * (r : ℝ))) := by
+      rw [Real.log_div (by linarith) (ne_of_gt hm_pos),
+        Real.log_div (ne_of_gt hm_pos) (by linarith)]
+      ring
+    have heq : (m : ℝ) * (((2 * (r : ℝ)) / (m : ℝ)) * (1 - Real.log ((2 * (r : ℝ)) / (m : ℝ)))) =
+        satoWatanabeMultiInfoUpperBound r m := by
+      unfold satoWatanabeMultiInfoUpperBound
+      have hm_ne : (m : ℝ) ≠ 0 := ne_of_gt hm_pos
+      have h1 : 1 - Real.log ((2 * (r : ℝ)) / (m : ℝ)) =
+          1 + Real.log ((m : ℝ) / (2 * (r : ℝ))) := by linarith [hlog_inv]
+      rw [h1]
+      field_simp [hm_ne]
+    linarith
+  have hs2_lt : Real.sqrt 2 < 3 / 2 := by
+    rw [show (3 / 2 : ℝ) = Real.sqrt (9 / 4) by norm_num]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hlm_pos : 0 < satoFourPartyCrossCutLamMinus := by
+    unfold satoFourPartyCrossCutLamMinus
+    linarith
+  have hlp_pos : 0 < satoFourPartyCrossCutLamPlus := by
+    unfold satoFourPartyCrossCutLamPlus
+    have hs2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    linarith
+  have hsum : satoFourPartyCrossCutLamPlus + satoFourPartyCrossCutLamMid +
+      satoFourPartyCrossCutLamMid + satoFourPartyCrossCutLamMinus = 1 := by
+    unfold satoFourPartyCrossCutLamPlus satoFourPartyCrossCutLamMid satoFourPartyCrossCutLamMinus
+    ring
+  have hprod : satoFourPartyCrossCutLamPlus * satoFourPartyCrossCutLamMinus =
+      satoFourPartyCrossCutLamMid ^ 2 := by
+    unfold satoFourPartyCrossCutLamPlus satoFourPartyCrossCutLamMid satoFourPartyCrossCutLamMinus
+    have hsq : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    nlinarith [hsq]
+  exact ⟨hcut_lt, hwatanabe, hlm_pos, hlp_pos, hsum, hprod, by decide, by decide, by decide⟩
+
 end
 
 end Signals.QuantumGravitySufficiency

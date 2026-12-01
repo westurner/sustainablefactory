@@ -268,6 +268,27 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         sp.simplify(sp.diff(S_rg_closed, r_p_h) - dS_rg_expected) == 0
     )
 
+    # 17. Sato finite-rank-1 4-party cross-polarization reduced density matrix & I_3 < 0
+    s2 = sp.sqrt(2)
+    psi_4party = sp.Matrix(
+        [
+            [1 / s2, 0, 0, 1 / (2 * s2)],
+            [0, 0, 1 / (2 * s2), 0],
+            [0, 1 / (2 * s2), 0, 0],
+            [1 / (2 * s2), 0, 0, 0],
+        ]
+    )
+    rho_ac = psi_4party * psi_4party.T
+    eigs_ac = rho_ac.eigenvals()
+    tr_ac = sp.simplify(sum(val * mult for val, mult in eigs_ac.items()))
+    s_ac_sym = sp.simplify(-sum(mult * val * sp.log(val) for val, mult in eigs_ac.items()))
+    s_a_sym = -(sp.Rational(1, 4) * sp.log(sp.Rational(1, 4)) + sp.Rational(3, 4) * sp.log(sp.Rational(3, 4)))
+    i3_sym = sp.simplify(4 * s_a_sym - sp.log(2) - 2 * s_ac_sym)
+    results["sato_4party_cross_cut_trace_and_exceeds_ln2"] = (
+        tr_ac == 1 and float(sp.log(2)) < float(s_ac_sym) < float(2 * sp.log(2))
+    )
+    results["sato_4party_tripartite_information_negative"] = float(i3_sym) < -0.109
+
     return results
 
 
