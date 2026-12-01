@@ -221,6 +221,106 @@ pub fn evaluate_qg_eng1_eng2_audit() -> Result<QgEng1Eng2Audit, String> {
     })
 }
 
+/// Loop 2 (`QG-ENG-3` & `QG-ENG-4`) audit: Ashtekar-Plucker Barbero-Immirzi parameter matching,
+/// holonomy gauge trace invariance, Sato Fermi-Dirac thermal Hawking spectrum & Hilbert-Schmidt
+/// mode sum, logarithmic BH entropy correction, and unitary 4D Schwarzschild Page-curve turnover.
+#[derive(Debug, Clone)]
+pub struct QgEng3Eng4Audit {
+    pub gamma_bi_j_half_d2_meissner: f64,
+    pub gamma_bi_j_one_d3: f64,
+    pub holonomy_trace_gauge_err: f64,
+    pub sato_fd_max_err: f64,
+    pub sato_hs_thermal_norm_sq_exact: f64,
+    pub sato_hs_thermal_norm_sq_trunc64: f64,
+    pub solar_bh_area_over_lp2: f64,
+    pub solar_bh_log_correction_nats: f64,
+    pub solar_bh_log_rel_fraction: f64,
+    pub page_u_turn: f64,
+    pub page_entropy_at_0: f64,
+    pub page_entropy_at_u_turn: f64,
+    pub page_entropy_at_1: f64,
+    pub page_peak_closed_form_err: f64,
+}
+
+pub fn evaluate_qg_eng3_eng4_audit() -> Result<QgEng3Eng4Audit, String> {
+    let gamma_meissner = LN_2 / (PI * 3.0_f64.sqrt());
+    let gamma_j1_d3 = (3.0_f64).ln() / (2.0 * PI * 2.0_f64.sqrt());
+
+    // Explicit 2x2 GL(2, R) holonomy conjugation trace invariance check: Tr(g U g^-1) == Tr(U)
+    let u = [[1.3_f64, -0.7], [0.4, 2.1]];
+    let g = [[2.0_f64, 1.0], [0.5, 1.5]];
+    let det_g = g[0][0] * g[1][1] - g[0][1] * g[1][0];
+    let g_inv = [
+        [g[1][1] / det_g, -g[0][1] / det_g],
+        [-g[1][0] / det_g, g[0][0] / det_g],
+    ];
+    let mut gu = [[0.0_f64; 2]; 2];
+    let mut conj = [[0.0_f64; 2]; 2];
+    for i in 0..2 {
+        for j in 0..2 {
+            gu[i][j] = g[i][0] * u[0][j] + g[i][1] * u[1][j];
+        }
+    }
+    for i in 0..2 {
+        for j in 0..2 {
+            conj[i][j] = gu[i][0] * g_inv[0][j] + gu[i][1] * g_inv[1][j];
+        }
+    }
+    let tr_u = u[0][0] + u[1][1];
+    let tr_conj = conj[0][0] + conj[1][1];
+    let holonomy_err = (tr_conj - tr_u).abs();
+
+    // Sato thermal Bogoliubov spectrum vs Fermi-Dirac Hawking occupation
+    let mut max_fd_err = 0.0_f64;
+    for &x in &[0.1_f64, 0.5, 1.0, 2.5, 5.0, 10.0] {
+        let sigma = (-0.5 * x).exp();
+        let p_sato = sato_bogoliubov_mode_prob(sigma);
+        let n_fd = 1.0 / (x.exp() + 1.0);
+        max_fd_err = max_fd_err.max((p_sato - n_fd).abs());
+    }
+    // Geometric tower beta * omega_0 = 1.0: sum_{n=1}^\infty exp(-n) = 1 / (e - 1)
+    let r = (-1.0_f64).exp();
+    let hs_exact = r / (1.0 - r);
+    let hs_trunc: f64 = (1..=64).map(|n| (-(n as f64)).exp()).sum();
+
+    // Solar BH logarithmic correction -3/2 ln(A / l_P^2)
+    let lp_sq = HBAR_JS * G_NEWTON_SI / C_LIGHT_MPS.powi(3);
+    let r_s = schwarzschild_radius_m(M_SUN_KG);
+    let area_ratio = (4.0 * PI * r_s * r_s) / lp_sq;
+    let s_bh_sun = area_ratio / 4.0;
+    let log_corr = -1.5 * area_ratio.ln();
+    let log_rel = log_corr.abs() / s_bh_sun;
+
+    // Unitary 4D Schwarzschild Page curve (beta_rad = 1.4847, normalized S0 = 1.0)
+    let beta_rad = 1.4847_f64;
+    let u_page = schwarzschild_page_fraction(beta_rad)?;
+    let page_fn = |u: f64| -> f64 {
+        let rem = (1.0 - u).powf(2.0 / 3.0);
+        (beta_rad * (1.0 - rem)).min(rem)
+    };
+    let s_0 = page_fn(0.0);
+    let s_page = page_fn(u_page);
+    let s_1 = page_fn(1.0);
+    let s_page_expected = beta_rad / (1.0 + beta_rad);
+
+    Ok(QgEng3Eng4Audit {
+        gamma_bi_j_half_d2_meissner: gamma_meissner,
+        gamma_bi_j_one_d3: gamma_j1_d3,
+        holonomy_trace_gauge_err: holonomy_err,
+        sato_fd_max_err: max_fd_err,
+        sato_hs_thermal_norm_sq_exact: hs_exact,
+        sato_hs_thermal_norm_sq_trunc64: hs_trunc,
+        solar_bh_area_over_lp2: area_ratio,
+        solar_bh_log_correction_nats: log_corr,
+        solar_bh_log_rel_fraction: log_rel,
+        page_u_turn: u_page,
+        page_entropy_at_0: s_0,
+        page_entropy_at_u_turn: s_page,
+        page_entropy_at_1: s_1,
+        page_peak_closed_form_err: (s_page - s_page_expected).abs(),
+    })
+}
+
 #[derive(Debug, Clone)]
 pub struct QGModelScorecardRow {
     pub model_name: String,
@@ -529,5 +629,19 @@ mod tests {
         assert!(rep.reuter_beta_at_g_star.abs() < 1e-14);
         assert!(rep.as_g_ratio_at_10_mp < rep.as_g_ratio_at_1_mp);
         assert!(rep.as_dimensionless_g_at_10_mp < rep.as_uv_ceiling_1_over_omega);
+    }
+
+    #[test]
+    fn test_qg_eng3_eng4_ashtekar_sato_thermal_logbh_page() {
+        let rep = evaluate_qg_eng3_eng4_audit().expect("eng3_eng4 audit succeeds");
+        assert!((rep.gamma_bi_j_half_d2_meissner - 0.127_384_023).abs() < 1e-6);
+        assert!((rep.gamma_bi_j_one_d3 - 0.123_634).abs() < 1e-5);
+        assert!(rep.holonomy_trace_gauge_err < 1e-14);
+        assert!(rep.sato_fd_max_err < 1e-15);
+        assert!((rep.sato_hs_thermal_norm_sq_exact - rep.sato_hs_thermal_norm_sq_trunc64).abs() < 1e-15);
+        assert!(rep.solar_bh_log_correction_nats < -260.0 && rep.solar_bh_log_correction_nats > -275.0);
+        assert!(rep.page_entropy_at_0.abs() < 1e-15);
+        assert!(rep.page_entropy_at_1.abs() < 1e-15);
+        assert!(rep.page_peak_closed_form_err < 1e-14);
     }
 }

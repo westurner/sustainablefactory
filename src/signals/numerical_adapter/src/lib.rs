@@ -1790,6 +1790,28 @@ fn py_audit_qg_eng1_eng2<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng3_eng4<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::evaluate_qg_eng3_eng4_audit().map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("gamma_bi_j_half_d2_meissner", rep.gamma_bi_j_half_d2_meissner)?;
+    d.set_item("gamma_bi_j_one_d3", rep.gamma_bi_j_one_d3)?;
+    d.set_item("holonomy_trace_gauge_err", rep.holonomy_trace_gauge_err)?;
+    d.set_item("sato_fd_max_err", rep.sato_fd_max_err)?;
+    d.set_item("sato_hs_thermal_norm_sq_exact", rep.sato_hs_thermal_norm_sq_exact)?;
+    d.set_item("sato_hs_thermal_norm_sq_trunc64", rep.sato_hs_thermal_norm_sq_trunc64)?;
+    d.set_item("solar_bh_area_over_lp2", rep.solar_bh_area_over_lp2)?;
+    d.set_item("solar_bh_log_correction_nats", rep.solar_bh_log_correction_nats)?;
+    d.set_item("solar_bh_log_rel_fraction", rep.solar_bh_log_rel_fraction)?;
+    d.set_item("page_u_turn", rep.page_u_turn)?;
+    d.set_item("page_entropy_at_0", rep.page_entropy_at_0)?;
+    d.set_item("page_entropy_at_u_turn", rep.page_entropy_at_u_turn)?;
+    d.set_item("page_entropy_at_1", rep.page_entropy_at_1)?;
+    d.set_item("page_peak_closed_form_err", rep.page_peak_closed_form_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -1911,6 +1933,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_eng1_eng2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_eng3_eng4, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;

@@ -169,6 +169,21 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         and sp.simplify(beta_g.subs(g_s, g_star_s)) == 0
     )
 
+    # 12. Loop 2 (QG-ENG-3 & QG-ENG-4): Ashtekar-Plucker BI match, Sato Fermi-Dirac, log BH entropy, Page peak
+    j_s, beta_t, om_s, area_s_sym = sp.symbols("j_s beta_t om_s area_s_sym", positive=True)
+    gamma_bi = sp.log(d_pl) / (2 * sp.pi * sp.sqrt(j_s * (j_s + 1)))
+    a_lqg = 8 * sp.pi * gamma_bi * lp_sq * sp.sqrt(j_s * (j_s + 1))
+    gamma_meissner_sym = sp.simplify(gamma_bi.subs({j_s: sp.Rational(1, 2), d_pl: 2}))
+    sig_th = sp.exp(-beta_t * om_s / 2)
+    p_th = sp.simplify(sig_th**2 / (1 + sig_th**2) - 1 / (sp.exp(beta_t * om_s) + 1))
+    s_qg_sym = area_s_sym / (4 * lp_sq) - sp.Rational(3, 2) * sp.log(area_s_sym / lp_sq)
+    ds_qg_da = sp.simplify(sp.diff(s_qg_sym, area_s_sym) - (1 / (4 * lp_sq) - 3 / (2 * area_s_sym)))
+    results["ashtekar_plucker_area_and_meissner"] = (
+        sp.simplify(a_lqg - 4 * lp_sq * sp.log(d_pl)) == 0
+        and sp.simplify(gamma_meissner_sym - sp.log(2) / (sp.pi * sp.sqrt(3))) == 0
+    )
+    results["sato_thermal_fermi_dirac_and_log_bh_deriv"] = (p_th == 0 and ds_qg_da == 0)
+
     return results
 
 
@@ -250,4 +265,25 @@ def run_pyo3_and_mpmath_qg_eng1_eng2_audit() -> dict[str, object]:
     assert abs(rep["reuter_eta_at_g_star"] - 2.0) < 1e-14
     assert abs(rep["reuter_beta_at_g_star"]) < 1e-14
     assert rep["as_dimensionless_g_at_10_mp"] < rep["as_uv_ceiling_1_over_omega"]
+    return rep
+
+
+def run_pyo3_and_mpmath_qg_eng3_eng4_audit() -> dict[str, object]:
+    """Cross-verify Loop 2 (`QG-ENG-3` & `QG-ENG-4`) Rust/PyO3 audit against 45-digit `mpmath`."""
+    rep = sna.py_audit_qg_eng3_eng4()
+    mp.mp.dps = 45
+    gamma_meissner_mp = mp.log(2) / (mp.pi * mp.sqrt(3))
+    gamma_j1_d3_mp = mp.log(3) / (2 * mp.pi * mp.sqrt(2))
+    hs_exact_mp = 1 / (mp.e - 1)
+    beta_rad_mp = mp.mpf("1.4847")
+    s_peak_mp = beta_rad_mp / (1 + beta_rad_mp)
+
+    assert abs(rep["gamma_bi_j_half_d2_meissner"] - float(gamma_meissner_mp)) < 1e-14
+    assert abs(rep["gamma_bi_j_one_d3"] - float(gamma_j1_d3_mp)) < 1e-14
+    assert rep["holonomy_trace_gauge_err"] < 1e-14
+    assert rep["sato_fd_max_err"] < 1e-15
+    assert abs(rep["sato_hs_thermal_norm_sq_exact"] - float(hs_exact_mp)) < 1e-14
+    assert abs(rep["page_entropy_at_u_turn"] - float(s_peak_mp)) < 1e-14
+    assert abs(rep["page_entropy_at_0"]) < 1e-15
+    assert abs(rep["page_entropy_at_1"]) < 1e-15
     return rep

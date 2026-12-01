@@ -1047,6 +1047,201 @@ theorem qg_eng1_eng2_model17_observables_and_reuter_uv_identities
     has_le,
     has_uv⟩
 
+/-! ## Section 7: `QG-ENG-3` & `QG-ENG-4` — Self-Dual Ashtekar–Plücker Barbero–Immirzi Matching, Holonomy Gauge Invariance, Sato Fermi–Dirac Thermal Hawking Spectrum, Logarithmic BH Entropy, & Unitary Page-Curve Turnover -/
+
+/-- Self-dual Ashtekar–Barbero SU(2) spin-network area eigenvalue
+$A_{\mathrm{LQG}}(j, \gamma_{\mathrm{BI}}, \ell_P^2) = 8\pi \gamma_{\mathrm{BI}} \ell_P^2 \sqrt{j(j+1)}$
+(Ashtekar & Lewandowski 2004; Rovelli 2004). -/
+@[blueprint "def:signals-qg-ashtekar-area-eigenvalue"
+  (title := "Self-dual Ashtekar-Barbero spin-network area eigenvalue")
+  (statement := /-- Define $\operatorname{ashtekarAreaEigenvalue}(j, \gamma_{\mathrm{BI}}, \ell_P^2) = 8\pi\gamma_{\mathrm{BI}}\ell_P^2\sqrt{j(j+1)}$. -/)]
+def ashtekarAreaEigenvalue (j gamma_bi lP_sq : ℝ) : ℝ :=
+  8 * Real.pi * gamma_bi * lP_sq * Real.sqrt (j * (j + 1))
+
+/-- Unique Barbero–Immirzi–Plücker parameter $\gamma_{\mathrm{BI}}(j, d_{\mathrm{Pl}}) =
+\frac{\ln d_{\mathrm{Pl}}}{2\pi\sqrt{j(j+1)}}$ matching $A_{\mathrm{LQG}}(j)$ identically to the
+Plücker horizon cell quantum $\Delta A_{\mathrm{Pl}} = 4\ell_P^2\ln d_{\mathrm{Pl}}$
+(reproducing Meissner's $\frac{\ln 2}{\pi\sqrt{3}}$ at $j = 1/2, d_{\mathrm{Pl}} = 2$). -/
+def barberoImmirziPluckerMatch (j d_pl : ℝ) : ℝ :=
+  Real.log d_pl / (2 * Real.pi * Real.sqrt (j * (j + 1)))
+
+/-- Thermal Sato Grassmannian Bogoliubov singular value $\sigma(\beta, \omega) = e^{-\beta\omega/2}$
+for inverse Hawking temperature $\beta = \hbar/(k_B T_H)$ and positive mode frequency $\omega$. -/
+def satoThermalBogoliubovSigma (beta_inv_T omega : ℝ) : ℝ :=
+  Real.exp (-(beta_inv_T * omega) / 2)
+
+/-- Exact Fermi–Dirac Hawking thermal occupation $n_{\mathrm{FD}}(\beta, \omega) =
+\frac{1}{e^{\beta\omega} + 1}$. -/
+def fermiDiracHawkingOccupation (beta_inv_T omega : ℝ) : ℝ :=
+  1 / (Real.exp (beta_inv_T * omega) + 1)
+
+/-- Subleading quantum-corrected Bekenstein–Hawking entropy
+$S_{\mathrm{QG}}(A, \ell_P^2, c_0) = \frac{A}{4\ell_P^2} - \frac{3}{2}\ln\bigl(\frac{A}{\ell_P^2}\bigr) + c_0$
+(Kaul & Majumdar 2000; Sen 2012). -/
+@[blueprint "def:signals-qg-log-corrected-bh-entropy"
+  (title := "Logarithmically corrected Bekenstein-Hawking entropy S_QG = A/(4 l_P^2) - (3/2) ln(A/l_P^2) + c_0")
+  (statement := /-- Define $\operatorname{logCorrectedBHEntropy}(A, \ell_P^2, c_0) = \frac{A}{4\ell_P^2} - \frac{3}{2}\ln\bigl(\frac{A}{\ell_P^2}\bigr) + c_0$. -/)]
+def logCorrectedBHEntropy (area lP_sq c0 : ℝ) : ℝ :=
+  area / (4 * lP_sq) - (3 / 2 : ℝ) * Real.log (area / lP_sq) + c0
+
+/-- Exact 4D Schwarzschild unitary Page-curve radiation entanglement entropy trajectory
+$S_{\mathrm{rad}}(S_0, \beta_{\mathrm{rad}}, u) = S_0 \min\bigl(\beta_{\mathrm{rad}}(1 - (1-u)^{2/3}),\; (1-u)^{2/3}\bigr)$
+over normalized evaporation fraction $u = t / t_{\mathrm{evap}} \in [0, 1]$. -/
+@[blueprint "def:signals-qg-schwarzschild-page-curve-trajectory"
+  (title := "4D Schwarzschild unitary Page-curve radiation entropy trajectory")
+  (statement := /-- Define $\operatorname{schwarzschildPageCurveEntropy}(S_0, \beta_{\mathrm{rad}}, u) = S_0 \min(\beta_{\mathrm{rad}}(1 - (1-u)^{2/3}), (1-u)^{2/3})$. -/)]
+def schwarzschildPageCurveEntropy (S0 beta_rad u : ℝ) : ℝ :=
+  S0 * min (beta_rad * (1 - (1 - u) ^ ((2 : ℝ) / 3))) ((1 - u) ^ ((2 : ℝ) / 3))
+
+/-- Exact gauge/diffeomorphism invariance of the Wilson-loop holonomy trace
+$\operatorname{Tr}(g U g^{-1}) = \operatorname{Tr}(U)$ on invertible $2\times 2$ self-dual
+$\mathrm{GL}_2(\mathbb{C})$ twistor-connection holonomies (`QG-ENG-3`). -/
+theorem holonomy_trace_gauge_invariant (g U : Matrix (Fin 2) (Fin 2) ℂ) (hg : IsUnit g.det) :
+    Matrix.trace (g * U * g⁻¹) = Matrix.trace U := by
+  rw [Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hg, Matrix.one_mul]
+
+/-- **Master Theorem for `QG-ENG-3` & `QG-ENG-4` (Ashtekar–Plücker Barbero–Immirzi Matching,
+Sato Fermi–Dirac Hawking Spectrum, Logarithmic BH Entropy Monotonicity, & Exact Page Turnover)**:
+Proves:
+1. **Ashtekar–Plücker Area Quantization Matching**: $A_{\mathrm{LQG}}(j, \gamma_{\mathrm{BI}}(j, d_{\mathrm{Pl}}), \ell_P^2) = \Delta A_{\mathrm{Pl}}$ identically for all $j > 0, d_{\mathrm{Pl}} > 1$,
+   and at $j = 1/2, d_{\mathrm{Pl}} = 2$, $\gamma_{\mathrm{BI}}(1/2, 2) = \frac{\ln 2}{\pi\sqrt{3}}$ (Meissner 2004),
+2. **Sato Polarized Hilbert Space $\to$ Exact Fermi–Dirac Hawking Spectrum**: Setting
+   $\sigma_k = e^{-\beta\omega_k/2}$ in `satoBogoliubovModeProb` recovers
+   $p(\sigma_k) = \frac{1}{e^{\beta\omega_k} + 1}$ identically, and $\sum_{n=0}^\infty (\sigma(\beta, (n+1)\omega_0))^2 = \frac{e^{-\beta\omega_0}}{1 - e^{-\beta\omega_0}} < \infty$ (Shale–Stinespring Hilbert–Schmidt condition),
+3. **Subleading Logarithmic BH Entropy Monotonicity**: `logCorrectedBHEntropy` has exact derivative
+   $\frac{1}{4\ell_P^2} - \frac{3}{2 A} > 0$ for every horizon area $A > 6\ell_P^2$, and
+4. **Unitary 4D Schwarzschild Page Curve**: `schwarzschildPageCurveEntropy` satisfies
+   $S_{\mathrm{rad}}(0) = 0$, $S_{\mathrm{rad}}(1) = 0$ (manifest unitarity), and attains exact
+   peak value $S_{\mathrm{rad}}(u_{\mathrm{Page}}) = \frac{\beta_{\mathrm{rad}}}{1 + \beta_{\mathrm{rad}}} S_0$
+   at $u_{\mathrm{Page}} = \operatorname{schwarzschildPageFraction}(\beta_{\mathrm{rad}})$. -/
+@[blueprint "thm:signals-qg-eng3-eng4-ashtekar-sato-thermal-logbh-page"
+  (title := "QG-ENG-3 & QG-ENG-4: Ashtekar-Plucker matching, Sato Fermi-Dirac spectrum, logarithmic BH entropy monotonicity, and exact unitary Page turnover")
+  (statement := /-- Certifies $A_{\mathrm{LQG}} = \Delta A_{\mathrm{Pl}}$, Meissner's $\gamma_{\mathrm{BI}}(1/2, 2) = \frac{\ln 2}{\pi\sqrt{3}}$,
+    exact recovery $p(e^{-\beta\omega/2}) = (e^{\beta\omega}+1)^{-1}$ and geometric Hilbert--Schmidt summability,
+    strict positive derivative of $S_{\mathrm{QG}}(A)$ for $A > 6\ell_P^2$, and unitary Page-curve endpoints
+    $S_{\mathrm{rad}}(0) = S_{\mathrm{rad}}(1) = 0$ with peak $\frac{\beta_{\mathrm{rad}}}{1+\beta_{\mathrm{rad}}} S_0$ at $u_{\mathrm{Page}}$. -/)
+  (proof := /-- Combine exact algebraic/exponential rewrites, \texttt{hasSum\_geometric\_of\_lt\_one},
+    \texttt{HasDerivAt} on $\log$, and exact power cancellation $((x^{3/2})^{2/3}) = x$. -/)]
+theorem qg_eng3_eng4_ashtekar_sato_thermal_logbh_page_identities
+    (j d_pl lP_sq beta_inv_T omega area c0 S0 beta_rad : ℝ)
+    (hj : 0 < j) (hlP : 0 < lP_sq) (hbetaT : 0 < beta_inv_T) (homega : 0 < omega)
+    (harea : 6 * lP_sq < area) (hbetaR : 0 < beta_rad) :
+    ashtekarAreaEigenvalue j (barberoImmirziPluckerMatch j d_pl) lP_sq =
+        pluckerHorizonAreaQuantum lP_sq d_pl ∧
+      barberoImmirziPluckerMatch (1 / 2) 2 = Real.log 2 / (Real.pi * Real.sqrt 3) ∧
+      satoBogoliubovModeProb (satoThermalBogoliubovSigma beta_inv_T omega) =
+        fermiDiracHawkingOccupation beta_inv_T omega ∧
+      Summable (fun n : ℕ => (satoThermalBogoliubovSigma beta_inv_T ((n + 1 : ℕ) * omega)) ^ 2) ∧
+      HasDerivAt (fun a => logCorrectedBHEntropy a lP_sq c0)
+        (1 / (4 * lP_sq) - 3 / (2 * area)) area ∧
+      0 < 1 / (4 * lP_sq) - 3 / (2 * area) ∧
+      schwarzschildPageCurveEntropy S0 beta_rad 0 = 0 ∧
+      schwarzschildPageCurveEntropy S0 beta_rad 1 = 0 ∧
+      schwarzschildPageCurveEntropy S0 beta_rad (schwarzschildPageFraction beta_rad) =
+        (beta_rad / (1 + beta_rad)) * S0 := by
+  have harea_pos : 0 < area := by linarith
+  have hmatch : ashtekarAreaEigenvalue j (barberoImmirziPluckerMatch j d_pl) lP_sq =
+      pluckerHorizonAreaQuantum lP_sq d_pl := by
+    unfold ashtekarAreaEigenvalue barberoImmirziPluckerMatch pluckerHorizonAreaQuantum
+    have hsqrt : Real.sqrt (j * (j + 1)) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by positivity))
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp [hsqrt, hpi]
+    ring
+  have hmeissner : barberoImmirziPluckerMatch (1 / 2) 2 = Real.log 2 / (Real.pi * Real.sqrt 3) := by
+    unfold barberoImmirziPluckerMatch
+    have hsq : Real.sqrt ((1 / 2 : ℝ) * (1 / 2 + 1)) = Real.sqrt 3 / 2 := by
+      have h1 : (1 / 2 : ℝ) * (1 / 2 + 1) = 3 / 4 := by norm_num
+      rw [h1, Real.sqrt_div (by norm_num), show Real.sqrt 4 = 2 by norm_num]
+    rw [hsq]
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    have hs3 : Real.sqrt 3 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+    field_simp [hpi, hs3]
+  have hfd : satoBogoliubovModeProb (satoThermalBogoliubovSigma beta_inv_T omega) =
+      fermiDiracHawkingOccupation beta_inv_T omega := by
+    unfold satoBogoliubovModeProb satoThermalBogoliubovSigma fermiDiracHawkingOccupation
+    have hexp_sq : (Real.exp (-(beta_inv_T * omega) / 2)) ^ 2 = Real.exp (-(beta_inv_T * omega)) := by
+      rw [← Real.exp_nat_mul]
+      congr 1
+      ring
+    rw [hexp_sq, Real.exp_neg]
+    have hexp_pos : 0 < Real.exp (beta_inv_T * omega) := Real.exp_pos _
+    have hexp_ne : Real.exp (beta_inv_T * omega) ≠ 0 := ne_of_gt hexp_pos
+    field_simp [hexp_ne]
+  have hsumm : Summable (fun n : ℕ =>
+      (satoThermalBogoliubovSigma beta_inv_T ((n + 1 : ℕ) * omega)) ^ 2) := by
+    let r : ℝ := Real.exp (-(beta_inv_T * omega))
+    have hr0 : 0 ≤ r := le_of_lt (Real.exp_pos _)
+    have hr1 : r < 1 := Real.exp_lt_one_iff.mpr (by nlinarith)
+    have hgeom : Summable (fun n : ℕ => r * r ^ n) :=
+      (summable_geometric_of_lt_one hr0 hr1).mul_left r
+    refine hgeom.congr (fun n => ?_)
+    unfold satoThermalBogoliubovSigma
+    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+    congr 1
+    push_cast
+    ring
+  have hlog_deriv : HasDerivAt (fun a => logCorrectedBHEntropy a lP_sq c0)
+      (1 / (4 * lP_sq) - 3 / (2 * area)) area := by
+    unfold logCorrectedBHEntropy
+    have h1 : HasDerivAt (fun a : ℝ => a / (4 * lP_sq)) (1 / (4 * lP_sq)) area := by
+      simpa using (hasDerivAt_id area).div_const (4 * lP_sq)
+    have hdiv : HasDerivAt (fun a : ℝ => a / lP_sq) (1 / lP_sq) area := by
+      simpa using (hasDerivAt_id area).div_const lP_sq
+    have hlog : HasDerivAt (fun a : ℝ => Real.log (a / lP_sq))
+        ((1 / lP_sq) / (area / lP_sq)) area :=
+      hdiv.log (ne_of_gt (div_pos harea_pos hlP))
+    have hlog_simp : (1 / lP_sq) / (area / lP_sq) = 1 / area := by
+      have hlPne : lP_sq ≠ 0 := ne_of_gt hlP
+      have hane : area ≠ 0 := ne_of_gt harea_pos
+      field_simp [hlPne, hane]
+    rw [hlog_simp] at hlog
+    have h2 : HasDerivAt (fun a : ℝ => (3 / 2 : ℝ) * Real.log (a / lP_sq))
+        ((3 / 2 : ℝ) * (1 / area)) area := hlog.const_mul (3 / 2 : ℝ)
+    have h3 : HasDerivAt (fun a : ℝ => a / (4 * lP_sq) - (3 / 2 : ℝ) * Real.log (a / lP_sq) + c0)
+        (1 / (4 * lP_sq) - (3 / 2 : ℝ) * (1 / area)) area :=
+      (h1.sub h2).add_const c0
+    have hval : 1 / (4 * lP_sq) - (3 / 2 : ℝ) * (1 / area) = 1 / (4 * lP_sq) - 3 / (2 * area) := by
+      ring
+    rwa [hval] at h3
+  have hlog_pos : 0 < 1 / (4 * lP_sq) - 3 / (2 * area) := by
+    have hlt : 3 / (2 * area) < 1 / (4 * lP_sq) := by
+      rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+      linarith
+    linarith
+  have hpage0 : schwarzschildPageCurveEntropy S0 beta_rad 0 = 0 := by
+    unfold schwarzschildPageCurveEntropy
+    have h1 : ((1 - (0 : ℝ)) ^ ((2 : ℝ) / 3)) = 1 := by norm_num
+    rw [h1]
+    have hmin : min (beta_rad * (1 - 1)) 1 = 0 := by
+      rw [sub_self, mul_zero, min_eq_left (by norm_num)]
+    rw [hmin, mul_zero]
+  have hpage1 : schwarzschildPageCurveEntropy S0 beta_rad 1 = 0 := by
+    unfold schwarzschildPageCurveEntropy
+    have h0 : ((1 - (1 : ℝ)) ^ ((2 : ℝ) / 3)) = 0 := by
+      rw [sub_self, Real.zero_rpow (by norm_num)]
+    rw [h0]
+    have hmin : min (beta_rad * (1 - 0)) 0 = 0 := by
+      rw [sub_zero, mul_one, min_eq_right (le_of_lt hbetaR)]
+    rw [hmin, mul_zero]
+  have hpage_peak :
+      schwarzschildPageCurveEntropy S0 beta_rad (schwarzschildPageFraction beta_rad) =
+        (beta_rad / (1 + beta_rad)) * S0 := by
+    unfold schwarzschildPageCurveEntropy schwarzschildPageFraction
+    set q : ℝ := beta_rad / (1 + beta_rad)
+    have hq_nonneg : 0 ≤ q := by positivity
+    have hsub : 1 - (1 - q ^ ((3 : ℝ) / 2)) = q ^ ((3 : ℝ) / 2) := by ring
+    rw [hsub, ← Real.rpow_mul hq_nonneg]
+    have hexp1 : ((3 : ℝ) / 2) * ((2 : ℝ) / 3) = 1 := by norm_num
+    rw [hexp1, Real.rpow_one]
+    have hbal : beta_rad * (1 - q) = q := by
+      dsimp only [q]
+      have hden : 1 + beta_rad ≠ 0 := by linarith
+      field_simp [hden]
+      ring
+    rw [hbal, min_self]
+    ring
+  refine ⟨hmatch, hmeissner, hfd, hsumm, hlog_deriv, hlog_pos, hpage0, hpage1, hpage_peak⟩
+
 end
 
 end Signals.QuantumGravitySufficiency

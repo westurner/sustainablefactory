@@ -10013,4 +10013,21 @@ example (c2 B1 B2 G0 omega_as k : ℝ)
   exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (beta_inv_T omega S0 beta_rad : ℝ)
+    (hbetaT : 0 < beta_inv_T) (homega : 0 < omega) (hbetaR : 0 < beta_rad) :
+    Signals.QuantumGravitySufficiency.barberoImmirziPluckerMatch (1 / 2) 2 =
+        Real.log 2 / (Real.pi * Real.sqrt 3) ∧
+      Signals.QuantumGravitySufficiency.satoBogoliubovModeProb
+          (Signals.QuantumGravitySufficiency.satoThermalBogoliubovSigma beta_inv_T omega) =
+        Signals.QuantumGravitySufficiency.fermiDiracHawkingOccupation beta_inv_T omega ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad 0 = 0 ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad 1 = 0 ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad
+          (Signals.QuantumGravitySufficiency.schwarzschildPageFraction beta_rad) =
+        (beta_rad / (1 + beta_rad)) * S0 := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng3_eng4_ashtekar_sato_thermal_logbh_page_identities
+    (1 / 2) 2 1 beta_inv_T omega 10 0 S0 beta_rad
+    (by norm_num) (by norm_num) hbetaT homega (by norm_num) hbetaR
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
 end SignalsTests
