@@ -136,6 +136,14 @@ def verify_symbolic_superradiance_identities() -> dict[str, bool]:
     results["maxwell_bloch_cp1_qfim_eq_4_fubini_study"] = (
         sp.simplify(g_fs - sp.Rational(1, 4)) == 0 and sp.simplify(4 * g_fs - 1) == 0
     )
+    a_d, jm_d, jz_d, g_d = sp.symbols("a_d jm_d jz_d g_d", real=True)
+    da_d = g_d * jm_d
+    djm_d = 2 * g_d * a_d * jz_d
+    djz_d = -2 * g_d * a_d * jm_d
+    results["dicke_nonlinear_superabsorption_conservation"] = (
+        sp.simplify(2 * a_d * da_d + djz_d) == 0
+        and sp.simplify(2 * jm_d * djm_d + 2 * jz_d * djz_d) == 0
+    )
 
     # 7. Reused SymPy Defocusing Zakharov-Shabat zero-curvature & dark-soliton proof (007-python.py)
     x_s, t_s = sp.symbols("x_s t_s", real=True)
@@ -204,6 +212,7 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
         0.32, 0.234, 0.000037, 0.056, 0.0, 0.05, 1, 0.05, 4000, 200
     )
     sa_rev = sna.py_simulate_superabsorption_reversal(1.0, 0.5, 10.0, 0.2, 0.0, 2.0, 400)
+    sa_nl = sna.py_simulate_superabsorption_dicke_nonlinear_reversal(1.0, 10.0, 0.2, 0.0, 2.0, 1600)
     mb = sna.py_simulate_grassmannian_maxwell_bloch_sit_and_enz(1.0, 1.0, 0.0, 0.1)
 
     # 45-digit mpmath reference values
@@ -235,6 +244,9 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
     assert smat["s_ud_sq"] > 0.0
     assert nv_traj["final_cavity_amp"] > 1e-3
     assert sa_rev["min_photons"] < 1e-5
+    assert sa_nl["min_photons"] < 1e-5
+    assert sa_nl["max_excitation_conservation_err"] < 1e-10
+    assert sa_nl["max_bloch_length_err"] < 1e-10
     assert abs(mb["sit_pulse_area_rad"] - 2.0 * math.pi) < 1e-3
     assert mb["bloch_norm_max_err"] < 1e-10
     assert abs(mb["enz_rabi_boost_factor"] - 10.0) < 1e-14
@@ -262,6 +274,7 @@ def run_pyo3_and_mpmath_superradiance_audit() -> dict[str, object]:
         "smatrix": smat,
         "nv_mean_field": nv_traj,
         "superabsorption_reversal": sa_rev,
+        "superabsorption_dicke_nonlinear": sa_nl,
         "maxwell_bloch": mb,
         "zs_roots": zs_roots,
         "mpmath_rel_errors": checks,

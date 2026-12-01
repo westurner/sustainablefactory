@@ -10239,4 +10239,16 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
+example (ce cg : ℂ) (v w δ α g Jm Jz : ℝ) :
+    (Signals.Superradiance.cp1BlochU ce cg) ^ 2 +
+        (Signals.Superradiance.cp1BlochV ce cg) ^ 2 +
+        (Signals.Superradiance.cp1BlochW ce cg) ^ 2 =
+        (Complex.normSq ce + Complex.normSq cg) ^ 2 ∧
+      Signals.Superradiance.cp1QfimMetric = 1 ∧
+      Signals.Superradiance.maxwellBlochEnzRabiFactor 1 0 (1 / 10) = 10 ∧
+      2 * α * (g * Jm) + (-2 * g * α * Jm) = 0 := by
+  have h := Signals.Superradiance.grassmannian_cp1_maxwell_bloch_and_enz_identities
+    ce cg v w δ α g Jm Jz
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
 end SignalsTests

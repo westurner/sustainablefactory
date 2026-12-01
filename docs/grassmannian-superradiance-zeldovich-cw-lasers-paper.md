@@ -236,7 +236,17 @@ example :
     (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h3.2.1, h4.2.2.2.2.2.2.2.1, by linarith [h4.2.2.2.2.2.2.2.2.1], h4.2.2.2.2.2.2.2.2.2.2.2⟩
 
--- 3. Epistemic Pending Power-Conservation Gate
+-- 3. Grassmannian CP^1 Maxwell-Bloch, ENZ Rabi Boost, & Nonlinear Dicke Conservation
+example (ce cg : ℂ) (v w δ α g Jm Jz : ℝ) :
+    (cp1BlochU ce cg) ^ 2 + (cp1BlochV ce cg) ^ 2 + (cp1BlochW ce cg) ^ 2 =
+        (Complex.normSq ce + Complex.normSq cg) ^ 2 ∧
+      cp1QfimMetric = 1 ∧
+      maxwellBlochEnzRabiFactor 1 0 (1 / 10) = 10 ∧
+      2 * α * (g * Jm) + (-2 * g * α * Jm) = 0 := by
+  have h := grassmannian_cp1_maxwell_bloch_and_enz_identities ce cg v w δ α g Jm Jz
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+-- 4. Epistemic Pending Power-Conservation Gate
 example
     (hLaser : ENZSuperradiantDiamondLaserHypothesis)
     (hZeld : SyntheticOpticalZeldovichMetasurfaceHypothesis) :

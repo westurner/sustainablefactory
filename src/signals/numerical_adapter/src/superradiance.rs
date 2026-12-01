@@ -919,6 +919,84 @@ pub fn simulate_superabsorption_reversal(
     }
 }
 
+#[derive(Debug, Clone)]
+pub struct NonlinearDickeSuperabsorptionResult {
+    pub initial_photons: f64,
+    pub min_photons: f64,
+    pub t_min_numerical: f64,
+    pub final_photons: f64,
+    pub max_excitation_conservation_err: f64,
+    pub max_bloch_length_err: f64,
+}
+
+/// Exact energy-conserving nonlinear collective Dicke–Tavis–Cummings superabsorption reversal:
+/// evolves $(\alpha, J_-, J_z)$ under $\dot{\alpha} = -\gamma_c \alpha + g J_-$,
+/// $\dot{J}_- = 2 g \alpha J_z$, $\dot{J}_z = -2 g \alpha J_-$ on the collective Bloch sphere
+/// $J_-^2 + J_z^2 = (N/2)^2$, strictly conserving $|\alpha|^2 + J_z$ when $\gamma_c = 0$.
+pub fn simulate_superabsorption_dicke_nonlinear_reversal(
+    n0: f64,
+    n_atoms: f64,
+    g_coupling: f64,
+    gamma_c: f64,
+    t_max: f64,
+    n_steps: usize,
+) -> NonlinearDickeSuperabsorptionResult {
+    let dt = t_max / (n_steps.max(1) as f64);
+    let j_len = 0.5 * n_atoms;
+    let mut alpha = -n0.sqrt();
+    // Initialize collective macro-dipole on the equator (J_- = N/2, J_z = 0)
+    let mut jm = j_len;
+    let mut jz = 0.0_f64;
+    let exc_init = alpha * alpha + jz;
+    let j2_init = jm * jm + jz * jz;
+    let mut min_n = n0;
+    let mut t_min = 0.0;
+    let mut max_exc_err = 0.0_f64;
+    let mut max_j_err = 0.0_f64;
+
+    let rhs = |a: f64, m_val: f64, z_val: f64| -> (f64, f64, f64) {
+        (
+            -gamma_c * a + g_coupling * m_val,
+            2.0 * g_coupling * a * z_val,
+            -2.0 * g_coupling * a * m_val,
+        )
+    };
+
+    for step in 1..=n_steps {
+        let (da1, dm1, dz1) = rhs(alpha, jm, jz);
+        let (da2, dm2, dz2) = rhs(
+            alpha + 0.5 * dt * da1,
+            jm + 0.5 * dt * dm1,
+            jz + 0.5 * dt * dz1,
+        );
+        let (da3, dm3, dz3) = rhs(
+            alpha + 0.5 * dt * da2,
+            jm + 0.5 * dt * dm2,
+            jz + 0.5 * dt * dz2,
+        );
+        let (da4, dm4, dz4) = rhs(alpha + dt * da3, jm + dt * dm3, jz + dt * dz3);
+        alpha += (dt / 6.0) * (da1 + 2.0 * da2 + 2.0 * da3 + da4);
+        jm += (dt / 6.0) * (dm1 + 2.0 * dm2 + 2.0 * dm3 + dm4);
+        jz += (dt / 6.0) * (dz1 + 2.0 * dz2 + 2.0 * dz3 + dz4);
+        let n_cur = alpha * alpha;
+        if n_cur < min_n {
+            min_n = n_cur;
+            t_min = (step as f64) * dt;
+        }
+        max_exc_err = max_exc_err.max((n_cur + jz - exc_init).abs());
+        max_j_err = max_j_err.max(((jm * jm + jz * jz).sqrt() - j2_init.sqrt()).abs());
+    }
+
+    NonlinearDickeSuperabsorptionResult {
+        initial_photons: n0,
+        min_photons: min_n,
+        t_min_numerical: t_min,
+        final_photons: alpha * alpha,
+        max_excitation_conservation_err: max_exc_err,
+        max_bloch_length_err: max_j_err,
+    }
+}
+
 // ============================================================================
 // 4b. Gimbal-Lock-Free Grassmannian CP^1 = Gr_C(1,2) Twistor-Spinor & ENZ
 //     Longitudinal-E_z Maxwell–Bloch Solver (SIT 2*pi Sech + Superradiant Burst)
@@ -1360,6 +1438,13 @@ mod tests {
         assert!(rev.min_photons < 1e-5);
         assert!((rev.t_min_numerical - rev.t_min_analytic).abs() < 0.01);
         assert!(rev.final_photons_after_reemission > 0.5);
+
+        // Exact energy-conserving nonlinear collective Dicke-Tavis-Cummings superabsorption reversal
+        let nl = simulate_superabsorption_dicke_nonlinear_reversal(1.0, 10.0, 0.2, 0.0, 2.0, 1600);
+        assert!(nl.min_photons < 1e-5);
+        assert!(nl.max_excitation_conservation_err < 1e-10);
+        assert!(nl.max_bloch_length_err < 1e-10);
+        assert!(nl.final_photons > 0.5);
     }
 
     #[test]

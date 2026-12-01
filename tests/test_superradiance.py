@@ -16,7 +16,7 @@ from sustainablefactory.superradiance import (
 
 def test_symbolic_superradiance_and_zeldovich_identities():
     results = verify_symbolic_superradiance_identities()
-    assert len(results) == 21
+    assert len(results) == 22
     for name, passed in results.items():
         assert passed is True, f"Symbolic superradiance identity failed: {name}"
 
@@ -27,6 +27,7 @@ def test_pyo3_and_mpmath_superradiance_zeldovich_maxwell_bloch_and_zs():
     smat = out["smatrix"]
     mb = out["maxwell_bloch"]
     rev = out["superabsorption_reversal"]
+    nl = out["superabsorption_dicke_nonlinear"]
 
     assert "wu_2026" in SUPERRADIANCE_CITATIONS
     assert "yang_2021" in SUPERRADIANCE_CITATIONS
@@ -51,6 +52,9 @@ def test_pyo3_and_mpmath_superradiance_zeldovich_maxwell_bloch_and_zs():
     assert smat["pseudo_unitarity_max_err"] < 1e-11
     assert smat["s_ud_sq"] > 0.0
     assert rev["min_photons"] < 1e-5
+    assert nl["min_photons"] < 1e-5
+    assert nl["max_excitation_conservation_err"] < 1e-10
+    assert nl["max_bloch_length_err"] < 1e-10
     assert abs(mb["sit_pulse_area_rad"] - 2.0 * math.pi) < 1e-3
     assert abs(mb["sit_peak_inversion_w"] - 1.0) < 1e-4
     assert abs(mb["sit_final_inversion_w"] - (-1.0)) < 1e-4

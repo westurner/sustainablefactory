@@ -2048,6 +2048,34 @@ fn py_simulate_superabsorption_reversal<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (n0=1.0, n_atoms=10.0, g_coupling=0.2, gamma_c=0.0, t_max=2.0, n_steps=800))]
+fn py_simulate_superabsorption_dicke_nonlinear_reversal<'py>(
+    py: Python<'py>,
+    n0: f64,
+    n_atoms: f64,
+    g_coupling: f64,
+    gamma_c: f64,
+    t_max: f64,
+    n_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = superradiance::simulate_superabsorption_dicke_nonlinear_reversal(
+        n0, n_atoms, g_coupling, gamma_c, t_max, n_steps,
+    );
+    let d = PyDict::new(py);
+    d.set_item("initial_photons", rep.initial_photons)?;
+    d.set_item("min_photons", rep.min_photons)?;
+    d.set_item("t_min_numerical", rep.t_min_numerical)?;
+    d.set_item("final_photons", rep.final_photons)?;
+    d.set_item(
+        "max_excitation_conservation_err",
+        rep.max_excitation_conservation_err,
+    )?;
+    d.set_item("max_bloch_length_err", rep.max_bloch_length_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (tau_p=1.0, eps_air=1.0, eps_r=0.0, eps_i=0.1))]
 fn py_simulate_grassmannian_maxwell_bloch_sit_and_enz<'py>(
     py: Python<'py>,
@@ -2246,6 +2274,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_simulate_superabsorption_reversal, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_superabsorption_dicke_nonlinear_reversal,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         py_simulate_grassmannian_maxwell_bloch_sit_and_enz,
         m

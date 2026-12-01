@@ -1049,6 +1049,82 @@ theorem al_periodic_pow_trace_conserved
 
 end IntegrableSolitonLax
 
+/-! ## Section 7: Gimbal-Lock-Free Grassmannian $\mathbb{CP}^1 = \mathrm{Gr}_{\mathbb{C}}(1, 2)$ & ENZ Maxwell–Bloch Solitons -/
+
+/-- Real Bloch-vector $u = 2\operatorname{Re}(c_e \bar{c}_g)$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+def cp1BlochU (ce cg : ℂ) : ℝ :=
+  2 * (ce * star cg).re
+
+/-- Real Bloch-vector $v = 2\operatorname{Im}(c_e \bar{c}_g)$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+def cp1BlochV (ce cg : ℂ) : ℝ :=
+  2 * (ce * star cg).im
+
+/-- Real Bloch-vector population inversion $w = |c_e|^2 - |c_g|^2$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+def cp1BlochW (ce cg : ℂ) : ℝ :=
+  Complex.normSq ce - Complex.normSq cg
+
+/-- Fubini–Study Kähler metric $g^{\mathrm{FS}}_{\theta\theta} = 1/4$ on $\mathbb{CP}^1 = \mathrm{Gr}_{\mathbb{C}}(1,2)$
+for $|\psi(\theta)\rangle = (\cos(\theta/2), \sin(\theta/2))^T$. -/
+def cp1FubiniStudyMetric : ℝ := 1 / 4
+
+/-- Quantum Fisher Information Metric $F_{\theta\theta} = 4 g^{\mathrm{FS}}_{\theta\theta} = 1$ on $\mathbb{CP}^1$. -/
+def cp1QfimMetric : ℝ := 4 * cp1FubiniStudyMetric
+
+/-- ENZ longitudinal-$E_z$ Rabi coupling enhancement factor $\sqrt{\Gamma_{\mathrm{ENZ,reg}}}$. -/
+@[blueprint "def:signals-sr-maxwell-bloch-enz-rabi-factor"
+  (title := "Loss-regularized ENZ longitudinal-E_z Rabi coupling enhancement factor")
+  (statement := /-- Define $\operatorname{maxwellBlochEnzRabiFactor}(\varepsilon_{\mathrm{air}}, \varepsilon_r, \varepsilon_i) =
+    \sqrt{\operatorname{regularizedEnzEnhancement}(\varepsilon_{\mathrm{air}}, \varepsilon_r, \varepsilon_i)}$. -/)]
+def maxwellBlochEnzRabiFactor (eps_air eps_r eps_i : ℝ) : ℝ :=
+  Real.sqrt (Signals.regularizedEnzEnhancement eps_air eps_r eps_i)
+
+/-- **Master Theorem 7 — Gimbal-Lock-Free Grassmannian $\mathbb{CP}^1$ & ENZ Maxwell–Bloch Identities**:
+Proves simultaneously:
+1. Exact $\mathbb{CP}^1$ Hopf-fibration Bloch-norm identity
+   $u^2 + v^2 + w^2 = (|c_e|^2 + |c_g|^2)^2$ (so unit spinors stay strictly on $S^2$ with zero Euler gimbal lock);
+2. Exact midpoint Bloch-rotation length conservation $(v\cos\delta + w\sin\delta)^2 + (w\cos\delta - v\sin\delta)^2 = v^2 + w^2$;
+3. Exact Bloch/Poincaré QFIM identity $F_{\theta\theta} = 4 g^{\mathrm{FS}}_{\theta\theta} = 1$;
+4. Exact $10\times$ loss-regularized ENZ longitudinal-$E_z$ Rabi coupling boost at $\varepsilon_{\mathrm{air}} = 1, \varepsilon_r = 0, \varepsilon_i = 0.1$;
+5. Exact nonlinear Dicke–Tavis–Cummings excitation conservation: when $\dot{\alpha} = g J_-$ and $\dot{J}_z = -2 g \alpha J_-$,
+   $\frac{d}{dt}(\alpha^2 + J_z) = 2\alpha\dot{\alpha} + \dot{J}_z = 0$ and $\frac{d}{dt}(J_-^2 + J_z^2) = 0$. -/
+@[blueprint "thm:signals-sr-grassmannian-cp1-maxwell-bloch-enz"
+  (title := "Gimbal-lock-free Grassmannian CP^1 Maxwell-Bloch, ENZ Rabi boost, and nonlinear Dicke conservation theorem")
+  (statement := /-- Certifies $u^2 + v^2 + w^2 = (|c_e|^2 + |c_g|^2)^2$, exact Bloch rotation norm invariance,
+    $F_{\theta\theta} = 4 g^{\mathrm{FS}}_{\theta\theta} = 1$, $10\times$ ENZ longitudinal-$E_z$ Rabi enhancement
+    at $\varepsilon_i = 0.1$, and exact nonlinear Dicke--Tavis--Cummings excitation and Bloch-length conservation. -/)]
+theorem grassmannian_cp1_maxwell_bloch_and_enz_identities
+    (ce cg : ℂ) (v w δ α g Jm Jz : ℝ) :
+    (cp1BlochU ce cg) ^ 2 + (cp1BlochV ce cg) ^ 2 + (cp1BlochW ce cg) ^ 2 =
+        (Complex.normSq ce + Complex.normSq cg) ^ 2 ∧
+      (Complex.normSq ce + Complex.normSq cg = 1 →
+        (cp1BlochU ce cg) ^ 2 + (cp1BlochV ce cg) ^ 2 + (cp1BlochW ce cg) ^ 2 = 1) ∧
+      (v * Real.cos δ + w * Real.sin δ) ^ 2 + (w * Real.cos δ - v * Real.sin δ) ^ 2 =
+        v ^ 2 + w ^ 2 ∧
+      cp1QfimMetric = 4 * cp1FubiniStudyMetric ∧
+      cp1QfimMetric = 1 ∧
+      maxwellBlochEnzRabiFactor 1 0 (1 / 10) = 10 ∧
+      2 * α * (g * Jm) + (-2 * g * α * Jm) = 0 ∧
+      2 * Jm * (2 * g * α * Jz) + 2 * Jz * (-2 * g * α * Jm) = 0 := by
+  have hHopf :
+      (cp1BlochU ce cg) ^ 2 + (cp1BlochV ce cg) ^ 2 + (cp1BlochW ce cg) ^ 2 =
+        (Complex.normSq ce + Complex.normSq cg) ^ 2 := by
+    unfold cp1BlochU cp1BlochV cp1BlochW
+    simp [Complex.normSq_apply]
+    ring
+  have hRot :
+      (v * Real.cos δ + w * Real.sin δ) ^ 2 + (w * Real.cos δ - v * Real.sin δ) ^ 2 =
+        v ^ 2 + w ^ 2 := by
+    have hsc : Real.sin δ ^ 2 + Real.cos δ ^ 2 = 1 := Real.sin_sq_add_cos_sq δ
+    nlinarith [sq_nonneg v, sq_nonneg w]
+  have hEnz10 : maxwellBlochEnzRabiFactor 1 0 (1 / 10) = 10 := by
+    unfold maxwellBlochEnzRabiFactor Signals.regularizedEnzEnhancement
+    rw [show (1 : ℝ) ^ 2 / ((0 : ℝ) ^ 2 + (1 / 10 : ℝ) ^ 2) = 10 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  refine ⟨hHopf, ?_, hRot, rfl, ?_, hEnz10, by ring, by ring⟩
+  · intro hunit
+    rw [hHopf, hunit]; norm_num
+  · unfold cp1QfimMetric cp1FubiniStudyMetric; norm_num
+
 end
 
 end Signals.Superradiance
