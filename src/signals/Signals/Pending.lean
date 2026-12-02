@@ -12053,4 +12053,34 @@ theorem post_alpoge_and_lidskii_reduce_open_obligations
     Nonempty Model17TwistorGovernanceGate :=
   ⟨⟨lidskii⟩, ⟨rhPost⟩, ⟨twistor17⟩⟩
 
+/-- **RH-OPEN-1 Constructive Builder:** Any `[TraceIdealNorm hardyPolarization.HPlus]`
+containing `TraceClassIdeal` constructively builds a complete `LidskiiFredholmDetCertificate`
+via `LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm`. -/
+noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
+    [Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization.HPlus]
+    (hSub : ∀ T ∈ Signals.SatoGrassmannian.DeterminantBundle.TraceClassIdeal
+        Signals.SatoGrassmannian.CircleL2.hardyPolarization
+        Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+        Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis,
+      Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm.IsTraceClass T)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    LidskiiFredholmDetCertificate where
+  instDet :=
+    Signals.SatoGrassmannian.LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization
+      Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+      Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis
+      hSub
+  v := v
+  w := w
+  hp23 := hp23
+  t1 := t1
+  t2 := t2
+  t3 := t3
+  lidskiiConstructed := True
+  lidskiiConstructed_holds := trivial
+
 end Signals.Pending

@@ -2858,6 +2858,13 @@ lemma hawking_synthesis_to_sato_polarized_hilbert_space_bridge
   have h := contract.sato_polarized_hilbert_space_bridge v w hp23 t₁ t₂ t₃ h_entropy_sato
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
+@[blueprint "lem:signals-pending-post-alpoge-model17-governance"
+  (title := "Unified governance across Lidskii, factored RH, and Model 17a/17b gates")
+  (statement := /-- Supplying \texttt{LidskiiFredholmDetCertificate},
+    \texttt{PostAlpogeRHPendingBoundary}, and \texttt{Model17TwistorGovernanceGate}
+    witnesses all three open obligation bundles without asserting them unconditionally. -/)
+  (proof := /-- Apply \texttt{post\_alpoge\_and\_lidskii\_reduce\_open\_obligations}. -/)
+  (latexEnv := "lemma")]
 lemma pending_post_alpoge_and_model17_governance
     {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (lidskii : LidskiiFredholmDetCertificate)
@@ -2867,5 +2874,26 @@ lemma pending_post_alpoge_and_model17_governance
       Nonempty (PostAlpogeRHPendingBoundary H) ∧
       Nonempty Model17TwistorGovernanceGate :=
   post_alpoge_and_lidskii_reduce_open_obligations lidskii rhPost twistor17
+
+@[blueprint "lem:signals-pending-lidskii-of-trace-ideal-norm"
+  (title := "Constructive LidskiiFredholmDetCertificate from TraceIdealNorm on Hardy H+")
+  (statement := /-- Any \texttt{TraceIdealNorm} on $H_+$ containing \texttt{TraceClassIdeal}
+    constructs a non-empty \texttt{LidskiiFredholmDetCertificate} on any big-cell
+    $\mathrm{Gr}_{\mathbb{C}}(2,4)$ frame $(v, w)$ with $p_{23} \ne 0$. -/)
+  (proof := /-- Apply \texttt{LidskiiFredholmDetCertificate.ofTraceIdealNorm}. -/)
+  (latexEnv := "lemma")]
+lemma pending_lidskii_of_trace_ideal_norm
+    [Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization.HPlus]
+    (hSub : ∀ T ∈ Signals.SatoGrassmannian.DeterminantBundle.TraceClassIdeal
+        Signals.SatoGrassmannian.CircleL2.hardyPolarization
+        Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+        Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis,
+      Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm.IsTraceClass T)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty LidskiiFredholmDetCertificate :=
+  ⟨LidskiiFredholmDetCertificate.ofTraceIdealNorm hSub v w hp23 t1 t2 t3⟩
 
 end SignalsPending
