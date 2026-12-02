@@ -222,3 +222,20 @@ In Lean this is the finite coefficient-plane orbit (`DBNQuarticHeatGr24State`, `
 ### Finite-to-Global Promotion Gate
 
 For all four contracts, record the finite input, cutoff, assumptions, and proof separately from any proposed global limit. Promotion requires a proved approximation theorem with explicit error control and a justified limit argument; increasing a numerical cutoff, checking more zeros, or compiling the finite Lean statements does not by itself satisfy that gate.
+
+---
+
+## 7. Post-Review Engineering Roadmap (`RB-6` $\to$ `RH-ENG-0`–`RH-ENG-5`)
+
+- **Design Provenance:** {download}`data/chats/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md <../data/chats/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md>` (lines `3366–4708`)
+
+Building on the finite-rank Segal–Wilson determinant (`DeterminantBundle.finiteRankDet`) and the infinite-zero `WeilGaussianL1` stack, the remaining obligations in `RiemannHypothesisPendingBoundary` and `SatoRiemannSpectralPendingBoundary` factor into six concrete workstreams (`RH-ENG-0`–`RH-ENG-5`). Crucially, we separate **conditional RH truth-value corollaries** (`RH-ENG-1`, `RH-ENG-3`: machine-checked consequences *if* an external Lean-verified `AlpogeRHWitness` is supplied, without asserting RH as an axiom) from **genuinely open constructive infinite-dimensional and $\mathrm{GL}_N$ bridges** (`RH-ENG-2`, `RH-ENG-4`) that remain open even given RH for $\zeta(s)$ as an oracle.
+
+| Workstream | `Signals.Pending` Gate / Certificate | Target Modules (`Lean 4` / `Rust` / `Python`) | Epistemic Status | Engineering Deliverable |
+| :--- | :--- | :--- | :--- | :--- |
+| **`RH-ENG-0`** | `LidskiiFredholmDetCertificate` (shared with `QG-ENG-4`) | `TraceClassFredholmDet.lean`, `SchurPolarTraceBound.lean`, `LidskiiInstanceBridge.lean`, `sato_grassmannian.rs` | **Executable (Axiom-Free mod `TraceIdealNorm`)** | Lift `finiteRankDet` to $1 + \mathcal{I}_1(E)$ via Simon's Theorem 3.4 Lipschitz bound, Schur + polar exponential estimate, Neumann-series invertibility, and Rust $\mathcal{I}_1$ Lipschitz audit |
+| **`RH-ENG-1`** (`RB-6.1`) | `DeBruijnNewmanUpperCertificate` ($\Lambda_{\mathrm{dBN}} \le 0$) | `AlpogeRHBridge.lean`, `RHGaps.lean` | **Conditional Corollary** (`AlpogeRHWitness` + Pólya heat preservation) | Formalize `AlpogeRHWitness` interface and `dbn_upper_le_zero_of_rh_and_polya`; direct RH-independent backward-heat proof remains open |
+| **`RH-ENG-2`** (`RB-6.2`) | `AdelicSatoTraceLimitCertificate` | `AdelicRenormalization.lean`, `CarlemanWeierstrass.lean`, `sato_grassmannian.rs` | **Constructive — Open** | Prove finite-cutoff `det₃` counterterm factorization $\prod_{p \le X}(1 - p^{-s}) = \prod_{p \le X} E_3(-p^{-s}) \exp(-\sum_{p \le X}(p^{-s} + \tfrac{1}{2}p^{-2s}))$ + Rust critical-line counterterm audit; global adelic trace limit remains Pending |
+| **`RH-ENG-3`** (`RB-6.3`) | `GlobalWeilLiJensenCertificate` & `StripGaussianWeilCertificate` | `AlpogeRHBridge.lean`, `WeilGaussianL1.lean` | **Conditional Corollary ($\zeta$); Open ($\mathrm{GL}_N$)** | Prove `global_li_summand_nonneg_of_alpoge`, `spectralCoord_im_eq_zero_of_re_eq_half`, and `summable_strip_subgaussian_of_sqrt_growth`; keep automorphic $\mathrm{GL}_N$ Weil positivity Pending |
+| **`RH-ENG-4`** (`RB-6.4`) | `SelfAdjointSpectralOperatorCertificate` | `ConnesProlateOperator.lean`, `RemainingGaps.lean`, `sato_grassmannian.rs` | **Two-Tier Split (Canonical Operator Open)** | Formalize orthonormal Legendre tridiagonal matrix elements of the semilocal Connes–Consani–Moscovici prolate operator $P_c = -\partial_u((1-u^2)\partial_u) + c^2 u^2$ (`prolateDiagEntry_pos`) + Rust Sturm-bisection eigensolver; global $\lambda \to \infty$ closure remains Pending |
+| **`RH-ENG-5`** | `PostAlpogeRHPendingBoundary` (`RHTruthValueCorollaries` + `RHConstructiveSpectralBoundaries`) | `Pending.lean`, `grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` | **Governance & Paper Sync** | Factor truth-value corollaries from constructive infinite-dimensional / $\mathrm{GL}_N$ gates in `Pending.lean`; synchronize Section 7 of the Sato–Adelic RH paper |
