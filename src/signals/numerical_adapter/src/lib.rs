@@ -2202,6 +2202,24 @@ fn py_audit_3p1d_nonlinear_collapse_backreaction<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_4d_wetterich_litim_frg<'py>(
+    py: Python<'py>,
+    k: f64,
+    lam_star: f64,
+    theta_rel: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (ir_gap_err, uv_decoupling_val, threshold_ratio, uv_contraction_factor) =
+        quantum_gravity::evaluate_4d_wetterich_litim_frg_audit(k, lam_star, theta_rel);
+    let d = PyDict::new(py);
+    d.set_item("ir_gap_err", ir_gap_err)?;
+    d.set_item("uv_decoupling_val", uv_decoupling_val)?;
+    d.set_item("threshold_ratio", threshold_ratio)?;
+    d.set_item("uv_contraction_factor", uv_contraction_factor)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2640,6 +2658,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_3p1d_nonlinear_collapse_backreaction,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_4d_wetterich_litim_frg, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(

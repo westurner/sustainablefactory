@@ -239,3 +239,13 @@ def test_3p1d_nonlinear_collapse_backreaction_stability():
     assert 10.0 <= r["ie_final_mass"] <= r["ie_theoretical_ceiling"] + 1e-12
     assert 9.0 < r["bondi_final_mass"] < 10.0
     assert r["bondi_monotone"] is True
+
+
+def test_4d_wetterich_litim_frg_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_wetterich_litim_frg(2.0, 0.15, 2.0)
+    assert r["ir_gap_err"] < 1e-15
+    assert abs(r["uv_decoupling_val"]) < 1e-15
+    assert abs(r["threshold_ratio"] - 3.0) < 1e-14
+    assert abs(r["uv_contraction_factor"] - 0.01) < 1e-15

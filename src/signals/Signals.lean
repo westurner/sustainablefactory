@@ -42,6 +42,7 @@ import Signals.QuantumGravity.Model17aBrstUnitarity
 import Signals.QuantumGravity.Model17bCustodialSuppression
 import Signals.QuantumGravity.Model17bSuperfluidCustodial
 import Signals.QuantumGravity.NonlinearCollapseStability
+import Signals.QuantumGravity.WetterichFRG
 import Signals.QuantumTrajectories
 import Signals.Propagation
 import Signals.RadioBasics

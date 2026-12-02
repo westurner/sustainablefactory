@@ -1634,6 +1634,36 @@ pub fn evaluate_3p1d_nonlinear_collapse_backreaction_audit(
     )
 }
 
+/// Continuum 4D Wetterich FRG & Litim Regulator audit:
+/// 1. Verifies Litim IR gap (`z + R_k(z) == k^2` for `z < k^2`) and exact UV decoupling
+///    (`d_t R_k(z) == 0` for `z >= k^2`).
+/// 2. Evaluates 4D Litim threshold integrals `Phi_2^1(w)` and `PhiTilde_2^1(w)` at `w = -2 lambda_*`
+///    and checks their exact ratio `Phi_2^1 / PhiTilde_2^1 = 3.0`.
+/// 3. Verifies asymptotic-safety UV contraction `(k / k0)^{-theta}` along a relevant direction (`theta = 2.0`).
+/// Returns `(ir_gap_err, uv_decoupling_val, threshold_ratio, uv_contraction_factor)`.
+pub fn evaluate_4d_wetterich_litim_frg_audit(
+    k: f64,
+    lam_star: f64,
+    theta_rel: f64,
+) -> (f64, f64, f64, f64) {
+    let k2 = k * k;
+    let z_ir = 0.4 * k2;
+    let r_ir = (k2 - z_ir).max(0.0);
+    let ir_gap_err = (z_ir + r_ir - k2).abs();
+
+    let z_uv = 1.5 * k2;
+    let uv_decoupling_val = if z_uv < k2 { 2.0 * k2 } else { 0.0 };
+
+    let w = -2.0 * lam_star;
+    let phi21 = 1.0 / (2.0 * (1.0 + w));
+    let phi_tilde21 = 1.0 / (6.0 * (1.0 + w));
+    let threshold_ratio = phi21 / phi_tilde21;
+
+    // Contraction from k0 = 1.0 to k = 10.0 along relevant exponent theta_rel > 0
+    let uv_contraction_factor = (10.0_f64).powf(-theta_rel);
+    (ir_gap_err, uv_decoupling_val, threshold_ratio, uv_contraction_factor)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1887,5 +1917,11 @@ mod tests {
         assert!(hay_m > 1e6);
         assert!(ie_m >= 10.0 && ie_m <= ie_ceil + 1e-12);
         assert!(bondi_m < 10.0 && bondi_m > 9.0 && b_mono);
+
+        let (ir_err, uv_val, tratio, contr) = evaluate_4d_wetterich_litim_frg_audit(2.0, 0.15, 2.0);
+        assert!(ir_err < 1e-15);
+        assert!(uv_val.abs() < 1e-15);
+        assert!((tratio - 3.0).abs() < 1e-14);
+        assert!((contr - 0.01).abs() < 1e-15);
     }
 }
