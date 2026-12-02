@@ -24,6 +24,7 @@ import Signals.SatoGrassmannian.TraceClassFredholmDet
 import Signals.SatoGrassmannian.LidskiiInstanceBridge
 import Signals.SatoGrassmannian.MultiPointSuperposition
 import Signals.SatoGrassmannian.AlpogeRHBridge
+import Signals.SatoGrassmannian.AutomorphicGLNWeil
 import Signals.SatoGrassmannian.ConnesProlateOperator
 import Signals.SatoGrassmannian.AdelicRenormalization
 

@@ -866,6 +866,27 @@ fn py_audit_adelic_det3_counterterm<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_gln_li_and_prolate_lambda_tower<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        min_critical_li_re,
+        offline_cayley_norm,
+        prolate_ho_err_lam15,
+        prolate_ho_err_lam30,
+        max_det3_recon_err,
+    ) = sato_grassmannian::evaluate_gln_li_and_prolate_lambda_tower_audit();
+    let d = PyDict::new(py);
+    d.set_item("min_critical_li_re", min_critical_li_re)?;
+    d.set_item("offline_cayley_norm", offline_cayley_norm)?;
+    d.set_item("prolate_ho_err_lam15", prolate_ho_err_lam15)?;
+    d.set_item("prolate_ho_err_lam30", prolate_ho_err_lam30)?;
+    d.set_item("max_det3_recon_err", max_det3_recon_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_schubert_chart_transition_vortex<'py>(
     py: Python<'py>,
     eps: f64,
@@ -2402,6 +2423,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_adelic_det3_counterterm, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_gln_li_and_prolate_lambda_tower,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_schubert_chart_transition_vortex,
         m

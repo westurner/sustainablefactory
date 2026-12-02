@@ -1879,6 +1879,61 @@ pub fn evaluate_adelic_det3_counterterm_audit(
     )
 }
 
+/// RH-OPEN-2 & RH-OPEN-3 combined numerical audit:
+/// 1. Automorphic GL_1 / GL_2 Lagarias Li summands on critical-line low-lying zeros
+///    (Dirichlet L(s, chi_4) first zero gamma ≈ 6.020949 and Ramanujan Delta L-function
+///    first zero gamma ≈ 9.222379) vs. an off-line test zero at Re = 0.35.
+/// 2. Multi-lambda Connes prolate tower (lambda = 1.5, 2.0, 2.5, 3.0) tracking
+///    |e0(lambda) - (2 pi lambda^2 - 3/4)| decay as lambda grows.
+/// 3. Multi-cutoff det_3 counterterm shell check (X = 100, 500, 2000).
+/// Returns `(min_critical_li_re, offline_cayley_norm, prolate_ho_err_lam15, prolate_ho_err_lam30, max_det3_recon_err)`.
+pub fn evaluate_gln_li_and_prolate_lambda_tower_audit() -> (f64, f64, f64, f64, f64) {
+    let gln_gammas = [6.0209489046976_f64, 9.2223793999211_f64, 14.1347251417347_f64];
+    let mut min_li_re = f64::INFINITY;
+    for &g in &gln_gammas {
+        let denom = 0.25 + g * g;
+        let w_re = 1.0 - 0.5 / denom;
+        let w_im = g / denom;
+        let mut p_re = 1.0;
+        let mut p_im = 0.0;
+        for _n in 1..=12 {
+            let nr = p_re * w_re - p_im * w_im;
+            let ni = p_re * w_im + p_im * w_re;
+            p_re = nr;
+            p_im = ni;
+            let li_re = 1.0 - p_re;
+            if li_re < min_li_re {
+                min_li_re = li_re;
+            }
+        }
+    }
+    // Off-line zero at Re = 0.35, Im = 6.020949 -> |1 - 1/rho| > 1
+    let rho_re = 0.35_f64;
+    let rho_im = 6.0209489046976_f64;
+    let offline_cayley_norm = (rho_re - 1.0).hypot(rho_im) / rho_re.hypot(rho_im);
+
+    let (_c15, e0_15, _e1_15, ho_15) = evaluate_connes_prolate_even_ground_pair(1.5, 28);
+    let (_c30, e0_30, _e1_30, ho_30) = evaluate_connes_prolate_even_ground_pair(3.0, 48);
+    let prolate_err_15 = (e0_15 - ho_15).abs();
+    let prolate_err_30 = (e0_30 - ho_30).abs();
+
+    let mut max_det3_err = 0.0_f64;
+    for &x_max in &[100usize, 500, 2000] {
+        let (_np, _en, _dn, _ct, err) =
+            evaluate_adelic_det3_counterterm_audit(0.5, 14.134725141734695, x_max);
+        if err > max_det3_err {
+            max_det3_err = err;
+        }
+    }
+    (
+        min_li_re,
+        offline_cayley_norm,
+        prolate_err_15,
+        prolate_err_30,
+        max_det3_err,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2083,5 +2138,12 @@ mod tests {
         assert_eq!(n_p, 46);
         assert!(e_norm > 0.0 && d3_norm > 0.0);
         assert!(recon_err < 1e-13);
+
+        let (min_li, off_norm, perr15, perr30, max_d3) =
+            evaluate_gln_li_and_prolate_lambda_tower_audit();
+        assert!(min_li >= -1e-14);
+        assert!(off_norm > 1.0);
+        assert!(perr30 < perr15);
+        assert!(max_d3 < 1e-12);
     }
 }

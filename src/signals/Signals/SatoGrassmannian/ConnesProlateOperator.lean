@@ -84,6 +84,19 @@ theorem prolateDiagEntry_pos {c : ℝ} (hc : c ≠ 0) (m : ℕ) :
   have h2 : 0 < c ^ 2 * legendreU2Diag m := mul_pos (sq_pos_of_ne_zero hc) (legendreU2Diag_pos m)
   linarith
 
+/-- **RH-OPEN-3:** Every off-diagonal coupling `b_k = c² ⟨P̂_{2k+2}, u² P̂_{2k}⟩` of the
+even-parity Connes prolate tridiagonal matrix is strictly positive for `c ≠ 0`. -/
+theorem prolateEvenOffDiag_pos {c : ℝ} (hc : c ≠ 0) (k : ℕ) :
+    0 < prolateEvenOffDiag c k := by
+  unfold prolateEvenOffDiag legendreU2Off
+  have hc2 : 0 < c ^ 2 := sq_pos_of_ne_zero hc
+  have hnum : 0 < ((2 * k : ℕ) : ℝ) + 1 := by positivity
+  have hnum2 : 0 < ((2 * k : ℕ) : ℝ) + 2 := by positivity
+  have hden1 : 0 < 2 * ((2 * k : ℕ) : ℝ) + 3 := by positivity
+  have hden2 : 0 < Real.sqrt ((2 * ((2 * k : ℕ) : ℝ) + 1) * (2 * ((2 * k : ℕ) : ℝ) + 5)) :=
+    Real.sqrt_pos.mpr (by positivity)
+  exact mul_pos hc2 (div_pos (mul_pos hnum hnum2) (mul_pos hden1 hden2))
+
 end
 
 end Signals.SatoGrassmannian.ConnesProlateOperator

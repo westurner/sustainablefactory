@@ -46,6 +46,79 @@ noncomputable def instInfiniteDimLidskiiDetBundle (E : Type*) [NormedAddCommGrou
   detFr_conj := TraceClassPerturb.fredholmDet_conj
   detFr_ne_zero_iff := TraceClassPerturb.fredholmDet_ne_zero_iff
 
+/-- **RH-OPEN-1 Bridge:** Any `[TraceIdealNorm P.HPlus]` containing `TraceClassIdeal P eP eM`
+canonically instantiates `DeterminantBundle.FredholmDetTheory P eP eM` with zero `sorry`s,
+closing the type-level bridge into `LidskiiFredholmDetCertificate`. -/
+@[instance_reducible]
+noncomputable def instFredholmDetTheoryOfTraceIdealNorm
+    {ιP ιM : Type*} {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (P : PolarizedHilbertSpace ℂ H)
+    (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
+    [TraceIdealNorm P.HPlus]
+    (hSub : ∀ T ∈ TraceClassIdeal P eP eM, TraceIdealNorm.IsTraceClass T) :
+    FredholmDetTheory P eP eM where
+  detFr :=
+    { toFun := fun A =>
+        TraceClassPerturb.fredholmDet
+          ⟨A.1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ A.2⟩
+      map_one' := by
+        have h0 : ((1 : TraceClassMonoid P eP eM).1 - ContinuousLinearMap.id ℂ P.HPlus) = 0 := by
+          ext x; simp
+        have hFR0 : FiniteDimensional ℂ
+            (LinearMap.range (0 : P.HPlus →L[ℂ] P.HPlus).toLinearMap) := by
+          change FiniteDimensional ℂ (LinearMap.range (0 : P.HPlus →ₗ[ℂ] P.HPlus))
+          rw [LinearMap.range_zero]; infer_instance
+        have hEqP :
+            (⟨(1 : TraceClassMonoid P eP eM).1 - ContinuousLinearMap.id ℂ P.HPlus,
+              hSub _ (1 : TraceClassMonoid P eP eM).2⟩ : TraceClassPerturb P.HPlus) =
+            ⟨0, TraceIdealNorm.isTraceClass_of_finiteRank hFR0⟩ := by
+          apply TraceClassPerturb.ext; exact h0
+        rw [hEqP, TraceClassPerturb.fredholmDet_of_finiteRank 0 hFR0]
+        have h1 : idAdd (0 : P.HPlus →L[ℂ] P.HPlus) = (1 : FiniteRankMonoid P.HPlus).1 := by
+          ext x; simp [idAdd]
+        have hc : finiteRankDet ⟨idAdd (0 : P.HPlus →L[ℂ] P.HPlus), idAdd_mem_finiteRankMonoid hFR0⟩ =
+            finiteRankDet (1 : FiniteRankMonoid P.HPlus) := finiteRankDet_congr h1
+        rw [hc, map_one]
+      map_mul' := fun A B => by
+        have hmul :
+            (⟨(A * B).1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ (A * B).2⟩ :
+              TraceClassPerturb P.HPlus) =
+            TraceClassPerturb.mulP
+              ⟨A.1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ A.2⟩
+              ⟨B.1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ B.2⟩ := by
+          apply TraceClassPerturb.ext
+          apply ContinuousLinearMap.ext; intro x
+          simp only [TraceClassPerturb.mulP, sub_apply, add_apply,
+            ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, map_sub]
+          change A.1 (B.1 x) - x =
+            (A.1 x - x) + (B.1 x - x) + (A.1 (B.1 x) - B.1 x - (A.1 x - x))
+          abel
+        rw [hmul, TraceClassPerturb.fredholmDet_mul] }
+  detFr_conj := fun q A => by
+    have hconj :
+        (⟨((q : P.HPlus →L[ℂ] P.HPlus) * A.1 * (q.symm : P.HPlus →L[ℂ] P.HPlus)) -
+            ContinuousLinearMap.id ℂ P.HPlus,
+          hSub _ (traceClassMonoid_conj P eP eM q A.2)⟩ : TraceClassPerturb P.HPlus) =
+        TraceClassPerturb.conjP q
+          ⟨A.1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ A.2⟩ := by
+      apply TraceClassPerturb.ext
+      apply ContinuousLinearMap.ext; intro x
+      simp only [TraceClassPerturb.conjP, sub_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.id_apply, map_sub]
+      change q (A.1 (q.symm x)) - x = q (A.1 (q.symm x)) - q (q.symm x)
+      simp
+    change TraceClassPerturb.fredholmDet _ = TraceClassPerturb.fredholmDet _
+    rw [hconj, TraceClassPerturb.fredholmDet_conj]
+  detFr_rankOne := fun i₀ c => by
+    exact TraceClassPerturb.fredholmDet_rankOneScale P eP i₀ c
+  detFr_ne_zero_iff := fun A => by
+    have hId : idAdd (A.1 - ContinuousLinearMap.id ℂ P.HPlus) = A.1 := by
+      ext x; simp [idAdd]
+    change TraceClassPerturb.fredholmDet
+        ⟨A.1 - ContinuousLinearMap.id ℂ P.HPlus, hSub _ A.2⟩ ≠ 0 ↔ Function.Bijective A.1
+    rw [TraceClassPerturb.fredholmDet_ne_zero_iff, hId]
+
 /-! ## QG-ENG-4: Discrete Bogoliubov `QES` Page-Curve Turnover Identity -/
 
 /-- No-island radiation entropy fraction `S_no_island(u) = β_rad * (1 - (1 - u)^{2/3})`. -/

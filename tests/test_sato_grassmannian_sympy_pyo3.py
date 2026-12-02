@@ -248,3 +248,12 @@ def test_rh_eng_1234_connes_prolate_and_adelic_det3_counterterm():
         assert abs(abs(w) - 1.0) < 1e-15
         for n in (1, 2, 5, 11):
             assert (1.0 - w**n).real >= -1e-15
+
+
+def test_rh_open_123_gln_li_prolate_lambda_tower_and_det3_shells():
+    """Verify RH-OPEN-2 automorphic GL_N Li bounds & RH-OPEN-3 prolate lambda-tower / det_3 shells."""
+    r = sna.py_audit_gln_li_and_prolate_lambda_tower()
+    assert r["min_critical_li_re"] >= -1e-14
+    assert r["offline_cayley_norm"] > 1.0
+    assert r["prolate_ho_err_lam30"] < r["prolate_ho_err_lam15"]
+    assert r["max_det3_recon_err"] < 1e-12

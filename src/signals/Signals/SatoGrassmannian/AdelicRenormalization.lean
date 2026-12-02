@@ -68,4 +68,17 @@ theorem norm_finset_euler_prod_eq_norm_det3_mul_exp
         Real.exp (-(∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re) := by
   rw [finset_euler_prod_eq_det3_mul_counterterm, norm_mul, Complex.norm_exp, Complex.neg_re]
 
+/-- **RH-OPEN-3 Scale-Extension Counterterm Defect:** Extending a prime cutoff `S₁` by a
+disjoint prime shell `S₂` multiplies both the convergent `det₃` product and the divergent
+counterterm factor multiplicatively. -/
+theorem finset_euler_prod_union_disjoint_det3_defect
+    {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
+    (∏ p ∈ S₁ ∪ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))) =
+      ((∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s))))) *
+        (Complex.exp (-∑ p ∈ S₁, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) *
+          Complex.exp (-∑ p ∈ S₂, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2))) := by
+  rw [finset_euler_prod_eq_det3_mul_counterterm, Finset.prod_union hDisj,
+    Finset.sum_union hDisj, neg_add, Complex.exp_add]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
