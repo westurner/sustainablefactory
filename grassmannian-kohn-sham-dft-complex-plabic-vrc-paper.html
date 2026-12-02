@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -749,16 +749,16 @@ P_{01} P_{23} - P_{02} P_{13} + P_{03} P_{12} = 1\cdot(x_1 x_2 + 1) - \frac{1}{x
 <pre  class="mermaid">
         flowchart LR
     subgraph Rational[&quot;Rational Face-Weight Chart C_rat(x1, x2, xX)&quot;]
-        R1[&quot;C_rat = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n• Pole at xX = 0 in C_rat\n• Pole at xX = -1 in x1' = (x1 xX + x2)/(xX + 1)&quot;]
+        R1[&quot;C_rat = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]&lt;br/&gt;• Pole at xX = 0 in C_rat&lt;br/&gt;• Pole at xX = -1 in x1' = (x1 xX + x2)/(xX + 1)&quot;]
     end
 
     subgraph VRC[&quot;Homogeneous Vector-Relation Configuration (V, K) on Gr_C(2,4)&quot;]
-        V1[&quot;White vertices w ∈ {0,1,2,3} carry vectors V_w ∈ C^2\nBlack vertices b ∈ {0,1} carry relations K_{b,w} ∈ C\nExact incidence law: V · K^T = 0&quot;]
-        V2[&quot;Post-Mutation VRC (gr24MutatedHomogeneousVRC):\nV_mut = [[1, 0, -(x1 xX + x2), -1],\n         [0, 1, xX(xX + 1), -x2 xX]]\nK_mut = [[x1 xX + x2, -xX(xX + 1), 1, 0],\n         [1, x2 xX, 0, 1]]&quot;]
-        V3[&quot;Regular at xX = -1 (On-Shell Resonance) &amp; xX = 0:\n• V_mut · K_mut^T = 0 identically over any CommRing R\n• At xX = -1: P_01=1, P_02=0, P_03=x2,\n  P_12=x2-x1, P_13=1, P_23=x2(x1-x2)&quot;]
+        V1[&quot;White vertices w ∈ {0,1,2,3} carry vectors V_w ∈ C^2&lt;br/&gt;Black vertices b ∈ {0,1} carry relations K_{b,w} ∈ C&lt;br/&gt;Exact incidence law: V · K^T = 0&quot;]
+        V2[&quot;Post-Mutation VRC (gr24MutatedHomogeneousVRC):&lt;br/&gt;V_mut = [[1, 0, -(x1 xX + x2), -1],&lt;br/&gt;         [0, 1, xX(xX + 1), -x2 xX]]&lt;br/&gt;K_mut = [[x1 xX + x2, -xX(xX + 1), 1, 0],&lt;br/&gt;         [1, x2 xX, 0, 1]]&quot;]
+        V3[&quot;Regular at xX = -1 (On-Shell Resonance) &amp; xX = 0:&lt;br/&gt;• V_mut · K_mut^T = 0 identically over any CommRing R&lt;br/&gt;• At xX = -1: P_01=1, P_02=0, P_03=x2,&lt;br/&gt;  P_12=x2-x1, P_13=1, P_23=x2(x1-x2)&quot;]
     end
 
-    Rational --&gt;|&quot;Clear denominators via\nblack-vertex gauge GL(2,C)&quot;| V1 --&gt; V2 --&gt; V3
+    Rational --&gt;|&quot;Clear denominators via&lt;br/&gt;black-vertex gauge GL(2,C)&quot;| V1 --&gt; V2 --&gt; V3
     </pre><p>A <code class="docutils literal notranslate"><span class="pre">VectorRelationConfiguration</span> <span class="pre">k</span> <span class="pre">n_white</span> <span class="pre">n_black</span> <span class="pre">n</span> <span class="pre">R</span></code> over a commutative ring <span class="math notranslate nohighlight">\(R\)</span> consists of:</p>
 <ul class="simple">
 <li><p>A white-vertex vector matrix <span class="math notranslate nohighlight">\(V \in R^{k \times n_{\mathrm{white}}}\)</span> assigning a column vector <span class="math notranslate nohighlight">\(V_{:,w} \in R^k\)</span> to each white vertex <span class="math notranslate nohighlight">\(w\)</span>,</p></li>

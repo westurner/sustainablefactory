@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -706,21 +706,21 @@ We prove that the squared normalized dilatant Lagrangian equals the uncrossed <s
 <pre  class="mermaid">
         flowchart TD
     subgraph GP[&quot;1. Superfluid Gross–Pitaevskii (NLS) Action (ϕ-Condensate)&quot;]
-        LGP[&quot;Complex GP Lagrangian Density L_GP(ψ, ∂_t ψ, ∇ψ)\nL_GP = -ℏ Im(ψ* ∂_t ψ) - (ℏ²/2m_ϕ)|∇ψ|² - V_ext|ψ|² - (g_ϕ/2)|ψ|⁴&quot;]
-        Polar[&quot;Madelung Polar Substitution ψ = A exp(iS/ℏ), A = √ρ &gt; 0\n• |ψ|² = A² = ρ\n• -ℏ Im(ψ* ∂_t ψ) = -A² ∂_t S = -ρ ∂_t S (A_dot cancels!)\n• |∇ψ|² = (∇A)² + A²(∇S/ℏ)²&quot;]
-        LMad[&quot;Real Hydrodynamic Lagrangian Density L_Mad(ρ, ∇ρ, ∂_t S, ∇S)\nL_Mad = -ρ(∂_t S + |∇S|²/(2m_ϕ) + V_ext + ½ g_ϕ ρ) - (ℏ²/8m_ϕ)|∇ρ|²/ρ&quot;]
+        LGP[&quot;Complex GP Lagrangian Density L_GP(ψ, ∂_t ψ, ∇ψ)&lt;br/&gt;L_GP = -ℏ Im(ψ* ∂_t ψ) - (ℏ²/2m_ϕ)|∇ψ|² - V_ext|ψ|² - (g_ϕ/2)|ψ|⁴&quot;]
+        Polar[&quot;Madelung Polar Substitution ψ = A exp(iS/ℏ), A = √ρ &gt; 0&lt;br/&gt;• |ψ|² = A² = ρ&lt;br/&gt;• -ℏ Im(ψ* ∂_t ψ) = -A² ∂_t S = -ρ ∂_t S (A_dot cancels!)&lt;br/&gt;• |∇ψ|² = (∇A)² + A²(∇S/ℏ)²&quot;]
+        LMad[&quot;Real Hydrodynamic Lagrangian Density L_Mad(ρ, ∇ρ, ∂_t S, ∇S)&lt;br/&gt;L_Mad = -ρ(∂_t S + |∇S|²/(2m_ϕ) + V_ext + ½ g_ϕ ρ) - (ℏ²/8m_ϕ)|∇ρ|²/ρ&quot;]
     end
 
     subgraph EL[&quot;2. Euler–Lagrange Variational Equations&quot;]
-        ELS[&quot;Phase Variation δS / δS = 0 (U(1) Noether Current)\nπ_S = ∂L/∂(∂_t S) = -ρ,  J_S = ∂L/∂(∇S) = -ρ v_ϕ\n⇒ E_S = ∂_t ρ + ∇·(ρ v_ϕ) = 0 (Continuity Equation)&quot;]
-        ELA[&quot;Amplitude Variation δS / δA = 0 (Divided by -2A)\n⇒ ∂_t S + ½ m_ϕ v_ϕ² + V_ext + g_ϕ ρ + Q(ρ) = 0\nwhere Q(ρ) = -(ℏ²/2m_ϕ)(Δ√ρ / √ρ) (Quantum Hamilton–Jacobi)&quot;]
-        River[&quot;Stationary Coarse-Grained RiverExterior Limit\n∂_t S = 0, g_ϕ = 0, Q → 0, v_ϕ = -√(2 G_ϕ M / r)\n⇒ ½ v_ϕ(r)² + Φ_ϕ(r) = 0 ⇔ Φ_ϕ(r) = -G_ϕ M / r&quot;]
+        ELS[&quot;Phase Variation δS / δS = 0 (U(1) Noether Current)&lt;br/&gt;π_S = ∂L/∂(∂_t S) = -ρ,  J_S = ∂L/∂(∇S) = -ρ v_ϕ&lt;br/&gt;⇒ E_S = ∂_t ρ + ∇·(ρ v_ϕ) = 0 (Continuity Equation)&quot;]
+        ELA[&quot;Amplitude Variation δS / δA = 0 (Divided by -2A)&lt;br/&gt;⇒ ∂_t S + ½ m_ϕ v_ϕ² + V_ext + g_ϕ ρ + Q(ρ) = 0&lt;br/&gt;where Q(ρ) = -(ℏ²/2m_ϕ)(Δ√ρ / √ρ) (Quantum Hamilton–Jacobi)&quot;]
+        River[&quot;Stationary Coarse-Grained RiverExterior Limit&lt;br/&gt;∂_t S = 0, g_ϕ = 0, Q → 0, v_ϕ = -√(2 G_ϕ M / r)&lt;br/&gt;⇒ ½ v_ϕ(r)² + Φ_ϕ(r) = 0 ⇔ Φ_ϕ(r) = -G_ϕ M / r&quot;]
     end
 
     subgraph DDF[&quot;3. Dilatant-Phase (φ) Coupling &amp; Gr_C(2,4) Plücker Unification&quot;]
-        Sheath[&quot;Sheath Compression Variational Principle (v &lt; c)\nR_sheath(Λ_∥) = Λ_∥(1 - β²) - 1/Λ_∥ = 0,  ΔE_sheath(Λ_∥) ≥ 0\n⇒ Unique Stationary Minimum Λ_∥ = γ_φ(v) = (1 - v²/c²)^(-1/2)&quot;]
-        Worldline[&quot;Worldline Dilatant Action &amp; Legendre Transform\nL_DDF(v) = -m c² / γ_φ(v),  p_DDF = γ_φ m v\n• H_DDF = v p_DDF - L_DDF = γ_φ m c² = m c² + K_D(v)\n• H_DDF² - c² p_DDF² = m² c⁴\n• Action Proper Time dτ_D = (-L_DDF/mc²)dt = dt/γ_φ ⇒ c²dτ_D² = c²dt² - v²dt²&quot;]
-        Gr24[&quot;Complex Grassmannian Gr_C(2,4) &amp; Tensor Splat Identity\n(L_DDF / -mc²)² = |w_A^C(M_sheath)|² |w_B^C(M_sheath)|² = det Σ_DDF / σ_0⁴ = 1 - β²&quot;]
+        Sheath[&quot;Sheath Compression Variational Principle (v &lt; c)&lt;br/&gt;R_sheath(Λ_∥) = Λ_∥(1 - β²) - 1/Λ_∥ = 0,  ΔE_sheath(Λ_∥) ≥ 0&lt;br/&gt;⇒ Unique Stationary Minimum Λ_∥ = γ_φ(v) = (1 - v²/c²)^(-1/2)&quot;]
+        Worldline[&quot;Worldline Dilatant Action &amp; Legendre Transform&lt;br/&gt;L_DDF(v) = -m c² / γ_φ(v),  p_DDF = γ_φ m v&lt;br/&gt;• H_DDF = v p_DDF - L_DDF = γ_φ m c² = m c² + K_D(v)&lt;br/&gt;• H_DDF² - c² p_DDF² = m² c⁴&lt;br/&gt;• Action Proper Time dτ_D = (-L_DDF/mc²)dt = dt/γ_φ ⇒ c²dτ_D² = c²dt² - v²dt²&quot;]
+        Gr24[&quot;Complex Grassmannian Gr_C(2,4) &amp; Tensor Splat Identity&lt;br/&gt;(L_DDF / -mc²)² = |w_A^C(M_sheath)|² |w_B^C(M_sheath)|² = det Σ_DDF / σ_0⁴ = 1 - β²&quot;]
     end
 
     LGP --&gt; Polar --&gt; LMad

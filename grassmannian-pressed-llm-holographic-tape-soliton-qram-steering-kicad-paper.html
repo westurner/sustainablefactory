@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -654,19 +654,19 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
 <pre  class="mermaid">
         flowchart LR
     subgraph PromptQRAM[&quot;1. Soliton / OAM QRAM Prompt Bus&quot;]
-        RDMA[&quot;Tiered 128-&gt;64b QNIC RDMA\n+ 10-Bit LUT / 2-Stage CORDIC\nEncodes Prompt X_j into 48D OAM/WDM Comb&quot;]
+        RDMA[&quot;Tiered 128-&gt;64b QNIC RDMA&lt;br/&gt;+ 10-Bit LUT / 2-Stage CORDIC&lt;br/&gt;Encodes Prompt X_j into 48D OAM/WDM Comb&quot;]
     end
 
     subgraph PassiveMVM[&quot;2. Passive Pressed-LLM Bragg Tape MVM&quot;]
-        Tape[&quot;LHAT 720 TB / 480 TB Cartridge\n• Frozen Ternary W_ij in {+1, 0, -1}\n• Δφ = 0 (+1), Δφ = π (-1), Void (0)\n• Zero HBM Fetch &amp; Zero Static Power&quot;]
+        Tape[&quot;LHAT 720 TB / 480 TB Cartridge&lt;br/&gt;• Frozen Ternary W_ij in {+1, 0, -1}&lt;br/&gt;• Δφ = 0 (+1), Δφ = π (-1), Void (0)&lt;br/&gt;• Zero HBM Fetch &amp; Zero Static Power&quot;]
     end
 
     subgraph ActiveSteer[&quot;3. Active N-LIG / B-LIG LoRA Steering&quot;]
-        LoRA[&quot;Rank-R Active N-LIG / B-LIG Phase Mesh\n• 4-Wire Kelvin √u_k + CBF (&lt; 80°C) AQM\n• Injects ΔW_steer · X = A_steer (B_steer · X)\n• Exact Residual: Y - W_pressed·X = ΔW_steer·X&quot;]
+        LoRA[&quot;Rank-R Active N-LIG / B-LIG Phase Mesh&lt;br/&gt;• 4-Wire Kelvin √u_k + CBF (&lt; 80°C) AQM&lt;br/&gt;• Injects ΔW_steer · X = A_steer (B_steer · X)&lt;br/&gt;• Exact Residual: Y - W_pressed·X = ΔW_steer·X&quot;]
     end
 
     subgraph Readout[&quot;4. Biodegradable Ox-s-CNT Homodyne Readout&quot;]
-        Det[&quot;Direct Butt-Joint Ox-s-CNT + VACNT\n• R_butt = 0.098% (Zero Arsenic)\n• Balanced Homodyne I_+ - I_- Token Logit&quot;]
+        Det[&quot;Direct Butt-Joint Ox-s-CNT + VACNT&lt;br/&gt;• R_butt = 0.098% (Zero Arsenic)&lt;br/&gt;• Balanced Homodyne I_+ - I_- Token Logit&quot;]
     end
 
     RDMA --&gt; Tape

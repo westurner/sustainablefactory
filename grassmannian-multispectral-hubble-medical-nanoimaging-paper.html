@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -707,14 +707,14 @@ We document and formalize how <a class="reference external" href="https://github
 <pre  class="mermaid">
         flowchart TD
     subgraph HST[&quot;1. Hubble 2x CCD Mosaics &amp; Layered Sensor Geometries&quot;]
-        Chip1[&quot;Single ACS/WFC Chip (WFC1 or WFC2)\n4096 × 2048 = 8,388,608 px (≈ 8.4 × 10⁶)\nGr_R(4, 8.4e6): dim_R = 33,554,416&quot;]
-        Mosaic2[&quot;Full 2× ACS/WFC Mosaic (WFC1 + WFC2)\n2 × 4096 × 2048 = 16,777,216 px (≈ 16.8 × 10⁶ = 1.68 × 10⁷)\n50-px seam gap = 204,800 px; Gr_R(4, 16.8e6): dim_R = 67,108,848&quot;]
-        Array68[&quot;Cropped Aperture / 6.8 MP Medical &amp; Industrial Panel\nN_pixels = 6,800,000 (6.8 × 10⁶)\nGr_R(4, 6.8e6): dim_R = 27,199,984\nGr_C(4, 6.8e6): dim_R = 54,399,968&quot;]
+        Chip1[&quot;Single ACS/WFC Chip (WFC1 or WFC2)&lt;br/&gt;4096 × 2048 = 8,388,608 px (≈ 8.4 × 10⁶)&lt;br/&gt;Gr_R(4, 8.4e6): dim_R = 33,554,416&quot;]
+        Mosaic2[&quot;Full 2× ACS/WFC Mosaic (WFC1 + WFC2)&lt;br/&gt;2 × 4096 × 2048 = 16,777,216 px (≈ 16.8 × 10⁶ = 1.68 × 10⁷)&lt;br/&gt;50-px seam gap = 204,800 px; Gr_R(4, 16.8e6): dim_R = 67,108,848&quot;]
+        Array68[&quot;Cropped Aperture / 6.8 MP Medical &amp; Industrial Panel&lt;br/&gt;N_pixels = 6,800,000 (6.8 × 10⁶)&lt;br/&gt;Gr_R(4, 6.8e6): dim_R = 27,199,984&lt;br/&gt;Gr_C(4, 6.8e6): dim_R = 54,399,968&quot;]
     end
 
     subgraph Modality[&quot;2. Grassmannian Manifold Selection by Sensor Physics&quot;]
-        RealGr[&quot;Intensity-Only Charge Accumulation (Linear Float32 FITS / X-Ray Dose)\n• Spatial Gap &amp; Cosmic-Ray Split: Gr_R(k, N_pixels) (k = 4 dithers)\n• Multi-Spectral / Depth-Layer Stack: Gr_R(d, Λ) (d = 3 components, Λ = 4..10 layers)&quot;]
-        CompGr[&quot;Coherent Amplitude + Phase (FGS, LIFU/AOT/TRUE, Homodyne, LVP Proca, &lt;1nm Litho)\n• Local Voxel Depth &amp; AOT Sideband Ratio: Gr_C(2, 4)\n• 3D Vectorial (E_x, E_y, E_z) &amp; (σ₁², σ₂², σ₃²): Gr_C(3, 6)\n• Wavefront / Phased-Array Time-Reversal Operator T†T: Gr_C(k, N_array)&quot;]
+        RealGr[&quot;Intensity-Only Charge Accumulation (Linear Float32 FITS / X-Ray Dose)&lt;br/&gt;• Spatial Gap &amp; Cosmic-Ray Split: Gr_R(k, N_pixels) (k = 4 dithers)&lt;br/&gt;• Multi-Spectral / Depth-Layer Stack: Gr_R(d, Λ) (d = 3 components, Λ = 4..10 layers)&quot;]
+        CompGr[&quot;Coherent Amplitude + Phase (FGS, LIFU/AOT/TRUE, Homodyne, LVP Proca, &lt;1nm Litho)&lt;br/&gt;• Local Voxel Depth &amp; AOT Sideband Ratio: Gr_C(2, 4)&lt;br/&gt;• 3D Vectorial (E_x, E_y, E_z) &amp; (σ₁², σ₂², σ₃²): Gr_C(3, 6)&lt;br/&gt;• Wavefront / Phased-Array Time-Reversal Operator T†T: Gr_C(k, N_array)&quot;]
     end
 
     Chip1 --&gt; RealGr
@@ -1008,15 +1008,15 @@ In <a class="reference external" href="https://github.com/westurner/sustainablef
 <pre  class="mermaid">
         flowchart LR
     subgraph LIFU[&quot;1. 2D/3D LIFU Phased Array&quot;]
-        US[&quot;f_US = 1.54 MHz in Tissue (c_s = 1540 m/s)\nλ_US = 1.0 mm, P_neg = 0.6 MPa\nMI² = 18/77 ≈ 0.234 &lt; 1.9² = 3.61 (Non-Cavitating!)&quot;]
+        US[&quot;f_US = 1.54 MHz in Tissue (c_s = 1540 m/s)&lt;br/&gt;λ_US = 1.0 mm, P_neg = 0.6 MPa&lt;br/&gt;MI² = 18/77 ≈ 0.234 &lt; 1.9² = 3.61 (Non-Cavitating!)&quot;]
     end
 
     subgraph AOT[&quot;2. Acousto-Optic Tagging (AOT) on Gr_C(2,4)&quot;]
-        Tag[&quot;Multiply-Scattered Light (ω₀) Traverses LIFU Focus\nPhotoelastic Index Modulation → Sidebands ω_±1 = ω₀ ± ω_US\nHomodyne LO at ω₀ + ω_US + Gr_C(2,4) Plücker Ratio\n|w_B^C|² / |w_A^C|² = I_tagged / I_carrier&quot;]
+        Tag[&quot;Multiply-Scattered Light (ω₀) Traverses LIFU Focus&lt;br/&gt;Photoelastic Index Modulation → Sidebands ω_±1 = ω₀ ± ω_US&lt;br/&gt;Homodyne LO at ω₀ + ω_US + Gr_C(2,4) Plücker Ratio&lt;br/&gt;|w_B^C|² / |w_A^C|² = I_tagged / I_carrier&quot;]
     end
 
     subgraph TRUE[&quot;3. TRUE Phase-Conjugate Focusing on Gr_C(k, N_SLM)&quot;]
-        TimeRev[&quot;2D Holographic Sensor Records Tagged Wavefront E_tagged\nActive SLM / rGO-Vitrimer Mask Emits E_TRUE = E_tagged*\nPeak-to-Background Gain η_TRUE = (π/4)(N_modes - 1) + 1\nIterative DORT (T†T)^m Shrinks Waist: σ_TRUE² = σ_US² / m&quot;]
+        TimeRev[&quot;2D Holographic Sensor Records Tagged Wavefront E_tagged&lt;br/&gt;Active SLM / rGO-Vitrimer Mask Emits E_TRUE = E_tagged*&lt;br/&gt;Peak-to-Background Gain η_TRUE = (π/4)(N_modes - 1) + 1&lt;br/&gt;Iterative DORT (T†T)^m Shrinks Waist: σ_TRUE² = σ_US² / m&quot;]
     end
 
     LIFU --&gt; AOT
@@ -1132,20 +1132,20 @@ Recording the complex hologram of the <span class="math notranslate nohighlight"
 <pre  class="mermaid">
         flowchart TD
     subgraph LayerCoding[&quot;1. 3D Layer Coding in Lean 4 (QEC.Stabilizer.Codes.Layer &amp; Signals.LayerCodes)&quot;]
-        WB[&quot;Williamson &amp; Baspin (2024) 3D Layer Codes\n• Lifts 2D CSS code into stacked xz, xy, yz surface-code layers\n• Topological dim = 3, 1D line junctions = 1, check weight w ≤ 6\n• Pre-defect surface edges: N_surface = 6 n n_X n_Z + 2(n n_X + n n_Z + n_X n_Z)\n  (n=4,1,1 → 42; n=2,1,1 → 22; n=3,1,1 → 32)\n• 10 bulk + 12 boundary = 22 point-defect configurations&quot;]
-        VitStar[&quot;Laminated Lignin-Vitrimer 3D Star/Layer Coding\n• 3-leg / 4-leg / 5-leg star hubs (plabicStar, gridZLineFiveLegXStar)\n• OAM / WDM soliton ancilla bus routing across stacked sheets&quot;]
+        WB[&quot;Williamson &amp; Baspin (2024) 3D Layer Codes&lt;br/&gt;• Lifts 2D CSS code into stacked xz, xy, yz surface-code layers&lt;br/&gt;• Topological dim = 3, 1D line junctions = 1, check weight w ≤ 6&lt;br/&gt;• Pre-defect surface edges: N_surface = 6 n n_X n_Z + 2(n n_X + n n_Z + n_X n_Z)&lt;br/&gt;  (n=4,1,1 → 42; n=2,1,1 → 22; n=3,1,1 → 32)&lt;br/&gt;• 10 bulk + 12 boundary = 22 point-defect configurations&quot;]
+        VitStar[&quot;Laminated Lignin-Vitrimer 3D Star/Layer Coding&lt;br/&gt;• 3-leg / 4-leg / 5-leg star hubs (plabicStar, gridZLineFiveLegXStar)&lt;br/&gt;• OAM / WDM soliton ancilla bus routing across stacked sheets&quot;]
     end
 
     subgraph PlabicEngine[&quot;2. Signals.Plabic Combinatorial &amp; LGV Determinant Engine&quot;]
-        Rot[&quot;Bicolored Strand Routing (RotationSystem)\n• Black = CCW turn, White = CW turn (dartTurn)\n• Guaranteed finite exit ≤ card(DirectedEdge) (boundary_firstExit_exists)\n• Derived bijective boundary permutation (boundaryPerm)&quot;]
-        WAN[&quot;Level-Certified Acyclic Networks (WeightedAcyclicNetwork)\n• Nilpotency W^(h+1) = 0 &amp; exact finite transfer T = Σ W^ℓ = 1 + W T\n• Guarded serial subdivision s · (w/s) = w (subdivision_boundary)\n• Parallel dither diamond sum a₁b₁ + a₂b₂ &amp; shared-hub det = 0&quot;]
-        LGV[&quot;Multi-Layer &amp; 3-Channel Lindström–Gessel–Viennot (LGV)\n• det(∏ M_r) = ∏ det(M_r) &gt; 0 (lgv_multiLayer_det_positive)\n• 3-channel step det(E_lower^(3) E_upper^(3)) = d₀ d₁ d₂ &gt; 0\n• 2-vertex bottleneck obstruction: A ∈ R^(3×2), B ∈ R^(2×3) ⇒ det(A B) = 0&quot;]
+        Rot[&quot;Bicolored Strand Routing (RotationSystem)&lt;br/&gt;• Black = CCW turn, White = CW turn (dartTurn)&lt;br/&gt;• Guaranteed finite exit ≤ card(DirectedEdge) (boundary_firstExit_exists)&lt;br/&gt;• Derived bijective boundary permutation (boundaryPerm)&quot;]
+        WAN[&quot;Level-Certified Acyclic Networks (WeightedAcyclicNetwork)&lt;br/&gt;• Nilpotency W^(h+1) = 0 &amp; exact finite transfer T = Σ W^ℓ = 1 + W T&lt;br/&gt;• Guarded serial subdivision s · (w/s) = w (subdivision_boundary)&lt;br/&gt;• Parallel dither diamond sum a₁b₁ + a₂b₂ &amp; shared-hub det = 0&quot;]
+        LGV[&quot;Multi-Layer &amp; 3-Channel Lindström–Gessel–Viennot (LGV)&lt;br/&gt;• det(∏ M_r) = ∏ det(M_r) &gt; 0 (lgv_multiLayer_det_positive)&lt;br/&gt;• 3-channel step det(E_lower^(3) E_upper^(3)) = d₀ d₁ d₂ &gt; 0&lt;br/&gt;• 2-vertex bottleneck obstruction: A ∈ R^(3×2), B ∈ R^(2×3) ⇒ det(A B) = 0&quot;]
     end
 
     subgraph ImagingApps[&quot;3. Multi-Spectral &amp; Multi-Array Grassmannian Imaging Applications&quot;]
-        AppH[&quot;Hubble 2× CCD Mosaics &amp; Filter Trains\n• Flat-field × QE calibration subdivision\n• Multi-exposure dither diamond accumulation\n• Degenerate unshifted dither rank collapse (det = 0)&quot;]
-        AppM[&quot;Depth-Stacked LVP Medical &amp; LIFU/AOT/TRUE Arrays\n• 4-layer LVP X-ray stack &amp; LIFU acoustic matching cascade (det &gt; 0)\n• Reversible TRUE phase-conjugate mode permutations&quot;]
-        AppN[&quot;3D Volumetric Splat &amp; &lt; 1 nm Nanolithography\n• Explains why 2D screen bottleneck kills σ₃² (det(AB) = 0)\n• Gr_C(2,4) R_depth × Gr_C(3,6) restores det Σ_3D = |Δ_012^C|² &gt; 0&quot;]
+        AppH[&quot;Hubble 2× CCD Mosaics &amp; Filter Trains&lt;br/&gt;• Flat-field × QE calibration subdivision&lt;br/&gt;• Multi-exposure dither diamond accumulation&lt;br/&gt;• Degenerate unshifted dither rank collapse (det = 0)&quot;]
+        AppM[&quot;Depth-Stacked LVP Medical &amp; LIFU/AOT/TRUE Arrays&lt;br/&gt;• 4-layer LVP X-ray stack &amp; LIFU acoustic matching cascade (det &gt; 0)&lt;br/&gt;• Reversible TRUE phase-conjugate mode permutations&quot;]
+        AppN[&quot;3D Volumetric Splat &amp; &lt; 1 nm Nanolithography&lt;br/&gt;• Explains why 2D screen bottleneck kills σ₃² (det(AB) = 0)&lt;br/&gt;• Gr_C(2,4) R_depth × Gr_C(3,6) restores det Σ_3D = |Δ_012^C|² &gt; 0&quot;]
     end
 
     WB --&gt; Rot

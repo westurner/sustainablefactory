@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -698,20 +698,20 @@ Proves single-valley <span class="math notranslate nohighlight">\(K'\uparrow\)</
 <pre  class="mermaid">
         flowchart TB
     subgraph Stack[&quot;1. Rhombohedral (N=3, 5) &amp; Twisted Trilayer (MATTG) Grassmannian Projections&quot;]
-        R1[&quot;R1: ABC N-Layer Boundary Projection Gr_C(2, 2N)\n• Dimer hopping γ₁ = 380 meV locks states to (A₁, B_N)\n• Berry phase Nπ (3π vs. 5π) &amp; bandwidth W_N = t₀(t₀/γ₁)^(N−1)\n• Van Hove DOS exponent η_DOS = 1 − 2/N (1/3 for N=3 &lt; 3/5 for N=5)&quot;]
-        R3[&quot;R3: Twisted Symmetric Trilayer (MATTG) Gr_C(2, 6)\n• Mirror-odd light Dirac cone (c) + mirror-even heavy flat band (f)\n• Displacement field D turns on hybridization V_hyb(D)\n• Kondo coherence + phase stiffness boosts T_c,max ≈ 2.90 K (Pierce 2025)&quot;]
-        R4[&quot;R4: Low-Energy Optical Sum Rule &amp; Fubini–Study Metric\n• W_opt(δ=0, t_strain=0, w_AA=0) = 0 at all integer fillings (Mendez-Valderrama 2024)\n• Doping δ ∈ (0,1) activates D_s^geom = Δ_pair δ(1−δ) Tr g_FS &gt; 0&quot;]
+        R1[&quot;R1: ABC N-Layer Boundary Projection Gr_C(2, 2N)&lt;br/&gt;• Dimer hopping γ₁ = 380 meV locks states to (A₁, B_N)&lt;br/&gt;• Berry phase Nπ (3π vs. 5π) &amp; bandwidth W_N = t₀(t₀/γ₁)^(N−1)&lt;br/&gt;• Van Hove DOS exponent η_DOS = 1 − 2/N (1/3 for N=3 &lt; 3/5 for N=5)&quot;]
+        R3[&quot;R3: Twisted Symmetric Trilayer (MATTG) Gr_C(2, 6)&lt;br/&gt;• Mirror-odd light Dirac cone (c) + mirror-even heavy flat band (f)&lt;br/&gt;• Displacement field D turns on hybridization V_hyb(D)&lt;br/&gt;• Kondo coherence + phase stiffness boosts T_c,max ≈ 2.90 K (Pierce 2025)&quot;]
+        R4[&quot;R4: Low-Energy Optical Sum Rule &amp; Fubini–Study Metric&lt;br/&gt;• W_opt(δ=0, t_strain=0, w_AA=0) = 0 at all integer fillings (Mendez-Valderrama 2024)&lt;br/&gt;• Doping δ ∈ (0,1) activates D_s^geom = Δ_pair δ(1−δ) Tr g_FS &gt; 0&quot;]
     end
 
     subgraph Phases[&quot;2. Isospin Cascade Gr_C(f, 4), QAHE (C=±5), FQAH (C=1), &amp; Supersolid Vortices&quot;]
-        R2[&quot;R2: Stoner Isospin Cascade f = 4 → 2 → 1 &amp; Multi-Phase SC\n• f=4 (IVC): SC₁ singlet in RTG (T_c1 = 106 mK, λ_KM = 45 μeV, B_c∥/B_P = 1)\n• f=2 (Half-Metal): SC₂ spin-triplet in RTG (T_c2 = 50 mK, B_c∥/B_P = 11 &gt; 10)\n• f=1 (Quarter-Metal): Chiral p_x ± i p_y SC in R5G (T_c = 300 mK, Han 2025)&quot;]
-        R5[&quot;R5: Spin–Orbit Proximitized R5G–WS₂ Large QAHE (C = ±5)\n• LAF gap Δ_LAF + displacement Δ_D + Ising Δ_SOC inverts only K'↑\n• C_{K↑} + C_{K'↑} = −5/2 − 5/2 = −5, |R_xy| = h/(5e²) ≈ 5.163 kΩ (Han 2024)&quot;]
-        R6[&quot;R6: Why Pentalayer (N=5) Forms C=1 Anomalous Hall Crystal &amp; FQAH\n• Coulomb exchange unwinds 4 Berry quanta: C_AHC = 5 − 4 = 1 (Dong &amp; Senthil 2024)\n• Hosts zero-field Jain FQAH ν = 2/3, 3/5, 4/7, 4/9, 3/7, 2/5 (Lu 2024)&quot;]
-        R7[&quot;R7: Quantum Tornadoes in Supersolids &amp; Graphene Whirlpools\n• Supersolid Leggett fraction f_s = 1 − η_mod² &amp; vortex barrier E_v0(1 − η_mod) (Casotti 2024)\n• Room-temp hydrodynamic graphene whirlpools for W &lt; π D_ν (Palm 2024)&quot;]
+        R2[&quot;R2: Stoner Isospin Cascade f = 4 → 2 → 1 &amp; Multi-Phase SC&lt;br/&gt;• f=4 (IVC): SC₁ singlet in RTG (T_c1 = 106 mK, λ_KM = 45 μeV, B_c∥/B_P = 1)&lt;br/&gt;• f=2 (Half-Metal): SC₂ spin-triplet in RTG (T_c2 = 50 mK, B_c∥/B_P = 11 &gt; 10)&lt;br/&gt;• f=1 (Quarter-Metal): Chiral p_x ± i p_y SC in R5G (T_c = 300 mK, Han 2025)&quot;]
+        R5[&quot;R5: Spin–Orbit Proximitized R5G–WS₂ Large QAHE (C = ±5)&lt;br/&gt;• LAF gap Δ_LAF + displacement Δ_D + Ising Δ_SOC inverts only K'↑&lt;br/&gt;• C_{K↑} + C_{K'↑} = −5/2 − 5/2 = −5, |R_xy| = h/(5e²) ≈ 5.163 kΩ (Han 2024)&quot;]
+        R6[&quot;R6: Why Pentalayer (N=5) Forms C=1 Anomalous Hall Crystal &amp; FQAH&lt;br/&gt;• Coulomb exchange unwinds 4 Berry quanta: C_AHC = 5 − 4 = 1 (Dong &amp; Senthil 2024)&lt;br/&gt;• Hosts zero-field Jain FQAH ν = 2/3, 3/5, 4/7, 4/9, 3/7, 2/5 (Lu 2024)&quot;]
+        R7[&quot;R7: Quantum Tornadoes in Supersolids &amp; Graphene Whirlpools&lt;br/&gt;• Supersolid Leggett fraction f_s = 1 − η_mod² &amp; vortex barrier E_v0(1 − η_mod) (Casotti 2024)&lt;br/&gt;• Room-temp hydrodynamic graphene whirlpools for W &lt; π D_ν (Palm 2024)&quot;]
     end
 
     subgraph QC[&quot;3. Symbiotic Superconducting + QAHE/FQAH Quantum Computing Stack (R8)&quot;]
-        R8[&quot;R8: Gate-Defined Monolithic Topological Quantum Processor (B = 0 T)\n• Lateral SC + C=±5/±1 QAHE junctions → unpaired chiral Majorana modes (d² = 2)\n• Lateral SC + ν=1/3 FQAH junctions → non-Abelian Z₆ parafermions (d² = 6)\n• High flat-band kinetic inductance L_K = Φ₀/D_s^tot &amp; exponential error suppression&quot;]
+        R8[&quot;R8: Gate-Defined Monolithic Topological Quantum Processor (B = 0 T)&lt;br/&gt;• Lateral SC + C=±5/±1 QAHE junctions → unpaired chiral Majorana modes (d² = 2)&lt;br/&gt;• Lateral SC + ν=1/3 FQAH junctions → non-Abelian Z₆ parafermions (d² = 6)&lt;br/&gt;• High flat-band kinetic inductance L_K = Φ₀/D_s^tot &amp; exponential error suppression&quot;]
     end
 
     Stack --&gt; Phases

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -659,18 +659,18 @@ Stripping the 64-bit inter-rack QNIC header (32-bit Wafer/Rack ID + 16-bit Time-
 <pre  class="mermaid">
         flowchart TD
     subgraph Ingress[&quot;1. Tiered 128-Bit QNIC to 64-Bit Intra-QPU RDMA Bus&quot;]
-        QNIC[&quot;300 K Quantum Network Interface Controller (QNIC)\n• Strips Upper 64 Bits: [127:96] Rack/Wafer ID + [95:80] Time-Bin + [79:64] Bell Tag\n• Passes Lower 64 Bits: [63:32] Spatial Via + [31:16] WDM Color + [15:0] OAM ℓ &amp; Superposition\n• tieredQnicStrippedPayloadBits(128, 64) = 64&quot;]
-        CORDIC[&quot;RFSoC 500 MHz Hybrid LUT + CORDIC Decoder (12 Cycles = 24 ns)\n• Base 48-State OAM LUT in BRAM (48 KB, 1-Cycle Latency)\n• Widefield CASR NMR Drift (Δx, Δy) → Pipelined CORDIC Δθ_CORDIC\n• lutPlusCordicOamPhase: ℓθ_LUT + ℓ(θ_true - θ_LUT) = ℓθ_true&quot;]
+        QNIC[&quot;300 K Quantum Network Interface Controller (QNIC)&lt;br/&gt;• Strips Upper 64 Bits: [127:96] Rack/Wafer ID + [95:80] Time-Bin + [79:64] Bell Tag&lt;br/&gt;• Passes Lower 64 Bits: [63:32] Spatial Via + [31:16] WDM Color + [15:0] OAM ℓ &amp; Superposition&lt;br/&gt;• tieredQnicStrippedPayloadBits(128, 64) = 64&quot;]
+        CORDIC[&quot;RFSoC 500 MHz Hybrid LUT + CORDIC Decoder (12 Cycles = 24 ns)&lt;br/&gt;• Base 48-State OAM LUT in BRAM (48 KB, 1-Cycle Latency)&lt;br/&gt;• Widefield CASR NMR Drift (Δx, Δy) → Pipelined CORDIC Δθ_CORDIC&lt;br/&gt;• lutPlusCordicOamPhase: ℓθ_LUT + ℓ(θ_true - θ_LUT) = ℓθ_true&quot;]
     end
 
     subgraph Waveguide[&quot;2. Slow-Light CROW Buffer &amp; Semi-Dirac Ring-Core / Star-Via Bus&quot;]
-        CROW[&quot;Slow-Light N-LIG CROW Delay Line (Stage 2)\n• Buffers Soliton for 24 ns While CORDIC Computes\n• n_g = 1.5 (4.8 m) → n_g = 5 (1.44 m) → n_g = 300 (24 mm On-Chip!)&quot;]
-        SDCore[&quot;532 nm LCS Strain-Locked Semi-Dirac Ring-Core &amp; C₈ Star-Via (Stages 3–4)\n• Massless y-Axis: v_{g,x}(0) = 0, σ_y²(t) = σ_{y,0}², T_y = 1\n• Massive x-Axis: R_Klein(10) = 101 Electronic Gate Pinch-Off\n• CO₂-Carbonate 5× χ⁽³⁾ CPHASE/CNOT: L_CPHASE(5 n₂) = L₀ / 5&quot;]
+        CROW[&quot;Slow-Light N-LIG CROW Delay Line (Stage 2)&lt;br/&gt;• Buffers Soliton for 24 ns While CORDIC Computes&lt;br/&gt;• n_g = 1.5 (4.8 m) → n_g = 5 (1.44 m) → n_g = 300 (24 mm On-Chip!)&quot;]
+        SDCore[&quot;532 nm LCS Strain-Locked Semi-Dirac Ring-Core &amp; C₈ Star-Via (Stages 3–4)&lt;br/&gt;• Massless y-Axis: v_{g,x}(0) = 0, σ_y²(t) = σ_{y,0}², T_y = 1&lt;br/&gt;• Massive x-Axis: R_Klein(10) = 101 Electronic Gate Pinch-Off&lt;br/&gt;• CO₂-Carbonate 5× χ⁽³⁾ CPHASE/CNOT: L_CPHASE(5 n₂) = L₀ / 5&quot;]
     end
 
     subgraph Plucker[&quot;3. Homogeneous Plücker Q₄, Complex VRC, &amp; 37.5% PWM Cryo Ledger&quot;]
-        VRC[&quot;Turner (2026) Model 6 Plücker Q₄ &amp; Pole-Free Complex VRC\n• Resolves x_X = -1 Destructive Switching Null Without 1/(x_X+1) Poles\n• 8×8 Three-Soliton Yang–Baxter R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂ Order Independence&quot;]
-        PWM[&quot;NLIG_Power_Manager 37.5% PWM Duty Cycle (60 μs / 160 μs)\n• 250 Nodes at 1.5 mA, 500 Ω: 281.25 mW (CW) → 105.47 mW &lt; 110 mW (4K Limit)&quot;]
+        VRC[&quot;Turner (2026) Model 6 Plücker Q₄ &amp; Pole-Free Complex VRC&lt;br/&gt;• Resolves x_X = -1 Destructive Switching Null Without 1/(x_X+1) Poles&lt;br/&gt;• 8×8 Three-Soliton Yang–Baxter R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂ Order Independence&quot;]
+        PWM[&quot;NLIG_Power_Manager 37.5% PWM Duty Cycle (60 μs / 160 μs)&lt;br/&gt;• 250 Nodes at 1.5 mA, 500 Ω: 281.25 mW (CW) → 105.47 mW &lt; 110 mW (4K Limit)&quot;]
     end
 
     QNIC --&gt; CORDIC

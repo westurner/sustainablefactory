@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -699,18 +699,18 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart LR
     subgraph JEV[&quot;1. Classical JEV / Evidential LLM&quot;]
-        Obs[&quot;Observational Conditioning P(s | A)\n• Jeffrey Expected Value (Jeffrey 1965):\n  JEV(A) = Σ_s P(s | A) U(s, A)\n• Autoregressive Softmax Next-Token:\n  P(x_{t+1} | x_{≤t})\n• Vulnerability: Backdoor Confounder U\n  biases JEV(A) - CEV(A) = b_conf (u_1 - u_2)&quot;]
+        Obs[&quot;Observational Conditioning P(s | A)&lt;br/&gt;• Jeffrey Expected Value (Jeffrey 1965):&lt;br/&gt;  JEV(A) = Σ_s P(s | A) U(s, A)&lt;br/&gt;• Autoregressive Softmax Next-Token:&lt;br/&gt;  P(x_{t+1} | x_{≤t})&lt;br/&gt;• Vulnerability: Backdoor Confounder U&lt;br/&gt;  biases JEV(A) - CEV(A) = b_conf (u_1 - u_2)&quot;]
     end
 
     subgraph CEV[&quot;2. Pearl Causal Decision Theory (CEV)&quot;]
-        Do[&quot;Incoming-Edge Surgery do(A)\n• Severs Backdoor Trek U -&gt; A (W_{do(A)})\n• Causal Expected Value (Pearl / Joyce):\n  CEV(A) = Σ_s P(s | do(A)) U(s, A)\n• Abduction-Action-Prediction:\n  u = (I - W^T) x_obs -&gt; x_cf = (I - W_do^T)^{-1} u&quot;]
+        Do[&quot;Incoming-Edge Surgery do(A)&lt;br/&gt;• Severs Backdoor Trek U -&gt; A (W_{do(A)})&lt;br/&gt;• Causal Expected Value (Pearl / Joyce):&lt;br/&gt;  CEV(A) = Σ_s P(s | do(A)) U(s, A)&lt;br/&gt;• Abduction-Action-Prediction:&lt;br/&gt;  u = (I - W^T) x_obs -&gt; x_cf = (I - W_do^T)^{-1} u&quot;]
     end
 
     subgraph QCDT[&quot;3. Quantum Causal Grassmannian Decision Theory (QCDT)&quot;]
-        Qu[&quot;Complex Grassmannian Gr_C(k,n) + Tautological Bundle T\n• Plücker Interference / Attraction Term:\n  q_Plücker = 2 Re(w_A^C conj(w_B^C)), q(θ) + q(θ+π) = 0\n• Quantum Switch Indefinite Causal Order:\n  ΔU_switch ∝ w_A - w_B = (1/2)[E_A, E_B]\n• Bundle Factorization (Z_i, v_i):\n  Vertical do(v_i) vs. Horizontal Concept Transport Z_i&quot;]
+        Qu[&quot;Complex Grassmannian Gr_C(k,n) + Tautological Bundle T&lt;br/&gt;• Plücker Interference / Attraction Term:&lt;br/&gt;  q_Plücker = 2 Re(w_A^C conj(w_B^C)), q(θ) + q(θ+π) = 0&lt;br/&gt;• Quantum Switch Indefinite Causal Order:&lt;br/&gt;  ΔU_switch ∝ w_A - w_B = (1/2)[E_A, E_B]&lt;br/&gt;• Bundle Factorization (Z_i, v_i):&lt;br/&gt;  Vertical do(v_i) vs. Horizontal Concept Transport Z_i&quot;]
     end
 
-    JEV --&gt;|&quot;do(A) incoming-edge surgery\nremoves b_conf&quot;| CEV --&gt;|&quot;Lift to Gr_C(k,n) &amp; Tautological Bundle\n+ Quantum Switch&quot;| QCDT
+    JEV --&gt;|&quot;do(A) incoming-edge surgery&lt;br/&gt;removes b_conf&quot;| CEV --&gt;|&quot;Lift to Gr_C(k,n) &amp; Tautological Bundle&lt;br/&gt;+ Quantum Switch&quot;| QCDT
     </pre><section id="the-three-senses-of-jev-style-decision-models-in-ai-and-economics">
 <h3>1.1 The Three Senses of “JEV-Style” Decision Models in AI and Economics<a class="headerlink" href="#the-three-senses-of-jev-style-decision-models-in-ai-and-economics" title="Link to this heading">¶</a></h3>
 <p>The designation <strong>JEV-style decision models</strong> encompasses three foundational decision-theoretic and economic paradigms that govern how an intelligent agent or language model selects actions, tokens, and compute resources:</p>
@@ -915,15 +915,15 @@ In Lean 4 (<code class="docutils literal notranslate"><span class="pre">shared_a
 <pre  class="mermaid">
         flowchart TB
     subgraph BareGr[&quot;Bare Grassmannian Base Manifold: Z ∈ Gr(k, n)&quot;]
-        B1[&quot;Represents: k-dimensional Subspace Z ⊂ R^n (or C^n)\n• Quotients out internal GL(k) / O(k) / U(k) basis choice:\n  Π_{Z Q} = Z Q Q^T Z^T = Π_Z\n• Encodes: Invariant Concept / Causal Law Subspace\n• Blind Spot: Erases token amplitude ||v||, internal fiber\n  coordinates α ∈ R^k, RoPE position R_θ α, and\n  non-Abelian Berry holonomy around closed causal loops!&quot;]
+        B1[&quot;Represents: k-dimensional Subspace Z ⊂ R^n (or C^n)&lt;br/&gt;• Quotients out internal GL(k) / O(k) / U(k) basis choice:&lt;br/&gt;  Π_{Z Q} = Z Q Q^T Z^T = Π_Z&lt;br/&gt;• Encodes: Invariant Concept / Causal Law Subspace&lt;br/&gt;• Blind Spot: Erases token amplitude ||v||, internal fiber&lt;br/&gt;  coordinates α ∈ R^k, RoPE position R_θ α, and&lt;br/&gt;  non-Abelian Berry holonomy around closed causal loops!&quot;]
     end
 
     subgraph BundleT[&quot;Tautological Fiber Bundle: (Z, v) ∈ T -&gt; Gr(k, n) (De Clercq 2026)&quot;]
-        T1[&quot;Total Space T = {(Z, v) | Z ∈ Gr(k, n), v = Z α ∈ Z}\n• Base Z ∈ Gr(k, n) via QR(M): Invariant Concept / Causal Mechanism\n• Fiber v = Z α ∈ Z: Contextual / Interventional Instance\n• Hybrid Attention Score:\n  s_ij = λ_inst &lt;W_Q v_i, W_K v_j&gt;/√d + λ_concept γ exp(-d_chord(Z_i, Z_j)² / σ)\n• Bounded Chordal Metric: 0 ≤ d_chord(Z_i, Z_j)² = k - ||Z_i^T Z_j||_F² ≤ k\n  (Stable Reformer LSH Buckets on Compact Manifold)&quot;]
-        T2[&quot;Two Orthogonal Causal Bundle Morphisms:\n1. Vertical (Fiber-Preserving) do-Intervention &amp; RoPE:\n   α_i &lt;- R_θ α_i, v_i &lt;- Z_i α_i (Preserves Z_i &amp; d_chord!)\n2. Horizontal (Base-Transport) FFN &amp; Residual Concept Filter:\n   Z_i^new = QR(A Z_i), ṽ_i = A v_i ∈ Z_i^new (A = I_n + U V^T)\n   Residual Filter: v_i^new = v_ffn + Π_{Z_i^new}(v_i)\n   (Annihilates orthogonal components Π_{Z_i^new}(v^⊥) = 0)&quot;]
+        T1[&quot;Total Space T = {(Z, v) | Z ∈ Gr(k, n), v = Z α ∈ Z}&lt;br/&gt;• Base Z ∈ Gr(k, n) via QR(M): Invariant Concept / Causal Mechanism&lt;br/&gt;• Fiber v = Z α ∈ Z: Contextual / Interventional Instance&lt;br/&gt;• Hybrid Attention Score:&lt;br/&gt;  s_ij = λ_inst &lt;W_Q v_i, W_K v_j&gt;/√d + λ_concept γ exp(-d_chord(Z_i, Z_j)² / σ)&lt;br/&gt;• Bounded Chordal Metric: 0 ≤ d_chord(Z_i, Z_j)² = k - ||Z_i^T Z_j||_F² ≤ k&lt;br/&gt;  (Stable Reformer LSH Buckets on Compact Manifold)&quot;]
+        T2[&quot;Two Orthogonal Causal Bundle Morphisms:&lt;br/&gt;1. Vertical (Fiber-Preserving) do-Intervention &amp; RoPE:&lt;br/&gt;   α_i &lt;- R_θ α_i, v_i &lt;- Z_i α_i (Preserves Z_i &amp; d_chord!)&lt;br/&gt;2. Horizontal (Base-Transport) FFN &amp; Residual Concept Filter:&lt;br/&gt;   Z_i^new = QR(A Z_i), ṽ_i = A v_i ∈ Z_i^new (A = I_n + U V^T)&lt;br/&gt;   Residual Filter: v_i^new = v_ffn + Π_{Z_i^new}(v_i)&lt;br/&gt;   (Annihilates orthogonal components Π_{Z_i^new}(v^⊥) = 0)&quot;]
     end
 
-    BareGr --&gt;|&quot;Lift Base Subspace Z to Total Space (Z, v)\nof Tautological Bundle π: T -&gt; Gr(k, n)&quot;| T1 --&gt; T2
+    BareGr --&gt;|&quot;Lift Base Subspace Z to Total Space (Z, v)&lt;br/&gt;of Tautological Bundle π: T -&gt; Gr(k, n)&quot;| T1 --&gt; T2
     </pre><section id="five-provable-advantages-of-the-tautological-bundle-pi-mathcal-t-to-mathrm-gr-k-n-over-bare-grassmannians">
 <h3>3.1 Five Provable Advantages of the Tautological Bundle <span class="math notranslate nohighlight">\(\pi : \mathcal{T} \to \mathrm{Gr}(k, n)\)</span> Over Bare Grassmannians<a class="headerlink" href="#five-provable-advantages-of-the-tautological-bundle-pi-mathcal-t-to-mathrm-gr-k-n-over-bare-grassmannians" title="Link to this heading">¶</a></h3>
 <p>In <em>Bundle-Transformer: A Geometric Position Paper</em> (<span class="bibtex-citation" id="id32">[<a class="reference internal" href="references.html#id38" title="Charles De Clercq. Bundle-transformer: a geometric position paper. Université Sorbonne Paris Nord, LAGA; local copy: data/papers/bundle_transformer.pdf, sep 2026.">De Clercq, 2026</a>]</span>, <a class="reference download internal" download="" href="_downloads/23f41ce5410ad982dcae9428b61f6b8c/bundle_transformer.pdf"><code class="xref download docutils literal notranslate"><span class="pre">data/papers/bundle_transformer.pdf,</span> <span class="pre">pages</span> <span class="pre">1-7</span></code></a>), each token is represented not as a vector in <span class="math notranslate nohighlight">\(\mathbb{R}^n\)</span> nor as a bare subspace in <span class="math notranslate nohighlight">\(\mathrm{Gr}(k, n)\)</span> (<span class="bibtex-citation" id="id33">[<a class="reference internal" href="references.html#id53" title="H. Kang and others. Grformer: a novel transformer on grassmann manifold for infrared and visible image fusion. Information Fusion, 2025.">Kang and others, 2025</a>]</span>; <span class="bibtex-citation" id="id34">[<a class="reference internal" href="references.html#id39" title="Chong Zhang. Attention is not what you need: grassmann flows as an attention-free alternative for sequence modeling. arXiv preprint arXiv:2512.19428, 2025. URL: https://arxiv.org/abs/2512.19428, doi:10.48550/arXiv.2512.19428.">Zhang, 2025</a>]</span>), but as a point in the total space of the <strong>tautological vector bundle</strong>:</p>
@@ -1095,11 +1095,11 @@ To make Fiber-RoPE strictly translation-invariant across distinct concept subspa
 <p>Combining our formalization in <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>, and <code class="docutils literal notranslate"><span class="pre">Signals.MultiArrayImaging</span></code> with <a class="reference internal" href="#qcb-kang2025">Kang et al. (2025) <code class="docutils literal notranslate"><span class="pre">GrFormer</span></code></a>, <span class="bibtex-citation" id="id49">[<a class="reference internal" href="references.html#id39" title="Chong Zhang. Attention is not what you need: grassmann flows as an attention-free alternative for sequence modeling. arXiv preprint arXiv:2512.19428, 2025. URL: https://arxiv.org/abs/2512.19428, doi:10.48550/arXiv.2512.19428.">Zhang, 2025</a>]</span>, and <a class="reference internal" href="#qcb-declercq2026">De Clercq (2026) <code class="docutils literal notranslate"><span class="pre">Bundle-Transformer</span></code></a> yields a five-part <strong>Quantum Causal Bundle-VideoGen</strong> architecture:</p>
 <pre  class="mermaid">
         flowchart TD
-    V1[&quot;1. Tautological Bundle Video Tokenization: (Z_{t,x,y}, v_{t,x,y}) ∈ T -&gt; Gr_C(k, n)\n• Subspace Z_{t,x,y}: Invariant Object / Material Identity (GrFormer Multimodal Fusion)\n• Fiber Instance v_{t,x,y} = Z α: Instantaneous Pose, Velocity, &amp; Lighting (3D Axial RoPE)\n• Object Permanence Invariant: d_chord(Z_t, Z_{t+Δt}) ≈ 0 across occlusions&quot;]
-    V2[&quot;2. 3D Spatiotemporal Causal Grassmann Video Flows (Linear in T·H·W)\n• Causal Temporal Lags Δ_t ∈ W_T (past only) × Spatial Offsets (Δ_x, Δ_y) ∈ W_{HW}\n• Per-Lag Complex Plücker Projection (Avoiding Shared-Anchor Collapse)\n• Complexity: (T·H·W) · m_lags · d_plucker ≪ (T·H·W)² · d_head&quot;]
-    V3[&quot;3. Physical World-Model Prior: Plücker Q_4 Madelung + 3D Gaussian Splats\n• NormedTensorGaussianSplat3D: Exact Mass/Intensity Conservation w_+ + w_- = w\n• Plücker Klein Quadric Q_4 Madelung Continuity &amp; DDF Lightcone Bound |w_A|²|w_B|² = 1 - β² &gt; 0\n• Page-Curve / Tensor-Train Bond-Dimension Bound R_ALS &lt; 2^{min(t, T-t)}&quot;]
-    V4[&quot;4. Counterfactual Video Editing via Quantum Causal do-Surgery\n• Abduction: Recover exogenous scene noise u = (I - W^T) x_obs\n• Fiber Intervention do(α_{t_0} := α'): Edit motion/pose while preserving object Z\n• Base Intervention do(Z := Z'): Edit object/material while projecting motion Π_{Z'}(v)&quot;]
-    V5[&quot;5. Hardware Acceleration: QFT Holographic Associative Memory &amp; rGO/A-CNT Soliton QRAM\n• QFT Phase-Matched Retrieval: O(log² L) quantum associative lookup\n• WDM + OAM Soliton Bus on N-LIG Waveguides with Log-Polar OAM Sorter\n• rGO-Vitrimer / A-CNT Thermal Vias: R_K = 5e-9 m²K/W =&gt; t_cool = 100 ps (10 GHz)&quot;]
+    V1[&quot;1. Tautological Bundle Video Tokenization: (Z_{t,x,y}, v_{t,x,y}) ∈ T -&gt; Gr_C(k, n)&lt;br/&gt;• Subspace Z_{t,x,y}: Invariant Object / Material Identity (GrFormer Multimodal Fusion)&lt;br/&gt;• Fiber Instance v_{t,x,y} = Z α: Instantaneous Pose, Velocity, &amp; Lighting (3D Axial RoPE)&lt;br/&gt;• Object Permanence Invariant: d_chord(Z_t, Z_{t+Δt}) ≈ 0 across occlusions&quot;]
+    V2[&quot;2. 3D Spatiotemporal Causal Grassmann Video Flows (Linear in T·H·W)&lt;br/&gt;• Causal Temporal Lags Δ_t ∈ W_T (past only) × Spatial Offsets (Δ_x, Δ_y) ∈ W_{HW}&lt;br/&gt;• Per-Lag Complex Plücker Projection (Avoiding Shared-Anchor Collapse)&lt;br/&gt;• Complexity: (T·H·W) · m_lags · d_plucker ≪ (T·H·W)² · d_head&quot;]
+    V3[&quot;3. Physical World-Model Prior: Plücker Q_4 Madelung + 3D Gaussian Splats&lt;br/&gt;• NormedTensorGaussianSplat3D: Exact Mass/Intensity Conservation w_+ + w_- = w&lt;br/&gt;• Plücker Klein Quadric Q_4 Madelung Continuity &amp; DDF Lightcone Bound |w_A|²|w_B|² = 1 - β² &gt; 0&lt;br/&gt;• Page-Curve / Tensor-Train Bond-Dimension Bound R_ALS &lt; 2^{min(t, T-t)}&quot;]
+    V4[&quot;4. Counterfactual Video Editing via Quantum Causal do-Surgery&lt;br/&gt;• Abduction: Recover exogenous scene noise u = (I - W^T) x_obs&lt;br/&gt;• Fiber Intervention do(α_{t_0} := α'): Edit motion/pose while preserving object Z&lt;br/&gt;• Base Intervention do(Z := Z'): Edit object/material while projecting motion Π_{Z'}(v)&quot;]
+    V5[&quot;5. Hardware Acceleration: QFT Holographic Associative Memory &amp; rGO/A-CNT Soliton QRAM&lt;br/&gt;• QFT Phase-Matched Retrieval: O(log² L) quantum associative lookup&lt;br/&gt;• WDM + OAM Soliton Bus on N-LIG Waveguides with Log-Polar OAM Sorter&lt;br/&gt;• rGO-Vitrimer / A-CNT Thermal Vias: R_K = 5e-9 m²K/W =&gt; t_cool = 100 ps (10 GHz)&quot;]
 
     V1 --&gt; V2 --&gt; V3 --&gt; V4 --&gt; V5
     </pre><ol class="arabic">

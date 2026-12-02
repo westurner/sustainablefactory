@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -705,15 +705,15 @@ We formulate the Madelung Quantum Hamilton–Jacobi equation and inverse <code c
 <pre  class="mermaid">
         flowchart TB
     subgraph Existing[&quot;Previously Formalized in Signals.DDF, Signals.HawkingRadiation, &amp; Signals.Pending&quot;]
-        E1[&quot;Spacetime GP Polar Action &amp; Madelung QHJ (Paper 15)\n• ψ(A, θ) = A exp(iS/ℏ) on ℝ^{1,3}\n• L_GP = L_Mad = L_Mad^ρ, H_Mad ≥ 0\n• Continuity ∂_t ρ + ∇·(ρ v_ϕ) = 0 &amp; QHJ on ℝ^{1,3}\n• Sheath Jamming Λ_∥(v) = γ_φ(v) &amp; dτ_D = dt/γ_φ(v)&quot;]
-        E2[&quot;Three Pointwise/Spacetime Meanings of iGPE (Paper 16)\n1. InteractiveGPEPoint: local g|ψ|²ψ on ℝ^{1,3}\n2. InhomogeneousGPEPoint: external source S_ext\n3. InverseGPEPoint &amp; madelungInversePotentialReconstruction:\n   reconstructs V_ext(x) from (A, ΔA, ∂_t S, v_ϕ)&quot;]
+        E1[&quot;Spacetime GP Polar Action &amp; Madelung QHJ (Paper 15)&lt;br/&gt;• ψ(A, θ) = A exp(iS/ℏ) on ℝ^{1,3}&lt;br/&gt;• L_GP = L_Mad = L_Mad^ρ, H_Mad ≥ 0&lt;br/&gt;• Continuity ∂_t ρ + ∇·(ρ v_ϕ) = 0 &amp; QHJ on ℝ^{1,3}&lt;br/&gt;• Sheath Jamming Λ_∥(v) = γ_φ(v) &amp; dτ_D = dt/γ_φ(v)&quot;]
+        E2[&quot;Three Pointwise/Spacetime Meanings of iGPE (Paper 16)&lt;br/&gt;1. InteractiveGPEPoint: local g|ψ|²ψ on ℝ^{1,3}&lt;br/&gt;2. InhomogeneousGPEPoint: external source S_ext&lt;br/&gt;3. InverseGPEPoint &amp; madelungInversePotentialReconstruction:&lt;br/&gt;   reconstructs V_ext(x) from (A, ΔA, ∂_t S, v_ϕ)&quot;]
     end
 
     subgraph New[&quot;New in This Work: Intrinsic Kähler Gr_C(2,4) &amp; Homogeneous Plücker Q_4 Formulation&quot;]
-        N1[&quot;1. Homogeneous Plücker 6-Vector Calculus on Q_4 ⊂ P^5(C)\n• twistorToPluckerVec Z ∈ C^6, pluckerHodgeDual p̃\n• Klein quadric C(p) = p_I p̃^I = 0 (OnKleinQuadric)\n• Corrected Hermitian normal n(p) = conj(p̃)\n• Contravariant metric H^{IJ̄} annihilating p and conj(p̃)&quot;]
-        N2[&quot;2. Fubini–Study Affine Chart Z = (I_2 | W) on Gr_C(2,4)\n• Cauchy–Binet Kähler identity: det(I_2 + W W†) = ‖p(I_2 | W)‖² ≥ 1\n• Inverse Fubini–Study kinetic norm Tr((I_2+WW†)K(I_2+W†W)K†)\n• GL(2,C) modular-weighted contact coupling g det(I_2+WW†)^{-w}|Ψ|²&quot;]
-        N3[&quot;3. Fourth Meaning of iGPE: Coupled Dual-Grassmannian iGPE\n• Orthogonal 2-planes (Z, Z⊥) ∈ Gr_C(2,4) × Gr_C(2,4)∨ (p ↔ p̃)\n• Chiral Josephson Schubert current J_Jos = 2 Im(Ψ̄ λ Φ)\n• Exact symplectic norm balance d(|Ψ|²+|Φ|²)/dτ' = 2 V_im(|Ψ|²+|Φ|²)&quot;]
-        N4[&quot;4. Complex Grassmannian Bogoliubov, Deborah Fracture, &amp; Plücker Madelung\n• Einstein–Kähler curvature gap R_Gr(2,4) = 16 ⇒ Δ_R = ℏ²/ℳ\n• Tachyonic fracture equivalence: ℏ²ω² &lt; 0 ⇔ De/De_c &gt; 1\n• Homogeneous Plücker QHJ, pluckerInversePotentialReconstruction,\n  &amp; Penrose Bohm–Weyl curvature dictionary&quot;]
+        N1[&quot;1. Homogeneous Plücker 6-Vector Calculus on Q_4 ⊂ P^5(C)&lt;br/&gt;• twistorToPluckerVec Z ∈ C^6, pluckerHodgeDual p̃&lt;br/&gt;• Klein quadric C(p) = p_I p̃^I = 0 (OnKleinQuadric)&lt;br/&gt;• Corrected Hermitian normal n(p) = conj(p̃)&lt;br/&gt;• Contravariant metric H^{IJ̄} annihilating p and conj(p̃)&quot;]
+        N2[&quot;2. Fubini–Study Affine Chart Z = (I_2 | W) on Gr_C(2,4)&lt;br/&gt;• Cauchy–Binet Kähler identity: det(I_2 + W W†) = ‖p(I_2 | W)‖² ≥ 1&lt;br/&gt;• Inverse Fubini–Study kinetic norm Tr((I_2+WW†)K(I_2+W†W)K†)&lt;br/&gt;• GL(2,C) modular-weighted contact coupling g det(I_2+WW†)^{-w}|Ψ|²&quot;]
+        N3[&quot;3. Fourth Meaning of iGPE: Coupled Dual-Grassmannian iGPE&lt;br/&gt;• Orthogonal 2-planes (Z, Z⊥) ∈ Gr_C(2,4) × Gr_C(2,4)∨ (p ↔ p̃)&lt;br/&gt;• Chiral Josephson Schubert current J_Jos = 2 Im(Ψ̄ λ Φ)&lt;br/&gt;• Exact symplectic norm balance d(|Ψ|²+|Φ|²)/dτ' = 2 V_im(|Ψ|²+|Φ|²)&quot;]
+        N4[&quot;4. Complex Grassmannian Bogoliubov, Deborah Fracture, &amp; Plücker Madelung&lt;br/&gt;• Einstein–Kähler curvature gap R_Gr(2,4) = 16 ⇒ Δ_R = ℏ²/ℳ&lt;br/&gt;• Tachyonic fracture equivalence: ℏ²ω² &lt; 0 ⇔ De/De_c &gt; 1&lt;br/&gt;• Homogeneous Plücker QHJ, pluckerInversePotentialReconstruction,&lt;br/&gt;  &amp; Penrose Bohm–Weyl curvature dictionary&quot;]
     end
 
     E1 --&gt; N1

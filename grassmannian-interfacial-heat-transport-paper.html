@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -699,22 +699,22 @@ G(T) = \frac{q}{\Delta T} = \frac{1}{R_K(T)} \quad \bigl[\mathrm{MW\,m^{-2}\,K^{
 <pre  class="mermaid">
         flowchart TB
     subgraph Limits[&quot;1. Why Classical Bulk Mismatch Models (AMM &amp; DMM) Fail&quot;]
-        L1[&quot;Elastic Cutoff Ceiling (ω₁ = ω₂)\n• Cut off at min(Θ_D,1, Θ_D,2)\n• Saturate flat above ~350 K; miss linear rise &gt; 400 K in Al/Si &amp; Al/GaN&quot;]
-        L2[&quot;Zero Interfacial Bond Chemistry (K_bond → ∞)\n• Cannot distinguish van der Waals Au/PMMA (59) from covalent Ti (115) &amp; Ni (139)&quot;]
-        L3[&quot;No Phonon-Bridge / e–ph Coupling\n• Naive series DMM predicts G_Cu/TiC/diamond &lt; G_Cu/diamond instead of 1.48× boost&quot;]
+        L1[&quot;Elastic Cutoff Ceiling (ω₁ = ω₂)&lt;br/&gt;• Cut off at min(Θ_D,1, Θ_D,2)&lt;br/&gt;• Saturate flat above ~350 K; miss linear rise &gt; 400 K in Al/Si &amp; Al/GaN&quot;]
+        L2[&quot;Zero Interfacial Bond Chemistry (K_bond → ∞)&lt;br/&gt;• Cannot distinguish van der Waals Au/PMMA (59) from covalent Ti (115) &amp; Ni (139)&quot;]
+        L3[&quot;No Phonon-Bridge / e–ph Coupling&lt;br/&gt;• Naive series DMM predicts G_Cu/TiC/diamond &lt; G_Cu/diamond instead of 1.48× boost&quot;]
     end
 
     subgraph GTBC[&quot;2. Unified Grassmannian Thermal Boundary Conductance (G-TBC)&quot;]
-        P1[&quot;Gr_C(2,4) Bond-Weighted Plücker Transmission\n• τ_12^Gr = 4 Z₁ Z₂ / ((Z₁+Z₂)² + ξ_bond Z₁ Z₂)\n• Ab initio K_bond = W_ad / d₀² from QCI-GXC DFT (Paper 23)&quot;]
-        P2[&quot;Gr_C(2,5) 3-Phonon Anharmonic Up-Conversion\n• Frequency-changing crossings ω₁ + ω₂ ↔ ω₃ above 400 K\n• G_ph(T) = G_el(T) + γ_anh T + Metal G-GKBA e–ph coupling (Paper 24)&quot;]
-        P3[&quot;Geometric-Mean Plücker Bridge &amp; Stack Series Law\n• τ_AMM(Z₁, √(Z₁Z₂))² &gt; τ_AMM(Z₁, Z₂) for high mismatch\n• R_stack(d_PMMA) = 1/G_boundary + d_PMMA / κ_PMMA&quot;]
+        P1[&quot;Gr_C(2,4) Bond-Weighted Plücker Transmission&lt;br/&gt;• τ_12^Gr = 4 Z₁ Z₂ / ((Z₁+Z₂)² + ξ_bond Z₁ Z₂)&lt;br/&gt;• Ab initio K_bond = W_ad / d₀² from QCI-GXC DFT (Paper 23)&quot;]
+        P2[&quot;Gr_C(2,5) 3-Phonon Anharmonic Up-Conversion&lt;br/&gt;• Frequency-changing crossings ω₁ + ω₂ ↔ ω₃ above 400 K&lt;br/&gt;• G_ph(T) = G_el(T) + γ_anh T + Metal G-GKBA e–ph coupling (Paper 24)&quot;]
+        P3[&quot;Geometric-Mean Plücker Bridge &amp; Stack Series Law&lt;br/&gt;• τ_AMM(Z₁, √(Z₁Z₂))² &gt; τ_AMM(Z₁, Z₂) for high mismatch&lt;br/&gt;• R_stack(d_PMMA) = 1/G_boundary + d_PMMA / κ_PMMA&quot;]
     end
 
     subgraph Benchmarks[&quot;3. Three Published Reproduction Datasets + Hidden Transfer Benchmarks&quot;]
-        B1[&quot;Dataset 1: Al(111)/Si(111) &amp; Al(111)/GaN(0001)\n(Li et al., Nat. Commun. 13, 4901, 2022)\n• 379 &amp; 423 MW m⁻² K⁻¹ at 300 K\n• Renewed linear rise from 400 to 700 K&quot;]
-        B2[&quot;Dataset 2: Cu / TiC(10 nm) / Diamond\n(Chang et al., ACS AMI 11, 26507, 2019)\n• G_Cu/TiC/diamond / G_Cu/diamond = 1.48 (+48%)&quot;]
-        B3[&quot;Dataset 3: Au / [none, 2nm Ti, 2nm Ni] / PMMA / Si\n(Sandell et al., Nanomaterials 10, 670, 2020)\n• Combined boundary terms: 59, 115, 139 MW m⁻² K⁻¹&quot;]
-        B4[&quot;Frozen-Model Hidden Transferability\n• AlN/GaN (620 MW m⁻² K⁻¹), GaN/SiC (485), GaN/diamond (235), N-LIG/AlN (182)&quot;]
+        B1[&quot;Dataset 1: Al(111)/Si(111) &amp; Al(111)/GaN(0001)&lt;br/&gt;(Li et al., Nat. Commun. 13, 4901, 2022)&lt;br/&gt;• 379 &amp; 423 MW m⁻² K⁻¹ at 300 K&lt;br/&gt;• Renewed linear rise from 400 to 700 K&quot;]
+        B2[&quot;Dataset 2: Cu / TiC(10 nm) / Diamond&lt;br/&gt;(Chang et al., ACS AMI 11, 26507, 2019)&lt;br/&gt;• G_Cu/TiC/diamond / G_Cu/diamond = 1.48 (+48%)&quot;]
+        B3[&quot;Dataset 3: Au / [none, 2nm Ti, 2nm Ni] / PMMA / Si&lt;br/&gt;(Sandell et al., Nanomaterials 10, 670, 2020)&lt;br/&gt;• Combined boundary terms: 59, 115, 139 MW m⁻² K⁻¹&quot;]
+        B4[&quot;Frozen-Model Hidden Transferability&lt;br/&gt;• AlN/GaN (620 MW m⁻² K⁻¹), GaN/SiC (485), GaN/diamond (235), N-LIG/AlN (182)&quot;]
     end
 
     Limits --&gt; GTBC --&gt; Benchmarks

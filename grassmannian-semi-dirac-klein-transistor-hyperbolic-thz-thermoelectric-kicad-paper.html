@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -685,19 +685,19 @@ Decoupling the heavy <span class="math notranslate nohighlight">\(\hat{x}\)</spa
 <pre  class="mermaid">
         flowchart TD
     subgraph LaserFoundry[&quot;1. Dual-Beam 405 nm / 532 nm Strain-Engineered Carbon Nanolithography&quot;]
-        W405[&quot;405 nm Radial Vortex Write Beam (q = 1/2, NA = 1.4)\n+ 532 nm Helical Doughnut Thermal-STED (ζ_532 = 63)\n→ w_STED = 2025/112 nm ≈ 18.08 nm (&lt; 20 nm)&quot;]
-        LCS532[&quot;532 nm Pulsed Laser Compression Shock (LCS)\nImprints d_Bragg = 167.30 nm polyCBD Clamps\nLocks Uniaxial Strain ε_xx* = Δ_0 / β_strain → Δ_m = 0&quot;]
-        OrthFlash[&quot;Orthogonal Multi-Flash Decomposition (Flashes 1..6)\nEliminates Single-Flash (A₁+A₂)² = 2.56 &gt; 2.0 sp³ Hazards\n3 Single-Flash Hazards → 0 Multi-Flash Hazards&quot;]
+        W405[&quot;405 nm Radial Vortex Write Beam (q = 1/2, NA = 1.4)&lt;br/&gt;+ 532 nm Helical Doughnut Thermal-STED (ζ_532 = 63)&lt;br/&gt;→ w_STED = 2025/112 nm ≈ 18.08 nm (&lt; 20 nm)&quot;]
+        LCS532[&quot;532 nm Pulsed Laser Compression Shock (LCS)&lt;br/&gt;Imprints d_Bragg = 167.30 nm polyCBD Clamps&lt;br/&gt;Locks Uniaxial Strain ε_xx* = Δ_0 / β_strain → Δ_m = 0&quot;]
+        OrthFlash[&quot;Orthogonal Multi-Flash Decomposition (Flashes 1..6)&lt;br/&gt;Eliminates Single-Flash (A₁+A₂)² = 2.56 &gt; 2.0 sp³ Hazards&lt;br/&gt;3 Single-Flash Hazards → 0 Multi-Flash Hazards&quot;]
     end
 
     subgraph Devices[&quot;2. Clustered Semi-Dirac Classical &amp; Photonic Devices (Paper 31)&quot;]
-        App1[&quot;Application 1: Ballistic Klein Diode &amp; Transistor\n• SemiDirac_App1_Ballistic_Klein_Diode_Transistor\n• Massless y-axis: T_y = 1 (Zero-Backscattering Interconnect)\n• Massive x-axis: T_x = 1/(1+(κ_x L)²) = 1/101 (FET Gate Pinch-Off)&quot;]
-        App2[&quot;Application 2: Lithography-Free Hyperbolic THz Bolometer\n• SemiDirac_App2_Hyperbolic_400_800GHz_THz_Bolometer\n• Natural Hyperbolic Sheet: ε_xx = +3/4 &gt; 0, ε_yy = -3 &lt; 0\n• Canalization tan² θ = 1/4 &amp; Polarization Contrast C_THz = 9/11&quot;]
-        App3[&quot;Application 3: Orthogonal-Axis ZT Thermoelectric Harvester\n• SemiDirac_App3_Orthogonal_ZT_Thermoelectric_Harvester\n• Heavy m_x* Sets Seebeck S_yy; Massless v_y Drives σ_yy\n• sp³ Diamond Hot Collector &amp; Cold Phonon Siphon (G-TBC)&quot;]
+        App1[&quot;Application 1: Ballistic Klein Diode &amp; Transistor&lt;br/&gt;• SemiDirac_App1_Ballistic_Klein_Diode_Transistor&lt;br/&gt;• Massless y-axis: T_y = 1 (Zero-Backscattering Interconnect)&lt;br/&gt;• Massive x-axis: T_x = 1/(1+(κ_x L)²) = 1/101 (FET Gate Pinch-Off)&quot;]
+        App2[&quot;Application 2: Lithography-Free Hyperbolic THz Bolometer&lt;br/&gt;• SemiDirac_App2_Hyperbolic_400_800GHz_THz_Bolometer&lt;br/&gt;• Natural Hyperbolic Sheet: ε_xx = +3/4 &gt; 0, ε_yy = -3 &lt; 0&lt;br/&gt;• Canalization tan² θ = 1/4 &amp; Polarization Contrast C_THz = 9/11&quot;]
+        App3[&quot;Application 3: Orthogonal-Axis ZT Thermoelectric Harvester&lt;br/&gt;• SemiDirac_App3_Orthogonal_ZT_Thermoelectric_Harvester&lt;br/&gt;• Heavy m_x* Sets Seebeck S_yy; Massless v_y Drives σ_yy&lt;br/&gt;• sp³ Diamond Hot Collector &amp; Cold Phonon Siphon (G-TBC)&quot;]
     end
 
     subgraph EDA[&quot;3. Generated &amp; Verified KiCAD / GDSII / CBOM Artifacts&quot;]
-        Files[&quot;Per-Application Artifacts in src/signals/kicad/semi_dirac/\n• .kicad_mod (Footprint) + .kicad_sch (Schematic) + .kicad_pcb (Routed PCB)\n• .kicad_vol (3D Holographic Splines) + .gds (GDSII v6.0) + _CBOM.yaml-ld\n• Verified by kicad-happy: 4/4 Routed Nets, 0 Unrouted, 0 Cross-Analysis Errors&quot;]
+        Files[&quot;Per-Application Artifacts in src/signals/kicad/semi_dirac/&lt;br/&gt;• .kicad_mod (Footprint) + .kicad_sch (Schematic) + .kicad_pcb (Routed PCB)&lt;br/&gt;• .kicad_vol (3D Holographic Splines) + .gds (GDSII v6.0) + _CBOM.yaml-ld&lt;br/&gt;• Verified by kicad-happy: 4/4 Routed Nets, 0 Unrouted, 0 Cross-Analysis Errors&quot;]
     end
 
     W405 --&gt; App1

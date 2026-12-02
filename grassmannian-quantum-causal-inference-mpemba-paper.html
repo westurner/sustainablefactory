@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -771,20 +771,20 @@ If a reader only needs <strong>classical DAG causal discovery</strong> (e.g., re
 <pre  class="mermaid">
         flowchart TD
     subgraph DAG[&quot;1. Classical DAG &amp; Plabic Causal Networks: Gr_&gt;=0(k, n)&quot;]
-        Transfer[&quot;Nilpotent Direct-Effect Matrix W (W^(h+1) = 0)\nTotal Causal Transfer T = (I - W)^(-1) = I + W T\nGuarded Mediator Subdivision: w = s * (w/s)&quot;]
-        Trek[&quot;LGV &amp; Trek Rule for k-Input -&gt; k-Output Minors det T_{A,B}\n• Unconfounded Disjoint Paths: det T_{A,B} &gt; 0 (Interior of Gr_&gt;0(k,n))\n• Shared Confounder / Mediator Bottleneck (m &lt; k): det T_{A,B} = 0\n  (Boundary Schubert / Positroid Cell: singleHubRepresentative_det = 0)&quot;]
-        DoCalc[&quot;Pearl's do(X := x) Intervention as Incoming-Edge Surgery\nC_obs = d + b (Direct + Backdoor Trek) -&gt; C_do = d (Pure Causal Effect)&quot;]
+        Transfer[&quot;Nilpotent Direct-Effect Matrix W (W^(h+1) = 0)&lt;br/&gt;Total Causal Transfer T = (I - W)^(-1) = I + W T&lt;br/&gt;Guarded Mediator Subdivision: w = s * (w/s)&quot;]
+        Trek[&quot;LGV &amp; Trek Rule for k-Input -&gt; k-Output Minors det T_{A,B}&lt;br/&gt;• Unconfounded Disjoint Paths: det T_{A,B} &gt; 0 (Interior of Gr_&gt;0(k,n))&lt;br/&gt;• Shared Confounder / Mediator Bottleneck (m &lt; k): det T_{A,B} = 0&lt;br/&gt;  (Boundary Schubert / Positroid Cell: singleHubRepresentative_det = 0)&quot;]
+        DoCalc[&quot;Pearl's do(X := x) Intervention as Incoming-Edge Surgery&lt;br/&gt;C_obs = d + b (Direct + Backdoor Trek) -&gt; C_do = d (Pure Causal Effect)&quot;]
         Transfer --&gt; Trek --&gt; DoCalc
     end
 
     subgraph Lightcone[&quot;2. Relativistic &amp; DDF Lightcone Causality: Gr_C(2,4)&quot;]
-        Cone[&quot;Penrose Klein Quadric &amp; DDF Second-Sound Characteristic Cone\nM_cone = ddfThermalGr24Matrix(β, θ) with β = v / c\nPlücker Product |w_A^C|² |w_B^C|² = 1 - β²\n• Timelike Causal (|β| &lt; 1): &gt; 0\n• Null Horizon (|β| = 1): = 0\n• Spacelike Acausal (|β| &gt; 1): &lt; 0&quot;]
+        Cone[&quot;Penrose Klein Quadric &amp; DDF Second-Sound Characteristic Cone&lt;br/&gt;M_cone = ddfThermalGr24Matrix(β, θ) with β = v / c&lt;br/&gt;Plücker Product |w_A^C|² |w_B^C|² = 1 - β²&lt;br/&gt;• Timelike Causal (|β| &lt; 1): &gt; 0&lt;br/&gt;• Null Horizon (|β| = 1): = 0&lt;br/&gt;• Spacelike Acausal (|β| &gt; 1): &lt; 0&quot;]
     end
 
     subgraph QuantumCausal[&quot;3. Quantum Causal Models &amp; Indefinite Causal Order&quot;]
-        Choi[&quot;Choi-Jamiołkowski Process Subspaces\nRank-k Quantum Instrument V: H_in -&gt; H_out\nSubspace in Gr_C(k, d_in * d_out)\ndim_R Gr_C(4, 16) = 96 (Two-Qubit Unitary Channels)&quot;]
-        Switch[&quot;Quantum Switch (A ≺ B) + (B ≺ A) on Gr_C(2,4)\nE_+ = (1/4)||{U_A, U_B}ψ||² (Anticommutator)\nE_- = (1/4)||[U_B, U_A]ψ||² (Commutator)\nPlücker Ratio |w_B^C|² / |w_A^C|² = E_- / E_+&quot;]
-        MpembaProj[&quot;Strong Mpemba &amp; Counterfactual Abduction\nOrthogonal Projection P_{⊥ v_2} onto Fast Liouvillian Subspace\n(a_{2,hot} = 0 in Gr_R(N-1, N))&quot;]
+        Choi[&quot;Choi-Jamiołkowski Process Subspaces&lt;br/&gt;Rank-k Quantum Instrument V: H_in -&gt; H_out&lt;br/&gt;Subspace in Gr_C(k, d_in * d_out)&lt;br/&gt;dim_R Gr_C(4, 16) = 96 (Two-Qubit Unitary Channels)&quot;]
+        Switch[&quot;Quantum Switch (A ≺ B) + (B ≺ A) on Gr_C(2,4)&lt;br/&gt;E_+ = (1/4)||{U_A, U_B}ψ||² (Anticommutator)&lt;br/&gt;E_- = (1/4)||[U_B, U_A]ψ||² (Commutator)&lt;br/&gt;Plücker Ratio |w_B^C|² / |w_A^C|² = E_- / E_+&quot;]
+        MpembaProj[&quot;Strong Mpemba &amp; Counterfactual Abduction&lt;br/&gt;Orthogonal Projection P_{⊥ v_2} onto Fast Liouvillian Subspace&lt;br/&gt;(a_{2,hot} = 0 in Gr_R(N-1, N))&quot;]
         Choi --&gt; Switch --&gt; MpembaProj
     end
 

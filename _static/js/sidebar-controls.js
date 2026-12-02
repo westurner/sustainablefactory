@@ -3,10 +3,22 @@
 
     var storagePrefix = 'wrd-sphinx-theme-sidebar-';
     var themeStorageKey = 'wrd-sphinx-theme-color-mode';
+    var widenTablesStorageKey = 'wrd-sphinx-theme-widen-all-tables';
     var darkThemeMediaQuery = '(prefers-color-scheme: dark)';
     var darkThemeMediaRules = [];
     var themePreference = 'system';
     var collapsedWidth = 32;
+    var displaySettings = [
+        { key: 'width', label: 'Width', defaultValue: 'wide',
+            options: ['Full', 'Wide', 'Middle', 'Narrow'] },
+        { key: 'alignment', label: 'Content alignment', defaultValue: 'left',
+            options: ['Left', 'Center', 'Right'] },
+        { key: 'line-height', label: 'Line-height', defaultValue: 'middle',
+            options: ['Wide', 'Middle', 'Compact'] },
+        { key: 'font-size', label: 'Font size', defaultValue: 'medium',
+            options: ['Small', 'Medium', 'Large', 'X-large'] }
+    ];
+    var displayPreferences = {};
 
     function readStorage(key) {
         try {
@@ -70,6 +82,9 @@
         }
 
         if (persist) writeStorage(themeStorageKey, mode);
+        document.querySelectorAll('[data-theme-selector]').forEach(function(select) {
+            select.value = mode;
+        });
     }
 
     function addThemeSelector(settingsPanel) {
@@ -81,6 +96,7 @@
 
         var select = document.createElement('select');
         select.setAttribute('data-theme-selector', '');
+        select.setAttribute('aria-label', 'Theme');
         [
             { value: 'system', label: 'System' },
             { value: 'light', label: 'Light' },
@@ -100,6 +116,80 @@
         label.appendChild(select);
         settingsPanel.appendChild(label);
     }
+
+    function setDisplayPreference(setting, value, persist) {
+        displayPreferences[setting.key] = value;
+        document.documentElement.setAttribute('data-theme-reader-' + setting.key, value);
+        document.querySelectorAll('[data-theme-reader-setting="' + setting.key + '"]').forEach(function(button) {
+            button.setAttribute('aria-pressed', String(button.getAttribute('data-value') === value));
+        });
+        if (persist) writeStorage('wrd-sphinx-theme-reader-' + setting.key, value);
+    }
+
+    function addDisplaySettings(settingsPanel) {
+        if (settingsPanel.querySelector('[data-theme-reader-setting]')) return;
+        displaySettings.forEach(function(setting) {
+            var group = document.createElement('div');
+            group.className = 'theme-settings-display-group';
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', setting.label);
+            var label = document.createElement('span');
+            label.className = 'theme-settings-display-label';
+            label.textContent = setting.label;
+            group.appendChild(label);
+            var options = document.createElement('div');
+            options.className = 'theme-settings-display-options';
+            setting.options.forEach(function(option) {
+                var value = option.toLowerCase();
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = option;
+                button.setAttribute('data-theme-reader-setting', setting.key);
+                button.setAttribute('data-value', value);
+                button.setAttribute('aria-pressed', String(displayPreferences[setting.key] === value));
+                button.addEventListener('click', function() {
+                    setDisplayPreference(setting, value, true);
+                });
+                options.appendChild(button);
+            });
+            group.appendChild(options);
+            settingsPanel.appendChild(group);
+        });
+    }
+
+    function setWidenAllTables(enabled, persist) {
+        document.documentElement.setAttribute('data-theme-widen-all-tables', String(enabled));
+        document.querySelectorAll('[data-widen-all-tables]').forEach(function(checkbox) {
+            checkbox.checked = enabled;
+        });
+        if (persist) writeStorage(widenTablesStorageKey, String(enabled));
+    }
+
+    function addTableSettings(settingsPanel) {
+        if (settingsPanel.querySelector('[data-widen-all-tables]')) return;
+        var label = document.createElement('label');
+        label.className = 'theme-settings-link';
+        var checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.setAttribute('data-widen-all-tables', '');
+        checkbox.checked = document.documentElement.getAttribute('data-theme-widen-all-tables') === 'true';
+        checkbox.addEventListener('change', function() {
+            setWidenAllTables(checkbox.checked, true);
+        });
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode('Widen all tables'));
+        settingsPanel.appendChild(label);
+    }
+
+    setWidenAllTables(readStorage(widenTablesStorageKey) === 'true', false);
+
+    displaySettings.forEach(function(setting) {
+        var saved = readStorage('wrd-sphinx-theme-reader-' + setting.key);
+        var supported = setting.options.some(function(option) {
+            return option.toLowerCase() === saved;
+        });
+        setDisplayPreference(setting, supported ? saved : setting.defaultValue, false);
+    });
 
     collectDarkThemeMediaRules();
     setThemePreference(readStorage(themeStorageKey), false);
@@ -129,30 +219,56 @@
 
         var navigation = document.querySelector('#navbar-top ul.navbar-nav.navbar-right') ||
             document.querySelector('#navbar-top ul.nav');
-        var settingsPanel = navigation ? navigation.querySelector('.theme-settings-panel') : null;
-        if (navigation && !settingsPanel) {
-            var menuItem = document.createElement('li');
+        function addSettingsMenu(parent, tagName) {
+            if (!parent || parent.querySelector('.theme-settings-menu')) return;
+            var menuItem = document.createElement(tagName);
             menuItem.className = 'theme-settings-menu';
 
             var details = document.createElement('details');
             var summary = document.createElement('summary');
-            summary.textContent = 'Settings';
+            var twistie = document.createElement('span');
+            twistie.className = 'theme-settings-twistie';
+            twistie.setAttribute('aria-hidden', 'true');
+            if (tagName === 'div') {
+                var heading = document.createElement('h3');
+                //var gear = document.createElement('span');
+                //gear.className = 'theme-settings-gear';
+                //gear.setAttribute('aria-hidden', 'true');
+                //gear.textContent = '\u2699\uFE0F';
+                heading.appendChild(twistie);
+                heading.appendChild(document.createTextNode('Settings'));
+                //heading.appendChild(gear);
+                summary.appendChild(heading);
+            } else {
+                summary.appendChild(twistie);
+                summary.appendChild(document.createTextNode(' Settings'));
+            }
             details.appendChild(summary);
 
-            settingsPanel = document.createElement('div');
+            var settingsPanel = document.createElement('div');
             settingsPanel.className = 'theme-settings-panel';
             settingsPanel.setAttribute('role', 'group');
-            settingsPanel.setAttribute('aria-label', 'Sidebar visibility');
+            settingsPanel.setAttribute('aria-label', 'Settings');
             details.appendChild(settingsPanel);
             menuItem.appendChild(details);
-            navigation.appendChild(menuItem);
+            parent.appendChild(menuItem);
 
-            summary.addEventListener('keydown', function(event) {
+            details.addEventListener('keydown', function(event) {
                 if (event.key === 'Escape') {
                     details.open = false;
+                    summary.focus();
                 }
             });
         }
+        addSettingsMenu(navigation, 'li');
+        var leftSidebar = sidebars.find(function(sidebar) {
+            return Array.prototype.indexOf.call(row.children, sidebar) <
+                Array.prototype.indexOf.call(row.children, content);
+        });
+        if (leftSidebar) addSettingsMenu(leftSidebar.querySelector('.sidebar'), 'div');
+        var settingsPanels = Array.prototype.slice.call(
+            document.querySelectorAll('.theme-settings-panel')
+        );
 
         var states = [];
         var contentIndex = Array.prototype.indexOf.call(row.children, content);
@@ -181,7 +297,7 @@
                 width: width,
                 open: true,
                 handle: null,
-                toggleButton: null,
+                toggleButtons: [],
                 drag: null,
                 ignoreNextClick: false
             };
@@ -197,15 +313,17 @@
             sidebar.appendChild(handle);
             state.handle = handle;
 
-            var toggleButton;
-            if (settingsPanel) {
-                toggleButton = document.createElement('button');
+            settingsPanels.forEach(function(settingsPanel) {
+                var toggleButton = document.createElement('button');
                 toggleButton.type = 'button';
                 toggleButton.setAttribute('data-theme-sidebar-toggle', side);
                 toggleButton.setAttribute('aria-controls', sidebar.id);
                 settingsPanel.appendChild(toggleButton);
-                state.toggleButton = toggleButton;
-            }
+                state.toggleButtons.push(toggleButton);
+                toggleButton.addEventListener('click', function() {
+                    setOpen(!state.open, true);
+                });
+            });
 
             function setWidth(nextWidth, persist) {
                 var maxWidth = Math.min(520, Math.max(180, row.clientWidth - 340));
@@ -224,10 +342,10 @@
                 );
                 if (sidebarContent) sidebarContent.setAttribute('aria-hidden', String(!open));
                 handle.setAttribute('aria-expanded', String(open));
-                if (toggleButton) {
+                state.toggleButtons.forEach(function(toggleButton) {
                     toggleButton.textContent = (open ? 'Hide ' : 'Show ') + side + ' sidebar';
                     toggleButton.setAttribute('aria-pressed', String(open));
-                }
+                });
                 if (persist) writeStorage(openKey, String(open));
             }
 
@@ -237,12 +355,6 @@
 
             var savedOpen = readStorage(openKey);
             setOpen(savedOpen === null ? !isMobile() : savedOpen === 'true', false);
-
-            if (toggleButton) {
-                toggleButton.addEventListener('click', function() {
-                    setOpen(!state.open, true);
-                });
-            }
 
             handle.addEventListener('pointerdown', function(event) {
                 if (isMobile()) return;
@@ -306,7 +418,12 @@
             });
         });
 
-        if (settingsPanel) addThemeSelector(settingsPanel);
+        settingsPanels.forEach(function(settingsPanel) {
+            addThemeSelector(settingsPanel);
+            addDisplaySettings(settingsPanel);
+            addTableSettings(settingsPanel);
+            if (window.initLinkSettings) window.initLinkSettings(settingsPanel);
+        });
 
         window.addEventListener('resize', function() {
             states.forEach(function(state) {

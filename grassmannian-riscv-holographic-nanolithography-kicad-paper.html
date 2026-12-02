@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -697,18 +697,18 @@ We resolve six mathematical and spectroscopic gaps in the chat’s 3-zone SFG le
 <pre  class="mermaid">
         flowchart TD
     subgraph LaserEngine[&quot;1. Dual-Wavelength Vectorial Laser Engine (405 nm + 532 nm)&quot;]
-        UV405[&quot;405 nm CW / Femtosecond Excitation Beam\n• q = 1/2 Azimuthal polyCBD Bragg Plate → Radial Polarization\n• High-NA (1.4) Debye–Wolf Focus → Longitudinal E_z = 2 E₀ sin θ\n• ENZ Horizon Amplification (50×–200×) in rGO-polyCBD-SS-Lignin&quot;]
-        GR532[&quot;532 nm Green Coaxial Beam (3 Roles)\n1. Helical Doughnut (σ·ℓ = +1, E_z = 0 on axis): Thermal-STED Depletion (ζ_532 = 63)\n2. Pulsed Laser Compression Shock (LCS): Imprints d_Bragg = 167.3 nm Green Mirrors\n3. Homodyne Fiducial Probe: Inter-Flash Thermal Expansion Registration&quot;]
+        UV405[&quot;405 nm CW / Femtosecond Excitation Beam&lt;br/&gt;• q = 1/2 Azimuthal polyCBD Bragg Plate → Radial Polarization&lt;br/&gt;• High-NA (1.4) Debye–Wolf Focus → Longitudinal E_z = 2 E₀ sin θ&lt;br/&gt;• ENZ Horizon Amplification (50×–200×) in rGO-polyCBD-SS-Lignin&quot;]
+        GR532[&quot;532 nm Green Coaxial Beam (3 Roles)&lt;br/&gt;1. Helical Doughnut (σ·ℓ = +1, E_z = 0 on axis): Thermal-STED Depletion (ζ_532 = 63)&lt;br/&gt;2. Pulsed Laser Compression Shock (LCS): Imprints d_Bragg = 167.3 nm Green Mirrors&lt;br/&gt;3. Homodyne Fiducial Probe: Inter-Flash Thermal Expansion Registration&quot;]
     end
 
     subgraph VolumetricEDA[&quot;2. Volumetric KiCAD (.kicad_vol) &amp; GDSII (.gds) Synthesis (cannon_mask_cad.rs)&quot;]
-        Mat5[&quot;5 Synthesized Carbon / Polymer Material Phases\n• Layer 10: n_lig (n-type N-LIG sp² graphene logic &amp; wires, w_STED = 18.08 nm)\n• Layer 11: s_lig (p-type S-LIG complementary gates, 1.4 nm p-n junction)\n• Layer 12: sp3_diamond (5.5 eV insulator &amp; ballistic phonon heat siphon)\n• Layer 13: o_cnt (High-k O-CNT crosstalk shield &amp; Sendust core)\n• Layer 14: polycbd_bragg (Chiral Bragg waveguides &amp; 532 nm clock mirrors)&quot;]
-        DRC[&quot;Metric Interference DRC &amp; Orthogonal Flash Decomposition\n• Single-Flash Hazard: (A₁ + A₂)² = 2.56 &gt; A_sp3 = 2.0 (Unintended Diamond Wall!)\n• Orthogonal 6-Flash Schedule: max(A₁², A₂²) = 0.64 &lt; 2.0 (0 Hazards)&quot;]
+        Mat5[&quot;5 Synthesized Carbon / Polymer Material Phases&lt;br/&gt;• Layer 10: n_lig (n-type N-LIG sp² graphene logic &amp; wires, w_STED = 18.08 nm)&lt;br/&gt;• Layer 11: s_lig (p-type S-LIG complementary gates, 1.4 nm p-n junction)&lt;br/&gt;• Layer 12: sp3_diamond (5.5 eV insulator &amp; ballistic phonon heat siphon)&lt;br/&gt;• Layer 13: o_cnt (High-k O-CNT crosstalk shield &amp; Sendust core)&lt;br/&gt;• Layer 14: polycbd_bragg (Chiral Bragg waveguides &amp; 532 nm clock mirrors)&quot;]
+        DRC[&quot;Metric Interference DRC &amp; Orthogonal Flash Decomposition&lt;br/&gt;• Single-Flash Hazard: (A₁ + A₂)² = 2.56 &gt; A_sp3 = 2.0 (Unintended Diamond Wall!)&lt;br/&gt;• Orthogonal 6-Flash Schedule: max(A₁², A₂²) = 0.64 &lt; 2.0 (0 Hazards)&quot;]
     end
 
     subgraph RISCV[&quot;3. Synthesized Carbon RISC-V Processors (Cloned in src/)&quot;]
-        CVA6[&quot;CVA6 / CHERI-CVA6 (6-Stage Linux RV64GC + RVY v0.9.3)\nPC_GEN → IF (ITLB/PTW) → ID → ISSUE (Scoreboard) → EX (ALU/FPU/LSU/CHERI) → COMMIT\nRuns Linux, OCI LayerVirt Btrfs Snapshots, &amp; ansiblers WASM Control Loops&quot;]
-        IBEX[&quot;lowRISC Ibex (3-Stage RV32IMCB + CHERIoT + 1oo2 Lockstep)\nIF → ID/EX (ibex_cheriot_ex.sv + ibex_trvk.sv) → WB (ibex_lockstep.sv)\nExecutes 150 μs SIL-4 Deterministic MHD Pinch Handover &amp; SafeHalt&quot;]
+        CVA6[&quot;CVA6 / CHERI-CVA6 (6-Stage Linux RV64GC + RVY v0.9.3)&lt;br/&gt;PC_GEN → IF (ITLB/PTW) → ID → ISSUE (Scoreboard) → EX (ALU/FPU/LSU/CHERI) → COMMIT&lt;br/&gt;Runs Linux, OCI LayerVirt Btrfs Snapshots, &amp; ansiblers WASM Control Loops&quot;]
+        IBEX[&quot;lowRISC Ibex (3-Stage RV32IMCB + CHERIoT + 1oo2 Lockstep)&lt;br/&gt;IF → ID/EX (ibex_cheriot_ex.sv + ibex_trvk.sv) → WB (ibex_lockstep.sv)&lt;br/&gt;Executes 150 μs SIL-4 Deterministic MHD Pinch Handover &amp; SafeHalt&quot;]
     end
 
     UV405 --&gt; Mat5

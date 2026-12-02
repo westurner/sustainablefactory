@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -660,21 +660,21 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart TB
     subgraph Gaps[&quot;RH Gaps &amp; Carleman Regularization&quot;]
-        O1[&quot;RHGaps.lean (Block 008)\ndBN collision, Erdős ∑1/p = ∞,\nCayley/Li, Jensen-2, Kato–Rellich&quot;]
-        O2[&quot;RemainingGaps.lean (Block 009)\nCarleman det_2 (σ &gt; 1/2),\nArchimedean deficiency indices&quot;]
-        O3[&quot;CarlemanWeierstrass.lean (Block 010)\nOrder-k E_k(z), det_2 anomaly,\ncritical-line det_3 ≠ 0 (∑p^-3/2 &lt; ∞)&quot;]
+        O1[&quot;RHGaps.lean (Block 008)&lt;br/&gt;dBN collision, Erdős ∑1/p = ∞,&lt;br/&gt;Cayley/Li, Jensen-2, Kato–Rellich&quot;]
+        O2[&quot;RemainingGaps.lean (Block 009)&lt;br/&gt;Carleman det_2 (σ &gt; 1/2),&lt;br/&gt;Archimedean deficiency indices&quot;]
+        O3[&quot;CarlemanWeierstrass.lean (Block 010)&lt;br/&gt;Order-k E_k(z), det_2 anomaly,&lt;br/&gt;critical-line det_3 ≠ 0 (∑p^-3/2 &lt; ∞)&quot;]
     end
 
     subgraph Bundle[&quot;Central Extension &amp; Segal–Wilson Det* Bundle&quot;]
-        D1[&quot;SchwingerCocycle.lean (Block 011)\nIsHS, GL_2^res, Jacobi identity,\nω(S^-1, S) = -1&quot;]
-        D2[&quot;DeterminantBundle.lean (Block 014)\n1 → C* → GL̂_(2)^0 → GL_(2)^0 → 1,\nDet* → Gr_(2)^0(H), segalWilson_tau_bigCell&quot;]
-        D3[&quot;BigCellCocycle.lean &amp; SegalWilsonGr24.lean\n(Blocks 015–016)\nBig-cell splitting, det_Fr = τ_U / p_23&quot;]
+        D1[&quot;SchwingerCocycle.lean (Block 011)&lt;br/&gt;IsHS, GL_2^res, Jacobi identity,&lt;br/&gt;ω(S^-1, S) = -1&quot;]
+        D2[&quot;DeterminantBundle.lean (Block 014)&lt;br/&gt;1 → C* → GL̂_(2)^0 → GL_(2)^0 → 1,&lt;br/&gt;Det* → Gr_(2)^0(H), segalWilson_tau_bigCell&quot;]
+        D3[&quot;BigCellCocycle.lean &amp; SegalWilsonGr24.lean&lt;br/&gt;(Blocks 015–016)&lt;br/&gt;Big-cell splitting, det_Fr = τ_U / p_23&quot;]
     end
 
     subgraph Weil[&quot;L¹(ℝ) Weil Positivity &amp; RiemannSpectral Bridge&quot;]
-        W1[&quot;WeilPositivity.lean &amp; WeilGaussianL1.lean\n(Blocks 013, 017)\nL¹(ℝ) shifted Gaussians ↔ AllRealZeros\n(-4π m(z_0) &lt; 0 off-line witness)&quot;]
-        W2[&quot;RiemannSpectralBridge.lean\nFormal Lean 4 bridge linking\nSignals.RiemannSpectral ↔ SatoGrassmannian&quot;]
-        W3[&quot;Pending.lean\nSatoRiemannSpectralPendingBoundary\n(4 open RH bridges + FredholmDetTheory)&quot;]
+        W1[&quot;WeilPositivity.lean &amp; WeilGaussianL1.lean&lt;br/&gt;(Blocks 013, 017)&lt;br/&gt;L¹(ℝ) shifted Gaussians ↔ AllRealZeros&lt;br/&gt;(-4π m(z_0) &lt; 0 off-line witness)&quot;]
+        W2[&quot;RiemannSpectralBridge.lean&lt;br/&gt;Formal Lean 4 bridge linking&lt;br/&gt;Signals.RiemannSpectral ↔ SatoGrassmannian&quot;]
+        W3[&quot;Pending.lean&lt;br/&gt;SatoRiemannSpectralPendingBoundary&lt;br/&gt;(4 open RH bridges + FredholmDetTheory)&quot;]
     end
 
     O1 --&gt; O2 --&gt; O3 --&gt; W2

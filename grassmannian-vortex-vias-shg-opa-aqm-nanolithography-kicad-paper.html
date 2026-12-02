@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -658,9 +658,9 @@ To lock the doubly resonant <code class="docutils literal notranslate"><span cla
 <pre  class="mermaid">
         flowchart LR
     subgraph ViaTypes[&quot;3D Inter-Layer Topological Via Primitives&quot;]
-        VV[&quot;1. Helical VortexVia (1-to-1 Vertical + OAM Step)\n• 3D Corkscrew Spline: (R cos(2πΔℓ z/h), R sin(2πΔℓ z/h), z)\n• Deterministic OAM Mode Step: ℓ_out = ℓ_in + Δℓ (Δℓ = ±1, ±2)\n• Helical Arc Factor: L_arc² = h² + (2π R Δℓ)² &gt; h²&quot;]
-        SV[&quot;2. C8 StarVia (1-to-8 Zero-Twist Symmetric Hub)\n• 8-Fold C8 Radial Symmetry at 45° Intervals (Δℓ = 0)\n• Suppresses 90° Manhattan Corner Radiation by &gt; 40 dB\n• Equal-Phase Clock &amp; Syndrome Ancilla Distribution&quot;]
-        SVV[&quot;3. 8-Branch StarVortexVia (1-to-8 Helical OAM Mode-Sorter)\n• Central Helical VortexVia Core + 8 C8 Radial Whispering-Gallery Arms\n• Simultaneous Inter-Layer Broadcast + OAM Demux (ℓ_m = ℓ_0 + m)\n• Connects Layer-k Soliton Bus to Layer-(k+1) SHG-OPA &amp; QRAM Banks&quot;]
+        VV[&quot;1. Helical VortexVia (1-to-1 Vertical + OAM Step)&lt;br/&gt;• 3D Corkscrew Spline: (R cos(2πΔℓ z/h), R sin(2πΔℓ z/h), z)&lt;br/&gt;• Deterministic OAM Mode Step: ℓ_out = ℓ_in + Δℓ (Δℓ = ±1, ±2)&lt;br/&gt;• Helical Arc Factor: L_arc² = h² + (2π R Δℓ)² &gt; h²&quot;]
+        SV[&quot;2. C8 StarVia (1-to-8 Zero-Twist Symmetric Hub)&lt;br/&gt;• 8-Fold C8 Radial Symmetry at 45° Intervals (Δℓ = 0)&lt;br/&gt;• Suppresses 90° Manhattan Corner Radiation by &gt; 40 dB&lt;br/&gt;• Equal-Phase Clock &amp; Syndrome Ancilla Distribution&quot;]
+        SVV[&quot;3. 8-Branch StarVortexVia (1-to-8 Helical OAM Mode-Sorter)&lt;br/&gt;• Central Helical VortexVia Core + 8 C8 Radial Whispering-Gallery Arms&lt;br/&gt;• Simultaneous Inter-Layer Broadcast + OAM Demux (ℓ_m = ℓ_0 + m)&lt;br/&gt;• Connects Layer-k Soliton Bus to Layer-(k+1) SHG-OPA &amp; QRAM Banks&quot;]
     end
 
     VV --&gt; SVV

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -692,17 +692,17 @@ Projecting from bulk depth <span class="math notranslate nohighlight">\(z_c &gt;
 <pre  class="mermaid">
         flowchart LR
     subgraph Voxel3D[&quot;3D Voxel: NormedTensorGaussianSplat3D&quot;]
-        V[&quot;(x_c, y_c, z_c)\nVariances (σ₁², σ₂², σ₃²)&quot;]
+        V[&quot;(x_c, y_c, z_c)&lt;br/&gt;Variances (σ₁², σ₂², σ₃²)&quot;]
     end
 
     subgraph TwistorPair[&quot;Dual Gr_C(2,4) Twistor Channels&quot;]
-        Mlat[&quot;Lateral Twistor M_lat ∈ Gr_C(2,4)\nδ_lat = (σ₁² - σ₂²) / (σ₁² + σ₂²)\nDepth-Invariant under s = f / z_c!&quot;]
-        Mdep[&quot;Depth Twistor M_depth ∈ Gr_C(2,4)\nδ_depth = (σ₁² + σ₂² - σ₃²) / (σ₁² + σ₂² + σ₃²)\nR_depth = |w_A^C|² / |w_B^C|² = (σ₁² + σ₂²) / σ₃²&quot;]
+        Mlat[&quot;Lateral Twistor M_lat ∈ Gr_C(2,4)&lt;br/&gt;δ_lat = (σ₁² - σ₂²) / (σ₁² + σ₂²)&lt;br/&gt;Depth-Invariant under s = f / z_c!&quot;]
+        Mdep[&quot;Depth Twistor M_depth ∈ Gr_C(2,4)&lt;br/&gt;δ_depth = (σ₁² + σ₂² - σ₃²) / (σ₁² + σ₂² + σ₃²)&lt;br/&gt;R_depth = |w_A^C|² / |w_B^C|² = (σ₁² + σ₂²) / σ₃²&quot;]
     end
 
     subgraph Reconstruction[&quot;Exact 3D Tomographic Inversion&quot;]
-        InvS3[&quot;σ₃² = Tr Σ_ortho / R_depth\nTr Σ_3D = Tr Σ_ortho (1 + 1/R_depth)\ndet Σ_3D = det Σ_ortho · (Tr Σ_ortho / R_depth)&quot;]
-        InvZ[&quot;z_c² = f² (Tr Σ_ortho / Tr Σ_persp)\n= f² (Q_core,2D^persp / Q_core,2D^ortho)&quot;]
+        InvS3[&quot;σ₃² = Tr Σ_ortho / R_depth&lt;br/&gt;Tr Σ_3D = Tr Σ_ortho (1 + 1/R_depth)&lt;br/&gt;det Σ_3D = det Σ_ortho · (Tr Σ_ortho / R_depth)&quot;]
+        InvZ[&quot;z_c² = f² (Tr Σ_ortho / Tr Σ_persp)&lt;br/&gt;= f² (Q_core,2D^persp / Q_core,2D^ortho)&quot;]
         InvBohm[&quot;Q_core,3D = Q_core,2D^ortho + (ℏ²/4m)(R_depth / Tr Σ_ortho)&quot;]
     end
 

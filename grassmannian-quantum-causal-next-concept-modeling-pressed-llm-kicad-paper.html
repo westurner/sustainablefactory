@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -710,21 +710,21 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart LR
     subgraph Paradigms[&quot;1. Three Classical Text Generation Paradigms&quot;]
-        AR[&quot;Autoregressive (AR)\n• 1 token per step (L sequential steps)\n• Supports KV cache, high quality\n• Bottleneck: L sequential 1T-weight fetches&quot;]
-        DLM[&quot;Diffusion Language Models (MDLM, DUO)\n• Parallel token refinement across T steps\n• Processes full length L at every step\n• Bottleneck: No KV cache, T=64..1024 NFE,\n  4-5x more training tokens (66B-500B+)&quot;]
-        NCM[&quot;Next-Concept Modeling (NCM, arXiv:2610.14162)\n• Stage 1: Multiscale Residual VQ-VAE (K &lt;&lt; L levels)\n  l_1 &lt; l_2 &lt; ... &lt; l_K = L with nested dropout\n• Stage 2: Block-diagonal transformer predicts\n  all l_k codes in level k in parallel from z_hat^(k-1)\n• Result: 10-31x faster, 4-16x fewer NFE&quot;]
+        AR[&quot;Autoregressive (AR)&lt;br/&gt;• 1 token per step (L sequential steps)&lt;br/&gt;• Supports KV cache, high quality&lt;br/&gt;• Bottleneck: L sequential 1T-weight fetches&quot;]
+        DLM[&quot;Diffusion Language Models (MDLM, DUO)&lt;br/&gt;• Parallel token refinement across T steps&lt;br/&gt;• Processes full length L at every step&lt;br/&gt;• Bottleneck: No KV cache, T=64..1024 NFE,&lt;br/&gt;  4-5x more training tokens (66B-500B+)&quot;]
+        NCM[&quot;Next-Concept Modeling (NCM, arXiv:2610.14162)&lt;br/&gt;• Stage 1: Multiscale Residual VQ-VAE (K &lt;&lt; L levels)&lt;br/&gt;  l_1 &lt; l_2 &lt; ... &lt; l_K = L with nested dropout&lt;br/&gt;• Stage 2: Block-diagonal transformer predicts&lt;br/&gt;  all l_k codes in level k in parallel from z_hat^(k-1)&lt;br/&gt;• Result: 10-31x faster, 4-16x fewer NFE&quot;]
     end
 
     subgraph QCINCM[&quot;2. Our Quantum Causal &amp; Pressed-LHAT Synthesis (QCI-NCM)&quot;]
-        SCM[&quot;3-Rung Pearl / Giarmatzi-Costa SCM\n• Fine residual u_fine = z - z_hat^(k_0) is abduced state\n• Conditioning corruption = do-deconfounding\n• Tautological Flag Bundle Fl(l_1,...,l_K; L)&quot;]
-        VRC[&quot;Gr_C(2,4) / Pole-Free VRC Plücker Coupling\n• Solves intra-level independence I(r_k^i : r_k^j)=0\n• Destructive x_X = -1 excludes conflicting\n  Sudoku / entity pairs in 1 parallel pass\n• 27,962.03x FLOP speedup (QCI-G-NCM)&quot;]
-        HW[&quot;Pressed 1T-LLM on LHAT + OAM QRAM\n• K Bragg depth layers = K residual codebooks\n• Scale-selective coarse/fine N-LIG/B-LIG LoRA\n• OAM-parallel MBR in K steps (vs. M_cand * K)&quot;]
+        SCM[&quot;3-Rung Pearl / Giarmatzi-Costa SCM&lt;br/&gt;• Fine residual u_fine = z - z_hat^(k_0) is abduced state&lt;br/&gt;• Conditioning corruption = do-deconfounding&lt;br/&gt;• Tautological Flag Bundle Fl(l_1,...,l_K; L)&quot;]
+        VRC[&quot;Gr_C(2,4) / Pole-Free VRC Plücker Coupling&lt;br/&gt;• Solves intra-level independence I(r_k^i : r_k^j)=0&lt;br/&gt;• Destructive x_X = -1 excludes conflicting&lt;br/&gt;  Sudoku / entity pairs in 1 parallel pass&lt;br/&gt;• 27,962.03x FLOP speedup (QCI-G-NCM)&quot;]
+        HW[&quot;Pressed 1T-LLM on LHAT + OAM QRAM&lt;br/&gt;• K Bragg depth layers = K residual codebooks&lt;br/&gt;• Scale-selective coarse/fine N-LIG/B-LIG LoRA&lt;br/&gt;• OAM-parallel MBR in K steps (vs. M_cand * K)&quot;]
         SCM --&gt; VRC --&gt; HW
     end
 
     AR --&gt; NCM
     DLM --&gt; NCM
-    NCM --&gt;|&quot;Resolve 4 causal &amp; hardware\nbottlenecks via QCI + LHAT&quot;| QCINCM
+    NCM --&gt;|&quot;Resolve 4 causal &amp; hardware&lt;br/&gt;bottlenecks via QCI + LHAT&quot;| QCINCM
     </pre><section id="mathematical-formulation-of-ncm-kumbong-et-al-2026">
 <h3>1.1 Mathematical Formulation of <code class="docutils literal notranslate"><span class="pre">NCM</span></code> (<code class="docutils literal notranslate"><span class="pre">Kumbong</span> <span class="pre">et</span> <span class="pre">al.</span> <span class="pre">2026</span></code>)<a class="headerlink" href="#mathematical-formulation-of-ncm-kumbong-et-al-2026" title="Link to this heading">¶</a></h3>
 <p>In <em>Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation</em> (<span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id131" title="Hermann Kumbong, Ishan S. Khare, Iddah Mlauzi, Andrew Woen, Charles Ding, E. Kelly Buchanan, Simran Arora, Azalia Mirhoseini, and Christopher Ré. Next-concept modeling: fast, parallel coarse-to-fine text generation. arXiv preprint arXiv:2610.14162, 2026. URL: https://arxiv.org/abs/2610.14162, doi:10.48550/arXiv.2610.14162.">Kumbong <em>et al.</em>, 2026</a>]</span>, <a class="reference internal" href="#ncm-kumbong2026"><code class="docutils literal notranslate"><span class="pre">arXiv:2610.14162</span></code></a>), Kumbong, Khare, Mlauzi, Woen, Ding, Buchanan, Arora, Mirhoseini, and Ré reformulate non-autoregressive language modeling around a two-stage coarse-to-fine discrete concept hierarchy:</p>
@@ -1063,19 +1063,19 @@ Projecting each level-<span class="math notranslate nohighlight">\(k\)</span> to
 <pre  class="mermaid">
         flowchart LR
     subgraph BraggVQ[&quot;Stage 1 (155 μm): Multiscale Residual VQ Bragg Stack&quot;]
-        Depth[&quot;LHAT 30-Layer Bragg Depth Cartridge\n• Depth Layer k = Codebook V_k + Upsampler R_k\n• Coherent Optical Pass Physically Sums\n  z_hat^(k) = Σ_{j=1}^k R_j(e_j(r_j))\n• Nested Dropout via 635 nm / AQM Depth Gate&quot;]
+        Depth[&quot;LHAT 30-Layer Bragg Depth Cartridge&lt;br/&gt;• Depth Layer k = Codebook V_k + Upsampler R_k&lt;br/&gt;• Coherent Optical Pass Physically Sums&lt;br/&gt;  z_hat^(k) = Σ_{j=1}^k R_j(e_j(r_j))&lt;br/&gt;• Nested Dropout via 635 nm / AQM Depth Gate&quot;]
     end
 
     subgraph ParallelGen[&quot;Stage 2 (155 μm): QCI-VRC Parallel Level Generator&quot;]
-        Gen[&quot;Pressed 1T-Parameter Ternary MVM + VRC Core\n• Predicts all l_k codes in parallel in 1 optical pass\n• Cuts 1024-token AR from 1024 -&gt; K=32 passes (32x)\n• x_X = -1 Plücker Destructive Constraint Filter&quot;]
+        Gen[&quot;Pressed 1T-Parameter Ternary MVM + VRC Core&lt;br/&gt;• Predicts all l_k codes in parallel in 1 optical pass&lt;br/&gt;• Cuts 1024-token AR from 1024 -&gt; K=32 passes (32x)&lt;br/&gt;• x_X = -1 Plücker Destructive Constraint Filter&quot;]
     end
 
     subgraph ScaleSteer[&quot;Stage 3 (155 μm): Scale-Selective N-LIG/B-LIG Steering&quot;]
-        Steer[&quot;Dual-Band Active LoRA Steering Mesh\n• Coarse Layers (k &lt;= k_0): α_c v_c steers global\n  causal plan, logic, &amp; safety (Base Subspace Z)\n• Fine Layers (k &gt; k_0): α_f v_f steers lexical\n  style &amp; syntax (Fiber Vector v in Z)&quot;]
+        Steer[&quot;Dual-Band Active LoRA Steering Mesh&lt;br/&gt;• Coarse Layers (k &lt;= k_0): α_c v_c steers global&lt;br/&gt;  causal plan, logic, &amp; safety (Base Subspace Z)&lt;br/&gt;• Fine Layers (k &gt; k_0): α_f v_f steers lexical&lt;br/&gt;  style &amp; syntax (Fiber Vector v in Z)&quot;]
     end
 
     subgraph OamMbr[&quot;Stage 4 (135 μm): OAM-Parallel MBR &amp; Ox-s-CNT Readout&quot;]
-        MBR[&quot;48-Mode OAM Parallel MBR + Ox-s-CNT Decoder\n• M_cand = 16 candidates multiplexed on l=1..16 OAM\n• 1-cycle QFT interference selects MBR centroid\n• K=8 optical steps total vs. 16*8 = 128 on GPU!&quot;]
+        MBR[&quot;48-Mode OAM Parallel MBR + Ox-s-CNT Decoder&lt;br/&gt;• M_cand = 16 candidates multiplexed on l=1..16 OAM&lt;br/&gt;• 1-cycle QFT interference selects MBR centroid&lt;br/&gt;• K=8 optical steps total vs. 16*8 = 128 on GPU!&quot;]
     end
 
     BraggVQ --&gt; ParallelGen --&gt; ScaleSteer --&gt; OamMbr

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -777,26 +777,26 @@ y_{\mathrm{meas}}(t) = \underbrace{y_{\mathrm{acoustic}}(t; \theta) + \rho_f\,U_
 <p>We now answer the central theoretical question directly: <strong>how does DDF fracture-based communication differ from <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> entanglement and wormholes, and why must the two never be conflated?</strong></p>
 <pre  class="mermaid">
         flowchart TB
-    subgraph Frac[&quot;1. DDF Fracture-Based Communication (HDDF Waveguide)\nLocal Contiguous Defect in 3D Ambient Space&quot;]
-        F1[&quot;Nucleation: Supercritical Shear\nDe = τ_relax γ̇ &gt; 1 ⇔ ℏ²ω² &lt; 0\nFTLE σ(x) &gt; σ_crit, Plaquette Jump 2πn&quot;]
-        F2[&quot;Topology &amp; Entanglement:\n• Contiguous 1D/2D crack/vortex path A → B\n• Zero EPR Entanglement: p_23 = 0, C_EPR² = 0\n• Zero ER Throat Area: A_ER = 0&quot;]
-        F3[&quot;Signaling &amp; Overload Behavior:\n• Standalone causal contrast Δy = 2 κ_DDF q_DDF &gt; 0\n• Classical quantum-fidelity floor F_q = 1/2\n• High power (τ_drive &gt; τ_crit) WIDENS fracture&quot;]
+    subgraph Frac[&quot;1. DDF Fracture-Based Communication (HDDF Waveguide)&lt;br/&gt;Local Contiguous Defect in 3D Ambient Space&quot;]
+        F1[&quot;Nucleation: Supercritical Shear&lt;br/&gt;De = τ_relax γ̇ &gt; 1 ⇔ ℏ²ω² &lt; 0&lt;br/&gt;FTLE σ(x) &gt; σ_crit, Plaquette Jump 2πn&quot;]
+        F2[&quot;Topology &amp; Entanglement:&lt;br/&gt;• Contiguous 1D/2D crack/vortex path A → B&lt;br/&gt;• Zero EPR Entanglement: p_23 = 0, C_EPR² = 0&lt;br/&gt;• Zero ER Throat Area: A_ER = 0&quot;]
+        F3[&quot;Signaling &amp; Overload Behavior:&lt;br/&gt;• Standalone causal contrast Δy = 2 κ_DDF q_DDF &gt; 0&lt;br/&gt;• Classical quantum-fidelity floor F_q = 1/2&lt;br/&gt;• High power (τ_drive &gt; τ_crit) WIDENS fracture&quot;]
         F1 --&gt; F2 --&gt; F3
     end
 
-    subgraph Worm[&quot;2. ER=EPR Entanglement / Wormhole Bridge\nNon-Local Bipartite Conifold Throat on Gr_C(2,4)&quot;]
-        W1[&quot;Nucleation: SU(4) Bell Entanglement\nZ_EPR = (I_2 | Ψ) ∈ Gr_C(2,4)\nDeformed Conifold det Ψ = p_23 = g_s N_c ≠ 0&quot;]
-        W2[&quot;Topology &amp; Entanglement:\n• No contiguous crack in ambient 3D medium\n• Strictly positive concurrence: C_EPR² = 4|p_23|² &gt; 0\n• Positive RT throat area: A_ER = 16 ℓ_P² S_max |p_23|² &gt; 0&quot;]
-        W3[&quot;Signaling &amp; Overload Behavior:\n• Unkeyed contrast is ZERO: ΔP_RX(g_GJW=0) = 0\n• Unit quantum fidelity F_q = 1 when GJW-unlocked\n• High power (E &gt; B_Bohm) COLLAPSES throat (F_net &gt; 0)&quot;]
+    subgraph Worm[&quot;2. ER=EPR Entanglement / Wormhole Bridge&lt;br/&gt;Non-Local Bipartite Conifold Throat on Gr_C(2,4)&quot;]
+        W1[&quot;Nucleation: SU(4) Bell Entanglement&lt;br/&gt;Z_EPR = (I_2 | Ψ) ∈ Gr_C(2,4)&lt;br/&gt;Deformed Conifold det Ψ = p_23 = g_s N_c ≠ 0&quot;]
+        W2[&quot;Topology &amp; Entanglement:&lt;br/&gt;• No contiguous crack in ambient 3D medium&lt;br/&gt;• Strictly positive concurrence: C_EPR² = 4|p_23|² &gt; 0&lt;br/&gt;• Positive RT throat area: A_ER = 16 ℓ_P² S_max |p_23|² &gt; 0&quot;]
+        W3[&quot;Signaling &amp; Overload Behavior:&lt;br/&gt;• Unkeyed contrast is ZERO: ΔP_RX(g_GJW=0) = 0&lt;br/&gt;• Unit quantum fidelity F_q = 1 when GJW-unlocked&lt;br/&gt;• High power (E &gt; B_Bohm) COLLAPSES throat (F_net &gt; 0)&quot;]
         W1 --&gt; W2 --&gt; W3
     end
 
     subgraph Hyb[&quot;3. Synergistic Synthesis: Hybrid Fracture-Keyed ER=EPR Transceiver&quot;]
-        H1[&quot;Causal DDF Fracture Waveguide delivers the classical GJW feed-forward key\nsin(2θ_GJW) = κ_DDF q_DDF (with 10,000× corridor gain at r/w = 100)\nto unlock the parallel Semi-Dirac ER=EPR quantum bridge (|p_23|² = 1/4)!\n⇒ Achieves ΔP_RX = 100% AND unit quantum state fidelity F_q = 1!&quot;]
+        H1[&quot;Causal DDF Fracture Waveguide delivers the classical GJW feed-forward key&lt;br/&gt;sin(2θ_GJW) = κ_DDF q_DDF (with 10,000× corridor gain at r/w = 100)&lt;br/&gt;to unlock the parallel Semi-Dirac ER=EPR quantum bridge (|p_23|² = 1/4)!&lt;br/&gt;⇒ Achieves ΔP_RX = 100% AND unit quantum state fidelity F_q = 1!&quot;]
     end
 
-    F3 -.-&gt;|&quot;Supplies causal classical GJW key\nsin(2θ_GJW) = κ_DDF q_DDF&quot;| H1
-    W3 -.-&gt;|&quot;Supplies non-local EPR quantum throat\nC_EPR² = 4|p_23|² = 1&quot;| H1
+    F3 -.-&gt;|&quot;Supplies causal classical GJW key&lt;br/&gt;sin(2θ_GJW) = κ_DDF q_DDF&quot;| H1
+    W3 -.-&gt;|&quot;Supplies non-local EPR quantum throat&lt;br/&gt;C_EPR² = 4|p_23|² = 1&quot;| H1
     </pre><section id="four-machine-checked-mathematical-discriminators-signals-dft-section-25">
 <h3>2.1 Four Machine-Checked Mathematical Discriminators (<code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Section 25)<a class="headerlink" href="#four-machine-checked-mathematical-discriminators-signals-dft-section-25" title="Link to this heading">¶</a></h3>
 <p>In <code class="docutils literal notranslate"><span class="pre">ddf_fracture_communication_vs_er_epr_wormhole_and_hybrid_synthesis_identities</span></code> (<a class="reference download internal" download="" href="_downloads/f913f018b55aa6bf33b886341c599de4/DFT.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DFT.lean,</span> <span class="pre">lines</span> <span class="pre">7235–7375</span></code></a>), we prove four exact algebraic discriminators separating DDF fracture communication from <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> wormholes:</p>
@@ -1023,18 +1023,18 @@ Routing the high-power classical GJW key along the causal DDF fracture waveguide
 <p>Synthesizing Paper 45 (<a class="reference internal" href="grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper.html"><span class="std std-doc">grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper.md</span></a>) with Sections 25 and 25.1 above reveals that signal transport between transmitter <span class="math notranslate nohighlight">\(B\)</span> and receiver <span class="math notranslate nohighlight">\(A\)</span> decomposes into <strong>three elementary spatial/topological channels</strong> (<span class="math notranslate nohighlight">\(M_1, M_2, M_3\)</span>), whose non-empty subsets generate <strong><span class="math notranslate nohighlight">\(2^3 - 1 = 7\)</span> distinct operational methods</strong> (<code class="docutils literal notranslate"><span class="pre">seven_mode_multipath_wormhole_fracture_and_trimodal_synthesis_identities</span></code> in <a class="reference download internal" download="" href="_downloads/f913f018b55aa6bf33b886341c599de4/DFT.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DFT.lean,</span> <span class="pre">lines</span> <span class="pre">7536–7721</span></code></a>):</p>
 <pre  class="mermaid">
         flowchart LR
-    TX[&quot;Transmitter B\n(Signal + Key + Pilot)&quot;]
+    TX[&quot;Transmitter B&lt;br/&gt;(Signal + Key + Pilot)&quot;]
 
     subgraph Around[&quot;Exterior Ambient Space (Stratum 1: Gr_&gt;0(2,4), p_23 = 0, E_throat = 0)&quot;]
-        M1[&quot;Method 1 (M1): Photons Around Wormhole\n• Free-space / CNC fiber / TRUE halo\n• Fastest vacuum arrival t_1 = L_ext / c\n• Unguided (r_0/r)² loss (10⁻⁴ at r = 100 r_0)&quot;]
-        M2[&quot;Method 2 (M2): Photons / Phonons Through\nDDF Fracture Around Wormhole (HDDF)\n• Contiguous De &gt; 1 phase-slip waveguide\n• η_frac = 1/(1 + γ_damp L) (&gt; 9,800× over M1)&quot;]
+        M1[&quot;Method 1 (M1): Photons Around Wormhole&lt;br/&gt;• Free-space / CNC fiber / TRUE halo&lt;br/&gt;• Fastest vacuum arrival t_1 = L_ext / c&lt;br/&gt;• Unguided (r_0/r)² loss (10⁻⁴ at r = 100 r_0)&quot;]
+        M2[&quot;Method 2 (M2): Photons / Phonons Through&lt;br/&gt;DDF Fracture Around Wormhole (HDDF)&lt;br/&gt;• Contiguous De &gt; 1 phase-slip waveguide&lt;br/&gt;• η_frac = 1/(1 + γ_damp L) (&gt; 9,800× over M1)&quot;]
     end
 
     subgraph Throat[&quot;Bipartite Conifold Throat (Strata 3 &amp; 4: C_EPR² = 4|p_23|² &gt; 0)&quot;]
-        M3[&quot;Method 3 (M3): Semi-Dirac Fermions Through Wormhole\n• Massless y-axis (k_x = 0, m_y* = 0, m_x* &gt; 0)\n• Zero DDF jamming, zero Bethe diffraction, T_y = 1\n• Soft photon variant M3^γ requires TRUE / &lt;1 nm funnel\n• Unkeyed contrast = 0 without M1 or M2 key!&quot;]
+        M3[&quot;Method 3 (M3): Semi-Dirac Fermions Through Wormhole&lt;br/&gt;• Massless y-axis (k_x = 0, m_y* = 0, m_x* &gt; 0)&lt;br/&gt;• Zero DDF jamming, zero Bethe diffraction, T_y = 1&lt;br/&gt;• Soft photon variant M3^γ requires TRUE / &lt;1 nm funnel&lt;br/&gt;• Unkeyed contrast = 0 without M1 or M2 key!&quot;]
     end
 
-    RX[&quot;Receiver A\n• M1 + M2: Clutter subtraction &amp; MRC SNR\n• M1 + M3: Free-space GJW wormhole bridge\n• M2 + M3: Fracture-keyed wormhole bridge\n• M1 + M2 + M3: Tri-modal fault-tolerant RX&quot;]
+    RX[&quot;Receiver A&lt;br/&gt;• M1 + M2: Clutter subtraction &amp; MRC SNR&lt;br/&gt;• M1 + M3: Free-space GJW wormhole bridge&lt;br/&gt;• M2 + M3: Fracture-keyed wormhole bridge&lt;br/&gt;• M1 + M2 + M3: Tri-modal fault-tolerant RX&quot;]
 
     TX --&gt;|&quot;x_around (pilot / key)&quot;| M1 --&gt; RX
     TX --&gt;|&quot;x_frac (+40 dB guided key)&quot;| M2 --&gt; RX

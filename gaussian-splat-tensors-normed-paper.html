@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -730,19 +730,19 @@ Appendices A–I detail how 2D and 3D normed tensor Gaussian splats apply across
     end
 
     subgraph Splat3D[&quot;3D Volumetric Layer: NormedTensorGaussianSplat3D&quot;]
-        S3[&quot;Center (x_c, y_c, z_c), Weight w ≥ 0\nPrincipal Widths (σ₁, σ₂, σ₃), Angles (θ, ψ)\nN_3D = 1 / ((2π)^{3/2} σ₁ σ₂ σ₃)&quot;]
-        Split3D[&quot;3D Adaptive Two-Child Split (splitMajorPlus / Minus)\nδ₁ = (√3/2)σ₁ along u₁ = (cos ψ cos θ, cos ψ sin θ, sin ψ)\nw_± = w/2, σ̃₁ = σ₁/2, ΔQ_core = 3ℏ²/(4mσ₁²)&quot;]
+        S3[&quot;Center (x_c, y_c, z_c), Weight w ≥ 0&lt;br/&gt;Principal Widths (σ₁, σ₂, σ₃), Angles (θ, ψ)&lt;br/&gt;N_3D = 1 / ((2π)^{3/2} σ₁ σ₂ σ₃)&quot;]
+        Split3D[&quot;3D Adaptive Two-Child Split (splitMajorPlus / Minus)&lt;br/&gt;δ₁ = (√3/2)σ₁ along u₁ = (cos ψ cos θ, cos ψ sin θ, sin ψ)&lt;br/&gt;w_± = w/2, σ̃₁ = σ₁/2, ΔQ_core = 3ℏ²/(4mσ₁²)&quot;]
     end
 
     subgraph HoloProj[&quot;Holographic Gr_C(2,4) Affine Projection Trick&quot;]
         Ortho[&quot;projectOrthographic2D (X-Ray / Radon Marginal)&quot;]
         Persp[&quot;projectPerspective2D (EWA / Poincaré Scale s = f / z_c)&quot;]
-        Recover[&quot;recoverDepthVarianceSq &amp; recoverFocalDepthSq\nσ₃² = Tr Σ_ortho / R_depth,  z_c² = f² (Tr Σ_ortho / Tr Σ_persp)&quot;]
+        Recover[&quot;recoverDepthVarianceSq &amp; recoverFocalDepthSq&lt;br/&gt;σ₃² = Tr Σ_ortho / R_depth,  z_c² = f² (Tr Σ_ortho / Tr Σ_persp)&quot;]
     end
 
     subgraph Splat2D[&quot;2D Screen &amp; Wavepacket Layer: NormedTensorGaussianSplat2D&quot;]
-        S2[&quot;Center (x_c, y_c), Weight w ≥ 0, Widths (σ₁, σ₂), Angle θ\nN_2D = 1 / (2π σ₁ σ₂),  Ψ_splat = √G(x,y) · Δ_02^C Δ_13^C&quot;]
-        Split2D[&quot;2D Adaptive Two-Child Split (splitMajorPlus / Minus)\nWebGL2 GLSL (#version 300 es) + Rust WASM (f64)&quot;]
+        S2[&quot;Center (x_c, y_c), Weight w ≥ 0, Widths (σ₁, σ₂), Angle θ&lt;br/&gt;N_2D = 1 / (2π σ₁ σ₂),  Ψ_splat = √G(x,y) · Δ_02^C Δ_13^C&quot;]
+        Split2D[&quot;2D Adaptive Two-Child Split (splitMajorPlus / Minus)&lt;br/&gt;WebGL2 GLSL (#version 300 es) + Rust WASM (f64)&quot;]
     end
 
     M24 --&gt; S2

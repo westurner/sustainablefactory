@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -672,15 +672,15 @@ Simultaneously proves <span class="math notranslate nohighlight">\(T\)</span>-li
 <pre  class="mermaid">
         flowchart TB
     subgraph Emery[&quot;1. Three-Orbital CuO₂ Plane &amp; QCI-GXC Ab Initio Inputs (p = 0)&quot;]
-        E1[&quot;Cu 3d_{x²-y²} (U_d = 8.5 eV) + O 2p_x, 2p_y (U_p = 4.0 eV)\n• Cu–O hybridization t_pd ∈ [1.25, 1.50] eV\n• Charge-transfer gap Δ_CT = ε_p − ε_d ∈ [1.54, 2.08] eV\n• Apical-oxygen next-nearest hopping |t'/t| ∈ [0.16, 0.37]&quot;]
-        E2[&quot;Gr_C(1,4) Zhang–Rice Singlet Projection\n• 4th-order superexchange J_ZR = 4 t_pd⁴ / (Δ_CT² U_eff)\n• Smaller Δ_CT ⇒ larger J_ZR ⇒ higher pair density (Target 12, O'Mahony 2022)&quot;]
+        E1[&quot;Cu 3d_{x²-y²} (U_d = 8.5 eV) + O 2p_x, 2p_y (U_p = 4.0 eV)&lt;br/&gt;• Cu–O hybridization t_pd ∈ [1.25, 1.50] eV&lt;br/&gt;• Charge-transfer gap Δ_CT = ε_p − ε_d ∈ [1.54, 2.08] eV&lt;br/&gt;• Apical-oxygen next-nearest hopping |t'/t| ∈ [0.16, 0.37]&quot;]
+        E2[&quot;Gr_C(1,4) Zhang–Rice Singlet Projection&lt;br/&gt;• 4th-order superexchange J_ZR = 4 t_pd⁴ / (Δ_CT² U_eff)&lt;br/&gt;• Smaller Δ_CT ⇒ larger J_ZR ⇒ higher pair density (Target 12, O'Mahony 2022)&quot;]
     end
 
     subgraph Grassmann[&quot;2. Grassmannian G-CSC Many-Body Manifold on Gr_C(2,4) × Gr_C(2,4)∨&quot;]
-        G1[&quot;Gr_C(2,4) Plücker Singlet Antisymmetry\n• 90° Cu–O–Cu bond rotation flips Plücker minor sign\n• Forces d_{x²-y²} gap g_d(k) = cos k_x − cos k_y (Targets 2 &amp; 3)&quot;]
-        G2[&quot;Gutzwiller g_t(p) = 2p/(1+p) × RVB Singlet Pairing\n• Superconducting dome T_c(p) on p ∈ [0.05, 0.27], peak p_opt = 0.16 (Target 1)\n• Uemura &amp; nodal linear-T superfluid stiffness ρ_s(T,p) (Target 7)&quot;]
-        G3[&quot;Dual-Grassmannian Pseudogap &amp; Fubini–Study Planckian Metric\n• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ &amp; Fermi arcs (Target 4)\n• Loram entropy suppression ΔS_el &gt; 0 (Target 6) &amp; 245 K YBCO ultrasound (Target 11)\n• Planckian T-linear resistivity ρ_ab(T) = ρ₀ + A₁T (Target 5)&quot;]
-        G4[&quot;Collective Spin &amp; Charge Plücker Excitations\n• AF Néel collapse at p_AF = 0.05 (Target 8)\n• Persistent RIXS paramagnons ω_mag(p) &gt; 0 to p = 0.30 (Target 9)\n• Incommensurate CDW peak at p = 1/8 = 0.125 (Target 10)&quot;]
+        G1[&quot;Gr_C(2,4) Plücker Singlet Antisymmetry&lt;br/&gt;• 90° Cu–O–Cu bond rotation flips Plücker minor sign&lt;br/&gt;• Forces d_{x²-y²} gap g_d(k) = cos k_x − cos k_y (Targets 2 &amp; 3)&quot;]
+        G2[&quot;Gutzwiller g_t(p) = 2p/(1+p) × RVB Singlet Pairing&lt;br/&gt;• Superconducting dome T_c(p) on p ∈ [0.05, 0.27], peak p_opt = 0.16 (Target 1)&lt;br/&gt;• Uemura &amp; nodal linear-T superfluid stiffness ρ_s(T,p) (Target 7)&quot;]
+        G3[&quot;Dual-Grassmannian Pseudogap &amp; Fubini–Study Planckian Metric&lt;br/&gt;• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ &amp; Fermi arcs (Target 4)&lt;br/&gt;• Loram entropy suppression ΔS_el &gt; 0 (Target 6) &amp; 245 K YBCO ultrasound (Target 11)&lt;br/&gt;• Planckian T-linear resistivity ρ_ab(T) = ρ₀ + A₁T (Target 5)&quot;]
+        G4[&quot;Collective Spin &amp; Charge Plücker Excitations&lt;br/&gt;• AF Néel collapse at p_AF = 0.05 (Target 8)&lt;br/&gt;• Persistent RIXS paramagnons ω_mag(p) &gt; 0 to p = 0.30 (Target 9)&lt;br/&gt;• Incommensurate CDW peak at p = 1/8 = 0.125 (Target 10)&quot;]
     end
 
     Emery --&gt; Grassmann

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -715,20 +715,20 @@ Every core algebraic and numerical claim—including analytical 4-center <span c
 <pre  class="mermaid">
         flowchart TB
     subgraph Challenge[&quot;Discovered Materials Grand Challenge 03 Specification&quot;]
-        C1[&quot;Stage 1 — Public Benchmark: GMTKN55 (Goerigk et al., PCCP 2017)\n• 55 subsets, 1,505 relative energies (thermochemistry, kinetics, NCI)\n• Primary accuracy metric: WTMAD-2 (kcal/mol) with |ΔE|_ref = 56.84 kcal/mol&quot;]
-        C2[&quot;Stage 2 — Hidden Target Chemistry: ALD &amp; CVD Precursor Reactions\n• Canonical reaction: Al(CH3)3 (TMA) + H2O → [Me3Al···OH2]‡ → Al(CH3)2OH + CH4\n• Adduct binding, 4-center ligand-exchange barrier, reaction ΔE, and Al–C BDE&quot;]
-        C3[&quot;Standardized Hardware &amp; Timing Protocol:\n• Basis set: def2-QZVP (Weigend &amp; Ahlrichs, PCCP 2005)\n• Hardware: Single CPU core &amp; Single NVIDIA A100 GPU\n• Protocol: 3 independent repeats per molecule; report MEDIAN runtime&quot;]
+        C1[&quot;Stage 1 — Public Benchmark: GMTKN55 (Goerigk et al., PCCP 2017)&lt;br/&gt;• 55 subsets, 1,505 relative energies (thermochemistry, kinetics, NCI)&lt;br/&gt;• Primary accuracy metric: WTMAD-2 (kcal/mol) with |ΔE|_ref = 56.84 kcal/mol&quot;]
+        C2[&quot;Stage 2 — Hidden Target Chemistry: ALD &amp; CVD Precursor Reactions&lt;br/&gt;• Canonical reaction: Al(CH3)3 (TMA) + H2O → [Me3Al···OH2]‡ → Al(CH3)2OH + CH4&lt;br/&gt;• Adduct binding, 4-center ligand-exchange barrier, reaction ΔE, and Al–C BDE&quot;]
+        C3[&quot;Standardized Hardware &amp; Timing Protocol:&lt;br/&gt;• Basis set: def2-QZVP (Weigend &amp; Ahlrichs, PCCP 2005)&lt;br/&gt;• Hardware: Single CPU core &amp; Single NVIDIA A100 GPU&lt;br/&gt;• Protocol: 3 independent repeats per molecule; report MEDIAN runtime&quot;]
     end
 
     subgraph Bottleneck[&quot;Why Existing Functionals Hit the Speed–Accuracy Wall&quot;]
-        B1[&quot;Semilocal GGAs (LDA, PBE: 2.4–3.0 s CPU / ≤ 2× PBE cost)\n• Fast O(N_basis^3) local grid integration\n• Severe self-interaction error (SIE) at stretched TS bonds\n• High error: WTMAD-2 = 12.47 kcal/mol (PBE), 26.35 kcal/mol (LDA)&quot;]
-        B2[&quot;Range-Separated Hybrid Meta-GGAs (ωB97M-V: 43.5 s CPU / &gt; 5× PBE cost)\n• Nonlocal exact HF exchange + VV10 dispersion mitigates SIE &amp; NCI error\n• WTMAD-2 = 3.81 kcal/mol (still above &lt; 1 kcal/mol chemical accuracy)\n• 14.5× slower on CPU due to 4-center ERIs &amp; full-basis SCF diagonalization&quot;]
+        B1[&quot;Semilocal GGAs (LDA, PBE: 2.4–3.0 s CPU / ≤ 2× PBE cost)&lt;br/&gt;• Fast O(N_basis^3) local grid integration&lt;br/&gt;• Severe self-interaction error (SIE) at stretched TS bonds&lt;br/&gt;• High error: WTMAD-2 = 12.47 kcal/mol (PBE), 26.35 kcal/mol (LDA)&quot;]
+        B2[&quot;Range-Separated Hybrid Meta-GGAs (ωB97M-V: 43.5 s CPU / &gt; 5× PBE cost)&lt;br/&gt;• Nonlocal exact HF exchange + VV10 dispersion mitigates SIE &amp; NCI error&lt;br/&gt;• WTMAD-2 = 3.81 kcal/mol (still above &lt; 1 kcal/mol chemical accuracy)&lt;br/&gt;• 14.5× slower on CPU due to 4-center ERIs &amp; full-basis SCF diagonalization&quot;]
     end
 
     subgraph Solution[&quot;Our Solution: QCI-GXC on Gr_C(N_α, N_basis) × Gr_C(N_β, N_basis)&quot;]
-        S1[&quot;1. Occupied-Subspace Riemannian Cayley Retraction:\n   Replaces O(N_basis^3) Fock diagonalization with O(N_occ^2 N_basis) unitary updates\n   → 144× (active) to 631× (full def2-QZVP TMA+H2O) per-step linear-algebra speedup&quot;]
-        S2[&quot;2. Homogeneous Complex Plabic VRC (V K^T = 0):\n   Pole-free multi-center exchange-correlation across x_X = -1 on-shell resonances&quot;]
-        S3[&quot;3. McWeeny Cubic Purification (3P^2 - 2P^3) + QCI Spin Mutual Info I(α:β):\n   Restores integer idempotency at 4-center ALD transition states without 4-center HF cost&quot;]
+        S1[&quot;1. Occupied-Subspace Riemannian Cayley Retraction:&lt;br/&gt;   Replaces O(N_basis^3) Fock diagonalization with O(N_occ^2 N_basis) unitary updates&lt;br/&gt;   → 144× (active) to 631× (full def2-QZVP TMA+H2O) per-step linear-algebra speedup&quot;]
+        S2[&quot;2. Homogeneous Complex Plabic VRC (V K^T = 0):&lt;br/&gt;   Pole-free multi-center exchange-correlation across x_X = -1 on-shell resonances&quot;]
+        S3[&quot;3. McWeeny Cubic Purification (3P^2 - 2P^3) + QCI Spin Mutual Info I(α:β):&lt;br/&gt;   Restores integer idempotency at 4-center ALD transition states without 4-center HF cost&quot;]
     end
 
     Challenge --&gt; Bottleneck --&gt; Solution
@@ -1235,19 +1235,19 @@ Advance the occupied frame along the geodesic approximation using the rational <
 <pre  class="mermaid">
         flowchart TB
     subgraph Quasiparticles[&quot;1. Hybrid Quasiparticles on Gr_C(2,4) &amp; QCI Process Matrices&quot;]
-        QP1[&quot;Polaritons (Cavity Photon + Exciton / Phonon)\n• 4 boundary states: 1=|g,1⟩, 2=|e,0⟩, 3=|g,0⟩, 4=|e,1⟩\n• Strong-coupling resonance at x_X = -1 resolved pole-free via VRC (V K^T = 0)\n• Upper/Lower Polaritons: |Pol_±⟩ = (P_12 |g,1⟩ ± P_34 |e,0⟩)/√(|P_12|^2+|P_34|^2)&quot;]
-        QP2[&quot;Plasmons &amp; Surface Plasmon Polaritons (SPPs)\n• Directed QCI process matrix W = ρ_A ⊗ I_{A→B} ⊗ I_{B→C}, phase velocity v_p = Δx / Δt\n• Confined back-scattering superposition: W_confined = α W_{A→B→C} + β W_{C→B→A}\n• Evanescent skin-depth Plücker ratio: |w_A^C|^2 / |w_B^C|^2 = |ε_m| / ε_d &gt; 1&quot;]
+        QP1[&quot;Polaritons (Cavity Photon + Exciton / Phonon)&lt;br/&gt;• 4 boundary states: 1=|g,1⟩, 2=|e,0⟩, 3=|g,0⟩, 4=|e,1⟩&lt;br/&gt;• Strong-coupling resonance at x_X = -1 resolved pole-free via VRC (V K^T = 0)&lt;br/&gt;• Upper/Lower Polaritons: |Pol_±⟩ = (P_12 |g,1⟩ ± P_34 |e,0⟩)/√(|P_12|^2+|P_34|^2)&quot;]
+        QP2[&quot;Plasmons &amp; Surface Plasmon Polaritons (SPPs)&lt;br/&gt;• Directed QCI process matrix W = ρ_A ⊗ I_{A→B} ⊗ I_{B→C}, phase velocity v_p = Δx / Δt&lt;br/&gt;• Confined back-scattering superposition: W_confined = α W_{A→B→C} + β W_{C→B→A}&lt;br/&gt;• Evanescent skin-depth Plücker ratio: |w_A^C|^2 / |w_B^C|^2 = |ε_m| / ε_d &gt; 1&quot;]
     end
 
     subgraph Topological[&quot;2. Protected Topological Quasiparticles on Gr_C(N_α,N_b) × Gr_C(N_β,N_b)&quot;]
-        TP1[&quot;A. Spin-Flip Polariton Non-Abelian Anyons\n• Twist-disclinations at α ↔ β chart interface\n• Double square-move cluster mutation σ_1^2 braids defects without floating-point drift&quot;]
-        TP2[&quot;B. Majorana Zero Modes (MZMs) in Spin-Wave Plasmons\n• VRC relations mimic 1D Kitaev p-wave chain: topological phase iff |μ| &lt; 2|t|, Δ_p ≠ 0\n• Splits virtual correlation into non-local γ_L, γ_R with bulk gap |μ + 2t| closing at μ = -2t&quot;]
-        TP3[&quot;C. Skyrmionic Spin-Textures &amp; 48D OAM Skyrmions\n• QCI phase-gradient vortex (θ_α, θ_β) with Pontryagin charge Q_skyrmion = (m/2)(cos Θ(∞) - cos Θ(0)) = 1\n• Immune to local substrate roughness / thermal bit-flips&quot;]
+        TP1[&quot;A. Spin-Flip Polariton Non-Abelian Anyons&lt;br/&gt;• Twist-disclinations at α ↔ β chart interface&lt;br/&gt;• Double square-move cluster mutation σ_1^2 braids defects without floating-point drift&quot;]
+        TP2[&quot;B. Majorana Zero Modes (MZMs) in Spin-Wave Plasmons&lt;br/&gt;• VRC relations mimic 1D Kitaev p-wave chain: topological phase iff |μ| &lt; 2|t|, Δ_p ≠ 0&lt;br/&gt;• Splits virtual correlation into non-local γ_L, γ_R with bulk gap |μ + 2t| closing at μ = -2t&quot;]
+        TP3[&quot;C. Skyrmionic Spin-Textures &amp; 48D OAM Skyrmions&lt;br/&gt;• QCI phase-gradient vortex (θ_α, θ_β) with Pontryagin charge Q_skyrmion = (m/2)(cos Θ(∞) - cos Θ(0)) = 1&lt;br/&gt;• Immune to local substrate roughness / thermal bit-flips&quot;]
     end
 
     subgraph NDM[&quot;3. Nondestructive Measurement (Signals.NonDestructive &amp; Signals.Homodyne)&quot;]
-        ND1[&quot;Quantum Non-Demolition (QND) Dispersive Phase Readout\n• Off-resonant probe shift Δφ = χ_disp · O_signal (e.g., MZM parity contrast 2 χ_MZM)\n• Preserves state (signalAfter = signalBefore) with ZERO absorbed energy (E_abs = 0 J)&quot;]
-        ND2[&quot;Inline R2R &amp; ALD/CVD Semiconductor Nondestructive Inspection\n• 13 InspectionMethod modalities (THz, mmWave, ultrasonic, FBG, lock-in thermography)\n• 1550 nm femtosecond strobe homodyne probe for buried c-BAs / N-LIG plasmonic slots &amp; Al2O3 ALD films&quot;]
+        ND1[&quot;Quantum Non-Demolition (QND) Dispersive Phase Readout&lt;br/&gt;• Off-resonant probe shift Δφ = χ_disp · O_signal (e.g., MZM parity contrast 2 χ_MZM)&lt;br/&gt;• Preserves state (signalAfter = signalBefore) with ZERO absorbed energy (E_abs = 0 J)&quot;]
+        ND2[&quot;Inline R2R &amp; ALD/CVD Semiconductor Nondestructive Inspection&lt;br/&gt;• 13 InspectionMethod modalities (THz, mmWave, ultrasonic, FBG, lock-in thermography)&lt;br/&gt;• 1550 nm femtosecond strobe homodyne probe for buried c-BAs / N-LIG plasmonic slots &amp; Al2O3 ALD films&quot;]
     end
 
     Quasiparticles --&gt; Topological --&gt; NDM

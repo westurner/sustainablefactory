@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -683,20 +683,20 @@ Following Walker et al. (<em>IEEE Access</em> 14, 17927–17935, 2026), surface 
 <pre  class="mermaid">
         flowchart TD
     subgraph Feedstocks[&quot;1. Sustainable Carbon Feedstocks&quot;]
-        LIG[&quot;Lignin-Vitrimer &amp; CO2-Carbonate\n(62 wt% C + 5× χ⁽³⁾ -O-CO-O- Bridge)&quot;]
-        PET[&quot;Waste Plastics (PET / PE)\nEndogenous Oxygen H2O/CO2 Micro-Anvil\nP_shock = 12 GPa &lt; 30 GPa (PE)&quot;]
-        CH4[&quot;Methane Pyrolysis ('Teal Carbon')\nCH4 -&gt; C(s) + 2 H2 (37.5 kJ/mol H2)\nNet Cost = $0.20 - $0.67 = -$0.47/kg C&quot;]
+        LIG[&quot;Lignin-Vitrimer &amp; CO2-Carbonate&lt;br/&gt;(62 wt% C + 5× χ⁽³⁾ -O-CO-O- Bridge)&quot;]
+        PET[&quot;Waste Plastics (PET / PE)&lt;br/&gt;Endogenous Oxygen H2O/CO2 Micro-Anvil&lt;br/&gt;P_shock = 12 GPa &lt; 30 GPa (PE)&quot;]
+        CH4[&quot;Methane Pyrolysis ('Teal Carbon')&lt;br/&gt;CH4 -&gt; C(s) + 2 H2 (37.5 kJ/mol H2)&lt;br/&gt;Net Cost = $0.20 - $0.67 = -$0.47/kg C&quot;]
     end
 
     subgraph LaserConv[&quot;2. Dual-Beam 405 nm / 532 nm &amp; 1064 nm Flash Conversion&quot;]
-        Sp2[&quot;Photothermal sp2 Graphitization\nN-LIG / S-LIG / Semi-Dirac Channels\n(w_STED = 18.08 nm)&quot;]
-        Sp3[&quot;Laser Compression Shock (LCS) sp3 Nucleation\nNanodiamond &amp; lonsdaleite Phonon Bus\n+ 100:1 H2-Plasma Selective sp2 Etch&quot;]
+        Sp2[&quot;Photothermal sp2 Graphitization&lt;br/&gt;N-LIG / S-LIG / Semi-Dirac Channels&lt;br/&gt;(w_STED = 18.08 nm)&quot;]
+        Sp3[&quot;Laser Compression Shock (LCS) sp3 Nucleation&lt;br/&gt;Nanodiamond &amp; lonsdaleite Phonon Bus&lt;br/&gt;+ 100:1 H2-Plasma Selective sp2 Etch&quot;]
     end
 
     subgraph Devices[&quot;3. Monolithic 2DHG &amp; Biodegradable Optoelectronics&quot;]
-        FET2DHG[&quot;H-Terminated Nanodiamond 2DHG p-FET\n(Walker et al., IEEE Access 2026)\nC-H Dipole NEA (-1.3 eV) + S-LIG Acceptor&quot;]
-        PCQD[&quot;Biodegradable P-CQD 590 nm Emitter\n(Citric + Phytic Acid, τ_Purcell = 100 ps)\nReplaces Non-Biodegradable n-Adamantane&quot;]
-        OxCNT[&quot;Biodegradable Ox-s-CNT / VACNT 1550 nm Detector\n(n = 1.65 -&gt; R_butt = 0.098%, κ = 3000 W/m·K)\nReplaces Toxic-Arsenic c-BAs&quot;]
+        FET2DHG[&quot;H-Terminated Nanodiamond 2DHG p-FET&lt;br/&gt;(Walker et al., IEEE Access 2026)&lt;br/&gt;C-H Dipole NEA (-1.3 eV) + S-LIG Acceptor&quot;]
+        PCQD[&quot;Biodegradable P-CQD 590 nm Emitter&lt;br/&gt;(Citric + Phytic Acid, τ_Purcell = 100 ps)&lt;br/&gt;Replaces Non-Biodegradable n-Adamantane&quot;]
+        OxCNT[&quot;Biodegradable Ox-s-CNT / VACNT 1550 nm Detector&lt;br/&gt;(n = 1.65 -&gt; R_butt = 0.098%, κ = 3000 W/m·K)&lt;br/&gt;Replaces Toxic-Arsenic c-BAs&quot;]
     end
 
     Feedstocks --&gt; LaserConv

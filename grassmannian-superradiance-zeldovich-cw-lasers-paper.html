@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -667,19 +667,19 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart TD
     subgraph Collective[&quot;Family I: Collective-Dipole Coherence (Quantum Optics &amp; Solids)&quot;]
-        SR[&quot;Dicke / Kocharovsky / Wu (2026) Superradiance\n• N synchronized dipoles: I ∝ N², frequency dragging\n• 532 nm CW-pumped NV⁻ diamond (9.36 GHz, Q ≤ 40k)\n• Phases: CW → PAM Time Crystal → Bursts&quot;]
-        SA[&quot;Yang et al. (2021 / arXiv:1906.06477v2) Superabsorption\n• Time reversal via π-phase flip: R_π† U(t) R_π = U(-t)\n• Complete capture at t₀ = √n₀ / (ρ_eg N g) ∝ 1/N\n• Excels at weak fields: EOD_SA / EOD_OA ∝ N (up to 40×)&quot;]
-        GSA[&quot;Classical Graphene Saturable Absorber (GSA)\n• Pauli blocking: α(I) = α₀/(1 + I/I_sat) + α_ns\n• Requires high-peak pulses (I ≫ I_sat ~ MW–GW/cm²)\n• Mode-locks solar-pumped Nd:YAG/Yb:YAG; static loss in CW&quot;]
+        SR[&quot;Dicke / Kocharovsky / Wu (2026) Superradiance&lt;br/&gt;• N synchronized dipoles: I ∝ N², frequency dragging&lt;br/&gt;• 532 nm CW-pumped NV⁻ diamond (9.36 GHz, Q ≤ 40k)&lt;br/&gt;• Phases: CW → PAM Time Crystal → Bursts&quot;]
+        SA[&quot;Yang et al. (2021 / arXiv:1906.06477v2) Superabsorption&lt;br/&gt;• Time reversal via π-phase flip: R_π† U(t) R_π = U(-t)&lt;br/&gt;• Complete capture at t₀ = √n₀ / (ρ_eg N g) ∝ 1/N&lt;br/&gt;• Excels at weak fields: EOD_SA / EOD_OA ∝ N (up to 40×)&quot;]
+        GSA[&quot;Classical Graphene Saturable Absorber (GSA)&lt;br/&gt;• Pauli blocking: α(I) = α₀/(1 + I/I_sat) + α_ns&lt;br/&gt;• Requires high-peak pulses (I ≫ I_sat ~ MW–GW/cm²)&lt;br/&gt;• Mode-locks solar-pumped Nd:YAG/Yb:YAG; static loss in CW&quot;]
     end
 
     subgraph Rotational[&quot;Family II: Ergoregion &amp; Rotational Amplification (GR, EM, &amp; Superfluids)&quot;]
-        PP[&quot;Penrose Process (1969/1971) &amp; Christodoulou (1970)\n• Particle splitting in Kerr ergosphere (E_in &lt; 0)\n• M_irr² = M²(1 + √(1-a_*²))/2; η_max = 29.29% (20.71% single)\n• Moussa &amp; Alù (2022) synthetically rotating metasurface&quot;]
-        ZM[&quot;Zel'dovich–Misner Superradiance (Cromb 2020; Braidotti 2024)\n• Wave amplification: |R|² &gt; 1 ⇔ ω &lt; m Ω_H\n• Acoustic OAM rotor (≥30% gain) &amp; EM negative resistance R_ind &lt; 0\n• Draining BEC vortex: A_erg = 2π ξ² n², k_max &lt; m Ω_H / c_s&quot;]
-        BHL[&quot;Two-Horizon BEC Black-Hole Lasing &amp; ZS Solitons\n• Superluminal bouncing between BH &amp; WH horizons (ΔL = π/k₀)\n• 3×3 BdG S-matrix (S† η S = η) → ZS dark-soliton trains&quot;]
+        PP[&quot;Penrose Process (1969/1971) &amp; Christodoulou (1970)&lt;br/&gt;• Particle splitting in Kerr ergosphere (E_in &lt; 0)&lt;br/&gt;• M_irr² = M²(1 + √(1-a_*²))/2; η_max = 29.29% (20.71% single)&lt;br/&gt;• Moussa &amp; Alù (2022) synthetically rotating metasurface&quot;]
+        ZM[&quot;Zel'dovich–Misner Superradiance (Cromb 2020; Braidotti 2024)&lt;br/&gt;• Wave amplification: |R|² &gt; 1 ⇔ ω &lt; m Ω_H&lt;br/&gt;• Acoustic OAM rotor (≥30% gain) &amp; EM negative resistance R_ind &lt; 0&lt;br/&gt;• Draining BEC vortex: A_erg = 2π ξ² n², k_max &lt; m Ω_H / c_s&quot;]
+        BHL[&quot;Two-Horizon BEC Black-Hole Lasing &amp; ZS Solitons&lt;br/&gt;• Superluminal bouncing between BH &amp; WH horizons (ΔL = π/k₀)&lt;br/&gt;• 3×3 BdG S-matrix (S† η S = η) → ZS dark-soliton trains&quot;]
     end
 
     subgraph Bridge[&quot;Workspace Photonic Bridge (Grassmannian CP¹ / Gr_C(3,6) &amp; 405/532 nm)&quot;]
-        MB[&quot;Gimbal-Lock-Free CP¹ Maxwell–Bloch &amp; ENZ E_z\n• 2π SIT sech solitons, F_θθ = 4 g^FS = 1\n• ENZ thin film: Γ_ENZ = 100×–400× ⇒ 10×–20× Rabi boost\n• 405/532 nm holographic sp³_diamond + polyCBD Bragg mirrors&quot;]
+        MB[&quot;Gimbal-Lock-Free CP¹ Maxwell–Bloch &amp; ENZ E_z&lt;br/&gt;• 2π SIT sech solitons, F_θθ = 4 g^FS = 1&lt;br/&gt;• ENZ thin film: Γ_ENZ = 100×–400× ⇒ 10×–20× Rabi boost&lt;br/&gt;• 405/532 nm holographic sp³_diamond + polyCBD Bragg mirrors&quot;]
     end
 
     SR &lt;--&gt;|&quot;π-phase time reversal&quot;| SA

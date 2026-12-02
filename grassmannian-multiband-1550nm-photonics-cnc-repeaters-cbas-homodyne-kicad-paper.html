@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -742,15 +742,15 @@ Coupling an electron-beam-converted <span class="math notranslate nohighlight">\
 <pre  class="mermaid">
         flowchart LR
     subgraph Scale1[&quot;Scale 1: 10 nm DNA-Origami CNC Array (Intra-Waveguide)&quot;]
-        CNC10nm[&quot;10 nm Periodic Chiral CNC Lattice in N-LIG\n• Non-Centrosymmetric (χ⁽²⁾ ≠ 0) → Sub-Watt 775→1550 nm SHG-OPA\n• Photonic Flat-Band Diffraction Suppression\n• Deterministic 4-State Grover Oracle State Carving (sin 3θ = 1)&quot;]
+        CNC10nm[&quot;10 nm Periodic Chiral CNC Lattice in N-LIG&lt;br/&gt;• Non-Centrosymmetric (χ⁽²⁾ ≠ 0) → Sub-Watt 775→1550 nm SHG-OPA&lt;br/&gt;• Photonic Flat-Band Diffraction Suppression&lt;br/&gt;• Deterministic 4-State Grover Oracle State Carving (sin 3θ = 1)&quot;]
     end
 
     subgraph Scale2[&quot;Scale 2: Periodic d_CNC = 10 m &amp; 100 m R2R CNC Checkpoints&quot;]
-        CNC10m[&quot;100 μm High-Q Chiral CNC Strips Every d_CNC = 10 m (or 100 m)\n• 1,000 Checkpoints on 10 km R2R Quantum Tape (2.4% Area Coverage)\n• Instantaneous χ⁽²⁾ PSA Signal Boost: G_CNC = α_dB/m · d_CNC → G_net = 0 dB\n• Resets 48D Quantum Geometric Tensor: F_U = 99.9998% (1-F = 1.4×10⁻⁶ at 10 km)\n• Absolute Optical Encoder Fiducial for Flying-Probe 1550 nm Metrology&quot;]
+        CNC10m[&quot;100 μm High-Q Chiral CNC Strips Every d_CNC = 10 m (or 100 m)&lt;br/&gt;• 1,000 Checkpoints on 10 km R2R Quantum Tape (2.4% Area Coverage)&lt;br/&gt;• Instantaneous χ⁽²⁾ PSA Signal Boost: G_CNC = α_dB/m · d_CNC → G_net = 0 dB&lt;br/&gt;• Resets 48D Quantum Geometric Tensor: F_U = 99.9998% (1-F = 1.4×10⁻⁶ at 10 km)&lt;br/&gt;• Absolute Optical Encoder Fiducial for Flying-Probe 1550 nm Metrology&quot;]
     end
 
     subgraph Scale3[&quot;Scale 3: 250 m Break-Even vs. 24-Bit DAC Whitening&quot;]
-        BreakEven[&quot;Financial &amp; Thermal Break-Even at L* = 250 m\n• L &lt; 250 m: 24-Bit RFSoC DAC Software Whitening (F_U = 99.991%)\n• L ≥ 250 m: Passive CNC Metamaterial Repeaters Save 30 W at 4K Rim&quot;]
+        BreakEven[&quot;Financial &amp; Thermal Break-Even at L* = 250 m&lt;br/&gt;• L &lt; 250 m: 24-Bit RFSoC DAC Software Whitening (F_U = 99.991%)&lt;br/&gt;• L ≥ 250 m: Passive CNC Metamaterial Repeaters Save 30 W at 4K Rim&quot;]
     end
 
     Scale1 --&gt; Scale2

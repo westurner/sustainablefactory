@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -670,22 +670,22 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart TB
     subgraph Core[&quot;Hilbert-Space Sato Grassmannian Core&quot;]
-        B1[&quot;Base.lean (Blocks 001–002)\nPolarizedHilbertSpace, IsFredholm,\nSatoGr, GL_res(H)&quot;]
-        B2[&quot;RieszSchauder.lean (Block 003)\nCompact perturbations of Id,\nindex(I + K) = 0&quot;]
-        B3[&quot;CircleL2.lean (Block 004)\nL²(S¹) Fourier basis e_n,\nHardy H_+ ⊕ H_-, shiftCLE&quot;]
-        B4[&quot;Gr24Truncation.lean (Block 005)\nGr_C(2,4) ↪ Gr(L²(S¹)), Klein Q_4,\nfixed big-cell frame signs&quot;]
+        B1[&quot;Base.lean (Blocks 001–002)&lt;br/&gt;PolarizedHilbertSpace, IsFredholm,&lt;br/&gt;SatoGr, GL_res(H)&quot;]
+        B2[&quot;RieszSchauder.lean (Block 003)&lt;br/&gt;Compact perturbations of Id,&lt;br/&gt;index(I + K) = 0&quot;]
+        B3[&quot;CircleL2.lean (Block 004)&lt;br/&gt;L²(S¹) Fourier basis e_n,&lt;br/&gt;Hardy H_+ ⊕ H_-, shiftCLE&quot;]
+        B4[&quot;Gr24Truncation.lean (Block 005)&lt;br/&gt;Gr_C(2,4) ↪ Gr(L²(S¹)), Klein Q_4,&lt;br/&gt;fixed big-cell frame signs&quot;]
     end
 
     subgraph PDE[&quot;Integrable PDE Hierarchy &amp; Lax/AKNS/QFIM&quot;]
-        P1[&quot;KPFlow.lean &amp; HirotaKP.lean\n(Blocks 006–007)\nexp(∑ t_n z^n), schurTau,\nhirotaKP_tauU_eq_zero&quot;]
-        P2[&quot;KP2Nonlinear.lean &amp; PDESolver.lean\n(Blocks 012, 018, Sec. 5)\nu = 2 ∂_x² log τ, Gr_≥0(k,n) &gt; 0,\nKdV 1-, 2-, 3-, &amp; N-solitons&quot;]
-        P3[&quot;LaxPair.lean &amp; AKNS.lean\n(Blocks 019–020)\nFixed B_2/B_3 Lax pair,\nNLS bright &amp; GPE dark solitons&quot;]
-        P4[&quot;DualSchubertQFIM.lean (Block 022)\nF_Q = 4 g_FS, 3-channel Madelung,\n6-channel Gr(2,4) × Gr(2,4)^∨&quot;]
+        P1[&quot;KPFlow.lean &amp; HirotaKP.lean&lt;br/&gt;(Blocks 006–007)&lt;br/&gt;exp(∑ t_n z^n), schurTau,&lt;br/&gt;hirotaKP_tauU_eq_zero&quot;]
+        P2[&quot;KP2Nonlinear.lean &amp; PDESolver.lean&lt;br/&gt;(Blocks 012, 018, Sec. 5)&lt;br/&gt;u = 2 ∂_x² log τ, Gr_≥0(k,n) &gt; 0,&lt;br/&gt;KdV 1-, 2-, 3-, &amp; N-solitons&quot;]
+        P3[&quot;LaxPair.lean &amp; AKNS.lean&lt;br/&gt;(Blocks 019–020)&lt;br/&gt;Fixed B_2/B_3 Lax pair,&lt;br/&gt;NLS bright &amp; GPE dark solitons&quot;]
+        P4[&quot;DualSchubertQFIM.lean (Block 022)&lt;br/&gt;F_Q = 4 g_FS, 3-channel Madelung,&lt;br/&gt;6-channel Gr(2,4) × Gr(2,4)^∨&quot;]
     end
 
     subgraph Runtime[&quot;Compiled Rust/PyO3 + SymPy Verification&quot;]
-        R1[&quot;sato_grassmannian.rs (Block 021+)\nLog-sum-exp PlabicGr24Solver &amp; PlabicGrKNSolver,\nBA Lax, AKNS, Dual-Schubert QFIM&quot;]
-        R2[&quot;sato_grassmannian.py &amp; pytest\n17 SymPy exact proofs +\nPyO3 residual audits (&lt; 10^-14)&quot;]
+        R1[&quot;sato_grassmannian.rs (Block 021+)&lt;br/&gt;Log-sum-exp PlabicGr24Solver &amp; PlabicGrKNSolver,&lt;br/&gt;BA Lax, AKNS, Dual-Schubert QFIM&quot;]
+        R2[&quot;sato_grassmannian.py &amp; pytest&lt;br/&gt;17 SymPy exact proofs +&lt;br/&gt;PyO3 residual audits (&lt; 10^-14)&quot;]
     end
 
     B1 --&gt; B2 --&gt; B3 --&gt; B4 --&gt; P1 --&gt; P2 --&gt; P3 --&gt; R1

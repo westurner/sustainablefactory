@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -700,21 +700,21 @@ Because both the 3-element Debye–Wolf focal field <span class="math notranslat
 <pre  class="mermaid">
         flowchart TD
     subgraph Stage0[&quot;Stage 0: Upstream Conditioning&quot;]
-        CW[&quot;Low-Power CW Laser + Upstream ZRI Wavefront Flattener\nΔΦ_ZRI(n → 0) = n k₀ ΔL → 0 (Flat Phase Input)&quot;]
+        CW[&quot;Low-Power CW Laser + Upstream ZRI Wavefront Flattener&lt;br/&gt;ΔΦ_ZRI(n → 0) = n k₀ ΔL → 0 (Flat Phase Input)&quot;]
     end
 
     subgraph Stage1[&quot;Stage 1: High-NA Dielectric Metasurface (Si / TiO₂ Nanopillars)&quot;]
-        Jones[&quot;Local Birefringent Half-Waveplate J_pillar(θ)\nConverts (1, 0)^T ↦ Radial Polarization (cos θ, sin θ)^T\ndet J_pillar = -1,  J₀₀² + J₁₀² = 1&quot;]
-        Hyp[&quot;Hyperbolic Phase Profile Φ(r; f, λ₀) = -(2π/λ₀)(√(r² + f²) - f)\nExact OPL Equalization: Φ(r) + (2π/λ₀)√(r² + f²) = 2πf / λ₀&quot;]
+        Jones[&quot;Local Birefringent Half-Waveplate J_pillar(θ)&lt;br/&gt;Converts (1, 0)^T ↦ Radial Polarization (cos θ, sin θ)^T&lt;br/&gt;det J_pillar = -1,  J₀₀² + J₁₀² = 1&quot;]
+        Hyp[&quot;Hyperbolic Phase Profile Φ(r; f, λ₀) = -(2π/λ₀)(√(r² + f²) - f)&lt;br/&gt;Exact OPL Equalization: Φ(r) + (2π/λ₀)√(r² + f²) = 2πf / λ₀&quot;]
     end
 
     subgraph Stage2[&quot;Stage 2: Debye–Wolf High-NA Convergence &amp; Counter-Polarization&quot;]
-        DW[&quot;Diametrically Opposite Rays (ϕ and ϕ + π) at Convergence Angle θ\n• Transverse Cancellation: E_x(ϕ) + E_x(ϕ+π) = 0,  E_y(ϕ) + E_y(ϕ+π) = 0\n• Longitudinal Doubling: E_z(ϕ) + E_z(ϕ+π) = 2 E₀ sin θ (I_z = 4 E₀² sin² θ)&quot;]
-        Gr36[&quot;Rank-3 Complex Grassmannian Gr_C(3,6) State M_3\n3×3 Plücker Minors Δ_abc^C Encode (E_x, E_y, E_z) &amp; 3D Voxel (σ₁², σ₂², σ₃²)&quot;]
+        DW[&quot;Diametrically Opposite Rays (ϕ and ϕ + π) at Convergence Angle θ&lt;br/&gt;• Transverse Cancellation: E_x(ϕ) + E_x(ϕ+π) = 0,  E_y(ϕ) + E_y(ϕ+π) = 0&lt;br/&gt;• Longitudinal Doubling: E_z(ϕ) + E_z(ϕ+π) = 2 E₀ sin θ (I_z = 4 E₀² sin² θ)&quot;]
+        Gr36[&quot;Rank-3 Complex Grassmannian Gr_C(3,6) State M_3&lt;br/&gt;3×3 Plücker Minors Δ_abc^C Encode (E_x, E_y, E_z) &amp; 3D Voxel (σ₁², σ₂², σ₃²)&quot;]
     end
 
     subgraph Stage3[&quot;Stage 3: Thin-Film ENZ-Lignin Interface (ITO / AZO at ω ≈ ω_LO)&quot;]
-        ENZ[&quot;Maxwell Normal Displacement Continuity: ε_air E_z,air = ε_ENZ E_z,ENZ\n• Lossless Benchmark: ε_ENZ ∈ [0.05, 0.10] ⇒ Γ_ENZ = (1/ε_ENZ)² ∈ [100×, 400×]\n• Loss-Regularized Drude Ceiling: Γ_ENZ,reg ≤ ε_air² / ε_i²&quot;]
+        ENZ[&quot;Maxwell Normal Displacement Continuity: ε_air E_z,air = ε_ENZ E_z,ENZ&lt;br/&gt;• Lossless Benchmark: ε_ENZ ∈ [0.05, 0.10] ⇒ Γ_ENZ = (1/ε_ENZ)² ∈ [100×, 400×]&lt;br/&gt;• Loss-Regularized Drude Ceiling: Γ_ENZ,reg ≤ ε_air² / ε_i²&quot;]
     end
 
     CW --&gt; Jones

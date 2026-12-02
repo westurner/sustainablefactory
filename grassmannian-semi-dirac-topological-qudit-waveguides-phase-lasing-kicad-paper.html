@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -701,13 +701,13 @@ We prove the strict exponential state-space hierarchy across all four carbon-bas
 <pre  class="mermaid">
         flowchart TB
     subgraph PhaseLasing[&quot;1. Varying Phase During Lasing (SLM + 8-Emitter Proca/Vectorial Array)&quot;]
-        CP[&quot;CP/PARAFAC Rank-R (R=50) 3D Metric Tensor\nC_CP(1000, 50) = 20,000/3 ≈ 6,666.7× Compression\nReal-Time Per-Emitter Phase Steering Δφ_e(s) = 2π OPL_e(s)/λ&quot;]
-        SPP[&quot;Azimuthal Phase Ramp ΔΦ(ℓ, φ) = ℓφ &amp; Printed SPP\nh_SPP = ℓλ/(n - 1) = 3100 nm (1550 nm) | 686.4 nm (405 nm)\n+ 532 nm LCS Uniaxial Strain Clamps (ε_xx* = Δ_0/β_strain)&quot;]
+        CP[&quot;CP/PARAFAC Rank-R (R=50) 3D Metric Tensor&lt;br/&gt;C_CP(1000, 50) = 20,000/3 ≈ 6,666.7× Compression&lt;br/&gt;Real-Time Per-Emitter Phase Steering Δφ_e(s) = 2π OPL_e(s)/λ&quot;]
+        SPP[&quot;Azimuthal Phase Ramp ΔΦ(ℓ, φ) = ℓφ &amp; Printed SPP&lt;br/&gt;h_SPP = ℓλ/(n - 1) = 3100 nm (1550 nm) | 686.4 nm (405 nm)&lt;br/&gt;+ 532 nm LCS Uniaxial Strain Clamps (ε_xx* = Δ_0/β_strain)&quot;]
     end
 
     subgraph SemiDiracWG[&quot;2. Etch-Free 1D Semi-Dirac &amp; 3D Helical Carbon Waveguides&quot;]
-        SD1D[&quot;Etch-Free 1D Semi-Dirac Channel along y (v_{g,x}(0) = 0)\n• Dispersionless y-Soliton Width σ_y(t) = σ_{y,0}\n• Zero RIE Sidewall Etching → 100× D_it Trap Suppression\n• Preserves ω_0 = Δ_0²/E_F ≈ 20 μeV CdGM Vortex Mini-Gap&quot;]
-        Helix3D[&quot;3D Corkscrew Helical N-LIG OAM Waveguide\n• (x(s), y₀ + R cos(ℓφ), z₀ + R sin(ℓφ)) in .kicad_vol\n• Coupled to Nondestructive Kerr Homodyne Readout Cavity&quot;]
+        SD1D[&quot;Etch-Free 1D Semi-Dirac Channel along y (v_{g,x}(0) = 0)&lt;br/&gt;• Dispersionless y-Soliton Width σ_y(t) = σ_{y,0}&lt;br/&gt;• Zero RIE Sidewall Etching → 100× D_it Trap Suppression&lt;br/&gt;• Preserves ω_0 = Δ_0²/E_F ≈ 20 μeV CdGM Vortex Mini-Gap&quot;]
+        Helix3D[&quot;3D Corkscrew Helical N-LIG OAM Waveguide&lt;br/&gt;• (x(s), y₀ + R cos(ℓφ), z₀ + R sin(ℓφ)) in .kicad_vol&lt;br/&gt;• Coupled to Nondestructive Kerr Homodyne Readout Cavity&quot;]
     end
 
     subgraph QuditTiers[&quot;3. Four-Tier Carbon-Based Qudit Hierarchy (oamCarbonQuditHilbertDim)&quot;]

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -679,12 +679,12 @@ O_\Delta^J(z, \bar{z}) = \int_0^\infty d\omega\,\omega^{\Delta - 1}\,a_\omega^J(
 <h2>1. Dimensional Transmutation (<span class="math notranslate nohighlight">\(\Lambda_{\mathrm{QCD}}\)</span>), <code class="docutils literal notranslate"><span class="pre">RHGaps</span></code> Cayley Contraction, &amp; <code class="docutils literal notranslate"><span class="pre">TOUTRR</span></code> <span class="math notranslate nohighlight">\(\operatorname{Re}(\Delta) = d_{\mathrm{CFT}}/2\)</span><a class="headerlink" href="#dimensional-transmutation-lambda-mathrm-qcd-rhgaps-cayley-contraction-toutrr-operatorname-re-delta-d-mathrm-cft-2" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart TB
-    DT[&quot;Dimensional Transmutation (Λ_QCD &gt; 0)\n• Trace anomaly β(g) = -b_0 g³/(16π²) &lt; 0\n• σ_dev(μ) = -β(g)/g = b_0 g²/(16π²) &gt; 0&quot;]
-    RG1[&quot;1. Broken SL(2,C) Casimir Reality\n• Δ_re(μ) = 1 + 2σ_dev(μ) &gt; 1\n• Im(s(s-1)) = 2σ_dev(μ)γ ≠ 0\n• Breaks Googly shadow conjugation&quot;]
-    RG2[&quot;2. RHGaps Cayley Contraction Bridge\n• Re(s) = 1/2 + σ_dev &gt; 1/2 ⇒ ‖cayley(s)‖ &lt; 1\n• σ_neg &lt; 0 ⇒ ‖cayley(s)^n‖ → ∞\n  (RiemannSpectralBridge.lean)&quot;]
-    IR1[&quot;3A. Confining Hard-Gap Mellin\n• ∫_{m_gap}^∞ (ω²-m_gap²)^{(Δ-2)/2} ω a_ω dω\n• At Δ=1, a_ω=ω⁻¹e^{-ω} ⇒ K_0(m_gap) &lt; ∞\n• Limit m_gap → 0⁺ recovers Γ(Δ)&quot;]
-    IR2[&quot;3B. Yukawa–Mellin &amp; Cayley–Plancherel K_{IR/UV}\n• e^{-μ_IR ω} ⇒ μ_IR^{n-Δ} Γ(Δ-n)\n• R_IR(λ) = λ²/(λ² + (μ_IR ξ_φ)²) zeros λ=0&quot;]
-    M16[&quot;4. Integrated Turner Models 16a &amp; 16b\n• G_16 = W^Cayley(σ_dev) · F_loop(α_QG) · (1+κ_IR)e^{-κ_IR} &gt; 0\n• 16a: m_gap GW cutoff Θ(2Ω_orb - ω_gap), η_act^γ = 1\n• 16b: Gapless DDF phonons (ω_gap=0), η_act^γ = 0&quot;]
+    DT[&quot;Dimensional Transmutation (Λ_QCD &gt; 0)&lt;br/&gt;• Trace anomaly β(g) = -b_0 g³/(16π²) &lt; 0&lt;br/&gt;• σ_dev(μ) = -β(g)/g = b_0 g²/(16π²) &gt; 0&quot;]
+    RG1[&quot;1. Broken SL(2,C) Casimir Reality&lt;br/&gt;• Δ_re(μ) = 1 + 2σ_dev(μ) &gt; 1&lt;br/&gt;• Im(s(s-1)) = 2σ_dev(μ)γ ≠ 0&lt;br/&gt;• Breaks Googly shadow conjugation&quot;]
+    RG2[&quot;2. RHGaps Cayley Contraction Bridge&lt;br/&gt;• Re(s) = 1/2 + σ_dev &gt; 1/2 ⇒ ‖cayley(s)‖ &lt; 1&lt;br/&gt;• σ_neg &lt; 0 ⇒ ‖cayley(s)^n‖ → ∞&lt;br/&gt;  (RiemannSpectralBridge.lean)&quot;]
+    IR1[&quot;3A. Confining Hard-Gap Mellin&lt;br/&gt;• ∫_{m_gap}^∞ (ω²-m_gap²)^{(Δ-2)/2} ω a_ω dω&lt;br/&gt;• At Δ=1, a_ω=ω⁻¹e^{-ω} ⇒ K_0(m_gap) &lt; ∞&lt;br/&gt;• Limit m_gap → 0⁺ recovers Γ(Δ)&quot;]
+    IR2[&quot;3B. Yukawa–Mellin &amp; Cayley–Plancherel K_{IR/UV}&lt;br/&gt;• e^{-μ_IR ω} ⇒ μ_IR^{n-Δ} Γ(Δ-n)&lt;br/&gt;• R_IR(λ) = λ²/(λ² + (μ_IR ξ_φ)²) zeros λ=0&quot;]
+    M16[&quot;4. Integrated Turner Models 16a &amp; 16b&lt;br/&gt;• G_16 = W^Cayley(σ_dev) · F_loop(α_QG) · (1+κ_IR)e^{-κ_IR} &gt; 0&lt;br/&gt;• 16a: m_gap GW cutoff Θ(2Ω_orb - ω_gap), η_act^γ = 1&lt;br/&gt;• 16b: Gapless DDF phonons (ω_gap=0), η_act^γ = 0&quot;]
 
     DT --&gt; RG1 --&gt; RG2
     RG1 --&gt; IR1 --&gt; M16

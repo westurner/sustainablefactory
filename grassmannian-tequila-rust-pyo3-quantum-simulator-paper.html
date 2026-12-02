@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -698,19 +698,19 @@ Integrates native <code class="docutils literal notranslate"><span class="pre">T
 <pre  class="mermaid">
         flowchart TB
     subgraph TequilaPy[&quot;Tequila Python Frontend (src/tequila/ &amp; sustainablefactory/)&quot;]
-        T1[&quot;tq.simulate(U | E | BraKet, backend='signals' | 'grassmann')\ntq.minimize(E, backend='signals') • tq.grad(E, var)&quot;]
-        T2[&quot;BackendCircuitSignals • BackendExpectationValueSignals • BackendBraKetSignals\n(src/tequila/src/tequila/simulators/simulator_signals.py)&quot;]
+        T1[&quot;tq.simulate(U | E | BraKet, backend='signals' | 'grassmann')&lt;br/&gt;tq.minimize(E, backend='signals') • tq.grad(E, var)&quot;]
+        T2[&quot;BackendCircuitSignals • BackendExpectationValueSignals • BackendBraKetSignals&lt;br/&gt;(src/tequila/src/tequila/simulators/simulator_signals.py)&quot;]
         T1 --&gt; T2
     end
 
     subgraph PyO3Bridge[&quot;PyO3 0.24 + maturin Zero-Copy ABI Bridge (src/signals/numerical_adapter/)&quot;]
-        B1[&quot;#[pymodule] fn signals_numerical_adapter\n• py_simulate_circuit_msb\n• py_expectation_pauli_hamiltonian_msb\n• py_simulate_grassmann_plucker_hcb\n• py_simulate_noisy_density_msb\n• py_mcweeny_purify_density_matrix\n• py_analyze_grassmann_qci_state\n• py_sample_statevector_msb&quot;]
+        B1[&quot;#[pymodule] fn signals_numerical_adapter&lt;br/&gt;• py_simulate_circuit_msb&lt;br/&gt;• py_expectation_pauli_hamiltonian_msb&lt;br/&gt;• py_simulate_grassmann_plucker_hcb&lt;br/&gt;• py_simulate_noisy_density_msb&lt;br/&gt;• py_mcweeny_purify_density_matrix&lt;br/&gt;• py_analyze_grassmann_qci_state&lt;br/&gt;• py_sample_statevector_msb&quot;]
     end
 
     subgraph RustCore[&quot;Rust Native Physics, Grassmannian, &amp; QCI Core (tequila_simulator.rs)&quot;]
-        R1[&quot;1. Statevector &amp; ExpPauli Engine:\n   • Exact MSB unitary &amp; multi-controlled gates\n   • Exp(-i θ/2 P) involution P² = I\n   • Rayon-parallelized &lt;bra|H|ket&gt; Pauli contraction&quot;]
-        R2[&quot;2. Grassmannian Gr_C(k,n) &amp; Plabic VRC Engine:\n   • Evolves C ∈ C^(k × n) in O(k n) per pair rotation\n   • Extracts C(n,k) Cauchy–Binet Plücker minors Δ_I(C)\n   • Pole-free Complex VRC (V K^T = 0) at x_X = -1&quot;]
-        R3[&quot;3. Madelung/DDF, QCI, Jeffrey &amp; McWeeny Engine:\n   • Fubini–Study Kähler det(I_2 + W W†) ≥ 1\n   • Quantum Jeffrey Plücker update Q_QJE(q_1, q_2, γ_coh)\n   • Pearl do(q = b) intervention &amp; Kraus + McWeeny 3ρ² - 2ρ³&quot;]
+        R1[&quot;1. Statevector &amp; ExpPauli Engine:&lt;br/&gt;   • Exact MSB unitary &amp; multi-controlled gates&lt;br/&gt;   • Exp(-i θ/2 P) involution P² = I&lt;br/&gt;   • Rayon-parallelized &lt;bra|H|ket&gt; Pauli contraction&quot;]
+        R2[&quot;2. Grassmannian Gr_C(k,n) &amp; Plabic VRC Engine:&lt;br/&gt;   • Evolves C ∈ C^(k × n) in O(k n) per pair rotation&lt;br/&gt;   • Extracts C(n,k) Cauchy–Binet Plücker minors Δ_I(C)&lt;br/&gt;   • Pole-free Complex VRC (V K^T = 0) at x_X = -1&quot;]
+        R3[&quot;3. Madelung/DDF, QCI, Jeffrey &amp; McWeeny Engine:&lt;br/&gt;   • Fubini–Study Kähler det(I_2 + W W†) ≥ 1&lt;br/&gt;   • Quantum Jeffrey Plücker update Q_QJE(q_1, q_2, γ_coh)&lt;br/&gt;   • Pearl do(q = b) intervention &amp; Kraus + McWeeny 3ρ² - 2ρ³&quot;]
     end
 
     T2 --&gt; B1

@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -699,13 +699,13 @@ At web speeds of <span class="math notranslate nohighlight">\(5\text{–}10\text
 <pre  class="mermaid">
         flowchart LR
     subgraph ReadPath[&quot;1. O(1) Log-Polar Optical Readout (5–10 m/s Web)&quot;]
-        Web[&quot;Moving LHAT Web (12 μm × 10 km)\nScale Stretch a &amp; Skew Rotation Δθ_rot&quot;]
-        FFT[&quot;64×64 Log-Polar 2D FFT (ρ = ln r, θ)\n• 24,576 Real Ops = 49 μs at 500 MHz\n• Converts Scale &amp; Rotation to Pure 1D Shifts\n• Unwraps OAM Phase: Φ = ℓ(θ_img + Δθ_rot)&quot;]
+        Web[&quot;Moving LHAT Web (12 μm × 10 km)&lt;br/&gt;Scale Stretch a &amp; Skew Rotation Δθ_rot&quot;]
+        FFT[&quot;64×64 Log-Polar 2D FFT (ρ = ln r, θ)&lt;br/&gt;• 24,576 Real Ops = 49 μs at 500 MHz&lt;br/&gt;• Converts Scale &amp; Rotation to Pure 1D Shifts&lt;br/&gt;• Unwraps OAM Phase: Φ = ℓ(θ_img + Δθ_rot)&quot;]
     end
 
     subgraph WritePath[&quot;2. 182 fs VACNT Quench &amp; 635 nm QFT-RK Erase&quot;]
-        VACNT[&quot;100 nm Vertical VACNT Forest\n• κ_axial = 3,000 W/m·K\n• R_K = 1.3×10⁻⁸ m²K/W\n• τ_K = 0.182 ps = 182 fs &lt; 1 ps&quot;]
-        QFTRK[&quot;635 nm QFT-RK Selective Erase\n• ΔE_a = 0.25 eV (ΔT_opt = 95.2°C)\n• Required Heater ΔT = 34.8°C &lt; 60°C\n• T_actual = 59.8°C &lt; T_g = 85°C (Zero Bleed)&quot;]
+        VACNT[&quot;100 nm Vertical VACNT Forest&lt;br/&gt;• κ_axial = 3,000 W/m·K&lt;br/&gt;• R_K = 1.3×10⁻⁸ m²K/W&lt;br/&gt;• τ_K = 0.182 ps = 182 fs &lt; 1 ps&quot;]
+        QFTRK[&quot;635 nm QFT-RK Selective Erase&lt;br/&gt;• ΔE_a = 0.25 eV (ΔT_opt = 95.2°C)&lt;br/&gt;• Required Heater ΔT = 34.8°C &lt; 60°C&lt;br/&gt;• T_actual = 59.8°C &lt; T_g = 85°C (Zero Bleed)&quot;]
     end
 
     Web --&gt; FFT

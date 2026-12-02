@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -698,24 +698,24 @@ Fixed linear combinations of atomic orbitals (<code class="docutils literal notr
 <pre  class="mermaid">
         flowchart TB
     subgraph S1[&quot;Stage 1: Finite Colored Rotation Systems &amp; Dart Routing (Plabic.lean:19-415)&quot;]
-        A1[&quot;RotationSystem (boundaryCount, internalCount)\n• Internal vertices colored NodeColor.black | NodeColor.white\n• Counterclockwise neighbor permutation at black, inverse at white\n• Continuing dart permutation dartTurn on finite DirectedEdge carrier&quot;]
-        A2[&quot;Derived Termination &amp; Boundary Bijection (Zero Planarity Axioms):\n• dartTurn_period: minimal period ≤ Nat.card (DirectedEdge system)\n• boundary_firstExit_exists: fuel = dart count guarantees boundary exit\n• boundaryExit_injective ⇒ boundaryPerm : Equiv.Perm (Fin boundaryCount)&quot;]
+        A1[&quot;RotationSystem (boundaryCount, internalCount)&lt;br/&gt;• Internal vertices colored NodeColor.black | NodeColor.white&lt;br/&gt;• Counterclockwise neighbor permutation at black, inverse at white&lt;br/&gt;• Continuing dart permutation dartTurn on finite DirectedEdge carrier&quot;]
+        A2[&quot;Derived Termination &amp; Boundary Bijection (Zero Planarity Axioms):&lt;br/&gt;• dartTurn_period: minimal period ≤ Nat.card (DirectedEdge system)&lt;br/&gt;• boundary_firstExit_exists: fuel = dart count guarantees boundary exit&lt;br/&gt;• boundaryExit_injective ⇒ boundaryPerm : Equiv.Perm (Fin boundaryCount)&quot;]
         A1 --&gt; A2
     end
 
     subgraph S2[&quot;Stage 2: Level-Certified Acyclic Layer-Coding Networks (Plabic.lean:420-695)&quot;]
-        B1[&quot;WeightedAcyclicNetwork (vertexCount, height)\n• Strict level increase: weight i j ≠ 0 → level i &lt; level j\n• Derived nilpotency: W^(h+1) = 0 (WeightedAcyclicNetwork.nilpotent)&quot;]
-        B2[&quot;Exact Finite Transfer Matrix (No Convergence Assumption):\n• T = Σ_{ℓ=0}^h W^ℓ satisfies T = 1 + W · T (transfer_equation)\n• Guarded subdivision &amp; diamond parallel path reduction:\n  (a1*b1 + a2*b2) preserves boundaryMeasurement&quot;]
+        B1[&quot;WeightedAcyclicNetwork (vertexCount, height)&lt;br/&gt;• Strict level increase: weight i j ≠ 0 → level i &lt; level j&lt;br/&gt;• Derived nilpotency: W^(h+1) = 0 (WeightedAcyclicNetwork.nilpotent)&quot;]
+        B2[&quot;Exact Finite Transfer Matrix (No Convergence Assumption):&lt;br/&gt;• T = Σ_{ℓ=0}^h W^ℓ satisfies T = 1 + W · T (transfer_equation)&lt;br/&gt;• Guarded subdivision &amp; diamond parallel path reduction:&lt;br/&gt;  (a1*b1 + a2*b2) preserves boundaryMeasurement&quot;]
         B1 --&gt; B2
     end
 
     subgraph S3[&quot;Stage 3: Multi-Layer Lindström–Gessel–Viennot (LGV) Factorization (Plabic.lean:700-855)&quot;]
-        C1[&quot;Multi-Layer LGV Composition (lgv_multiLayer_det_prod):\n• det(Π_{r=1}^m M_r) = Π_{r=1}^m det(M_r)\n• Elementary 3-channel bidiagonal steps E_upper^(3) &amp; E_lower^(3):\n  det(E_lower^(3) · E_upper^(3)) = d0 · d1 · d2 &gt; 0\n• 2-vertex bottleneck obstruction: A ∈ R^(3×2), B ∈ R^(2×3) ⇒ det(A B) = 0&quot;]
+        C1[&quot;Multi-Layer LGV Composition (lgv_multiLayer_det_prod):&lt;br/&gt;• det(Π_{r=1}^m M_r) = Π_{r=1}^m det(M_r)&lt;br/&gt;• Elementary 3-channel bidiagonal steps E_upper^(3) &amp; E_lower^(3):&lt;br/&gt;  det(E_lower^(3) · E_upper^(3)) = d0 · d1 · d2 &gt; 0&lt;br/&gt;• 2-vertex bottleneck obstruction: A ∈ R^(3×2), B ∈ R^(2×3) ⇒ det(A B) = 0&quot;]
     end
 
     subgraph S4[&quot;Stage 4: Complex Plabic Vector-Relation Configurations (VRC) (Plabic.lean:1125-1330)&quot;]
-        D1[&quot;Why Rational Complex Plabic Charts Fail in Quantum Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n• Square move x1' = (x1 xX + x2)/(xX + 1), xX' = 1/xX\n• Pole at xX = -1 (HOMO-LUMO / conical-intersection / polariton resonance)\n• Pole at xX = 0 (positroid Schubert boundary stratum)&quot;]
-        D2[&quot;Homogeneous Vector-Relation Configuration (V, K) over CommRing R:\n• White vertices carry vectors V ∈ R^(k × |W|)\n• Black vertices carry linear relations K ∈ R^(|B| × |W|) with V · K^T = 0\n• gr24MutatedHomogeneousVRC clears (xX + 1) and xX denominators:\n  smooth at xX = -1 with P_01=1, P_02=0, P_03=x2, P_12=x2-x1, P_13=1, P_23=x2(x1-x2)&quot;]
+        D1[&quot;Why Rational Complex Plabic Charts Fail in Quantum Chemistry:&lt;br/&gt;• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]&lt;br/&gt;• Square move x1' = (x1 xX + x2)/(xX + 1), xX' = 1/xX&lt;br/&gt;• Pole at xX = -1 (HOMO-LUMO / conical-intersection / polariton resonance)&lt;br/&gt;• Pole at xX = 0 (positroid Schubert boundary stratum)&quot;]
+        D2[&quot;Homogeneous Vector-Relation Configuration (V, K) over CommRing R:&lt;br/&gt;• White vertices carry vectors V ∈ R^(k × |W|)&lt;br/&gt;• Black vertices carry linear relations K ∈ R^(|B| × |W|) with V · K^T = 0&lt;br/&gt;• gr24MutatedHomogeneousVRC clears (xX + 1) and xX denominators:&lt;br/&gt;  smooth at xX = -1 with P_01=1, P_02=0, P_03=x2, P_12=x2-x1, P_13=1, P_23=x2(x1-x2)&quot;]
         D1 --&gt; D2
     end
 
@@ -1185,11 +1185,11 @@ Formalizes the exact spin-symmetric gradient sum <span class="math notranslate n
 <h2>5. Five-Phase Software Development &amp; Integration Plan for <code class="docutils literal notranslate"><span class="pre">MADNESS</span></code> and <code class="docutils literal notranslate"><span class="pre">Tequila</span></code><a class="headerlink" href="#five-phase-software-development-integration-plan-for-madness-and-tequila" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart LR
-    P1[&quot;Phase 1 (Landed):\nLean 4 &amp; Rust Formal Core\n• Signals.Plabic (4 stages)\n• Signals.DFT Sec. 21\n• dft_plabic_vrc.rs&quot;]
-    P2[&quot;Phase 2 (Landed):\nPython MADNESS–Tequila\nVRC Surrogate Engine\n• Open-shell multiplicity &gt;= 1\n• _htensor/_gtensor/_pnoinfo&quot;]
-    P3[&quot;Phase 3 (Landed):\nPySCF-Free Cayley + McWeeny\n&amp; [2]_F12 Cusp Solver\n• optimize_orbitals_cayley_mcweeny\n• compute_f12_cusp_correction&quot;]
-    P4[&quot;Phase 4 (C++ Hook Spec):\nMADNESS SCF.cc, PNO.cpp,\n&amp; madqc StepContext\n• Plücker σ-Gram in libxc\n• VRC PNO &amp; StepContext&quot;]
-    P5[&quot;Phase 5 (Verification):\nEnd-to-End Benchmarks\n• H2, LiH, BeH2, H2O\n• Open-shell CH2 / LiH+\n• GMTKN55 &amp; ALD TMA+H2O&quot;]
+    P1[&quot;Phase 1 (Landed):&lt;br/&gt;Lean 4 &amp; Rust Formal Core&lt;br/&gt;• Signals.Plabic (4 stages)&lt;br/&gt;• Signals.DFT Sec. 21&lt;br/&gt;• dft_plabic_vrc.rs&quot;]
+    P2[&quot;Phase 2 (Landed):&lt;br/&gt;Python MADNESS–Tequila&lt;br/&gt;VRC Surrogate Engine&lt;br/&gt;• Open-shell multiplicity &gt;= 1&lt;br/&gt;• _htensor/_gtensor/_pnoinfo&quot;]
+    P3[&quot;Phase 3 (Landed):&lt;br/&gt;PySCF-Free Cayley + McWeeny&lt;br/&gt;&amp; [2]_F12 Cusp Solver&lt;br/&gt;• optimize_orbitals_cayley_mcweeny&lt;br/&gt;• compute_f12_cusp_correction&quot;]
+    P4[&quot;Phase 4 (C++ Hook Spec):&lt;br/&gt;MADNESS SCF.cc, PNO.cpp,&lt;br/&gt;&amp; madqc StepContext&lt;br/&gt;• Plücker σ-Gram in libxc&lt;br/&gt;• VRC PNO &amp; StepContext&quot;]
+    P5[&quot;Phase 5 (Verification):&lt;br/&gt;End-to-End Benchmarks&lt;br/&gt;• H2, LiH, BeH2, H2O&lt;br/&gt;• Open-shell CH2 / LiH+&lt;br/&gt;• GMTKN55 &amp; ALD TMA+H2O&quot;]
 
     P1 --&gt; P2 --&gt; P3 --&gt; P4 --&gt; P5
     </pre><table class="docutils align-default">

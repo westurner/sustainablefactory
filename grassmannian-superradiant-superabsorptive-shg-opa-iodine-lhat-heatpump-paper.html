@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -742,22 +742,32 @@ G_+\!\left(\frac{\ln 4}{2}\right)\,\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth
 <section id="integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater">
 <h2>4. Integrated Design: The <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Tri-Mode Heat Pump / Iodine Battery / Radiant Heater<a class="headerlink" href="#integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
-        flowchart TB
+        ---
+config:
+  flowchart:
+    subGraphTitleMargin:
+      bottom: 24
+      top: 8
+    wrappingWidth: 700
+  themeCSS: 'foreignObject div { max-width: 700px !important; }'
+
+---
+flowchart TB
     subgraph SolarOpt[&quot;1. Optical Pump &amp; SHG-OPA Stage (Non-Centrosymmetric Chiral CNC / TFLN)&quot;]
-        Pump[&quot;Solar-Pumped 1064 nm CW / Grid Laser Input\n• CNC chi^(2) Resonant SHG-OPA (1/F_SH Threshold)\n• Outputs: 532 nm Battery Pump, Red-Detuned Anti-Stokes Pump,\n  &amp; Squeezed Quadrature (g_eff = g cosh r_sq)&quot;]
+        Pump[&quot;Solar-Pumped 1064 nm CW / Grid Laser Input&lt;br/&gt;• CNC chi^(2) Resonant SHG-OPA (1/F_SH Threshold)&lt;br/&gt;• Outputs: 532 nm Battery Pump, Red-Detuned Anti-Stokes Pump,&lt;br/&gt;  &amp; Squeezed Quadrature (g_eff = g cosh r_sq)&quot;]
     end
 
     subgraph Battery[&quot;2. Mode B: 550 Wh/kg Superabsorptive Iodine Omni-Carbon Battery&quot;]
-        Bat[&quot;Al-LGBPC + Iodine (3I^- &lt;-&gt; I3^- + 2e^-) + SiS Gel\n• Superabsorptive Microcavity -&gt; Ultrafast Dark Redox Shelf (&gt;85% Retention)\n• D_{I3-} = 1e-13 cm^2/s, 4 mOhm ESR (93.3% Efficiency), 3.1-3.5 V\n• Self-Warmed 25-45 C Window (&lt; 85 C T_g) in Sub-Zero Climates&quot;]
+        Bat[&quot;Al-LGBPC + Iodine (3I^- &lt;-&gt; I3^- + 2e^-) + SiS Gel&lt;br/&gt;• Superabsorptive Microcavity -&gt; Ultrafast Dark Redox Shelf (&gt;85% Retention)&lt;br/&gt;• D_{I3-} = 1e-13 cm^2/s, 4 mOhm ESR (93.3% Efficiency), 3.1-3.5 V&lt;br/&gt;• Self-Warmed 25-45 C Window (&lt; 85 C T_g) in Sub-Zero Climates&quot;]
     end
 
     subgraph HeatPump[&quot;3. Mode A: Dual-Stage Carnot-Bounded Heat Pump (T_C = 273 K -&gt; T_H = 333 K)&quot;]
-        OptHP[&quot;Stage 1 — Optical Anti-Stokes Superradiant Heat Pump\n• N_coh=20 Superradiance lifts eta_ext: 0.926 -&gt; 0.996 &gt; omega_p/omega_f (0.96)\n• Flips Optical COP: -3.55% (Heating) -&gt; +3.75% (Net Solid-State Cooling)\n• Vacuum Gap -&gt; Hot-Side Cooperative Superabsorber (Zero Back-Conduction)&quot;]
-        MagHP[&quot;Stage 2 — MagLev Centrifugal + Braidotti-Zel'dovich Rotor\n• 277.8 Wh/kg Lignolux Spool + R_ind = R_0(omega - m Omega)/omega &lt; 0 Regen\n• Practical COP_HP = eta_II * T_H/(T_H - T_C) = 3.0525 &lt; 5.55 (Carnot)&quot;]
+        OptHP[&quot;Stage 1 — Optical Anti-Stokes Superradiant Heat Pump&lt;br/&gt;• N_coh=20 Superradiance lifts eta_ext: 0.926 -&gt; 0.996 &gt; omega_p/omega_f (0.96)&lt;br/&gt;• Flips Optical COP: -3.55% (Heating) -&gt; +3.75% (Net Solid-State Cooling)&lt;br/&gt;• Vacuum Gap -&gt; Hot-Side Cooperative Superabsorber (Zero Back-Conduction)&quot;]
+        MagHP[&quot;Stage 2 — MagLev Centrifugal + Braidotti-Zel'dovich Rotor&lt;br/&gt;• 277.8 Wh/kg Lignolux Spool + R_ind = R_0(omega - m Omega)/omega &lt; 0 Regen&lt;br/&gt;• Practical COP_HP = eta_II * T_H/(T_H - T_C) = 3.0525 &lt; 5.55 (Carnot)&quot;]
     end
 
     subgraph Heater[&quot;4. Mode C: Cogeneration Bus &amp; Reststrahlen Radiant Heater&quot;]
-        Heat[&quot;VACNT / sp3_diamond Thermal Bus + Reststrahlen Emitter\n• Captures OPA, Laser, &amp; I^2 R_ESR Waste Heat (85% Recovery)\n• First Law Guaranteed: Q_H &lt;= Q_C + P_drive + P_loss\n• Directional Mid-IR Reststrahlen (eps_pol &lt; 0) Heating in Extreme Cold&quot;]
+        Heat[&quot;VACNT / sp3_diamond Thermal Bus + Reststrahlen Emitter&lt;br/&gt;• Captures OPA, Laser, &amp; I^2 R_ESR Waste Heat (85% Recovery)&lt;br/&gt;• First Law Guaranteed: Q_H &lt;= Q_C + P_drive + P_loss&lt;br/&gt;• Directional Mid-IR Reststrahlen (eps_pol &lt; 0) Heating in Extreme Cold&quot;]
     end
 
     Pump --&gt;|&quot;532 nm Superabsorption&quot;| Bat

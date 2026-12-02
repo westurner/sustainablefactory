@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -674,22 +674,22 @@ Proves oxygen-vacancy-mediated <span class="math notranslate nohighlight">\(\mat
 <pre  class="mermaid">
         flowchart TB
     subgraph Recipe[&quot;1. Fabrication Recipe &amp; Process History Inputs&quot;]
-        R1[&quot;Starting Substrate &amp; Geometry\n• Planar Si (100)/(511)/(110)/(111)\n• Curved GAAFET Nanowire/Nanosheet (r₀)\n• 4H-SiC (0001) Si-face vs. (000-1) C-face\n• HfO₂/SiO₂/Si Stack &amp; Ge / Si_{1-x}Ge_x&quot;]
-        R2[&quot;Thermal &amp; Ambient Schedule\n• Dry/Wet O₂ Oxidation T_ox(t), P_{O₂}(t)\n• Cooling Ramp &amp; Inert N₂/Ar Anneal\n• H₂ Forming-Gas (FGA) or NO Passivation&quot;]
+        R1[&quot;Starting Substrate &amp; Geometry&lt;br/&gt;• Planar Si (100)/(511)/(110)/(111)&lt;br/&gt;• Curved GAAFET Nanowire/Nanosheet (r₀)&lt;br/&gt;• 4H-SiC (0001) Si-face vs. (000-1) C-face&lt;br/&gt;• HfO₂/SiO₂/Si Stack &amp; Ge / Si_{1-x}Ge_x&quot;]
+        R2[&quot;Thermal &amp; Ambient Schedule&lt;br/&gt;• Dry/Wet O₂ Oxidation T_ox(t), P_{O₂}(t)&lt;br/&gt;• Cooling Ramp &amp; Inert N₂/Ar Anneal&lt;br/&gt;• H₂ Forming-Gas (FGA) or NO Passivation&quot;]
     end
 
     subgraph GIEP[&quot;2. Unified Grassmannian Process-to-Electrical Engine (G-IEP)&quot;]
-        G1[&quot;Plabic 3-Flux Reaction–Diffusion Network (F₁ = F₂ = F₃)\n• F_ox = C* / (1/h + x_ox/D_eff + 1/k_s)\n• Deal–Grove–Massoud + Kao Stress + Song Carbon + Wang GeO Desorption&quot;]
-        G2[&quot;Advection–Diffusion / Splat Composition Profiles C(z)\n• Consumed Substrate Δx_Si = x_ox / 2.27\n• HfO₂ ^{18}O₂ / V_O^{••} Interlayer Regrowth x_IL(t)\n• SiGe Selective-Oxidation Ge Snowplow Pile-Up C_Ge(z)&quot;]
-        G3[&quot;Gr_R(2,4) Bond Projection &amp; QCI-GXC McWeeny Defect Healing\n• Dangling-bond idempotency defect 4λ(1−λ) → McWeeny 3λ²−2λ³\n• Energy-resolved U-shaped D_it(E), Deal Q_f Triangle, EOT, &amp; SS(D_it)&quot;]
+        G1[&quot;Plabic 3-Flux Reaction–Diffusion Network (F₁ = F₂ = F₃)&lt;br/&gt;• F_ox = C* / (1/h + x_ox/D_eff + 1/k_s)&lt;br/&gt;• Deal–Grove–Massoud + Kao Stress + Song Carbon + Wang GeO Desorption&quot;]
+        G2[&quot;Advection–Diffusion / Splat Composition Profiles C(z)&lt;br/&gt;• Consumed Substrate Δx_Si = x_ox / 2.27&lt;br/&gt;• HfO₂ ^{18}O₂ / V_O^{••} Interlayer Regrowth x_IL(t)&lt;br/&gt;• SiGe Selective-Oxidation Ge Snowplow Pile-Up C_Ge(z)&quot;]
+        G3[&quot;Gr_R(2,4) Bond Projection &amp; QCI-GXC McWeeny Defect Healing&lt;br/&gt;• Dangling-bond idempotency defect 4λ(1−λ) → McWeeny 3λ²−2λ³&lt;br/&gt;• Energy-resolved U-shaped D_it(E), Deal Q_f Triangle, EOT, &amp; SS(D_it)&quot;]
     end
 
     subgraph Outputs[&quot;3. Validated Predictions Across All 5 Semiconductor Interfaces&quot;]
-        O1[&quot;I1: Planar Si/SiO₂ (Vitkavage 1990)\n• (100) &lt; (511) &lt; (110) &lt; (111) D_it &amp; Q_f\n• H₂ FGA &gt;10× D_it reduction&quot;]
-        O2[&quot;I2: Si Nanowires (Kao 1988)\n• Stress-retarded 14.2 vs. 14.0 nm x_ox\n• Core radius r_Si = r₀ − x_ox/2.27&quot;]
-        O3[&quot;I3: SiC/SiO₂ (Song 2004)\n• Si-face 18.3 nm vs. C-face 85 nm\n• Carbon cluster D_it &amp; NO anneal&quot;]
-        O4[&quot;I4: HfO₂/SiO₂/Si (Goncharova 2011)\n• IL regrowth 0.70 → 1.42 nm\n• Sub-2 nm EOT &amp; V_O^{••} dipole Q_f&quot;]
-        O5[&quot;I5: Ge/GeO₂ &amp; SiGe (Wang 2017; Rabie 2005)\n• GeO(g) desorption etching crossover\n• Ge snowplow C_Ge(0) = 0.475 vs. 0.480&quot;]
+        O1[&quot;I1: Planar Si/SiO₂ (Vitkavage 1990)&lt;br/&gt;• (100) &lt; (511) &lt; (110) &lt; (111) D_it &amp; Q_f&lt;br/&gt;• H₂ FGA &gt;10× D_it reduction&quot;]
+        O2[&quot;I2: Si Nanowires (Kao 1988)&lt;br/&gt;• Stress-retarded 14.2 vs. 14.0 nm x_ox&lt;br/&gt;• Core radius r_Si = r₀ − x_ox/2.27&quot;]
+        O3[&quot;I3: SiC/SiO₂ (Song 2004)&lt;br/&gt;• Si-face 18.3 nm vs. C-face 85 nm&lt;br/&gt;• Carbon cluster D_it &amp; NO anneal&quot;]
+        O4[&quot;I4: HfO₂/SiO₂/Si (Goncharova 2011)&lt;br/&gt;• IL regrowth 0.70 → 1.42 nm&lt;br/&gt;• Sub-2 nm EOT &amp; V_O^{••} dipole Q_f&quot;]
+        O5[&quot;I5: Ge/GeO₂ &amp; SiGe (Wang 2017; Rabie 2005)&lt;br/&gt;• GeO(g) desorption etching crossover&lt;br/&gt;• Ge snowplow C_Ge(0) = 0.475 vs. 0.480&quot;]
     end
 
     Recipe --&gt; GIEP --&gt; Outputs

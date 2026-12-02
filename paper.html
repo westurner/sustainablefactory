@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -850,12 +850,12 @@ window.runMermaid = runMermaid;</script>
 <h3>Process Overview<a class="headerlink" href="#process-overview" title="Link to this heading">¶</a></h3>
 <pre  class="mermaid">
         flowchart TD
-    Inputs[&quot;Inputs: Wood / Sand / Sun / Phytic Acid&quot;] --&gt; BioRef[&quot;Phase 1: Bio-Refinery\n(Pyrolysis, Solar-CVD, Bio-PG)&quot;]
-    BioRef --&gt; LCS[&quot;Phase 2: LCS Stepper\n(Hybrid Laser, Ink Deposition, Plasma)&quot;]
-    LCS --&gt; Pack[&quot;Phase 3: Packaging &amp; QC\n(Bio-SAND, Foaming, THz/HSI)&quot;]
+    Inputs[&quot;Inputs: Wood / Sand / Sun / Phytic Acid&quot;] --&gt; BioRef[&quot;Phase 1: Bio-Refinery&lt;br/&gt;(Pyrolysis, Solar-CVD, Bio-PG)&quot;]
+    BioRef --&gt; LCS[&quot;Phase 2: LCS Stepper&lt;br/&gt;(Hybrid Laser, Ink Deposition, Plasma)&quot;]
+    LCS --&gt; Pack[&quot;Phase 3: Packaging &amp; QC&lt;br/&gt;(Bio-SAND, Foaming, THz/HSI)&quot;]
     BioRef --&gt; SandBattery[&quot;Sand Battery (Thermal Storage)&quot;]
-    LCS --&gt; QC[&quot;QC: HSI / OES / THz \n(Spectral AI)&quot;]
-    Pack --&gt; Recursion[&quot;Recursion: Tool Printing\n(Optics, Mirrors, Sensors)&quot;]
+    LCS --&gt; QC[&quot;QC: HSI / OES / THz &lt;br/&gt;(Spectral AI)&quot;]
+    Pack --&gt; Recursion[&quot;Recursion: Tool Printing&lt;br/&gt;(Optics, Mirrors, Sensors)&quot;]
     QC --&gt; LCS
     SandBattery --&gt; BioRef
     </pre><p>(This v6.3 section consolidates v6.1 and earlier elements: Sand Battery, Hybrid Laser Engine, Smart QC loops, and the Phytic Acid safety addition.)</p>
@@ -1011,34 +1011,34 @@ window.runMermaid = runMermaid;</script>
         flowchart TD
     subgraph ENERGY [Energy &amp; Thermal Loop]
         Heliostats[&quot;Heliostats&quot;] --&gt; Quartz[&quot;Quartz Thermal Trap&quot;]
-        Quartz --&gt; SandBattery[&quot;Sand Battery\n(Thermal Storage)&quot;]
-        SandBattery --&gt;|heat| SolarCVD[&quot;Solar-CVD / Pyrolysis\n( CNT / Graphene )&quot;]
-        SandBattery --&gt;|heat| LaserPump[&quot;Hybrid Laser Engine\n(Solar Pump / OSL)&quot;]
+        Quartz --&gt; SandBattery[&quot;Sand Battery&lt;br/&gt;(Thermal Storage)&quot;]
+        SandBattery --&gt;|heat| SolarCVD[&quot;Solar-CVD / Pyrolysis&lt;br/&gt;( CNT / Graphene )&quot;]
+        SandBattery --&gt;|heat| LaserPump[&quot;Hybrid Laser Engine&lt;br/&gt;(Solar Pump / OSL)&quot;]
         LaserPump --&gt;|waste heat| HeatEx[&quot;Heat Exchanger&quot;]
-        HeatEx --&gt; GreenFluidLoop[&quot;Green Thermal Fluid Loop\n(Bio-PG + CNTs)&quot;]
+        HeatEx --&gt; GreenFluidLoop[&quot;Green Thermal Fluid Loop&lt;br/&gt;(Bio-PG + CNTs)&quot;]
         GreenFluidLoop --&gt;|reject heat| SandBattery
     end
 
     subgraph FEED[Feedstock &amp; Chemical Loops]
-        Biomass[&quot;Lignocellulosic Biomass\n(wood/hemp)&quot;] --&gt; SolarCVD
-        Glycerol[&quot;Glycerol (biodiesel byproduct)&quot;] --&gt; BioPG[&quot;Bio-PG Synthesis\n(hydrogenolysis)&quot;]
+        Biomass[&quot;Lignocellulosic Biomass&lt;br/&gt;(wood/hemp)&quot;] --&gt; SolarCVD
+        Glycerol[&quot;Glycerol (biodiesel byproduct)&quot;] --&gt; BioPG[&quot;Bio-PG Synthesis&lt;br/&gt;(hydrogenolysis)&quot;]
         ColdPlasma[&quot;Cold Hydrogen Plasma Reactor&quot;] --&gt;|H2| BioPG
         ColdPlasma --&gt;|reduce| RedMud[&quot;Red Mud -&gt; Nanoporous Metal&quot;]
     end
 
     subgraph FOUNDRY[Phase 2: LCS Stepper]
-        InkPrep[&quot;Ink Prep\n(Hexyl-Cellulose / PCLP)&quot;] --&gt; Deposition[&quot;Ink Deposition\n(Aligned CNT arrays)&quot;]
-        Deposition --&gt; PlasmaRed[&quot;Plasma Reduction\n(Cold H2 Plasma &lt;600°C)&quot;]
-        PlasmaRed --&gt; LaserWeld[&quot;Laser Induced Graphene (LIG)\nContact Welding&quot;]
+        InkPrep[&quot;Ink Prep&lt;br/&gt;(Hexyl-Cellulose / PCLP)&quot;] --&gt; Deposition[&quot;Ink Deposition&lt;br/&gt;(Aligned CNT arrays)&quot;]
+        Deposition --&gt; PlasmaRed[&quot;Plasma Reduction&lt;br/&gt;(Cold H2 Plasma &lt;600°C)&quot;]
+        PlasmaRed --&gt; LaserWeld[&quot;Laser Induced Graphene (LIG)&lt;br/&gt;Contact Welding&quot;]
         LaserWeld --&gt; Cap[&quot;Immediate Bio-SAND Cap&quot;]
-        Cap --&gt; Foam[&quot;Phytic-Lignin Foaming\n(Packaging)&quot;]
+        Cap --&gt; Foam[&quot;Phytic-Lignin Foaming&lt;br/&gt;(Packaging)&quot;]
     end
 
     subgraph QC[Quality Control Smart Loops]
         HSI[&quot;Hyperspectral Imaging (HSI)&quot;]
-        OES[&quot;Optical Emission Spectroscopy (OES)\n(Spectral AI)&quot;]
+        OES[&quot;Optical Emission Spectroscopy (OES)&lt;br/&gt;(Spectral AI)&quot;]
         THz[&quot;Terahertz Scan (THz)&quot;]
-        EM[&quot;Electrical Metrology\n(In-situ resistance tests)&quot;]
+        EM[&quot;Electrical Metrology&lt;br/&gt;(In-situ resistance tests)&quot;]
         HSI --&gt; AI[&quot;Spectral AI / Anomaly Detection&quot;]
         OES --&gt; AI
         EM --&gt; AI
@@ -1055,12 +1055,12 @@ window.runMermaid = runMermaid;</script>
     LaserPump --&gt; FOUNDRY
     FOUNDRY --&gt; QC
     QC --&gt; FOUNDRY
-    RedMud --&gt; Nanoporous[&quot;Nanoporous Metal Sponges\n(Cu/Ni)&quot;]
+    RedMud --&gt; Nanoporous[&quot;Nanoporous Metal Sponges&lt;br/&gt;(Cu/Ni)&quot;]
     Nanoporous --&gt; HeatEx
 
     %% Recursion and maintenance
-    Foam --&gt; PackOut[&quot;Packaged Device\n(QC Passed)&quot;]
-    PackOut --&gt; Recursion[&quot;Recursion: Tool Printing\n(Optics, Lenses, Sensors)&quot;]
+    Foam --&gt; PackOut[&quot;Packaged Device&lt;br/&gt;(QC Passed)&quot;]
+    PackOut --&gt; Recursion[&quot;Recursion: Tool Printing&lt;br/&gt;(Optics, Lenses, Sensors)&quot;]
     Recursion --&gt; LCS
 
     %% Legend / notes

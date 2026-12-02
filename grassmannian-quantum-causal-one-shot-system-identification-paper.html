@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -653,18 +653,18 @@ window.runMermaid = runMermaid;</script>
 <pre  class="mermaid">
         flowchart LR
     subgraph Classical[&quot;1. Classical WIAS (Boullé, Halikias, Otto, &amp; Townsend 2026)&quot;]
-        C1[&quot;Analytic System: Σ c_i^* D_i(u, f) = D_0(u, f)\n• Sample f ~ Gaussian γ on Banach space F\n• Assemble G_{ij} = ψ_i(D_j(u, f)) ∈ R^{r_0 × N}\n• Column-Pivoted QR: G P = Q R\n• Rank N =&gt; Unique c^* (Zero-One Law)&quot;]
+        C1[&quot;Analytic System: Σ c_i^* D_i(u, f) = D_0(u, f)&lt;br/&gt;• Sample f ~ Gaussian γ on Banach space F&lt;br/&gt;• Assemble G_{ij} = ψ_i(D_j(u, f)) ∈ R^{r_0 × N}&lt;br/&gt;• Column-Pivoted QR: G P = Q R&lt;br/&gt;• Rank N =&gt; Unique c^* (Zero-One Law)&quot;]
     end
 
     subgraph Causal[&quot;2. Grassmannian &amp; Pearl do-Surgery Layer&quot;]
-        G1[&quot;Plabic / LGV Grassmannian Geometry\n• N-plane in Gr_R(N, r_0): det(G^T G) = Σ Δ_I(G)^2 &gt; 0\n• Confounder / Harmonic Bottleneck =&gt; det = 0\n• Pearl do(f := f_probe) severs U -&gt; f backdoor b_conf\n• Giarmatzi–Costa Abduction recovers exogenous u_E&quot;]
+        G1[&quot;Plabic / LGV Grassmannian Geometry&lt;br/&gt;• N-plane in Gr_R(N, r_0): det(G^T G) = Σ Δ_I(G)^2 &gt; 0&lt;br/&gt;• Confounder / Harmonic Bottleneck =&gt; det = 0&lt;br/&gt;• Pearl do(f := f_probe) severs U -&gt; f backdoor b_conf&lt;br/&gt;• Giarmatzi–Costa Abduction recovers exogenous u_E&quot;]
     end
 
     subgraph Quantum[&quot;3. Quantum Switch, Tautological Bundle, &amp; Thermodynamics&quot;]
-        Q1[&quot;Applied Quantum Physics Extensions (QCI-OSID)\n• Gr_C(2,4) Quantum Switch extracts E_+ &amp; E_- in 1 shot\n• Tautological Bundle (Z, v) + Cross-Lag Q_4 &gt; 0\n• Soft Noisy Measurements -&gt; Jeffrey's Kinematic Engine\n• QFIM = 4 g_FS sets QCRB &amp; 1-shot saves M× Landauer heat&quot;]
+        Q1[&quot;Applied Quantum Physics Extensions (QCI-OSID)&lt;br/&gt;• Gr_C(2,4) Quantum Switch extracts E_+ &amp; E_- in 1 shot&lt;br/&gt;• Tautological Bundle (Z, v) + Cross-Lag Q_4 &gt; 0&lt;br/&gt;• Soft Noisy Measurements -&gt; Jeffrey's Kinematic Engine&lt;br/&gt;• QFIM = 4 g_FS sets QCRB &amp; 1-shot saves M× Landauer heat&quot;]
     end
 
-    Classical --&gt;|&quot;Causal &amp; Plücker\nreimplementation&quot;| Causal --&gt;|&quot;Coherent probing, noise,\n&amp; thermodynamics&quot;| Quantum
+    Classical --&gt;|&quot;Causal &amp; Plücker&lt;br/&gt;reimplementation&quot;| Causal --&gt;|&quot;Coherent probing, noise,&lt;br/&gt;&amp; thermodynamics&quot;| Quantum
     </pre><p>In <span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id574" title="Nicolas Boullé, Diana Halikias, Samuel E. Otto, and Alex Townsend. A zero-one law for one-shot system identification. Proceedings of the National Academy of Sciences, 123(47):e2624491123, 2026. URL: https://doi.org/10.1073/pnas.2624491123, arXiv:2607.15832, doi:10.1073/pnas.2624491123.">Boullé <em>et al.</em>, 2026</a>]</span> and <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id575" title="Nicolas Boullé, Diana Halikias, Samuel E. Otto, and Alex Townsend. One-shot identification of analytic systems. 2026. URL: https://arxiv.org/abs/2611.30470, arXiv:2611.30470.">Boullé <em>et al.</em>, 2026</a>]</span>, an unknown analytic model is parameterized linearly over a prescribed dictionary <span class="math notranslate nohighlight">\(\{\mathcal{D}_i\}_{i=0}^N\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[

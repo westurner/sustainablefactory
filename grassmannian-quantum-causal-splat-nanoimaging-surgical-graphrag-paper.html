@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -716,18 +716,18 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 <pre  class="mermaid">
         flowchart LR
     subgraph DenseAttn[&quot;1. Standard 3D Spatiotemporal Self-Attention&quot;]
-        DA[&quot;Dense Voxel Grid N_vox = T × H × W\n• All-Pairs Token Matrix: N_vox × N_vox\n• Complexity: C_attn = (T·H·W)^2 · d_head\n• 16×16×16 (N=4,096): 1.073 × 10^9 ops\n• 32×32×32 (N=32,768): 6.872 × 10^{10} ops\n• 32×32×40 (N=40,960): 1.074 × 10^{11} ops&quot;]
+        DA[&quot;Dense Voxel Grid N_vox = T × H × W&lt;br/&gt;• All-Pairs Token Matrix: N_vox × N_vox&lt;br/&gt;• Complexity: C_attn = (T·H·W)^2 · d_head&lt;br/&gt;• 16×16×16 (N=4,096): 1.073 × 10^9 ops&lt;br/&gt;• 32×32×32 (N=32,768): 6.872 × 10^{10} ops&lt;br/&gt;• 32×32×40 (N=40,960): 1.074 × 10^{11} ops&quot;]
     end
 
     subgraph DenseGrass[&quot;2. Dense Grassmannian Plücker Flow&quot;]
-        DG[&quot;Multi-Lag Plücker Wedges on Gr_R(2, r)\n• Complexity: C_grass = (T·H·W) · m_lags · d_plücker\n• r=5 -&gt; d_plücker = C(5,2) = 10, m_lags = 2\n• 16×16×16: 81,920 ops (13,107.2x speedup!)\n• 32×32×32: 655,360 ops (104,857.6x speedup!)\n• N=100,000, d_plücker=50: 6,400x speedup!&quot;]
+        DG[&quot;Multi-Lag Plücker Wedges on Gr_R(2, r)&lt;br/&gt;• Complexity: C_grass = (T·H·W) · m_lags · d_plücker&lt;br/&gt;• r=5 -&gt; d_plücker = C(5,2) = 10, m_lags = 2&lt;br/&gt;• 16×16×16: 81,920 ops (13,107.2x speedup!)&lt;br/&gt;• 32×32×32: 655,360 ops (104,857.6x speedup!)&lt;br/&gt;• N=100,000, d_plücker=50: 6,400x speedup!&quot;]
     end
 
     subgraph SplatGrass[&quot;3. Adaptive Splat-Sparse Grassmannian Flow&quot;]
-        SG[&quot;Active 3D Normed Tensor Splats (N_splats &lt;&lt; T·H·W)\n• Complexity: C_splat = N_splats · m_lags · d_plücker\n• Empty/homogeneous tissue pruned into coarse splats\n• 16^3 &#64; 8x sparsity (N_splats=512): 104,857.6x speedup!\n• 32×32×40 surgical slab &#64; 10x sparsity\n  (N_splats=4,096): 1,310,720x speedup (&gt; 6,400x!)&quot;]
+        SG[&quot;Active 3D Normed Tensor Splats (N_splats &lt;&lt; T·H·W)&lt;br/&gt;• Complexity: C_splat = N_splats · m_lags · d_plücker&lt;br/&gt;• Empty/homogeneous tissue pruned into coarse splats&lt;br/&gt;• 16^3 &#64; 8x sparsity (N_splats=512): 104,857.6x speedup!&lt;br/&gt;• 32×32×40 surgical slab &#64; 10x sparsity&lt;br/&gt;  (N_splats=4,096): 1,310,720x speedup (&gt; 6,400x!)&quot;]
     end
 
-    DenseAttn --&gt;|&quot;Replace O(N^2) attention\nby O(N) Plücker wedges&quot;| DenseGrass --&gt;|&quot;Prune homogeneous voxels\nvia 3D Normed Splats&quot;| SplatGrass
+    DenseAttn --&gt;|&quot;Replace O(N^2) attention&lt;br/&gt;by O(N) Plücker wedges&quot;| DenseGrass --&gt;|&quot;Prune homogeneous voxels&lt;br/&gt;via 3D Normed Splats&quot;| SplatGrass
     </pre><section id="exact-complexity-ledger-and-the-6-400-times-efficiency-theorem">
 <h3>1.1 Exact Complexity Ledger and the <span class="math notranslate nohighlight">\(&gt; 6{,}400\times\)</span> Efficiency Theorem<a class="headerlink" href="#exact-complexity-ledger-and-the-6-400-times-efficiency-theorem" title="Link to this heading">¶</a></h3>
 <p>Consider a 3D spatiotemporal or volumetric grid of dimensions <span class="math notranslate nohighlight">\(T \times H \times W\)</span> with total voxel/patch count <span class="math notranslate nohighlight">\(N_{\mathrm{vox}} = T \cdot H \cdot W\)</span> and per-head feature dimension <span class="math notranslate nohighlight">\(d_{\mathrm{head}} &gt; 0\)</span>. In standard 3D spatiotemporal self-attention <span class="bibtex-citation" id="id8">[<a class="reference internal" href="references.html#id380" title="A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I Polosukhin. Attention is all you need. 2017. Referenced in docs/grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md.; Referenced in docs/grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md. URL: https://arxiv.org/abs/1706.03762, arXiv:1706.03762.">Vaswani <em>et al.</em>, 2017</a>]</span>, every voxel attends to every other voxel across the volume, incurring quadratic FLOP complexity (<code class="docutils literal notranslate"><span class="pre">spatiotemporalFullAttentionComplexity</span></code>):</p>
@@ -864,18 +864,18 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 <pre  class="mermaid">
         flowchart TB
     subgraph Sensor[&quot;1. Noisy Sensor Stream / Partial Evidence&quot;]
-        SIn[&quot;Soft Partition Shift on {E_1, E_2}\n• Prior Sensor Belief: P(E_1) = p_1, P(E_2) = p_2\n• Updated Sensor Telemetry: Q(E_1) = q_1, Q(E_2) = q_2\n  (e.g., Homodyne Quadrature, OCT Interferogram, GraphRAG Query)\n• No crisp event E has Q(E) = 1 -&gt; Classical Bayes' Rule fails!&quot;]
+        SIn[&quot;Soft Partition Shift on {E_1, E_2}&lt;br/&gt;• Prior Sensor Belief: P(E_1) = p_1, P(E_2) = p_2&lt;br/&gt;• Updated Sensor Telemetry: Q(E_1) = q_1, Q(E_2) = q_2&lt;br/&gt;  (e.g., Homodyne Quadrature, OCT Interferogram, GraphRAG Query)&lt;br/&gt;• No crisp event E has Q(E) = 1 -&gt; Classical Bayes' Rule fails!&quot;]
     end
 
     subgraph JKE[&quot;2. Jeffrey's Kinematic Engine (Classical &amp; Deconfounded)&quot;]
-        Rig[&quot;Jeffrey Rigidity / Tautological Fiber Invariance\n• Hold conditional mechanism c_k = P(S | do(E_k)) invariant!\n• Deconfounded Jeffrey Update:\n  Q_do(S) = q_1 c_1^do + q_2 c_2^do\n• Removes Backdoor Bias: Q_obs(S) - Q_do(S) = q_1 b_1 + q_2 b_2\n• Binary Shift Law: ΔQ(S) = (q_1 - p_1)(c_1^do - c_2^do)&quot;]
+        Rig[&quot;Jeffrey Rigidity / Tautological Fiber Invariance&lt;br/&gt;• Hold conditional mechanism c_k = P(S | do(E_k)) invariant!&lt;br/&gt;• Deconfounded Jeffrey Update:&lt;br/&gt;  Q_do(S) = q_1 c_1^do + q_2 c_2^do&lt;br/&gt;• Removes Backdoor Bias: Q_obs(S) - Q_do(S) = q_1 b_1 + q_2 b_2&lt;br/&gt;• Binary Shift Law: ΔQ(S) = (q_1 - p_1)(c_1^do - c_2^do)&quot;]
     end
 
     subgraph QJKE[&quot;3. Quantum Lüders–Plücker Kinematic Engine&quot;]
-        Lu[&quot;Coherent Subspace Channels on Gr_C(2,4)\n• Adds Plücker Cross-Channel Interference:\n  Q_QJE(S) = q_1 c_1^do + q_2 c_2^do + γ_coh · 2 Re(w_A^C conj(w_B^C))\n• Phase-Switched Reference Cancellation:\n  (1/2)[Q_QJE(+w_B) + Q_QJE(-w_B)] = Q_do(S)&quot;]
+        Lu[&quot;Coherent Subspace Channels on Gr_C(2,4)&lt;br/&gt;• Adds Plücker Cross-Channel Interference:&lt;br/&gt;  Q_QJE(S) = q_1 c_1^do + q_2 c_2^do + γ_coh · 2 Re(w_A^C conj(w_B^C))&lt;br/&gt;• Phase-Switched Reference Cancellation:&lt;br/&gt;  (1/2)[Q_QJE(+w_B) + Q_QJE(-w_B)] = Q_do(S)&quot;]
     end
 
-    Sensor --&gt;|&quot;Soft kinematic shift\n(q_1 - p_1, q_2 - p_2)&quot;| JKE --&gt;|&quot;Coherent sensor channels\nwith phase reference&quot;| QJKE
+    Sensor --&gt;|&quot;Soft kinematic shift&lt;br/&gt;(q_1 - p_1, q_2 - p_2)&quot;| JKE --&gt;|&quot;Coherent sensor channels&lt;br/&gt;with phase reference&quot;| QJKE
     </pre><section id="why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries">
 <h3>2.1 Why Classical Bayes Conditioning Fails on Physical Sensor Streams and Soft Queries<a class="headerlink" href="#why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries" title="Link to this heading">¶</a></h3>
 <p>In classical Bayesian conditioning, an agent updates a prior probability distribution <span class="math notranslate nohighlight">\(P\)</span> upon learning that a proposition <span class="math notranslate nohighlight">\(E\)</span> is <strong>certainly true</strong> (<span class="math notranslate nohighlight">\(Q(E) = 1\)</span>):</p>
@@ -975,18 +975,18 @@ As proved by <span class="bibtex-citation" id="id14">[<a class="reference intern
 <pre  class="mermaid">
         flowchart LR
     subgraph Sensors[&quot;1. Multi-Modal Sensor Telemetry&quot;]
-        MS[&quot;Nanoimaging &amp; Surgical Sensors\n• Nanoimaging: 405/532 nm Convergent OAM\n  + Dispersive Homodyne + LIFU/AOT/TRUE\n• Surgical Medicine: Endoscopic Stereo + OCT\n  + Intra-Operative Ultrasound (iUS) + LVP X-Ray\n• Pearl do(E_k) Surgery removes motion/glare U&quot;]
+        MS[&quot;Nanoimaging &amp; Surgical Sensors&lt;br/&gt;• Nanoimaging: 405/532 nm Convergent OAM&lt;br/&gt;  + Dispersive Homodyne + LIFU/AOT/TRUE&lt;br/&gt;• Surgical Medicine: Endoscopic Stereo + OCT&lt;br/&gt;  + Intra-Operative Ultrasound (iUS) + LVP X-Ray&lt;br/&gt;• Pearl do(E_k) Surgery removes motion/glare U&quot;]
     end
 
     subgraph SplatEngine[&quot;2. 3D Normed Tensor Gaussian Splat + Jeffrey Engine&quot;]
-        SE[&quot;NormedTensorGaussianSplat3D (μ, w, σ_1, σ_2, σ_3)\n• Jeffrey Weight Update: w' = q_1 c_1^do + q_2 c_2^do\n• Geometric Rigidity: det(Σ_3D') = det(Σ_3D)\n  and Tr(Σ_2D') = Tr(Σ_2D)\n• Holographic Depth Recovery on Gr_C(2,4):\n  σ_3^2 = (σ_1^2 + σ_2^2) / R_depth&quot;]
+        SE[&quot;NormedTensorGaussianSplat3D (μ, w, σ_1, σ_2, σ_3)&lt;br/&gt;• Jeffrey Weight Update: w' = q_1 c_1^do + q_2 c_2^do&lt;br/&gt;• Geometric Rigidity: det(Σ_3D') = det(Σ_3D)&lt;br/&gt;  and Tr(Σ_2D') = Tr(Σ_2D)&lt;br/&gt;• Holographic Depth Recovery on Gr_C(2,4):&lt;br/&gt;  σ_3^2 = (σ_1^2 + σ_2^2) / R_depth&quot;]
     end
 
     subgraph Split[&quot;3. Adaptive Boundary Refinement &amp; Navigation&quot;]
-        SP[&quot;Major-Axis Splitting (splitMajorPlus / Minus)\n• Exact L1 Mass Conservation: w_+ + w_- = w'\n• 4x Volumetric Sharpening:\n  det(Σ_3D,±) = (1/4) det(Σ_3D')\n• Real-Time &gt;6,400x (104,857x - 1.31Mx)\n  Volumetric Grassmannian Plücker Mixing&quot;]
+        SP[&quot;Major-Axis Splitting (splitMajorPlus / Minus)&lt;br/&gt;• Exact L1 Mass Conservation: w_+ + w_- = w'&lt;br/&gt;• 4x Volumetric Sharpening:&lt;br/&gt;  det(Σ_3D,±) = (1/4) det(Σ_3D')&lt;br/&gt;• Real-Time &gt;6,400x (104,857x - 1.31Mx)&lt;br/&gt;  Volumetric Grassmannian Plücker Mixing&quot;]
     end
 
-    Sensors --&gt;|&quot;Soft partition (q_1, q_2)\n+ Plücker ratio R_depth&quot;| SplatEngine --&gt;|&quot;High gradient at tumour\nmargin or nano-defect&quot;| Split
+    Sensors --&gt;|&quot;Soft partition (q_1, q_2)&lt;br/&gt;+ Plücker ratio R_depth&quot;| SplatEngine --&gt;|&quot;High gradient at tumour&lt;br/&gt;margin or nano-defect&quot;| Split
     </pre><section id="the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline">
 <h3>3.1 The 3D Normed Tensor Gaussian Splat (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>) Sensor Pipeline<a class="headerlink" href="#the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline" title="Link to this heading">¶</a></h3>
 <p>In both <strong>sub-nanometer optical/X-ray nanoimaging</strong> (<a class="reference internal" href="grassmannian-multispectral-hubble-medical-nanoimaging-paper.html"><span class="std std-doc">grassmannian-multispectral-hubble-medical-nanoimaging-paper.md</span></a>) and <strong>image-guided surgical navigation</strong> (neurosurgical resection, retinal microsurgery, robotic laparoscopy, and endovascular intervention), the 3D scene is represented as a sparse collection of <strong>3D Normed Tensor Gaussian Splats</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.DDF.NormedTensorGaussianSplat3D</span></code>, <a class="reference internal" href="gaussian-splat-tensors-normed-paper.html"><span class="std std-doc">gaussian-splat-tensors-normed-paper.md</span></a>):</p>
@@ -1116,18 +1116,18 @@ Whenever the deconfounded Jeffrey weight <span class="math notranslate nohighlig
 <pre  class="mermaid">
         flowchart TB
     subgraph Query[&quot;1. Query &amp; Knowledge Graph Bundle Encoding&quot;]
-        QTok[&quot;Query Subspace (Z_q, v_q) ∈ T(Gr(k,n))\n• Entities &amp; Communities encoded as\n  Tautological Bundle Tokens (Z_i, v_i = Z_i α_i)\n• De Clercq Tautological Filter:\n  s_taut = ⟨v_q, Π_{Z_q} v_i⟩, Π_{Z_q}(v^⊥) = 0&quot;]
+        QTok[&quot;Query Subspace (Z_q, v_q) ∈ T(Gr(k,n))&lt;br/&gt;• Entities &amp; Communities encoded as&lt;br/&gt;  Tautological Bundle Tokens (Z_i, v_i = Z_i α_i)&lt;br/&gt;• De Clercq Tautological Filter:&lt;br/&gt;  s_taut = ⟨v_q, Π_{Z_q} v_i⟩, Π_{Z_q}(v^⊥) = 0&quot;]
     end
 
     subgraph HubSurgery[&quot;2. LGV Trek Provenance &amp; Hub do-Surgery&quot;]
-        LGV[&quot;Eliminate Spurious Hub Confounding\n• High-degree boilerplate hub H has rank-1 bottleneck:\n  det(T_{A,B}) = 0 (singleHubRepresentative_det_zero)\n• Pearl do(E_k) severs hub backdoor b_k:\n  Score_obs - Score_do = q_1 b_1 + q_2 b_2\n• Certify k disjoint reasoning chains via det(T_{A,B}) ≠ 0&quot;]
+        LGV[&quot;Eliminate Spurious Hub Confounding&lt;br/&gt;• High-degree boilerplate hub H has rank-1 bottleneck:&lt;br/&gt;  det(T_{A,B}) = 0 (singleHubRepresentative_det_zero)&lt;br/&gt;• Pearl do(E_k) severs hub backdoor b_k:&lt;br/&gt;  Score_obs - Score_do = q_1 b_1 + q_2 b_2&lt;br/&gt;• Certify k disjoint reasoning chains via det(T_{A,B}) ≠ 0&quot;]
     end
 
     subgraph QSwitchRAG[&quot;3. Jeffrey Kinematics &amp; Quantum Switch Multi-Hop&quot;]
-        QSR[&quot;Quantum Causal GraphRAG Score (quantumCausalGraphRAGScore)\n• Score = s_taut + q_1 c_1^do + q_2 c_2^do\n          + γ_coh · 2 Re(w_A^C conj(w_B^C))\n• Quantum Switch Multi-Hop Ordering:\n  Symmetric (1/2){E_A, E_B} (order-invariant context)\n  vs. Antisymmetric (1/2)[E_A, E_B] (causal direction)&quot;]
+        QSR[&quot;Quantum Causal GraphRAG Score (quantumCausalGraphRAGScore)&lt;br/&gt;• Score = s_taut + q_1 c_1^do + q_2 c_2^do&lt;br/&gt;          + γ_coh · 2 Re(w_A^C conj(w_B^C))&lt;br/&gt;• Quantum Switch Multi-Hop Ordering:&lt;br/&gt;  Symmetric (1/2){E_A, E_B} (order-invariant context)&lt;br/&gt;  vs. Antisymmetric (1/2)[E_A, E_B] (causal direction)&quot;]
     end
 
-    Query --&gt;|&quot;Filter orthogonal\nout-of-domain noise&quot;| HubSurgery --&gt;|&quot;Deconfound hubs &amp;\nresolve hop ordering&quot;| QSwitchRAG
+    Query --&gt;|&quot;Filter orthogonal&lt;br/&gt;out-of-domain noise&quot;| HubSurgery --&gt;|&quot;Deconfound hubs &amp;&lt;br/&gt;resolve hop ordering&quot;| QSwitchRAG
     </pre><section id="four-structural-failure-modes-of-classical-vector-rag-and-graphrag">
 <h3>4.1 Four Structural Failure Modes of Classical Vector RAG and GraphRAG<a class="headerlink" href="#four-structural-failure-modes-of-classical-vector-rag-and-graphrag" title="Link to this heading">¶</a></h3>
 <p>Standard <strong>Retrieval-Augmented Generation (<code class="docutils literal notranslate"><span class="pre">RAG</span></code>)</strong> and <strong>Community-Summary GraphRAG</strong> <span class="bibtex-citation" id="id15">[<a class="reference internal" href="references.html#id59" title="Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, and Jonathan Larson. From local to global: a graph rag approach to query-focused summarization. arXiv preprint arXiv:2404.16130, 2024. URL: https://arxiv.org/abs/2404.16130, doi:10.48550/arXiv.2404.16130.">Edge <em>et al.</em>, 2024</a>]</span> retrieve context from a knowledge graph <span class="math notranslate nohighlight">\(\mathcal{G} = (\mathcal{V}, \mathcal{E})\)</span> by embedding text chunks or graph community summaries as flat vectors <span class="math notranslate nohighlight">\(v_i \in \mathbb{R}^d\)</span> and scoring them against a query vector <span class="math notranslate nohighlight">\(v_q \in \mathbb{R}^d\)</span> via cosine similarity or personalized PageRank. This classical pipeline exhibits four mathematical failure modes:</p>

@@ -156,6 +156,14 @@ bibtex_reference_style = "author_year"
 # You can use a CDN or local file for mermaid.js
 # mermaid_version = "10.2.0"
 
+mermaid_fullscreen = True
+mermaid_min_font_scale = 0.9
+mermaid_toolbar = "hover"
+mermaid_zoom = True
+
+
+
+
 # -- Options for HTML output -------------------------------------------------
 try:
     import wrd_sphinx_theme
@@ -326,9 +334,16 @@ def _set_mathjax_assets_policy(app, pagename, templatename, context, doctree):
     app.set_html_assets_policy("always" if pagename == "references" else "per_page")
 
 
+def _replace_mermaid_newlines(app, doctree, docname):
+    for node in doctree.traverse():
+        if node.tagname == 'mermaid':
+            node['code'] = node['code'].replace('\\n', '<br/>')
+
+
 def setup(app):
     app.connect("html-page-context", _set_mathjax_assets_policy, priority=400)
     # Regenerate glossary.md from glossary.yaml at build start
     app.connect("builder-inited", lambda app: _regenerate_glossary(app))
     app.connect("builder-inited", _build_signals_blueprint)
+    app.connect('doctree-resolved', _replace_mermaid_newlines)
     app.connect("build-finished", _copy_signals_blueprint)

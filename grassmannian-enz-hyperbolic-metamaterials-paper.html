@@ -49,10 +49,10 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-qHyXFJBeJ+sbz0I5UhHXeKY34476PDaX0h13GZXhf+MhaYhnJZEOqgXj+hCvQ8j5"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-oqZ1+bsSaSZ0+zlZHoKrhXsswjPia7h9zYBOkaXEfS4rUdgvgMWLViARvEwzQJjp"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-fF+O/66tK0hL5OYVyFE2rjy/SkWaaHEP2u/FN7VKWhkbbt2w53SU7BB7XnPPVo2S"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-XvAq9zg8eWf62KyHKo1wz69JdREuKRvrnnzauLoXDF+fu89yisKNsmCMSnQIl1eb"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
     
@@ -454,8 +454,8 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-fTErbIma1lgoiqjzliuI1bvxcqGTulFTSATfD9kxQ64wQBJ7cbIjs1nh8caY1ThS" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+  <script src="_static/js/local.js" integrity="sha384-DjGGJZNlQey1vmO13XpeH/S5w+MwcXrxLlpVtvnL09DtQO0rFlqtpwAQGQ+tbTia" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
  
   </head>
   <body role="document">
@@ -664,20 +664,20 @@ We prove the ion-acoustic speed hierarchy <span class="math notranslate nohighli
 <pre  class="mermaid">
         flowchart TD
     subgraph SolidHMM[&quot;1. Solid-State Nanolaminates: rGO-polyCBD-SS-Lignin &amp; N-LIG/Lignin&quot;]
-        EMT[&quot;Effective Medium Theory (d_m + d_d ≪ λ)\nε_∥(f) = -f|ε_m| + (1-f)ε_d,  ε_⊥(f) = -|ε_m|ε_d / (-(1-f)|ε_m| + f ε_d)&quot;]
-        R1[&quot;Regime 1: ENZ Mode (f = f_ENZ ≈ 2.50%)\nε_∥ = 0, ε_⊥ &gt; 0 ⇒ 50×–400× Longitudinal E_z Spike&quot;]
-        R2[&quot;Regime 2: Type-II Hyperbolic (f_ENZ &lt; f &lt; f_⊥,pole, θ = 0°)\nε_∥ &lt; 0, ε_⊥ &gt; 0 ⇒ High-k Hyperboloid &amp; 400→800 GHz SFG&quot;]
-        R3[&quot;Regime 3: Type-I Switch (θ = 90° above T_v = 115°C)\nε_∥^(90°) &gt; 0, ε_⊥^(90°) &lt; 0 ⇒ Sub-Wavelength Z-Needle&quot;]
+        EMT[&quot;Effective Medium Theory (d_m + d_d ≪ λ)&lt;br/&gt;ε_∥(f) = -f|ε_m| + (1-f)ε_d,  ε_⊥(f) = -|ε_m|ε_d / (-(1-f)|ε_m| + f ε_d)&quot;]
+        R1[&quot;Regime 1: ENZ Mode (f = f_ENZ ≈ 2.50%)&lt;br/&gt;ε_∥ = 0, ε_⊥ &gt; 0 ⇒ 50×–400× Longitudinal E_z Spike&quot;]
+        R2[&quot;Regime 2: Type-II Hyperbolic (f_ENZ &lt; f &lt; f_⊥,pole, θ = 0°)&lt;br/&gt;ε_∥ &lt; 0, ε_⊥ &gt; 0 ⇒ High-k Hyperboloid &amp; 400→800 GHz SFG&quot;]
+        R3[&quot;Regime 3: Type-I Switch (θ = 90° above T_v = 115°C)&lt;br/&gt;ε_∥^(90°) &gt; 0, ε_⊥^(90°) &lt; 0 ⇒ Sub-Wavelength Z-Needle&quot;]
     end
 
     subgraph PlasmaGeo[&quot;2. Magnetized Argon Siphon &amp; Planetary Geophysical Metamaterials&quot;]
-        Argon[&quot;Magnetized Argon Plasma (ω_pe, ω_ce)\n• Isotropic ENZ at ω = ω_pe (n_e ≈ 1.98×10²¹ m⁻³ at 400 GHz)\n• Type-I Hyperbolic Trivelpiece–Gould Modes (ω &lt; min(ω_pe, ω_ce))&quot;]
-        Earth[&quot;Planetary Earth Metamaterial Layers\n• Ionospheric ENZ Mirror (1–30 MHz Denisov Conversion) &amp; VLF Whistler Ducts\n• Stratified Brine/Schist–Granite Crustal EMT Stack\n• Quartz/Calcite Reststrahlen SPhP &amp; ω_LO ENZ Bands&quot;]
+        Argon[&quot;Magnetized Argon Plasma (ω_pe, ω_ce)&lt;br/&gt;• Isotropic ENZ at ω = ω_pe (n_e ≈ 1.98×10²¹ m⁻³ at 400 GHz)&lt;br/&gt;• Type-I Hyperbolic Trivelpiece–Gould Modes (ω &lt; min(ω_pe, ω_ce))&quot;]
+        Earth[&quot;Planetary Earth Metamaterial Layers&lt;br/&gt;• Ionospheric ENZ Mirror (1–30 MHz Denisov Conversion) &amp; VLF Whistler Ducts&lt;br/&gt;• Stratified Brine/Schist–Granite Crustal EMT Stack&lt;br/&gt;• Quartz/Calcite Reststrahlen SPhP &amp; ω_LO ENZ Bands&quot;]
     end
 
     subgraph FusionTNSA[&quot;3. CPA-TNSA p-¹¹B Fusion Target &amp; sCO₂ / Halbach Power Plant&quot;]
-        TNSA[&quot;150 nm ENZ Front Layer (d_opt = λ / (4π√ε_i)) + 1,600%-Stretch polyCBD-¹¹B Ribbon\nBoosts Laser-to-Proton Coupling η_c: 10% → 38% (Q_E: 0.51 → 2.584)&quot;]
-        SCO2[&quot;Halbach 85% AC (258.4 MW) + sCO₂ Brayton 45% Recovery on 45.6 MW Dump\n(m_dot = 182.4 kg/s, +20.52 MW ⇒ Q_E = 2.7892) + 12.92 F 10 Hz Bus&quot;]
+        TNSA[&quot;150 nm ENZ Front Layer (d_opt = λ / (4π√ε_i)) + 1,600%-Stretch polyCBD-¹¹B Ribbon&lt;br/&gt;Boosts Laser-to-Proton Coupling η_c: 10% → 38% (Q_E: 0.51 → 2.584)&quot;]
+        SCO2[&quot;Halbach 85% AC (258.4 MW) + sCO₂ Brayton 45% Recovery on 45.6 MW Dump&lt;br/&gt;(m_dot = 182.4 kg/s, +20.52 MW ⇒ Q_E = 2.7892) + 12.92 F 10 Hz Bus&quot;]
     end
 
     EMT --&gt; R1
