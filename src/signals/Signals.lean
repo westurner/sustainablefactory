@@ -41,6 +41,7 @@ import Signals.QuantumGravity.Model17aCovariantClosure
 import Signals.QuantumGravity.Model17aBrstUnitarity
 import Signals.QuantumGravity.Model17bCustodialSuppression
 import Signals.QuantumGravity.Model17bSuperfluidCustodial
+import Signals.QuantumGravity.NonlinearCollapseStability
 import Signals.QuantumTrajectories
 import Signals.Propagation
 import Signals.RadioBasics

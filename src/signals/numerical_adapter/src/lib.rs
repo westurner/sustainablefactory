@@ -2175,6 +2175,33 @@ fn py_audit_model17b_superfluid_custodial_substrate<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_3p1d_nonlinear_collapse_backreaction<'py>(
+    py: Python<'py>,
+    m0: f64,
+    a_quad: f64,
+    tau_q: f64,
+    v_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        hayward_final_mass,
+        ie_final_mass,
+        ie_theoretical_ceiling,
+        bondi_final_mass,
+        bondi_monotone,
+    ) = quantum_gravity::evaluate_3p1d_nonlinear_collapse_backreaction_audit(
+        m0, a_quad, tau_q, v_max,
+    );
+    let d = PyDict::new(py);
+    d.set_item("hayward_final_mass", hayward_final_mass)?;
+    d.set_item("ie_final_mass", ie_final_mass)?;
+    d.set_item("ie_theoretical_ceiling", ie_theoretical_ceiling)?;
+    d.set_item("bondi_final_mass", bondi_final_mass)?;
+    d.set_item("bondi_monotone", bondi_monotone)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2607,6 +2634,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_model17b_superfluid_custodial_substrate,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_3p1d_nonlinear_collapse_backreaction,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

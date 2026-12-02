@@ -229,3 +229,13 @@ def test_model17b_superfluid_custodial_substrate():
     assert abs(r["coupled_split"] - 4e-15) < 1e-25
     assert r["coupling_ratio"] <= 3e-15
     assert r["parity_asymmetry_err"] < 1e-15
+
+
+def test_3p1d_nonlinear_collapse_backreaction_stability():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_3p1d_nonlinear_collapse_backreaction(10.0, 0.2, 2.5, 20.0)
+    assert r["hayward_final_mass"] > 1e6
+    assert 10.0 <= r["ie_final_mass"] <= r["ie_theoretical_ceiling"] + 1e-12
+    assert 9.0 < r["bondi_final_mass"] < 10.0
+    assert r["bondi_monotone"] is True

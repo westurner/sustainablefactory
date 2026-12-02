@@ -1,0 +1,93 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic
+
+/-!
+# 3+1D Nonlinear Backreacted Collapse & Quadrupole (`ℓ = 2`) Stability Model (`QG-NS4`)
+
+Formalizes the sharp stability dichotomy between standard Cauchy horizons (`κ₋ > 0`)
+and **Model `17a`** triple-root inner-extremal horizons (`κ₋ = 0`) under nonlinear
+quadrupole (`ℓ = 2`) backreaction:
+1. `standard_cauchy_horizon_mass_inflation_unbounded`: for any `κ₋ > 0, m₀ > 0`,
+   the Poisson–Israel internal mass `m₀ exp(κ₋ v)` exceeds every finite bound `M`.
+2. `triple_root_backreacted_mass_globally_bounded`: when `κ₋ = 0` and cumulative
+   infalling quadrupole backreaction energy satisfies `0 ≤ E_back(v) ≤ E_max`,
+   the backreacted internal mass `m_int(v) = m₀ exp(0 · v) + E_back(v)` stays
+   globally bounded by `m₀ + E_max` for all `v ≥ 0`.
+3. `bondi_quadrupole_mass_monotone_and_remnant_bounded`: nonnegative radiated
+   quadrupole GW energy keeps the exterior Bondi mass non-increasing and bounded
+   above the remnant floor `M_rem`.
+
+Full 3+1D nonlinear numerical-relativity PDE evolution without symmetry assumptions
+remains tracked in `Signals.Pending.NonsingularDynamicCollapseCertificate`.
+-/
+
+namespace Signals.QuantumGravity.NonlinearCollapseStability
+
+noncomputable section
+
+/-- Backreacted internal Misner–Sharp mass `m_int(v) = m₀ exp(κ₋ v) + E_back(v)`. -/
+def backreactedInternalMass (m0 kappaMinus : ℝ) (eBack : ℝ → ℝ) (v : ℝ) : ℝ :=
+  m0 * Real.exp (kappaMinus * v) + eBack v
+
+/-- **Unbounded Mass Inflation for Standard Cauchy Horizons (`κ₋ > 0`):**
+For any `m₀ > 0, κ₋ > 0`, and nonnegative backreaction `eBack v ≥ 0`, the internal
+mass `backreactedInternalMass m0 kappaMinus eBack v` exceeds every finite ceiling `M`. -/
+theorem standard_cauchy_horizon_mass_inflation_unbounded
+    {m0 kappaMinus : ℝ} (hm0 : 0 < m0) (hk : 0 < kappaMinus)
+    (eBack : ℝ → ℝ) (heBack : ∀ v ≥ 0, 0 ≤ eBack v) (M : ℝ) :
+    ∃ v ≥ 0, M < backreactedInternalMass m0 kappaMinus eBack v := by
+  let v : ℝ := max 0 ((|M| / m0 + 1) / kappaMinus)
+  have hv0 : 0 ≤ v := le_max_left _ _
+  have hv_ge : (|M| / m0 + 1) / kappaMinus ≤ v := le_max_right _ _
+  have hkv : |M| / m0 + 1 ≤ kappaMinus * v := by
+    have h1 := mul_le_mul_of_nonneg_left hv_ge (le_of_lt hk)
+    rwa [mul_div_cancel₀ _ (ne_of_gt hk)] at h1
+  have hexp : |M| / m0 + 1 < Real.exp (kappaMinus * v) := by
+    have hlin : kappaMinus * v + 1 ≤ Real.exp (kappaMinus * v) :=
+      Real.add_one_le_exp (kappaMinus * v)
+    linarith
+  have hm_lt : |M| + m0 < m0 * Real.exp (kappaMinus * v) := by
+    have h1 := mul_lt_mul_of_pos_left hexp hm0
+    have hmul : m0 * (|M| / m0 + 1) = |M| + m0 := by
+      field_simp [ne_of_gt hm0]
+    rwa [hmul] at h1
+  refine ⟨v, hv0, ?_⟩
+  unfold backreactedInternalMass
+  have hM : M ≤ |M| := le_abs_self M
+  linarith [heBack v hv0]
+
+/-- **Global Boundedness on Triple-Root Inner-Extremal Horizons (`κ₋ = 0`):**
+When `κ₋ = 0` and cumulative nonlinear quadrupole backreaction satisfies
+`0 ≤ eBack v ≤ E_max` for all `v ≥ 0`, the internal mass satisfies
+`m0 ≤ backreactedInternalMass m0 0 eBack v ≤ m0 + E_max` for all `v ≥ 0`. -/
+theorem triple_root_backreacted_mass_globally_bounded
+    (m0 Emax : ℝ) (eBack : ℝ → ℝ)
+    (hNonneg : ∀ v ≥ 0, 0 ≤ eBack v)
+    (hBound : ∀ v ≥ 0, eBack v ≤ Emax)
+    {v : ℝ} (hv : 0 ≤ v) :
+    m0 ≤ backreactedInternalMass m0 0 eBack v ∧
+      backreactedInternalMass m0 0 eBack v ≤ m0 + Emax := by
+  unfold backreactedInternalMass
+  simp only [zero_mul, Real.exp_zero, mul_one]
+  exact ⟨by linarith [hNonneg v hv], by linarith [hBound v hv]⟩
+
+/-- Exterior Bondi mass `M_Bondi(v) = M₀ - E_rad(v)` after radiating quadrupole GW energy `E_rad(v)`. -/
+def bondiExteriorMass (M0 : ℝ) (eRad : ℝ → ℝ) (v : ℝ) : ℝ :=
+  M0 - eRad v
+
+/-- **Quadrupole Bondi Mass Monotonicity & Remnant Floor:**
+If radiated quadrupole GW energy `eRad` is monotone non-decreasing and bounded by
+`M₀ - M_rem`, then `M_Bondi` is non-increasing and stays `≥ M_rem`. -/
+theorem bondi_quadrupole_mass_monotone_and_remnant_bounded
+    (M0 Mrem : ℝ) (eRad : ℝ → ℝ)
+    (hMono : Monotone eRad)
+    (hCap : ∀ v, eRad v ≤ M0 - Mrem)
+    {v1 v2 : ℝ} (h12 : v1 ≤ v2) :
+    bondiExteriorMass M0 eRad v2 ≤ bondiExteriorMass M0 eRad v1 ∧
+      Mrem ≤ bondiExteriorMass M0 eRad v2 := by
+  unfold bondiExteriorMass
+  exact ⟨by linarith [hMono h12], by linarith [hCap v2]⟩
+
+end
+
+end Signals.QuantumGravity.NonlinearCollapseStability
