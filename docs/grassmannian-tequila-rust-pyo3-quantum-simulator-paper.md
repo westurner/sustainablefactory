@@ -225,9 +225,10 @@ To achieve order-of-magnitude speedups over existing C++ and Python Tequila back
 
 ## 4. Head-to-Head Comparative Benchmarks & Qubit Limit Analysis Across Tequila Backends
 
-All benchmarks were executed on the same Linux container workstation (**13th Gen Intel Core i9-13900H, 14 cores / 20 hardware threads, 54 GiB physical RAM with 24 GiB available**, Python 3.12.3, `rustc` `--release` optimization) comparing Tequila's installed backends:
+All benchmarks were executed on the same Linux container workstation (**13th Gen Intel Core i9-13900H, 14 cores / 20 hardware threads, 54 GiB physical RAM with 24 GiB available, NVIDIA GeForce RTX 4060 Laptop GPU with 8 GiB VRAM**, Python 3.12.3, `rustc` `--release` optimization) comparing Tequila's installed backends:
 - **`signals` / `grassmann` (Ours)**: Native Rust + PyO3 (`maturin`) hybrid 128-bit sparse-Plücker / 20-thread Rayon dense butterfly simulator ([../src/tequila/src/tequila/simulators/simulator_signals.py](https://github.com/westurner/tequila/blob/signals_backends/src/tequila/simulators/simulator_signals.py#L1-L545));
 - **`qulacs`**: C++ SIMD statevector simulator (`qulacs` via `BackendCircuitQulacs` / `BackendExpectationValueQulacs`);
+- **`cudaq`**: NVIDIA CUDA-Q 0.17.0 GPU `nvidia` (`cuStateVec`) backend (`BackendCircuitCudaq` / `BackendExpectationValueCudaq`, optional via `make test-tequila-cudaq`);
 - **`cirq`**: Google Cirq NumPy/vectorized simulator (`cirq-core` via `BackendCircuitCirq`);
 - **`qiskit`**: Qiskit Aer C++ `StatevectorSimulator` (`qiskit-aer` via `BackendCircuitQiskit`);
 - **`symbolic`**: Tequila's pure-Python/SymPy reference simulator (`BackendCircuitSymbolic`).
@@ -236,45 +237,46 @@ All benchmarks were executed on the same Linux container workstation (**13th Gen
 
 Each circuit applies $L$ layers of dense single-qubit $R_y(\theta_{l,q})$ rotations on **every qubit** $q \in \{0, \dots, n-1\}$ (populating all $2^n$ computational basis states), a linear `CNOT` entangling chain across all $n-1$ adjacent pairs, and a 4-qubit native `ExpPauli` rotation $\exp(-i\frac{\phi_l}{2}X_0 X_1 X_2 X_3)$, followed by evaluating an $M$-term Pauli Hamiltonian ($50\%$ diagonal $Z_i Z_{i+1}$ + $50\%$ off-diagonal $X_i Y_{i+1}$):
 
-| Qubits $n$ | Hilbert Dim $2^n$ (Dense RAM) | Circuit & Hamiltonian $(L, M)$ | **`signals` (Rust/PyO3, Ours)** | `qulacs` (C++) | `cirq` | `qiskit` (Aer) | `symbolic` | **`signals` Speedup vs. `qulacs` / `cirq` / `qiskit`** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$4$** | $16$ ($256\text{ B}$) | $L=2, M=16$ | **$0.065\text{ ms}$** | $3.994\text{ ms}$ | $3.984\text{ ms}$ | $63.879\text{ ms}$ | $390.688\text{ ms}$ | **$61.7\times$ / $61.5\times$ / $986\times$** ($6{,}033\times$ vs. `symbolic`) |
-| **$6$** | $64$ ($1\text{ KiB}$) | $L=3, M=30$ | **$0.138\text{ ms}$** | $8.453\text{ ms}$ | $9.857\text{ ms}$ | $67.560\text{ ms}$ | $38{,}833.5\text{ ms}$ | **$61.3\times$ / $71.4\times$ / $490\times$** ($281{,}394\times$ vs. `symbolic`) |
-| **$8$** | $256$ ($4\text{ KiB}$) | $L=3, M=40$ | **$0.223\text{ ms}$** | $3.994\text{ ms}$ | $28.178\text{ ms}$ | $86.988\text{ ms}$ | $> 600\text{ s}$ (TLE) | **$17.9\times$ / $126.3\times$ / $390\times$** |
-| **$10$** | $1{,}024$ ($16\text{ KiB}$) | $L=4, M=60$ | **$0.438\text{ ms}$** | $7.363\text{ ms}$ | $130.837\text{ ms}$ | $203.008\text{ ms}$ | TLE | **$16.8\times$ / $298.7\times$ / $464\times$** |
-| **$12$** | $4{,}096$ ($64\text{ KiB}$) | $L=4, M=100$ | **$1.192\text{ ms}$** | $15.770\text{ ms}$ | $621.619\text{ ms}$ | $768.692\text{ ms}$ | TLE | **$13.2\times$ / $521.6\times$ / $645\times$** |
-| **$14$** | $16{,}384$ ($256\text{ KiB}$) | $L=4, M=120$ | **$3.161\text{ ms}$** | $21.418\text{ ms}$ | `FAILED` (`float32` drift)\* | $3{,}452.14\text{ ms}$ | TLE | **$6.8\times$ / $\infty$ / $1{,}092\times$** |
-| **$16$** | $65{,}536$ ($1\text{ MiB}$) | $L=4, M=120$ | **$11.718\text{ ms}$** | $25.957\text{ ms}$ | $14{,}217.3\text{ ms}$\* | $16{,}198.4\text{ ms}$ | TLE | **$2.2\times$ / $1{,}213\times$ / $1{,}382\times$** |
-| **$18$** | $262{,}144$ ($4\text{ MiB}$) | $L=4, M=120$ | **$22.113\text{ ms}$** | $217.741\text{ ms}$ | `FAILED` / $>60\text{ s}$ | $> 65{,}000\text{ ms}$ | TLE | **$9.85\times$ vs. `qulacs`** |
-| **$20$** | $1{,}048{,}576$ ($16\text{ MiB}$) | $L=4, M=120$ | **$53.817\text{ ms}$** | $615.566\text{ ms}$ | `FAILED` / TLE | TLE | TLE | **$11.44\times$ vs. `qulacs`** |
-| **$22$** | $4{,}194{,}304$ ($64\text{ MiB}$) | $L=4, M=120$ | **$462.083\text{ ms}$** | $1{,}585.72\text{ ms}$ | `FAILED` / TLE | TLE | TLE | **$3.43\times$ vs. `qulacs`** |
-| **$24$** | $16{,}777{,}216$ ($256\text{ MiB}$) | $L=4, M=120$ | **$2{,}459.68\text{ ms}$** | $5{,}593.02\text{ ms}$ | `FAILED` / TLE | TLE | TLE | **$2.27\times$ vs. `qulacs`** |
-| **$26$** | $67{,}108{,}864$ ($1.00\text{ GiB}$) | $L=1, M=32$ | **$1{,}978.88\text{ ms}$** | $5{,}623.18\text{ ms}$ | OOM / TLE | OOM / TLE | TLE | **$2.84\times$ vs. `qulacs`** |
-| **$27$** | $134{,}217{,}728$ ($2.00\text{ GiB}$) | $L=1, M=32$ | **$4{,}150.77\text{ ms}$** | $11{,}929.3\text{ ms}$ | OOM / TLE | OOM / TLE | TLE | **$2.87\times$ vs. `qulacs`** |
-| **$28$** | $268{,}435{,}456$ ($4.00\text{ GiB}$) | $L=1, M=32$ | **$9{,}443.78\text{ ms}$** | $25{,}673.1\text{ ms}$ | OOM / TLE | OOM / TLE | TLE | **$2.72\times$ vs. `qulacs` (Dense RAM Ceiling)** |
+| Qubits $n$ | Hilbert Dim $2^n$ (Dense RAM) | Circuit & Hamiltonian $(L, M)$ | **`signals` (Rust/PyO3, Ours)** | `qulacs` (C++) | `cudaq` (GPU `nvidia`)\*\* | `cirq` | `qiskit` (Aer) | `symbolic` | **`signals` Speedup vs. `qulacs` / `cudaq` / `qiskit`** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$4$** | $16$ ($256\text{ B}$) | $L=2, M=16$ | **$0.065\text{ ms}$** | $3.994\text{ ms}$ | $8.918\text{ ms}$ | $3.984\text{ ms}$ | $63.879\text{ ms}$ | $390.688\text{ ms}$ | **$61.7\times$ / $137\times$ / $986\times$** |
+| **$6$** | $64$ ($1\text{ KiB}$) | $L=3, M=30$ | **$0.138\text{ ms}$** | $8.453\text{ ms}$ | $11.688\text{ ms}$ | $9.857\text{ ms}$ | $67.560\text{ ms}$ | $38{,}833.5\text{ ms}$ | **$61.3\times$ / $84.7\times$ / $490\times$** |
+| **$8$** | $256$ ($4\text{ KiB}$) | $L=3, M=40$ | **$0.223\text{ ms}$** | $3.994\text{ ms}$ | $14.066\text{ ms}$ | $28.178\text{ ms}$ | $86.988\text{ ms}$ | $> 600\text{ s}$ (TLE) | **$17.9\times$ / $63.1\times$ / $390\times$** |
+| **$10$** | $1{,}024$ ($16\text{ KiB}$) | $L=4, M=60$ | **$0.438\text{ ms}$** | $7.363\text{ ms}$ | $16.437\text{ ms}$ | $130.837\text{ ms}$ | $203.008\text{ ms}$ | TLE | **$16.8\times$ / $37.5\times$ / $464\times$** |
+| **$12$** | $4{,}096$ ($64\text{ KiB}$) | $L=4, M=100$ | **$1.192\text{ ms}$** | $15.770\text{ ms}$ | $20.220\text{ ms}$ | $621.619\text{ ms}$ | $768.692\text{ ms}$ | TLE | **$13.2\times$ / $17.0\times$ / $645\times$** |
+| **$14$** | $16{,}384$ ($256\text{ KiB}$) | $L=4, M=120$ | **$3.161\text{ ms}$** | $21.418\text{ ms}$ | $18.569\text{ ms}$ | `FAILED` (`float32` drift)\* | $3{,}452.14\text{ ms}$ | TLE | **$6.8\times$ / $5.9\times$ / $1{,}092\times$** |
+| **$16$** | $65{,}536$ ($1\text{ MiB}$) | $L=4, M=120$ | **$11.718\text{ ms}$** | $25.957\text{ ms}$ | $23.609\text{ ms}$ | $14{,}217.3\text{ ms}$\* | $16{,}198.4\text{ ms}$ | TLE | **$2.2\times$ / $2.0\times$ / $1{,}382\times$** |
+| **$18$** | $262{,}144$ ($4\text{ MiB}$) | $L=4, M=120$ | **$22.113\text{ ms}$** | $217.741\text{ ms}$ | $28.157\text{ ms}$ | `FAILED` / $>60\text{ s}$ | $> 65{,}000\text{ ms}$ | TLE | **$9.85\times$ / $1.27\times$** |
+| **$20$** | $1{,}048{,}576$ ($16\text{ MiB}$) | $L=4, M=120$ | $53.817\text{ ms}$ | $615.566\text{ ms}$ | **$32.570\text{ ms}$** | `FAILED` / TLE | TLE | TLE | **$11.44\times$ vs. `qulacs`** (`cudaq` GPU $1.65\times$ faster) |
+| **$22$** | $4{,}194{,}304$ ($64\text{ MiB}$) | $L=4, M=120$ | $462.083\text{ ms}$ | $1{,}585.72\text{ ms}$ | **$284.273\text{ ms}$** | `FAILED` / TLE | TLE | TLE | **$3.43\times$ vs. `qulacs`** (`cudaq` GPU $1.63\times$ faster) |
+| **$24$** | $16{,}777{,}216$ ($256\text{ MiB}$) | $L=4, M=120$ | $2{,}459.68\text{ ms}$ | $5{,}593.02\text{ ms}$ | **$406.105\text{ ms}$** | `FAILED` / TLE | TLE | TLE | **$2.27\times$ vs. `qulacs`** (`cudaq` GPU $6.06\times$ faster) |
+| **$26$** | $67{,}108{,}864$ ($1.00\text{ GiB}$) | $L=1, M=32$ | $1{,}978.88\text{ ms}$ | $5{,}623.18\text{ ms}$ | **$230.75\text{ ms}$** | OOM / TLE | OOM / TLE | TLE | **$2.84\times$ vs. `qulacs`** (`cudaq` GPU $8.58\times$ faster) |
+| **$27$** | $134{,}217{,}728$ ($2.00\text{ GiB}$) | $L=1, M=32$ | $4{,}150.77\text{ ms}$ | $11{,}929.3\text{ ms}$ | **$520.44\text{ ms}$** | OOM / TLE | OOM / TLE | TLE | **$2.87\times$ vs. `qulacs`** (`cudaq` GPU $7.98\times$ faster) |
+| **$28$** | $268{,}435{,}456$ ($4.00\text{ GiB}$) | $L=1, M=32$ | $9{,}443.78\text{ ms}$ | $25{,}673.1\text{ ms}$ | **$891.45\text{ ms}$** | OOM / TLE | OOM / TLE | TLE | **$2.72\times$ vs. `qulacs`** (`cudaq` GPU $10.59\times$ faster; Dense VRAM/RAM Ceiling) |
 
 \* *Note on `cirq` failure at $n \ge 14$*: `cirq` defaults to single-precision `np.complex64` (`float32`), causing Hermitian Pauli expectation sums at $n \ge 14$ to accumulate spurious imaginary components $\operatorname{Im}\langle H\rangle \approx 1.38 \times 10^{-6} \text{–} 3.29 \times 10^{-5} > 10^{-6}$, which raises `TypeError: imaginary part detected` inside Tequila's `Objective` conversion (`to_float`). Our `signals` backend uses exact IEEE-754 double precision (`C64` / `f64`) everywhere and matches `qulacs` and `qiskit` to $10^{-14}$ across all qubit counts.
+\*\* *Note on `cudaq` GPU crossover*: For dense $2^n$ circuits at $n \le 18$, `signals` (CPU Rust/PyO3) beats `cudaq` (RTX 4060 GPU `cuStateVec`) by $1.27\times\text{–}137\times$ due to GPU kernel-launch overhead; at $n \ge 20$, GPU memory bandwidth allows `cudaq` to overtake CPU backends ($1.65\times\text{–}10.59\times$ faster than `signals`, up to $28.8\times$ faster than `qulacs` at $n = 28$) before hitting the 8 GiB VRAM ceiling at $n \ge 29$.
 
 ### 4.2 Table 2: Particle-Number-Conserving `HCB-SPA` / `MRA-PNO` Chemistry Scaling ($n = 4 \dots 126$ Qubits — FeMoco Scale!)
 
 For full-width $n_{\mathrm{orb}}$-qubit particle-number-conserving `HCB-SPA` / `MRA-PNO` chemistry circuits on $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})$ with $M = 240$ Hamiltonian terms ($70\%$ diagonal $Z_i Z_{i+1}$ Coulomb/exchange terms + $30\%$ off-diagonal $X_i X_{i+1} + Y_i Y_{i+1}$ hopping terms), conventional backends (`qulacs`, `cirq`, `qiskit`) still allocate a dense $2^{n_{\mathrm{orb}}}$ statevector and hit the exponential RAM wall at $n = 28\text{–}30$, whereas `signals` / `grassmann` executes in the 128-bit sparse Plücker subspace ($|\mathrm{supp}(\Psi)| = 2^{n_{\mathrm{occ}}} \le \binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}} \ll 2^{n_{\mathrm{orb}}}$) all the way to **$n = 126$ qubits**:
 
-| Active Space $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})$ | Qubits $n = n_{\mathrm{orb}}$ | Full Hilbert Dim $2^n$ | Active Plücker Support $\|\mathrm{supp}(\Psi)\|$ | **`signals` / `grassmann` (Ours)** | `qulacs` (C++) | `cirq` | `qiskit` (Aer) | **`signals` Speedup vs. `qulacs` / `qiskit`** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$\mathrm{Gr}_{\mathbb{C}}(4, 14)$** | **$14$** | $16{,}384$ | $16$ ($512\text{ B}$) | **$0.044\text{ ms}$** | $67.301\text{ ms}$ | `FAILED` (`float32`) | $191.191\text{ ms}$ | **$1{,}522\times$ / $4{,}325\times$** |
-| **$\mathrm{Gr}_{\mathbb{C}}(4, 18)$** | **$18$** | $262{,}144$ | $16$ ($512\text{ B}$) | **$0.053\text{ ms}$** | $24.282\text{ ms}$ | `FAILED` (`float32`) | $2{,}378.23\text{ ms}$ | **$460\times$ / $45{,}028\times$** |
-| **$\mathrm{Gr}_{\mathbb{C}}(5, 22)$** | **$22$** | $4{,}194{,}304$ | $32$ ($1\text{ KiB}$) | **$0.067\text{ ms}$** | $538.192\text{ ms}$ | `FAILED` | $> 30{,}000\text{ ms}$ | **$8{,}046\times$ vs. `qulacs`** |
-| **$\mathrm{Gr}_{\mathbb{C}}(5, 24)$** | **$24$** | $16{,}777{,}216$ | $32$ ($1\text{ KiB}$) | **$0.079\text{ ms}$** | $1{,}841.05\text{ ms}$ | `FAILED` | OOM / TLE | **$23{,}281\times$ vs. `qulacs`** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 26)$** | **$26$** | $67{,}108{,}864$ | $64$ ($2\text{ KiB}$) | **$0.101\text{ ms}$** | $6{,}893.55\text{ ms}$ | OOM | OOM | **$68{,}253\times$ vs. `qulacs`** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 28)$** | **$28$** | $2.68 \times 10^8$ | $64$ ($2\text{ KiB}$) | **$0.117\text{ ms}$** | $\sim 26{,}000\text{ ms}$ ($4\text{ GiB}$) | OOM | OOM | **$> 220{,}000\times$ vs. `qulacs`** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 30)$** | **$30$** | $1.07 \times 10^9$ | $64$ ($2\text{ KiB}$) | **$0.119\text{ ms}$** | OOM ($16\text{ GiB}$ wall) | OOM | OOM | **$\infty$ (Beyond Dense RAM Wall)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 40)$** | **$40$** | $1.10 \times 10^{12}$ | $64$ ($2\text{ KiB}$) | **$0.210\text{ ms}$** | OOM ($16\text{ TiB}$) | OOM | OOM | **$\infty$ (Sub-Millisecond at $40$ Qubits)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 60)$** | **$60$** | $1.15 \times 10^{18}$ | $64$ ($2\text{ KiB}$) | **$0.317\text{ ms}$** | OOM ($16\text{ EiB}$) | OOM | OOM | **$\infty$ (Sub-Millisecond at $60$ Qubits)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(6, 64)$** | **$64$** | $1.84 \times 10^{19}$ | $64$ ($2\text{ KiB}$) | **$0.342\text{ ms}$** | OOM ($256\text{ EiB}$) | OOM | OOM | **$\infty$ (Crosses 64-Bit Boundary)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(8, 80)$** | **$80$** | $1.21 \times 10^{24}$ | $256$ ($8\text{ KiB}$) | **$0.867\text{ ms}$** | OOM | OOM | OOM | **$\infty$ (Sub-Millisecond at $80$ Qubits)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(8, 100)$** | **$100$** | $1.27 \times 10^{30}$ | $256$ ($8\text{ KiB}$) | **$1.344\text{ ms}$** | OOM | OOM | OOM | **$\infty$ ($1.34\text{ ms}$ at $100$ Qubits)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(8, 120)$** | **$120$** | $1.33 \times 10^{36}$ | $256$ ($8\text{ KiB}$) | **$1.826\text{ ms}$** | OOM | OOM | OOM | **$\infty$ (Full FeMoco Active-Space Width)** |
-| **$\mathrm{Gr}_{\mathbb{C}}(8, 126)$** | **$126$** | $8.51 \times 10^{37}$ | $256$ ($8\text{ KiB}$) | **$1.819\text{ ms}$** | OOM | OOM | OOM | **$\infty$ (128-Bit `u128` Plücker Limit)** |
+| Active Space $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})$ | Qubits $n = n_{\mathrm{orb}}$ | Full Hilbert Dim $2^n$ | Active Plücker Support $\|\mathrm{supp}(\Psi)\|$ | **`signals` / `grassmann` (Ours)** | `qulacs` (C++) | `cudaq` (GPU `nvidia`) | `cirq` | `qiskit` (Aer) | **`signals` Speedup vs. `qulacs` / `cudaq`** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$\mathrm{Gr}_{\mathbb{C}}(4, 14)$** | **$14$** | $16{,}384$ | $16$ ($512\text{ B}$) | **$0.044\text{ ms}$** | $67.301\text{ ms}$ | $7.181\text{ ms}$ | `FAILED` (`float32`) | $191.191\text{ ms}$ | **$1{,}522\times$ / $163\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(4, 18)$** | **$18$** | $262{,}144$ | $16$ ($512\text{ B}$) | **$0.053\text{ ms}$** | $24.282\text{ ms}$ | $9.770\text{ ms}$ | `FAILED` (`float32`) | $2{,}378.23\text{ ms}$ | **$460\times$ / $184\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(5, 22)$** | **$22$** | $4{,}194{,}304$ | $32$ ($1\text{ KiB}$) | **$0.067\text{ ms}$** | $538.192\text{ ms}$ | $184.814\text{ ms}$ | `FAILED` | $> 30{,}000\text{ ms}$ | **$8{,}046\times$ / $2{,}758\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(5, 24)$** | **$24$** | $16{,}777{,}216$ | $32$ ($1\text{ KiB}$) | **$0.079\text{ ms}$** | $1{,}841.05\text{ ms}$ | $243.648\text{ ms}$ | `FAILED` | OOM / TLE | **$23{,}281\times$ / $3{,}084\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 26)$** | **$26$** | $67{,}108{,}864$ | $64$ ($2\text{ KiB}$) | **$0.101\text{ ms}$** | $6{,}893.55\text{ ms}$ | $518.372\text{ ms}$ | OOM | OOM | **$68{,}253\times$ / $5{,}132\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 28)$** | **$28$** | $2.68 \times 10^8$ | $64$ ($2\text{ KiB}$) | **$0.117\text{ ms}$** | $\sim 26{,}000\text{ ms}$ ($4\text{ GiB}$) | $\sim 900\text{ ms}$ ($4\text{ GiB}$ VRAM) | OOM | OOM | **$> 220{,}000\times$ / $\sim 7{,}700\times$** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 30)$** | **$30$** | $1.07 \times 10^9$ | $64$ ($2\text{ KiB}$) | **$0.119\text{ ms}$** | OOM ($16\text{ GiB}$ wall) | OOM ($8\text{ GiB}$ VRAM wall) | OOM | OOM | **$\infty$ (Beyond Dense RAM/VRAM Wall)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 40)$** | **$40$** | $1.10 \times 10^{12}$ | $64$ ($2\text{ KiB}$) | **$0.210\text{ ms}$** | OOM ($16\text{ TiB}$) | OOM ($16\text{ TiB}$) | OOM | OOM | **$\infty$ (Sub-Millisecond at $40$ Qubits)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 60)$** | **$60$** | $1.15 \times 10^{18}$ | $64$ ($2\text{ KiB}$) | **$0.317\text{ ms}$** | OOM ($16\text{ EiB}$) | OOM ($16\text{ EiB}$) | OOM | OOM | **$\infty$ (Sub-Millisecond at $60$ Qubits)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(6, 64)$** | **$64$** | $1.84 \times 10^{19}$ | $64$ ($2\text{ KiB}$) | **$0.342\text{ ms}$** | OOM ($256\text{ EiB}$) | OOM ($256\text{ EiB}$) | OOM | OOM | **$\infty$ (Crosses 64-Bit Boundary)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(8, 80)$** | **$80$** | $1.21 \times 10^{24}$ | $256$ ($8\text{ KiB}$) | **$0.867\text{ ms}$** | OOM | OOM | OOM | OOM | **$\infty$ (Sub-Millisecond at $80$ Qubits)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(8, 100)$** | **$100$** | $1.27 \times 10^{30}$ | $256$ ($8\text{ KiB}$) | **$1.344\text{ ms}$** | OOM | OOM | OOM | OOM | **$\infty$ ($1.34\text{ ms}$ at $100$ Qubits)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(8, 120)$** | **$120$** | $1.33 \times 10^{36}$ | $256$ ($8\text{ KiB}$) | **$1.826\text{ ms}$** | OOM | OOM | OOM | OOM | **$\infty$ (Full FeMoco Active-Space Width)** |
+| **$\mathrm{Gr}_{\mathbb{C}}(8, 126)$** | **$126$** | $8.51 \times 10^{37}$ | $256$ ($8\text{ KiB}$) | **$1.819\text{ ms}$** | OOM | OOM | OOM | OOM | **$\infty$ (128-Bit `u128` Plücker Limit)** |
 
 ### 4.3 Table 3: Full VQE BFGS Optimization (`tq.minimize`) & Backend Qubit Ceiling Summary
 
@@ -286,24 +288,25 @@ For a complete multi-parameter VQE optimization trajectory (`tq.minimize(objecti
 | **`qulacs` (C++ SIMD)** | $182.265\text{ ms}$ | $9.84\times$ slower | $-1.40998396$ | $n = 28$ ($4.00\text{ GiB}$) | $n = 28$ (no subspace engine) | Rebuilds Python/C++ objects per step; always allocates full $2^n$ statevector |
 | **`cirq`** | $341.897\text{ ms}$ | $18.46\times$ slower | $-1.40998411$ (drift) | $n = 13$ (`ExpectationValue`) / $n = 16$ (`simulate`) | $n = 13$ (`ExpectationValue`) | `float32` (`complex64`) imaginary drift raises `TypeError` in Tequila at $n \ge 14$ |
 | **`symbolic` (Tequila Reference)** | $774.230\text{ ms}$ | $41.81\times$ slower | $-1.40998396$ | $n = 6$ ($38.8\text{ s}$) | $n = 6$ | Pure-Python loop & `ExpPauli` CNOT ladder decomposition |
+| **`cudaq` (GPU `nvidia` / `cuStateVec`)** | $2{,}557.809\text{ ms}$ | $38.56\times$ slower (paired run) | $-1.40998397$ | **$n = 28$ ($891\text{ ms}$, $8\text{ GiB}$ VRAM)** | $n = 28$ (no sparse Plücker engine) | Per-step GPU kernel-launch overhead at $n=4$; GPU VRAM wall at $n \ge 29$ (`fp64`) |
 | **`qiskit` (`qiskit-aer`)** | $11{,}434.44\text{ ms}$ | $617.43\times$ slower | $-1.40998396$ | $n = 16$ ($16.2\text{ s}$) | $n = 18$ ($2.38\text{ s}$) | Per-evaluation QuantumCircuit transpilation & job-submission overhead |
 
 ### 4.4 Table 4: Feature & Physics Capability Matrix Across Tequila Backends
 
-| Capability / Physical Primitive | **`signals` / `grassmann` (Ours)** | `qulacs` | `cirq` | `qiskit` | `symbolic` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Native Multi-Qubit `ExpPauli` ($e^{-i\theta P/2}$ without CNOT Decomposition)** | **Yes (3-op Bitwise + Rayon)** | Yes | Decomposed | Decomposed | Decomposed |
-| **Zero-Copy Rust FFI Compiled Expectation (`RustFastCircuit`)** | **Yes** | No (per-call C++ wrap) | No | No | No |
-| **IEEE-754 Double Precision (`f64` / `complex128`) at $n \ge 14$** | **Yes ($< 10^{-14}$ error)** | Yes | No (`complex64` fails at $n=14$) | Yes | Yes |
-| **128-Bit Sparse Plücker Subspace Execution up to $n = 126$ Qubits** | **Yes (`u128` + Gosper's hack)** | No ($2^n$ dense only) | No | No | No |
-| **Cauchy–Binet $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})$ Generator Evolution (`simulate_plucker_hcb`)** | **Yes** | No | No | No | No |
-| **Complex Plabic VRC Orthogonality ($V K^\top = 0$) & Kähler $\det(I + W W^\dagger)$ Diagnostics** | **Yes (`analyze_grassmann_qci`)** | No | No | No | No |
-| **Noisy Kraus Density Evolution + McWeeny $3\rho^2 - 2\rho^3$ Idempotency Healing** | **Yes (`mcweeny_passes`)** | Kraus only | Kraus only | Kraus only | No |
-| **Quantum Trajectory (`MCWF` / Homodyne / Heterodyne) + Heralded Zero-Jump Post-Selection** | **Yes (`simulate_quantum_trajectories`)** | No | No | No | No |
-| **Parameter-Shift Fubini–Study / QFIM ($F_{\mu\mu}=4g_{\mu\mu}^{\mathrm{FS}}$) & Kähler-Regularized `QNG`** | **Yes (`compute_natural_gradient`)** | No | No | No | No |
-| **Nonlinear Kerr (`NonlinearKerr`) & Blockade-Saturated Rydberg (`RydbergBlockadePhase`) Gates** | **Yes (Dense + 128-bit Sparse)** | No | No | No | No |
-| **Pearl Causal $\operatorname{do}(q = b)$ Intervention & Quantum Jeffrey Plücker Kinematics** | **Yes (`CausalDo` / `QJE`)** | No | No | No | No |
-| **Machine-Checked Lean 4 Formal Proofs (`Signals.DFT` Sec. 22 & `Signals.QuantumTrajectories` Sec. 8)** | **Yes (`3,629/3,629` jobs)** | No | No | No | No |
+| Capability / Physical Primitive | **`signals` / `grassmann` (Ours)** | `qulacs` | `cudaq` (GPU `nvidia`) | `cirq` | `qiskit` | `symbolic` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Native Multi-Qubit `ExpPauli` ($e^{-i\theta P/2}$ without CNOT Decomposition)** | **Yes (3-op Bitwise + Rayon)** | Yes | Decomposed in Tequila (`cudaq.exp_pauli` in native CUDA-Q) | Decomposed | Decomposed | Decomposed |
+| **Zero-Copy Rust FFI Compiled Expectation (`RustFastCircuit`)** | **Yes** | No (per-call C++ wrap) | No (per-call `@cudaq.kernel` list encoding) | No | No | No |
+| **IEEE-754 Double Precision (`f64` / `complex128`) at $n \ge 14$** | **Yes ($< 10^{-14}$ error)** | Yes | Optional (`nvidia --option fp64`; default `fp32`) | No (`complex64` fails at $n=14$) | Yes | Yes |
+| **128-Bit Sparse Plücker Subspace Execution up to $n = 126$ Qubits** | **Yes (`u128` + Gosper's hack)** | No ($2^n$ dense only) | No ($2^n$ GPU `cuStateVec` dense only) | No | No | No |
+| **Cauchy–Binet $\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})$ Generator Evolution (`simulate_plucker_hcb`)** | **Yes** | No | No (planned in `cudaq-algorithms`) | No | No | No |
+| **Complex Plabic VRC Orthogonality ($V K^\top = 0$) & Kähler $\det(I + W W^\dagger)$ Diagnostics** | **Yes (`analyze_grassmann_qci`)** | No | No (planned in `cudaq-qec`) | No | No | No |
+| **Noisy Kraus Density Evolution + McWeeny $3\rho^2 - 2\rho^3$ Idempotency Healing** | **Yes (`mcweeny_passes`)** | Kraus only | Kraus / `cudensitymat` (no McWeeny) | Kraus only | Kraus only | No |
+| **Quantum Trajectory (`MCWF` / Homodyne / Heterodyne) + Heralded Zero-Jump Post-Selection** | **Yes (`simulate_quantum_trajectories`)** | No | No (`cudaq.evolve` dynamics only) | No | No | No |
+| **Parameter-Shift Fubini–Study / QFIM ($F_{\mu\mu}=4g_{\mu\mu}^{\mathrm{FS}}$) & Kähler-Regularized `QNG`** | **Yes (`compute_natural_gradient`)** | No | No (planned in `cudaq-algorithms`) | No | No | No |
+| **Nonlinear Kerr (`NonlinearKerr`) & Blockade-Saturated Rydberg (`RydbergBlockadePhase`) Gates** | **Yes (Dense + 128-bit Sparse)** | No | No | No | No | No |
+| **Pearl Causal $\operatorname{do}(q = b)$ Intervention & Quantum Jeffrey Plücker Kinematics** | **Yes (`CausalDo` / `QJE`)** | No | No | No | No | No |
+| **Machine-Checked Lean 4 Formal Proofs (`Signals.DFT` Sec. 22 & `Signals.QuantumTrajectories` Sec. 8)** | **Yes (`3,629/3,629` jobs)** | No | No | No | No | No |
 
 ### 4.5 Optional NVIDIA CUDA-Q (`cudaq`, GPU `nvidia` Target) Comparative Benchmark
 
