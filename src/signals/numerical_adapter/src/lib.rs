@@ -2263,6 +2263,19 @@ fn py_audit_4d_nongaussian_os_measure_u4<'py>(py: Python<'py>) -> PyResult<Bound
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_4d_continuum_quantum_dirac_hh<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (max_skew_err, const_lapse_val, max_jacobi_err, sd_asd_anomaly_residual) =
+        quantum_gravity::evaluate_4d_continuum_quantum_dirac_hh_audit();
+    let d = PyDict::new(py);
+    d.set_item("max_skew_err", max_skew_err)?;
+    d.set_item("const_lapse_val", const_lapse_val)?;
+    d.set_item("max_jacobi_err", max_jacobi_err)?;
+    d.set_item("sd_asd_anomaly_residual", sd_asd_anomaly_residual)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2712,6 +2725,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_4d_nongaussian_os_measure_u4,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_continuum_quantum_dirac_hh,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

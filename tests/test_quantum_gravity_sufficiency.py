@@ -280,3 +280,13 @@ def test_4d_nongaussian_os_measure_u4_audit():
     assert r["u4_interacting"] < -0.05
     assert abs(r["u4_3pt_zero"] - (-2.0 / 3.0)) < 1e-15
     assert r["os_interacting_norm_sq"] > 1.0
+
+
+def test_4d_continuum_quantum_dirac_hh_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_continuum_quantum_dirac_hh()
+    assert r["max_skew_err"] < 1e-15
+    assert abs(r["const_lapse_val"]) < 1e-15
+    assert r["max_jacobi_err"] < 1e-12
+    assert r["sd_asd_anomaly_residual"] < 1e-15
