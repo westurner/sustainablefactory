@@ -34,6 +34,14 @@ noncomputable section
 def ursellFourPointCumulant (m2 m4 : ℝ) : ℝ :=
   m4 - 3 * m2 ^ 2
 
+/-- **Gaussian Wick Baseline (`U₄ = 0`):** Any centered Gaussian measure satisfies
+Wick's 4-point factorization `m₄ = 3 m₂²`, forcing the connected 4-point Ursell cumulant
+to vanish identically (`U₄ = 0`, zero connected 4-point scattering). -/
+theorem gaussian_wick_ursell_zero (m2 : ℝ) :
+    ursellFourPointCumulant m2 (3 * m2 ^ 2) = 0 := by
+  unfold ursellFourPointCumulant
+  ring
+
 /-- **Interacting Boltzmann Reweighting Preserves OS Reflection Positivity:**
 If the base weights `w α ≥ 0` and partition function `Z > 0`, then the interacting weights
 `w_λ(α) = w(α) * exp(-λ * V(α)) / Z` remain nonnegative and preserve `⟨Θ F, F⟩_OS ≥ 0`. -/

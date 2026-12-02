@@ -64,6 +64,17 @@ theorem continuum_quantum_dirac_sd_asd_closure
     rw [hAlg, hParity, sub_self, add_zero]
   exact ⟨hEq, fun ψ hψ => by rw [hEq, hψ]⟩
 
+/-- **1D Diffeomorphism Vector-Field Lie-Bracket Jacobi Identity (Jet Form):**
+For any three `C²` vector-field 2-jets `(X, dX, d2X)`, `(Y, dY, d2Y)`, `(Z, dZ, d2Z)`
+with Lie bracket `[f, g] = f dg - g df` and derivative `d[f, g] = f d2g - g d2f`,
+`[X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0` holds identically. -/
+theorem diffeo_lie_bracket_jacobi
+    (X dX d2X Y dY d2Y Z dZ d2Z : ℝ) :
+    (X * (Y * d2Z - Z * d2Y) - (Y * dZ - Z * dY) * dX) +
+    (Y * (Z * d2X - X * d2Z) - (Z * dX - X * dZ) * dY) +
+    (Z * (X * d2Y - Y * d2X) - (X * dY - Y * dX) * dZ) = 0 := by
+  ring
+
 end
 
 end Signals.QuantumGravity.ContinuumDiracClosure

@@ -10383,4 +10383,23 @@ example (k dΩ : ℝ) (J : ℕ → ℝ) :
     Signals.QuantumGravity.EuclideanMeasureConstruction.faddeev_popov_vol_diff_cancellation
       (by norm_num) (by norm_num)⟩
 
+/-- Compile-time regression checks for Phase 8: Gaussian Wick `U₄ = 0` vs. interacting
+OS-positive `U₄(0) = -2/3 < 0`, continuum Dirac constant-lapse commutativity, and
+diffeomorphism Lie-bracket Jacobi identity. -/
+example (m2 : ℝ) (qInv : ℝ → ℝ) (c₁ c₂ x : ℝ)
+    (X dX d2X Y dY d2Y Z dZ d2Z : ℝ) :
+    Signals.QuantumGravity.NonGaussianOSMeasure.ursellFourPointCumulant m2 (3 * m2 ^ 2) = 0 ∧
+      Signals.QuantumGravity.NonGaussianOSMeasure.ursellFourPointCumulant
+        (Signals.QuantumGravity.NonGaussianOSMeasure.threePointMoment 0)
+        (Signals.QuantumGravity.NonGaussianOSMeasure.threePointMoment 0) = -(2 / 3 : ℝ) ∧
+      Signals.QuantumGravity.ContinuumDiracClosure.continuumDiracShift qInv
+        (fun _ => c₁) (fun _ => c₂) x = 0 ∧
+      (X * (Y * d2Z - Z * d2Y) - (Y * dZ - Z * dY) * dX) +
+      (Y * (Z * d2X - X * d2Z) - (Z * dX - X * dZ) * dY) +
+      (Z * (X * d2Y - Y * d2X) - (X * dY - Y * dX) * dZ) = 0 :=
+  ⟨Signals.QuantumGravity.NonGaussianOSMeasure.gaussian_wick_ursell_zero m2,
+    Signals.QuantumGravity.NonGaussianOSMeasure.threePointInteracting_u4_at_zero,
+    Signals.QuantumGravity.ContinuumDiracClosure.continuum_dirac_constant_lapse_commutes qInv c₁ c₂ x,
+    Signals.QuantumGravity.ContinuumDiracClosure.diffeo_lie_bracket_jacobi X dX d2X Y dY d2Y Z dZ d2Z⟩
+
 end SignalsTests
