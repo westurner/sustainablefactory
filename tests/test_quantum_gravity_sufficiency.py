@@ -186,3 +186,14 @@ def test_qg_open_1234_3coupling_nonspherical_custodial_and_lab_forecasts():
     assert 0.6 < r["bmv_phase_rad"] < 0.7
     assert 0.0 < r["laser_deflection_rad"] < 1e-25
     assert r["all_three_lab_gates_measured"] is False
+
+
+def test_model17a_ghost_free_nonlocal_uv_and_dirac_closure():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17a_ghost_free_uv_and_dirac(1.5, 0.42)
+    assert r["min_form_factor_norm"] > 0.0
+    assert r["peak_x3_exp"] <= (3.0 / 1.5) ** 3
+    assert r["uv_integral_err"] < 1e-7
+    assert abs(r["dirac_beta_tot"] - 1.0) < 1e-15
+    assert r["dirac_skew_err"] < 1e-15

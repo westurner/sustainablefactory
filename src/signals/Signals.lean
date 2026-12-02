@@ -37,6 +37,7 @@ import Signals.QuantumCausalInference
 import Signals.QuantumGravitySufficiency
 import Signals.QuantumGravity.GoroffSagnottiRG
 import Signals.QuantumGravity.TwistorAnomalySplit
+import Signals.QuantumGravity.Model17aCovariantClosure
 import Signals.QuantumTrajectories
 import Signals.Propagation
 import Signals.RadioBasics

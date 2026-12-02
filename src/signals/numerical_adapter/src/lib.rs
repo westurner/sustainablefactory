@@ -2103,6 +2103,27 @@ fn py_audit_qg_open_gates_3coupling_nonspherical_lab<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_model17a_ghost_free_uv_and_dirac<'py>(
+    py: Python<'py>,
+    gamma: f64,
+    alpha_chiral: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(gamma > 0.0) {
+        return Err(PyValueError::new_err("require gamma > 0.0"));
+    }
+    let (min_form_factor_norm, peak_x3_exp, uv_integral_err, dirac_beta_tot, dirac_skew_err) =
+        quantum_gravity::evaluate_model17a_ghost_free_uv_and_dirac_audit(gamma, alpha_chiral);
+    let d = PyDict::new(py);
+    d.set_item("min_form_factor_norm", min_form_factor_norm)?;
+    d.set_item("peak_x3_exp", peak_x3_exp)?;
+    d.set_item("uv_integral_err", uv_integral_err)?;
+    d.set_item("dirac_beta_tot", dirac_beta_tot)?;
+    d.set_item("dirac_skew_err", dirac_skew_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2519,6 +2540,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_goroff_sagnotti_2coupling_rg, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_qg_open_gates_3coupling_nonspherical_lab,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17a_ghost_free_uv_and_dirac,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
