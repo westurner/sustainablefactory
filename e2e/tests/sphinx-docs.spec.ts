@@ -34,6 +34,45 @@ test.describe('Sphinx Docs - index.html', () => {
     expect(pageErrors).toEqual([]);
   });
 
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`heat-pump Mermaid labels fit without title overlap in ${colorScheme} mode`, async ({ page }) => {
+      const pageErrors: string[] = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html');
+      const chart = page.locator('pre.mermaid');
+      await chart.evaluate(element => element.scrollIntoView({ block: 'center' }));
+      await expect(chart.locator('svg')).toHaveCount(1, { timeout: 15_000 });
+      await expect(chart).toHaveCSS('word-break', 'break-word');
+
+      const pump = chart.locator('[id^="flowchart-Pump-"]');
+      expect(Number(await pump.locator('rect.label-container').getAttribute('width'))).toBeGreaterThan(400);
+      await expect(pump.locator('foreignObject div')).toHaveCSS('word-wrap', 'break-word');
+      await expect(pump.locator('foreignObject div')).toHaveCSS('white-space', 'normal');
+      const clippedLabels = await chart.locator('foreignObject div').evaluateAll(elements =>
+        elements.filter(element => element.scrollWidth > element.clientWidth + 1)
+          .map(element => element.textContent));
+      expect(clippedLabels).toEqual([]);
+
+      for (const [clusterId, nodeIds] of [
+        ['SolarOpt', ['Pump']],
+        ['Battery', ['Bat']],
+        ['HeatPump', ['OptHP', 'MagHP']],
+        ['Heater', ['Heat']],
+      ] as const) {
+        const title = chart.locator(`[id="${clusterId}"] .cluster-label`);
+        const titleBounds = await title.boundingBox();
+        if (!titleBounds) throw new Error(`Missing subgraph title: ${clusterId}`);
+        for (const nodeId of nodeIds) {
+          const nodeBounds = await chart.locator(`[id^="flowchart-${nodeId}-"]`).boundingBox();
+          if (!nodeBounds) throw new Error(`Missing Mermaid node: ${nodeId}`);
+          expect(nodeBounds.y).toBeGreaterThan(titleBounds.y + titleBounds.height);
+        }
+      }
+      expect(pageErrors).toEqual([]);
+    });
+  }
+
   test('sidebar is visible', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');

@@ -97,6 +97,16 @@ Our `LHAT-v2` head architecture (`LHAT_v2_1440TB_Superradiant_Superabsorptive_SH
 ## 4. Integrated Design: The `Lignolux Super-HPBH` Tri-Mode Heat Pump / Iodine Battery / Radiant Heater
 
 ```{mermaid}
+---
+config: |
+  {
+    "flowchart": {
+      "wrappingWidth": 700,
+      "subGraphTitleMargin": {"top": 8, "bottom": 24}
+    },
+    "themeCSS": "foreignObject div { max-width: 700px !important; }"
+  }
+---
 flowchart TB
     subgraph SolarOpt["1. Optical Pump & SHG-OPA Stage (Non-Centrosymmetric Chiral CNC / TFLN)"]
         Pump["Solar-Pumped 1064 nm CW / Grid Laser Input\n• CNC chi^(2) Resonant SHG-OPA (1/F_SH Threshold)\n• Outputs: 532 nm Battery Pump, Red-Detuned Anti-Stokes Pump,\n  & Squeezed Quadrature (g_eff = g cosh r_sq)"]
