@@ -10274,4 +10274,42 @@ example (m_num s_in q_c p_drive : ℝ) :
     h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.1⟩
 
+/-- Compile-time regression checks for `RH-ENG-0..4`, `RH-OPEN-1..3`, `QG-ENG-2..3`,
+and `QG-OPEN-1..3` verified modules. -/
+example (β : ℝ) (hβ : 0 < β) (S : Finset ℕ) (s : ℂ) (ell : ℕ) :
+    Signals.SatoGrassmannian.LidskiiInstanceBridge.qesGeneralizedEntropy β
+        (Signals.SatoGrassmannian.LidskiiInstanceBridge.qesPageTimeFraction β) =
+        β / (1 + β) ∧
+      Signals.SatoGrassmannian.MultiPointSuperposition.satoCatCovariance 1 = 1 / 4 ∧
+      Signals.SatoGrassmannian.MultiPointSuperposition.fIEEffectivePotential 1 10 ell 1 = 0 ∧
+      0 < Signals.SatoGrassmannian.ConnesProlateOperator.prolateDiagEntry 1 0 ∧
+      0 < Signals.SatoGrassmannian.ConnesProlateOperator.prolateEvenOffDiag 1 0 ∧
+      ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+        ‖∏ p ∈ S, Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE3
+          (-((p : ℂ) ^ (-s)))‖ *
+          Real.exp (-(∑ p ∈ S,
+            ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re) := by
+  refine ⟨(Signals.SatoGrassmannian.LidskiiInstanceBridge.qes_page_turnover_exact hβ).2.2,
+    Signals.SatoGrassmannian.MultiPointSuperposition.satoCatCovariance_at_one,
+    Signals.SatoGrassmannian.MultiPointSuperposition.fIE_effective_potential_vanishes_at_rMinus 1 10 ell,
+    Signals.SatoGrassmannian.ConnesProlateOperator.prolateDiagEntry_pos one_ne_zero 0,
+    Signals.SatoGrassmannian.ConnesProlateOperator.prolateEvenOffDiag_pos one_ne_zero 0,
+    Signals.SatoGrassmannian.AdelicRenormalization.norm_finset_euler_prod_eq_norm_det3_mul_exp S s⟩
+
+example :
+    (1e11 : ℝ) * Signals.QuantumGravity.TwistorAnomalySplit.gw170817SpeedBound <
+        Signals.QuantumGravity.TwistorAnomalySplit.collinsPercolationShift ∧
+      (Signals.QuantumGravity.TwistorAnomalySplit.diracHypersurfaceAnomaly 1 = 0) ∧
+      (0 < Signals.QuantumGravity.GoroffSagnottiRG.gStar3 2 1 (1 / 4)) ∧
+      (1 < ‖Signals.SatoGrassmannian.AutomorphicGLNWeil.glnCayleyTransform (1 / 4 : ℂ)‖) := by
+  refine ⟨Signals.QuantumGravity.TwistorAnomalySplit.unscreened_collins_percolation_violates_gw170817,
+    (Signals.QuantumGravity.TwistorAnomalySplit.dirac_anomaly_free_iff_beta_eq_one 1).2 rfl,
+    ?_, ?_⟩
+  · have h := Signals.QuantumGravity.GoroffSagnottiRG.three_coupling_uv_fixed_point_exists
+      (B1 := 2) (B2 := 1) (lamStar := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => 1) (by norm_num)
+    exact h.1
+  · exact Signals.SatoGrassmannian.AutomorphicGLNWeil.gln_offline_cayley_norm_gt_one
+      (by norm_num) (by norm_num)
+
 end SignalsTests

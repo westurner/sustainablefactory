@@ -7910,4 +7910,28 @@ example
       hHpbh.heatDeliveredWatts ≤ hHpbh.coldHeatExtractedWatts + hHpbh.totalDrivePowerWatts :=
   Signals.Pending.shg_opa_iodine_lhat_heatpump_pending_bounds hBat hLhat hHpbh
 
+example
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (lidskii : Signals.Pending.LidskiiFredholmDetCertificate)
+    (rhPost : Signals.Pending.PostAlpogeRHPendingBoundary H)
+    (twistor17 : Signals.Pending.Model17TwistorGovernanceGate) :
+    Nonempty Signals.Pending.LidskiiFredholmDetCertificate ∧
+      Nonempty (Signals.Pending.PostAlpogeRHPendingBoundary H) ∧
+      Nonempty Signals.Pending.Model17TwistorGovernanceGate :=
+  SignalsPending.pending_post_alpoge_and_model17_governance lidskii rhPost twistor17
+
+example
+    [Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization.HPlus]
+    (hSub : ∀ T ∈ Signals.SatoGrassmannian.DeterminantBundle.TraceClassIdeal
+        Signals.SatoGrassmannian.CircleL2.hardyPolarization
+        Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+        Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis,
+      Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm.IsTraceClass T)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
+  SignalsPending.pending_lidskii_of_trace_ideal_norm hSub v w hp23 t1 t2 t3
+
 end SignalsPendingTests

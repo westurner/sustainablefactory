@@ -89,4 +89,15 @@ theorem gln_offline_cayley_norm_gt_one {ρ : ℂ} (hne : ρ ≠ 0) (hlt : ρ.re 
   have hsq2 : ‖ρ‖ ^ 2 < ‖ρ - 1‖ ^ 2 := by simpa [Complex.sq_norm] using hsq
   nlinarith [norm_nonneg (ρ - 1), norm_nonneg ρ]
 
+/-- **Full Off-Line Functional-Equation Dichotomy:** If `Re(ρ) > 1/2`, its functional-equation
+partner `ρ' = 1 - conj ρ` satisfies `Re(ρ') < 1/2` and maps strictly outside the unit circle
+(`1 < ‖1 - 1/ρ'‖`), completing both sides of `Re(ρ) ≠ 1/2`. -/
+theorem gln_functional_eq_partner_offline_cayley_gt_one {ρ : ℂ}
+    (hgt : 1 / 2 < ρ.re) (hne' : (1 : ℂ) - starRingEnd ℂ ρ ≠ 0) :
+    1 < ‖glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)‖ := by
+  have hre' : ((1 : ℂ) - starRingEnd ℂ ρ).re < 1 / 2 := by
+    simp only [Complex.sub_re, Complex.one_re, Complex.conj_re]
+    linarith
+  exact gln_offline_cayley_norm_gt_one hne' hre'
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil

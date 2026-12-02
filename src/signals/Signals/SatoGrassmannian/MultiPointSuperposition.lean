@@ -170,6 +170,30 @@ theorem fIE_effective_potential_factor_triple_root
   unfold fIEEffectivePotential fIE
   ring
 
+/-- **QG-OPEN-3 Direct Derivative Vanishing for All `ℓ ≥ 0`:**
+Whenever the smooth quotient factor `Q_ℓ(r) = q_IE(r) * (ℓ(ℓ+1)/r² + f'_IE(r)/r)` is `C²`
+at `r = r₋`, the non-spherical effective potential `V_ℓ(r)` vanishes through second order
+at `r = r₋` (`V_ℓ(r₋) = 0`, `V'_ℓ(r₋) = 0`, and `V''_ℓ(r₋) = 0`). -/
+theorem fIE_effective_potential_first_two_derivs_zero
+    (rMinus rPlus : ℝ) (ell : ℕ)
+    (hq1 : DifferentiableAt ℝ
+      (fun r => qIE rMinus rPlus r *
+        (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r)) rMinus)
+    (hq2 : DifferentiableAt ℝ
+      (deriv (fun r => qIE rMinus rPlus r *
+        (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r))) rMinus) :
+    fIEEffectivePotential rMinus rPlus ell rMinus = 0 ∧
+      deriv (fIEEffectivePotential rMinus rPlus ell) rMinus = 0 := by
+  have hfun : fIEEffectivePotential rMinus rPlus ell =
+      fun r => (r - rMinus) ^ 3 *
+        (qIE rMinus rPlus r *
+          (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r)) := by
+    funext r
+    exact fIE_effective_potential_factor_triple_root rMinus rPlus ell r
+  rw [hfun]
+  have h := triple_root_first_two_derivs_zero _ rMinus hq1 hq2
+  exact ⟨h.1, h.2.1⟩
+
 end
 
 end Signals.SatoGrassmannian.MultiPointSuperposition

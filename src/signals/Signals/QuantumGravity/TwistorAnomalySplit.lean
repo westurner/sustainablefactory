@@ -115,4 +115,34 @@ theorem model17b_quadratic_custodial_scale_bound
   norm_num at h1
   linarith
 
+/-- **Concrete Hardy-Space SD/ASD Cancellation Witness:** On `CircleL2.hardyPolarization`,
+each chiral sector has nontrivial Schwinger 2-cocycle `ω(M_{z⁻¹}, M_z) = -1 ≠ 0`, yet the
+diagonal parity-symmetric SD/ASD pair `(M_{z⁻¹}, M_{z⁻¹}), (M_z, M_z)` cancels identically. -/
+theorem hardy_shift_sd_asd_cocycle_cancels_while_chiral_nonzero :
+    let ω := Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization
+      Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+    let Sinv : Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ]
+        Signals.SatoGrassmannian.CircleL2.HCircle :=
+      Signals.SatoGrassmannian.CircleL2.shiftCLE.symm
+    let S : Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ]
+        Signals.SatoGrassmannian.CircleL2.HCircle :=
+      Signals.SatoGrassmannian.CircleL2.shiftCLE
+    ω Sinv S = -1 ∧ ω Sinv S ≠ 0 ∧ pairedSdAsdCocycle ω (Sinv, Sinv) (S, S) = 0 := by
+  dsimp only
+  have hchiral :
+      Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle
+        Signals.SatoGrassmannian.CircleL2.hardyPolarization
+        Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+        (Signals.SatoGrassmannian.CircleL2.shiftCLE.symm :
+          Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ]
+            Signals.SatoGrassmannian.CircleL2.HCircle)
+        (Signals.SatoGrassmannian.CircleL2.shiftCLE :
+          Signals.SatoGrassmannian.CircleL2.HCircle →L[ℂ]
+            Signals.SatoGrassmannian.CircleL2.HCircle) = -1 :=
+    Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle_shiftInv_shift
+  refine ⟨hchiral, ?_, sd_asd_cocycle_cancels_on_diagonal _ _ _⟩
+  rw [hchiral]
+  norm_num
+
 end Signals.QuantumGravity.TwistorAnomalySplit
