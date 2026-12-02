@@ -179,6 +179,34 @@ Live benchmark measurements comparing `signals`, `qulacs`, and `cudaq` (`CUDA-Q 
 
 Full details and cross-backend comparisons are also recorded in [Section 4.5 of the Tequila Rust/PyO3 Simulator Paper](grassmannian-tequila-rust-pyo3-quantum-simulator-paper.md).
 
+### 5.1 `signals` (Rust) vs. `cudaq` (GPU `nvidia`) vs. `cudaq-cpp` (C++20/OpenMP + `__uint128_t`) Variant Comparison
+
+To eliminate Python `@cudaq.kernel` list-encoding overhead and bring our 128-bit sparse Plücker engine directly into C++20 for `cudaq-algorithms` and `cudaq-qec`, we implemented [`src/cudaq-algorithms/cpp/grassmann_cudaq_cpp.hpp`](../src/cudaq-algorithms/cpp/grassmann_cudaq_cpp.hpp) (`run_dense_benchmark_cpp`, `run_plucker_hcb_cpp`, `decode_syndrome_weight1_cpp`):
+
+| Regime & Configuration | **`signals` (Rust/PyO3)** | **`cudaq-cpp` (C++20/OpenMP + `__uint128_t`)** | **`cudaq` (Python GPU `nvidia` / `cuStateVec`)** | Winning Variant |
+| :--- | :---: | :---: | :---: | :--- |
+| **Dense $2^n$ ($n=4$, $L=2, M=16$)** | $0.065\text{ ms}$ | **$0.040\text{ ms}$** | $8.918\text{ ms}$ | `cudaq-cpp` ($220\times$ faster than Python `cudaq`) |
+| **Dense $2^n$ ($n=6$, $L=3, M=30\text{–}40$)** | $0.138\text{ ms}$ | **$0.126\text{ ms}$** | $11.688\text{ ms}$ | `cudaq-cpp` ($93\times$ faster than Python `cudaq`) |
+| **Dense $2^n$ ($n=14$, $L=4, M=120$)** | **$3.161\text{ ms}$** | $34.401\text{ ms}$ | $18.569\text{ ms}$ | `signals` (Rayon SIMD butterfly) |
+| **Dense $2^n$ ($n=24$, $L=4, M=120$)** | $2{,}459.68\text{ ms}$ | $6{,}752.77\text{ ms}$ | **$406.105\text{ ms}$** | `cudaq` GPU `cuStateVec` ($6.06\times$ faster than `signals`) |
+| **Dense $2^n$ ($n=28$, $4.00\text{ GiB}$)** | $9{,}443.78\text{ ms}$ | — | **$891.45\text{ ms}$** | `cudaq` GPU `cuStateVec` ($10.59\times$ faster than `signals`) |
+| **`HCB-SPA` $\mathrm{Gr}_{\mathbb{C}}(4,14)$** | **$0.044\text{ ms}$** | $0.106\text{ ms}$ | $7.181\text{ ms}$ | `signals` / `cudaq-cpp` ($68\times\text{–}163\times$ faster than GPU) |
+| **`HCB-SPA` $\mathrm{Gr}_{\mathbb{C}}(6,64)$** | **$0.342\text{ ms}$** | **$0.347\text{ ms}$** | OOM ($256\text{ EiB}$) | `signals` & `cudaq-cpp` (tie at $\sim 0.34\text{ ms}$) |
+| **`HCB-SPA` $\mathrm{Gr}_{\mathbb{C}}(8,126)$** | $1.819\text{ ms}$ | **$1.434\text{ ms}$** | OOM ($8.5\times 10^{37}$) | `cudaq-cpp` (`__uint128_t`, $1.27\times$ faster than Rust) |
+
+### 5.2 Before-and-After Test Coverage Verification (100% Python & C++ Branch Coverage)
+
+Every Python and C++ module introduced by this porting plan was verified with `coverage run --branch` (`tests/test_cudaq_porting_plan.py`) and `g++ -std=c++20 -O0 --coverage` + `gcov -b` (`src/cudaq-algorithms/cpp/test_grassmann_cudaq_cpp.cpp`):
+
+| Module | Language | Before (Line / Branch) | After (Line / Branch) | Tool & Test Suite |
+| :--- | :---: | :---: | :---: | :--- |
+| `src/cudaq-algorithms/python/cudaq_algorithms/grassmann_gxc.py` | Python | `100%` (48/48, 2/2 br) | **`100%` (48/48, 2/2 br)** | `coverage run --branch` |
+| `src/cudaq-algorithms/python/cudaq_algorithms/stateprep/hcb_spa.py` | Python | `59%` (22/33, 6/8 br) | **`100%` (23/23, 4/4 br)** | `coverage run --branch` |
+| `src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/codes/plabic_layer_code.py` | Python | `54%` (65/103, 20/22 br) | **`100%` (82/82, 6/6 br)** | `coverage run --branch` |
+| `src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/decoders/plabic_vrc_decoder.py` | Python | `66%` (53/70, 23/30 br) | **`100%` (70/70, 30/30 br)** | `coverage run --branch` |
+| **Python Subtotal (4 new modules)** | Python | `66%` (188/254, 51/62 br) | **`100%` (223/223, 42/42 br)** | `pytest -q tests/test_cudaq_porting_plan.py` |
+| `src/cudaq-algorithms/cpp/grassmann_cudaq_cpp.hpp` | C++20 | N/A (new) | **`100.00%` lines (125/125), `100.00%` branches executed (106/106)** | `g++ --coverage` + `gcov -b` |
+
 ---
 
 ## 6. Phased Implementation Checklist

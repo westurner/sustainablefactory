@@ -50,7 +50,7 @@ def test_phase0_devcontainer_codespaces_safe_and_gpu_profile():
     assert "/dev/dri" in gpu_cfg["runArgs"]
 
 
-def test_phase1_plabic_layer_code_css_and_cudaq_syndrome():
+def test_phase1_plabic_layer_code_css_and_cudaq_syndrome(monkeypatch):
     mod = _load_module("plabic_layer_code", CUDAQ_QEC_PLUGINS / "codes" / "plabic_layer_code.py")
     steane = mod.steane_plabic_layer_spec()
     surface = mod.surface_d3_plabic_layer_spec()
@@ -58,9 +58,37 @@ def test_phase1_plabic_layer_code_css_and_cudaq_syndrome():
     assert mod.verify_css_orthogonality(surface.h_x, surface.h_z)
     assert steane.num_data_qubits == 7
     assert surface.num_data_qubits == 9
+    assert len(steane.stabilizer_words()) == 6
+    assert len(steane.observable_words()) == 2
+
+    # Invalid CSS dimensions and non-orthogonal matrices raise ValueError
+    with pytest.raises(ValueError):
+        mod.verify_css_orthogonality(np.ones((2, 3), dtype=np.uint8), np.ones((2, 4), dtype=np.uint8))
+    with pytest.raises(ValueError):
+        mod.PlabicLayerCodeSpec(
+            h_x=np.array([[1, 0]], dtype=np.uint8),
+            h_z=np.array([[1, 0]], dtype=np.uint8),
+            logical_x=np.array([[1, 0]], dtype=np.uint8),
+            logical_z=np.array([[1, 0]], dtype=np.uint8),
+        )
+
+    # PlabicLayerCode wrapper methods
+    code_default = mod.PlabicLayerCode()
+    assert code_default.get_num_data_qubits() == 7
+    assert code_default.get_num_ancilla_x_qubits() == 3
+    assert code_default.get_num_ancilla_z_qubits() == 3
+    assert code_default.get_num_ancilla_qubits() == 6
+    assert code_default.get_num_x_stabilizers() == 3
+    assert code_default.get_num_z_stabilizers() == 3
+    code_surface = mod.PlabicLayerCode(spec=surface)
+    assert code_surface.get_num_data_qubits() == 9
+    with monkeypatch.context() as mp:
+        mp.setattr(mod, "cudaq", None)
+        code_no_cudaq = mod.PlabicLayerCode(spec=steane)
+        assert not hasattr(code_no_cudaq, "stabilizers")
 
     pytest.importorskip("cudaq")
-    counts = mod.sample_plabic_syndrome_cudaq(steane, x_error_qubits=[0], shots=32)
+    counts = mod.sample_plabic_syndrome_cudaq(steane, x_error_qubits=[0], z_error_qubits=[], shots=32)
     # Single X error on data qubit 0 flips Z-stabilizer 0 (H_Z[:, 0] = [1, 0, 0])
     assert len(counts) >= 1
     assert any(bitstr[:3] == "100" for bitstr in counts)
@@ -77,12 +105,42 @@ def test_phase2_plabic_vrc_decoder_and_mcweeny():
 
     steane = code_mod.steane_plabic_layer_spec()
     decoder = dec_mod.PlabicVRCDecoder(steane.h_z, vrc_vectors=v, vrc_relations=k)
+
+    # Zero syndrome
+    res0 = decoder.decode([0, 0, 0])
+    assert res0.converged and res0.matched_weight == 0
+
+    # Weight-1 syndrome
     syndrome_q2 = steane.h_z[:, 2]
     res = decoder.decode(syndrome_q2)
     assert res.converged
     assert res.matched_weight == 1
     assert res.result[2] == 1.0
     assert res.vrc_residual_norm_sq < 1e-24
+
+    # Custom weights, tie-breaking, weight-2 syndrome, unmatched syndrome, and ValueError branches
+    with pytest.raises(ValueError):
+        dec_mod.PlabicVRCDecoder(steane.h_z, weights=[1.0, 2.0])
+    with pytest.raises(ValueError):
+        decoder.decode([0, 1])
+
+    # Duplicate columns to cover weight-1 cost >= best_cost & weight-2 & unmatched
+    h_small = np.array(
+        [
+            [1, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 0],
+        ],
+        dtype=np.uint8,
+    )
+    dec_small = dec_mod.PlabicVRCDecoder(h_small, weights=[0.5, 1.0, 0.5, 0.5])
+    assert dec_small.vrc_residual() == 0.0
+    res_tie = dec_small.decode([1, 0, 0])
+    assert res_tie.converged and res_tie.matched_weight == 1 and res_tie.result[0] == 1.0
+    res_w2 = dec_small.decode([1, 1, 0])
+    assert res_w2.converged and res_w2.matched_weight == 2
+    res_fail = dec_small.decode([0, 0, 1])
+    assert not res_fail.converged and res_fail.matched_weight == 0
 
     # McWeeny cubic purification: 3*(0.95)^2 - 2*(0.95)^3 = 3971/4000 = 0.99275
     rho = np.diag([0.95, 0.05]).astype(np.complex128)
@@ -110,7 +168,7 @@ def test_phase3_grassmann_gxc_and_spin_orbital_bridge():
     assert h2_so.shape == (8, 8, 8, 8)
 
 
-def test_phase4_hcb_spa_cudaq_vs_signals_and_qfim_qng():
+def test_phase4_hcb_spa_cudaq_vs_signals_and_qfim_qng(monkeypatch):
     cudaq = pytest.importorskip("cudaq")
     tq = pytest.importorskip("tequila")
     from cudaq_algorithms.stateprep.hcb_spa import (
@@ -118,6 +176,12 @@ def test_phase4_hcb_spa_cudaq_vs_signals_and_qfim_qng():
         qfim_natural_gradient_step,
         select_best_cudaq_target,
     )
+
+    # Cover prefer_fp64=True and CPU-fallback branch (Codespaces)
+    assert select_best_cudaq_target(prefer_fp64=True) in ("nvidia", "qpp-cpu")
+    with monkeypatch.context() as mp:
+        mp.setattr(cudaq, "num_available_gpus", lambda: 0)
+        assert select_best_cudaq_target(prefer_fp64=False) == "qpp-cpu"
 
     target = select_best_cudaq_target(prefer_fp64=False)
     assert target in ("nvidia", "qpp-cpu")
