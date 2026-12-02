@@ -249,3 +249,13 @@ def test_4d_wetterich_litim_frg_audit():
     assert abs(r["uv_decoupling_val"]) < 1e-15
     assert abs(r["threshold_ratio"] - 3.0) < 1e-14
     assert abs(r["uv_contraction_factor"] - 0.01) < 1e-15
+
+
+def test_4d_os_reflection_and_continuum_limit_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_os_reflection_and_continuum_limit()
+    assert r["os_norm_sq"] > 0.0
+    assert 0.0 < r["g_tau_20"] < r["g_tau_05"]
+    assert r["monotone_decay"] is True
+    assert r["richardson_err"] < 1e-6

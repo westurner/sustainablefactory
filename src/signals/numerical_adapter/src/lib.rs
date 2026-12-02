@@ -2220,6 +2220,22 @@ fn py_audit_4d_wetterich_litim_frg<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_4d_os_reflection_and_continuum_limit<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (os_norm_sq, g_tau_05, g_tau_20, richardson_err, monotone_decay) =
+        quantum_gravity::evaluate_4d_os_reflection_and_continuum_limit_audit();
+    let d = PyDict::new(py);
+    d.set_item("os_norm_sq", os_norm_sq)?;
+    d.set_item("g_tau_05", g_tau_05)?;
+    d.set_item("g_tau_20", g_tau_20)?;
+    d.set_item("richardson_err", richardson_err)?;
+    d.set_item("monotone_decay", monotone_decay)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2659,6 +2675,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_4d_wetterich_litim_frg, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_os_reflection_and_continuum_limit,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(
