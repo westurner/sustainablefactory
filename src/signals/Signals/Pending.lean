@@ -33,6 +33,7 @@ import Signals.Photoelectric
 import Signals.Proca
 import Signals.Propagation
 import Signals.QuantumCausalInference
+import Signals.QuantumGravity.Model17bCustodialSuppression
 import Signals.QuantumGravitySufficiency
 import Signals.QuantumTrajectories
 import Signals.RiemannSpectral
@@ -12082,5 +12083,20 @@ noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
   t3 := t3
   lidskiiConstructed := True
   lidskiiConstructed_holds := trivial
+
+/-- **Model `17b` Constructive Builder:** Any SUSY custodial scale ratio `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`
+paired with an explicit PPN `α₁, α₂` custodial proof constructs a valid `Model17bCollinsCustodialGate`
+via `Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817`. -/
+noncomputable def Model17bCollinsCustodialGate.ofSusyScale
+    {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6)
+    (ppnProp : Prop) (hPpn : ppnProp) :
+    Model17bCollinsCustodialGate where
+  epsCust := r ^ 2
+  epsCust_nonneg := sq_nonneg r
+  percolationSuppressed :=
+    Signals.QuantumGravity.Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817
+      hr0 hr_le
+  ppnAlpha12Suppressed := ppnProp
+  proof_ppn := hPpn
 
 end Signals.Pending

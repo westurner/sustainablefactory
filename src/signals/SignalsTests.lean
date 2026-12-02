@@ -10312,4 +10312,21 @@ example :
   · exact Signals.SatoGrassmannian.AutomorphicGLNWeil.gln_offline_cayley_norm_gt_one
       (by norm_num) (by norm_num)
 
+/-- Compile-time regression checks for Model `17a` ghost-free nonlocal UV form factor +
+SD/ASD Dirac closure and Model `17b` custodial percolation suppression mechanisms. -/
+example (z : ℂ) (α : ℝ) :
+    Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 z ≠ 0 ∧
+      Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 0 = 1 ∧
+      Signals.QuantumGravity.TwistorAnomalySplit.diracHypersurfaceAnomaly
+        (((1 + α) + (1 - α)) / 2) = 0 ∧
+      Signals.QuantumGravity.Model17bCustodialSuppression.rgSuppressedPercolation 0.55 51.5 ≤
+        Signals.QuantumGravity.TwistorAnomalySplit.gw170817SpeedBound ∧
+      Signals.QuantumGravity.Model17bCustodialSuppression.speciesBirefringence 1 1 1 = 0 :=
+  ⟨Signals.QuantumGravity.Model17aCovariantClosure.entire_exp_formFactor_no_extra_poles 1 z,
+    Signals.QuantumGravity.Model17aCovariantClosure.entire_exp_formFactor_unit_graviton_residue 1,
+    (Signals.QuantumGravity.Model17aCovariantClosure.sd_asd_paired_dirac_closure_exact α).2,
+    Signals.QuantumGravity.Model17bCustodialSuppression.model17b_strong_rg_emergent_lorentz_satisfies_gw170817
+      (le_refl _),
+    Signals.QuantumGravity.Model17bCustodialSuppression.universal_acoustic_coupling_zero_birefringence 1⟩
+
 end SignalsTests

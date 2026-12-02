@@ -7934,4 +7934,9 @@ example
     Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
   SignalsPending.pending_lidskii_of_trace_ideal_norm hSub v w hp23 t1 t2 t3
 
+example (ppnProp : Prop) (hPpn : ppnProp) :
+    Nonempty Signals.Pending.Model17bCollinsCustodialGate :=
+  ⟨Signals.Pending.Model17bCollinsCustodialGate.ofSusyScale (r := 1e-6)
+    (by norm_num) (le_refl _) ppnProp hPpn⟩
+
 end SignalsPendingTests
