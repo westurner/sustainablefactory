@@ -2143,6 +2143,22 @@ fn py_audit_model17b_custodial_mechanisms<'py>(py: Python<'py>) -> PyResult<Boun
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_model17a_brst_unitarity_and_optical<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (q_sq_norm, brst_gauge_inv_err, s_unitarity_err, optical_theorem_max_err, min_im_t_diag) =
+        quantum_gravity::evaluate_model17a_brst_unitarity_and_optical_audit();
+    let d = PyDict::new(py);
+    d.set_item("q_sq_norm", q_sq_norm)?;
+    d.set_item("brst_gauge_inv_err", brst_gauge_inv_err)?;
+    d.set_item("s_unitarity_err", s_unitarity_err)?;
+    d.set_item("optical_theorem_max_err", optical_theorem_max_err)?;
+    d.set_item("min_im_t_diag", min_im_t_diag)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2567,6 +2583,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_model17b_custodial_mechanisms,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17a_brst_unitarity_and_optical,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

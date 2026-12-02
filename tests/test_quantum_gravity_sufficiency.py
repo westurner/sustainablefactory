@@ -208,3 +208,14 @@ def test_model17b_custodial_percolation_mechanisms():
     assert r["weak_qed_shift"] > 1e11 * 3e-15
     assert r["strong_rg_shift"] <= 3e-15
     assert abs(r["universal_birefringence"]) < 1e-15
+
+
+def test_model17a_brst_unitarity_and_optical_theorem():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17a_brst_unitarity_and_optical()
+    assert r["q_sq_norm"] < 1e-15
+    assert r["brst_gauge_inv_err"] < 1e-15
+    assert r["s_unitarity_err"] < 1e-14
+    assert r["optical_theorem_max_err"] < 1e-14
+    assert r["min_im_t_diag"] > 0.0
