@@ -799,6 +799,29 @@ fn py_audit_strip_gaussian_combo_decay<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_trace_class_lipschitz<'py>(
+    py: Python<'py>,
+    beta: f64,
+    n_low: usize,
+    n_high: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(beta > 0.0 && n_low < n_high) {
+        return Err(PyValueError::new_err(
+            "require beta > 0.0 and n_low < n_high",
+        ));
+    }
+    let (det_high, lhs_diff, rhs_simon_bound, bound_ratio) =
+        sato_grassmannian::evaluate_trace_class_lipschitz_audit(beta, n_low, n_high);
+    let d = PyDict::new(py);
+    d.set_item("det_high", det_high)?;
+    d.set_item("lhs_diff", lhs_diff)?;
+    d.set_item("rhs_simon_bound", rhs_simon_bound)?;
+    d.set_item("bound_ratio", bound_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_schubert_chart_transition_vortex<'py>(
     py: Python<'py>,
     eps: f64,
@@ -2254,6 +2277,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_finite_dim_fredholm_det, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_finite_rank_invariant_det, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_strip_gaussian_combo_decay, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_trace_class_lipschitz, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_schubert_chart_transition_vortex,
         m

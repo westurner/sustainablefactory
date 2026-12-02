@@ -1708,6 +1708,47 @@ pub fn evaluate_strip_gaussian_combo_decay(
     }
 }
 
+/// Numerical audit of Simon Theorem 3.4 Lipschitz bound and ℐ₁ truncation convergence
+/// for a non-finite-rank trace-class operator `A` on `ℓ²(ℕ)`:
+///   |det(I + F_N) - det(I + F_M)| ≤ ‖F_N - F_M‖₁ * exp(‖F_N‖₁ + ‖F_M‖₁ + 1)
+pub fn evaluate_trace_class_lipschitz_audit(
+    beta: f64,
+    n_low: usize,
+    n_high: usize,
+) -> (f64, f64, f64, f64) {
+    assert!(beta > 0.0 && n_low < n_high);
+
+    // Thermal Bogoliubov trace-class diagonal eigenvalues λ_k = -exp(-beta * k)
+    // (exact Shale-Stinespring ℐ₁ kernel for QG-ENG-4 / RH-ENG-0).
+    let mut det_low = 1.0_f64;
+    let mut norm_low = 0.0_f64;
+    for k in 1..=n_low {
+        let lam = (-beta * (k as f64)).exp();
+        det_low *= 1.0 - lam;
+        norm_low += lam;
+    }
+
+    let mut det_high = det_low;
+    let mut norm_high = norm_low;
+    let mut diff_norm = 0.0_f64;
+    for k in (n_low + 1)..=n_high {
+        let lam = (-beta * (k as f64)).exp();
+        det_high *= 1.0 - lam;
+        norm_high += lam;
+        diff_norm += lam;
+    }
+
+    let lhs_diff = (det_high - det_low).abs();
+    let rhs_simon_bound = diff_norm * (norm_low + norm_high + 1.0).exp();
+    let bound_ratio = if rhs_simon_bound > 0.0 {
+        lhs_diff / rhs_simon_bound
+    } else {
+        0.0
+    };
+
+    (det_high, lhs_diff, rhs_simon_bound, bound_ratio)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1895,5 +1936,11 @@ mod tests {
         assert!(strip.max_bound_ratio <= 1.0 + 1e-14);
         assert!(strip.subgaussian_density_sum < 1e-80);
         assert!(strip.weil_strip_re >= 0.0);
+
+        let (det_high, lhs_diff, rhs_bound, ratio) =
+            evaluate_trace_class_lipschitz_audit(0.5, 10, 40);
+        assert!(det_high > 0.0 && det_high < 1.0);
+        assert!(lhs_diff > 0.0 && lhs_diff <= rhs_bound);
+        assert!(ratio > 0.0 && ratio <= 1.0);
     }
 }

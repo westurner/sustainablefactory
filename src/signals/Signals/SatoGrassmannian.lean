@@ -19,6 +19,9 @@ import Signals.SatoGrassmannian.SegalWilsonGr24
 import Signals.SatoGrassmannian.WeilPositivity
 import Signals.SatoGrassmannian.WeilGaussianL1
 import Signals.SatoGrassmannian.RiemannSpectralBridge
+import Signals.SatoGrassmannian.SchurPolarTraceBound
+import Signals.SatoGrassmannian.TraceClassFredholmDet
+import Signals.SatoGrassmannian.LidskiiInstanceBridge
 
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps
