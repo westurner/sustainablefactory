@@ -10,7 +10,13 @@
     "--userns=keep-id",
 		"--security-opt=label=disable",
 		"--log-level=debug",
-    "--net=host"
+    "--net=host",
+    "--gpus=all",
+    "--device", "/dev/dri",
+    // Skip hardware OpenGL and do Software-only OpenGL
+    //"-e", "LIBGL_ALWAYS_SOFTWARE=1",
+    "-e", "NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video"
+
   ],
   // Bind-mount the host user's rootless Podman socket (least-privilege; requires
   // --userns=keep-id so the UID is identical inside and outside the container).
