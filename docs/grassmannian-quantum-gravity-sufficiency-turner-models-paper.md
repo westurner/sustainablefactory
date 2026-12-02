@@ -441,6 +441,22 @@ Extending the baseline `QG-ENG-1`–`QG-ENG-6` audit, our tri-language stack (`3
 
 ---
 
+## 8.2 Comparative Assessment: 4D Einstein–Hilbert vs. Quadratic Gravity ($R^2 + C^2$, Stelle/Turok) vs. Madelung + QFIM & Covariant `Model 17a`
+
+A recurring question in 4D non-perturbative quantum gravity is whether higher-derivative **Quadratic Gravity** ($S_{\mathrm{quad}} = \int d^4x\sqrt{g}\bigl[\frac{R - 2\Lambda}{16\pi G} + \alpha R^2 - \frac{1}{2f_2^2} C_{\mu\nu\rho\sigma} C^{\mu\nu\rho\sigma}\bigr]$, Stelle 1977; revived in Turok's Krein-space program) or our **Complex Grassmannian Plücker–Madelung + QFIM ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$)** framework solves 4D gravity better than the standard Einstein–Hilbert (`EH`) action:
+
+| 4D QG Criterion | Standard Einstein–Hilbert ($R - 2\Lambda$) | Quadratic Gravity ($R + \alpha R^2 - \frac{1}{2f_2^2} C^2$, Stelle / Turok) | Bare Madelung + QFIM (`DDF` `17b`) | Covariant `Model 17a` (QFIM + $\mathrm{Gr}_{\mathbb{C}}(2,4)\times\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ + Nonlocal $e^{\gamma z}$ + Fock) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Euclidean Boundedness (GHP Conformal Mode)** | **Fails** ($\lambda_{\mathrm{conf}}(1/2) = -1 < 0$, `ghp_conformal_instability_at_gr`) | **Better than EH** ($R^2 + C^2$ suppresses short-distance curvature fluctuations and bounds $S_E$ below) | **N/A** (fixed-background hydrodynamic proxy) | **Better than EH (model level)** (GHP Wick contour + Litim/nonlocal UV damping) |
+| **Perturbative UV Renormalizability ($L \ge 2$)** | **Fails** (2-loop Goroff–Sagnotti $R^3$ divergence) | **Much better than EH** (all-loop perturbatively renormalizable; asymptotically free $f_2^2$) | **Incomplete** (no covariant 4D graviton loop expansion) | **Better than EH (model level)** ($x^3 e^{-\gamma x} \le (3/\gamma)^3$ + 3-coupling UV fixed point) |
+| **Lorentzian Unitarity & Ostrogradsky Ghosts** | **Good at tree/1-loop EFT** (massless spin-2 only) | **Worse than EH** ($C^2$ introduces massive spin-2 Ostrogradsky ghost requiring Krein space / fakeons / Merlin modes) | **No spin-2 ghost, but no quantum graviton** (cannot mediate `BMV`) | **Better than local $C^2$** ($e^{\gamma z} \ne 0$ has zero extra finite poles; positive-norm optical theorem + Kugo–Ojima Krein BRST) |
+| **IR Recovery (GR + Donoghue $\frac{41}{10\pi}$)** | **Exact** | **Exact** below $m_2 \sim M_P$ (if ghost decouples) | **Partial** (requires $\beta_{\mathrm{br}} = 1$ and custodial $\|g\|/c_0^2 \le 3\times 10^{-15}$) | **Exact** ($\mathcal{F}_{17}'(0) = \frac{41}{10\pi}$) |
+| **Diffeomorphism Invariance & Core Regularity** | **Exact diffeomorphisms; $r=0$ singular** | **Exact diffeomorphisms; softened $1/r$ core** | **Preferred frame; regular QFIM/Kähler core** | **SD/ASD anomaly-free Dirac closure + triple-root $\kappa_- = 0$ bounded collapse** |
+
+**Key Conclusion:** Quadratic Gravity ($R^2 + C^2$) is the sharpest *local* 4D QFT improvement over `EH`, curing Euclidean unboundedness and 2-loop non-renormalizability at the price of the spin-2 Ostrogradsky ghost / Krein-space unitarity problem. Bare c-number Madelung + QFIM does **not** replace 4D `EH` on its own, but lifting it to **covariant `Model 17a`** (entire ghost-free nonlocal form factor $e^{\gamma z}$ + SD/ASD twistor pairing + Fock second-quantization) achieves UV damping and singularity regularization without a local $C^2$ ghost pole, while sharing the same ultimate non-perturbative frontier (non-Gaussian interacting 4D OS measure and continuum quantum $[H(N_1), H(N_2)]$ closure).
+
+---
+
 ## 9. Scholarly References & Provenance Metadata
 
 ```{bibliography}
