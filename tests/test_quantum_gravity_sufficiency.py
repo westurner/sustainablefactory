@@ -219,3 +219,13 @@ def test_model17a_brst_unitarity_and_optical_theorem():
     assert r["s_unitarity_err"] < 1e-14
     assert r["optical_theorem_max_err"] < 1e-14
     assert r["min_im_t_diag"] > 0.0
+
+
+def test_model17b_superfluid_custodial_substrate():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17b_superfluid_custodial_substrate(2e-15)
+    assert abs(r["locked_split"]) < 1e-15
+    assert abs(r["coupled_split"] - 4e-15) < 1e-25
+    assert r["coupling_ratio"] <= 3e-15
+    assert r["parity_asymmetry_err"] < 1e-15

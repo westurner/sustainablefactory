@@ -2159,6 +2159,22 @@ fn py_audit_model17a_brst_unitarity_and_optical<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_model17b_superfluid_custodial_substrate<'py>(
+    py: Python<'py>,
+    g_coupling: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (locked_split, coupled_split, coupling_ratio, parity_asymmetry_err) =
+        quantum_gravity::evaluate_model17b_superfluid_custodial_substrate_audit(g_coupling);
+    let d = PyDict::new(py);
+    d.set_item("locked_split", locked_split)?;
+    d.set_item("coupled_split", coupled_split)?;
+    d.set_item("coupling_ratio", coupling_ratio)?;
+    d.set_item("parity_asymmetry_err", parity_asymmetry_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2587,6 +2603,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_model17a_brst_unitarity_and_optical,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17b_superfluid_custodial_substrate,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

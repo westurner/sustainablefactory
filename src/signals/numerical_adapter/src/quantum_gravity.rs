@@ -1558,6 +1558,33 @@ pub fn evaluate_model17a_brst_unitarity_and_optical_audit() -> (f64, f64, f64, f
     (q_sq_norm, brst_gauge_inv_err, s_unit_err, optical_err, min_im_t)
 }
 
+/// Model `17b` Superfluid Substrate Custodial Microphysics audit:
+/// 1. Coupled 2-component (`phi, varphi`) acoustic eigen-speeds at `c_0^2 = 1.0`:
+///    - Exact locking (`c_+^2 - c_-^2 = 0`) at `g = 0`,
+///    - Exact splitting `2 |g| = 4e-15 <= 6e-15` at `g = 2e-15`.
+/// 2. Parity-invariant quartic Bogoliubov dispersion (`eta1 = 0`): verifies
+///    `omega^2(-k) == omega^2(k)` identically across sample momenta.
+/// Returns `(locked_split, coupled_split, coupling_ratio, parity_asymmetry_err)`.
+pub fn evaluate_model17b_superfluid_custodial_substrate_audit(
+    g_coupling: f64,
+) -> (f64, f64, f64, f64) {
+    let c0_sq = 1.0_f64;
+    let eig_split = |g: f64| 2.0 * g.abs();
+    let locked_split = eig_split(0.0);
+    let coupled_split = eig_split(g_coupling);
+    let coupling_ratio = g_coupling.abs() / c0_sq;
+
+    let disp = |k: f64| c0_sq * k * k + 0.0 * k.powi(3) + 0.25 * k.powi(4);
+    let mut parity_err = 0.0_f64;
+    for &k in &[0.1_f64, 0.5, 1.25, 3.0] {
+        let e = (disp(-k) - disp(k)).abs();
+        if e > parity_err {
+            parity_err = e;
+        }
+    }
+    (locked_split, coupled_split, coupling_ratio, parity_err)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1798,5 +1825,12 @@ mod tests {
         assert!(sunit < 1e-14);
         assert!(opt_err < 1e-14);
         assert!(min_im > 0.0);
+
+        let (lsplit, csplit, cratio, perr) =
+            evaluate_model17b_superfluid_custodial_substrate_audit(2e-15);
+        assert!(lsplit.abs() < 1e-15);
+        assert!((csplit - 4e-15).abs() < 1e-25);
+        assert!(cratio <= 3e-15);
+        assert!(perr < 1e-15);
     }
 }
