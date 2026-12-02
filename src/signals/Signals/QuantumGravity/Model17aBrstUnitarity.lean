@@ -67,6 +67,33 @@ theorem brst_physical_inner_gauge_invariant
   rw [h1, h2, h3]
   ring
 
+/-- **Kugo–Ojima Indefinite-Metric (Krein) BRST Charge:**
+On a state space with indefinite metric operator `η` (modeling Minkowski/ghost-pair
+indefinite inner product `⟪u, η v⟫_ℂ`), a nilpotent `η`-symmetric BRST charge `Q`
+supports **nonzero** null BRST-exact states `Q χ ≠ 0` with `⟪Q χ, η (Q χ)⟫_ℂ = 0`. -/
+structure KreinBrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] where
+  Q : V →ₗ[ℂ] V
+  η : V →ₗ[ℂ] V
+  nilpotent : ∀ v : V, Q (Q v) = 0
+  kreinSymmetric : ∀ u v : V, ⟪Q u, η v⟫_ℂ = ⟪u, η (Q v)⟫_ℂ
+
+/-- **Kugo–Ojima Indefinite-Metric BRST Gauge Invariance (`Model 17a`):**
+In the Krein inner product `⟪·, η ·⟫_ℂ`, shifting any BRST-closed state `ψ ∈ ker Q` by a
+(possibly nonzero!) BRST-exact state `Q χ` preserves `⟪ψ + Q χ, η (ψ + Q χ)⟫_ℂ = ⟪ψ, η ψ⟫_ℂ`. -/
+theorem krein_brst_physical_inner_gauge_invariant
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (B : KreinBrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
+    ⟪ψ + B.Q χ, B.η (ψ + B.Q χ)⟫_ℂ = ⟪ψ, B.η ψ⟫_ℂ := by
+  rw [map_add, inner_add_left, inner_add_right, inner_add_right]
+  have h1 : ⟪ψ, B.η (B.Q χ)⟫_ℂ = 0 := by
+    rw [← B.kreinSymmetric ψ χ, hClosed, inner_zero_left]
+  have h2 : ⟪B.Q χ, B.η ψ⟫_ℂ = 0 := by
+    rw [B.kreinSymmetric χ ψ, hClosed, map_zero, inner_zero_right]
+  have h3 : ⟪B.Q χ, B.η (B.Q χ)⟫_ℂ = 0 := by
+    rw [B.kreinSymmetric χ (B.Q χ), B.nilpotent χ, map_zero, inner_zero_right]
+  rw [h1, h2, h3]
+  ring
+
 /-! ## 2. S-Matrix Unitarity & Optical Theorem (Zero Ghost Cuts) -/
 
 /-- **Single-Channel Optical Theorem:** If `S = 1 + i T` is unitary (`‖S‖² = 1`),

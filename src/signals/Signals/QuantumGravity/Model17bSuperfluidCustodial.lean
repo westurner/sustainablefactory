@@ -65,6 +65,31 @@ theorem z2_coupling_tolerance_of_gw170817 {c0Sq g : ℝ} (_hc0 : 0 < c0Sq)
   have hEq : (2 * |g|) / c0Sq = 2 * (|g| / c0Sq) := by ring
   linarith
 
+/-- **No-Cancellation Theorem (`ℤ₂` Detuning vs. Mixing):**
+For arbitrary `c₁², c₂², g`, the eigen-speed splitting `c_+² - c_-²` is bounded below
+simultaneously by both `|c₁² - c₂²|` and `2 |g|`; detuning and velocity mixing can
+never cancel each other. -/
+theorem general_two_component_splitting_ge_both (c1Sq c2Sq g : ℝ) :
+    |c1Sq - c2Sq| ≤ superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g ∧
+      2 * |g| ≤ superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g := by
+  unfold superfluidEigenSpeedSqPlus superfluidEigenSpeedSqMinus
+  have hdiff :
+      ((c1Sq + c2Sq) / 2 + Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2)) -
+      ((c1Sq + c2Sq) / 2 - Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2)) =
+      2 * Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2) := by ring
+  rw [hdiff]
+  constructor
+  · have h1 : ((c1Sq - c2Sq) / 2) ^ 2 ≤ ((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2 := by nlinarith
+    have h2 : |(c1Sq - c2Sq) / 2| ≤ Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2) := by
+      rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt h1
+    have h3 : |(c1Sq - c2Sq) / 2| = |c1Sq - c2Sq| / 2 := by
+      rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    linarith
+  · have h1 : g ^ 2 ≤ ((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2 := by nlinarith
+    have h2 : |g| ≤ Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2) := by
+      rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt h1
+    linarith
+
 /-- Quartic Bogoliubov-type dispersion polynomial with possible linear (`η₁`) and
 quadratic (`η₂`) Lorentz-invariance-violating terms. -/
 def livDispersionSq (c0 kUV eta1 eta2 k : ℝ) : ℝ :=

@@ -10329,4 +10329,22 @@ example (z : ℂ) (α : ℝ) :
       (le_refl _),
     Signals.QuantumGravity.Model17bCustodialSuppression.universal_acoustic_coupling_zero_birefringence 1⟩
 
+/-- Compile-time regression checks for Phase 5: Kugo–Ojima Krein BRST invariance,
+optical theorem, two-component superfluid no-cancellation, and nonlinear collapse boundedness. -/
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (B : Signals.QuantumGravity.Model17aBrstUnitarity.KreinBrstCharge V)
+    {ψ χ : V} (hClosed : B.Q ψ = 0)
+    (c1Sq c2Sq g : ℝ) :
+    @inner ℂ V _ (ψ + B.Q χ) (B.η (ψ + B.Q χ)) = @inner ℂ V _ ψ (B.η ψ) ∧
+      |c1Sq - c2Sq| ≤
+        Signals.QuantumGravity.Model17bSuperfluidCustodial.superfluidEigenSpeedSqPlus c1Sq c2Sq g -
+        Signals.QuantumGravity.Model17bSuperfluidCustodial.superfluidEigenSpeedSqMinus c1Sq c2Sq g ∧
+      Signals.QuantumGravity.NonlinearCollapseStability.backreactedInternalMass 10 0 (fun _ => 0.5) 20 ≤
+        10 + 0.5 :=
+  ⟨Signals.QuantumGravity.Model17aBrstUnitarity.krein_brst_physical_inner_gauge_invariant B hClosed,
+    (Signals.QuantumGravity.Model17bSuperfluidCustodial.general_two_component_splitting_ge_both
+      c1Sq c2Sq g).1,
+    (Signals.QuantumGravity.NonlinearCollapseStability.triple_root_backreacted_mass_globally_bounded
+      10 0.5 (fun _ => 0.5) (fun _ _ => by norm_num) (fun _ _ => le_refl _) (by norm_num)).2⟩
+
 end SignalsTests
