@@ -147,5 +147,6 @@ chapters:
   - file: grassmannian-superradiance-zeldovich-cw-lasers-paper
   - file: superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan
   - file: grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper
+  - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper
 - file: references
 

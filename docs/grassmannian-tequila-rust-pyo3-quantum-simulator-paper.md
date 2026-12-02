@@ -305,7 +305,23 @@ For a complete multi-parameter VQE optimization trajectory (`tq.minimize(objecti
 | **Pearl Causal $\operatorname{do}(q = b)$ Intervention & Quantum Jeffrey Plücker Kinematics** | **Yes (`CausalDo` / `QJE`)** | No | No | No | No |
 | **Machine-Checked Lean 4 Formal Proofs (`Signals.DFT` Sec. 22 & `Signals.QuantumTrajectories` Sec. 8)** | **Yes (`3,629/3,629` jobs)** | No | No | No | No |
 
-### 4.5 Reproducible Command-Line & Programmatic Benchmark Runner (`python -m tequila.simulators.simulator_signals`)
+### 4.5 Optional NVIDIA CUDA-Q (`cudaq`, GPU `nvidia` Target) Comparative Benchmark
+
+When `cuda-quantum-cu12` is installed alongside `tequila`, the optional target `make test-tequila-cudaq` (`TEQUILA_BACKENDS_CUDAQ=signals,qulacs,cudaq`) benchmarks `signals` and `qulacs` against NVIDIA CUDA-Q (`cudaq 0.17.0`, `target: nvidia` / `cuStateVec` on an **NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB VRAM**), logging full JSON and Markdown reports to `docs/reports/tequila/tequila_simulator_benchmark__suite:quick__max:4__backends:signals,qulacs,cudaq.{json,md}`:
+
+| Benchmark Regime | Configuration | **`signals` (Rust/PyO3, Ours)** | `qulacs` (CPU C++) | `cudaq` (GPU `nvidia` / `cuStateVec`) | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Dense $2^n$ Expectation** | $n=4, M=16$ | **$0.376\text{ ms}$** | $7.063\text{ ms}$ ($18.80\times$) | $10.578\text{ ms}$ ($28.15\times$) | Low-$n$ GPU launch overhead favors `signals` |
+| **Dense $2^n$ Expectation** | $n=10, M=40$ | **$1.239\text{ ms}$** | $59.132\text{ ms}$ ($47.73\times$) | $19.167\text{ ms}$ ($15.47\times$) | `cudaq` GPU overtakes `qulacs` CPU by $3.1\times$ |
+| **Dense $2^n$ Warm Statevec** | $n=14$ ($0.25\text{ MiB}$) | **$1.61\text{ ms}$** | $84.14\text{ ms}$ ($52.24\times$) | $11.13\text{ ms}$ ($6.91\times$) | `cudaq` GPU beats `qulacs` CPU by $7.6\times$ |
+| **`HCB-SPA` Chemistry** | $\mathrm{Gr}_{\mathbb{C}}(4,14)$ ($n=14$) | **$0.147\text{ ms}$** | $101.219\text{ ms}$ ($690.09\times$) | $10.293\text{ ms}$ ($70.17\times$) | Sparse Plücker beats GPU `cuStateVec` by $70.2\times$ |
+| **`HCB-SPA` Chemistry** | $\mathrm{Gr}_{\mathbb{C}}(6,64)$ ($n=64$) | **$1.183\text{ ms}$** | `SKIPPED_DENSE_WALL` | `SKIPPED_DENSE_WALL` | Both CPU & GPU dense simulators hit $2^{64}$ wall |
+| **`HCB-SPA` Chemistry** | $\mathrm{Gr}_{\mathbb{C}}(8,126)$ ($n=126$) | **$4.680\text{ ms}$** | `SKIPPED_DENSE_WALL` | `SKIPPED_DENSE_WALL` | 128-bit Plücker reaches FeMoco width in $<5\text{ ms}$ |
+| **Full VQE `tq.minimize`** | $n=4$, BFGS, 9 terms | **$66.327\text{ ms}$** | $1{,}058.623\text{ ms}$ ($15.96\times$) | $2{,}557.809\text{ ms}$ ($38.56\times$) | Converged $E_{\mathrm{opt}} = -1.40998396\text{ Ha}$ |
+
+See the companion [CUDA-Q (`cudaq-qec` & `cudaq-algorithms`) Porting Plan Paper](grassmannian-cudaq-qec-algorithms-porting-plan-paper.md) for the phased architecture porting `Signals.Plabic`, `VRC`, `qci_grassmannian_dft.py`, and `tequila_simulator.rs` into `src/cudaq-qec` and `src/cudaq-algorithms`.
+
+### 4.6 Reproducible Command-Line & Programmatic Benchmark Runner (`python -m tequila.simulators.simulator_signals`)
 
 All five benchmark suites—`benchmark_dense_expectation_scaling`, `benchmark_dense_memory_wall_limit`, `benchmark_plucker_hcb_chemistry_scaling`, `benchmark_vqe_optimization_and_wavefunction`, and `benchmark_grassmann_plucker_permanent_vs_determinant`—are integrated directly into `tequila` ([../src/tequila/src/tequila/simulators/simulator_signals.py](https://github.com/westurner/tequila/blob/signals_backends/src/tequila/simulators/simulator_signals.py#L540-L1950) and [../src/tequila/src/tequila/simulators/benchmark_signals.py](https://github.com/westurner/tequila/blob/signals_backends/src/tequila/simulators/benchmark_signals.py#L1-L65)) with structured `stdout` `INFO`/`DEBUG` logging (`configure_logging`), `sympy.lambdify`-accelerated symbolic evaluation (`evaluate_sympy_with_lambdify`, `get_lambdified_gate_factors`), and a testable `argparse` `main(argv)` entry point supporting `-v`/`--verbose`, `-q`/`--quiet`, `--log-level={DEBUG,INFO,WARNING,ERROR,CRITICAL}`, and `--lambdify-backend={numpy,math,cmath,mpmath,scipy}`:
 

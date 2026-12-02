@@ -368,6 +368,7 @@ serve:
 
 
 TEQUILA_BACKENDS_ALL ?= signals,qulacs,cirq,qiskit
+TEQUILA_BACKENDS_CUDAQ ?= signals,qulacs,cudaq
 TEQUILA_BACKENDS ?= signals
 
 TEQUILA_MAX_RAM_GB ?= 12
@@ -379,8 +380,10 @@ TEQUILA_REPORTS_DIR?=./docs/reports/tequila
 
 TEQUILA_REPORT_JSON=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:${TEQUILA_TEST_SUITE}__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS_ALL}.json
 TEQUILA_REPORT_MDMD=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:${TEQUILA_TEST_SUITE}__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS_ALL}.md
-TEQUILA_REPORT_JSON_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS}.json
-TEQUILA_REPORT_MDMD_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS}.md
+TEQUILA_REPORT_JSON_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS}.json
+TEQUILA_REPORT_MDMD_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS}.md
+TEQUILA_REPORT_JSON_CUDAQ=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS_CUDAQ}.json
+TEQUILA_REPORT_MDMD_CUDAQ=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS_CUDAQ}.md
 
 # --suite {all,quick,dense,memory-wall,chemistry,vqe,plucker}
 test-tequila-all:
@@ -404,6 +407,17 @@ test-tequila-quick:
 		--backends=${TEQUILA_BACKENDS}
 	# ${TEQUILA_REPORT_JSON_QUICK}
 	# ${TEQUILA_REPORT_MDMD_QUICK}
+
+test-tequila-cudaq:
+	mkdir -p ${TEQUILA_REPORTS_DIR}
+	python -m tequila.simulators.simulator_signals -v --log-level=DEBUG \
+		--json-out ${TEQUILA_REPORT_JSON_CUDAQ} \
+		--markdown-out ${TEQUILA_REPORT_MDMD_CUDAQ} \
+		--max-dense-ram-gb=${TEQUILA_MAX_RAM_GB_QUICK} \
+		--quick \
+		--backends=${TEQUILA_BACKENDS_CUDAQ}
+	# ${TEQUILA_REPORT_JSON_CUDAQ}
+	# ${TEQUILA_REPORT_MDMD_CUDAQ}
 
 patch-css:
 	$(MAKE) -C src/wrd_sphinx_theme localcss
