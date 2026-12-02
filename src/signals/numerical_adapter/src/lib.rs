@@ -2250,6 +2250,19 @@ fn py_audit_4d_euclidean_measure_ghp_minlos<'py>(py: Python<'py>) -> PyResult<Bo
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_4d_nongaussian_os_measure_u4<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (u4_gaussian, u4_interacting, u4_3pt_zero, os_interacting_norm_sq) =
+        quantum_gravity::evaluate_4d_nongaussian_os_measure_u4_audit();
+    let d = PyDict::new(py);
+    d.set_item("u4_gaussian", u4_gaussian)?;
+    d.set_item("u4_interacting", u4_interacting)?;
+    d.set_item("u4_3pt_zero", u4_3pt_zero)?;
+    d.set_item("os_interacting_norm_sq", os_interacting_norm_sq)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2695,6 +2708,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_4d_euclidean_measure_ghp_minlos,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_nongaussian_os_measure_u4,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

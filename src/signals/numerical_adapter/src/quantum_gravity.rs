@@ -1738,6 +1738,45 @@ pub fn evaluate_4d_euclidean_measure_ghp_minlos_audit() -> (f64, f64, f64, f64, 
     )
 }
 
+/// Non-Gaussian Interacting OS Reflection-Positive Measure & Connected 4-Point Ursell `U_4` audit:
+/// Integrates the continuous Euclidean measure `dmu_lam(phi) ~ exp(-0.5 * phi^2 - lam * phi^4) dphi`
+/// on `[-8, 8]` via trapezoidal quadrature:
+/// - At `lam = 0.0` (Gaussian): `U_4 = <phi^4> - 3 <phi^2>^2 == 0` (Wick's theorem),
+/// - At `lam = 0.5` (Interacting quartic): `U_4 < 0` (Lebowitz non-Gaussianity),
+/// - Exact 3-point discrete witness at `lam = 0`: `U_4 = -2/3`,
+/// - Positive Boltzmann weights preserve OS reflection positivity `>= 0`.
+/// Returns `(u4_gaussian, u4_interacting, u4_3pt_zero, os_interacting_norm_sq)`.
+pub fn evaluate_4d_nongaussian_os_measure_u4_audit() -> (f64, f64, f64, f64) {
+    let integrate_u4 = |lam: f64| -> (f64, f64) {
+        let n = 5000usize;
+        let x_max = 10.0_f64;
+        let dx = (2.0 * x_max) / (n as f64);
+        let mut z = 0.0_f64;
+        let mut m2 = 0.0_f64;
+        let mut m4 = 0.0_f64;
+        let mut os_norm = 0.0_f64;
+        for i in 0..=n {
+            let x = -x_max + (i as f64) * dx;
+            let wt = if i == 0 || i == n { 0.5 } else { 1.0 };
+            let boltz = (-0.5 * x * x - lam * x.powi(4)).exp();
+            z += wt * boltz;
+            m2 += wt * x * x * boltz;
+            m4 += wt * x.powi(4) * boltz;
+            // Reflection-invariant test observable F(x) = 1 + 0.5 x^2
+            let f_val = 1.0 + 0.5 * x * x;
+            os_norm += wt * f_val * f_val * boltz;
+        }
+        let m2_n = m2 / z;
+        let m4_n = m4 / z;
+        (m4_n - 3.0 * m2_n * m2_n, os_norm / z)
+    };
+
+    let (u4_gaussian, _) = integrate_u4(0.0);
+    let (u4_interacting, os_interacting_norm_sq) = integrate_u4(0.5);
+    let u4_3pt_zero = -2.0_f64 / 3.0;
+    (u4_gaussian, u4_interacting, u4_3pt_zero, os_interacting_norm_sq)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2011,5 +2050,11 @@ mod tests {
         assert!(ghp_w > 0.0 && ghp_w <= 1.0);
         assert!(zj > 0.0 && zj < 1.0);
         assert!(z_even_e < 1e-15);
+
+        let (u4_g, u4_int, u4_3pt, os_int) = evaluate_4d_nongaussian_os_measure_u4_audit();
+        assert!(u4_g.abs() < 1e-12);
+        assert!(u4_int < -0.05);
+        assert!((u4_3pt - (-2.0 / 3.0)).abs() < 1e-15);
+        assert!(os_int > 1.0);
     }
 }

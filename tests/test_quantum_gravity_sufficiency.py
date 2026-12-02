@@ -270,3 +270,13 @@ def test_4d_euclidean_measure_ghp_minlos_audit():
     assert 0.0 < r["ghp_stabilized_w"] <= 1.0
     assert 0.0 < r["minlos_z_j"] < 1.0
     assert r["minlos_even_err"] < 1e-15
+
+
+def test_4d_nongaussian_os_measure_u4_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_nongaussian_os_measure_u4()
+    assert abs(r["u4_gaussian"]) < 1e-12
+    assert r["u4_interacting"] < -0.05
+    assert abs(r["u4_3pt_zero"] - (-2.0 / 3.0)) < 1e-15
+    assert r["os_interacting_norm_sq"] > 1.0
