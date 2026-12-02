@@ -2858,4 +2858,14 @@ lemma hawking_synthesis_to_sato_polarized_hilbert_space_bridge
   have h := contract.sato_polarized_hilbert_space_bridge v w hp23 t₁ t₂ t₃ h_entropy_sato
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
+lemma pending_post_alpoge_and_model17_governance
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (lidskii : LidskiiFredholmDetCertificate)
+    (rhPost : PostAlpogeRHPendingBoundary H)
+    (twistor17 : Model17TwistorGovernanceGate) :
+    Nonempty LidskiiFredholmDetCertificate ∧
+      Nonempty (PostAlpogeRHPendingBoundary H) ∧
+      Nonempty Model17TwistorGovernanceGate :=
+  post_alpoge_and_lidskii_reduce_open_obligations lidskii rhPost twistor17
+
 end SignalsPending
