@@ -85,6 +85,16 @@ All 6 hardware artifacts for `LHAT_720TB_Holographic_Archival_Tape_LogPolar_VACN
 
 ---
 
+## 3.5 `LHAT-v2` Upgrade: Superradiance, Superabsorption, & Second-Harmonic Resonant Optical Amplification (`SHG-OPA`)
+
+To scale `LHAT` beyond its baseline $3{,}000\times$ ($720\text{ TB}$ raw / $480\text{ TB}$ usable) envelope and add coherent non-volatile OAM quantum memory, we formalize **`LHAT-v2`** in `Signals.Superradiance` §8 (`shg_opa_iodine_lhat_and_superradiant_heatpump_battery_heater_identities`), `Signals.Pending` §42 (`LhatSuperradiantShgOpaHypothesis`), and our companion monograph [Lignolux Super-HPBH & Upgraded `LHAT-v2`](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md), backed by the verified KiCAD v8 hardware export `LHAT_v2_1440TB_Superradiant_Superabsorptive_SHG_OPA_Drive` (`4/4` routed nets: `LHAT2_OPA_READ`, `SA_EOD_DET_OUT`, `DK_EO_GATE_CTRL`, `GND`; `0` cross-analysis findings; `3 -> 0` $sp^3$ hazards):
+
+1. **$0\text{ dB}$ Phase-Sensitive $\chi^{(2)}$ `SHG-OPA` Overcoming the Volumetric $1/M_{\mathrm{depth}}^2$ Bragg Ceiling (`lhatShgOpaCompensatedReadoutSignal`):** In volumetric holography, per-page diffraction efficiency scales as $\eta_{\mathrm{diff}} = (M_\#/M_{\mathrm{depth}})^2$, so doubling depth multiplexing ($30 \to 60$ layers, $6{,}000\times$ total $\implies \mathbf{1{,}440\text{ TB}\text{ raw} / 960\text{ TB}\text{ usable}}$) drops raw diffracted power by $1/4$. A non-centrosymmetric aligned-chiral-`CNC` / TFLN degenerate $\chi^{(2)}$ resonant OPA ({cite:p}`pol-dean2025`) with $G_+(r_{\mathrm{sq}}) = e^{2 r_{\mathrm{sq}}} = 4$ ($r_{\mathrm{sq}} = \frac{1}{2}\ln 4$) restores the exact coherent readout quadrature at the **$0\text{ dB}$ phase-sensitive noise floor** (avoiding the $3\text{ dB}$ EDFA spontaneous-emission penalty), while its resonant recirculation ($1/F_{\mathrm{SH}}$) lowers external $1064\text{ nm}$ pump power for both $532\text{ nm}$ Bragg writing and $635\text{ nm}$ `QFT-RK` selective erasure.
+2. **Weak-Field Cooperative Superabsorption Readout Detector + Squeezed Capture Speedup (`squeezedSuperabsorptionCompleteTime`):** In the faint-page regime ($n_0 \sim 1\text{–}100$ photons/voxel at $10\text{–}100\text{ GB/s}$ web speed), a $\pi$-phase-flipped cooperative superabsorber array ({cite:p}`yang2021superabsorption`) achieves $9.65\times$–$40\times$ higher Effective Optical Depth (`EOD`), and injecting $\chi^{(2)}$ OPA squeezing $r_{\mathrm{sq}} > 0$ boosts light–matter coupling to $g\cosh r_{\mathrm{sq}}$ ({cite:p}`qin2018exponentially`), shortening complete-capture time to $t_0(r_{\mathrm{sq}}) = t_0 / \cosh r_{\mathrm{sq}}$.
+3. **Sub-Nanosecond Electro-Optic $\Delta k \to 2 g_{\mathrm{OPA}}$ Gating for Superradiant OAM Quantum Retrieval:** Switching the `CNC` OPA phase mismatch between $\Delta k = 0$ (max gain) and $\Delta k = 2 g_{\mathrm{OPA}}$ (`opaNetGainSq g (2g) = 0`) cleanly separates superabsorptive OAM write ($t < t_0$) from $N^2$-bright, frequency-dragged superradiant OAM readout ($t > t_0$), subject to calibrated $M_\#$, inter-layer crosstalk, and active pump-power accounting ($P_{\mathrm{out}} \le P_{\mathrm{in}} + P_{\mathrm{pump}}$) in `LhatSuperradiantShgOpaHypothesis`.
+
+---
+
 ## 4. Machine-Checked Lean 4 Verification (`Signals.SolitonBus`)
 
 ```lean
@@ -121,7 +131,7 @@ end LhatHolographicArchivalTapePaper37Verification
 
 ```{bibliography}
 :list: bullet
-:filter: key in {"lhat37-montarnal2011", "lhat37-reddy1996"}
+:filter: key in {"lhat37-montarnal2011", "lhat37-reddy1996", "pol-dean2025", "yang2021superabsorption", "qin2018exponentially"}
 ```
 
 ### Schema.org Metadata (JSON-LD)

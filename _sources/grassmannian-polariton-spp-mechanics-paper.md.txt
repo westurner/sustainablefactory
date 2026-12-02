@@ -60,7 +60,7 @@ How do **polaritons** (coupled photon–exciton and photon–phonon quasiparticl
 
 ## 1. Polaritons on $Gr_{\mathbb{C}}(2,4)$: Hopfield Bogoliubov Mixing, Vacuum Rabi Anticrossing, and Lyddane–Sachs–Teller Reststrahlen Dispersion
 
-When an electromagnetic mode of frequency $\omega_{\mathrm{ph}} > 0$ couples strongly to a dipolar matter excitation of frequency $\omega_{\mathrm{ex}} > 0$—such as a semiconductor Wannier–Mott or Rydberg exciton in a microcavity ({cite:p}`hopfield1958theory`; {cite:p}`pol-weisbuch1992`; {cite:p}`chat_pop_iii_gw_remnants_2026`, lines 1021–1135) or a transverse optical (TO) phonon in a polar dielectric ({cite:p}`pol-huang1951`; {cite:p}`pol-chat-ldcf2026`, lines 1940–1965)—the normal modesHybridize into **Upper Polariton (UP)** and **Lower Polariton (LP)** quasiparticles.
+When an electromagnetic mode of frequency $\omega_{\mathrm{ph}} > 0$ couples strongly to a dipolar matter excitation of frequency $\omega_{\mathrm{ex}} > 0$—such as a semiconductor Wannier–Mott or Rydberg exciton in a microcavity ({cite:p}`hopfield1958theory`; {cite:p}`pol-weisbuch1992`; {cite:p}`chat_pop_iii_gw_remnants_2026`, lines 1021–1135) or a transverse optical (TO) phonon in a polar dielectric ({cite:p}`pol-huang1951`; {cite:p}`pol-chat-ldcf2026`, lines 1940–1965)—the normal modes hybridize into **Upper Polariton (UP)** and **Lower Polariton (LP)** quasiparticles.
 
 ### 1.1 Vacuum Rabi Splitting, Avoided Crossing, and Exact Inverse Rabi Spectroscopy
 
@@ -638,10 +638,10 @@ popd
 21. Turner, Wesley and Google Gemini (2026). *IQ-Sampling for Signal Phase (Breaking Centrosymmetry with Aligned CNCs in Second-Harmonic Resonant OPA & SQG Optical Gate)*. ({download}`data/chats/IQ-Sampling-for-Signal-Phase.md, lines 2318-2460 <../data/chats/IQ-Sampling-for-Signal-Phase.md>`).
 
 <a id="pol-chat-proca2026"></a>
-12. Turner, Wesley and Google Gemini (2026). *Classical Near-Fields vs. Proca Propagation (Evanescent Surface Plasmons vs. Propagating Longitudinal Modes)*. ({download}`data/chats/Classical-Near-Fields-vs.-Proca-Propagation.md, lines 75-115 <../data/chats/Classical-Near-Fields-vs.-Proca-Propagation.md>`).
+22. Turner, Wesley and Google Gemini (2026). *Classical Near-Fields vs. Proca Propagation (Evanescent Surface Plasmons vs. Propagating Longitudinal Modes)*. ({download}`data/chats/Classical-Near-Fields-vs.-Proca-Propagation.md, lines 75-115 <../data/chats/Classical-Near-Fields-vs.-Proca-Propagation.md>`).
 
 <a id="pol-chat-iq2026"></a>
-13. Turner, Wesley and Google Gemini (2026). *IQ-Sampling for Signal Phase (Epsilon-Near-Zero Volume Plasmon Polaritons)*. ({download}`data/chats/IQ-Sampling-for-Signal-Phase.md, lines 15120-15130 <../data/chats/IQ-Sampling-for-Signal-Phase.md>`).
+23. Turner, Wesley and Google Gemini (2026). *IQ-Sampling for Signal Phase (Epsilon-Near-Zero Volume Plasmon Polaritons)*. ({download}`data/chats/IQ-Sampling-for-Signal-Phase.md, lines 15120-15130 <../data/chats/IQ-Sampling-for-Signal-Phase.md>`).
 
 ---
 

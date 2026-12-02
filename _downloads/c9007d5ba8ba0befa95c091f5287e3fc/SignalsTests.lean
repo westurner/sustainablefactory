@@ -9941,4 +9941,337 @@ example (n_occ n_orb : ℕ) (h_occ_lt : n_occ < n_orb) (h_orb_pos : 0 < n_orb)
     sigma_1 dim_basis lambda2 theta_target hsig hdim hl2 hth
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩
 
+example (u_xt u_xxxx u2_xx u_yy alpha c_wave u_x g_fs_fwd g_fs_dual : ℝ)
+    (m_shots : ℕ) (hm : 0 < m_shots)
+    (hfwd : 0 < g_fs_fwd) (hdual : 0 < g_fs_dual) :
+    4 * Signals.QuantumCausalInference.osidSatoKp2WeakOperatorCombination
+          u_xt u_xxxx u2_xx u_yy (-1 / 4) (-3 / 4) (-3 / 4) =
+        4 * u_xt - u_xxxx - 3 * u2_xx - 3 * u_yy ∧
+      Signals.QuantumCausalInference.osidSatoKdv1SolitonGalileanKernel alpha c_wave u_x = 0 ∧
+      Signals.QuantumCausalInference.osidSatoDualSchubertTotalQfim g_fs_fwd g_fs_dual =
+        4 * (g_fs_fwd + g_fs_dual) ∧
+      ((m_shots : ℝ) * Signals.QuantumCausalInference.osidSatoDualSchubertTotalQfim g_fs_fwd g_fs_dual)⁻¹ <
+        Signals.QuantumCausalInference.osidQcrbVarianceLowerBound m_shots g_fs_fwd := by
+  have h := Signals.QuantumCausalInference.qci_osid_sato_positroid_akns_and_qfim_bridge_identities
+    u_xt u_xxxx u2_xx u_yy alpha c_wave u_x g_fs_fwd g_fs_dual m_shots hm hfwd hdual
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+example {N : ℕ} (k_amps δ : Fin N → ℝ) (k3 δ3 : Fin 3 → ℝ)
+    (h01 : k3 0 + k3 1 ≠ 0) (h02 : k3 0 + k3 2 ≠ 0) (h12 : k3 1 + k3 2 ≠ 0)
+    (k_kn n_kn : ℕ) (κ : Fin n_kn → ℝ) (p : Finset (Fin n_kn) → ℝ)
+    (hκ : StrictMono κ)
+    (hNN : ∀ I ∈ Finset.univ.powersetCard k_kn, 0 ≤ p I)
+    (hPos : ∃ I ∈ Finset.univ.powersetCard k_kn, 0 < p I)
+    (x y t : ℝ) :
+    0 < (Signals.SatoGrassmannian.PDESolver.solitonTauKN k_kn n_kn κ p (x : ℂ) (y : ℂ) (t : ℂ)).re ∧
+      0 < (Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k_amps δ (x : ℂ) (y : ℂ) (t : ℂ)).re ∧
+      Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k_amps δ (x : ℂ) (y : ℂ) (t : ℂ) =
+        Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k_amps δ (x : ℂ) 0 (t : ℂ) ∧
+      Signals.SatoGrassmannian.HirotaKP.hirotaKP
+        (Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k3 δ3) (x : ℂ) (y : ℂ) (t : ℂ) = 0 := by
+  have hkn := Signals.SatoGrassmannian.PDESolver.solitonTauKN_pos_of_totallyNonneg
+    k_kn n_kn κ p hκ hNN hPos x y t
+  have hkdv := Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau_pos_and_y_invariant k_amps δ
+  have h3 := Signals.SatoGrassmannian.PDESolver.hirotaKP_kdv3SolitonTau_eq_zero
+    k3 δ3 h01 h02 h12 (x : ℂ) (y : ℂ) (t : ℂ)
+  exact ⟨hkn.1, (hkdv.1 x y t).1, hkdv.2 (x : ℂ) (y : ℂ) (t : ℂ), h3⟩
+
+example :
+    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 21 ∧
+      (∀ m ∈ Signals.QuantumGravitySufficiency.allCurrentTabledModels,
+        m.isSufficient = false ∧ m.score < 10) ∧
+      Signals.QuantumGravitySufficiency.turner17TargetConditionalProfile.isSufficient = true := by
+  have h := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg
+  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (alpha_qg c2 : ℝ) (ha : 0 ≤ alpha_qg) (hc2 : 0 < c2) :
+    10 * Signals.QuantumGravitySufficiency.plancherelBareM1 <
+        Signals.QuantumGravitySufficiency.donoghueOneLoopCoeff ∧
+      Signals.QuantumGravitySufficiency.model15GeometricEnvelopeDenom 8 = 0 ∧
+      0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor alpha_qg c2 ∧
+      Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor alpha_qg c2 ≤
+        1 + Signals.QuantumGravitySufficiency.donoghueOneLoopCoeff / (2 * Real.sqrt c2) := by
+  have hdon := Signals.QuantumGravitySufficiency.donoghue_coeff_gt_ten_times_plancherel_m1
+  have h17 := Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor_pos_and_bounded
+    alpha_qg c2 ha hc2
+  exact ⟨hdon.1, by unfold Signals.QuantumGravitySufficiency.model15GeometricEnvelopeDenom; ring,
+    h17.1, h17.2⟩
+
+example (c2 B1 B2 G0 omega_as k : ℝ)
+    (hc2 : 0 < c2) (hB1 : 0 < B1) (hB2 : 0 ≤ B2) (hG0 : 0 < G0) (hOm : 0 < omega_as) :
+    0 < Signals.QuantumGravitySufficiency.turnerModel17PeakAlpha c2 ∧
+      Signals.QuantumGravitySufficiency.reuterAnomalousDimension B1 B2
+        (Signals.QuantumGravitySufficiency.reuterNonGaussianFixedPoint B1 B2) = 2 ∧
+      Signals.QuantumGravitySufficiency.reuterBetaFunction B1 B2
+        (Signals.QuantumGravitySufficiency.reuterNonGaussianFixedPoint B1 B2) = 0 ∧
+      Signals.QuantumGravitySufficiency.asymptoticSafetyRunningG G0 omega_as k * k ^ 2 <
+        1 / omega_as := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng1_eng2_model17_observables_and_reuter_uv_identities
+    1 1 1 c2 1 1 1 1 1 B1 B2 G0 omega_as k
+    hc2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hB1 hB2 hG0 hOm
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (beta_inv_T omega S0 beta_rad : ℝ)
+    (hbetaT : 0 < beta_inv_T) (homega : 0 < omega) (hbetaR : 0 < beta_rad) :
+    Signals.QuantumGravitySufficiency.barberoImmirziPluckerMatch (1 / 2) 2 =
+        Real.log 2 / (Real.pi * Real.sqrt 3) ∧
+      Signals.QuantumGravitySufficiency.satoBogoliubovModeProb
+          (Signals.QuantumGravitySufficiency.satoThermalBogoliubovSigma beta_inv_T omega) =
+        Signals.QuantumGravitySufficiency.fermiDiracHawkingOccupation beta_inv_T omega ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad 0 = 0 ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad 1 = 0 ∧
+      Signals.QuantumGravitySufficiency.schwarzschildPageCurveEntropy S0 beta_rad
+          (Signals.QuantumGravitySufficiency.schwarzschildPageFraction beta_rad) =
+        (beta_rad / (1 + beta_rad)) * S0 := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng3_eng4_ashtekar_sato_thermal_logbh_page_identities
+    (1 / 2) 2 1 beta_inv_T omega 10 0 S0 beta_rad
+    (by norm_num) (by norm_num) hbetaT homega (by norm_num) hbetaR
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+example (l_core r : ℝ) (hl : 0 < l_core) (hr : 0 < r) :
+    Signals.QuantumGravitySufficiency.haywardCoreLapse
+        (Signals.QuantumGravitySufficiency.haywardExtremalHorizon l_core)
+        (Signals.QuantumGravitySufficiency.haywardExtremalRadius l_core) l_core = 0 ∧
+      0 < Signals.QuantumGravitySufficiency.haywardCoreLapse r l_core l_core ∧
+      Signals.QuantumGravitySufficiency.bmvReducedPurity Real.pi = 1 / 2 ∧
+      Signals.QuantumGravitySufficiency.bmvEntanglementWitness (9 / 10) Real.pi < 1 / 2 := by
+  have hlt : l_core < Signals.QuantumGravitySufficiency.haywardExtremalRadius l_core := by
+    unfold Signals.QuantumGravitySufficiency.haywardExtremalRadius
+    have hs3 : (1 : ℝ) < Real.sqrt 3 := by
+      have h1 : Real.sqrt 1 < Real.sqrt 3 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+      simpa using h1
+    nlinarith
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_hayward_extremal_and_bmv_witness_identities
+    l_core r l_core Real.pi (9 / 10) hl hr hl hlt (by norm_num) (by rw [Real.sin_pi_div_two]; norm_num)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+example (w_hs_sq det_w g_fs_ray : ℝ) (hw : 0 ≤ w_hs_sq) :
+    0 ≤ Signals.QuantumTrajectories.kahlerRegularizedBohmCushion 10 w_hs_sq det_w ∧
+      Signals.QuantumTrajectories.kahlerRegularizedBohmCushion 10 w_hs_sq det_w ≤ 10 ∧
+      Signals.DFT.projectiveQfimEnergyFromRayMetric 1 1 0 g_fs_ray = 0 ∧
+      0 < Signals.QuantumTrajectories.dualSchubertQfimWormholeCushion 0 1 1 1 6 1 4 (1 / 2) 0 ∧
+      0 < Signals.QuantumGravitySufficiency.haywardCoreLapse 0 2 1 := by
+  have hlt : (2 : ℝ) < Signals.QuantumGravitySufficiency.haywardExtremalRadius 1 := by
+    unfold Signals.QuantumGravitySufficiency.haywardExtremalRadius
+    have hs3 : (17 / 10 : ℝ) < Real.sqrt 3 := by
+      have hsq : ((17 / 10 : ℝ) ^ 2) < 3 := by norm_num
+      have h1 : Real.sqrt ((17 / 10 : ℝ) ^ 2) < Real.sqrt 3 := Real.sqrt_lt_sqrt (by norm_num) hsq
+      rwa [Real.sqrt_sq (by norm_num)] at h1
+    nlinarith
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_bohmian_nodal_singularity_free_core_audit
+    1 1 (5 / 2) (3 / 2) (Real.sqrt 2) (Real.sqrt 8) 10 1000 w_hs_sq det_w g_fs_ray
+    1 6 1 4 (1 / 2) 0 1 0 2
+    (by norm_num) (by norm_num)
+    (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
+    (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
+    (by norm_num) (by norm_num) hw
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hlt
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1⟩
+
+example (m0 v : ℝ) (hm0 : 0 < m0) (hv : 0 < v) :
+    Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 0 1 10 = 1 ∧
+      Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 1 1 10 = 0 ∧
+      Signals.QuantumGravitySufficiency.innerExtremalCoreLapse 10 1 10 = 0 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.innerExtremalCoreLapse x 1 10) 0 1 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.innerExtremalCoreLapse x 1 10) 0 0 ∧
+      Signals.QuantumGravitySufficiency.poissonIsraelInternalMass m0 0 v = m0 ∧
+      Signals.QuantumGravitySufficiency.bmvEntanglementPhase 1 1 1 1 1 1 <
+        Signals.QuantumGravitySufficiency.gr24OperatorBmvBranchPhase 1 1 1 1 1 1 1 := by
+  have h := Signals.QuantumGravitySufficiency.qg_eng5_inner_extremal_collapse_and_operator_bmv_identities
+    1 10 0 10 1 m0 1 v 1 1 1 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hm0 (by norm_num) hv (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.2.2.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (area : ℝ) :
+    Signals.QuantumGravitySufficiency.kerrOuterHorizonRadius 10 (4 / 5) < 10 ∧
+      Signals.QuantumGravitySufficiency.kottlerDeSitterLapse 100 10 (1 / 1000000) <
+        1 - 10 / 100 ∧
+      (3 / 2 : ℝ) * 10 < Signals.QuantumGravitySufficiency.ehtShadowCriticalImpactParam 10 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.haywardFirstLawEntropy x 1 1 0)
+        ((2 * Real.pi * 10 / 1) * ((10 : ℝ) ^ 2 / ((10 : ℝ) ^ 2 - 1 ^ 2)) ^ 2) 10 ∧
+      HasDerivAt (fun x => Signals.QuantumGravitySufficiency.reuterRgImprovedEntropy x 1 1 0)
+        ((2 * Real.pi * 10 / 1) * (1 + 1 * 1 / (10 : ℝ) ^ 2)) 10 ∧
+      area / (4 * 1) < Signals.QuantumGravitySufficiency.waldGaussBonnetEntropy area 1 1 2 := by
+  have hrp_ext : Real.sqrt 3 * 1 < 10 := by
+    have hsq : Real.sqrt 3 < 2 := by
+      rw [show (2 : ℝ) = Real.sqrt 4 by norm_num]
+      exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    linarith
+  have h := Signals.QuantumGravitySufficiency.schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
+    100 10 (4 / 5) (1 / 1000000) 10 1 1 1 0 area 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hrp_ext (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example :
+    Signals.QuantumGravitySufficiency.satoPolarizationCutCeiling 1 <
+        Signals.QuantumGravitySufficiency.satoCrossPolarizationCutCeiling 1 ∧
+      (4 : ℝ) * Signals.QuantumGravitySufficiency.binaryVonNeumannEntropy ((2 * (1 : ℝ)) / (4 : ℝ)) ≤
+        Signals.QuantumGravitySufficiency.satoWatanabeMultiInfoUpperBound 1 4 ∧
+      Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamPlus +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMid +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMid +
+        Signals.QuantumGravitySufficiency.satoFourPartyCrossCutLamMinus = 1 ∧
+      Signals.QuantumGravitySufficiency.classicalSchwarzschildNSProfile.score <
+        Signals.QuantumGravitySufficiency.model17aPrototypeNSProfile.score := by
+  have h := Signals.QuantumGravitySufficiency.sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities
+    1 4 (by norm_num) (by norm_num)
+  exact ⟨h.1, by simpa using h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+example :
+    (1 : ℝ) ^ 2 < Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / 2) 1 1 ∧
+      Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / 2) 1 (-1) < (1 : ℝ) ^ 2 ∧
+      Signals.QuantumGravitySufficiency.modifiedDispersionGroupVelSq 1 (1 / Real.sqrt 2) 1 (-1) = 0 ∧
+      Signals.QuantumGravitySufficiency.lhaasoQuadraticLivLowerBoundEp < 1 ∧
+      1 < Signals.QuantumGravitySufficiency.lhaasoLinearLivLowerBoundEp := by
+  have h := Signals.QuantumGravitySufficiency.qg7_lorentz_superluminal_vs_subluminal_dispersion_and_liv_identities
+    1 (1 / 2) 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+/-! SR-1: Signals.Superradiance and Signals.QuantumGravitySufficiency Section 13 regression checks. -/
+example :
+    Signals.Superradiance.kerrIrreducibleMassSq 2 1 = 2 ∧
+      Signals.Superradiance.penroseSingleSplitMaxEfficiency <
+        Signals.Superradiance.penroseMaxRotationalEfficiency 1 ∧
+      (1 < (3 / 2 : ℝ) ↔ (1 : ℝ) < 1 * 2) ∧
+      Signals.Superradiance.zeldovichInducedResistance 10 1 1 2 < 0 := by
+  have h := Signals.Superradiance.penrose_and_zeldovich_rotational_superradiance_identities
+    2 10 12 (-2) (-3) 1 1 2 (3 / 2) (1 / 2) 10 2
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨by linarith [h.2.2.1], h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.mpr (by norm_num)⟩
+
+example :
+    Signals.Superradiance.drainingVortexHorizonRadius 1 1 <
+        Signals.Superradiance.drainingVortexErgosphereRadius 1 2 1 ∧
+      Signals.Superradiance.drainingVortexErgoregionArea 1 (2 * 1 / 1) 1 =
+        2 * Real.pi * (Signals.Superradiance.superfluidHealingLength 1 1 1) ^ 2 * 2 ^ 2 ∧
+      Signals.Superradiance.bogoliubovSuperradiantKMax 1 (1 * 2) < (1 * 2) / 1 ∧
+      (1 / 2 : ℝ) ^ 2 / (3 * 1 * 1) ≤ Signals.Superradiance.drainingVortexErgoregionWidth 1 (1 / 2) 1 ∧
+      Signals.Superradiance.drainingVortexErgoregionWidth 1 (1 / 2) 1 ≤ (1 / 2 : ℝ) ^ 2 / (2 * 1 * 1) ∧
+      Signals.Superradiance.vortexKineticEnergy 1
+          (Signals.Superradiance.quantizedVortexCirculation 2 1 1) 10 1 =
+        4 * Signals.Superradiance.vortexKineticEnergy 1
+          (Signals.Superradiance.quantizedVortexCirculation 1 1 1) 10 1 := by
+  have h := Signals.Superradiance.draining_bathtub_vortex_ergoregion_and_bogoliubov_cutoff_identities
+    1 2 1 1 1 2 1 1 2
+    (1 - (Signals.Superradiance.bogoliubovDispersionFreq 1 1 - 1 * 2) /
+      Signals.Superradiance.bogoliubovDispersionFreq 1 1)
+    1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by
+      have hpos : 0 < Signals.Superradiance.bogoliubovDispersionFreq 1 1 := by
+        unfold Signals.Superradiance.bogoliubovDispersionFreq
+        exact Real.sqrt_pos.mpr (by norm_num)
+      have hne : Signals.Superradiance.bogoliubovDispersionFreq 1 1 ≠ 0 := ne_of_gt hpos
+      field_simp [hne]
+      ring)
+  have hcorr := Signals.Superradiance.drainingVortexErgoregionWidth_corridor_of_abs_le
+    (A := 1) (B := 1 / 2) (cs := 1) (by norm_num) (by norm_num) (by norm_num)
+  have hkin := Signals.Superradiance.vortexKineticEnergy_ergoregion_and_doubly_quantized_identities
+    1 1 2 1 1 1 10 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.2.1, hcorr.1, hcorr.2, hkin.2.2⟩
+
+example (s : ℝ) (q v_s gamma th sech_val z qn rn : ℂ) (hz : z ≠ 0) :
+    Matrix.conjTranspose (Signals.Superradiance.zsPotential s q) =
+        Signals.Superradiance.zsPotential s q ∧
+      Signals.Superradiance.zsSigma1 *
+        (Signals.Superradiance.zsU (s : ℂ) (s : ℂ) q (star q)).map star *
+        Signals.Superradiance.zsSigma1 =
+      Signals.Superradiance.zsU (s : ℂ) (s : ℂ) q (star q) ∧
+      (Complex.I * (-gamma * th * sech_val) - Complex.I * (Complex.I * v_s + gamma * th) * (-sech_val) =
+        (-v_s) * sech_val) ∧
+      (Signals.Superradiance.alL z qn rn).det = 1 - qn * rn :=
+  ⟨Signals.Superradiance.zsPotential_isHermitian s q,
+    Signals.Superradiance.zsU_sigma1_conj_symm s s q,
+    (Signals.Superradiance.dark_soliton_eigenvalue_cancellation v_s gamma th sech_val).1,
+    Signals.Superradiance.alL_det z qn rn hz⟩
+
+example :
+    Signals.Superradiance.nvSuperradiantCooperativity 1 1 1 1 1 1 <
+        Signals.Superradiance.nvSuperradiantCooperativity 1 1 1 1 1 0 ∧
+      Signals.Superradiance.superradiantDraggedFreq 10 14 1 3 - 10 = (1 / 4) * (14 - 10) ∧
+      Signals.Superradiance.effectiveOpticalDepth (85 / 100) /
+          Signals.Superradiance.effectiveOpticalDepth (37 / 100) = 357 / 37 ∧
+      Signals.Superradiance.gsaAbsorptionCoeff 10 1 100 100 = 6 ∧
+      (1000 / 1001 : ℝ) * 10 + 1 < Signals.Superradiance.gsaAbsorptionCoeff 10 1 (1 / 20) 100 := by
+  have h3 := Signals.Superradiance.dicke_kocharovsky_wu_superradiant_maser_bhl_and_enz_identities
+    1 1 3 1 1 1 10 14 100 1 1 (1 / 2) (1 / 2) 1 1 2 1 1 100
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have h3b := Signals.Superradiance.dicke_kocharovsky_wu_superradiant_maser_bhl_and_enz_identities
+    1 1 1 1 1 1 10 14 100 1 1 (1 / 2) (1 / 2) 1 1 2 1 1 100
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have h4 := Signals.Superradiance.superabsorption_time_reversal_and_gsa_bleaching_identities
+    4 (1 / 2) 10 (1 / 10) 1 1 1 (37 / 100) (85 / 100) 10 1 1 2 (1 / 20) 100
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h3b.2.1, by linarith [h3.2.2.1],
+    h4.2.2.2.2.2.2.2.1, by linarith [h4.2.2.2.2.2.2.2.2.1],
+    h4.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example :
+    Signals.QuantumGravitySufficiency.slowRollSpectralIndex 0 0 = 1 ∧
+      Signals.QuantumGravitySufficiency.slowRollSpectralIndex (1 / 100) (1 / 100) < 1 ∧
+      Signals.QuantumGravitySufficiency.schwarzschildMetricLapse 1 2 < 0 ∧
+      0 < Signals.QuantumGravitySufficiency.localDeSitterCoreLapse (1 / 2) 1 ∧
+      Signals.QuantumGravitySufficiency.localDeSitterCoreLapse (1 / 2) 1 <
+        Signals.QuantumGravitySufficiency.haywardCoreLapse (1 / 2) 2 1 := by
+  have h := Signals.QuantumGravitySufficiency.qg_idealized_desitter_bh_interior_and_superfluid_cutoff_identities
+    (1 / 100) (1 / 100) 70 (1 / 50) 1 2 (1 / 2) 1 10 1 (1 / 4) 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+example (ce cg : ℂ) (v w δ α g Jm Jz : ℝ) :
+    (Signals.Superradiance.cp1BlochU ce cg) ^ 2 +
+        (Signals.Superradiance.cp1BlochV ce cg) ^ 2 +
+        (Signals.Superradiance.cp1BlochW ce cg) ^ 2 =
+        (Complex.normSq ce + Complex.normSq cg) ^ 2 ∧
+      Signals.Superradiance.cp1QfimMetric = 1 ∧
+      Signals.Superradiance.maxwellBlochEnzRabiFactor 1 0 (1 / 10) = 10 ∧
+      2 * α * (g * Jm) + (-2 * g * α * Jm) = 0 := by
+  have h := Signals.Superradiance.grassmannian_cp1_maxwell_bloch_and_enz_identities
+    ce cg v w δ α g Jm Jz
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+example (m_num s_in q_c p_drive : ℝ) :
+    1 < Signals.Superradiance.shgOpaSqueezedCoupling 1 1 ∧
+      Signals.Superradiance.squeezedSuperabsorptionCompleteTime 4 (1 / 2) 10 1 1 <
+        Signals.Superradiance.superabsorptionCompleteTime 4 (1 / 2) 10 1 ∧
+      Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
+          (Real.log 4 / 2) m_num (2 * 30) s_in =
+        Signals.Superradiance.lhatBraggDiffractionEfficiency m_num 30 * s_in ∧
+      Signals.Superradiance.superradiantRadiativeQuantumEfficiency 1 1 1 <
+        Signals.Superradiance.superradiantRadiativeQuantumEfficiency 10 1 1 ∧
+      Signals.Superradiance.carnotHeatingCop 273 333 = 111 / 20 ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 = 1221 / 400 ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 := by
+  have h := Signals.Superradiance.shg_opa_iodine_lhat_and_superradiant_heatpump_battery_heater_identities
+    4 (1 / 2) 10 1 1 m_num 30 s_in (4 / 5) 100 10 1 1 (99 / 100) 100 105 273 333 (11 / 20)
+    q_c p_drive 50 (4 / 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.1⟩
+
 end SignalsTests

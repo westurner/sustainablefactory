@@ -31,6 +31,7 @@ description: "An arXiv-ready MyST Markdown formal verification and EDA engineeri
   13. [3D Vectorial Wave Model for Longitudinal Polarization ($E_z$) and Higher-Rank $Gr_{\mathbb{C}}(3,n)$ Volumetric Imaging: Debye–Wolf Counter-Polarization, High-NA Dielectric Metasurfaces, ZRI Collimation vs. Thin-Film ENZ-Lignin Boundary Amplification in Lean 4](grassmannian-vectorial-longitudinal-polarization-paper.md)
   14. [Epsilon-Near-Zero (ENZ) and Hyperbolic Metamaterials in Unified Grassmannian–DDF Mechanics: `rGO-polyCBD-SS-Lignin` Nanolaminates, Argon/Ionospheric Trivelpiece–Gould Plasma, Denisov Mode Conversion, and CPA-TNSA $p\text{-}^{11}\text{B}$ / $s\text{CO}_2$ Power Ledgers in Lean 4](grassmannian-enz-hyperbolic-metamaterials-paper.md)
   15. [From Superfluid Gross–Pitaevskii Action and Madelung Polar Substitution to Euler–Lagrange Hydrodynamics and Dilatant Dark Fluid (DDF) Jamming Recovery in Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$ Mechanics](grassmannian-madelung-lagrangian-ddf-jamming-paper.md)
+  16. [Superradiance, Superabsorption, the Penrose Process, and Zel'dovich Amplification: Ambient Solid-State Masers, Grassmannian $\mathbb{CP}^1$ / ENZ Maxwell–Bloch Solitons, Solar-Pumped GSA Photonics, and CW $405\text{ nm} / 532\text{ nm}$ Carbon-Diamond Applications](grassmannian-superradiance-zeldovich-cw-lasers-paper.md)
 
 ---
 

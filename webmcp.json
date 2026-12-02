@@ -63,6 +63,7 @@
       "grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper",
       "grassmannian-quantum-causal-one-shot-system-identification-paper",
       "grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper",
+      "grassmannian-quantum-gravity-sufficiency-turner-models-paper",
       "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper",
       "grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper",
       "grassmannian-rhombohedral-graphene-superconductivity-qc-paper",
@@ -77,6 +78,8 @@
       "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "grassmannian-splat-mechanics-paper",
       "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
+      "grassmannian-superradiance-zeldovich-cw-lasers-paper",
+      "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
       "grassmannian-tequila-rust-pyo3-quantum-simulator-paper",
       "grassmannian-thermal-compton-raman-paper",
       "grassmannian-thermo-electro-magnetics-lord-shulman-paper",
@@ -96,6 +99,7 @@
       "papers",
       "plan-index",
       "quantum-causal-one-shot-system-identification-plan",
+      "quantum-gravity-sufficiency-turner-engineering-plan",
       "readme",
       "references",
       "research_brief_carbothermic_ultrasonic",
@@ -108,6 +112,8 @@
       "software-plans",
       "soliton-bus",
       "sphinx-meilisearch-architecture",
+      "superradiance-zeldovich-cosmology-cw-lasers-plan",
+      "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
       "tools",
       "tuning-materials-with-light-plan",
       "unified-pending-closure-roadmap-plan",
@@ -202249,17 +202255,45 @@
           },
           {
             "ids": [
+              "quantum-gravity-model-study-model-17a-schwarzschild-bekensteinhawking-alternatives-and-superfluids-hawking-radiation"
+            ],
+            "level": 2,
+            "title": "4. Quantum Gravity Model Study (Model 17a), Schwarzschild & Bekenstein\u2013Hawking Alternatives, and Superfluids & Hawking Radiation"
+          },
+          {
+            "ids": [
+              "placement-in-the-21-model-quantum-gravity-sufficiency-audit-upgrade-to-candidate-turner-model-17a"
+            ],
+            "level": 3,
+            "title": "4.1 Placement in the 21-Model Quantum Gravity Sufficiency Audit & Upgrade to Candidate Turner Model 17a"
+          },
+          {
+            "ids": [
+              "is-schwarzschild-correct-observational-status-of-r-s-rational-alternatives-to-bekensteinhawking-entropy"
+            ],
+            "level": 3,
+            "title": "4.2 Is Schwarzschild Correct? Observational Status of r_S & Rational Alternatives to Bekenstein\u2013Hawking Entropy"
+          },
+          {
+            "ids": [
+              "superfluids-and-hawking-radiation-analog-bec-observations-vs-fundamental-sqg-ddf-boundaries"
+            ],
+            "level": 3,
+            "title": "4.3 Superfluids and Hawking Radiation: Analog BEC Observations vs. Fundamental SQG / DDF Boundaries"
+          },
+          {
+            "ids": [
               "catalog-of-check-figures-quantitative-benchmarks-across-lean-4-and-rust-wasm"
             ],
             "level": 2,
-            "title": "4. Catalog of Check Figures & Quantitative Benchmarks Across Lean 4 and Rust/WASM"
+            "title": "5. Catalog of Check Figures & Quantitative Benchmarks Across Lean 4 and Rust/WASM"
           },
           {
             "ids": [
               "machine-checked-lean-4-verification-signals-hawkingradiation-signals-pending-signalspending"
             ],
             "level": 2,
-            "title": "5. Machine-Checked Lean 4 Verification (Signals.HawkingRadiation, Signals.Pending, & SignalsPending)"
+            "title": "6. Machine-Checked Lean 4 Verification (Signals.HawkingRadiation, Signals.Pending, & SignalsPending)"
           },
           {
             "ids": [
@@ -203079,6 +203113,13 @@
             ],
             "level": 2,
             "title": "3. Generated KiCAD v8 (.kicad_mod, .kicad_sch, .kicad_pcb), Volumetric (.kicad_vol), GDSII (.gds), & kicad-happy Verification"
+          },
+          {
+            "ids": [
+              "lhat-v2-upgrade-superradiance-superabsorption-second-harmonic-resonant-optical-amplification-shg-opa"
+            ],
+            "level": 2,
+            "title": "3.5 LHAT-v2 Upgrade: Superradiance, Superabsorption, & Second-Harmonic Resonant Optical Amplification (SHG-OPA)"
           },
           {
             "ids": [
@@ -204229,6 +204270,13 @@
             ],
             "level": 2,
             "title": "4. Deep Critique & Eight Mathematical Gap Closures (omni_carbon_energy_storage_deep_gap_closure_identities)"
+          },
+          {
+            "ids": [
+              "photonic-upgrade-cooperative-superabsorption-superradiance-chi-2-shg-opa-in-the-dual-ion-iodine-cathode"
+            ],
+            "level": 2,
+            "title": "4.5 Photonic Upgrade: Cooperative Superabsorption, Superradiance, & \\chi^{(2)} SHG-OPA in the Dual-Ion Iodine Cathode"
           },
           {
             "ids": [
@@ -205667,24 +205715,31 @@
           },
           {
             "ids": [
-              "integrating-qci-osid-with-tequila-and-the-signals-grassmann-rust-backend-osid-tq"
+              "formal-advantages-vs-disadvantages-trade-offs-master-theorem-11-2"
             ],
-            "level": 2,
-            "title": "5. Integrating QCI-OSID with Tequila and the signals / grassmann Rust Backend (OSID-TQ)"
+            "level": 3,
+            "title": "5.1 Formal Advantages vs. Disadvantages Trade-Offs (Master Theorem 11.2)"
           },
           {
             "ids": [
-              "advantages-vs-disadvantages-lean-4-formalization-master-theorem-11-2"
+              "empirical-tequila-osid-verification-ledger-7-7-7-7-pytest-passing"
             ],
             "level": 3,
-            "title": "5.1 Advantages vs. Disadvantages & Lean 4 Formalization (Master Theorem 11.2)"
+            "title": "5.2 Empirical Tequila-OSID Verification Ledger (7/7 + 7/7 Pytest Passing)"
+          },
+          {
+            "ids": [
+              "sato-grassmannian-mathrm-gr-ge-0-k-n-arbitrary-n-soliton-pde-solvers-kp-ii-kdv-akns-6-channel-qfim-conditioning-in-qci-osid"
+            ],
+            "level": 2,
+            "title": "6. Sato Grassmannian \\mathrm{Gr}_{\\ge 0}(k,n) & Arbitrary N-Soliton PDE Solvers (KP-II, KdV, AKNS) + 6-Channel QFIM Conditioning in QCI-OSID"
           },
           {
             "ids": [
               "epistemic-boundary-signals-pending-oneshotquantumsysidpendingboundary"
             ],
             "level": 2,
-            "title": "6. Epistemic Boundary (Signals.Pending.OneShotQuantumSysIdPendingBoundary)"
+            "title": "7. Epistemic Boundary (Signals.Pending.OneShotQuantumSysIdPendingBoundary)"
           },
           {
             "ids": [
@@ -205864,6 +205919,228 @@
       "source": "grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md",
       "title": "Beyond 6{,}400\\times Volumetric Efficiency: Jeffrey\u2019s Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging & Surgical Navigation, and Quantum Causal Semantic GraphRAG in Lean 4 and Rust/WASM",
       "url": "grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-quantum-gravity-sufficiency-turner-models-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "which-referenced-and-tabled-models-of-gravity-are-sufficient-as-models-of-quantum-gravity-formal-audit-against-literature-criteria-engineering-plan-for-turner-models-16a-16b-to-17a-17b",
+              "grassmannian-quantum-gravity-sufficiency-turner-models-paper"
+            ],
+            "level": 1,
+            "title": "Which Referenced and Tabled Models of Gravity Are Sufficient as Models of Quantum Gravity? Formal Audit Against Literature Criteria & Engineering Plan for Turner Models (16a/16b \\to 17a/17b)"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "executive-verdict-sufficiency-hierarchy"
+            ],
+            "level": 2,
+            "title": "1. Executive Verdict & Sufficiency Hierarchy"
+          },
+          {
+            "ids": [
+              "three-group-quantum-gravity-criteria-core-empirical-eft-group-a-schwarzschild-anchored-classical-gr-group-b-non-schwarzschild-rational-alternatives-group-c"
+            ],
+            "level": 2,
+            "title": "2. Three-Group Quantum Gravity Criteria: Core Empirical/EFT (Group A), Schwarzschild-Anchored Classical-GR (Group B), & Non-Schwarzschild Rational Alternatives (Group C)"
+          },
+          {
+            "ids": [
+              "table-2-1a-group-a-horizon-agnostic-empirical-eft-quantum-consistency-core-qg-1qg-6-qg-10"
+            ],
+            "level": 3,
+            "title": "Table 2.1A: Group A \u2014 Horizon-Agnostic Empirical, EFT, & Quantum Consistency Core (QG-1\u2013QG-6, QG-10)"
+          },
+          {
+            "ids": [
+              "table-2-1b-group-b-separate-legacy-group-classical-gr-schwarzschild-anchored-horizon-geometric-criteria-qg-7-qg-8-qg-9"
+            ],
+            "level": 3,
+            "title": "Table 2.1B: Group B (Separate Legacy Group) \u2014 Classical-GR / Schwarzschild-Anchored Horizon & Geometric Criteria (QG-7, QG-8, QG-9)"
+          },
+          {
+            "ids": [
+              "table-2-1c-group-c-non-schwarzschild-rational-alternative-criteria-qg-ns1qg-ns5"
+            ],
+            "level": 3,
+            "title": "Table 2.1C: Group C \u2014 Non-Schwarzschild Rational Alternative Criteria (QG-NS1\u2013QG-NS5)"
+          },
+          {
+            "ids": [
+              "exhaustive-audit-of-all-21-referenced-and-tabled-gravity-models-116b"
+            ],
+            "level": 2,
+            "title": "3. Exhaustive Audit of All 21 Referenced and Tabled Gravity Models (1\u201316b)"
+          },
+          {
+            "ids": [
+              "table-3-1-legacy-10-criterion-quantum-gravity-sufficiency-matrix-group-a-group-b-signals-quantumgravitysufficiency"
+            ],
+            "level": 3,
+            "title": "Table 3.1: Legacy 10-Criterion Quantum Gravity Sufficiency Matrix (Group A + Group B, Signals.QuantumGravitySufficiency)"
+          },
+          {
+            "ids": [
+              "why-even-the-best-existing-baselines-fall-short-of-full-quantum-gravity"
+            ],
+            "level": 3,
+            "title": "3.1 Why Even the Best Existing Baselines Fall Short of Full Quantum Gravity"
+          },
+          {
+            "ids": [
+              "quantitative-audit-of-the-five-engineering-gaps-in-turner-models-15a-b-16a-b"
+            ],
+            "level": 2,
+            "title": "4. Quantitative Audit of the Five Engineering Gaps in Turner Models 15a/b & 16a/b"
+          },
+          {
+            "ids": [
+              "gap-e1-the-10-44-times-mismatch-between-bare-plancherel-m-1-1-8-and-donoghues-41-10-pi"
+            ],
+            "level": 3,
+            "title": "4.1 Gap E1: The 10.44\\times Mismatch Between Bare Plancherel M_1 = 1/8 and Donoghue\u2019s 41/(10\\pi)"
+          },
+          {
+            "ids": [
+              "gap-e2-model-15-16s-landau-like-pole-at-alpha-mathrm-qg-8-vs-model-17s-pole-free-uv-softening"
+            ],
+            "level": 3,
+            "title": "4.2 Gap E2: Model 15/16\u2019s Landau-Like Pole at \\alpha_{\\mathrm{QG}} = 8 vs. Model 17\u2019s Pole-Free UV Softening"
+          },
+          {
+            "ids": [
+              "gap-e3-graviton-mass-bound-model-17b-covariant-backreaction-background-independence"
+            ],
+            "level": 3,
+            "title": "4.3 Gap E3: Graviton Mass Bound, Model 17b Covariant Backreaction, & Background Independence"
+          },
+          {
+            "ids": [
+              "gap-e4-microscopic-plucker-horizon-microstate-counting-logarithmic-entropy-correction-unitary-page-curve"
+            ],
+            "level": 3,
+            "title": "4.4 Gap E4: Microscopic Pl\u00fccker Horizon Microstate Counting, Logarithmic Entropy Correction, & Unitary Page Curve"
+          },
+          {
+            "ids": [
+              "gap-e5-hayward-nonsingular-planck-core-bohmian-nodal-singularity-free-verification-full-4-branch-bmv-entanglement-witness"
+            ],
+            "level": 3,
+            "title": "4.5 Gap E5: Hayward Nonsingular Planck Core, Bohmian Nodal-Singularity-Free Verification, & Full 4-Branch BMV Entanglement Witness"
+          },
+          {
+            "ids": [
+              "downloaded-checksummed-ingested-official-experimental-datasets-src-signals-data-experiments-quantum-gravity"
+            ],
+            "level": 3,
+            "title": "4.6 Downloaded, Checksummed, & Ingested Official Experimental Datasets (src/signals/data/experiments/quantum_gravity/)"
+          },
+          {
+            "ids": [
+              "critical-audit-is-schwarzschild-correct-is-r-s-directly-observed-and-what-are-the-most-rational-alternatives-to-bekensteinhawking-entropy"
+            ],
+            "level": 2,
+            "title": "5. Critical Audit: Is Schwarzschild Correct, Is r_S Directly Observed, and What Are the Most Rational Alternatives to Bekenstein\u2013Hawking Entropy?"
+          },
+          {
+            "ids": [
+              "why-pure-schwarzschild-is-not-exact-in-nature-four-machine-checked-empirical-failures"
+            ],
+            "level": 3,
+            "title": "5.1 Why Pure Schwarzschild Is Not Exact in Nature \u2014 Four Machine-Checked & Empirical Failures"
+          },
+          {
+            "ids": [
+              "has-a-schwarzschild-radius-r-s-2gm-c-2-ever-been-directly-observed"
+            ],
+            "level": 3,
+            "title": "5.2 Has a Schwarzschild Radius r_S = 2GM/c^2 Ever Been Directly Observed?"
+          },
+          {
+            "ids": [
+              "the-most-rational-alternatives-to-bekensteinhawking-entropy-and-its-logarithmic-corrections"
+            ],
+            "level": 3,
+            "title": "5.3 The Most Rational Alternatives to Bekenstein\u2013Hawking Entropy (and Its Logarithmic Corrections)"
+          },
+          {
+            "ids": [
+              "qg-7-lorentz-invariance-audit-superluminal-vs-subluminal-analog-horizon-dispersion-lhaaso-grb-221009a-bounds-collins-et-al-radiative-percolation"
+            ],
+            "level": 3,
+            "title": "5.4 QG-7 Lorentz Invariance Audit: Superluminal vs. Subluminal Analog-Horizon Dispersion, LHAASO GRB 221009A Bounds, & Collins et al. Radiative Percolation"
+          },
+          {
+            "ids": [
+              "bridging-hawkinggrassmanniansynthesiscontract-to-a-polarized-hilbert-space-derivation-via-the-sato-grassmannian-mathrm-gr-2-0-l-2-s-1"
+            ],
+            "level": 2,
+            "title": "6. Bridging HawkingGrassmannianSynthesisContract to a Polarized Hilbert-Space Derivation via the Sato Grassmannian \\mathrm{Gr}_{(2)}^0(L^2(S^1))"
+          },
+          {
+            "ids": [
+              "four-exact-steps-connecting-the-finite-proxy-to-polarized-hilbert-space-fock-states"
+            ],
+            "level": 3,
+            "title": "6.1 Four Exact Steps Connecting the Finite Proxy to Polarized Hilbert-Space Fock States"
+          },
+          {
+            "ids": [
+              "table-6-1-quantitative-gap-between-finite-hawkinggrassmanniansynthesiscontract-proxies-and-macroscopic-sato-hilbert-space-horizons"
+            ],
+            "level": 3,
+            "title": "Table 6.1: Quantitative Gap Between Finite HawkingGrassmannianSynthesisContract Proxies and Macroscopic Sato Hilbert-Space Horizons"
+          },
+          {
+            "ids": [
+              "multipartite-entanglement-ceilings-for-a-finite-rank-r-sato-graph-operator-sato-multipartite-entanglement-and-non-schwarzschild-criteria-identities"
+            ],
+            "level": 3,
+            "title": "6.2 Multipartite Entanglement Ceilings for a Finite-Rank-r Sato Graph Operator (sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities)"
+          },
+          {
+            "ids": [
+              "what-this-bridge-closes-vs-what-remains-open-in-signals-pending"
+            ],
+            "level": 3,
+            "title": "6.3 What This Bridge Closes vs. What Remains Open in Signals.Pending"
+          },
+          {
+            "ids": [
+              "summary-of-the-six-workstream-engineering-plan-qg-eng-1qg-eng-6"
+            ],
+            "level": 2,
+            "title": "7. Summary of the Six-Workstream Engineering Plan (QG-ENG-1\u2013QG-ENG-6)"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification"
+            ],
+            "level": 2,
+            "title": "8. Reproducible Tri-Language Verification"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata"
+            ],
+            "level": 2,
+            "title": "9. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-quantum-gravity-sufficiency-turner-models-paper.md",
+      "title": "Which Referenced and Tabled Models of Gravity Are Sufficient as Models of Quantum Gravity? Formal Audit Against Literature Criteria & Engineering Plan for Turner Models (16a/16b \\to 17a/17b)",
+      "url": "grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"
     },
     {
       "children": [],
@@ -207738,6 +208015,247 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-superradiance-zeldovich-cw-lasers-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "superradiance-superabsorption-the-penrose-process-and-zeldovich-amplification-ambient-solid-state-masers-grassmannian-mathbb-cp-1-enz-maxwellbloch-solitons-solar-pumped-gsa-photonics-and-cw-405-text-nm-532-text-nm-carbon-diamond-applications",
+              "grassmannian-superradiance-zeldovich-cw-lasers-paper"
+            ],
+            "level": 1,
+            "title": "Superradiance, Superabsorption, the Penrose Process, and Zel\u2019dovich Amplification: Ambient Solid-State Masers, Grassmannian \\mathbb{CP}^1 / ENZ Maxwell\u2013Bloch Solitons, Solar-Pumped GSA Photonics, and CW 405\\text{ nm} / 532\\text{ nm} Carbon-Diamond Applications"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "unified-taxonomy-superradiance-superabsorption-the-penrose-process-zeldovich-amplification-classical-saturable-absorbers"
+            ],
+            "level": 2,
+            "title": "1. Unified Taxonomy: Superradiance, Superabsorption, the Penrose Process, Zel\u2019dovich Amplification, & Classical Saturable Absorbers"
+          },
+          {
+            "ids": [
+              "ambient-solid-state-superradiance-time-reversed-superabsorption-grassmannian-mathbb-cp-1-enz-maxwellbloch-solitons"
+            ],
+            "level": 2,
+            "title": "2. Ambient Solid-State Superradiance, Time-Reversed Superabsorption, & Grassmannian \\mathbb{CP}^1/ENZ Maxwell\u2013Bloch Solitons"
+          },
+          {
+            "ids": [
+              "ambient-532-text-nm-cw-pumped-nv-diamond-superradiant-maser-continuous-time-crystal-wu-et-al-2026"
+            ],
+            "level": 3,
+            "title": "2.1 Ambient 532\\text{ nm} CW-Pumped NV-Diamond Superradiant Maser & Continuous Time Crystal (Wu et al. 2026)"
+          },
+          {
+            "ids": [
+              "time-reversed-superabsorption-yang-et-al-2021-arxiv-1906-06477v2"
+            ],
+            "level": 3,
+            "title": "2.2 Time-Reversed Superabsorption (Yang et al. 2021 / arXiv:1906.06477v2)"
+          },
+          {
+            "ids": [
+              "gimbal-lock-free-grassmannian-mathbb-cp-1-mathrm-gr-mathbb-c-1-2-enz-longitudinal-e-z-maxwellbloch-solitons"
+            ],
+            "level": 3,
+            "title": "2.3 Gimbal-Lock-Free Grassmannian \\mathbb{CP}^1 = \\mathrm{Gr}_{\\mathbb{C}}(1, 2) & ENZ Longitudinal-E_z Maxwell\u2013Bloch Solitons"
+          },
+          {
+            "ids": [
+              "the-penrose-process-zeldovichmisner-rotational-amplification-draining-superfluid-vortices-black-hole-lasing"
+            ],
+            "level": 2,
+            "title": "3. The Penrose Process, Zel\u2019dovich\u2013Misner Rotational Amplification, Draining Superfluid Vortices, & Black-Hole Lasing"
+          },
+          {
+            "ids": [
+              "from-the-penrose-process-1969-to-laboratory-zeldovich-amplification-20202024"
+            ],
+            "level": 3,
+            "title": "3.1 From the Penrose Process (1969) to Laboratory Zel\u2019dovich Amplification (2020\u20132024)"
+          },
+          {
+            "ids": [
+              "draining-bathtub-superfluid-vortices-bogoliubov-cutoff-two-horizon-black-hole-lasing-zakharovshabat-solitons"
+            ],
+            "level": 3,
+            "title": "3.2 Draining-Bathtub Superfluid Vortices, Bogoliubov Cutoff, Two-Horizon Black-Hole Lasing, & Zakharov\u2013Shabat Solitons"
+          },
+          {
+            "ids": [
+              "cw-laser-solar-pumped-gsa-superabsorption-405-532-text-nm-enz-diamond-photonic-applications"
+            ],
+            "level": 2,
+            "title": "4. CW Laser, Solar-Pumped GSA / Superabsorption, & 405/532\\text{ nm} ENZ-Diamond Photonic Applications"
+          },
+          {
+            "ids": [
+              "sunlight-pumped-lasers-classical-graphene-saturable-absorbers-gsa-cooperative-superabsorption"
+            ],
+            "level": 3,
+            "title": "4.1 Sunlight-Pumped Lasers, Classical Graphene Saturable Absorbers (GSA), & Cooperative Superabsorption"
+          },
+          {
+            "ids": [
+              "text-nm-cw-pumped-sp3-diamond-nv-rgo-polycbd-ss-lignin-enz-photonic-chips"
+            ],
+            "level": 3,
+            "title": "4.2 532\\text{ nm} CW-Pumped sp3_diamond NV^- & rGO-polyCBD-SS-Lignin ENZ Photonic Chips"
+          },
+          {
+            "ids": [
+              "complete-tri-language-verification-check-figures-self-contained-lean-4-proof-block"
+            ],
+            "level": 2,
+            "title": "5. Complete Tri-Language Verification Check Figures & Self-Contained Lean 4 Proof Block"
+          },
+          {
+            "ids": [
+              "cross-verified-check-figure-table-lean-4-rust-wasm-pyo3-sympy-45-digit-mpmath"
+            ],
+            "level": 3,
+            "title": "5.1 Cross-Verified Check-Figure Table (Lean 4 + Rust/WASM/PyO3 + SymPy + 45-Digit mpmath)"
+          },
+          {
+            "ids": [
+              "self-contained-machine-checked-lean-4-verification-block"
+            ],
+            "level": 3,
+            "title": "5.2 Self-Contained Machine-Checked Lean 4 Verification Block"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata"
+            ],
+            "level": 2,
+            "title": "6. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-superradiance-zeldovich-cw-lasers-paper.md",
+      "title": "Superradiance, Superabsorption, the Penrose Process, and Zel\u2019dovich Amplification: Ambient Solid-State Masers, Grassmannian \\mathbb{CP}^1 / ENZ Maxwell\u2013Bloch Solitons, Solar-Pumped GSA Photonics, and CW 405\\text{ nm} / 532\\text{ nm} Carbon-Diamond Applications",
+      "url": "grassmannian-superradiance-zeldovich-cw-lasers-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "second-harmonic-resonant-optical-amplification-shg-opa-superradiance-superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-v2-archival-tape-and-the-lignolux-super-hpbh-heat-pump-battery-heater",
+              "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper"
+            ],
+            "level": 1,
+            "title": "Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "is-optical-amplification-pol-dean2025-chi-2-shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-across-these-applications"
+            ],
+            "level": 2,
+            "title": "1. Is Optical Amplification (pol-dean2025 \\chi^{(2)} SHG-OPA vs. zhang2022spp SPP vs. EDFA) Useful Across These Applications?"
+          },
+          {
+            "ids": [
+              "superabsorption-superradiance-in-the-dual-ion-iodine-omni-carbon-battery"
+            ],
+            "level": 2,
+            "title": "2. Superabsorption & Superradiance in the Dual-Ion Iodine Omni-Carbon Battery"
+          },
+          {
+            "ids": [
+              "solving-the-quantum-battery-self-discharge-paradox-via-iodine-dark-state-shelving"
+            ],
+            "level": 3,
+            "title": "2.1 Solving the Quantum-Battery Self-Discharge Paradox via Iodine Dark-State Shelving"
+          },
+          {
+            "ids": [
+              "non-destructive-mathrm-eod-rabi-soc-telemetry-controlled-superradiant-pulse-dump"
+            ],
+            "level": 3,
+            "title": "2.2 Non-Destructive \\mathrm{EOD} / Rabi SoC Telemetry & Controlled Superradiant Pulse Dump"
+          },
+          {
+            "ids": [
+              "upgraded-lhat-v2-archival-tape-superradiance-superabsorption-0-text-db-shg-opa"
+            ],
+            "level": 2,
+            "title": "3. Upgraded LHAT-v2 Archival Tape: Superradiance, Superabsorption, & 0\\text{ dB} SHG-OPA"
+          },
+          {
+            "ids": [
+              "integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater"
+            ],
+            "level": 2,
+            "title": "4. Integrated Design: The Lignolux Super-HPBH Tri-Mode Heat Pump / Iodine Battery / Radiant Heater"
+          },
+          {
+            "ids": [
+              "stage-1-superradiantly-accelerated-anti-stokes-optical-heat-pump-crossing-the-cooling-threshold"
+            ],
+            "level": 3,
+            "title": "4.1 Stage 1 \u2014 Superradiantly Accelerated Anti-Stokes Optical Heat Pump (Crossing the Cooling Threshold)"
+          },
+          {
+            "ids": [
+              "stage-2-stage-3-macroscopic-maglev-zeldovich-heat-pump-iodine-battery-reststrahlen-cogeneration-heater"
+            ],
+            "level": 3,
+            "title": "4.2 Stage 2 & Stage 3 \u2014 Macroscopic MagLev/Zel\u2019dovich Heat Pump, Iodine Battery, & Reststrahlen Cogeneration Heater"
+          },
+          {
+            "ids": [
+              "kicad-v8-hardware-synthesis-kicad-happy-verified-tri-language-proof-block"
+            ],
+            "level": 2,
+            "title": "5. KiCAD v8 Hardware Synthesis (kicad-happy Verified) & Tri-Language Proof Block"
+          },
+          {
+            "ids": [
+              "generated-kicad-v8-modules-src-signals-kicad-semi-dirac"
+            ],
+            "level": 3,
+            "title": "5.1 Generated KiCAD v8 Modules (src/signals/kicad/semi_dirac/)"
+          },
+          {
+            "ids": [
+              "tri-language-check-figures-self-contained-lean-4-verification-block"
+            ],
+            "level": 3,
+            "title": "5.2 Tri-Language Check Figures & Self-Contained Lean 4 Verification Block"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata"
+            ],
+            "level": 2,
+            "title": "6. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md",
+      "title": "Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater",
+      "url": "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-tequila-rust-pyo3-quantum-simulator-paper",
       "doctree": {
         "headings": [
@@ -209309,6 +209827,7 @@
         "grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper",
         "grassmannian-quantum-causal-one-shot-system-identification-paper",
         "grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper",
+        "grassmannian-quantum-gravity-sufficiency-turner-models-paper",
         "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper",
         "grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper",
         "grassmannian-rhombohedral-graphene-superconductivity-qc-paper",
@@ -209323,6 +209842,8 @@
         "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
         "grassmannian-splat-mechanics-paper",
         "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
+        "grassmannian-superradiance-zeldovich-cw-lasers-paper",
+        "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
         "grassmannian-tequila-rust-pyo3-quantum-simulator-paper",
         "grassmannian-thermal-compton-raman-paper",
         "grassmannian-thermo-electro-magnetics-lord-shulman-paper",
@@ -209342,6 +209863,7 @@
         "papers",
         "plan-index",
         "quantum-causal-one-shot-system-identification-plan",
+        "quantum-gravity-sufficiency-turner-engineering-plan",
         "readme",
         "references",
         "research_brief_carbothermic_ultrasonic",
@@ -209354,6 +209876,8 @@
         "software-plans",
         "soliton-bus",
         "sphinx-meilisearch-architecture",
+        "superradiance-zeldovich-cosmology-cw-lasers-plan",
+        "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
         "tools",
         "tuning-materials-with-light-plan",
         "unified-pending-closure-roadmap-plan",
@@ -210525,10 +211049,10 @@
           },
           {
             "ids": [
-              "summary-of-all-twenty-three-project-plan-documents"
+              "summary-of-all-twenty-five-project-plan-documents"
             ],
             "level": 2,
-            "title": "2. Summary of All Twenty-Three Project Plan Documents"
+            "title": "2. Summary of All Twenty-Five Project Plan Documents"
           }
         ]
       },
@@ -210635,6 +211159,13 @@
           },
           {
             "ids": [
+              "part-iii-sato-grassmannian-mathrm-gr-ge-0-k-n-arbitrary-n-soliton-integration-osid-sato"
+            ],
+            "level": 2,
+            "title": "4. Part III: Sato Grassmannian \\mathrm{Gr}_{\\ge 0}(k, n) & Arbitrary N-Soliton Integration (OSID-SATO)"
+          },
+          {
+            "ids": [
               "references"
             ],
             "level": 2,
@@ -210645,6 +211176,95 @@
       "source": "quantum-causal-one-shot-system-identification-plan.md",
       "title": "Written Plan: Quantum-Causal Grassmannian One-Shot System Identification (QCI-OSID)",
       "url": "quantum-causal-one-shot-system-identification-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "quantum-gravity-sufficiency-turner-engineering-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "written-plan-engineering-the-turner-gravity-models-16a-16b-to-17a-17b-for-quantum-gravity-sufficiency-qg-eng-1qg-eng-6",
+              "quantum-gravity-sufficiency-turner-engineering-plan"
+            ],
+            "level": 1,
+            "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-6)"
+          },
+          {
+            "ids": [
+              "diagnosis-three-group-criteria-structure-group-a-group-b-group-c-qg-ns1qg-ns5-why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity"
+            ],
+            "level": 2,
+            "title": "1. Diagnosis: Three-Group Criteria Structure (Group A / Group B / Group C: QG-NS1\u2013QG-NS5) & Why No Current Tabled Model (1\u201316b) Is Sufficient as Quantum Gravity"
+          },
+          {
+            "ids": [
+              "six-workstream-engineering-roadmap-qg-eng-1qg-eng-6"
+            ],
+            "level": 2,
+            "title": "2. Six-Workstream Engineering Roadmap (QG-ENG-1\u2013QG-ENG-6)"
+          },
+          {
+            "ids": [
+              "qg-eng-1-exact-1-loop-donoghue-eft-matching-implemented-prototype-verified-in-lean-rust-sympy"
+            ],
+            "level": 3,
+            "title": "QG-ENG-1: Exact 1-Loop Donoghue EFT Matching (Implemented Prototype; Verified in Lean/Rust/SymPy)"
+          },
+          {
+            "ids": [
+              "qg-eng-2-pole-free-uv-completion-goroffsagnotti-l-ge-2-control-prototype-open-pending-gate"
+            ],
+            "level": 3,
+            "title": "QG-ENG-2: Pole-Free UV Completion & Goroff\u2013Sagnotti L \\ge 2 Control (Prototype + Open Pending Gate)"
+          },
+          {
+            "ids": [
+              "qg-eng-3-massless-graviton-bms-4-dressing-model-17b-ddf-backreaction-background-independence-prototype-open-pending-gate"
+            ],
+            "level": 3,
+            "title": "QG-ENG-3: Massless-Graviton BMS_4 Dressing, Model 17b DDF Backreaction, & Background Independence (Prototype + Open Pending Gate)"
+          },
+          {
+            "ids": [
+              "qg-eng-4-bridging-hawkinggrassmanniansynthesiscontract-to-a-polarized-hilbert-space-derivation-via-sato-grassmannian-mathrm-gr-2-0-l-2-s-1-prototype-open-pending-gate"
+            ],
+            "level": 3,
+            "title": "QG-ENG-4: Bridging HawkingGrassmannianSynthesisContract to a Polarized Hilbert-Space Derivation via Sato Grassmannian \\mathrm{Gr}_{(2)}^0(L^2(S^1)) (Prototype + Open Pending Gate)"
+          },
+          {
+            "ids": [
+              "qg-eng-5-nonsingular-planck-core-collapse-bohmian-nodal-singularity-elimination-full-4-branch-bmv-mattergravity-entanglement-prototype-open-pending-gate"
+            ],
+            "level": 3,
+            "title": "QG-ENG-5: Nonsingular Planck-Core Collapse, Bohmian Nodal-Singularity Elimination, & Full 4-Branch BMV Matter\u2013Gravity Entanglement (Prototype + Open Pending Gate)"
+          },
+          {
+            "ids": [
+              "qg-eng-6-epistemic-pending-boundary-constructive-certificate-governance-signals-pending"
+            ],
+            "level": 3,
+            "title": "QG-ENG-6: Epistemic Pending Boundary & Constructive Certificate Governance (Signals.Pending)"
+          },
+          {
+            "ids": [
+              "acceptance-checklist-verification-commands"
+            ],
+            "level": 2,
+            "title": "3. Acceptance Checklist & Verification Commands"
+          },
+          {
+            "ids": [
+              "references"
+            ],
+            "level": 2,
+            "title": "References"
+          }
+        ]
+      },
+      "source": "quantum-gravity-sufficiency-turner-engineering-plan.md",
+      "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-6)",
+      "url": "quantum-gravity-sufficiency-turner-engineering-plan.html"
     },
     {
       "children": [],
@@ -211861,6 +212481,177 @@
       "source": "sphinx-meilisearch-architecture.md",
       "title": "Sphinx-Meilisearch Integration Architecture",
       "url": "sphinx-meilisearch-architecture.html"
+    },
+    {
+      "children": [],
+      "docname": "superradiance-zeldovich-cosmology-cw-lasers-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "written-plan-superradiance-superabsorption-penrose-process-zeldovich-amplification-idealized-de-sitter-black-hole-interior-cosmology-and-cw-solar-pumped-laser-applications",
+              "superradiance-zeldovich-cosmology-cw-lasers-plan"
+            ],
+            "level": 1,
+            "title": "Written Plan: Superradiance, Superabsorption, Penrose Process, Zel\u2019dovich Amplification, Idealized de Sitter / Black-Hole Interior Cosmology, and CW / Solar-Pumped Laser Applications"
+          },
+          {
+            "ids": [
+              "chat-code-patches-extraction-audit"
+            ],
+            "level": 2,
+            "title": "0. Chat-Code-Patches Extraction Audit"
+          },
+          {
+            "ids": [
+              "foundational-physics-epistemic-corrections"
+            ],
+            "level": 2,
+            "title": "1. Foundational Physics & Epistemic Corrections"
+          },
+          {
+            "ids": [
+              "is-real-cosmology-is-accelerating-de-sitter-flrw-correct-either"
+            ],
+            "level": 3,
+            "title": "1.1 Is \u201cReal cosmology is accelerating de Sitter / FLRW\u201d Correct Either?"
+          },
+          {
+            "ids": [
+              "is-it-de-sitter-space-if-we-are-inside-a-black-hole"
+            ],
+            "level": 3,
+            "title": "1.2 Is It de Sitter Space If We Are Inside a Black Hole?"
+          },
+          {
+            "ids": [
+              "verified-primary-superradiance-superabsorption-zeldovich-citations-and-bridge-to-our-cw-laser-stack"
+            ],
+            "level": 3,
+            "title": "1.3 Verified Primary Superradiance, Superabsorption, & Zel\u2019dovich Citations and Bridge to Our CW Laser Stack"
+          },
+          {
+            "ids": [
+              "superabsorption-vs-graphene-saturable-absorbers-gsa-in-sunlight-pumped-cw-pulsed-lasers"
+            ],
+            "level": 3,
+            "title": "1.4 Superabsorption vs. Graphene Saturable Absorbers (GSA) in Sunlight-Pumped CW & Pulsed Lasers"
+          },
+          {
+            "ids": [
+              "six-workstream-implementation-plan-sr-1sr-6"
+            ],
+            "level": 2,
+            "title": "2. Six-Workstream Implementation Plan (SR-1\u2013SR-6)"
+          },
+          {
+            "ids": [
+              "workstream-1-sr-1-lean-4-formal-verification-signals-signals-pending"
+            ],
+            "level": 3,
+            "title": "Workstream 1 (SR-1) \u2014 Lean 4 Formal Verification (Signals & Signals.Pending)"
+          },
+          {
+            "ids": [
+              "workstream-2-sr-2-rust-wasm-extern-c-pyo3-maturin-implementation"
+            ],
+            "level": 3,
+            "title": "Workstream 2 (SR-2) \u2014 Rust / WASM (extern \"C\") / PyO3 (maturin) Implementation"
+          },
+          {
+            "ids": [
+              "workstream-3-sr-3-python-sympy-45-digit-mpmath-verification"
+            ],
+            "level": 3,
+            "title": "Workstream 3 (SR-3) \u2014 Python + SymPy + 45-Digit mpmath Verification"
+          },
+          {
+            "ids": [
+              "workstream-4-sr-4-update-the-3-papers-edited-in-commit-79dc73f3-docs-citations-bib"
+            ],
+            "level": 3,
+            "title": "Workstream 4 (SR-4) \u2014 Update the 3 Papers Edited in Commit 79dc73f3 + docs/citations.bib"
+          },
+          {
+            "ids": [
+              "workstream-5-sr-5-new-companion-paper-on-superradiance-superabsorption-penrose-process-applications-cross-links"
+            ],
+            "level": 3,
+            "title": "Workstream 5 (SR-5) \u2014 New Companion Paper on Superradiance, Superabsorption, Penrose Process, & Applications + Cross-Links"
+          },
+          {
+            "ids": [
+              "workstream-6-sr-6-end-to-end-validation-gate"
+            ],
+            "level": 3,
+            "title": "Workstream 6 (SR-6) \u2014 End-to-End Validation Gate"
+          }
+        ]
+      },
+      "source": "superradiance-zeldovich-cosmology-cw-lasers-plan.md",
+      "title": "Written Plan: Superradiance, Superabsorption, Penrose Process, Zel\u2019dovich Amplification, Idealized de Sitter / Black-Hole Interior Cosmology, and CW / Solar-Pumped Laser Applications",
+      "url": "superradiance-zeldovich-cosmology-cw-lasers-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "written-plan-second-harmonic-resonant-optical-amplification-shg-opa-superradiance-superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-archival-tape-and-the-lignolux-super-hpbh-heat-pump-battery-heater",
+              "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan"
+            ],
+            "level": 1,
+            "title": "Written Plan: Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater"
+          },
+          {
+            "ids": [
+              "core-scientific-questions-engineering-synthesis"
+            ],
+            "level": 2,
+            "title": "1. Core Scientific Questions & Engineering Synthesis"
+          },
+          {
+            "ids": [
+              "is-optical-amplification-pol-dean2025-chi-2-shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-here"
+            ],
+            "level": 3,
+            "title": "1.1 Is Optical Amplification (pol-dean2025 \\chi^{(2)} SHG-OPA vs. zhang2022spp SPP vs. EDFA) Useful Here?"
+          },
+          {
+            "ids": [
+              "upgrading-the-dual-ion-iodine-omni-carbon-battery-with-superabsorption-superradiance"
+            ],
+            "level": 3,
+            "title": "1.2 Upgrading the Dual-Ion Iodine Omni-Carbon Battery with Superabsorption & Superradiance"
+          },
+          {
+            "ids": [
+              "upgrading-lhat-archival-tape-to-superradiance-superabsorption-shg-opa-lhat-v2"
+            ],
+            "level": 3,
+            "title": "1.3 Upgrading LHAT Archival Tape to Superradiance, Superabsorption, & SHG-OPA (LHAT-v2)"
+          },
+          {
+            "ids": [
+              "integrated-tri-mode-heat-pump-battery-heater-design-lignolux-super-hpbh"
+            ],
+            "level": 3,
+            "title": "1.4 Integrated Tri-Mode Heat Pump / Battery / Heater Design (Lignolux Super-HPBH)"
+          },
+          {
+            "ids": [
+              "six-workstream-execution-plan-hp-1hp-6"
+            ],
+            "level": 2,
+            "title": "2. Six-Workstream Execution Plan (HP-1\u2013HP-6)"
+          }
+        ]
+      },
+      "source": "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.md",
+      "title": "Written Plan: Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater",
+      "url": "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.html"
     },
     {
       "children": [],

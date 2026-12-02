@@ -1,0 +1,17 @@
+{
+  "citation": "Fuchs et al., Science Advances 10, eadk2949 (2024)",
+  "doi": "10.1126/sciadv.adk2949",
+  "pmcid": "PMC10889343",
+  "zenodo_record_id": 10300430,
+  "zenodo_doi": "10.5281/zenodo.10300430",
+  "arxiv_id": "2303.03545",
+  "test_mass_kg": 4.3e-07,
+  "source_mass_kg": 2.4,
+  "measured_gravitational_signal_newtons": 3e-17,
+  "drive_frequency_hz": 27.0,
+  "damping_linewidth_hz": 2.9e-06,
+  "bmv_target_mass_kg": 1e-14,
+  "mass_gap_factor_to_bmv_target": 43000000.0,
+  "bmv_entanglement_observed": false,
+  "epistemic_role": "Real laboratory milligram levitated-mass gravity precursor to BMV; classical gravitational coupling detected at 30 aN, quantum entanglement not yet achieved."
+}
