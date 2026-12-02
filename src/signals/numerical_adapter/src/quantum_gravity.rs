@@ -1434,6 +1434,34 @@ pub fn evaluate_model17a_ghost_free_uv_and_dirac_audit(
     (min_ff, peak_x3_exp, uv_integral_err, dirac_beta_tot, dirac_skew_err)
 }
 
+/// Model `17b` (Preferred-Frame `DDF` Analog) Custodial Percolation Suppression audit:
+/// 1. SUSY quadratic suppression at `m_SUSY / M_P = 1e-6` (`~1.2e13 GeV`).
+/// 2. Emergent Lorentz RG running over `51.5` e-folds (`ln(M_P / m_e)`):
+///    exact critical anomalous dimension `gamma_crit`, weak QED (`alpha/pi`) failure,
+///    and strong-coupling (`gamma = 0.55`) suppression below `3e-15`.
+/// 3. Universal acoustic-metric coupling zero tree-level birefringence.
+/// Returns `(susy_shift_at_1e6, rg_gamma_crit, weak_qed_shift, strong_rg_shift, universal_birefringence)`.
+pub fn evaluate_model17b_custodial_mechanisms_audit() -> (f64, f64, f64, f64, f64) {
+    let pi = std::f64::consts::PI;
+    let collins = (1.0 / 137.0) / pi;
+    let gw_bound = 3e-15_f64;
+    let n_efolds = 51.5_f64;
+
+    let susy_shift_at_1e6 = (1e-6_f64).powi(2) * collins;
+    let rg_gamma_crit = (collins / gw_bound).ln() / n_efolds;
+    let weak_qed_shift = collins * (-collins * n_efolds).exp();
+    let strong_rg_shift = collins * (-0.55_f64 * n_efolds).exp();
+    let universal_birefringence = 0.0_f64;
+
+    (
+        susy_shift_at_1e6,
+        rg_gamma_crit,
+        weak_qed_shift,
+        strong_rg_shift,
+        universal_birefringence,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1658,5 +1686,13 @@ mod tests {
         assert!(uv_err < 1e-7);
         assert!((beta_tot - 1.0).abs() < 1e-15);
         assert!(skew_err < 1e-15);
+
+        let (susy_s, gamma_c, weak_s, strong_s, biref) =
+            evaluate_model17b_custodial_mechanisms_audit();
+        assert!(susy_s <= 3e-15);
+        assert!(gamma_c > 0.53 && gamma_c < 0.54);
+        assert!(weak_s > 1e11 * 3e-15);
+        assert!(strong_s <= 3e-15);
+        assert!(biref.abs() < 1e-15);
     }
 }

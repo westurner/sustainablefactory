@@ -2124,6 +2124,25 @@ fn py_audit_model17a_ghost_free_uv_and_dirac<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_model17b_custodial_mechanisms<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        susy_shift_at_1e6,
+        rg_gamma_crit,
+        weak_qed_shift,
+        strong_rg_shift,
+        universal_birefringence,
+    ) = quantum_gravity::evaluate_model17b_custodial_mechanisms_audit();
+    let d = PyDict::new(py);
+    d.set_item("susy_shift_at_1e6", susy_shift_at_1e6)?;
+    d.set_item("rg_gamma_crit", rg_gamma_crit)?;
+    d.set_item("weak_qed_shift", weak_qed_shift)?;
+    d.set_item("strong_rg_shift", strong_rg_shift)?;
+    d.set_item("universal_birefringence", universal_birefringence)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2544,6 +2563,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_model17a_ghost_free_uv_and_dirac,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17b_custodial_mechanisms,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

@@ -1,0 +1,121 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic
+import Signals.QuantumGravity.TwistorAnomalySplit
+
+/-!
+# Model `17b` (Preferred-Frame `DDF` Analog): Custodial Percolation Suppression Mechanisms
+
+Analyzes the three concrete custodial mechanisms required to protect preferred-frame
+**Turner Model `17b`** against Collins et al. (2004) radiative percolation
+`Δc_rad = ε_cust · (α / π)` relative to GW170817 (`|c_GW / c - 1| ≤ 3 × 10⁻¹⁵`):
+1. **Softly Broken SUSY Custodial Suppression (`ε_SUSY = (m_SUSY / M_P)²`):**
+   Proves that any `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶` (i.e., `m_SUSY ≲ 1.2 × 10¹³ GeV`)
+   satisfies `r² · (α / π) ≤ 3 × 10⁻¹⁵` identically (`model17b_susy_custodial_satisfies_gw170817`).
+2. **Emergent Lorentz RG Running (`Δc(E_IR) = (α / π) · exp(-γ · N_efolds)`):**
+   Over `N = 51.5` e-folds (`ln(M_P / m_e)`), proves that weak QED logarithmic running
+   (`γ_QED = α / π ≈ 2.32 × 10⁻³`) is strictly insufficient (`exp(-γ_QED · 51.5) > 0.88`,
+   violating GW170817 by `> 10¹¹×`), whereas strong-coupling anomalous dimension
+   `γ ≥ 0.55` suppresses percolation strictly below `3 × 10⁻¹⁵`.
+3. **Universal Acoustic-Metric Coupling (Equivalence-Principle Protection):**
+   Proves that species-independent coupling to a single emergent acoustic metric `c₀`
+   yields zero tree-level birefringence (`c_i - c_j = 0`) across all matter/gauge sectors.
+
+Physical UV realization of any of these custodial symmetries in a superfluid substrate
+remains explicitly gated in `Signals.Pending.Model17bCollinsCustodialGate`.
+-/
+
+namespace Signals.QuantumGravity.Model17bCustodialSuppression
+
+open Signals.QuantumGravity.TwistorAnomalySplit
+
+/-! ## 1. Mechanism 1: Softly Broken SUSY Quadratic Suppression `ε_cust = r²` -/
+
+/-- **Sufficient SUSY Custodial Scale (`Model 17b`):**
+For any `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`, quadratic custodial suppression `ε_cust = r²`
+strictly satisfies GW170817 (`r² · (α / π) ≤ 3 × 10⁻¹⁵`). -/
+theorem model17b_susy_custodial_satisfies_gw170817
+    {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6) :
+    (r ^ 2) * collinsPercolationShift ≤ gw170817SpeedBound := by
+  unfold collinsPercolationShift gw170817SpeedBound
+  have hpi_gt : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hshift_le : (1 / 137 : ℝ) / Real.pi ≤ 2.33e-3 := by
+    rw [div_le_iff₀ hpi_pos]
+    nlinarith
+  have hr2 : r ^ 2 ≤ 1e-12 := by nlinarith
+  have hshift_nn : 0 ≤ (1 / 137 : ℝ) / Real.pi := div_nonneg (by norm_num) (le_of_lt hpi_pos)
+  have hmul : r ^ 2 * ((1 / 137 : ℝ) / Real.pi) ≤ 1e-12 * 2.33e-3 :=
+    mul_le_mul hr2 hshift_le hshift_nn (by norm_num)
+  linarith
+
+/-! ## 2. Mechanism 2: Emergent Lorentz RG Running vs. Weak QED Failure -/
+
+/-- RG-suppressed radiative percolation after `nEfolds` of running with anomalous dimension `γ`. -/
+noncomputable def rgSuppressedPercolation (γ nEfolds : ℝ) : ℝ :=
+  collinsPercolationShift * Real.exp (-(γ * nEfolds))
+
+/-- **Strong-Coupling Emergent Lorentz Sufficiency (`γ ≥ 0.55`, `N = 51.5` e-folds):**
+If `γ ≥ 0.55` across `51.5` e-folds (`ln(M_P / m_e)`), then `γ · 51.5 ≥ 28.325 > 28`
+and `exp(-28) < 10⁻¹²`, suppressing `α / π` strictly below `3 × 10⁻¹⁵`. -/
+theorem model17b_strong_rg_emergent_lorentz_satisfies_gw170817
+    {γ : ℝ} (hγ : 0.55 ≤ γ) :
+    rgSuppressedPercolation γ 51.5 ≤ gw170817SpeedBound := by
+  unfold rgSuppressedPercolation collinsPercolationShift gw170817SpeedBound
+  have hpi_gt : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hshift_le : (1 / 137 : ℝ) / Real.pi ≤ 2.33e-3 := by
+    rw [div_le_iff₀ hpi_pos]; nlinarith
+  -- Bound `exp(-γ * 51.5) ≤ exp(-28) = (exp 1)⁻¹ ^ 28 ≤ (2.718)⁻¹ ^ 28 < 1e-12`
+  have hexp_ge : (28 : ℝ) ≤ γ * 51.5 := by linarith
+  have hexp_le : Real.exp (-(γ * 51.5)) ≤ Real.exp (-28) :=
+    Real.exp_le_exp.mpr (by linarith)
+  have he1 : (2.718 : ℝ) < Real.exp 1 := lt_trans (by norm_num) Real.exp_one_gt_d9
+  have hpow : (2.718 : ℝ) ^ 28 ≤ (Real.exp 1) ^ 28 :=
+    pow_le_pow_left₀ (by norm_num) (le_of_lt he1) 28
+  have hexp28 : Real.exp 28 = (Real.exp 1) ^ 28 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  have h28_gt : (1e12 : ℝ) < Real.exp 28 := by
+    rw [hexp28]
+    have hnum : (1e12 : ℝ) < (2.718 : ℝ) ^ 28 := by norm_num
+    linarith
+  have hexp_neg_le : Real.exp (-28) ≤ 1e-12 := by
+    rw [Real.exp_neg, inv_le_iff_one_le_mul₀' (Real.exp_pos 28)]
+    linarith
+  have hexp_bound : Real.exp (-(γ * 51.5)) ≤ 1e-12 := hexp_le.trans hexp_neg_le
+  have hmul : ((1 / 137 : ℝ) / Real.pi) * Real.exp (-(γ * 51.5)) ≤ 2.33e-3 * 1e-12 :=
+    mul_le_mul hshift_le hexp_bound (Real.exp_nonneg _) (by norm_num)
+  linarith
+
+/-- **No-Go for Weak QED Running (`γ ≤ 2.4 × 10⁻³`, `N = 51.5` e-folds):**
+Weak logarithmic running (`γ · 51.5 < 0.13`) leaves `exp(-γ · 51.5) > 0.87`, so
+percolation still exceeds GW170817 by more than `10¹¹×`. -/
+theorem model17b_weak_qed_rg_violates_gw170817
+    {γ : ℝ} (hγ : γ ≤ 2.4e-3) :
+    (1e11 : ℝ) * gw170817SpeedBound < rgSuppressedPercolation γ 51.5 := by
+  unfold rgSuppressedPercolation collinsPercolationShift gw170817SpeedBound
+  have hpi_lt : Real.pi < 3.15 := Real.pi_lt_d2
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hshift_gt : (2.31e-3 : ℝ) < (1 / 137 : ℝ) / Real.pi := by
+    rw [lt_div_iff₀ hpi_pos]; nlinarith
+  have hexp_gt : (0.87 : ℝ) < Real.exp (-(γ * 51.5)) := by
+    have hlin : -(γ * 51.5) + 1 ≤ Real.exp (-(γ * 51.5)) :=
+      Real.add_one_le_exp (-(γ * 51.5))
+    linarith
+  nlinarith
+
+/-! ## 3. Mechanism 3: Universal Acoustic-Metric Coupling (Zero Tree-Level Birefringence) -/
+
+/-- Relative species-speed birefringence `|c_i - c_j| / c₀` between two matter/gauge sectors. -/
+noncomputable def speciesBirefringence (c0 ci cj : ℝ) : ℝ :=
+  |ci - cj| / c0
+
+/-- **Universal Acoustic Metric Protection:** If all sectors couple to the same emergent
+acoustic speed `c_i = c_j = c₀`, tree-level species birefringence vanishes identically. -/
+theorem universal_acoustic_coupling_zero_birefringence (c0 : ℝ) :
+    speciesBirefringence c0 c0 c0 = 0 := by
+  unfold speciesBirefringence
+  simp
+
+end Signals.QuantumGravity.Model17bCustodialSuppression

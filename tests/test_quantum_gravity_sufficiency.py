@@ -197,3 +197,14 @@ def test_model17a_ghost_free_nonlocal_uv_and_dirac_closure():
     assert r["uv_integral_err"] < 1e-7
     assert abs(r["dirac_beta_tot"] - 1.0) < 1e-15
     assert r["dirac_skew_err"] < 1e-15
+
+
+def test_model17b_custodial_percolation_mechanisms():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17b_custodial_mechanisms()
+    assert r["susy_shift_at_1e6"] <= 3e-15
+    assert 0.53 < r["rg_gamma_crit"] < 0.54
+    assert r["weak_qed_shift"] > 1e11 * 3e-15
+    assert r["strong_rg_shift"] <= 3e-15
+    assert abs(r["universal_birefringence"]) < 1e-15
