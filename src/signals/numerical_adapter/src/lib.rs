@@ -2236,6 +2236,20 @@ fn py_audit_4d_os_reflection_and_continuum_limit<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_4d_euclidean_measure_ghp_minlos<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (cyl_consistency_err, ghp_dewitt_eig, ghp_stabilized_w, minlos_z_j, minlos_even_err) =
+        quantum_gravity::evaluate_4d_euclidean_measure_ghp_minlos_audit();
+    let d = PyDict::new(py);
+    d.set_item("cyl_consistency_err", cyl_consistency_err)?;
+    d.set_item("ghp_dewitt_eig", ghp_dewitt_eig)?;
+    d.set_item("ghp_stabilized_w", ghp_stabilized_w)?;
+    d.set_item("minlos_z_j", minlos_z_j)?;
+    d.set_item("minlos_even_err", minlos_even_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2677,6 +2691,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_4d_wetterich_litim_frg, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_4d_os_reflection_and_continuum_limit,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_euclidean_measure_ghp_minlos,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;

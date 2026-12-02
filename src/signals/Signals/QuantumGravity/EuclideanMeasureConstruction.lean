@@ -1,0 +1,135 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Tactic
+
+/-!
+# Continuum 4D Diffeomorphism-Invariant Euclidean Measure Construction
+
+Formalizes three core analytical structures of infinite-dimensional 4D Euclidean
+quantum-gravity measure theory:
+1. **Ashtekar–Lewandowski / Kolmogorov Projective-Limit Cylindrical Consistency:**
+   Models a directed projective system of gauge-invariant finite-graph / simplicial
+   configuration spaces `X i` with compatible projections `π i j : X j → X i` and
+   normalized cylindrical expectations `E i : (X i → ℝ) → ℝ`:
+   - `cylindrical_expectation_refinement_invariant`: any coarse observable `F : X i → ℝ`
+     has identical expectation on every refinement `j ≥ i` (`E j (F ∘ π i j) = E i F`).
+   - `diffeo_invariant_expectation`: measure-preserving diffeomorphisms preserve all
+     cylindrical expectations identically (`E i (F ∘ φ) = E i F`).
+2. **Gibbons–Hawking–Perry (`GHP`) Conformal-Factor Problem & Wick Contour Stabilization:**
+   - Proves that the 4D DeWitt supermetric conformal eigenvalue `λ_conf(β) = 1 - 4 β`
+     is strictly negative at standard GR (`β = 1/2 ⇒ λ_conf = -1 < 0`), explaining why
+     the naive Euclidean Einstein–Hilbert action is unbounded below.
+   - Proves that rotating the conformal fluctuation to the GHP contour (`δΩ ↦ i δΩ`)
+     flips the kinetic sign to `+k² δΩ² ≥ 0`, yielding a strictly bounded Gaussian
+     weight `exp(-½ k² δΩ²) ∈ (0, 1]`.
+3. **Bochner–Minlos Infinite-Dimensional Characteristic Functional on `ℓ²(ℕ)`:**
+   For any nonnegative covariance spectrum `σ² : ℕ → ℝ` and test source `J : ℕ → ℝ`,
+   defines `minlosCharFunc σ² J = exp(-½ ∑' n, σ² n * (J n)²)` and proves:
+   - `minlos_characteristic_normalized`: `Z[0] = 1`.
+   - `minlos_characteristic_pos_le_one`: `0 < Z[J] ≤ 1` whenever `σ² n ≥ 0`.
+   - `minlos_characteristic_even`: `Z[-J] = Z[J]` (exact parity/reflection symmetry).
+
+Constructing a genuinely **non-Gaussian, interacting, OS reflection-positive** measure
+on `Met(M₄) / Diff(M₄)` with non-trivial connected 4-point graviton scattering remains
+an open problem in mathematical physics isolated in `Signals.Pending`.
+-/
+
+namespace Signals.QuantumGravity.EuclideanMeasureConstruction
+
+noncomputable section
+
+/-! ## 1. Projective-Limit (Ashtekar–Lewandowski / Kolmogorov) Cylindrical Measures -/
+
+/-- Projective family of finite-dimensional gauge-invariant configuration spaces `X i`
+with compatible refinement projections `proj` and cylindrical expectation functionals `expect`. -/
+structure CylindricalMeasureFamily (ι : Type*) [Preorder ι] where
+  X : ι → Type*
+  proj : ∀ {i j : ι}, i ≤ j → X j → X i
+  proj_id : ∀ (i : ι) (x : X i), proj le_rfl x = x
+  proj_comp : ∀ {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k) (x : X k),
+    proj hij (proj hjk x) = proj (le_trans hij hjk) x
+  expect : ∀ (i : ι), (X i → ℝ) → ℝ
+  expect_const_one : ∀ (i : ι), expect i (fun _ => 1) = 1
+  consistent : ∀ {i j : ι} (hij : i ≤ j) (F : X i → ℝ),
+    expect j (fun x => F (proj hij x)) = expect i F
+
+/-- **Refinement Invariance of Cylindrical Observables:**
+For any two refinements `j₁, j₂ ≥ i` of a coarse triangulation/graph `i`, the pulled-back
+expectations of any observable `F : X i → ℝ` agree identically. -/
+theorem cylindrical_expectation_refinement_invariant
+    {ι : Type*} [Preorder ι] (M : CylindricalMeasureFamily ι)
+    {i j₁ j₂ : ι} (h₁ : i ≤ j₁) (h₂ : i ≤ j₂) (F : M.X i → ℝ) :
+    M.expect j₁ (fun x => F (M.proj h₁ x)) = M.expect j₂ (fun x => F (M.proj h₂ x)) := by
+  rw [M.consistent h₁ F, M.consistent h₂ F]
+
+/-- **Diffeomorphism Invariance:** If a diffeomorphism `φ : X i → X i` preserves `M.expect i`,
+then any iterated pullback `F ∘ φ ∘ φ` has the same expectation as `F`. -/
+theorem diffeo_invariant_expectation_iter
+    {ι : Type*} [Preorder ι] (M : CylindricalMeasureFamily ι) (i : ι)
+    (φ : M.X i → M.X i)
+    (hInv : ∀ G : M.X i → ℝ, M.expect i (fun x => G (φ x)) = M.expect i G)
+    (F : M.X i → ℝ) :
+    M.expect i (fun x => F (φ (φ x))) = M.expect i F := by
+  rw [hInv (fun x => F (φ x)), hInv F]
+
+/-! ## 2. Gibbons–Hawking–Perry (`GHP`) Conformal Instability & Wick Contour Stabilization -/
+
+/-- 4D DeWitt supermetric conformal-mode eigenvalue `λ_conf(β) = 1 - 4 β`
+(for `G^{abcd} = ½(g^{ac}g^{bd} + g^{ad}g^{bc}) - β g^{ab} g^{cd}`; GR has `β = 1/2`). -/
+def dewittConformalEigenvalue (beta : ℝ) : ℝ :=
+  1 - 4 * beta
+
+/-- **GHP Conformal Instability at Standard 4D GR (`β = 1/2`):**
+`λ_conf(1/2) = -1 < 0`, making the naive Euclidean Einstein–Hilbert conformal kinetic
+term negative-definite and unbounded below. -/
+theorem ghp_conformal_instability_at_gr :
+    dewittConformalEigenvalue (1 / 2) = -1 ∧ dewittConformalEigenvalue (1 / 2) < 0 := by
+  unfold dewittConformalEigenvalue
+  norm_num
+
+/-- Wick-rotated GHP conformal Gaussian weight `exp(-½ k² δΩ²)` along the contour `δΩ ↦ i δΩ`. -/
+def ghpStabilizedWeight (k dOmega : ℝ) : ℝ :=
+  Real.exp (-(1 / 2 : ℝ) * k ^ 2 * dOmega ^ 2)
+
+/-- **GHP Contour Stabilization:** Along the rotated conformal contour `δΩ ↦ i δΩ`,
+the Euclidean weight lies strictly in `(0, 1]` for all momenta `k` and amplitudes `δΩ`. -/
+theorem ghp_wick_contour_stabilizes_conformal_mode (k dOmega : ℝ) :
+    0 < ghpStabilizedWeight k dOmega ∧ ghpStabilizedWeight k dOmega ≤ 1 := by
+  unfold ghpStabilizedWeight
+  refine ⟨Real.exp_pos _, ?_⟩
+  rw [Real.exp_le_one_iff]
+  nlinarith [sq_nonneg k, sq_nonneg dOmega]
+
+/-! ## 3. Bochner–Minlos Infinite-Dimensional Gaussian Characteristic Functional -/
+
+/-- Infinite-dimensional Gaussian characteristic functional on `ℓ²(ℕ)`:
+`Z[J] = exp(-½ ∑' n, σ² n * (J n)²)` for nuclear covariance spectrum `σ² : ℕ → ℝ`. -/
+def minlosCharFunc (sigmaSq J : ℕ → ℝ) : ℝ :=
+  Real.exp (-(1 / 2 : ℝ) * ∑' n : ℕ, sigmaSq n * (J n) ^ 2)
+
+/-- Normalization `Z[0] = 1`. -/
+theorem minlos_characteristic_normalized (sigmaSq : ℕ → ℝ) :
+    minlosCharFunc sigmaSq (fun _ => 0) = 1 := by
+  unfold minlosCharFunc
+  simp
+
+/-- Positivity and unit upper bound `0 < Z[J] ≤ 1` for every nonnegative covariance spectrum `σ²`. -/
+theorem minlos_characteristic_pos_le_one (sigmaSq J : ℕ → ℝ)
+    (hSig : ∀ n : ℕ, 0 ≤ sigmaSq n) :
+    0 < minlosCharFunc sigmaSq J ∧ minlosCharFunc sigmaSq J ≤ 1 := by
+  unfold minlosCharFunc
+  refine ⟨Real.exp_pos _, ?_⟩
+  rw [Real.exp_le_one_iff]
+  have htsum : 0 ≤ ∑' n : ℕ, sigmaSq n * (J n) ^ 2 :=
+    tsum_nonneg fun n => mul_nonneg (hSig n) (sq_nonneg _)
+  linarith
+
+/-- Exact parity / reflection symmetry `Z[-J] = Z[J]`. -/
+theorem minlos_characteristic_even (sigmaSq J : ℕ → ℝ) :
+    minlosCharFunc sigmaSq (fun n => -J n) = minlosCharFunc sigmaSq J := by
+  unfold minlosCharFunc
+  simp
+
+end
+
+end Signals.QuantumGravity.EuclideanMeasureConstruction

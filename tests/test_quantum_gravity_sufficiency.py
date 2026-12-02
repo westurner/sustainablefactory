@@ -259,3 +259,14 @@ def test_4d_os_reflection_and_continuum_limit_audit():
     assert 0.0 < r["g_tau_20"] < r["g_tau_05"]
     assert r["monotone_decay"] is True
     assert r["richardson_err"] < 1e-6
+
+
+def test_4d_euclidean_measure_ghp_minlos_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_euclidean_measure_ghp_minlos()
+    assert r["cyl_consistency_err"] < 1e-15
+    assert abs(r["ghp_dewitt_eig"] - (-1.0)) < 1e-15
+    assert 0.0 < r["ghp_stabilized_w"] <= 1.0
+    assert 0.0 < r["minlos_z_j"] < 1.0
+    assert r["minlos_even_err"] < 1e-15
