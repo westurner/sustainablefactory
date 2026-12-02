@@ -822,6 +822,50 @@ fn py_audit_trace_class_lipschitz<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_connes_prolate_even_ground_pair<'py>(
+    py: Python<'py>,
+    lambda: f64,
+    n_even: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(lambda > 0.0 && n_even >= 2) {
+        return Err(PyValueError::new_err(
+            "require lambda > 0.0 and n_even >= 2",
+        ));
+    }
+    let (c_param, e0_prolate, e1_prolate, ho_ground_approx) =
+        sato_grassmannian::evaluate_connes_prolate_even_ground_pair(lambda, n_even);
+    let d = PyDict::new(py);
+    d.set_item("c_param", c_param)?;
+    d.set_item("e0_prolate", e0_prolate)?;
+    d.set_item("e1_prolate", e1_prolate)?;
+    d.set_item("ho_ground_approx", ho_ground_approx)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_adelic_det3_counterterm<'py>(
+    py: Python<'py>,
+    sigma: f64,
+    t: f64,
+    x_max: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if x_max < 2 {
+        return Err(PyValueError::new_err("require x_max >= 2"));
+    }
+    let (n_primes, euler_norm, det3_norm, counterterm_re, recon_err) =
+        sato_grassmannian::evaluate_adelic_det3_counterterm_audit(sigma, t, x_max);
+    let d = PyDict::new(py);
+    d.set_item("n_primes", n_primes)?;
+    d.set_item("euler_norm", euler_norm)?;
+    d.set_item("det3_norm", det3_norm)?;
+    d.set_item("counterterm_re", counterterm_re)?;
+    d.set_item("recon_err", recon_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_schubert_chart_transition_vortex<'py>(
     py: Python<'py>,
     eps: f64,
@@ -2353,6 +2397,11 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_finite_rank_invariant_det, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_strip_gaussian_combo_decay, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_trace_class_lipschitz, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_connes_prolate_even_ground_pair,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_adelic_det3_counterterm, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_schubert_chart_transition_vortex,
         m

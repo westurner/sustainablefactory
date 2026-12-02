@@ -1749,6 +1749,136 @@ pub fn evaluate_trace_class_lipschitz_audit(
     (det_high, lhs_diff, rhs_simon_bound, bound_ratio)
 }
 
+/// RH-ENG-4 (Tier B): Sturm-sequence bisection eigensolver for the even-parity (`m = 2k`)
+/// Legendre-discretized Connes–Consani–Moscovici prolate spheroidal operator
+/// `P_c = -∂_u((1 - u²)∂_u) + c² u²` (`c = 2π λ²`).
+/// Returns `(c_param, e0_prolate, e1_prolate, ho_ground_approx)`.
+pub fn evaluate_connes_prolate_even_ground_pair(
+    lambda: f64,
+    n_even: usize,
+) -> (f64, f64, f64, f64) {
+    let c = 2.0 * std::f64::consts::PI * lambda * lambda;
+    let c2 = c * c;
+    let mut diag = Vec::with_capacity(n_even);
+    let mut off2 = Vec::with_capacity(n_even.saturating_sub(1));
+
+    for k in 0..n_even {
+        let m = (2 * k) as f64;
+        let u2_d = (2.0 * m * m + 2.0 * m - 1.0) / ((2.0 * m - 1.0) * (2.0 * m + 3.0));
+        diag.push(m * (m + 1.0) + c2 * u2_d);
+        if k + 1 < n_even {
+            let u2_o = ((m + 1.0) * (m + 2.0))
+                / ((2.0 * m + 3.0) * ((2.0 * m + 1.0) * (2.0 * m + 5.0)).sqrt());
+            let b = c2 * u2_o;
+            off2.push(b * b);
+        }
+    }
+
+    let count_lt = |x: f64| -> usize {
+        let mut neg = 0usize;
+        let mut d = diag[0] - x;
+        if d < 0.0 {
+            neg += 1;
+        }
+        for i in 1..n_even {
+            let prev = if d.abs() < 1e-30 { 1e-30 } else { d };
+            d = (diag[i] - x) - off2[i - 1] / prev;
+            if d < 0.0 {
+                neg += 1;
+            }
+        }
+        neg
+    };
+
+    let bisect_k = |target_idx: usize| -> f64 {
+        let mut lo = 0.0_f64;
+        let mut hi = diag.iter().copied().fold(0.0_f64, f64::max) + c2 + 1.0;
+        for _ in 0..90 {
+            let mid = 0.5 * (lo + hi);
+            if count_lt(mid) <= target_idx {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        0.5 * (lo + hi)
+    };
+
+    let e0 = bisect_k(0);
+    let e1 = bisect_k(1);
+    let ho_ground = c - 0.75;
+    (c, e0, e1, ho_ground)
+}
+
+/// RH-ENG-2: Finite-cutoff `p ≤ X` `det₃` counterterm renormalization audit on `s = σ + i t`.
+/// Verifies `∏_{p ≤ X} (1 - p^{-s}) = ∏_{p ≤ X} E₃(-p^{-s}) * exp(-∑_{p ≤ X} (p^{-s} + ½ p^{-2s}))`.
+/// Returns `(n_primes, euler_norm, det3_norm, counterterm_re, recon_err)`.
+pub fn evaluate_adelic_det3_counterterm_audit(
+    sigma: f64,
+    t: f64,
+    x_max: usize,
+) -> (usize, f64, f64, f64, f64) {
+    let mut is_prime = vec![true; x_max + 1];
+    is_prime[0] = false;
+    if x_max >= 1 {
+        is_prime[1] = false;
+    }
+    let mut i = 2usize;
+    while i * i <= x_max {
+        if is_prime[i] {
+            let mut j = i * i;
+            while j <= x_max {
+                is_prime[j] = false;
+                j += i;
+            }
+        }
+        i += 1;
+    }
+
+    let cmul = |(a, b): (f64, f64), (c, d): (f64, f64)| -> (f64, f64) {
+        (a * c - b * d, a * d + b * c)
+    };
+    let cexp = |(a, b): (f64, f64)| -> (f64, f64) {
+        let r = a.exp();
+        (r * b.cos(), r * b.sin())
+    };
+    let cnorm = |(a, b): (f64, f64)| -> f64 { a.hypot(b) };
+
+    let mut euler_prod = (1.0_f64, 0.0_f64);
+    let mut det3_prod = (1.0_f64, 0.0_f64);
+    let mut counter_sum = (0.0_f64, 0.0_f64);
+    let mut n_primes = 0usize;
+
+    for p in 2..=x_max {
+        if is_prime[p] {
+            n_primes += 1;
+            let lnp = (p as f64).ln();
+            let mag = (-sigma * lnp).exp();
+            let ang = -t * lnp;
+            let ps = (mag * ang.cos(), mag * ang.sin());
+            let zp = (-ps.0, -ps.1);
+            let zp2 = cmul(zp, zp);
+            let e3_exp = cexp((-zp.0 + 0.5 * zp2.0, -zp.1 + 0.5 * zp2.1));
+            let e3 = cmul((1.0 + zp.0, zp.1), e3_exp);
+            euler_prod = cmul(euler_prod, (1.0 - ps.0, -ps.1));
+            det3_prod = cmul(det3_prod, e3);
+            let ps2 = cmul(ps, ps);
+            counter_sum.0 += ps.0 + 0.5 * ps2.0;
+            counter_sum.1 += ps.1 + 0.5 * ps2.1;
+        }
+    }
+
+    let reconstructed = cmul(det3_prod, cexp((-counter_sum.0, -counter_sum.1)));
+    let recon_err = cnorm((euler_prod.0 - reconstructed.0, euler_prod.1 - reconstructed.1));
+    (
+        n_primes,
+        cnorm(euler_prod),
+        cnorm(det3_prod),
+        counter_sum.0,
+        recon_err,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1942,5 +2072,16 @@ mod tests {
         assert!(det_high > 0.0 && det_high < 1.0);
         assert!(lhs_diff > 0.0 && lhs_diff <= rhs_bound);
         assert!(ratio > 0.0 && ratio <= 1.0);
+
+        let (c_param, e0, e1, ho_g) = evaluate_connes_prolate_even_ground_pair(2.0, 24);
+        assert!((c_param - 8.0 * std::f64::consts::PI).abs() < 1e-12);
+        assert!(e0 > 0.0 && e0 < e1);
+        assert!((e0 - ho_g).abs() < 0.05);
+
+        let (n_p, e_norm, d3_norm, _ct_re, recon_err) =
+            evaluate_adelic_det3_counterterm_audit(0.5, 14.134725141734695, 200);
+        assert_eq!(n_p, 46);
+        assert!(e_norm > 0.0 && d3_norm > 0.0);
+        assert!(recon_err < 1e-13);
     }
 }

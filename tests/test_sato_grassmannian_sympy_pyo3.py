@@ -213,3 +213,38 @@ def test_trace_class_fredholm_det_simon_lipschitz_and_qes_turnover():
     assert sp.simplify(s_no_island - target) == 0
     assert abs(float(u_page.subs(beta_rad, 1.4847)) - 0.538101) < 1e-5
     assert abs(float(target.subs(beta_rad, 1.4847)) - 0.597537) < 1e-5
+
+
+def test_rh_eng_1234_connes_prolate_and_adelic_det3_counterterm():
+    """Verify RH-ENG-2 det_3 counterterm factorization and RH-ENG-4 Connes prolate operator."""
+    import sympy as sp
+
+    # 1. Symbolic Legendre u^2 diagonal identity: alpha_m^2 + alpha_{m-1}^2 == (2m^2+2m-1)/((2m-1)(2m+3))
+    m = sp.Symbol("m", integer=True, positive=True)
+    alpha_m_sq = (m + 1) ** 2 / ((2 * m + 1) * (2 * m + 3))
+    alpha_prev_sq = m**2 / ((2 * m - 1) * (2 * m + 1))
+    u2_diag = (2 * m**2 + 2 * m - 1) / ((2 * m - 1) * (2 * m + 3))
+    assert sp.simplify(alpha_m_sq + alpha_prev_sq - u2_diag) == 0
+
+    # 2. Rust Sturm-sequence bisection eigensolver for Connes prolate operator at lambda = 2.0
+    rp = sna.py_audit_connes_prolate_even_ground_pair(2.0, 24)
+    assert abs(rp["c_param"] - 8.0 * math.pi) < 1e-12
+    assert 24.3 < rp["e0_prolate"] < 24.45
+    assert rp["e0_prolate"] < rp["e1_prolate"]
+    assert abs(rp["e0_prolate"] - rp["ho_ground_approx"]) < 0.05
+
+    # 3. Rust finite-cutoff det_3 counterterm renormalization on critical line at first zeta zero
+    rd = sna.py_audit_adelic_det3_counterterm(0.5, 14.134725141734695, 200)
+    assert rd["n_primes"] == 46
+    assert rd["euler_norm"] > 0.0 and rd["det3_norm"] > 0.0
+    assert rd["recon_err"] < 1e-13
+    # Modulus isolation: |Euler| == |det_3| * exp(-Re(counterterm))
+    assert abs(rd["euler_norm"] - rd["det3_norm"] * math.exp(-rd["counterterm_re"])) < 1e-13
+
+    # 4. Critical-line Li summand nonnegativity check (RH-ENG-3)
+    for gamma in (14.134725141734695, 21.022039638771555, 25.010857580145688):
+        rho = complex(0.5, gamma)
+        w = 1.0 - 1.0 / rho
+        assert abs(abs(w) - 1.0) < 1e-15
+        for n in (1, 2, 5, 11):
+            assert (1.0 - w**n).real >= -1e-15
