@@ -32,6 +32,32 @@ import mpmath as mp
 import signals_numerical_adapter as sna
 import sympy as sp
 
+# Canonical QG-<GROUP><NN> (01-99 per group) crosswalk from legacy QG-1..10 / QG-NS1..5 IDs.
+LEGACY_QG_CRITERIA_MAP: dict[str, str] = {
+    "QG-1": "QG-A01",
+    "QG-2": "QG-A02",
+    "QG-3": "QG-A03",
+    "QG-4": "QG-A04",
+    "QG-5": "QG-A05",
+    "QG-6": "QG-A06",
+    "QG-10": "QG-A07",
+    "QG-7": "QG-B01",
+    "QG-8": "QG-B02",
+    "QG-9": "QG-B03",
+    "QG-NS1": "QG-C01",
+    "QG-NS2": "QG-C02",
+    "QG-NS3": "QG-C03",
+    "QG-NS4": "QG-C04",
+    "QG-NS5": "QG-C05",
+}
+
+CANONICAL_QG_CRITERIA_GROUPS: dict[str, tuple[str, ...]] = {
+    "Group A": ("QG-A01", "QG-A02", "QG-A03", "QG-A04", "QG-A05", "QG-A06", "QG-A07"),
+    "Group B": ("QG-B01", "QG-B02", "QG-B03"),
+    "Group C": ("QG-C01", "QG-C02", "QG-C03", "QG-C04", "QG-C05"),
+    "Group D": ("QG-D01", "QG-D02", "QG-D03", "QG-D04"),
+}
+
 TEST_DATA_CITATIONS: dict[str, dict[str, str]] = {
     "donoghue_bjerrum_bohr": {
         "bibtex_keys": "donoghue1994general, bjerrumbohr2003quantum",
@@ -289,7 +315,7 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
     )
     results["sato_4party_tripartite_information_negative"] = float(i3_sym) < -0.109
 
-    # 18. QG-7 Superluminal (+1) vs Subluminal (-1) quartic dispersion exact group velocity
+    # 18. QG-B01 (legacy QG-7) Superluminal (+1) vs Subluminal (-1) quartic dispersion exact group velocity
     c0_s, k_s, kuv_s, sig_s = sp.symbols("c0_s k_s kuv_s sig_s", positive=True)
     omega_sup = sp.sqrt(c0_s**2 * k_s**2 * (1 + (k_s / kuv_s) ** 2))
     vg_sup_sq = sp.simplify(sp.diff(omega_sup, k_s) ** 2)

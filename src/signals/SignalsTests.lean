@@ -10402,4 +10402,12 @@ example (m2 : ℝ) (qInv : ℝ → ℝ) (c₁ c₂ x : ℝ)
     Signals.QuantumGravity.ContinuumDiracClosure.continuum_dirac_constant_lapse_commutes qInv c₁ c₂ x,
     Signals.QuantumGravity.ContinuumDiracClosure.diffeo_lie_bracket_jacobi X dX d2X Y dY d2Y Z dZ d2Z⟩
 
+/-- Compile-time bijection check for canonical `QGC-A01..A07` + `QGC-B01..B03` (`Group A` + `Group B`)
+and `Group D` (`QGC-D01..D04`) baseline scores. -/
+example (p : Signals.QuantumGravitySufficiency.QGSufficiencyProfile) :
+    p.score = p.groupAScore + p.groupBScore ∧
+      Signals.QuantumGravitySufficiency.classicalEHGroupDProfile.score = 0 ∧
+      Signals.QuantumGravitySufficiency.model17aGroupDProfile.score = 0 :=
+  ⟨p.score_eq_groupA_add_groupB, rfl, rfl⟩
+
 end SignalsTests

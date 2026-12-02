@@ -1978,32 +1978,112 @@ theorem schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
 
 /-! ## Section 11: Criteria-Group Decomposition (`Group A` / `Group B` / `Group C: QG-NS1..NS5`) & Sato Finite-Rank-$r$ Multipartite Entanglement Ceilings -/
 
-/-- Three-group classification of Quantum Gravity criteria:
-- `coreEmpiricalEftQuantum` (`Group A`: `QG-1`–`QG-6`, `QG-10`): horizon-agnostic experimental, EFT, spin-2, IR, & Fock/BMV tests;
-- `schwarzschildAnchoredClassicalGR` (`Group B`: `QG-7`, `QG-8`, `QG-9`): criteria formulated around classical GR diffeomorphism geometry, static Schwarzschild $A_S/(4\ell_P^2)$, and $r=0$ Schwarzschild singularity resolution;
-- `nonSchwarzschildRationalAlternative` (`Group C`: `QG-NS1`–`QG-NS5`): non-Schwarzschild criteria for Kerr/de Sitter exteriors, quasi-local/Wald/RG first-law entropy, $r_S$-free multipartite Hilbert unitarity, inner-horizon/nodal regularity, and falsifiable strong-field discriminators. -/
+/-- Four-group classification of Quantum Gravity sufficiency criteria (`QG-<GROUP><NN>`, `01`–`99` per group):
+- `coreEmpiricalEftQuantum` (`Group A`: `QGC-A01`–`QGC-A07`, legacy `QG-1`–`QG-6`, `QG-10`): horizon-agnostic experimental, EFT, spin-2, IR, & Fock/BMV tests;
+- `schwarzschildAnchoredClassicalGR` (`Group B`: `QGC-B01`–`QGC-B03`, legacy `QG-7`–`QG-9`): criteria formulated around classical GR diffeomorphism geometry, static Schwarzschild $A_S/(4\ell_P^2)$, and $r=0$ Schwarzschild singularity resolution;
+- `nonSchwarzschildRationalAlternative` (`Group C`: `QGC-C01`–`QGC-C05`, legacy `QG-NS1`–`QG-NS5`): non-Schwarzschild criteria for Kerr/de Sitter exteriors, quasi-local/Wald/RG first-law entropy, $r_S$-free multipartite Hilbert unitarity, inner-horizon/nodal regularity, and falsifiable strong-field discriminators;
+- `continuumNonPerturbativeMeasure` (`Group D`: `QGC-D01`–`QGC-D04`): continuum 4D non-perturbative Euclidean measure boundedness, OS reflection positivity / GNS reconstruction, continuum-limit $U_4^{\mathrm{cont}} \ne 0$ non-triviality, and continuum 4D quantum $[H(N_1), H(N_2)]$ closure. -/
 inductive QGCriteriaGroup
   | coreEmpiricalEftQuantum
   | schwarzschildAnchoredClassicalGR
   | nonSchwarzschildRationalAlternative
+  | continuumNonPerturbativeMeasure
   deriving DecidableEq, Repr
 
-/-- Non-Schwarzschild Rational Alternative criteria profile (`Group C`: `QG-NS1`–`QG-NS5`)
-replacing static Schwarzschild-anchored assumptions (`Group B`: `QG-7..9`) with physically
-observed, coordinate-independent, horizon-agnostic requirements. -/
+/-- Canonical `Group A` (`QGC-A01`–`QGC-A07`) & `Group B` (`QGC-B01`–`QGC-B03`) accessors
+preserving exact 1-to-1 compatibility with legacy `qg1`..`qg10` fields. -/
+def QGSufficiencyProfile.qgA01 (p : QGSufficiencyProfile) : Bool := p.qg1_classicalPPN
+def QGSufficiencyProfile.qgA02 (p : QGSufficiencyProfile) : Bool := p.qg2_equivalenceActiveMass
+def QGSufficiencyProfile.qgA03 (p : QGSufficiencyProfile) : Bool := p.qg3_unitarySpin2Soft
+def QGSufficiencyProfile.qgA04 (p : QGSufficiencyProfile) : Bool := p.qg4_donoghueOneLoopEFT
+def QGSufficiencyProfile.qgA05 (p : QGSufficiencyProfile) : Bool := p.qg5_uvCompleteAllLoop
+def QGSufficiencyProfile.qgA06 (p : QGSufficiencyProfile) : Bool := p.qg6_irSoftBMSFiniteness
+def QGSufficiencyProfile.qgA07 (p : QGSufficiencyProfile) : Bool := p.qg10_fockMatterBMV
+def QGSufficiencyProfile.qgB01 (p : QGSufficiencyProfile) : Bool := p.qg7_backgroundIndependent
+def QGSufficiencyProfile.qgB02 (p : QGSufficiencyProfile) : Bool := p.qg8_bhEntropyPageCurve
+def QGSufficiencyProfile.qgB03 (p : QGSufficiencyProfile) : Bool := p.qg9_singularityResolution
+
+/-- Score out of 7 on `Group A` (`QGC-A01`–`QGC-A07`). -/
+def QGSufficiencyProfile.groupAScore (p : QGSufficiencyProfile) : ℕ :=
+  boolScore p.qgA01 + boolScore p.qgA02 + boolScore p.qgA03 + boolScore p.qgA04 +
+    boolScore p.qgA05 + boolScore p.qgA06 + boolScore p.qgA07
+
+/-- Score out of 3 on legacy `Group B` (`QGC-B01`–`QGC-B03`). -/
+def QGSufficiencyProfile.groupBScore (p : QGSufficiencyProfile) : ℕ :=
+  boolScore p.qgB01 + boolScore p.qgB02 + boolScore p.qgB03
+
+/-- Exact bijection invariant: legacy 10-criterion score equals `groupAScore + groupBScore`. -/
+theorem QGSufficiencyProfile.score_eq_groupA_add_groupB (p : QGSufficiencyProfile) :
+    p.score = p.groupAScore + p.groupBScore := by
+  unfold score groupAScore groupBScore qgA01 qgA02 qgA03 qgA04 qgA05 qgA06 qgA07 qgB01 qgB02 qgB03
+  omega
+
+/-- Non-Schwarzschild Rational Alternative criteria profile (`Group C`: `QGC-C01`–`QGC-C05`,
+legacy `QG-NS1`–`QG-NS5`) replacing static Schwarzschild-anchored assumptions (`Group B`:
+`QGC-B01`–`QGC-B03`) with physically observed, coordinate-independent, horizon-agnostic requirements. -/
 structure NonSchwarzschildQGModelProfile where
   modelName : String
-  /-- `QG-NS1`: Local PPN + spinning Kerr multipoles + accelerating $\Lambda > 0$ Kottler–de Sitter embedding matching EHT $b_c \approx 2.598\,r_S$ & LVK spin-2 polarizations. -/
+  /-- `QGC-C01` (legacy `QG-NS1`): Local PPN + spinning Kerr multipoles + accelerating $\Lambda > 0$ Kottler–de Sitter embedding matching EHT $b_c \approx 2.598\,r_S$ & LVK spin-2 polarizations. -/
   qgNS1_kottlerKerrDynamicExterior : Bool
-  /-- `QG-NS2`: Quasi-local / Wald / regular-core / RG first-law consistency with derived UV/RG logarithmic correction beyond static $A_S/(4\ell_P^2)$. -/
+  /-- `QGC-C02` (legacy `QG-NS2`): Quasi-local / Wald / regular-core / RG first-law consistency with derived UV/RG logarithmic correction beyond static $A_S/(4\ell_P^2)$. -/
   qgNS2_quasiLocalFirstLawBeyondBH : Bool
-  /-- `QG-NS3`: $r_S$-free microscopic polarized Hilbert-space entropy & unitary bipartite/multipartite entanglement capacity. -/
+  /-- `QGC-C03` (legacy `QG-NS3`): $r_S$-free microscopic polarized Hilbert-space entropy & unitary bipartite/multipartite entanglement capacity. -/
   qgNS3_rSFreeHilbertMultipartiteUnitarity : Bool
-  /-- `QG-NS4`: Dynamical strong-field regularity free of both $r=0$ curvature blowup, Poisson–Israel $\kappa_->0$ mass inflation, and latent Bohmian $1/\rho_0^2$ nodal singularities. -/
+  /-- `QGC-C04` (legacy `QG-NS4`): Dynamical strong-field regularity free of both $r=0$ curvature blowup, Poisson–Israel $\kappa_->0$ mass inflation, and latent Bohmian $1/\rho_0^2$ nodal singularities. -/
   qgNS4_innerHorizonStabilityZeroBohmNodes : Bool
-  /-- `QG-NS5`: Quantitative falsifiable strong-field & laboratory discriminators (GW echoes, sub-1% `ALPHA-g`, `BMV`, crossed-laser $\eta_{\mathrm{act}}^\gamma$) separating analog BEC $T_H$ from $A/(4\ell_P^2)$. -/
+  /-- `QGC-C05` (legacy `QG-NS5`): Quantitative falsifiable strong-field & laboratory discriminators (GW echoes, sub-1% `ALPHA-g`, `BMV`, crossed-laser $\eta_{\mathrm{act}}^\gamma$) separating analog BEC $T_H$ from $A/(4\ell_P^2)$. -/
   qgNS5_falsifiableStrongFieldDiscriminators : Bool
   deriving DecidableEq, Repr
+
+/-- Canonical `Group C` (`QGC-C01`–`QGC-C05`) accessors preserving legacy `qgNS1`..`qgNS5` fields. -/
+def NonSchwarzschildQGModelProfile.qgC01 (p : NonSchwarzschildQGModelProfile) : Bool :=
+  p.qgNS1_kottlerKerrDynamicExterior
+def NonSchwarzschildQGModelProfile.qgC02 (p : NonSchwarzschildQGModelProfile) : Bool :=
+  p.qgNS2_quasiLocalFirstLawBeyondBH
+def NonSchwarzschildQGModelProfile.qgC03 (p : NonSchwarzschildQGModelProfile) : Bool :=
+  p.qgNS3_rSFreeHilbertMultipartiteUnitarity
+def NonSchwarzschildQGModelProfile.qgC04 (p : NonSchwarzschildQGModelProfile) : Bool :=
+  p.qgNS4_innerHorizonStabilityZeroBohmNodes
+def NonSchwarzschildQGModelProfile.qgC05 (p : NonSchwarzschildQGModelProfile) : Bool :=
+  p.qgNS5_falsifiableStrongFieldDiscriminators
+
+/-- Continuum 4D Non-Perturbative Measure & Constraint-Algebra profile (`Group D`: `QGC-D01`–`QGC-D04`). -/
+structure ContinuumMeasureQGProfile where
+  modelName : String
+  /-- `QGC-D01`: Euclidean action / measure boundedness (GHP conformal stabilization / Wetterich FRG). -/
+  qgD01_euclideanMeasureBoundedness : Bool
+  /-- `QGC-D02`: Osterwalder–Schrader reflection positivity & GNS physical Hilbert-space reconstruction. -/
+  qgD02_osReflectionPositivityGns : Bool
+  /-- `QGC-D03`: Continuum-limit ($a \to 0$) non-triviality ($U_4^{\mathrm{cont}} \ne 0$). -/
+  qgD03_continuumNonTrivialU4 : Bool
+  /-- `QGC-D04`: Continuum 4D quantum off-shell Dirac closure ($[H(N_1), H(N_2)] = D(S(N_1, N_2))$). -/
+  qgD04_continuumQuantumDiracClosure : Bool
+  deriving DecidableEq, Repr
+
+/-- Score out of 4 on `Group D` (`QGC-D01`–`QGC-D04`). -/
+def ContinuumMeasureQGProfile.score (p : ContinuumMeasureQGProfile) : ℕ :=
+  boolScore p.qgD01_euclideanMeasureBoundedness +
+    boolScore p.qgD02_osReflectionPositivityGns +
+    boolScore p.qgD03_continuumNonTrivialU4 +
+    boolScore p.qgD04_continuumQuantumDiracClosure
+
+/-- Unconditional baseline: neither classical Einstein–Hilbert nor current Model `17a`
+discharges all four `Group D` continuum non-perturbative measure/constraint gates yet (`0/4`
+unconditionally; model-level bridges live in `WetterichFRG`, `ContinuumOSReflection`,
+`EuclideanMeasureConstruction`, `NonGaussianOSMeasure`, and `ContinuumDiracClosure`). -/
+def classicalEHGroupDProfile : ContinuumMeasureQGProfile :=
+  { modelName := "Classical Einstein-Hilbert GR"
+    qgD01_euclideanMeasureBoundedness := false
+    qgD02_osReflectionPositivityGns := false
+    qgD03_continuumNonTrivialU4 := false
+    qgD04_continuumQuantumDiracClosure := false }
+
+def model17aGroupDProfile : ContinuumMeasureQGProfile :=
+  { modelName := "Turner Model 17a (Current Prototype — Continuum Gates Pending)"
+    qgD01_euclideanMeasureBoundedness := false
+    qgD02_osReflectionPositivityGns := false
+    qgD03_continuumNonTrivialU4 := false
+    qgD04_continuumQuantumDiracClosure := false }
 
 /-- Score out of 5 on the Non-Schwarzschild Rational Alternative criteria (`Group C`). -/
 def NonSchwarzschildQGModelProfile.score (p : NonSchwarzschildQGModelProfile) : Nat :=

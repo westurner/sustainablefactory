@@ -4,7 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Signals.SatoGrassmannian.DeterminantBundle
 
 /-!
-# Multi-Point Sato Superpositions (QG-NS3) & Triple-Root Aretakis Suppression (QG-NS4)
+# Multi-Point Sato Superpositions (`QGC-C03`) & Triple-Root Aretakis Suppression (`QGC-C04`)
 
 1. Proves that a 2-point coherent superposition of big-cell rank-2 Sato points
    `T₊ = diag(σ, σ)` and `T₋ = diag(-σ, -σ)` breaks the universal single-point

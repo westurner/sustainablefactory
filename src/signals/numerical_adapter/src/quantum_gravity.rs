@@ -1178,7 +1178,7 @@ pub fn evaluate_qg_sections_10_to_13_audit() -> QgSections10To13Audit {
     }
 }
 
-/// QG-NS3: Multi-point Sato superposition Gram-matrix & non-Gaussian covariance audit.
+/// QG-C03 (legacy QG-NS3): Multi-point Sato superposition Gram-matrix & non-Gaussian covariance audit.
 /// Evaluates `K = 2` big-cell rank-2 Sato points `T₊ = diag(σ, σ)` and `T₋ = diag(-σ, -σ)`.
 /// Returns `(overlap_det, cat_occupation, cat_covariance, gaussian_ceiling_violated)`.
 pub fn evaluate_sato_multipoint_nongaussian_audit(sigma: f64) -> (f64, f64, f64, bool) {
@@ -1206,7 +1206,7 @@ fn inner_extremal_f_and_df(r: f64, r_minus: f64, r_plus: f64) -> (f64, f64) {
     (f, df)
 }
 
-/// QG-NS4 Part 1: Linear s-wave (`ℓ = 0`) Aretakis transverse-derivative audit on
+/// QG-C04 (legacy QG-NS4) Part 1: Linear s-wave (`ℓ = 0`) Aretakis transverse-derivative audit on
 /// Model 17a's triple-root inner horizon `f_IE(r; r₋, r₊)`.
 /// Returns `(f_at_rm, df_at_rm, f3_coeff_at_rm, d2_phi_growth, d3_phi_at_vmax)`.
 pub fn evaluate_inner_extremal_aretakis_audit(
@@ -1229,7 +1229,7 @@ pub fn evaluate_inner_extremal_aretakis_audit(
     (f_rm, df_rm, f3_rm, d2_phi_growth, d3_phi_at_vmax)
 }
 
-/// QG-NS4 Part 2: Sub-extremal horizonless Hayward core light-ring & GW echo delay audit.
+/// QG-C04 (legacy QG-NS4) Part 2: Sub-extremal horizonless Hayward core light-ring & GW echo delay audit.
 /// Returns `(f_min, light_ring_count, r_outer_lr, echo_delay_lcore)`.
 pub fn evaluate_horizonless_light_ring_echo_audit(
     r_s: f64,

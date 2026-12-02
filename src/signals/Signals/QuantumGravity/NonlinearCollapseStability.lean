@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-!
-# 3+1D Nonlinear Backreacted Collapse & Quadrupole (`ℓ = 2`) Stability Model (`QG-NS4`)
+# 3+1D Nonlinear Backreacted Collapse & Quadrupole (`ℓ = 2`) Stability Model (`QGC-C04`)
 
 Formalizes the sharp stability dichotomy between standard Cauchy horizons (`κ₋ > 0`)
 and **Model `17a`** triple-root inner-extremal horizons (`κ₋ = 0`) under nonlinear
