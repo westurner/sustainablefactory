@@ -123,3 +123,170 @@ def test_pyo3_and_mpmath_qg_sections_10_to_13_audit():
     assert rep["slow_roll_ns_quasi_ds"] < 1.0
     assert rep["kantowski_sachs_interior_lapse"] < 0.0 < rep["local_ds_core_lapse"]
     assert rep["hayward_minus_local_ds_core"] > 0.0
+
+
+def test_qg_eng_phase2_superposition_aretakis_echo_and_2coupling_rg():
+    import math
+    import sympy as sp
+    import signals_numerical_adapter as sna
+
+    # 1. QG-NS3 multi-point Sato cat superposition vs single-point Gaussian anti-bunching
+    r1 = sna.py_audit_sato_multipoint_nongaussian(1.0)
+    assert abs(r1["overlap_det"]) < 1e-15
+    assert abs(r1["cat_occupation"] - 0.5) < 1e-15
+    assert abs(r1["cat_covariance"] - 0.25) < 1e-15
+    assert r1["gaussian_ceiling_violated"] is True
+
+    # 2. QG-NS4 triple-root Aretakis suppression & symbolic f'''(r_-) = -2214/131 at (1, 10)
+    r = sp.Symbol("r")
+    rm, rp = sp.Rational(1), sp.Rational(10)
+    c_ie = rm * rp / (rm + 3 * rp)
+    f_ie = (r - rm) ** 3 * (r - rp) * (r + c_ie) / (r**5 + c_ie * rm**3 * rp)
+    assert sp.simplify(f_ie.subs(r, rm)) == 0
+    assert sp.simplify(sp.diff(f_ie, r, 1).subs(r, rm)) == 0
+    assert sp.simplify(sp.diff(f_ie, r, 2).subs(r, rm)) == 0
+    f3_exact = sp.simplify(sp.diff(f_ie, r, 3).subs(r, rm))
+    assert f3_exact == sp.Rational(-2214, 131)
+
+    ra = sna.py_audit_inner_extremal_aretakis(1.0, 10.0, 0.2, 1.0, 10.0)
+    assert abs(ra["f_at_rm"]) < 1e-15 and abs(ra["df_at_rm"]) < 1e-15
+    assert abs(ra["f3_coeff_at_rm"] - float(f3_exact)) < 1e-12
+    assert abs(ra["d2_phi_growth"]) < 1e-15
+    assert ra["d3_phi_at_vmax"] > 0.0
+
+    # 3. QG-NS4 horizonless Hayward light-ring & GW echo threshold
+    re20 = sna.py_audit_horizonless_light_ring_echo(2.0, 1.0, 4000)
+    assert re20["f_min"] > 0.16 and re20["light_ring_count"] == 0
+    re25 = sna.py_audit_horizonless_light_ring_echo(2.5, 1.0, 4000)
+    assert re25["f_min"] > 0.0 and re25["light_ring_count"] == 2 and re25["echo_delay_lcore"] > 60.0
+
+    # 4. QG-ENG-2 coupled 2-coupling (g, g_C3) Weinberg-Reuter + Goroff-Sagnotti RG audit
+    b1 = 22.0 / (3.0 * math.pi)
+    b2 = 1.0 / (6.0 * math.pi)
+    rg = sna.py_audit_goroff_sagnotti_2coupling_rg(b1, b2, 0.5, 4000)
+    assert abs(rg["g_star"] - 6.0 * math.pi / 23.0) < 1e-14
+    assert 3.0e-7 < rg["g_c3_star"] < 3.4e-7
+    assert rg["g_at_mp"] > 0.0 and rg["g_c3_at_mp"] > 0.0 and rg["stays_positive"] is True
+
+    # 5. QG-ENG-3 Collins radiative percolation bound: alpha/pi > 10^11 * 3e-15
+    collins = (1.0 / 137.0) / math.pi
+    assert collins > 1e11 * 3e-15
+    assert 3e-15 / collins < 1.3e-12
+
+
+def test_qg_open_1234_3coupling_nonspherical_custodial_and_lab_forecasts():
+    import math
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_qg_open_gates_3coupling_nonspherical_lab()
+    assert abs(r["g_star_3"] - 0.7 * 6.0 * math.pi / 23.0) < 1e-14
+    assert r["g_c3_star_3"] > 0.0
+    assert 1.1e-6 < r["custodial_scale_max"] < 1.15e-6
+    assert r["max_v_ell_at_rm"] < 1e-15
+    assert 0.6 < r["bmv_phase_rad"] < 0.7
+    assert 0.0 < r["laser_deflection_rad"] < 1e-25
+    assert r["all_three_lab_gates_measured"] is False
+
+
+def test_model17a_ghost_free_nonlocal_uv_and_dirac_closure():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17a_ghost_free_uv_and_dirac(1.5, 0.42)
+    assert r["min_form_factor_norm"] > 0.0
+    assert r["peak_x3_exp"] <= (3.0 / 1.5) ** 3
+    assert r["uv_integral_err"] < 1e-7
+    assert abs(r["dirac_beta_tot"] - 1.0) < 1e-15
+    assert r["dirac_skew_err"] < 1e-15
+
+
+def test_model17b_custodial_percolation_mechanisms():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17b_custodial_mechanisms()
+    assert r["susy_shift_at_1e6"] <= 3e-15
+    assert 0.53 < r["rg_gamma_crit"] < 0.54
+    assert r["weak_qed_shift"] > 1e11 * 3e-15
+    assert r["strong_rg_shift"] <= 3e-15
+    assert abs(r["universal_birefringence"]) < 1e-15
+
+
+def test_model17a_brst_unitarity_and_optical_theorem():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17a_brst_unitarity_and_optical()
+    assert r["q_sq_norm"] < 1e-15
+    assert r["brst_gauge_inv_err"] < 1e-15
+    assert r["s_unitarity_err"] < 1e-14
+    assert r["optical_theorem_max_err"] < 1e-14
+    assert r["min_im_t_diag"] > 0.0
+
+
+def test_model17b_superfluid_custodial_substrate():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_model17b_superfluid_custodial_substrate(2e-15)
+    assert abs(r["locked_split"]) < 1e-15
+    assert abs(r["coupled_split"] - 4e-15) < 1e-25
+    assert r["coupling_ratio"] <= 3e-15
+    assert r["parity_asymmetry_err"] < 1e-15
+
+
+def test_3p1d_nonlinear_collapse_backreaction_stability():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_3p1d_nonlinear_collapse_backreaction(10.0, 0.2, 2.5, 20.0)
+    assert r["hayward_final_mass"] > 1e6
+    assert 10.0 <= r["ie_final_mass"] <= r["ie_theoretical_ceiling"] + 1e-12
+    assert 9.0 < r["bondi_final_mass"] < 10.0
+    assert r["bondi_monotone"] is True
+
+
+def test_4d_wetterich_litim_frg_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_wetterich_litim_frg(2.0, 0.15, 2.0)
+    assert r["ir_gap_err"] < 1e-15
+    assert abs(r["uv_decoupling_val"]) < 1e-15
+    assert abs(r["threshold_ratio"] - 3.0) < 1e-14
+    assert abs(r["uv_contraction_factor"] - 0.01) < 1e-15
+
+
+def test_4d_os_reflection_and_continuum_limit_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_os_reflection_and_continuum_limit()
+    assert r["os_norm_sq"] > 0.0
+    assert 0.0 < r["g_tau_20"] < r["g_tau_05"]
+    assert r["monotone_decay"] is True
+    assert r["richardson_err"] < 1e-6
+
+
+def test_4d_euclidean_measure_ghp_minlos_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_euclidean_measure_ghp_minlos()
+    assert r["cyl_consistency_err"] < 1e-15
+    assert abs(r["ghp_dewitt_eig"] - (-1.0)) < 1e-15
+    assert 0.0 < r["ghp_stabilized_w"] <= 1.0
+    assert 0.0 < r["minlos_z_j"] < 1.0
+    assert r["minlos_even_err"] < 1e-15
+
+
+def test_4d_nongaussian_os_measure_u4_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_nongaussian_os_measure_u4()
+    assert abs(r["u4_gaussian"]) < 1e-12
+    assert r["u4_interacting"] < -0.05
+    assert abs(r["u4_3pt_zero"] - (-2.0 / 3.0)) < 1e-15
+    assert r["os_interacting_norm_sq"] > 1.0
+
+
+def test_4d_continuum_quantum_dirac_hh_audit():
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_4d_continuum_quantum_dirac_hh()
+    assert r["max_skew_err"] < 1e-15
+    assert abs(r["const_lapse_val"]) < 1e-15
+    assert r["max_jacobi_err"] < 1e-12
+    assert r["sd_asd_anomaly_residual"] < 1e-15

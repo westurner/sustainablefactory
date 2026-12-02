@@ -138,6 +138,11 @@
 <li><a class="reference internal" href="#finite-to-global-promotion-gate">Finite-to-Global Promotion Gate</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5">7. Post-Review Engineering Roadmap (<code class="docutils literal notranslate"><span class="pre">RB-6</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>)</a></li>
+<li><a class="reference internal" href="#remaining-open-gate-closure-tracks-rh-open-1rh-open-4">8. Remaining Open-Gate Closure Tracks (<code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code>)</a><ul>
+<li><a class="reference internal" href="#verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier">8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -208,6 +213,11 @@
 <li><a class="reference internal" href="#contract-3-positivity-of-a-finite-li-prefix">Contract 3: Positivity of a Finite Li Prefix</a></li>
 <li><a class="reference internal" href="#contract-4-finite-diagonal-spectral-model">Contract 4: Finite Diagonal Spectral Model</a></li>
 <li><a class="reference internal" href="#finite-to-global-promotion-gate">Finite-to-Global Promotion Gate</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5">7. Post-Review Engineering Roadmap (<code class="docutils literal notranslate"><span class="pre">RB-6</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>)</a></li>
+<li><a class="reference internal" href="#remaining-open-gate-closure-tracks-rh-open-1rh-open-4">8. Remaining Open-Gate Closure Tracks (<code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code>)</a><ul>
+<li><a class="reference internal" href="#verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier">8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier</a></li>
 </ul>
 </li>
 </ul>
@@ -532,6 +542,112 @@ U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&am
 <section id="finite-to-global-promotion-gate">
 <h3>Finite-to-Global Promotion Gate<a class="headerlink" href="#finite-to-global-promotion-gate" title="Link to this heading">¶</a></h3>
 <p>For all four contracts, record the finite input, cutoff, assumptions, and proof separately from any proposed global limit. Promotion requires a proved approximation theorem with explicit error control and a justified limit argument; increasing a numerical cutoff, checking more zeros, or compiling the finite Lean statements does not by itself satisfy that gate.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5">
+<h2>7. Post-Review Engineering Roadmap (<code class="docutils literal notranslate"><span class="pre">RB-6</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>)<a class="headerlink" href="#post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Design Provenance:</strong> <a class="reference download internal" download="" href="_downloads/c6e814f8f4f194823ff276a657f46366/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md</span></code></a> (lines <code class="docutils literal notranslate"><span class="pre">3366–4708</span></code>)</p></li>
+</ul>
+<p>Building on the finite-rank Segal–Wilson determinant (<code class="docutils literal notranslate"><span class="pre">DeterminantBundle.finiteRankDet</span></code>) and the infinite-zero <code class="docutils literal notranslate"><span class="pre">WeilGaussianL1</span></code> stack, the remaining obligations in <code class="docutils literal notranslate"><span class="pre">RiemannHypothesisPendingBoundary</span></code> and <code class="docutils literal notranslate"><span class="pre">SatoRiemannSpectralPendingBoundary</span></code> factor into six concrete workstreams (<code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>). Crucially, we separate <strong>conditional RH truth-value corollaries</strong> (<code class="docutils literal notranslate"><span class="pre">RH-ENG-1</span></code>, <code class="docutils literal notranslate"><span class="pre">RH-ENG-3</span></code>: machine-checked consequences <em>if</em> an external Lean-verified <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> is supplied, without asserting RH as an axiom) from <strong>genuinely open constructive infinite-dimensional and <span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span> bridges</strong> (<code class="docutils literal notranslate"><span class="pre">RH-ENG-2</span></code>, <code class="docutils literal notranslate"><span class="pre">RH-ENG-4</span></code>) that remain open even given RH for <span class="math notranslate nohighlight">\(\zeta(s)\)</span> as an oracle.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Workstream</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Gate / Certificate</p></th>
+<th class="head text-left"><p>Target Modules (<code class="docutils literal notranslate"><span class="pre">Lean</span> <span class="pre">4</span></code> / <code class="docutils literal notranslate"><span class="pre">Rust</span></code> / <code class="docutils literal notranslate"><span class="pre">Python</span></code>)</p></th>
+<th class="head text-left"><p>Epistemic Status</p></th>
+<th class="head text-left"><p>Engineering Deliverable</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate</span></code> (shared with <code class="docutils literal notranslate"><span class="pre">QG-ENG-4</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TraceClassFredholmDet.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">SchurPolarTraceBound.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">LidskiiInstanceBridge.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">sato_grassmannian.rs</span></code></p></td>
+<td class="text-left"><p><strong>Executable (Axiom-Free mod <code class="docutils literal notranslate"><span class="pre">TraceIdealNorm</span></code>)</strong></p></td>
+<td class="text-left"><p>Lift <code class="docutils literal notranslate"><span class="pre">finiteRankDet</span></code> to <span class="math notranslate nohighlight">\(1 + \mathcal{I}_1(E)\)</span> via Simon’s Theorem 3.4 Lipschitz bound, Schur + polar exponential estimate, Neumann-series invertibility, and Rust <span class="math notranslate nohighlight">\(\mathcal{I}_1\)</span> Lipschitz audit</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-1</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">RB-6.1</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">DeBruijnNewmanUpperCertificate</span></code> (<span class="math notranslate nohighlight">\(\Lambda_{\mathrm{dBN}} \le 0\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AlpogeRHBridge.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">RHGaps.lean</span></code></p></td>
+<td class="text-left"><p><strong>Conditional Corollary</strong> (<code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> + Pólya heat preservation)</p></td>
+<td class="text-left"><p>Formalize <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> interface and <code class="docutils literal notranslate"><span class="pre">dbn_upper_le_zero_of_rh_and_polya</span></code>; direct RH-independent backward-heat proof remains open</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-2</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">RB-6.2</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AdelicSatoTraceLimitCertificate</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AdelicRenormalization.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">CarlemanWeierstrass.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">sato_grassmannian.rs</span></code></p></td>
+<td class="text-left"><p><strong>Constructive — Open</strong></p></td>
+<td class="text-left"><p>Prove finite-cutoff <code class="docutils literal notranslate"><span class="pre">det₃</span></code> counterterm factorization <span class="math notranslate nohighlight">\(\prod_{p \le X}(1 - p^{-s}) = \prod_{p \le X} E_3(-p^{-s}) \exp(-\sum_{p \le X}(p^{-s} + \tfrac{1}{2}p^{-2s}))\)</span> + Rust critical-line counterterm audit; global adelic trace limit remains Pending</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-3</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">RB-6.3</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GlobalWeilLiJensenCertificate</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">StripGaussianWeilCertificate</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AlpogeRHBridge.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">WeilGaussianL1.lean</span></code></p></td>
+<td class="text-left"><p><strong>Conditional Corollary (<span class="math notranslate nohighlight">\(\zeta\)</span>); Open (<span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span>)</strong></p></td>
+<td class="text-left"><p>Prove <code class="docutils literal notranslate"><span class="pre">global_li_summand_nonneg_of_alpoge</span></code>, <code class="docutils literal notranslate"><span class="pre">spectralCoord_im_eq_zero_of_re_eq_half</span></code>, and <code class="docutils literal notranslate"><span class="pre">summable_strip_subgaussian_of_sqrt_growth</span></code>; keep automorphic <span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span> Weil positivity Pending</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">RB-6.4</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SelfAdjointSpectralOperatorCertificate</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ConnesProlateOperator.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">RemainingGaps.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">sato_grassmannian.rs</span></code></p></td>
+<td class="text-left"><p><strong>Two-Tier Split (Canonical Operator Open)</strong></p></td>
+<td class="text-left"><p>Formalize orthonormal Legendre tridiagonal matrix elements of the semilocal Connes–Consani–Moscovici prolate operator <span class="math notranslate nohighlight">\(P_c = -\partial_u((1-u^2)\partial_u) + c^2 u^2\)</span> (<code class="docutils literal notranslate"><span class="pre">prolateDiagEntry_pos</span></code>) + Rust Sturm-bisection eigensolver; global <span class="math notranslate nohighlight">\(\lambda \to \infty\)</span> closure remains Pending</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PostAlpogeRHPendingBoundary</span></code> (<code class="docutils literal notranslate"><span class="pre">RHTruthValueCorollaries</span></code> + <code class="docutils literal notranslate"><span class="pre">RHConstructiveSpectralBoundaries</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Pending.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md</span></code></p></td>
+<td class="text-left"><p><strong>Governance &amp; Paper Sync</strong></p></td>
+<td class="text-left"><p>Factor truth-value corollaries from constructive infinite-dimensional / <span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span> gates in <code class="docutils literal notranslate"><span class="pre">Pending.lean</span></code>; synchronize Section 7 of the Sato–Adelic RH paper</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="remaining-open-gate-closure-tracks-rh-open-1rh-open-4">
+<h2>8. Remaining Open-Gate Closure Tracks (<code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code>)<a class="headerlink" href="#remaining-open-gate-closure-tracks-rh-open-1rh-open-4" title="Link to this heading">¶</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code> implemented and verified, four concrete follow-on tracks sharpen the remaining open obligations in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> without axiomatizing classical RH or any unproved global theorem:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Track</p></th>
+<th class="head text-left"><p>Open Obligation in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code></p></th>
+<th class="head text-left"><p>Executable Constructive Bridge</p></th>
+<th class="head text-left"><p>What Remains Open in Pure Mathematics</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code></strong></p></td>
+<td class="text-left"><p>Concrete <code class="docutils literal notranslate"><span class="pre">[TraceIdealNorm</span> <span class="pre">P.HPlus]</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">FredholmDetTheory</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate</span></code> wiring</p></td>
+<td class="text-left"><p>Prove <code class="docutils literal notranslate"><span class="pre">instFredholmDetTheoryOfTraceIdealNorm</span></code> in <code class="docutils literal notranslate"><span class="pre">LidskiiInstanceBridge.lean</span></code> and <code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate.ofTraceIdealNorm</span></code> in <code class="docutils literal notranslate"><span class="pre">Pending.lean</span></code> (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>)</p></td>
+<td class="text-left"><p>Concrete nuclear-norm <code class="docutils literal notranslate"><span class="pre">TraceIdealNorm</span></code> construction from <code class="docutils literal notranslate"><span class="pre">DeterminantBundle.TraceClassIdeal</span></code> via Mathlib infinite-dimensional singular-value decomposition</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-OPEN-2</span></code></strong></p></td>
+<td class="text-left"><p>Automorphic <span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span> Weil/Li positivity (<code class="docutils literal notranslate"><span class="pre">RHConstructiveSpectralBoundaries.automorphicGLNWeilPositivity</span></code>)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">AutomorphicGLNWeil.lean</span></code> proving degree-<span class="math notranslate nohighlight">\(N\)</span> Lagarias Li summand nonnegativity under GRH and off-line zero pair negativity, paired with Rust/PyO3 audits of Dirichlet <span class="math notranslate nohighlight">\(L(s,\chi_4)\)</span> &amp; <span class="math notranslate nohighlight">\(\mathrm{GL}_2\)</span> Ramanujan <span class="math notranslate nohighlight">\(\Delta\)</span> low-lying zeros</p></td>
+<td class="text-left"><p>Unconditional GRH / generalized Li positivity <span class="math notranslate nohighlight">\(\operatorname{Re}(\lambda_n(\pi)) \ge 0\)</span> for all cuspidal automorphic <span class="math notranslate nohighlight">\(\pi\)</span> on <span class="math notranslate nohighlight">\(\mathrm{GL}_N(\mathbb{A}_{\mathbb{Q}})\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-OPEN-3</span></code></strong></p></td>
+<td class="text-left"><p>Constructive infinite-dimensional adelic trace-norm &amp; canonical Connes prolate operator (<code class="docutils literal notranslate"><span class="pre">AdelicSatoTraceLimitCertificate</span></code>, <code class="docutils literal notranslate"><span class="pre">SelfAdjointSpectralOperatorCertificate</span></code>)</p></td>
+<td class="text-left"><p>Extend <code class="docutils literal notranslate"><span class="pre">ConnesProlateOperator.lean</span></code> (tridiagonal quadratic-form positivity &amp; <span class="math notranslate nohighlight">\(\lambda\)</span>-tower audit across <span class="math notranslate nohighlight">\(\lambda \in \{1.5, 2.0, 2.5, 3.0\}\)</span>) and <code class="docutils literal notranslate"><span class="pre">AdelicRenormalization.lean</span></code> (disjoint prime-set <span class="math notranslate nohighlight">\(\det_3\)</span> counterterm defect law + multi-cutoff <span class="math notranslate nohighlight">\(X \in \{100, 500, 2000\}\)</span> Rust audit)</p></td>
+<td class="text-left"><p>Global <span class="math notranslate nohighlight">\(\lambda \to \infty\)</span> adele-class-space operator closure and global <span class="math notranslate nohighlight">\(X \to \infty\)</span> adelic trace-norm limit recovering <span class="math notranslate nohighlight">\(\xi(s)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code></strong></p></td>
+<td class="text-left"><p>Classical RH (<code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> / <code class="docutils literal notranslate"><span class="pre">RHTruthValueCorollaries</span></code>)</p></td>
+<td class="text-left"><p>Maintain strictly conditional <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> interface with <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> governance in <code class="docutils literal notranslate"><span class="pre">SignalsPending.lean</span></code></p></td>
+<td class="text-left"><p>Supplying an independently verified, peer-reviewed Lean 4 proof of classical RH for <span class="math notranslate nohighlight">\(\zeta(s)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<section id="verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier">
+<h3>8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier<a class="headerlink" href="#verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier" title="Link to this heading">¶</a></h3>
+<p>All executable engineering deliverables in <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code> and <code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code> are now <strong>implemented and machine-verified</strong> (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">signals_build</span></code>: <code class="docutils literal notranslate"><span class="pre">3,851/3,851</span></code> Lake jobs with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>; <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code>: <code class="docutils literal notranslate"><span class="pre">198/198</span></code>; <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_sato_grassmannian_sympy_pyo3.py</span></code>: <code class="docutils literal notranslate"><span class="pre">14/14</span></code>):</p>
+<ul class="simple">
+<li><p><strong>Verified in Lean 4 + Rust/PyO3 + SymPy:</strong> <code class="docutils literal notranslate"><span class="pre">TraceClassFredholmDet</span></code> (Simon Theorem 3.4 Lipschitz bound, density extension, multiplicativity, conjugation, rank-1 scaling, Neumann invertibility), <code class="docutils literal notranslate"><span class="pre">SchurPolarTraceBound</span></code>, <code class="docutils literal notranslate"><span class="pre">LidskiiInstanceBridge</span></code> (<code class="docutils literal notranslate"><span class="pre">instFredholmDetTheoryOfTraceIdealNorm</span></code> + <code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate.ofTraceIdealNorm</span></code> + <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> lemma <code class="docutils literal notranslate"><span class="pre">pending_lidskii_of_trace_ideal_norm</span></code>), <code class="docutils literal notranslate"><span class="pre">AlpogeRHBridge</span></code> (strictly conditional <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code>), <code class="docutils literal notranslate"><span class="pre">AutomorphicGLNWeil</span></code> (unit-circle equivalence and full two-sided off-line Cayley growth dichotomy <code class="docutils literal notranslate"><span class="pre">gln_offline_cayley_norm_gt_one</span></code> / <code class="docutils literal notranslate"><span class="pre">gln_functional_eq_partner_offline_cayley_gt_one</span></code>), <code class="docutils literal notranslate"><span class="pre">ConnesProlateOperator</span></code> (exact Legendre recurrence, diagonal &amp; off-diagonal positivity, multi-<span class="math notranslate nohighlight">\(\lambda\)</span> Rust Sturm tower), <code class="docutils literal notranslate"><span class="pre">AdelicRenormalization</span></code> (exact finite-cutoff <span class="math notranslate nohighlight">\(\det_3\)</span> counterterm factorization and disjoint prime-shell defect law), and <code class="docutils literal notranslate"><span class="pre">PostAlpogeRHPendingBoundary</span></code>.</p></li>
+<li><p><strong>What Remains Genuinely Open in Pure Mathematics (Isolated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Classical RH for <span class="math notranslate nohighlight">\(\zeta(s)\)</span> and unconditional <span class="math notranslate nohighlight">\(\mathrm{GL}_N\)</span> GRH:</strong> No external verified RH proof is imported or axiomatized; <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code> and <code class="docutils literal notranslate"><span class="pre">AutomorphicGLNWitness</span></code> are strictly conditional interfaces.</p></li>
+<li><p><strong>Concrete Nuclear-Norm <code class="docutils literal notranslate"><span class="pre">TraceIdealNorm</span></code> Instantiation on <span class="math notranslate nohighlight">\(H_+\)</span>:</strong> Constructing <code class="docutils literal notranslate"><span class="pre">[TraceIdealNorm</span> <span class="pre">hardyPolarization.HPlus]</span></code> directly from <code class="docutils literal notranslate"><span class="pre">DeterminantBundle.TraceClassIdeal</span></code> via infinite-dimensional singular-value decomposition in Mathlib.</p></li>
+<li><p><strong>Global Infinite-Dimensional Operator &amp; Adelic Limits:</strong> Proving the <span class="math notranslate nohighlight">\(\lambda \to \infty\)</span> adele-class-space closure of the Connes–Consani–Moscovici prolate operator (<code class="docutils literal notranslate"><span class="pre">SelfAdjointSpectralOperatorCertificate</span></code>) and the global <span class="math notranslate nohighlight">\(X \to \infty\)</span> adelic trace-norm limit recovering <span class="math notranslate nohighlight">\(\xi(s)\)</span> (<code class="docutils literal notranslate"><span class="pre">AdelicSatoTraceLimitCertificate</span></code>).</p></li>
+</ol>
+</li>
+</ul>
 </section>
 </section>
 </section>

@@ -186,3 +186,74 @@ def test_pyo3_plabic_grkn_arbitrary_n_soliton_solver():
             [-1.0, 0.0, 1.0, 2.0],
             [[0.0, 1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
         )
+
+
+def test_trace_class_fredholm_det_simon_lipschitz_and_qes_turnover():
+    """Verify RH-ENG-0 / QG-ENG-4 Simon Theorem 3.4 Lipschitz bound and QES Page turnover."""
+    import sympy as sp
+
+    for beta, n_low, n_high in [(0.5, 10, 40), (1.0, 5, 30), (0.25, 20, 60)]:
+        r = sna.py_audit_trace_class_lipschitz(beta, n_low, n_high)
+        assert 0.0 < r["det_high"] < 1.0
+        assert 0.0 < r["lhs_diff"] <= r["rhs_simon_bound"]
+        assert 0.0 < r["bound_ratio"] <= 1.0
+        # Cross-check against direct Python product
+        det_lo = math.prod(1.0 - math.exp(-beta * k) for k in range(1, n_low + 1))
+        det_hi = math.prod(1.0 - math.exp(-beta * k) for k in range(1, n_high + 1))
+        assert abs(r["det_high"] - det_hi) < 1e-14
+        assert abs(r["lhs_diff"] - abs(det_hi - det_lo)) < 1e-14
+
+    # Symbolic QES Page turnover identity: S_no_island(u_Page) == S_island(u_Page) == beta/(1+beta)
+    beta_rad = sp.Symbol("beta_rad", positive=True)
+    u_page = 1 - (beta_rad / (1 + beta_rad)) ** sp.Rational(3, 2)
+    s_island = (1 - u_page) ** sp.Rational(2, 3)
+    s_no_island = beta_rad * (1 - (1 - u_page) ** sp.Rational(2, 3))
+    target = beta_rad / (1 + beta_rad)
+    assert sp.simplify(s_island - target) == 0
+    assert sp.simplify(s_no_island - target) == 0
+    assert abs(float(u_page.subs(beta_rad, 1.4847)) - 0.538101) < 1e-5
+    assert abs(float(target.subs(beta_rad, 1.4847)) - 0.597537) < 1e-5
+
+
+def test_rh_eng_1234_connes_prolate_and_adelic_det3_counterterm():
+    """Verify RH-ENG-2 det_3 counterterm factorization and RH-ENG-4 Connes prolate operator."""
+    import sympy as sp
+
+    # 1. Symbolic Legendre u^2 diagonal identity: alpha_m^2 + alpha_{m-1}^2 == (2m^2+2m-1)/((2m-1)(2m+3))
+    m = sp.Symbol("m", integer=True, positive=True)
+    alpha_m_sq = (m + 1) ** 2 / ((2 * m + 1) * (2 * m + 3))
+    alpha_prev_sq = m**2 / ((2 * m - 1) * (2 * m + 1))
+    u2_diag = (2 * m**2 + 2 * m - 1) / ((2 * m - 1) * (2 * m + 3))
+    assert sp.simplify(alpha_m_sq + alpha_prev_sq - u2_diag) == 0
+
+    # 2. Rust Sturm-sequence bisection eigensolver for Connes prolate operator at lambda = 2.0
+    rp = sna.py_audit_connes_prolate_even_ground_pair(2.0, 24)
+    assert abs(rp["c_param"] - 8.0 * math.pi) < 1e-12
+    assert 24.3 < rp["e0_prolate"] < 24.45
+    assert rp["e0_prolate"] < rp["e1_prolate"]
+    assert abs(rp["e0_prolate"] - rp["ho_ground_approx"]) < 0.05
+
+    # 3. Rust finite-cutoff det_3 counterterm renormalization on critical line at first zeta zero
+    rd = sna.py_audit_adelic_det3_counterterm(0.5, 14.134725141734695, 200)
+    assert rd["n_primes"] == 46
+    assert rd["euler_norm"] > 0.0 and rd["det3_norm"] > 0.0
+    assert rd["recon_err"] < 1e-13
+    # Modulus isolation: |Euler| == |det_3| * exp(-Re(counterterm))
+    assert abs(rd["euler_norm"] - rd["det3_norm"] * math.exp(-rd["counterterm_re"])) < 1e-13
+
+    # 4. Critical-line Li summand nonnegativity check (RH-ENG-3)
+    for gamma in (14.134725141734695, 21.022039638771555, 25.010857580145688):
+        rho = complex(0.5, gamma)
+        w = 1.0 - 1.0 / rho
+        assert abs(abs(w) - 1.0) < 1e-15
+        for n in (1, 2, 5, 11):
+            assert (1.0 - w**n).real >= -1e-15
+
+
+def test_rh_open_123_gln_li_prolate_lambda_tower_and_det3_shells():
+    """Verify RH-OPEN-2 automorphic GL_N Li bounds & RH-OPEN-3 prolate lambda-tower / det_3 shells."""
+    r = sna.py_audit_gln_li_and_prolate_lambda_tower()
+    assert r["min_critical_li_re"] >= -1e-14
+    assert r["offline_cayley_norm"] > 1.0
+    assert r["prolate_ho_err_lam30"] < r["prolate_ho_err_lam15"]
+    assert r["max_det3_recon_err"] < 1e-12

@@ -206131,6 +206131,20 @@
           },
           {
             "ids": [
+              "phase-2-qg-open-1qg-open-4-verification-summary-vs-genuinely-open-frontier"
+            ],
+            "level": 2,
+            "title": "8.1 Phase 2 & QG-OPEN-1\u2013QG-OPEN-4 Verification Summary vs. Genuinely Open Frontier"
+          },
+          {
+            "ids": [
+              "comparative-assessment-4d-einsteinhilbert-vs-quadratic-gravity-r-2-c-2-stelle-turok-vs-madelung-qfim-covariant-model-17a"
+            ],
+            "level": 2,
+            "title": "8.2 Comparative Assessment: 4D Einstein\u2013Hilbert vs. Quadratic Gravity (R^2 + C^2, Stelle/Turok) vs. Madelung + QFIM & Covariant Model 17a"
+          },
+          {
+            "ids": [
               "scholarly-references-provenance-metadata"
             ],
             "level": 2,
@@ -207014,6 +207028,20 @@
             ],
             "level": 2,
             "title": "6. Tri-Language Numerical Verification (mpmath 40\u201380-Digit vs. Rust/PyO3)"
+          },
+          {
+            "ids": [
+              "open-millennium-problem-axiom-boundary-signals-pending"
+            ],
+            "level": 2,
+            "title": "7. Open Millennium-Problem & Axiom Boundary (Signals.Pending)"
+          },
+          {
+            "ids": [
+              "verified-rh-open-1rh-open-4-bridges-vs-genuinely-open-pure-mathematics-frontier"
+            ],
+            "level": 3,
+            "title": "7.1 Verified RH-OPEN-1\u2013RH-OPEN-4 Bridges vs. Genuinely Open Pure-Mathematics Frontier"
           },
           {
             "ids": [
@@ -211248,6 +211276,20 @@
           },
           {
             "ids": [
+              "qg-open-1qg-open-4-remaining-open-gate-closure-tracks"
+            ],
+            "level": 3,
+            "title": "QG-OPEN-1\u2013QG-OPEN-4: Remaining Open-Gate Closure Tracks"
+          },
+          {
+            "ids": [
+              "verified-implementation-status-vs-genuinely-open-non-perturbative-physics-experimental-frontier"
+            ],
+            "level": 3,
+            "title": "2.2 Verified Implementation Status vs. Genuinely Open Non-Perturbative Physics & Experimental Frontier"
+          },
+          {
+            "ids": [
               "acceptance-checklist-verification-commands"
             ],
             "level": 2,
@@ -211890,6 +211932,27 @@
             ],
             "level": 3,
             "title": "Finite-to-Global Promotion Gate"
+          },
+          {
+            "ids": [
+              "post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5"
+            ],
+            "level": 2,
+            "title": "7. Post-Review Engineering Roadmap (RB-6 \\to RH-ENG-0\u2013RH-ENG-5)"
+          },
+          {
+            "ids": [
+              "remaining-open-gate-closure-tracks-rh-open-1rh-open-4"
+            ],
+            "level": 2,
+            "title": "8. Remaining Open-Gate Closure Tracks (RH-OPEN-1\u2013RH-OPEN-4)"
+          },
+          {
+            "ids": [
+              "verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier"
+            ],
+            "level": 3,
+            "title": "8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier"
           }
         ]
       },

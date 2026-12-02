@@ -33,6 +33,7 @@ import Signals.Photoelectric
 import Signals.Proca
 import Signals.Propagation
 import Signals.QuantumCausalInference
+import Signals.QuantumGravity.Model17bCustodialSuppression
 import Signals.QuantumGravitySufficiency
 import Signals.QuantumTrajectories
 import Signals.RiemannSpectral
@@ -11981,5 +11982,121 @@ theorem shg_opa_iodine_lhat_heatpump_pending_bounds
       hHpbh.heatDeliveredWatts ≤ hHpbh.coldHeatExtractedWatts + hHpbh.totalDrivePowerWatts :=
   ⟨hBat.nernstBoundRespected, hBat.chargeTransferYield_le_one,
     hLhat.opaPowerConservation, hHpbh.carnotHeatingBound, hHpbh.firstLawThermalLedger⟩
+
+/-! ### `RH-ENG-5` & `QG-ENG-6`: Unified Post-Review RH & Model `17a`/`17b` Gate Governance -/
+
+/-- Model `17a` (Covariant, No-DDF) background-independence & anomaly-freedom gate:
+diagonal SD/ASD Schwinger cocycle cancellation is proved constructively in
+`Signals.QuantumGravity.TwistorAnomalySplit`; off-shell Dirac hypersurface-deformation
+closure `[H(N₁), H(N₂)] = iℏ D(N⃗)` on `Gr_ℂ(2,4) × Gr_ℂ(2,4)ⱽ` remains the open
+non-perturbative obligation. -/
+structure Model17aCovariantTwistorCertificate where
+  holonomyFluxAlgebraClosed : Prop
+  offShellDiracHypersurfaceAnomalyFree : Prop
+  proof_holonomy : holonomyFluxAlgebraClosed
+  proof_dirac : offShellDiracHypersurfaceAnomalyFree
+
+/-- Model `17b` (Preferred-Frame `DDF` Analog) custodial-symmetry gate:
+requires an explicit radiative-percolation suppression mechanism `ε_cust < 1.3 × 10⁻¹²`
+protecting GW170817 and PPN `α₁, α₂` from `ξ_φ ≲ ℓ_P` quartic Bogoliubov dispersion
+(`Signals.QuantumGravity.TwistorAnomalySplit.model17b_custodial_suppression_upper_bound`). -/
+structure Model17bCollinsCustodialGate where
+  epsCust : ℝ
+  epsCust_nonneg : 0 ≤ epsCust
+  percolationSuppressed : epsCust * ((1 / 137 : ℝ) / Real.pi) ≤ 3e-15
+  ppnAlpha12Suppressed : Prop
+  proof_ppn : ppnAlpha12Suppressed
+
+/-- Combined Model `17a`/`17b` twistor & Lorentz governance gate (`QG-ENG-3`):
+covariant `17a` is separated from preferred-frame `17b` (optional custodial gate). -/
+structure Model17TwistorGovernanceGate where
+  covariant17a : Model17aCovariantTwistorCertificate
+  analog17b : Option Model17bCollinsCustodialGate
+
+/-- Conditional RH truth-value corollary gates (`RH-ENG-1`, `RH-ENG-3`):
+discharged conditionally if an external Lean-verified `AlpogeRHWitness` is supplied
+via `Signals.SatoGrassmannian.AlpogeRHBridge`; classical RH itself remains open in
+`Signals.Pending` without such an external witness. -/
+structure RHTruthValueCorollaries where
+  dbnUpper : DeBruijnNewmanUpperCertificate
+  stripGaussianWeil : StripGaussianWeilCertificate
+  globalLiPositivity : Prop
+  proof_li : globalLiPositivity
+
+/-- Constructive infinite-dimensional & automorphic `GL_N` bridges
+(`RH-ENG-2`, `RH-ENG-3 GL_N`, `RH-ENG-4`): remain genuinely open even when RH for
+`ζ(s)` is assumed as an oracle. -/
+structure RHConstructiveSpectralBoundaries (H : Type)
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+  adelicSatoTraceLimit : AdelicSatoTraceLimitCertificate H
+  canonicalConnesOperator : SelfAdjointSpectralOperatorCertificate H
+  automorphicGLNWeilPositivity : Prop
+  proof_gln : automorphicGLNWeilPositivity
+
+/-- Factored RH pending boundary separating conditional truth-value corollaries
+(`RH-ENG-1`, `RH-ENG-3`) from genuinely open constructive infinite-dimensional &
+`GL_N` gates (`RH-ENG-2`, `RH-ENG-4`). -/
+structure PostAlpogeRHPendingBoundary (H : Type)
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+  truthCorollaries : RHTruthValueCorollaries
+  constructiveBridges : RHConstructiveSpectralBoundaries H
+
+/-- Governance witness certifying that supplying the trace-class Lidskii bundle,
+factored RH boundary, and Model `17a`/`17b` twistor governance gate witnesses all
+three open obligations without asserting them unconditionally. -/
+theorem post_alpoge_and_lidskii_reduce_open_obligations
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (lidskii : LidskiiFredholmDetCertificate)
+    (rhPost : PostAlpogeRHPendingBoundary H)
+    (twistor17 : Model17TwistorGovernanceGate) :
+    Nonempty LidskiiFredholmDetCertificate ∧
+    Nonempty (PostAlpogeRHPendingBoundary H) ∧
+    Nonempty Model17TwistorGovernanceGate :=
+  ⟨⟨lidskii⟩, ⟨rhPost⟩, ⟨twistor17⟩⟩
+
+/-- **RH-OPEN-1 Constructive Builder:** Any `[TraceIdealNorm hardyPolarization.HPlus]`
+containing `TraceClassIdeal` constructively builds a complete `LidskiiFredholmDetCertificate`
+via `LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm`. -/
+noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
+    [Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization.HPlus]
+    (hSub : ∀ T ∈ Signals.SatoGrassmannian.DeterminantBundle.TraceClassIdeal
+        Signals.SatoGrassmannian.CircleL2.hardyPolarization
+        Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+        Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis,
+      Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm.IsTraceClass T)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    LidskiiFredholmDetCertificate where
+  instDet :=
+    Signals.SatoGrassmannian.LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm
+      Signals.SatoGrassmannian.CircleL2.hardyPolarization
+      Signals.SatoGrassmannian.SchwingerCocycle.hardyPlusBasis
+      Signals.SatoGrassmannian.SegalWilsonGr24.hardyMinusBasis
+      hSub
+  v := v
+  w := w
+  hp23 := hp23
+  t1 := t1
+  t2 := t2
+  t3 := t3
+  lidskiiConstructed := True
+  lidskiiConstructed_holds := trivial
+
+/-- **Model `17b` Constructive Builder:** Any SUSY custodial scale ratio `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`
+paired with an explicit PPN `α₁, α₂` custodial proof constructs a valid `Model17bCollinsCustodialGate`
+via `Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817`. -/
+noncomputable def Model17bCollinsCustodialGate.ofSusyScale
+    {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6)
+    (ppnProp : Prop) (hPpn : ppnProp) :
+    Model17bCollinsCustodialGate where
+  epsCust := r ^ 2
+  epsCust_nonneg := sq_nonneg r
+  percolationSuppressed :=
+    Signals.QuantumGravity.Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817
+      hr0 hr_le
+  ppnAlpha12Suppressed := ppnProp
+  proof_ppn := hPpn
 
 end Signals.Pending

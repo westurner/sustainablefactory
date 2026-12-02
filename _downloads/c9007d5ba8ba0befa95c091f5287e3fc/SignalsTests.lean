@@ -10274,4 +10274,132 @@ example (m_num s_in q_c p_drive : ℝ) :
     h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2.2.2.1⟩
 
+/-- Compile-time regression checks for `RH-ENG-0..4`, `RH-OPEN-1..3`, `QG-ENG-2..3`,
+and `QG-OPEN-1..3` verified modules. -/
+example (β : ℝ) (hβ : 0 < β) (S : Finset ℕ) (s : ℂ) (ell : ℕ) :
+    Signals.SatoGrassmannian.LidskiiInstanceBridge.qesGeneralizedEntropy β
+        (Signals.SatoGrassmannian.LidskiiInstanceBridge.qesPageTimeFraction β) =
+        β / (1 + β) ∧
+      Signals.SatoGrassmannian.MultiPointSuperposition.satoCatCovariance 1 = 1 / 4 ∧
+      Signals.SatoGrassmannian.MultiPointSuperposition.fIEEffectivePotential 1 10 ell 1 = 0 ∧
+      0 < Signals.SatoGrassmannian.ConnesProlateOperator.prolateDiagEntry 1 0 ∧
+      0 < Signals.SatoGrassmannian.ConnesProlateOperator.prolateEvenOffDiag 1 0 ∧
+      ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+        ‖∏ p ∈ S, Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE3
+          (-((p : ℂ) ^ (-s)))‖ *
+          Real.exp (-(∑ p ∈ S,
+            ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re) := by
+  refine ⟨(Signals.SatoGrassmannian.LidskiiInstanceBridge.qes_page_turnover_exact hβ).2.2,
+    Signals.SatoGrassmannian.MultiPointSuperposition.satoCatCovariance_at_one,
+    Signals.SatoGrassmannian.MultiPointSuperposition.fIE_effective_potential_vanishes_at_rMinus 1 10 ell,
+    Signals.SatoGrassmannian.ConnesProlateOperator.prolateDiagEntry_pos one_ne_zero 0,
+    Signals.SatoGrassmannian.ConnesProlateOperator.prolateEvenOffDiag_pos one_ne_zero 0,
+    Signals.SatoGrassmannian.AdelicRenormalization.norm_finset_euler_prod_eq_norm_det3_mul_exp S s⟩
+
+example :
+    (1e11 : ℝ) * Signals.QuantumGravity.TwistorAnomalySplit.gw170817SpeedBound <
+        Signals.QuantumGravity.TwistorAnomalySplit.collinsPercolationShift ∧
+      (Signals.QuantumGravity.TwistorAnomalySplit.diracHypersurfaceAnomaly 1 = 0) ∧
+      (0 < Signals.QuantumGravity.GoroffSagnottiRG.gStar3 2 1 (1 / 4)) ∧
+      (1 < ‖Signals.SatoGrassmannian.AutomorphicGLNWeil.glnCayleyTransform (1 / 4 : ℂ)‖) := by
+  refine ⟨Signals.QuantumGravity.TwistorAnomalySplit.unscreened_collins_percolation_violates_gw170817,
+    (Signals.QuantumGravity.TwistorAnomalySplit.dirac_anomaly_free_iff_beta_eq_one 1).2 rfl,
+    ?_, ?_⟩
+  · have h := Signals.QuantumGravity.GoroffSagnottiRG.three_coupling_uv_fixed_point_exists
+      (B1 := 2) (B2 := 1) (lamStar := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => 1) (by norm_num)
+    exact h.1
+  · exact Signals.SatoGrassmannian.AutomorphicGLNWeil.gln_offline_cayley_norm_gt_one
+      (by norm_num) (by norm_num)
+
+/-- Compile-time regression checks for Model `17a` ghost-free nonlocal UV form factor +
+SD/ASD Dirac closure and Model `17b` custodial percolation suppression mechanisms. -/
+example (z : ℂ) (α : ℝ) :
+    Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 z ≠ 0 ∧
+      Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 0 = 1 ∧
+      Signals.QuantumGravity.TwistorAnomalySplit.diracHypersurfaceAnomaly
+        (((1 + α) + (1 - α)) / 2) = 0 ∧
+      Signals.QuantumGravity.Model17bCustodialSuppression.rgSuppressedPercolation 0.55 51.5 ≤
+        Signals.QuantumGravity.TwistorAnomalySplit.gw170817SpeedBound ∧
+      Signals.QuantumGravity.Model17bCustodialSuppression.speciesBirefringence 1 1 1 = 0 :=
+  ⟨Signals.QuantumGravity.Model17aCovariantClosure.entire_exp_formFactor_no_extra_poles 1 z,
+    Signals.QuantumGravity.Model17aCovariantClosure.entire_exp_formFactor_unit_graviton_residue 1,
+    (Signals.QuantumGravity.Model17aCovariantClosure.sd_asd_paired_dirac_closure_exact α).2,
+    Signals.QuantumGravity.Model17bCustodialSuppression.model17b_strong_rg_emergent_lorentz_satisfies_gw170817
+      (le_refl _),
+    Signals.QuantumGravity.Model17bCustodialSuppression.universal_acoustic_coupling_zero_birefringence 1⟩
+
+/-- Compile-time regression checks for Phase 5: Kugo–Ojima Krein BRST invariance,
+optical theorem, two-component superfluid no-cancellation, and nonlinear collapse boundedness. -/
+example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (B : Signals.QuantumGravity.Model17aBrstUnitarity.KreinBrstCharge V)
+    {ψ χ : V} (hClosed : B.Q ψ = 0)
+    (c1Sq c2Sq g : ℝ) :
+    @inner ℂ V _ (ψ + B.Q χ) (B.η (ψ + B.Q χ)) = @inner ℂ V _ ψ (B.η ψ) ∧
+      |c1Sq - c2Sq| ≤
+        Signals.QuantumGravity.Model17bSuperfluidCustodial.superfluidEigenSpeedSqPlus c1Sq c2Sq g -
+        Signals.QuantumGravity.Model17bSuperfluidCustodial.superfluidEigenSpeedSqMinus c1Sq c2Sq g ∧
+      Signals.QuantumGravity.NonlinearCollapseStability.backreactedInternalMass 10 0 (fun _ => 0.5) 20 ≤
+        10 + 0.5 :=
+  ⟨Signals.QuantumGravity.Model17aBrstUnitarity.krein_brst_physical_inner_gauge_invariant B hClosed,
+    (Signals.QuantumGravity.Model17bSuperfluidCustodial.general_two_component_splitting_ge_both
+      c1Sq c2Sq g).1,
+    (Signals.QuantumGravity.NonlinearCollapseStability.triple_root_backreacted_mass_globally_bounded
+      10 0.5 (fun _ => 0.5) (fun _ _ => by norm_num) (fun _ _ => le_refl _) (by norm_num)).2⟩
+
+/-- Compile-time regression checks for Phase 6: 4D Wetterich FRG Litim cutoff &
+Osterwalder–Schrader reflection positivity / GNS null-space closure. -/
+example (k w : ℝ) {ι : Type*} (s : Finset ι) (wt : ι → ℝ) (F G : ι → ℂ)
+    (hwt : ∀ α ∈ s, 0 ≤ wt α)
+    (hF : Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt F = 0)
+    (hG : Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt G = 0) :
+    Signals.QuantumGravity.WetterichFRG.wetterichModeContribution 1 k (k ^ 2) w = 0 ∧
+      Signals.QuantumGravity.WetterichFRG.litimThresholdPhi21 w =
+        3 * Signals.QuantumGravity.WetterichFRG.litimThresholdPhiTilde21 w ∧
+      Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt (fun α => F α + G α) = 0 :=
+  ⟨Signals.QuantumGravity.WetterichFRG.wetterichModeContribution_vanishes_above_cutoff
+      1 k (k ^ 2) w (le_refl _),
+    Signals.QuantumGravity.WetterichFRG.litimThresholdPhi21_eq_three_mul_tilde w,
+    Signals.QuantumGravity.ContinuumOSReflection.os_null_space_closed_under_add s wt F G hwt hF hG⟩
+
+/-- Compile-time regression checks for Phase 7: 4D projective-limit Euclidean measure,
+GHP conformal instability/Wick stabilization, Bochner–Minlos nuclearity, and Faddeev–Popov cancellation. -/
+example (k dΩ : ℝ) (J : ℕ → ℝ) :
+    Signals.QuantumGravity.EuclideanMeasureConstruction.dewittConformalEigenvalue (1 / 2) = -1 ∧
+      0 < Signals.QuantumGravity.EuclideanMeasureConstruction.ghpStabilizedWeight k dΩ ∧
+      Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+        (fun n => Real.exp (-(n : ℝ))) (fun _ => 0) = 1 ∧
+      Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+        (fun n => Real.exp (-(n : ℝ))) (fun n => -J n) =
+        Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+          (fun n => Real.exp (-(n : ℝ))) J ∧
+      Summable (fun n : ℕ => Real.exp (-((1 : ℝ) * (n : ℝ)))) ∧
+      ((2 : ℝ) * 3 * 5) / ((2 : ℝ) * 3 * 7) = 5 / 7 :=
+  ⟨Signals.QuantumGravity.EuclideanMeasureConstruction.ghp_conformal_instability_at_gr.1,
+    (Signals.QuantumGravity.EuclideanMeasureConstruction.ghp_wick_contour_stabilizes_conformal_mode k dΩ).1,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.minlos_characteristic_normalized _,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.minlos_characteristic_even _ J,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.thermal_covariance_nuclear_summable one_pos,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.faddeev_popov_vol_diff_cancellation
+      (by norm_num) (by norm_num)⟩
+
+/-- Compile-time regression checks for Phase 8: Gaussian Wick `U₄ = 0` vs. interacting
+OS-positive `U₄(0) = -2/3 < 0`, continuum Dirac constant-lapse commutativity, and
+diffeomorphism Lie-bracket Jacobi identity. -/
+example (m2 : ℝ) (qInv : ℝ → ℝ) (c₁ c₂ x : ℝ)
+    (X dX d2X Y dY d2Y Z dZ d2Z : ℝ) :
+    Signals.QuantumGravity.NonGaussianOSMeasure.ursellFourPointCumulant m2 (3 * m2 ^ 2) = 0 ∧
+      Signals.QuantumGravity.NonGaussianOSMeasure.ursellFourPointCumulant
+        (Signals.QuantumGravity.NonGaussianOSMeasure.threePointMoment 0)
+        (Signals.QuantumGravity.NonGaussianOSMeasure.threePointMoment 0) = -(2 / 3 : ℝ) ∧
+      Signals.QuantumGravity.ContinuumDiracClosure.continuumDiracShift qInv
+        (fun _ => c₁) (fun _ => c₂) x = 0 ∧
+      (X * (Y * d2Z - Z * d2Y) - (Y * dZ - Z * dY) * dX) +
+      (Y * (Z * d2X - X * d2Z) - (Z * dX - X * dZ) * dY) +
+      (Z * (X * d2Y - Y * d2X) - (X * dY - Y * dX) * dZ) = 0 :=
+  ⟨Signals.QuantumGravity.NonGaussianOSMeasure.gaussian_wick_ursell_zero m2,
+    Signals.QuantumGravity.NonGaussianOSMeasure.threePointInteracting_u4_at_zero,
+    Signals.QuantumGravity.ContinuumDiracClosure.continuum_dirac_constant_lapse_commutes qInv c₁ c₂ x,
+    Signals.QuantumGravity.ContinuumDiracClosure.diffeo_lie_bracket_jacobi X dX d2X Y dY d2Y Z dZ d2Z⟩
+
 end SignalsTests

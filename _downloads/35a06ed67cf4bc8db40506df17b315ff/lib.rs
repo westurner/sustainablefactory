@@ -799,6 +799,94 @@ fn py_audit_strip_gaussian_combo_decay<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_trace_class_lipschitz<'py>(
+    py: Python<'py>,
+    beta: f64,
+    n_low: usize,
+    n_high: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(beta > 0.0 && n_low < n_high) {
+        return Err(PyValueError::new_err(
+            "require beta > 0.0 and n_low < n_high",
+        ));
+    }
+    let (det_high, lhs_diff, rhs_simon_bound, bound_ratio) =
+        sato_grassmannian::evaluate_trace_class_lipschitz_audit(beta, n_low, n_high);
+    let d = PyDict::new(py);
+    d.set_item("det_high", det_high)?;
+    d.set_item("lhs_diff", lhs_diff)?;
+    d.set_item("rhs_simon_bound", rhs_simon_bound)?;
+    d.set_item("bound_ratio", bound_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_connes_prolate_even_ground_pair<'py>(
+    py: Python<'py>,
+    lambda: f64,
+    n_even: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(lambda > 0.0 && n_even >= 2) {
+        return Err(PyValueError::new_err(
+            "require lambda > 0.0 and n_even >= 2",
+        ));
+    }
+    let (c_param, e0_prolate, e1_prolate, ho_ground_approx) =
+        sato_grassmannian::evaluate_connes_prolate_even_ground_pair(lambda, n_even);
+    let d = PyDict::new(py);
+    d.set_item("c_param", c_param)?;
+    d.set_item("e0_prolate", e0_prolate)?;
+    d.set_item("e1_prolate", e1_prolate)?;
+    d.set_item("ho_ground_approx", ho_ground_approx)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_adelic_det3_counterterm<'py>(
+    py: Python<'py>,
+    sigma: f64,
+    t: f64,
+    x_max: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if x_max < 2 {
+        return Err(PyValueError::new_err("require x_max >= 2"));
+    }
+    let (n_primes, euler_norm, det3_norm, counterterm_re, recon_err) =
+        sato_grassmannian::evaluate_adelic_det3_counterterm_audit(sigma, t, x_max);
+    let d = PyDict::new(py);
+    d.set_item("n_primes", n_primes)?;
+    d.set_item("euler_norm", euler_norm)?;
+    d.set_item("det3_norm", det3_norm)?;
+    d.set_item("counterterm_re", counterterm_re)?;
+    d.set_item("recon_err", recon_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_gln_li_and_prolate_lambda_tower<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        min_critical_li_re,
+        offline_cayley_norm,
+        prolate_ho_err_lam15,
+        prolate_ho_err_lam30,
+        max_det3_recon_err,
+    ) = sato_grassmannian::evaluate_gln_li_and_prolate_lambda_tower_audit();
+    let d = PyDict::new(py);
+    d.set_item("min_critical_li_re", min_critical_li_re)?;
+    d.set_item("offline_cayley_norm", offline_cayley_norm)?;
+    d.set_item("prolate_ho_err_lam15", prolate_ho_err_lam15)?;
+    d.set_item("prolate_ho_err_lam30", prolate_ho_err_lam30)?;
+    d.set_item("max_det3_recon_err", max_det3_recon_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_schubert_chart_transition_vortex<'py>(
     py: Python<'py>,
     eps: f64,
@@ -1912,6 +2000,282 @@ fn py_ingest_experimental_qg_datasets<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_sato_multipoint_nongaussian<'py>(
+    py: Python<'py>,
+    sigma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (overlap_det, cat_occupation, cat_covariance, gaussian_ceiling_violated) =
+        quantum_gravity::evaluate_sato_multipoint_nongaussian_audit(sigma);
+    let d = PyDict::new(py);
+    d.set_item("overlap_det", overlap_det)?;
+    d.set_item("cat_occupation", cat_occupation)?;
+    d.set_item("cat_covariance", cat_covariance)?;
+    d.set_item("gaussian_ceiling_violated", gaussian_ceiling_violated)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_inner_extremal_aretakis<'py>(
+    py: Python<'py>,
+    r_minus: f64,
+    r_plus: f64,
+    phi_0: f64,
+    d_phi_0: f64,
+    v_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_at_rm, df_at_rm, f3_coeff_at_rm, d2_phi_growth, d3_phi_at_vmax) =
+        quantum_gravity::evaluate_inner_extremal_aretakis_audit(r_minus, r_plus, phi_0, d_phi_0, v_max);
+    let d = PyDict::new(py);
+    d.set_item("f_at_rm", f_at_rm)?;
+    d.set_item("df_at_rm", df_at_rm)?;
+    d.set_item("f3_coeff_at_rm", f3_coeff_at_rm)?;
+    d.set_item("d2_phi_growth", d2_phi_growth)?;
+    d.set_item("d3_phi_at_vmax", d3_phi_at_vmax)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_horizonless_light_ring_echo<'py>(
+    py: Python<'py>,
+    r_s: f64,
+    l_core: f64,
+    n_grid: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_min, light_ring_count, r_outer_lr, echo_delay_lcore) =
+        quantum_gravity::evaluate_horizonless_light_ring_echo_audit(r_s, l_core, n_grid);
+    let d = PyDict::new(py);
+    d.set_item("f_min", f_min)?;
+    d.set_item("light_ring_count", light_ring_count)?;
+    d.set_item("r_outer_lr", r_outer_lr)?;
+    d.set_item("echo_delay_lcore", echo_delay_lcore)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_goroff_sagnotti_2coupling_rg<'py>(
+    py: Python<'py>,
+    b1: f64,
+    b2: f64,
+    gamma_c3_coeff: f64,
+    n_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (g_star, g_c3_star, g_at_mp, g_c3_at_mp, stays_positive) =
+        quantum_gravity::evaluate_goroff_sagnotti_2coupling_rg_audit(b1, b2, gamma_c3_coeff, n_steps);
+    let d = PyDict::new(py);
+    d.set_item("g_star", g_star)?;
+    d.set_item("g_c3_star", g_c3_star)?;
+    d.set_item("g_at_mp", g_at_mp)?;
+    d.set_item("g_c3_at_mp", g_c3_at_mp)?;
+    d.set_item("stays_positive", stays_positive)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_open_gates_3coupling_nonspherical_lab<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        g_star_3,
+        g_c3_star_3,
+        custodial_scale_max,
+        max_v_ell_at_rm,
+        bmv_phase_rad,
+        laser_deflection_rad,
+        all_three_lab_gates_measured,
+    ) = quantum_gravity::evaluate_qg_open_gates_3coupling_nonspherical_lab_audit();
+    let d = PyDict::new(py);
+    d.set_item("g_star_3", g_star_3)?;
+    d.set_item("g_c3_star_3", g_c3_star_3)?;
+    d.set_item("custodial_scale_max", custodial_scale_max)?;
+    d.set_item("max_v_ell_at_rm", max_v_ell_at_rm)?;
+    d.set_item("bmv_phase_rad", bmv_phase_rad)?;
+    d.set_item("laser_deflection_rad", laser_deflection_rad)?;
+    d.set_item(
+        "all_three_lab_gates_measured",
+        all_three_lab_gates_measured,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_model17a_ghost_free_uv_and_dirac<'py>(
+    py: Python<'py>,
+    gamma: f64,
+    alpha_chiral: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if !(gamma > 0.0) {
+        return Err(PyValueError::new_err("require gamma > 0.0"));
+    }
+    let (min_form_factor_norm, peak_x3_exp, uv_integral_err, dirac_beta_tot, dirac_skew_err) =
+        quantum_gravity::evaluate_model17a_ghost_free_uv_and_dirac_audit(gamma, alpha_chiral);
+    let d = PyDict::new(py);
+    d.set_item("min_form_factor_norm", min_form_factor_norm)?;
+    d.set_item("peak_x3_exp", peak_x3_exp)?;
+    d.set_item("uv_integral_err", uv_integral_err)?;
+    d.set_item("dirac_beta_tot", dirac_beta_tot)?;
+    d.set_item("dirac_skew_err", dirac_skew_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_model17b_custodial_mechanisms<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        susy_shift_at_1e6,
+        rg_gamma_crit,
+        weak_qed_shift,
+        strong_rg_shift,
+        universal_birefringence,
+    ) = quantum_gravity::evaluate_model17b_custodial_mechanisms_audit();
+    let d = PyDict::new(py);
+    d.set_item("susy_shift_at_1e6", susy_shift_at_1e6)?;
+    d.set_item("rg_gamma_crit", rg_gamma_crit)?;
+    d.set_item("weak_qed_shift", weak_qed_shift)?;
+    d.set_item("strong_rg_shift", strong_rg_shift)?;
+    d.set_item("universal_birefringence", universal_birefringence)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_model17a_brst_unitarity_and_optical<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (q_sq_norm, brst_gauge_inv_err, s_unitarity_err, optical_theorem_max_err, min_im_t_diag) =
+        quantum_gravity::evaluate_model17a_brst_unitarity_and_optical_audit();
+    let d = PyDict::new(py);
+    d.set_item("q_sq_norm", q_sq_norm)?;
+    d.set_item("brst_gauge_inv_err", brst_gauge_inv_err)?;
+    d.set_item("s_unitarity_err", s_unitarity_err)?;
+    d.set_item("optical_theorem_max_err", optical_theorem_max_err)?;
+    d.set_item("min_im_t_diag", min_im_t_diag)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_model17b_superfluid_custodial_substrate<'py>(
+    py: Python<'py>,
+    g_coupling: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (locked_split, coupled_split, coupling_ratio, parity_asymmetry_err) =
+        quantum_gravity::evaluate_model17b_superfluid_custodial_substrate_audit(g_coupling);
+    let d = PyDict::new(py);
+    d.set_item("locked_split", locked_split)?;
+    d.set_item("coupled_split", coupled_split)?;
+    d.set_item("coupling_ratio", coupling_ratio)?;
+    d.set_item("parity_asymmetry_err", parity_asymmetry_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_3p1d_nonlinear_collapse_backreaction<'py>(
+    py: Python<'py>,
+    m0: f64,
+    a_quad: f64,
+    tau_q: f64,
+    v_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        hayward_final_mass,
+        ie_final_mass,
+        ie_theoretical_ceiling,
+        bondi_final_mass,
+        bondi_monotone,
+    ) = quantum_gravity::evaluate_3p1d_nonlinear_collapse_backreaction_audit(
+        m0, a_quad, tau_q, v_max,
+    );
+    let d = PyDict::new(py);
+    d.set_item("hayward_final_mass", hayward_final_mass)?;
+    d.set_item("ie_final_mass", ie_final_mass)?;
+    d.set_item("ie_theoretical_ceiling", ie_theoretical_ceiling)?;
+    d.set_item("bondi_final_mass", bondi_final_mass)?;
+    d.set_item("bondi_monotone", bondi_monotone)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_4d_wetterich_litim_frg<'py>(
+    py: Python<'py>,
+    k: f64,
+    lam_star: f64,
+    theta_rel: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (ir_gap_err, uv_decoupling_val, threshold_ratio, uv_contraction_factor) =
+        quantum_gravity::evaluate_4d_wetterich_litim_frg_audit(k, lam_star, theta_rel);
+    let d = PyDict::new(py);
+    d.set_item("ir_gap_err", ir_gap_err)?;
+    d.set_item("uv_decoupling_val", uv_decoupling_val)?;
+    d.set_item("threshold_ratio", threshold_ratio)?;
+    d.set_item("uv_contraction_factor", uv_contraction_factor)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_4d_os_reflection_and_continuum_limit<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (os_norm_sq, g_tau_05, g_tau_20, richardson_err, monotone_decay) =
+        quantum_gravity::evaluate_4d_os_reflection_and_continuum_limit_audit();
+    let d = PyDict::new(py);
+    d.set_item("os_norm_sq", os_norm_sq)?;
+    d.set_item("g_tau_05", g_tau_05)?;
+    d.set_item("g_tau_20", g_tau_20)?;
+    d.set_item("richardson_err", richardson_err)?;
+    d.set_item("monotone_decay", monotone_decay)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_4d_euclidean_measure_ghp_minlos<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (cyl_consistency_err, ghp_dewitt_eig, ghp_stabilized_w, minlos_z_j, minlos_even_err) =
+        quantum_gravity::evaluate_4d_euclidean_measure_ghp_minlos_audit();
+    let d = PyDict::new(py);
+    d.set_item("cyl_consistency_err", cyl_consistency_err)?;
+    d.set_item("ghp_dewitt_eig", ghp_dewitt_eig)?;
+    d.set_item("ghp_stabilized_w", ghp_stabilized_w)?;
+    d.set_item("minlos_z_j", minlos_z_j)?;
+    d.set_item("minlos_even_err", minlos_even_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_4d_nongaussian_os_measure_u4<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (u4_gaussian, u4_interacting, u4_3pt_zero, os_interacting_norm_sq) =
+        quantum_gravity::evaluate_4d_nongaussian_os_measure_u4_audit();
+    let d = PyDict::new(py);
+    d.set_item("u4_gaussian", u4_gaussian)?;
+    d.set_item("u4_interacting", u4_interacting)?;
+    d.set_item("u4_3pt_zero", u4_3pt_zero)?;
+    d.set_item("os_interacting_norm_sq", os_interacting_norm_sq)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_4d_continuum_quantum_dirac_hh<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (max_skew_err, const_lapse_val, max_jacobi_err, sd_asd_anomaly_residual) =
+        quantum_gravity::evaluate_4d_continuum_quantum_dirac_hh_audit();
+    let d = PyDict::new(py);
+    d.set_item("max_skew_err", max_skew_err)?;
+    d.set_item("const_lapse_val", const_lapse_val)?;
+    d.set_item("max_jacobi_err", max_jacobi_err)?;
+    d.set_item("sd_asd_anomaly_residual", sd_asd_anomaly_residual)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2254,6 +2618,16 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_finite_dim_fredholm_det, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_finite_rank_invariant_det, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_strip_gaussian_combo_decay, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_trace_class_lipschitz, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_connes_prolate_even_ground_pair,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_adelic_det3_counterterm, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_gln_li_and_prolate_lambda_tower,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_schubert_chart_transition_vortex,
         m
@@ -2312,6 +2686,51 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(py_ingest_experimental_qg_datasets, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_sections_10_to_13, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_sato_multipoint_nongaussian, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_inner_extremal_aretakis, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_horizonless_light_ring_echo, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_goroff_sagnotti_2coupling_rg, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_open_gates_3coupling_nonspherical_lab,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17a_ghost_free_uv_and_dirac,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17b_custodial_mechanisms,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17a_brst_unitarity_and_optical,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_model17b_superfluid_custodial_substrate,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_3p1d_nonlinear_collapse_backreaction,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_4d_wetterich_litim_frg, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_os_reflection_and_continuum_limit,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_euclidean_measure_ghp_minlos,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_nongaussian_os_measure_u4,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_4d_continuum_quantum_dirac_hh,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(
