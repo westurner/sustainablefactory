@@ -205956,24 +205956,31 @@
           },
           {
             "ids": [
-              "table-2-1a-group-a-horizon-agnostic-empirical-eft-quantum-consistency-core-qg-1qg-6-qg-10"
+              "table-2-1a-group-a-horizon-agnostic-empirical-eft-quantum-consistency-core-qgc-a01qgc-a07"
             ],
             "level": 3,
-            "title": "Table 2.1A: Group A \u2014 Horizon-Agnostic Empirical, EFT, & Quantum Consistency Core (QG-1\u2013QG-6, QG-10)"
+            "title": "Table 2.1A: Group A \u2014 Horizon-Agnostic Empirical, EFT, & Quantum Consistency Core (QGC-A01\u2013QGC-A07)"
           },
           {
             "ids": [
-              "table-2-1b-group-b-separate-legacy-group-classical-gr-schwarzschild-anchored-horizon-geometric-criteria-qg-7-qg-8-qg-9"
+              "table-2-1b-group-b-separate-legacy-group-classical-gr-schwarzschild-anchored-horizon-geometric-criteria-qgc-b01qgc-b03"
             ],
             "level": 3,
-            "title": "Table 2.1B: Group B (Separate Legacy Group) \u2014 Classical-GR / Schwarzschild-Anchored Horizon & Geometric Criteria (QG-7, QG-8, QG-9)"
+            "title": "Table 2.1B: Group B (Separate Legacy Group) \u2014 Classical-GR / Schwarzschild-Anchored Horizon & Geometric Criteria (QGC-B01\u2013QGC-B03)"
           },
           {
             "ids": [
-              "table-2-1c-group-c-non-schwarzschild-rational-alternative-criteria-qg-ns1qg-ns5"
+              "table-2-1c-group-c-non-schwarzschild-rational-alternative-criteria-qgc-c01qgc-c05"
             ],
             "level": 3,
-            "title": "Table 2.1C: Group C \u2014 Non-Schwarzschild Rational Alternative Criteria (QG-NS1\u2013QG-NS5)"
+            "title": "Table 2.1C: Group C \u2014 Non-Schwarzschild Rational Alternative Criteria (QGC-C01\u2013QGC-C05)"
+          },
+          {
+            "ids": [
+              "table-2-1d-group-d-continuum-4d-non-perturbative-measure-constraint-algebra-criteria-qgc-d01qgc-d04"
+            ],
+            "level": 3,
+            "title": "Table 2.1D: Group D \u2014 Continuum 4D Non-Perturbative Measure & Constraint-Algebra Criteria (QGC-D01\u2013QGC-D04)"
           },
           {
             "ids": [
@@ -206075,10 +206082,10 @@
           },
           {
             "ids": [
-              "qg-7-lorentz-invariance-audit-superluminal-vs-subluminal-analog-horizon-dispersion-lhaaso-grb-221009a-bounds-collins-et-al-radiative-percolation"
+              "qgc-b01-lorentz-invariance-audit-superluminal-vs-subluminal-analog-horizon-dispersion-lhaaso-grb-221009a-bounds-collins-et-al-radiative-percolation"
             ],
             "level": 3,
-            "title": "5.4 QG-7 Lorentz Invariance Audit: Superluminal vs. Subluminal Analog-Horizon Dispersion, LHAASO GRB 221009A Bounds, & Collins et al. Radiative Percolation"
+            "title": "5.4 QGC-B01 Lorentz Invariance Audit: Superluminal vs. Subluminal Analog-Horizon Dispersion, LHAASO GRB 221009A Bounds, & Collins et al. Radiative Percolation"
           },
           {
             "ids": [
@@ -211220,10 +211227,10 @@
           },
           {
             "ids": [
-              "diagnosis-three-group-criteria-structure-group-a-group-b-group-c-qg-ns1qg-ns5-why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity"
+              "diagnosis-three-group-criteria-structure-group-a-group-b-group-c-qgc-c01qgc-c05-why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity"
             ],
             "level": 2,
-            "title": "1. Diagnosis: Three-Group Criteria Structure (Group A / Group B / Group C: QG-NS1\u2013QG-NS5) & Why No Current Tabled Model (1\u201316b) Is Sufficient as Quantum Gravity"
+            "title": "1. Diagnosis: Three-Group Criteria Structure (Group A / Group B / Group C: QGC-C01\u2013QGC-C05) & Why No Current Tabled Model (1\u201316b) Is Sufficient as Quantum Gravity"
           },
           {
             "ids": [

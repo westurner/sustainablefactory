@@ -290,3 +290,23 @@ def test_4d_continuum_quantum_dirac_hh_audit():
     assert abs(r["const_lapse_val"]) < 1e-15
     assert r["max_jacobi_err"] < 1e-12
     assert r["sd_asd_anomaly_residual"] < 1e-15
+
+
+def test_qg_criteria_canonical_bijection_and_groups():
+    from sustainablefactory.quantum_gravity_sufficiency import (
+        CANONICAL_QG_CRITERIA_GROUPS,
+        LEGACY_QG_CRITERIA_MAP,
+    )
+
+    assert len(LEGACY_QG_CRITERIA_MAP) == 15
+    assert len(set(LEGACY_QG_CRITERIA_MAP.values())) == 15
+    abc = (
+        CANONICAL_QG_CRITERIA_GROUPS["Group A"]
+        + CANONICAL_QG_CRITERIA_GROUPS["Group B"]
+        + CANONICAL_QG_CRITERIA_GROUPS["Group C"]
+    )
+    assert set(abc) == set(LEGACY_QG_CRITERIA_MAP.values())
+    assert len(CANONICAL_QG_CRITERIA_GROUPS["Group A"]) == 7
+    assert len(CANONICAL_QG_CRITERIA_GROUPS["Group B"]) == 3
+    assert len(CANONICAL_QG_CRITERIA_GROUPS["Group C"]) == 5
+    assert len(CANONICAL_QG_CRITERIA_GROUPS["Group D"]) == 4
