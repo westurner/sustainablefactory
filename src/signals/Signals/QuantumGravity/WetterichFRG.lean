@@ -89,6 +89,15 @@ theorem wetterich_bosonic_mode_exact_and_pos
 def litimThresholdPhi21 (w : ℝ) : ℝ := 1 / (2 * (1 + w))
 def litimThresholdPhiTilde21 (w : ℝ) : ℝ := 1 / (6 * (1 + w))
 
+/-- Exact 4D Litim threshold integral ratio `Φ₂¹(w) = 3 Φ̃₂¹(w)`. -/
+theorem litimThresholdPhi21_eq_three_mul_tilde (w : ℝ) :
+    litimThresholdPhi21 w = 3 * litimThresholdPhiTilde21 w := by
+  unfold litimThresholdPhi21 litimThresholdPhiTilde21
+  by_cases hw : 1 + w = 0
+  · simp [hw]
+  · field_simp [hw]
+    ring
+
 /-- **Asymptotic-Safety UV Contraction Along Relevant Directions (`θ > 0`):**
 For `0 < k₀ < k`, `θ > 0`, and `δ ≠ 0`, `|(k / k₀)^{-θ} * δ| < |δ|`. -/
 theorem asymptotic_safety_relevant_contraction

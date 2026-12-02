@@ -42,6 +42,28 @@ theorem os_reflection_positivity_nonneg {ι : Type*} (s : Finset ι) (w : ι →
     0 ≤ osReflectionNormSq s w F :=
   Finset.sum_nonneg fun α hα => mul_nonneg (hw α hα) (Complex.normSq_nonneg _)
 
+/-- **OS / GNS Null-Space Subspace Closure (`ℋ_phys = ℰ_+ / 𝒩`):**
+For nonnegative reflection weights `w α ≥ 0`, the OS null space
+`𝒩 = {F | ⟨Θ F, F⟩_OS = 0}` is closed under addition (`osReflectionNormSq s w (F + G) = 0`),
+justifying the GNS quotient Hilbert-space construction. -/
+theorem os_null_space_closed_under_add {ι : Type*} (s : Finset ι) (w : ι → ℝ)
+    (F G : ι → ℂ) (hw : ∀ α ∈ s, 0 ≤ w α)
+    (hF : osReflectionNormSq s w F = 0) (hG : osReflectionNormSq s w G = 0) :
+    osReflectionNormSq s w (fun α => F α + G α) = 0 := by
+  have hge : 0 ≤ osReflectionNormSq s w (fun α => F α + G α) :=
+    os_reflection_positivity_nonneg s w _ hw
+  have hle : osReflectionNormSq s w (fun α => F α + G α) ≤
+      2 * (osReflectionNormSq s w F + osReflectionNormSq s w G) := by
+    unfold osReflectionNormSq
+    rw [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_le_sum fun α hα => ?_
+    have hpar : Complex.normSq (F α + G α) ≤ 2 * (Complex.normSq (F α) + Complex.normSq (G α)) := by
+      simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im]
+      nlinarith [sq_nonneg ((F α).re - (G α).re), sq_nonneg ((F α).im - (G α).im)]
+    have hmul := mul_le_mul_of_nonneg_left hpar (hw α hα)
+    linarith
+  linarith
+
 /-- Euclidean Schwinger two-point correlator `G(τ) = ∑ α ∈ s, w α * exp(-E α * τ)`. -/
 def osEuclideanCorrelator {ι : Type*} (s : Finset ι) (w E : ι → ℝ) (τ : ℝ) : ℝ :=
   ∑ α ∈ s, w α * Real.exp (-(E α * τ))

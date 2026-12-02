@@ -10347,4 +10347,19 @@ example {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (Signals.QuantumGravity.NonlinearCollapseStability.triple_root_backreacted_mass_globally_bounded
       10 0.5 (fun _ => 0.5) (fun _ _ => by norm_num) (fun _ _ => le_refl _) (by norm_num)).2⟩
 
+/-- Compile-time regression checks for Phase 6: 4D Wetterich FRG Litim cutoff &
+Osterwalder–Schrader reflection positivity / GNS null-space closure. -/
+example (k w : ℝ) {ι : Type*} (s : Finset ι) (wt : ι → ℝ) (F G : ι → ℂ)
+    (hwt : ∀ α ∈ s, 0 ≤ wt α)
+    (hF : Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt F = 0)
+    (hG : Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt G = 0) :
+    Signals.QuantumGravity.WetterichFRG.wetterichModeContribution 1 k (k ^ 2) w = 0 ∧
+      Signals.QuantumGravity.WetterichFRG.litimThresholdPhi21 w =
+        3 * Signals.QuantumGravity.WetterichFRG.litimThresholdPhiTilde21 w ∧
+      Signals.QuantumGravity.ContinuumOSReflection.osReflectionNormSq s wt (fun α => F α + G α) = 0 :=
+  ⟨Signals.QuantumGravity.WetterichFRG.wetterichModeContribution_vanishes_above_cutoff
+      1 k (k ^ 2) w (le_refl _),
+    Signals.QuantumGravity.WetterichFRG.litimThresholdPhi21_eq_three_mul_tilde w,
+    Signals.QuantumGravity.ContinuumOSReflection.os_null_space_closed_under_add s wt F G hwt hF hG⟩
+
 end SignalsTests
