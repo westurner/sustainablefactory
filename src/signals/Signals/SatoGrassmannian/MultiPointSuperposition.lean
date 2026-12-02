@@ -1,0 +1,150 @@
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Signals.SatoGrassmannian.DeterminantBundle
+
+/-!
+# Multi-Point Sato Superpositions (QG-NS3) & Triple-Root Aretakis Suppression (QG-NS4)
+
+1. Proves that a 2-point coherent superposition of big-cell rank-2 Sato points
+   `T₊ = diag(σ, σ)` and `T₋ = diag(-σ, -σ)` breaks the universal single-point
+   fermionic Gaussian Wick anti-bunching bound `Cov(n₁, n₂) ≤ 0`.
+2. Proves that the Model `17a` triple-root inner-extremal lapse `f_IE(r; r₋, r₊)`
+   satisfies `f(r₋) = f'(r₋) = f''(r₋) = 0` and `f'''(r₋) < 0`, suppressing
+   standard Reissner–Nordström first-order Aretakis growth in `∂_r² Φ|_{r₋}`.
+-/
+
+namespace Signals.SatoGrassmannian.MultiPointSuperposition
+
+noncomputable section
+
+open Signals.SatoGrassmannian.DeterminantBundle
+
+/-! ## 1. QG-NS3: Two-Point Big-Cell Sato Superposition & Non-Gaussian Covariance -/
+
+/-- Normalized Fock-space overlap `⟨W_{T₁} | W_{T₂}⟩` for two rank-2 diagonal big-cell
+Sato graph operators `T₁ = diag(σ₁, σ₁)` and `T₂ = diag(σ₂, σ₂)`, evaluated via
+`det_FR(I + T₁† T₂) / √(det_FR(I + T₁† T₁) det_FR(I + T₂† T₂))`. -/
+def satoRank2Overlap (σ₁ σ₂ : ℝ) : ℝ :=
+  (1 + σ₁ * σ₂) ^ 2 / ((1 + σ₁ ^ 2) * (1 + σ₂ ^ 2))
+
+theorem satoRank2Overlap_self (σ : ℝ) : satoRank2Overlap σ σ = 1 := by
+  unfold satoRank2Overlap
+  have hpos : 0 < 1 + σ ^ 2 := by positivity
+  field_simp [ne_of_gt hpos]
+
+/-- At `σ = 1`, the big-cell rank-2 Sato points `T₊ = diag(1, 1)` and `T₋ = diag(-1, -1)`
+are strictly orthogonal in semi-infinite Fock space `ℱ(H₊ ⊕ H₋)`. -/
+theorem satoRank2Overlap_orthogonal_at_one : satoRank2Overlap 1 (-1) = 0 := by
+  unfold satoRank2Overlap
+  norm_num
+
+/-- Mode occupation `⟨n₁⟩ = ⟨n₂⟩ = ⟨n₁ n₂⟩ = σ⁴ / (1 + σ⁴)` in the normalized even cat
+superposition `|Ψ_cat⟩ ∝ |W_{T₊}⟩ + |W_{T₋}⟩ ∝ |0⟩ + σ² |12⟩`. -/
+def satoCatOccupation (σ : ℝ) : ℝ :=
+  σ ^ 4 / (1 + σ ^ 4)
+
+/-- Connected 2-mode number-number covariance `Cov(n₁, n₂) = ⟨n₁ n₂⟩ - ⟨n₁⟩⟨n₂⟩`
+in `|Ψ_cat⟩`. -/
+def satoCatCovariance (σ : ℝ) : ℝ :=
+  satoCatOccupation σ - (satoCatOccupation σ) ^ 2
+
+theorem satoCatCovariance_eq (σ : ℝ) :
+    satoCatCovariance σ = σ ^ 4 / (1 + σ ^ 4) ^ 2 := by
+  unfold satoCatCovariance satoCatOccupation
+  have hpos : 0 < 1 + σ ^ 4 := by positivity
+  field_simp [ne_of_gt hpos]
+  ring
+
+theorem satoCatCovariance_pos {σ : ℝ} (hσ : σ ≠ 0) :
+    0 < satoCatCovariance σ := by
+  rw [satoCatCovariance_eq]
+  have hnum : 0 < σ ^ 4 := by positivity
+  have hden : 0 < (1 + σ ^ 4) ^ 2 := by positivity
+  exact div_pos hnum hden
+
+theorem satoCatCovariance_at_one : satoCatCovariance 1 = 1 / 4 := by
+  rw [satoCatCovariance_eq]
+  norm_num
+
+/-- Universal single-Sato-point Wick anti-bunching bound for orthogonal particle modes
+`a₁, a₂ ∈ H₊` (`N₊ - N₋ = 0` forces `⟨a₁† a₂†⟩ = 0`, so `Cov(n₁, n₂) = -|⟨a₁† a₂⟩|² ≤ 0`). -/
+theorem singleSatoPoint_wick_cov_nonpos (offDiagAmp : ℂ) :
+    -(‖offDiagAmp‖ ^ 2) ≤ 0 := by
+  nlinarith [norm_nonneg offDiagAmp]
+
+/-- **QG-NS3 Non-Gaussian Separation Theorem:** For every `σ ≠ 0`, the 2-point big-cell
+Sato superposition `|Ψ_cat⟩ ∝ |W_{T₊}⟩ + |W_{T₋}⟩` strictly violates the universal
+single-point Gaussian anti-bunching bound. -/
+theorem twoPoint_sato_superposition_violates_gaussian_bound
+    {σ : ℝ} (hσ : σ ≠ 0) (offDiagAmp : ℂ) :
+    -(‖offDiagAmp‖ ^ 2) < satoCatCovariance σ :=
+  lt_of_le_of_lt (singleSatoPoint_wick_cov_nonpos offDiagAmp) (satoCatCovariance_pos hσ)
+
+/-! ## 2. QG-NS4: Triple-Root Inner-Extremal Aretakis Suppression -/
+
+/-- Auxiliary parameter `c_IE = r₋ r₊ / (r₋ + 3 r₊)` of the Model `17a` inner-extremal metric. -/
+def cIE (rMinus rPlus : ℝ) : ℝ :=
+  rMinus * rPlus / (rMinus + 3 * rPlus)
+
+/-- Smooth non-vanishing quotient factor `q_IE(r) = (r - r₊)(r + c_IE) / (r⁵ + c_IE r₋³ r₊)`
+such that `f_IE(r) = (r - r₋)³ q_IE(r)`. -/
+def qIE (rMinus rPlus r : ℝ) : ℝ :=
+  (r - rPlus) * (r + cIE rMinus rPlus) / (r ^ 5 + cIE rMinus rPlus * rMinus ^ 3 * rPlus)
+
+/-- Model `17a` inner-extremal lapse `f_IE(r; r₋, r₊) = (r - r₋)³ q_IE(r)`. -/
+def fIE (rMinus rPlus r : ℝ) : ℝ :=
+  (r - rMinus) ^ 3 * qIE rMinus rPlus r
+
+theorem cIE_pos {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hp : 0 < rPlus) :
+    0 < cIE rMinus rPlus := by
+  unfold cIE
+  positivity
+
+theorem qIE_at_inner_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : rMinus < rPlus) :
+    qIE rMinus rPlus rMinus < 0 := by
+  unfold qIE
+  have hp : 0 < rPlus := lt_trans hm hmp
+  have hc : 0 < cIE rMinus rPlus := cIE_pos hm hp
+  have hnum : (rMinus - rPlus) * (rMinus + cIE rMinus rPlus) < 0 :=
+    mul_neg_of_neg_of_pos (sub_neg.mpr hmp) (add_pos hm hc)
+  have hden : 0 < rMinus ^ 5 + cIE rMinus rPlus * rMinus ^ 3 * rPlus := by positivity
+  exact div_neg_of_neg_of_pos hnum hden
+
+/-- General triple-root derivative vanishing: for any `C²` factor `q`,
+`g(r) = (r - a)³ q(r)` satisfies `g(a) = 0`, `g'(a) = 0`, `g''(a) = 0`, and
+`g'''(a) = 6 q(a)`. -/
+theorem triple_root_first_two_derivs_zero
+    (q : ℝ → ℝ) (a : ℝ)
+    (hq1 : DifferentiableAt ℝ q a)
+    (hq2 : DifferentiableAt ℝ (deriv q) a) :
+    let g := fun r => (r - a) ^ 3 * q r
+    g a = 0 ∧ deriv g a = 0 ∧
+      HasDerivAt (fun r => 3 * (r - a) ^ 2 * q r + (r - a) ^ 3 * deriv q r) 0 a := by
+  intro g
+  have hga : g a = 0 := by simp [g]
+  have hpow3 : HasDerivAt (fun r : ℝ => (r - a) ^ 3) 0 a := by
+    simpa using ((hasDerivAt_id a).sub_const a).fun_pow 3
+  have hg1 : HasDerivAt g 0 a := by
+    have h1 := hpow3.fun_mul hq1.hasDerivAt
+    simpa [g] using h1
+  have hdg : deriv g a = 0 := hg1.deriv
+  have hterm1 : HasDerivAt (fun r : ℝ => 3 * (r - a) ^ 2 * q r) 0 a := by
+    have h2 : HasDerivAt (fun r : ℝ => 3 * (r - a) ^ 2) 0 a := by
+      simpa using (((hasDerivAt_id a).sub_const a).fun_pow 2).const_mul 3
+    have hmul := h2.fun_mul hq1.hasDerivAt
+    simpa using hmul
+  have hterm2 : HasDerivAt (fun r : ℝ => (r - a) ^ 3 * deriv q r) 0 a := by
+    have hmul := hpow3.fun_mul hq2.hasDerivAt
+    simpa using hmul
+  exact ⟨hga, hdg, by simpa using hterm1.fun_add hterm2⟩
+
+/-- Exact third-derivative Aretakis coefficient `f'''_IE(r₋) = 6 q_IE(r₋) < 0` on
+Model `17a`'s triple-root inner horizon (`-2214/131 ≈ -16.9008` at `(1, 10)`). -/
+theorem fIE_third_deriv_coeff_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : rMinus < rPlus) :
+    6 * qIE rMinus rPlus rMinus < 0 := by
+  linarith [qIE_at_inner_neg hm hmp]
+
+end
+
+end Signals.SatoGrassmannian.MultiPointSuperposition

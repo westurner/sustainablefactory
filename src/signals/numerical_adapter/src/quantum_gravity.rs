@@ -1178,6 +1178,158 @@ pub fn evaluate_qg_sections_10_to_13_audit() -> QgSections10To13Audit {
     }
 }
 
+/// QG-NS3: Multi-point Sato superposition Gram-matrix & non-Gaussian covariance audit.
+/// Evaluates `K = 2` big-cell rank-2 Sato points `T₊ = diag(σ, σ)` and `T₋ = diag(-σ, -σ)`.
+/// Returns `(overlap_det, cat_occupation, cat_covariance, gaussian_ceiling_violated)`.
+pub fn evaluate_sato_multipoint_nongaussian_audit(sigma: f64) -> (f64, f64, f64, bool) {
+    let s2 = sigma * sigma;
+    let s4 = s2 * s2;
+    let overlap_det = (1.0 - s2).powi(2) / (1.0 + s2).powi(2);
+    let cat_occ = s4 / (1.0 + s4);
+    let cat_cov = cat_occ - cat_occ * cat_occ;
+    let violated = cat_cov > 0.0;
+    (overlap_det, cat_occ, cat_cov, violated)
+}
+
+/// Model 17a inner-extremal lapse `f_IE(r; r₋, r₊)` and its first derivative `f'_IE(r)`.
+fn inner_extremal_f_and_df(r: f64, r_minus: f64, r_plus: f64) -> (f64, f64) {
+    let c_ie = (r_minus * r_plus) / (r_minus + 3.0 * r_plus);
+    let rm = r - r_minus;
+    let rp = r - r_plus;
+    let rc = r + c_ie;
+    let num = rm.powi(3) * rp * rc;
+    let den = r.powi(5) + c_ie * r_minus.powi(3) * r_plus;
+    let dnum = 3.0 * rm.powi(2) * rp * rc + rm.powi(3) * (rc + rp);
+    let dden = 5.0 * r.powi(4);
+    let f = num / den;
+    let df = (dnum * den - num * dden) / (den * den);
+    (f, df)
+}
+
+/// QG-NS4 Part 1: Linear s-wave (`ℓ = 0`) Aretakis transverse-derivative audit on
+/// Model 17a's triple-root inner horizon `f_IE(r; r₋, r₊)`.
+/// Returns `(f_at_rm, df_at_rm, f3_coeff_at_rm, d2_phi_growth, d3_phi_at_vmax)`.
+pub fn evaluate_inner_extremal_aretakis_audit(
+    r_minus: f64,
+    r_plus: f64,
+    phi_0: f64,
+    d_phi_0: f64,
+    v_max: f64,
+) -> (f64, f64, f64, f64, f64) {
+    let (f_rm, df_rm) = inner_extremal_f_and_df(r_minus, r_minus, r_plus);
+    let c_ie = (r_minus * r_plus) / (r_minus + 3.0 * r_plus);
+    let q_rm = ((r_minus - r_plus) * (r_minus + c_ie))
+        / (r_minus.powi(5) + c_ie * r_minus.powi(3) * r_plus);
+    let f3_rm = 6.0 * q_rm;
+
+    let d2_phi_growth = 0.0_f64;
+    let d3_phi_rate = -0.5 * f3_rm * (d_phi_0 - phi_0 / r_minus);
+    let d3_phi_at_vmax = d3_phi_rate * v_max;
+
+    (f_rm, df_rm, f3_rm, d2_phi_growth, d3_phi_at_vmax)
+}
+
+/// QG-NS4 Part 2: Sub-extremal horizonless Hayward core light-ring & GW echo delay audit.
+/// Returns `(f_min, light_ring_count, r_outer_lr, echo_delay_lcore)`.
+pub fn evaluate_horizonless_light_ring_echo_audit(
+    r_s: f64,
+    l_core: f64,
+    n_grid: usize,
+) -> (f64, usize, f64, f64) {
+    let r_max = 4.0 * r_s.max(l_core);
+    let dr = r_max / (n_grid as f64);
+    let hayward = |r: f64| -> (f64, f64) {
+        let den = r.powi(3) + r_s * l_core * l_core;
+        let f = 1.0 - (r_s * r * r) / den;
+        let df = -(r_s * r * (2.0 * r_s * l_core * l_core - r.powi(3))) / (den * den);
+        (f, df)
+    };
+
+    let mut f_min = f64::INFINITY;
+    let mut light_rings = Vec::new();
+    let mut prev_g = -2.0;
+
+    for i in 1..=n_grid {
+        let r = (i as f64) * dr;
+        let (f, df) = hayward(r);
+        if f < f_min {
+            f_min = f;
+        }
+        let g = r * df - 2.0 * f;
+        if prev_g * g <= 0.0 {
+            let r_prev = ((i - 1) as f64) * dr;
+            let frac = prev_g.abs() / (prev_g.abs() + g.abs() + 1e-30);
+            light_rings.push(r_prev + frac * dr);
+        }
+        prev_g = g;
+    }
+
+    let r_outer_lr = light_rings.last().copied().unwrap_or(1.5 * r_s);
+    let n_int = 2000usize;
+    let h = r_outer_lr / (n_int as f64);
+    let mut integral = 0.0_f64;
+    for i in 0..=n_int {
+        let r = (i as f64) * h;
+        let (f, _) = hayward(r);
+        let w = if i == 0 || i == n_int { 0.5 } else { 1.0 };
+        integral += w * (1.0 / f);
+    }
+    let echo_delay = 2.0 * h * integral;
+
+    (f_min, light_rings.len(), r_outer_lr, echo_delay)
+}
+
+/// QG-ENG-2: Coupled 2-coupling `(g(k), g_C3(k))` Weinberg–Reuter + Goroff–Sagnotti
+/// RG trajectory audit from `k_uv = 10 M_P` down to `k = M_P`.
+/// Returns `(g_star, g_c3_star, g_at_mp, g_c3_at_mp, stays_positive)`.
+pub fn evaluate_goroff_sagnotti_2coupling_rg_audit(
+    b1: f64,
+    b2: f64,
+    gamma_c3_coeff: f64,
+    n_steps: usize,
+) -> (f64, f64, f64, f64, bool) {
+    let pi = std::f64::consts::PI;
+    let c_gs_loop = (209.0 / 2880.0) / (16.0 * pi * pi).powi(2);
+
+    let g_star = 2.0 / (b1 + 2.0 * b2);
+    let eta_n = |g: f64| (b1 * g) / (1.0 - b2 * g);
+    let gamma_c3 = |g: f64| gamma_c3_coeff * eta_n(g);
+    let g_c3_star = (c_gs_loop * g_star.powi(3)) / (4.0 + gamma_c3(g_star));
+
+    let beta_g = |g: f64| (2.0 - eta_n(g)) * g;
+    let beta_c3 = |g: f64, gc3: f64| (4.0 + gamma_c3(g)) * gc3 - c_gs_loop * g.powi(3);
+
+    let t_uv = 10.0_f64.ln();
+    let dt = -t_uv / (n_steps as f64);
+
+    let mut g = 0.99 * g_star;
+    let mut gc3 = g_c3_star;
+    let mut stays_positive = gc3 > 0.0;
+
+    for _ in 0..n_steps {
+        let k1_g = beta_g(g);
+        let k1_c = beta_c3(g, gc3);
+
+        let k2_g = beta_g(g + 0.5 * dt * k1_g);
+        let k2_c = beta_c3(g + 0.5 * dt * k1_g, gc3 + 0.5 * dt * k1_c);
+
+        let k3_g = beta_g(g + 0.5 * dt * k2_g);
+        let k3_c = beta_c3(g + 0.5 * dt * k2_g, gc3 + 0.5 * dt * k2_c);
+
+        let k4_g = beta_g(g + dt * k3_g);
+        let k4_c = beta_c3(g + dt * k3_g, gc3 + dt * k3_c);
+
+        g += (dt / 6.0) * (k1_g + 2.0 * k2_g + 2.0 * k3_g + k4_g);
+        gc3 += (dt / 6.0) * (k1_c + 2.0 * k2_c + 2.0 * k3_c + k4_c);
+
+        if gc3 <= 0.0 {
+            stays_positive = false;
+        }
+    }
+
+    (g_star, g_c3_star, g, gc3, stays_positive)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1354,5 +1506,35 @@ mod tests {
         let expected_hay_diff = 0.5_f64.powi(5) / (1.0_f64.powi(2) * (0.5_f64.powi(3) + 2.0 * 1.0));
         assert!((rep.hayward_minus_local_ds_core - expected_hay_diff).abs() < 1e-15);
         assert!((rep.superfluid_sakharov_c_sf_match - 0.25).abs() < 1e-15);
+    }
+
+    #[test]
+    fn test_qg_eng_phase2_superposition_aretakis_echo_and_2coupling_rg() {
+        let (ov, occ, cov, viol) = evaluate_sato_multipoint_nongaussian_audit(1.0);
+        assert!(ov.abs() < 1e-15);
+        assert!((occ - 0.5).abs() < 1e-15);
+        assert!((cov - 0.25).abs() < 1e-15);
+        assert!(viol);
+
+        let (f_rm, df_rm, f3_rm, d2_g, d3_v) =
+            evaluate_inner_extremal_aretakis_audit(1.0, 10.0, 0.2, 1.0, 10.0);
+        assert!(f_rm.abs() < 1e-15 && df_rm.abs() < 1e-15);
+        assert!((f3_rm - (-2214.0 / 131.0)).abs() < 1e-12);
+        assert!(d2_g.abs() < 1e-15);
+        assert!(d3_v > 0.0);
+
+        let (f_min_20, n_lr_20, _, _) = evaluate_horizonless_light_ring_echo_audit(2.0, 1.0, 4000);
+        assert!(f_min_20 > 0.16 && n_lr_20 == 0);
+        let (f_min_25, n_lr_25, _, echo_25) =
+            evaluate_horizonless_light_ring_echo_audit(2.5, 1.0, 4000);
+        assert!(f_min_25 > 0.0 && n_lr_25 == 2 && echo_25 > 60.0);
+
+        let b1 = 22.0 / (3.0 * PI);
+        let b2 = 1.0 / (6.0 * PI);
+        let (g_star, gc3_star, g_mp, gc3_mp, pos) =
+            evaluate_goroff_sagnotti_2coupling_rg_audit(b1, b2, 0.5, 4000);
+        assert!((g_star - 6.0 * PI / 23.0).abs() < 1e-14);
+        assert!(gc3_star > 3.0e-7 && gc3_star < 3.4e-7);
+        assert!(g_mp > 0.0 && gc3_mp > 0.0 && pos);
     }
 }

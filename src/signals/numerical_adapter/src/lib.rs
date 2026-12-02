@@ -1935,6 +1935,81 @@ fn py_ingest_experimental_qg_datasets<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_sato_multipoint_nongaussian<'py>(
+    py: Python<'py>,
+    sigma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (overlap_det, cat_occupation, cat_covariance, gaussian_ceiling_violated) =
+        quantum_gravity::evaluate_sato_multipoint_nongaussian_audit(sigma);
+    let d = PyDict::new(py);
+    d.set_item("overlap_det", overlap_det)?;
+    d.set_item("cat_occupation", cat_occupation)?;
+    d.set_item("cat_covariance", cat_covariance)?;
+    d.set_item("gaussian_ceiling_violated", gaussian_ceiling_violated)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_inner_extremal_aretakis<'py>(
+    py: Python<'py>,
+    r_minus: f64,
+    r_plus: f64,
+    phi_0: f64,
+    d_phi_0: f64,
+    v_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_at_rm, df_at_rm, f3_coeff_at_rm, d2_phi_growth, d3_phi_at_vmax) =
+        quantum_gravity::evaluate_inner_extremal_aretakis_audit(r_minus, r_plus, phi_0, d_phi_0, v_max);
+    let d = PyDict::new(py);
+    d.set_item("f_at_rm", f_at_rm)?;
+    d.set_item("df_at_rm", df_at_rm)?;
+    d.set_item("f3_coeff_at_rm", f3_coeff_at_rm)?;
+    d.set_item("d2_phi_growth", d2_phi_growth)?;
+    d.set_item("d3_phi_at_vmax", d3_phi_at_vmax)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_horizonless_light_ring_echo<'py>(
+    py: Python<'py>,
+    r_s: f64,
+    l_core: f64,
+    n_grid: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_min, light_ring_count, r_outer_lr, echo_delay_lcore) =
+        quantum_gravity::evaluate_horizonless_light_ring_echo_audit(r_s, l_core, n_grid);
+    let d = PyDict::new(py);
+    d.set_item("f_min", f_min)?;
+    d.set_item("light_ring_count", light_ring_count)?;
+    d.set_item("r_outer_lr", r_outer_lr)?;
+    d.set_item("echo_delay_lcore", echo_delay_lcore)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_goroff_sagnotti_2coupling_rg<'py>(
+    py: Python<'py>,
+    b1: f64,
+    b2: f64,
+    gamma_c3_coeff: f64,
+    n_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (g_star, g_c3_star, g_at_mp, g_c3_at_mp, stays_positive) =
+        quantum_gravity::evaluate_goroff_sagnotti_2coupling_rg_audit(b1, b2, gamma_c3_coeff, n_steps);
+    let d = PyDict::new(py);
+    d.set_item("g_star", g_star)?;
+    d.set_item("g_c3_star", g_c3_star)?;
+    d.set_item("g_at_mp", g_at_mp)?;
+    d.set_item("g_c3_at_mp", g_c3_at_mp)?;
+    d.set_item("stays_positive", stays_positive)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2336,6 +2411,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(py_ingest_experimental_qg_datasets, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qg_sections_10_to_13, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_sato_multipoint_nongaussian, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_inner_extremal_aretakis, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_horizonless_light_ring_echo, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_goroff_sagnotti_2coupling_rg, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(

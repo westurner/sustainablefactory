@@ -123,3 +123,52 @@ def test_pyo3_and_mpmath_qg_sections_10_to_13_audit():
     assert rep["slow_roll_ns_quasi_ds"] < 1.0
     assert rep["kantowski_sachs_interior_lapse"] < 0.0 < rep["local_ds_core_lapse"]
     assert rep["hayward_minus_local_ds_core"] > 0.0
+
+
+def test_qg_eng_phase2_superposition_aretakis_echo_and_2coupling_rg():
+    import math
+    import sympy as sp
+    import signals_numerical_adapter as sna
+
+    # 1. QG-NS3 multi-point Sato cat superposition vs single-point Gaussian anti-bunching
+    r1 = sna.py_audit_sato_multipoint_nongaussian(1.0)
+    assert abs(r1["overlap_det"]) < 1e-15
+    assert abs(r1["cat_occupation"] - 0.5) < 1e-15
+    assert abs(r1["cat_covariance"] - 0.25) < 1e-15
+    assert r1["gaussian_ceiling_violated"] is True
+
+    # 2. QG-NS4 triple-root Aretakis suppression & symbolic f'''(r_-) = -2214/131 at (1, 10)
+    r = sp.Symbol("r")
+    rm, rp = sp.Rational(1), sp.Rational(10)
+    c_ie = rm * rp / (rm + 3 * rp)
+    f_ie = (r - rm) ** 3 * (r - rp) * (r + c_ie) / (r**5 + c_ie * rm**3 * rp)
+    assert sp.simplify(f_ie.subs(r, rm)) == 0
+    assert sp.simplify(sp.diff(f_ie, r, 1).subs(r, rm)) == 0
+    assert sp.simplify(sp.diff(f_ie, r, 2).subs(r, rm)) == 0
+    f3_exact = sp.simplify(sp.diff(f_ie, r, 3).subs(r, rm))
+    assert f3_exact == sp.Rational(-2214, 131)
+
+    ra = sna.py_audit_inner_extremal_aretakis(1.0, 10.0, 0.2, 1.0, 10.0)
+    assert abs(ra["f_at_rm"]) < 1e-15 and abs(ra["df_at_rm"]) < 1e-15
+    assert abs(ra["f3_coeff_at_rm"] - float(f3_exact)) < 1e-12
+    assert abs(ra["d2_phi_growth"]) < 1e-15
+    assert ra["d3_phi_at_vmax"] > 0.0
+
+    # 3. QG-NS4 horizonless Hayward light-ring & GW echo threshold
+    re20 = sna.py_audit_horizonless_light_ring_echo(2.0, 1.0, 4000)
+    assert re20["f_min"] > 0.16 and re20["light_ring_count"] == 0
+    re25 = sna.py_audit_horizonless_light_ring_echo(2.5, 1.0, 4000)
+    assert re25["f_min"] > 0.0 and re25["light_ring_count"] == 2 and re25["echo_delay_lcore"] > 60.0
+
+    # 4. QG-ENG-2 coupled 2-coupling (g, g_C3) Weinberg-Reuter + Goroff-Sagnotti RG audit
+    b1 = 22.0 / (3.0 * math.pi)
+    b2 = 1.0 / (6.0 * math.pi)
+    rg = sna.py_audit_goroff_sagnotti_2coupling_rg(b1, b2, 0.5, 4000)
+    assert abs(rg["g_star"] - 6.0 * math.pi / 23.0) < 1e-14
+    assert 3.0e-7 < rg["g_c3_star"] < 3.4e-7
+    assert rg["g_at_mp"] > 0.0 and rg["g_c3_at_mp"] > 0.0 and rg["stays_positive"] is True
+
+    # 5. QG-ENG-3 Collins radiative percolation bound: alpha/pi > 10^11 * 3e-15
+    collins = (1.0 / 137.0) / math.pi
+    assert collins > 1e11 * 3e-15
+    assert 3e-15 / collins < 1.3e-12

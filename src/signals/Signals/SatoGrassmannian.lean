@@ -22,6 +22,7 @@ import Signals.SatoGrassmannian.RiemannSpectralBridge
 import Signals.SatoGrassmannian.SchurPolarTraceBound
 import Signals.SatoGrassmannian.TraceClassFredholmDet
 import Signals.SatoGrassmannian.LidskiiInstanceBridge
+import Signals.SatoGrassmannian.MultiPointSuperposition
 
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps
