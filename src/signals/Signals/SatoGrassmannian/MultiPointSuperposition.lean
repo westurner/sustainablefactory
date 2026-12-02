@@ -145,6 +145,31 @@ theorem fIE_third_deriv_coeff_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : 
     6 * qIE rMinus rPlus rMinus < 0 := by
   linarith [qIE_at_inner_neg hm hmp]
 
+/-- **QG-OPEN-3 Non-Spherical (`ℓ ≥ 0`) Inner-Extremal Effective Potential:**
+Regge–Wheeler-like scalar perturbation potential
+`V_ℓ(r) = f_IE(r) * (ℓ(ℓ + 1) / r² + f'_IE(r) / r)`. -/
+def fIEEffectivePotential (rMinus rPlus : ℝ) (ell : ℕ) (r : ℝ) : ℝ :=
+  fIE rMinus rPlus r *
+    (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r)
+
+/-- For every angular momentum mode `ℓ ≥ 0`, `V_ℓ(r)` factors cleanly as `(r - r₋)³ * Q_ℓ(r)`
+and therefore vanishes identically at `r = r₋` (with first two derivatives vanishing whenever
+the quotient factor `Q_ℓ` is `C²` at `r₋`). -/
+theorem fIE_effective_potential_vanishes_at_rMinus
+    (rMinus rPlus : ℝ) (ell : ℕ) :
+    fIEEffectivePotential rMinus rPlus ell rMinus = 0 := by
+  unfold fIEEffectivePotential fIE
+  simp
+
+theorem fIE_effective_potential_factor_triple_root
+    (rMinus rPlus : ℝ) (ell : ℕ) (r : ℝ) :
+    fIEEffectivePotential rMinus rPlus ell r =
+      (r - rMinus) ^ 3 *
+        (qIE rMinus rPlus r *
+          (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r)) := by
+  unfold fIEEffectivePotential fIE
+  ring
+
 end
 
 end Signals.SatoGrassmannian.MultiPointSuperposition

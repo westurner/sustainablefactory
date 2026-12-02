@@ -86,4 +86,33 @@ theorem model17b_custodial_suppression_upper_bound
     nlinarith
   linarith
 
+/-! ## QG-OPEN-2: Off-Shell Dirac Hypersurface Deformation & `Model 17b` Quadratic Custodial Scale -/
+
+/-- Effective deformation factor `β_def` in the hypersurface-deformation commutator
+`[H(N₁), H(N₂)] = β_def · D(qᵃᵇ (N₁ ∂_b N₂ - N₂ ∂_b N₁))`.
+Classical Lorentzian GR has `β_def = 1`; `β_def < 0` signals Euclidean signature change. -/
+def diracHypersurfaceAnomaly (betaDef : ℝ) : ℝ :=
+  betaDef - 1
+
+/-- Exact anomaly-free Lorentzian hypersurface-deformation condition `β_def = 1`. -/
+theorem dirac_anomaly_free_iff_beta_eq_one (betaDef : ℝ) :
+    diracHypersurfaceAnomaly betaDef = 0 ↔ betaDef = 1 := by
+  unfold diracHypersurfaceAnomaly
+  constructor <;> intro h <;> linarith
+
+/-- **QG-OPEN-2 Quadratic Custodial Scale Bound (`Model 17b`):**
+If a custodial symmetry suppresses Collins radiative percolation quadratically as
+`ε_cust = (Λ_IR / M_P)²` (`r = Λ_IR / M_P ≥ 0`), then satisfying GW170817 forces
+`Λ_IR / M_P < 1.15 × 10⁻⁶`. -/
+theorem model17b_quadratic_custodial_scale_bound
+    {r : ℝ} (hr : 0 ≤ r)
+    (hSat : (r ^ 2) * collinsPercolationShift ≤ gw170817SpeedBound) :
+    r < 1.15e-6 := by
+  have hsq : r ^ 2 < 1.3e-12 := model17b_custodial_suppression_upper_bound hSat
+  by_contra hge
+  push Not at hge
+  have h1 : (1.15e-6 : ℝ) ^ 2 ≤ r ^ 2 := by nlinarith
+  norm_num at h1
+  linarith
+
 end Signals.QuantumGravity.TwistorAnomalySplit

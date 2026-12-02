@@ -2075,6 +2075,34 @@ fn py_audit_goroff_sagnotti_2coupling_rg<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_qg_open_gates_3coupling_nonspherical_lab<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        g_star_3,
+        g_c3_star_3,
+        custodial_scale_max,
+        max_v_ell_at_rm,
+        bmv_phase_rad,
+        laser_deflection_rad,
+        all_three_lab_gates_measured,
+    ) = quantum_gravity::evaluate_qg_open_gates_3coupling_nonspherical_lab_audit();
+    let d = PyDict::new(py);
+    d.set_item("g_star_3", g_star_3)?;
+    d.set_item("g_c3_star_3", g_c3_star_3)?;
+    d.set_item("custodial_scale_max", custodial_scale_max)?;
+    d.set_item("max_v_ell_at_rm", max_v_ell_at_rm)?;
+    d.set_item("bmv_phase_rad", bmv_phase_rad)?;
+    d.set_item("laser_deflection_rad", laser_deflection_rad)?;
+    d.set_item(
+        "all_three_lab_gates_measured",
+        all_three_lab_gates_measured,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_qg_sections_10_to_13_audit();
     let d = PyDict::new(py);
@@ -2489,6 +2517,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_inner_extremal_aretakis, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_horizonless_light_ring_echo, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_goroff_sagnotti_2coupling_rg, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_open_gates_3coupling_nonspherical_lab,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(

@@ -172,3 +172,17 @@ def test_qg_eng_phase2_superposition_aretakis_echo_and_2coupling_rg():
     collins = (1.0 / 137.0) / math.pi
     assert collins > 1e11 * 3e-15
     assert 3e-15 / collins < 1.3e-12
+
+
+def test_qg_open_1234_3coupling_nonspherical_custodial_and_lab_forecasts():
+    import math
+    import signals_numerical_adapter as sna
+
+    r = sna.py_audit_qg_open_gates_3coupling_nonspherical_lab()
+    assert abs(r["g_star_3"] - 0.7 * 6.0 * math.pi / 23.0) < 1e-14
+    assert r["g_c3_star_3"] > 0.0
+    assert 1.1e-6 < r["custodial_scale_max"] < 1.15e-6
+    assert r["max_v_ell_at_rm"] < 1e-15
+    assert 0.6 < r["bmv_phase_rad"] < 0.7
+    assert 0.0 < r["laser_deflection_rad"] < 1e-25
+    assert r["all_three_lab_gates_measured"] is False

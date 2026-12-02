@@ -1330,6 +1330,59 @@ pub fn evaluate_goroff_sagnotti_2coupling_rg_audit(
     (g_star, g_c3_star, g, gc3, stays_positive)
 }
 
+/// QG-OPEN-1..4 combined numerical audit:
+/// 1. 3-coupling `(g, λ, g_C3)` Weinberg–Reuter + cosmological constant threshold UV fixed point
+///    at `λ_* = 0.15` (`1 - 2λ_* = 0.7 > 0`).
+/// 2. Model `17b` quadratic custodial scale upper bound `Λ_IR / M_P < 1.141e-6`.
+/// 3. Non-spherical (`ℓ = 0, 1, 2`) inner-extremal effective potential `V_ℓ(r)` vanishing at `r_-`.
+/// 4. Quantitative experimental sensitivity targets for the three unmeasured lab gates:
+///    sub-1% `ALPHA-g` (`0.01`), `BMV` (`m = 1e-14 kg, d = 200 um, tau = 2 s`), and
+///    crossed-laser active-photon deflection (`E = 1 MJ, b = 10 um`, `η_act = 1` vs `0`).
+/// Returns `(g_star_3, g_c3_star_3, custodial_scale_max, max_v_ell_at_rm, bmv_phase_rad, laser_deflection_rad, all_three_lab_gates_measured)`.
+pub fn evaluate_qg_open_gates_3coupling_nonspherical_lab_audit(
+) -> (f64, f64, f64, f64, f64, f64, bool) {
+    let pi = std::f64::consts::PI;
+    let b1 = 22.0 / (3.0 * pi);
+    let b2 = 1.0 / (6.0 * pi);
+    let lam_star = 0.15_f64;
+    let g_star_3 = 2.0 * (1.0 - 2.0 * lam_star) / (b1 + 2.0 * b2);
+    let c_gs_loop = (209.0 / 2880.0) / (16.0 * pi * pi).powi(2);
+    // At UV fixed point eta_N = 2, gamma_C3 = 0.5 * 2 = 1 => 4 + gamma_C3 = 5.
+    let g_c3_star_3 = (c_gs_loop * g_star_3.powi(3)) / 5.0;
+
+    let collins = (1.0 / 137.0) / pi;
+    let custodial_scale_max = (3e-15_f64 / collins).sqrt();
+
+    let mut max_v_ell = 0.0_f64;
+    for ell in 0..=2 {
+        let (f_rm, df_rm) = inner_extremal_f_and_df(1.0, 1.0, 10.0);
+        let l = ell as f64;
+        let v_l = f_rm * (l * (l + 1.0) / 1.0 + df_rm / 1.0);
+        if v_l.abs() > max_v_ell {
+            max_v_ell = v_l.abs();
+        }
+    }
+
+    // Physical constants (SI) for BMV & crossed-laser sensitivity forecasts
+    let g_newton = 6.67430e-11_f64;
+    let hbar = 1.054571817e-34_f64;
+    let c_light = 299_792_458.0_f64;
+    let bmv_phase_rad = g_newton * (1e-14_f64) * (1e-14_f64) * 2.0 / (hbar * 200e-6_f64);
+    let laser_deflection_rad = 4.0 * g_newton * 1e6_f64 / (c_light.powi(4) * 10e-6_f64);
+
+    // Epistemic guard: none of the three future laboratory gates is measured yet.
+    let all_three_lab_gates_measured = false;
+    (
+        g_star_3,
+        g_c3_star_3,
+        custodial_scale_max,
+        max_v_ell,
+        bmv_phase_rad,
+        laser_deflection_rad,
+        all_three_lab_gates_measured,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1536,5 +1589,15 @@ mod tests {
         assert!((g_star - 6.0 * PI / 23.0).abs() < 1e-14);
         assert!(gc3_star > 3.0e-7 && gc3_star < 3.4e-7);
         assert!(g_mp > 0.0 && gc3_mp > 0.0 && pos);
+
+        let (g3, gc3_3, cust_r, max_vl, bmv_phi, laser_th, lab_closed) =
+            evaluate_qg_open_gates_3coupling_nonspherical_lab_audit();
+        assert!((g3 - 0.7 * 6.0 * PI / 23.0).abs() < 1e-14);
+        assert!(gc3_3 > 0.0 && gc3_3 < gc3_star);
+        assert!(cust_r > 1.1e-6 && cust_r < 1.15e-6);
+        assert!(max_vl < 1e-15);
+        assert!(bmv_phi > 0.6 && bmv_phi < 0.7);
+        assert!(laser_th > 0.0 && laser_th < 1e-25);
+        assert!(!lab_closed);
     }
 }

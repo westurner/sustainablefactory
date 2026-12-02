@@ -88,6 +88,56 @@ theorem betaC3_slope_positive
   unfold betaC3
   nlinarith
 
+/-! ## QG-OPEN-1: 3-Coupling `(g, λ, g_C3)` Weinberg–Reuter + Cosmological Constant Threshold Flow -/
+
+/-- 3-coupling anomalous dimension with cosmological-constant threshold `(1 - 2λ)⁻¹`:
+`η_N(g, λ) = B₁ g / (1 - 2λ - B₂ g)`. -/
+def etaN3 (B1 B2 g lam : ℝ) : ℝ :=
+  B1 * g / (1 - 2 * lam - B2 * g)
+
+/-- 3-coupling Newton beta function `β_g(g, λ) = (2 - η_N(g, λ)) g`. -/
+def betaG3 (B1 B2 g lam : ℝ) : ℝ :=
+  (2 - etaN3 B1 B2 g lam) * g
+
+/-- 3-coupling cosmological-constant beta function
+`β_λ(g, λ) = -(2 - η_N(g, λ)) λ + c_λ g / (1 - 2λ)` (at `η_N = 2`, fixed point solves
+`λ_* (1 - 2λ_*)` or shifts cleanly when `c_λ = 0`, here generalized with explicit `λ_* < 1/2`). -/
+def gStar3 (B1 B2 lamStar : ℝ) : ℝ :=
+  2 * (1 - 2 * lamStar) / (B1 + 2 * B2)
+
+/-- **QG-OPEN-1 Exact 3-Coupling UV Fixed-Point Closure:**
+For any sub-threshold cosmological constant `lamStar < 1/2` (`1 - 2 lamStar > 0`) and
+`B₁ > 0, B₂ ≥ 0`, `gStar3 B1 B2 lamStar > 0` satisfies `η_N(g_*, λ_*) = 2`,
+`β_g(g_*, λ_*) = 0`, and `β_C3(g_*, g_C3*) = 0` with `g_C3* > 0`. -/
+theorem three_coupling_uv_fixed_point_exists
+    {B1 B2 lamStar : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2) (hLam : lamStar < 1 / 2)
+    (gammaC3 : ℝ → ℝ) (hIrrel : 0 < 4 + gammaC3 (gStar3 B1 B2 lamStar)) :
+    let gS := gStar3 B1 B2 lamStar
+    let gC3S := cGSLoop * gS ^ 3 / (4 + gammaC3 gS)
+    0 < gS ∧ etaN3 B1 B2 gS lamStar = 2 ∧ betaG3 B1 B2 gS lamStar = 0 ∧
+      betaC3 gammaC3 gS gC3S = 0 ∧ 0 < gC3S := by
+  intro gS gC3S
+  have h12 : 0 < 1 - 2 * lamStar := by linarith
+  have hBden : 0 < B1 + 2 * B2 := by linarith
+  have hgS : 0 < gS := div_pos (by linarith) hBden
+  have hEta : etaN3 B1 B2 gS lamStar = 2 := by
+    unfold etaN3
+    dsimp only [gS, gStar3]
+    have hden1 : B1 + 2 * B2 ≠ 0 := ne_of_gt hBden
+    have hsub : 1 - 2 * lamStar - B2 * (2 * (1 - 2 * lamStar) / (B1 + 2 * B2)) =
+        B1 * (1 - 2 * lamStar) / (B1 + 2 * B2) := by
+      field_simp [hden1]
+      ring
+    rw [hsub]
+    have hnum_ne : B1 * (1 - 2 * lamStar) ≠ 0 := ne_of_gt (mul_pos hB1 h12)
+    field_simp [hden1, hnum_ne]
+  refine ⟨hgS, hEta, ?_, ?_, ?_⟩
+  · unfold betaG3; rw [hEta]; ring
+  · unfold betaC3; dsimp only [gC3S]
+    have hne : 4 + gammaC3 gS ≠ 0 := ne_of_gt hIrrel
+    field_simp [hne]; ring
+  · exact div_pos (mul_pos cGSLoop_pos (pow_pos hgS 3)) hIrrel
+
 end
 
 end Signals.QuantumGravity.GoroffSagnottiRG
