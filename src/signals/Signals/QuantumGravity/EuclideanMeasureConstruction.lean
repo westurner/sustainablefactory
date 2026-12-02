@@ -130,6 +130,43 @@ theorem minlos_characteristic_even (sigmaSq J : ℕ → ℝ) :
   unfold minlosCharFunc
   simp
 
+/-- **Explicit Bochner–Minlos Nuclearity Witness (`C ∈ ℐ₁(ℓ²(ℕ))`):**
+For any `β > 0`, the thermal/Shale–Stinespring covariance spectrum `σ²_n = exp(-β n)`
+is genuinely summable (`∑_n σ²_n < ∞`), and for any bounded test source `|J n| ≤ M`,
+the Gaussian exponent series `∑_n exp(-β n) (J n)²` converges absolutely. -/
+theorem thermal_covariance_nuclear_summable {β : ℝ} (hβ : 0 < β) :
+    Summable (fun n : ℕ => Real.exp (-(β * (n : ℝ)))) := by
+  have hr0 : 0 ≤ Real.exp (-β) := Real.exp_nonneg _
+  have hr1 : Real.exp (-β) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hgeom := summable_geometric_of_lt_one hr0 hr1
+  refine hgeom.congr fun n => ?_
+  rw [← Real.exp_nat_mul]
+  congr 1
+  ring
+
+theorem thermal_covariance_weighted_summable {β M : ℝ} (hβ : 0 < β)
+    (J : ℕ → ℝ) (hJ : ∀ n : ℕ, |J n| ≤ M) :
+    Summable (fun n : ℕ => Real.exp (-(β * (n : ℝ))) * (J n) ^ 2) := by
+  have hdom : Summable (fun n : ℕ => Real.exp (-(β * (n : ℝ))) * M ^ 2) :=
+    (thermal_covariance_nuclear_summable hβ).mul_right (M ^ 2)
+  refine Summable.of_nonneg_of_le (fun n => mul_nonneg (Real.exp_nonneg _) (sq_nonneg _))
+    (fun n => ?_) hdom
+  refine mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg _)
+  have hsq : (J n) ^ 2 = |J n| ^ 2 := (sq_abs (J n)).symm
+  rw [hsq]
+  have hM0 : 0 ≤ M := le_trans (abs_nonneg (J 0)) (hJ 0)
+  exact pow_le_pow_left₀ (abs_nonneg _) (hJ n) 2
+
+/-- **Faddeev–Popov `Vol(Diff)` Gauge-Quotient Cancellation:**
+For any positive diffeomorphism-orbit volume `volDiff > 0` and positive Faddeev–Popov
+determinant `detFP > 0`, the normalized expectation `(volDiff * detFP * num) / (volDiff * detFP * den)`
+cancels `volDiff * detFP` identically, leaving `num / den`. -/
+theorem faddeev_popov_vol_diff_cancellation
+    {volDiff detFP num den : ℝ} (hV : 0 < volDiff) (hFP : 0 < detFP) :
+    (volDiff * detFP * num) / (volDiff * detFP * den) = num / den := by
+  have hne : volDiff * detFP ≠ 0 := ne_of_gt (mul_pos hV hFP)
+  exact mul_div_mul_left num den hne
+
 end
 
 end Signals.QuantumGravity.EuclideanMeasureConstruction

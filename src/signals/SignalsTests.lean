@@ -10362,4 +10362,25 @@ example (k w : ℝ) {ι : Type*} (s : Finset ι) (wt : ι → ℝ) (F G : ι →
     Signals.QuantumGravity.WetterichFRG.litimThresholdPhi21_eq_three_mul_tilde w,
     Signals.QuantumGravity.ContinuumOSReflection.os_null_space_closed_under_add s wt F G hwt hF hG⟩
 
+/-- Compile-time regression checks for Phase 7: 4D projective-limit Euclidean measure,
+GHP conformal instability/Wick stabilization, Bochner–Minlos nuclearity, and Faddeev–Popov cancellation. -/
+example (k dΩ : ℝ) (J : ℕ → ℝ) :
+    Signals.QuantumGravity.EuclideanMeasureConstruction.dewittConformalEigenvalue (1 / 2) = -1 ∧
+      0 < Signals.QuantumGravity.EuclideanMeasureConstruction.ghpStabilizedWeight k dΩ ∧
+      Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+        (fun n => Real.exp (-(n : ℝ))) (fun _ => 0) = 1 ∧
+      Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+        (fun n => Real.exp (-(n : ℝ))) (fun n => -J n) =
+        Signals.QuantumGravity.EuclideanMeasureConstruction.minlosCharFunc
+          (fun n => Real.exp (-(n : ℝ))) J ∧
+      Summable (fun n : ℕ => Real.exp (-((1 : ℝ) * (n : ℝ)))) ∧
+      ((2 : ℝ) * 3 * 5) / ((2 : ℝ) * 3 * 7) = 5 / 7 :=
+  ⟨Signals.QuantumGravity.EuclideanMeasureConstruction.ghp_conformal_instability_at_gr.1,
+    (Signals.QuantumGravity.EuclideanMeasureConstruction.ghp_wick_contour_stabilizes_conformal_mode k dΩ).1,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.minlos_characteristic_normalized _,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.minlos_characteristic_even _ J,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.thermal_covariance_nuclear_summable one_pos,
+    Signals.QuantumGravity.EuclideanMeasureConstruction.faddeev_popov_vol_diff_cancellation
+      (by norm_num) (by norm_num)⟩
+
 end SignalsTests
