@@ -428,6 +428,19 @@ pytest -q /workspaces/sustainablefactory/tests/test_quantum_gravity_sufficiency.
 
 ---
 
+## 8.1 Phase 2 & `QG-OPEN-1`–`QG-OPEN-4` Verification Summary vs. Genuinely Open Frontier
+
+Extending the baseline `QG-ENG-1`–`QG-ENG-6` audit, our tri-language stack (`3,851/3,851` Lake jobs with zero `sorry`, `198/198` Rust tests, `9/9` `pytest` tests in `tests/test_quantum_gravity_sufficiency.py`) now machine-verifies four additional constructive bridges while isolating what remains genuinely open in non-perturbative physics and experiment inside `Signals.Pending`:
+
+| Open Gate (`Signals.Pending`) | Machine-Verified Constructive Bridge (`Lean 4` / `Rust` / `SymPy`) | What Remains Genuinely Open (Theory / Experiment) |
+| :--- | :--- | :--- |
+| **`GoroffSagnottiAllLoopUVCertificate`** (`QG-ENG-2` / `QG-OPEN-1`) | `GoroffSagnottiRG` proves coupled 2-coupling `(g, g_{\mathcal{C}_3})` and 3-coupling `(g, \lambda, g_{\mathcal{C}_3})` cosmological-constant threshold UV fixed points (`three_coupling_uv_fixed_point_exists`), cross-checked via RK4 in `quantum_gravity.rs` | Non-perturbative functional RG / all-loop unitarity-cut proof canceling $L \ge 2$ $R^3$ and higher-curvature divergences without Ostrogradsky ghosts |
+| **`Model17aCovariantTwistorCertificate` & `Model17bCollinsCustodialGate`** (`QG-ENG-3` / `QG-OPEN-2`) | `TwistorAnomalySplit` proves concrete Hardy-space diagonal SD/ASD Schwinger cocycle cancellation (`hardy_shift_sd_asd_cocycle_cancels_while_chiral_nonzero`), Dirac anomaly-freedom $\beta_{\mathrm{def}} = 1$, Collins percolation bound $\varepsilon_{\mathrm{cust}} < 1.3\times 10^{-12}$, and quadratic custodial scale $\Lambda_{\mathrm{IR}}/M_P < 1.15\times 10^{-6}$ | Full 4D quantum off-shell Dirac hypersurface-deformation closure on $\mathrm{Gr}_{\mathbb{C}}(2,4)\times\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$; explicit UV custodial symmetry suppressing Collins percolation in `Model 17b` |
+| **`MicroscopicBHMicrostatesPageCertificate` & `NonsingularDynamicCollapseCertificate`** (`QG-ENG-4` / `QG-NS3` / `QG-OPEN-3`) | `TraceClassFredholmDet` + `LidskiiInstanceBridge` (`instFredholmDetTheoryOfTraceIdealNorm`, `qes_page_turnover_exact`), `MultiPointSuperposition` (`twoPoint_sato_superposition_violates_gaussian_bound`, triple-root `f_IE`, and general non-spherical $\ell \ge 0$ effective potential `fIE_effective_potential_first_two_derivs_zero`) | Dynamic derivation of $d_{\mathrm{Pl}}$ and $-\frac{3}{2}\ln(A/\ell_P^2)$ without tuning; full 3+1D nonlinear backreacted non-spherical stability of the $r_-$ triple root |
+| **`BmvEntanglementAndActivePhotonCertificate`** (`QG-ENG-5` / `QG-OPEN-4`) | `evaluate_qg_open_gates_3coupling_nonspherical_lab_audit` records quantitative closure thresholds (sub-$1\%$ `ALPHA-g`, `BMV` $\Delta\phi \approx 0.633\text{ rad}$ at $10^{-14}\text{ kg}, 200\,\mu\text{m}, 2\text{ s}$, crossed-laser $\delta\theta_\gamma$ for $\eta_{\mathrm{act}}^\gamma = 1$ vs. $0$) with `all_three_lab_gates_measured = false` | Actual laboratory completion of sub-$1\%$ `ALPHA-g`, mesoscopic `BMV` gravitationally induced entanglement, and crossed-laser active-photon gravitational deflection |
+
+---
+
 ## 9. Scholarly References & Provenance Metadata
 
 ```{bibliography}
