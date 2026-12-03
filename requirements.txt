@@ -1,11 +1,17 @@
+## sustainablefactory pip requirements.txt
+
 -e .
+
 -e ./src/tequila
+# -r requirements-cuda.txt will not run on gh actions
+
+-e ./src/signals/numerical_adapter
+h5py
+
 -e ./src/schematool
 -e ./src/transform_md
+
 -e ./src/wrd-sphinx-theme
 -e ./src/sphinxcontrib-webmcp
 -e ./src/sphinxcontrib-mcp
--e ./src/signals/numerical_adapter
--e ./src/cudaq-algorithms
-h5py
 -r ./requirements-docindex.txt

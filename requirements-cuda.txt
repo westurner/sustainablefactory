@@ -1,0 +1,3 @@
+## requirements-cuda.txt for NVIDIA GPUs with CUDA
+cudaq
+-e ./src/cudaq-algorithms
