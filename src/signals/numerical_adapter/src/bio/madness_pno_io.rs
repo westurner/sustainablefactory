@@ -447,6 +447,13 @@ mod tests {
         assert_eq!(unpacked.methylated, orig.methylated);
         assert_eq!(unpacked.h1_pno, orig.h1_pno);
         assert_eq!(unpacked.g2_pno_plabic, orig.g2_pno_plabic);
+
+        // Error branches: bad lengths & short/corrupt column
+        assert!(MadnessPnoTensors::from_arrays(0.0, 2, 2, false, "x".into(), vec![0.0; 3], vec![0.0; 16]).is_err());
+        assert!(MadnessPnoTensors::from_arrays(0.0, 2, 2, false, "x".into(), vec![0.0; 4], vec![0.0; 15]).is_err());
+        assert!(MadnessPnoTensors::unpack_f64_column(&[1.0, 2.0], "x".into()).is_err());
+        assert!(MadnessPnoTensors::unpack_f64_column(&[0.0, 2.0, 2.0, 0.0, 1.0], "x".into()).is_err());
+        assert!(MadnessPnoTensors::open_hdf5("/nonexistent/file.h5", None).is_err());
     }
 
     #[cfg(feature = "vortex")]

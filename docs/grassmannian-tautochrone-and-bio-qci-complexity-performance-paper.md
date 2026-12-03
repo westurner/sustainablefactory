@@ -1,10 +1,10 @@
 ---
 title: "Problem Taxonomy, Asymptotic Complexity, Real-World Benchmark Performance, and Epistemic Gap Analysis Across the Quantum Tautochrone Soliton Bus (TSB) and Quantum Biological Simulation (BIO-QCI) Stack"
-description: "Comparative engineering analysis of what each TSB and BIO-QCI-01..16 module solves for, asymptotic complexity advantages over classical/qubit baselines, measured wall-clock performance including real 28,208-cell human lymphoblastoid QuantumGRN data, bugs fixed, and cross-track unification opportunities."
+description: "Comparative engineering analysis of what each TSB and BIO-QCI-01..18 module solves for, asymptotic complexity advantages over classical/qubit baselines, measured wall-clock performance across QuantumGRN, DREAM3, DREAM4, DREAM5, CausalBench, BEELINE, STREAMLINE, and BEELINE-KGC, bugs fixed, and cross-track unification."
 ---
 
 (grassmannian-tautochrone-and-bio-qci-complexity-performance-paper)=
-# Problem Taxonomy, Asymptotic Complexity, Real-World Benchmark Performance, and Epistemic Gap Analysis Across the Quantum Tautochrone Soliton Bus (`TSB`) and Quantum Biological Simulation (`BIO-QCI-01`–`BIO-QCI-16`) Stack
+# Problem Taxonomy, Asymptotic Complexity, Real-World Benchmark Performance, and Epistemic Gap Analysis Across the Quantum Tautochrone Soliton Bus (`TSB`) and Quantum Biological Simulation (`BIO-QCI-01`–`BIO-QCI-18`) Stack
 
 - **Author:** Wes Turner
 - **Companion Paper 1:** [Metaplectic Quantum Tautochrone Synchronization on the Soliton Bus](grassmannian-quantum-tautochrone-soliton-bus-paper.md)
@@ -41,6 +41,8 @@ We present a unified engineering taxonomy, asymptotic complexity analysis, and m
 | **`BIO-QCI-14`** (`AmyloidOrbifoldGEBR`) | Enumerating Sawaya & Eisenberg's 8 cross-$\beta$ steric-zipper classes {cite:p}`sawaya2007atomic` | Unconstrained $3N$-D conformational search | 80 layer-group orbifold `G-EBR` on $\mathcal{Q}_4$ | `0.779 ms` for all 8 classes; exact crystallographic match (`GNNQQNY` Class 1, `KLVFFA` Class 6) |
 | **`BIO-QCI-15`** (DDF + 4D `NTGS`) | IDP LLPS & viscoelastic condensate aging {cite:p}`krieger1959mechanism,jawerth2020protein` | Coarse-grained bead-spring MD | DDF shear-thickening viscosity + 4D mass-conserving `NTGS` | Exact mass conservation ($< 10^{-15}$) and $>20\times$ viscosity jump near $\phi_m = 0.64$ |
 | **`BIO-QCI-16`** (Chaperonin + DPP) | Cryptic-pocket ensembles & GroEL/GroES cavity collapse | Unrepulsed generative folding (mode collapse) | Slavnov DPP `G-EBR` + Part A Metaplectic Tautochrone confinement $T_{\mathrm{arr}} = \frac{\pi}{2\omega}$ | Higher ensemble diversity + exact isochronous cavity collapse bridge between Part A & Part B |
+| **`BIO-QCI-17`** (`LH2` B850 Superabsorption) | Collective photosynthetic photon capture & Dicke saturation (`Signals.Bio.SuperradiantBio`) | Independent single-chromophore exponential absorption | Time-reversed nonlinear Dicke superabsorption (`superradiant_bio.rs`) | Exact $1/N$ (`18×` for `LH2` B850) capture speedup + exact Dicke ceiling $\min(1, N/(2 n_0))$ |
+| **`BIO-QCI-18`** (Tryptophan UV Superradiance) | Cooperative UV radiative QY in microtubule & cross-$\beta$ amyloid tryptophan networks | Independent monomer UV fluorescence ($\eta_{\mathrm{QY}}(1)$) | Cooperative Dicke radiative QY + frequency dragging (`Signals.Bio.SuperradiantBio`) | `>5×` UV QY enhancement ($N_{\mathrm{coh}}=16$) providing an orthogonal biomarker to `BIO-QCI-06` |
 
 ---
 

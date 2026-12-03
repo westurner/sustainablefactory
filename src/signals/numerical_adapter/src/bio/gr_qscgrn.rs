@@ -1229,5 +1229,40 @@ mod tests {
         let damped = entire_exp_dyson_silencing(3, &iffl, 1.0);
         assert!(damped.iter().all(|v| v.is_finite()));
         assert!(damped[1].abs() > 0.0 && damped[5].abs() > 0.0);
+
+        // Edge / error branches: empty, mismatched, and all-zero matrices
+        assert!(signed_dyson_silencing(0, &[], 0.8).is_empty());
+        assert!(signed_dyson_silencing(3, &[1.0], 0.8).is_empty());
+        assert_eq!(signed_dyson_silencing(2, &[0.0; 4], 0.8), vec![0.0; 4]);
+        assert!(plabic_1loop_fanout_cut(0, &[], 0.5).is_empty());
+        assert_eq!(plabic_1loop_fanout_cut(2, &[0.0; 4], 0.5), vec![0.0; 4]);
+        assert!(vrc_signed_pole_free_cut(0, &[], 0.5).is_empty());
+        assert_eq!(vrc_signed_pole_free_cut(2, &[0.0; 4], 0.5), vec![0.0; 4]);
+        assert!(entire_exp_dyson_silencing(0, &[], 0.8).is_empty());
+        assert_eq!(entire_exp_dyson_silencing(2, &[0.0; 4], 0.8), vec![0.0; 4]);
+    }
+
+    #[test]
+    fn test_rust_gr_qscgrn_error_and_locus_specific_branches() {
+        let mut m = RustGrQscGRN::new(4, 1e-4, 0.15);
+        assert!(m.fit_matrix(&["G0".to_string()], 2, &[1.0, 1.0], 5, 0.08).is_err());
+        assert!(m.fit_matrix(&["G0".to_string(), "G1".to_string()], 2, &[1.0], 5, 0.08).is_err());
+        assert!(m.fit_matrix(&["G0".to_string(), "G1".to_string()], 2, &[-1.0, -1.0, -1.0, -1.0], 5, 0.08).is_err());
+
+        let genes: Vec<String> = (0..4).map(|i| format!("G{i}")).collect();
+        let data = vec![
+            1.0, -1.0, 1.0, -1.0,
+            -1.0, 1.0, -1.0, 1.0,
+            1.0, 1.0, -1.0, -1.0,
+            -1.0, -1.0, 1.0, 1.0,
+        ];
+        m.fit_matrix(&genes, 4, &data, 5, 0.08).unwrap();
+        assert!(m.virtual_knockout_jeffrey("MISSING", 0.9).is_err());
+        assert!(m.epigenetic_perturbation_jeffrey("MISSING", 1.0, None, 1.0, 2.0, 310.15).is_err());
+        assert!(m.epigenetic_perturbation_jeffrey("G0", 1.0, Some(vec!["MISSING".into()]), 1.0, 2.0, 310.15).is_err());
+        let locus = m
+            .epigenetic_perturbation_jeffrey("G0", 1.15, Some(vec!["G1".into()]), 1.0, 2.0, 310.15)
+            .unwrap();
+        assert!(locus.stiefel_error < 1e-12);
     }
 }
