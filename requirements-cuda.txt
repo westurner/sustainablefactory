@@ -1,3 +1,6 @@
 ## requirements-cuda.txt for NVIDIA GPUs with CUDA
-cudaq
+
+# cudaq
+cuda-quantum-cu12
+
 -e ./src/cudaq-algorithms
