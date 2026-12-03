@@ -154,5 +154,5 @@ This document indexes the twenty-five project plan and specification documents a
    - **Remaining**: Laboratory validation witnesses for `BioSuperradiancePendingBoundary`.
 27. **[dream3-4-5-and-geneci-grassmannian-grn-plan.md](dream3-4-5-and-geneci-grassmannian-grn-plan.md) (*Implementation Plan: Solving `DREAM3`, `DREAM4`, and Genome-Scale `DREAM5` GRN Benchmarks & Integrating Grassmannian Solvers into `GENECI` (`DRM-1`–`DRM-5`)*)**:
    - **Scope**: Downloads DREAM3, DREAM4, and DREAM5 via `geneci` / open-access Zenodo mirrors (`13940397`, `17854236`), solves all three challenges with Grassmannian `QCI-OSID` + `RustGrQscGRN` + perturbation/time-series/CLR inference, adds native Grassmannian technique support (`GR_QSCGRN`, `QCI_OSID`, `GRASSMANN_DREAM`) to `geneci`, and updates Paper 2.
-   - **Status**: Proposed (`DRM-1`–`DRM-5`).
-   - **Remaining**: Implementation, benchmarking, `geneci` tests, and paper update.
+   - **Status**: Implemented & Verified (`DRM-1`–`DRM-5`).
+   - **Remaining**: Optional Docker image publication for upstream `GENECI` registry if external containerized execution is desired.

@@ -1,0 +1,124 @@
+"""
+Native Python adapter integrating our Grassmannian GRN algorithms (`GR_QSCGRN`,
+`QCI_OSID`, and `GRASSMANN_DREAM`) directly into `GENECI` (`src/geneci/`)
+without requiring Docker containers.
+
+Input format (GENECI convention):
+  CSV with genes in rows (index column) and experimental conditions / time points in columns.
+
+Output format (GENECI convention):
+  `<output_dir>/lists/GRN_<TECHNIQUE>.csv` — headerless 3-column CSV
+  `Regulator,Target,Confidence` normalized to [0, 1], sorted descending, no self-loops,
+  plus `<output_dir>/gene_names.txt`.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import signals_numerical_adapter as sna
+from sustainablefactory.bio.dream_grassmann_grn import (
+    _rank_normalize_offdiag,
+    grassmann_resolvent_deconvolution,
+)
+
+
+GRASSMANN_GENECI_TECHNIQUES = ("GR_QSCGRN", "QCI_OSID", "GRASSMANN_DREAM")
+
+
+def infer_geneci_network(
+    expression_csv: str | Path,
+    technique: str,
+    output_dir: str | Path,
+    rank_k: int = 4,
+) -> Path:
+    """
+    Runs one of our Grassmannian GRN algorithms on a GENECI-formatted expression CSV
+    (rows = genes, columns = samples) and writes `output_dir/lists/GRN_<TECHNIQUE>.csv`.
+    """
+    tech = technique.upper()
+    if tech not in GRASSMANN_GENECI_TECHNIQUES:
+        raise ValueError(
+            f"Unsupported Grassmannian technique {technique!r}; expected one of {GRASSMANN_GENECI_TECHNIQUES}"
+        )
+
+    df = pd.read_csv(expression_csv, index_col=0)
+    genes = [str(g) for g in df.index]
+    n_genes = len(genes)
+    # Transpose to (samples x genes)
+    X = df.to_numpy(dtype=np.float64).T
+    n_samples = X.shape[0]
+    k = min(rank_k, max(1, n_genes - 1))
+
+    if tech == "GR_QSCGRN":
+        # Native Rust O(n^2 k) Gr-qscGRN QFIM solver
+        centered = X - np.median(X, axis=0, keepdims=True)
+        rs = sna.bio.RustGrQscGRN(rank_k=k, l2_reg=1e-4, edge_threshold=0.0)
+        theta_ord = np.asarray(
+            rs.fit_matrix_py(genes, n_samples, centered.ravel().tolist(), 25, 0.08),
+            dtype=np.float64,
+        )
+        g_to_rs = {g: i for i, g in enumerate(rs.genes)}
+        perm = [g_to_rs[g] for g in genes]
+        score = np.abs(theta_ord[np.ix_(perm, perm)])
+    elif tech == "QCI_OSID":
+        # Lagged finite-difference QCI-OSID Jacobian + Grassmannian resolvent deconvolution
+        if n_samples >= 3:
+            dX = np.diff(X, axis=0)
+            X_mid = 0.5 * (X[:-1] + X[1:])
+            Xs = (X_mid - X_mid.mean(axis=0)) / np.maximum(X_mid.std(axis=0), 1e-6)
+            dXs = (dX - dX.mean(axis=0)) / np.maximum(dX.std(axis=0), 1e-6)
+            gram = Xs.T @ Xs + (0.05 * Xs.shape[0]) * np.eye(n_genes)
+            score = np.abs(np.linalg.solve(gram, Xs.T @ dXs))
+        else:
+            score = np.abs(np.corrcoef(X.T))
+        score = grassmann_resolvent_deconvolution(score, alpha=0.5)
+    else:
+        # GRASSMANN_DREAM: rank-fused RustGrQscGRN + QCI-OSID dynamic + CLR
+        centered = X - np.median(X, axis=0, keepdims=True)
+        rs = sna.bio.RustGrQscGRN(rank_k=k, l2_reg=1e-4, edge_threshold=0.0)
+        theta_ord = np.asarray(
+            rs.fit_matrix_py(genes, n_samples, centered.ravel().tolist(), 25, 0.08),
+            dtype=np.float64,
+        )
+        g_to_rs = {g: i for i, g in enumerate(rs.genes)}
+        perm = [g_to_rs[g] for g in genes]
+        theta_abs = np.abs(theta_ord[np.ix_(perm, perm)])
+
+        Z = (X - X.mean(axis=0)) / np.maximum(X.std(axis=0), 1e-6)
+        corr = np.abs((Z.T @ Z) / max(n_samples, 1))
+        np.fill_diagonal(corr, 0.0)
+        rz = (corr - corr.mean(axis=1, keepdims=True)) / np.maximum(corr.std(axis=1, keepdims=True), 1e-6)
+        cz = (corr - corr.mean(axis=0, keepdims=True)) / np.maximum(corr.std(axis=0, keepdims=True), 1e-6)
+        clr = np.sqrt(np.maximum(rz, 0.0) ** 2 + np.maximum(cz, 0.0) ** 2)
+        deconv = grassmann_resolvent_deconvolution(clr, alpha=0.5)
+
+        score = (
+            0.40 * _rank_normalize_offdiag(theta_abs)
+            + 0.35 * _rank_normalize_offdiag(clr)
+            + 0.25 * _rank_normalize_offdiag(deconv)
+        )
+
+    np.fill_diagonal(score, 0.0)
+    max_s = float(np.max(score))
+    if max_s > 0.0:
+        score = score / max_s
+
+    out_root = Path(output_dir)
+    lists_dir = out_root / "lists"
+    lists_dir.mkdir(parents=True, exist_ok=True)
+    (out_root / "gene_names.txt").write_text("\n".join(genes) + "\n", encoding="utf-8")
+
+    out_csv = lists_dir / f"GRN_{tech}.csv"
+    mask = ~np.eye(n_genes, dtype=bool)
+    r_idx, c_idx = np.where(mask)
+    vals = score[mask]
+    order = np.argsort(-vals, kind="mergesort")
+    with open(out_csv, "w", encoding="utf-8") as fh:
+        for k_i in order:
+            v = float(vals[k_i])
+            if v > 0.0:
+                fh.write(f"{genes[r_idx[k_i]]},{genes[c_idx[k_i]]},{v:.6f}\n")
+    return out_csv
