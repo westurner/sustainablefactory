@@ -3,7 +3,6 @@ Focused branch-coverage suite closing edge-case, error-handling, and CLI formatt
 branches across `sustainablefactory.bio.{grn_kgc_metrics, benchmark_cli, geneci_adapter,
 dream_grassmann_grn, trajectory_benchmarks}`.
 """
-from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
