@@ -12099,4 +12099,29 @@ noncomputable def Model17bCollinsCustodialGate.ofSusyScale
   ppnAlpha12Suppressed := ppnProp
   proof_ppn := hPpn
 
+/-- **Pending Hardware Validation Boundary: Stage 3 Quantum Tautochrone Soliton Bus (`TSB`).**
+Algebraic isochronicity, `UP-1` `finiteRankDet` conjugation invariance, quartic
+strain trim cancellation, `5×` `CO₂`-carbonate `χ⁽³⁾` XPM power compression,
+and `< 15 fs` residual jitter bounds are proved in
+`Signals.SatoGrassmannian.MetaplecticTautochrone`, but physical realization
+requires experimental hardware gates below. -/
+structure TautochroneSolitonBusPendingBoundary where
+  etchFreeRtgCdgmMiniGapMeasured : Prop
+  co2CarbonateFivefoldChi3Measured : Prop
+  lcs532nmQuarticStrainCalibrated : Prop
+  mzmAndZ6BraidingFidelityVerified : Prop
+  waferThermalAndSp3HazardMetrologyVerified : Prop
+
+/-- **Pending Experimental & Clinical Boundary: Quantum Biological Simulation (`BIO-QCI`).**
+Exact Klein quadric and generalized `(k, n)` Grassmann–Plücker preservation
+under Lüders–Jeffrey conditioning are proved in `Signals.Bio`, and deterministic
+numerical check figures are audited in `bio` Rust/Python suites, but wet-lab,
+calorimetric, and clinical claims remain Pending until empirically closed. -/
+structure QuantumBiologicalSimulationPendingBoundary where
+  wetLabCrispriPerturbSeqValidated : Prop
+  causalScRnaSeqGroundTruthValidated : Prop
+  abInitioSolventEntropyDdgCalibrated : Prop
+  closedLoopMpembaCalorimetryVerified : Prop
+  clinicalAmyloidBiosensorAndIdpValidated : Prop
+
 end Signals.Pending

@@ -10410,4 +10410,74 @@ example (p : Signals.QuantumGravitySufficiency.QGSufficiencyProfile) :
       Signals.QuantumGravitySufficiency.model17aGroupDProfile.score = 0 :=
   ⟨p.score_eq_groupA_add_groupB, rfl, rfl⟩
 
+/-! ## Metaplectic Quantum Tautochrone Soliton Bus & `Signals.Bio` Regressions -/
+
+section MetaplecticTautochroneAndBioTests
+
+open Signals.SatoGrassmannian
+open Signals.SatoGrassmannian.DeterminantBundle
+open Signals.SatoGrassmannian.MetaplecticTautochrone
+
+/-- Quarter-period focal phase lock `exp(-i * ω * T_arr) = -i` at `ω = 3.696e12 rad/s`. -/
+example :
+    Complex.exp (-Complex.I * ((3.696e12 : ℝ) : ℂ) *
+      (tautochroneArrivalTime (3.696e12 : ℝ) : ℂ)) = -Complex.I :=
+  tautochrone_focal_phase_eq_neg_I (by norm_num)
+
+/-- Restricted loop algebra `gl_(2)(H)` closure for any tautochrone propagator. -/
+example {ιP ιM : Type*} {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (P : PolarizedHilbertSpace ℂ H)
+    (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
+    (G : TautochroneGenerator P eP eM) (t : ℝ) :
+    G.propagator t ∈ Signals.SatoGrassmannian.SchwingerCocycle.gl2ResAlg P eP eM :=
+  G.propagator_mem_gl2 t
+
+/-- Axiom-free `UP-1` `finiteRankDet` conjugation invariance under metaplectic focusing. -/
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    (U : E ≃L[ℂ] E) (A : FiniteRankMonoid E) :
+    finiteRankDet ⟨(U : E →L[ℂ] E) * A.1 * (U.symm : E →L[ℂ] E),
+      finiteRankMonoid_conj U A.2⟩ = finiteRankDet A :=
+  finiteRankDet_tautochrone_conj_eq U A
+
+/-- Quartic semi-Dirac non-parabolicity compensation + CO₂-carbonate 5× XPM + CdGM jitter bound. -/
+example (E₁ E₂ : ℝ) :
+    semiDiracPerturbedFreq (3.696e12 : ℝ) 1 0.02
+      (quarticTrimCoeff (3.696e12 : ℝ) 1 0.02) E₁ = 3.696e12 ∧
+    tautochroneArrivalTime
+      (semiDiracPerturbedFreq (3.696e12 : ℝ) 1 0.02
+        (quarticTrimCoeff (3.696e12 : ℝ) 1 0.02) E₁) =
+    tautochroneArrivalTime
+      (semiDiracPerturbedFreq (3.696e12 : ℝ) 1 0.02
+        (quarticTrimCoeff (3.696e12 : ℝ) 1 0.02) E₂) ∧
+    (1 / 3 : ℝ) * Signals.SolitonBus.co2CarbonateChi3CphaseLength 1.55 (5 * 1)
+      (z6XpmControlPower 1.55 (5 * 1) 170 1) = 170 ∧
+    z6XpmControlPower 1.55 (5 * 1) 170 1 = (1 / 5) * z6XpmControlPower 1.55 1 170 1 ∧
+    secondOrderQuarticResidualJitter (3.696e12 : ℝ) 1 0.02 4 < 15e-15 ∧
+    2000 * secondOrderQuarticResidualJitter (3.696e12 : ℝ) 1 0.02 4 < 32.9e-12 := by
+  have hstage3 := stage3_semiDirac_residual_jitter_lt_cdgm_minigap
+    (ω := 3.696e12) (m_x := 1) (α₄ := 0.02) (ΔE := 4)
+    (by norm_num) (by norm_num)
+  exact ⟨semiDiracPerturbedFreq_eq_base_of_quarticTrim (by norm_num) (by norm_num) E₁,
+    semiDirac_tautochrone_arrival_time_invariant (by norm_num) (by norm_num) E₁ E₂,
+    z6_phase_length_matches_solitonBus_co2Carbonate (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    z6XpmControlPower_co2_carbonate_fivefold (by norm_num) (by norm_num),
+    hstage3.1, hstage3.2.1⟩
+
+/-- `Signals.Bio` Lüders–Jeffrey Klein quadric (`Gr_ℂ(2, 4)`), Gram–Schmidt non-singularity,
+and arbitrary `(k, n)` three-term Plücker preservation regressions. -/
+example (G2 : Matrix (Fin 2) (Fin 2) ℂ) (W24 : Signals.Bio.Frame24)
+    (target : Fin 4) (α β : ℂ)
+    {m n : ℕ} (Gk : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ)
+    (Wkn : Signals.Bio.Frame (m + 2) n) (w : Fin n → ℂ)
+    (J : Fin m → Fin n) (a b c d : Fin n)
+    (hPluck : Signals.Bio.threeTermPluckerPoly Wkn J a b c d = 0) :
+    Signals.Bio.kleinQuadricPoly (Signals.Bio.ludersJeffreyUpdate G2 W24 target α β) = 0 ∧
+    Signals.Bio.threeTermPluckerPoly (Signals.Bio.ludersJeffreyUpdateK Gk Wkn w) J a b c d = 0 :=
+  ⟨Signals.Bio.ludersJeffrey_preserves_kleinQuadric G2 W24 target α β
+      (Signals.Bio.klein_quadric_identity W24),
+   Signals.Bio.ludersJeffrey_preserves_threeTermPlucker Gk Wkn w J a b c d hPluck⟩
+
+end MetaplecticTautochroneAndBioTests
+
 end SignalsTests

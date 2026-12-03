@@ -1,6 +1,7 @@
 import Architect
 import Signals.Pending
 import Signals.PaperModels
+import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 namespace SignalsPending
 
@@ -2895,5 +2896,87 @@ lemma pending_lidskii_of_trace_ideal_norm
     (t1 t2 t3 : ℂ) :
     Nonempty LidskiiFredholmDetCertificate :=
   ⟨LidskiiFredholmDetCertificate.ofTraceIdealNorm hSub v w hp23 t1 t2 t3⟩
+
+/-! ## Blueprint Dependency Graph: Quantum Tautochrone Soliton Bus -/
+
+section MetaplecticTautochroneBlueprint
+
+open Signals.SatoGrassmannian
+open Signals.SatoGrassmannian.DeterminantBundle
+open Signals.SatoGrassmannian.MetaplecticTautochrone
+
+@[blueprint
+  "thm:tautochrone-focal-phase-lock"
+  (title := "Quarter-Period Quantum Tautochrone Focal Phase Lock")
+  (statement := /-- At $T_{\mathrm{arr}} = \frac{\pi}{2\omega}$, the harmonic
+    tautochrone phase factor locks to $e^{-i\omega T_{\mathrm{arr}}} = -i$
+    independently of soliton spectral parameter $\kappa_j$. -/)]
+theorem bp_tautochrone_focal_phase_eq_neg_I {ω : ℝ} (hω : ω ≠ 0) :
+    Complex.exp (-Complex.I * (ω : ℂ) * (tautochroneArrivalTime ω : ℂ)) = -Complex.I :=
+  tautochrone_focal_phase_eq_neg_I hω
+
+@[blueprint
+  "thm:tautochrone-up1-finiterankdet-invariance"
+  (title := "UP-1 Finite-Rank Determinant Invariance Under Metaplectic Focusing")
+  (uses := ["thm:tautochrone-focal-phase-lock"])
+  (statement := /-- Conjugating a finite-rank Grassmannian perturbation
+    $F : H_+ \to H_+$ by a metaplectic focal equivalence $U : H_+ \simeq H_+$
+    leaves the axiom-free UP-1 Fredholm determinant $\det_{\mathrm{fin}}(I + F)$
+    invariant on arbitrary infinite-dimensional Hilbert spaces. -/)]
+theorem bp_finiteRankDet_tautochrone_conj_eq
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    (U : E ≃L[ℂ] E) (A : FiniteRankMonoid E) :
+    finiteRankDet ⟨(U : E →L[ℂ] E) * A.1 * (U.symm : E →L[ℂ] E),
+      finiteRankMonoid_conj U A.2⟩ = finiteRankDet A :=
+  finiteRankDet_tautochrone_conj_eq U A
+
+@[blueprint
+  "thm:semidirac-quartic-tautochrone-isochronicity"
+  (title := "First-Order Semi-Dirac Quartic Non-Parabolicity Cancellation")
+  (uses := ["thm:tautochrone-focal-phase-lock"])
+  (statement := /-- Imprinting the $532\text{ nm}$ LCS quartic strain trim
+    $\lambda_4 = -\frac{1}{2}\alpha_4 m_x^{*4}\omega^4$ cancels first-order
+    energy-dependent arrival-time drift identically across all energies. -/)]
+theorem bp_semiDirac_tautochrone_arrival_time_invariant
+    {ω m_x α₄ : ℝ} (hω : ω ≠ 0) (hm : m_x ≠ 0) (E₁ E₂ : ℝ) :
+    tautochroneArrivalTime (semiDiracPerturbedFreq ω m_x α₄ (quarticTrimCoeff ω m_x α₄) E₁) =
+    tautochroneArrivalTime (semiDiracPerturbedFreq ω m_x α₄ (quarticTrimCoeff ω m_x α₄) E₂) :=
+  semiDirac_tautochrone_arrival_time_invariant hω hm E₁ E₂
+
+@[blueprint
+  "thm:co2-carbonate-z6-xpm-fivefold"
+  (title := "5× CO₂-Carbonate XPM Control Power Compression for ℤ₆ Gates")
+  (uses := ["thm:semidirac-quartic-tautochrone-isochronicity"])
+  (statement := /-- Boosting $n_2 \mapsto 5 n_2$ via CO₂-carbonate bridges
+    reduces the Stage 3 optical control power for a $\mathbb{Z}_6$ phase shift
+    $\Delta\phi_q = \pi q / 3$ to exactly $1/5$ of the undoped baseline,
+    matching `Signals.SolitonBus.co2CarbonateChi3CphaseLength`. -/)]
+theorem bp_z6XpmControlPower_co2_carbonate_fivefold
+    {lam n₂ L q : ℝ} (hlam : lam ≠ 0) (hn₂ : n₂ ≠ 0) (hL : L ≠ 0) (hq : q ≠ 0) :
+    (q / 3) * Signals.SolitonBus.co2CarbonateChi3CphaseLength lam (5 * n₂)
+      (z6XpmControlPower lam (5 * n₂) L q) = L ∧
+    z6XpmControlPower lam (5 * n₂) L q = (1 / 5) * z6XpmControlPower lam n₂ L q :=
+  ⟨z6_phase_length_matches_solitonBus_co2Carbonate hlam hn₂ hL hq,
+   z6XpmControlPower_co2_carbonate_fivefold hn₂ hL⟩
+
+@[blueprint
+  "thm:stage3-cdgm-minigap-jitter-bound"
+  (title := "Second-Order Residual Jitter Bound Below 32.9 ps CdGM Mini-Gap")
+  (uses := ["thm:semidirac-quartic-tautochrone-isochronicity"])
+  (statement := /-- At Stage 3 focal frequency $\omega \ge 3.6\times 10^{12}\text{ rad/s}$
+    and $|\alpha_4 m_x^{*2}\Delta E| \le 0.1$, second-order residual jitter stays
+    below $15\text{ fs}$, maintaining a $>2000\times$ margin below the
+    $32.9\text{ ps}$ ($\omega_0 = 20\,\mu\text{eV}$) CdGM coherence time. -/)]
+theorem bp_stage3_semiDirac_residual_jitter_lt_cdgm_minigap
+    {ω m_x α₄ ΔE : ℝ}
+    (hω : (3.6e12 : ℝ) ≤ ω)
+    (hε : |α₄ * m_x ^ 2 * ΔE| ≤ (1 / 10 : ℝ)) :
+    secondOrderQuarticResidualJitter ω m_x α₄ ΔE < 15e-15 ∧
+    2000 * secondOrderQuarticResidualJitter ω m_x α₄ ΔE < 32.9e-12 ∧
+    32.9e-12 < cdgmCoherenceTime 6.582e-16 20e-6 ∧
+    secondOrderQuarticResidualJitter ω m_x α₄ ΔE < cdgmCoherenceTime 6.582e-16 20e-6 :=
+  stage3_semiDirac_residual_jitter_lt_cdgm_minigap hω hε
+
+end MetaplecticTautochroneBlueprint
 
 end SignalsPending

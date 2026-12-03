@@ -1,6 +1,7 @@
 import Signals.Acoustics
 import Signals.AntiFireCannon
 import Signals.AntimatterGravity
+import Signals.Bio
 import Signals.CanonicalForms
 import Signals.Coherence
 import Signals.Contracts
