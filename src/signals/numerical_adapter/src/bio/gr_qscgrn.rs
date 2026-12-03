@@ -706,6 +706,162 @@ pub fn py_plabic_1loop_fanout_cut(n: usize, score_mat: Vec<f64>, cut_strength: f
     plabic_1loop_fanout_cut(n, &score_mat, cut_strength)
 }
 
+/// `DRM-VRC-1`: Extended Plabic (`VRC`) signed pole-free 1-loop cut over `ℝ`.
+/// Preserves activation (+) vs. repression (-) signs:
+/// - Cuts *sign-consistent* indirect 2-hop cascades (`S_{ij} * S_{ik} * S_{kj} > 0`)
+///   and sign-consistent fan-out confounding (`S_{ki} * S_{kj} * S_{ij} > 0`).
+/// - Protects *sign-opposite* incoherent feed-forward loops (IFFLs near `x_X = -1`,
+///   where rational Plabic charts hit a pole!) with a small direct-edge retention boost.
+pub fn vrc_signed_pole_free_cut(n: usize, s_signed: &[f64], cut_strength: f64) -> Vec<f64> {
+    if n == 0 || s_signed.len() != n * n {
+        return Vec::new();
+    }
+    let mut out = vec![0.0; n * n];
+    let cs = cut_strength.clamp(0.0, 0.95);
+    for i in 0..n {
+        for j in 0..n {
+            if i == j {
+                continue;
+            }
+            let s_ij = s_signed[i * n + j];
+            let abs_ij = s_ij.abs();
+            if abs_ij <= 1e-12 {
+                continue;
+            }
+            let sign_ij = s_ij.signum();
+            let mut max_same_sign_med = 0.0_f64;
+            let mut max_opp_sign_med = 0.0_f64;
+            for k in 0..n {
+                if k == i || k == j {
+                    continue;
+                }
+                let s_ik = s_signed[i * n + k];
+                let s_kj = s_signed[k * n + j];
+                let casc_mag = s_ik.abs().min(s_kj.abs());
+                if casc_mag > 1e-12 {
+                    if (s_ik * s_kj).signum() == sign_ij {
+                        if casc_mag > max_same_sign_med {
+                            max_same_sign_med = casc_mag;
+                        }
+                    } else if casc_mag > max_opp_sign_med {
+                        max_opp_sign_med = casc_mag;
+                    }
+                }
+                let s_ki = s_signed[k * n + i];
+                let fan_mag = 0.70 * s_ki.abs().min(s_kj.abs());
+                if fan_mag > 1e-12 && (s_ki * s_kj).signum() == sign_ij {
+                    if fan_mag > max_same_sign_med {
+                        max_same_sign_med = fan_mag;
+                    }
+                }
+            }
+            let ratio_same = (max_same_sign_med / abs_ij).clamp(0.0, 1.5);
+            let penalty = if ratio_same > 0.85 {
+                1.0 - cs * ((ratio_same - 0.85) / 0.65).min(1.0)
+            } else {
+                1.0
+            };
+            // IFFL protection: opposite-sign 2-hop loop near x_X = -1 cannot explain direct edge
+            let iffl_boost = if max_opp_sign_med > 0.85 * abs_ij {
+                1.0 + 0.10 * cs
+            } else {
+                1.0
+            };
+            out[i * n + j] = s_ij * penalty * iffl_boost;
+        }
+    }
+    out
+}
+
+/// `DRM-VRC-2`: Turner Model `17a` entire-function pole-free spectral damping:
+///   `G_dir = S_norm * exp(-gamma * S_norm^2)`
+/// evaluated via convergent Taylor series after Gershgorin norm normalization
+/// (`entire_exp_formFactor_no_extra_poles` in `Model17aCovariantClosure.lean`).
+/// Guaranteed pole-free across the entire complex plane (no `(I + alpha * S)^{-1}` poles).
+pub fn entire_exp_dyson_silencing(n: usize, s_signed: &[f64], gamma: f64) -> Vec<f64> {
+    if n == 0 || s_signed.len() != n * n {
+        return Vec::new();
+    }
+    let mut s = s_signed.to_vec();
+    let mut max_abs = 0.0_f64;
+    for i in 0..n {
+        s[i * n + i] = 0.0;
+        for j in 0..n {
+            let v = s[i * n + j].abs();
+            if v > max_abs {
+                max_abs = v;
+            }
+        }
+    }
+    if max_abs < 1e-12 {
+        return s;
+    }
+    let mut max_row_sum = 0.0_f64;
+    for i in 0..n {
+        let mut rsum = 0.0;
+        for j in 0..n {
+            s[i * n + j] /= max_abs;
+            rsum += s[i * n + j].abs();
+        }
+        if rsum > max_row_sum {
+            max_row_sum = rsum;
+        }
+    }
+    let scale = 1.0 / max_row_sum.max(1.0);
+    let mut a = vec![0.0; n * n];
+    for i in 0..(n * n) {
+        a[i] = s[i] * scale;
+    }
+    // B = -gamma * A^2 (spectral radius <= |gamma|, guaranteed convergent Taylor series)
+    let mut b = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            let mut sum = 0.0;
+            for k in 0..n {
+                sum += a[i * n + k] * a[k * n + j];
+            }
+            b[i * n + j] = -gamma * sum;
+        }
+    }
+    // Evaluate S * exp(B) = sum_{m=0}^{8} (S * B^m) / m!
+    let mut term = s.clone();
+    let mut acc = s.clone();
+    let mut next = vec![0.0; n * n];
+    for m in 1..=8 {
+        let inv_m = 1.0 / (m as f64);
+        for i in 0..n {
+            for j in 0..n {
+                let mut sum = 0.0;
+                for k in 0..n {
+                    sum += term[i * n + k] * b[k * n + j];
+                }
+                let val = sum * inv_m;
+                next[i * n + j] = val;
+                acc[i * n + j] += val;
+            }
+        }
+        term.copy_from_slice(&next);
+    }
+    for i in 0..n {
+        acc[i * n + i] = 0.0;
+    }
+    acc
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n, s_signed, cut_strength=0.40))]
+pub fn py_vrc_signed_pole_free_cut(n: usize, s_signed: Vec<f64>, cut_strength: f64) -> Vec<f64> {
+    vrc_signed_pole_free_cut(n, &s_signed, cut_strength)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n, s_signed, gamma=0.8))]
+pub fn py_entire_exp_dyson_silencing(n: usize, s_signed: Vec<f64>, gamma: f64) -> Vec<f64> {
+    entire_exp_dyson_silencing(n, &s_signed, gamma)
+}
+
 impl RustGrQscGRN {
 
     pub fn extract_edges(&self) -> Vec<(String, String, f64)> {
@@ -1046,5 +1202,32 @@ mod tests {
         // Indirect 0 -> 2 (0.5) is mediated by 0 -> 1 -> 2 (min(1.0, 1.0) = 1.0 > 0.5), so cut < 0.5
         assert!(cut[2] < 0.35);
         assert!((cut[1] - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn test_vrc_signed_iffl_protection_and_entire_exp_pole_free_damping() {
+        // Incoherent Feed-Forward Loop (IFFL): 0 -> +1 -> -2, AND direct 0 -> +2 (x_X = -1 regime)
+        let iffl = vec![
+            0.0, 1.0, 0.5, // direct 0 -> +2
+            0.0, 0.0, -1.0, // repression 1 -| 2 (so 2-hop product is -1, opposite sign to +0.5!)
+            0.0, 0.0, 0.0,
+        ];
+        let vrc_cut = vrc_signed_pole_free_cut(3, &iffl, 0.5);
+        // VRC protects the direct IFFL edge (0 -> +2) instead of cutting it!
+        assert!(vrc_cut[2] > 0.5);
+
+        // Coherent 2-hop cascade (0 -> +1 -> +2, indirect 0 -> +2): VRC cuts it!
+        let coh = vec![
+            0.0, 1.0, 0.5,
+            0.0, 0.0, 1.0,
+            0.0, 0.0, 0.0,
+        ];
+        let vrc_coh = vrc_signed_pole_free_cut(3, &coh, 0.5);
+        assert!(vrc_coh[2] < 0.35);
+
+        // Model 17a entire exponential damping is finite and pole-free even for negative eigenvalues
+        let damped = entire_exp_dyson_silencing(3, &iffl, 1.0);
+        assert!(damped.iter().all(|v| v.is_finite()));
+        assert!(damped[1].abs() > 0.0 && damped[5].abs() > 0.0);
     }
 }

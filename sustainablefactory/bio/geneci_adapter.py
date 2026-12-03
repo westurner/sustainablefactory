@@ -17,19 +17,19 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 import signals_numerical_adapter as sna
+
 from sustainablefactory.bio.dream_grassmann_grn import (
     _rank_normalize_offdiag,
     grassmann_resolvent_deconvolution,
 )
-
 
 GRASSMANN_GENECI_TECHNIQUES = (
     "GR_QSCGRN",
     "QCI_OSID",
     "GRASSMANN_DREAM",
     "GRASSMANN_LOOP",
+    "GRASSMANN_VRC17A",
 )
 
 
@@ -121,6 +121,27 @@ def infer_geneci_network(
             ).reshape((n_genes, n_genes))
             score = 0.55 * (plabic / max(float(np.max(plabic)), 1e-8)) + 0.45 * (
                 dyson / max(float(np.max(dyson)), 1e-8)
+            )
+        elif tech == "GRASSMANN_VRC17A":
+            # Extended Plabic (VRC) signed IFFL-preserving cut + Model 17a entire exponential damping
+            signed_corr = (Z.T @ Z) / max(n_samples, 1)
+            np.fill_diagonal(signed_corr, 0.0)
+            vrc_cut = np.abs(
+                np.asarray(
+                    sna.bio.py_vrc_signed_pole_free_cut(n_genes, signed_corr.ravel().tolist(), 0.40),
+                    dtype=np.float64,
+                ).reshape((n_genes, n_genes))
+            )
+            entire = np.abs(
+                np.asarray(
+                    sna.bio.py_entire_exp_dyson_silencing(n_genes, signed_corr.ravel().tolist(), 0.8),
+                    dtype=np.float64,
+                ).reshape((n_genes, n_genes))
+            )
+            score = (
+                0.40 * (score / max(float(np.max(score)), 1e-8))
+                + 0.30 * (vrc_cut / max(float(np.max(vrc_cut)), 1e-8))
+                + 0.30 * (entire / max(float(np.max(entire)), 1e-8))
             )
 
     np.fill_diagonal(score, 0.0)

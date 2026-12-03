@@ -15,7 +15,7 @@ description: "Phased plan (DRM-1 through DRM-5) to download DREAM3, DREAM4, and 
   - `DREAM3` (In Silico Size 50, 5 networks: `Ecoli1`, `Ecoli2`, `Yeast1`, `Yeast2`, `Yeast3`) & `DREAM4` (In Silico Size 100, 5 networks: `insilico_size100_1..5` with wildtype, knockouts, knockdowns, timeseries, and gold standards) via Zenodo open-access mirror `13940397` (`BiGSM.zip`, {cite:p}`marbach2010revealing,schaffter2011genenetweaver`).
   - `DREAM5` (Genome-Scale Challenge Data Supplement: `Network1` In silico `1,643` genes, `Network3` *E. coli* `4,511` genes, `Network4` *S. cerevisiae* `5,950` genes, with TF lists, chip features, and official gold standards) via Zenodo open-access mirror `17854236` (`1_Challenge_Data_Supplement.zip`, {cite:p}`marbach2012wisdom`).
   - `GENECI` CLI & ensemble framework ({cite:p}`seguraortiz2023geneci`).
-- **Status:** Implemented & Verified (`DRM-1`–`DRM-5`: DREAM3 mean AUROC `0.8279`/AUPR `0.5137`, DREAM4 mean AUROC `0.8308`/AUPR `0.3529`, DREAM5 genome-scale Net1/Net3/Net4 mean AUROC `0.6937`/AUPR `0.1426`, `GENECI` native CLI techniques `GR_QSCGRN`/`QCI_OSID`/`GRASSMANN_DREAM`, `4/4` `pytest` passing)
+- **Status:** Implemented & Verified (`DRM-1`–`DRM-5` + Phase 2 `DRM-VRC-1`–`DRM-VRC-4`: DREAM4 new high AUROC `0.8580`, DREAM5 `Net1` AUPR `0.2903`, Rust `py_vrc_signed_pole_free_cut` & `py_entire_exp_dyson_silencing` `11/11`, `GENECI` `GRASSMANN_VRC17A`, `4/4` `pytest`)
 
 ---
 

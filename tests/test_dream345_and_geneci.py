@@ -113,6 +113,8 @@ def test_geneci_cli_native_grassmannian_techniques(tmp_path):
             "GRASSMANN_DREAM",
             "--technique",
             "GRASSMANN_LOOP",
+            "--technique",
+            "GRASSMANN_VRC17A",
             "--output-dir",
             str(tmp_path),
         ],
@@ -122,7 +124,7 @@ def test_geneci_cli_native_grassmannian_techniques(tmp_path):
     )
     assert "native Grassmannian" in proc.stdout
     lists_dir = tmp_path / "input" / "lists"
-    for tech in ("GR_QSCGRN", "QCI_OSID", "GRASSMANN_DREAM", "GRASSMANN_LOOP"):
+    for tech in ("GR_QSCGRN", "QCI_OSID", "GRASSMANN_DREAM", "GRASSMANN_LOOP", "GRASSMANN_VRC17A"):
         out_csv = lists_dir / f"GRN_{tech}.csv"
         assert out_csv.exists()
         rows = out_csv.read_text(encoding="utf-8").splitlines()

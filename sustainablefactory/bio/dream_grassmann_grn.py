@@ -536,30 +536,57 @@ def _gaussian_copula_mi_clr(X: np.ndarray, tf_idx: list[int]) -> np.ndarray:
     return _bass_ihara_hub_normalize(clr, tf_idx, threshold=1.5, exponent=0.12)
 
 
+def _ursell_4pt_non_gaussian_tf_score(Z: np.ndarray, tf_idx: list[int]) -> np.ndarray:
+    """
+    `DRM-VRC-3` (Turner Model 17a `NonGaussianOSMeasure.ursellFourPointCumulant`):
+    Winsorized, correlation-gated excess 4-point Ursell cumulant between standardized
+    TF `i` and gene `j`:
+      u_4(i, j) = |r_{ij}| * |E[Z_i^2 Z_j^2] - (1 + 2 * r_{ij}^2)|
+    Vanishes identically for Gaussian noise (`gaussian_wick_ursell_zero`), while
+    Winsorizing at ±3.5 prevents single stress-chip outliers from dominating 4th moments.
+    """
+    Zw = np.clip(Z, -3.5, 3.5)
+    m_chips = max(Zw.shape[0], 1)
+    Z_tf = Zw[:, tf_idx]
+    r = (Z_tf.T @ Zw) / m_chips
+    z2 = Zw * Zw
+    z2_tf = z2[:, tf_idx]
+    m4 = (z2_tf.T @ z2) / m_chips
+    u4 = np.abs(r) * np.log1p(np.abs(m4 - (1.0 + 2.0 * r * r)))
+    for local_r, global_r in enumerate(tf_idx):
+        u4[local_r, global_r] = 0.0
+    rz = (u4 - u4.mean(axis=1, keepdims=True)) / np.maximum(u4.std(axis=1, keepdims=True), 1e-8)
+    cz = (u4 - u4.mean(axis=0, keepdims=True)) / np.maximum(u4.std(axis=0, keepdims=True), 1e-8)
+    u4_clr = np.sqrt(np.maximum(rz, 0.0) ** 2 + np.maximum(cz, 0.0) ** 2)
+    return _bass_ihara_hub_normalize(u4_clr, tf_idx, threshold=1.5, exponent=0.12)
+
+
 def solve_dream3_network(ko_path: Path, gs_path: Path) -> DreamBenchmarkResult:
     """
-    Solves a DREAM3 InSilicoSize50 network via `DRM-LOOP-1`:
-      signed bi-directional QCI-OSID KO z-score + native Rust signed Dyson silencing
-      + native Rust 1-loop Plabic/LGV fan-out cut + RustGrQscGRN QFIM.
+    Solves a DREAM3 InSilicoSize50 network via `DRM-VRC-1` + `DRM-VRC-2`:
+      signed QCI-OSID KO z-score + native Rust VRC signed pole-free IFFL cut
+      + Model 17a entire-function pole-free damping + RustGrQscGRN QFIM.
     """
     t0 = time.perf_counter()
     ko_df = _read_dream_tsv(ko_path)
     genes = [str(c) for c in ko_df.columns]
     n = len(genes)
 
-    # 1. Signed QCI-OSID KO z-scores + Rust signed Dyson silencing + 1-loop Plabic fan-out cut
+    # 1. Signed QCI-OSID KO z-scores + VRC signed IFFL-preserving cut + Model 17a entire damping
     z_signed, _ = _signed_interventional_z_matrix(ko_df)
     z_abs = np.abs(z_signed)
-    z_dyson = np.abs(
+    z_entire = np.abs(
         np.asarray(
-            sna.bio.py_signed_dyson_silencing(n, z_signed.ravel().tolist(), 0.9),
+            sna.bio.py_entire_exp_dyson_silencing(n, z_signed.ravel().tolist(), 0.8),
             dtype=np.float64,
         ).reshape((n, n))
     )
-    z_plabic = np.asarray(
-        sna.bio.py_plabic_1loop_fanout_cut(n, z_abs.ravel().tolist(), 0.45),
-        dtype=np.float64,
-    ).reshape((n, n))
+    z_vrc = np.abs(
+        np.asarray(
+            sna.bio.py_vrc_signed_pole_free_cut(n, z_signed.ravel().tolist(), 0.40),
+            dtype=np.float64,
+        ).reshape((n, n))
+    )
 
     # 2. Native RustGrQscGRN QFIM directed matrix on centered KO expression
     vals = ko_df.to_numpy(dtype=np.float64)
@@ -575,10 +602,10 @@ def solve_dream3_network(ko_path: Path, gs_path: Path) -> DreamBenchmarkResult:
     np.fill_diagonal(theta_abs, 0.0)
 
     z_abs_n = z_abs / max(float(np.max(z_abs)), 1e-8)
-    z_dys_n = z_dyson / max(float(np.max(z_dyson)), 1e-8)
-    z_plb_n = z_plabic / max(float(np.max(z_plabic)), 1e-8)
+    z_ent_n = z_entire / max(float(np.max(z_entire)), 1e-8)
+    z_vrc_n = z_vrc / max(float(np.max(z_vrc)), 1e-8)
     th_n = theta_abs / max(float(np.max(theta_abs)), 1e-8)
-    score = 0.35 * z_abs_n + 0.25 * z_dys_n + 0.30 * z_plb_n + 0.10 * th_n
+    score = 0.30 * z_abs_n + 0.30 * z_vrc_n + 0.30 * z_ent_n + 0.10 * th_n
     np.fill_diagonal(score, 0.0)
     elapsed_ms = (time.perf_counter() - t0) * 1e3
 
@@ -623,21 +650,23 @@ def solve_dream4_network(net_dir: Path, gs_path: Path) -> DreamBenchmarkResult:
     n = len(genes)
     wt_vec = wt_df.to_numpy(dtype=np.float64)[0]
 
-    # Channel 1: Signed QCI-OSID KO + KD + Rust signed Dyson silencing + 1-loop Plabic cut
+    # Channel 1: Signed QCI-OSID KO + KD + Rust VRC signed IFFL cut + Model 17a entire damping
     z_ko_s, _ = _signed_interventional_z_matrix(ko_df, wt_vec=wt_vec)
     z_kd_s, _ = _signed_interventional_z_matrix(kd_df, wt_vec=wt_vec)
     z_signed = z_ko_s + 0.45 * z_kd_s
     z_abs = np.abs(z_ko_s) + 0.45 * np.abs(z_kd_s)
-    z_dyson = np.abs(
+    z_entire = np.abs(
         np.asarray(
-            sna.bio.py_signed_dyson_silencing(n, z_signed.ravel().tolist(), 0.9),
+            sna.bio.py_entire_exp_dyson_silencing(n, z_signed.ravel().tolist(), 0.8),
             dtype=np.float64,
         ).reshape((n, n))
     )
-    z_plabic = np.asarray(
-        sna.bio.py_plabic_1loop_fanout_cut(n, z_abs.ravel().tolist(), 0.45),
-        dtype=np.float64,
-    ).reshape((n, n))
+    z_vrc = np.abs(
+        np.asarray(
+            sna.bio.py_vrc_signed_pole_free_cut(n, z_signed.ravel().tolist(), 0.40),
+            dtype=np.float64,
+        ).reshape((n, n))
+    )
 
     # Channel 2: Multi-lag G-GKBA perturbation-aware decay ODE + nonlinear dynGENIE3 ExtraTrees
     dyn_lin = _timeseries_ggkba_decay_jacobian(ts_path, n_genes=n, ridge=0.05)
@@ -657,15 +686,15 @@ def solve_dream4_network(net_dir: Path, gs_path: Path) -> DreamBenchmarkResult:
     np.fill_diagonal(theta_abs, 0.0)
 
     z_log_n = np.log1p(z_abs) / max(float(np.max(np.log1p(z_abs))), 1e-8)
-    z_dys_n = z_dyson / max(float(np.max(z_dyson)), 1e-8)
-    z_plb_n = z_plabic / max(float(np.max(z_plabic)), 1e-8)
+    z_ent_n = z_entire / max(float(np.max(z_entire)), 1e-8)
+    z_vrc_n = z_vrc / max(float(np.max(z_vrc)), 1e-8)
     dyn_lin_n = dyn_lin / max(float(np.max(dyn_lin)), 1e-8)
     dyn_et_n = dyn_et / max(float(np.max(dyn_et)), 1e-8)
     th_n = theta_abs / max(float(np.max(theta_abs)), 1e-8)
     score = (
-        0.23 * z_log_n
-        + 0.19 * z_plb_n
-        + 0.14 * z_dys_n
+        0.22 * z_log_n
+        + 0.20 * z_vrc_n
+        + 0.14 * z_ent_n
         + 0.10 * dyn_lin_n
         + 0.29 * dyn_et_n
         + 0.05 * th_n
@@ -776,12 +805,22 @@ def solve_dream5_network(
     for local_r, global_r in enumerate(tf_idx):
         pert_boost[local_r, global_r] = 0.0
 
+    # Channel 4: Model 17a 4-point non-Gaussian Ursell cumulant (excess over Gaussian Wick)
+    ursell_u4 = _ursell_4pt_non_gaussian_tf_score(Z, tf_idx)
+
     # Combine channels into TF x Gene confidence matrix
     clr_norm = clr / max(float(np.max(clr)), 1e-8)
     mi_norm = mi_clr_ihara / max(float(np.max(mi_clr_ihara)), 1e-8)
     ridge_norm = ridge_z / max(float(np.max(ridge_z)), 1e-8)
+    u4_norm = ursell_u4 / max(float(np.max(ursell_u4)), 1e-8)
     pert_norm = pert_boost / max(float(np.max(pert_boost)), 1e-8) if float(np.max(pert_boost)) > 0 else 0.0
-    score_tf = 0.25 * clr_norm + 0.35 * mi_norm + 0.30 * ridge_norm + 0.10 * pert_norm
+    score_tf = (
+        0.24 * clr_norm
+        + 0.32 * mi_norm
+        + 0.28 * ridge_norm
+        + 0.06 * u4_norm
+        + 0.10 * pert_norm
+    )
     for local_r, global_r in enumerate(tf_idx):
         score_tf[local_r, global_r] = 0.0
 

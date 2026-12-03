@@ -13,8 +13,9 @@ pub mod unification_benchmarks;
 
 pub use amyloid_orbifold_gebr::{AmyloidOrbifoldGEBR, StericZipperPolymorph};
 pub use gr_qscgrn::{
-    EpigeneticPerturbationAudit, RustGrQscGRN, ddg_to_occupancy_ratio, load_quantumgrn_tsv,
-    plabic_1loop_fanout_cut, signed_dyson_silencing,
+    EpigeneticPerturbationAudit, RustGrQscGRN, ddg_to_occupancy_ratio, entire_exp_dyson_silencing,
+    load_quantumgrn_tsv, plabic_1loop_fanout_cut, signed_dyson_silencing,
+    vrc_signed_pole_free_cut,
 };
 pub use madness_pno_io::MadnessPnoTensors;
 pub use moire_polariton_biosensor::MoirePolaritonGr26;
@@ -61,6 +62,14 @@ pub fn register_bio_submodule(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     bio_mod.add_function(wrap_pyfunction!(
         gr_qscgrn::py_plabic_1loop_fanout_cut,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        gr_qscgrn::py_vrc_signed_pole_free_cut,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        gr_qscgrn::py_entire_exp_dyson_silencing,
         &bio_mod
     )?)?;
     bio_mod.add_class::<MadnessPnoTensors>()?;

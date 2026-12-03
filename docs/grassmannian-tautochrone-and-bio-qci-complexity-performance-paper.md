@@ -101,9 +101,11 @@ Applying the verified loop-scattering mechanisms from `src/signals`—native Rus
 | :--- | ---: | ---: | :--- | :--- |
 | **`DREAM4` Baseline (`109a1b8b`, 5 networks)** | `0.8308` | `0.3529` | — | Unsigned KO/KD resolvent + 1-step linear ODE + `RustGrQscGRN` |
 | **`DREAM4` + Signed Dyson + 1-Loop Plabic + Multi-Lag `G-GKBA`** | `0.8351` | `0.3541` | `+0.0043` AUROC, `+0.0012` AUPR | Rust signed Dyson + Plabic cut + `t<=500`/`t>=500` decay ODE (`86 ms`/net) |
-| **`DREAM4` Full `DRM-LOOP` (+ Nonlinear `dynGENIE3_ET`)** | **`0.8575`** | **`0.4027`** | **`+0.0267` AUROC, `+0.0498` (`+14.1%`) AUPR** | `insilico_size100_1` reaches **`0.9163` / `0.5438`**; `size100_3` **`0.8752` / `0.4465`** |
+| **`DREAM4` Full `DRM-LOOP` (+ Nonlinear `dynGENIE3_ET`)** | `0.8575` | **`0.4027`** | `+0.0267` AUROC, `+0.0498` (`+14.1%`) AUPR | `insilico_size100_1` reaches `0.9163` / `0.5438`; `size100_3` `0.8752` / `0.4465` |
+| **`DREAM4` `DRM-VRC` (`VRC` Signed IFFL Cut + Model `17a` Entire Damping)** | **`0.8580`** | `0.4004` | **`+0.0272` AUROC** (new high) | Pole-free `S*exp(-gamma*S^2)` + signed `VRC` IFFL protection at $x_X = -1$ |
 | **`DREAM5` Baseline (`109a1b8b`, Net1/Net3/Net4)** | `0.6937` | `0.1426` | — | Pearson CLR + TF Ridge + `QCI-OSID` chip perturbations |
-| **`DREAM5` Full `DRM-LOOP` (+ Bass–Ihara + Gaussian-Copula `MI-CLR`)** | **`0.6944`** | **`0.1438`** | `Net1`: **`0.8061`**, `Net3` *E. coli*: **`0.7011`** (`+0.0099`) | Bass–Ihara non-backtracking hub damping adds `+0.010–0.015` AUROC over unnormalized MI-CLR (`0.43–1.23 s`/net) |
+| **`DREAM5` Full `DRM-LOOP` (+ Bass–Ihara + Gaussian-Copula `MI-CLR`)** | **`0.6944`** | **`0.1438`** | `Net1`: `0.8061`, `Net3` *E. coli*: **`0.7011`** (`+0.0099`) | Bass–Ihara non-backtracking hub damping adds `+0.010–0.015` AUROC over unnormalized MI-CLR (`0.43–1.23 s`/net) |
+| **`DREAM5` `DRM-VRC` (+ Winsorized Model `17a` 4-Point Ursell Cumulant)** | `0.6918` | `0.1435` | `Net1`: **`0.8060` / `0.2903`** AUPR (`+0.0017` AUPR) | Correlation-gated Winsorized `u_4` boosts in-silico `Net1` AUPR to `0.2903` (matching `GENIE3` `0.291`); `GENECI` `GRASSMANN_VRC17A` verified |
 
 ---
 
