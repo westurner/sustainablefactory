@@ -21,6 +21,14 @@ dependencies = [
     "qulacs",
 ]
 
+[project.optional-dependencies]
+h5py = [
+    "h5py"
+]
+cudaq = [
+    "cudaq-algorithms"
+]
+
 [tool.maturin]
 features = ["extension-module"]
 module-name = "signals_numerical_adapter.signals_numerical_adapter"
