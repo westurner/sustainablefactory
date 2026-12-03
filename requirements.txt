@@ -6,4 +6,5 @@
 -e ./src/sphinxcontrib-webmcp
 -e ./src/sphinxcontrib-mcp
 -e ./src/signals/numerical_adapter
+-e ./src/cudaq-algorithms
 -r ./requirements-docindex.txt
