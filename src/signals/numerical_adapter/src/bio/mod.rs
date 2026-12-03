@@ -6,6 +6,7 @@ pub mod moire_polariton_biosensor;
 pub mod mpemba_optimizer;
 pub mod qci_osid_grn;
 pub mod repressilator_plabic_vrc;
+pub mod unification_benchmarks;
 
 pub use amyloid_orbifold_gebr::{AmyloidOrbifoldGEBR, StericZipperPolymorph};
 pub use moire_polariton_biosensor::MoirePolaritonGr26;
@@ -15,6 +16,12 @@ pub use mpemba_optimizer::{
 };
 pub use qci_osid_grn::QciOsidGrnEngine;
 pub use repressilator_plabic_vrc::Gr24RepressilatorSim;
+pub use unification_benchmarks::{
+    run_bio_qci_09_ggkba_chromatin, run_bio_qci_10_slavnov_dpp_perturb_seq,
+    run_bio_qci_11_berry_bifurcation, run_bio_qci_12_landauer_bures_bound,
+    run_bio_qci_13_twistor_knot_writhe, run_bio_qci_15_ddf_ntgs_idp_llps,
+    run_bio_qci_16_cryptic_pocket_chaperonin,
+};
 
 #[cfg(feature = "python")]
 use pyo3::prelude::*;
@@ -32,6 +39,34 @@ pub fn register_bio_submodule(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     bio_mod.add_class::<MoirePolaritonGr26>()?;
     bio_mod.add_class::<StericZipperPolymorph>()?;
     bio_mod.add_class::<AmyloidOrbifoldGEBR>()?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_09_ggkba_chromatin,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_10_slavnov_dpp_perturb_seq,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_11_berry_bifurcation,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_12_landauer_bures_bound,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_13_twistor_knot_writhe,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_15_ddf_ntgs_idp_llps,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        unification_benchmarks::py_run_bio_qci_16_cryptic_pocket_chaperonin,
+        &bio_mod
+    )?)?;
     parent.add_submodule(&bio_mod)?;
     Ok(())
 }
