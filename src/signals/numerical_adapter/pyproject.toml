@@ -30,7 +30,7 @@ cudaq = [
 ]
 
 [tool.maturin]
-features = ["extension-module"]
+features = ["extension-module", "hdf5", "vortex"]
 module-name = "signals_numerical_adapter.signals_numerical_adapter"
 python-source = "python"
 manifest-path = "Cargo.toml"
