@@ -11,7 +11,7 @@ description: "Phased plan (SRB-1 through SRB-4) integrating verified Lean 4, Rus
 - **Existing Verified Owners Reused (Zero Duplication):**
   - Lean 4: `src/signals/Signals/Superradiance.lean`, `src/signals/Signals/Bio.lean`, `src/signals/Signals/Pending.lean`
   - Rust/PyO3: `src/signals/numerical_adapter/src/superradiance.rs`, `src/signals/numerical_adapter/src/bio/moire_polariton_biosensor.rs`
-- **Status:** Proposed (`PRO:`)
+- **Status:** Implemented & Verified (`SRB-1`–`SRB-4`: `Signals.Bio.SuperradiantBio` + `BioSuperradiancePendingBoundary` in Lean 4, `bio/superradiant_bio.rs` in Rust/PyO3, `6/6` `pytest` in `tests/test_bio_qci_superradiance.py`)
 
 ---
 

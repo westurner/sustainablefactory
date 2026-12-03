@@ -12165,4 +12165,16 @@ structure QuantumBiologicalSimulationPendingBoundary where
   closedLoopMpembaCalorimetryVerified : Prop
   clinicalAmyloidBiosensorAndIdpValidated : Prop
 
+/-- **Pending Experimental Boundary: Biological Superradiance, Superabsorption,
+& ENZ Maxwell–Bloch Biosensing (`SRB-1`..`SRB-4`).**
+Exact ENZ cooperativity rescue, `1/N` LH2 capture scaling, tryptophan QY
+monotonicity, and selective `ℓ = 1, 4` Zel'dovich OAM gain are proved in
+`Signals.Bio.SuperradiantBio`, while wet-lab measurements in hydrated biofluids,
+physiological decoherence times, and active-drive metasurface budgets remain Pending. -/
+structure BioSuperradiancePendingBoundary where
+  hydratedBiofluidEnzAmideISitMeasured : Prop
+  lh2InVivoSuperabsorptionDephasingCalibrated : Prop
+  microtubuleAmyloidTryptophanUvLifetimeValidated : Prop
+  syntheticOamZeldovichDrivePowerLedgerClosed : Prop
+
 end Signals.Pending

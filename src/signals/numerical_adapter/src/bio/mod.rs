@@ -8,6 +8,7 @@ pub mod moire_polariton_biosensor;
 pub mod mpemba_optimizer;
 pub mod qci_osid_grn;
 pub mod repressilator_plabic_vrc;
+pub mod superradiant_bio;
 pub mod unification_benchmarks;
 
 pub use amyloid_orbifold_gebr::{AmyloidOrbifoldGEBR, StericZipperPolymorph};
@@ -22,6 +23,12 @@ pub use mpemba_optimizer::{
 };
 pub use qci_osid_grn::QciOsidGrnEngine;
 pub use repressilator_plabic_vrc::Gr24RepressilatorSim;
+pub use superradiant_bio::{
+    BioQci17Lh2SuperabsorptionAudit, BioQci18TryptophanSuperradianceAudit,
+    MoirePolaritonEnzMaxwellBlochAudit, TsbZeldovichOamFilterAudit,
+    run_bio_qci_06_enz_maxwell_bloch_audit, run_bio_qci_17_lh2_superabsorption,
+    run_bio_qci_18_tryptophan_fibril_superradiance, run_tsb_zeldovich_oam_mode_filter,
+};
 pub use unification_benchmarks::{
     run_bio_qci_09_ggkba_chromatin, run_bio_qci_10_slavnov_dpp_perturb_seq,
     run_bio_qci_11_berry_bifurcation, run_bio_qci_12_landauer_bures_bound,
@@ -48,6 +55,26 @@ pub fn register_bio_submodule(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     bio_mod.add_class::<RustGrQscGRN>()?;
     bio_mod.add_class::<EpigeneticPerturbationAudit>()?;
     bio_mod.add_class::<MadnessPnoTensors>()?;
+    bio_mod.add_class::<MoirePolaritonEnzMaxwellBlochAudit>()?;
+    bio_mod.add_class::<BioQci17Lh2SuperabsorptionAudit>()?;
+    bio_mod.add_class::<BioQci18TryptophanSuperradianceAudit>()?;
+    bio_mod.add_class::<TsbZeldovichOamFilterAudit>()?;
+    bio_mod.add_function(wrap_pyfunction!(
+        superradiant_bio::py_run_bio_qci_06_enz_maxwell_bloch_audit,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        superradiant_bio::py_run_bio_qci_17_lh2_superabsorption,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        superradiant_bio::py_run_bio_qci_18_tryptophan_fibril_superradiance,
+        &bio_mod
+    )?)?;
+    bio_mod.add_function(wrap_pyfunction!(
+        superradiant_bio::py_run_tsb_zeldovich_oam_mode_filter,
+        &bio_mod
+    )?)?;
     bio_mod.add_function(wrap_pyfunction!(
         unification_benchmarks::py_run_bio_qci_09_ggkba_chromatin,
         &bio_mod
