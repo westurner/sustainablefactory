@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bioqci: <https://westurner.github.io/sustainablefactory/ns/bio-qci#> .
+
+bioqci:ActivityShape a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    sh:property [
+        sh:path prov:startedAtTime ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path prov:endedAtTime ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] .
+
+bioqci:AssertionShape a sh:NodeShape ;
+    sh:targetClass earl:Assertion ;
+    sh:property [
+        sh:path earl:test ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path earl:result ;
+        sh:minCount 1 ;
+    ] .
