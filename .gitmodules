@@ -28,3 +28,9 @@
 [submodule "src/wrd_sphinx_theme"]
 	path = src/wrd_sphinx_theme
 	url = https://github.com/westurner/wrd_sphinx_theme
+[submodule "src/cudaq-algorithms"]
+	path = src/cudaq-algorithms
+	url = https://github.com/westurner/cudaq-algorithms
+[submodule "src/cudaq-qec"]
+	path = src/cudaq-qec
+	url = https://github.com/westurner/cudaq-qec
