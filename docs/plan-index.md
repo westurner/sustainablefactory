@@ -150,5 +150,9 @@ This document indexes the twenty-five project plan and specification documents a
    - **Remaining**: Laboratory validation witnesses for the four Pending gates (`BlackHoleInteriorCosmologyHypothesis`, `ENZSuperradiantDiamondLaserHypothesis`, `SyntheticOpticalZeldovichMetasurfaceHypothesis`, and `SolarPumpedSuperabsorptionGSAHypothesis`).
 26. **[bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md](bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md) (*Implementation Plan: Employing Grassmannian $\mathbb{CP}^1$/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel'dovich OAM Amplification in `BIO-QCI` & `TSB` (`SRB-1`–`SRB-4`)*)**:
    - **Scope**: Integrates verified Lean 4 (`Signals.Superradiance`) and Rust/PyO3 (`superradiance.rs`) kernels into `BIO-QCI-06` (`MoirePolaritonGr26` dynamical ENZ-Maxwell–Bloch + weak-field superabsorption), `BIO-QCI-17` (LH2 B850 photosynthetic superabsorption), `BIO-QCI-18` (tryptophan mega-network UV superradiance in microtubules/amyloid fibrils), and `TSB` selective $\ell=1,4$ Zel'dovich OAM mode amplification.
-   - **Status**: Proposed (`SRB-1`–`SRB-4`).
-   - **Remaining**: Implementation, tri-language verification, and paper integration.
+   - **Status**: Implemented & Verified (`SRB-1`–`SRB-4`).
+   - **Remaining**: Laboratory validation witnesses for `BioSuperradiancePendingBoundary`.
+27. **[dream3-4-5-and-geneci-grassmannian-grn-plan.md](dream3-4-5-and-geneci-grassmannian-grn-plan.md) (*Implementation Plan: Solving `DREAM3`, `DREAM4`, and Genome-Scale `DREAM5` GRN Benchmarks & Integrating Grassmannian Solvers into `GENECI` (`DRM-1`–`DRM-5`)*)**:
+   - **Scope**: Downloads DREAM3, DREAM4, and DREAM5 via `geneci` / open-access Zenodo mirrors (`13940397`, `17854236`), solves all three challenges with Grassmannian `QCI-OSID` + `RustGrQscGRN` + perturbation/time-series/CLR inference, adds native Grassmannian technique support (`GR_QSCGRN`, `QCI_OSID`, `GRASSMANN_DREAM`) to `geneci`, and updates Paper 2.
+   - **Status**: Proposed (`DRM-1`–`DRM-5`).
+   - **Remaining**: Implementation, benchmarking, `geneci` tests, and paper update.
