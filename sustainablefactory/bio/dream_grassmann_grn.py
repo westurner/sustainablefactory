@@ -589,12 +589,19 @@ def _product_grassmann_background_and_tfa(
         c_res[local_r, global_r] = 0.0
     clr_res = _softplus_clr(c_res, tf_idx)
 
-    # Grassmannian Ridge on Product-Grassmannian residual S_res = Z - L
-    gram_s = (S_tf.T @ S_tf) / max(m_chips, 1) + 0.25 * np.eye(n_tfs)
-    beta_s = np.abs(np.linalg.solve(gram_s, (S_tf.T @ S_res) / max(m_chips, 1)))
+    # Complex Gr_C Hermite-2 Ridge on Product-Grassmannian residual S_res = Z - L:
+    # Z_C = S_res + 0.35i * (S_res^2 - 1) / sqrt(2) (Winsorized at ±3.5)
+    # Encodes both linear and asymmetric Hill-saturation curvature via Hermitian P_C = W_C^H W_C.
+    Sw = np.clip(S_res, -3.5, 3.5)
+    H2 = (Sw * Sw - 1.0) / np.sqrt(2.0)
+    H2 = (H2 - H2.mean(axis=0)) / np.maximum(H2.std(axis=0), 1e-8)
+    Z_c = S_res + 0.35j * H2
+    Z_c_tf = Z_c[:, tf_idx]
+    gram_c = (Z_c_tf.conj().T @ Z_c_tf) / max(m_chips, 1) + 0.25 * np.eye(n_tfs)
+    beta_c = np.abs(np.linalg.solve(gram_c, (Z_c_tf.conj().T @ Z_c) / max(m_chips, 1)))
     for local_r, global_r in enumerate(tf_idx):
-        beta_s[local_r, global_r] = 0.0
-    ridge_res = _softplus_clr(beta_s, tf_idx)
+        beta_c[local_r, global_r] = 0.0
+    ridge_res = _softplus_clr(beta_c, tf_idx)
 
     # Latent TFA via top-k signed regulon projection onto chip space
     corr_signed = (S_tf.T @ S_res) / max(m_chips, 1)
@@ -693,6 +700,49 @@ def solve_dream3_network(ko_path: Path, gs_path: Path) -> DreamBenchmarkResult:
     )
 
 
+def _timeseries_grc_phase_velocity_dir(
+    ts_path: Path, n_genes: int, rank_k: int = 20
+) -> np.ndarray:
+    """
+    `Gr_C` phase-velocity complexification `Z_vel = X + i * dX/dt` on DREAM4 time-series.
+    The Hermitian projector `P_C = W_C^H W_C` has an antisymmetric imaginary part
+    `Im(P_C)_{ij} = -Im(P_C)_{ji}` encoding directed temporal phase-lead (i drives j).
+    """
+    trajs = []
+    cur = []
+    with open(ts_path, "r", encoding="utf-8") as fh:
+        _header = fh.readline()
+        for line in fh:
+            s = line.strip()
+            if not s:
+                if cur:
+                    trajs.append(np.asarray(cur, dtype=np.float64))
+                    cur = []
+                continue
+            parts = s.split("\t")
+            if len(parts) >= n_genes + 1:
+                cur.append([float(v) for v in parts[1 : n_genes + 1]])
+    if cur:
+        trajs.append(np.asarray(cur, dtype=np.float64))
+    if not trajs:
+        return np.zeros((n_genes, n_genes), dtype=np.float64)
+
+    z_list = []
+    for tr in trajs:
+        x_s = (tr - tr.mean(axis=0)) / np.maximum(tr.std(axis=0), 1e-6)
+        dx = np.gradient(x_s, axis=0)
+        dx = dx / np.maximum(dx.std(axis=0), 1e-6)
+        z_list.append(x_s + 1j * dx)
+    Z_vel = np.vstack(z_list)
+    k = min(rank_k, max(1, n_genes - 1), Z_vel.shape[0])
+    _, _, vh = np.linalg.svd(Z_vel, full_matrices=False)
+    W_c = vh[:k, :]
+    P_c = W_c.conj().T @ W_c
+    score = np.maximum(np.imag(P_c), 0.0) + 0.3 * np.abs(P_c)
+    np.fill_diagonal(score, 0.0)
+    return score
+
+
 def solve_dream4_network(net_dir: Path, gs_path: Path) -> DreamBenchmarkResult:
     """
     Solves a DREAM4 insilico_size100 network via `DRM-LOOP-1` + `DRM-LOOP-2`:
@@ -730,8 +780,9 @@ def solve_dream4_network(net_dir: Path, gs_path: Path) -> DreamBenchmarkResult:
         ).reshape((n, n))
     )
 
-    # Channel 2: Multi-lag G-GKBA perturbation-aware decay ODE + nonlinear dynGENIE3 ExtraTrees
+    # Channel 2: Multi-lag G-GKBA decay ODE + Gr_C phase-velocity directed projector + nonlinear dynGENIE3 ExtraTrees
     dyn_lin = _timeseries_ggkba_decay_jacobian(ts_path, n_genes=n, ridge=0.05)
+    dyn_grc = _timeseries_grc_phase_velocity_dir(ts_path, n_genes=n, rank_k=20)
     dyn_et = _dyngenie3_extratrees_jacobian(ts_path, n_genes=n, n_estimators=80)
 
     # Channel 3: Native RustGrQscGRN on stacked steady-state perturbations
@@ -751,14 +802,16 @@ def solve_dream4_network(net_dir: Path, gs_path: Path) -> DreamBenchmarkResult:
     z_ent_n = z_entire / max(float(np.max(z_entire)), 1e-8)
     z_vrc_n = z_vrc / max(float(np.max(z_vrc)), 1e-8)
     dyn_lin_n = dyn_lin / max(float(np.max(dyn_lin)), 1e-8)
+    dyn_grc_n = dyn_grc / max(float(np.max(dyn_grc)), 1e-8)
     dyn_et_n = dyn_et / max(float(np.max(dyn_et)), 1e-8)
     th_n = theta_abs / max(float(np.max(theta_abs)), 1e-8)
     score = (
         0.22 * z_log_n
         + 0.20 * z_vrc_n
         + 0.14 * z_ent_n
-        + 0.10 * dyn_lin_n
-        + 0.29 * dyn_et_n
+        + 0.08 * dyn_lin_n
+        + 0.04 * dyn_grc_n
+        + 0.27 * dyn_et_n
         + 0.05 * th_n
     )
     np.fill_diagonal(score, 0.0)

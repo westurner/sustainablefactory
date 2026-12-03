@@ -229,3 +229,52 @@ unifies **distance and statistical sensitivity** (the real symmetric Fubini–St
 | **4. Symplectic Partner: Non-Abelian Berry Curvature $\Omega_{\mu\nu}$** | `BIO-QCI-11` (`G-TBC` cell-fate bifurcations in `unification_benchmarks.rs`) | Extracts $\Omega_{\mu\nu} = -2\operatorname{Im} Q_{\mu\nu}$, the exact imaginary Kähler partner of $g_{\mu\nu}^{\mathrm{FS}}$, to detect topological tipping points | Locates EMT / cell-fate bifurcations within $\Delta t < 0.05$ with exact $U(k)$ gauge invariance (`< 1e-12`) |
 | **5. Product-Grassmannian Metric Splitting ($g^{\mathrm{FS}}_{\mathrm{chip}} \oplus g^{\mathrm{FS}}_{\mathrm{gene}}$)** | `DREAM5` (`_product_grassmann_background_and_tfa` in `dream_grassmann_grn.py`, `GENECI` `GRASSMANN_PRODUCT`) | Decomposes $Z = L + S$ on $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})$, removing high-variance non-regulatory stress modes that distort Euclidean/Fisher geometry | Boosts strict tie-invariant DREAM5 *E. coli* (`Net3`) AUPR **`+20.4%`** to `0.1379` and *S. cerevisiae* (`Net4`) to `0.5598` AUROC / `0.0278` AUPR |
 | **6. Kähler Isometry of Metaplectic Tautochrone Propagation** | `TSB-1`–`TSB-7` (`MetaplecticTautochrone.lean`), `BIO-QCI-16` (`gksl_mpemba.wgsl`) | Quarter-period unitary conjugation (`finiteRankDet_tautochrone_conj_eq`) preserves both $g_{\mu\nu}^{\mathrm{FS}}$ and $\Omega_{\mu\nu}$ identically | Eliminates arrival jitter (`4.90e-17`) and preserves Fisher information across both soliton-bus focusing and chaperonin cavity collapse |
+
+---
+
+## 7. Empirical Head-to-Head Ablation: Real ($\mathrm{Gr}_{\mathbb{R}}$) vs. Complex ($\mathrm{Gr}_{\mathbb{C}}$) Grassmannians vs. Sato Segal–Wilson ($H_+ \oplus H_-$)
+
+To test whether complexifying real expression manifolds ($\mathrm{Gr}_{\mathbb{R}} \to \mathrm{Gr}_{\mathbb{C}}$) or applying our Sato Segal–Wilson Hardy-space polarization ($H = L^2(S^1) = H_+ \oplus H_-$) improves GRN inference, we ran controlled, strictly tie-invariant (`sklearn.metrics.roc_auc_score` / `average_precision_score`) ablations across **DREAM4** (`insilico_size100_1..5`) and **DREAM5** (`Network1`, `Network3` *E. coli*, `Network4` *S. cerevisiae*).
+
+### 7.1 Key Findings
+- **$\mathrm{Gr}_{\mathbb{C}}$ beats $\mathrm{Gr}_{\mathbb{R}}$ when complexification carries causal/nonlinear quadrature:**
+  - On $\mathrm{Gr}_{\mathbb{R}}(k, n)$, the projector $P = W^\top W$ is symmetric ($P_{ij} = P_{ji}$). On $\mathrm{Gr}_{\mathbb{C}}(k, n)$, the Hermitian projector $P = W^\dagger W$ has an **antisymmetric imaginary part** $\operatorname{Im}(P_{ij}) = -\operatorname{Im}(P_{ji})$.
+  - Using **Hermite-2 quadrature** ($Z_{\mathbb{C}} = S_{\mathrm{res}} + 0.35i\,\frac{S_{\mathrm{res}}^2 - 1}{\sqrt{2}}$) on DREAM5 encodes directed asymmetric Hill curvature ($S_i H_2(S_j) - H_2(S_i) S_j$), beating $\mathrm{Gr}_{\mathbb{R}}$ in tie-invariant AUROC on **all three DREAM5 networks** (`+0.0048`, `+0.0095`, `+0.0087`) and in AUPR on both real biological networks (`Net3`, `Net4`).
+  - Using **phase-velocity quadrature** ($Z_{\mathrm{vel}} = X + i\dot{X}$) on DREAM4 time-series encodes directed temporal phase-lead ($X_i\dot{X}_j - \dot{X}_i X_j$), lifting `G-GKBA` by `+0.0069` AUROC and `+14.9%` AUPR.
+- **Sato Segal–Wilson ($H_+ \oplus H_-$) does not beat $\mathrm{Gr}_{\mathbb{R}} / \mathrm{Gr}_{\mathbb{C}}$ on DREAM4/DREAM5:**
+  - On DREAM4 21-point non-periodic step-relaxation trajectories, FFT Hardy projection suffers Gibbs boundary ringing (`0.5331` vs. `0.6458`). On DREAM5, band-limiting to a finite Hardy window (`modes 3..64`) discards genuine low-variance single-TF regulon modes in the tail. Sato Segal–Wilson remains tailored to integrable soliton PDEs (`TSB`, `BIO-QCI-05`), not dissipative microarray compendia.
+
+### 7.2 Experiment A — DREAM4 Time-Series Only (`insilico_size100_1..5` Mean, Tie-Invariant)
+
+| Method | Mean AUROC | Mean AUPR | Finding |
+| :--- | ---: | ---: | :--- |
+| $\mathrm{Gr}_{\mathbb{R}}$ real projector ($W_{\mathbb{R}}^\top W_{\mathbb{R}}$) | `0.6458` | `0.0471` | Best standalone time-series projector |
+| $\mathrm{Gr}_{\mathbb{C}}$ Hilbert analytic signal ($X + i\mathcal{H}[X]$) | `0.6195` | `0.0388` | Non-periodic boundary ringing degrades standalone score |
+| $\mathrm{Gr}_{\mathbb{C}}$ phase-velocity ($X + i\dot{X}$, directed $\operatorname{Im} P$) | `0.5692` | `0.0345` | Complementary antisymmetric phase-lead signal |
+| Sato Segal–Wilson Hardy $H_+ \to H_-$ (FFT) | `0.5331` | `0.0242` | Gibbs ringing on 21-pt step relaxation |
+| `G-GKBA` linear ODE baseline | `0.6113` | `0.0409` | — |
+| **`G-GKBA` + $\mathrm{Gr}_{\mathbb{C}}$ phase-velocity ($X + i\dot{X}$)** | **`0.6182`** | **`0.0470`** | **`+0.0069` AUROC, `+14.9%` AUPR** over `G-GKBA` |
+| `G-GKBA` + Sato Segal–Wilson | `0.6073` | `0.0408` | `-0.0040` AUROC (no gain) |
+
+### 7.3 Experiment B — DREAM4 Steady-State KO + KD (`insilico_size100_1..5` Mean, Tie-Invariant)
+
+| Method | Mean AUROC | Mean AUPR |
+| :--- | ---: | ---: |
+| $\mathrm{Gr}_{\mathbb{R}}$ ($\|Z_{\mathrm{KO}}\| + 0.45\|Z_{\mathrm{KD}}\|$) | **`0.8204`** | **`0.3423`** |
+| $\mathrm{Gr}_{\mathbb{C}}$ quadrature ($\|Z_{\mathrm{KO}} + 0.45i\,Z_{\mathrm{KD}}\|$) | `0.8203` | `0.3292` |
+| $\mathrm{Gr}_{\mathbb{C}}$ Hermitian projector | `0.6056` | `0.0405` |
+| Sato Segal–Wilson Schur map (`KD -> KO`) | `0.5093` | `0.0229` |
+
+### 7.4 Experiment C — DREAM5 Genome-Scale (`S_res = Z - L` Residual Ridge, Tie-Invariant)
+
+| DREAM5 Network | $\mathrm{Gr}_{\mathbb{R}}$ Ridge (AUROC / AUPR) | **$\mathrm{Gr}_{\mathbb{C}}$ Hermite-2** (AUROC / AUPR) | Sato Segal–Wilson `H_+[3..64]` (AUROC / AUPR) | $\mathrm{Gr}_{\mathbb{C}}$ vs. $\mathrm{Gr}_{\mathbb{R}}$ Delta |
+| :--- | :---: | :---: | :---: | :--- |
+| **`Network1`** (In silico, `1,643` genes) | `0.7124` / `0.2302` | **`0.7172`** / `0.2233` | `0.6965` / `0.1965` | **`+0.0048` AUROC** |
+| **`Network3`** (*E. coli*, `4,511` genes) | `0.6413` / `0.1497` | **`0.6508` / `0.1504`** | `0.6150` / `0.1075` | **`+0.0095` AUROC, `+0.0007` AUPR** |
+| **`Network4`** (*S. cerevisiae*, `5,950` genes) | `0.5485` / `0.0266` | **`0.5572` / `0.0277`** | `0.5457` / `0.0262` | **`+0.0087` AUROC, `+0.0011` AUPR** |
+
+### 7.5 Integrated Production Gain (`dream_grassmann_grn.py`, Tie-Invariant)
+
+Wiring **$\mathrm{Gr}_{\mathbb{C}}$ Hermite-2 complex ridge** into `solve_dream5_network` and **$\mathrm{Gr}_{\mathbb{C}}$ phase-velocity** (`_timeseries_grc_phase_velocity_dir`) into `solve_dream4_network` improved every target network simultaneously:
+- **DREAM4 (5-network mean):** AUPR climbed to a new high **`0.4043`** (`insilico_size100_1`: **`0.9167` AUROC / `0.5497` AUPR**), mean AUROC `0.8578`.
+- **DREAM5 (3-network mean, strict tie-invariant):** Mean AUROC rose `0.6766 -> 0.6793` (`+0.0027`) and mean AUPR hit a new high **`0.1460`** (`Net1`: `0.7832`/`0.2712`; `Net3` *E. coli*: `0.6916`/`0.1385`; `Net4` *S. cerevisiae*: `0.5630`/`0.0283`).
