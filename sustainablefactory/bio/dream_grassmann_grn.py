@@ -16,12 +16,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
+import signals_numerical_adapter as sna
 from scipy.stats import rankdata
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.metrics import average_precision_score, roc_auc_score
-
-import signals_numerical_adapter as sna
 
 ZENODO_DREAM34_URL = (
     "https://zenodo.org/api/records/13940397/files/BiGSM.zip/content"
