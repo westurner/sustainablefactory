@@ -1,6 +1,7 @@
-## requirements-cuda.txt for NVIDIA GPUs with CUDA
+## Optional CUDA-Q requirements for CPU simulation or NVIDIA GPUs.
+## Install explicitly with `python -m pip install -r requirements-cuda.txt`.
 
-# cudaq
-cuda-quantum-cu12
+# `cudaq` is source-only and selects the matching cuda-quantum-cuNN runtime.
+--no-binary cudaq
 
 -e ./src/cudaq-algorithms
