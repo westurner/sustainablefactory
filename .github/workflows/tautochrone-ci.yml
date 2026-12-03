@@ -49,6 +49,7 @@ jobs:
 
       - name: Install Python & web test dependencies
         run: |
+          python3 -m pip install maturin
           python3 -m venv .venv/
           .venv/bin/python3 -m pip install --upgrade pip maturin pytest numpy scipy pandas pillow
           npm install --no-save vitest three @types/three
