@@ -25,7 +25,12 @@ from sustainablefactory.bio.dream_grassmann_grn import (
 )
 
 
-GRASSMANN_GENECI_TECHNIQUES = ("GR_QSCGRN", "QCI_OSID", "GRASSMANN_DREAM")
+GRASSMANN_GENECI_TECHNIQUES = (
+    "GR_QSCGRN",
+    "QCI_OSID",
+    "GRASSMANN_DREAM",
+    "GRASSMANN_LOOP",
+)
 
 
 def infer_geneci_network(
@@ -100,6 +105,23 @@ def infer_geneci_network(
             + 0.35 * _rank_normalize_offdiag(clr)
             + 0.25 * _rank_normalize_offdiag(deconv)
         )
+        if tech == "GRASSMANN_LOOP":
+            # Apply native Rust signed Dyson silencing + 1-loop Plabic/LGV fan-out cut
+            signed_corr = (Z.T @ Z) / max(n_samples, 1)
+            np.fill_diagonal(signed_corr, 0.0)
+            dyson = np.abs(
+                np.asarray(
+                    sna.bio.py_signed_dyson_silencing(n_genes, signed_corr.ravel().tolist(), 0.9),
+                    dtype=np.float64,
+                ).reshape((n_genes, n_genes))
+            )
+            plabic = np.asarray(
+                sna.bio.py_plabic_1loop_fanout_cut(n_genes, score.ravel().tolist(), 0.45),
+                dtype=np.float64,
+            ).reshape((n_genes, n_genes))
+            score = 0.55 * (plabic / max(float(np.max(plabic)), 1e-8)) + 0.45 * (
+                dyson / max(float(np.max(dyson)), 1e-8)
+            )
 
     np.fill_diagonal(score, 0.0)
     max_s = float(np.max(score))

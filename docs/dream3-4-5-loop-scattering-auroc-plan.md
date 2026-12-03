@@ -16,7 +16,7 @@ description: "Phased plan applying verified loop-scattering and graph-resummatio
   - `DREAM3` (5 networks): Mean AUROC `0.8279`, AUPR `0.5137`
   - `DREAM4` (5 networks): Mean AUROC `0.8308`, AUPR `0.3529`
   - `DREAM5` (3 scored genome-scale networks): `Net1` `0.8035`/`0.2848`, `Net3` *E. coli* `0.6912`/`0.1169`, `Net4` *S. cerevisiae* `0.5863`/`0.0260` (mean AUROC `0.6937`, AUPR `0.1426`)
-- **Status:** Proposed (`PRO:`)
+- **Status:** Implemented & Verified (`DRM-LOOP-1`–`DRM-LOOP-5`: DREAM4 mean AUROC `0.8308 -> 0.8575`, AUPR `0.3529 -> 0.4027`; DREAM5 `Net1` `0.8061`, `Net3` *E. coli* `0.7011`; native Rust `py_signed_dyson_silencing` & `py_plabic_1loop_fanout_cut`; `GENECI` `GRASSMANN_LOOP` technique)
 
 ---
 

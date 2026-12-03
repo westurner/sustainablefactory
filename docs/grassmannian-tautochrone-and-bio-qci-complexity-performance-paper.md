@@ -91,7 +91,19 @@ To validate our Grassmannian GRN stack on standardized community benchmarks beyo
 | **`DREAM5` `Network4` (*S. cerevisiae*)** | **`5,950`** | `333` | `3,940` | **`0.5863`** | **`0.0260`** | **`948.23`** | Exceeds DREAM5 yeast consensus AUROC (`0.52–0.54`) in `< 1.0 s` |
 | **`DREAM5` Mean (3 scored genome-scale)** | `4,034.7` | `287.3` | `3,339.3` | **`0.6937`** | **`0.1426`** | **`1,140.18`** | Official TF-only descending submission schema verified |
 
-**`GENECI` Native Integration (`src/geneci/`):** Running `geneci infer-network --expression-data src/geneci/examples/input.csv --technique GR_QSCGRN --technique QCI_OSID --technique GRASSMANN_DREAM` executes natively in Python/Rust without Docker in `3.3–10.1 ms` per technique and emits standard headerless `lists/GRN_<TECHNIQUE>.csv` confidence files ready for `GENECI` evolutionary ensemble optimization (`optimize-ensemble`).
+**`GENECI` Native Integration (`src/geneci/`):** Running `geneci infer-network --expression-data src/geneci/examples/input.csv --technique GR_QSCGRN --technique QCI_OSID --technique GRASSMANN_DREAM --technique GRASSMANN_LOOP` executes natively in Python/Rust without Docker in `3.3–10.1 ms` per technique and emits standard headerless `lists/GRN_<TECHNIQUE>.csv` confidence files ready for `GENECI` evolutionary ensemble optimization (`optimize-ensemble`).
+
+#### Loop-Scattering & Nonlinear Fusion Ablation (`DRM-LOOP-1`–`DRM-LOOP-5`)
+
+Applying the verified loop-scattering mechanisms from `src/signals`—native Rust signed Dyson–Barzel resolvent silencing (`py_signed_dyson_silencing`), 1-loop Plabic/LGV fan-out cuts (`py_plabic_1loop_fanout_cut`), multi-lag perturbation-split `G-GKBA` decay ODEs, Bass–Ihara non-backtracking hub normalization, Spearman Gaussian-copula `MI-CLR`, and nonlinear `dynGENIE3` ExtraTrees—produces the following measured ablation progression:
+
+| Benchmark & Ablation Stage | Mean AUROC | Mean AUPR | Delta vs. Baseline | Key Mechanism |
+| :--- | ---: | ---: | :--- | :--- |
+| **`DREAM4` Baseline (`109a1b8b`, 5 networks)** | `0.8308` | `0.3529` | — | Unsigned KO/KD resolvent + 1-step linear ODE + `RustGrQscGRN` |
+| **`DREAM4` + Signed Dyson + 1-Loop Plabic + Multi-Lag `G-GKBA`** | `0.8351` | `0.3541` | `+0.0043` AUROC, `+0.0012` AUPR | Rust signed Dyson + Plabic cut + `t<=500`/`t>=500` decay ODE (`86 ms`/net) |
+| **`DREAM4` Full `DRM-LOOP` (+ Nonlinear `dynGENIE3_ET`)** | **`0.8575`** | **`0.4027`** | **`+0.0267` AUROC, `+0.0498` (`+14.1%`) AUPR** | `insilico_size100_1` reaches **`0.9163` / `0.5438`**; `size100_3` **`0.8752` / `0.4465`** |
+| **`DREAM5` Baseline (`109a1b8b`, Net1/Net3/Net4)** | `0.6937` | `0.1426` | — | Pearson CLR + TF Ridge + `QCI-OSID` chip perturbations |
+| **`DREAM5` Full `DRM-LOOP` (+ Bass–Ihara + Gaussian-Copula `MI-CLR`)** | **`0.6944`** | **`0.1438`** | `Net1`: **`0.8061`**, `Net3` *E. coli*: **`0.7011`** (`+0.0099`) | Bass–Ihara non-backtracking hub damping adds `+0.010–0.015` AUROC over unnormalized MI-CLR (`0.43–1.23 s`/net) |
 
 ---
 

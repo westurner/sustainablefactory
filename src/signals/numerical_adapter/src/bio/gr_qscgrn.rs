@@ -7,7 +7,7 @@
 //! subspace iteration for `n > 64`), `QCI-OSID` one-shot directed `c-Ry` initialization,
 //! and 25-step QFIM (`4 * g^FS`) natural-gradient refinement.
 
-use crate::bio::c64::jacobi_symmetric_eigen;
+use crate::bio::c64::{invert_real_matrix, jacobi_symmetric_eigen};
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
@@ -580,6 +580,133 @@ impl RustGrQscGRN {
     pub fn stiefel_error(&self) -> f64 {
         stiefel_frobenius_error(&self.frame_w)
     }
+}
+
+/// `DRM-LOOP-1`: Signed all-loop Dyson–Barzel resolvent silencing:
+///   `G_dir = S_norm * (I + scale * S_norm)^{-1}`
+/// preserving regulatory signs so incoherent feed-forward loops (`A -> B -| C`)
+/// cancel with the correct sign.
+pub fn signed_dyson_silencing(n: usize, s_signed: &[f64], alpha: f64) -> Vec<f64> {
+    if n == 0 || s_signed.len() != n * n {
+        return Vec::new();
+    }
+    let mut s = s_signed.to_vec();
+    let mut max_abs = 0.0_f64;
+    for i in 0..n {
+        s[i * n + i] = 0.0;
+        for j in 0..n {
+            let v = s[i * n + j].abs();
+            if v > max_abs {
+                max_abs = v;
+            }
+        }
+    }
+    if max_abs < 1e-12 {
+        return s;
+    }
+    // Spectral radius upper bound via max row-sum norm (Gershgorin) for guaranteed invertibility
+    let mut max_row_sum = 0.0_f64;
+    for i in 0..n {
+        let mut rsum = 0.0;
+        for j in 0..n {
+            s[i * n + j] /= max_abs;
+            rsum += s[i * n + j].abs();
+        }
+        if rsum > max_row_sum {
+            max_row_sum = rsum;
+        }
+    }
+    let scale = alpha / max_row_sum.max(1.0);
+    let mut lhs = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            lhs[i * n + j] = (if i == j { 1.0 } else { 0.0 }) + scale * s[i * n + j];
+        }
+    }
+    let Some(inv) = invert_real_matrix(n, &lhs) else {
+        return s;
+    };
+    let mut out = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            if i == j {
+                continue;
+            }
+            let mut sum = 0.0;
+            for k in 0..n {
+                sum += s[i * n + k] * inv[k * n + j];
+            }
+            out[i * n + j] = sum;
+        }
+    }
+    out
+}
+
+/// `DRM-LOOP-1`: 1-Loop Plabic / LGV fan-out & cascade cut (`Plabic.lean` 2×2 minor).
+/// For each directed edge `(i -> j)`, computes the strongest mediated 2-hop cascade
+/// (`i -> k -> j`) and fan-out co-regulation (`k -> i` and `k -> j`) paths and
+/// softly attenuates indirect/confounded edges while preserving direct edges.
+pub fn plabic_1loop_fanout_cut(n: usize, score_mat: &[f64], cut_strength: f64) -> Vec<f64> {
+    if n == 0 || score_mat.len() != n * n {
+        return Vec::new();
+    }
+    let mut out = score_mat.to_vec();
+    for i in 0..n {
+        out[i * n + i] = 0.0;
+    }
+    let cs = cut_strength.clamp(0.0, 0.95);
+    for i in 0..n {
+        for j in 0..n {
+            if i == j {
+                continue;
+            }
+            let s_ij = score_mat[i * n + j].abs();
+            if s_ij <= 1e-12 {
+                out[i * n + j] = 0.0;
+                continue;
+            }
+            let mut max_mediated = 0.0_f64;
+            for k in 0..n {
+                if k == i || k == j {
+                    continue;
+                }
+                // 2-hop cascade: i -> k -> j
+                let casc = score_mat[i * n + k].abs().min(score_mat[k * n + j].abs());
+                // Fan-out co-regulation: k -> i and k -> j (symmetric confounding)
+                let fanout = score_mat[k * n + i].abs().min(score_mat[k * n + j].abs());
+                let med = casc.max(0.75 * fanout);
+                if med > max_mediated {
+                    max_mediated = med;
+                }
+            }
+            // Only cut when mediated path is stronger than or comparable to direct edge
+            let ratio = (max_mediated / s_ij).clamp(0.0, 1.5);
+            let penalty = if ratio > 0.85 {
+                1.0 - cs * ((ratio - 0.85) / 0.65).min(1.0)
+            } else {
+                1.0
+            };
+            out[i * n + j] = s_ij * penalty;
+        }
+    }
+    out
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n, s_signed, alpha=0.8))]
+pub fn py_signed_dyson_silencing(n: usize, s_signed: Vec<f64>, alpha: f64) -> Vec<f64> {
+    signed_dyson_silencing(n, &s_signed, alpha)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n, score_mat, cut_strength=0.35))]
+pub fn py_plabic_1loop_fanout_cut(n: usize, score_mat: Vec<f64>, cut_strength: f64) -> Vec<f64> {
+    plabic_1loop_fanout_cut(n, &score_mat, cut_strength)
+}
+
+impl RustGrQscGRN {
 
     pub fn extract_edges(&self) -> Vec<(String, String, f64)> {
         let n = self.genes.len();
@@ -900,5 +1027,24 @@ mod tests {
         let theta = model.fit_matrix(&genes, n_cells, &data, 10, 0.08).unwrap();
         assert_eq!(theta.len(), n_genes);
         assert!(model.stiefel_error() < 1e-12);
+    }
+
+    #[test]
+    fn test_signed_dyson_silencing_and_plabic_1loop_fanout_cut() {
+        // 3-gene cascade 0 -> 1 -> 2 with indirect 0 -> 2 edge
+        let s = vec![
+            0.0, 1.0, 0.5, // G0 -> G1 (direct), G0 -> G2 (indirect 2-hop)
+            0.0, 0.0, 1.0, // G1 -> G2 (direct)
+            0.0, 0.0, 0.0,
+        ];
+        let dir = signed_dyson_silencing(3, &s, 0.8);
+        // Direct edges stay stronger than indirect 0 -> 2 after Dyson silencing
+        assert!(dir[1].abs() > dir[2].abs());
+        assert!(dir[5].abs() > dir[2].abs());
+
+        let cut = plabic_1loop_fanout_cut(3, &s, 0.5);
+        // Indirect 0 -> 2 (0.5) is mediated by 0 -> 1 -> 2 (min(1.0, 1.0) = 1.0 > 0.5), so cut < 0.5
+        assert!(cut[2] < 0.35);
+        assert!((cut[1] - 1.0).abs() < 1e-12);
     }
 }
