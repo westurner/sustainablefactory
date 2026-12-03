@@ -3,7 +3,6 @@
 -e .
 
 -e ./src/tequila
--r requirements-cuda.txt
 
 -e ./src/signals/numerical_adapter
 h5py

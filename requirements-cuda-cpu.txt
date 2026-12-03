@@ -1,0 +1,10 @@
+## CUDA-Q's qpp CPU simulator without its GPU runtime dependencies.
+## Keep these CUDA-Q package versions aligned.
+
+numpy
+scipy
+requests
+astpretty~=3.0
+cudaq-core==0.17.0
+cuda-quantum-cu13==0.17.0
+-e ./src/cudaq-algorithms
