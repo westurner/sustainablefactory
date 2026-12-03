@@ -430,24 +430,11 @@ pytest -v \
 # 6. WebGPU / TypeScript coupled MetaplecticTautochrone + GKSL Mpemba chaperonin Vitest suite
 npx vitest run --config /dev/null web/components/__tests__/TautochroneBpmRunner.test.ts
 
-# 7. Regenerate Sections 2.2, 2.3, 8, and 9.5 summary tables directly from Python
-python3 -c "
-from pathlib import Path
-from sustainablefactory.bio.dream_grassmann_grn import solve_dream3_network, solve_dream4_network, solve_dream5_network
-from sustainablefactory.bio.trajectory_benchmarks import run_beeline_bifurcation_trajectory_benchmark, evaluate_dream4_causalbench_and_beeline
-from sustainablefactory.bio.qci_graphrag_kgc import run_beeline_kgc_benchmark_on_dream4
-from sustainablefactory.bio.online_grassmann_grn import run_active_qfim_dpp_dream4, run_online_hedge_dream5, run_online_jeffrey_adaptive_bg_dream5, run_online_contrastive_bundle_kgc
-
-d3, d4, d5 = Path('.tmp/dream_data/DREAM3/EXP'), Path('.tmp/dream_data/DREAM4/EXP'), Path('.tmp/dream_data/DREAM5/EXP')
-print('DREAM3 mean AUROC:', sum(solve_dream3_network(d3/f'{n}_knockouts.tsv', d3/f'{n}_goldstandard.tsv').auroc for n in ['InSilicoSize50-Ecoli1','InSilicoSize50-Ecoli2','InSilicoSize50-Yeast1','InSilicoSize50-Yeast2','InSilicoSize50-Yeast3'])/5)
-print('DREAM4 mean AUROC:', sum(solve_dream4_network(d4/f'insilico_size100_{i}', d4/f'insilico_size100_{i}_goldstandard.tsv').auroc for i in range(1,6))/5)
-for num in (1, 3, 4):
-    r = solve_dream5_network(d5, num)
-    print(f'DREAM5 {r.network}: AUROC={r.auroc:.4f} AUPR={r.aupr:.4f}')
-print('STREAMLINE 1/3/6-ch:', {k: (round(v.kendall_tau,4), round(v.bifurcation_time_error,4)) for k,v in run_beeline_bifurcation_trajectory_benchmark().items()})
-print('BEELINE-KGC:', {k: (round(v.mrr_filtered,4), round(v.hits_at_10,4)) for k,v in run_beeline_kgc_benchmark_on_dream4(d4).items()})
-print('GR_ACTIVE_DPP:', [(p.budget, round(p.random_auroc,4), round(p.active_dpp_auroc,4), round(p.active_dpp_aupr,4)) for p in run_active_qfim_dpp_dream4(d4, (15,30,50))])
-"
+# 7. Regenerate Sections 2.2, 2.3, 8, and 9.5 summary tables via the named argparse CLI
+python3 -m sustainablefactory.bio.benchmark_cli --suite all --markdown --json-out .tmp/paper2-tables.json
+# Or run individual suites: --suite {dream3,dream4,dream5,streamline,kgc,online}
+python3 -m sustainablefactory.bio.benchmark_cli --suite streamline --markdown
+python3 -m sustainablefactory.bio.benchmark_cli --suite kgc --markdown
 ```
 
 ---
