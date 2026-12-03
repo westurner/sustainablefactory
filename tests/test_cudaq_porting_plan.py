@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import importlib.util
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -13,6 +13,20 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CUDAQ_QEC_PLUGINS = REPO_ROOT / "src" / "cudaq-qec" / "libs" / "qec" / "python" / "cudaq_qec" / "plugins"
 CUDAQ_ALG_PY = REPO_ROOT / "src" / "cudaq-algorithms" / "python"
+
+
+def _cudaq_importable() -> bool:
+    try:
+        cudaq = importlib.import_module("cudaq")
+        return all(hasattr(cudaq, name) for name in ("h", "mz", "qvector", "ry", "x", "z"))
+    except ImportError:
+        return False
+
+
+pytestmark = pytest.mark.skipif(
+    not _cudaq_importable(),
+    reason="cudaq is not importable",
+)
 
 if str(CUDAQ_ALG_PY) not in sys.path:
     sys.path.insert(0, str(CUDAQ_ALG_PY))
