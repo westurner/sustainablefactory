@@ -105,7 +105,8 @@ Applying the verified loop-scattering mechanisms from `src/signals`—native Rus
 | **`DREAM4` `DRM-VRC` (`VRC` Signed IFFL Cut + Model `17a` Entire Damping)** | **`0.8580`** | `0.4004` | **`+0.0272` AUROC** (new high) | Pole-free `S*exp(-gamma*S^2)` + signed `VRC` IFFL protection at $x_X = -1$ |
 | **`DREAM5` Baseline (`109a1b8b`, Net1/Net3/Net4)** | `0.6937` | `0.1426` | — | Pearson CLR + TF Ridge + `QCI-OSID` chip perturbations |
 | **`DREAM5` Full `DRM-LOOP` (+ Bass–Ihara + Gaussian-Copula `MI-CLR`)** | **`0.6944`** | **`0.1438`** | `Net1`: `0.8061`, `Net3` *E. coli*: **`0.7011`** (`+0.0099`) | Bass–Ihara non-backtracking hub damping adds `+0.010–0.015` AUROC over unnormalized MI-CLR (`0.43–1.23 s`/net) |
-| **`DREAM5` `DRM-VRC` (+ Winsorized Model `17a` 4-Point Ursell Cumulant)** | `0.6918` | `0.1435` | `Net1`: **`0.8060` / `0.2903`** AUPR (`+0.0017` AUPR) | Correlation-gated Winsorized `u_4` boosts in-silico `Net1` AUPR to `0.2903` (matching `GENIE3` `0.291`); `GENECI` `GRASSMANN_VRC17A` verified |
+| **`DREAM5` `DRM-VRC` (+ Winsorized Model `17a` 4-Point Ursell Cumulant)** | `0.6918` | `0.1435` | `Net1`: `0.8060` / `0.2903` AUPR (`+0.0017` AUPR) | Correlation-gated Winsorized `u_4` boosts in-silico `Net1` AUPR to `0.2903` (matching `GENIE3` `0.291`); `GENECI` `GRASSMANN_VRC17A` verified |
+| **`DREAM5` `DRM-PROD` (Product-Grassmannian $X=L+S$ + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3,n)$ Synergy, **strict tie-invariant** `sklearn.metrics`)** | `0.6766` | **`0.1458`** | `Net3` *E. coli* AUPR: **`0.1379`** (`+20.4%`); `Net4` yeast: **`0.5598` / `0.0278`** (beats published yeast consensus `0.52–0.54` / `0.021–0.025`) | Caught and fixed `mergesort` tied-zero ROC bias by switching `compute_auroc_aupr` to exact tie-invariant `roc_auc_score` / `average_precision_score`; `GENECI` `GRASSMANN_PRODUCT` verified |
 
 ---
 

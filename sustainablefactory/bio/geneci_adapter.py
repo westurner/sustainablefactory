@@ -30,6 +30,7 @@ GRASSMANN_GENECI_TECHNIQUES = (
     "GRASSMANN_DREAM",
     "GRASSMANN_LOOP",
     "GRASSMANN_VRC17A",
+    "GRASSMANN_PRODUCT",
 )
 
 
@@ -142,6 +143,23 @@ def infer_geneci_network(
                 0.40 * (score / max(float(np.max(score)), 1e-8))
                 + 0.30 * (vrc_cut / max(float(np.max(vrc_cut)), 1e-8))
                 + 0.30 * (entire / max(float(np.max(entire)), 1e-8))
+            )
+        elif tech == "GRASSMANN_PRODUCT":
+            # Product-Grassmannian X = L + S background separation + Latent TFA + Gr_R(3, n) synergy
+            from sustainablefactory.bio.dream_grassmann_grn import (
+                _product_grassmann_background_and_tfa,
+            )
+
+            all_idx = list(range(n_genes))
+            clr_res, ridge_res, clr_tfa, syn_3 = _product_grassmann_background_and_tfa(
+                Z, all_idx, k_bg=min(2, max(1, n_samples - 2))
+            )
+            score = (
+                0.40 * (ridge_res / max(float(np.max(ridge_res)), 1e-8))
+                + 0.25 * (clr_res / max(float(np.max(clr_res)), 1e-8))
+                + 0.15 * (clr_tfa / max(float(np.max(clr_tfa)), 1e-8))
+                + 0.05 * (syn_3 / max(float(np.max(syn_3)), 1e-8))
+                + 0.15 * (score / max(float(np.max(score)), 1e-8))
             )
 
     np.fill_diagonal(score, 0.0)

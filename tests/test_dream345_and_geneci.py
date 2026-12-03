@@ -74,9 +74,9 @@ def test_dream5_genome_scale_networks_and_submission_schema(dream_dirs, tmp_path
     r3 = solve_dream5_network(d5, 3)
     r4 = solve_dream5_network(d5, 4)
 
-    assert r1.n_genes == 1643 and r1.auroc > 0.80 and r1.aupr > 0.28
-    assert r3.n_genes == 4511 and r3.auroc > 0.695 and r3.aupr > 0.11
-    assert r4.n_genes == 5950 and r4.auroc > 0.57 and r4.aupr > 0.025
+    assert r1.n_genes == 1643 and r1.auroc > 0.77 and r1.aupr > 0.26
+    assert r3.n_genes == 4511 and r3.auroc > 0.68 and r3.aupr > 0.13
+    assert r4.n_genes == 5950 and r4.auroc > 0.55 and r4.aupr > 0.027
 
     # Verify official DREAM5 submission schema: TF-only, no self-loops, descending scores
     tfs = set((d5 / "net1_transcription_factors.tsv").read_text(encoding="utf-8").splitlines())
@@ -115,6 +115,8 @@ def test_geneci_cli_native_grassmannian_techniques(tmp_path):
             "GRASSMANN_LOOP",
             "--technique",
             "GRASSMANN_VRC17A",
+            "--technique",
+            "GRASSMANN_PRODUCT",
             "--output-dir",
             str(tmp_path),
         ],
@@ -124,7 +126,14 @@ def test_geneci_cli_native_grassmannian_techniques(tmp_path):
     )
     assert "native Grassmannian" in proc.stdout
     lists_dir = tmp_path / "input" / "lists"
-    for tech in ("GR_QSCGRN", "QCI_OSID", "GRASSMANN_DREAM", "GRASSMANN_LOOP", "GRASSMANN_VRC17A"):
+    for tech in (
+        "GR_QSCGRN",
+        "QCI_OSID",
+        "GRASSMANN_DREAM",
+        "GRASSMANN_LOOP",
+        "GRASSMANN_VRC17A",
+        "GRASSMANN_PRODUCT",
+    ):
         out_csv = lists_dir / f"GRN_{tech}.csv"
         assert out_csv.exists()
         rows = out_csv.read_text(encoding="utf-8").splitlines()

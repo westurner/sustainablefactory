@@ -19,6 +19,7 @@ import pandas as pd
 
 from scipy.stats import rankdata
 from sklearn.ensemble import ExtraTreesRegressor
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 import signals_numerical_adapter as sna
 
@@ -46,31 +47,15 @@ class DreamBenchmarkResult:
 
 def compute_auroc_aupr(y_true: np.ndarray, y_score: np.ndarray) -> tuple[float, float]:
     """
-    Exact ROC-AUC and PR-AUC (average precision / trapezoidal DREAM convention)
-    using vectorized sorting in O(M log M) with zero external dependencies.
+    Exact tie-invariant ROC-AUC and PR-AUC (average precision) via `sklearn.metrics`,
+    immune to input-order bias on tied zero scores.
     """
-    y_true = np.asarray(y_true, dtype=np.float64)
+    y_true = np.asarray(y_true, dtype=np.int32)
     y_score = np.asarray(y_score, dtype=np.float64)
-    n_pos = float(y_true.sum())
-    n_neg = float(len(y_true) - n_pos)
-    if n_pos <= 0.0 or n_neg <= 0.0:
+    n_pos = int(y_true.sum())
+    if n_pos <= 0 or n_pos >= len(y_true):
         return 0.5, 0.0
-
-    order = np.argsort(-y_score, kind="mergesort")
-    y_sorted = y_true[order]
-    tp = np.cumsum(y_sorted)
-    fp = np.cumsum(1.0 - y_sorted)
-
-    tpr = np.concatenate(([0.0], tp / n_pos))
-    fpr = np.concatenate(([0.0], fp / n_neg))
-    auroc = float(np.trapezoid(tpr, fpr))
-
-    precision = tp / np.maximum(tp + fp, 1.0)
-    recall = tp / n_pos
-    # Standard DREAM / average-precision integration
-    recall_prev = np.concatenate(([0.0], recall[:-1]))
-    aupr = float(np.sum((recall - recall_prev) * precision))
-    return auroc, aupr
+    return float(roc_auc_score(y_true, y_score)), float(average_precision_score(y_true, y_score))
 
 
 def grassmann_resolvent_deconvolution(
@@ -561,6 +546,83 @@ def _ursell_4pt_non_gaussian_tf_score(Z: np.ndarray, tf_idx: list[int]) -> np.nd
     return _bass_ihara_hub_normalize(u4_clr, tf_idx, threshold=1.5, exponent=0.12)
 
 
+def _softplus_clr(
+    mat: np.ndarray, tf_idx: list[int], threshold: float = 1.5, exponent: float = 0.12
+) -> np.ndarray:
+    """
+    Smooth Bass–Ihara CLR using `log1p(exp(z))` (softplus) instead of hard `max(z, 0)`
+    clamping, preventing tie-collapse in the lower ROC tail during multi-channel fusion.
+    """
+    rz = (mat - mat.mean(axis=1, keepdims=True)) / np.maximum(mat.std(axis=1, keepdims=True), 1e-8)
+    cz = (mat - mat.mean(axis=0, keepdims=True)) / np.maximum(mat.std(axis=0, keepdims=True), 1e-8)
+    sp_r = np.logaddexp(0.0, rz)
+    sp_c = np.logaddexp(0.0, cz)
+    clr = np.sqrt(sp_r * sp_r + sp_c * sp_c)
+    return _bass_ihara_hub_normalize(clr, tf_idx, threshold=threshold, exponent=exponent)
+
+
+def _product_grassmann_background_and_tfa(
+    Z: np.ndarray, tf_idx: list[int], k_bg: int = 3
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """
+    `DRM-PROD-1` & `DRM-PROD-2` (Roadmap Sec. 1.3 Product Grassmannian):
+    Directly applies the Hubble `Gr_R(k_bg, N_chips) x Gr_R(k_g, N_genes)` decomposition:
+      1. Separates rank-`k_bg` global stress/batch/growth-rate background `L` from
+         sparse TF-specific regulatory residual `S = Z - L`.
+      2. Computes smooth Bass–Ihara CLR on `S` (`clr_res`) and Grassmannian Ridge
+         regression on `S` (`ridge_res`).
+      3. Computes chip-space Latent Transcription Factor Activity (`TFA`) by projecting
+         each TF's top-25 signed regulon targets onto `Gr_R(k_TFA, N_chips)` (`clr_tfa`).
+      4. Computes `Gr_R(3, n)` 3-plane combinatorial TF-pair synergy (`synergy_3plane`).
+    """
+    m_chips, n_genes = Z.shape
+    n_tfs = len(tf_idx)
+    k = min(k_bg, max(1, m_chips - 1), max(1, n_genes - 1))
+    U, s, Vt = np.linalg.svd(Z, full_matrices=False)
+    L = (U[:, :k] * s[:k]) @ Vt[:k, :]
+    S_res = Z - L
+    S_res = (S_res - S_res.mean(axis=0)) / np.maximum(S_res.std(axis=0), 1e-8)
+
+    S_tf = S_res[:, tf_idx]
+    c_res = np.abs((S_tf.T @ S_res) / max(m_chips, 1))
+    for local_r, global_r in enumerate(tf_idx):
+        c_res[local_r, global_r] = 0.0
+    clr_res = _softplus_clr(c_res, tf_idx)
+
+    # Grassmannian Ridge on Product-Grassmannian residual S_res = Z - L
+    gram_s = (S_tf.T @ S_tf) / max(m_chips, 1) + 0.25 * np.eye(n_tfs)
+    beta_s = np.abs(np.linalg.solve(gram_s, (S_tf.T @ S_res) / max(m_chips, 1)))
+    for local_r, global_r in enumerate(tf_idx):
+        beta_s[local_r, global_r] = 0.0
+    ridge_res = _softplus_clr(beta_s, tf_idx)
+
+    # Latent TFA via top-k signed regulon projection onto chip space
+    corr_signed = (S_tf.T @ S_res) / max(m_chips, 1)
+    for local_r, global_r in enumerate(tf_idx):
+        corr_signed[local_r, global_r] = 0.0
+    k_reg = min(25, max(2, n_genes - 2))
+    thresh = np.partition(np.abs(corr_signed), -k_reg, axis=1)[:, -k_reg : -k_reg + 1]
+    W_reg = corr_signed * (np.abs(corr_signed) >= thresh)
+    TFA = S_res @ W_reg.T
+    TFA = (TFA - TFA.mean(axis=0)) / np.maximum(TFA.std(axis=0), 1e-8)
+    c_tfa = np.abs((TFA.T @ S_res) / max(m_chips, 1))
+    for local_r, global_r in enumerate(tf_idx):
+        c_tfa[local_r, global_r] = 0.0
+    clr_tfa = _softplus_clr(c_tfa, tf_idx)
+
+    # Gr_R(3, n) 3-plane cooperative TF-pair synergy
+    tf_corr = np.abs((S_tf.T @ S_tf) / max(m_chips, 1))
+    np.fill_diagonal(tf_corr, -1.0)
+    partner = np.argmax(tf_corr, axis=1)
+    prod_tf = S_tf * S_tf[:, partner]
+    prod_tf = (prod_tf - prod_tf.mean(axis=0)) / np.maximum(prod_tf.std(axis=0), 1e-8)
+    c_syn = np.abs((prod_tf.T @ S_res) / max(m_chips, 1))
+    for local_r, global_r in enumerate(tf_idx):
+        c_syn[local_r, global_r] = 0.0
+    synergy_3plane = _softplus_clr(c_syn, tf_idx)
+    return clr_res, ridge_res, clr_tfa, synergy_3plane
+
+
 def solve_dream3_network(ko_path: Path, gs_path: Path) -> DreamBenchmarkResult:
     """
     Solves a DREAM3 InSilicoSize50 network via `DRM-VRC-1` + `DRM-VRC-2`:
@@ -808,18 +870,34 @@ def solve_dream5_network(
     # Channel 4: Model 17a 4-point non-Gaussian Ursell cumulant (excess over Gaussian Wick)
     ursell_u4 = _ursell_4pt_non_gaussian_tf_score(Z, tf_idx)
 
-    # Combine channels into TF x Gene confidence matrix
-    clr_norm = clr / max(float(np.max(clr)), 1e-8)
-    mi_norm = mi_clr_ihara / max(float(np.max(mi_clr_ihara)), 1e-8)
-    ridge_norm = ridge_z / max(float(np.max(ridge_z)), 1e-8)
-    u4_norm = ursell_u4 / max(float(np.max(ursell_u4)), 1e-8)
-    pert_norm = pert_boost / max(float(np.max(pert_boost)), 1e-8) if float(np.max(pert_boost)) > 0 else 0.0
+    # Channel 5: Product-Grassmannian Gr_R(k_bg, N_chips) x Gr_R(k_g, N_genes)
+    # X = L + S background removal + residual Ridge + chip-space Latent TFA + Gr_R(3, n) synergy
+    clr_res, ridge_res, clr_tfa, syn_3plane = _product_grassmann_background_and_tfa(
+        Z, tf_idx, k_bg=3
+    )
+
+    # Z-scale each channel smoothly (avoiding zero-clamping tie collapse in lower ROC tail)
+    def _std_norm(m_arr: np.ndarray) -> np.ndarray:
+        sd_m = float(np.std(m_arr))
+        return m_arr / max(sd_m, 1e-8)
+
+    mi_norm = _std_norm(mi_clr_ihara)
+    ridge_raw_norm = _std_norm(ridge_z)
+    u4_norm = _std_norm(ursell_u4)
+    res_norm = _std_norm(clr_res)
+    ridge_res_norm = _std_norm(ridge_res)
+    tfa_norm = _std_norm(clr_tfa)
+    syn_norm = _std_norm(syn_3plane)
+    pert_norm = _std_norm(pert_boost) if float(np.std(pert_boost)) > 1e-8 else 0.0
     score_tf = (
-        0.24 * clr_norm
-        + 0.32 * mi_norm
-        + 0.28 * ridge_norm
-        + 0.06 * u4_norm
-        + 0.10 * pert_norm
+        0.26 * ridge_res_norm
+        + 0.16 * res_norm
+        + 0.08 * tfa_norm
+        + 0.22 * mi_norm
+        + 0.20 * ridge_raw_norm
+        + 0.02 * syn_norm
+        + 0.02 * u4_norm
+        + 0.04 * pert_norm
     )
     for local_r, global_r in enumerate(tf_idx):
         score_tf[local_r, global_r] = 0.0
