@@ -276,3 +276,26 @@ node_modules
 .agents/skills/mouser
 .agents/skills/pcbway
 .agents/skills/spice
+
+## locally-cloned but not yet subrepos:
+src/Gemini-API/
+src/LeanArchitect/
+src/QECLean/
+src/agentsview/
+src/ai-chat-exporter/
+src/cheri-cva6/
+src/core-v-cores/
+src/cva6-cheri/
+src/dsport/
+src/geneci/
+src/gitchangelogger/
+src/ibex/
+src/kicad-happy/
+src/leanblueprint/
+src/madness/
+src/mathlib4/
+src/oxigraph/
+src/particlewavefluid/
+src/physlib/
+src/ratex/
+src/westurner.github.io/
