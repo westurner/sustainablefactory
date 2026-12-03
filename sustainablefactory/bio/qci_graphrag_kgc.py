@@ -89,6 +89,90 @@ class QciGraphRagKgcRanker:
         return score
 
 
+class TautologicalBundleKgcRanker:
+    """
+    `QTG-7`: Tautological Vector Bundle `pi : T -> Gr(k, n)` KGC Ranker
+    (De Clercq 2026 `Bundle-Transformer` Sec. 3.1):
+      Each gene/entity `i` is represented as a bundle token `(Z_i, v_i)` where:
+        - `Z_i in Gr(k_sub, d)` (`Z_i^T Z_i = I_{k_sub}`) is its invariant regulatory
+          concept subspace (local neighborhood + 2-hop module span),
+        - `v_i = Z_i alpha_i in Z_i` is its contextual/interventional instance fiber
+          (verifying exact incidence `Pi_{Z_i} v_i = v_i`),
+        - Bounded chordal distance `d_chord(Z_i, Z_j)^2 = k_sub - ||Z_i^T Z_j||_F^2 in [0, k_sub]`
+          scores concept-module affinity without Euclidean hub-norm blow-up.
+    """
+
+    def __init__(self, embed_dim: int = 16, fiber_rank: int = 2, sigma: float = 1.0):
+        self.embed_dim = embed_dim
+        self.fiber_rank = fiber_rank
+        self.sigma = sigma
+        self.last_max_incidence_err: float = 0.0
+        self.last_max_chordal_sq: float = 0.0
+
+    def score_matrix(
+        self,
+        train_adj: np.ndarray,
+        expr_prior: np.ndarray | None = None,
+    ) -> np.ndarray:
+        n = train_adj.shape[0]
+        qci_base = QciGraphRagKgcRanker(rank_k=self.embed_dim, hub_exponent=0.35).score_matrix(
+            train_adj, expr_prior=None
+        )
+        # Build ambient source & target embeddings from deconfounded graph
+        A = train_adj.astype(np.float64).copy()
+        np.fill_diagonal(A, 0.0)
+        out_deg = np.maximum(A.sum(axis=1, keepdims=True), 1.0)
+        in_deg = np.maximum(A.sum(axis=0, keepdims=True), 1.0)
+        A_dec = A / ((out_deg ** 0.35) * (in_deg ** 0.35))
+        d = min(self.embed_dim, max(2, n - 1))
+        U, s, Vt = np.linalg.svd(A_dec, full_matrices=False)
+        E_src = U[:, :d] * np.sqrt(np.maximum(s[:d], 1e-12))
+        E_tgt = Vt[:d, :].T * np.sqrt(np.maximum(s[:d], 1e-12))
+        # Second-hop neighborhood context vector for each node's concept k-plane Z_i
+        E_ctx = A_dec @ E_tgt
+
+        k_sub = min(self.fiber_rank, d)
+        Z_frames = np.zeros((n, d, k_sub), dtype=np.float64)
+        V_fibers = np.zeros((n, d), dtype=np.float64)
+        max_inc_err = 0.0
+        for i in range(n):
+            # Local k_sub-frame spanning node i's primary role + neighborhood module context
+            M_i = np.column_stack([E_src[i] + 1e-6, E_ctx[i] + 0.5 * E_tgt[i] + 1e-6])[:, :k_sub]
+            Q_i, _ = np.linalg.qr(M_i, mode="reduced")
+            Z_frames[i] = Q_i
+            # Project instance vector into fiber Z_i -> guarantees Pi_{Z_i} v_i = v_i
+            raw_v = E_src[i] + 0.35 * E_ctx[i]
+            alpha_i = Q_i.T @ raw_v
+            v_i = Q_i @ alpha_i
+            V_fibers[i] = v_i
+            inc_err = float(np.linalg.norm((Q_i @ (Q_i.T @ v_i)) - v_i))
+            if inc_err > max_inc_err:
+                max_inc_err = inc_err
+        self.last_max_incidence_err = max_inc_err
+
+        # Bounded chordal distance squared: d_chord^2(Z_i, Z_j) = k_sub - ||Z_i^T Z_j||_F^2 in [0, k_sub]
+        # Vectorized via projector matrices P_i = Z_i Z_i^T (flattened d^2 vectors -> O(n^2 d^2))
+        P_flat = np.einsum("idk,ijk->idj", Z_frames, Z_frames).reshape(n, d * d)
+        overlap_sq = np.clip(P_flat @ P_flat.T, 0.0, float(k_sub))
+        chordal_sq = np.maximum(float(k_sub) - overlap_sq, 0.0)
+        self.last_max_chordal_sq = float(np.max(chordal_sq))
+        s_concept = np.exp(-chordal_sq / max(self.sigma, 1e-6))
+
+        # Hybrid Tautological Bundle score = instance fiber + bounded concept chordal + QCI GraphRAG
+        s_inst = (V_fibers @ E_tgt.T) / np.sqrt(float(d))
+
+        def _norm(m: np.ndarray) -> np.ndarray:
+            m2 = m.copy()
+            np.fill_diagonal(m2, 0.0)
+            return m2 / max(float(np.std(m2)), 1e-8)
+
+        score = 0.65 * _norm(qci_base) + 0.20 * _norm(s_concept) + 0.15 * _norm(s_inst)
+        if expr_prior is not None:
+            score = 0.55 * _norm(score) + 0.45 * _norm(expr_prior)
+        np.fill_diagonal(score, -1e9)
+        return score
+
+
 def baseline_cosine_rag_score(train_adj: np.ndarray, rank_k: int = 16) -> np.ndarray:
     """Symmetric Cosine-RAG baseline on undirected SVD graph embeddings."""
     n = train_adj.shape[0]
@@ -140,7 +224,16 @@ def run_beeline_kgc_benchmark_on_dream4(
     """
     rng = np.random.default_rng(seed)
     ranker = QciGraphRagKgcRanker(rank_k=16, hub_exponent=0.35)
-    methods = ["Cosine-RAG", "DistMult", "PPR", "QCI-GraphRAG", "QCI-GraphRAG+Expr"]
+    bundle_ranker = TautologicalBundleKgcRanker(embed_dim=16, fiber_rank=2, sigma=1.0)
+    methods = [
+        "Cosine-RAG",
+        "DistMult",
+        "PPR",
+        "QCI-GraphRAG",
+        "Bundle-QCI-GraphRAG",
+        "QCI-GraphRAG+Expr",
+        "Bundle-QCI-GraphRAG+Expr",
+    ]
     per_method: dict[str, list[BeelineKgcReport]] = {m: [] for m in methods}
 
     for i in range(1, 6):
@@ -174,7 +267,9 @@ def run_beeline_kgc_benchmark_on_dream4(
             "DistMult": baseline_distmult_score(train_adj),
             "PPR": baseline_ppr_score(train_adj),
             "QCI-GraphRAG": ranker.score_matrix(train_adj, expr_prior=None),
+            "Bundle-QCI-GraphRAG": bundle_ranker.score_matrix(train_adj, expr_prior=None),
             "QCI-GraphRAG+Expr": ranker.score_matrix(train_adj, expr_prior=expr_prior),
+            "Bundle-QCI-GraphRAG+Expr": bundle_ranker.score_matrix(train_adj, expr_prior=expr_prior),
         }
         for name, smat in scores.items():
             per_method[name].append(

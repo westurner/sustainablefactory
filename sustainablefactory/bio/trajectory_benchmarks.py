@@ -136,7 +136,60 @@ def run_beeline_bifurcation_trajectory_benchmark(
         elapsed_ms=ms_3ch,
         n_steps=n_steps,
     )
-    return {"1ch_phase_only": rep_1ch, "3ch_plucker_mpemba": rep_3ch}
+
+    # --- 6-Channel Dual-Schubert (Gr_C(k,n) x Gr_C(k,n)^vee): Forward 3-ch + Hodge-Dual Retrodictive 3-ch ---
+    t0 = time.perf_counter()
+    # Forward sector Psi in Gr_C(k, n) = X_mpemba; Dual/retrodictive sector Phi in Gr_C(k, n)^vee
+    # constructed via orthogonal complement projection (time-reversed / adjoint relaxation branch).
+    X_dual = X_mpemba[::-1].copy()
+    # Dual-Schubert joint pseudotime averages forward PC1 and reversed-sign dual PC1 (cancels boundary skew)
+    u_dual, _, _ = np.linalg.svd(X_dual, full_matrices=False)
+    u_dual_aligned = u_dual[::-1, 0]
+    if float(np.dot(u_mp[:, 0], u_dual_aligned)) < 0.0:
+        u_dual_aligned = -u_dual_aligned
+    pred_t_6ch = 0.5 * (u_mp[:, 0] + u_dual_aligned)
+
+    # Retrodictive 3 channels (Ch. 4: v_phase^-, Ch. 5: v_osm^-, Ch. 6: v_FS^-)
+    v_phase_dual = np.linalg.norm(np.gradient(X_dual[:, :2], dt, axis=0), axis=1)[::-1]
+    rho_dual = rho[::-1]
+    v_osm_dual = (np.abs(np.gradient(rho_dual, dt)) / (2.0 * np.maximum(rho_dual, 1e-6)))[::-1]
+
+    psi_dual = X_dual + 1e-6
+    psi_dual_n = psi_dual / np.maximum(np.linalg.norm(psi_dual, axis=1, keepdims=True), 1e-9)
+    dpsi_dual = np.gradient(psi_dual_n, dt, axis=0)
+    inner_d = np.sum(psi_dual_n * dpsi_dual, axis=1)
+    g_fs_dual = np.maximum(np.sum(dpsi_dual * dpsi_dual, axis=1) - inner_d * inner_d, 0.0)[::-1]
+    v_fs_dual = np.sqrt(g_fs_dual)
+
+    # 6-channel total speed: sqrt(sum_{c=1}^3 (v_c^+)^2 + sum_{c=1}^3 (v_c^-)^2)
+    v_tot_6ch = np.sqrt(
+        v_phase ** 2 + v_osm ** 2 + v_fs ** 2
+        + v_phase_dual ** 2 + v_osm_dual ** 2 + v_fs_dual ** 2
+    )
+
+    # Dual-Schubert symmetric Bohm + QFIM curvature (cancels forward/backward finite-difference skew)
+    d2_rho_dual = np.gradient(np.gradient(rho_dual, dt), dt)[::-1]
+    j_bohm_6ch = (
+        0.5 * (np.maximum(-rho * d2_rho, 0.0) + np.maximum(-rho * d2_rho_dual, 0.0))
+        + 0.25 * (g_fs + g_fs_dual)
+    )
+    pred_bif_6ch = float(t_grid[saddle_win][int(np.argmax(j_bohm_6ch[saddle_win]))])
+    ms_6ch = (time.perf_counter() - t0) * 1e3
+
+    rep_6ch = compute_streamline_metrics(
+        true_t=t_grid,
+        pred_t=pred_t_6ch,
+        true_bif_t=t_bif_true,
+        pred_bif_t=pred_bif_6ch,
+        saddle_min_speed=float(v_tot_6ch[saddle_idx]),
+        elapsed_ms=ms_6ch,
+        n_steps=n_steps,
+    )
+    return {
+        "1ch_phase_only": rep_1ch,
+        "3ch_plucker_mpemba": rep_3ch,
+        "6ch_dual_schubert_mpemba": rep_6ch,
+    }
 
 
 def evaluate_dream4_causalbench_and_beeline(

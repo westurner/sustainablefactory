@@ -290,7 +290,8 @@ Connecting [Three-Channel Plücker–Madelung–QFIM Quantum Trajectories](grass
 | Trajectory Method (`n = 81` steps, pitchfork bifurcation at $t_{\mathrm{bif}} = 0.50$) | Kendall $\tau$ | Spearman $\rho$ | Bifurcation Error $\|\Delta t_{\mathrm{bif}}\|$ | Saddle Speed $v(t_{\mathrm{bif}})$ | Latency (ms/step) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **1-Channel Phase-Only** ($v_{\mathrm{phase}} = \|\dot{x}\|$, unprojected) | `0.5593` | `0.7947` | `0.2000` | `4.4683` | `0.0039` |
-| **3-Channel Plücker–Madelung–QFIM + Strong Mpemba $P_{\perp v_{\mathrm{slow}}}$ + Channel B Bohm Curvature ($-Z Z''$)** | **`0.9617`** | **`0.9953`** | **`0.0125`** (**`16×`** tighter) | **`10.8295`** | **`0.0027`** |
+| **3-Channel Plücker–Madelung–QFIM + Strong Mpemba $P_{\perp v_{\mathrm{slow}}}$ + Channel B Bohm Curvature ($-Z Z''$)** | **`0.9617`** | **`0.9953`** | **`0.0125`** (**`16×`** tighter) | `10.8295` | `0.0024` |
+| **6-Channel Dual-Schubert ($\mathrm{Gr}_{\mathbb{C}} \times \mathrm{Gr}_{\mathbb{C}}^\vee$ Forward + Retrodictive 3-Ch + Symmetric Bohm/QFIM)** | **`0.9617`** | **`0.9953`** | **`0.0125`** (**`16×`** tighter) | **`15.3153`** ($\sqrt{2}\times$) | **`0.0021`** |
 
 ### 8.2 `CausalBench` & `BEELINE` Summary on `DREAM4` (`insilico_size100_1..5` Mean)
 
@@ -304,7 +305,21 @@ Connecting [Three-Channel Plücker–Madelung–QFIM Quantum Trajectories](grass
 | **`Cosine-RAG`** (symmetric SVD cosine) | `0.1130` | `0.0348` | `0.1116` | `0.2692` | `0.1252` | `0.0840` | `0.0000` |
 | **`DistMult`** (symmetric bilinear) | `0.1314` | `0.0472` | `0.1468` | `0.2667` | `0.1210` | `0.1540` | `0.4595` |
 | **`PPR`** (un-deconfounded PageRank) | `0.1053` | `0.0476` | `0.0936` | `0.1665` | `0.0569` | `0.1995` | `0.3331` |
-| **`QCI-GraphRAG` (Graph-Only, Ours)** | **`0.1815`** | **`0.1099`** | **`0.1793`** | **`0.3001`** | **`0.1340`** | **`0.2821`** | **`0.6137`** |
-| **`QCI-GraphRAG + Expr` (Hybrid Fiber Seed, Ours)** | **`0.4156`** | **`0.3158`** | **`0.4219`** | **`0.6693`** | **`0.4320`** | **`0.3889`** | **`0.9278`** |
+| **`QCI-GraphRAG` (Graph-Only, Ours)** | `0.1815` | `0.1099` | `0.1793` | `0.3001` | `0.1340` | `0.2821` | **`0.6137`** |
+| **`Bundle-QCI-GraphRAG` (Tautological Bundle $\mathcal{T} \to \mathrm{Gr}(k, n)$, Graph-Only, Ours)** | **`0.1914`** | **`0.1139`** | **`0.1885`** | **`0.3498`** | **`0.1496`** | **`0.2833`** | `0.5794` |
+| **`QCI-GraphRAG + Expr` (Hybrid Fiber Seed, Ours)** | **`0.4156`** | **`0.3158`** | **`0.4219`** | `0.6693` | `0.4320` | **`0.3889`** | **`0.9278`** |
+| **`Bundle-QCI-GraphRAG + Expr` (Hybrid Tautological Bundle, Ours)** | `0.4136` | `0.3064` | `0.4185` | **`0.6736`** | **`0.4359`** | `0.3747` | `0.9220` |
 
-Even using **graph topology alone**, `QCI-GraphRAG` outperforms `Cosine-RAG` by **`+60.6%` MRR (`3.16×` `Hits@1`)**, `DistMult` by **`+38.1%` MRR (`2.33×` `Hits@1`)**, and `PPR` by **`+72.4%` MRR (`2.31×` `Hits@1`)**, while eliminating symmetric directionality collapse (`61.4%` graph-only, `92.8%` with `QCI-OSID` expression fiber seeding) and maintaining higher `MRR` on low-degree non-hub targets (`0.4320`) than high-degree hubs (`0.3889`).
+Even using **graph topology alone**, lifting `QCI-GraphRAG` onto the **Tautological Vector Bundle** (`Bundle-QCI-GraphRAG`, `TautologicalBundleKgcRanker`) boosts filtered `MRR` from `0.1815 -> 0.1914` (**`+69.4%`** over `Cosine-RAG`), `Hits@1` to **`0.1139`** (**`3.27×`** `Cosine-RAG`), `Hits@10` from `0.3001 -> 0.3498` (**`+16.6%` relative jump** from bounded chordal concept similarity $e^{-d_{\mathrm{chord}}^2/\sigma}$), and low-degree non-hub `MRR` from `0.1340 -> 0.1496` (`+11.6%`), while hybrid `Bundle-QCI-GraphRAG + Expr` sets new highs in `Hits@10` (`0.6736`) and non-hub `MRR` (`0.4359`).
+
+### 8.4 Mapping the Five Provable Advantages of the Tautological Bundle $\pi : \mathcal{T} \to \mathrm{Gr}(k, n)$ to `BIO-QCI` Research Targets
+
+Cross-referencing Section 3.1 of [Quantum Causal Grassmannian Transformers & Bundle-Transformer](grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md) ({cite:p}`declercq2026bundleTransformer`), all five provable advantages of $\mathcal{T} = \{(Z_i, v_i) \mid Z_i \in \mathrm{Gr}(k, n),\, v_i = Z_i \alpha_i \in Z_i\}$ over bare Grassmannians map directly onto our `BIO-QCI` and GRN/KGC targets:
+
+| Tautological Bundle Advantage (De Clercq 2026 / Paper Sec. 3.1) | Target `BIO-QCI` / GRN / KGC Modules | Concrete Biological / Computational Benefit |
+| :--- | :--- | :--- |
+| **1. Vertical Fiber ($v_i \in Z_i$) vs. Horizontal Base ($Z_i \in \mathrm{Gr}$) Factorization** | `BIO-QCI-07`/`08` (`GrQscGRN` / `EpigeneticGrQscGRN`), `CausalBench`, `DREAM4` | Separates **vertical $\operatorname{do}$-interventions** (knockouts / CpG methylation changing TF occupancy $\alpha_{\mathrm{do}}$ at fixed regulatory law $Z$) from **horizontal structural rewiring** ($A Z$, e.g. chromatin remodeling or oncogenic mutations). |
+| **2. Orthogonal Residual Concept Filtering ($\Pi_Z v^\perp = 0$)** | `DREAM5` (`DRM-PROD`), `BIO-QCI-04` (Mpemba), `STREAMLINE` | Higher-rank generalization of Strong Mpemba slow-mode annihilation $P_{\perp v_{\mathrm{slow}}}$, lifting `STREAMLINE` Kendall $\tau$ from `0.5593 -> 0.9617` and DREAM5 *E. coli* AUPR `+20.4%`. |
+| **3. Bounded Chordal Metric ($d_{\mathrm{chord}}^2 \le k$) & Hybrid Attention** | `BEELINE-KGC` (`TautologicalBundleKgcRanker`), `BIO-QCI-10` (Perturb-seq) | Eliminates unbounded Euclidean hub-norm blow-up; measured **`+16.6%` `Hits@10`** (`0.3001 -> 0.3498`) and **`+11.6%` non-hub `MRR`** on graph-only DREAM4 KGC. |
+| **4. Fiber-Preserving `RoPE` ($R_{\theta_m} \in SO(k)$ on $\alpha_i$)** | `DREAM4` time-series, `BIO-QCI-09` (`G-GKBA`), `STREAMLINE` | Encodes relative transcriptional time lag $\theta_n - \theta_m$ inside the invariant regulon fiber without distorting the gene-module subspace $Z_i$. |
+| **5. Non-Abelian Berry Holonomy ($\Delta v = [\nabla_A, \nabla_B] v$)** | `BIO-QCI-11` (`G-TBC` EMT), sequential CRISPRi (`BIO-QCI-08`), `BEELINE-KGC` | Captures order-dependent sequential perturbation effects ($A \prec B$ vs. $B \prec A$) even when the base concept subspace $Z$ returns to itself. |

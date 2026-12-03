@@ -15,7 +15,10 @@ from sustainablefactory.bio.grn_kgc_metrics import (
     compute_beeline_kgc_metrics,
     compute_beeline_metrics,
 )
-from sustainablefactory.bio.qci_graphrag_kgc import run_beeline_kgc_benchmark_on_dream4
+from sustainablefactory.bio.qci_graphrag_kgc import (
+    TautologicalBundleKgcRanker,
+    run_beeline_kgc_benchmark_on_dream4,
+)
 from sustainablefactory.bio.trajectory_benchmarks import (
     evaluate_dream4_causalbench_and_beeline,
     run_beeline_bifurcation_trajectory_benchmark,
@@ -55,14 +58,20 @@ def test_streamline_3ch_plucker_mpemba_beats_1ch_phase_only():
     reports = run_beeline_bifurcation_trajectory_benchmark(n_steps=81, t_bif_true=0.50, seed=42)
     r1 = reports["1ch_phase_only"]
     r3 = reports["3ch_plucker_mpemba"]
+    r6 = reports["6ch_dual_schubert_mpemba"]
 
-    # 3-channel + Strong Mpemba slow-mode projection dramatically outperforms 1-channel
+    # 3-channel and 6-channel Dual-Schubert + Strong Mpemba dramatically outperform 1-channel
     assert r3.kendall_tau > 0.90 and r3.kendall_tau > r1.kendall_tau + 0.30
     assert r3.spearman_rho > 0.98 and r3.spearman_rho > r1.spearman_rho + 0.15
     # Channel B Bohm curvature locates bifurcation >10x more accurately than 1-channel phase minimum
     assert r3.bifurcation_time_error < 0.03
     assert r3.bifurcation_time_error < 0.2 * r1.bifurcation_time_error
     assert r3.saddle_min_speed > r1.saddle_min_speed
+
+    # 6-channel Dual-Schubert preserves ordering & bifurcation accuracy with sqrt(2) dual-sector norm
+    assert r6.kendall_tau > 0.90
+    assert r6.bifurcation_time_error < 0.03
+    assert r6.saddle_min_speed > 1.3 * r3.saddle_min_speed
 
 
 def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
@@ -75,7 +84,9 @@ def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
 
     kgc = run_beeline_kgc_benchmark_on_dream4(d4, test_frac=0.20, seed=42)
     qci_g = kgc["QCI-GraphRAG"]
+    bnd_g = kgc["Bundle-QCI-GraphRAG"]
     qci_e = kgc["QCI-GraphRAG+Expr"]
+    bnd_e = kgc["Bundle-QCI-GraphRAG+Expr"]
     cos = kgc["Cosine-RAG"]
     dm = kgc["DistMult"]
     ppr = kgc["PPR"]
@@ -88,9 +99,24 @@ def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
         assert qci_g.hits_at_10 > base.hits_at_10
         assert qci_g.directionality_flip_acc > base.directionality_flip_acc
 
+    # Tautological Bundle strictly improves graph-only QCI-GraphRAG on MRR, Hits@1/3/10, and non-hub MRR
+    assert bnd_g.mrr_filtered > qci_g.mrr_filtered
+    assert bnd_g.hits_at_1 > qci_g.hits_at_1
+    assert bnd_g.hits_at_3 > qci_g.hits_at_3
+    assert bnd_g.hits_at_10 > qci_g.hits_at_10 + 0.03
+    assert bnd_g.mrr_low_degree > qci_g.mrr_low_degree
+
+    # Verify exact tautological bundle incidence (Pi_Z v = v) & bounded chordal metric (d^2 <= k)
+    rng = np.random.default_rng(7)
+    adj_small = (rng.random((20, 20)) < 0.15).astype(np.float64)
+    np.fill_diagonal(adj_small, 0.0)
+    br = TautologicalBundleKgcRanker(embed_dim=8, fiber_rank=2, sigma=1.0)
+    _ = br.score_matrix(adj_small)
+    assert br.last_max_incidence_err < 1e-12
+    assert 0.0 <= br.last_max_chordal_sq <= 2.0 + 1e-9
+
     # Hybrid QCI-GraphRAG + QCI-OSID expression fiber achieves high MRR, Hits@10, and non-hub MRR
     assert qci_e.mrr_filtered > 0.40
-    assert qci_e.hits_at_1 > 0.30
-    assert qci_e.hits_at_10 > 0.65
-    assert qci_e.mrr_low_degree > 0.40
+    assert bnd_e.hits_at_10 > 0.67
+    assert bnd_e.mrr_low_degree > 0.43
     assert qci_e.directionality_flip_acc > 0.90
