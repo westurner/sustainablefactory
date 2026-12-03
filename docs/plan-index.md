@@ -156,3 +156,7 @@ This document indexes the twenty-five project plan and specification documents a
    - **Scope**: Downloads DREAM3, DREAM4, and DREAM5 via `geneci` / open-access Zenodo mirrors (`13940397`, `17854236`), solves all three challenges with Grassmannian `QCI-OSID` + `RustGrQscGRN` + perturbation/time-series/CLR inference, adds native Grassmannian technique support (`GR_QSCGRN`, `QCI_OSID`, `GRASSMANN_DREAM`) to `geneci`, and updates Paper 2.
    - **Status**: Implemented & Verified (`DRM-1`–`DRM-5`).
    - **Remaining**: Optional Docker image publication for upstream `GENECI` registry if external containerized execution is desired.
+28. **[dream3-4-5-loop-scattering-auroc-plan.md](dream3-4-5-loop-scattering-auroc-plan.md) (*Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear `MI-CLR` / `GENIE3` Fusion for `DREAM3`, `DREAM4`, and `DREAM5` (`DRM-LOOP-1`–`DRM-LOOP-5`)*)**:
+   - **Scope**: Upgrades DREAM3/4/5 GRN inference with signed Dyson–Barzel silencing, 2×2 LGV/Plabic 1-loop fan-out cuts, multi-lag `G-GKBA` decay ODEs, Spearman Gaussian-copula `MI-CLR`, Bass–Ihara non-backtracking hub normalization, nonlinear `ExtraTrees`, and native Rust/PyO3 + `GENECI` `GRASSMANN_LOOP` support.
+   - **Status**: Proposed (`DRM-LOOP-1`–`DRM-LOOP-5`).
+   - **Remaining**: Implementation, ablation benchmarking, tests, and Paper 2 update.
