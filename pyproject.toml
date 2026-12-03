@@ -23,6 +23,7 @@ dependencies = [
     "requests-cache",
     "pytest-cov",
     "responses",
+    "scikit-learn"
 ]
 
 [project.scripts]
