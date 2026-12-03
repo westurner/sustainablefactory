@@ -11,8 +11,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-
 import signals_numerical_adapter as sna
+
 from sustainablefactory.bio.gr_qscgrn import GrQscGRN
 from sustainablefactory.bio.gr_qscgrn_epigenetic import EpigeneticGrQscGRN
 from sustainablefactory.bio.qci_gxc_zif268_benchmark import (
