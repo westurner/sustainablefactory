@@ -162,5 +162,5 @@ This document indexes the twenty-five project plan and specification documents a
    - **Remaining**: Optional GPU-accelerated multi-output `ExtraTrees` / XGBoost channel for genome-scale DREAM5 yeast (`Net4`).
 29. **[trajectories-graphrag-kgc-metrics-plan.md](trajectories-graphrag-kgc-metrics-plan.md) (*Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC` (`QTG-1`–`QTG-5`)*)**:
    - **Scope**: Implements `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC` (`MRR`, `Hits@1/3/10`, hub-stratified `MRR`, directionality flip) metrics, benchmarks 3-channel Plücker–Madelung–QFIM trajectories + Lehmer–Mpemba Bohm curvature, and evaluates `QciGraphRagKgcRanker` vs. Cosine-RAG & DistMult on real DREAM4/DREAM5 KGC splits.
-   - **Status**: Proposed (`QTG-1`–`QTG-5`).
-   - **Remaining**: Implementation, benchmarking, `pytest` verification, and Paper 2 Section 8 update.
+   - **Status**: Implemented & Verified (`QTG-1`–`QTG-5`).
+   - **Remaining**: Optional scaling of `QciGraphRagKgcRanker` to large multi-relation biomedical KGs (e.g., PrimeKG / Hetionet) via sparse CSR Rust/PyO3 kernels.

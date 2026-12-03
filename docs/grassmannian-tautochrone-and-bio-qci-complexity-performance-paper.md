@@ -278,3 +278,33 @@ To test whether complexifying real expression manifolds ($\mathrm{Gr}_{\mathbb{R
 Wiring **$\mathrm{Gr}_{\mathbb{C}}$ Hermite-2 complex ridge** into `solve_dream5_network` and **$\mathrm{Gr}_{\mathbb{C}}$ phase-velocity** (`_timeseries_grc_phase_velocity_dir`) into `solve_dream4_network` improved every target network simultaneously:
 - **DREAM4 (5-network mean):** AUPR climbed to a new high **`0.4043`** (`insilico_size100_1`: **`0.9167` AUROC / `0.5497` AUPR**), mean AUROC `0.8578`.
 - **DREAM5 (3-network mean, strict tie-invariant):** Mean AUROC rose `0.6766 -> 0.6793` (`+0.0027`) and mean AUPR hit a new high **`0.1460`** (`Net1`: `0.7832`/`0.2712`; `Net3` *E. coli*: `0.6916`/`0.1385`; `Net4` *S. cerevisiae*: `0.5630`/`0.0283`).
+
+---
+
+## 8. `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC` (`MRR`, `Hits@1/3/10`) Evaluation of Three-Channel Trajectories & QCI Semantic GraphRAG
+
+Connecting [Three-Channel Plücker–Madelung–QFIM Quantum Trajectories](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md), [Lehmer–Mpemba Slow-Mode Projection](riemann-spectral-bridges-plan.md), and [Quantum Causal Semantic GraphRAG](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md) into standardized biological and Knowledge Graph Completion (`KGC`) metrics ({cite:p}`pratapa2020beeline,chevalley2022causalbench`, implemented in `sustainablefactory/bio/{grn_kgc_metrics.py,trajectory_benchmarks.py,qci_graphrag_kgc.py}` and audited in `tests/test_trajectories_graphrag_kgc_metrics.py`):
+
+### 8.1 `STREAMLINE` Trajectory & Lehmer–Mpemba Bifurcation Benchmark
+
+| Trajectory Method (`n = 81` steps, pitchfork bifurcation at $t_{\mathrm{bif}} = 0.50$) | Kendall $\tau$ | Spearman $\rho$ | Bifurcation Error $\|\Delta t_{\mathrm{bif}}\|$ | Saddle Speed $v(t_{\mathrm{bif}})$ | Latency (ms/step) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **1-Channel Phase-Only** ($v_{\mathrm{phase}} = \|\dot{x}\|$, unprojected) | `0.5593` | `0.7947` | `0.2000` | `4.4683` | `0.0039` |
+| **3-Channel Plücker–Madelung–QFIM + Strong Mpemba $P_{\perp v_{\mathrm{slow}}}$ + Channel B Bohm Curvature ($-Z Z''$)** | **`0.9617`** | **`0.9953`** | **`0.0125`** (**`16×`** tighter) | **`10.8295`** | **`0.0027`** |
+
+### 8.2 `CausalBench` & `BEELINE` Summary on `DREAM4` (`insilico_size100_1..5` Mean)
+
+- **`CausalBench` (Interventional):** Mean 1D Wasserstein-1 $W_1 = \mathbf{0.3390}$, Mean Interventional Effect $\mathrm{MIE} = \mathbf{0.3388}$, Interventional $\mathrm{F1} = \mathbf{0.4408}$.
+- **`BEELINE` (Top-$K$ Early Precision):** `AUROC = 0.8578`, `AUPR = 0.4043`, **`AUPR_ratio = 20.01×`** above random, Early Precision `EP = 0.4408`, **`EPR = 21.64×`** above random.
+
+### 8.3 `BEELINE-KGC` Head-to-Head Ranking (`DREAM4` Held-Out 80/20 Directed Link Prediction, Exact Midpoint Tie-Invariant)
+
+| KGC Ranking Method | Filtered `MRR` | `Hits@1` | `Hits@3` | `Hits@10` | Low-Deg `MRR` | High-Deg `MRR` | Directionality Acc |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Cosine-RAG`** (symmetric SVD cosine) | `0.1130` | `0.0348` | `0.1116` | `0.2692` | `0.1252` | `0.0840` | `0.0000` |
+| **`DistMult`** (symmetric bilinear) | `0.1314` | `0.0472` | `0.1468` | `0.2667` | `0.1210` | `0.1540` | `0.4595` |
+| **`PPR`** (un-deconfounded PageRank) | `0.1053` | `0.0476` | `0.0936` | `0.1665` | `0.0569` | `0.1995` | `0.3331` |
+| **`QCI-GraphRAG` (Graph-Only, Ours)** | **`0.1815`** | **`0.1099`** | **`0.1793`** | **`0.3001`** | **`0.1340`** | **`0.2821`** | **`0.6137`** |
+| **`QCI-GraphRAG + Expr` (Hybrid Fiber Seed, Ours)** | **`0.4156`** | **`0.3158`** | **`0.4219`** | **`0.6693`** | **`0.4320`** | **`0.3889`** | **`0.9278`** |
+
+Even using **graph topology alone**, `QCI-GraphRAG` outperforms `Cosine-RAG` by **`+60.6%` MRR (`3.16×` `Hits@1`)**, `DistMult` by **`+38.1%` MRR (`2.33×` `Hits@1`)**, and `PPR` by **`+72.4%` MRR (`2.31×` `Hits@1`)**, while eliminating symmetric directionality collapse (`61.4%` graph-only, `92.8%` with `QCI-OSID` expression fiber seeding) and maintaining higher `MRR` on low-degree non-hub targets (`0.4320`) than high-degree hubs (`0.3889`).
