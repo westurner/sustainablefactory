@@ -349,7 +349,7 @@ Modern video generation architectures (such as Diffusion Transformers `DiT`, Sor
 Combining our formalization in `Signals.QuantumCausalInference`, `Signals.DDF`, and `Signals.MultiArrayImaging` with [Kang et al. (2025) `GrFormer`](#qcb-kang2025), {cite:p}`zhang2025grassmannFlows`, and [De Clercq (2026) `Bundle-Transformer`](#qcb-declercq2026) yields a five-part **Quantum Causal Bundle-VideoGen** architecture:
 
 ```{mermaid}
-flowchart TD
+flowchart LR
     V1["1. Tautological Bundle Video Tokenization: (Z_{t,x,y}, v_{t,x,y}) ∈ T -> Gr_C(k, n)\n• Subspace Z_{t,x,y}: Invariant Object / Material Identity (GrFormer Multimodal Fusion)\n• Fiber Instance v_{t,x,y} = Z α: Instantaneous Pose, Velocity, & Lighting (3D Axial RoPE)\n• Object Permanence Invariant: d_chord(Z_t, Z_{t+Δt}) ≈ 0 across occlusions"]
     V2["2. 3D Spatiotemporal Causal Grassmann Video Flows (Linear in T·H·W)\n• Causal Temporal Lags Δ_t ∈ W_T (past only) × Spatial Offsets (Δ_x, Δ_y) ∈ W_{HW}\n• Per-Lag Complex Plücker Projection (Avoiding Shared-Anchor Collapse)\n• Complexity: (T·H·W) · m_lags · d_plucker ≪ (T·H·W)² · d_head"]
     V3["3. Physical World-Model Prior: Plücker Q_4 Madelung + 3D Gaussian Splats\n• NormedTensorGaussianSplat3D: Exact Mass/Intensity Conservation w_+ + w_- = w\n• Plücker Klein Quadric Q_4 Madelung Continuity & DDF Lightcone Bound |w_A|²|w_B|² = 1 - β² > 0\n• Page-Curve / Tensor-Train Bond-Dimension Bound R_ALS < 2^{min(t, T-t)}"]
