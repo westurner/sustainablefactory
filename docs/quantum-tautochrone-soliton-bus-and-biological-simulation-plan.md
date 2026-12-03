@@ -7,7 +7,7 @@ description: "Phased engineering and formal-verification plan implementing all p
 # Written Plan: Quantum Tautochrone Soliton Bus Integration & Quantum Biological Simulation
 
 - **Author:** Wes Turner
-- **Status:** Proposed Implementation Plan (`PRO:`)
+- **Status:** Implemented & Verified (`TSB-1`–`TSB-6` & `BIO-1`–`BIO-7`)
 - **Primary Source Chat Provenance (Extracted via `/chat-code-patches`):**
   - {download}`data/chats/Quantum-Tautochrone-Soliton-Bus-Integration.md <../data/chats/Quantum-Tautochrone-Soliton-Bus-Integration.md>` (`6,247` lines, `sha256: 08d93a0f9073ac8b719b90fe7ee8371d19465a87358e967ebb617812bf465fc3`; `55` fenced code blocks extracted to `.tmp/chat-code-blocks/quantum-tautochrone-soliton-bus-integration/chatpatches.json`; `0` `diff`/`patch` blocks).
   - {download}`data/chats/Quantum-biological-simulation.md <../data/chats/Quantum-biological-simulation.md>` (`3,328` lines, `sha256: 27f5ba3e5954768c5871a87b19a47148a6be43adace54edc72a3183f11661c24`; `29` fenced code blocks extracted to `.tmp/chat-code-blocks/quantum-biological-simulation/chatpatches.json`; `0` `diff`/`patch` blocks).

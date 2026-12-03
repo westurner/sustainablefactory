@@ -1,0 +1,57 @@
+name: Tautochrone Soliton Bus & BIO-QCI CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/signals/Signals/SatoGrassmannian/MetaplecticTautochrone.lean"
+      - "src/signals/Signals/Bio/**"
+      - "src/signals/SignalsPending.lean"
+      - "src/signals/SignalsTests.lean"
+      - "src/signals/numerical_adapter/**"
+      - "sustainablefactory/bpm_*.py"
+      - "sustainablefactory/tautochrone_*.py"
+      - "sustainablefactory/bio/**"
+      - "web/**"
+      - "tests/test_tautochrone_*.py"
+      - "tests/test_bpm_*.py"
+      - "tests/test_bio_qci_*.py"
+      - "tests/test_gr24_repressilator.py"
+      - "tests/test_provenance_earl.py"
+      - "runtests.sh"
+      - "Makefile"
+  pull_request:
+    paths:
+      - "src/signals/Signals/SatoGrassmannian/MetaplecticTautochrone.lean"
+      - "src/signals/Signals/Bio/**"
+      - "src/signals/numerical_adapter/**"
+      - "sustainablefactory/bio/**"
+      - "web/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 20 for Vitest
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Python & web test dependencies
+        run: |
+          python3 -m pip install --upgrade pip maturin pytest numpy scipy pandas pillow
+          npm install --no-save vitest three @types/three
+
+      - name: Run Rust, PyO3, Python, Vitest, and Golden regression checks
+        run: |
+          make tautochrone_rust tautochrone_pyo3 tautochrone_golden tautochrone_pytest tautochrone_vitest tautochrone_golden_rust

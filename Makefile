@@ -429,3 +429,108 @@ patch-js:
 	cp src/wrd_sphinx_theme/wrd_sphinx_theme/template/static/js/local.js docs/_build/html/_static/js/
 
 patch-theme: patch-css patch-js
+
+# ==============================================================================
+# Quantum Tautochrone Soliton Bus & Quantum Biological Simulation (TSB-6, BIO)
+# ==============================================================================
+PYTHON_BIN ?= python3
+TAUTOCHRONE_SHADERS := \
+	web/shaders/tautochrone_fft_radix2.wgsl \
+	web/shaders/tautochrone_bpm_step.wgsl \
+	web/shaders/tautochrone_oam_reduce.wgsl \
+	web/shaders/gksl_mpemba.wgsl
+
+TAUTOCHRONE_PYTESTS := \
+	tests/test_tautochrone_soliton_bus_integration.py \
+	tests/test_bpm_tautochrone_oam_3d.py \
+	tests/test_bpm_oam_superposition.py \
+	tests/test_bpm_xpm_calibration.py \
+	tests/test_tautochrone_usdz_export.py
+
+BIO_QCI_PYTESTS := \
+	tests/test_gr24_repressilator.py \
+	tests/test_bio_qci_suite.py \
+	tests/test_bio_qci_06.py \
+	tests/test_bio_qci_07_quantumgrn.py \
+	tests/test_bio_qci_08_epigenetic_bridge.py \
+	tests/test_bio_qci_14_amyloid_orbifold.py \
+	tests/test_bio_qci_unification_09_to_16.py \
+	tests/test_provenance_earl.py
+
+.PHONY: \
+	tautochrone_lean \
+	tautochrone_wgsl \
+	tautochrone_rust \
+	tautochrone_pyo3 \
+	tautochrone_golden \
+	tautochrone_pytest \
+	tautochrone_vitest \
+	tautochrone_golden_rust \
+	tautochrone_all \
+	tautochrone_fast \
+	bio_qci_all
+
+tautochrone_lean:
+	cd src/signals && lake build \
+		Signals.Bio \
+		Signals.SatoGrassmannian.MetaplecticTautochrone \
+		Signals.SatoGrassmannian.SegalWilsonGr24 \
+		SignalsPending \
+		SignalsTests
+
+tautochrone_wgsl:
+	@if command -v naga >/dev/null 2>&1; then \
+		for shader in $(TAUTOCHRONE_SHADERS); do \
+			if [ -f "$$shader" ]; then naga --validate "$$shader"; fi; \
+		done; \
+	else \
+		echo "naga not found in PATH; skipping static WGSL check."; \
+	fi
+
+tautochrone_rust:
+	cd src/signals/numerical_adapter && cargo test --release --lib tautochrone && \
+		cargo test --release --test bio_qci_check_figures --test bio_qci_06_check_figures --test bio_qci_unification_check_figures
+
+tautochrone_pyo3:
+	cd src/signals/numerical_adapter && maturin develop --release --features extension-module
+
+tautochrone_golden:
+	$(PYTHON_BIN) scripts/generate_tautochrone_golden.py
+
+tautochrone_pytest:
+	pytest -v $(TAUTOCHRONE_PYTESTS) $(BIO_QCI_PYTESTS)
+
+tautochrone_vitest:
+	@if command -v npx >/dev/null 2>&1; then \
+		npx vitest run --config /dev/null web/components/__tests__/TautochroneBpmRunner.test.ts; \
+	else \
+		echo "npx not found in PATH; skipping Vitest."; \
+	fi
+
+tautochrone_golden_rust:
+	cd src/signals/numerical_adapter && \
+		cargo test --release --test tautochrone_golden_regression -- --nocapture
+
+tautochrone_all: \
+	tautochrone_lean \
+	tautochrone_wgsl \
+	tautochrone_rust \
+	tautochrone_pyo3 \
+	tautochrone_golden \
+	tautochrone_pytest \
+	tautochrone_vitest \
+	tautochrone_golden_rust
+
+tautochrone_fast: \
+	tautochrone_lean \
+	tautochrone_wgsl \
+	tautochrone_rust \
+	tautochrone_golden \
+	tautochrone_pytest \
+	tautochrone_vitest \
+	tautochrone_golden_rust
+
+bio_qci_all:
+	cd src/signals && lake build Signals.Bio
+	cd src/signals/numerical_adapter && cargo test --release --test bio_qci_check_figures --test bio_qci_06_check_figures --test bio_qci_unification_check_figures
+	pytest -v $(BIO_QCI_PYTESTS)
