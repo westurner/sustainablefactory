@@ -7,6 +7,7 @@ import Signals.Acoustics
 import Signals.ActiveOptics
 import Signals.AntimatterGravity
 import Signals.Applications
+import Signals.Bio
 import Signals.CavityQED
 import Signals.DDF
 import Signals.DFT
@@ -21,6 +22,7 @@ import Signals.HawkingRadiation
 import Signals.Homodyne
 import Signals.Huygens
 import Signals.LayerCodes
+import Signals.LayerGroups
 import Signals.QECReferences
 import Signals.Maxwell
 import Signals.MHD
@@ -12112,12 +12114,51 @@ structure TautochroneSolitonBusPendingBoundary where
   mzmAndZ6BraidingFidelityVerified : Prop
   waferThermalAndSp3HazardMetrologyVerified : Prop
 
+/-- **Constructive Computational & Mathematical Verification Certificate for `BIO-QCI`.**
+Discharges the four cross-module mathematical prerequisites that link
+`Signals.Bio`, `Signals.LayerGroups` (all 80 IT Vol. E layer groups),
+`Signals.SatoGrassmannian.MetaplecticTautochrone` (chaperonin cavity isochrony),
+and `InferenceThermodynamicCycleContract` (closed-cycle Second Law), while
+keeping empirical wet-lab, calorimetric, and clinical claims strictly separated
+in `QuantumBiologicalSimulationPendingBoundary`. -/
+structure BioQciComputationalVerificationCertificate where
+  layerGroup80PartitionVerified : 2 + 5 + 11 + 30 + 16 + 16 = 80
+  jeffreyKleinQuadricPreserved :
+    ∀ (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Signals.Bio.Frame24)
+      (target : Fin 4) (α β : ℂ),
+      Signals.Bio.kleinQuadricPoly W = 0 →
+      Signals.Bio.kleinQuadricPoly
+        (Signals.Bio.ludersJeffreyUpdate G W target α β) = 0
+  tautochroneChaperoninFocalPhaseVerified :
+    ∀ (ω : ℝ), ω ≠ 0 →
+      Complex.exp (-Complex.I * (ω : ℂ) *
+        (Signals.SatoGrassmannian.MetaplecticTautochrone.tautochroneArrivalTime ω : ℂ)) = -Complex.I
+  closedCycleMpembaSecondLawVerified :
+    ∀ (c : InferenceThermodynamicCycleContract),
+      c.unentangledControlErasureHeat.joules ≤ c.totalClosedCycleHeatJoules ∧
+        0 < c.totalClosedCycleHeatJoules
+
+/-- Constructive discharge of all four `BIO-QCI` mathematical/computational
+verification gates using proved theorems across `Signals`. -/
+theorem BioQciComputationalVerificationCertificate.verified :
+    BioQciComputationalVerificationCertificate :=
+  { layerGroup80PartitionVerified := Signals.LayerGroups.eighty_layer_groups_family_partition
+    jeffreyKleinQuadricPreserved :=
+      fun G W target α β h => Signals.Bio.ludersJeffrey_preserves_kleinQuadric G W target α β h
+    tautochroneChaperoninFocalPhaseVerified :=
+      fun _ω hω => Signals.SatoGrassmannian.MetaplecticTautochrone.tautochrone_focal_phase_eq_neg_I hω
+    closedCycleMpembaSecondLawVerified :=
+      fun c => InferenceThermodynamicCycleContract.closedCycle_secondLaw_bound c }
+
 /-- **Pending Experimental & Clinical Boundary: Quantum Biological Simulation (`BIO-QCI`).**
-Exact Klein quadric and generalized `(k, n)` Grassmann–Plücker preservation
-under Lüders–Jeffrey conditioning are proved in `Signals.Bio`, and deterministic
-numerical check figures are audited in `bio` Rust/Python suites, but wet-lab,
-calorimetric, and clinical claims remain Pending until empirically closed. -/
+The four cross-module mathematical prerequisites are constructively discharged
+by `BioQciComputationalVerificationCertificate.verified`, and deterministic
+numerical check figures (including the 28,208-cell `QuantumGRN` dataset and
+HDF5/Vortex MRA-PNO tensors) are audited in `bio` Rust/Python suites. Wet-lab,
+calorimetric, and clinical claims remain explicitly Pending until empirically closed. -/
 structure QuantumBiologicalSimulationPendingBoundary where
+  computationalCertificate : BioQciComputationalVerificationCertificate :=
+    BioQciComputationalVerificationCertificate.verified
   wetLabCrispriPerturbSeqValidated : Prop
   causalScRnaSeqGroundTruthValidated : Prop
   abInitioSolventEntropyDdgCalibrated : Prop

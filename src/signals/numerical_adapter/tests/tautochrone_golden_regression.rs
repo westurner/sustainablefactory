@@ -20,7 +20,7 @@ fn wgsl_compute_shaders_present_and_well_formed() {
         ("web/shaders/tautochrone_fft_radix2.wgsl", "@compute"),
         ("web/shaders/tautochrone_bpm_step.wgsl", "@compute"),
         ("web/shaders/tautochrone_oam_reduce.wgsl", "subgroupAdd"),
-        ("web/shaders/gksl_mpemba.wgsl", "@compute"),
+        ("web/shaders/gksl_mpemba.wgsl", "tautochrone_cavity_potential"),
     ];
     for (rel, marker) in shaders {
         let content = fs::read_to_string(root.join(rel))

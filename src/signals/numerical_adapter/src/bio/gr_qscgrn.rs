@@ -1,0 +1,904 @@
+//! `BIO-QCI-07` & `BIO-QCI-08` Native Rust/PyO3 Port:
+//! `GrQscGRN` (Grassmannian Quantum-Causal Single-Cell GRN) and
+//! `EpigeneticGrQscGRN` (Boltzmann -> Hill -> Lüders–Jeffrey CpG methylation bridge).
+//!
+//! Computes exact `O(n^2 k)` Grassmannian subspace embedding `W in Gr_R(k, n)` via
+//! covariance eigendecomposition (exact Jacobi for `n <= 64`, block Rayleigh–Ritz
+//! subspace iteration for `n > 64`), `QCI-OSID` one-shot directed `c-Ry` initialization,
+//! and 25-step QFIM (`4 * g^FS`) natural-gradient refinement.
+
+use crate::bio::c64::jacobi_symmetric_eigen;
+use std::collections::HashMap;
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::Path;
+
+#[cfg(feature = "python")]
+use pyo3::prelude::*;
+
+/// Gas constant in `kcal / (mol * K)`.
+pub const R_KCAL_MOL_K: f64 = 1.987_204_258_640_83e-3;
+
+/// Converts `QCI-GXC` binding free-energy shift `ddg_kcal_mol` (`kcal/mol`) into:
+/// `(kd_ratio = Kd(5mC)/Kd(C), occupancy_ratio = f_occ(5mC)/f_occ(C))`.
+pub fn ddg_to_occupancy_ratio(
+    ddg_kcal_mol: f64,
+    tf_conc_ratio: f64,
+    hill_n: f64,
+    temp_k: f64,
+) -> (f64, f64) {
+    let kd_ratio = (ddg_kcal_mol / (R_KCAL_MOL_K * temp_k)).exp();
+    let c_n = tf_conc_ratio.powf(hill_n);
+    let occ_ratio = (1.0 + c_n) / (kd_ratio.powf(hill_n) + c_n);
+    (kd_ratio, occ_ratio)
+}
+
+/// Orthonormalizes `k` rows of length `n` in-place via twice-iterated Modified Gram–Schmidt
+/// so that `||W W^T - I_k||_F < 1e-14`.
+pub fn orthonormalize_rows(w: &mut [Vec<f64>]) {
+    let k = w.len();
+    if k == 0 {
+        return;
+    }
+    let n = w[0].len();
+    for i in 0..k {
+        for _pass in 0..2 {
+            for j in 0..i {
+                let mut dot = 0.0;
+                for c in 0..n {
+                    dot += w[i][c] * w[j][c];
+                }
+                for c in 0..n {
+                    let prev = w[j][c];
+                    w[i][c] -= dot * prev;
+                }
+            }
+        }
+        let norm: f64 = w[i].iter().map(|v| v * v).sum::<f64>().sqrt();
+        if norm > 1e-15 {
+            for v in &mut w[i] {
+                *v /= norm;
+            }
+        } else {
+            // Fallback canonical unit vector orthogonal to previous rows
+            for c in 0..n {
+                w[i][c] = if c == (i % n) { 1.0 } else { 0.0 };
+            }
+            for j in 0..i {
+                let mut dot = 0.0;
+                for c in 0..n {
+                    dot += w[i][c] * w[j][c];
+                }
+                for c in 0..n {
+                    let prev = w[j][c];
+                    w[i][c] -= dot * prev;
+                }
+            }
+            let n2: f64 = w[i].iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-15);
+            for v in &mut w[i] {
+                *v /= n2;
+            }
+        }
+    }
+}
+
+/// Computes `||W W^T - I_k||_F` for a `k x n` row-major Stiefel frame.
+pub fn stiefel_frobenius_error(w: &[Vec<f64>]) -> f64 {
+    let k = w.len();
+    if k == 0 {
+        return 0.0;
+    }
+    let n = w[0].len();
+    let mut err_sq = 0.0;
+    for i in 0..k {
+        for j in 0..k {
+            let mut dot = 0.0;
+            for c in 0..n {
+                dot += w[i][c] * w[j][c];
+            }
+            let target = if i == j { 1.0 } else { 0.0 };
+            let d = dot - target;
+            err_sq += d * d;
+        }
+    }
+    err_sq.sqrt()
+}
+
+/// Computes the top-`k` orthonormal eigenvectors of a symmetric `n x n` matrix `cov`.
+/// Uses exact Jacobi for `n <= 64`, and deterministic block Rayleigh–Ritz subspace
+/// iteration (`O(n^2 k)`) for `n > 64`.
+fn top_k_symmetric_eigenvectors(n: usize, cov: &[f64], k: usize) -> Vec<Vec<f64>> {
+    let k = k.min(n);
+    if k == 0 {
+        return Vec::new();
+    }
+    if n <= 64 {
+        let (evals, evecs) = jacobi_symmetric_eigen(n, cov);
+        let mut order: Vec<usize> = (0..n).collect();
+        order.sort_by(|&a, &b| {
+            evals[b]
+                .partial_cmp(&evals[a])
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        let mut w: Vec<Vec<f64>> = order.into_iter().take(k).map(|idx| evecs[idx].clone()).collect();
+        orthonormalize_rows(&mut w);
+        return w;
+    }
+
+    // Block subspace iteration with oversampling `p = min(n, k + 8)`
+    let p = (k + 8).min(n);
+    let mut q: Vec<Vec<f64>> = Vec::with_capacity(p);
+    let mut state: u64 = 0x5EED_CAFE_BAAD_F00D;
+    for r in 0..p {
+        let mut row = vec![0.0; n];
+        for c in 0..n {
+            // Deterministic SplitMix64 PRNG in [-1, 1]
+            state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = state;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^= z >> 31;
+            let u = (z as f64) / (u64::MAX as f64) * 2.0 - 1.0;
+            row[c] = u + if c == r { 0.5 } else { 0.0 };
+        }
+        q.push(row);
+    }
+    orthonormalize_rows(&mut q);
+
+    // 10 block power iterations: Y = Q * cov, Q = orth(Y)
+    let mut y = vec![vec![0.0; n]; p];
+    for _iter in 0..10 {
+        for r in 0..p {
+            let qr = &q[r];
+            let yr = &mut y[r];
+            for col in 0..n {
+                let mut sum = 0.0;
+                let row_off = col * n;
+                for j in 0..n {
+                    sum += cov[row_off + j] * qr[j];
+                }
+                yr[col] = sum;
+            }
+        }
+        q.clone_from(&y);
+        orthonormalize_rows(&mut q);
+    }
+
+    // Rayleigh–Ritz projection: B = Q * cov * Q^T (p x p)
+    let mut cq = vec![vec![0.0; n]; p];
+    for r in 0..p {
+        for col in 0..n {
+            let mut sum = 0.0;
+            let row_off = col * n;
+            for j in 0..n {
+                sum += cov[row_off + j] * q[r][j];
+            }
+            cq[r][col] = sum;
+        }
+    }
+    let mut b_mat = vec![0.0; p * p];
+    for i in 0..p {
+        for j in i..p {
+            let mut dot = 0.0;
+            for c in 0..n {
+                dot += q[i][c] * cq[j][c];
+            }
+            b_mat[i * p + j] = dot;
+            b_mat[j * p + i] = dot;
+        }
+    }
+    let (evals, evecs) = jacobi_symmetric_eigen(p, &b_mat);
+    let mut order: Vec<usize> = (0..p).collect();
+    order.sort_by(|&a, &b| {
+        evals[b]
+            .partial_cmp(&evals[a])
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+
+    let mut w = Vec::with_capacity(k);
+    for &idx in order.iter().take(k) {
+        let mut row = vec![0.0; n];
+        for r in 0..p {
+            let coeff = evecs[idx][r];
+            for c in 0..n {
+                row[c] += coeff * q[r][c];
+            }
+        }
+        w.push(row);
+    }
+    orthonormalize_rows(&mut w);
+    w
+}
+
+/// Loads a `cailab-tamu/QuantumGRN` tab-delimited Pearson-residual file (`genes x cells`)
+/// and returns `(gene_names, n_cells, cells_x_genes_row_major)`.
+pub fn load_quantumgrn_tsv<P: AsRef<Path>>(
+    path: P,
+) -> std::io::Result<(Vec<String>, usize, Vec<f64>)> {
+    let file = File::open(path)?;
+    let reader = BufReader::new(file);
+    let mut lines = reader.lines();
+
+    let header = lines.next().ok_or_else(|| {
+        std::io::Error::new(std::io::ErrorKind::InvalidData, "empty QuantumGRN TSV")
+    })??;
+    let header_cols: Vec<&str> = header.split('\t').collect();
+    if header_cols.len() < 2 {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "QuantumGRN TSV header has fewer than 2 columns",
+        ));
+    }
+    let n_cells = header_cols.len() - 1;
+
+    let mut genes = Vec::new();
+    let mut rows_per_gene: Vec<Vec<f64>> = Vec::new();
+    for line_res in lines {
+        let line = line_res?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let mut parts = line.split('\t');
+        let gene_name = parts.next().unwrap_or("").trim().to_string();
+        let mut vals = Vec::with_capacity(n_cells);
+        for tok in parts {
+            let v: f64 = tok.trim().parse().unwrap_or(0.0);
+            vals.push(v);
+        }
+        if vals.len() == n_cells {
+            genes.push(gene_name);
+            rows_per_gene.push(vals);
+        }
+    }
+
+    let n_genes = genes.len();
+    let mut cells_x_genes = vec![0.0; n_cells * n_genes];
+    for (g, vals) in rows_per_gene.iter().enumerate() {
+        for (c, &v) in vals.iter().enumerate() {
+            cells_x_genes[c * n_genes + g] = v;
+        }
+    }
+    Ok((genes, n_cells, cells_x_genes))
+}
+
+#[cfg_attr(feature = "python", pyclass)]
+#[derive(Clone, Debug)]
+pub struct EpigeneticPerturbationAudit {
+    pub tf_gene: String,
+    pub ddg_kcal_mol: f64,
+    pub kd_ratio: f64,
+    pub occupancy_ratio: f64,
+    pub jeffrey_efficiency: f64,
+    pub stiefel_error: f64,
+    pub delta_expression: HashMap<String, f64>,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl EpigeneticPerturbationAudit {
+    #[getter]
+    fn tf_gene(&self) -> String {
+        self.tf_gene.clone()
+    }
+    #[getter]
+    fn ddg_kcal_mol(&self) -> f64 {
+        self.ddg_kcal_mol
+    }
+    #[getter]
+    fn kd_ratio(&self) -> f64 {
+        self.kd_ratio
+    }
+    #[getter]
+    fn occupancy_ratio(&self) -> f64 {
+        self.occupancy_ratio
+    }
+    #[getter]
+    fn jeffrey_efficiency(&self) -> f64 {
+        self.jeffrey_efficiency
+    }
+    #[getter]
+    fn stiefel_error(&self) -> f64 {
+        self.stiefel_error
+    }
+    #[getter]
+    fn delta_expression(&self) -> HashMap<String, f64> {
+        self.delta_expression.clone()
+    }
+}
+
+/// Native Rust `Gr-qscGRN` + `EpigeneticGrQscGRN` engine (`BIO-QCI-07` & `BIO-QCI-08`).
+#[cfg_attr(feature = "python", pyclass)]
+#[derive(Clone, Debug)]
+pub struct RustGrQscGRN {
+    pub rank_k: usize,
+    pub l2_reg: f64,
+    pub edge_threshold: f64,
+    pub genes: Vec<String>,
+    pub activation_ratios: Vec<f64>,
+    pub frame_w: Vec<Vec<f64>>,
+    pub theta: Vec<Vec<f64>>,
+    pub n_active_cells: usize,
+}
+
+impl RustGrQscGRN {
+    pub fn new(rank_k: usize, l2_reg: f64, edge_threshold: f64) -> Self {
+        Self {
+            rank_k,
+            l2_reg,
+            edge_threshold,
+            genes: Vec::new(),
+            activation_ratios: Vec::new(),
+            frame_w: Vec::new(),
+            theta: Vec::new(),
+            n_active_cells: 0,
+        }
+    }
+
+    /// Fits `Gr-qscGRN` on a row-major `(n_cells x n_genes)` Pearson-residual matrix.
+    /// Returns the inferred `n_genes x n_genes` directed signed regulatory matrix `Theta`.
+    pub fn fit_matrix(
+        &mut self,
+        gene_names: &[String],
+        n_cells: usize,
+        expr_row_major: &[f64],
+        n_qfim_steps: usize,
+        lr: f64,
+    ) -> Result<Vec<Vec<f64>>, String> {
+        let n_genes = gene_names.len();
+        if n_genes < 2 {
+            return Err("need at least 2 genes".into());
+        }
+        if expr_row_major.len() != n_cells * n_genes {
+            return Err(format!(
+                "expr_row_major length {} != n_cells ({}) * n_genes ({})",
+                expr_row_major.len(),
+                n_cells,
+                n_genes
+            ));
+        }
+
+        // 1. Binarize (> 0.0 -> 1.0) and drop all-zero dropout cells
+        let mut active_cells: Vec<Vec<u8>> = Vec::with_capacity(n_cells);
+        let mut sums = vec![0usize; n_genes];
+        for c in 0..n_cells {
+            let row = &expr_row_major[c * n_genes..(c + 1) * n_genes];
+            let mut any_on = false;
+            let mut bin = vec![0u8; n_genes];
+            for g in 0..n_genes {
+                if row[g] > 0.0 {
+                    bin[g] = 1;
+                    any_on = true;
+                }
+            }
+            if any_on {
+                for g in 0..n_genes {
+                    sums[g] += bin[g] as usize;
+                }
+                active_cells.push(bin);
+            }
+        }
+        let m = active_cells.len();
+        if m == 0 {
+            return Err("no non-dropout cells after binarization".into());
+        }
+        self.n_active_cells = m;
+
+        // Sort genes descending by activation ratio (stable tie-break by original index)
+        let mut order: Vec<usize> = (0..n_genes).collect();
+        order.sort_by(|&a, &b| sums[b].cmp(&sums[a]).then_with(|| a.cmp(&b)));
+
+        self.genes = order.iter().map(|&idx| gene_names[idx].clone()).collect();
+        self.activation_ratios = order
+            .iter()
+            .map(|&idx| (sums[idx] as f64) / (m as f64))
+            .collect();
+
+        // Reordered binary matrix (m x n_genes) stored as compact u8 rows + joint counts
+        let mut co_counts = vec![0usize; n_genes * n_genes];
+        let mut on_counts = vec![0usize; n_genes];
+        let mut on_idx_buf: Vec<usize> = Vec::with_capacity(n_genes);
+        for cell in &active_cells {
+            on_idx_buf.clear();
+            for (new_g, &old_g) in order.iter().enumerate() {
+                if cell[old_g] != 0 {
+                    on_idx_buf.push(new_g);
+                    on_counts[new_g] += 1;
+                }
+            }
+            for &i in &on_idx_buf {
+                let row_off = i * n_genes;
+                for &j in &on_idx_buf {
+                    co_counts[row_off + j] += 1;
+                }
+            }
+        }
+
+        // Empirical covariance cov_emp[i, j] = E[x_i x_j] - mu_i * mu_j
+        let m_f = m as f64;
+        let mut cov_emp = vec![0.0; n_genes * n_genes];
+        for i in 0..n_genes {
+            let mu_i = self.activation_ratios[i];
+            for j in 0..n_genes {
+                let mu_j = self.activation_ratios[j];
+                cov_emp[i * n_genes + j] = (co_counts[i * n_genes + j] as f64) / m_f - mu_i * mu_j;
+            }
+        }
+
+        // 2. Grassmannian Stiefel frame W (k x n_genes) via top-k eigenvectors of cov_emp
+        let k = self.rank_k.min(n_genes - 1).max(1);
+        self.frame_w = top_k_symmetric_eigenvectors(n_genes, &cov_emp, k);
+
+        // 3. Diagonal initialization + QCI-OSID One-Shot Off-Diagonal Initialization
+        // Using exact low-rank projection P_sub * v = W^T (W * v) in O(n k) per gene
+        let mut theta = vec![0.0; n_genes * n_genes];
+        for i in 0..n_genes {
+            let p = self.activation_ratios[i].clamp(1e-6, 1.0 - 1e-6);
+            theta[i * n_genes + i] = 2.0 * p.sqrt().asin();
+        }
+
+        let mut raw_shift = vec![0.0; n_genes];
+        let mut w_shift = vec![0.0; k];
+        for src in 0..n_genes {
+            let n_on = on_counts[src];
+            let n_off = m - n_on;
+            if n_on < 2 || n_off < 2 {
+                continue;
+            }
+            let n_on_f = n_on as f64;
+            let n_off_f = n_off as f64;
+            for tgt in 0..n_genes {
+                let both = co_counts[src * n_genes + tgt];
+                let p_on = ((both as f64) / n_on_f).clamp(1e-6, 1.0 - 1e-6);
+                let p_off = (((on_counts[tgt] - both) as f64) / n_off_f).clamp(1e-6, 1.0 - 1e-6);
+                raw_shift[tgt] = 2.0 * p_on.sqrt().asin() - 2.0 * p_off.sqrt().asin();
+            }
+            for r in 0..k {
+                let wr = &self.frame_w[r];
+                let mut dot = 0.0;
+                for j in 0..n_genes {
+                    dot += wr[j] * raw_shift[j];
+                }
+                w_shift[r] = dot;
+            }
+            for tgt in 0..n_genes {
+                if tgt == src {
+                    continue;
+                }
+                let mut acc = 0.0;
+                for r in 0..k {
+                    acc += self.frame_w[r][tgt] * w_shift[r];
+                }
+                theta[src * n_genes + tgt] = acc;
+            }
+        }
+
+        // 4. QFIM Natural-Gradient Refinement using exact O(n^2 k) factored P_sub = W^T W
+        let var_diag: Vec<f64> = self
+            .activation_ratios
+            .iter()
+            .map(|&p| p * (1.0 - p))
+            .collect();
+        let qfim_diag: Vec<f64> = (0..n_genes)
+            .map(|j| {
+                let s: f64 = (0..k).map(|r| self.frame_w[r][j] * self.frame_w[r][j]).sum();
+                (4.0 * s).max(1e-3)
+            })
+            .collect();
+
+        // Precompute cov_w[i, r] = (cov_emp * W^T)[i, r] once (n x k)
+        let mut cov_w = vec![0.0; n_genes * k];
+        for i in 0..n_genes {
+            let cov_row = &cov_emp[i * n_genes..(i + 1) * n_genes];
+            for r in 0..k {
+                let wr = &self.frame_w[r];
+                let mut dot = 0.0;
+                for c in 0..n_genes {
+                    dot += cov_row[c] * wr[c];
+                }
+                cov_w[i * k + r] = dot;
+            }
+        }
+
+        // Factored identity:
+        //   (P_sub * mid - cov_emp) * P_sub
+        //   = W^T * (W * mid * W^T) * W - (cov_emp * W^T) * W
+        //   = (W^T * M_kk - cov_w) * W
+        // Total cost per step: O(n^2 k) instead of O(n^3)!
+        let mut mid_wt = vec![0.0; n_genes * k];
+        let mut m_kk = vec![0.0; k * k];
+        let mut diff_w = vec![0.0; n_genes * k];
+
+        for _step in 0..n_qfim_steps {
+            // mid_wt[i, r] = sum_j ((I + 0.5*J)[i, j] * var_diag[j]) * W[r][j]
+            for i in 0..n_genes {
+                let th_row = &theta[i * n_genes..(i + 1) * n_genes];
+                for r in 0..k {
+                    let wr = &self.frame_w[r];
+                    let mut sum = var_diag[i] * wr[i];
+                    for j in 0..n_genes {
+                        if j != i {
+                            sum += 0.5 * th_row[j] * var_diag[j] * wr[j];
+                        }
+                    }
+                    mid_wt[i * k + r] = sum;
+                }
+            }
+            // m_kk[a, b] = sum_i W[a][i] * mid_wt[i, b]  (k x k)
+            for a in 0..k {
+                let wa = &self.frame_w[a];
+                for b in 0..k {
+                    let mut sum = 0.0;
+                    for i in 0..n_genes {
+                        sum += wa[i] * mid_wt[i * k + b];
+                    }
+                    m_kk[a * k + b] = sum;
+                }
+            }
+            // diff_w[i, b] = (W^T * m_kk)[i, b] - cov_w[i, b]  (n x k)
+            for i in 0..n_genes {
+                for b in 0..k {
+                    let mut sum = 0.0;
+                    for a in 0..k {
+                        sum += self.frame_w[a][i] * m_kk[a * k + b];
+                    }
+                    diff_w[i * k + b] = sum - cov_w[i * k + b];
+                }
+            }
+            // grad[i, j] = sum_b diff_w[i, b] * W[b][j] + l2_reg * theta[i, j]
+            for i in 0..n_genes {
+                let th_row = &mut theta[i * n_genes..(i + 1) * n_genes];
+                let dw_row = &diff_w[i * k..(i + 1) * k];
+                for j in 0..n_genes {
+                    if i != j {
+                        let mut g = self.l2_reg * th_row[j];
+                        for b in 0..k {
+                            g += dw_row[b] * self.frame_w[b][j];
+                        }
+                        th_row[j] -= lr * (g / qfim_diag[j]);
+                    }
+                }
+            }
+        }
+
+        self.theta = (0..n_genes)
+            .map(|i| theta[i * n_genes..(i + 1) * n_genes].to_vec())
+            .collect();
+        Ok(self.theta.clone())
+    }
+
+    pub fn fit_quantumgrn_tsv<P: AsRef<Path>>(
+        &mut self,
+        path: P,
+        n_qfim_steps: usize,
+        lr: f64,
+    ) -> Result<Vec<Vec<f64>>, String> {
+        let (genes, n_cells, data) =
+            load_quantumgrn_tsv(path).map_err(|e| format!("failed to load TSV: {e}"))?;
+        self.fit_matrix(&genes, n_cells, &data, n_qfim_steps, lr)
+    }
+
+    pub fn stiefel_error(&self) -> f64 {
+        stiefel_frobenius_error(&self.frame_w)
+    }
+
+    pub fn extract_edges(&self) -> Vec<(String, String, f64)> {
+        let n = self.genes.len();
+        let mut edges = Vec::new();
+        for i in 0..n {
+            for j in 0..n {
+                if i != j && self.theta[i][j].abs() >= self.edge_threshold {
+                    edges.push((
+                        self.genes[i].clone(),
+                        self.genes[j].clone(),
+                        self.theta[i][j],
+                    ));
+                }
+            }
+        }
+        edges.sort_by(|a, b| {
+            b.2.abs()
+                .partial_cmp(&a.2.abs())
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        edges
+    }
+
+    pub fn virtual_knockout_jeffrey(
+        &self,
+        gene_name: &str,
+        efficiency: f64,
+    ) -> Result<HashMap<String, f64>, String> {
+        let idx = self
+            .genes
+            .iter()
+            .position(|g| g == gene_name)
+            .ok_or_else(|| format!("unknown gene: {gene_name}"))?;
+        let k = self.frame_w.len();
+        let n = self.genes.len();
+        let mut w = self.frame_w.clone();
+
+        let p0: f64 = (0..k).map(|r| w[r][idx] * w[r][idx]).sum::<f64>() / (k as f64);
+        let p1 = (p0 * (1.0 - efficiency)).clamp(1e-9, 1.0 - 1e-9);
+        let s_t = (p1 / p0.max(1e-9)).sqrt();
+        let s_p = ((1.0 - p1) / (1.0 - p0).max(1e-9)).sqrt();
+
+        for row in &mut w {
+            for (j, val) in row.iter_mut().enumerate() {
+                *val *= if j == idx { s_t } else { s_p };
+            }
+        }
+        orthonormalize_rows(&mut w);
+
+        let mut out = HashMap::with_capacity(n);
+        for j in 0..n {
+            let diag_pre: f64 = (0..k).map(|r| self.frame_w[r][j].powi(2)).sum();
+            let diag_post: f64 = (0..k).map(|r| w[r][j].powi(2)).sum();
+            let delta = (diag_post - diag_pre) - efficiency * self.theta[idx][j];
+            out.insert(self.genes[j].clone(), delta);
+        }
+        Ok(out)
+    }
+
+    pub fn epigenetic_perturbation_jeffrey(
+        &self,
+        tf_gene: &str,
+        ddg_kcal_mol: f64,
+        target_genes: Option<Vec<String>>,
+        tf_conc_ratio: f64,
+        hill_n: f64,
+        temp_k: f64,
+    ) -> Result<EpigeneticPerturbationAudit, String> {
+        let tf_idx = self
+            .genes
+            .iter()
+            .position(|g| g == tf_gene)
+            .ok_or_else(|| format!("unknown TF gene: {tf_gene}"))?;
+        let (kd_ratio, occ_ratio) =
+            ddg_to_occupancy_ratio(ddg_kcal_mol, tf_conc_ratio, hill_n, temp_k);
+        let eff_jeffrey = 1.0 - occ_ratio;
+        let k = self.frame_w.len();
+        let n = self.genes.len();
+
+        if eff_jeffrey.abs() < 1e-15 {
+            let mut delta_expression = HashMap::with_capacity(n);
+            for g in &self.genes {
+                delta_expression.insert(g.clone(), 0.0);
+            }
+            return Ok(EpigeneticPerturbationAudit {
+                tf_gene: tf_gene.to_string(),
+                ddg_kcal_mol,
+                kd_ratio,
+                occupancy_ratio: occ_ratio,
+                jeffrey_efficiency: 0.0,
+                stiefel_error: self.stiefel_error(),
+                delta_expression,
+            });
+        }
+
+        let mut weights = vec![1.0; n];
+        let mut target_mask = vec![0.0; n];
+        if let Some(targets) = target_genes {
+            for tg in &targets {
+                let idx = self
+                    .genes
+                    .iter()
+                    .position(|g| g == tg)
+                    .ok_or_else(|| format!("unknown target gene: {tg}"))?;
+                target_mask[idx] = 1.0;
+                let p0: f64 = (0..k)
+                    .map(|r| self.frame_w[r][idx].powi(2))
+                    .sum::<f64>()
+                    / (k as f64);
+                let sign_edge = if self.theta[tf_idx][idx].abs() > 1e-9 {
+                    self.theta[tf_idx][idx].signum()
+                } else {
+                    1.0
+                };
+                let eff_local = (1.0 - (1.0 - occ_ratio) * sign_edge).max(1e-6);
+                let p1 = (p0 * eff_local).clamp(1e-9, 1.0 - 1e-9);
+                weights[idx] = (p1 / p0.max(1e-9)).sqrt();
+            }
+        } else {
+            let p0: f64 = (0..k)
+                .map(|r| self.frame_w[r][tf_idx].powi(2))
+                .sum::<f64>()
+                / (k as f64);
+            let p1 = (p0 * occ_ratio).clamp(1e-9, 1.0 - 1e-9);
+            let s_t = (p1 / p0.max(1e-9)).sqrt();
+            let s_p = ((1.0 - p1) / (1.0 - p0).max(1e-9)).sqrt();
+            for j in 0..n {
+                weights[j] = if j == tf_idx { s_t } else { s_p };
+                target_mask[j] = 1.0;
+            }
+        }
+
+        let mut w_post = self.frame_w.clone();
+        for row in &mut w_post {
+            for j in 0..n {
+                row[j] *= weights[j];
+            }
+        }
+        orthonormalize_rows(&mut w_post);
+        let stiefel_err = stiefel_frobenius_error(&w_post);
+
+        let mut delta_expression = HashMap::with_capacity(n);
+        for j in 0..n {
+            let diag_pre: f64 = (0..k).map(|r| self.frame_w[r][j].powi(2)).sum();
+            let diag_post: f64 = (0..k).map(|r| w_post[r][j].powi(2)).sum();
+            let delta = (diag_post - diag_pre) - eff_jeffrey * (self.theta[tf_idx][j] * target_mask[j]);
+            delta_expression.insert(self.genes[j].clone(), delta);
+        }
+
+        Ok(EpigeneticPerturbationAudit {
+            tf_gene: tf_gene.to_string(),
+            ddg_kcal_mol,
+            kd_ratio,
+            occupancy_ratio: occ_ratio,
+            jeffrey_efficiency: eff_jeffrey,
+            stiefel_error: stiefel_err,
+            delta_expression,
+        })
+    }
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl RustGrQscGRN {
+    #[new]
+    #[pyo3(signature = (rank_k=4, l2_reg=1e-4, edge_threshold=0.15))]
+    fn py_new(rank_k: usize, l2_reg: f64, edge_threshold: f64) -> Self {
+        Self::new(rank_k, l2_reg, edge_threshold)
+    }
+
+    #[pyo3(signature = (gene_names, n_cells, expr_row_major, n_qfim_steps=25, lr=0.08))]
+    fn fit_matrix_py(
+        &mut self,
+        gene_names: Vec<String>,
+        n_cells: usize,
+        expr_row_major: Vec<f64>,
+        n_qfim_steps: usize,
+        lr: f64,
+    ) -> PyResult<Vec<Vec<f64>>> {
+        self.fit_matrix(&gene_names, n_cells, &expr_row_major, n_qfim_steps, lr)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[pyo3(signature = (path, n_qfim_steps=25, lr=0.08))]
+    fn fit_quantumgrn_tsv_py(
+        &mut self,
+        path: String,
+        n_qfim_steps: usize,
+        lr: f64,
+    ) -> PyResult<Vec<Vec<f64>>> {
+        self.fit_quantumgrn_tsv(path, n_qfim_steps, lr)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[getter]
+    fn genes(&self) -> Vec<String> {
+        self.genes.clone()
+    }
+
+    #[getter]
+    fn activation_ratios(&self) -> Vec<f64> {
+        self.activation_ratios.clone()
+    }
+
+    #[getter]
+    fn frame_w(&self) -> Vec<Vec<f64>> {
+        self.frame_w.clone()
+    }
+
+    #[getter]
+    fn theta(&self) -> Vec<Vec<f64>> {
+        self.theta.clone()
+    }
+
+    #[getter]
+    fn n_active_cells(&self) -> usize {
+        self.n_active_cells
+    }
+
+    fn stiefel_error_py(&self) -> f64 {
+        self.stiefel_error()
+    }
+
+    fn extract_edges_py(&self) -> Vec<(String, String, f64)> {
+        self.extract_edges()
+    }
+
+    #[pyo3(signature = (gene_name, efficiency=0.90))]
+    fn virtual_knockout_jeffrey_py(
+        &self,
+        gene_name: String,
+        efficiency: f64,
+    ) -> PyResult<HashMap<String, f64>> {
+        self.virtual_knockout_jeffrey(&gene_name, efficiency)
+            .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    #[pyo3(signature = (tf_gene, ddg_kcal_mol, target_genes=None, tf_conc_ratio=1.0, hill_n=2.0, temp_k=310.15))]
+    fn epigenetic_perturbation_jeffrey_py(
+        &self,
+        tf_gene: String,
+        ddg_kcal_mol: f64,
+        target_genes: Option<Vec<String>>,
+        tf_conc_ratio: f64,
+        hill_n: f64,
+        temp_k: f64,
+    ) -> PyResult<EpigeneticPerturbationAudit> {
+        self.epigenetic_perturbation_jeffrey(
+            &tf_gene,
+            ddg_kcal_mol,
+            target_genes,
+            tf_conc_ratio,
+            hill_n,
+            temp_k,
+        )
+        .map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::rstest;
+
+    #[test]
+    fn test_rust_gr_qscgrn_synthetic_and_epigenetic_bridge() {
+        let genes: Vec<String> = (0..8).map(|i| format!("G{i}")).collect();
+        let n_cells = 400;
+        let n_genes = genes.len();
+        let mut data = vec![0.0; n_cells * n_genes];
+        for c in 0..n_cells {
+            let phase = (c as f64) * 0.13;
+            let g0 = if phase.sin() > -0.1 { 1.2 } else { -0.8 };
+            data[c * n_genes] = g0;
+            // G1 strongly repressed by G0
+            data[c * n_genes + 1] = if g0 > 0.0 { -0.9 } else { 1.1 };
+            // G2 activated by G0
+            data[c * n_genes + 2] = if g0 > 0.0 { 1.0 } else { -0.7 };
+            for g in 3..n_genes {
+                data[c * n_genes + g] = ((c * (g + 3)) as f64).cos();
+            }
+        }
+
+        let mut model = RustGrQscGRN::new(4, 1e-4, 0.15);
+        let theta = model.fit_matrix(&genes, n_cells, &data, 25, 0.08).unwrap();
+        assert_eq!(theta.len(), n_genes);
+        assert!(model.stiefel_error() < 1e-12);
+
+        let neutral = model
+            .epigenetic_perturbation_jeffrey("G0", 0.0, None, 1.0, 2.0, 310.15)
+            .unwrap();
+        assert!((neutral.kd_ratio - 1.0).abs() < 1e-12);
+        assert!(neutral.delta_expression.values().all(|v| v.abs() < 1e-12));
+
+        let meth = model
+            .epigenetic_perturbation_jeffrey("G0", 1.15, None, 1.0, 2.0, 310.15)
+            .unwrap();
+        assert!((meth.kd_ratio - 6.4616).abs() < 0.05);
+        assert!(meth.stiefel_error < 1e-12);
+    }
+
+    #[rstest]
+    #[case(80)]
+    #[case(250)]
+    fn test_rust_gr_qscgrn_large_n_subspace_iteration(#[case] n_genes: usize) {
+        let genes: Vec<String> = (0..n_genes).map(|i| format!("Gene_{i}")).collect();
+        let n_cells = 120;
+        let mut data = vec![0.0; n_cells * n_genes];
+        for c in 0..n_cells {
+            let z0 = ((c as f64) * 0.17).sin();
+            let z1 = ((c as f64) * 0.29).cos();
+            for g in 0..n_genes {
+                let v = z0 * ((g as f64) * 0.11).cos() + z1 * ((g as f64) * 0.07).sin();
+                data[c * n_genes + g] = v;
+            }
+        }
+        let mut model = RustGrQscGRN::new(4, 1e-4, 0.15);
+        let theta = model.fit_matrix(&genes, n_cells, &data, 10, 0.08).unwrap();
+        assert_eq!(theta.len(), n_genes);
+        assert!(model.stiefel_error() < 1e-12);
+    }
+}

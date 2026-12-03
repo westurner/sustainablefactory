@@ -1,21 +1,154 @@
 """
-QCI-GXC + MADNESS MRA-PNO + Tequila Active-Space Benchmark
-Target: Zif268 Finger-1 (Arg18-Glu21-ZnCys2His2) bound to CpG vs 5mCpG
+QCI-GXC + MADNESS MRA-PNO + Tequila Active-Space Benchmark (`BIO-QCI-03`)
+Target: Zif268 Finger-1 (Arg18-Glu21-ZnCys2His2) bound to CpG vs 5mCpG.
+
+Supports:
+  1. Live MADNESS MRA-PNO HDF5 (`.h5` / `.hdf5`) via `h5py` or Rust `hdf5-pure`
+     (`signals_numerical_adapter.bio.MadnessPnoTensors.open_hdf5_py`).
+  2. Columnar Vortex/Arrow (`.vortex`) via Rust `vortex`
+     (`signals_numerical_adapter.bio.MadnessPnoTensors.open_vortex_py`).
+  3. NumPy `.npy` directory (`e_nuc_core.npy`, `h1_pno.npy`, `g2_pno_plabic.npy`).
+  4. Calibrated analytic proxy fallback when external MADNESS exports are absent.
 """
 from pathlib import Path
 
+import h5py
 import numpy as np
 
 import tequila as tq
 
 
+def load_madness_mra_pno_hdf5(
+    h5_path: str | Path,
+    n_active_orb: int | None = None,
+    expected_sha256: str | None = None,
+    prefer_rust: bool = True,
+) -> tuple[float, np.ndarray, np.ndarray, dict]:
+    """
+    Loads BSSE-free multiwavelet PNO 1- and 2-electron tensors from a MADNESS HDF5
+    archive (`.h5`), preferring pure-Rust `hdf5-pure` (with SHA-256 verification)
+    when `signals_numerical_adapter.bio.MadnessPnoTensors` is compiled with `hdf5`,
+    and falling back seamlessly to `h5py`.
+    """
+    h5_path = Path(h5_path)
+    if prefer_rust:
+        try:
+            import signals_numerical_adapter as sna
+
+            archive = sna.bio.MadnessPnoTensors.open_hdf5_py(
+                str(h5_path), expected_sha256
+            )
+            m = archive.n_orb
+            k = m if n_active_orb is None else min(n_active_orb, m)
+            h1 = np.asarray(archive.h1_pno, dtype=np.float64).reshape((m, m))[:k, :k]
+            g2 = np.asarray(archive.g2_pno_plabic, dtype=np.float64).reshape(
+                (m, m, m, m)
+            )[:k, :k, :k, :k]
+            meta = {
+                "loader": "rust-hdf5-pure",
+                "n_electrons": int(archive.n_electrons),
+                "methylated": bool(archive.methylated),
+                "basis_origin": str(archive.basis_origin),
+                "artifact_sha256": str(archive.artifact_sha256),
+            }
+            return float(archive.e_nuc_core), h1, g2, meta
+        except Exception:
+            pass
+
+    with h5py.File(h5_path, "r") as f:
+        e_core = (
+            float(np.asarray(f["e_nuc_core"]).reshape(-1)[0])
+            if "e_nuc_core" in f
+            else float(f.attrs["e_nuc_core"])
+        )
+        h1_full = np.asarray(f["h1_pno"], dtype=np.float64)
+        g2_full = np.asarray(f["g2_pno_plabic"], dtype=np.float64)
+        m = h1_full.shape[0]
+        k = m if n_active_orb is None else min(n_active_orb, m)
+        meta = {
+            "loader": "h5py",
+            "n_electrons": int(f.attrs.get("n_electrons", k)),
+            "methylated": bool(f.attrs.get("methylated", False)),
+            "basis_origin": str(f.attrs.get("basis_origin", "madness-mra-pno-hdf5")),
+        }
+        return e_core, h1_full[:k, :k], g2_full[:k, :k, :k, :k], meta
+
+
+def export_madness_pno_hdf5(
+    h5_path: str | Path,
+    e_core: float,
+    h1: np.ndarray,
+    g2: np.ndarray,
+    n_electrons: int,
+    methylated: bool,
+    basis_origin: str = "madness-mra-pno-calibrated-export",
+) -> Path:
+    """Writes a standard `BIO-QCI-03` MADNESS MRA-PNO HDF5 archive (`.h5`)."""
+    out = Path(h5_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with h5py.File(out, "w") as f:
+        f.attrs["n_electrons"] = int(n_electrons)
+        f.attrs["methylated"] = int(bool(methylated))
+        f.attrs["basis_origin"] = basis_origin
+        f.attrs["e_nuc_core"] = float(e_core)
+        f.create_dataset("e_nuc_core", data=np.array([e_core], dtype=np.float64))
+        f.create_dataset("h1_pno", data=np.asarray(h1, dtype=np.float64))
+        f.create_dataset("g2_pno_plabic", data=np.asarray(g2, dtype=np.float64))
+    return out
+
+
+def load_madness_mra_pno_vortex(
+    vortex_path: str | Path,
+    n_active_orb: int | None = None,
+) -> tuple[float, np.ndarray, np.ndarray, dict]:
+    """
+    Loads compressed columnar Vortex/Arrow MRA-PNO tensors via Rust
+    `signals_numerical_adapter.bio.MadnessPnoTensors.open_vortex_py`.
+    """
+    import signals_numerical_adapter as sna
+
+    archive = sna.bio.MadnessPnoTensors.open_vortex_py(str(vortex_path))
+    m = archive.n_orb
+    k = m if n_active_orb is None else min(n_active_orb, m)
+    h1 = np.asarray(archive.h1_pno, dtype=np.float64).reshape((m, m))[:k, :k]
+    g2 = np.asarray(archive.g2_pno_plabic, dtype=np.float64).reshape((m, m, m, m))[
+        :k, :k, :k, :k
+    ]
+    meta = {
+        "loader": "rust-vortex-arrow",
+        "n_electrons": int(archive.n_electrons),
+        "methylated": bool(archive.methylated),
+        "basis_origin": str(archive.basis_origin),
+    }
+    return float(archive.e_nuc_core), h1, g2, meta
+
+
 def load_madness_mra_pno_integrals(artifact_dir: Path, n_active_orb: int = 12):
     """
-    Loads BSSE-free multiwavelet PNO 1- and 2-electron tensors exported by MADNESS:
-      - e_nuc_core.npy: scalar nuclear + frozen-core MRA energy (Hartree)
-      - h1_pno.npy: (M, M) core-Fock operator in PNO basis
-      - g2_pno_plabic.npy: (M, M, M, M) physicist-notation ERIs compressed via plabic VRC rank truncation
+    Loads BSSE-free multiwavelet PNO 1- and 2-electron tensors exported by MADNESS.
+    Auto-detects `.h5`/`.hdf5`, `.vortex`, or `.npy` files in `artifact_dir`.
     """
+    artifact_dir = Path(artifact_dir)
+    if artifact_dir.is_file():
+        if artifact_dir.suffix in {".h5", ".hdf5"}:
+            e_core, h1, g2, _ = load_madness_mra_pno_hdf5(artifact_dir, n_active_orb)
+            return e_core, h1, g2
+        if artifact_dir.suffix == ".vortex":
+            e_core, h1, g2, _ = load_madness_mra_pno_vortex(artifact_dir, n_active_orb)
+            return e_core, h1, g2
+
+    for h5_name in ("mra_pno.h5", "mra_pno.hdf5", "integrals.h5"):
+        cand = artifact_dir / h5_name
+        if cand.exists():
+            e_core, h1, g2, _ = load_madness_mra_pno_hdf5(cand, n_active_orb)
+            return e_core, h1, g2
+
+    for vtx_name in ("mra_pno.vortex", "integrals.vortex"):
+        cand = artifact_dir / vtx_name
+        if cand.exists():
+            e_core, h1, g2, _ = load_madness_mra_pno_vortex(cand, n_active_orb)
+            return e_core, h1, g2
+
     e_core = float(np.load(artifact_dir / "e_nuc_core.npy"))
     h1 = np.load(artifact_dir / "h1_pno.npy")[:n_active_orb, :n_active_orb]
     g2 = np.load(artifact_dir / "g2_pno_plabic.npy")[

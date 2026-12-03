@@ -500,3 +500,114 @@ export class TautochroneBpmRunner {
     return textures;
   }
 }
+
+export interface GkslMpembaTautochroneParams {
+  dim: number;
+  dt: number;
+  gammaFold: number;
+  gammaTrap: number;
+  omegaTaut: number;
+  alpha4Trim: number;
+  cavityCoupling: number;
+}
+
+/** Quartic-compensated Metaplectic Tautochrone cavity potential matching `gksl_mpemba.wgsl`. */
+export function tautochroneCavityPotential(
+  k: number,
+  n: number,
+  omega: number,
+  alpha4: number
+): number {
+  if (omega <= 0.0 || n <= 1) return 0.0;
+  const xNorm = k / (n - 1);
+  const x2 = xNorm * xNorm;
+  const w2 = omega * omega;
+  const lambda4 = -alpha4 * w2 * w2;
+  return 0.5 * w2 * x2 + lambda4 * x2 * x2;
+}
+
+/**
+ * Exact CPU reference mirroring `web/shaders/gksl_mpemba.wgsl` with coupled
+ * Metaplectic Tautochrone chaperonin confinement (`BIO-QCI-04` + `BIO-QCI-16`).
+ * Buffers `hEff`, `rho`, `rhoNative` are flat `Float32Array` of length `2 * dim * dim` (re, im).
+ */
+export function stepGkslMpembaTautochroneCpu(
+  hEff: Float32Array,
+  rho: Float32Array,
+  rhoNative: Float32Array,
+  params: GkslMpembaTautochroneParams
+): { nextRho: Float32Array; traceDistance: number; traceRe: number } {
+  const n = params.dim;
+  const nextRho = new Float32Array(n * n * 2);
+  const gammaTaut = params.cavityCoupling * ((2.0 * params.omegaTaut) / Math.PI);
+  const gammaEff = params.gammaFold + gammaTaut;
+
+  let distAccum = 0.0;
+  let traceRe = 0.0;
+
+  for (let i = 0; i < n; i++) {
+    const vI =
+      params.cavityCoupling *
+      tautochroneCavityPotential(i, n, params.omegaTaut, params.alpha4Trim);
+    for (let j = 0; j < n; j++) {
+      const vJ =
+        params.cavityCoupling *
+        tautochroneCavityPotential(j, n, params.omegaTaut, params.alpha4Trim);
+      const idx = (i * n + j) * 2;
+      const rhoRe = rho[idx];
+      const rhoIm = rho[idx + 1];
+
+      let commRe = 0.0;
+      let commIm = 0.0;
+      for (let k = 0; k < n; k++) {
+        const hik = (i * n + k) * 2;
+        const rkj = (k * n + j) * 2;
+        const rik = (i * n + k) * 2;
+        const hkj = (k * n + j) * 2;
+        commRe +=
+          hEff[hik] * rho[rkj] -
+          hEff[hik + 1] * rho[rkj + 1] -
+          (rho[rik] * hEff[hkj] - rho[rik + 1] * hEff[hkj + 1]);
+        commIm +=
+          hEff[hik] * rho[rkj + 1] +
+          hEff[hik + 1] * rho[rkj] -
+          (rho[rik] * hEff[hkj + 1] + rho[rik + 1] * hEff[hkj]);
+      }
+      const dv = vI - vJ;
+      commRe += dv * rhoRe;
+      commIm += dv * rhoIm;
+
+      const drhoURe = commIm;
+      const drhoUIm = -commRe;
+
+      let dissRe = 0.0;
+      let dissIm = 0.0;
+      if (i === 0 && j === 0) {
+        let popHigh = 0.0;
+        for (let k = 2; k < n; k++) {
+          popHigh += rho[(k * n + k) * 2];
+        }
+        const popTrap = rho[(n + 1) * 2];
+        dissRe = gammaEff * popHigh + 0.12 * gammaEff * popTrap - params.gammaTrap * rhoRe;
+      } else if (i === 1 && j === 1) {
+        dissRe = params.gammaTrap * rho[0] - 0.12 * gammaEff * rhoRe;
+      } else {
+        const decay = 0.5 * gammaEff * ((i >= 2 ? 1.0 : 0.0) + (j >= 2 ? 1.0 : 0.0));
+        dissRe = -decay * rhoRe;
+        dissIm = -decay * rhoIm;
+      }
+
+      const upRe = rhoRe + params.dt * (drhoURe + dissRe);
+      const upIm = rhoIm + params.dt * (drhoUIm + dissIm);
+      nextRho[idx] = upRe;
+      nextRho[idx + 1] = upIm;
+
+      if (i === j) traceRe += upRe;
+      const diffRe = upRe - rhoNative[idx];
+      const diffIm = upIm - rhoNative[idx + 1];
+      distAccum += Math.hypot(diffRe, diffIm);
+    }
+  }
+
+  return { nextRho, traceDistance: 0.5 * distAccum, traceRe };
+}

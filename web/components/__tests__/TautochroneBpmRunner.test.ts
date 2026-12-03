@@ -4,6 +4,8 @@ import {
   complexSliceToDataTexture,
   computeOamCpuFallback,
   makeNormalizedLg0,
+  stepGkslMpembaTautochroneCpu,
+  tautochroneCavityPotential,
 } from "../TautochroneBpmRunner";
 
 describe("TautochroneBpmRunner CPU fallback & DataTexture packing", () => {
@@ -79,5 +81,70 @@ describe("TautochroneBpmRunner CPU fallback & DataTexture packing", () => {
     expect(data[15]).toBe(210);
 
     tex.dispose();
+  });
+
+  it("couples MetaplecticTautochrone confinement into GKSL Mpemba chaperonin folding with exact Tr(rho)=1", () => {
+    const dim = 12;
+    const hEff = new Float32Array(dim * dim * 2);
+    const rhoNative = new Float32Array(dim * dim * 2);
+    const rhoInit = new Float32Array(dim * dim * 2);
+
+    // Tridiagonal real symmetric contact Hamiltonian
+    for (let i = 0; i < dim; i++) {
+      hEff[(i * dim + i) * 2] = 0.2 * i;
+      if (i + 1 < dim) {
+        hEff[(i * dim + (i + 1)) * 2] = 0.15;
+        hEff[((i + 1) * dim + i) * 2] = 0.15;
+      }
+    }
+    rhoNative[0] = 1.0;
+
+    // Start in denatured states k >= 2 (uniform population)
+    for (let k = 2; k < dim; k++) {
+      rhoInit[(k * dim + k) * 2] = 1.0 / (dim - 2);
+    }
+
+    // Verify quartic-compensated potential vanishes at native core k=0 and is positive at boundary
+    expect(tautochroneCavityPotential(0, dim, 1.2, 0.02)).toBe(0.0);
+    expect(tautochroneCavityPotential(dim - 1, dim, 1.2, 0.02)).toBeGreaterThan(0.5);
+
+    // Evolve 40 steps: free Mpemba vs Metaplectic Tautochrone chaperonin cavity
+    let rhoFree = new Float32Array(rhoInit);
+    let rhoCav = new Float32Array(rhoInit);
+    let distFree = 1.0;
+    let distCav = 1.0;
+    let traceCav = 1.0;
+
+    for (let step = 0; step < 40; step++) {
+      const rFree = stepGkslMpembaTautochroneCpu(hEff, rhoFree, rhoNative, {
+        dim,
+        dt: 0.02,
+        gammaFold: 0.8,
+        gammaTrap: 0.05,
+        omegaTaut: 1.2,
+        alpha4Trim: 0.02,
+        cavityCoupling: 0.0,
+      });
+      rhoFree = rFree.nextRho;
+      distFree = rFree.traceDistance;
+
+      const rCav = stepGkslMpembaTautochroneCpu(hEff, rhoCav, rhoNative, {
+        dim,
+        dt: 0.02,
+        gammaFold: 0.8,
+        gammaTrap: 0.05,
+        omegaTaut: 1.2,
+        alpha4Trim: 0.02,
+        cavityCoupling: 1.0,
+      });
+      rhoCav = rCav.nextRho;
+      distCav = rCav.traceDistance;
+      traceCav = rCav.traceRe;
+    }
+
+    // Exact trace preservation after 40 steps
+    expect(Math.abs(traceCav - 1.0)).toBeLessThan(1e-5);
+    // Coupled tautochrone chaperonin confinement accelerates collapse to native core
+    expect(distCav).toBeLessThan(distFree);
   });
 });

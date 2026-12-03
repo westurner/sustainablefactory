@@ -1,7 +1,9 @@
-//! Quantum Biological Simulation (`bio`) submodule (`BIO-QCI-01`, `02`, `04`, `06`, `14`).
+//! Quantum Biological Simulation (`bio`) submodule (`BIO-QCI-01`..`16`).
 
 pub mod amyloid_orbifold_gebr;
 pub mod c64;
+pub mod gr_qscgrn;
+pub mod madness_pno_io;
 pub mod moire_polariton_biosensor;
 pub mod mpemba_optimizer;
 pub mod qci_osid_grn;
@@ -9,6 +11,10 @@ pub mod repressilator_plabic_vrc;
 pub mod unification_benchmarks;
 
 pub use amyloid_orbifold_gebr::{AmyloidOrbifoldGEBR, StericZipperPolymorph};
+pub use gr_qscgrn::{
+    EpigeneticPerturbationAudit, RustGrQscGRN, ddg_to_occupancy_ratio, load_quantumgrn_tsv,
+};
+pub use madness_pno_io::MadnessPnoTensors;
 pub use moire_polariton_biosensor::MoirePolaritonGr26;
 pub use mpemba_optimizer::{
     MpembaFoldingAudit, optimize_mpemba_siphon, run_mpemba_hairpin_benchmark,
@@ -39,6 +45,9 @@ pub fn register_bio_submodule(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     bio_mod.add_class::<MoirePolaritonGr26>()?;
     bio_mod.add_class::<StericZipperPolymorph>()?;
     bio_mod.add_class::<AmyloidOrbifoldGEBR>()?;
+    bio_mod.add_class::<RustGrQscGRN>()?;
+    bio_mod.add_class::<EpigeneticPerturbationAudit>()?;
+    bio_mod.add_class::<MadnessPnoTensors>()?;
     bio_mod.add_function(wrap_pyfunction!(
         unification_benchmarks::py_run_bio_qci_09_ggkba_chromatin,
         &bio_mod
