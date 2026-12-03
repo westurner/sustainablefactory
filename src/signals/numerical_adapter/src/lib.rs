@@ -6,6 +6,7 @@ use std::fmt;
 
 pub mod antimatter_gravity;
 pub mod arc_dsl;
+pub mod bio;
 pub mod cannon_mask_cad;
 pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
@@ -26,6 +27,8 @@ pub mod riemann_spectral;
 pub mod sato_grassmannian;
 pub mod slavnov_dpp;
 pub mod superradiance;
+pub mod tautochrone_bus_bench;
+pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
 pub mod yang_mills_higgs_cpt;
@@ -2753,6 +2756,17 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
+    m.add_class::<tautochrone_bus_bench::TautochroneAuditResult>()?;
+    m.add_function(wrap_pyfunction!(
+        tautochrone_bus_bench::py_benchmark_tautochrone_soliton_bus,
+        m
+    )?)?;
+    m.add_class::<cannon_mask_cad::TautochroneWaistSpec>()?;
+    m.add_function(wrap_pyfunction!(
+        tautochrone_usdz_export::py_export_tautochrone_oam_usdz,
+        m
+    )?)?;
+    bio::register_bio_submodule(m)?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;
     m.add_class::<sato_grassmannian::PlabicGr24Solver>()?;
     m.add_class::<sato_grassmannian::PlabicGrKNSolver>()?;

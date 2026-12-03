@@ -1,0 +1,76 @@
+"@context":
+  prov: "http://www.w3.org/ns/prov#"
+  iof: "https://spec.industrialontologies.org/ontology/core/Core/"
+  emmo: "https://w3id.org/emmo#"
+  qudt: "http://qudt.org/schema/qudt/"
+  unit: "http://qudt.org/vocab/unit/"
+  signals: "https://westurner.github.io/sustainablefactory/ns/signals#"
+
+"@id": "signals:artifact/SemiDirac_Tautochrone_FocalWaist_C8_Coupler"
+"@type":
+  - "iof:EngineeredSystem"
+  - "prov:Entity"
+name: "SemiDirac_Tautochrone_FocalWaist_C8_Coupler"
+version: "0.1.0"
+generatedAtTime: "2026-11-28T13:01:00-05:00"
+
+wasAttributedTo:
+  "@id": "https://github.com/westurner"
+  "@type": "prov:Person"
+  name: "Wes Turner"
+
+wasGeneratedBy:
+  "@id": "signals:activity/TautochroneSolitonBusSynthesis"
+  "@type": "prov:Activity"
+  used:
+    - "signals:lean4/Signals.SatoGrassmannian.MetaplecticTautochrone"
+    - "signals:lean4/Signals.SatoGrassmannian.SegalWilsonGr24.segalWilson_tau_gr24_eq_tauU_axiomFree"
+    - "signals:lean4/Signals.SolitonBus.semi_dirac_soliton_bus_crow_rdma_and_multiband_cnc_cbas_photonics_identities"
+    - "signals:rust/signals-numerical-adapter/cannon_mask_cad.rs"
+
+hasComponent:
+  - "@id": "signals:component/SubstrateVitrimer"
+    "@type": "iof:MaterialArtifact"
+    material: "Direct-Air-Captured CO2 polyCBD-SS-Lignin Vitrimer"
+    refractiveIndex: 1.50
+    thickness:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 18.0
+      qudt:unit: "unit:MicroM"
+
+  - "@id": "signals:component/SemiDiracTautochroneRingCore"
+    "@type": "iof:MaterialArtifact"
+    material: "Etch-Free 532nm LCS Strain-Locked Rhombohedral Trilayer Graphene (Gr_C(2,6))"
+    chi3EnhancementFactor: 5.0
+    sidewallTrapDensity:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 1.0e10
+      qudt:unit: "unit:PER-CentiM2-EV"
+    focalLengthY:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 85.0
+      qudt:unit: "unit:MicroM"
+    focalWaistWidth:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 0.85
+      qudt:unit: "unit:MicroM"
+    quarticTrimCoeff: -0.018
+
+  - "@id": "signals:component/HelicalNLIGKleinElectrodes"
+    "@type": "iof:MaterialArtifact"
+    material: "Phase-Steered Helical N-LIG Conductive Carbon"
+    kleinRectificationRatio: 101
+    oamQuditDimension: 100
+    z6BraidPhase:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 1.0471975512
+      qudt:unit: "unit:RAD"
+
+  - "@id": "signals:component/C8StarViaAndThermalManager"
+    "@type": "iof:MaterialArtifact"
+    material: "N-LIG Disulfide C8 Star-Shaped Quantum Via"
+    pwmDutyCycle: 0.375
+    cryoPowerBudget250Nodes:
+      "@type": "qudt:QuantityValue"
+      qudt:numericValue: 105.46875
+      qudt:unit: "unit:MilliW"

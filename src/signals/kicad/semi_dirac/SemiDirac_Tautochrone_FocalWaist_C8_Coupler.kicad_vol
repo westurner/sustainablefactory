@@ -1,0 +1,37 @@
+(kicad_vol
+  (version 20261108)
+  (generator "signals-numerical-adapter/cannon_mask_cad")
+  (design "SemiDirac_Tautochrone_FocalWaist_C8_Coupler")
+  (units "um")
+  (stackup
+    (layer_vol 0 "SUBSTRATE_POLYCBD_LIGNIN"
+      (z_min 0.0) (z_max 18.0)
+      (material "polyCBD-SS-Lignin_Vitrimer")
+      (refractive_index 1.50)
+      (drc_sp3_hazard_count 0))
+    (layer_vol 1 "SEMI_DIRAC_RTG_RING_CORE"
+      (z_min 18.0) (z_max 22.0)
+      (material "532nm_LCS_StrainLocked_RTG_CO2_Carbonate")
+      (chi3_enhancement 5.0)
+      (dit_cm2_ev 1.0e10)
+      (cdgm_minigap_uev 20.0)
+      (tautochrone_focal_y_um 85.0)
+      (tautochrone_waist_um 0.85)
+      (quartic_trim_lambda4 -0.018))
+    (layer_vol 2 "KLEIN_GATE_AND_OAM_PHASE_TRIM"
+      (z_min 22.0) (z_max 25.0)
+      (material "Helical_NLIG_Conductive_Carbon")
+      (klein_rectification_ratio 101.0)
+      (oam_qudit_dim 100)
+      (z6_parafermion_braid_phase_rad 1.0471975512))
+    (layer_vol 3 "C8_STAR_VIA_AND_RDMA_BUS_CAP"
+      (z_min 25.0) (z_max 32.0)
+      (material "NLIG_Disulfide_C8_StarVia_Encapsulant")
+      (pwm_duty_cycle 0.375)
+      (cryo_power_250_nodes_mw 105.46875)
+      (cryo_budget_limit_mw 110.0)
+      (drc_sp3_hazard_count 0)))
+  (verification
+    (lean4_theorem "Signals.SatoGrassmannian.MetaplecticTautochrone.semiDirac_tautochrone_arrival_time_invariant")
+    (cross_analysis_findings 0)
+    (volumetric_drc_hazards 0)))

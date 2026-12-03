@@ -3329,3 +3329,195 @@ mod tests {
         );
     }
 }
+
+/// Parametric CAD specification for the Semi-Dirac Quantum Tautochrone
+/// Focal-Waist Taper (Stage 3, 170 um) & C8 Star-Via Coupler (Stage 4, 140 um).
+#[cfg_attr(feature = "python", pyo3::prelude::pyclass)]
+#[derive(Clone, Debug, PartialEq)]
+pub struct TautochroneWaistSpec {
+    pub name: String,
+    pub stage3_length_um: f64,
+    pub focal_y_um: f64,
+    pub bus_width_in_um: f64,
+    pub focal_waist_width_um: f64,
+    pub ring_core_inner_ratio: f64,
+    pub quartic_trim_coeff: f64,
+    pub stage4_length_um: f64,
+    pub c8_star_outer_radius_um: f64,
+    pub c8_star_inner_radius_um: f64,
+    pub klein_electrode_length_um: f64,
+    pub klein_electrode_gap_um: f64,
+    pub klein_electrode_width_um: f64,
+    pub num_samples: usize,
+}
+
+impl Default for TautochroneWaistSpec {
+    fn default() -> Self {
+        Self {
+            name: "SemiDirac_Tautochrone_FocalWaist_C8_Coupler".to_string(),
+            stage3_length_um: 170.0,
+            focal_y_um: 85.0,
+            bus_width_in_um: 4.20,
+            focal_waist_width_um: 0.85,
+            ring_core_inner_ratio: 0.38,
+            quartic_trim_coeff: -0.018,
+            stage4_length_um: 140.0,
+            c8_star_outer_radius_um: 12.0,
+            c8_star_inner_radius_um: 4.8,
+            klein_electrode_length_um: 36.0,
+            klein_electrode_gap_um: 0.65,
+            klein_electrode_width_um: 3.50,
+            num_samples: 128,
+        }
+    }
+}
+
+impl TautochroneWaistSpec {
+    #[inline]
+    pub fn half_width_um(&self, y_um: f64) -> f64 {
+        let dy_norm = (y_um - self.focal_y_um) / self.focal_y_um;
+        let ratio_sq = (self.bus_width_in_um / self.focal_waist_width_um).powi(2);
+        let gamma_2 = ratio_sq - 1.0 - self.quartic_trim_coeff;
+        let scale_sq = (1.0
+            + gamma_2 * dy_norm.powi(2)
+            + self.quartic_trim_coeff * dy_norm.powi(4))
+        .max(1.0);
+        0.5 * self.focal_waist_width_um * scale_sq.sqrt()
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyo3::prelude::pymethods]
+impl TautochroneWaistSpec {
+    #[new]
+    #[pyo3(signature = (quartic_trim_coeff = -0.018, focal_waist_width_um = 0.85, num_samples = 128))]
+    fn py_new(quartic_trim_coeff: f64, focal_waist_width_um: f64, num_samples: usize) -> Self {
+        Self {
+            quartic_trim_coeff,
+            focal_waist_width_um,
+            num_samples,
+            ..Self::default()
+        }
+    }
+
+    #[pyo3(name = "half_width_um")]
+    fn py_half_width_um(&self, y_um: f64) -> f64 {
+        self.half_width_um(y_um)
+    }
+
+    #[pyo3(name = "polygon_count")]
+    fn py_polygon_count(&self) -> usize {
+        generate_tautochrone_waist_polygons(self).len()
+    }
+
+    #[pyo3(name = "export_gdsii_bytes")]
+    fn py_export_gdsii_bytes(&self) -> Vec<u8> {
+        let features = generate_tautochrone_waist_polygons(self);
+        export_polygons_to_gdsii_bytes(&self.name, &features)
+    }
+
+    #[pyo3(name = "export_usdz")]
+    fn py_export_usdz(&self, out_path: &str, z6_charge: i32) -> pyo3::PyResult<String> {
+        crate::tautochrone_usdz_export::export_tautochrone_oam_usdz(
+            self,
+            z6_charge,
+            std::path::Path::new(out_path),
+        )
+        .map_err(|e| pyo3::exceptions::PyIOError::new_err(e.to_string()))?;
+        Ok(out_path.to_string())
+    }
+}
+
+pub fn generate_tautochrone_waist_polygons(spec: &TautochroneWaistSpec) -> Vec<PolygonFeature> {
+    let mut features = Vec::new();
+    let mut upper_outer = Vec::with_capacity(spec.num_samples + 1);
+    let mut upper_inner = Vec::with_capacity(spec.num_samples + 1);
+    let mut lower_outer = Vec::with_capacity(spec.num_samples + 1);
+    let mut lower_inner = Vec::with_capacity(spec.num_samples + 1);
+
+    for i in 0..=spec.num_samples {
+        let y = spec.stage3_length_um * (i as f64) / (spec.num_samples as f64);
+        let hw_out = spec.half_width_um(y);
+        let hw_in = hw_out * spec.ring_core_inner_ratio;
+        upper_outer.push((y, hw_out));
+        upper_inner.push((y, hw_in));
+        lower_outer.push((y, -hw_out));
+        lower_inner.push((y, -hw_in));
+    }
+
+    upper_outer.extend(upper_inner.into_iter().rev());
+    lower_outer.extend(lower_inner.into_iter().rev());
+
+    features.push(PolygonFeature {
+        layer: 1,
+        datatype: 0,
+        points_um: upper_outer,
+        tag: "SD_RING_CORE_UPPER_RAIL".to_string(),
+        local_director_rad: 0.0,
+    });
+    features.push(PolygonFeature {
+        layer: 1,
+        datatype: 0,
+        points_um: lower_outer,
+        tag: "SD_RING_CORE_LOWER_RAIL".to_string(),
+        local_director_rad: 0.0,
+    });
+
+    let y0 = spec.focal_y_um - 0.5 * spec.klein_electrode_length_um;
+    let y1 = spec.focal_y_um + 0.5 * spec.klein_electrode_length_um;
+    let e_in = 0.5 * spec.focal_waist_width_um + spec.klein_electrode_gap_um;
+    let e_out = e_in + spec.klein_electrode_width_um;
+
+    features.push(PolygonFeature {
+        layer: 2,
+        datatype: 0,
+        points_um: vec![(y0, e_in), (y1, e_in), (y1, e_out), (y0, e_out)],
+        tag: "KLEIN_GATE_TOP".to_string(),
+        local_director_rad: 0.0,
+    });
+    features.push(PolygonFeature {
+        layer: 2,
+        datatype: 0,
+        points_um: vec![(y0, -e_out), (y1, -e_out), (y1, -e_in), (y0, -e_in)],
+        tag: "KLEIN_GATE_BOT".to_string(),
+        local_director_rad: 0.0,
+    });
+
+    let cx = spec.stage3_length_um + 0.5 * spec.stage4_length_um;
+    let mut star_pts = Vec::with_capacity(16);
+    for k in 0..16 {
+        let angle = (k as f64) * (std::f64::consts::PI / 8.0);
+        let r = if k % 2 == 0 {
+            spec.c8_star_outer_radius_um
+        } else {
+            spec.c8_star_inner_radius_um
+        };
+        star_pts.push((cx + r * angle.cos(), r * angle.sin()));
+    }
+    features.push(PolygonFeature {
+        layer: 3,
+        datatype: 0,
+        points_um: star_pts,
+        tag: "C8_STAR_ANCILLA_VIA".to_string(),
+        local_director_rad: std::f64::consts::FRAC_PI_4,
+    });
+
+    features
+}
+
+#[cfg(test)]
+mod tautochrone_waist_tests {
+    use super::*;
+
+    #[test]
+    fn tautochrone_waist_polygons_and_gdsii_roundtrip() {
+        let spec = TautochroneWaistSpec::default();
+        assert!((spec.half_width_um(spec.focal_y_um) - 0.5 * spec.focal_waist_width_um).abs() < 1e-12);
+        assert!((spec.half_width_um(0.0) - 0.5 * spec.bus_width_in_um).abs() < 1e-12);
+        let features = generate_tautochrone_waist_polygons(&spec);
+        assert_eq!(features.len(), 5);
+        let gds_bytes = export_polygons_to_gdsii_bytes(&spec.name, &features);
+        let parsed = parse_gdsii_bytes(&gds_bytes).unwrap();
+        assert_eq!(parsed.boundaries.len(), 5);
+    }
+}
