@@ -1,10 +1,10 @@
 ---
-title: "Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical CO2-Carbonate Z6 OAM Braiding on the Soliton Bus"
+title: "Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical CO2-Carbonate Z6 OAM Braiding for a Soliton Bus"
 description: "Companion technical section documenting the Lean 4 MetaplecticTautochrone proofs, (1+1)D/(2+1)D BPM and XPM calibration, Stage 3 CAD/USDZ artifacts, WebGPU/WGSL compute shaders, and verification traceability."
 ---
 
 (grassmannian-quantum-tautochrone-soliton-bus)=
-# Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical $\mathrm{CO}_2$-Carbonate $\mathbb{Z}_6$ OAM Braiding on the Soliton Bus
+# Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical $\mathrm{CO}_2$-Carbonate $\mathbb{Z}_6$ OAM Braiding for a Soliton Bus
 
 Integrating a **quantum tautochrone** confining profile ($T_{\mathrm{arr}} = \frac{\pi}{2\omega}$) into Stage 3 (`3_SEMI_DIRAC_RING_CORE_CO2_CNOT`, $L = 170\,\mu\text{m}$, focal waist $y_f = 85\,\mu\text{m}$) resolves amplitude-dependent KP-II velocity dispersion ($\Delta t_{\mathrm{arr}} \propto \kappa_1^{-2} - \kappa_2^{-2}$) while preserving the axiom-free finite-rank Fredholm determinant structure of `UP-1` (`SegalWilsonGr24.lean`) and the $20\,\mu\text{eV}$ Caroli–de Gennes–Matricon (`CdGM`) vortex mini-gap of etch-free rhombohedral trilayer graphene (`RTG`, $\mathrm{Gr}_{\mathbb{C}}(2,6)$).
 

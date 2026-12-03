@@ -1,0 +1,1 @@
+../../chats/Gemini_Formalizing-Sato-Grassmannian-in-Lean_20261120-2337.md

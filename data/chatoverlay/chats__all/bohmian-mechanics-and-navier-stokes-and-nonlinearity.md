@@ -1,0 +1,1 @@
+../../chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md
