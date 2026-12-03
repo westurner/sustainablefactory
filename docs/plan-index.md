@@ -160,3 +160,7 @@ This document indexes the twenty-five project plan and specification documents a
    - **Scope**: Upgrades DREAM3/4/5 GRN inference with signed Dyson–Barzel silencing, 2×2 LGV/Plabic 1-loop fan-out cuts, multi-lag `G-GKBA` decay ODEs, Spearman Gaussian-copula `MI-CLR`, Bass–Ihara non-backtracking hub normalization, nonlinear `ExtraTrees`, and native Rust/PyO3 + `GENECI` `GRASSMANN_LOOP` support.
    - **Status**: Implemented & Verified (`DRM-LOOP-1`–`DRM-LOOP-5`).
    - **Remaining**: Optional GPU-accelerated multi-output `ExtraTrees` / XGBoost channel for genome-scale DREAM5 yeast (`Net4`).
+29. **[trajectories-graphrag-kgc-metrics-plan.md](trajectories-graphrag-kgc-metrics-plan.md) (*Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC` (`QTG-1`–`QTG-5`)*)**:
+   - **Scope**: Implements `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC` (`MRR`, `Hits@1/3/10`, hub-stratified `MRR`, directionality flip) metrics, benchmarks 3-channel Plücker–Madelung–QFIM trajectories + Lehmer–Mpemba Bohm curvature, and evaluates `QciGraphRagKgcRanker` vs. Cosine-RAG & DistMult on real DREAM4/DREAM5 KGC splits.
+   - **Status**: Proposed (`QTG-1`–`QTG-5`).
+   - **Remaining**: Implementation, benchmarking, `pytest` verification, and Paper 2 Section 8 update.
