@@ -323,3 +323,58 @@ Cross-referencing Section 3.1 of [Quantum Causal Grassmannian Transformers & Bun
 | **3. Bounded Chordal Metric ($d_{\mathrm{chord}}^2 \le k$) & Hybrid Attention** | `BEELINE-KGC` (`TautologicalBundleKgcRanker`), `BIO-QCI-10` (Perturb-seq) | Eliminates unbounded Euclidean hub-norm blow-up; measured **`+16.6%` `Hits@10`** (`0.3001 -> 0.3498`) and **`+11.6%` non-hub `MRR`** on graph-only DREAM4 KGC. |
 | **4. Fiber-Preserving `RoPE` ($R_{\theta_m} \in SO(k)$ on $\alpha_i$)** | `DREAM4` time-series, `BIO-QCI-09` (`G-GKBA`), `STREAMLINE` | Encodes relative transcriptional time lag $\theta_n - \theta_m$ inside the invariant regulon fiber without distorting the gene-module subspace $Z_i$. |
 | **5. Non-Abelian Berry Holonomy ($\Delta v = [\nabla_A, \nabla_B] v$)** | `BIO-QCI-11` (`G-TBC` EMT), sequential CRISPRi (`BIO-QCI-08`), `BEELINE-KGC` | Captures order-dependent sequential perturbation effects ($A \prec B$ vs. $B \prec A$) even when the base concept subspace $Z$ returns to itself. |
+
+---
+
+## 9. Varying One-Shot (`QCI-OSID`) Approaches, Online Training Mechanisms for AUROC/AUPR, & Canonical `GR_*` Algorithm Naming Scheme
+
+### 9.1 How to Vary Our Approaches Across the One-Shot (`QCI-OSID`) Spectrum
+
+Right now our DREAM3/4/5 and `BIO-QCI` pipelines run **single-pass batch one-shot** inference (`QCI-OSID`, `RustGrQscGRN`, Product-Grassmannian $Z = L + S$, $\mathrm{Gr}_{\mathbb{C}}$ Hermite-2). We systematically vary this design along **four orthogonal axes**:
+
+| Axis | Pure One-Shot (`QCI-OSID`) | Hybrid Warm-Start + Short Refinement | Sequential / Active Online |
+| :--- | :--- | :--- | :--- |
+| **1. Probe Geometry** | Fixed observational chips (`DREAM5`) or single-gene KO (`DREAM3/4`) | Random Gaussian/Rademacher $m \ge k$ probes (`QciOsidGrnEngine`, Zero-One Law) | **D-optimal / Slavnov–Gram DPP** multi-gene probes (`slavnov_dpp.rs`) maximizing $\log\det(G_t + x x^\top)$ |
+| **2. Manifold Update** | Static rank-$k$ SVD + signed `VRC` / Model `17a` entire damping (`gr_qscgrn.rs`) | One-shot `QCI-OSID` init + 25-step QFIM natural gradient (`RustGrQscGRN`) | **Online GROUSE / Oja** Grassmannian tracking + **sequential Lüders–Jeffrey** updates (`Signals.Bio`) |
+| **3. Tautological Bundle Split** | Base subspace $Z$ only | Fixed $Z$ + one-shot vertical fiber $v = Z\alpha$ (`TautologicalBundleKgcRanker`) | Fast **vertical fiber updates** ($O(k)$ per cell/chip) + rare **horizontal base transport** ($Z \mapsto \operatorname{QR}(A Z)$) on regime shift |
+| **4. Multi-Scale Rank** | Fixed $k$ (`k=4` or `k=16`) | Fixed Product-Grassmannian `k_bg=3` | **Nested Flag** $\mathrm{Fl}(k_1 < k_2 < k_3; n)$ from one QR, dynamically weighting coarse vs. fine scales |
+
+### 9.2 Six Concrete Ways Online Training Can Improve AUROC and AUPR
+
+1. **Active Experimental Design via QFIM Uncertainty + Slavnov–Gram DPP (Largest Interventional AUPR Gain):**
+   - Instead of accepting fixed, redundant perturbations, an online loop computes the inverse QFIM uncertainty $F^{-1}(\Theta_t)$ after each batch and selects the next knockout or combinatorial CRISPRi panel via `slavnov_dpp.rs` to specifically break **1-loop Plabic diamonds** (resolving $A \to B \to C$ vs. direct $A \to C$).
+   - *Impact:* Eliminates top-rank indirect false positives directly, sharply boosting **AUPR** and **BEELINE `EPR`** with $O(k)$ instead of $O(n)$ perturbations.
+2. **Online Self-Supervised Channel Weighting (Hedge / Multiplicative Weights Across `GENECI` Techniques):**
+   - Currently our channel weights (`ridge_res`, `mi_clr`, $\mathrm{Gr}_{\mathbb{C}}$ Hermite-2, `dynGENIE3_ET`, `TFA`) are fixed constants, even though optimal weights differ sharply between in-silico (`Net1`), *E. coli* (`Net3`), and eukaryotic yeast (`Net4`).
+   - Scoring each channel online by its **self-supervised predictive residual** on held-out time steps ($t \to t+1$) or held-out perturbation chips—and updating ensemble weights via Hedge ($w_c \leftarrow w_c e^{-\eta \ell_c}$)—automatically shifts weight toward `dynGENIE3_ET` + $\mathrm{Gr}_{\mathbb{C}}$ phase-velocity on nonlinear dynamics and toward $S_{\mathrm{res}}$ + `TFA` on noisy eukaryotic microarrays, **without ever seeing the gold standard**.
+3. **Streaming Jeffrey Kinematic Conditioning (`Jeffrey's Kinematic Engine`) for Outlier Robustness:**
+   - Updating the Stiefel frame $W_t \to W_{t+1}$ sequentially via calibrated soft probability shifts $Q(E_k)$ (`sequentialJeffreyPool`) down-weights single corrupted/stress chips automatically, preventing the 4th-moment outlier blow-up observed on raw DREAM5 `Net3`/`Net4` Ursell cumulants.
+4. **Online Adaptive Background Tracking ($Z_t = L_t + S_t$ via Strong Mpemba $P_{\perp v_{\mathrm{slow}}(t)}$):**
+   - In multi-lab compendia or longitudinal scRNA-seq, the nuisance batch/growth-rate subspace $L_t$ drifts across batches. Updating $L_t \in \mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, n)$ online per batch keeps the sparse regulatory residual $S_t = Z_t - L_t$ clean across heterogeneous regimes (static $S = Z - L$ alone already delivered **`+20.4%` tie-invariant AUPR** on DREAM5 *E. coli*).
+5. **Online Contrastive / Hard-Negative Reranking on the Tautological Bundle (`BEELINE-KGC` & `DREAM5`):**
+   - Using high-confidence interventional `QCI-OSID` edges (or top-1% `VRC`-verified direct edges) as silver positives and high-degree hub non-edges as hard negatives, online SGD/QNG tunes the Tautological Bundle parameters ($\lambda_{\mathrm{inst}}, \lambda_{\mathrm{concept}}, \sigma$, and fiber projections $W_Q, W_K$) to learn dataset-specific Hill thresholds and hub penalties—directly boosting **`Hits@1`**, **`MRR`**, and top-rank **`AUPR`**.
+6. **Regime-Switch Forgetting via Berry Curvature $\Omega_{\mu\nu}$ & Channel B Bohm Curvature (`-Z Z''`):**
+   - On non-stationary trajectories (e.g., DREAM4's $t = 500$ perturbation removal or biological EMT bifurcations), online spikes in $\Omega_{\mu\nu}$ (`BIO-QCI-11`) and Channel B Bohm curvature (`trajectory_benchmarks.py`) trigger an adaptive forgetting factor so pre-bifurcation dynamics do not smear post-bifurcation edges.
+
+### 9.3 Guardrails: When Online Training Can *Hurt* AUROC/AUPR
+
+- **Confirmation bias:** Feeding un-deconfounded observational predictions back as pseudo-labels amplifies 2-hop cascades and hub bias; online self-training must only bootstrap from `VRC`/interventional-filtered high-precision edges.
+- **Small-sample variance:** On small static datasets (`DREAM3`, `50` knockouts), single-pass one-shot `QCI-OSID` + `VRC` has lower variance than multi-epoch online SGD; online training pays off most on **streaming scRNA-seq, multi-round Perturb-seq (`CausalBench`), longitudinal time-series (`STREAMLINE`), and large `DREAM5`/`BEELINE-KGC` compendia**.
+
+### 9.4 Canonical Underscored Algorithm Naming Scheme (`GR_*`) Across `GENECI`, Plans, and Papers
+
+To unify all Grassmannian algorithms across `GENECI` (`src/geneci/geneci/main.py`), `geneci_adapter.py`, plans, and papers under one consistent `UPPER_SNAKE_CASE` convention (`GR_<METHOD>[_<VARIANT>]`, preserving backward-compatible legacy aliases):
+
+| Canonical `GR_*` Name | Legacy `GENECI` Alias | Mode | Core Mathematical Mechanism & Owning Module |
+| :--- | :--- | :--- | :--- |
+| **`GR_QSCGRN`** | `GR_QSCGRN` | Hybrid One-Shot + QFIM | Rank-$k$ $\mathrm{Gr}_{\mathbb{C}}(k, n)$ `QCI-OSID` + 25-step QFIM QNG (`RustGrQscGRN`, `gr_qscgrn.rs`) |
+| **`GR_QCI_OSID`** | `QCI_OSID` | Pure One-Shot | Zero-One Law $m \ge k$ perturbation identification + resolvent deconvolution (`qci_osid_grn.rs`, `geneci_adapter.py`) |
+| **`GR_DREAM`** | `GRASSMANN_DREAM` | Batch Multi-Modal | `QCI-OSID` + CLR + `RustGrQscGRN` baseline (`dream_grassmann_grn.py`) |
+| **`GR_LOOP`** | `GRASSMANN_LOOP` | Batch Loop-Scattering | Signed Dyson–Barzel silencing + 1-loop Plabic cut + Bass–Ihara `MI-CLR` + `dynGENIE3_ET` (`gr_qscgrn.rs`, `dream_grassmann_grn.py`) |
+| **`GR_VRC_17A`** | `GRASSMANN_VRC17A` | Batch Pole-Free `VRC` | Extended Plabic (`VRC`) signed IFFL-preserving cut + Model `17a` $S e^{-\gamma S^2}$ damping + 4-pt Ursell cumulant (`gr_qscgrn.rs`) |
+| **`GR_PRODUCT_C`** | `GRASSMANN_PRODUCT` | Batch Product-$\mathrm{Gr}_{\mathbb{C}}$ | $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{C}}(k_g, N_{\mathrm{genes}})$ $Z=L+S$ + $\mathrm{Gr}_{\mathbb{C}}$ Hermite-2 ridge + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3, n)$ synergy |
+| **`GR_BUNDLE_KGC`** | — | Batch Tautological Bundle | $\pi : \mathcal{T} \to \mathrm{Gr}(k, n)$ bounded chordal + fiber incidence + QCI Semantic GraphRAG (`TautologicalBundleKgcRanker`) |
+| **`GR_ONLINE_HEDGE`** | — | Online Self-Supervised | Streaming multiplicative-weights Hedge ensemble over self-supervised held-out prediction loss (`online_grassmann_grn.py`) |
+| **`GR_ACTIVE_DPP`** | — | Online Active Design | Sequential QFIM uncertainty + Slavnov–Gram DPP knockout/probe selector (`online_grassmann_grn.py`) |
+| **`GR_ONLINE_JEFFREY`** | — | Streaming Adaptive | Online Oja/GROUSE adaptive $L_t$ + soft Lüders–Jeffrey outlier damping + Bohm/Berry regime forgetting (`online_grassmann_grn.py`) |
+| **`GR_ONLINE_BUNDLE`** | — | Online Contrastive KGC | Online hard-negative contrastive tuning of Tautological Bundle weights ($\lambda_{\mathrm{qci}}, \lambda_{\mathrm{concept}}, \lambda_{\mathrm{inst}}, \sigma$) (`online_grassmann_grn.py`) |
