@@ -3,7 +3,7 @@
 -e .
 
 -e ./src/tequila
-# -r requirements-cuda.txt will not run on gh actions
+-r requirements-cuda.txt
 
 -e ./src/signals/numerical_adapter
 h5py
