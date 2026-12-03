@@ -460,9 +460,8 @@ mod tests {
     #[test]
     fn test_vortex_file_roundtrip() {
         let orig = sample_tensors();
-        let out_dir = Path::new("/workspaces/sustainablefactory/.tmp");
-        std::fs::create_dir_all(out_dir).unwrap();
-        let vtx_path = out_dir.join("test_madness_pno_roundtrip.vortex");
+        let out_dir = tempfile::tempdir().unwrap();
+        let vtx_path = out_dir.path().join("test_madness_pno_roundtrip.vortex");
         let n_vals = orig.write_vortex(&vtx_path).unwrap();
         assert_eq!(n_vals, 4 + 16 + 256);
 
@@ -472,6 +471,5 @@ mod tests {
         assert_eq!(loaded.n_electrons, orig.n_electrons);
         assert_eq!(loaded.h1_pno, orig.h1_pno);
         assert_eq!(loaded.g2_pno_plabic, orig.g2_pno_plabic);
-        let _ = std::fs::remove_file(&vtx_path);
     }
 }
