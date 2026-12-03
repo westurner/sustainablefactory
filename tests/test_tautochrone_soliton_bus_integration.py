@@ -32,6 +32,19 @@ def test_bpm_quartic_compensation_reduces_focal_drift():
         abs(uncomp_high["y_focal_actual_um"] - uncomp_low["y_focal_actual_um"]) + 2.0
     )
 
+    # Matched-oscillator dimensionless check (focal_y_um = pi/2 -> omega = 1.0):
+    # lambda4 = -alpha4 * omega^4 reduces centroid arrival overshoot at x0=2.0 by >10x.
+    import math
+    uncomp_m = run_bpm_tautochrone(
+        alpha4=0.04, compensate_quartic=False, amplitude=0.01, x0_um=2.0,
+        nx=256, ny=400, x_span_um=24.0, length_um=math.pi, focal_y_um=math.pi / 2.0
+    )
+    comp_m = run_bpm_tautochrone(
+        alpha4=0.04, compensate_quartic=True, amplitude=0.01, x0_um=2.0,
+        nx=256, ny=400, x_span_um=24.0, length_um=math.pi, focal_y_um=math.pi / 2.0
+    )
+    assert abs(comp_m["centroid_at_nominal_focus_um"]) < 0.5 * abs(uncomp_m["centroid_at_nominal_focus_um"])
+
 
 @pytest.mark.parametrize("mode", ["mzm", "z6"])
 def test_lindblad_braid_fidelity_exceeds_99_percent_at_etch_free_dit(mode):

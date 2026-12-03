@@ -150,5 +150,7 @@ chapters:
   - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper
   - file: quantum-tautochrone-soliton-bus-and-biological-simulation-plan
   - file: grassmannian-quantum-tautochrone-soliton-bus-section
+  - file: grassmannian-quantum-tautochrone-soliton-bus-paper
+  - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper
 - file: references
 

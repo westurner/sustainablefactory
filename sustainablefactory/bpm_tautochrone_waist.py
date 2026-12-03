@@ -30,7 +30,8 @@ def run_bpm_tautochrone(
 
     # Tautochrone angular spatial frequency locked to quarter-period focal plane y_f = pi / (2 * omega)
     omega = np.pi / (2.0 * focal_y_um)
-    lambda4 = (-0.5 * alpha4 * (omega ** 4)) if compensate_quartic else 0.0
+    # Exact first-order secular cancellation of K(kx) = 0.5*kx^2 + alpha4*kx^4 requires lambda4 = -alpha4 * omega^4
+    lambda4 = (-alpha4 * (omega ** 4)) if compensate_quartic else 0.0
 
     # Transverse potential V(x) = 0.5 * omega^2 * x^2 + lambda_4 * x^4
     v_x = 0.5 * (omega ** 2) * (x ** 2) + lambda4 * (x ** 4)
