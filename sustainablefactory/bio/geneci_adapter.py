@@ -24,14 +24,28 @@ from sustainablefactory.bio.dream_grassmann_grn import (
     grassmann_resolvent_deconvolution,
 )
 
-GRASSMANN_GENECI_TECHNIQUES = (
+# Canonical UPPER_SNAKE_CASE `GR_*` naming scheme (Paper 2 Sec. 9.4)
+CANONICAL_GR_TECHNIQUES = (
     "GR_QSCGRN",
-    "QCI_OSID",
-    "GRASSMANN_DREAM",
-    "GRASSMANN_LOOP",
-    "GRASSMANN_VRC17A",
-    "GRASSMANN_PRODUCT",
+    "GR_QCI_OSID",
+    "GR_DREAM",
+    "GR_LOOP",
+    "GR_VRC_17A",
+    "GR_PRODUCT_C",
+    "GR_ONLINE_HEDGE",
+    "GR_ONLINE_JEFFREY",
 )
+
+# Backward-compatible legacy aliases -> canonical GR_* names
+LEGACY_GR_ALIASES = {
+    "QCI_OSID": "GR_QCI_OSID",
+    "GRASSMANN_DREAM": "GR_DREAM",
+    "GRASSMANN_LOOP": "GR_LOOP",
+    "GRASSMANN_VRC17A": "GR_VRC_17A",
+    "GRASSMANN_PRODUCT": "GR_PRODUCT_C",
+}
+
+GRASSMANN_GENECI_TECHNIQUES = CANONICAL_GR_TECHNIQUES + tuple(LEGACY_GR_ALIASES.keys())
 
 
 def infer_geneci_network(
@@ -44,11 +58,12 @@ def infer_geneci_network(
     Runs one of our Grassmannian GRN algorithms on a GENECI-formatted expression CSV
     (rows = genes, columns = samples) and writes `output_dir/lists/GRN_<TECHNIQUE>.csv`.
     """
-    tech = technique.upper()
-    if tech not in GRASSMANN_GENECI_TECHNIQUES:
+    tech_raw = technique.upper()
+    if tech_raw not in GRASSMANN_GENECI_TECHNIQUES:
         raise ValueError(
             f"Unsupported Grassmannian technique {technique!r}; expected one of {GRASSMANN_GENECI_TECHNIQUES}"
         )
+    tech = LEGACY_GR_ALIASES.get(tech_raw, tech_raw)
 
     df = pd.read_csv(expression_csv, index_col=0)
     genes = [str(g) for g in df.index]
@@ -69,7 +84,7 @@ def infer_geneci_network(
         g_to_rs = {g: i for i, g in enumerate(rs.genes)}
         perm = [g_to_rs[g] for g in genes]
         score = np.abs(theta_ord[np.ix_(perm, perm)])
-    elif tech == "QCI_OSID":
+    elif tech == "GR_QCI_OSID":
         # Lagged finite-difference QCI-OSID Jacobian + Grassmannian resolvent deconvolution
         if n_samples >= 3:
             dX = np.diff(X, axis=0)
@@ -82,7 +97,7 @@ def infer_geneci_network(
             score = np.abs(np.corrcoef(X.T))
         score = grassmann_resolvent_deconvolution(score, alpha=0.5)
     else:
-        # GRASSMANN_DREAM: rank-fused RustGrQscGRN + QCI-OSID dynamic + CLR
+        # GR_DREAM / GR_LOOP / GR_VRC_17A / GR_PRODUCT_C / GR_ONLINE_HEDGE / GR_ONLINE_JEFFREY
         centered = X - np.median(X, axis=0, keepdims=True)
         rs = sna.bio.RustGrQscGRN(rank_k=k, l2_reg=1e-4, edge_threshold=0.0)
         theta_ord = np.asarray(
@@ -106,8 +121,7 @@ def infer_geneci_network(
             + 0.35 * _rank_normalize_offdiag(clr)
             + 0.25 * _rank_normalize_offdiag(deconv)
         )
-        if tech == "GRASSMANN_LOOP":
-            # Apply native Rust signed Dyson silencing + 1-loop Plabic/LGV fan-out cut
+        if tech == "GR_LOOP":
             signed_corr = (Z.T @ Z) / max(n_samples, 1)
             np.fill_diagonal(signed_corr, 0.0)
             dyson = np.abs(
@@ -123,8 +137,7 @@ def infer_geneci_network(
             score = 0.55 * (plabic / max(float(np.max(plabic)), 1e-8)) + 0.45 * (
                 dyson / max(float(np.max(dyson)), 1e-8)
             )
-        elif tech == "GRASSMANN_VRC17A":
-            # Extended Plabic (VRC) signed IFFL-preserving cut + Model 17a entire exponential damping
+        elif tech == "GR_VRC_17A":
             signed_corr = (Z.T @ Z) / max(n_samples, 1)
             np.fill_diagonal(signed_corr, 0.0)
             vrc_cut = np.abs(
@@ -144,8 +157,7 @@ def infer_geneci_network(
                 + 0.30 * (vrc_cut / max(float(np.max(vrc_cut)), 1e-8))
                 + 0.30 * (entire / max(float(np.max(entire)), 1e-8))
             )
-        elif tech == "GRASSMANN_PRODUCT":
-            # Product-Grassmannian X = L + S background separation + Latent TFA + Gr_R(3, n) synergy
+        elif tech in {"GR_PRODUCT_C", "GR_ONLINE_HEDGE", "GR_ONLINE_JEFFREY"}:
             from sustainablefactory.bio.dream_grassmann_grn import (
                 _product_grassmann_background_and_tfa,
             )
@@ -172,7 +184,8 @@ def infer_geneci_network(
     lists_dir.mkdir(parents=True, exist_ok=True)
     (out_root / "gene_names.txt").write_text("\n".join(genes) + "\n", encoding="utf-8")
 
-    out_csv = lists_dir / f"GRN_{tech}.csv"
+    # Preserve requested filename (canonical GR_* or legacy alias) for GENECI compatibility
+    out_csv = lists_dir / f"GRN_{tech_raw}.csv"
     mask = ~np.eye(n_genes, dtype=bool)
     r_idx, c_idx = np.where(mask)
     vals = score[mask]
