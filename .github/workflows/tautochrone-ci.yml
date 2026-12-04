@@ -56,4 +56,5 @@ jobs:
 
       - name: Run Rust, PyO3, Python, Vitest, and Golden regression checks
         run: |
+          source .venv/bin/activate
           make tautochrone_rust tautochrone_pyo3 tautochrone_golden tautochrone_pytest tautochrone_vitest tautochrone_golden_rust
