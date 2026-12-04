@@ -289,8 +289,9 @@ impl MadnessPnoTensors {
     #[cfg(feature = "vortex")]
     pub fn open_vortex<P: AsRef<Path>>(path: P) -> Result<Self, String> {
         use vortex::VortexSessionDefault;
-        use vortex::array::ToCanonical;
+        use vortex::array::arrays::PrimitiveArray;
         use vortex::array::stream::ArrayStreamExt;
+        use vortex::array::VortexSessionExecute;
         use vortex::buffer::ByteBuffer;
         use vortex::file::OpenOptionsSessionExt;
         use vortex::session::VortexSession;
@@ -314,7 +315,9 @@ impl MadnessPnoTensors {
                 .read_all()
                 .await
                 .map_err(|e| format!("vortex read_all error: {e}"))?;
-            let prim = decoded.to_primitive();
+            let prim = decoded
+                .execute::<PrimitiveArray>(&mut session.create_execution_ctx())
+                .map_err(|e| format!("vortex canonicalization error: {e}"))?;
             Ok::<Vec<f64>, String>(prim.as_slice::<f64>().to_vec())
         })?;
         Self::unpack_f64_column(&values, "madness-mra-pno-vortex".to_string())

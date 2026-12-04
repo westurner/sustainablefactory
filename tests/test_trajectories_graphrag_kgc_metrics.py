@@ -10,7 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-from sustainablefactory.bio.dream_grassmann_grn import extract_open_access_dream_datasets
+from sustainablefactory.bio.dream_grassmann_grn import (
+    extract_open_access_dream_datasets,
+)
 from sustainablefactory.bio.grn_kgc_metrics import (
     compute_beeline_kgc_metrics,
     compute_beeline_metrics,
@@ -74,6 +76,7 @@ def test_streamline_3ch_plucker_mpemba_beats_1ch_phase_only():
     assert r6.saddle_min_speed > 1.3 * r3.saddle_min_speed
 
 
+#@mark("slow")
 def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
     d4 = extract_open_access_dream_datasets("DREAM4", DREAM4_DIR)
     cb_list, bl_list = evaluate_dream4_causalbench_and_beeline(d4)

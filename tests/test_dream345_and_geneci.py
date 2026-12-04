@@ -4,7 +4,7 @@
     and genome-scale DREAM5 (Network1 1,643 genes, Network3 E. coli 4,511 genes,
     Network4 S. cerevisiae 5,950 genes) Grassmannian GRN benchmarks.
   - Official DREAM5 3-column submission schema audit (TF-only, no self-loops, descending).
-  - Native `geneci` CLI integration (`GR_QSCGRN`, `QCI_OSID`, `GRASSMANN_DREAM`).
+  - Native `geneci` CLI integration (`GR_QSCGRN`, `GR_QCI_OSID`, `GR_DREAM`).
 """
 import subprocess
 import sys
@@ -51,6 +51,7 @@ def test_dream3_insilico_size50_all_five_networks(dream_dirs):
     assert mean_aupr > 0.45
 
 
+#@mark("slow")
 def test_dream4_insilico_size100_all_five_networks(dream_dirs):
     _, d4, _ = dream_dirs
     results = [
@@ -93,7 +94,7 @@ def test_dream5_genome_scale_networks_and_submission_schema(dream_dirs, tmp_path
 
 
 def test_geneci_cli_native_grassmannian_techniques(tmp_path):
-    """Runs `geneci infer-network` with GR_QSCGRN, QCI_OSID, and GRASSMANN_DREAM."""
+    """Runs `geneci infer-network` with GR_QSCGRN, GR_QCI_OSID, and GR_DREAM."""
     geneci_bin = Path(sys.executable).parent / "geneci"
     input_csv = REPO_ROOT / "tests" / "data" / "geneci" / "input.csv"
     assert geneci_bin.exists(), f"Missing geneci CLI at {geneci_bin}"
@@ -108,31 +109,36 @@ def test_geneci_cli_native_grassmannian_techniques(tmp_path):
             "--technique",
             "GR_QSCGRN",
             "--technique",
-            "QCI_OSID",
+            "GR_QCI_OSID",
             "--technique",
-            "GRASSMANN_DREAM",
+            "GR_DREAM",
             "--technique",
-            "GRASSMANN_LOOP",
+            "GR_LOOP",
             "--technique",
-            "GRASSMANN_VRC17A",
+            "GR_VRC_17A",
             "--technique",
-            "GRASSMANN_PRODUCT",
+            "GR_PRODUCT_C",
             "--output-dir",
             str(tmp_path),
         ],
         capture_output=True,
         text=True,
-        check=True,
+        check=False,
     )
-    assert "native Grassmannian" in proc.stdout
+    assert proc.returncode == 0, (
+        f"GENECI command exited with status {proc.returncode}\n"
+        f"stdout:\n{proc.stdout}\n"
+        f"stderr:\n{proc.stderr}"
+    )
+    assert "GR_technique" in proc.stdout
     lists_dir = tmp_path / "input" / "lists"
     for tech in (
         "GR_QSCGRN",
-        "QCI_OSID",
-        "GRASSMANN_DREAM",
-        "GRASSMANN_LOOP",
-        "GRASSMANN_VRC17A",
-        "GRASSMANN_PRODUCT",
+        "GR_QCI_OSID",
+        "GR_DREAM",
+        "GR_LOOP",
+        "GR_VRC_17A",
+        "GR_PRODUCT_C",
     ):
         out_csv = lists_dir / f"GRN_{tech}.csv"
         assert out_csv.exists()

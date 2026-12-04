@@ -34,3 +34,6 @@
 [submodule "src/cudaq-qec"]
 	path = src/cudaq-qec
 	url = https://github.com/westurner/cudaq-qec
+[submodule "src/geneci"]
+	path = src/geneci
+	url = https://github.com/westurner/GENECI

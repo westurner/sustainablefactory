@@ -287,7 +287,6 @@ src/cheri-cva6/
 src/core-v-cores/
 src/cva6-cheri/
 src/dsport/
-src/geneci/
 src/gitchangelogger/
 src/ibex/
 src/kicad-happy/

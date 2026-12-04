@@ -534,3 +534,41 @@ bio_qci_all:
 	cd src/signals && lake build Signals.Bio
 	cd src/signals/numerical_adapter && cargo test --release --test bio_qci_check_figures --test bio_qci_06_check_figures --test bio_qci_unification_check_figures
 	pytest -v $(BIO_QCI_PYTESTS)
+
+bio_qci_paper:
+	# 1. Lean 4 formal verification (Signals.Bio, Signals.SatoGrassmannian.MetaplecticTautochrone, Signals.Pending)
+	cd src/signals && lake build Signals.Bio Signals.SatoGrassmannian.MetaplecticTautochrone Signals.Pending
+	cd ../..
+
+	# 2. Rust/PyO3 native tests (hdf5-pure + columnar Vortex/Arrow + GrQscGRN + VRC/Model 17a + SuperradiantBio + WGSL)
+	cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --features "hdf5 vortex" bio::
+	cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --features "hdf5 vortex" --test tautochrone_golden_regression
+	(cd src/signals/numerical_adapter && TMPDIR=/workspaces/sustainablefactory/.tmp \
+	maturin develop --release --features "extension-module hdf5 vortex")
+
+	# 3. Extract DREAM3, DREAM4, and DREAM5 open-access datasets via GENECI (Zenodo 13940397 & 17854236)
+	geneci extract-data expression-data --database DREAM3 --database DREAM4 --database DREAM5 --output-dir .tmp/dream_data
+
+	# 4. Run GENECI natively with all canonical GR_* Grassmannian techniques (no Docker required)
+	geneci infer-network --expression-data src/geneci/examples/input.csv \
+	--technique GR_QSCGRN --technique GR_QCI_OSID --technique GR_DREAM --technique GR_LOOP \
+	--technique GR_VRC_17A --technique GR_PRODUCT_C --technique GR_ONLINE_HEDGE --technique GR_ONLINE_JEFFREY \
+	--output-dir .tmp/geneci_out
+
+	# 5. Full Python pytest validation (28,208-cell QuantumGRN, MADNESS HDF5/Vortex, SuperradiantBio,
+	#    DREAM3/4/5 tie-invariant AUROC/AUPR, CausalBench/BEELINE/STREAMLINE/BEELINE-KGC, & Online/Active GR_*)
+	pytest -v \
+		tests/test_rust_gr_qscgrn_and_madness_io.py \
+		tests/test_bio_qci_superradiance.py \
+		tests/test_dream345_and_geneci.py \
+		tests/test_trajectories_graphrag_kgc_metrics.py \
+		tests/test_online_grassmann_grn.py
+
+	# 6. WebGPU / TypeScript coupled MetaplecticTautochrone + GKSL Mpemba chaperonin Vitest suite
+	npx vitest run --config /dev/null web/components/__tests__/TautochroneBpmRunner.test.ts
+
+	# 7. Regenerate Sections 2.2, 2.3, 8, and 9.5 summary tables via the named argparse CLI
+	python3 -m sustainablefactory.bio.benchmark_cli --suite all --markdown --json-out .tmp/paper2-tables.json
+	# Or run individual suites: --suite {dream3,dream4,dream5,streamline,kgc,online}
+	python3 -m sustainablefactory.bio.benchmark_cli --suite streamline --markdown
+	python3 -m sustainablefactory.bio.benchmark_cli --suite kgc --markdown

@@ -1,6 +1,6 @@
 """
 Native Python adapter integrating our Grassmannian GRN algorithms (`GR_QSCGRN`,
-`QCI_OSID`, and `GRASSMANN_DREAM`) directly into `GENECI` (`src/geneci/`)
+`GR_QCI_OSID`, and `GR_DREAM`) directly into `GENECI` (`src/geneci/`)
 without requiring Docker containers.
 
 Input format (GENECI convention):
@@ -36,16 +36,9 @@ CANONICAL_GR_TECHNIQUES = (
     "GR_ONLINE_JEFFREY",
 )
 
-# Backward-compatible legacy aliases -> canonical GR_* names
-LEGACY_GR_ALIASES = {
-    "QCI_OSID": "GR_QCI_OSID",
-    "GRASSMANN_DREAM": "GR_DREAM",
-    "GRASSMANN_LOOP": "GR_LOOP",
-    "GRASSMANN_VRC17A": "GR_VRC_17A",
-    "GRASSMANN_PRODUCT": "GR_PRODUCT_C",
+GRASSMANN_GENECI_TECHNIQUES = {
+    technique: technique for technique in CANONICAL_GR_TECHNIQUES
 }
-
-GRASSMANN_GENECI_TECHNIQUES = CANONICAL_GR_TECHNIQUES + tuple(LEGACY_GR_ALIASES.keys())
 
 
 def infer_geneci_network(
@@ -59,11 +52,11 @@ def infer_geneci_network(
     (rows = genes, columns = samples) and writes `output_dir/lists/GRN_<TECHNIQUE>.csv`.
     """
     tech_raw = technique.upper()
-    if tech_raw not in GRASSMANN_GENECI_TECHNIQUES:
+    tech = GRASSMANN_GENECI_TECHNIQUES.get(tech_raw)
+    if tech is None:
         raise ValueError(
             f"Unsupported Grassmannian technique {technique!r}; expected one of {GRASSMANN_GENECI_TECHNIQUES}"
         )
-    tech = LEGACY_GR_ALIASES.get(tech_raw, tech_raw)
 
     df = pd.read_csv(expression_csv, index_col=0)
     genes = [str(g) for g in df.index]

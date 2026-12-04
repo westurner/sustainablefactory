@@ -72,7 +72,12 @@ def test_geneci_canonical_gr_star_cli_names(tmp_path):
     for t in canonical:
         cmd.extend(["--technique", t])
     cmd.extend(["--output-dir", str(tmp_path)])
-    subprocess.run(cmd, capture_output=True, text=True, check=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, (
+        f"GENECI command exited with status {proc.returncode}\n"
+        f"stdout:\n{proc.stdout}\n"
+        f"stderr:\n{proc.stderr}"
+    )
     for t in canonical:
         out_csv = tmp_path / "input" / "lists" / f"GRN_{t}.csv"
         assert out_csv.exists() and len(out_csv.read_text(encoding="utf-8").splitlines()) > 0

@@ -72,7 +72,7 @@ By porting `GrQscGRN` and `EpigeneticGrQscGRN` to `signals_numerical_adapter::bi
 
 ### 2.3 Real-World Validation Across `DREAM3`, `DREAM4`, and Genome-Scale `DREAM5` Benchmarks & `GENECI` Integration
 
-To validate our Grassmannian GRN stack on standardized community benchmarks beyond single-cell `QuantumGRN`, we integrated our native Python/Rust algorithms (`GR_QSCGRN`, `QCI_OSID`, and `GRASSMANN_DREAM`) directly into `GENECI` (`src/geneci/`, {cite:p}`seguraortiz2023geneci`) with open-access Zenodo extraction (`geneci extract-data --database DREAM3|DREAM4|DREAM5` backed by Zenodo `13940397` and `17854236`), and solved all three DREAM challenges ({cite:p}`marbach2010revealing,schaffter2011genenetweaver,marbach2012wisdom`) via `sustainablefactory/bio/dream_grassmann_grn.py` (audited in `tests/test_dream345_and_geneci.py`):
+To validate our Grassmannian GRN stack on standardized community benchmarks beyond single-cell `QuantumGRN`, we integrated our native Python/Rust algorithms (`GR_QSCGRN`, `GR_QCI_OSID`, and `GR_DREAM`) directly into `GENECI` (`src/geneci/`, {cite:p}`seguraortiz2023geneci`) with open-access Zenodo extraction (`geneci extract-data --database DREAM3|DREAM4|DREAM5` backed by Zenodo `13940397` and `17854236`), and solved all three DREAM challenges ({cite:p}`marbach2010revealing,schaffter2011genenetweaver,marbach2012wisdom`) via `sustainablefactory/bio/dream_grassmann_grn.py` (audited in `tests/test_dream345_and_geneci.py`):
 
 | Challenge & Network | Genes ($n$) | Candidate TFs | Gold Edges | Measured AUROC | Measured AUPR | Wall Time (ms) | Notes / Reference Benchmark |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -93,7 +93,7 @@ To validate our Grassmannian GRN stack on standardized community benchmarks beyo
 | **`DREAM5` `Network4` (*S. cerevisiae*)** | **`5,950`** | `333` | `3,940` | **`0.5863`** | **`0.0260`** | **`948.23`** | Exceeds DREAM5 yeast consensus AUROC (`0.52–0.54`) in `< 1.0 s` |
 | **`DREAM5` Mean (3 scored genome-scale)** | `4,034.7` | `287.3` | `3,339.3` | **`0.6937`** | **`0.1426`** | **`1,140.18`** | Official TF-only descending submission schema verified |
 
-**`GENECI` Native Integration (`src/geneci/`):** Running `geneci infer-network --expression-data src/geneci/examples/input.csv --technique GR_QSCGRN --technique QCI_OSID --technique GRASSMANN_DREAM --technique GRASSMANN_LOOP` executes natively in Python/Rust without Docker in `3.3–10.1 ms` per technique and emits standard headerless `lists/GRN_<TECHNIQUE>.csv` confidence files ready for `GENECI` evolutionary ensemble optimization (`optimize-ensemble`).
+**`GENECI` Native Integration (`src/geneci/`):** Running `geneci infer-network --expression-data src/geneci/examples/input.csv --technique GR_QSCGRN --technique GR_QCI_OSID --technique GR_DREAM --technique GR_LOOP` executes natively in Python/Rust without Docker in `3.3–10.1 ms` per technique and emits standard headerless `lists/GRN_<TECHNIQUE>.csv` confidence files ready for `GENECI` evolutionary ensemble optimization (`optimize-ensemble`).
 
 #### Loop-Scattering & Nonlinear Fusion Ablation (`DRM-LOOP-1`–`DRM-LOOP-5`)
 
@@ -107,8 +107,8 @@ Applying the verified loop-scattering mechanisms from `src/signals`—native Rus
 | **`DREAM4` `DRM-VRC` (`VRC` Signed IFFL Cut + Model `17a` Entire Damping)** | **`0.8580`** | `0.4004` | **`+0.0272` AUROC** (new high) | Pole-free `S*exp(-gamma*S^2)` + signed `VRC` IFFL protection at $x_X = -1$ |
 | **`DREAM5` Baseline (`109a1b8b`, Net1/Net3/Net4)** | `0.6937` | `0.1426` | — | Pearson CLR + TF Ridge + `QCI-OSID` chip perturbations |
 | **`DREAM5` Full `DRM-LOOP` (+ Bass–Ihara + Gaussian-Copula `MI-CLR`)** | **`0.6944`** | **`0.1438`** | `Net1`: `0.8061`, `Net3` *E. coli*: **`0.7011`** (`+0.0099`) | Bass–Ihara non-backtracking hub damping adds `+0.010–0.015` AUROC over unnormalized MI-CLR (`0.43–1.23 s`/net) |
-| **`DREAM5` `DRM-VRC` (+ Winsorized Model `17a` 4-Point Ursell Cumulant)** | `0.6918` | `0.1435` | `Net1`: `0.8060` / `0.2903` AUPR (`+0.0017` AUPR) | Correlation-gated Winsorized `u_4` boosts in-silico `Net1` AUPR to `0.2903` (matching `GENIE3` `0.291`); `GENECI` `GRASSMANN_VRC17A` verified |
-| **`DREAM5` `DRM-PROD` (Product-Grassmannian $X=L+S$ + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3,n)$ Synergy, **strict tie-invariant** `sklearn.metrics`)** | `0.6766` | **`0.1458`** | `Net3` *E. coli* AUPR: **`0.1379`** (`+20.4%`); `Net4` yeast: **`0.5598` / `0.0278`** (beats published yeast consensus `0.52–0.54` / `0.021–0.025`) | Caught and fixed `mergesort` tied-zero ROC bias by switching `compute_auroc_aupr` to exact tie-invariant `roc_auc_score` / `average_precision_score`; `GENECI` `GRASSMANN_PRODUCT` verified |
+| **`DREAM5` `DRM-VRC` (+ Winsorized Model `17a` 4-Point Ursell Cumulant)** | `0.6918` | `0.1435` | `Net1`: `0.8060` / `0.2903` AUPR (`+0.0017` AUPR) | Correlation-gated Winsorized `u_4` boosts in-silico `Net1` AUPR to `0.2903` (matching `GENIE3` `0.291`); `GENECI` `GR_VRC_17A` verified |
+| **`DREAM5` `DRM-PROD` (Product-Grassmannian $X=L+S$ + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3,n)$ Synergy, **strict tie-invariant** `sklearn.metrics`)** | `0.6766` | **`0.1458`** | `Net3` *E. coli* AUPR: **`0.1379`** (`+20.4%`); `Net4` yeast: **`0.5598` / `0.0278`** (beats published yeast consensus `0.52–0.54` / `0.021–0.025`) | Caught and fixed `mergesort` tied-zero ROC bias by switching `compute_auroc_aupr` to exact tie-invariant `roc_auc_score` / `average_precision_score`; `GENECI` `GR_PRODUCT_C` verified |
 
 ---
 
@@ -229,7 +229,7 @@ unifies **distance and statistical sensitivity** (the real symmetric Fubini–St
 | **2. Quantum Cramér–Rao Bound (`QCRB`) & Optimal Sensitivity** | `BIO-QCI-02` (`QciOsidGrnEngine`), `BIO-QCI-06` (`MoirePolaritonGr26` + ENZ Maxwell–Bloch), `BIO-QCI-10` (Perturb-seq DPP) | Sets the exact variance floor $\operatorname{Var}(\hat{\theta}) \ge (4 M g^{\mathrm{FS}}(\theta))^{-1}$; transverse QFIM Hessian detects zero-information probe saturation | `BIO-QCI-06` ENZ boost lifts low-$f_\beta = 0.02$ Fisher sensitivity into strong coupling ($C_{\mathrm{ENZ}} > 30$); `BIO-QCI-10` halts automatically at $m = k = 4$ |
 | **3. Thermodynamic Speed Limits & Minimal Reprogramming Work** | `BIO-QCI-04` (Mpemba folding), `BIO-QCI-12` (Landauer–Bures), `InferenceThermodynamicCycleContract` (`Signals.Pending`) | Bounds minimal finite-time dissipation by the Fubini–Study geodesic length: $\Delta W_{\mathrm{Bures}} = \frac{\hbar\mathcal{L}_{\mathrm{QFIM}}^2}{4\tau_{\mathrm{step}}} = \frac{\hbar\mathcal{L}_{\mathrm{FS}}^2}{\tau_{\mathrm{step}}} \ge 0$ | Formally discharged in Lean 4 inside `BioQciComputationalVerificationCertificate.verified`, enforcing closed-cycle Second Law ($Q_{\mathrm{closed}} \ge k_B T \ln 2 \cdot N_{\mathrm{bits}} > 0$) |
 | **4. Symplectic Partner: Non-Abelian Berry Curvature $\Omega_{\mu\nu}$** | `BIO-QCI-11` (`G-TBC` cell-fate bifurcations in `unification_benchmarks.rs`) | Extracts $\Omega_{\mu\nu} = -2\operatorname{Im} Q_{\mu\nu}$, the exact imaginary Kähler partner of $g_{\mu\nu}^{\mathrm{FS}}$, to detect topological tipping points | Locates EMT / cell-fate bifurcations within $\Delta t < 0.05$ with exact $U(k)$ gauge invariance (`< 1e-12`) |
-| **5. Product-Grassmannian Metric Splitting ($g^{\mathrm{FS}}_{\mathrm{chip}} \oplus g^{\mathrm{FS}}_{\mathrm{gene}}$)** | `DREAM5` (`_product_grassmann_background_and_tfa` in `dream_grassmann_grn.py`, `GENECI` `GRASSMANN_PRODUCT`) | Decomposes $Z = L + S$ on $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})$, removing high-variance non-regulatory stress modes that distort Euclidean/Fisher geometry | Boosts strict tie-invariant DREAM5 *E. coli* (`Net3`) AUPR **`+20.4%`** to `0.1379` and *S. cerevisiae* (`Net4`) to `0.5598` AUROC / `0.0278` AUPR |
+| **5. Product-Grassmannian Metric Splitting ($g^{\mathrm{FS}}_{\mathrm{chip}} \oplus g^{\mathrm{FS}}_{\mathrm{gene}}$)** | `DREAM5` (`_product_grassmann_background_and_tfa` in `dream_grassmann_grn.py`, `GENECI` `GR_PRODUCT_C`) | Decomposes $Z = L + S$ on $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})$, removing high-variance non-regulatory stress modes that distort Euclidean/Fisher geometry | Boosts strict tie-invariant DREAM5 *E. coli* (`Net3`) AUPR **`+20.4%`** to `0.1379` and *S. cerevisiae* (`Net4`) to `0.5598` AUROC / `0.0278` AUPR |
 | **6. Kähler Isometry of Metaplectic Tautochrone Propagation** | `TSB-1`–`TSB-7` (`MetaplecticTautochrone.lean`), `BIO-QCI-16` (`gksl_mpemba.wgsl`) | Quarter-period unitary conjugation (`finiteRankDet_tautochrone_conj_eq`) preserves both $g_{\mu\nu}^{\mathrm{FS}}$ and $\Omega_{\mu\nu}$ identically | Eliminates arrival jitter (`4.90e-17`) and preserves Fisher information across both soliton-bus focusing and chaperonin cavity collapse |
 
 ---
@@ -370,11 +370,11 @@ To unify all Grassmannian algorithms across `GENECI` (`src/geneci/geneci/main.py
 | Canonical `GR_*` Name | Legacy `GENECI` Alias | Mode | Core Mathematical Mechanism & Owning Module |
 | :--- | :--- | :--- | :--- |
 | **`GR_QSCGRN`** | `GR_QSCGRN` | Hybrid One-Shot + QFIM | Rank-$k$ $\mathrm{Gr}_{\mathbb{C}}(k, n)$ `QCI-OSID` + 25-step QFIM QNG (`RustGrQscGRN`, `gr_qscgrn.rs`) |
-| **`GR_QCI_OSID`** | `QCI_OSID` | Pure One-Shot | Zero-One Law $m \ge k$ perturbation identification + resolvent deconvolution (`qci_osid_grn.rs`, `geneci_adapter.py`) |
-| **`GR_DREAM`** | `GRASSMANN_DREAM` | Batch Multi-Modal | `QCI-OSID` + CLR + `RustGrQscGRN` baseline (`dream_grassmann_grn.py`) |
-| **`GR_LOOP`** | `GRASSMANN_LOOP` | Batch Loop-Scattering | Signed Dyson–Barzel silencing + 1-loop Plabic cut + Bass–Ihara `MI-CLR` + `dynGENIE3_ET` (`gr_qscgrn.rs`, `dream_grassmann_grn.py`) |
-| **`GR_VRC_17A`** | `GRASSMANN_VRC17A` | Batch Pole-Free `VRC` | Extended Plabic (`VRC`) signed IFFL-preserving cut + Model `17a` $S e^{-\gamma S^2}$ damping + 4-pt Ursell cumulant (`gr_qscgrn.rs`) |
-| **`GR_PRODUCT_C`** | `GRASSMANN_PRODUCT` | Batch Product-$\mathrm{Gr}_{\mathbb{C}}$ | $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{C}}(k_g, N_{\mathrm{genes}})$ $Z=L+S$ + $\mathrm{Gr}_{\mathbb{C}}$ Hermite-2 ridge + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3, n)$ synergy |
+| **`GR_QCI_OSID`** | `GR_QCI_OSID` | Pure One-Shot | Zero-One Law $m \ge k$ perturbation identification + resolvent deconvolution (`qci_osid_grn.rs`, `geneci_adapter.py`) |
+| **`GR_DREAM`** | `GR_DREAM` | Batch Multi-Modal | `QCI-OSID` + CLR + `RustGrQscGRN` baseline (`dream_grassmann_grn.py`) |
+| **`GR_LOOP`** | `GR_LOOP` | Batch Loop-Scattering | Signed Dyson–Barzel silencing + 1-loop Plabic cut + Bass–Ihara `MI-CLR` + `dynGENIE3_ET` (`gr_qscgrn.rs`, `dream_grassmann_grn.py`) |
+| **`GR_VRC_17A`** | `GR_VRC_17A` | Batch Pole-Free `VRC` | Extended Plabic (`VRC`) signed IFFL-preserving cut + Model `17a` $S e^{-\gamma S^2}$ damping + 4-pt Ursell cumulant (`gr_qscgrn.rs`) |
+| **`GR_PRODUCT_C`** | `GR_PRODUCT_C` | Batch Product-$\mathrm{Gr}_{\mathbb{C}}$ | $\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{C}}(k_g, N_{\mathrm{genes}})$ $Z=L+S$ + $\mathrm{Gr}_{\mathbb{C}}$ Hermite-2 ridge + Latent `TFA` + $\mathrm{Gr}_{\mathbb{R}}(3, n)$ synergy |
 | **`GR_BUNDLE_KGC`** | — | Batch Tautological Bundle | $\pi : \mathcal{T} \to \mathrm{Gr}(k, n)$ bounded chordal + fiber incidence + QCI Semantic GraphRAG (`TautologicalBundleKgcRanker`) |
 | **`GR_ONLINE_HEDGE`** | — | Online Self-Supervised | Streaming multiplicative-weights Hedge ensemble over self-supervised held-out prediction loss (`online_grassmann_grn.py`) |
 | **`GR_ACTIVE_DPP`** | — | Online Active Design | Sequential QFIM uncertainty + Slavnov–Gram DPP knockout/probe selector (`online_grassmann_grn.py`) |
@@ -398,7 +398,7 @@ All four online/active modules were benchmarked on real `DREAM4` (`insilico_size
 
 ## 10. Reproducible Commands to Generate Tables & Validate Results
 
-All benchmark tables, parity checks, and regression gates in Sections 1–9 are reproduced deterministically from the repository root with the commands below:
+All benchmark tables, parity checks, and regression gates in Sections 1–9 are reproduced deterministically from the repository root with the commands below which can also be run with `make bio_qci_paper`:
 
 ```bash
 # 1. Lean 4 formal verification (Signals.Bio, Signals.SatoGrassmannian.MetaplecticTautochrone, Signals.Pending)
