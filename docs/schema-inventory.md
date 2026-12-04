@@ -2982,7 +2982,7 @@ iof-constr:InformationContentEntity a owl:Class ;
         - **odrl**: [http://www.w3.org/ns/odrl/2/](http://www.w3.org/ns/odrl/2/) (Local: `odrl/odrl.ttl`)
         - **ogc-cat**: [urn:ogc:defs/catalogs/](urn:ogc:defs/catalogs/) (Local: `ogc-cat/ogc-cat.ttl`)
         - **orc**: [https://orcid.org/](https://orcid.org/) (Local: `orc/orc.ttl`)
-        - **orcidorg**: [ttps://orcid.org/](ttps://orcid.org/) (Local: `orcidorg/orcidorg.ttl`)
+        - **orcidorg**: [https://orcid.org/](https://orcid.org/) (Local: `orcidorg/orcidorg.ttl`)
         - **org**: [http://www.w3.org/ns/org#](http://www.w3.org/ns/org#) (Local: `org/org.ttl`)
         - **prez**: [https://prez.dev/](https://prez.dev/) (Local: `prez/prez.ttl`)
         - **prof**: [http://www.w3.org/ns/dx/prof/](http://www.w3.org/ns/dx/prof/) (Local: `prof/prof.ttl`)
