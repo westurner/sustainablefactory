@@ -95,7 +95,7 @@ def test_dream5_genome_scale_networks_and_submission_schema(dream_dirs, tmp_path
 def test_geneci_cli_native_grassmannian_techniques(tmp_path):
     """Runs `geneci infer-network` with GR_QSCGRN, QCI_OSID, and GRASSMANN_DREAM."""
     geneci_bin = Path(sys.executable).parent / "geneci"
-    input_csv = REPO_ROOT / "src" / "geneci" / "examples" / "input.csv"
+    input_csv = REPO_ROOT / "tests" / "data" / "geneci" / "input.csv"
     assert geneci_bin.exists(), f"Missing geneci CLI at {geneci_bin}"
     assert input_csv.exists(), f"Missing GENECI example CSV at {input_csv}"
 
