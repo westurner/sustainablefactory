@@ -1,22 +1,135 @@
 # Sustainable Factory
 
-Modeling sustainable factory processes with Linked Data and MyST Markdown.
-
-## Overview
-This project parses industrial process descriptions (stored as MyST Markdown and JSON chat exports) and converts them into a structured graph linked data representation using the [Industrial Ontologies Foundry (IOF)](https://spec.industrialontologies.org/) core schema.
+Modeling sustainable processes, products, and mechanics
+with Lean, Rust, Python, Typescript, WASM,
+MyST Markdown, LaTex for math and physics, and Linked Data.
 
 ## Research and Evidence Workflow
 
 Chat-derived physics and engineering work follows an explicit evidence
-boundary. Use the [research evidence triage skill](https://github.com/westurner/sustainablefactory/blob/main/.agents/skills/research-evidence-triage/SKILL.md)
-to search and cite source chats, then use the [Signals evidence modeling skill](https://github.com/westurner/sustainablefactory/blob/main/.agents/skills/signals-evidence-modeling/SKILL.md)
-to decide whether a result belongs in verified Lean Signals, `Signals.Pending`,
-the process/RDF catalog, or an exclusions list. The [chat physics catalog](chat-physics-catalog.md)
+boundary.
+Use the [research evidence triage skill](https://github.com/westurner/sustainablefactory/blob/main/.agents/skills/research-evidence-triage/SKILL.md) to search and cite source chats,
+then use the [Signals evidence modeling skill](https://github.com/westurner/sustainablefactory/blob/main/.agents/skills/signals-evidence-modeling/SKILL.md) to decide whether a result belongs in verified Lean Signals, `Signals.Pending`,
+the process/RDF catalog,
+or an exclusions list. The [chat physics catalog](chat-physics-catalog.md)
 shows the current applications, processes, products, evidence status, and
-recommended model updates. See [AGENTS.md](https://github.com/westurner/sustainablefactory/blob/main/AGENTS.md) for project-wide
+recommended model updates.
+
+See [AGENTS.md](https://github.com/westurner/sustainablefactory/blob/main/AGENTS.md) for project-wide
 boundaries and validation commands.
 
-## Features
+
+## Directory Structure
+
+Here is a brief overview of the top-level directories in this workspace:
+
+- **`AGENTS.md`**: **AI** Agent instructions which are loaded at the top of every agent session
+- **`Makefile`**: GNU `make` tasks (`build`, `test`, `docs`,)
+- **`.pre-commit-config.yaml`**: Commands to run before git commit with `pre-commit` or `prek`
+- **`.github/workflows/*.yml`**: GitHub Actions YAML workflow build definitions; commands that run on git push to Github 
+- **`Dockerfile`**: minimal container with Python for Docker, Podman,    TODO
+- **`Dockerfile.e2e`**: E2E end-to-end testing container with Python, Lean (elan), Rust (cargo), Node (npm, vite), playwright, and browsers (what `devcontainer.json` builds with)
+- **`e2etest.sh`**: Build and run Playwright e2e tests (locally or in a container)
+- **`playwrightbrowser.sh`**: Launch Playwright-downloaded browsers (Chromium, Firefox, WebKit)
+- **`.devcontainer/devcontainer.json`**: Devcontainer that works with GitHub Codespaces and other IDEs
+  - [Open in GitHub Codespaces](https://codespaces.new/westurner/sustainablefactory)
+- **`.devcontainer/gpu-podman/devcontainer.json`**: Installs CUDAQ and CUDA toolkit (hundreds of MB)
+- **`pyproject.toml`**: Python `sustainablefactory` `sfcli` package manifest
+- **`requirements.txt`**: Python software requirements to install with uv or pip
+- .
+- **`package.json`**: JS `sustainablefactory` package manifest
+- **`vitest.config.js`**: configuration for `vitest` (vite)
+- **`vite.docs.config.js`**: configuration for `npm run dev` (to serve the docs in `docs/_build/html` locally)
+- .
+- **`data/`**: Raw input data
+- **`docs/`**: Sphinx documentation source files, configuration, and generated HTML builds.
+- **`docs/_toc.yml`**: list of documents to build with the docs
+- **`docs/index.md`**: `/index.html` of the documentation source
+- **`docs/*-plan.md`**: **Sustainablefactory plans**
+- **`docs/*-paper.md`**: **Sustainablefactory papers**; `ScholarlyArticle`
+- **`data/chats/`**: Interactive chat exports (Markdown, JSON, TXT)
+- **`docs/chats/`**: Interactive chat exports formatted for Sphinx in MyST Markdown with `transform_md`
+- **`web/`**: Sphinx documentation source files, configuration, and generated HTML builds.
+- **`web/components/`**: React components and libraries in TypeScript and TSX
+- **`web/shaders/`**: WebGL Shaders (`.wgsl`) in WGSL
+- **`src/signals/numerical_adapter/src/shaders/`**: WebGL Shaders (`.wgsl`) in WGSL
+- **`src/particlewavefluid`**: simulator web UI built with React components, ThreeJS, NextJS
+
+- **`schema/`**: Sustainablefactory schema: RDFS vocabularies, OWL, the `sustainable-factory.ttl` schema
+- **`schema/{vf,iof,  TODO emmo  }`**:   TODO TODO
+- **`schema/sustainable-factory.ttl`**: 
+- **`schema.py`**: Python headers for all schema in `schema_inventory.json` generated by `schematool` 
+- **`schema_inventory.json`**: Schema manifest updated by `schematool`
+- **`schema_inventory_full.json`**: Schema manifest updated by `schematool`
+- **`src/all_processes.ttl`**: 
+
+- **`sustainablefactory/`**: The core Python package providing parsing logic, knowledge graph generation, and RDF extraction features.
+- **`sustainablefactory/*.py`**:
+- **`sustainablefactory/bio/`**:
+- **`src/`**: Supplementary source code utilities like `schematool` and `transform_md`, subrepos
+- **`src/schematool/`**: 
+- **`src/signals/`**: *signals library* (Lean, Rust, Python, WGSL, LaTeX)
+- **`src/signals/*.lean`**:
+- **`src/signals/**/*.lean`**:
+- **`src/signals/Signals.lean`**:
+- **`src/signals/SignalsTests.lean`**:
+- **`src/signals/SignalsPending.lean`**:
+- **`src/signals/SignalsPendingTests.lean`**:
+- **`src/signals/Signals/`**:
+- **`src/signals/Signals/Pending.lean`**:
+- **`src/signals/Signals/Bio/`**: 
+- **`src/signals/Signals/NavierStokes/`**: 
+- **`src/signals/Signals/SatoGrassmannian/`**: 
+- **`src/signals/Signals/QuantumGravity/`**: 
+- **`src/signals/data/`**: 
+- **`src/signals/kicad/`**: 
+- **`src/signals/kicad/semi_dirac/`**:  TODO: rename this folder name and refs in docs/*-paper.md too
+- **`src/signals/blueprint/src/content.tex`**: 
+- **`src/signals/numerical_adapter/`**: Python signals `numerical_adapter`: `import signals_numerical_adapter as sna`
+- **`src/signals/numerical_adapter/docs/`**:
+- **`src/signals/numerical_adapter/src/`**: Rust `signals-numerical-adapter`
+- **`src/signals/numerical_adapter/src/*.rs`**: Rust source code
+- **`src/tequila`**: fork of tequilahub/tequila to add `signals` Quantum Circuit and Quantum Chemistry simulators
+- **`src/cudaq-algorithms`**: fork of NVIDIA/cudaq-algorithms to add `signals` library -like implementation
+- **`src/cudaq-qec`**: fork of NVIDIA/cudaq-qec to add `signals` library -like implementation
+- **`src/geneci`**: fork of AdrianSeguraOrtiz/geneci for paper # TODO
+- **`src/madness`**: fork of M-A-D-N-E-S-S/madness (C++) for paper # TODO
+- **`tests/`**: Unit testing suite with `pytest` tests, mocks, parametrization
+- **`tests/data/`**: 
+- **`tests/test_*.py`**: sustainablefactory Python tests
+- **`tools/`**: Standalone helper scripts, such as data aggregation utilities and RDF-to-Mermaid conversions.
+- .
+- **`docs/_static/mathjax`**:
+- **`src/transform_md/`**: 
+- **`src/sphinxcontrib-mcp/`**: Sphinx extension to add MCP to Sphinx `docs/`
+- **`src/sphinxcontrib-webmcp/`**: Sphinx extension to add WebMCP to Sphinx `docs/`
+- **`sustainablefactory/sphinx_yaml_toc.py`**:
+- **`sustainablefactory/docindex_impl.py`**:
+- **`sustainablefactory/searchtools.py`**:
+- **`src/wrd-sphinx-theme/`**: Sphinx theme (branch that GitHub Actions workflow builds the docs with)
+- **`src/wrd_sphinx_theme/`**: Sphinx theme edits should be done on this clone
+- **`docs/_build/html/`**: Sphinx `html` build output including `index.html` for the docs
+
+## Development Tasks
+
+A `Makefile` is included to streamline common tasks:
+
+- `make test` / `make pytest`: Run unit tests and generate a coverage report.
+- `make build`: Perform full pipeline generation (aggregates data, transforms markdown to docs, and builds HTML pages).
+- `make docs`: Builds HTML documentation using Sphinx and MyST-parser.
+- `make aggregate_data`: Runs data aggregation tools to process technical features.
+- `make serve`: Serves the documentation using a local Python HTTP server.
+- `make signals_build`: Builds the Lean 4 `Signals`, `SignalsTests`, `SignalsPending`, and `SignalsPendingTests` targets in [`src/signals/`](https://github.com/westurner/sustainablefactory/blob/main/src/signals/README.md).
+
+
+## `sfcli`
+
+### Overview
+The sustainablefactory `sfcli` CLI utility
+parses industrial process descriptions (stored as MyST Markdown and JSON chat exports) and converts them into a structured graph linked data representation using the [Industrial Ontologies Foundry (IOF)](https://spec.industrialontologies.org/) core schema.
+
+
+### Features
 - **MyST Markdown & JSON Parser**: Extracts process steps, properties, equipment, materials, cost figures, metrics, and source citations.
 - **Linked Data**
   - RDFS
@@ -26,7 +139,7 @@ boundaries and validation commands.
 - **Mermaid Integration**: Visualizes process flows directly from documentation.
 - **Sphinx Documentation**: High-quality HTML output with integrated diagrams.
 
-## Installation
+### Installation
 
 Prerequisites: Python 3.11+.
 
@@ -35,7 +148,7 @@ Prerequisites: Python 3.11+.
 pip install -e .
 ```
 
-## CLI Reference (`sfcli`)
+### Usage (`sfcli`)
 
 The project provides the `sfcli` tool line for data extraction and conversion:
 
@@ -56,7 +169,7 @@ The project provides the `sfcli` tool line for data extraction and conversion:
   sfcli info
   ```
 
-## Search Indexing (`docindex`)
+### Search Indexing (`docindex`)
 
 The project includes an indexer and search library (`docindex`) under `src/` to index sphinx documentation and chat logs:
 - **Default backend**: `oxirs` (RDF/SPARQL using `pyoxigraph` store).
@@ -71,29 +184,6 @@ docindex index-chats --source data/chats/
 # Index Sphinx HTML atomically
 docindex index-html --source docs/_build/html --backend oxirs,milli
 ```
-
-## Directory Structure
-
-Here is a brief overview of the top-level directories in this workspace:
-
-- **`data/`**: Raw input data, including interactive chat exports (Markdown and JSON) describing sustainable processes.
-- **`docs/`**: Sphinx documentation source files, configuration, and generated HTML builds.
-- **`schema/`**: Foundational Industrial Ontologies Foundry (IOF) RDF schemas, ontologies, and the core `sustainable-factory.ttl` schema.
-- **`src/`**: Supplementary source code utilities like `schematool` and `transform_md`.
-- **`sustainablefactory/`**: The core Python package providing parsing logic, knowledge graph generation, and RDF extraction features.
-- **`tests/`**: Unit testing suite using `pytest`.
-- **`tools/`**: Standalone helper scripts, such as data aggregation utilities and RDF-to-Mermaid conversions.
-
-## Development Tasks
-
-A `Makefile` is included to streamline common tasks:
-
-- `make test` / `make pytest`: Run unit tests and generate a coverage report.
-- `make build`: Perform full pipeline generation (aggregates data, transforms markdown to docs, and builds HTML pages).
-- `make docs`: Builds HTML documentation using Sphinx and MyST-parser.
-- `make aggregate_data`: Runs data aggregation tools to process technical features.
-- `make serve`: Serves the documentation using a local Python HTTP server.
-- `make signals_build`: Builds the Lean 4 `Signals`, `SignalsTests`, `SignalsPending`, and `SignalsPendingTests` targets in [`src/signals/`](https://github.com/westurner/sustainablefactory/blob/main/src/signals/README.md).
 
 ## Formal Verification & Simulation (`src/signals/`)
 
