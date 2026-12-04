@@ -1181,7 +1181,7 @@ ast-based,AST-based,./docs/chats/IQ-Sampling-for-Signal-Phase.myst.md,14937
 ast-based,AST-based,./docs/chats/IQ-Sampling-for-Signal-Phase.myst.md,14962
 astm-standard,ASTM-standard,"./docs/chats/_Sustainable Composites_ Energy, Processing, Costs .chatexport_abc1.md",4041
 astm-standard,ASTM-standard,"./docs/chats/_Sustainable Composites_ Energy, Processing, Costs .myst.md",3407
-atb-bremen,ATB-Bremen,./docs/visualization.md,710
+atb-bremen,ATB-Bremen,./docs/schema-inventory.md,710
 atex-rated,ATEX-rated,./docs/chats/_Step-Feeder-SOTA-Innovations-&-Applications.chatexport_abc1.md,317
 atex-rated,ATEX-rated,./docs/chats/_Step-Feeder-SOTA-Innovations-&-Applications.myst.md,302
 ath-loaded,ATH-loaded,./docs/chats/_Carbon Cables_ Method vs. Application .chatexport_abc1.md,6930
@@ -1958,7 +1958,7 @@ bfo-compliant,BFO-compliant,./docs/chats/Production Process Modeling with RDF-st
 bfo-compliant,BFO-compliant,./docs/chats/Production Process Modeling with RDF-star .myst.md,67
 bfo-compliant,BFO-compliant,./docs/chats/gemini_google-gemini_2026-01-25T18-37-29-0500.chatexport_abc1.md,73
 bfo-compliant,BFO-compliant,./docs/chats/gemini_google-gemini_2026-01-25T18-37-29-0500.myst.md,50
-bfo-ontology,BFO-ontology,./docs/visualization.md,1383
+bfo-ontology,BFO-ontology,./docs/schema-inventory.md,1383
 bio-foundry,BIO-FOUNDRY,"./docs/chats/_Sustainable textiles, outerwear, apparel .chatexport_abc1.md",439
 bio-foundry,BIO-FOUNDRY,"./docs/chats/_Sustainable textiles, outerwear, apparel .chatexport_abc1.md",442
 bio-foundry,BIO-FOUNDRY,"./docs/chats/_Sustainable textiles, outerwear, apparel .chatexport_abc1.md",5298
@@ -6983,7 +6983,7 @@ iof-aligned,IOF-aligned,./docs/chats/explain-white-liquor-for-paper-processing.c
 iof-aligned,IOF-aligned,./docs/chats/explain-white-liquor-for-paper-processing.myst.md,185
 iof-aligned,IOF-aligned,./docs/chats/objective-design-a-5-gallon-bucket-out-of-lignin-vitrimer-optionally-with-lignin-chitin-or-lignin-chitin-hydrophobin-waterproo-2.chatexport_abc1.md,955
 iof-aligned,IOF-aligned,./docs/chats/objective-design-a-5-gallon-bucket-out-of-lignin-vitrimer-optionally-with-lignin-chitin-or-lignin-chitin-hydrophobin-waterproo-2.myst.md,882
-iof-aligned,IOF-aligned,./docs/visualization.md,104
+iof-aligned,IOF-aligned,./docs/schema-inventory.md,104
 iof-compliant,IOF-compliant,./docs/chats/objective-design-a-5-gallon-bucket-out-of-lignin-vitrimer-optionally-with-lignin-chitin-or-lignin-chitin-hydrophobin-waterproo-2.chatexport_abc1.md,327
 iof-compliant,IOF-compliant,./docs/chats/objective-design-a-5-gallon-bucket-out-of-lignin-vitrimer-optionally-with-lignin-chitin-or-lignin-chitin-hydrophobin-waterproo-2.myst.md,223
 iof-mfg,IOF-MFG,./docs/chats/_Piñatex-Pineapple-Leaf-Fiber-Leather .chatexport_abc1.md,674
@@ -10281,8 +10281,8 @@ mil-std,MIL-STD-,./docs/chats/_Aluminum Production_ Electrolytic vs. Plasma  .ch
 mil-std,MIL-STD-,./docs/chats/_Aluminum Production_ Electrolytic vs. Plasma  .myst.md,7642
 mil-std,MIL-STD-,"./docs/chats/_Sustainable textiles, outerwear, apparel .chatexport_abc1.md",7349
 mil-std,MIL-STD-,"./docs/chats/_Sustainable textiles, outerwear, apparel .myst.md",7318
-mil-std,MIL-STD-,./docs/visualization.md,1421
-mil-std,MIL-Std,./docs/visualization.md,1421
+mil-std,MIL-STD-,./docs/schema-inventory.md,1421
+mil-std,MIL-Std,./docs/schema-inventory.md,1421
 mit-derived,MIT-derived,./docs/chats/Green Fluids_ Gear and Heat Pump .chatexport_abc1.md,6513
 mit-derived,MIT-derived,./docs/chats/Green Fluids_ Gear and Heat Pump .chatexport_abc1.md,6566
 mit-derived,MIT-derived,./docs/chats/Green Fluids_ Gear and Heat Pump .myst.md,6341
@@ -17722,9 +17722,9 @@ rdf-star,RDF-star,./docs/cli_reference.md,14
 rdf-star,RDF-star,./docs/glossary.md,52
 rdf-star,RDF-star,./docs/glossary.md,206
 rdf-star,RDF-star,./docs/glossary.md,208
-rdf-star,RDF-star,./docs/visualization.md,18
-rdf-star,RDF-star,./docs/visualization.md,29
-rdf-star,RDF-star,./docs/visualization.md,104
+rdf-star,RDF-star,./docs/schema-inventory.md,18
+rdf-star,RDF-star,./docs/schema-inventory.md,29
+rdf-star,RDF-star,./docs/schema-inventory.md,104
 rdma-capable,RDMA-Capable,./docs/chats/Red and Blue Laser Beam Mixing .chatexport_abc1.md,921
 rdma-capable,RDMA-Capable,./docs/chats/Red and Blue Laser Beam Mixing .chatexport_abc1.md,11508
 rdma-capable,RDMA-capable,./docs/chats/Red and Blue Laser Beam Mixing .chatexport_abc1.md,14084

@@ -1,4 +1,2857 @@
 {
+    "emmo": {
+        "_url": "https://emmo-repo.github.io/emmo/emmo.ttl",
+        "url": "https://w3id.org/emmo#",
+        "sources": [
+            {
+                "path": "emmo/emmo.ttl",
+                "headers_used": {
+                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                },
+                "redirected_to": "https://emmo-repo.github.io/emmo.ttl",
+                "format": "turtle"
+            },
+            {
+                "path": "emmo/emmo.rdf",
+                "format": "rdfxml",
+                "generated": true
+            },
+            {
+                "path": "emmo/emmo.jsonld",
+                "format": "jsonld",
+                "generated": true
+            },
+            {
+                "path": "emmo/emmo.compacted.jsonld",
+                "format": "compacted_jsonld",
+                "generated": true
+            }
+        ],
+        "dependencies": {
+            "brick": {
+                "url": "https://brickschema.org/schema/Brick#",
+                "sources": [
+                    {
+                        "path": "brick/brick.ttl",
+                        "headers_used": {
+                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                        },
+                        "redirected_to": "https://brickschema.org/schema/Brick",
+                        "format": "xml"
+                    },
+                    {
+                        "path": "brick/brick.rdf",
+                        "format": "rdfxml",
+                        "generated": true
+                    },
+                    {
+                        "path": "brick/brick.jsonld",
+                        "format": "jsonld",
+                        "generated": true
+                    },
+                    {
+                        "path": "brick/brick.compacted.jsonld",
+                        "format": "compacted_jsonld",
+                        "generated": true
+                    }
+                ],
+                "dependencies": {
+                    "csvw": {
+                        "url": "http://www.w3.org/ns/csvw#",
+                        "sources": [
+                            {
+                                "path": "csvw/csvw.ttl",
+                                "headers_used": {
+                                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                },
+                                "redirected_to": "https://www.w3.org/ns/csvw",
+                                "format": "turtle"
+                            },
+                            {
+                                "path": "csvw/csvw.rdf",
+                                "format": "rdfxml",
+                                "generated": true
+                            },
+                            {
+                                "path": "csvw/csvw.jsonld",
+                                "format": "jsonld",
+                                "generated": true
+                            },
+                            {
+                                "path": "csvw/csvw.compacted.jsonld",
+                                "format": "compacted_jsonld",
+                                "generated": true
+                            }
+                        ],
+                        "dependencies": {
+                            "dcat": {
+                                "url": "http://www.w3.org/ns/dcat#",
+                                "sources": [
+                                    {
+                                        "path": "dcat/dcat.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/dcat",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "dcat/dcat.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dcat/dcat.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dcat/dcat.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcam": {
+                                        "url": "http://purl.org/dc/dcam/",
+                                        "sources": [
+                                            {
+                                                "path": "dcam/dcam.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "doap": {
+                                        "url": "http://usefulinc.com/ns/doap#",
+                                        "sources": [
+                                            {
+                                                "path": "doap/doap.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "geo": {
+                                        "url": "http://www.opengis.net/ont/geosparql#",
+                                        "sources": [
+                                            {
+                                                "path": "geo/geo.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "odrl": {
+                                        "url": "http://www.w3.org/ns/odrl/2/",
+                                        "sources": [
+                                            {
+                                                "path": "odrl/odrl.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "org": {
+                                        "url": "http://www.w3.org/ns/org#",
+                                        "sources": [
+                                            {
+                                                "path": "org/org.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prof": {
+                                        "url": "http://www.w3.org/ns/dx/prof/",
+                                        "sources": [
+                                            {
+                                                "path": "prof/prof.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prov": {
+                                        "url": "http://www.w3.org/ns/prov#",
+                                        "sources": [
+                                            {
+                                                "path": "prov/prov.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "adms": {
+                                        "url": "http://www.w3.org/ns/adms#",
+                                        "sources": [
+                                            {
+                                                "path": "adms/adms.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "bibo": {
+                                        "url": "http://purl.org/ontology/bibo/",
+                                        "sources": [
+                                            {
+                                                "path": "bibo/bibo.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "dctype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dctype/dctype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "pav": {
+                                        "url": "http://purl.org/pav/",
+                                        "sources": [
+                                            {
+                                                "path": "pav/pav.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sdo": {
+                                        "url": "http://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "sdo/sdo.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "vcard": {
+                                        "url": "http://www.w3.org/2006/vcard/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "vcard/vcard.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "xhv": {
+                                        "url": "http://www.w3.org/1999/xhtml/vocab#",
+                                        "sources": [
+                                            {
+                                                "path": "xhv/xhv.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "dcam": {
+                                "url": "http://purl.org/dc/dcam/",
+                                "sources": [
+                                    {
+                                        "path": "dcam/dcam.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
+                                    }
+                                ]
+                            },
+                            "doap": {
+                                "url": "http://usefulinc.com/ns/doap#",
+                                "sources": [
+                                    {
+                                        "path": "doap/doap.ttl"
+                                    }
+                                ]
+                            },
+                            "geo": {
+                                "url": "http://www.opengis.net/ont/geosparql#",
+                                "sources": [
+                                    {
+                                        "path": "geo/geo.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://defs.opengis.net/prez-backend/object?uri=http://www.opengis.net/ont/geosparql",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "geo/geo.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "geo/geo.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "geo/geo.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "odrl": {
+                                        "url": "http://www.w3.org/ns/odrl/2/",
+                                        "sources": [
+                                            {
+                                                "path": "odrl/odrl.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "org": {
+                                        "url": "http://www.w3.org/ns/org#",
+                                        "sources": [
+                                            {
+                                                "path": "org/org.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prof": {
+                                        "url": "http://www.w3.org/ns/dx/prof/",
+                                        "sources": [
+                                            {
+                                                "path": "prof/prof.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prov": {
+                                        "url": "http://www.w3.org/ns/prov#",
+                                        "sources": [
+                                            {
+                                                "path": "prov/prov.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "catalog": {
+                                        "url": "https://www.opengis.net/def/catalog/",
+                                        "sources": [
+                                            {
+                                                "path": "catalog/catalog.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ns1127": {
+                                        "url": "https://defs.opengis.net/org/",
+                                        "sources": [
+                                            {
+                                                "path": "ns1127/ns1127.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ns1130": {
+                                        "url": "mailto:john.herring@",
+                                        "sources": [
+                                            {
+                                                "path": "ns1130/ns1130.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ns1131": {
+                                        "url": "mailto:joseph.abhayaratna@",
+                                        "sources": [
+                                            {
+                                                "path": "ns1131/ns1131.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ns1135": {
+                                        "url": "http://www.opengis.net/ont/geosparql/",
+                                        "sources": [
+                                            {
+                                                "path": "ns1135/ns1135.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ns349": {
+                                        "url": "http://www.opengis.net/ont/",
+                                        "sources": [
+                                            {
+                                                "path": "ns349/ns349.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ogc-cat": {
+                                        "url": "urn:ogc:defs/catalogs/",
+                                        "sources": [
+                                            {
+                                                "path": "ogc-cat/ogc-cat.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "orc": {
+                                        "url": "https://orcid.org/",
+                                        "sources": [
+                                            {
+                                                "path": "orc/orc.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "orcidorg": {
+                                        "url": "ttps://orcid.org/",
+                                        "sources": [
+                                            {
+                                                "path": "orcidorg/orcidorg.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prez": {
+                                        "url": "https://prez.dev/",
+                                        "sources": [
+                                            {
+                                                "path": "prez/prez.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "profile": {
+                                        "url": "https://prez.dev/profile/",
+                                        "sources": [
+                                            {
+                                                "path": "profile/profile.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sdo": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "sdo/sdo.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "odrl": {
+                                "url": "http://www.w3.org/ns/odrl/2/",
+                                "sources": [
+                                    {
+                                        "path": "odrl/odrl.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/odrl/2/",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "odrl/odrl.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "odrl/odrl.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "odrl/odrl.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "org": {
+                                        "url": "http://www.w3.org/ns/org#",
+                                        "sources": [
+                                            {
+                                                "path": "org/org.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prof": {
+                                        "url": "http://www.w3.org/ns/dx/prof/",
+                                        "sources": [
+                                            {
+                                                "path": "prof/prof.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prov": {
+                                        "url": "http://www.w3.org/ns/prov#",
+                                        "sources": [
+                                            {
+                                                "path": "prov/prov.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "dct": {
+                                        "url": "http://purl.org/dc/terms/",
+                                        "sources": [
+                                            {
+                                                "path": "dct/dct.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema1": {
+                                        "url": "http://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema1/schema1.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "vcard": {
+                                        "url": "http://www.w3.org/2006/vcard/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "vcard/vcard.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "cc": {
+                                        "url": "http://creativecommons.org/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "cc/cc.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "org": {
+                                "url": "http://www.w3.org/ns/org#",
+                                "sources": [
+                                    {
+                                        "path": "org/org.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/org",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "org/org.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "org/org.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "org/org.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prof": {
+                                        "url": "http://www.w3.org/ns/dx/prof/",
+                                        "sources": [
+                                            {
+                                                "path": "prof/prof.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prov": {
+                                        "url": "http://www.w3.org/ns/prov#",
+                                        "sources": [
+                                            {
+                                                "path": "prov/prov.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "dct": {
+                                        "url": "http://purl.org/dc/terms/",
+                                        "sources": [
+                                            {
+                                                "path": "dct/dct.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "gr": {
+                                        "url": "http://purl.org/goodrelations/v1#",
+                                        "sources": [
+                                            {
+                                                "path": "gr/gr.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "owlTime": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "owlTime/owlTime.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "vcard": {
+                                        "url": "http://www.w3.org/2006/vcard/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "vcard/vcard.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "prof": {
+                                "url": "http://www.w3.org/ns/dx/prof/",
+                                "sources": [
+                                    {
+                                        "path": "prof/prof.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/dx/prof/",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "prof/prof.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "prof/prof.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "prof/prof.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "prov": {
+                                        "url": "http://www.w3.org/ns/prov#",
+                                        "sources": [
+                                            {
+                                                "path": "prov/prov.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "dct": {
+                                        "url": "http://purl.org/dc/terms/",
+                                        "sources": [
+                                            {
+                                                "path": "dct/dct.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "prov": {
+                                "url": "http://www.w3.org/ns/prov#",
+                                "sources": [
+                                    {
+                                        "path": "prov/prov.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/prov",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "prov/prov.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "prov/prov.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "prov/prov.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "qb": {
+                                        "url": "http://purl.org/linked-data/cube#",
+                                        "sources": [
+                                            {
+                                                "path": "qb/qb.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "qb": {
+                                "url": "http://purl.org/linked-data/cube#",
+                                "sources": [
+                                    {
+                                        "path": "qb/qb.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://raw.githubusercontent.com/UKGovLD/publishing-statistical-data/master/specs/src/main/vocab/cube.ttl",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "qb/qb.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "qb/qb.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "qb/qb.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema": {
+                                        "url": "https://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema/schema.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sh": {
+                                        "url": "http://www.w3.org/ns/shacl#",
+                                        "sources": [
+                                            {
+                                                "path": "sh/sh.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "scovo": {
+                                        "url": "http://purl.org/NET/scovo#",
+                                        "sources": [
+                                            {
+                                                "path": "scovo/scovo.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "schema": {
+                                "url": "https://schema.org/",
+                                "sources": [
+                                    {
+                                        "path": "schema/schema.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://schema.org/"
+                                    }
+                                ]
+                            },
+                            "sh": {
+                                "url": "http://www.w3.org/ns/shacl#",
+                                "sources": [
+                                    {
+                                        "path": "sh/sh.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/shacl/",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "sh/sh.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sh/sh.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sh/sh.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sosa": {
+                                        "url": "http://www.w3.org/ns/sosa/",
+                                        "sources": [
+                                            {
+                                                "path": "sosa/sosa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "sosa": {
+                                "url": "http://www.w3.org/ns/sosa/",
+                                "sources": [
+                                    {
+                                        "path": "sosa/sosa.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/sosa/",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "sosa/sosa.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sosa/sosa.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sosa/sosa.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ssn": {
+                                        "url": "http://www.w3.org/ns/ssn/",
+                                        "sources": [
+                                            {
+                                                "path": "ssn/ssn.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "voaf": {
+                                        "url": "http://purl.org/vocommons/voaf#",
+                                        "sources": [
+                                            {
+                                                "path": "voaf/voaf.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "schema1": {
+                                        "url": "http://schema.org/",
+                                        "sources": [
+                                            {
+                                                "path": "schema1/schema1.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "ssn": {
+                                "url": "http://www.w3.org/ns/ssn/",
+                                "sources": [
+                                    {
+                                        "path": "ssn/ssn.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/ssn/",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "ssn/ssn.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ssn/ssn.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ssn/ssn.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "time": {
+                                        "url": "http://www.w3.org/2006/time#",
+                                        "sources": [
+                                            {
+                                                "path": "time/time.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "voaf": {
+                                        "url": "http://purl.org/vocommons/voaf#",
+                                        "sources": [
+                                            {
+                                                "path": "voaf/voaf.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "time": {
+                                "url": "http://www.w3.org/2006/time#",
+                                "sources": [
+                                    {
+                                        "path": "time/time.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2006/time",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "time/time.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "time/time.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "time/time.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "void": {
+                                        "url": "http://rdfs.org/ns/void#",
+                                        "sources": [
+                                            {
+                                                "path": "void/void.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "wgs": {
+                                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "wgs/wgs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "dct": {
+                                        "url": "http://purl.org/dc/terms/",
+                                        "sources": [
+                                            {
+                                                "path": "dct/dct.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "void": {
+                                "url": "http://rdfs.org/ns/void#",
+                                "sources": [
+                                    {
+                                        "path": "void/void.ttl"
+                                    }
+                                ]
+                            },
+                            "wgs": {
+                                "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                                "sources": [
+                                    {
+                                        "path": "wgs/wgs.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2003/01/geo/wgs84_pos",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "wgs/wgs.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "wgs/wgs.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "wgs/wgs.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "as": {
+                                "url": "https://www.w3.org/ns/activitystreams#",
+                                "sources": [
+                                    {
+                                        "path": "as/as.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/activitystreams",
+                                        "format": "json-ld"
+                                    },
+                                    {
+                                        "path": "as/as.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "as/as.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "as/as.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "dcmitype": {
+                                        "url": "http://purl.org/dc/dcmitype/",
+                                        "sources": [
+                                            {
+                                                "path": "dcmitype/dcmitype.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "cc": {
+                                "url": "http://creativecommons.org/ns#",
+                                "sources": [
+                                    {
+                                        "path": "cc/cc.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://creativecommons.org/ns"
+                                    }
+                                ]
+                            },
+                            "ctag": {
+                                "url": "http://commontag.org/ns#",
+                                "sources": [
+                                    {
+                                        "path": "ctag/ctag.ttl"
+                                    }
+                                ]
+                            },
+                            "dc11": {
+                                "url": "http://purl.org/dc/elements/1.1/",
+                                "sources": [
+                                    {
+                                        "path": "dc11/dc11.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
+                                    }
+                                ]
+                            },
+                            "dctypes": {
+                                "url": "http://purl.org/dc/dcmitype/",
+                                "sources": [
+                                    {
+                                        "path": "dctypes/dctypes.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
+                                    }
+                                ]
+                            },
+                            "dqv": {
+                                "url": "http://www.w3.org/ns/dqv#",
+                                "sources": [
+                                    {
+                                        "path": "dqv/dqv.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/dqv",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "dqv/dqv.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dqv/dqv.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dqv/dqv.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "daq": {
+                                        "url": "http://purl.org/eis/vocab/daq#",
+                                        "sources": [
+                                            {
+                                                "path": "daq/daq.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "voaf": {
+                                        "url": "http://purl.org/vocommons/voaf#",
+                                        "sources": [
+                                            {
+                                                "path": "voaf/voaf.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "oa": {
+                                        "url": "http://www.w3.org/ns/oa#",
+                                        "sources": [
+                                            {
+                                                "path": "oa/oa.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "duv": {
+                                        "url": "http://www.w3.org/ns/duv#",
+                                        "sources": [
+                                            {
+                                                "path": "duv/duv.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "duv": {
+                                "url": "https://www.w3.org/TR/vocab-duv#",
+                                "sources": [
+                                    {
+                                        "path": "duv/duv.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/TR/vocab-duv/"
+                                    }
+                                ]
+                            },
+                            "gr": {
+                                "url": "http://purl.org/goodrelations/v1#",
+                                "sources": [
+                                    {
+                                        "path": "gr/gr.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://www.heppnetz.de/ontologies/goodrelations/v1.owl",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "gr/gr.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "gr/gr.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "gr/gr.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "grddl": {
+                                "url": "http://www.w3.org/2003/g/data-view#",
+                                "sources": [
+                                    {
+                                        "path": "grddl/grddl.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2003/g/data-view",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "grddl/grddl.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "grddl/grddl.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "grddl/grddl.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "admin": {
+                                        "url": "http://webns.net/mvcb/",
+                                        "sources": [
+                                            {
+                                                "path": "admin/admin.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "ical": {
+                                "url": "http://www.w3.org/2002/12/cal/icaltzd#",
+                                "sources": [
+                                    {
+                                        "path": "ical/ical.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2002/12/cal/icaltzd",
+                                        "format": "xml"
+                                    }
+                                ]
+                            },
+                            "ldp": {
+                                "url": "http://www.w3.org/ns/ldp#",
+                                "sources": [
+                                    {
+                                        "path": "ldp/ldp.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/ldp",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "ldp/ldp.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ldp/ldp.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ldp/ldp.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "vs": {
+                                        "url": "http://www.w3.org/2003/06/sw-vocab-status/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "vs/vs.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "ma": {
+                                "url": "http://www.w3.org/ns/ma-ont#",
+                                "sources": [
+                                    {
+                                        "path": "ma/ma.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/ma-ont",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "ma/ma.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ma/ma.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "ma/ma.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "oa": {
+                                "url": "http://www.w3.org/ns/oa#",
+                                "sources": [
+                                    {
+                                        "path": "oa/oa.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/oa",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "oa/oa.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "oa/oa.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "oa/oa.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "acl": {
+                                        "url": "http://www.w3.org/ns/auth/acl#",
+                                        "sources": [
+                                            {
+                                                "path": "acl/acl.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "as": {
+                                        "url": "http://www.w3.org/ns/activitystreams#",
+                                        "sources": [
+                                            {
+                                                "path": "as/as.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "bibo": {
+                                        "url": "http://purl.org/ontology/bibo/",
+                                        "sources": [
+                                            {
+                                                "path": "bibo/bibo.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "cnt": {
+                                        "url": "http://www.w3.org/2011/content#",
+                                        "sources": [
+                                            {
+                                                "path": "cnt/cnt.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "exif": {
+                                        "url": "http://www.w3.org/2003/12/exif/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "exif/exif.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "geo1": {
+                                        "url": "http://www.w3.org/2003/01/geo/wgs84_pos#",
+                                        "sources": [
+                                            {
+                                                "path": "geo1/geo1.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "iana": {
+                                        "url": "http://www.iana.org/assignments/relation/",
+                                        "sources": [
+                                            {
+                                                "path": "iana/iana.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "iiif": {
+                                        "url": "http://iiif.io/api/image/2#",
+                                        "sources": [
+                                            {
+                                                "path": "iiif/iiif.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "ore": {
+                                        "url": "http://www.openarchives.org/ore/terms/",
+                                        "sources": [
+                                            {
+                                                "path": "ore/ore.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "pcdm": {
+                                        "url": "http://pcdm.org/models#",
+                                        "sources": [
+                                            {
+                                                "path": "pcdm/pcdm.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sc": {
+                                        "url": "http://iiif.io/api/presentation/2#",
+                                        "sources": [
+                                            {
+                                                "path": "sc/sc.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "sioc": {
+                                        "url": "http://rdfs.org/sioc/ns#",
+                                        "sources": [
+                                            {
+                                                "path": "sioc/sioc.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "svcs": {
+                                        "url": "http://rdfs.org/sioc/services#",
+                                        "sources": [
+                                            {
+                                                "path": "svcs/svcs.ttl"
+                                            }
+                                        ]
+                                    },
+                                    "trig": {
+                                        "url": "http://www.w3.org/2004/03/trix/rdfg-1/",
+                                        "sources": [
+                                            {
+                                                "path": "trig/trig.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "og": {
+                                "url": "http://ogp.me/ns#",
+                                "sources": [
+                                    {
+                                        "path": "og/og.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://ogp.me/ns/"
+                                    }
+                                ]
+                            },
+                            "rdfa": {
+                                "url": "http://www.w3.org/ns/rdfa#",
+                                "sources": [
+                                    {
+                                        "path": "rdfa/rdfa.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/rdfa",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "rdfa/rdfa.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rdfa/rdfa.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rdfa/rdfa.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "rev": {
+                                "url": "http://purl.org/stuff/rev#",
+                                "sources": [
+                                    {
+                                        "path": "rev/rev.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://vocab.org/review/"
+                                    }
+                                ]
+                            },
+                            "rif": {
+                                "url": "http://www.w3.org/2007/rif#",
+                                "sources": [
+                                    {
+                                        "path": "rif/rif.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2007/rif",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "rif/rif.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rif/rif.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rif/rif.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "xs": {
+                                        "url": "http://www.w3.org/2001/XMLSchema",
+                                        "sources": [
+                                            {
+                                                "path": "xs/xs.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "rr": {
+                                "url": "http://www.w3.org/ns/r2rml#",
+                                "sources": [
+                                    {
+                                        "path": "rr/rr.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/r2rml",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "rr/rr.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rr/rr.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "rr/rr.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "vaem": {
+                                        "url": "http://www.linkedmodel.org/schema/vaem#",
+                                        "sources": [
+                                            {
+                                                "path": "vaem/vaem.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "schema1": {
+                                "url": "http://schema.org/",
+                                "sources": [
+                                    {
+                                        "path": "schema1/schema1.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://schema.org/"
+                                    }
+                                ]
+                            },
+                            "sd": {
+                                "url": "http://www.w3.org/ns/sparql-service-description#",
+                                "sources": [
+                                    {
+                                        "path": "sd/sd.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/ns/sparql-service-description",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "sd/sd.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sd/sd.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sd/sd.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "sioc": {
+                                "url": "http://rdfs.org/sioc/ns#",
+                                "sources": [
+                                    {
+                                        "path": "sioc/sioc.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://rdfs.org/sioc/ns",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "sioc/sioc.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sioc/sioc.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "sioc/sioc.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "skosxl": {
+                                "url": "http://www.w3.org/2008/05/skos-xl#",
+                                "sources": [
+                                    {
+                                        "path": "skosxl/skosxl.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2009/08/skos-reference/skos-xl.rdf",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "skosxl/skosxl.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "skosxl/skosxl.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "skosxl/skosxl.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "v": {
+                                "url": "http://rdf.data-vocabulary.org/#",
+                                "sources": [
+                                    {
+                                        "path": "v/v.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://rdf.data-vocabulary.org/rdf.xml"
+                                    }
+                                ]
+                            },
+                            "vcard": {
+                                "url": "http://www.w3.org/2006/vcard/ns#",
+                                "sources": [
+                                    {
+                                        "path": "vcard/vcard.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2006/vcard/ns",
+                                        "format": "turtle"
+                                    },
+                                    {
+                                        "path": "vcard/vcard.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "vcard/vcard.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "vcard/vcard.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {}
+                            },
+                            "wdr": {
+                                "url": "http://www.w3.org/2007/05/powder#",
+                                "sources": [
+                                    {
+                                        "path": "wdr/wdr.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2007/05/powder/wdr.xsd",
+                                        "format": "xml"
+                                    }
+                                ]
+                            },
+                            "wrds": {
+                                "url": "http://www.w3.org/2007/05/powder-s#",
+                                "sources": [
+                                    {
+                                        "path": "wrds/wrds.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/2007/05/powder-s",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "wrds/wrds.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "wrds/wrds.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "wrds/wrds.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "voaf": {
+                                        "url": "http://purl.org/vocommons/voaf#",
+                                        "sources": [
+                                            {
+                                                "path": "voaf/voaf.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "xhv": {
+                                "url": "http://www.w3.org/1999/xhtml/vocab#",
+                                "sources": [
+                                    {
+                                        "path": "xhv/xhv.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "https://www.w3.org/1999/xhtml/vocab"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "dcat": {
+                        "url": "http://www.w3.org/ns/dcat#",
+                        "sources": [
+                            {
+                                "path": "dcat/dcat.ttl"
+                            }
+                        ]
+                    },
+                    "dcmitype": {
+                        "url": "http://purl.org/dc/dcmitype/",
+                        "sources": [
+                            {
+                                "path": "dcmitype/dcmitype.ttl"
+                            }
+                        ]
+                    },
+                    "dcam": {
+                        "url": "http://purl.org/dc/dcam/",
+                        "sources": [
+                            {
+                                "path": "dcam/dcam.ttl"
+                            }
+                        ]
+                    },
+                    "doap": {
+                        "url": "http://usefulinc.com/ns/doap#",
+                        "sources": [
+                            {
+                                "path": "doap/doap.ttl"
+                            }
+                        ]
+                    },
+                    "geo": {
+                        "url": "http://www.opengis.net/ont/geosparql#",
+                        "sources": [
+                            {
+                                "path": "geo/geo.ttl"
+                            }
+                        ]
+                    },
+                    "odrl": {
+                        "url": "http://www.w3.org/ns/odrl/2/",
+                        "sources": [
+                            {
+                                "path": "odrl/odrl.ttl"
+                            }
+                        ]
+                    },
+                    "org": {
+                        "url": "http://www.w3.org/ns/org#",
+                        "sources": [
+                            {
+                                "path": "org/org.ttl"
+                            }
+                        ]
+                    },
+                    "prof": {
+                        "url": "http://www.w3.org/ns/dx/prof/",
+                        "sources": [
+                            {
+                                "path": "prof/prof.ttl"
+                            }
+                        ]
+                    },
+                    "prov": {
+                        "url": "http://www.w3.org/ns/prov#",
+                        "sources": [
+                            {
+                                "path": "prov/prov.ttl"
+                            }
+                        ]
+                    },
+                    "qb": {
+                        "url": "http://purl.org/linked-data/cube#",
+                        "sources": [
+                            {
+                                "path": "qb/qb.ttl"
+                            }
+                        ]
+                    },
+                    "schema": {
+                        "url": "https://schema.org/",
+                        "sources": [
+                            {
+                                "path": "schema/schema.ttl"
+                            }
+                        ]
+                    },
+                    "sh": {
+                        "url": "http://www.w3.org/ns/shacl#",
+                        "sources": [
+                            {
+                                "path": "sh/sh.ttl"
+                            }
+                        ]
+                    },
+                    "sosa": {
+                        "url": "http://www.w3.org/ns/sosa/",
+                        "sources": [
+                            {
+                                "path": "sosa/sosa.ttl"
+                            }
+                        ]
+                    },
+                    "ssn": {
+                        "url": "http://www.w3.org/ns/ssn/",
+                        "sources": [
+                            {
+                                "path": "ssn/ssn.ttl"
+                            }
+                        ]
+                    },
+                    "time": {
+                        "url": "http://www.w3.org/2006/time#",
+                        "sources": [
+                            {
+                                "path": "time/time.ttl"
+                            }
+                        ]
+                    },
+                    "void": {
+                        "url": "http://rdfs.org/ns/void#",
+                        "sources": [
+                            {
+                                "path": "void/void.ttl"
+                            }
+                        ]
+                    },
+                    "wgs": {
+                        "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                        "sources": [
+                            {
+                                "path": "wgs/wgs.ttl"
+                            }
+                        ]
+                    },
+                    "qudt": {
+                        "url": "http://qudt.org/schema/qudt/",
+                        "sources": [
+                            {
+                                "path": "qudt/qudt.ttl",
+                                "headers_used": {
+                                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                },
+                                "redirected_to": "https://qudt.org/schema/qudt/",
+                                "format": "turtle"
+                            },
+                            {
+                                "path": "qudt/qudt.rdf",
+                                "format": "rdfxml",
+                                "generated": true
+                            },
+                            {
+                                "path": "qudt/qudt.jsonld",
+                                "format": "jsonld",
+                                "generated": true
+                            },
+                            {
+                                "path": "qudt/qudt.compacted.jsonld",
+                                "format": "compacted_jsonld",
+                                "generated": true
+                            }
+                        ],
+                        "dependencies": {
+                            "dtype": {
+                                "url": "http://www.linkedmodel.org/schema/dtype#",
+                                "sources": [
+                                    {
+                                        "path": "dtype/dtype.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://www.linkedmodel.org/schema/dtype",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "dtype/dtype.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dtype/dtype.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "dtype/dtype.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "vaem": {
+                                        "url": "http://www.linkedmodel.org/schema/vaem#",
+                                        "sources": [
+                                            {
+                                                "path": "vaem/vaem.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "vaem": {
+                                "url": "http://www.linkedmodel.org/schema/vaem#",
+                                "sources": [
+                                    {
+                                        "path": "vaem/vaem.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://www.linkedmodel.org/schema/vaem",
+                                        "format": "xml"
+                                    },
+                                    {
+                                        "path": "vaem/vaem.rdf",
+                                        "format": "rdfxml",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "vaem/vaem.jsonld",
+                                        "format": "jsonld",
+                                        "generated": true
+                                    },
+                                    {
+                                        "path": "vaem/vaem.compacted.jsonld",
+                                        "format": "compacted_jsonld",
+                                        "generated": true
+                                    }
+                                ],
+                                "dependencies": {
+                                    "voag": {
+                                        "url": "http://voag.linkedmodel.org/voag/",
+                                        "sources": [
+                                            {
+                                                "path": "voag/voag.ttl"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "voag": {
+                                "url": "http://voag.linkedmodel.org/schema/voag#",
+                                "sources": [
+                                    {
+                                        "path": "voag/voag.ttl",
+                                        "headers_used": {
+                                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                        },
+                                        "redirected_to": "http://voag.linkedmodel.org/schema/voag"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "sdo": {
+                        "url": "http://schema.org/",
+                        "sources": [
+                            {
+                                "path": "sdo/sdo.ttl"
+                            }
+                        ]
+                    }
+                }
+            },
+            "csvw": {
+                "url": "http://www.w3.org/ns/csvw#",
+                "sources": [
+                    {
+                        "path": "csvw/csvw.ttl"
+                    }
+                ]
+            },
+            "dcat": {
+                "url": "http://www.w3.org/ns/dcat#",
+                "sources": [
+                    {
+                        "path": "dcat/dcat.ttl"
+                    }
+                ]
+            },
+            "dcmitype": {
+                "url": "http://purl.org/dc/dcmitype/",
+                "sources": [
+                    {
+                        "path": "dcmitype/dcmitype.ttl"
+                    }
+                ]
+            },
+            "dcam": {
+                "url": "http://purl.org/dc/dcam/",
+                "sources": [
+                    {
+                        "path": "dcam/dcam.ttl"
+                    }
+                ]
+            },
+            "doap": {
+                "url": "http://usefulinc.com/ns/doap#",
+                "sources": [
+                    {
+                        "path": "doap/doap.ttl"
+                    }
+                ]
+            },
+            "geo": {
+                "url": "http://www.opengis.net/ont/geosparql#",
+                "sources": [
+                    {
+                        "path": "geo/geo.ttl"
+                    }
+                ]
+            },
+            "odrl": {
+                "url": "http://www.w3.org/ns/odrl/2/",
+                "sources": [
+                    {
+                        "path": "odrl/odrl.ttl"
+                    }
+                ]
+            },
+            "org": {
+                "url": "http://www.w3.org/ns/org#",
+                "sources": [
+                    {
+                        "path": "org/org.ttl"
+                    }
+                ]
+            },
+            "prof": {
+                "url": "http://www.w3.org/ns/dx/prof/",
+                "sources": [
+                    {
+                        "path": "prof/prof.ttl"
+                    }
+                ]
+            },
+            "prov": {
+                "url": "http://www.w3.org/ns/prov#",
+                "sources": [
+                    {
+                        "path": "prov/prov.ttl"
+                    }
+                ]
+            },
+            "qb": {
+                "url": "http://purl.org/linked-data/cube#",
+                "sources": [
+                    {
+                        "path": "qb/qb.ttl"
+                    }
+                ]
+            },
+            "schema": {
+                "url": "https://schema.org/",
+                "sources": [
+                    {
+                        "path": "schema/schema.ttl"
+                    }
+                ]
+            },
+            "sh": {
+                "url": "http://www.w3.org/ns/shacl#",
+                "sources": [
+                    {
+                        "path": "sh/sh.ttl"
+                    }
+                ]
+            },
+            "sosa": {
+                "url": "http://www.w3.org/ns/sosa/",
+                "sources": [
+                    {
+                        "path": "sosa/sosa.ttl"
+                    }
+                ]
+            },
+            "ssn": {
+                "url": "http://www.w3.org/ns/ssn/",
+                "sources": [
+                    {
+                        "path": "ssn/ssn.ttl"
+                    }
+                ]
+            },
+            "time": {
+                "url": "http://www.w3.org/2006/time#",
+                "sources": [
+                    {
+                        "path": "time/time.ttl"
+                    }
+                ]
+            },
+            "void": {
+                "url": "http://rdfs.org/ns/void#",
+                "sources": [
+                    {
+                        "path": "void/void.ttl"
+                    }
+                ]
+            },
+            "wgs": {
+                "url": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+                "sources": [
+                    {
+                        "path": "wgs/wgs.ttl"
+                    }
+                ]
+            },
+            "bibo": {
+                "url": "http://purl.org/ontology/bibo/",
+                "sources": [
+                    {
+                        "path": "bibo/bibo.ttl",
+                        "headers_used": {
+                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                        },
+                        "redirected_to": "https://www.dublincore.org/specifications/bibo/bibo/bibo.ttl",
+                        "format": "turtle"
+                    },
+                    {
+                        "path": "bibo/bibo.rdf",
+                        "format": "rdfxml",
+                        "generated": true
+                    },
+                    {
+                        "path": "bibo/bibo.jsonld",
+                        "format": "jsonld",
+                        "generated": true
+                    },
+                    {
+                        "path": "bibo/bibo.compacted.jsonld",
+                        "format": "compacted_jsonld",
+                        "generated": true
+                    }
+                ],
+                "dependencies": {
+                    "dc1": {
+                        "url": "http://purl.org/dc/terms/",
+                        "sources": [
+                            {
+                                "path": "dc1/dc1.ttl",
+                                "headers_used": {
+                                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                },
+                                "redirected_to": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
+                            }
+                        ]
+                    },
+                    "vs": {
+                        "url": "http://www.w3.org/2003/06/sw-vocab-status/ns#",
+                        "sources": [
+                            {
+                                "path": "vs/vs.ttl",
+                                "headers_used": {
+                                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                                },
+                                "redirected_to": "https://www.w3.org/2003/06/sw-vocab-status/ns",
+                                "format": "xml"
+                            },
+                            {
+                                "path": "vs/vs.rdf",
+                                "format": "rdfxml",
+                                "generated": true
+                            },
+                            {
+                                "path": "vs/vs.jsonld",
+                                "format": "jsonld",
+                                "generated": true
+                            },
+                            {
+                                "path": "vs/vs.compacted.jsonld",
+                                "format": "compacted_jsonld",
+                                "generated": true
+                            }
+                        ],
+                        "dependencies": {}
+                    }
+                }
+            },
+            "locn": {
+                "url": "http://www.w3.org/ns/locn#",
+                "sources": [
+                    {
+                        "path": "locn/locn.ttl",
+                        "headers_used": {
+                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                        },
+                        "redirected_to": "https://semiceu.github.io/Core-Location-Vocabulary/releases/w3c/"
+                    }
+                ]
+            },
+            "swrl": {
+                "url": "http://www.w3.org/2003/11/swrl#",
+                "sources": [
+                    {
+                        "path": "swrl/swrl.ttl",
+                        "headers_used": {
+                            "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                        },
+                        "redirected_to": "https://www.w3.org/2003/11/swrl"
+                    }
+                ]
+            }
+        }
+    },
+    "hume": {
+        "url": "https://w3id.org/emmo/hume#",
+        "_url": "https://emmo-repo.github.io/hume/hume.ttl",
+        "sources": [
+            {
+                "path": "hume/hume.ttl",
+                "headers_used": {
+                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                },
+                "redirected_to": "https://emmo-repo.github.io/hume.ttl",
+                "format": "turtle"
+            },
+            {
+                "path": "hume/hume.rdf",
+                "format": "rdfxml",
+                "generated": true
+            },
+            {
+                "path": "hume/hume.jsonld",
+                "format": "jsonld",
+                "generated": true
+            },
+            {
+                "path": "hume/hume.compacted.jsonld",
+                "format": "compacted_jsonld",
+                "generated": true
+            }
+        ],
+        "dependencies": {}
+    },
+    "elite": {
+        "url": "https://w3id.org/emmo/elite#",
+        "_url": "https://emmo-repo.github.io/elite/elite.ttl",
+        "sources": [
+            {
+                "path": "elite/elite.ttl",
+                "headers_used": {
+                    "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
+                },
+                "redirected_to": "https://raw.githubusercontent.com/emmo-repo/ELITE/master/elite.ttl",
+                "format": "turtle"
+            },
+            {
+                "path": "elite/elite.rdf",
+                "format": "rdfxml",
+                "generated": true
+            },
+            {
+                "path": "elite/elite.jsonld",
+                "format": "jsonld",
+                "generated": true
+            },
+            {
+                "path": "elite/elite.compacted.jsonld",
+                "format": "compacted_jsonld",
+                "generated": true
+            }
+        ],
+        "dependencies": {}
+    },
     "iof": {
         "url": "https://spec.industrialontologies.org/ontology/core/Core/",
         "extra_prefixes": {
@@ -5744,7 +8597,7 @@
                                 "headers_used": {
                                     "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
                                 },
-                                "redirected_to": "https://raw.githubusercontent.com/iofoundry/ontology/Release_202601/individual.rdf",
+                                "redirected_to": "https://raw.githubusercontent.com/iofoundry/ontology/Release_202603/individual.rdf",
                                 "format": null
                             }
                         ]
@@ -5792,7 +8645,7 @@
                         "headers_used": {
                             "Accept": "text/turtle, application/rdf+xml;q=0.9, application/ld+json;q=0.8, application/xml;q=0.7, text/plain;q=0.6, */*;q=0.1"
                         },
-                        "redirected_to": "https://raw.githubusercontent.com/iofoundry/ontology/Release_202601/construct.rdf",
+                        "redirected_to": "https://raw.githubusercontent.com/iofoundry/ontology/Release_202603/construct.rdf",
                         "format": null
                     }
                 ]
