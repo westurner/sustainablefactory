@@ -12177,4 +12177,101 @@ structure BioSuperradiancePendingBoundary where
   microtubuleAmyloidTryptophanUvLifetimeValidated : Prop
   syntheticOamZeldovichDrivePowerLedgerClosed : Prop
 
+/-! ## Section 43: Pending Boundaries for Optical Time-Reflection (`arXiv:2605.15632`), Cascaded Photonic Time Crystals (`PTC`s), and Unified `CTC` / `DTC` Hardware -/
+
+/-- Epistemic boundary isolating the verified mathematical mechanics in `Signals.TimeCrystals`
+(Segal et al. 2026 `arXiv:2605.15632` momentum-conserving blue shift, $\mathrm{SU}(1,1)$ temporal
+Fresnel pair creation $\alpha_T^2 - \beta_T^2 = 1$, helicity-preserving phase conjugation,
+$\mathrm{SL}(2,\mathbb{R})$ PTC $k$-gap Floquet monodromy, Complex Plabic `VRC` band-edge
+regularization, and Wu 2026 `CTC` / $\mathbb{CP}^1$ `DTC` laws) from experimental hardware and
+thermodynamic claims:
+1. Sub-cycle intra-band relaxation in TCO (`CdO`, `ITO`) or `rGO-polyCBD-SS-Lignin` ENZ films
+   for cascading multiple time interfaces into a room-temperature optical PTC (`intraBandRelaxationSubCycleMeasured`);
+2. Calibrated modulator pump-to-probe energy ledger guaranteeing $\Delta U_{\mathrm{EM}} \le P_{\mathrm{mod}}\Delta t$
+   (no free vacuum energy or perpetuum mobile from parametric $k$-gap amplification);
+3. Measured thermal-damage and Drude loss bounds ($\operatorname{Im}\varepsilon < \varepsilon_{\mathrm{crit}}$)
+   under multi-cycle optical pumping;
+4. Calibrated circular-polarization phase-conjugation isolation and causal front-speed verification
+   ($v_{\mathrm{front}} = c/n_\infty \le c$, no FTL signaling). -/
+structure OpticalTimeReflectionPTCPendingBoundary where
+  modulatorPulseDurationSec : ℝ
+  probeOpticalCycleSec : ℝ
+  modulatorSubCycle : 0 < modulatorPulseDurationSec ∧ modulatorPulseDurationSec < probeOpticalCycleSec
+  modulatorPumpEnergyJoules : ℝ
+  emAmplifiedEnergyJoules : ℝ
+  pumpEnergyPos : 0 < modulatorPumpEnergyJoules
+  parametricEnergyLedger : emAmplifiedEnergyJoules ≤ modulatorPumpEnergyJoules
+  tcoDrudeImagLoss : ℝ
+  tcoDrudeImagLoss_pos : 0 < tcoDrudeImagLoss
+  intraBandRelaxationSubCycleMeasured : Prop
+  circularPolarizationHelicityPreservedMeasured : Prop
+  thermalDamageThresholdCleared : Prop
+  causalFrontSpeedSubluminalVerified : Prop
+
+/-- Predicate asserting all experimental and thermodynamic gates for an optical PTC are closed. -/
+def OpticalTimeReflectionPTCPendingBoundary.allPtcGatesClosed
+    (b : OpticalTimeReflectionPTCPendingBoundary) : Prop :=
+  b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧
+    b.intraBandRelaxationSubCycleMeasured ∧
+    b.circularPolarizationHelicityPreservedMeasured ∧
+    b.thermalDamageThresholdCleared ∧
+    b.causalFrontSpeedSubluminalVerified
+
+/-- Certifies that an optical time-reflection / PTC device strictly respects pump energy
+conservation and sub-cycle modulation ordering without assuming unverified intra-band PTC lasing. -/
+theorem optical_time_reflection_ptc_pending_bounds
+    (b : OpticalTimeReflectionPTCPendingBoundary) :
+    b.modulatorPulseDurationSec < b.probeOpticalCycleSec ∧
+      b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧
+      0 < b.tcoDrudeImagLoss :=
+  ⟨b.modulatorSubCycle.2, b.parametricEnergyLedger, b.tcoDrudeImagLoss_pos⟩
+
+/-! ## Section 44: Pending Boundaries for Carbon-Based (`rGO-polyCBD`, `RTG`/`RPG`, & `LCS`) Quantum Computing and Time-Crystal Hardware -/
+
+/-- Epistemic boundary isolating the verified algebraic and EMT/flat-band models in
+`Signals.CarbonMaterialsQCTC` from unmeasured experimental device performance for
+`rGO-polyCBD`, `RTG`/`RPG`, and `532 nm` `LCS` quantum computing and time-crystal chips.
+Requires empirical verification of:
+1. Sub-cycle intraband `rGO-polyCBD` relaxation and dielectric loss $\tan\delta$ at the
+   target ENZ operating wavelength without exceeding photothermal creep/degradation thresholds;
+2. Calibrated `532 nm` `LCS` uniaxial strain uniformity ($\delta\varepsilon_{xx}$) locking
+   `RTG`/`RPG` to the semi-Dirac point ($\Delta_m \approx 0$) with measured $D_{\mathrm{it}}$ reduction;
+3. Active `A-CNT` / `VACNT` Kapitza cooling capacity exceeding Floquet drive heating
+   ($\tau_{\mathrm{cool}} < \tau_{\mathrm{drive}}$) in driven `DTC`/`PTC` cycles; and
+4. Measured topological Majorana / $\mathbb{Z}_6$ parafermion braiding coherence ($T_2^*$)
+   in unetched `RTG`/`RPG` quantum registers. -/
+structure CarbonQCTimeCrystalPendingBoundary where
+  ptcBoundary : OpticalTimeReflectionPTCPendingBoundary
+  aCntResetTimeNs : ℝ
+  floquetDrivePeriodNs : ℝ
+  thermalMarginPositive : 0 < floquetDrivePeriodNs - aCntResetTimeNs
+  lcsStrainTolerance : ℝ
+  lcsStrainDeviation : ℝ
+  lcsStrainWithinTolerance : |lcsStrainDeviation| ≤ lcsStrainTolerance
+  intrabandRgoLossTanDeltaMeasured : Prop
+  etchFreeDitAndSemiDiracMobilityMeasured : Prop
+  floquetDtcCoherenceTimeT2Measured : Prop
+  topologicalBraidingFidelityVerified : Prop
+
+/-- Predicate asserting all hardware and calibration gates for a carbon QC / time-crystal chip are closed. -/
+def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
+    (b : CarbonQCTimeCrystalPendingBoundary) : Prop :=
+  b.ptcBoundary.allPtcGatesClosed ∧
+    0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
+    |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+    b.intrabandRgoLossTanDeltaMeasured ∧
+    b.etchFreeDitAndSemiDiracMobilityMeasured ∧
+    b.floquetDtcCoherenceTimeT2Measured ∧
+    b.topologicalBraidingFidelityVerified
+
+/-- Certifies that any carbon `rGO-polyCBD` + `RTG`/`RPG` + `LCS` quantum/time-crystal hardware
+record respects positive Floquet thermal recovery margin, bounded `LCS` strain deviation,
+and sub-cycle pump-energy conservation. -/
+theorem carbon_qc_time_crystal_pending_bounds
+    (b : CarbonQCTimeCrystalPendingBoundary) :
+    0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
+      |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
+  ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.ptcBoundary.parametricEnergyLedger⟩
+
 end Signals.Pending

@@ -2386,4 +2386,237 @@ theorem fresnel_to_fraunhofer_remainder_bound
     exact le_trans h_le_rem_sq h_sq_mono
   exact ⟨h_diff, h_rem_nonneg, h_rem_le, h_chord, h_le_rem_sq, h_le_nf_sq⟩
 
+/-! ## 9. Fresnel–Kirchhoff Obliquity & Distance Correction to the Huygens–Steiner Parallel-Axis Theorem
+
+In the paraxial Fraunhofer limit, the Qian–Izadi Huygens–Steiner parallel-axis theorem
+$d_{\mathrm{bary}}^2 + \mathcal{V}^2 = 1$ evaluates the $2 \times 2$ coherence spectrum
+using fixed source weights $(w_1, w_2)$. In the finite-distance / off-axis **Fresnel–Kirchhoff**
+regime, each aperture element $j \in \{1, 2\}$ acquires the obliquity factor
+$K(\theta_j) = \frac{1 + \cos\theta_j}{2}$ (which vanishes at $\theta_j = \pi$ to suppress
+spatial backward waves) and spherical $1/r_j$ spreading, dressing the effective channel
+weights to $w_j^{\mathrm{FK}} = w_j \bigl(K(\theta_j)/r_j\bigr)^2$. -/
+
+/-- Fresnel–Kirchhoff obliquity (inclination) factor $K(\theta) = \frac{1 + \cos\theta}{2} \in [0, 1]$:
+equals $1$ in the forward paraxial limit ($\theta = 0$) and $0$ in the backward direction ($\theta = \pi$). -/
+@[blueprint "def:signals-fresnel-kirchhoff-obliquity"
+  (title := "Fresnel-Kirchhoff obliquity factor K(theta) = (1 + cos theta) / 2")
+  (statement := /-- Define $\operatorname{fresnelKirchhoffObliquity}(\theta) = (1 + \cos\theta) / 2$. -/)]
+noncomputable def fresnelKirchhoffObliquity (theta : ℝ) : ℝ :=
+  (1 + Real.cos theta) / 2
+
+/-- Fresnel–Kirchhoff effective channel intensity weight
+$w^{\mathrm{FK}}(w_0, \theta, r) = w_0 \left(\frac{K(\theta)}{r}\right)^2$. -/
+noncomputable def fresnelKirchhoffChannelWeight (w0 theta r : ℝ) : ℝ :=
+  w0 * (fresnelKirchhoffObliquity theta / r) ^ 2
+
+/-- Fresnel–Kirchhoff-corrected Huygens–Steiner parallel-axis barycentric shift:
+$$d_{\mathrm{bary}}^{\mathrm{FK}} = \frac{w_1^{\mathrm{FK}} - w_2^{\mathrm{FK}}}{w_1^{\mathrm{FK}} + w_2^{\mathrm{FK}}}.$$ -/
+@[blueprint "def:signals-fresnel-kirchhoff-barycentric-shift"
+  (title := "Fresnel-Kirchhoff-corrected Huygens-Steiner parallel-axis shift d_FK")
+  (statement := /-- Define $\operatorname{fresnelKirchhoffCorrectedBarycentricShift}$ as the
+    normalized difference of the Fresnel--Kirchhoff-weighted slit intensities. -/)]
+noncomputable def fresnelKirchhoffCorrectedBarycentricShift
+    (w1 w2 theta1 r1 theta2 r2 : ℝ) : ℝ :=
+  let a1 := fresnelKirchhoffChannelWeight w1 theta1 r1
+  let a2 := fresnelKirchhoffChannelWeight w2 theta2 r2
+  (a1 - a2) / (a1 + a2)
+
+/-- Fresnel–Kirchhoff-corrected interference visibility:
+$$\mathcal{V}_{\mathrm{FK}} = \frac{2\sqrt{w_1^{\mathrm{FK}} w_2^{\mathrm{FK}}}}{w_1^{\mathrm{FK}} + w_2^{\mathrm{FK}}}.$$ -/
+@[blueprint "def:signals-fresnel-kirchhoff-visibility"
+  (title := "Fresnel-Kirchhoff-corrected interference visibility V_FK")
+  (statement := /-- Define $\operatorname{fresnelKirchhoffCorrectedVisibility}$ as the
+    normalized geometric-to-arithmetic ratio of the Fresnel--Kirchhoff-weighted slit intensities. -/)]
+noncomputable def fresnelKirchhoffCorrectedVisibility
+    (w1 w2 theta1 r1 theta2 r2 : ℝ) : ℝ :=
+  let a1 := fresnelKirchhoffChannelWeight w1 theta1 r1
+  let a2 := fresnelKirchhoffChannelWeight w2 theta2 r2
+  2 * Real.sqrt (a1 * a2) / (a1 + a2)
+
+/-- **Fresnel–Kirchhoff Correction to the Huygens–Steiner Parallel-Axis Theorem**:
+Proves simultaneously:
+1. $0 \le K(\theta) \le 1$, with $K(0) = 1$ (forward Fraunhofer limit) and $K(\pi) = 0$
+   (spatial Kirchhoff backward-wave extinction);
+2. **Exact Pythagorean Complementarity**: For all $w_1, w_2 > 0$, $r_1, r_2 > 0$, and non-backward
+   angles ($\cos\theta_j > -1$), $(d_{\mathrm{bary}}^{\mathrm{FK}})^2 + \mathcal{V}_{\mathrm{FK}}^2 = 1$;
+3. **Far-Field Paraxial Reduction**: When $\theta_1 = \theta_2 = 0$ and $r_1 = r_2$,
+   $d_{\mathrm{bary}}^{\mathrm{FK}} = (w_1 - w_2)/(w_1 + w_2)$ (bare Huygens–Steiner shift);
+4. **Coherent-Source Obliquity Shift**: Even when $w_1 = w_2$ ($d_{\mathrm{bary}}^{(0)} = 0$),
+   asymmetric obliquity/spreading ($K(\theta_1)/r_1 \ne K(\theta_2)/r_2$) induces $d_{\mathrm{bary}}^{\mathrm{FK}} \ne 0$
+   and $\mathcal{V}_{\mathrm{FK}} < 1$;
+5. **Off-Axis Balancing Equivalence**: $d_{\mathrm{bary}}^{\mathrm{FK}} = 0 \iff w_1^{\mathrm{FK}} = w_2^{\mathrm{FK}}$
+   (an off-axis Fresnel–Kirchhoff balance can restore $\mathcal{V}_{\mathrm{FK}} = 1$ for an asymmetric source);
+6. **Complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker–Steiner Match**:
+   Encoding $d_{\mathrm{bary}}^{\mathrm{FK}}$ in `complexGr24ChannelMatrix` reproduces
+   `huygensSteinerDoubleSlit` with $\mathcal{V} = \sqrt{1 - (d_{\mathrm{bary}}^{\mathrm{FK}})^2} = \mathcal{V}_{\mathrm{FK}}$. -/
+@[blueprint "thm:signals-fresnel-kirchhoff-huygens-steiner-correction"
+  (title := "Fresnel-Kirchhoff obliquity and distance correction to the Huygens-Steiner parallel-axis theorem")
+  (statement := /-- Certifies $0 \le K(\theta) \le 1$, $K(0) = 1$, $K(\pi) = 0$, the exact
+    Pythagorean identity $(d_{\mathrm{bary}}^{\mathrm{FK}})^2 + \mathcal{V}_{\mathrm{FK}}^2 = 1$,
+    far-field Fraunhofer reduction, coherent-source obliquity visibility drop $\mathcal{V}_{\mathrm{FK}} < 1$,
+    off-axis balancing $d_{\mathrm{bary}}^{\mathrm{FK}} = 0 \iff w_1^{\mathrm{FK}} = w_2^{\mathrm{FK}}$,
+    and exact Complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker--Steiner matching. -/)]
+theorem fresnel_kirchhoff_huygens_steiner_correction_identities
+    (w1 w2 theta1 r1 theta2 r2 singleSlitScale slitWidth slitHeight separation wavelength screenDistance x y : ℝ)
+    (hw1 : 0 < w1) (hw2 : 0 < w2) (hr1 : 0 < r1) (hr2 : 0 < r2)
+    (hk1 : 0 < fresnelKirchhoffObliquity theta1)
+    (hk2 : 0 < fresnelKirchhoffObliquity theta2) :
+    let d_fk := fresnelKirchhoffCorrectedBarycentricShift w1 w2 theta1 r1 theta2 r2
+    let v_fk := fresnelKirchhoffCorrectedVisibility w1 w2 theta1 r1 theta2 r2
+    (0 ≤ fresnelKirchhoffObliquity theta1 ∧ fresnelKirchhoffObliquity theta1 ≤ 1) ∧
+      fresnelKirchhoffObliquity 0 = 1 ∧
+      fresnelKirchhoffObliquity Real.pi = 0 ∧
+      d_fk ^ 2 + v_fk ^ 2 = 1 ∧
+      fresnelKirchhoffCorrectedBarycentricShift w1 w2 0 r1 0 r1 = (w1 - w2) / (w1 + w2) ∧
+      (fresnelKirchhoffObliquity theta1 / r1 ≠ fresnelKirchhoffObliquity theta2 / r2 →
+        fresnelKirchhoffCorrectedBarycentricShift w1 w1 theta1 r1 theta2 r2 ≠ 0 ∧
+          fresnelKirchhoffCorrectedVisibility w1 w1 theta1 r1 theta2 r2 < 1) ∧
+      (d_fk = 0 ↔
+        fresnelKirchhoffChannelWeight w1 theta1 r1 = fresnelKirchhoffChannelWeight w2 theta2 r2) ∧
+      (v_fk = Real.sqrt (1 - d_fk ^ 2) ∧
+        let θ := Real.pi * separation * x / (wavelength * screenDistance)
+        let a := Real.sqrt (1 + d_fk)
+        let b := Real.sqrt (1 - d_fk)
+        let z1 : ℂ := ↑(a * Real.cos θ) + Complex.I * ↑(a * Real.sin θ)
+        let z2 : ℂ := ↑(b * Real.cos θ) - Complex.I * ↑(b * Real.sin θ)
+        complexGr24CrossingDoubleSlit (complexGr24ChannelMatrix z1 z2)
+          singleSlitScale slitWidth slitHeight wavelength screenDistance x y =
+        huygensSteinerDoubleSlit
+          singleSlitScale slitWidth slitHeight separation wavelength screenDistance v_fk x y) := by
+  intro d_fk v_fk
+  have ha1_pos : 0 < fresnelKirchhoffChannelWeight w1 theta1 r1 := by
+    unfold fresnelKirchhoffChannelWeight
+    have hq : fresnelKirchhoffObliquity theta1 / r1 ≠ 0 := div_ne_zero (ne_of_gt hk1) (ne_of_gt hr1)
+    exact mul_pos hw1 (sq_pos_of_ne_zero hq)
+  have ha2_pos : 0 < fresnelKirchhoffChannelWeight w2 theta2 r2 := by
+    unfold fresnelKirchhoffChannelWeight
+    have hq : fresnelKirchhoffObliquity theta2 / r2 ≠ 0 := div_ne_zero (ne_of_gt hk2) (ne_of_gt hr2)
+    exact mul_pos hw2 (sq_pos_of_ne_zero hq)
+  have hsum_pos : 0 < fresnelKirchhoffChannelWeight w1 theta1 r1 +
+      fresnelKirchhoffChannelWeight w2 theta2 r2 := add_pos ha1_pos ha2_pos
+  have hsum_ne : fresnelKirchhoffChannelWeight w1 theta1 r1 +
+      fresnelKirchhoffChannelWeight w2 theta2 r2 ≠ 0 := ne_of_gt hsum_pos
+  have h_obliq_bounds :
+      0 ≤ fresnelKirchhoffObliquity theta1 ∧ fresnelKirchhoffObliquity theta1 ≤ 1 := by
+    unfold fresnelKirchhoffObliquity
+    have hc1 := Real.neg_one_le_cos theta1
+    have hc2 := Real.cos_le_one theta1
+    exact ⟨by linarith, by linarith⟩
+  have h_k0 : fresnelKirchhoffObliquity 0 = 1 := by
+    unfold fresnelKirchhoffObliquity
+    simp [Real.cos_zero]
+  have h_kpi : fresnelKirchhoffObliquity Real.pi = 0 := by
+    unfold fresnelKirchhoffObliquity
+    simp [Real.cos_pi]
+  have h_pyth_gen : ∀ u1 u2 : ℝ, 0 < u1 → 0 < u2 →
+      (fresnelKirchhoffCorrectedBarycentricShift u1 u2 theta1 r1 theta2 r2) ^ 2 +
+        (fresnelKirchhoffCorrectedVisibility u1 u2 theta1 r1 theta2 r2) ^ 2 = 1 := by
+    intro u1 u2 hu1 hu2
+    unfold fresnelKirchhoffCorrectedBarycentricShift fresnelKirchhoffCorrectedVisibility
+    set a1 := fresnelKirchhoffChannelWeight u1 theta1 r1
+    set a2 := fresnelKirchhoffChannelWeight u2 theta2 r2
+    have ha1p : 0 < a1 := by
+      dsimp [a1]
+      unfold fresnelKirchhoffChannelWeight
+      exact mul_pos hu1 (sq_pos_of_ne_zero (div_ne_zero (ne_of_gt hk1) (ne_of_gt hr1)))
+    have ha2p : 0 < a2 := by
+      dsimp [a2]
+      unfold fresnelKirchhoffChannelWeight
+      exact mul_pos hu2 (sq_pos_of_ne_zero (div_ne_zero (ne_of_gt hk2) (ne_of_gt hr2)))
+    have hsum_ne' : a1 + a2 ≠ 0 := ne_of_gt (add_pos ha1p ha2p)
+    have hprod_nonneg : 0 ≤ a1 * a2 := mul_nonneg (le_of_lt ha1p) (le_of_lt ha2p)
+    have hsq : Real.sqrt (a1 * a2) ^ 2 = a1 * a2 := Real.sq_sqrt hprod_nonneg
+    rw [div_pow, div_pow, mul_pow, show (2 : ℝ) ^ 2 = 4 by norm_num, hsq]
+    field_simp [hsum_ne']
+    ring
+  have h_pyth : d_fk ^ 2 + v_fk ^ 2 = 1 := h_pyth_gen w1 w2 hw1 hw2
+  have h_far :
+      fresnelKirchhoffCorrectedBarycentricShift w1 w2 0 r1 0 r1 = (w1 - w2) / (w1 + w2) := by
+    unfold fresnelKirchhoffCorrectedBarycentricShift fresnelKirchhoffChannelWeight
+    rw [h_k0]
+    have hr1_ne : r1 ≠ 0 := ne_of_gt hr1
+    have hwsum : w1 + w2 ≠ 0 := ne_of_gt (add_pos hw1 hw2)
+    field_simp [hr1_ne, hwsum]
+  have h_asym :
+      fresnelKirchhoffObliquity theta1 / r1 ≠ fresnelKirchhoffObliquity theta2 / r2 →
+        fresnelKirchhoffCorrectedBarycentricShift w1 w1 theta1 r1 theta2 r2 ≠ 0 ∧
+          fresnelKirchhoffCorrectedVisibility w1 w1 theta1 r1 theta2 r2 < 1 := by
+    intro hneq
+    set q1 := fresnelKirchhoffObliquity theta1 / r1
+    set q2 := fresnelKirchhoffObliquity theta2 / r2
+    have hq1_pos : 0 < q1 := div_pos hk1 hr1
+    have hq2_pos : 0 < q2 := div_pos hk2 hr2
+    have hq_sq_neq : q1 ^ 2 ≠ q2 ^ 2 := by
+      intro heq
+      apply hneq
+      nlinarith [sq_nonneg (q1 - q2)]
+    have hc1_pos : 0 < fresnelKirchhoffChannelWeight w1 theta1 r1 := ha1_pos
+    have hc2_pos : 0 < fresnelKirchhoffChannelWeight w1 theta2 r2 := by
+      unfold fresnelKirchhoffChannelWeight
+      exact mul_pos hw1 (sq_pos_of_ne_zero (ne_of_gt hq2_pos))
+    have hcsum_pos : 0 < fresnelKirchhoffChannelWeight w1 theta1 r1 +
+        fresnelKirchhoffChannelWeight w1 theta2 r2 := add_pos hc1_pos hc2_pos
+    have hd_neq : fresnelKirchhoffCorrectedBarycentricShift w1 w1 theta1 r1 theta2 r2 ≠ 0 := by
+      unfold fresnelKirchhoffCorrectedBarycentricShift fresnelKirchhoffChannelWeight
+      rw [div_ne_zero_iff]
+      refine ⟨?_, ne_of_gt hcsum_pos⟩
+      intro hzero
+      apply hq_sq_neq
+      have : w1 * (q1 ^ 2 - q2 ^ 2) = 0 := by linarith
+      rcases mul_eq_zero.mp this with hw0 | hq0
+      · exact absurd hw0 (ne_of_gt hw1)
+      · linarith
+    have hv_lt : fresnelKirchhoffCorrectedVisibility w1 w1 theta1 r1 theta2 r2 < 1 := by
+      have h_b_pyth := h_pyth_gen w1 w1 hw1 hw1
+      have hd2_pos : 0 < (fresnelKirchhoffCorrectedBarycentricShift w1 w1 theta1 r1 theta2 r2) ^ 2 :=
+        sq_pos_of_ne_zero hd_neq
+      have hv_nonneg : 0 ≤ fresnelKirchhoffCorrectedVisibility w1 w1 theta1 r1 theta2 r2 := by
+        unfold fresnelKirchhoffCorrectedVisibility
+        positivity
+      have hv2_lt : (fresnelKirchhoffCorrectedVisibility w1 w1 theta1 r1 theta2 r2) ^ 2 < 1 := by
+        linarith
+      nlinarith
+    exact ⟨hd_neq, hv_lt⟩
+  have h_bal :
+      d_fk = 0 ↔
+        fresnelKirchhoffChannelWeight w1 theta1 r1 = fresnelKirchhoffChannelWeight w2 theta2 r2 := by
+    dsimp [d_fk]
+    unfold fresnelKirchhoffCorrectedBarycentricShift
+    rw [div_eq_zero_iff]
+    constructor
+    · rintro (hsub | hsum0)
+      · linarith
+      · exact absurd hsum0 hsum_ne
+    · intro heq
+      left; linarith
+  have hv_nonneg : 0 ≤ v_fk := by
+    dsimp [v_fk]
+    unfold fresnelKirchhoffCorrectedVisibility
+    positivity
+  have hv_eq_sqrt : v_fk = Real.sqrt (1 - d_fk ^ 2) := by
+    have h1 : 1 - d_fk ^ 2 = v_fk ^ 2 := by linarith [h_pyth]
+    rw [h1, Real.sqrt_sq hv_nonneg]
+  have hd_bounds : -1 ≤ d_fk ∧ d_fk ≤ 1 := by
+    have hd2 : d_fk ^ 2 ≤ (1 : ℝ) ^ 2 := by
+      have hv2 : 0 ≤ v_fk ^ 2 := sq_nonneg v_fk
+      linarith [h_pyth]
+    exact abs_le_of_sq_le_sq' hd2 (by norm_num)
+  have h_gr24 :=
+    (complexGr24CrossingDoubleSlit_barycentric_eq_huygensSteiner
+      singleSlitScale slitWidth slitHeight separation wavelength screenDistance
+      d_fk x y hd_bounds.1 hd_bounds.2).1
+  have h_match :
+      let θ := Real.pi * separation * x / (wavelength * screenDistance)
+      let a := Real.sqrt (1 + d_fk)
+      let b := Real.sqrt (1 - d_fk)
+      let z1 : ℂ := ↑(a * Real.cos θ) + Complex.I * ↑(a * Real.sin θ)
+      let z2 : ℂ := ↑(b * Real.cos θ) - Complex.I * ↑(b * Real.sin θ)
+      complexGr24CrossingDoubleSlit (complexGr24ChannelMatrix z1 z2)
+          singleSlitScale slitWidth slitHeight wavelength screenDistance x y =
+        huygensSteinerDoubleSlit
+          singleSlitScale slitWidth slitHeight separation wavelength screenDistance v_fk x y := by
+    dsimp only
+    rw [h_gr24, ← hv_eq_sqrt]
+  exact ⟨h_obliq_bounds, h_k0, h_kpi, h_pyth, h_far, h_asym, h_bal, ⟨hv_eq_sqrt, h_match⟩⟩
+
 end Signals.Huygens

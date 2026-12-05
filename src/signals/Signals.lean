@@ -4,6 +4,7 @@ import Signals.AntimatterGravity
 import Signals.Applications
 import Signals.Bio
 import Signals.CanonicalForms
+import Signals.CarbonMaterialsQCTC
 import Signals.Coherence
 import Signals.Contracts
 import Signals.DDF
@@ -59,5 +60,6 @@ import Signals.SatoGrassmannian
 import Signals.Scattering
 import Signals.SolitonBus
 import Signals.Superradiance
+import Signals.TimeCrystals
 import Signals.Units
 import Signals.YangMillsHiggsCPT

@@ -10480,4 +10480,177 @@ example (G2 : Matrix (Fin 2) (Fin 2) ℂ) (W24 : Signals.Bio.Frame24)
 
 end MetaplecticTautochroneAndBioTests
 
+section TimeCrystalsTests
+
+/-- Regression tests for `Signals.TimeCrystals`:
+Segal et al. (2026) optical time-reflection, Twistor/Dual-Schubert helicity preservation,
+$\mathrm{SL}(2,\mathbb{R})$ PTC $k$-gap monodromy & Complex Plabic VRC band-edge QFIM,
+and unified `CTC` / `DTC` / `PTC` / `DFT` / `SQG/DDF` / Landauer identities. -/
+example (n1 n2 omega1 tau1 tau2 h_in phi1 phi2 x1_r x2_r : ℝ) (x1_c x2_c : ℂ)
+    (hn1 : 0 < n1) (hn2 : 0 < n2) (hw1 : 0 < omega1) (hneq : n1 ≠ n2)
+    (htau : tau1 < tau2) (hh : h_in ≠ 0) :
+    (Signals.TimeCrystals.timeInterfaceBogoliubovAlpha n1 n2) ^ 2 -
+        (Signals.TimeCrystals.timeInterfaceBogoliubovBeta n1 n2) ^ 2 = 1 ∧
+      1 < Signals.TimeCrystals.timeInterfaceEnergyRatio n1 n2 ∧
+      Signals.TimeCrystals.temporalReflectionHelicity h_in = h_in ∧
+      Signals.TimeCrystals.spatialMirrorHelicity h_in ≠ h_in ∧
+      (Signals.TimeCrystals.ptcPeriodMonodromy n1 phi1 n2 phi2).det = 1 ∧
+      Signals.TimeCrystals.ptcHalfTrace n1 (Real.pi / 2) n2 (Real.pi / 2) < -1 ∧
+      2 ≤ Signals.DFT.vrcResonantPluckerNormSq x1_r x2_r ∧
+      Signals.DFT.vrcResonantQfimX1 x1_r x2_r = 4 * Signals.DFT.vrcResonantFubiniStudyX1 x1_r x2_r := by
+  have h1 := Signals.TimeCrystals.segal_2026_optical_time_reflection_identities
+    n1 n2 omega1 tau1 tau2 hn1 hn2 hw1 hneq htau
+  have h2 := Signals.TimeCrystals.twistor_dual_schubert_circular_polarization_identities
+    h_in n1 n2 hh hn1 hn2
+  have h3 := Signals.TimeCrystals.ptc_quarter_wave_momentum_gap_and_vrc_identities
+    n1 n2 phi1 phi2 x1_r x2_r x1_c x2_c hn1 hn2 hneq
+  exact ⟨h1.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.1, h2.2.2.1, h2.2.1, h3.1, h3.2.2.2.2.1,
+    h3.2.2.2.2.2.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (mu_ctc g_sat rho0 delta_rho alpha_pol omega_sq p_amb p_loc1 p_loc2 rho_ddf c_vac
+    hbar m_eff rho_tc drho_dt n_inf kBT_ln2 fidelity q_oh : ℝ)
+    (hmu : 0 < mu_ctc) (hg : 0 < g_sat)
+    (halpha : 0 < alpha_pol) (h_drho : 0 < delta_rho) (h_om : 0 < omega_sq)
+    (hp_drop : p_loc2 < p_loc1) (h_rddf : 0 < rho_ddf) (hc : 0 < c_vac)
+    (hm : 0 < m_eff) (hhbar : 0 < hbar) (hrho_tc : rho_tc ≠ 0) (hdrho_dt : drho_dt ≠ 0)
+    (hn_inf : 1 ≤ n_inf) (hkbt : 0 < kBT_ln2) (hqoh : 0 ≤ q_oh) :
+    0 < Signals.TimeCrystals.ctcHopfLimitCycleRadiusSq mu_ctc g_sat ∧
+      Signals.TimeCrystals.dtcPiPulseSpinorMatrix ^ 4 = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+      Signals.DFT.dftElectronDensityPermittivity (rho0 + delta_rho) alpha_pol omega_sq <
+        Signals.DFT.dftElectronDensityPermittivity rho0 alpha_pol omega_sq ∧
+      Signals.TimeCrystals.causalFrontSpeed c_vac n_inf ≤ c_vac ∧
+      kBT_ln2 ≤ Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
+        kBT_ln2 fidelity q_oh := by
+  have h4 := Signals.TimeCrystals.unified_ctc_dtc_ptc_dft_ddf_qfim_identities
+    mu_ctc g_sat rho0 delta_rho alpha_pol omega_sq p_amb p_loc1 p_loc2 rho_ddf c_vac
+    hbar m_eff rho_tc drho_dt n_inf kBT_ln2 fidelity q_oh
+    hmu hg halpha h_drho h_om hp_drop h_rddf hc hm hhbar hrho_tc hdrho_dt hn_inf hkbt hqoh
+  exact ⟨h4.1, h4.2.2.2.1, h4.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2.2⟩
+
+example (p : Signals.DDF.GrassmannianGPEParams) (W K : Matrix (Fin 2) (Fin 2) ℂ)
+    (r_rho g_im_s n1 n2 phi1 phi2 rho0_gpe p00 p01 theta_b c_vac n_inf : ℝ)
+    (h_off : r_rho < g_im_s) (hn1 : 0 < n1) (hn2 : 0 < n2) (hneq : n1 ≠ n2)
+    (hp_hbar : 0 < p.hbar) (hp_mass : 0 < p.mass)
+    (h_k : 0 ≤ Signals.DDF.fubiniStudyKineticNorm W K)
+    (h_rho0 : 0 < rho0_gpe)
+    (hc : 0 < c_vac) (hn_inf : 1 ≤ n_inf) :
+    0 < Signals.QuantumCausalInference.causalLightconeInterval (3 / 5) ∧
+      Signals.QuantumCausalInference.causalLightconeInterval (5 / 3) < 0 ∧
+      Signals.DFT.offShellBohmStressTensorUu r_rho g_im_s < 0 ∧
+      0 < Signals.TimeCrystals.ptcVirtualPairDensity n1 n2 ∧
+      0 < Signals.TimeCrystals.ptcFloquetGrowthRateLog n1 n2 ∧
+      Signals.DFT.erEprNoSignalingMarginalA p00 p01 theta_b = p00 + p01 := by
+  have h5 := Signals.TimeCrystals.gr_c24_vs_gr_pos_virtual_offshell_tachyon_and_ptc_k_gap_identities
+    p W K (3 / 5) (5 / 3) r_rho g_im_s n1 n2 phi1 phi2 rho0_gpe p00 p01 theta_b c_vac n_inf
+    (by norm_num) (by norm_num) h_off hn1 hn2 hneq hp_hbar hp_mass h_k h_rho0 hc hn_inf
+  exact ⟨h5.1, h5.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h5.2.2.2.2.2.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end TimeCrystalsTests
+
+example (x y : ℝ) :
+    Signals.Huygens.fresnelKirchhoffObliquity 0 = 1 ∧
+      Signals.Huygens.fresnelKirchhoffObliquity Real.pi = 0 ∧
+      (Signals.Huygens.fresnelKirchhoffCorrectedBarycentricShift 2 1 (Real.pi / 3) 4 0 5) ^ 2 +
+        (Signals.Huygens.fresnelKirchhoffCorrectedVisibility 2 1 (Real.pi / 3) 4 0 5) ^ 2 = 1 ∧
+      Signals.Huygens.fresnelKirchhoffCorrectedBarycentricShift 3 1 0 5 0 5 = 1 / 2 ∧
+      Signals.Huygens.fresnelKirchhoffCorrectedVisibility 1 1 (Real.pi / 3) 4 0 5 < 1 := by
+  have h := Signals.Huygens.fresnel_kirchhoff_huygens_steiner_correction_identities
+    2 1 (Real.pi / 3) 4 0 5 3 2 4 6 1 5 x y
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_pi_div_three]; norm_num)
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_zero])
+  have h_asym := (Signals.Huygens.fresnel_kirchhoff_huygens_steiner_correction_identities
+    1 1 (Real.pi / 3) 4 0 5 3 2 4 6 1 5 x y
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_pi_div_three]; norm_num)
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_zero])).2.2.2.2.2.1
+    (by
+      unfold Signals.Huygens.fresnelKirchhoffObliquity
+      simp [Real.cos_pi_div_three, Real.cos_zero]
+      norm_num)
+  have h_far := (Signals.Huygens.fresnel_kirchhoff_huygens_steiner_correction_identities
+    3 1 0 5 0 5 3 2 4 6 1 5 x y
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_zero])
+    (by unfold Signals.Huygens.fresnelKirchhoffObliquity; simp [Real.cos_zero])).2.2.2.2.1
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, by linarith, h_asym.2⟩
+
+section CarbonMaterialsQCTCTests
+
+/-- Regression tests for `Signals.CarbonMaterialsQCTC`:
+`rGO-polyCBD` ENZ/GTE intraband PTCs, `532 nm` LCS strain-locked Semi-Dirac merging,
+`RTG` ($\mathrm{Gr}_{\mathbb{C}}(2,6)$) / `RPG` ($\mathrm{Gr}_{\mathbb{C}}(2,10)$) flat-band
+kinetic-inductance Floquet `DTC`s, and 4-tier carbon qudits. -/
+example (tau_drive_ns : ℝ) (htau : 4 < tau_drive_ns) :
+    Signals.emtCriticalEnzFillFraction (141 / 50) 110 = 141 / 5641 ∧
+      Signals.SolitonBus.giresTournoisPhaseEnhancementFactor (1 / 2) = 3 ∧
+      Signals.CarbonMaterialsQCTC.rgoPolyCbdEffectiveIndex (1 / 100) (-110) (282 / 100) <
+        Signals.CarbonMaterialsQCTC.rgoPolyCbdEffectiveIndex (1 / 200) (-110) (282 / 100) ∧
+      Signals.TimeCrystals.ptcHalfTrace
+        (Signals.CarbonMaterialsQCTC.rgoPolyCbdEffectiveIndex (1 / 200) (-110) (282 / 100))
+        (Real.pi / 2)
+        (Signals.CarbonMaterialsQCTC.rgoPolyCbdEffectiveIndex (1 / 100) (-110) (282 / 100))
+        (Real.pi / 2) < -1 ∧
+      0 < Signals.CarbonMaterialsQCTC.carbonFloquetThermalMargin tau_drive_ns
+        (Signals.SolitonBus.rgoThermalDiffusionResetTimeNs 200 (10 ^ 4)) := by
+  have h := Signals.CarbonMaterialsQCTC.rgo_polycbd_enz_gte_ptc_and_lcs_strain_identities
+    (1 / 200) (1 / 100) (-110) (-110) (282 / 100) (282 / 100) 110 1 1 1 tau_drive_ns
+    (by norm_num) (by norm_num) (by norm_num)
+    (by unfold Signals.emtEpsilonParallel; norm_num)
+    (by unfold Signals.emtEpsilonParallel; norm_num)
+    (by unfold Signals.emtEpsilonParallel; norm_num)
+    (by norm_num) (by norm_num) htau
+  exact ⟨h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example :
+    Signals.DFT.gmgsFlatBandBandwidth 1 2 5 < Signals.DFT.gmgsFlatBandBandwidth 1 2 3 ∧
+      Signals.DFT.gmgsVanHoveDosExponent 3 < Signals.DFT.gmgsVanHoveDosExponent 5 ∧
+      0 < Signals.DFT.gmgsTotalSuperfluidStiffness 0 1 (1 / 2) (1 / 4) ∧
+      Signals.DFT.gmgsFlatBandKineticInductance 1 2 <
+        Signals.DFT.gmgsFlatBandKineticInductance 1 1 ∧
+      Signals.TimeCrystals.ptcHalfTrace (Real.sqrt 2) (Real.pi / 2) (Real.sqrt 1) (Real.pi / 2) < -1 ∧
+      Signals.oamCarbonQuditHilbertDim 2 66 < Signals.oamCarbonQuditHilbertDim 100 10 := by
+  have h := Signals.CarbonMaterialsQCTC.rtg_rpg_lcs_semi_dirac_qc_and_floquet_dtc_identities
+    1 2 1 1 (1 / 2) (1 / 4) 1 2 1 2 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (sigma_xy e_x e_y : ℝ) :
+    Signals.DFT.gddfRelativisticMagnetoElasticSpeedSq (3 / 5) (3 / 5) 1 = 6 / 11 ∧
+      Signals.DFT.dispersiveEnzPhaseGroupProduct 1 (4 / 9) = 1 ∧
+      Signals.DFT.nernstTransverseElectricField 2 3 5 = 30 ∧
+      0 < Signals.DFT.ybcoTapeQuenchThermalMargin (148 / 100) 70 90 1 1 ∧
+      Signals.DFT.qaheDissipationlessHallPower 0 sigma_xy e_x e_y = 0 ∧
+      Signals.DFT.supersolidBimodalSecondSoundSpeedSq 10 (1 / 2) = 15 / 2 := by
+  have h := Signals.CarbonMaterialsQCTC.gddf_tem_thermal_siphoning_qahe_enz_and_supersolid_tc_identities
+    sigma_xy e_x e_y
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+example (m_num m_depth s_in wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
+    (hm_dep : m_depth ≠ 0) :
+    Signals.SolitonBus.petEndogenousOxygenShockThresholdGPa <
+        Signals.SolitonBus.hydrocarbonUnassistedShockThresholdGPa ∧
+      Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 ∧
+      Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
+          (Real.log 4 / 2) m_num (2 * m_depth) s_in =
+        Signals.Superradiance.lhatBraggDiffractionEfficiency m_num m_depth * s_in ∧
+      Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
+        wA_re wA_im (-wA_re) (-wA_im) = 0 ∧
+      Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 8 <
+        Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps 16 8 := by
+  have h := Signals.CarbonMaterialsQCTC.nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
+    m_num m_depth s_in 4 (1 / 2) 10 1 1 20 1 (2 / 25)
+    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f
+    hm_dep (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end CarbonMaterialsQCTCTests
+
 end SignalsTests

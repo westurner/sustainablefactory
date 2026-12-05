@@ -7939,4 +7939,16 @@ example (ppnProp : Prop) (hPpn : ppnProp) :
   ⟨Signals.Pending.Model17bCollinsCustodialGate.ofSusyScale (r := 1e-6)
     (by norm_num) (le_refl _) ppnProp hPpn⟩
 
+example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
+    b.modulatorPulseDurationSec < b.probeOpticalCycleSec ∧
+      b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧
+      0 < b.tcoDrudeImagLoss :=
+  Signals.Pending.optical_time_reflection_ptc_pending_bounds b
+
+example (b : Signals.Pending.CarbonQCTimeCrystalPendingBoundary) :
+    0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
+      |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
+  Signals.Pending.carbon_qc_time_crystal_pending_bounds b
+
 end SignalsPendingTests

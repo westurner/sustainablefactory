@@ -583,3 +583,76 @@ bio_qci_paper:
 	# Or run individual suites: --suite {dream3,dream4,dream5,streamline,kgc,online}
 	python3 -m sustainablefactory.bio.benchmark_cli --suite streamline --markdown
 	python3 -m sustainablefactory.bio.benchmark_cli --suite kgc --markdown
+
+# ==============================================================================
+# Time Crystals, Optical Time-Reflection (arXiv:2605.15632), & Fresnel-Kirchhoff
+# ==============================================================================
+.PHONY: time_crystals_lean
+time_crystals_lean:
+	@echo "time_crystals_lean  #  Build Lean 4 TimeCrystals, Huygens, Superradiance, and test targets"
+	cd src/signals && PATH="$(HOME)/.elan/bin:$$PATH" lake build \
+		Signals.TimeCrystals Signals.Huygens Signals.Superradiance \
+		Signals.QuantumTrajectories Signals.DFT Signals.Pending \
+		SignalsTests SignalsPendingTests
+
+.PHONY: time_crystals_rust
+time_crystals_rust:
+	@echo "time_crystals_rust  #  Run Rust unit tests for time_crystals, double_slit, and superradiance"
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib time_crystals
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib double_slit
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib superradiance
+
+.PHONY: time_crystals_pyo3
+time_crystals_pyo3:
+	@echo "time_crystals_pyo3  #  Rebuild signals_numerical_adapter PyO3 extension in active venv"
+	cd src/signals/numerical_adapter && VIRTUAL_ENV="$(abspath $(dir $(PYTHON))/..)" \
+		PATH="$(HOME)/.cargo/bin:$(abspath $(dir $(PYTHON))):$$PATH" \
+		TMPDIR="$(abspath .tmp)" maturin develop --release --features extension-module
+
+.PHONY: time_crystals_pytest
+time_crystals_pytest:
+	@echo "time_crystals_pytest  #  Run SymPy/mpmath/PyO3 and MyST math-hygiene pytest checks"
+	$(PYTHON) -m pytest -v \
+		tests/test_time_crystals.py \
+		tests/test_superradiance.py \
+		tests/test_markdown_display_math_spacing.py \
+		tests/test_markdown_table_math_pipes.py
+
+.PHONY: time_crystals_paper
+time_crystals_paper:
+	@echo "time_crystals_paper  #  Run factored validation pipeline in sustainablefactory.time_crystals"
+	$(PYTHON) -m sustainablefactory.time_crystals --json-out .tmp/time-crystals-validation.json
+
+# ==============================================================================
+# Carbon-Based Materials (rGO-polyCBD, RTG/RPG, LCS) for QC & Time Crystals
+# ==============================================================================
+.PHONY: carbon_qc_tc_lean
+carbon_qc_tc_lean:
+	@echo "carbon_qc_tc_lean  #  Build Lean 4 CarbonMaterialsQCTC and coupled targets"
+	cd src/signals && PATH="$(HOME)/.elan/bin:$$PATH" lake build \
+		Signals.CarbonMaterialsQCTC Signals.TimeCrystals Signals.Nanolithography \
+		Signals.SolitonBus Signals.DFT Signals.EMT Signals.Pending \
+		SignalsTests SignalsPendingTests
+
+.PHONY: carbon_qc_tc_rust
+carbon_qc_tc_rust:
+	@echo "carbon_qc_tc_rust  #  Run Rust unit tests for carbon_qc_tc and time_crystals"
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib carbon_qc_tc
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib time_crystals
+
+.PHONY: carbon_qc_tc_pyo3
+carbon_qc_tc_pyo3: time_crystals_pyo3
+
+.PHONY: carbon_qc_tc_pytest
+carbon_qc_tc_pytest:
+	@echo "carbon_qc_tc_pytest  #  Run SymPy/mpmath/PyO3 and MyST math-hygiene pytest checks"
+	$(PYTHON) -m pytest -v \
+		tests/test_carbon_qc_tc.py \
+		tests/test_time_crystals.py \
+		tests/test_markdown_display_math_spacing.py \
+		tests/test_markdown_table_math_pipes.py
+
+.PHONY: carbon_qc_tc_paper
+carbon_qc_tc_paper:
+	@echo "carbon_qc_tc_paper  #  Run factored validation pipeline in sustainablefactory.carbon_qc_tc"
+	$(PYTHON) -m sustainablefactory.carbon_qc_tc --json-out .tmp/carbon-qc-tc-validation.json
