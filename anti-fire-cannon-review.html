@@ -138,7 +138,7 @@
 <li><a class="reference internal" href="#the-rtd-timing-argument-is-incomplete">4.4 The RTD timing argument is incomplete</a></li>
 <li><a class="reference internal" href="#proca-and-negative-coupling-assumptions">4.5 Proca and negative-coupling assumptions</a></li>
 <li><a class="reference internal" href="#propagation-viability-by-medium">4.6 Propagation viability by medium</a></li>
-<li><a class="reference internal" href="#the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-with-denisov-linear-mode-conversion">4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion</a><ul>
+<li><a class="reference internal" href="#anti-fire-metamaterial-regimes">4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion</a><ul>
 <li><a class="reference internal" href="#effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin">4.7.1 Effective Medium Theory and the Three Operating Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code></a></li>
 <li><a class="reference internal" href="#the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-architecture-denisov-mode-conversion">4.7.2 The 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens Architecture &amp; Denisov Mode Conversion</a></li>
 <li><a class="reference internal" href="#audit-gap-closure-for-the-chats-3-zone-sfg-solver-kicad-gdsii-mask-and-lignolux-mastersafety-lean">4.7.3 Audit &amp; Gap Closure for the Chat’s 3-Zone SFG Solver, KiCAD/GDSII Mask, and <code class="docutils literal notranslate"><span class="pre">Lignolux/MasterSafety.lean</span></code></a></li>
@@ -239,7 +239,7 @@
 <li><a class="reference internal" href="#the-rtd-timing-argument-is-incomplete">4.4 The RTD timing argument is incomplete</a></li>
 <li><a class="reference internal" href="#proca-and-negative-coupling-assumptions">4.5 Proca and negative-coupling assumptions</a></li>
 <li><a class="reference internal" href="#propagation-viability-by-medium">4.6 Propagation viability by medium</a></li>
-<li><a class="reference internal" href="#the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-with-denisov-linear-mode-conversion">4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion</a><ul>
+<li><a class="reference internal" href="#anti-fire-metamaterial-regimes">4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion</a><ul>
 <li><a class="reference internal" href="#effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin">4.7.1 Effective Medium Theory and the Three Operating Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code></a></li>
 <li><a class="reference internal" href="#the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-architecture-denisov-mode-conversion">4.7.2 The 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens Architecture &amp; Denisov Mode Conversion</a></li>
 <li><a class="reference internal" href="#audit-gap-closure-for-the-chats-3-zone-sfg-solver-kicad-gdsii-mask-and-lignolux-mastersafety-lean">4.7.3 Audit &amp; Gap Closure for the Chat’s 3-Zone SFG Solver, KiCAD/GDSII Mask, and <code class="docutils literal notranslate"><span class="pre">Lignolux/MasterSafety.lean</span></code></a></li>
@@ -346,7 +346,7 @@
 <p>These contextual leaps explain <em>why</em> the model proposed the design: it extrapolated classical macroscopic phenomena (acoustic suppression) and abstract geometric constructs (twistor scattering) into an on-chip physical effector mechanism capable of underground field penetration.</p>
 </section>
 <section id="intended-operation">
-<h2>1. Intended operation<a class="headerlink" href="#intended-operation" title="Link to this heading">¶</a></h2>
+<span id="1-intended-operation"></span><h2>1. Intended operation<a class="headerlink" href="#intended-operation" title="Link to this heading">¶</a></h2>
 <p>The proposal describes the following sequence.</p>
 <ol class="arabic simple">
 <li><p><strong>Characterize the target.</strong> An active mask is said to scan the ground and infer the three-dimensional location of the hottest regions.</p></li>
@@ -407,12 +407,10 @@ obstructing surface hydrant. (Source <code class="docutils literal notranslate">
 </table>
 <p>The repository now represents the power interface as the explicit bound</p>
 <div class="math notranslate nohighlight">
-\[
-P_\text{emit}
+\[P_\text{emit}
 \leq
 \eta_\text{conv}
-\left(P_\text{thermal}+P_\text{piezo}+P_\text{battery}+P_\text{external}\right),
-\]</div>
+\left(P_\text{thermal}+P_\text{piezo}+P_\text{battery}+P_\text{external}\right),\]</div>
 <p>where each source power is measured at the declared converter boundary and the
 conversion efficiency is an input to be measured, not free energy. Battery power
 is discharged stored energy; external power is an explicit supplied input. This
@@ -436,7 +434,7 @@ isolation methods.</p>
 </section>
 </section>
 <section id="proposed-design">
-<h2>2. Proposed design<a class="headerlink" href="#proposed-design" title="Link to this heading">¶</a></h2>
+<span id="2-proposed-design"></span><h2>2. Proposed design<a class="headerlink" href="#proposed-design" title="Link to this heading">¶</a></h2>
 <section id="physical-stack">
 <h3>Physical stack<a class="headerlink" href="#physical-stack" title="Link to this heading">¶</a></h3>
 <p>The proposed cannon is a monolithic cylindrical assembly:</p>
@@ -480,8 +478,7 @@ isolation methods.</p>
 <h3>Control architecture<a class="headerlink" href="#control-architecture" title="Link to this heading">¶</a></h3>
 <p>The intended control loop is:</p>
 <div class="math notranslate nohighlight">
-\[
-\text{thermal sensing}
+\[\text{thermal sensing}
 \rightarrow
 \text{3D target estimate}
 \rightarrow
@@ -489,13 +486,12 @@ isolation methods.</p>
 \rightarrow
 \text{beam steering}
 \rightarrow
-\text{suppression measurement}.
-\]</div>
+\text{suppression measurement}.\]</div>
 <p>The chat does not define the sensor physics or an inverse problem that can recover fire depth and temperature through heterogeneous soil. It also does not define a model-predictive controller, a tracking rate, a failure detector, or a safe fallback mode. The simulation prompt only specifies sliders for fire intensity and wave divergence and a visual extinguishing effect. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Simulator specification</span></a>, source lines 2166-2176)</p>
 </section>
 </section>
 <section id="design-parameters-and-justification">
-<h2>3. Design parameters and justification<a class="headerlink" href="#design-parameters-and-justification" title="Link to this heading">¶</a></h2>
+<span id="3-design-parameters-and-justification"></span><h2>3. Design parameters and justification<a class="headerlink" href="#design-parameters-and-justification" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -575,20 +571,18 @@ isolation methods.</p>
 <p>The frequency, strain, and parametric-pump assumptions are stated in the acoustic design. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Acoustic parameters</span></a>, source lines 2218-2288) The MIMO, field, intensity, and package dimensions are stated separately. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">MIMO parameters</span></a>, source lines 2330-2378) The RTD values appear in the later oscillator proposal. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">RTD parameters</span></a>, source lines 2499-2571)</p>
 </section>
 <section id="mathematical-and-physical-checks">
-<h2>4. Mathematical and physical checks<a class="headerlink" href="#mathematical-and-physical-checks" title="Link to this heading">¶</a></h2>
+<span id="4-mathematical-and-physical-checks"></span><h2>4. Mathematical and physical checks<a class="headerlink" href="#mathematical-and-physical-checks" title="Link to this heading">¶</a></h2>
 <section id="the-400-ghz-arithmetic-is-conditional">
-<h3>4.1 The 400 GHz arithmetic is conditional<a class="headerlink" href="#the-400-ghz-arithmetic-is-conditional" title="Link to this heading">¶</a></h3>
+<span id="41-the-400-ghz-arithmetic-is-conditional"></span><h3>4.1 The 400 GHz arithmetic is conditional<a class="headerlink" href="#the-400-ghz-arithmetic-is-conditional" title="Link to this heading">¶</a></h3>
 <p>The source computes:</p>
 <div class="math notranslate nohighlight">
-\[
-\lambda_\text{ac}=2d=20\ \text{nm},
+\[\lambda_\text{ac}=2d=20\ \text{nm},
 \qquad
-f_\text{ac}=\frac{8{,}000\ \text{m/s}}{20\ \text{nm}}=400\ \text{GHz}.
-\]</div>
+f_\text{ac}=\frac{8{,}000\ \text{m/s}}{20\ \text{nm}}=400\ \text{GHz}.\]</div>
 <p>That calculation is dimensionally correct. It does not establish that the proposed material has a 20 nm longitudinal eigenmode, that the mode is loss-limited rather than boundary-limited, or that the sound velocity remains 8,000 m/s in the N-LIG/vitrimer composite. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Frequency derivation</span></a>, source lines 2238-2250)</p>
 </section>
 <section id="the-frequency-chain-is-ambiguous">
-<h3>4.2 The frequency chain is ambiguous<a class="headerlink" href="#the-frequency-chain-is-ambiguous" title="Link to this heading">¶</a></h3>
+<span id="42-the-frequency-chain-is-ambiguous"></span><h3>4.2 The frequency chain is ambiguous<a class="headerlink" href="#the-frequency-chain-is-ambiguous" title="Link to this heading">¶</a></h3>
 <p>The design uses all of the following descriptions:</p>
 <ul class="simple">
 <li><p>400 GHz as the fundamental acoustic resonance;</p></li>
@@ -610,9 +604,7 @@ strip cut from that composite, not a lumped electromagnetic cavity.</p>
 <p>For cell period <span class="math notranslate nohighlight">\(d\)</span>, cell count <span class="math notranslate nohighlight">\(N\)</span>, and longitudinal speed <span class="math notranslate nohighlight">\(c_s\)</span>, that model
 uses</p>
 <div class="math notranslate nohighlight">
-\[
-L=Nd,\qquad \lambda_0=2d,\qquad f_0=\frac{c_s}{2d}.
-\]</div>
+\[L=Nd,\qquad \lambda_0=2d,\qquad f_0=\frac{c_s}{2d}.\]</div>
 <p>The two 400 GHz beam centers can then be required to match <span class="math notranslate nohighlight">\(f_0\)</span>, while their
 sum is recorded as a separate <span class="math notranslate nohighlight">\(2f_0\)</span> target. This resolves the geometry and
 frequency bookkeeping, but does not prove efficient conversion to an 800 GHz
@@ -630,10 +622,8 @@ Argon may reflect more than 99.9% of the acoustic energy
 solid-to-Argon reflection, transmission, and absorption. Its source efficiency
 is</p>
 <div class="math notranslate nohighlight">
-\[
-\eta_{\mathrm{strip\to Ar}}
-=\frac{P_{\mathrm{Argon\ link}}}{P_{\mathrm{MIMO\ array}}}\leq1.
-\]</div>
+\[\eta_{\mathrm{strip\to Ar}}
+=\frac{P_{\mathrm{Argon\ link}}}{P_{\mathrm{MIMO\ array}}}\leq1.\]</div>
 <p>The Lean fixture uses 100 W array input, 50% strip conversion, and 0.1%
 interface transmission. It consequently supplies only 0.05 W to the Argon
 link, or <span class="math notranslate nohighlight">\(\eta_{\mathrm{strip\to Ar}}=1/2000=0.05\%\)</span>. These are illustrative
@@ -642,37 +632,31 @@ cannot optimize reactor or thruster yield.</p>
 </section>
 </section>
 <section id="the-quoted-field-and-intensity-conflict">
-<h3>4.3 The quoted field and intensity conflict<a class="headerlink" href="#the-quoted-field-and-intensity-conflict" title="Link to this heading">¶</a></h3>
+<span id="43-the-quoted-field-and-intensity-conflict"></span><h3>4.3 The quoted field and intensity conflict<a class="headerlink" href="#the-quoted-field-and-intensity-conflict" title="Link to this heading">¶</a></h3>
 <p>The source states both <span class="math notranslate nohighlight">\(E\approx10^6\)</span> V/m and <span class="math notranslate nohighlight">\(I=2.5\)</span> kW/cm<span class="math notranslate nohighlight">\(^2\)</span>. Using its own plane-wave relation,</p>
 <div class="math notranslate nohighlight">
-\[
-I=\frac{1}{2}c\epsilon_0 E_\text{peak}^2,
-\]</div>
+\[I=\frac{1}{2}c\epsilon_0 E_\text{peak}^2,\]</div>
 <p><span class="math notranslate nohighlight">\(E=10^6\)</span> V/m gives approximately:</p>
 <div class="math notranslate nohighlight">
-\[
-I\approx1.33\times10^9\ \text{W/m}^2
-=133\ \text{kW/cm}^2.
-\]</div>
+\[I\approx1.33\times10^9\ \text{W/m}^2
+=133\ \text{kW/cm}^2.\]</div>
 <p>Conversely, <span class="math notranslate nohighlight">\(2.5\)</span> kW/cm<span class="math notranslate nohighlight">\(^2=25\)</span> MW/m<span class="math notranslate nohighlight">\(^2\)</span> corresponds to approximately <span class="math notranslate nohighlight">\(1.37\times10^5\)</span> V/m peak field, or <span class="math notranslate nohighlight">\(9.7\times10^4\)</span> V/m RMS field for a sinusoidal plane wave. The source labels <span class="math notranslate nohighlight">\(1.37\times10^5\)</span> V/m as RMS, so its field convention is also inconsistent. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Stated field and intensity</span></a>, source lines 2356-2368; <a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Thermal restatement</span></a>, source lines 2608-2623)</p>
 </section>
 <section id="the-rtd-timing-argument-is-incomplete">
-<h3>4.4 The RTD timing argument is incomplete<a class="headerlink" href="#the-rtd-timing-argument-is-incomplete" title="Link to this heading">¶</a></h3>
+<span id="44-the-rtd-timing-argument-is-incomplete"></span><h3>4.4 The RTD timing argument is incomplete<a class="headerlink" href="#the-rtd-timing-argument-is-incomplete" title="Link to this heading">¶</a></h3>
 <p>The source uses <span class="math notranslate nohighlight">\(\Gamma=10\)</span> meV to obtain:</p>
 <div class="math notranslate nohighlight">
-\[
-\tau_\text{dwell}=\frac{\hbar}{\Gamma}\approx0.065\ \text{ps}.
-\]</div>
+\[\tau_\text{dwell}=\frac{\hbar}{\Gamma}\approx0.065\ \text{ps}.\]</div>
 <p>That arithmetic is correct for the supplied linewidth. However, the document compares the total transit time with <span class="math notranslate nohighlight">\(1/(2\pi f)\approx0.39\)</span> ps and calls it the oscillation period. The physical period at 400 GHz is <span class="math notranslate nohighlight">\(1/f=2.5\)</span> ps; <span class="math notranslate nohighlight">\(1/(2\pi f)\)</span> is the inverse angular frequency. More importantly, an RTD oscillator requires a measured negative small-signal resistance, capacitance, series resistance, load, gain margin, and phase condition. A dwell-time estimate alone does not demonstrate a 400 GHz power oscillator. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">RTD timing proposal</span></a>, source lines 2543-2571)</p>
 </section>
 <section id="proca-and-negative-coupling-assumptions">
-<h3>4.5 Proca and negative-coupling assumptions<a class="headerlink" href="#proca-and-negative-coupling-assumptions" title="Link to this heading">¶</a></h3>
+<span id="45-proca-and-negative-coupling-assumptions"></span><h3>4.5 Proca and negative-coupling assumptions<a class="headerlink" href="#proca-and-negative-coupling-assumptions" title="Link to this heading">¶</a></h3>
 <p>The chat moves from massless vacuum photons to a proposed medium-induced “effective Proca” mode, but an effective photonic-band mass or a material longitudinal field is not by itself a fundamental Proca mass. A true Proca interpretation requires a mode-resolved dispersion and polarization measurement, a source/coupling model, and controls that distinguish it from ordinary Maxwell modes. The chat’s ground-penetration statement supplies none of these and assumes propagation through soil, rocks, and waste without measured attenuation. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L1496">Ground-penetration assertion</a>; <a class="reference internal" href="#goldhaber-nieto-2010">Proca field-mass review</a>)</p>
 <p>The Proca subsidiary condition is <span class="math notranslate nohighlight">\(\partial_\mu A^\mu=0\)</span>. A nonzero spatial divergence or a longitudinal label does not by itself specify a force on molecules, a chemical bond-cleavage rate, or a pressure change. Those effects require an interaction Hamiltonian, constitutive response, and experimentally measured coupling. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Proca formulation</span></a>, source lines 963-979)</p>
 <p>Likewise, <span class="math notranslate nohighlight">\(g&lt;0\)</span> in a Gross-Pitaevskii-type model is a sign choice for the nonlinear self-interaction. The proposal supplies no derivation that this sign change produces vacuum expansion, a stable cooling state, or a heat sink for a burning waste mass. Its effective-coupling expression has no measured <span class="math notranslate nohighlight">\(\xi\)</span>, strain, detuning, damping, or normalization. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Effective-coupling proposal</span></a>, source lines 2258-2288)</p>
 </section>
 <section id="propagation-viability-by-medium">
-<h3>4.6 Propagation viability by medium<a class="headerlink" href="#propagation-viability-by-medium" title="Link to this heading">¶</a></h3>
+<span id="46-propagation-viability-by-medium"></span><h3>4.6 Propagation viability by medium<a class="headerlink" href="#propagation-viability-by-medium" title="Link to this heading">¶</a></h3>
 <p>The latest chat adds an ENZ/cold-plasma calculation near 400 GHz and labels the result a longitudinal Proca oscillation. The arithmetic cutoff density is useful as a conditional plasma estimate, but setting the cold-plasma permittivity to zero does not demonstrate a propagating Proca wave or establish the claimed coupling to hydroxyl radicals. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L16204">400 GHz ENZ calculation and test</a>)</p>
 <table class="docutils align-default">
 <thead>
@@ -711,8 +695,8 @@ I\approx1.33\times10^9\ \text{W/m}^2
 <p>The Grassmannian-splat chat describes covariance tensors as shear/stretch state descriptors, and the DDF chat proposes shear-jamming in a high-shear regime. Those are representations and model premises, not measured electromagnetic constitutive data or propagation evidence. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/Grassmannian%20Splat%20Mechanics%20and%20Vortex%20Space%20Emergence.md#L1419">Grassmannian splat discussion</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/Navier-Stokes-Breakthrough,-FTLE,-and-SQG.md#L416">DDF shear-jamming discussion</a>)</p>
 <p>The Signals Pending library now separates <code class="docutils literal notranslate"><span class="pre">MediumConstituent</span></code>, <code class="docutils literal notranslate"><span class="pre">MediumResponseRegime</span></code>, and <code class="docutils literal notranslate"><span class="pre">PropagationRegime</span></code>. <code class="docutils literal notranslate"><span class="pre">MediumComposition</span></code> records basis-specific volume, mass, or mole fractions that sum to one; <code class="docutils literal notranslate"><span class="pre">LayeredPropagationPath</span></code> retains the ordered layer thicknesses and the <span class="math notranslate nohighlight">\(N+1\)</span> boundary interfaces for <span class="math notranslate nohighlight">\(N\)</span> layers. Each layer carries its own bulk-loss input, and the path frequency and summed thickness are checked against the Proca trial and link budget. No effective permittivity or attenuation is inferred by averaging these fields. The trial also records field interpretation, coordinate representation, mode-fit residuals, and massless-control residuals. Its <code class="docutils literal notranslate"><span class="pre">twistorCoordinates</span></code> option changes only representation; it does not create a new polarization or waive calibration and loss measurements.</p>
 </section>
-<section id="the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-with-denisov-linear-mode-conversion">
-<span id="anti-fire-metamaterial-regimes"></span><h3>4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion<a class="headerlink" href="#the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-with-denisov-linear-mode-conversion" title="Link to this heading">¶</a></h3>
+<section id="anti-fire-metamaterial-regimes">
+<span id="the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-with-denisov-linear-mode-conversion"></span><span id="47-the-three-metamaterial-regimes-of-rgo-polycbd-ss-lignin-and-the-3-zone--hyperbolic-sfg-lens-with-denisov-linear-mode-conversion"></span><h3>4.7 The Three Metamaterial Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> and the 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens with Denisov Linear Mode Conversion<a class="headerlink" href="#anti-fire-metamaterial-regimes" title="Link to this heading">¶</a></h3>
 <p>In the later iterations of the chat (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15764-L15818"><code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> metamaterial proposal</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15855-L15925">3-zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> hyperbolic SFG lens</a>), the design replaces the unrefined Kraft lignin-vitrimer host (<span class="math notranslate nohighlight">\(\tan\delta \approx 0.065\)</span> at <span class="math notranslate nohighlight">\(400\text{ GHz}\)</span> and <span class="math notranslate nohighlight">\(0.110\)</span> at <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span>, which causes severe dielectric heating and thermal blooming; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15226-L15255">dielectric comparison</a>) with a hybrid segmented copolymer nanolaminate: <strong><code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code></strong>. This architecture combines:</p>
 <ul class="simple">
 <li><p><strong>2D reduced Graphene Oxide (rGO)</strong> nanosheets as the plasmonic negative-permittivity component (<span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{rGO}}(\omega) = \varepsilon_\infty - \frac{\omega_{p,\mathrm{rGO}}^2}{\omega(\omega + i\gamma)}\)</span>, modeled at <span class="math notranslate nohighlight">\(400\text{ GHz}\)</span> as <span class="math notranslate nohighlight">\(\varepsilon_m \approx -110 + 4.5i\)</span>),</p></li>
@@ -720,21 +704,17 @@ I\approx1.33\times10^9\ \text{W/m}^2
 <li><p><strong>Aromatic disulfide-linked lignin (<code class="docutils literal notranslate"><span class="pre">SS-Lignin</span></code>)</strong> crosslinkers with a topology-freezing transition temperature <span class="math notranslate nohighlight">\(T_v \approx 110\text{–}115^\circ\text{C}\)</span>, enabling electro-thermal orientation and vitrification locking of the embedded rGO flakes.</p></li>
 </ul>
 <section id="effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin">
-<h4>4.7.1 Effective Medium Theory and the Three Operating Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code><a class="headerlink" href="#effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin" title="Link to this heading">¶</a></h4>
+<span id="471-effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin"></span><h4>4.7.1 Effective Medium Theory and the Three Operating Regimes of <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code><a class="headerlink" href="#effective-medium-theory-and-the-three-operating-regimes-of-rgo-polycbd-ss-lignin" title="Link to this heading">¶</a></h4>
 <p>For a sub-wavelength nanolaminate with unit-cell period <span class="math notranslate nohighlight">\(\Lambda = d_m + d_d \ll \lambda\)</span> and rGO volume fill fraction <span class="math notranslate nohighlight">\(f = \frac{d_m}{d_m + d_d} \in (0, 1)\)</span>, Maxwell–Garnett / Effective Medium Theory (EMT) gives the uniaxial permittivity tensor <span class="math notranslate nohighlight">\(\bar{\bar{\varepsilon}} = \operatorname{diag}(\varepsilon_\parallel, \varepsilon_\parallel, \varepsilon_\perp)\)</span> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15777-L15785">EMT equations</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-\varepsilon_\parallel(\omega, f) = f\,\varepsilon_{\mathrm{rGO}}(\omega) + (1 - f)\,\varepsilon_{\mathrm{polyCBD}},
+\[\varepsilon_\parallel(\omega, f) = f\,\varepsilon_{\mathrm{rGO}}(\omega) + (1 - f)\,\varepsilon_{\mathrm{polyCBD}},
 \qquad
-\varepsilon_\perp(\omega, f) = \frac{\varepsilon_{\mathrm{rGO}}(\omega)\,\varepsilon_{\mathrm{polyCBD}}}{(1 - f)\,\varepsilon_{\mathrm{rGO}}(\omega) + f\,\varepsilon_{\mathrm{polyCBD}}}.
-\]</div>
+\varepsilon_\perp(\omega, f) = \frac{\varepsilon_{\mathrm{rGO}}(\omega)\,\varepsilon_{\mathrm{polyCBD}}}{(1 - f)\,\varepsilon_{\mathrm{rGO}}(\omega) + f\,\varepsilon_{\mathrm{polyCBD}}}.\]</div>
 <p>In the lossless baseline (<span class="math notranslate nohighlight">\(\varepsilon_m = -|\varepsilon_m| &lt; 0\)</span> and <span class="math notranslate nohighlight">\(0 &lt; \varepsilon_d &lt; |\varepsilon_m|\)</span>), the in-plane zero-crossing fill fraction <span class="math notranslate nohighlight">\(f_{\mathrm{ENZ}}\)</span> and out-of-plane resonance pole fill fraction <span class="math notranslate nohighlight">\(f_{\perp,\mathrm{pole}}\)</span> form an exact partition of unity:</p>
 <div class="math notranslate nohighlight">
-\[
-f_{\mathrm{ENZ}} = \frac{\varepsilon_d}{\varepsilon_d + |\varepsilon_m|} \in \left(0, \frac{1}{2}\right),
+\[f_{\mathrm{ENZ}} = \frac{\varepsilon_d}{\varepsilon_d + |\varepsilon_m|} \in \left(0, \frac{1}{2}\right),
 \qquad
-f_{\perp,\mathrm{pole}} = \frac{|\varepsilon_m|}{\varepsilon_d + |\varepsilon_m|} = 1 - f_{\mathrm{ENZ}} \in \left(\frac{1}{2}, 1\right).
-\]</div>
+f_{\perp,\mathrm{pole}} = \frac{|\varepsilon_m|}{\varepsilon_d + |\varepsilon_m|} = 1 - f_{\mathrm{ENZ}} \in \left(\frac{1}{2}, 1\right).\]</div>
 <p>By tuning the rGO fill fraction <span class="math notranslate nohighlight">\(f\)</span> and the disulfide-locked flake orientation angle <span class="math notranslate nohighlight">\(\theta_{\mathrm{flake}}\)</span>, the chat defines <strong>three metamaterial operating regimes</strong> in the same <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD-SS-Lignin</span></code> copolymer (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15785-L15791">three-regime table</a>):</p>
 <table class="docutils align-default">
 <thead>
@@ -764,7 +744,7 @@ f_{\perp,\mathrm{pole}} = \frac{|\varepsilon_m|}{\varepsilon_d + |\varepsilon_m|
 </table>
 </section>
 <section id="the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-architecture-denisov-mode-conversion">
-<h4>4.7.2 The 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens Architecture &amp; Denisov Mode Conversion<a class="headerlink" href="#the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-architecture-denisov-mode-conversion" title="Link to this heading">¶</a></h4>
+<span id="472-the-3-zone--hyperbolic-sfg-lens-architecture--denisov-mode-conversion"></span><h4>4.7.2 The 3-Zone <span class="math notranslate nohighlight">\(400 \to 800\text{ GHz}\)</span> Hyperbolic SFG Lens Architecture &amp; Denisov Mode Conversion<a class="headerlink" href="#the-3-zone-400-to-800-text-ghz-hyperbolic-sfg-lens-architecture-denisov-mode-conversion" title="Link to this heading">¶</a></h4>
 <p>To address the momentum-matching and mode-conversion gaps noted in <a class="reference internal" href="#the-frequency-chain-is-ambiguous">Section 4.2</a>, the chat designs a flat <strong><span class="math notranslate nohighlight">\(4.20\text{ mm}\)</span></strong> three-zone nanolaminate lens with unit-cell period <span class="math notranslate nohighlight">\(\Lambda = d_m + d_d = 10.0\text{ }\mu\text{m}\)</span> (<span class="math notranslate nohighlight">\(\lambda_{800\text{ GHz}} / 37.5\)</span>, well inside the sub-wavelength EMT regime) and <span class="math notranslate nohighlight">\(420\)</span> total bilayers (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15862-L15876">3-zone stack table</a>):</p>
 <table class="docutils align-default">
 <thead>
@@ -809,21 +789,17 @@ f_{\perp,\mathrm{pole}} = \frac{|\varepsilon_m|}{\varepsilon_d + |\varepsilon_m|
 <li><p><strong>Zone 1 — Denisov Linear Mode Conversion (<span class="math notranslate nohighlight">\(\theta_{\mathrm{Denisov}} \approx 21.74^\circ\)</span>)</strong>:
 Across a linearly graded permittivity profile <span class="math notranslate nohighlight">\(\varepsilon_\parallel(z) \approx -(z - z_{\mathrm{ENZ}})/L_n\)</span> with scale length <span class="math notranslate nohighlight">\(L_n = 1.20\text{ mm}\)</span> (<span class="math notranslate nohighlight">\(k_0 L_n \approx 10.06\)</span> at <span class="math notranslate nohighlight">\(f_1 = 400\text{ GHz}\)</span>, <span class="math notranslate nohighlight">\(k_0 = 83.83\text{ cm}^{-1}\)</span>), an obliquely incident TM wave’s transverse magnetic field <span class="math notranslate nohighlight">\(H_y\)</span> tunnels to the <span class="math notranslate nohighlight">\(\varepsilon_\parallel = 0\)</span> horizon and drives a resonant longitudinal electric field <span class="math notranslate nohighlight">\(E_z = -(\sin\theta_{\mathrm{in}} / \varepsilon_\parallel(z)) H_y\)</span> (<a class="reference internal" href="#denisov-1957">Denisov 1957</a>; <a class="reference internal" href="#poddubny-2013">Poddubny et al. 2013</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \tau_D = (k_0 L_n)^{1/3}\sin\theta_{\mathrm{in}},
+\[   \tau_D = (k_0 L_n)^{1/3}\sin\theta_{\mathrm{in}},
    \qquad
-   \eta_{\mathrm{Denisov}}(\tau_D) = 2\pi\tau_D^2\bigl[\operatorname{Ai}(\tau_D^2 - \tau_0)\bigr]^2.
-   \]</div>
+   \eta_{\mathrm{Denisov}}(\tau_D) = 2\pi\tau_D^2\bigl[\operatorname{Ai}(\tau_D^2 - \tau_0)\bigr]^2.\]</div>
 <p>At normal incidence (<span class="math notranslate nohighlight">\(\theta_{\mathrm{in}} = 0^\circ\)</span>), <span class="math notranslate nohighlight">\(\tau_D = 0\)</span> and mode conversion vanishes identically. Peak conversion occurs at <span class="math notranslate nohighlight">\(\tau_{\mathrm{opt}} \approx 0.80\)</span>, giving <span class="math notranslate nohighlight">\(\theta_{\mathrm{Denisov}} = \arcsin\bigl(0.80 / (10.06)^{1/3}\bigr) \approx 21.74^\circ\)</span>.</p>
 </li>
 <li><p><strong>Zone 2 — Non-Collinear Type-II Hyperbolic Sum-Frequency Generation (<span class="math notranslate nohighlight">\(\Delta\mathbf{k} = 0\)</span>)</strong>:
 At <span class="math notranslate nohighlight">\(400\text{ GHz}\)</span> (<span class="math notranslate nohighlight">\(\omega_1\)</span>), <span class="math notranslate nohighlight">\(f = 3.20\%\)</span> rGO places the stack in the Type-II hyperbolic regime (<span class="math notranslate nohighlight">\(\varepsilon_{\parallel,1} = -0.790 &lt; 0, \varepsilon_{\perp,1} = +2.918 &gt; 0\)</span>), while at <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span> (<span class="math notranslate nohighlight">\(\omega_2 = 2\omega_1\)</span>) the Drude term drops by <span class="math notranslate nohighlight">\((\omega_1/\omega_2)^2 = 1/4\)</span> so the stack is elliptical dielectric (<span class="math notranslate nohighlight">\(\varepsilon_{\parallel,2} = +1.84, \varepsilon_{\perp,2} = +2.85\)</span>). Launching two symmetric <span class="math notranslate nohighlight">\(400\text{ GHz}\)</span> pump cones with opposite transverse wavevectors <span class="math notranslate nohighlight">\(+k_{x,1}\)</span> and <span class="math notranslate nohighlight">\(-k_{x,1}\)</span> (assisted by the concentric azimuthal <code class="docutils literal notranslate"><span class="pre">polyCBD-CNC</span></code> Bragg grating pitch <span class="math notranslate nohighlight">\(\Lambda_r = 612.0\text{ }\mu\text{m}\)</span>) satisfies both:</p>
 <div class="math notranslate nohighlight">
-\[
-   k_{x,2} = (+k_{x,1}) + (-k_{x,1}) = 0,
+\[   k_{x,2} = (+k_{x,1}) + (-k_{x,1}) = 0,
    \qquad
-   2\,k_{z,1}(k_{x,1}) = 2\sqrt{\varepsilon_{\perp,1}\left(\frac{\omega_1^2}{c^2} + \frac{k_{x,1}^2}{|\varepsilon_{\parallel,1}|}\right)} = k_{z,2} = \frac{2\omega_1}{c}\sqrt{\varepsilon_{\perp,2}},
-   \]</div>
+   2\,k_{z,1}(k_{x,1}) = 2\sqrt{\varepsilon_{\perp,1}\left(\frac{\omega_1^2}{c^2} + \frac{k_{x,1}^2}{|\varepsilon_{\parallel,1}|}\right)} = k_{z,2} = \frac{2\omega_1}{c}\sqrt{\varepsilon_{\perp,2}},\]</div>
 <p>eliminating transverse walk-off and matching the axial phase velocity inside the <span class="math notranslate nohighlight">\(2.50\text{ mm}\)</span> core.</p>
 </li>
 <li><p><strong>Zone 3 — <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span> ENZ Boundary Amplification &amp; Review Boundaries</strong>:
@@ -842,7 +818,7 @@ Stepping the rGO fill fraction to the <span class="math notranslate nohighlight"
 </ol>
 </section>
 <section id="audit-gap-closure-for-the-chats-3-zone-sfg-solver-kicad-gdsii-mask-and-lignolux-mastersafety-lean">
-<h4>4.7.3 Audit &amp; Gap Closure for the Chat’s 3-Zone SFG Solver, KiCAD/GDSII Mask, and <code class="docutils literal notranslate"><span class="pre">Lignolux/MasterSafety.lean</span></code><a class="headerlink" href="#audit-gap-closure-for-the-chats-3-zone-sfg-solver-kicad-gdsii-mask-and-lignolux-mastersafety-lean" title="Link to this heading">¶</a></h4>
+<span id="473-audit--gap-closure-for-the-chats-3-zone-sfg-solver-kicadgdsii-mask-and-lignoluxmastersafetylean"></span><h4>4.7.3 Audit &amp; Gap Closure for the Chat’s 3-Zone SFG Solver, KiCAD/GDSII Mask, and <code class="docutils literal notranslate"><span class="pre">Lignolux/MasterSafety.lean</span></code><a class="headerlink" href="#audit-gap-closure-for-the-chats-3-zone-sfg-solver-kicad-gdsii-mask-and-lignolux-mastersafety-lean" title="Link to this heading">¶</a></h4>
 <p>A line-by-line mathematical and formal audit of the chat’s Python verification suite (<code class="docutils literal notranslate"><span class="pre">proca_plasma_metamaterial_sim.py</span></code>, <code class="docutils literal notranslate"><span class="pre">generate_polycbd_cannon_mask.py</span></code>) and Lean 4 prototype (<code class="docutils literal notranslate"><span class="pre">Lignolux/AntiFireCannon.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">Lignolux/MasterSafety.lean</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L15855-L17335">data/chats/IQ-Sampling-for-Signal-Phase.md</a>) identifies six specific defects that we have resolved and formally proved in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/AntiFireCannon.lean#L156-L246"><code class="docutils literal notranslate"><span class="pre">Signals.three_zone_rgo_polycbd_sfg_and_hydroxyl_kinetics_audit_identities</span></code></a> and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L4759-L4836"><code class="docutils literal notranslate"><span class="pre">Signals.Pending.ThreeZoneHyperbolicSFGCannonHypothesis</span></code></a>:</p>
 <table class="docutils align-default">
 <thead>
@@ -887,7 +863,7 @@ Stepping the rGO fill fraction to the <span class="math notranslate nohighlight"
 </table>
 </section>
 <section id="impact-of-exothermic-radical-recombination-delta-h-mathrm-rec-circ-approx-499-text-kj-mol-and-positive-engineering-applications">
-<h4>4.7.4 Impact of Exothermic Radical Recombination (<span class="math notranslate nohighlight">\(\Delta H_{\mathrm{rec}}^\circ \approx -499\text{ kJ/mol}\)</span>) and Positive Engineering Applications<a class="headerlink" href="#impact-of-exothermic-radical-recombination-delta-h-mathrm-rec-circ-approx-499-text-kj-mol-and-positive-engineering-applications" title="Link to this heading">¶</a></h4>
+<span id="474-impact-of-exothermic-radical-recombination--and-positive-engineering-applications"></span><h4>4.7.4 Impact of Exothermic Radical Recombination (<span class="math notranslate nohighlight">\(\Delta H_{\mathrm{rec}}^\circ \approx -499\text{ kJ/mol}\)</span>) and Positive Engineering Applications<a class="headerlink" href="#impact-of-exothermic-radical-recombination-delta-h-mathrm-rec-circ-approx-499-text-kj-mol-and-positive-engineering-applications" title="Link to this heading">¶</a></h4>
 <p>Formalized in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/FireSuppression.lean#L80-L128"><code class="docutils literal notranslate"><span class="pre">Signals.exothermic_recombination_tradeoff_and_multiband_suppression_identities</span></code></a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-exothermic-recombination-and-multiband-fire-suppression</span></code>), the exothermicity of <span class="math notranslate nohighlight">\(\cdot\text{OH} + \text{H}\cdot + M \to \text{H}_2\text{O} + M\)</span> (<span class="math notranslate nohighlight">\(\Delta H_{\mathrm{rec}}^\circ \approx -499\text{ kJ/mol} \approx 5.17\text{ eV/molecule}\)</span>) has two distinct consequences:</p>
 <ol class="arabic simple">
 <li><p><strong>Impact on Fire Suppression (Adiabatic Pulse vs. Chain-Multiplier Arrest)</strong>:</p>
@@ -942,7 +918,7 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 </table>
 </section>
 <section id="better-frequency-sets-for-putting-out-fires-vs-800-text-ghz">
-<h4>4.7.5 Better Frequency Sets for Putting Out Fires vs. <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span><a class="headerlink" href="#better-frequency-sets-for-putting-out-fires-vs-800-text-ghz" title="Link to this heading">¶</a></h4>
+<span id="475-better-frequency-sets-for-putting-out-fires-vs-"></span><h4>4.7.5 Better Frequency Sets for Putting Out Fires vs. <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span><a class="headerlink" href="#better-frequency-sets-for-putting-out-fires-vs-800-text-ghz" title="Link to this heading">¶</a></h4>
 <p>Because <span class="math notranslate nohighlight">\(800\text{ GHz}\)</span> misses both the <span class="math notranslate nohighlight">\(1.667\text{ GHz}\)</span> <span class="math notranslate nohighlight">\(\cdot\text{OH}\)</span> <span class="math notranslate nohighlight">\(\Lambda\)</span>-doubling hyperfine resonance and the <span class="math notranslate nohighlight">\(1.83\text{–}2.51\text{ THz}\)</span> rotational resonances—and suffers catastrophic attenuation in moist soil and flame water vapor—a physically grounded system should select its frequency set according to the physical extinction mechanism:</p>
 <table class="docutils align-default">
 <thead>
@@ -986,9 +962,9 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 </ul>
 </section>
 <section id="open-rust-wasm-kicad-kicad-mod-gdsii-gds-kicad-vol-workflow-corpus-kicad-review-and-405-text-nm-532-text-nm-risc-v-carbon-nanolithography">
-<h4>4.7.6 Open Rust/WASM KiCAD (<code class="docutils literal notranslate"><span class="pre">.kicad_mod</span></code>), GDSII (<code class="docutils literal notranslate"><span class="pre">.gds</span></code>), &amp; <code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code> Workflow, Corpus KiCAD Review, and <span class="math notranslate nohighlight">\(405\text{ nm}/532\text{ nm}\)</span> RISC-V Carbon Nanolithography<a class="headerlink" href="#open-rust-wasm-kicad-kicad-mod-gdsii-gds-kicad-vol-workflow-corpus-kicad-review-and-405-text-nm-532-text-nm-risc-v-carbon-nanolithography" title="Link to this heading">¶</a></h4>
+<span id="476-open-rustwasm-kicad-kicad_mod-gdsii-gds--kicad_vol-workflow-corpus-kicad-review-and--risc-v-carbon-nanolithography"></span><h4>4.7.6 Open Rust/WASM KiCAD (<code class="docutils literal notranslate"><span class="pre">.kicad_mod</span></code>), GDSII (<code class="docutils literal notranslate"><span class="pre">.gds</span></code>), &amp; <code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code> Workflow, Corpus KiCAD Review, and <span class="math notranslate nohighlight">\(405\text{ nm}/532\text{ nm}\)</span> RISC-V Carbon Nanolithography<a class="headerlink" href="#open-rust-wasm-kicad-kicad-mod-gdsii-gds-kicad-vol-workflow-corpus-kicad-review-and-405-text-nm-532-text-nm-risc-v-carbon-nanolithography" title="Link to this heading">¶</a></h4>
 <section id="a-corpus-wide-review-of-kicad-references-rg-i-kicad-data-chats-md">
-<h5>A. Corpus-Wide Review of KiCAD References (<code class="docutils literal notranslate"><span class="pre">rg</span> <span class="pre">-i</span> <span class="pre">kicad</span> <span class="pre">data/chats/*.md</span></code>)<a class="headerlink" href="#a-corpus-wide-review-of-kicad-references-rg-i-kicad-data-chats-md" title="Link to this heading">¶</a></h5>
+<span id="a-corpus-wide-review-of-kicad-references-rg--i-kicad-datachatsmd"></span><h5>A. Corpus-Wide Review of KiCAD References (<code class="docutils literal notranslate"><span class="pre">rg</span> <span class="pre">-i</span> <span class="pre">kicad</span> <span class="pre">data/chats/*.md</span></code>)<a class="headerlink" href="#a-corpus-wide-review-of-kicad-references-rg-i-kicad-data-chats-md" title="Link to this heading">¶</a></h5>
 <p>A comprehensive search across <code class="docutils literal notranslate"><span class="pre">data/chats/*.md</span></code> identifies five distinct stages in the evolution of the repository’s KiCAD workflows:</p>
 <table class="docutils align-default">
 <thead>
@@ -1022,7 +998,7 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 </table>
 </section>
 <section id="b-review-of-cloned-risc-v-cores-core-v-cores-cheri-cva6-cva6-cheri-ibex-for-405-text-nm-532-text-nm-holographic-longitudinal-carbon-nanolithography">
-<h5>B. Review of Cloned RISC-V Cores (<code class="docutils literal notranslate"><span class="pre">core-v-cores</span></code>, <code class="docutils literal notranslate"><span class="pre">cheri-cva6</span></code>, <code class="docutils literal notranslate"><span class="pre">cva6-cheri</span></code>, <code class="docutils literal notranslate"><span class="pre">ibex</span></code>) for <span class="math notranslate nohighlight">\(405\text{ nm} / 532\text{ nm}\)</span> Holographic Longitudinal Carbon Nanolithography<a class="headerlink" href="#b-review-of-cloned-risc-v-cores-core-v-cores-cheri-cva6-cva6-cheri-ibex-for-405-text-nm-532-text-nm-holographic-longitudinal-carbon-nanolithography" title="Link to this heading">¶</a></h5>
+<span id="b-review-of-cloned-risc-v-cores-core-v-cores-cheri-cva6-cva6-cheri-ibex-for--holographic-longitudinal-carbon-nanolithography"></span><h5>B. Review of Cloned RISC-V Cores (<code class="docutils literal notranslate"><span class="pre">core-v-cores</span></code>, <code class="docutils literal notranslate"><span class="pre">cheri-cva6</span></code>, <code class="docutils literal notranslate"><span class="pre">cva6-cheri</span></code>, <code class="docutils literal notranslate"><span class="pre">ibex</span></code>) for <span class="math notranslate nohighlight">\(405\text{ nm} / 532\text{ nm}\)</span> Holographic Longitudinal Carbon Nanolithography<a class="headerlink" href="#b-review-of-cloned-risc-v-cores-core-v-cores-cheri-cva6-cva6-cheri-ibex-for-405-text-nm-532-text-nm-holographic-longitudinal-carbon-nanolithography" title="Link to this heading">¶</a></h5>
 <p>To support both the <strong>Linux/OCI/<code class="docutils literal notranslate"><span class="pre">LayerVirt</span></code>/<code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> application processor</strong> and the <strong><span class="math notranslate nohighlight">\(150\text{ }\mu\text{s}\)</span> SIL-4 1oo2 lockstep MHD handover controller</strong>, we cloned and reviewed four open-source RISC-V repositories in <code class="docutils literal notranslate"><span class="pre">src/</span></code>:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/core-v-cores/README.md"><code class="docutils literal notranslate"><span class="pre">src/core-v-cores</span></code></a> (<code class="docutils literal notranslate"><span class="pre">openhwfoundation/core-v-cores</span></code>): Curates the OpenHW CORE-V family (<code class="docutils literal notranslate"><span class="pre">CVA6</span></code>, <code class="docutils literal notranslate"><span class="pre">CVW</span></code> Wally, <code class="docutils literal notranslate"><span class="pre">CVE4</span></code>, <code class="docutils literal notranslate"><span class="pre">CVE2</span></code>, <code class="docutils literal notranslate"><span class="pre">CVA5</span></code>).</p></li>
@@ -1036,9 +1012,7 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 <ul>
 <li><p><strong>Thermal-STED / RAPID Annular Depletion (<span class="math notranslate nohighlight">\(\zeta_{532} = I_{532}/I_{\mathrm{sat}} = 63\)</span>)</strong>: Compresses the active synthesis core by <span class="math notranslate nohighlight">\(\sqrt{1 + \zeta_{532}} = 8\times\)</span> down to:</p>
 <div class="math notranslate nohighlight">
-\[
-     w_{\mathrm{STED}} = \frac{\lambda_{405}}{2\,\mathrm{NA}\sqrt{1 + \zeta_{532}}} = \frac{2025}{112}\text{ nm} \approx \mathbf{18.08\text{ nm}} &lt; 20\text{ nm}
-     \]</div>
+\[     w_{\mathrm{STED}} = \frac{\lambda_{405}}{2\,\mathrm{NA}\sqrt{1 + \zeta_{532}}} = \frac{2025}{112}\text{ nm} \approx \mathbf{18.08\text{ nm}} &lt; 20\text{ nm}\]</div>
 </li>
 </ul>
 <p>(proved in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Nanolithography.lean#L80-L122"><code class="docutils literal notranslate"><span class="pre">holographic_405_532_nanolithography_kicad_vol_and_cva6_pipeline_identities</span></code></a>, matching the <span class="math notranslate nohighlight">\(22\text{ nm}\)</span> FDSOI gate-length class of Zaruba &amp; Benini’s <span class="math notranslate nohighlight">\(1.7\text{ GHz}\)</span> CVA6 baseline!).</p>
@@ -1127,7 +1101,7 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 </section>
 </section>
 <section id="fire-suppression-requirements">
-<h2>5. Fire-suppression requirements<a class="headerlink" href="#fire-suppression-requirements" title="Link to this heading">¶</a></h2>
+<span id="5-fire-suppression-requirements"></span><h2>5. Fire-suppression requirements<a class="headerlink" href="#fire-suppression-requirements" title="Link to this heading">¶</a></h2>
 <p>A successful device must do more than reduce an instantaneous radical concentration. It must prevent net heat release, cool the remaining fuel below its reignition temperature, and handle heat already stored in the fire and surrounding waste.</p>
 <p>At minimum, the model needs:</p>
 <ul class="simple">
@@ -1143,19 +1117,17 @@ Whereas exothermic radical recombination is a thermal liability in uncooled subt
 <p>The proposal currently asserts oxygen/fuel separation and thermal freezing but supplies none of these closure relations. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Combustion and cooling claims</span></a>, source lines 2140-2160)</p>
 <p>A defensible energy balance would be:</p>
 <div class="math notranslate nohighlight">
-\[
-E_\text{fire}
+\[E_\text{fire}
 =
 E_\text{removed}
 +
 E_\text{converted}
 +
-E_\text{remaining},
-\]</div>
+E_\text{remaining},\]</div>
 <p>with a demonstrated post-treatment condition such as <span class="math notranslate nohighlight">\(T&lt;T_\text{reignite}\)</span> throughout the treated volume. “Vacuum expansion” is not an energy sink until the model identifies where the thermal energy goes.</p>
 </section>
 <section id="operating-parameters">
-<h2>6. Operating parameters<a class="headerlink" href="#operating-parameters" title="Link to this heading">¶</a></h2>
+<span id="6-operating-parameters"></span><h2>6. Operating parameters<a class="headerlink" href="#operating-parameters" title="Link to this heading">¶</a></h2>
 <section id="nominal-values-stated-in-the-chat">
 <h3>Nominal values stated in the chat<a class="headerlink" href="#nominal-values-stated-in-the-chat" title="Link to this heading">¶</a></h3>
 <p>The proposed operating point is approximately:</p>
@@ -1195,18 +1167,18 @@ E_\text{remaining},
 </section>
 </section>
 <section id="cost-and-sustainability-claims">
-<h2>7. Cost and sustainability claims<a class="headerlink" href="#cost-and-sustainability-claims" title="Link to this heading">¶</a></h2>
+<span id="7-cost-and-sustainability-claims"></span><h2>7. Cost and sustainability claims<a class="headerlink" href="#cost-and-sustainability-claims" title="Link to this heading">¶</a></h2>
 <p>The chat estimates <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(4 million for a mobile cannon, less than \)</span>100 per acre in marginal cost, and hours to days for field operation. It contrasts those values with excavation and foam/grout injection. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Cost table</span></a>, source lines 2420-2431)</p>
 <p>Those numbers are not yet justified. A credible comparison must include site characterization, drilling or access, power generation, RF conversion losses, cooling, maintenance, hazardous-area certification, operator time, monitoring, repeat treatments, environmental remediation, and the cost of failure or reignition. The claim of zero environmental impact is also premature: high-power RF exposure, thermal damage, unexpected gas movement, ground heating, and decomposition products would need assessment.</p>
 <p>The proposed sustainability advantage is therefore conditional. A non-water suppression system could reduce excavation and chemical use if it worked, but the current record does not establish that it works or that its own energy, material, and safety burdens are lower. (<a class="reference internal" href="chats/IQ-Sampling-for-Signal-Phase.myst.html"><span class="std std-doc">Sustainability summary</span></a>, source lines 2758-2763)</p>
 </section>
 <section id="formal-model-status">
-<h2>8. Formal-model status<a class="headerlink" href="#formal-model-status" title="Link to this heading">¶</a></h2>
+<span id="8-formal-model-status"></span><h2>8. Formal-model status<a class="headerlink" href="#formal-model-status" title="Link to this heading">¶</a></h2>
 <p>The earlier chat Lean prototype introduces an 800 GHz resonance as an axiom, assumes a squeeze threshold, and leaves a theorem with <code class="docutils literal notranslate"><span class="pre">sorry</span></code>. The latest diff adds a constant syndrome decoder that maps every input to the singlet codeword, then proves exponential radical decay only after assuming <code class="docutils literal notranslate"><span class="pre">h_proca_dominates</span></code>. Its calculus proof verifies the supplied ODE; it does not derive that rate from an electromagnetic field or establish chemical quenching. The later “SIL-4” master theorem composes assumed subcontracts, and its safety label is not a certification or a physical validation. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L16407">Constant decoder</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L16478">assumed rate dominance</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L17062">master theorem proposal</a>)</p>
 <p>The same diff adds a Python mask exporter. Its tests check the configured pitch arithmetic, angular-sector bookkeeping, and file creation, not foundry design rules, electromagnetic phase matching, or measured mode conversion. In particular, the assignment <span class="math notranslate nohighlight">\(\psi=q\phi\)</span> with <span class="math notranslate nohighlight">\(q=1/2\)</span> does not by itself establish a pure longitudinal <span class="math notranslate nohighlight">\(E_z\)</span> field. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L16618">Mask geometry generator</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/IQ-Sampling-for-Signal-Phase.md#L16866">exporter tests</a>)</p>
 <p>The repository’s current Pending model is more appropriately scoped. <code class="docutils literal notranslate"><span class="pre">AntiAmplituhedronProfile</span></code> records a supplied divergent profile, <code class="docutils literal notranslate"><span class="pre">SQGVacuumExpansion</span></code> records a supplied negative-coupling hypothesis and pressure law, and <code class="docutils literal notranslate"><span class="pre">AntiFireSuppression</span></code> records only the explicit inequality that an effective rate is no larger than a baseline. These are conditional records, not device proofs. (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L3259">Current Pending model</a>)</p>
 <section id="verified-complex-gr-mathbb-c-2-4-anti-amplituhedron-cancellation-second-harmonic-chi-2-resonant-optical-amplification-dean-et-al-2025-and-soil-attenuation-semigroups">
-<h3>8.1 Verified Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Anti-Amplituhedron Cancellation, Second-Harmonic (<span class="math notranslate nohighlight">\(\chi^{(2)}\)</span>) Resonant Optical Amplification (Dean et al., 2025), and Soil Attenuation Semigroups<a class="headerlink" href="#verified-complex-gr-mathbb-c-2-4-anti-amplituhedron-cancellation-second-harmonic-chi-2-resonant-optical-amplification-dean-et-al-2025-and-soil-attenuation-semigroups" title="Link to this heading">¶</a></h3>
+<span id="81-verified-complex--anti-amplituhedron-cancellation-second-harmonic--resonant-optical-amplification-dean-et-al-2025-and-soil-attenuation-semigroups"></span><h3>8.1 Verified Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Anti-Amplituhedron Cancellation, Second-Harmonic (<span class="math notranslate nohighlight">\(\chi^{(2)}\)</span>) Resonant Optical Amplification (Dean et al., 2025), and Soil Attenuation Semigroups<a class="headerlink" href="#verified-complex-gr-mathbb-c-2-4-anti-amplituhedron-cancellation-second-harmonic-chi-2-resonant-optical-amplification-dean-et-al-2025-and-soil-attenuation-semigroups" title="Link to this heading">¶</a></h3>
 <p>In <code class="docutils literal notranslate"><span class="pre">Signals.Scattering</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Scattering.lean#L1230-L1540">src/signals/Signals/Scattering.lean</a>) and <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L4075-L4815">src/signals/Signals/DDF.lean</a>), we have formalized the exact mathematical mechanics underlying the three core physical mechanisms invoked by the Anti-Fire Cannon and the SQG Optical Gate—explicitly separating what is <strong>proved without <code class="docutils literal notranslate"><span class="pre">sorry</span></code> in Lean 4</strong> from what remains a <strong>physical/experimental boundary</strong>:</p>
 <ol class="arabic">
 <li><p><strong>Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> “Anti-Amplituhedron” Destructive Phase Cancellation (<code class="docutils literal notranslate"><span class="pre">antiAmplituhedronGr24Matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">RiverExterior.holographic_gr24_ddf_and_antiAmplituhedron_identities</span></code>)</strong>:</p>
@@ -1214,9 +1186,7 @@ E_\text{remaining},
 <li><p>In the standard <em>positive</em> real Grassmannian <span class="math notranslate nohighlight">\(Gr_{\ge 0}(2,4)\)</span> (the domain of the tree-level Amplituhedron), all ordered Plücker minors are nonnegative, so two active uncrossed channels <span class="math notranslate nohighlight">\(w_A = \Delta_{01}\Delta_{23} &gt; 0\)</span> and <span class="math notranslate nohighlight">\(w_B = \Delta_{03}\Delta_{12} &gt; 0\)</span> can <strong>never</strong> cancel in the crossing product <span class="math notranslate nohighlight">\(\Delta_{02}\Delta_{13} = w_A + w_B &gt; 0\)</span>.</p></li>
 <li><p>Lifting to the <em>complex</em> Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4) \setminus Gr_{\ge 0}(2,4)\)</span> with opposite-phase twistor amplitudes <span class="math notranslate nohighlight">\(z_1 = +A\)</span> and <span class="math notranslate nohighlight">\(z_2 = -A\)</span> (<code class="docutils literal notranslate"><span class="pre">antiAmplituhedronGr24Matrix</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">complexGr24ChannelMatrix</span> <span class="pre">A</span> <span class="pre">(-A)</span></code>, <span class="math notranslate nohighlight">\(\Delta\theta = \pi\)</span>) yields two individually energetic channels (<span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}|^2 = |w_B^{\mathbb{C}}|^2 = A^2 &gt; 0\)</span>, <span class="math notranslate nohighlight">\(w_A^{\mathbb{C}} = +A\)</span>, <span class="math notranslate nohighlight">\(w_B^{\mathbb{C}} = -A\)</span>) whose coherent crossing amplitude vanishes identically:</p>
 <div class="math notranslate nohighlight">
-\[
-     w_A^{\mathbb{C}}(M_{\mathrm{anti}}) + w_B^{\mathbb{C}}(M_{\mathrm{anti}}) = \Delta_{02}^{\mathbb{C}}(M_{\mathrm{anti}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathrm{anti}}) = 0.
-     \]</div>
+\[     w_A^{\mathbb{C}}(M_{\mathrm{anti}}) + w_B^{\mathbb{C}}(M_{\mathrm{anti}}) = \Delta_{02}^{\mathbb{C}}(M_{\mathrm{anti}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathrm{anti}}) = 0.\]</div>
 </li>
 <li><p><em>Physical Boundary</em>: This destructive interferometric dark node creates a steep local ponderomotive intensity gradient <span class="math notranslate nohighlight">\(\nabla|\mathbf{E}|^2\)</span> (<code class="docutils literal notranslate"><span class="pre">ponderomotiveForce_down_gradient</span></code> in <code class="docutils literal notranslate"><span class="pre">Signals.MHD</span></code>) that can push charged or polarizable species in a plasma, <strong>provided the beams reach the target zone</strong>. However, destructive interference redistributes energy into adjacent constructive lobes rather than destroying thermal energy; removing the sensible heat <span class="math notranslate nohighlight">\(\rho c_v \Delta T\)</span> of a burning solid mass still requires an explicit heat sink (<code class="docutils literal notranslate"><span class="pre">ClassicalControlVolume</span></code>).</p></li>
 </ul>
@@ -1231,9 +1201,7 @@ E_\text{remaining},
 <li><p><strong>Piezoelectric / Electro-Optic Phase-Matching Gate (<code class="docutils literal notranslate"><span class="pre">opaNetGainSq</span></code>)</strong>: The net squared parametric gain <span class="math notranslate nohighlight">\(g_{\mathrm{net}}^2 = g_{\mathrm{OPA}}^2 - (\Delta k / 2)^2\)</span> is maximized at perfect phase matching (<span class="math notranslate nohighlight">\(\Delta k = 0 \implies g_{\mathrm{net}}^2 = g_{\mathrm{OPA}}^2\)</span>) and shuts off completely at the critical wavevector mismatch <span class="math notranslate nohighlight">\(\Delta k = 2 g_{\mathrm{OPA}} \implies g_{\mathrm{net}}^2 = 0\)</span>.</p></li>
 <li><p><strong>Symplectic OPA Squeezing &amp; Bohm Quantum-Potential Barrier (<code class="docutils literal notranslate"><span class="pre">opaSqueezed_splat_and_continuum_identities</span></code>)</strong>: Both <strong>without splats</strong> (<code class="docutils literal notranslate"><span class="pre">continuumBohmPotentialMode</span></code>) and <strong>with Normed Tensor Gaussian Splats</strong> (<code class="docutils literal notranslate"><span class="pre">opaSqueezedTensorSplat</span></code> with <span class="math notranslate nohighlight">\(\sigma_1 = \sigma_0 e^{r_{\mathrm{sq}}}, \sigma_2 = \sigma_0 e^{-r_{\mathrm{sq}}}\)</span>), degenerate <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> OPA squeezing preserves the symplectic covariance determinant <span class="math notranslate nohighlight">\(\det\Sigma_{\mathrm{OPA}} = \sigma_0^4\)</span> while amplifying the repulsive core Bohm quantum potential to:</p>
 <div class="math notranslate nohighlight">
-\[
-        Q_{\mathrm{core}}(\Sigma_{\mathrm{OPA}}) = \frac{\hbar^2\,\bigl(e^{2 r_{\mathrm{sq}}} + e^{-2 r_{\mathrm{sq}}}\bigr)}{4 m\,\sigma_0^2} \ge \frac{\hbar^2}{2 m\,\sigma_0^2}.
-        \]</div>
+\[        Q_{\mathrm{core}}(\Sigma_{\mathrm{OPA}}) = \frac{\hbar^2\,\bigl(e^{2 r_{\mathrm{sq}}} + e^{-2 r_{\mathrm{sq}}}\bigr)}{4 m\,\sigma_0^2} \ge \frac{\hbar^2}{2 m\,\sigma_0^2}.\]</div>
 </li>
 </ol>
 </li>
@@ -1265,7 +1233,7 @@ E_\text{remaining},
 </section>
 </section>
 <section id="minimum-validation-path">
-<h2>9. Minimum validation path<a class="headerlink" href="#minimum-validation-path" title="Link to this heading">¶</a></h2>
+<span id="9-minimum-validation-path"></span><h2>9. Minimum validation path<a class="headerlink" href="#minimum-validation-path" title="Link to this heading">¶</a></h2>
 <p>A responsible development sequence would be:</p>
 <ol class="arabic simple">
 <li><p><strong>Material characterization.</strong> Measure the composite’s complex permittivity, loss tangent, elastic constants, acoustic dispersion, thermal conductivity, breakdown strength, and damage thresholds at the proposed frequencies.</p></li>
@@ -1316,7 +1284,7 @@ E_\text{remaining},
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

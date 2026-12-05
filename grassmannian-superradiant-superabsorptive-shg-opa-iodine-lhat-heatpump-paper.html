@@ -42,7 +42,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
-    <link rel="next" title="References" href="references.html" />
+    <link rel="next" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" />
     <link rel="prev" title="Written Plan: Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" href="superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.html" />
   
     
@@ -505,7 +505,7 @@ window.runMermaid = runMermaid;</script>
 
             
               <li><a href="superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.html" title="Written Plan: Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" accesskey="P">previous </a></li>
-              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" accesskey="N">next </a></li>
               <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
             
             <li class="visible-xs"><a href="_sources/grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md.txt" rel="nofollow">Show Source</a></li>
@@ -575,8 +575,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="references.html"
-                          title="next chapter">References</a></p>
+    <p class="topless"><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html"
+                          title="next chapter">Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (<code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code>)</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -611,8 +611,8 @@ window.runMermaid = runMermaid;</script>
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="second-harmonic-resonant-optical-amplification-shg-opa-superradiance-superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-v2-archival-tape-and-the-lignolux-super-hpbh-heat-pump-battery-heater">
-<span id="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper"></span><h1>Second-Harmonic Resonant Optical Amplification (<code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>), Superradiance, &amp; Superabsorption for Iodine <code class="docutils literal notranslate"><span class="pre">Omni-Carbon</span></code> Batteries, Upgraded <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> Archival Tape, and the <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Heat Pump / Battery / Heater<a class="headerlink" href="#second-harmonic-resonant-optical-amplification-shg-opa-superradiance-superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-v2-archival-tape-and-the-lignolux-super-hpbh-heat-pump-battery-heater" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper">
+<span id="second-harmonic-resonant-optical-amplification-shg-opa-superradiance-superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-v2-archival-tape-and-the-lignolux-super-hpbh-heat-pump-battery-heater"></span><span id="second-harmonic-resonant-optical-amplification-shg-opa-superradiance--superabsorption-for-iodine-omni-carbon-batteries-upgraded-lhat-v2-archival-tape-and-the-lignolux-super-hpbh-heat-pump--battery--heater"></span><h1>Second-Harmonic Resonant Optical Amplification (<code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>), Superradiance, &amp; Superabsorption for Iodine <code class="docutils literal notranslate"><span class="pre">Omni-Carbon</span></code> Batteries, Upgraded <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> Archival Tape, and the <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Heat Pump / Battery / Heater<a class="headerlink" href="#grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -656,7 +656,7 @@ window.runMermaid = runMermaid;</script>
 </section>
 <hr class="docutils" />
 <section id="is-optical-amplification-pol-dean2025-chi-2-shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-across-these-applications">
-<h2>1. Is Optical Amplification (<code class="docutils literal notranslate"><span class="pre">pol-dean2025</span></code> <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> vs. <code class="docutils literal notranslate"><span class="pre">zhang2022spp</span></code> SPP vs. EDFA) Useful Across These Applications?<a class="headerlink" href="#is-optical-amplification-pol-dean2025-chi-2-shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-across-these-applications" title="Link to this heading">¶</a></h2>
+<span id="1-is-optical-amplification-pol-dean2025--shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-across-these-applications"></span><h2>1. Is Optical Amplification (<code class="docutils literal notranslate"><span class="pre">pol-dean2025</span></code> <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> vs. <code class="docutils literal notranslate"><span class="pre">zhang2022spp</span></code> SPP vs. EDFA) Useful Across These Applications?<a class="headerlink" href="#is-optical-amplification-pol-dean2025-chi-2-shg-opa-vs-zhang2022spp-spp-vs-edfa-useful-across-these-applications" title="Link to this heading">¶</a></h2>
 <p>Comparing all three optical amplification paradigms from <a class="reference internal" href="grassmannian-polariton-spp-mechanics-paper.html"><span class="std std-doc">Section 7 of our Polariton/SPP paper</span></a> establishes an unambiguous engineering routing matrix:</p>
 <table class="docutils align-default">
 <thead>
@@ -697,17 +697,15 @@ window.runMermaid = runMermaid;</script>
 </section>
 <hr class="docutils" />
 <section id="superabsorption-superradiance-in-the-dual-ion-iodine-omni-carbon-battery">
-<h2>2. Superabsorption &amp; Superradiance in the Dual-Ion Iodine <code class="docutils literal notranslate"><span class="pre">Omni-Carbon</span></code> Battery<a class="headerlink" href="#superabsorption-superradiance-in-the-dual-ion-iodine-omni-carbon-battery" title="Link to this heading">¶</a></h2>
+<span id="2-superabsorption--superradiance-in-the-dual-ion-iodine-omni-carbon-battery"></span><h2>2. Superabsorption &amp; Superradiance in the Dual-Ion Iodine <code class="docutils literal notranslate"><span class="pre">Omni-Carbon</span></code> Battery<a class="headerlink" href="#superabsorption-superradiance-in-the-dual-ion-iodine-omni-carbon-battery" title="Link to this heading">¶</a></h2>
 <p>In our <a class="reference internal" href="grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper.html"><span class="std std-doc">Omni-Carbon Battery paper</span></a>, confining <strong>dual-ion iodine conversion</strong> (<span class="math notranslate nohighlight">\(3\mathrm{I}^- \leftrightarrow \mathrm{I}_3^- + 2e^-\)</span>) inside <code class="docutils literal notranslate"><span class="pre">&lt;0.8</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">CNS</span></code> micropores with Deep-Eutectic <code class="docutils literal notranslate"><span class="pre">SiS</span></code> steric trapping (<span class="math notranslate nohighlight">\(D_{\mathrm{I}_3^-} = 10^{-13}\text{ cm}^2/\text{s}\)</span>) reaches <strong><span class="math notranslate nohighlight">\(550\text{ Wh/kg}\)</span> and <span class="math notranslate nohighlight">\(850\text{ Wh/L}\)</span></strong> over <span class="math notranslate nohighlight">\(40{,}000\text{ cycles}\)</span>.</p>
 <section id="solving-the-quantum-battery-self-discharge-paradox-via-iodine-dark-state-shelving">
-<h3>2.1 Solving the Quantum-Battery Self-Discharge Paradox via Iodine Dark-State Shelving<a class="headerlink" href="#solving-the-quantum-battery-self-discharge-paradox-via-iodine-dark-state-shelving" title="Link to this heading">¶</a></h3>
+<span id="21-solving-the-quantum-battery-self-discharge-paradox-via-iodine-dark-state-shelving"></span><h3>2.1 Solving the Quantum-Battery Self-Discharge Paradox via Iodine Dark-State Shelving<a class="headerlink" href="#solving-the-quantum-battery-self-discharge-paradox-via-iodine-dark-state-shelving" title="Link to this heading">¶</a></h3>
 <p>Pure optical superabsorptive quantum batteries (<span class="bibtex-citation" id="id11">[<a class="reference internal" href="#id654" title="Daeho Yang, Seung-hoon Oh, Junseok Han, Gibeom Son, Jinuk Kim, Junki Kim, Moonjoo Lee, and Kyungwon An. Realization of superabsorption by time reversal of superradiance. Nature Photonics, 15(4):272–276, 2021. URL: https://doi.org/10.1038/s41566-021-00770-6, arXiv:1906.06477, doi:10.1038/s41566-021-00770-6.">Yang <em>et al.</em>, 2021</a>, <a class="reference internal" href="#id670" title="James Q. Quach, Kirsty E. McGhee, Lucia Ganzer, Dominic M. Rouse, Brendon W. Lovett, Erik M. Gauger, Jonathan Keeling, Giulio Cerullo, David G. Lidzey, and Tersilla Virgili. Superabsorption in an organic microcavity: toward a quantum battery. Science Advances, 8(2):eabk3160, 2022. URL: https://doi.org/10.1126/sciadv.abk3160, doi:10.1126/sciadv.abk3160.">Quach <em>et al.</em>, 2022</a>, <a class="reference internal" href="#id671" title="Dario Ferraro, Michele Campisi, Gian Marcello Andolina, Vittorio Pellegrini, and Marco Polini. High-power collective charging of a solid-state quantum battery. Physical Review Letters, 120(11):117702, 2018. URL: https://doi.org/10.1103/PhysRevLett.120.117702, doi:10.1103/PhysRevLett.120.117702.">Ferraro <em>et al.</em>, 2018</a>]</span>) achieve rapid cooperative charging (<span class="math notranslate nohighlight">\(P_{\mathrm{charge}}\)</span> boosted by collective dipole coherence <span class="math notranslate nohighlight">\(N\)</span>), but <strong>immediately lose their energy via superradiant re-emission</strong> within nanoseconds to microseconds once <span class="math notranslate nohighlight">\(t' &gt; t_0\)</span>. Coupling a <span class="math notranslate nohighlight">\(532/405\text{ nm}\)</span> <code class="docutils literal notranslate"><span class="pre">CNC</span></code> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>-squeezed superabsorptive microcavity directly to the iodine–quinone–<code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> cathode resolves this paradox through a 3-state energy-conserving kinetic pathway (<code class="docutils literal notranslate"><span class="pre">evaluate_shg_opa_iodine_lhat_heatpump_audit</span></code> in <code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\frac{dE_{\mathrm{bright}}}{dt} = -(\Gamma_{\mathrm{SR}} + \Gamma_{\mathrm{CT}})\,E_{\mathrm{bright}}, \qquad
+\[\frac{dE_{\mathrm{bright}}}{dt} = -(\Gamma_{\mathrm{SR}} + \Gamma_{\mathrm{CT}})\,E_{\mathrm{bright}}, \qquad
 \frac{dE_{\mathrm{redox}}}{dt} = \Gamma_{\mathrm{CT}}\,E_{\mathrm{bright}} - \Gamma_{\mathrm{shuttle}}\,E_{\mathrm{redox}}, \qquad
-\frac{dE_{\mathrm{loss}}}{dt} = \Gamma_{\mathrm{SR}}\,E_{\mathrm{bright}} + \Gamma_{\mathrm{shuttle}}\,E_{\mathrm{redox}},
-\]</div>
+\frac{dE_{\mathrm{loss}}}{dt} = \Gamma_{\mathrm{SR}}\,E_{\mathrm{bright}} + \Gamma_{\mathrm{shuttle}}\,E_{\mathrm{redox}},\]</div>
 <p>with exact conservation <span class="math notranslate nohighlight">\(E_{\mathrm{bright}}(t) + E_{\mathrm{redox}}(t) + E_{\mathrm{loss}}(t) = E_0\)</span> (<code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">&lt;</span> <span class="pre">1e-12</span></code>). When ultrafast interfacial electron transfer into the dark iodine redox manifold (<span class="math notranslate nohighlight">\(\Gamma_{\mathrm{CT}} = 9\Gamma_{\mathrm{SR}}\)</span>) outruns radiative decay and <code class="docutils literal notranslate"><span class="pre">SiS</span></code> steric trapping suppresses shuttle loss (<span class="math notranslate nohighlight">\(\Gamma_{\mathrm{shuttle}} = 10^{-4}\Gamma_{\mathrm{SR}}\)</span>), at <span class="math notranslate nohighlight">\(t = 6/\Gamma_{\mathrm{SR}}\)</span>:</p>
 <ul class="simple">
 <li><p><strong>Unshelved Optical Quantum Battery (<span class="math notranslate nohighlight">\(\Gamma_{\mathrm{CT}} = 0\)</span>):</strong> retains only <strong><span class="math notranslate nohighlight">\(0.25\%\)</span></strong> (<span class="math notranslate nohighlight">\(e^{-6} &lt; 1\%\)</span>) of absorbed energy.</p></li>
@@ -715,7 +713,7 @@ window.runMermaid = runMermaid;</script>
 </ul>
 </section>
 <section id="non-destructive-mathrm-eod-rabi-soc-telemetry-controlled-superradiant-pulse-dump">
-<h3>2.2 Non-Destructive <span class="math notranslate nohighlight">\(\mathrm{EOD}\)</span> / Rabi <code class="docutils literal notranslate"><span class="pre">SoC</span></code> Telemetry &amp; Controlled Superradiant Pulse Dump<a class="headerlink" href="#non-destructive-mathrm-eod-rabi-soc-telemetry-controlled-superradiant-pulse-dump" title="Link to this heading">¶</a></h3>
+<span id="22-non-destructive---rabi-soc-telemetry--controlled-superradiant-pulse-dump"></span><h3>2.2 Non-Destructive <span class="math notranslate nohighlight">\(\mathrm{EOD}\)</span> / Rabi <code class="docutils literal notranslate"><span class="pre">SoC</span></code> Telemetry &amp; Controlled Superradiant Pulse Dump<a class="headerlink" href="#non-destructive-mathrm-eod-rabi-soc-telemetry-controlled-superradiant-pulse-dump" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>In-Situ Polyiodide Shuttle &amp; <code class="docutils literal notranslate"><span class="pre">SoC</span></code> Metrology:</strong> Because <span class="math notranslate nohighlight">\(\mathrm{I}^-\)</span> is optically transparent at <span class="math notranslate nohighlight">\(405/532\text{ nm}\)</span> while <span class="math notranslate nohighlight">\(\mathrm{I}_3^-\)</span> (<span class="math notranslate nohighlight">\(405\text{ nm}\)</span>) and <span class="math notranslate nohighlight">\(\mathrm{I}_2\)</span> (<span class="math notranslate nohighlight">\(532\text{ nm}\)</span>) are strongly resonant, probing an embedded micro-waveguide yields <span class="math notranslate nohighlight">\(N\)</span>-amplified Effective Optical Depth <span class="math notranslate nohighlight">\(\mathrm{EOD} = r_{\mathrm{ab}}/(1 - r_{\mathrm{ab}})\)</span> and collective Rabi splitting <span class="math notranslate nohighlight">\(\Omega_{\mathrm{eff}} = \sqrt{\Delta^2 + 4 g^2 N_{\mathrm{I}_3^-}}\)</span>.</p></li>
 <li><p><strong>Strict Epistemic Gate (<code class="docutils literal notranslate"><span class="pre">IodineSuperabsorptiveBatteryHypothesis</span></code>):</strong> Cooperative superabsorption accelerates <em>optical capture rate</em>, <strong>not</strong> the Nernst Gibbs free-energy ceiling (<span class="math notranslate nohighlight">\(\Delta G = -z F V_{\mathrm{OC}}\)</span>); room-temperature vibrational dephasing <span class="math notranslate nohighlight">\(\gamma_\phi\)</span> and charge-transfer quantum yield <span class="math notranslate nohighlight">\(\eta_{\mathrm{CT}} \in (0, 1]\)</span> remain gated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> §42.</p></li>
@@ -724,13 +722,11 @@ window.runMermaid = runMermaid;</script>
 </section>
 <hr class="docutils" />
 <section id="upgraded-lhat-v2-archival-tape-superradiance-superabsorption-0-text-db-shg-opa">
-<h2>3. Upgraded <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> Archival Tape: Superradiance, Superabsorption, &amp; <span class="math notranslate nohighlight">\(0\text{ dB}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code><a class="headerlink" href="#upgraded-lhat-v2-archival-tape-superradiance-superabsorption-0-text-db-shg-opa" title="Link to this heading">¶</a></h2>
+<span id="3-upgraded-lhat-v2-archival-tape-superradiance-superabsorption---shg-opa"></span><h2>3. Upgraded <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> Archival Tape: Superradiance, Superabsorption, &amp; <span class="math notranslate nohighlight">\(0\text{ dB}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code><a class="headerlink" href="#upgraded-lhat-v2-archival-tape-superradiance-superabsorption-0-text-db-shg-opa" title="Link to this heading">¶</a></h2>
 <p>In <a class="reference internal" href="grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"><span class="std std-doc">our baseline <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> paper</span></a>, <span class="math notranslate nohighlight">\(N_{\mathrm{OAM}} = 10 \times N_{\mathrm{Bragg}} = 30 \times N_{\mathrm{pol}\cdot\lambda} = 10 = 3{,}000\times\)</span> multiplexing stores <span class="math notranslate nohighlight">\(720\text{ TB}\)</span> raw (<span class="math notranslate nohighlight">\(480\text{ TB}\)</span> usable) on a <span class="math notranslate nohighlight">\(12\,\mu\text{m} \times 10\text{ km}\)</span> web. Extending volumetric depth from <span class="math notranslate nohighlight">\(30 \to 60\)</span> Bragg layers (<span class="math notranslate nohighlight">\(6{,}000\times\)</span> total multiplexing <span class="math notranslate nohighlight">\(\implies \mathbf{1{,}440\text{ TB}\text{ raw} / 960\text{ TB}\text{ usable}}\)</span>, <span class="math notranslate nohighlight">\(53.3\times\)</span> native LTO-9) faces the fundamental volumetric diffraction penalty <span class="math notranslate nohighlight">\(\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}) = (M_\#/M_{\mathrm{depth}})^2\)</span>, which drops raw signal power by <span class="math notranslate nohighlight">\(1/4\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth}}) = \frac{1}{4}\,\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}), \qquad
-G_+\!\left(\frac{\ln 4}{2}\right)\,\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth}})\,S_{\mathrm{in}} = \eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}})\,S_{\mathrm{in}}.
-\]</div>
+\[\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth}}) = \frac{1}{4}\,\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}), \qquad
+G_+\!\left(\frac{\ln 4}{2}\right)\,\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth}})\,S_{\mathrm{in}} = \eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}})\,S_{\mathrm{in}}.\]</div>
 <p>Our <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> head architecture (<code class="docutils literal notranslate"><span class="pre">LHAT_v2_1440TB_Superradiant_Superabsorptive_SHG_OPA_Drive</span></code>) combines three synergistic stages:</p>
 <ol class="arabic simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">CNC</span></code> <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> Resonant <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> Pre-Amplifier &amp; Write Pump:</strong> Recovers the <span class="math notranslate nohighlight">\(4\times\)</span> (<span class="math notranslate nohighlight">\(6\text{ dB}\)</span>) depth penalty at the <strong><span class="math notranslate nohighlight">\(0\text{ dB}\)</span> phase-sensitive quantum noise limit</strong> (within the <span class="math notranslate nohighlight">\(&gt;17\text{ dB}\)</span> gain headroom of <span class="bibtex-citation" id="id12">[<a class="reference internal" href="#id238" title="Dean and others. Low-power integrated optical amplification through second-harmonic resonance. Nature, 2025. Referenced in docs/grassmannian-polariton-spp-mechanics-paper.md. URL: https://doi.org/10.1038/s41586-025-09959-z, doi:10.1038/s41586-025-09959-z.">Dean and others, 2025</a>]</span>), while reducing <span class="math notranslate nohighlight">\(532\text{ nm}\)</span> write / <span class="math notranslate nohighlight">\(635\text{ nm}\)</span> <code class="docutils literal notranslate"><span class="pre">QFT-RK</span></code> erase pump power by <span class="math notranslate nohighlight">\(1/F_{\mathrm{SH}}\)</span>.</p></li>
@@ -740,7 +736,7 @@ G_+\!\left(\frac{\ln 4}{2}\right)\,\eta_{\mathrm{diff}}(M_\#, 2 M_{\mathrm{depth
 </section>
 <hr class="docutils" />
 <section id="integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater">
-<h2>4. Integrated Design: The <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Tri-Mode Heat Pump / Iodine Battery / Radiant Heater<a class="headerlink" href="#integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater" title="Link to this heading">¶</a></h2>
+<span id="4-integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump--iodine-battery--radiant-heater"></span><h2>4. Integrated Design: The <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Tri-Mode Heat Pump / Iodine Battery / Radiant Heater<a class="headerlink" href="#integrated-design-the-lignolux-super-hpbh-tri-mode-heat-pump-iodine-battery-radiant-heater" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         ---
 config:
@@ -778,21 +774,17 @@ flowchart TB
     Bat --&gt;|&quot;Waste Heat + Cold-Snap Power&quot;| Heat
     Heat -.-&gt;|&quot;25-45 C Thermal Pre-Warm&quot;| Bat
     </pre><section id="stage-1-superradiantly-accelerated-anti-stokes-optical-heat-pump-crossing-the-cooling-threshold">
-<h3>4.1 Stage 1 — Superradiantly Accelerated Anti-Stokes Optical Heat Pump (Crossing the Cooling Threshold)<a class="headerlink" href="#stage-1-superradiantly-accelerated-anti-stokes-optical-heat-pump-crossing-the-cooling-threshold" title="Link to this heading">¶</a></h3>
+<span id="41-stage-1--superradiantly-accelerated-anti-stokes-optical-heat-pump-crossing-the-cooling-threshold"></span><h3>4.1 Stage 1 — Superradiantly Accelerated Anti-Stokes Optical Heat Pump (Crossing the Cooling Threshold)<a class="headerlink" href="#stage-1-superradiantly-accelerated-anti-stokes-optical-heat-pump-crossing-the-cooling-threshold" title="Link to this heading">¶</a></h3>
 <p>In solid-state anti-Stokes laser cooling (<span class="bibtex-citation" id="id14">[<a class="reference internal" href="#id673" title="Richard I. Epstein, Melvin I. Buchwald, Bradley C. Edwards, Timothy R. Gosnell, and Carl E. Mungan. Observation of laser-induced fluorescent cooling of a solid. Nature, 377(6549):500–503, 1995. URL: https://doi.org/10.1038/377500a0, doi:10.1038/377500a0.">Epstein <em>et al.</em>, 1995</a>, <a class="reference internal" href="#id674" title="Mansoor Sheik-Bahae and Richard I. Epstein. Optical refrigeration. Nature Photonics, 1(12):693–699, 2007. URL: https://doi.org/10.1038/nphoton.2007.244, doi:10.1038/nphoton.2007.244.">Sheik-Bahae and Epstein, 2007</a>]</span>), a red-detuned pump photon <span class="math notranslate nohighlight">\(\hbar\omega_p\)</span> annihilates a cold-side phonon and emits a blue-shifted fluorescence photon <span class="math notranslate nohighlight">\(\hbar\omega_f &gt; \hbar\omega_p\)</span> into the hot sink, with optical cooling COP:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathrm{COP}_{\mathrm{opt,cool}}(\eta_{\mathrm{ext}}, \omega_p, \omega_f) = \frac{\eta_{\mathrm{ext}}\,\omega_f - \omega_p}{\omega_p} &gt; 0 \iff \omega_p &lt; \eta_{\mathrm{ext}}\,\omega_f.
-\]</div>
+\[\mathrm{COP}_{\mathrm{opt,cool}}(\eta_{\mathrm{ext}}, \omega_p, \omega_f) = \frac{\eta_{\mathrm{ext}}\,\omega_f - \omega_p}{\omega_p} &gt; 0 \iff \omega_p &lt; \eta_{\mathrm{ext}}\,\omega_f.\]</div>
 <p>For a single isolated emitter (<span class="math notranslate nohighlight">\(\Gamma_r = 1.0, \Gamma_{\mathrm{nr}} = 0.08\)</span>), <span class="math notranslate nohighlight">\(\eta_{\mathrm{ext}}(1) = \frac{1.0}{1.08} = 0.9259 &lt; \frac{\omega_p}{\omega_f} = 0.96\)</span>, producing <strong>net parasitic heating</strong> (<span class="math notranslate nohighlight">\(\mathrm{COP}_{\mathrm{opt,cool}} = -0.0355 &lt; 0\)</span>). Accelerating the radiative rate via <strong>cooperative superradiance</strong> (<span class="math notranslate nohighlight">\(N_{\mathrm{coh}} = 20\)</span> phase-locked emitters inside an ENZ/<code class="docutils literal notranslate"><span class="pre">polyCBD</span></code> cavity) raises the external quantum efficiency (<code class="docutils literal notranslate"><span class="pre">superradiantRadiativeQuantumEfficiency</span></code>) to:</p>
 <div class="math notranslate nohighlight">
-\[
-\eta_{\mathrm{ext}}(20) = \frac{20 \times 1.0}{20 \times 1.0 + 0.08} = 0.9960 &gt; 0.96 \implies \mathrm{COP}_{\mathrm{opt,cool}} = +0.0375 &gt; 0,
-\]</div>
+\[\eta_{\mathrm{ext}}(20) = \frac{20 \times 1.0}{20 \times 1.0 + 0.08} = 0.9960 &gt; 0.96 \implies \mathrm{COP}_{\mathrm{opt,cool}} = +0.0375 &gt; 0,\]</div>
 <p><strong>flipping the solid-state optical stage from net heating to net cooling/heat pumping</strong>! Across a vacuum gap (eliminating solid phonon back-conduction), a hot-side cooperative superabsorber captures the <span class="math notranslate nohighlight">\(\omega_f\)</span> emission cleanly into the hot hydronic manifold, while remaining strictly below the Carnot cooling ceiling <span class="math notranslate nohighlight">\(\mathrm{COP}_{\mathrm{Carnot,cool}} = T_C / (T_H - T_C)\)</span>.</p>
 </section>
 <section id="stage-2-stage-3-macroscopic-maglev-zeldovich-heat-pump-iodine-battery-reststrahlen-cogeneration-heater">
-<h3>4.2 Stage 2 &amp; Stage 3 — Macroscopic MagLev/Zel’dovich Heat Pump, Iodine Battery, &amp; Reststrahlen Cogeneration Heater<a class="headerlink" href="#stage-2-stage-3-macroscopic-maglev-zeldovich-heat-pump-iodine-battery-reststrahlen-cogeneration-heater" title="Link to this heading">¶</a></h3>
+<span id="42-stage-2--stage-3--macroscopic-maglevzeldovich-heat-pump-iodine-battery--reststrahlen-cogeneration-heater"></span><h3>4.2 Stage 2 &amp; Stage 3 — Macroscopic MagLev/Zel’dovich Heat Pump, Iodine Battery, &amp; Reststrahlen Cogeneration Heater<a class="headerlink" href="#stage-2-stage-3-macroscopic-maglev-zeldovich-heat-pump-iodine-battery-reststrahlen-cogeneration-heater" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Operating Mode</p></th>
@@ -827,9 +819,9 @@ flowchart TB
 </section>
 <hr class="docutils" />
 <section id="kicad-v8-hardware-synthesis-kicad-happy-verified-tri-language-proof-block">
-<h2>5. KiCAD v8 Hardware Synthesis (<code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> Verified) &amp; Tri-Language Proof Block<a class="headerlink" href="#kicad-v8-hardware-synthesis-kicad-happy-verified-tri-language-proof-block" title="Link to this heading">¶</a></h2>
+<span id="5-kicad-v8-hardware-synthesis-kicad-happy-verified--tri-language-proof-block"></span><h2>5. KiCAD v8 Hardware Synthesis (<code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> Verified) &amp; Tri-Language Proof Block<a class="headerlink" href="#kicad-v8-hardware-synthesis-kicad-happy-verified-tri-language-proof-block" title="Link to this heading">¶</a></h2>
 <section id="generated-kicad-v8-modules-src-signals-kicad-semi-dirac">
-<h3>5.1 Generated KiCAD v8 Modules (<code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/</span></code>)<a class="headerlink" href="#generated-kicad-v8-modules-src-signals-kicad-semi-dirac" title="Link to this heading">¶</a></h3>
+<span id="51-generated-kicad-v8-modules-srcsignalskicadsemi_dirac"></span><h3>5.1 Generated KiCAD v8 Modules (<code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/</span></code>)<a class="headerlink" href="#generated-kicad-v8-modules-src-signals-kicad-semi-dirac" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>KiCAD v8 Module</p></th>
@@ -853,7 +845,7 @@ flowchart TB
 </table>
 </section>
 <section id="tri-language-check-figures-self-contained-lean-4-verification-block">
-<h3>5.2 Tri-Language Check Figures &amp; Self-Contained Lean 4 Verification Block<a class="headerlink" href="#tri-language-check-figures-self-contained-lean-4-verification-block" title="Link to this heading">¶</a></h3>
+<span id="52-tri-language-check-figures--self-contained-lean-4-verification-block"></span><h3>5.2 Tri-Language Check Figures &amp; Self-Contained Lean 4 Verification Block<a class="headerlink" href="#tri-language-check-figures-self-contained-lean-4-verification-block" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Observable</p></th>
@@ -938,7 +930,7 @@ flowchart TB
 </section>
 <hr class="docutils" />
 <section id="scholarly-references-provenance-metadata">
-<h2>6. Scholarly References &amp; Provenance Metadata<a class="headerlink" href="#scholarly-references-provenance-metadata" title="Link to this heading">¶</a></h2>
+<span id="6-scholarly-references--provenance-metadata"></span><h2>6. Scholarly References &amp; Provenance Metadata<a class="headerlink" href="#scholarly-references-provenance-metadata" title="Link to this heading">¶</a></h2>
 <div class="docutils container" id="id15">
 <div role="list" class="citation-list">
 <div class="citation" id="id250" role="doc-biblioentry">
@@ -1044,7 +1036,7 @@ flowchart TB
 <ul class="nav navbar-nav text-center">
       
         <li><a href="superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.html" title="Written Plan: Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" >previous</a></li>
-        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" >next</a></li>
         <li><a href="genindex.html" title="General Index" >index</a></li>
         <li><a href="#">top</a></li> 
       
@@ -1056,7 +1048,7 @@ flowchart TB
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

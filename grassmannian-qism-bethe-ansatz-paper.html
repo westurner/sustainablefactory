@@ -234,8 +234,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-geometry-of-the-quantum-inverse-scattering-method-algebraic-bethe-ansatz-and-inverse-scattering-metrology-in-lean-4">
-<span id="grassmannian-qism-bethe-ansatz-paper"></span><h1>Grassmannian Geometry of the Quantum Inverse Scattering Method, Algebraic Bethe Ansatz, and Inverse Scattering Metrology in Lean 4<a class="headerlink" href="#grassmannian-geometry-of-the-quantum-inverse-scattering-method-algebraic-bethe-ansatz-and-inverse-scattering-metrology-in-lean-4" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-qism-bethe-ansatz-paper">
+<span id="grassmannian-geometry-of-the-quantum-inverse-scattering-method-algebraic-bethe-ansatz-and-inverse-scattering-metrology-in-lean-4"></span><h1>Grassmannian Geometry of the Quantum Inverse Scattering Method, Algebraic Bethe Ansatz, and Inverse Scattering Metrology in Lean 4<a class="headerlink" href="#grassmannian-qism-bethe-ansatz-paper" title="Link to this heading">¶</a></h1>
 <p><strong>Authors:</strong> Wes Turner
 <strong>Subjects:</strong> Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); Exactly Solvable and Integrable Systems (<code class="docutils literal notranslate"><span class="pre">nlin.SI</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)
 <strong>Formal Verification Artifact:</strong> <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library (<code class="docutils literal notranslate"><span class="pre">leanprover/lean4:v4.35.0-rc3</span></code>, Mathlib <code class="docutils literal notranslate"><span class="pre">v4.35.0-rc3</span></code>)
@@ -268,7 +268,7 @@ We formalize <span class="math notranslate nohighlight">\(2 \times 2\)</span> Sl
 </section>
 <hr class="docutils" />
 <section id="introduction-architecture-overview">
-<h2>1. Introduction &amp; Architecture Overview<a class="headerlink" href="#introduction-architecture-overview" title="Link to this heading">¶</a></h2>
+<span id="1-introduction--architecture-overview"></span><h2>1. Introduction &amp; Architecture Overview<a class="headerlink" href="#introduction-architecture-overview" title="Link to this heading">¶</a></h2>
 <p>Introduced by Takhtajan, Faddeev, and Sklyanin (<span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id243" title="Leon A. Takhtadzhan and L. D. Faddeev. The quantum method of the inverse problem and the Heisenberg XYZ model. Russian Mathematical Surveys, 34(5):11–68, 1979. URL: https://doi.org/10.1070/RM1979v034n05ABEH003909, doi:10.1070/RM1979v034n05ABEH003909.">Takhtadzhan and Faddeev, 1979</a>]</span>; <span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id242" title="Evgeny K. Sklyanin. Quantum inverse scattering method. Selected topics. arXiv preprint hep-th/9211111, 1992. URL: https://arxiv.org/abs/hep-th/9211111.">Sklyanin, 1992</a>]</span>; <span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id240" title="Vladimir E. Korepin, N. M. Bogoliubov, and A. G. Izergin. Quantum Inverse Scattering Method and Correlation Functions. Cambridge University Press, 1993. URL: https://doi.org/10.1017/CBO9780511628832, doi:10.1017/CBO9780511628832.">Korepin <em>et al.</em>, 1993</a>]</span>; <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id239" title="L. D Faddeev. How algebraic bethe ansatz works for integrable models. 1996. Referenced in docs/grassmannian-qism-bethe-ansatz-paper.md. URL: https://arxiv.org/abs/hep-th/9605187, arXiv:hep-th/9605187.">Faddeev, 1996</a>]</span>), the Quantum Inverse Scattering Method (QISM) reformulates Hans Bethe’s coordinate ansatz into an algebraic framework governed by the Yangian <span class="math notranslate nohighlight">\(Y(\mathfrak{gl}_n)\)</span>. Just as the Grassmannian <span class="math notranslate nohighlight">\(Gr(k,n)\)</span> bypasses exponential Feynman-diagram expansion in <span class="math notranslate nohighlight">\(4\text{D}\)</span> scattering amplitudes <span class="bibtex-citation" id="id5">[<a class="reference internal" href="references.html#id152" title="Nima Arkani-Hamed and Jaroslav Trnka. The Amplituhedron. Journal of High Energy Physics, 2014(10):030, 2014. URL: https://doi.org/10.1007/JHEP10(2014)030, doi:10.1007/JHEP10(2014)030.">Arkani-Hamed and Trnka, 2014</a>]</span>, Grassmannian geometry bypasses the <span class="math notranslate nohighlight">\(2^N\)</span> Hilbert-space bottleneck of QISM:</p>
 <table class="docutils align-default">
 <thead>
@@ -309,40 +309,32 @@ We formalize <span class="math notranslate nohighlight">\(2 \times 2\)</span> Sl
 </section>
 <hr class="docutils" />
 <section id="yangs-rational-r-matrix-regularity-unitarity-and-braid-identity">
-<h2>2. Yang’s Rational <span class="math notranslate nohighlight">\(R\)</span>-Matrix, Regularity, Unitarity, and Braid Identity<a class="headerlink" href="#yangs-rational-r-matrix-regularity-unitarity-and-braid-identity" title="Link to this heading">¶</a></h2>
+<span id="2-yangs-rational--matrix-regularity-unitarity-and-braid-identity"></span><h2>2. Yang’s Rational <span class="math notranslate nohighlight">\(R\)</span>-Matrix, Regularity, Unitarity, and Braid Identity<a class="headerlink" href="#yangs-rational-r-matrix-regularity-unitarity-and-braid-identity" title="Link to this heading">¶</a></h2>
 <p>For spectral parameters <span class="math notranslate nohighlight">\(u, v \in \mathbb{R}\)</span> and coupling <span class="math notranslate nohighlight">\(\eta \in \mathbb{R}\)</span>, let <span class="math notranslate nohighlight">\(\delta(u,v) = u - v\)</span> (<code class="docutils literal notranslate"><span class="pre">spectralDiff</span></code>). On <span class="math notranslate nohighlight">\(\mathbb{R}^2 \otimes \mathbb{R}^2 \cong \mathbb{R}^4\)</span>, the permutation operator <span class="math notranslate nohighlight">\(P\)</span> (<code class="docutils literal notranslate"><span class="pre">swapMatrix4</span></code>) and Yang’s rational <span class="math notranslate nohighlight">\(R\)</span>-matrix (<code class="docutils literal notranslate"><span class="pre">yangRMatrix4</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean#L43-L162">src/signals/Signals/QISM.lean</a>) are:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-R(u; \eta) = u I_4 + \eta P, \qquad
+\[\begin{split}R(u; \eta) = u I_4 + \eta P, \qquad
 P = \begin{pmatrix}
 1 &amp; 0 &amp; 0 &amp; 0 \\
 0 &amp; 0 &amp; 1 &amp; 0 \\
 0 &amp; 1 &amp; 0 &amp; 0 \\
 0 &amp; 0 &amp; 0 &amp; 1
-\end{pmatrix}.
-\end{split}\]</div>
+\end{pmatrix}.\end{split}\]</div>
 <p>We prove in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean#L52-L162">QISM.lean</a>:</p>
 <ol class="arabic">
 <li><p><strong>Involutive Swap (<code class="docutils literal notranslate"><span class="pre">swapMatrix4_mul_self</span></code>)</strong>: <span class="math notranslate nohighlight">\(P^2 = I_4\)</span>.</p></li>
 <li><p><strong>Regularity at Zero Spectral Shift (<code class="docutils literal notranslate"><span class="pre">yangRMatrix4_zero</span></code>)</strong>: <span class="math notranslate nohighlight">\(R(0;\eta) = \eta P\)</span>.</p></li>
 <li><p><strong>Symmetric (Triplet) and Antisymmetric (Singlet) Eigenvalues (<code class="docutils literal notranslate"><span class="pre">yangSymmetricWeight</span></code>, <code class="docutils literal notranslate"><span class="pre">yangAntisymmetricWeight</span></code>, <code class="docutils literal notranslate"><span class="pre">yangRMatrix4_triplet_entry</span></code>)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   w_{\mathrm{sym}}(u,v;\eta) = \delta(u,v) + \eta, \qquad w_{\mathrm{anti}}(u,v;\eta) = \delta(u,v) - \eta, \qquad R(u-v;\eta)_{00} = w_{\mathrm{sym}}(u,v;\eta).
-   \]</div>
+\[   w_{\mathrm{sym}}(u,v;\eta) = \delta(u,v) + \eta, \qquad w_{\mathrm{anti}}(u,v;\eta) = \delta(u,v) - \eta, \qquad R(u-v;\eta)_{00} = w_{\mathrm{sym}}(u,v;\eta).\]</div>
 </li>
 <li><p><strong>Quantum Unitarity (<code class="docutils literal notranslate"><span class="pre">yangRMatrix4_unitarity</span></code>)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   R(u - v; \eta)\,R(v - u; \eta) = \bigl(\eta^2 - (u - v)^2\bigr) I_4 = - w_{\mathrm{sym}}(u,v;\eta)\,w_{\mathrm{anti}}(u,v;\eta)\,I_4.
-   \]</div>
+\[   R(u - v; \eta)\,R(v - u; \eta) = \bigl(\eta^2 - (u - v)^2\bigr) I_4 = - w_{\mathrm{sym}}(u,v;\eta)\,w_{\mathrm{anti}}(u,v;\eta)\,I_4.\]</div>
 </li>
 <li><p><strong>Three-Site Rational Braid Identity &amp; Full <span class="math notranslate nohighlight">\(8 \times 8\)</span> Matrix Quantum Yang–Baxter Equation (<code class="docutils literal notranslate"><span class="pre">yang_baxter_rational_braid</span></code>, <code class="docutils literal notranslate"><span class="pre">yang_baxter_equation_matrix8</span></code>)</strong>:
 From the spectral cocycle <span class="math notranslate nohighlight">\(\delta(u,v) + \delta(v,w) = \delta(u,w)\)</span> (<code class="docutils literal notranslate"><span class="pre">spectralDiff_add</span></code>) and the symmetric-group representation <code class="docutils literal notranslate"><span class="pre">permMatrix8</span></code> on <span class="math notranslate nohighlight">\((\mathbb{R}^2)^{\otimes 3} \cong \mathbb{R}^8\)</span> (<code class="docutils literal notranslate"><span class="pre">swap12Perm8</span></code>, <code class="docutils literal notranslate"><span class="pre">swap13Perm8</span></code>, <code class="docutils literal notranslate"><span class="pre">swap23Perm8</span></code>), the embedded <span class="math notranslate nohighlight">\(8 \times 8\)</span> rational <span class="math notranslate nohighlight">\(R\)</span>-matrices <code class="docutils literal notranslate"><span class="pre">yangR12_8</span></code>, <code class="docutils literal notranslate"><span class="pre">yangR13_8</span></code>, <code class="docutils literal notranslate"><span class="pre">yangR23_8</span></code> satisfy the exact operator identity:</p>
 <div class="math notranslate nohighlight">
-\[
-   R_{12}(u - v; \eta)\,R_{13}(u - w; \eta)\,R_{23}(v - w; \eta) = R_{23}(v - w; \eta)\,R_{13}(u - w; \eta)\,R_{12}(u - v; \eta).
-   \]</div>
+\[   R_{12}(u - v; \eta)\,R_{13}(u - w; \eta)\,R_{23}(v - w; \eta) = R_{23}(v - w; \eta)\,R_{13}(u - w; \eta)\,R_{12}(u - v; \eta).\]</div>
 </li>
 </ol>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Signals</span>
@@ -372,7 +364,7 @@ From the spectral cocycle <span class="math notranslate nohighlight">\(\delta(u,
 </section>
 <hr class="docutils" />
 <section id="monodromy-composition-cauchybinet-expansion-and-shifted-quantum-determinants">
-<h2>3. Monodromy Composition, Cauchy–Binet Expansion, and Shifted Quantum Determinants<a class="headerlink" href="#monodromy-composition-cauchybinet-expansion-and-shifted-quantum-determinants" title="Link to this heading">¶</a></h2>
+<span id="3-monodromy-composition-cauchybinet-expansion-and-shifted-quantum-determinants"></span><h2>3. Monodromy Composition, Cauchy–Binet Expansion, and Shifted Quantum Determinants<a class="headerlink" href="#monodromy-composition-cauchybinet-expansion-and-shifted-quantum-determinants" title="Link to this heading">¶</a></h2>
 <p>A <span class="math notranslate nohighlight">\(2 \times 2\)</span> auxiliary Lax or monodromy matrix <span class="math notranslate nohighlight">\(T(u) = \begin{pmatrix} A &amp; B \\ C &amp; D \end{pmatrix}\)</span> is represented by <code class="docutils literal notranslate"><span class="pre">MonodromyMatrix2</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean#L164-L320">QISM.lean</a>):</p>
 <ul>
 <li><p><strong>Transfer Trace &amp; Cyclic Invariance (<code class="docutils literal notranslate"><span class="pre">transferTrace_eq_trace</span></code>, <code class="docutils literal notranslate"><span class="pre">transferTrace_comp_comm</span></code>)</strong>:
@@ -380,46 +372,36 @@ The auxiliary trace <span class="math notranslate nohighlight">\(t(u) = A + D\)<
 <li><p><strong>Grassmannian Minor &amp; Cauchy–Binet Composition (<code class="docutils literal notranslate"><span class="pre">classicalDet_eq_twoRowMinor</span></code>, <code class="docutils literal notranslate"><span class="pre">classicalDet_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">comp_det_eq_pathPairs</span></code>)</strong>:
 The determinant <span class="math notranslate nohighlight">\(\det T = A D - B C\)</span> equals the <span class="math notranslate nohighlight">\(2 \times 2\)</span> Grassmannian minor <span class="math notranslate nohighlight">\(\Delta_{01}(T)\)</span>, is multiplicative across lattice sites (<span class="math notranslate nohighlight">\(\det(L_2 L_1) = \det(L_2)\det(L_1)\)</span>), and expands via <code class="docutils literal notranslate"><span class="pre">Signals.Geometry.twoStep_det_pathPairs</span></code> as a sum over intermediate virtual channel pairs <span class="math notranslate nohighlight">\((a,b) \in \operatorname{Fin}(2)^2\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-  \det(L_2 L_1) = \sum_{a=0}^1 \sum_{b=0}^1 (L_2)_{0a}(L_2)_{1b}\bigl((L_1)_{a0}(L_1)_{b1} - (L_1)_{a1}(L_1)_{b0}\bigr).
-  \]</div>
+\[  \det(L_2 L_1) = \sum_{a=0}^1 \sum_{b=0}^1 (L_2)_{0a}(L_2)_{1b}\bigl((L_1)_{a0}(L_1)_{b1} - (L_1)_{a1}(L_1)_{b0}\bigr).\]</div>
 </li>
 <li><p><strong>Shifted Yangian Quantum Determinants (<code class="docutils literal notranslate"><span class="pre">quantumDetLeft</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumDetRight</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumDetLeft_self</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumDet_left_eq_right_iff</span></code>)</strong>:
 In the Yangian <span class="math notranslate nohighlight">\(Y(\mathfrak{gl}_2)\)</span>, the central quantum determinant evaluates the second factor at the shifted spectral argument <span class="math notranslate nohighlight">\(u - \eta\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-  \operatorname{qdet}_L(T(u), T(u-\eta)) = A(u)D(u-\eta) - B(u)C(u-\eta), \qquad \operatorname{qdet}_R(T(u), T(u-\eta)) = D(u)A(u-\eta) - C(u)B(u-\eta).
-  \]</div>
+\[  \operatorname{qdet}_L(T(u), T(u-\eta)) = A(u)D(u-\eta) - B(u)C(u-\eta), \qquad \operatorname{qdet}_R(T(u), T(u-\eta)) = D(u)A(u-\eta) - C(u)B(u-\eta).\]</div>
 <p>At zero shift (<span class="math notranslate nohighlight">\(T(u-\eta) = T(u)\)</span>), <span class="math notranslate nohighlight">\(\operatorname{qdet}_L(T, T) = \det T\)</span> (<code class="docutils literal notranslate"><span class="pre">quantumDetLeft_self</span></code>). For general shifted matrices, <code class="docutils literal notranslate"><span class="pre">quantumDet_left_eq_right_iff</span></code> proves:</p>
 <div class="math notranslate nohighlight">
-\[
-  \operatorname{qdet}_L(T(u), T(u-\eta)) = \operatorname{qdet}_R(T(u), T(u-\eta)) \iff A(u)D(u-\eta) - D(u)A(u-\eta) = B(u)C(u-\eta) - C(u)B(u-\eta).
-  \]</div>
+\[  \operatorname{qdet}_L(T(u), T(u-\eta)) = \operatorname{qdet}_R(T(u), T(u-\eta)) \iff A(u)D(u-\eta) - D(u)A(u-\eta) = B(u)C(u-\eta) - C(u)B(u-\eta).\]</div>
 </li>
 </ul>
 </section>
 <hr class="docutils" />
 <section id="baxter-q-polynomials-in-gr-2-4-the-qq-system-and-mtv-nondegeneracy">
-<h2>4. Baxter <span class="math notranslate nohighlight">\(Q\)</span>-Polynomials in <span class="math notranslate nohighlight">\(Gr(2,4)\)</span>, the <span class="math notranslate nohighlight">\(QQ\)</span>-System, and MTV Nondegeneracy<a class="headerlink" href="#baxter-q-polynomials-in-gr-2-4-the-qq-system-and-mtv-nondegeneracy" title="Link to this heading">¶</a></h2>
+<span id="4-baxter--polynomials-in--the--system-and-mtv-nondegeneracy"></span><h2>4. Baxter <span class="math notranslate nohighlight">\(Q\)</span>-Polynomials in <span class="math notranslate nohighlight">\(Gr(2,4)\)</span>, the <span class="math notranslate nohighlight">\(QQ\)</span>-System, and MTV Nondegeneracy<a class="headerlink" href="#baxter-q-polynomials-in-gr-2-4-the-qq-system-and-mtv-nondegeneracy" title="Link to this heading">¶</a></h2>
 <p>In the Mukhin–Tarasov–Varchenko Grassmannian correspondence <span class="bibtex-citation" id="id6">[<a class="reference internal" href="references.html#id241" title="Evgeny Mukhin, Vitaly Tarasov, and Alexander Varchenko. Schubert calculus and representations of the general linear group. Journal of the American Mathematical Society, 22(4):909–940, 2009. URL: https://arxiv.org/abs/0711.4079, doi:10.1090/S0894-0347-09-00640-7.">Mukhin <em>et al.</em>, 2009</a>]</span>, a Bethe eigenstate is encoded by a 2-plane <span class="math notranslate nohighlight">\(W = \operatorname{span}\{Q_+(u), Q_-(u)\}\)</span> of Baxter functions. Sampling <span class="math notranslate nohighlight">\((Q_+, Q_-)\)</span> at four spectral rapidities <span class="math notranslate nohighlight">\((u_0, u_1, u_2, u_3)\)</span> constructs the <span class="math notranslate nohighlight">\(2 \times 4\)</span> Grassmannian matrix (<code class="docutils literal notranslate"><span class="pre">baxterGrassmannianMatrix</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean#L322-L545">QISM.lean</a>):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-M_Q(u_0, u_1, u_2, u_3) =
+\[\begin{split}M_Q(u_0, u_1, u_2, u_3) =
 \begin{pmatrix}
 Q_+(u_0) &amp; Q_+(u_1) &amp; Q_+(u_2) &amp; Q_+(u_3) \\
 Q_-(u_0) &amp; Q_-(u_1) &amp; Q_-(u_2) &amp; Q_-(u_3)
 \end{pmatrix}, \qquad
-\Delta_{jk}(M_Q) = W(u_j, u_k) = Q_+(u_j)Q_-(u_k) - Q_+(u_k)Q_-(u_j).
-\end{split}\]</div>
+\Delta_{jk}(M_Q) = W(u_j, u_k) = Q_+(u_j)Q_-(u_k) - Q_+(u_k)Q_-(u_j).\end{split}\]</div>
 <ol class="arabic">
 <li><p><strong><span class="math notranslate nohighlight">\(GL(2)\)</span> Basis-Change Covariance (<code class="docutils literal notranslate"><span class="pre">baxterGrassmannianMatrix_basisChange</span></code>)</strong>:
 Left-multiplying <span class="math notranslate nohighlight">\(M_Q\)</span> by any basis matrix <span class="math notranslate nohighlight">\(B \in \mathbb{R}^{2 \times 2}\)</span> scales every ordered Casorati Wronskian minor uniformly by <span class="math notranslate nohighlight">\(\det B\)</span>: <span class="math notranslate nohighlight">\(\Delta_J(B M_Q) = (\det B)\,\Delta_J(M_Q)\)</span>.</p></li>
 <li><p><strong>Baxter’s Functional <span class="math notranslate nohighlight">\(QQ\)</span>-System from <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> (<code class="docutils literal notranslate"><span class="pre">baxter_qq_pluecker_identity</span></code>)</strong>:
 Applying the 3-term Plücker identity (<code class="docutils literal notranslate"><span class="pre">twoRowMinor_pluecker</span></code>) to <span class="math notranslate nohighlight">\(M_Q\)</span> immediately yields the functional <span class="math notranslate nohighlight">\(QQ\)</span>-system / Hirota bilinear equation:</p>
 <div class="math notranslate nohighlight">
-\[
-   W(u_0, u_1)W(u_2, u_3) - W(u_0, u_2)W(u_1, u_3) + W(u_0, u_3)W(u_1, u_2) = 0.
-   \]</div>
+\[   W(u_0, u_1)W(u_2, u_3) - W(u_0, u_2)W(u_1, u_3) + W(u_0, u_3)W(u_1, u_2) = 0.\]</div>
 </li>
 <li><p><strong>Three-Point Wronskian Solution of Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> Equation (<code class="docutils literal notranslate"><span class="pre">baxterTQResidual_wronskian_zero</span></code>)</strong>:
 For Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> difference residual <span class="math notranslate nohighlight">\(\operatorname{baxterTQResidual}(T, a, d, Q(u), Q(u-\eta), Q(u+\eta)) = T Q(u) - (a Q(u-\eta) + d Q(u+\eta))\)</span>, setting <span class="math notranslate nohighlight">\(T(u) = W(u-\eta, u+\eta)\)</span>, <span class="math notranslate nohighlight">\(a(u) = W(u, u+\eta)\)</span>, and <span class="math notranslate nohighlight">\(d(u) = W(u-\eta, u)\)</span> satisfies <code class="docutils literal notranslate"><span class="pre">baxterTQResidual</span> <span class="pre">=</span> <span class="pre">0</span></code> identically for all <span class="math notranslate nohighlight">\(u, \eta \in \mathbb{R}\)</span>.</p></li>
@@ -429,9 +411,7 @@ For Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> differen
 <li><p>If <span class="math notranslate nohighlight">\(Q_+(u_m) = Q_+(u_m-\eta) = Q_+(u_m+\eta) = 0\)</span> simultaneously, <code class="docutils literal notranslate"><span class="pre">baxterTQResidual_spurious_zero</span></code> proves that <span class="math notranslate nohighlight">\(\operatorname{baxterTQResidual}(T, a, d, 0, 0, 0) = 0\)</span> for <em>every</em> <span class="math notranslate nohighlight">\(T \in \mathbb{R}\)</span>, leaving the transfer eigenvalue <span class="math notranslate nohighlight">\(T\)</span> unconstrained and the rational phase-shift ratio <span class="math notranslate nohighlight">\(0/0\)</span> undefined.</p></li>
 <li><p>Theorem <code class="docutils literal notranslate"><span class="pre">mtv_wronskian_nondegenerate_of_root</span></code> proves that when <span class="math notranslate nohighlight">\(Q_+(u_m) = 0\)</span> and the Casorati Wronskian <span class="math notranslate nohighlight">\(W(u_m, u_m-\eta) \neq 0\)</span>, both <span class="math notranslate nohighlight">\(Q_+(u_m-\eta) \neq 0\)</span> and <span class="math notranslate nohighlight">\(Q_-(u_m) \neq 0\)</span> are strictly forced, certifying a nonzero Plücker coordinate on <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> (<code class="docutils literal notranslate"><span class="pre">baxterGrassmannianMatrix_nonzero_minor</span></code>) and yielding the rational Bethe Ansatz Equation (<code class="docutils literal notranslate"><span class="pre">bethe_ansatz_ratio_of_tq_root</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-     \frac{a(u_m)}{d(u_m)} = -\frac{Q_+(u_m + \eta)}{Q_+(u_m - \eta)}.
-     \]</div>
+\[     \frac{a(u_m)}{d(u_m)} = -\frac{Q_+(u_m + \eta)}{Q_+(u_m - \eta)}.\]</div>
 </li>
 </ul>
 </li>
@@ -453,7 +433,7 @@ For Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> differen
 </section>
 <hr class="docutils" />
 <section id="slavnov-determinant-compression-inverse-scattering-metrology-signals-scattering">
-<h2>5. Slavnov Determinant Compression &amp; Inverse Scattering Metrology (<code class="docutils literal notranslate"><span class="pre">Signals.Scattering</span></code>)<a class="headerlink" href="#slavnov-determinant-compression-inverse-scattering-metrology-signals-scattering" title="Link to this heading">¶</a></h2>
+<span id="5-slavnov-determinant-compression--inverse-scattering-metrology-signalsscattering"></span><h2>5. Slavnov Determinant Compression &amp; Inverse Scattering Metrology (<code class="docutils literal notranslate"><span class="pre">Signals.Scattering</span></code>)<a class="headerlink" href="#slavnov-determinant-compression-inverse-scattering-metrology-signals-scattering" title="Link to this heading">¶</a></h2>
 <p>In Step 4 of Sklyanin’s QISM procedure, two-magnon scalar products and Gaudin norms collapse from <span class="math notranslate nohighlight">\((2!)^2 = 4\)</span> commutator contractions into a single <span class="math notranslate nohighlight">\(2 \times 2\)</span> Grassmannian minor (<code class="docutils literal notranslate"><span class="pre">slavnovDet2</span></code> and <code class="docutils literal notranslate"><span class="pre">slavnovKernelMatrix2</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean#L547-L639">QISM.lean</a>):</p>
 <ul class="simple">
 <li><p><strong>Matrix Determinant Equivalence (<code class="docutils literal notranslate"><span class="pre">slavnovDet2_eq_det</span></code>)</strong>: <span class="math notranslate nohighlight">\(\operatorname{slavnovDet2}(G) = \Delta_{01}(G) = \det G\)</span>.</p></li>
@@ -498,7 +478,7 @@ For Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> differen
 </section>
 <hr class="docutils" />
 <section id="conclusion-reproducibility">
-<h2>6. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
+<span id="6-conclusion--reproducibility"></span><h2>6. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
 <p>By formalizing the Grassmannian structure of the Quantum Inverse Scattering Method (<code class="docutils literal notranslate"><span class="pre">Signals.QISM</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Scattering</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Geometry</span></code>) in Lean 4, we have machine-checked the complete chain from Yang’s <span class="math notranslate nohighlight">\(4 \times 4\)</span> rational <span class="math notranslate nohighlight">\(R\)</span>-matrix and shifted Yangian quantum determinants to the <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Plücker <span class="math notranslate nohighlight">\(QQ\)</span>-system, three-point Casorati Wronskian <span class="math notranslate nohighlight">\(TQ\)</span> solutions, MTV Wronskian nondegeneracy, and <span class="math notranslate nohighlight">\(2 \times 2\)</span> Slavnov determinant compression. In our companion paper (<a class="reference internal" href="grassmannian-huygens-double-slit-oam-paper.html"><span class="std std-doc">grassmannian-huygens-double-slit-oam-paper.md</span></a>), we show that the same <span class="math notranslate nohighlight">\(2 \times 4\)</span> Plücker identity governs the Pythagorean Plücker–Steiner barycentric shift and eliminates the <span class="math notranslate nohighlight">\(50\%\)</span> unphased crossing-minor error in 3D double-slit and OAM interferometry when lifted to <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>.</p>
 <p>To reproduce all Lean proofs and blueprint artifacts from the repository root:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>signals_build
@@ -572,7 +552,7 @@ lake<span class="w"> </span>build<span class="w"> </span>:blueprint<span class="
 </div>
 </section>
 <section id="schema-org-metadata-json-ld">
-<h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
+<span id="schemaorg-metadata-json-ld"></span><h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
@@ -635,7 +615,7 @@ lake<span class="w"> </span>build<span class="w"> </span>:blueprint<span class="
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

@@ -114,15 +114,15 @@
 <li><a class="reference internal" href="#">OCI-VM-Format-for-PITR</a><ul>
 <li><a class="reference internal" href="#prompt-1">Prompt: 1</a></li>
 <li><a class="reference internal" href="#response-1">Response: 1</a></li>
-<li><a class="reference internal" href="#architectural-philosophy">1. Architectural Philosophy</a></li>
-<li><a class="reference internal" href="#oci-artifact-specification">2. OCI Artifact Specification</a><ul>
-<li><a class="reference internal" href="#custom-media-types">2.1 Custom Media Types</a></li>
-<li><a class="reference internal" href="#manifest-layout">2.2 Manifest Layout</a></li>
+<li><a class="reference internal" href="#chat-heading-3">1. Architectural Philosophy</a></li>
+<li><a class="reference internal" href="#chat-heading-4">2. OCI Artifact Specification</a><ul>
+<li><a class="reference internal" href="#chat-heading-5">2.1 Custom Media Types</a></li>
+<li><a class="reference internal" href="#chat-heading-6">2.2 Manifest Layout</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#integration-with-bootc">3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code></a></li>
-<li><a class="reference internal" href="#point-in-time-recovery-pitr-mechanics">4. Point-In-Time Recovery (PITR) Mechanics</a></li>
-<li><a class="reference internal" href="#lifecycle-workflows">5. Lifecycle Workflows</a><ul>
+<li><a class="reference internal" href="#chat-heading-7">3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-8">4. Point-In-Time Recovery (PITR) Mechanics</a></li>
+<li><a class="reference internal" href="#chat-heading-9">5. Lifecycle Workflows</a><ul>
 <li><a class="reference internal" href="#booting-a-vm">Booting a VM</a></li>
 <li><a class="reference internal" href="#performing-an-os-update-pitr-snapshot">Performing an OS Update + PITR Snapshot</a></li>
 <li><a class="reference internal" href="#restoring-from-a-point-in-time">Restoring from a Point in Time</a></li>
@@ -132,25 +132,25 @@
 <li><a class="reference internal" href="#response-2">Response: 2</a></li>
 <li><a class="reference internal" href="#the-core-conflict-state-databases-vs-layer-merging">The Core Conflict: State Databases vs. Layer Merging</a></li>
 <li><a class="reference internal" href="#how-to-properly-design-fedorabootcbuilder-in-dagger">How to properly design <code class="docutils literal notranslate"><span class="pre">FedoraBootcBuilder</span></code> in Dagger</a><ul>
-<li><a class="reference internal" href="#the-parallel-phase-compile-artifacts">1. The Parallel Phase: Compile Artifacts</a></li>
-<li><a class="reference internal" href="#the-linear-phase-the-ansible-os-mutation">2. The Linear Phase: The Ansible OS Mutation</a></li>
+<li><a class="reference internal" href="#chat-heading-17">1. The Parallel Phase: Compile Artifacts</a></li>
+<li><a class="reference internal" href="#chat-heading-18">2. The Linear Phase: The Ansible OS Mutation</a></li>
 <li><a class="reference internal" href="#the-golden-rule-for-bootc-dagger">The Golden Rule for <code class="docutils literal notranslate"><span class="pre">bootc</span></code> + Dagger</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-3">Prompt: 3</a></li>
 <li><a class="reference internal" href="#response-3">Response: 3</a></li>
-<li><a class="reference internal" href="#the-new-layer-hypervisor-state">1. The New Layer: Hypervisor State</a></li>
-<li><a class="reference internal" href="#the-extended-oci-manifest">2. The Extended OCI Manifest</a></li>
-<li><a class="reference internal" href="#the-hot-snapshot-workflow-live-capture">3. The Hot-Snapshot Workflow (Live Capture)</a></li>
-<li><a class="reference internal" href="#the-hot-restore-workflow-wake-from-oci">4. The Hot-Restore Workflow (Wake from OCI)</a></li>
-<li><a class="reference internal" href="#engineering-constraints-to-consider">5. Engineering Constraints to Consider</a></li>
+<li><a class="reference internal" href="#chat-heading-22">1. The New Layer: Hypervisor State</a></li>
+<li><a class="reference internal" href="#chat-heading-23">2. The Extended OCI Manifest</a></li>
+<li><a class="reference internal" href="#chat-heading-24">3. The Hot-Snapshot Workflow (Live Capture)</a></li>
+<li><a class="reference internal" href="#chat-heading-25">4. The Hot-Restore Workflow (Wake from OCI)</a></li>
+<li><a class="reference internal" href="#chat-heading-26">5. Engineering Constraints to Consider</a></li>
 <li><a class="reference internal" href="#prompt-4">Prompt: 4</a></li>
 <li><a class="reference internal" href="#response-4">Response: 4</a></li>
 <li><a class="reference internal" href="#the-tcp-reality-let-it-burn">The TCP Reality: Let It Burn</a></li>
 <li><a class="reference internal" href="#three-strategies-for-network-collision-avoidance">Three Strategies for Network Collision Avoidance</a></li>
-<li><a class="reference internal" href="#hypervisor-nat-the-infrastructure-approach">1. Hypervisor NAT (The Infrastructure Approach)</a></li>
-<li><a class="reference internal" href="#guest-agent-wake-hooks-the-os-approach">2. Guest-Agent Wake Hooks (The OS Approach)</a></li>
-<li><a class="reference internal" href="#cryptographic-overlay-rotation-the-zero-trust-approach">3. Cryptographic Overlay Rotation (The Zero-Trust Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-31">1. Hypervisor NAT (The Infrastructure Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-32">2. Guest-Agent Wake Hooks (The OS Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-33">3. Cryptographic Overlay Rotation (The Zero-Trust Approach)</a></li>
 <li><a class="reference internal" href="#prompt-5">Prompt: 5</a></li>
 <li><a class="reference internal" href="#response-5">Response: 5</a></li>
 <li><a class="reference internal" href="#container-streaming-nydus-soci-and-stargz">1. Container Streaming: Nydus, SOCI, and Stargz</a><ul>
@@ -448,15 +448,15 @@
 <li><a class="reference internal" href="#">OCI-VM-Format-for-PITR</a><ul>
 <li><a class="reference internal" href="#prompt-1">Prompt: 1</a></li>
 <li><a class="reference internal" href="#response-1">Response: 1</a></li>
-<li><a class="reference internal" href="#architectural-philosophy">1. Architectural Philosophy</a></li>
-<li><a class="reference internal" href="#oci-artifact-specification">2. OCI Artifact Specification</a><ul>
-<li><a class="reference internal" href="#custom-media-types">2.1 Custom Media Types</a></li>
-<li><a class="reference internal" href="#manifest-layout">2.2 Manifest Layout</a></li>
+<li><a class="reference internal" href="#chat-heading-3">1. Architectural Philosophy</a></li>
+<li><a class="reference internal" href="#chat-heading-4">2. OCI Artifact Specification</a><ul>
+<li><a class="reference internal" href="#chat-heading-5">2.1 Custom Media Types</a></li>
+<li><a class="reference internal" href="#chat-heading-6">2.2 Manifest Layout</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#integration-with-bootc">3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code></a></li>
-<li><a class="reference internal" href="#point-in-time-recovery-pitr-mechanics">4. Point-In-Time Recovery (PITR) Mechanics</a></li>
-<li><a class="reference internal" href="#lifecycle-workflows">5. Lifecycle Workflows</a><ul>
+<li><a class="reference internal" href="#chat-heading-7">3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-8">4. Point-In-Time Recovery (PITR) Mechanics</a></li>
+<li><a class="reference internal" href="#chat-heading-9">5. Lifecycle Workflows</a><ul>
 <li><a class="reference internal" href="#booting-a-vm">Booting a VM</a></li>
 <li><a class="reference internal" href="#performing-an-os-update-pitr-snapshot">Performing an OS Update + PITR Snapshot</a></li>
 <li><a class="reference internal" href="#restoring-from-a-point-in-time">Restoring from a Point in Time</a></li>
@@ -466,25 +466,25 @@
 <li><a class="reference internal" href="#response-2">Response: 2</a></li>
 <li><a class="reference internal" href="#the-core-conflict-state-databases-vs-layer-merging">The Core Conflict: State Databases vs. Layer Merging</a></li>
 <li><a class="reference internal" href="#how-to-properly-design-fedorabootcbuilder-in-dagger">How to properly design <code class="docutils literal notranslate"><span class="pre">FedoraBootcBuilder</span></code> in Dagger</a><ul>
-<li><a class="reference internal" href="#the-parallel-phase-compile-artifacts">1. The Parallel Phase: Compile Artifacts</a></li>
-<li><a class="reference internal" href="#the-linear-phase-the-ansible-os-mutation">2. The Linear Phase: The Ansible OS Mutation</a></li>
+<li><a class="reference internal" href="#chat-heading-17">1. The Parallel Phase: Compile Artifacts</a></li>
+<li><a class="reference internal" href="#chat-heading-18">2. The Linear Phase: The Ansible OS Mutation</a></li>
 <li><a class="reference internal" href="#the-golden-rule-for-bootc-dagger">The Golden Rule for <code class="docutils literal notranslate"><span class="pre">bootc</span></code> + Dagger</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-3">Prompt: 3</a></li>
 <li><a class="reference internal" href="#response-3">Response: 3</a></li>
-<li><a class="reference internal" href="#the-new-layer-hypervisor-state">1. The New Layer: Hypervisor State</a></li>
-<li><a class="reference internal" href="#the-extended-oci-manifest">2. The Extended OCI Manifest</a></li>
-<li><a class="reference internal" href="#the-hot-snapshot-workflow-live-capture">3. The Hot-Snapshot Workflow (Live Capture)</a></li>
-<li><a class="reference internal" href="#the-hot-restore-workflow-wake-from-oci">4. The Hot-Restore Workflow (Wake from OCI)</a></li>
-<li><a class="reference internal" href="#engineering-constraints-to-consider">5. Engineering Constraints to Consider</a></li>
+<li><a class="reference internal" href="#chat-heading-22">1. The New Layer: Hypervisor State</a></li>
+<li><a class="reference internal" href="#chat-heading-23">2. The Extended OCI Manifest</a></li>
+<li><a class="reference internal" href="#chat-heading-24">3. The Hot-Snapshot Workflow (Live Capture)</a></li>
+<li><a class="reference internal" href="#chat-heading-25">4. The Hot-Restore Workflow (Wake from OCI)</a></li>
+<li><a class="reference internal" href="#chat-heading-26">5. Engineering Constraints to Consider</a></li>
 <li><a class="reference internal" href="#prompt-4">Prompt: 4</a></li>
 <li><a class="reference internal" href="#response-4">Response: 4</a></li>
 <li><a class="reference internal" href="#the-tcp-reality-let-it-burn">The TCP Reality: Let It Burn</a></li>
 <li><a class="reference internal" href="#three-strategies-for-network-collision-avoidance">Three Strategies for Network Collision Avoidance</a></li>
-<li><a class="reference internal" href="#hypervisor-nat-the-infrastructure-approach">1. Hypervisor NAT (The Infrastructure Approach)</a></li>
-<li><a class="reference internal" href="#guest-agent-wake-hooks-the-os-approach">2. Guest-Agent Wake Hooks (The OS Approach)</a></li>
-<li><a class="reference internal" href="#cryptographic-overlay-rotation-the-zero-trust-approach">3. Cryptographic Overlay Rotation (The Zero-Trust Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-31">1. Hypervisor NAT (The Infrastructure Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-32">2. Guest-Agent Wake Hooks (The OS Approach)</a></li>
+<li><a class="reference internal" href="#chat-heading-33">3. Cryptographic Overlay Rotation (The Zero-Trust Approach)</a></li>
 <li><a class="reference internal" href="#prompt-5">Prompt: 5</a></li>
 <li><a class="reference internal" href="#response-5">Response: 5</a></li>
 <li><a class="reference internal" href="#container-streaming-nydus-soci-and-stargz">1. Container Streaming: Nydus, SOCI, and Stargz</a><ul>
@@ -814,8 +814,8 @@
 <p>Let’s call this proposed specification <strong>OCIVM</strong> (OCI Virtual Machine).</p>
 <hr />
 </section>
-<section id="architectural-philosophy">
-<span id="chat-heading-3"></span><h2>1. Architectural Philosophy<a class="headerlink" href="#architectural-philosophy" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-3">
+<span id="architectural-philosophy"></span><span id="1-architectural-philosophy"></span><h2>1. Architectural Philosophy<a class="headerlink" href="#chat-heading-3" title="Link to this heading">¶</a></h2>
 <p>Traditional VM images (like monolithic QCOW2 or VMDK files) are black boxes. Pushing a 50GB QCOW2 file to an OCI registry every time the state changes destroys storage efficiency and breaks container vulnerability scanning.</p>
 <p><strong>OCIVM</strong> solves this by deconstructing the Virtual Machine into two distinct components mapped directly to OCI layers:</p>
 <ol class="arabic simple">
@@ -825,11 +825,11 @@
 <p>By splitting the VM this way, security scanners can inspect the OS layers just like standard containers, while the hypervisor handles the state layers as block storage.</p>
 <hr />
 </section>
-<section id="oci-artifact-specification">
-<span id="chat-heading-4"></span><h2>2. OCI Artifact Specification<a class="headerlink" href="#oci-artifact-specification" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-4">
+<span id="oci-artifact-specification"></span><span id="2-oci-artifact-specification"></span><h2>2. OCI Artifact Specification<a class="headerlink" href="#chat-heading-4" title="Link to this heading">¶</a></h2>
 <p>OCIVM uses standard OCI Image Manifests (<code class="docutils literal notranslate"><span class="pre">application/vnd.oci.image.manifest.v1+json</span></code>) to tie the OS and the state together at a specific point in time.</p>
-<section id="custom-media-types">
-<span id="chat-heading-5"></span><h3>2.1 Custom Media Types<a class="headerlink" href="#custom-media-types" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-5">
+<span id="custom-media-types"></span><span id="21-custom-media-types"></span><h3>2.1 Custom Media Types<a class="headerlink" href="#chat-heading-5" title="Link to this heading">¶</a></h3>
 <p>To inform the local hypervisor (e.g., QEMU/KVM) how to handle the layers, OCIVM defines the following media types:</p>
 <ul class="simple">
 <li><p><strong>Config:</strong> <code class="docutils literal notranslate"><span class="pre">application/vnd.ocivm.config.v1+json</span></code></p>
@@ -849,8 +849,8 @@
 </li>
 </ul>
 </section>
-<section id="manifest-layout">
-<span id="chat-heading-6"></span><h3>2.2 Manifest Layout<a class="headerlink" href="#manifest-layout" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-6">
+<span id="manifest-layout"></span><span id="22-manifest-layout"></span><h3>2.2 Manifest Layout<a class="headerlink" href="#chat-heading-6" title="Link to this heading">¶</a></h3>
 <p>A standard OCI manifest for a snapshotted OCIVM at “Time T2” looks like this:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"schemaVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
@@ -881,8 +881,8 @@
 <hr />
 </section>
 </section>
-<section id="integration-with-bootc">
-<span id="chat-heading-7"></span><h2>3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code><a class="headerlink" href="#integration-with-bootc" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-7">
+<span id="integration-with-bootc"></span><span id="3-integration-with-bootc"></span><h2>3. Integration with <code class="docutils literal notranslate"><span class="pre">bootc</span></code><a class="headerlink" href="#chat-heading-7" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">bootc</span></code> forces a paradigm shift: <code class="docutils literal notranslate"><span class="pre">/usr</span></code> is strictly read-only, and <code class="docutils literal notranslate"><span class="pre">/var</span></code> holds all machine-local state and configuration (often symlinked to <code class="docutils literal notranslate"><span class="pre">/etc</span></code>).</p>
 <p><strong>How OCIVM handles bootc:</strong></p>
 <ol class="arabic simple">
@@ -892,8 +892,8 @@
 </ol>
 <hr />
 </section>
-<section id="point-in-time-recovery-pitr-mechanics">
-<span id="chat-heading-8"></span><h2>4. Point-In-Time Recovery (PITR) Mechanics<a class="headerlink" href="#point-in-time-recovery-pitr-mechanics" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-8">
+<span id="point-in-time-recovery-pitr-mechanics"></span><span id="4-point-in-time-recovery-pitr-mechanics"></span><h2>4. Point-In-Time Recovery (PITR) Mechanics<a class="headerlink" href="#chat-heading-8" title="Link to this heading">¶</a></h2>
 <p>Point-in-Time Recovery requires capturing the exact state of the VM at a given moment without duplicating the entire disk.</p>
 <p>Because we use QCOW2, we can map QCOW2’s native <strong>external snapshots</strong> directly to OCI layers:</p>
 <ol class="arabic simple">
@@ -904,8 +904,8 @@
 </ol>
 <hr />
 </section>
-<section id="lifecycle-workflows">
-<span id="chat-heading-9"></span><h2>5. Lifecycle Workflows<a class="headerlink" href="#lifecycle-workflows" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-9">
+<span id="lifecycle-workflows"></span><span id="5-lifecycle-workflows"></span><h2>5. Lifecycle Workflows<a class="headerlink" href="#chat-heading-9" title="Link to this heading">¶</a></h2>
 <section id="booting-a-vm">
 <span id="id1"></span><h3>Booting a VM<a class="headerlink" href="#booting-a-vm" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># The engine pulls the manifest, unpacks the bootc OS via virtiofs, </span>
@@ -915,7 +915,7 @@ ocivm<span class="w"> </span>run<span class="w"> </span>registry.example.com/pro
 </div>
 </section>
 <section id="performing-an-os-update-pitr-snapshot">
-<span id="id2"></span><h3>Performing an OS Update + PITR Snapshot<a class="headerlink" href="#performing-an-os-update-pitr-snapshot" title="Link to this heading">¶</a></h3>
+<span id="id2"></span><span id="performing-an-os-update--pitr-snapshot"></span><h3>Performing an OS Update + PITR Snapshot<a class="headerlink" href="#performing-an-os-update-pitr-snapshot" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Fetches the latest bootc OS layer from upstream</span>
 <span class="c1"># 2. Snapshots the current /var state locally</span>
 <span class="c1"># 3. Pushes the new state to the registry as a new manifest</span>
@@ -977,8 +977,8 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 <section id="how-to-properly-design-fedorabootcbuilder-in-dagger">
 <span id="id5"></span><h2>How to properly design <code class="docutils literal notranslate"><span class="pre">FedoraBootcBuilder</span></code> in Dagger<a class="headerlink" href="#how-to-properly-design-fedorabootcbuilder-in-dagger" title="Link to this heading">¶</a></h2>
 <p>Because of this constraint, your Dagger pipeline must treat the OS state as a <strong>strictly linear dependency chain</strong>, while keeping application compilation completely parallel.</p>
-<section id="the-parallel-phase-compile-artifacts">
-<span id="chat-heading-17"></span><h3>1. The Parallel Phase: Compile Artifacts<a class="headerlink" href="#the-parallel-phase-compile-artifacts" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-17">
+<span id="the-parallel-phase-compile-artifacts"></span><span id="1-the-parallel-phase-compile-artifacts"></span><h3>1. The Parallel Phase: Compile Artifacts<a class="headerlink" href="#chat-heading-17" title="Link to this heading">¶</a></h3>
 <p>Use Dagger’s parallel execution capabilities purely for building software, compiling static assets, or fetching configurations.</p>
 <ul class="simple">
 <li><p><strong>Task A:</strong> Compile your custom Go backend in an <code class="docutils literal notranslate"><span class="pre">alpine:build</span></code> container.</p></li>
@@ -986,8 +986,8 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 <li><p><strong>Result:</strong> You extract only the specific binaries and static files (the “artifacts”).</p></li>
 </ul>
 </section>
-<section id="the-linear-phase-the-ansible-os-mutation">
-<span id="chat-heading-18"></span><h3>2. The Linear Phase: The Ansible OS Mutation<a class="headerlink" href="#the-linear-phase-the-ansible-os-mutation" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-18">
+<span id="the-linear-phase-the-ansible-os-mutation"></span><span id="2-the-linear-phase-the-ansible-os-mutation"></span><h3>2. The Linear Phase: The Ansible OS Mutation<a class="headerlink" href="#chat-heading-18" title="Link to this heading">¶</a></h3>
 <p>Pass those isolated artifacts into a <strong>single, linear</strong> Dagger task that holds your Fedora <code class="docutils literal notranslate"><span class="pre">bootc</span></code> base image.</p>
 <ul class="simple">
 <li><p>Load <code class="docutils literal notranslate"><span class="pre">quay.io/fedora/fedora-bootc</span></code>.</p></li>
@@ -997,7 +997,7 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 </ul>
 </section>
 <section id="the-golden-rule-for-bootc-dagger">
-<span id="id6"></span><h3>The Golden Rule for <code class="docutils literal notranslate"><span class="pre">bootc</span></code> + Dagger<a class="headerlink" href="#the-golden-rule-for-bootc-dagger" title="Link to this heading">¶</a></h3>
+<span id="id6"></span><span id="the-golden-rule-for-bootc--dagger"></span><h3>The Golden Rule for <code class="docutils literal notranslate"><span class="pre">bootc</span></code> + Dagger<a class="headerlink" href="#the-golden-rule-for-bootc-dagger" title="Link to this heading">¶</a></h3>
 <p><strong>Never merge <code class="docutils literal notranslate"><span class="pre">/</span></code>. Only merge isolated directories containing your custom artifacts, and let Ansible run linearly on the final assembly.</strong></p>
 <ElicitationsGroup message="Where would you like to focus next on the Dagger pipeline?">
   <Elicitation label="Draft the Dagger Go/Python code for this builder" query="Write the Dagger code (in Go or Python) that demonstrates this pattern of parallel artifact compilation followed by a linear Ansible bootc build."/>
@@ -1026,8 +1026,8 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 <p>Here is the architectural extension for live RAM and CPU state in OCIVM.</p>
 <hr />
 </section>
-<section id="the-new-layer-hypervisor-state">
-<span id="chat-heading-22"></span><h2>1. The New Layer: Hypervisor State<a class="headerlink" href="#the-new-layer-hypervisor-state" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-22">
+<span id="the-new-layer-hypervisor-state"></span><span id="1-the-new-layer-hypervisor-state"></span><h2>1. The New Layer: Hypervisor State<a class="headerlink" href="#chat-heading-22" title="Link to this heading">¶</a></h2>
 <p>A running VM has two types of state beyond its disk:</p>
 <ol class="arabic simple">
 <li><p><strong>Device &amp; CPU State:</strong> The exact values in the vCPU registers, the APIC state, the virtio device queues, and the VGA buffer. (Usually very small, a few megabytes).</p></li>
@@ -1040,8 +1040,8 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 <p>This blob is strictly tied to a specific PITR disk snapshot. If you restore the RAM state, you <strong>must</strong> restore the exact disk state (QCOW2 delta) captured at that identical millisecond, or the kernel will panic due to filesystem corruption.</p>
 <hr />
 </section>
-<section id="the-extended-oci-manifest">
-<span id="chat-heading-23"></span><h2>2. The Extended OCI Manifest<a class="headerlink" href="#the-extended-oci-manifest" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-23">
+<span id="the-extended-oci-manifest"></span><span id="2-the-extended-oci-manifest"></span><h2>2. The Extended OCI Manifest<a class="headerlink" href="#chat-heading-23" title="Link to this heading">¶</a></h2>
 <p>When taking a hot-snapshot, the OCI manifest includes the standard <code class="docutils literal notranslate"><span class="pre">bootc</span></code> OS layer, the QCOW2 disk layers, and the new RAM layer.</p>
 <p>We use OCI annotations to explicitly link the memory blob to its corresponding disk snapshot.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -1078,8 +1078,8 @@ ocivm<span class="w"> </span>restore<span class="w"> </span>registry.example.com
 </div>
 <hr />
 </section>
-<section id="the-hot-snapshot-workflow-live-capture">
-<span id="chat-heading-24"></span><h2>3. The Hot-Snapshot Workflow (Live Capture)<a class="headerlink" href="#the-hot-snapshot-workflow-live-capture" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-24">
+<span id="the-hot-snapshot-workflow-live-capture"></span><span id="3-the-hot-snapshot-workflow-live-capture"></span><h2>3. The Hot-Snapshot Workflow (Live Capture)<a class="headerlink" href="#chat-heading-24" title="Link to this heading">¶</a></h2>
 <p>Dumping 16GB of RAM would usually pause the VM for a significant time. To minimize downtime, the OCIVM agent orchestrates a “live migration” to a local file using dirty page tracking.</p>
 <ol class="arabic simple">
 <li><p><strong>Background Pre-Copy:</strong> The hypervisor begins copying RAM to a local stream (<code class="docutils literal notranslate"><span class="pre">zstd</span></code> compressed) while the VM is still running. As the OS modifies memory, the hypervisor tracks these “dirty pages.”</p></li>
@@ -1099,8 +1099,8 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 </div>
 <hr />
 </section>
-<section id="the-hot-restore-workflow-wake-from-oci">
-<span id="chat-heading-25"></span><h2>4. The Hot-Restore Workflow (Wake from OCI)<a class="headerlink" href="#the-hot-restore-workflow-wake-from-oci" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-25">
+<span id="the-hot-restore-workflow-wake-from-oci"></span><span id="4-the-hot-restore-workflow-wake-from-oci"></span><h2>4. The Hot-Restore Workflow (Wake from OCI)<a class="headerlink" href="#chat-heading-25" title="Link to this heading">¶</a></h2>
 <p>Restoring from a hot-snapshot is significantly faster than a cold boot, as it bypasses the BIOS, GRUB, and kernel initialization phases entirely.</p>
 <ol class="arabic simple">
 <li><p><strong>Pull &amp; Assemble:</strong> The engine pulls the manifest. It mounts the <code class="docutils literal notranslate"><span class="pre">bootc</span></code> OS layer via <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code>, sets up the QCOW2 backing chain, and downloads the RAM blob.</p></li>
@@ -1109,8 +1109,8 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 <li><p><strong>Instant Wake:</strong> QEMU reads the CPU state and RAM mappings. Once the memory is populated and the disk chain is attached, the vCPUs are unpaused. The guest OS resumes execution at the exact instruction where the snapshot occurred.</p></li>
 </ol>
 </section>
-<section id="engineering-constraints-to-consider">
-<span id="chat-heading-26"></span><h2>5. Engineering Constraints to Consider<a class="headerlink" href="#engineering-constraints-to-consider" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-26">
+<span id="engineering-constraints-to-consider"></span><span id="5-engineering-constraints-to-consider"></span><h2>5. Engineering Constraints to Consider<a class="headerlink" href="#chat-heading-26" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Memory Size vs. Network I/O:</strong> Even compressed with <code class="docutils literal notranslate"><span class="pre">zstd</span></code>, a RAM dump can be gigabytes in size. This can make pushing/pulling from standard OCI registries slow.</p></li>
 <li><p><strong>Security (Secrets in RAM):</strong> RAM dumps contain plaintext encryption keys, TLS certificates, and passwords. The <code class="docutils literal notranslate"><span class="pre">application/vnd.ocivm.state.ram.v1+zstd</span></code> layer <strong>must</strong> be encrypted at rest (e.g., using OCI standard layer encryption with a KMS) before being pushed to a shared registry.</p></li>
@@ -1174,8 +1174,8 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 </table>
 <hr />
 </section>
-<section id="hypervisor-nat-the-infrastructure-approach">
-<span id="chat-heading-31"></span><h2>1. Hypervisor NAT (The Infrastructure Approach)<a class="headerlink" href="#hypervisor-nat-the-infrastructure-approach" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-31">
+<span id="hypervisor-nat-the-infrastructure-approach"></span><span id="1-hypervisor-nat-the-infrastructure-approach"></span><h2>1. Hypervisor NAT (The Infrastructure Approach)<a class="headerlink" href="#chat-heading-31" title="Link to this heading">¶</a></h2>
 <p>If the application running inside the <code class="docutils literal notranslate"><span class="pre">bootc</span></code> image is hardcoded to a specific IP address, changing it inside the guest will cause a crash. Instead, you change the identity at the hypervisor boundary.</p>
 <ol class="arabic simple">
 <li><p><strong>Assign a new MAC:</strong> When launching the restored OCIVM manifest, the hypervisor engine generates a brand new MAC address for the virtual network interface (<code class="docutils literal notranslate"><span class="pre">vNIC</span></code>).</p></li>
@@ -1184,8 +1184,8 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 </ol>
 <p>The guest OS remains blissfully ignorant that its external identity has changed, and ARP storms are prevented because the hypervisor drops any unauthorized ARP broadcasts from the guest.</p>
 </section>
-<section id="guest-agent-wake-hooks-the-os-approach">
-<span id="chat-heading-32"></span><h2>2. Guest-Agent Wake Hooks (The OS Approach)<a class="headerlink" href="#guest-agent-wake-hooks-the-os-approach" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-32">
+<span id="guest-agent-wake-hooks-the-os-approach"></span><span id="2-guest-agent-wake-hooks-the-os-approach"></span><h2>2. Guest-Agent Wake Hooks (The OS Approach)<a class="headerlink" href="#chat-heading-32" title="Link to this heading">¶</a></h2>
 <p>For most modern applications, the guest OS is capable of handling dynamic IP changes. You can orchestrate this using the QEMU Guest Agent (<code class="docutils literal notranslate"><span class="pre">qemu-ga</span></code>), which maintains a secure communication channel between the hypervisor and the guest OS.</p>
 <p>When the hypervisor resumes the VM from the RAM blob, it immediately sends a <code class="docutils literal notranslate"><span class="pre">guest-exec</span></code> command over the VirtIO serial channel.</p>
 <p>This command triggers a predefined shell script inside the <code class="docutils literal notranslate"><span class="pre">bootc</span></code> OS layer that executes the following actions:</p>
@@ -1196,8 +1196,8 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 <li><p>Restarts specific application <code class="docutils literal notranslate"><span class="pre">systemd</span></code> services to bind to the new IP interface.</p></li>
 </ul>
 </section>
-<section id="cryptographic-overlay-rotation-the-zero-trust-approach">
-<span id="chat-heading-33"></span><h2>3. Cryptographic Overlay Rotation (The Zero-Trust Approach)<a class="headerlink" href="#cryptographic-overlay-rotation-the-zero-trust-approach" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-33">
+<span id="cryptographic-overlay-rotation-the-zero-trust-approach"></span><span id="3-cryptographic-overlay-rotation-the-zero-trust-approach"></span><h2>3. Cryptographic Overlay Rotation (The Zero-Trust Approach)<a class="headerlink" href="#chat-heading-33" title="Link to this heading">¶</a></h2>
 <p>For architectures relying on WebRTC meshes mapped across Headscale virtual private networks, network identity is cryptographic rather than physical.</p>
 <p>If a VM is hot-restored, it wakes up with the exact same WireGuard private keys in memory as the original node. If both nodes attempt to connect to the Headscale control plane simultaneously, the mesh will experience severe routing flapping.</p>
 <p>To resolve this, the hypervisor injects a temporary trigger file into the VM via the QEMU Guest Agent just before unpausing the vCPUs. A lightweight daemon inside the guest detects this wake event and immediately:</p>
@@ -1254,7 +1254,7 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 <hr />
 </section>
 <section id="container-streaming-nydus-soci-and-stargz">
-<h2>1. Container Streaming: Nydus, SOCI, and Stargz<a class="headerlink" href="#container-streaming-nydus-soci-and-stargz" title="Link to this heading">¶</a></h2>
+<span id="1-container-streaming-nydus-soci-and-stargz"></span><h2>1. Container Streaming: Nydus, SOCI, and Stargz<a class="headerlink" href="#container-streaming-nydus-soci-and-stargz" title="Link to this heading">¶</a></h2>
 <p>You correctly identified that pulling entire images before booting defeats the purpose of containerization. The container ecosystem has already solved “lazy loading,” and OCIVM can inherit this directly by mapping these snapshotters to the hypervisor via <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code>.</p>
 <p>Instead of the host unpacking the <code class="docutils literal notranslate"><span class="pre">bootc</span></code> rootfs or converting it into a block device, the host mounts it as a FUSE filesystem and streams it on-demand over the network.</p>
 <section id="how-it-integrates-with-ocivm">
@@ -1274,7 +1274,7 @@ ocivm<span class="w"> </span>snapshot<span class="w"> </span>--live<span class="
 </section>
 </section>
 <section id="supporting-liboverlayfs-fuse-overlayfs">
-<h2>2. Supporting <code class="docutils literal notranslate"><span class="pre">liboverlayfs</span></code> / <code class="docutils literal notranslate"><span class="pre">fuse-overlayfs</span></code><a class="headerlink" href="#supporting-liboverlayfs-fuse-overlayfs" title="Link to this heading">¶</a></h2>
+<span id="2-supporting-liboverlayfs--fuse-overlayfs"></span><h2>2. Supporting <code class="docutils literal notranslate"><span class="pre">liboverlayfs</span></code> / <code class="docutils literal notranslate"><span class="pre">fuse-overlayfs</span></code><a class="headerlink" href="#supporting-liboverlayfs-fuse-overlayfs" title="Link to this heading">¶</a></h2>
 <p>If we use Nydus or SOCI to stream the immutable OS, we need a way to handle the mutable state (<code class="docutils literal notranslate"><span class="pre">/var</span></code>, <code class="docutils literal notranslate"><span class="pre">/etc</span></code>, or runtime modifications) without forcing everything into a QCOW2 block device.</p>
 <p>We can map OCI’s native <code class="docutils literal notranslate"><span class="pre">overlayfs</span></code> paradigm directly into the VM.</p>
 <p><strong>The Host-Side Overlay (Recommended):</strong>
@@ -1290,7 +1290,7 @@ The VM receives the read-only Nydus stream via <code class="docutils literal not
 <hr />
 </section>
 <section id="designing-for-ghidra-and-vm-instrumentation">
-<h2>3. Designing for Ghidra and VM Instrumentation<a class="headerlink" href="#designing-for-ghidra-and-vm-instrumentation" title="Link to this heading">¶</a></h2>
+<span id="3-designing-for-ghidra-and-vm-instrumentation"></span><h2>3. Designing for Ghidra and VM Instrumentation<a class="headerlink" href="#designing-for-ghidra-and-vm-instrumentation" title="Link to this heading">¶</a></h2>
 <p>Because OCIVM splits the OS from the state and RAM, analyzing the VM with tools like Ghidra, eBPF, or DTrace becomes significantly cleaner than working with monolithic VMs.</p>
 <section id="static-and-trace-analysis-ghidra">
 <h3>Static and Trace Analysis (Ghidra)<a class="headerlink" href="#static-and-trace-analysis-ghidra" title="Link to this heading">¶</a></h3>
@@ -1312,7 +1312,7 @@ The VM receives the read-only Nydus stream via <code class="docutils literal not
 </section>
 </section>
 <section id="qemu-guest-agent-qga-implementation">
-<h2>4. QEMU Guest Agent (QGA) Implementation<a class="headerlink" href="#qemu-guest-agent-qga-implementation" title="Link to this heading">¶</a></h2>
+<span id="4-qemu-guest-agent-qga-implementation"></span><h2>4. QEMU Guest Agent (QGA) Implementation<a class="headerlink" href="#qemu-guest-agent-qga-implementation" title="Link to this heading">¶</a></h2>
 <p>To safely trigger the network-collision wake hooks during a hot-restore, the QEMU Guest Agent is the required bridge.</p>
 <section id="the-guest-payload-inside-bootc">
 <h3>The Guest Payload (Inside <code class="docutils literal notranslate"><span class="pre">bootc</span></code>)<a class="headerlink" href="#the-guest-payload-inside-bootc" title="Link to this heading">¶</a></h3>
@@ -1381,7 +1381,7 @@ The VM receives the read-only Nydus stream via <code class="docutils literal not
 <p>I’ve specified the Ghidra loader’s <code class="docutils literal notranslate"><span class="pre">recognize()</span></code>, <code class="docutils literal notranslate"><span class="pre">load()</span></code> phases, and detailed section/register parsing.</p>
 <p>Here is the bash script to handle the guest-side wake execution, followed by the architectural design for a native Ghidra loader plugin to parse QEMU migration streams.</p>
 <section id="the-wake-hook-script-ocivm-wake-hook-sh">
-<h3>1. The Wake Hook Script (<code class="docutils literal notranslate"><span class="pre">ocivm-wake-hook.sh</span></code>)<a class="headerlink" href="#the-wake-hook-script-ocivm-wake-hook-sh" title="Link to this heading">¶</a></h3>
+<span id="1-the-wake-hook-script-ocivm-wake-hooksh"></span><h3>1. The Wake Hook Script (<code class="docutils literal notranslate"><span class="pre">ocivm-wake-hook.sh</span></code>)<a class="headerlink" href="#the-wake-hook-script-ocivm-wake-hook-sh" title="Link to this heading">¶</a></h3>
 <p>This script runs inside the guest OS (via <code class="docutils literal notranslate"><span class="pre">qemu-guest-agent</span></code>) the moment the vCPUs are unpaused. It is designed to tear down stale networking states and cryptographic identities, ensuring the restored VM does not collide with its original instance.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env bash</span>
 <span class="c1"># ocivm-wake-hook.sh</span>
@@ -1455,7 +1455,7 @@ log<span class="w"> </span><span class="s2">"Wake hook execution complete."</spa
 <hr />
 </section>
 <section id="native-ghidra-support-for-qemu-migration-streams">
-<h3>2. Native Ghidra Support for QEMU Migration Streams<a class="headerlink" href="#native-ghidra-support-for-qemu-migration-streams" title="Link to this heading">¶</a></h3>
+<span id="2-native-ghidra-support-for-qemu-migration-streams"></span><h3>2. Native Ghidra Support for QEMU Migration Streams<a class="headerlink" href="#native-ghidra-support-for-qemu-migration-streams" title="Link to this heading">¶</a></h3>
 <p>To address your suggestion: building native support into Ghidra is the most robust approach. However, there is a critical distinction to make: <strong>A QEMU migration stream does not wrap an ELF core dump.</strong></p>
 <p>It is a highly specific, serialized state-machine format defined by QEMU (starting with the magic bytes <code class="docutils literal notranslate"><span class="pre">0x51</span> <span class="pre">0x45</span> <span class="pre">0x56</span> <span class="pre">0x4d</span></code> - which spells <code class="docutils literal notranslate"><span class="pre">QEVM</span></code>). It consists of a sequence of device state blocks (RAM, CPU registers, timers).</p>
 <p>To load <code class="docutils literal notranslate"><span class="pre">application/vnd.ocivm.state.ram.v1+zstd</span></code> natively into Ghidra without external conversion, you must write a <strong>Ghidra Loader Plugin</strong> (in Java) that parses this stream and maps it into Ghidra’s <code class="docutils literal notranslate"><span class="pre">MemoryMap</span></code>.</p>
@@ -1522,7 +1522,7 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 <hr />
 </section>
 <section id="the-global-header">
-<h2>1. The Global Header<a class="headerlink" href="#the-global-header" title="Link to this heading">¶</a></h2>
+<span id="1-the-global-header"></span><h2>1. The Global Header<a class="headerlink" href="#the-global-header" title="Link to this heading">¶</a></h2>
 <p>Every QEMU migration stream starts with a static 8-byte header. All integers in the stream are <strong>Big-Endian</strong>.</p>
 <table class="docutils align-default">
 <thead>
@@ -1552,7 +1552,7 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 <hr />
 </section>
 <section id="section-tokens-the-outer-loop">
-<h2>2. Section Tokens (The Outer Loop)<a class="headerlink" href="#section-tokens-the-outer-loop" title="Link to this heading">¶</a></h2>
+<span id="2-section-tokens-the-outer-loop"></span><h2>2. Section Tokens (The Outer Loop)<a class="headerlink" href="#section-tokens-the-outer-loop" title="Link to this heading">¶</a></h2>
 <p>The parser must read a 1-byte token to determine what comes next. QEMU defines these core section types in <code class="docutils literal notranslate"><span class="pre">migration/savevm.c</span></code>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">0x01</span></code> (<strong>QEMU_VM_SECTION_START</strong>): The first time a device state is saved.</p></li>
@@ -1578,7 +1578,7 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 </section>
 </section>
 <section id="extracting-memory-the-ram-section">
-<h2>3. Extracting Memory (The <code class="docutils literal notranslate"><span class="pre">&quot;ram&quot;</span></code> Section)<a class="headerlink" href="#extracting-memory-the-ram-section" title="Link to this heading">¶</a></h2>
+<span id="3-extracting-memory-the-ram-section"></span><h2>3. Extracting Memory (The <code class="docutils literal notranslate"><span class="pre">&quot;ram&quot;</span></code> Section)<a class="headerlink" href="#extracting-memory-the-ram-section" title="Link to this heading">¶</a></h2>
 <p>RAM is massive, so QEMU sends it iteratively using <code class="docutils literal notranslate"><span class="pre">START</span></code>, <code class="docutils literal notranslate"><span class="pre">PART</span></code>, and <code class="docutils literal notranslate"><span class="pre">END</span></code> sections. Inside a RAM section, the format switches to a tight inner loop based on a 64-bit value that combines the <strong>Address</strong> and <strong>Flags</strong>.</p>
 <p>For every block inside a RAM section, read a <code class="docutils literal notranslate"><span class="pre">uint64</span></code>.</p>
 <ul class="simple">
@@ -1617,7 +1617,7 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 </section>
 </section>
 <section id="extracting-cpu-registers-the-cpu-section">
-<h2>4. Extracting CPU Registers (The <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> Section)<a class="headerlink" href="#extracting-cpu-registers-the-cpu-section" title="Link to this heading">¶</a></h2>
+<span id="4-extracting-cpu-registers-the-cpu-section"></span><h2>4. Extracting CPU Registers (The <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> Section)<a class="headerlink" href="#extracting-cpu-registers-the-cpu-section" title="Link to this heading">¶</a></h2>
 <p>Unlike RAM, QEMU does not send self-describing tags for CPU registers. CPU state is transmitted as a <code class="docutils literal notranslate"><span class="pre">QEMU_VM_SECTION_FULL</span></code> token utilizing a system called <strong>VMState</strong>.</p>
 <p>When the parser sees <code class="docutils literal notranslate"><span class="pre">SECTION_FULL</span></code> with the ID string <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>, the data that follows is a raw, flattened C-struct (specifically the <code class="docutils literal notranslate"><span class="pre">VMStateDescription</span></code> for the guest architecture, like <code class="docutils literal notranslate"><span class="pre">vmstate_x86_cpu</span></code>).</p>
 <section id="the-vmstate-challenge">
@@ -1641,7 +1641,7 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 </section>
 </section>
 <section id="python-reference-implementation">
-<h2>5. Python Reference Implementation<a class="headerlink" href="#python-reference-implementation" title="Link to this heading">¶</a></h2>
+<span id="5-python-reference-implementation"></span><h2>5. Python Reference Implementation<a class="headerlink" href="#python-reference-implementation" title="Link to this heading">¶</a></h2>
 <p>Here is the foundational logic to parse the stream and separate RAM pages from CPU structures.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
 
@@ -1750,10 +1750,10 @@ Mapping RAM is only half the battle; Ghidra needs to know where the instruction 
 </ul>
 </section>
 <section id="storage-layout-and-mapping">
-<h2>1. Storage Layout and Mapping<a class="headerlink" href="#storage-layout-and-mapping" title="Link to this heading">¶</a></h2>
+<span id="1-storage-layout-and-mapping"></span><h2>1. Storage Layout and Mapping<a class="headerlink" href="#storage-layout-and-mapping" title="Link to this heading">¶</a></h2>
 <p>Instead of using <code class="docutils literal notranslate"><span class="pre">soci-snapshotter</span></code> or <code class="docutils literal notranslate"><span class="pre">nydus</span></code>, you leverage the native <code class="docutils literal notranslate"><span class="pre">zfs</span></code> or <code class="docutils literal notranslate"><span class="pre">btrfs</span></code> snapshotter plugins built into <code class="docutils literal notranslate"><span class="pre">containerd</span></code>.</p>
 <section id="the-os-layer-usr-and">
-<h3>The OS Layer (<code class="docutils literal notranslate"><span class="pre">/usr</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code>)<a class="headerlink" href="#the-os-layer-usr-and" title="Link to this heading">¶</a></h3>
+<span id="the-os-layer-usr-and-"></span><h3>The OS Layer (<code class="docutils literal notranslate"><span class="pre">/usr</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code>)<a class="headerlink" href="#the-os-layer-usr-and" title="Link to this heading">¶</a></h3>
 <p>When <code class="docutils literal notranslate"><span class="pre">containerd</span></code> pulls the <code class="docutils literal notranslate"><span class="pre">bootc</span></code> image, the snapshotter natively unpacks each OCI <code class="docutils literal notranslate"><span class="pre">.tar</span></code> layer into its own ZFS dataset (or Btrfs subvolume snapshot).</p>
 <ol class="arabic simple">
 <li><p>The host mounts the final read-only snapshot.</p></li>
@@ -1773,7 +1773,7 @@ Because there is no <code class="docutils literal notranslate"><span class="pre"
 </section>
 </section>
 <section id="the-native-pitr-workflow">
-<h2>2. The Native PITR Workflow<a class="headerlink" href="#the-native-pitr-workflow" title="Link to this heading">¶</a></h2>
+<span id="2-the-native-pitr-workflow"></span><h2>2. The Native PITR Workflow<a class="headerlink" href="#the-native-pitr-workflow" title="Link to this heading">¶</a></h2>
 <p>Point-in-Time Recovery becomes significantly more powerful because ZFS and Btrfs have native serialization protocols (<code class="docutils literal notranslate"><span class="pre">zfs</span> <span class="pre">send</span></code> and <code class="docutils literal notranslate"><span class="pre">btrfs</span> <span class="pre">send</span></code>). These protocols generate binary streams of <em>only the changed blocks</em> between two snapshots, which map perfectly to OCI blobs.</p>
 <p><strong>The Snapshot &amp; Push Execution:</strong></p>
 <ol class="arabic simple">
@@ -1795,7 +1795,7 @@ Because there is no <code class="docutils literal notranslate"><span class="pre"
 </ol>
 </section>
 <section id="id9">
-<h2>3. Restoring from a Point in Time<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<span id="3-restoring-from-a-point-in-time"></span><h2>3. Restoring from a Point in Time<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <p>To rollback or clone a VM on a new host, the process is inverted using <code class="docutils literal notranslate"><span class="pre">receive</span></code>.</p>
 <ol class="arabic simple">
 <li><p><strong>Fetch the Manifest:</strong> The local OCIVM engine reads the OCI manifest to find the required snapshot chain.</p></li>
@@ -1847,7 +1847,7 @@ and also Rust for other necessary tools</p>
 <hr />
 </section>
 <section id="lignolux-s1-the-containerd-snapshotter">
-<h2>1. Lignolux S1: The Containerd Snapshotter<a class="headerlink" href="#lignolux-s1-the-containerd-snapshotter" title="Link to this heading">¶</a></h2>
+<span id="1-lignolux-s1-the-containerd-snapshotter"></span><h2>1. Lignolux S1: The Containerd Snapshotter<a class="headerlink" href="#lignolux-s1-the-containerd-snapshotter" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">containerd</span></code> snapshotters run as standalone daemons communicating over a local UNIX socket via gRPC. When <code class="docutils literal notranslate"><span class="pre">containerd</span></code> pulls an image, it asks the snapshotter to allocate space and manage the layering.</p>
 <section id="the-rust-grpc-interface">
 <h3>The Rust gRPC Interface<a class="headerlink" href="#the-rust-grpc-interface" title="Link to this heading">¶</a></h3>
@@ -1891,7 +1891,7 @@ and also Rust for other necessary tools</p>
 </section>
 </section>
 <section id="oci-push-pull-pipeline-for-binary-deltas">
-<h2>2. OCI Push/Pull Pipeline for Binary Deltas<a class="headerlink" href="#oci-push-pull-pipeline-for-binary-deltas" title="Link to this heading">¶</a></h2>
+<span id="2-oci-pushpull-pipeline-for-binary-deltas"></span><h2>2. OCI Push/Pull Pipeline for Binary Deltas<a class="headerlink" href="#oci-push-pull-pipeline-for-binary-deltas" title="Link to this heading">¶</a></h2>
 <p>While <code class="docutils literal notranslate"><span class="pre">containerd</span></code> handles pulling standard images, capturing and pushing a live VM state requires a custom pipeline. We use the <code class="docutils literal notranslate"><span class="pre">oci-distribution</span></code> crate to push the ZFS/Btrfs binary deltas back to the registry.</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">oci_distribution</span><span class="p">::{</span><span class="n">Client</span><span class="p">,</span><span class="w"> </span><span class="n">Reference</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="n">oci_distribution</span><span class="p">::</span><span class="n">manifest</span><span class="p">::{</span><span class="n">OciManifest</span><span class="p">,</span><span class="w"> </span><span class="n">OciDescriptor</span><span class="p">};</span>
@@ -1923,7 +1923,7 @@ and also Rust for other necessary tools</p>
 <hr />
 </section>
 <section id="lignolux-c7-the-hypervisor-agent">
-<h2>3. Lignolux C7: The Hypervisor Agent<a class="headerlink" href="#lignolux-c7-the-hypervisor-agent" title="Link to this heading">¶</a></h2>
+<span id="3-lignolux-c7-the-hypervisor-agent"></span><h2>3. Lignolux C7: The Hypervisor Agent<a class="headerlink" href="#lignolux-c7-the-hypervisor-agent" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">lignolux-c7-agent</span></code> acts as the execution wrapper. It is responsible for booting the VM, monitoring its state, and executing the synchronized PITR snapshot sequence.</p>
 <section id="qemu-guest-agent-integration">
 <h3>QEMU Guest Agent Integration<a class="headerlink" href="#qemu-guest-agent-integration" title="Link to this heading">¶</a></h3>
@@ -1960,7 +1960,7 @@ and also Rust for other necessary tools</p>
 </section>
 </section>
 <section id="required-rust-crate-ecosystem">
-<h2>4. Required Rust Crate Ecosystem<a class="headerlink" href="#required-rust-crate-ecosystem" title="Link to this heading">¶</a></h2>
+<span id="4-required-rust-crate-ecosystem"></span><h2>4. Required Rust Crate Ecosystem<a class="headerlink" href="#required-rust-crate-ecosystem" title="Link to this heading">¶</a></h2>
 <p>To build the <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">S1</span></code> and <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">C7</span></code> toolchain, you will rely on the following primary crates:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">tonic</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">prost</span></code></strong>: For implementing the <code class="docutils literal notranslate"><span class="pre">containerd</span></code> gRPC snapshotter interface.</p></li>
@@ -1997,7 +1997,7 @@ and also Rust for other necessary tools</p>
 <p>Here is a refined naming strategy adhering strictly to industrial conventions, followed by a review of the overarching architecture and the integration of Ceph RBD (RADOS Block Device).</p>
 </section>
 <section id="naming-the-toolchain">
-<h2>1. Naming the Toolchain<a class="headerlink" href="#naming-the-toolchain" title="Link to this heading">¶</a></h2>
+<span id="1-naming-the-toolchain"></span><h2>1. Naming the Toolchain<a class="headerlink" href="#naming-the-toolchain" title="Link to this heading">¶</a></h2>
 <p>To align with industrial hardware and physical plant deployments, the nomenclature should be strictly descriptive, utilizing the established prefix alongside a model letter and number. We avoid software-centric jargon and focus on the structural role of the components.</p>
 <p><strong>The Containerd Snapshotter (formerly S1)</strong>
 This component manages block-level storage arrays, extracts filesystems, and orchestrates binary disk deltas.</p>
@@ -2017,7 +2017,7 @@ This component orchestrates machine execution, issues hardware-level interrupts 
 <hr />
 </section>
 <section id="integrating-ceph-rbd">
-<h2>2. Integrating Ceph (RBD)<a class="headerlink" href="#integrating-ceph-rbd" title="Link to this heading">¶</a></h2>
+<span id="2-integrating-ceph-rbd"></span><h2>2. Integrating Ceph (RBD)<a class="headerlink" href="#integrating-ceph-rbd" title="Link to this heading">¶</a></h2>
 <p>Ceph is a perfect match for the OCIVM architecture because QEMU features native integration with <code class="docutils literal notranslate"><span class="pre">librbd</span></code>. This allows the hypervisor to talk directly to the distributed storage cluster, bypassing the host operating system’s kernel and local filesystems entirely.</p>
 <section id="id10">
 <h3>Storage Layout and Mapping<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
@@ -2049,7 +2049,7 @@ This component orchestrates machine execution, issues hardware-level interrupts 
 </section>
 </section>
 <section id="architecture-review-synthesis">
-<h2>3. Architecture Review &amp; Synthesis<a class="headerlink" href="#architecture-review-synthesis" title="Link to this heading">¶</a></h2>
+<span id="3-architecture-review--synthesis"></span><h2>3. Architecture Review &amp; Synthesis<a class="headerlink" href="#architecture-review-synthesis" title="Link to this heading">¶</a></h2>
 <p>Taking into account the various storage backends, tooling, and build processes, here is the synthesized state of the OCIVM architecture:</p>
 <section id="build-pipeline-constraints">
 <h3>Build Pipeline Constraints<a class="headerlink" href="#build-pipeline-constraints" title="Link to this heading">¶</a></h3>
@@ -2065,7 +2065,7 @@ This component orchestrates machine execution, issues hardware-level interrupts 
 </ul>
 </section>
 <section id="vm-instrumentation-debugging">
-<h3>VM Instrumentation &amp; Debugging<a class="headerlink" href="#vm-instrumentation-debugging" title="Link to this heading">¶</a></h3>
+<span id="vm-instrumentation--debugging"></span><h3>VM Instrumentation &amp; Debugging<a class="headerlink" href="#vm-instrumentation-debugging" title="Link to this heading">¶</a></h3>
 <p>Because the state is highly isolated, tools like Ghidra or eBPF attach seamlessly.</p>
 <ul class="simple">
 <li><p><strong>Static Analysis:</strong> Ghidra can ingest the base <code class="docutils literal notranslate"><span class="pre">bootc</span></code> OCI image directly to analyze OS binaries.</p></li>
@@ -2111,7 +2111,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <section id="the-evolved-cncf-architecture">
 <h2>The Evolved CNCF Architecture<a class="headerlink" href="#the-evolved-cncf-architecture" title="Link to this heading">¶</a></h2>
 <section id="the-snapshotter-ocivm-snapshotter">
-<h3>1. The Snapshotter: <code class="docutils literal notranslate"><span class="pre">ocivm-snapshotter</span></code><a class="headerlink" href="#the-snapshotter-ocivm-snapshotter" title="Link to this heading">¶</a></h3>
+<span id="1-the-snapshotter-ocivm-snapshotter"></span><h3>1. The Snapshotter: <code class="docutils literal notranslate"><span class="pre">ocivm-snapshotter</span></code><a class="headerlink" href="#the-snapshotter-ocivm-snapshotter" title="Link to this heading">¶</a></h3>
 <p>This is a standalone gRPC daemon that registers with containerd to handle layer unpacking and storage allocation.</p>
 <ul class="simple">
 <li><p><strong>Role:</strong> Replaces the standard <code class="docutils literal notranslate"><span class="pre">overlayfs</span></code> snapshotter when pulling OCIVM manifests.</p></li>
@@ -2120,7 +2120,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </ul>
 </section>
 <section id="the-runtime-containerd-shim-ocivm-v1">
-<h3>2. The Runtime: <code class="docutils literal notranslate"><span class="pre">containerd-shim-ocivm-v1</span></code><a class="headerlink" href="#the-runtime-containerd-shim-ocivm-v1" title="Link to this heading">¶</a></h3>
+<span id="2-the-runtime-containerd-shim-ocivm-v1"></span><h3>2. The Runtime: <code class="docutils literal notranslate"><span class="pre">containerd-shim-ocivm-v1</span></code><a class="headerlink" href="#the-runtime-containerd-shim-ocivm-v1" title="Link to this heading">¶</a></h3>
 <p>This is a standard containerd Shim V2 binary written in Rust. Containerd automatically executes this binary when a user runs a container with <code class="docutils literal notranslate"><span class="pre">--runtime=io.containerd.ocivm.v1</span></code>.</p>
 <ul class="simple">
 <li><p><strong>Role:</strong> Translates OCI runtime specs (<code class="docutils literal notranslate"><span class="pre">config.json</span></code>) into QEMU virtual machine arguments.</p></li>
@@ -2203,7 +2203,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <hr />
 </section>
 <section id="kata-containers-integration">
-<h2>1. Kata Containers Integration<a class="headerlink" href="#kata-containers-integration" title="Link to this heading">¶</a></h2>
+<span id="1-kata-containers-integration"></span><h2>1. Kata Containers Integration<a class="headerlink" href="#kata-containers-integration" title="Link to this heading">¶</a></h2>
 <p>Kata Containers is divided into the runtime (the containerd shim), <code class="docutils literal notranslate"><span class="pre">virtcontainers</span></code> (the hypervisor management library), and the Kata Agent (running inside the guest).</p>
 <p>To implement the OCIVM (Point-In-Time Recovery and hot-restore) specification within Kata:</p>
 <ul class="simple">
@@ -2213,7 +2213,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </ul>
 </section>
 <section id="supported-storage-backend-matrix">
-<h2>2. Supported Storage Backend Matrix<a class="headerlink" href="#supported-storage-backend-matrix" title="Link to this heading">¶</a></h2>
+<span id="2-supported-storage-backend-matrix"></span><h2>2. Supported Storage Backend Matrix<a class="headerlink" href="#supported-storage-backend-matrix" title="Link to this heading">¶</a></h2>
 <p>The containerd snapshotter must support a strictly defined set of storage backends to guarantee environments can move from edge nodes (Btrfs) to enterprise clusters (Ceph) without changing the OCI manifest format.</p>
 <table class="docutils align-default">
 <thead>
@@ -2257,11 +2257,11 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <hr />
 </section>
 <section id="the-case-for-ovf-3-0">
-<h2>3. The Case for OVF 3.0<a class="headerlink" href="#the-case-for-ovf-3-0" title="Link to this heading">¶</a></h2>
+<span id="3-the-case-for-ovf-30"></span><h2>3. The Case for OVF 3.0<a class="headerlink" href="#the-case-for-ovf-3-0" title="Link to this heading">¶</a></h2>
 <p>The Distributed Management Task Force (DMTF) defined the Open Virtualization Format (OVF) to standardize how VMs are packaged and deployed. The current specification (OVF 2.x) defines an XML descriptor file wrapped in a <code class="docutils literal notranslate"><span class="pre">.tar</span></code> archive (an OVA), containing monolithic, static virtual disks (VMDK, VHD).</p>
 <p>The OCI-native VM architecture fundamentally breaks the assumptions of OVF 2.x, justifying a complete OVF 3.0 revision (or a formal merger between DMTF and OCI standards).</p>
 <section id="why-ovf-2-x-fails-the-modern-vm">
-<h3>Why OVF 2.x Fails the Modern VM<a class="headerlink" href="#why-ovf-2-x-fails-the-modern-vm" title="Link to this heading">¶</a></h3>
+<span id="why-ovf-2x-fails-the-modern-vm"></span><h3>Why OVF 2.x Fails the Modern VM<a class="headerlink" href="#why-ovf-2-x-fails-the-modern-vm" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Monolithic vs. Layered:</strong> OVF treats a virtual disk as a single, opaque artifact. It has no mechanism for pulling an OS base layer separately from a data layer, preventing deduplication across registries.</p></li>
 <li><p><strong>No Streaming Primitives:</strong> OVF assumes the entire <code class="docutils literal notranslate"><span class="pre">.ova</span></code> archive must be downloaded, unpacked, and verified before the hypervisor can boot. It does not support index-based lazy loading (like SOCI or Nydus).</p></li>
@@ -2270,7 +2270,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </ol>
 </section>
 <section id="what-ovf-3-0-must-define">
-<h3>What OVF 3.0 Must Define<a class="headerlink" href="#what-ovf-3-0-must-define" title="Link to this heading">¶</a></h3>
+<span id="what-ovf-30-must-define"></span><h3>What OVF 3.0 Must Define<a class="headerlink" href="#what-ovf-3-0-must-define" title="Link to this heading">¶</a></h3>
 <p>To support this architecture, an OVF 3.0 specification would need to pivot from an archive format to a <strong>manifest format</strong>, adopting OCI primitives:</p>
 <ul class="simple">
 <li><p><strong>Decoupled Disks:</strong> Replace monolithic VMDK references with an array of OCI layer digests (Base OS, Root Disk, State Delta).</p></li>
@@ -2312,7 +2312,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <p>To build this into Kata Containers reliably, the PITR and hot-restore logic cannot be hardcoded to QEMU or a specific filesystem. We must use Dependency Inversion (traits in Rust) to decouple the <strong>Snapshot Orchestrator</strong> from the <strong>Hypervisor</strong> and the <strong>Storage Backend</strong>.</p>
 <p>This allows us to inject mock hypervisors and mock storage arrays during CI, ensuring the state machine can be exhaustively unit-tested without actually booting VMs or allocating Ceph clusters.</p>
 <section id="trait-extensions-for-virtcontainers">
-<h3>1. Trait Extensions for <code class="docutils literal notranslate"><span class="pre">virtcontainers</span></code><a class="headerlink" href="#trait-extensions-for-virtcontainers" title="Link to this heading">¶</a></h3>
+<span id="1-trait-extensions-for-virtcontainers"></span><h3>1. Trait Extensions for <code class="docutils literal notranslate"><span class="pre">virtcontainers</span></code><a class="headerlink" href="#trait-extensions-for-virtcontainers" title="Link to this heading">¶</a></h3>
 <p>We extend Kata’s existing traits to support temporal state.</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="cp">#[async_trait]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">trait</span><span class="w"> </span><span class="n">HypervisorStateOps</span><span class="w"> </span><span class="p">{</span>
@@ -2337,7 +2337,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </div>
 </section>
 <section id="the-snapshot-orchestrator-state-machine">
-<h3>2. The Snapshot Orchestrator State Machine<a class="headerlink" href="#the-snapshot-orchestrator-state-machine" title="Link to this heading">¶</a></h3>
+<span id="2-the-snapshot-orchestrator-state-machine"></span><h3>2. The Snapshot Orchestrator State Machine<a class="headerlink" href="#the-snapshot-orchestrator-state-machine" title="Link to this heading">¶</a></h3>
 <p>The core logic lives in a new <code class="docutils literal notranslate"><span class="pre">PitrOrchestrator</span></code> struct. It takes ownership of the traits, allowing for pure, side-effect-free testing of the snapshot workflow.</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">PitrOrchestrator</span><span class="o">&lt;</span><span class="n">H</span><span class="p">:</span><span class="w"> </span><span class="nc">HypervisorStateOps</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="p">:</span><span class="w"> </span><span class="nc">StorageDeltaOps</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hypervisor</span><span class="p">:</span><span class="w"> </span><span class="nc">H</span><span class="p">,</span>
@@ -2366,7 +2366,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </div>
 </section>
 <section id="testability-via-mocking">
-<h3>3. Testability via Mocking<a class="headerlink" href="#testability-via-mocking" title="Link to this heading">¶</a></h3>
+<span id="3-testability-via-mocking"></span><h3>3. Testability via Mocking<a class="headerlink" href="#testability-via-mocking" title="Link to this heading">¶</a></h3>
 <p>In Kata’s test suite, we utilize crates like <code class="docutils literal notranslate"><span class="pre">mockall</span></code> to generate fake implementations. We can simulate a scenario where <code class="docutils literal notranslate"><span class="pre">save_memory_state</span></code> fails (e.g., disk full) and assert that the orchestrator properly rolls back the storage snapshot and resumes the VM, preventing a permanently locked state.</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="cp">#[tokio::test]</span>
 <span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">test_hot_snapshot_memory_failure_triggers_resume</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -2391,11 +2391,11 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </section>
 </section>
 <section id="part-2-ovf-3-0-yaml-first-oci-native">
-<h2>Part 2: OVF 3.0 (YAML-First, OCI-Native)<a class="headerlink" href="#part-2-ovf-3-0-yaml-first-oci-native" title="Link to this heading">¶</a></h2>
+<span id="part-2-ovf-30-yaml-first-oci-native"></span><h2>Part 2: OVF 3.0 (YAML-First, OCI-Native)<a class="headerlink" href="#part-2-ovf-3-0-yaml-first-oci-native" title="Link to this heading">¶</a></h2>
 <p>XML has a history of XML External Entity (XXE) vulnerabilities and complex parsing overhead. By rebasing OVF 3.0 onto YAML, we eliminate these parser vulnerabilities and align perfectly with Kubernetes (<code class="docutils literal notranslate"><span class="pre">podman</span> <span class="pre">kube</span> <span class="pre">play</span></code>) and OCI configurations.</p>
 <p>In this model, the OVF 3.0 descriptor is simply the <code class="docutils literal notranslate"><span class="pre">config</span></code> blob of a standard OCI Image Manifest.</p>
 <section id="the-ovf-3-0-yaml-specification">
-<h3>The OVF 3.0 YAML Specification<a class="headerlink" href="#the-ovf-3-0-yaml-specification" title="Link to this heading">¶</a></h3>
+<span id="the-ovf-30-yaml-specification"></span><h3>The OVF 3.0 YAML Specification<a class="headerlink" href="#the-ovf-3-0-yaml-specification" title="Link to this heading">¶</a></h3>
 <p>This YAML completely replaces the legacy <code class="docutils literal notranslate"><span class="pre">.ovf</span></code> XML document. It describes the hardware topology and maps the disk/RAM state directly to OCI layer digests.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ovf.dmtf.org/v3alpha1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineDescriptor</span>
@@ -2486,7 +2486,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <p>To instruct Kata Containers to perform a hot-restore from an OVF 3.0 snapshot, we rely on Kubernetes’ native extensibility. We do not need custom Custom Resource Definitions (CRDs) for the core boot process. Instead, we use a <strong>RuntimeClass</strong> to route the execution to our specialized containerd shim, and standard <strong>Pod Annotations</strong> combined with the OCI image tag to define the snapshot.</p>
 <p>Here is the exact configuration and the execution flow behind it.</p>
 <section id="the-runtimeclass-definition">
-<h3>1. The RuntimeClass Definition<a class="headerlink" href="#the-runtimeclass-definition" title="Link to this heading">¶</a></h3>
+<span id="1-the-runtimeclass-definition"></span><h3>1. The RuntimeClass Definition<a class="headerlink" href="#the-runtimeclass-definition" title="Link to this heading">¶</a></h3>
 <p>First, the cluster administrator defines a <code class="docutils literal notranslate"><span class="pre">RuntimeClass</span></code>. This tells the Kubernetes Kubelet that any Pod requesting this class should not be run using standard <code class="docutils literal notranslate"><span class="pre">runc</span></code>, but rather routed to the Kata Containers shim that understands OVF 3.0.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RuntimeClass</span>
@@ -2504,7 +2504,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 </div>
 </section>
 <section id="the-hot-restore-pod-configuration">
-<h3>2. The Hot-Restore Pod Configuration<a class="headerlink" href="#the-hot-restore-pod-configuration" title="Link to this heading">¶</a></h3>
+<span id="2-the-hot-restore-pod-configuration"></span><h3>2. The Hot-Restore Pod Configuration<a class="headerlink" href="#the-hot-restore-pod-configuration" title="Link to this heading">¶</a></h3>
 <p>To restore the VM, the developer deploys a standard Kubernetes Pod. The “magic” happens entirely within the <code class="docutils literal notranslate"><span class="pre">image</span></code> reference and the annotations.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pod</span>
@@ -2625,7 +2625,7 @@ We will be vendor neutral and upstreaming as much as possible and contributing t
 <hr />
 </section>
 <section id="security-analyst-review-slsa-beyond">
-<h2>Security Analyst Review (SLSA &amp; Beyond)<a class="headerlink" href="#security-analyst-review-slsa-beyond" title="Link to this heading">¶</a></h2>
+<span id="security-analyst-review-slsa--beyond"></span><h2>Security Analyst Review (SLSA &amp; Beyond)<a class="headerlink" href="#security-analyst-review-slsa-beyond" title="Link to this heading">¶</a></h2>
 <p>The Supply Chain Levels for Software Artifacts (SLSA) framework is primarily designed for deterministic software compilation (source code to binary). Applying SLSA to live virtual machine state snapshots requires redefining the threat model, as RAM entropy is inherently non-deterministic.</p>
 <section id="slsa-threat-assessment">
 <h3>SLSA Threat Assessment<a class="headerlink" href="#slsa-threat-assessment" title="Link to this heading">¶</a></h3>
@@ -2710,7 +2710,7 @@ Fail (By Definition)</p>
 <hr />
 </section>
 <section id="zero-trust-feature-flags-in-ovf-3-0">
-<h2>1. Zero Trust Feature Flags in OVF 3.0<a class="headerlink" href="#zero-trust-feature-flags-in-ovf-3-0" title="Link to this heading">¶</a></h2>
+<span id="1-zero-trust-feature-flags-in-ovf-30"></span><h2>1. Zero Trust Feature Flags in OVF 3.0<a class="headerlink" href="#zero-trust-feature-flags-in-ovf-3-0" title="Link to this heading">¶</a></h2>
 <p>We extend the OVF 3.0 YAML (the OCI Manifest config) to include hardware security constraints. If a developer sets these feature flags, the Kata Containers runtime will refuse to boot the VM unless the underlying silicon supports and enforces memory encryption.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ovf.dmtf.org/v3alpha1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineDescriptor</span>
@@ -2742,7 +2742,7 @@ Fail (By Definition)</p>
 </div>
 </section>
 <section id="kata-containers-confidential-hot-restore-architecture">
-<h2>2. Kata Containers: Confidential Hot-Restore Architecture<a class="headerlink" href="#kata-containers-confidential-hot-restore-architecture" title="Link to this heading">¶</a></h2>
+<span id="2-kata-containers-confidential-hot-restore-architecture"></span><h2>2. Kata Containers: Confidential Hot-Restore Architecture<a class="headerlink" href="#kata-containers-confidential-hot-restore-architecture" title="Link to this heading">¶</a></h2>
 <p>When the <code class="docutils literal notranslate"><span class="pre">trustedExecutionEnvironment</span></code> flag is enabled, Kata Containers bypasses the standard QEMU migration protocol. The host OS is treated as untrusted and is physically blocked from reading the RAM blob.</p>
 <p>Instead, the architecture relies on a <strong>Key Broker Service (KBS)</strong> and the <strong>Remote ATtestation procedureS (RATS)</strong> architecture.</p>
 <Sequence>
@@ -2765,7 +2765,7 @@ Fail (By Definition)</p>
 </Sequence>
 </section>
 <section id="storage-layer-encryption-the-block-deltas">
-<h2>3. Storage Layer Encryption (The Block Deltas)<a class="headerlink" href="#storage-layer-encryption-the-block-deltas" title="Link to this heading">¶</a></h2>
+<span id="3-storage-layer-encryption-the-block-deltas"></span><h2>3. Storage Layer Encryption (The Block Deltas)<a class="headerlink" href="#storage-layer-encryption-the-block-deltas" title="Link to this heading">¶</a></h2>
 <p>Securing the RAM is insufficient if the storage layer (<code class="docutils literal notranslate"><span class="pre">/var</span></code>) remains plaintext. The OCI block deltas (<code class="docutils literal notranslate"><span class="pre">application/vnd.ovf.disk.rbd-diff.v1+zstd</span></code>) must also be encrypted.</p>
 <p>When the Zero Trust feature flag is active, the Lignolux B8 / <code class="docutils literal notranslate"><span class="pre">ocivm-snapshotter</span></code> does not pass the raw block device to QEMU. Instead, it passes the encrypted blob. The guest OS must utilize LUKS (Linux Unified Key Setup) for the <code class="docutils literal notranslate"><span class="pre">/var</span></code> partition.</p>
 <p>During the hot-restore wake sequence, because the RAM state already contains the unlocked LUKS master key in memory, the guest seamlessly resumes I/O operations against the encrypted block device without requiring the user to re-enter a passphrase. The host OS only ever sees ciphertext on the ZFS/Ceph backend.</p>
@@ -2795,7 +2795,7 @@ Fail (By Definition)</p>
 <hr />
 </section>
 <section id="the-attestation-control-plane-trustee">
-<h2>1. The Attestation Control Plane (Trustee)<a class="headerlink" href="#the-attestation-control-plane-trustee" title="Link to this heading">¶</a></h2>
+<span id="1-the-attestation-control-plane-trustee"></span><h2>1. The Attestation Control Plane (Trustee)<a class="headerlink" href="#the-attestation-control-plane-trustee" title="Link to this heading">¶</a></h2>
 <p>The control plane runs in a highly secure, centralized environment (or as a decentralized service) and consists of three decoupled microservices:</p>
 <ul class="simple">
 <li><p><strong>Key Broker Service (KBS):</strong> The “front door.” It implements the HTTP/gRPC RATS protocol, handles client connections from the Kata VMs, and interfaces with backend key vaults (e.g., HashiCorp Vault).</p></li>
@@ -2804,7 +2804,7 @@ Fail (By Definition)</p>
 </ul>
 </section>
 <section id="the-migration-key-lifecycle">
-<h2>2. The Migration Key Lifecycle<a class="headerlink" href="#the-migration-key-lifecycle" title="Link to this heading">¶</a></h2>
+<span id="2-the-migration-key-lifecycle"></span><h2>2. The Migration Key Lifecycle<a class="headerlink" href="#the-migration-key-lifecycle" title="Link to this heading">¶</a></h2>
 <p>To support hot-restores securely, the symmetric Migration Decryption Key (e.g., an AES-256-GCM key) must be treated ephemerally.</p>
 <ol class="arabic simple">
 <li><p><strong>Snapshot Phase (Origin Node):</strong> When the original Kata VM is hot-snapshotted, the hardware enclave generates a random AES-256 key. It encrypts the live RAM stream, pushes the ciphertext to the OCI registry, and securely pushes the AES key up to the KBS via a mutually authenticated TLS connection.</p></li>
@@ -2814,7 +2814,7 @@ Fail (By Definition)</p>
 <hr />
 </section>
 <section id="the-secure-key-release-protocol-rats">
-<h2>3. The Secure Key Release Protocol (RATS)<a class="headerlink" href="#the-secure-key-release-protocol-rats" title="Link to this heading">¶</a></h2>
+<span id="3-the-secure-key-release-protocol-rats"></span><h2>3. The Secure Key Release Protocol (RATS)<a class="headerlink" href="#the-secure-key-release-protocol-rats" title="Link to this heading">¶</a></h2>
 <p>When Kubernetes schedules the hot-restore on a new worker node, the Kata shim boots an empty TDX/SEV-SNP hardware enclave.</p>
 <p>The untrusted host OS cannot simply ask the KBS for the key. The request must originate from <em>inside</em> the enclave to guarantee the host cannot intercept the key in transit. The <strong>Confidential Data Hub (CDH)</strong> / Key Broker Client runs inside the guest and executes the following sequence:</p>
 <Sequence>
@@ -2841,7 +2841,7 @@ Fail (By Definition)</p>
 <hr />
 </section>
 <section id="policy-implementation-rust-rego">
-<h2>4. Policy Implementation (Rust &amp; Rego)<a class="headerlink" href="#policy-implementation-rust-rego" title="Link to this heading">¶</a></h2>
+<span id="4-policy-implementation-rust--rego"></span><h2>4. Policy Implementation (Rust &amp; Rego)<a class="headerlink" href="#policy-implementation-rust-rego" title="Link to this heading">¶</a></h2>
 <p>To implement this logic, the Attestation Service uses the Rust <code class="docutils literal notranslate"><span class="pre">attestation-service</span></code> crate. The evaluation of whether a hardware quote is “safe” to receive the Migration Key relies on OPA policies written in Rego.</p>
 <p>Here is an example of the Rego policy the Attestation Service would use to evaluate the TDX quote before allowing the KBS to release the key:</p>
 <div class="highlight-rego notranslate"><div class="highlight"><pre><span></span><span class="k">package</span><span class="w"> </span><span class="n">policy</span><span class="p">.</span><span class="n">ocivm</span><span class="p">.</span><span class="n">hot_restore</span>
@@ -2949,7 +2949,7 @@ async-trait = "0.1"
 <hr />
 </section>
 <section id="crate-ovf3-core-specification-security">
-<h3>Crate: <code class="docutils literal notranslate"><span class="pre">ovf3</span></code> (Core Specification &amp; Security)<a class="headerlink" href="#crate-ovf3-core-specification-security" title="Link to this heading">¶</a></h3>
+<span id="crate-ovf3-core-specification--security"></span><h3>Crate: <code class="docutils literal notranslate"><span class="pre">ovf3</span></code> (Core Specification &amp; Security)<a class="headerlink" href="#crate-ovf3-core-specification-security" title="Link to this heading">¶</a></h3>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ovf3/README.md</span></code></strong></p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># OVF 3.0 Core Library (`ovf3`)</span>
 
@@ -3096,7 +3096,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 <hr />
 </section>
 <section id="architectural-overview-the-ovf-3-0-paradigm">
-<h2>1. Architectural Overview &amp; The OVF 3.0 Paradigm<a class="headerlink" href="#architectural-overview-the-ovf-3-0-paradigm" title="Link to this heading">¶</a></h2>
+<span id="1-architectural-overview--the-ovf-30-paradigm"></span><h2>1. Architectural Overview &amp; The OVF 3.0 Paradigm<a class="headerlink" href="#architectural-overview-the-ovf-3-0-paradigm" title="Link to this heading">¶</a></h2>
 <p>The core premise of OCIVM is to dismantle the monolithic virtual machine (e.g., QCOW2/VMDK wrapped in an XML <code class="docutils literal notranslate"><span class="pre">.ova</span></code>) and map its components directly to Open Container Initiative (OCI) primitives.</p>
 <p>To achieve this, the project defines <strong>OVF 3.0</strong>: a YAML-first specification stored directly as the OCI Image Manifest <code class="docutils literal notranslate"><span class="pre">config</span></code> blob. It defines three distinct execution layers:</p>
 <ol class="arabic simple">
@@ -3106,7 +3106,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </ol>
 </section>
 <section id="the-kubernetes-cncf-execution-topology">
-<h2>2. The Kubernetes / CNCF Execution Topology<a class="headerlink" href="#the-kubernetes-cncf-execution-topology" title="Link to this heading">¶</a></h2>
+<span id="2-the-kubernetes--cncf-execution-topology"></span><h2>2. The Kubernetes / CNCF Execution Topology<a class="headerlink" href="#the-kubernetes-cncf-execution-topology" title="Link to this heading">¶</a></h2>
 <p>To ensure zero rework for orchestrators, the project integrates directly into Kubernetes via a <code class="docutils literal notranslate"><span class="pre">RuntimeClass</span></code>, leveraging standard <code class="docutils literal notranslate"><span class="pre">containerd</span></code> extension points.</p>
 <section id="the-storage-boundary-ocivm-snapshotter">
 <h3>The Storage Boundary: <code class="docutils literal notranslate"><span class="pre">ocivm-snapshotter</span></code><a class="headerlink" href="#the-storage-boundary-ocivm-snapshotter" title="Link to this heading">¶</a></h3>
@@ -3128,7 +3128,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </section>
 </section>
 <section id="the-zero-trust-security-provenance-model">
-<h2>3. The Zero-Trust Security &amp; Provenance Model<a class="headerlink" href="#the-zero-trust-security-provenance-model" title="Link to this heading">¶</a></h2>
+<span id="3-the-zero-trust-security--provenance-model"></span><h2>3. The Zero-Trust Security &amp; Provenance Model<a class="headerlink" href="#the-zero-trust-security-provenance-model" title="Link to this heading">¶</a></h2>
 <p>Live state snapshots introduce severe vectors for memory-injection attacks. The architecture utilizes a dual-layered security model combining Decentralized Identifiers (DIDs) with Hardware Trusted Execution Environments (TEEs).</p>
 <section id="layer-1-cryptographic-provenance-in-transit">
 <h3>Layer 1: Cryptographic Provenance (In-Transit)<a class="headerlink" href="#layer-1-cryptographic-provenance-in-transit" title="Link to this heading">¶</a></h3>
@@ -3139,7 +3139,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </ul>
 </section>
 <section id="layer-2-confidential-computing-at-rest-execution">
-<h3>Layer 2: Confidential Computing (At-Rest &amp; Execution)<a class="headerlink" href="#layer-2-confidential-computing-at-rest-execution" title="Link to this heading">¶</a></h3>
+<span id="layer-2-confidential-computing-at-rest--execution"></span><h3>Layer 2: Confidential Computing (At-Rest &amp; Execution)<a class="headerlink" href="#layer-2-confidential-computing-at-rest-execution" title="Link to this heading">¶</a></h3>
 <p>To prevent the host OS from tampering with the RAM dump (the “Dirty Memory” attack), the architecture enforces hardware boundaries using Intel TDX or AMD SEV-SNP.</p>
 <ul class="simple">
 <li><p><strong>Encrypted Streams:</strong> RAM blobs (<code class="docutils literal notranslate"><span class="pre">application/vnd.ovf.state.ram.v1+zstd</span></code>) are natively encrypted by the hardware enclave before being written to disk/registry.</p></li>
@@ -3149,7 +3149,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </section>
 </section>
 <section id="ci-cd-build-rules-for-os-layers">
-<h2>4. CI/CD Build Rules for OS Layers<a class="headerlink" href="#ci-cd-build-rules-for-os-layers" title="Link to this heading">¶</a></h2>
+<span id="4-cicd-build-rules-for-os-layers"></span><h2>4. CI/CD Build Rules for OS Layers<a class="headerlink" href="#ci-cd-build-rules-for-os-layers" title="Link to this heading">¶</a></h2>
 <p>When building the underlying OS images for this architecture (e.g., via Dagger and Ansible targeting Fedora <code class="docutils literal notranslate"><span class="pre">bootc</span></code>), the pipeline must respect the limitations of OS state databases.</p>
 <ul class="simple">
 <li><p><strong>Parallel Artifacts:</strong> Application binaries and static assets may be compiled in parallel Dagger tasks.</p></li>
@@ -3157,7 +3157,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </ul>
 </section>
 <section id="refined-rust-workspace-layout">
-<h2>5. Refined Rust Workspace Layout<a class="headerlink" href="#refined-rust-workspace-layout" title="Link to this heading">¶</a></h2>
+<span id="5-refined-rust-workspace-layout"></span><h2>5. Refined Rust Workspace Layout<a class="headerlink" href="#refined-rust-workspace-layout" title="Link to this heading">¶</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ocivm/
 ├── Cargo.toml
 ├── crates/
@@ -3214,7 +3214,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 <p>Here is how the entropy reseeding is handled at the OS level, followed by the architectural blueprint for executing the OCIVM specification in WASM environments.</p>
 </section>
 <section id="the-entropy-crisis-acpi-vmgenid">
-<h2>1. The Entropy Crisis &amp; ACPI <code class="docutils literal notranslate"><span class="pre">vmgenid</span></code><a class="headerlink" href="#the-entropy-crisis-acpi-vmgenid" title="Link to this heading">¶</a></h2>
+<span id="1-the-entropy-crisis--acpi-vmgenid"></span><h2>1. The Entropy Crisis &amp; ACPI <code class="docutils literal notranslate"><span class="pre">vmgenid</span></code><a class="headerlink" href="#the-entropy-crisis-acpi-vmgenid" title="Link to this heading">¶</a></h2>
 <p>When a VM is hot-restored, it wakes up with the exact same Pseudo-Random Number Generator (PRNG) pool it had when it was frozen. If you spin up three concurrent instances of that snapshot, all three will generate the exact same “random” numbers. If they simultaneously negotiate TLS connections, they will use identical cryptographic nonces, completely breaking the cipher suite.</p>
 <p>You cannot rely on a user-space wake script to fix this fast enough. It must be fixed at the kernel level before user-space execution even resumes.</p>
 <p><strong>The Solution: Virtual Machine Generation ID (<code class="docutils literal notranslate"><span class="pre">vmgenid</span></code>)</strong></p>
@@ -3226,7 +3226,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 <hr />
 </section>
 <section id="ocivm-in-the-browser-the-webassembly-execution-model">
-<h2>2. OCIVM in the Browser: The WebAssembly Execution Model<a class="headerlink" href="#ocivm-in-the-browser-the-webassembly-execution-model" title="Link to this heading">¶</a></h2>
+<span id="2-ocivm-in-the-browser-the-webassembly-execution-model"></span><h2>2. OCIVM in the Browser: The WebAssembly Execution Model<a class="headerlink" href="#ocivm-in-the-browser-the-webassembly-execution-model" title="Link to this heading">¶</a></h2>
 <p>To run an OCI-backed VM in a browser tab, QEMU is no longer viable. You must pivot the compute boundary to a WebAssembly-compiled CPU emulator (similar to <code class="docutils literal notranslate"><span class="pre">v86</span></code> or architectures seen in <code class="docutils literal notranslate"><span class="pre">container2wasm</span></code> and <code class="docutils literal notranslate"><span class="pre">linux-wasm</span></code>).</p>
 <p>Because OVF 3.0 uses OCI registries (which are just HTTP APIs), the browser can natively orchestrate the entire lifecycle without a host daemon.</p>
 <section id="the-browser-boot-sequence">
@@ -3246,7 +3246,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </section>
 </section>
 <section id="edge-execution-wasmtime-and-memory-tagging-mte">
-<h2>3. Edge Execution: <code class="docutils literal notranslate"><span class="pre">wasmtime</span></code> and Memory Tagging (MTE)<a class="headerlink" href="#edge-execution-wasmtime-and-memory-tagging-mte" title="Link to this heading">¶</a></h2>
+<span id="3-edge-execution-wasmtime-and-memory-tagging-mte"></span><h2>3. Edge Execution: <code class="docutils literal notranslate"><span class="pre">wasmtime</span></code> and Memory Tagging (MTE)<a class="headerlink" href="#edge-execution-wasmtime-and-memory-tagging-mte" title="Link to this heading">¶</a></h2>
 <p>Outside the browser, running this architecture on edge nodes using a standalone runtime like <code class="docutils literal notranslate"><span class="pre">wasmtime</span></code> provides a highly secure, lightweight alternative to deploying full containerd/Kata stacks.</p>
 <p>When you pipe a raw guest physical memory dump (the QEMU migration stream) into a linear WASM memory space, you introduce significant risk. If the memory snapshot was tampered with, it could trick the WASM emulator into an out-of-bounds read/write on the host.</p>
 <p><strong>This is where <code class="docutils literal notranslate"><span class="pre">wasmtime-mte</span></code> (Memory Tagging Extension) becomes critical.</strong></p>
@@ -3299,7 +3299,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 <p>Here is how to map the OCI block deltas into the browser using the Origin Private File System (OPFS), and how this architecture aligns with your edge distribution models.</p>
 </section>
 <section id="the-opfs-synchronous-adapter">
-<h2>1. The OPFS Synchronous Adapter<a class="headerlink" href="#the-opfs-synchronous-adapter" title="Link to this heading">¶</a></h2>
+<span id="1-the-opfs-synchronous-adapter"></span><h2>1. The OPFS Synchronous Adapter<a class="headerlink" href="#the-opfs-synchronous-adapter" title="Link to this heading">¶</a></h2>
 <p>To achieve bare-metal-like block I/O in the browser, the WASM emulator must run inside a Web Worker. This unlocks the <code class="docutils literal notranslate"><span class="pre">FileSystemSyncAccessHandle</span></code> API, which bypasses standard browser asynchronous event loops and writes directly to the local disk.</p>
 <section id="the-virtio-to-opfs-mapping">
 <h3>The VirtIO-to-OPFS Mapping<a class="headerlink" href="#the-virtio-to-opfs-mapping" title="Link to this heading">¶</a></h3>
@@ -3346,13 +3346,13 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </section>
 </section>
 <section id="the-artifact-fs-pattern-in-the-browser">
-<h2>2. The <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code> Pattern in the Browser<a class="headerlink" href="#the-artifact-fs-pattern-in-the-browser" title="Link to this heading">¶</a></h2>
+<span id="2-the-artifact-fs-pattern-in-the-browser"></span><h2>2. The <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code> Pattern in the Browser<a class="headerlink" href="#the-artifact-fs-pattern-in-the-browser" title="Link to this heading">¶</a></h2>
 <p>This dual-layer OPFS strategy perfectly mirrors the mechanics of <code class="docutils literal notranslate"><span class="pre">cloudflare/artifact-fs</span></code>.</p>
 <p>Extracting a 2GB OCI root filesystem into IndexedDB or a browser cache would cause massive I/O penalties and delay the VM boot sequence indefinitely. Instead, the architecture treats the base <code class="docutils literal notranslate"><span class="pre">bootc</span></code> OS layers exactly like transit artifacts.</p>
 <p>The underlying OCI tarballs are mounted as a read-only VFS layer directly in the emulator’s memory space, entirely bypassing extraction. The emulator only routes mutable writes (the <code class="docutils literal notranslate"><span class="pre">/var</span></code> state) through the synchronous OPFS block adapter above. This minimizes disk I/O and allows the edge node (or browser) to boot the immutable OS instantly from the network.</p>
 </section>
 <section id="edge-distribution-and-cpu-context">
-<h2>3. Edge Distribution and CPU Context<a class="headerlink" href="#edge-distribution-and-cpu-context" title="Link to this heading">¶</a></h2>
+<span id="3-edge-distribution-and-cpu-context"></span><h2>3. Edge Distribution and CPU Context<a class="headerlink" href="#edge-distribution-and-cpu-context" title="Link to this heading">¶</a></h2>
 <p>While <code class="docutils literal notranslate"><span class="pre">cloudflared</span></code> daemon tunnels aren’t strictly necessary for this topology, distributing this WASM-encapsulated VM state directly maps onto WebRTC meshes and Headscale virtual private networks.</p>
 <p>By executing the WASM hypervisor within a Web Worker (or edge environments like Cloudflare Workers), the frozen CPU context becomes a globally portable payload.</p>
 <ol class="arabic simple">
@@ -3383,7 +3383,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 <p>To solve this, the CoW intelligence must be shifted into the Web Worker’s VirtIO block adapter, creating a <strong>Dirty Block Tracker</strong> that streams sparse deltas to the OCI registry.</p>
 </section>
 <section id="the-virtio-dirty-block-tracker">
-<h2>1. The VirtIO Dirty Block Tracker<a class="headerlink" href="#the-virtio-dirty-block-tracker" title="Link to this heading">¶</a></h2>
+<span id="1-the-virtio-dirty-block-tracker"></span><h2>1. The VirtIO Dirty Block Tracker<a class="headerlink" href="#the-virtio-dirty-block-tracker" title="Link to this heading">¶</a></h2>
 <p>Instead of waiting for the file system to tell us what changed, the emulator intercepts every write command as it happens and maps it to a shadow bitmap in memory.</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// Inside the Web Worker</span>
 
@@ -3414,7 +3414,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </div>
 </section>
 <section id="the-continuous-streaming-lifecycle">
-<h2>2. The Continuous Streaming Lifecycle<a class="headerlink" href="#the-continuous-streaming-lifecycle" title="Link to this heading">¶</a></h2>
+<span id="2-the-continuous-streaming-lifecycle"></span><h2>2. The Continuous Streaming Lifecycle<a class="headerlink" href="#the-continuous-streaming-lifecycle" title="Link to this heading">¶</a></h2>
 <p>With the dirty blocks tracked in memory, the browser can periodically (or on <code class="docutils literal notranslate"><span class="pre">beforeunload</span></code> events) construct a sparse binary diff and push it to the registry.</p>
 <Sequence>
 {/* Reason: The snapshot and push mechanics require a strict sequential flow to guarantee data consistency before network transmission. */}
@@ -3436,7 +3436,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </Sequence>
 </section>
 <section id="cross-device-roaming-the-pull">
-<h2>3. Cross-Device Roaming (The Pull)<a class="headerlink" href="#cross-device-roaming-the-pull" title="Link to this heading">¶</a></h2>
+<span id="3-cross-device-roaming-the-pull"></span><h2>3. Cross-Device Roaming (The Pull)<a class="headerlink" href="#cross-device-roaming-the-pull" title="Link to this heading">¶</a></h2>
 <p>When the user opens the application on a different device (e.g., moving from a desktop browser to an iPad):</p>
 <ol class="arabic simple">
 <li><p><strong>Pull the Manifest:</strong> The new browser fetches the latest OVF 3.0 YAML.</p></li>
@@ -3445,7 +3445,7 @@ This shim operates below Kubernetes/Kubelet, translating standard Pod specs and 
 </ol>
 </section>
 <section id="oci-registry-limitations-and-the-edge-gateway">
-<h2>4. OCI Registry Limitations and the Edge Gateway<a class="headerlink" href="#oci-registry-limitations-and-the-edge-gateway" title="Link to this heading">¶</a></h2>
+<span id="4-oci-registry-limitations-and-the-edge-gateway"></span><h2>4. OCI Registry Limitations and the Edge Gateway<a class="headerlink" href="#oci-registry-limitations-and-the-edge-gateway" title="Link to this heading">¶</a></h2>
 <p>Standard OCI registries (Docker Registry V2 API) are designed for static, infrequent layer uploads, not high-frequency continuous streaming.</p>
 <p>If the browser attempts to push a new layer every 10 seconds, the registry will suffer from manifest bloat and garbage collection failures.</p>
 <p><strong>The Cloudflare Workers Edge Gateway:</strong>
@@ -3483,7 +3483,7 @@ To handle continuous state syncing, you place a Cloudflare Worker in front of th
 <p>Therefore, the architecture cannot merge the OCI layers. It must instead rely on <strong>locking</strong>, <strong>optimistic concurrency</strong>, and <strong>forking</strong>.</p>
 <p>Here is how the architecture resolves the conflict across the network layers.</p>
 <section id="prevention-edge-gateway-lease-locking">
-<h3>1. Prevention: Edge Gateway Lease Locking<a class="headerlink" href="#prevention-edge-gateway-lease-locking" title="Link to this heading">¶</a></h3>
+<span id="1-prevention-edge-gateway-lease-locking"></span><h3>1. Prevention: Edge Gateway Lease Locking<a class="headerlink" href="#prevention-edge-gateway-lease-locking" title="Link to this heading">¶</a></h3>
 <p>Because the continuous sparse-diff stream routes through the Cloudflare Workers edge gateway, the gateway itself acts as a Distributed Lock Manager (DLM).</p>
 <ul class="simple">
 <li><p><strong>The Lease:</strong> When Device A boots the VM, it establishes a WebSocket connection to a Cloudflare Durable Object (which guarantees global strong consistency). The Durable Object grants Device A a rolling 30-second write lease.</p></li>
@@ -3492,7 +3492,7 @@ To handle continuous state syncing, you place a Cloudflare Worker in front of th
 </ul>
 </section>
 <section id="registry-protection-optimistic-concurrency-control-occ">
-<h3>2. Registry Protection: Optimistic Concurrency Control (OCC)<a class="headerlink" href="#registry-protection-optimistic-concurrency-control-occ" title="Link to this heading">¶</a></h3>
+<span id="2-registry-protection-optimistic-concurrency-control-occ"></span><h3>2. Registry Protection: Optimistic Concurrency Control (OCC)<a class="headerlink" href="#registry-protection-optimistic-concurrency-control-occ" title="Link to this heading">¶</a></h3>
 <p>If the edge gateway is offline, or the devices are pushing directly to the OCI registry, the architecture relies on standard HTTP headers to prevent manifest overwriting.</p>
 <p>When both devices pulled the VM, they received the exact same OVF 3.0 manifest with a specific <code class="docutils literal notranslate"><span class="pre">ETag</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">hash-123</span></code>).</p>
 <ol class="arabic simple">
@@ -3502,7 +3502,7 @@ To handle continuous state syncing, you place a Cloudflare Worker in front of th
 </ol>
 </section>
 <section id="resolution-ephemeral-forking">
-<h3>3. Resolution: Ephemeral Forking<a class="headerlink" href="#resolution-ephemeral-forking" title="Link to this heading">¶</a></h3>
+<span id="3-resolution-ephemeral-forking"></span><h3>3. Resolution: Ephemeral Forking<a class="headerlink" href="#resolution-ephemeral-forking" title="Link to this heading">¶</a></h3>
 <p>When Device B is rejected by the registry (or wakes up from an offline state with un-pushed dirty blocks), it must not discard the user’s local OPFS modifications.</p>
 <p>Instead, the browser agent performs an automated fork:</p>
 <ul class="simple">
@@ -3512,7 +3512,7 @@ To handle continuous state syncing, you place a Cloudflare Worker in front of th
 </ul>
 </section>
 <section id="bypassing-the-block-application-level-sync">
-<h3>4. Bypassing the Block: Application-Level Sync<a class="headerlink" href="#bypassing-the-block-application-level-sync" title="Link to this heading">¶</a></h3>
+<span id="4-bypassing-the-block-application-level-sync"></span><h3>4. Bypassing the Block: Application-Level Sync<a class="headerlink" href="#bypassing-the-block-application-level-sync" title="Link to this heading">¶</a></h3>
 <p>To minimize the impact of block-level forking, the architecture should decouple highly collaborative or critical user data from the raw VM block storage entirely.</p>
 <p>If the user is running collaborative environments (like WebAssembly-sandboxed Jupyter notebooks) inside the VM, the applications themselves should handle the state. By integrating conflict-free replicated data types (CRDTs) like Yjs over the established WebRTC mesh, the applications sync their state peer-to-peer at the application layer.</p>
 <p>If Device A and Device B accidentally fork at the block-storage level, the CRDTs ensure the actual user documents and variables still merge seamlessly across the mesh without conflicts, rendering the block-level split largely harmless.</p>
@@ -3554,7 +3554,7 @@ PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS and F-S
 <hr />
 </section>
 <section id="the-vector-clock-state-dag">
-<h2>1. The Vector Clock State DAG<a class="headerlink" href="#the-vector-clock-state-dag" title="Link to this heading">¶</a></h2>
+<span id="1-the-vector-clock-state-dag"></span><h2>1. The Vector Clock State DAG<a class="headerlink" href="#the-vector-clock-state-dag" title="Link to this heading">¶</a></h2>
 <p>In a centralized model, the OCI manifest is a linear chain. In this decentralized model, the VM state is a DAG where each node is a discrete Point-In-Time state delta (<code class="docutils literal notranslate"><span class="pre">sparse-diff</span></code>).</p>
 <p>Every device participating in the execution of the VM maintains a Vector Clock <span class="math notranslate nohighlight">\(V\)</span>, represented as an array of logical timestamps for every known device (e.g., <span class="math notranslate nohighlight">\(V = \langle DevA: 3, DevB: 1 \rangle\)</span>).</p>
 <ol class="arabic simple">
@@ -3569,7 +3569,7 @@ PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS and F-S
 </ol>
 </section>
 <section id="post-quantum-stateless-pki-xmss-mt-sphincs">
-<h2>2. Post-Quantum Stateless PKI (XMSS^MT / SPHINCS+)<a class="headerlink" href="#post-quantum-stateless-pki-xmss-mt-sphincs" title="Link to this heading">¶</a></h2>
+<span id="2-post-quantum-stateless-pki-xmssmt--sphincs"></span><h2>2. Post-Quantum Stateless PKI (XMSS^MT / SPHINCS+)<a class="headerlink" href="#post-quantum-stateless-pki-xmss-mt-sphincs" title="Link to this heading">¶</a></h2>
 <p>Vector clocks prevent accidental logical overwrites, but in a zero-trust mesh, a malicious actor could forge a vector clock to rewrite history or inject rogue block deltas. We secure the Vector Clock transitions using a PKI-over-Log architecture.</p>
 <ul class="simple">
 <li><p><strong>The SMT Anchor:</strong> The identity of every authorized device (its Decentralized Identifier, <code class="docutils literal notranslate"><span class="pre">did:webvh</span></code> or <code class="docutils literal notranslate"><span class="pre">did:ssh</span></code>) is anchored in a globally verifiable Sparse Merkle Tree (SMT).</p></li>
@@ -3578,7 +3578,7 @@ PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS and F-S
 </ul>
 </section>
 <section id="spartan-zksnarks-proving-causal-validity">
-<h2>3. Spartan zkSNARKs: Proving Causal Validity<a class="headerlink" href="#spartan-zksnarks-proving-causal-validity" title="Link to this heading">¶</a></h2>
+<span id="3-spartan-zksnarks-proving-causal-validity"></span><h2>3. Spartan zkSNARKs: Proving Causal Validity<a class="headerlink" href="#spartan-zksnarks-proving-causal-validity" title="Link to this heading">¶</a></h2>
 <p>SPHINCS+ and XMSS signatures are highly secure but massive in byte size, and verifying an entire chain of Merkle DAG state transitions across a peer-to-peer network is computationally heavy.</p>
 <p>We solve this by generating a <strong>Spartan zkSNARK</strong> on the edge device before pushing the state.</p>
 <p><strong>Why Spartan?</strong>
@@ -3596,7 +3596,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 </section>
 </section>
 <section id="the-decentralized-resolution-flow">
-<h2>4. The Decentralized Resolution Flow<a class="headerlink" href="#the-decentralized-resolution-flow" title="Link to this heading">¶</a></h2>
+<span id="4-the-decentralized-resolution-flow"></span><h2>4. The Decentralized Resolution Flow<a class="headerlink" href="#the-decentralized-resolution-flow" title="Link to this heading">¶</a></h2>
 <p>By removing the centralized <code class="docutils literal notranslate"><span class="pre">ETag</span></code> lock, the conflict resolution shifts from “preventing the write” to “cryptographically managing the fork.”</p>
 <Sequence>
 {/* Reason: Strict causal ordering and cryptographic verification steps across a decentralized mesh. */}
@@ -3652,7 +3652,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 <h2>Project Specification: OCIVM Decentralized State Mesh<a class="headerlink" href="#project-specification-ocivm-decentralized-state-mesh" title="Link to this heading">¶</a></h2>
 <p><strong>Objective:</strong> To provide a lockless, post-quantum, mathematically verified synchronization layer for virtual machine state transitions (OVF 3.0) across a decentralized peer-to-peer network, eliminating the need for centralized OCI registry locks.</p>
 <section id="data-structures-topologies">
-<h3>1. Data Structures &amp; Topologies<a class="headerlink" href="#data-structures-topologies" title="Link to this heading">¶</a></h3>
+<span id="1-data-structures--topologies"></span><h3>1. Data Structures &amp; Topologies<a class="headerlink" href="#data-structures-topologies" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Vector Clock (<code class="docutils literal notranslate"><span class="pre">V</span></code>)</strong>: A strictly monotonically increasing map of <code class="docutils literal notranslate"><span class="pre">DeviceId</span> <span class="pre">-&gt;</span> <span class="pre">u64</span></code> representing the causal history of the VM block state.</p></li>
 <li><p><strong>State Transition (<code class="docutils literal notranslate"><span class="pre">T</span></code>)</strong>: The SHA-384 hash of the <code class="docutils literal notranslate"><span class="pre">sparse-diff</span></code> OPFS block delta, representing the physical state change.</p></li>
@@ -3661,7 +3661,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 </ul>
 </section>
 <section id="cryptographic-primitives">
-<h3>2. Cryptographic Primitives<a class="headerlink" href="#cryptographic-primitives" title="Link to this heading">¶</a></h3>
+<span id="2-cryptographic-primitives"></span><h3>2. Cryptographic Primitives<a class="headerlink" href="#cryptographic-primitives" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Identity (Stateless PKI):</strong> Ed25519 is deprecated for this layer. Node identities are Decentralized Identifiers (<code class="docutils literal notranslate"><span class="pre">did:webvh</span></code> or <code class="docutils literal notranslate"><span class="pre">did:ssh</span></code>) backed by <strong>SPHINCS+</strong> signatures to ensure post-quantum resilience.</p></li>
 <li><p><strong>Integrity (Inclusion Proofs):</strong> The state history is anchored using standard Merkle inclusion proofs.</p></li>
@@ -3669,7 +3669,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 </ul>
 </section>
 <section id="network-transport">
-<h3>3. Network Transport<a class="headerlink" href="#network-transport" title="Link to this heading">¶</a></h3>
+<span id="3-network-transport"></span><h3>3. Network Transport<a class="headerlink" href="#network-transport" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Primary:</strong> WebRTC Data Channels mapped across Headscale virtual private networks.</p></li>
 <li><p><strong>Fallback:</strong> Gossipsub protocol over libp2p.</p></li>
@@ -3879,7 +3879,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 <p>Because standard browsers cannot natively terminate WireGuard tunnels, the architecture utilizes Headscale’s <strong>DERP (Designated Encrypted Relay for Packets)</strong> servers for NAT traversal and a lightweight WebSocket signaling bridge authorized by the Headscale control plane.</p>
 <p>Here is the architectural implementation of the <code class="docutils literal notranslate"><span class="pre">WebRTCDataChannel</span></code> adapter in TypeScript.</p>
 <section id="the-headscale-signaling-architecture">
-<h3>1. The Headscale Signaling Architecture<a class="headerlink" href="#the-headscale-signaling-architecture" title="Link to this heading">¶</a></h3>
+<span id="1-the-headscale-signaling-architecture"></span><h3>1. The Headscale Signaling Architecture<a class="headerlink" href="#the-headscale-signaling-architecture" title="Link to this heading">¶</a></h3>
 <p>Standard WebRTC requires a signaling server to exchange Session Description Protocol (SDP) offers and ICE candidates. In this zero-trust mesh, the signaling server is an edge-deployed WebSocket relay that authenticates using the device’s Decentralized Identifier (<code class="docutils literal notranslate"><span class="pre">did:webvh</span></code>).</p>
 <ol class="arabic simple">
 <li><p><strong>Node Discovery:</strong> The browser authenticates with the Headscale API and retrieves the current Tailnet network map, extracting the logical WireGuard IPs or public keys of peer nodes.</p></li>
@@ -3888,7 +3888,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 </ol>
 </section>
 <section id="typescript-implementation-webrtc-headscale-adapter-ts">
-<h3>2. TypeScript Implementation (<code class="docutils literal notranslate"><span class="pre">webrtc-headscale-adapter.ts</span></code>)<a class="headerlink" href="#typescript-implementation-webrtc-headscale-adapter-ts" title="Link to this heading">¶</a></h3>
+<span id="2-typescript-implementation-webrtc-headscale-adapterts"></span><h3>2. TypeScript Implementation (<code class="docutils literal notranslate"><span class="pre">webrtc-headscale-adapter.ts</span></code>)<a class="headerlink" href="#typescript-implementation-webrtc-headscale-adapter-ts" title="Link to this heading">¶</a></h3>
 <p>This adapter manages the mesh topology, maintaining a dedicated <code class="docutils literal notranslate"><span class="pre">RTCDataChannel</span></code> for every active peer in the Headscale network map.</p>
 <div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="c1">// webrtc-headscale-adapter.ts</span>
 
@@ -4057,7 +4057,7 @@ Legacy zkSNARKs (like Groth16 or Plonk with KZG commitments) rely on elliptic cu
 </div>
 </section>
 <section id="security-boundary-implications">
-<h3>3. Security Boundary Implications<a class="headerlink" href="#security-boundary-implications" title="Link to this heading">¶</a></h3>
+<span id="3-security-boundary-implications"></span><h3>3. Security Boundary Implications<a class="headerlink" href="#security-boundary-implications" title="Link to this heading">¶</a></h3>
 <p>By mapping the WebRTC logic through this adapter, you inherit two distinct cryptographic boundaries:</p>
 <ol class="arabic simple">
 <li><p><strong>Transport Layer (DTLS):</strong> The <code class="docutils literal notranslate"><span class="pre">RTCPeerConnection</span></code> natively utilizes Datagram Transport Layer Security (DTLS) to encrypt the data channel in transit. The Headscale signaling server only sees the SDP metadata, never the VM state transitions.</p></li>
@@ -4103,7 +4103,7 @@ Find our other chats about STUN and TURN</p>
 </section>
 </section>
 <section id="defining-the-smt-network-map-rust">
-<h2>1. Defining the SMT Network Map (Rust)<a class="headerlink" href="#defining-the-smt-network-map-rust" title="Link to this heading">¶</a></h2>
+<span id="1-defining-the-smt-network-map-rust"></span><h2>1. Defining the SMT Network Map (Rust)<a class="headerlink" href="#defining-the-smt-network-map-rust" title="Link to this heading">¶</a></h2>
 <p>Here is the foundational Rust implementation of the SMT-based routing table. It utilizes a Key-Value store to track peer locations and cryptographic identities.</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// ocivm-mesh-rs/src/smt_routing.rs</span>
 
@@ -4165,7 +4165,7 @@ Find our other chats about STUN and TURN</p>
 <hr />
 </section>
 <section id="integrating-stun-and-turn-the-signaling-layer">
-<h2>2. Integrating STUN and TURN (The Signaling Layer)<a class="headerlink" href="#integrating-stun-and-turn-the-signaling-layer" title="Link to this heading">¶</a></h2>
+<span id="2-integrating-stun-and-turn-the-signaling-layer"></span><h2>2. Integrating STUN and TURN (The Signaling Layer)<a class="headerlink" href="#integrating-stun-and-turn-the-signaling-layer" title="Link to this heading">¶</a></h2>
 <p>If we eliminate Headscale, we also lose Headscale’s DERP (Designated Encrypted Relay for Packets) infrastructure. We must implement standard STUN (Session Traversal Utilities for NAT) and TURN (Traversal Using Relays around NAT) directly in the TypeScript WebRTC adapter.</p>
 <section id="the-signaling-exchange-gossipsub">
 <h3>The Signaling Exchange (Gossipsub)<a class="headerlink" href="#the-signaling-exchange-gossipsub" title="Link to this heading">¶</a></h3>
@@ -4301,7 +4301,7 @@ Powered by [AI Exporter](https://saveai.net)
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &amp; Integrating Grassmannian Solvers into GENECI" href="dream3-4-5-and-geneci-grassmannian-grn-plan.html" />
+    <link rel="prev" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-NUICnw3MZpOClkFZKOnTeBf9LERIV1LgqYGow2SR77XIceDanqZI/zWw6T2xU+w8"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-GmKoTC///fksx0/w01AtirjxfgX0d2h/3O2i6jseHNUGX6OVNal55KnWqz+jb1I7"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Employing Grassmannian <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a><ul>
+<li><a class="reference internal" href="#architectural-assessment-two-core-questions">1. Architectural Assessment: Two Core Questions</a><ul>
+<li><a class="reference internal" href="#is-the-mathbb-cp-1-enz-maxwellbloch-model-useful-where-moirepolaritongr26-solves-bio-qci-06">1.1 Is the <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Model Useful Where <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> Solves <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>?</a></li>
+<li><a class="reference internal" href="#advantages-of-modeling-superradiance-time-reversed-superabsorption-across-bio-qci-tsb">1.2 Advantages of Modeling Superradiance &amp; Time-Reversed Superabsorption Across <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-plan-srb-1srb-4">2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">SRB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">SRB-4</span></code>)</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-signals-pending">3. Epistemic Boundaries (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" accesskey="P">previous </a></li>
+              <li><a href="dream3-4-5-and-geneci-grassmannian-grn-plan.html" title="Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &amp; Integrating Grassmannian Solvers into GENECI" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Employing Grassmannian <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a><ul>
+<li><a class="reference internal" href="#architectural-assessment-two-core-questions">1. Architectural Assessment: Two Core Questions</a><ul>
+<li><a class="reference internal" href="#is-the-mathbb-cp-1-enz-maxwellbloch-model-useful-where-moirepolaritongr26-solves-bio-qci-06">1.1 Is the <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Model Useful Where <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> Solves <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>?</a></li>
+<li><a class="reference internal" href="#advantages-of-modeling-superradiance-time-reversed-superabsorption-across-bio-qci-tsb">1.2 Advantages of Modeling Superradiance &amp; Time-Reversed Superabsorption Across <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-plan-srb-1srb-4">2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">SRB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">SRB-4</span></code>)</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-signals-pending">3. Epistemic Boundaries (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html"
+                          title="previous chapter">Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="dream3-4-5-and-geneci-grassmannian-grn-plan.html"
+                          title="next chapter">Implementation Plan: Solving <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and Genome-Scale <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> GRN Benchmarks &amp; Integrating Grassmannian Solvers into <code class="docutils literal notranslate"><span class="pre">GENECI</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bio-qci-superradiance-superabsorption-maxwell-bloch-plan">
+<span id="implementation-plan-employing-grassmannian-mathbb-cp-1-enz-maxwellbloch-solitons-collective-superradiance-time-reversed-superabsorption-and-zeldovich-oam-amplification-in-bio-qci-tsb"></span><span id="implementation-plan-employing-grassmannian-enz-maxwellbloch-solitons-collective-superradiance-time-reversed-superabsorption-and-zeldovich-oam-amplification-in-bio-qci--tsb"></span><h1>Implementation Plan: Employing Grassmannian <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code><a class="headerlink" href="#bio-qci-superradiance-superabsorption-maxwell-bloch-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Source Monograph:</strong> <a class="reference internal" href="grassmannian-superradiance-zeldovich-cw-lasers-paper.html"><span class="std std-doc">Superradiance, Superabsorption, the Penrose Process, and Zel’dovich Amplification</span></a></p></li>
+<li><p><strong>Companion Plan &amp; Paper:</strong> <a class="reference internal" href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html"><span class="std std-doc">Quantum Tautochrone Soliton Bus &amp; BIO-QCI Plan</span></a>, <a class="reference internal" href="grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.html"><span class="std std-doc">TSB &amp; BIO-QCI Complexity and Performance Paper</span></a></p></li>
+<li><p><strong>Existing Verified Owners Reused (Zero Duplication):</strong></p>
+<ul>
+<li><p>Lean 4: <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Superradiance.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></p></li>
+<li><p>Rust/PyO3: <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/superradiance.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/moire_polariton_biosensor.rs</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Status:</strong> Implemented &amp; Verified (<code class="docutils literal notranslate"><span class="pre">SRB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">SRB-4</span></code>: <code class="docutils literal notranslate"><span class="pre">Signals.Bio.SuperradiantBio</span></code> + <code class="docutils literal notranslate"><span class="pre">BioSuperradiancePendingBoundary</span></code> in Lean 4, <code class="docutils literal notranslate"><span class="pre">bio/superradiant_bio.rs</span></code> in Rust/PyO3, <code class="docutils literal notranslate"><span class="pre">6/6</span></code> <code class="docutils literal notranslate"><span class="pre">pytest</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_superradiance.py</span></code>)</p></li>
+</ul>
+<hr class="docutils" />
+<section id="architectural-assessment-two-core-questions">
+<span id="1-architectural-assessment-two-core-questions"></span><h2>1. Architectural Assessment: Two Core Questions<a class="headerlink" href="#architectural-assessment-two-core-questions" title="Link to this heading">¶</a></h2>
+<section id="is-the-mathbb-cp-1-enz-maxwellbloch-model-useful-where-moirepolaritongr26-solves-bio-qci-06">
+<span id="11-is-the-enz-maxwellbloch-model-useful-where-moirepolaritongr26-solves-bio-qci-06"></span><h3>1.1 Is the <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Model Useful Where <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> Solves <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>?<a class="headerlink" href="#is-the-mathbb-cp-1-enz-maxwellbloch-model-useful-where-moirepolaritongr26-solves-bio-qci-06" title="Link to this heading">¶</a></h3>
+<p><strong>Yes — it upgrades <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code> from a static linear spectral solver into a dynamical, ENZ-enhanced nonlinear biosensor:</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Capability</p></th>
+<th class="head text-left"><p>Static <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> (Current <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>)</p></th>
+<th class="head text-left"><p>Coupled <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch (<code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code>)</p></th>
+<th class="head text-left"><p>Engineering Advantage for Amyloid Biosensing</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Dynamics</strong></p></td>
+<td class="text-left"><p>Steady-state 6-mode Hermitian eigenproblem in <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2, 6)\)</span></p></td>
+<td class="text-left"><p>Time-resolved gimbal-lock-free <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span> spinor Bloch evolution (<span class="math notranslate nohighlight">\(u^2+v^2+w^2=1\)</span> to <span class="math notranslate nohighlight">\(&lt;10^{-10}\)</span>) + <span class="math notranslate nohighlight">\(2\pi\)</span> McCall–Hahn <code class="docutils literal notranslate"><span class="pre">SIT</span></code> soliton</p></td>
+<td class="text-left"><p>Captures ultrafast amide-I coherent transient ringing and <span class="math notranslate nohighlight">\(2\pi\)</span> SIT pulse delay without Euler gimbal lock</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Low-<span class="math notranslate nohighlight">\(f_\beta\)</span> Limit of Detection</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(C(f_\beta) = \frac{4 g_0^2 f_\beta}{\gamma_{\mathrm{pl}}\gamma_{\mathrm{vib}}}\)</span> drops below <span class="math notranslate nohighlight">\(C=1\)</span> for early pre-fibrillar oligomers (<span class="math notranslate nohighlight">\(f_\beta \lesssim 0.06\)</span>)</p></td>
+<td class="text-left"><p>ENZ thin-film normal-field boost <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{ENZ,reg}} = \frac{\varepsilon_{\mathrm{air}}^2}{\varepsilon_r^2+\varepsilon_i^2}\)</span> (<code class="docutils literal notranslate"><span class="pre">100×</span></code> at <span class="math notranslate nohighlight">\(\varepsilon_i=0.1 \Rightarrow 10\times\)</span> Rabi)</p></td>
+<td class="text-left"><p>Lifts <span class="math notranslate nohighlight">\(f_\beta = 0.02\)</span> pre-fibrillar oligomers from weak coupling (<span class="math notranslate nohighlight">\(C &lt; 1\)</span>) deep into strong coupling (<span class="math notranslate nohighlight">\(C_{\mathrm{ENZ}} &gt; 30\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Linewidth Stability</strong></p></td>
+<td class="text-left"><p>Broadened by plasmonic decay <span class="math notranslate nohighlight">\(\gamma_{\mathrm{pl}}\)</span></p></td>
+<td class="text-left"><p>Collective frequency dragging <span class="math notranslate nohighlight">\(\omega_{\mathrm{SR}} = \frac{\kappa_s \omega_c + \kappa_c \omega_s}{\kappa_c+\kappa_s}\)</span></p></td>
+<td class="text-left"><p>Suppresses cavity-frequency jitter in noisy biofluid environments</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Information Geometry</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span> QFIM <span class="math notranslate nohighlight">\(F(f_\beta)\)</span></p></td>
+<td class="text-left"><p>Exact <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span> QFIM <span class="math notranslate nohighlight">\(F_{\theta\theta} = 4 g_{\theta\theta}^{\mathrm{FS}} = 1\)</span></p></td>
+<td class="text-left"><p>Unified spectral + temporal Fisher-information bound</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="advantages-of-modeling-superradiance-time-reversed-superabsorption-across-bio-qci-tsb">
+<span id="12-advantages-of-modeling-superradiance--time-reversed-superabsorption-across-bio-qci--tsb"></span><h3>1.2 Advantages of Modeling Superradiance &amp; Time-Reversed Superabsorption Across <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code><a class="headerlink" href="#advantages-of-modeling-superradiance-time-reversed-superabsorption-across-bio-qci-tsb" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Weak-Field Mid-IR Biosensing (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code> + Superabsorption):</strong> Biological amide-I assays must stay at low probe intensity to avoid photothermal denaturation—precisely the weak-field regime (<span class="math notranslate nohighlight">\(\sqrt{n_0} g \tau &lt; 1\)</span>) where time-reversed superabsorption (<code class="docutils literal notranslate"><span class="pre">Yang</span> <span class="pre">et</span> <span class="pre">al.</span> <span class="pre">2021</span></code>) outperforms ordinary absorption by <span class="math notranslate nohighlight">\(\mathrm{EOD}_{\mathrm{SA}}/\mathrm{EOD}_{\mathrm{OA}} \propto N\)</span> (<code class="docutils literal notranslate"><span class="pre">9.65×</span></code> at <span class="math notranslate nohighlight">\(r_{\mathrm{SA}}=0.85\)</span> vs. <span class="math notranslate nohighlight">\(r_{\mathrm{OA}}=0.37\)</span>, up to <code class="docutils literal notranslate"><span class="pre">40×</span></code>), reducing required sample mass.</p></li>
+<li><p><strong>Photosynthetic Light-Harvesting &amp; Quantum Batteries (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-17</span></code>):</strong> Modeling <span class="math notranslate nohighlight">\(N\)</span>-chromophore bacteriochlorophyll rings (<code class="docutils literal notranslate"><span class="pre">LH2</span></code> B850 <span class="math notranslate nohighlight">\(N=18\)</span>, <code class="docutils literal notranslate"><span class="pre">FMO</span></code> <span class="math notranslate nohighlight">\(N=7\)</span>, <code class="docutils literal notranslate"><span class="pre">Chlorosome</span></code> <span class="math notranslate nohighlight">\(N \sim 10^3\)</span>) via nonlinear Dicke superabsorption (<code class="docutils literal notranslate"><span class="pre">simulate_superabsorption_dicke_nonlinear_reversal</span></code>) captures finite-time collective capture <span class="math notranslate nohighlight">\(t_0 = \sqrt{n_0}/(\rho_{eg} N g) \propto 1/N\)</span> and subradiant dark-state shelving that prevents immediate superradiant re-emission.</p></li>
+<li><p><strong>Tryptophan Mega-Network UV Superradiance in Microtubules &amp; Amyloid Fibrils (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-18</span></code>):</strong> Complements <code class="docutils literal notranslate"><span class="pre">BIO-QCI-14</span></code> (<code class="docutils literal notranslate"><span class="pre">AmyloidOrbifoldGEBR</span></code>) and <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code> by modeling collective UV superradiant quantum yield enhancement <span class="math notranslate nohighlight">\(\eta_{\mathrm{QY}}(N_{\mathrm{coh}}) = \frac{N_{\mathrm{coh}}\gamma_r}{N_{\mathrm{coh}}\gamma_r + \gamma_{nr}}\)</span> (<code class="docutils literal notranslate"><span class="pre">superradiant_radiative_quantum_efficiency</span></code>) in ordered cross-<span class="math notranslate nohighlight">\(\beta\)</span> / tubulin tryptophan networks (Babcock et al. 2024).</p></li>
+<li><p><strong>OAM Mode-Selective Zel’dovich Amplification on the Soliton Bus (<code class="docutils literal notranslate"><span class="pre">TSB</span></code>):</strong> For <span class="math notranslate nohighlight">\(\ell_1 = 1\)</span> and <span class="math notranslate nohighlight">\(\ell_2 = 4\)</span> OAM soliton channels, choosing synthetic metasurface rotation <span class="math notranslate nohighlight">\(\omega/4 &lt; \Omega &lt; \omega\)</span> selectively amplifies <span class="math notranslate nohighlight">\(\ell_2 = 4\)</span> (<span class="math notranslate nohighlight">\(|R_4|^2 &gt; 1\)</span>) while attenuating <span class="math notranslate nohighlight">\(\ell_1 = 1\)</span> (<span class="math notranslate nohighlight">\(|R_1|^2 &lt; 1\)</span>) via <code class="docutils literal notranslate"><span class="pre">zeldovich_reflection_sq</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-plan-srb-1srb-4">
+<span id="2-phased-implementation-plan-srb-1srb-4"></span><h2>2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">SRB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">SRB-4</span></code>)<a class="headerlink" href="#phased-implementation-plan-srb-1srb-4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Owning Files</p></th>
+<th class="head text-left"><p>Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">SRB-1</span></code></strong> (Lean 4)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Bio.SuperradiantBio</span></code> (4 theorems: ENZ cooperativity rescue, <span class="math notranslate nohighlight">\(1/N\)</span> LH2 superabsorption scaling, tryptophan QY monotonicity, selective <span class="math notranslate nohighlight">\(\ell=1,4\)</span> Zel’dovich OAM gain) + <code class="docutils literal notranslate"><span class="pre">BioSuperradiancePendingBoundary</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio/SuperradiantBio.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals.Bio</span> <span class="pre">Signals.Pending</span></code> (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">SRB-2</span></code></strong> (Rust/PyO3)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bio/superradiant_bio.rs</span></code> reusing <code class="docutils literal notranslate"><span class="pre">crate::superradiance</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code> ENZ-Maxwell–Bloch audit, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-17</span></code> LH2 superabsorption, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-18</span></code> tryptophan UV superradiance, <code class="docutils literal notranslate"><span class="pre">TSB</span></code> Zel’dovich OAM filter)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/superradiant_bio.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/mod.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--features</span> <span class="pre">&quot;hdf5</span> <span class="pre">vortex&quot;</span> <span class="pre">bio::</span></code> + <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--release</span> <span class="pre">--features</span> <span class="pre">&quot;extension-module</span> <span class="pre">hdf5</span> <span class="pre">vortex&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">SRB-3</span></code></strong> (Python <code class="docutils literal notranslate"><span class="pre">pytest</span></code>)</p></td>
+<td class="text-left"><p>Cross-validation suite verifying literature check figures (<code class="docutils literal notranslate"><span class="pre">EOD</span> <span class="pre">=</span> <span class="pre">357/37</span></code>, low-<span class="math notranslate nohighlight">\(f_\beta\)</span> ENZ rescue, <span class="math notranslate nohighlight">\(1/N\)</span> LH2 capture, tryptophan QY boost, selective OAM gain)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_superradiance.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_bio_qci_superradiance.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">SRB-4</span></code></strong> (Paper Update)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">BIO-QCI-17</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-18</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code> ENZ-Maxwell–Bloch upgrade, &amp; superradiance/superabsorption benchmarks to Paper 2</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p>Markdown math/table fixers (0 findings) + <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundaries-signals-pending">
+<span id="3-epistemic-boundaries-signalspending"></span><h2>3. Epistemic Boundaries (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#epistemic-boundaries-signals-pending" title="Link to this heading">¶</a></h2>
+<p>All formal theorems in <code class="docutils literal notranslate"><span class="pre">Signals.Bio.SuperradiantBio</span></code> certify exact algebraic and numerical consequences of the supplied parameters. Empirical verification of room-temperature ENZ amide-I transient solitons in hydrated biofluids, physiological decoherence rates in intact LH2/microtubule tryptophan networks, and active-drive energy budgets for synthetic rotating OAM metasurfaces remain explicitly gated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending.BioSuperradiancePendingBoundary</span></code>.</p>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" >previous</a></li>
+        <li><a href="dream3-4-5-and-geneci-grassmannian-grn-plan.html" title="Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &amp; Integrating Grassmannian Solvers into GENECI" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

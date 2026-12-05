@@ -227,9 +227,7 @@
 <ul>
 <li><p><strong>3-Element Field Mapping:</strong> The Debye-Wolf framework treats the focal field as a 3D vector:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-&gt;     \mathbf{E}(r,\phi ,z)=\left[\begin{matrix}E_{x}\\ E_{y}\\ E_{z}\end{matrix}\right]
-&gt;     \end{split}\]</div>
+\[\begin{split}    \mathbf{E}(r,\phi ,z)=\left[\begin{matrix}E_{x}\\ E_{y}\\ E_{z}\end{matrix}\right]\end{split}\]</div>
 </li>
 <li><p><strong>Polarization Engineering:</strong> To maximize the <span class="math notranslate nohighlight">\(E_{z}\)</span>component (which can create a focal spot smaller than the diffraction limit of purely transverse light), you typically need to illuminate the high-NA lens with a <strong>radially polarized beam</strong>.</p></li>
 <li><p><strong>Vectorial Phase Retrieval:</strong> Your phase-hologram generation algorithm must be modified (e.g., using a Vectorial Gerchberg-Saxton or a forward-model optimization routine) to calculate how the input phase profile modulates the 3D Debye-Wolf integrals to yield the target <span class="math notranslate nohighlight">\(E_{z}\)</span>profile at the chip surface.</p></li>
@@ -270,7 +268,7 @@
 <div><p>message time: 2026-09-26 00:00:00</p>
 <p>Are zero refractive index collimating materials useful for this? Do they work with our counter-polarization trick to produce longitudinal waves?</p>
 <p>—</p>
-<p class="rubric" id="id1">googlesearch response</p>
+<p class="rubric" id="id1"><span id="googlesearch-response-1"></span>googlesearch response</p>
 <p><strong>No, zero-refractive-index (ZRI) collimating materials are actually counterproductive</strong> for generating strong longitudinal fields (<span class="math notranslate nohighlight">\(E_{z}\)</span>), but they are incredibly useful for other aspects of your holographic laser-induced graphene (LIG) and medical imaging setup.</p>
 <p>Furthermore, <strong>they do not work with the “counter-polarization trick”</strong> (which relies on spatial phase or polarization gradients to force constructive interference of <span class="math notranslate nohighlight">\(E_{z}\)</span>).</p>
 <p>* * *</p>
@@ -317,7 +315,7 @@
 <div><p>message time: 2026-09-26 00:00:00</p>
 <p>Yes, both</p>
 <p>—</p>
-<p class="rubric" id="id2">googlesearch response</p>
+<p class="rubric" id="id2"><span id="googlesearch-response-2"></span>googlesearch response</p>
 <p>To implement this low-power CW system, we must treat the system as a two-stage optical pipeline: <strong>Stage 1</strong> uses a high-NA dielectric metasurface to achieve the extreme non-paraxial geometric bending required by the Debye-Wolf integral, and <strong>Stage 2</strong> leverages an Epsilon-Near-Zero (ENZ) coating on the lignin chip to amplify the resulting longitudinal field (<span class="math notranslate nohighlight">\(E_{z}\)</span>).</p>
 <p>* * *</p>
 <p>Part 1: High-NA Dielectric Metasurface Design for <span class="math notranslate nohighlight">\(E_{z}\)</span>Convergence</p>
@@ -325,9 +323,7 @@
 <p>The Vectorial Phase Mask</p>
 <p>To transform a uniformly distributed, radially polarized beam into a sharply converging wavefront, each nanopillar must impart a specific spatial phase Φ® according to the hyperbolic lens equation:</p>
 <div class="math notranslate nohighlight">
-\[
-&gt; \Phi (r)=-\frac{2\pi }{\lambda _{0}}\left(\sqrt{r^{2}+f^{2}}-f\right)
-&gt; \]</div>
+\[\Phi (r)=-\frac{2\pi }{\lambda _{0}}\left(\sqrt{r^{2}+f^{2}}-f\right)\]</div>
 <p>Where r is the radial distance from the center, f is the target focal length, and λ₀ is your CW laser wavelength.</p>
 <p>Design Parameters &amp; Localized Jones Matrix</p>
 <p>Because the input beam is radially polarized, the polarization angle varies spatially as <span class="math notranslate nohighlight">\(\theta = \arctan2(y, x)\)</span>. To prevent cross-polarization scattering and maximize convergence efficiency, each nanopillar acts as a local birefringent waveplate.</p>
@@ -351,20 +347,14 @@
 <p>The Continuity Paradox</p>
 <p>According to Maxwell’s equations, at the boundary between air (or glass) and your ENZ-lignin substrate, the <strong>normal component of the electric displacement field (<span class="math notranslate nohighlight">\(D_{z}\)</span>) must be continuous</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-&gt; D_{z,\text{air}}=D_{z,\text{ENZ}}
-&gt; \]</div>
+\[D_{z,\text{air}}=D_{z,\text{ENZ}}\]</div>
 <p>Because D = ε ε₀ E, we expand this to:</p>
 <div class="math notranslate nohighlight">
-\[
-&gt; \varepsilon _{\text{air}}E_{z,\text{air}}=\varepsilon _{\text{ENZ}}E_{z,\text{ENZ}}
-&gt; \]</div>
+\[\varepsilon _{\text{air}}E_{z,\text{air}}=\varepsilon _{\text{ENZ}}E_{z,\text{ENZ}}\]</div>
 <p>The Amplification Mechanism</p>
 <p>If we isolate the longitudinal electric field inside the ENZ layer (<span class="math notranslate nohighlight">\(E_{z,\text{ENZ}}\)</span>), assuming <span class="math notranslate nohighlight">\(\varepsilon_{\text{air}} \approx 1\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-&gt; E_{z,\text{ENZ}}=\frac{1}{\varepsilon _{\text{ENZ}}}E_{z,\text{air}}
-&gt; \]</div>
+\[E_{z,\text{ENZ}}=\frac{1}{\varepsilon _{\text{ENZ}}}E_{z,\text{air}}\]</div>
 <p>As your operating wavelength approaches the zero-permittivity point of your metamaterial (<span class="math notranslate nohighlight">\(\varepsilon_{\text{ENZ}} \rightarrow 0\)</span>), the denominator vanishes. This forces a <strong>resonant spike in the longitudinal electric field intensity</strong> inside the ENZ medium.</p>
 <p>Why This Enables Low-Power CW Graphitization</p>
 <p>Laser-induced graphene (LIG) typically requires high-peak-power pulsed lasers to reach the localized activation energy threshold for carbonization. By using this ENZ boundary trick:</p>
@@ -414,7 +404,7 @@
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

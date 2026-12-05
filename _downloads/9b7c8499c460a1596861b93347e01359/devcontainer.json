@@ -6,31 +6,18 @@
     "context": "../"
   },
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "runArgs": [
-    "--userns=keep-id",
-		"--security-opt=label=disable",
-		"--log-level=debug",
-    "--net=host"
-  ],
-  // Bind-mount the host user's rootless Podman socket (least-privilege; requires
-  // --userns=keep-id so the UID is identical inside and outside the container).
-  // Prerequisite on host: systemctl --user enable --now podman.socket
+  "hostRequirements": {
+    "gpu": "optional"
+  },
+  "containerEnv": {
+    "NVIDIA_DRIVER_CAPABILITIES": "compute,utility"
+  },
   "mounts": [
-    {
-      "type": "bind",
-      "source": "${localEnv:XDG_RUNTIME_DIR}/podman/podman.sock",
-      "target": "${localEnv:XDG_RUNTIME_DIR}/podman/podman.sock"
-    },
     {
       "type": "volume",
       "source": "sustainablefactory-${localWorkspaceFolderBasename}-signals-lake",
       "target": "${containerWorkspaceFolder}/src/signals/.lake"
     }
-  //   {
-  //     "type": "bind",
-  //     "source": "/usr/sbin/distrobox-host-exec",
-  //     "target": "/usr/local/sbin/distrobox-host-exec"
-  //   }
   ],
   "forwardPorts": [3000, 8000],
   //"postCreateCommand": "sudo dnf install -y python3-pip zsh ripgrep zeromq-devel nodejs-npm python3-pytest-mock python3-pytest-cov python3-pytest-xdist python3-hypothesis python3-hypothesis+pytest make bash-completion && pip install -e . && pip install -e src/schematool && pip install -e src/transform_md",

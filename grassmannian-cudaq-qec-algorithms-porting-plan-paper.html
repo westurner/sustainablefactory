@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms) &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" />
+    <link rel="prev" title="Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-NUICnw3MZpOClkFZKOnTeBf9LERIV1LgqYGow2SR77XIceDanqZI/zWw6T2xU+w8"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-GmKoTC///fksx0/w01AtirjxfgX0d2h/3O2i6jseHNUGX6OVNal55KnWqz+jb1I7"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (<code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code>)</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#technical-lineage-source-to-target-architecture-map">1. Technical Lineage &amp; Source-to-Target Architecture Map</a><ul>
+<li><a class="reference internal" href="#architectural-complementarity-sparse-plucker-signals-vs-dense-gpu-cudaq">1.1 Architectural Complementarity: Sparse Plücker (<code class="docutils literal notranslate"><span class="pre">signals</span></code>) vs. Dense GPU (<code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#porting-plan-for-src-cudaq-qec-layer-coded-plabic-graphs-vrc-decoders">2. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code> (Layer-Coded Plabic Graphs &amp; VRC Decoders)</a><ul>
+<li><a class="reference internal" href="#phase-qec-1-export-signals-plabic-qeclean-layer-codes-as-cudaq-qec-code-plugins">Phase QEC-1: Export <code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">QECLean</span></code> Layer Codes as <code class="docutils literal notranslate"><span class="pre">cudaq_qec</span></code> Code Plugins</a></li>
+<li><a class="reference internal" href="#phase-qec-2-gpu-accelerated-decoding-with-nv-qldpc-custom-plabicvrcdecoder">Phase QEC-2: GPU-Accelerated Decoding with <code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code> &amp; Custom <code class="docutils literal notranslate"><span class="pre">PlabicVRCDecoder</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#porting-plan-for-src-cudaq-algorithms-qci-gxc-hcb-spa-sparse-plucker-chemistry">3. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>, <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code>, &amp; Sparse Plücker Chemistry)</a><ul>
+<li><a class="reference internal" href="#phase-alg-1-bridge-qci-grassmannian-dft-py-qci-gxc-to-cudaq-algorithms-chemistry">Phase ALG-1: Bridge <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>) to <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms.chemistry</span></code></a></li>
+<li><a class="reference internal" href="#phase-alg-2-port-tequila-simulator-rs-primitives-to-cuda-q-kernels-cuquantum">Phase ALG-2: Port <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> Primitives to CUDA-Q Kernels &amp; <code class="docutils literal notranslate"><span class="pre">cuQuantum</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gpu-optional-devcontainer-devcontainer-json-for-local-workstations-github-codespaces">4. GPU-Optional <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> for Local Workstations &amp; GitHub Codespaces</a><ul>
+<li><a class="reference internal" href="#recommended-portable-architecture">Recommended Portable Architecture</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verification-optional-tequila-cuda-q-benchmark-integration">5. Verification &amp; Optional Tequila + CUDA-Q Benchmark Integration</a><ul>
+<li><a class="reference internal" href="#signals-rust-vs-cudaq-gpu-nvidia-vs-cudaq-cpp-c-20-openmp-uint128-t-variant-comparison">5.1 <code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rust) vs. <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (GPU <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>) vs. <code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (C++20/OpenMP + <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code>) Variant Comparison</a></li>
+<li><a class="reference internal" href="#before-and-after-test-coverage-verification-100-python-c-branch-coverage">5.2 Before-and-After Test Coverage Verification (100% Python &amp; C++ Branch Coverage)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-checklist">6. Phased Implementation Checklist</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html" title="Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" accesskey="P">previous </a></li>
+              <li><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-cudaq-qec-algorithms-porting-plan-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (<code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code>)</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#technical-lineage-source-to-target-architecture-map">1. Technical Lineage &amp; Source-to-Target Architecture Map</a><ul>
+<li><a class="reference internal" href="#architectural-complementarity-sparse-plucker-signals-vs-dense-gpu-cudaq">1.1 Architectural Complementarity: Sparse Plücker (<code class="docutils literal notranslate"><span class="pre">signals</span></code>) vs. Dense GPU (<code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#porting-plan-for-src-cudaq-qec-layer-coded-plabic-graphs-vrc-decoders">2. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code> (Layer-Coded Plabic Graphs &amp; VRC Decoders)</a><ul>
+<li><a class="reference internal" href="#phase-qec-1-export-signals-plabic-qeclean-layer-codes-as-cudaq-qec-code-plugins">Phase QEC-1: Export <code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">QECLean</span></code> Layer Codes as <code class="docutils literal notranslate"><span class="pre">cudaq_qec</span></code> Code Plugins</a></li>
+<li><a class="reference internal" href="#phase-qec-2-gpu-accelerated-decoding-with-nv-qldpc-custom-plabicvrcdecoder">Phase QEC-2: GPU-Accelerated Decoding with <code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code> &amp; Custom <code class="docutils literal notranslate"><span class="pre">PlabicVRCDecoder</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#porting-plan-for-src-cudaq-algorithms-qci-gxc-hcb-spa-sparse-plucker-chemistry">3. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>, <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code>, &amp; Sparse Plücker Chemistry)</a><ul>
+<li><a class="reference internal" href="#phase-alg-1-bridge-qci-grassmannian-dft-py-qci-gxc-to-cudaq-algorithms-chemistry">Phase ALG-1: Bridge <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>) to <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms.chemistry</span></code></a></li>
+<li><a class="reference internal" href="#phase-alg-2-port-tequila-simulator-rs-primitives-to-cuda-q-kernels-cuquantum">Phase ALG-2: Port <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> Primitives to CUDA-Q Kernels &amp; <code class="docutils literal notranslate"><span class="pre">cuQuantum</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gpu-optional-devcontainer-devcontainer-json-for-local-workstations-github-codespaces">4. GPU-Optional <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> for Local Workstations &amp; GitHub Codespaces</a><ul>
+<li><a class="reference internal" href="#recommended-portable-architecture">Recommended Portable Architecture</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verification-optional-tequila-cuda-q-benchmark-integration">5. Verification &amp; Optional Tequila + CUDA-Q Benchmark Integration</a><ul>
+<li><a class="reference internal" href="#signals-rust-vs-cudaq-gpu-nvidia-vs-cudaq-cpp-c-20-openmp-uint128-t-variant-comparison">5.1 <code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rust) vs. <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (GPU <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>) vs. <code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (C++20/OpenMP + <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code>) Variant Comparison</a></li>
+<li><a class="reference internal" href="#before-and-after-test-coverage-verification-100-python-c-branch-coverage">5.2 Before-and-After Test Coverage Verification (100% Python &amp; C++ Branch Coverage)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-checklist">6. Phased Implementation Checklist</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"
+                          title="previous chapter">Second-Harmonic Resonant Optical Amplification (<code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>), Superradiance, &amp; Superabsorption for Iodine <code class="docutils literal notranslate"><span class="pre">Omni-Carbon</span></code> Batteries, Upgraded <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> Archival Tape, and the <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">Super-HPBH</span></code> Heat Pump / Battery / Heater</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html"
+                          title="next chapter">Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-cudaq-qec-algorithms-porting-plan-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-cudaq-qec-algorithms-porting-plan-paper">
+<span id="porting-grassmannian-plabic-vrc-and-qci-gxc-quantum-circuit-chemistry-simulators-to-nvidia-cuda-q-cudaq-qec-and-cudaq-algorithms"></span><span id="porting-grassmannian-plabic-vrc-and-qci-gxc-quantum-circuit--chemistry-simulators-to-nvidia-cuda-q-cudaq-qec-and-cudaq-algorithms"></span><h1>Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (<code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code>)<a class="headerlink" href="#grassmannian-cudaq-qec-algorithms-porting-plan-paper" title="Link to this heading">¶</a></h1>
+<p><strong>Authors:</strong> Wesley Turner, with machine-checked Lean 4, Rust/PyO3, and Python formalization support<br />
+<strong>Date:</strong> December 2026<br />
+<strong>Status:</strong> Architectural Porting Plan &amp; Engineering Blueprint (with live Tequila + CUDA-Q benchmark integration)<br />
+<strong>Companion Papers:</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="grassmannian-tequila-rust-pyo3-quantum-simulator-paper.html"><span class="std std-doc">A Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) Quantum Simulation Backend for <code class="docutils literal notranslate"><span class="pre">Tequila</span></code>: Complex Grassmannians <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n)\)</span>, Layer-Coded Plabic Vector-Relation Configurations (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>), Madelung/DDF Hydrodynamics, and Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">QCI</span></code>) in Lean 4, Rust, and Python</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-madness-tequila-quantum-chemistry-plabic-vrc-paper.html"><span class="std std-doc">Layer-Coded Plabic Graphs, Complex Vector-Relation Configurations (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>), and Unrestricted Grassmannian Quantum Chemistry (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>) in <code class="docutils literal notranslate"><span class="pre">MADNESS</span></code> and <code class="docutils literal notranslate"><span class="pre">Tequila</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.html"><span class="std std-doc">Kohn–Sham DFT and Complex Plabic Vector-Relation Configurations (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>)</span></a></p></li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>We present a concrete, phased engineering plan for porting our recent advances in machine-checked quantum error correction, complex Grassmannian quantum chemistry, and high-<span class="math notranslate nohighlight">\(n\)</span> sparse Plücker circuit simulation—spanning Lean 4 (<code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code>, <code class="docutils literal notranslate"><span class="pre">QECLean</span></code>), Python (<code class="docutils literal notranslate"><span class="pre">sustainablefactory/qci_grassmannian_dft.py</span></code>), and Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/tequila_simulator.rs</span></code>)—into our forks of NVIDIA’s CUDA-Q ecosystem: <strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code></strong> (fork of <code class="docutils literal notranslate"><span class="pre">NVIDIA/cudaq-qec</span></code>) and <strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code></strong> (fork of <code class="docutils literal notranslate"><span class="pre">NVIDIA/cudaq-algorithms</span></code>).</p>
+<p>We trace the exact four-stage technical lineage of our stack:</p>
+<ol class="arabic simple">
+<li><p><strong>Stage 1 — <code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code> (<code class="docutils literal notranslate"><span class="pre">Plabic.lean</span></code>) &amp; <code class="docutils literal notranslate"><span class="pre">QECLean</span></code> Layer Coding:</strong> Finite bicolored rotation systems, decorated boundary permutations, and stabilizer layer-code constructions.</p></li>
+<li><p><strong>Stage 2 — Complex Grassmannian Vector-Relation Configurations (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>):</strong> Resolving the <span class="math notranslate nohighlight">\(x_X = -1\)</span> resonance pole and <span class="math notranslate nohighlight">\(x_X = 0\)</span> chart-boundary singularity of rational plabic face weights via homogeneous linear relations <span class="math notranslate nohighlight">\(V K^\top = 0\)</span> over <span class="math notranslate nohighlight">\(\mathbb{C}[\mathrm{Gr}(k, n)]\)</span>.</p></li>
+<li><p><strong>Stage 3 — <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>):</strong> Unrestricted spin-polarized Grassmannian manifolds <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(N_\alpha, N_{\mathrm{basis}}) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, N_{\mathrm{basis}})\)</span>, Riemannian Cayley-retraction BFGS, McWeeny cubic idempotency distillation (<span class="math notranslate nohighlight">\(3\rho^2 - 2\rho^3\)</span>), Berry curvature / Chern diagnostics, and topological plabic braiding.</p></li>
+<li><p><strong>Stage 4 — <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">signals</span></code> / <code class="docutils literal notranslate"><span class="pre">grassmann</span></code> backend):</strong> Native Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) hybrid 128-bit sparse-Plücker (<code class="docutils literal notranslate"><span class="pre">u128</span></code> up to <span class="math notranslate nohighlight">\(n = 126\)</span> qubits) and multi-threaded Rayon dense <span class="math notranslate nohighlight">\(2^n\)</span> butterfly simulator with native multi-qubit <code class="docutils literal notranslate"><span class="pre">ExpPauli</span></code>, Cauchy–Binet <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> chemistry evolution, quantum trajectories (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code>), QFIM/Fubini–Study <code class="docutils literal notranslate"><span class="pre">QNG</span></code>, and Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(q=b)\)</span> / Quantum Jeffrey kinematics.</p></li>
+</ol>
+<p>Finally, we specify a GPU-optional <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> pattern that preserves full NVIDIA GPU acceleration on local workstations while remaining 100% compatible with CPU-only GitHub Codespaces, and we integrate <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> as an optional backend in Tequila’s automated benchmark suite (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-tequila-cudaq</span></code>).</p>
+</section>
+<hr class="docutils" />
+<section id="technical-lineage-source-to-target-architecture-map">
+<span id="1-technical-lineage--source-to-target-architecture-map"></span><h2>1. Technical Lineage &amp; Source-to-Target Architecture Map<a class="headerlink" href="#technical-lineage-source-to-target-architecture-map" title="Link to this heading">¶</a></h2>
+<p>Our simulation and verification stack evolved through four tightly coupled layers. Each layer maps cleanly onto either <strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code></strong> (error correction codes, parity-check matrices, and GPU/CPU decoders) or <strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code></strong> (quantum chemistry Hamiltonians, orbital-rotation / double-factorization primitives, variational optimizers, and state preparation):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Lineage Stage</p></th>
+<th class="head text-left"><p>Authoritative Source in <code class="docutils literal notranslate"><span class="pre">sustainablefactory</span></code></p></th>
+<th class="head text-left"><p>Core Mathematical &amp; Systems Contribution</p></th>
+<th class="head text-left"><p>Primary CUDA-Q Target Fork</p></th>
+<th class="head text-left"><p>Target Submodule / Plugin Surface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>1. Layer Coding &amp; Plabic Routing</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Plabic.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/QECLean/</span></code></p></td>
+<td class="text-left"><p>Bicolored rotation systems, <code class="docutils literal notranslate"><span class="pre">DecoratedPermutation</span></code>, layer-coded stabilizer parity-check matrices <span class="math notranslate nohighlight">\(H_X, H_Z\)</span></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">libs/qec/include/cudaq/qec/code.h</span></code>, <code class="docutils literal notranslate"><span class="pre">sparse_binary_matrix.h</span></code>, <code class="docutils literal notranslate"><span class="pre">python/cudaq_qec/plugins/codes/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2. Complex Grassmannian <code class="docutils literal notranslate"><span class="pre">VRC</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Plabic.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/DFT.lean</span></code></p></td>
+<td class="text-left"><p>Homogeneous <code class="docutils literal notranslate"><span class="pre">ComplexPlabicVRC</span></code> (<span class="math notranslate nohighlight">\(V K^\top = 0\)</span>), pole-free square-move cluster mutations at <span class="math notranslate nohighlight">\(x_X = -1\)</span></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code></strong> &amp; <strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plugins/decoders/</span></code> (complex phase/syndrome residual decoder) &amp; <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms/basis_change/</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3. <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> &amp; Riemannian DFT</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/qci_grassmannian_dft.py</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(N_\alpha, N) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, N)\)</span>, Cayley-retraction BFGS, McWeeny <span class="math notranslate nohighlight">\(3\rho^2 - 2\rho^3\)</span>, braiding</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">python/cudaq_algorithms/chemistry.py</span></code>, <code class="docutils literal notranslate"><span class="pre">double_factorization/</span></code>, <code class="docutils literal notranslate"><span class="pre">fermion/</span></code>, <code class="docutils literal notranslate"><span class="pre">stateprep/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>4. Hybrid Rust/PyO3 Simulator</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/tequila_simulator.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/tequila/.../simulator_signals.py</span></code></p></td>
+<td class="text-left"><p>128-bit sparse Plücker <code class="docutils literal notranslate"><span class="pre">u128</span></code> (<span class="math notranslate nohighlight">\(n \le 126\)</span>), Rayon dense butterfly, native <code class="docutils literal notranslate"><span class="pre">ExpPauli</span></code>, <code class="docutils literal notranslate"><span class="pre">MCWF</span></code>, QFIM <code class="docutils literal notranslate"><span class="pre">QNG</span></code></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code></strong> (+ Tequila <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> bridge)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq.exp_pauli</span></code>, <code class="docutils literal notranslate"><span class="pre">custatevec</span></code>, <code class="docutils literal notranslate"><span class="pre">cudensitymat</span></code>, <code class="docutils literal notranslate"><span class="pre">pauli_lcu.py</span></code>, <code class="docutils literal notranslate"><span class="pre">trotter.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="architectural-complementarity-sparse-plucker-signals-vs-dense-gpu-cudaq">
+<span id="11-architectural-complementarity-sparse-plücker-signals-vs-dense-gpu-cudaq"></span><h3>1.1 Architectural Complementarity: Sparse Plücker (<code class="docutils literal notranslate"><span class="pre">signals</span></code>) vs. Dense GPU (<code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)<a class="headerlink" href="#architectural-complementarity-sparse-plucker-signals-vs-dense-gpu-cudaq" title="Link to this heading">¶</a></h3>
+<p>A central engineering insight from our Tequila benchmarks is that <strong><code class="docutils literal notranslate"><span class="pre">signals</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> are complementary rather than mutually exclusive</strong>:</p>
+<ul class="simple">
+<li><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> Regime (<span class="math notranslate nohighlight">\(n \le 28\text{–}30\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> targeting <code class="docutils literal notranslate"><span class="pre">nvidia</span></code> (<code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code>) accelerates dense <span class="math notranslate nohighlight">\(2^n\)</span> statevector contractions on GPU HBM/GDDR6, bounded by GPU VRAM (<span class="math notranslate nohighlight">\(16 \cdot 2^n\)</span> bytes in <code class="docutils literal notranslate"><span class="pre">fp64</span></code>: e.g., <span class="math notranslate nohighlight">\(8\text{ GiB}\)</span> RTX 4060 caps at <span class="math notranslate nohighlight">\(n \le 28\)</span> in <code class="docutils literal notranslate"><span class="pre">fp64</span></code> or <span class="math notranslate nohighlight">\(n \le 29\)</span> in <code class="docutils literal notranslate"><span class="pre">fp32</span></code>; an <span class="math notranslate nohighlight">\(80\text{ GiB}\)</span> H100 caps at <span class="math notranslate nohighlight">\(n \le 32\)</span>).</p></li>
+<li><p><strong>Particle-Number-Conserving Sparse Plücker Regime (<span class="math notranslate nohighlight">\(n = 14 \dots 126\)</span>):</strong> For <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> / <code class="docutils literal notranslate"><span class="pre">MRA-PNO</span></code> chemistry circuits on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})\)</span>, any dense <span class="math notranslate nohighlight">\(2^n\)</span> simulator—CPU or GPU—hits the exponential memory wall at <span class="math notranslate nohighlight">\(n \approx 28\text{–}32\)</span>. Our 128-bit sparse Plücker engine (<code class="docutils literal notranslate"><span class="pre">u128</span></code> bitmasks + Gosper’s hack) evolves only the active <span class="math notranslate nohighlight">\(\binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}}\)</span> support and reaches <strong><span class="math notranslate nohighlight">\(n = 126\)</span> qubits in <span class="math notranslate nohighlight">\(1.82\text{ ms}\)</span></strong>.</p></li>
+<li><p><strong>Hybrid Execution Strategy:</strong> Porting to CUDA-Q should therefore (a) expose our Plabic/VRC codes and decoders as native <code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> plugins, (b) expose our <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> / <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> orbital-rotation and active-space compression as <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code> preprocessing and kernel builders, and © dispatch dense/hardware-targeted subcircuits to <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (<code class="docutils literal notranslate"><span class="pre">nvidia</span></code> / <code class="docutils literal notranslate"><span class="pre">tensornet</span></code> / QPU targets) while keeping ultra-wide sparse Plücker active spaces on <code class="docutils literal notranslate"><span class="pre">signals</span></code> or a custom <code class="docutils literal notranslate"><span class="pre">cuSparse</span></code> / CUDA Plücker kernel.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="porting-plan-for-src-cudaq-qec-layer-coded-plabic-graphs-vrc-decoders">
+<span id="2-porting-plan-for-srccudaq-qec-layer-coded-plabic-graphs--vrc-decoders"></span><h2>2. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code> (Layer-Coded Plabic Graphs &amp; VRC Decoders)<a class="headerlink" href="#porting-plan-for-src-cudaq-qec-layer-coded-plabic-graphs-vrc-decoders" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code> (<code class="docutils literal notranslate"><span class="pre">libs/qec/</span></code>) provides a C++20/CUDA plugin architecture for stabilizer codes (<code class="docutils literal notranslate"><span class="pre">cudaq::qec::code</span></code>), sparse binary parity-check matrices (<code class="docutils literal notranslate"><span class="pre">cudaq::qec::sparse_binary_matrix</span></code>), detector error models (<code class="docutils literal notranslate"><span class="pre">dem_construction.h</span></code>), and GPU-accelerated decoders (<code class="docutils literal notranslate"><span class="pre">cudaq::qec::decoder</span></code>, <code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code>, <code class="docutils literal notranslate"><span class="pre">custabilizer</span></code>).</p>
+<section id="phase-qec-1-export-signals-plabic-qeclean-layer-codes-as-cudaq-qec-code-plugins">
+<span id="phase-qec-1-export-signalsplabic--qeclean-layer-codes-as-cudaq_qec-code-plugins"></span><h3>Phase QEC-1: Export <code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">QECLean</span></code> Layer Codes as <code class="docutils literal notranslate"><span class="pre">cudaq_qec</span></code> Code Plugins<a class="headerlink" href="#phase-qec-1-export-signals-plabic-qeclean-layer-codes-as-cudaq-qec-code-plugins" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p><strong>Parity-Check Matrix Bridge (<code class="docutils literal notranslate"><span class="pre">Plabic.lean</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">sparse_binary_matrix</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Extract the incidence and boundary-routing matrices from <code class="docutils literal notranslate"><span class="pre">Signals.Plabic.RotationSystem</span></code> and <code class="docutils literal notranslate"><span class="pre">QECLean</span></code>’s <code class="docutils literal notranslate"><span class="pre">Layer</span></code> stabilizer construction into standard CSS parity-check matrices <span class="math notranslate nohighlight">\((H_X, H_Z)\)</span> satisfying the symplectic orthogonality condition:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[   H_X H_Z^\top \equiv 0 \pmod{2}\]</div>
+<ul class="simple">
+<li><p>Serialize verified <span class="math notranslate nohighlight">\((H_X, H_Z)\)</span> instances and logical operators <span class="math notranslate nohighlight">\((L_X, L_Z)\)</span> from Lean 4 / Python into JSON/CSR fixtures consumed by <code class="docutils literal notranslate"><span class="pre">cudaq::qec::code_matrices</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Register a <code class="docutils literal notranslate"><span class="pre">plabic_layer_code</span></code> Plugin in <code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">libs/qec/python/cudaq_qec/plugins/codes/plabic_layer_code.py</span></code> (and a C++ counterpart under <code class="docutils literal notranslate"><span class="pre">libs/qec/lib/codes/</span></code>) subclassing <code class="docutils literal notranslate"><span class="pre">cudaq_qec.Code</span></code>.</p></li>
+<li><p>Generate CUDA-Q syndrome extraction kernels (<code class="docutils literal notranslate"><span class="pre">&#64;cudaq.kernel</span></code>) that schedule CNOT/CZ layers according to the cyclic <code class="docutils literal notranslate"><span class="pre">rotation</span></code> order of <code class="docutils literal notranslate"><span class="pre">Signals.Plabic.RotationSystem</span></code>, preserving fault-tolerant hook-error ordering.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-qec-2-gpu-accelerated-decoding-with-nv-qldpc-custom-plabicvrcdecoder">
+<span id="phase-qec-2-gpu-accelerated-decoding-with-nv_qldpc--custom-plabicvrcdecoder"></span><h3>Phase QEC-2: GPU-Accelerated Decoding with <code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code> &amp; Custom <code class="docutils literal notranslate"><span class="pre">PlabicVRCDecoder</span></code><a class="headerlink" href="#phase-qec-2-gpu-accelerated-decoding-with-nv-qldpc-custom-plabicvrcdecoder" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p><strong>Baseline GPU Decoding via <code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code> (<code class="docutils literal notranslate"><span class="pre">BP+OSD</span></code> / <code class="docutils literal notranslate"><span class="pre">Relay-BP</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Feed the <code class="docutils literal notranslate"><span class="pre">plabic_layer_code</span></code> parity-check matrices directly into <code class="docutils literal notranslate"><span class="pre">cudaq_qec</span></code>’s existing <code class="docutils literal notranslate"><span class="pre">nv-qldpc-decoder</span></code> and <code class="docutils literal notranslate"><span class="pre">custabilizer</span></code> DEM sampler (<code class="docutils literal notranslate"><span class="pre">dem_sampling.py</span></code>) to obtain baseline logical error rates <span class="math notranslate nohighlight">\(p_L(p)\)</span> on GPU.</p></li>
+</ul>
+</li>
+<li><p><strong>Complex Plabic <code class="docutils literal notranslate"><span class="pre">VRC</span></code> Soft-Information &amp; Relation-Residual Decoder:</strong></p>
+<ul class="simple">
+<li><p>Implement a custom C++/CUDA decoder plugin <code class="docutils literal notranslate"><span class="pre">libs/qec/python/cudaq_qec/plugins/decoders/plabic_vrc_decoder.py</span></code> (backed by a C++ <code class="docutils literal notranslate"><span class="pre">cudaq::qec::decoder</span></code> subclass) that augments binary syndrome decoding with continuous complex <code class="docutils literal notranslate"><span class="pre">VRC</span></code> relation residuals:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[   R_{\mathrm{VRC}} = V K^\top, \qquad \|R_{\mathrm{VRC}}\|_F^2 = \operatorname{Tr}\!\left((V K^\top)(V K^\top)^\dagger\right)\]</div>
+<ul class="simple">
+<li><p>Use soft-measurement / homodyne likelihoods from <code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code> / <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> to weight edge priors in <code class="docutils literal notranslate"><span class="pre">BP+OSD</span></code>, and apply McWeeny cubic purification (<span class="math notranslate nohighlight">\(3\rho^2 - 2\rho^3\)</span>) on decoded logical density matrices when benchmarking noisy logical channels.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="porting-plan-for-src-cudaq-algorithms-qci-gxc-hcb-spa-sparse-plucker-chemistry">
+<span id="3-porting-plan-for-srccudaq-algorithms-qci-gxc-hcb-spa--sparse-plücker-chemistry"></span><h2>3. Porting Plan for <code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>, <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code>, &amp; Sparse Plücker Chemistry)<a class="headerlink" href="#porting-plan-for-src-cudaq-algorithms-qci-gxc-hcb-spa-sparse-plucker-chemistry" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code> (<code class="docutils literal notranslate"><span class="pre">python/cudaq_algorithms/</span></code>) provides modular quantum chemistry and linear-algebra primitives: <code class="docutils literal notranslate"><span class="pre">chemistry.py</span></code> (<code class="docutils literal notranslate"><span class="pre">spin_orbital_tensors</span></code>, <code class="docutils literal notranslate"><span class="pre">qubit_hamiltonian</span></code>, <code class="docutils literal notranslate"><span class="pre">from_fcidump</span></code>, <code class="docutils literal notranslate"><span class="pre">from_pyscf</span></code>), <code class="docutils literal notranslate"><span class="pre">double_factorization/</span></code>, <code class="docutils literal notranslate"><span class="pre">fermion/</span></code> (Jordan–Wigner), <code class="docutils literal notranslate"><span class="pre">basis_change/</span></code>, <code class="docutils literal notranslate"><span class="pre">pauli_lcu.py</span></code>, <code class="docutils literal notranslate"><span class="pre">trotter.py</span></code>, <code class="docutils literal notranslate"><span class="pre">qsvt.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">stateprep/</span></code>.</p>
+<section id="phase-alg-1-bridge-qci-grassmannian-dft-py-qci-gxc-to-cudaq-algorithms-chemistry">
+<span id="phase-alg-1-bridge-qci_grassmannian_dftpy-qci-gxc-to-cudaq_algorithmschemistry"></span><h3>Phase ALG-1: Bridge <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>) to <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms.chemistry</span></code><a class="headerlink" href="#phase-alg-1-bridge-qci-grassmannian-dft-py-qci-gxc-to-cudaq-algorithms-chemistry" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Unrestricted Spin-Polarized Grassmannian Preprocessing:</strong></p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">python/cudaq_algorithms/grassmann_gxc.py</span></code> wrapping <code class="docutils literal notranslate"><span class="pre">AdvancedComplexGrassmannianXC</span></code> and <code class="docutils literal notranslate"><span class="pre">RiemannianGrassmannianOptimizer</span></code> from <code class="docutils literal notranslate"><span class="pre">sustainablefactory/qci_grassmannian_dft.py</span></code>.</p></li>
+<li><p>Use Riemannian Cayley-retraction BFGS on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(N_\alpha, N_{\mathrm{basis}}) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, N_{\mathrm{basis}})\)</span> to produce pre-optimized, pole-free (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>-regularized) molecular orbitals before calling <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms.double_factorization</span></code> or <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms.chemistry.qubit_hamiltonian</span></code>.</p></li>
+<li><p>Ensure complex-integral compatibility by passing <code class="docutils literal notranslate"><span class="pre">validate_symmetry=False</span></code> to <code class="docutils literal notranslate"><span class="pre">spin_orbital_tensors</span></code> when complex Plabic / magnetic-field orbitals break real 8-fold chemist symmetry.</p></li>
+</ul>
+</li>
+<li><p><strong>Givens / Cauchy–Binet Basis-Change Kernels (<code class="docutils literal notranslate"><span class="pre">basis_change/</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Port the Cauchy–Binet orbital-rotation decomposition from <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">simulate_plucker_hcb</span></code>) into <code class="docutils literal notranslate"><span class="pre">&#64;cudaq.kernel</span></code> Givens-rotation networks in <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms/basis_change/</span></code>, enabling hardware-native orbital rotations on <code class="docutils literal notranslate"><span class="pre">nvidia</span></code> (<code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code>) and QPU targets.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-alg-2-port-tequila-simulator-rs-primitives-to-cuda-q-kernels-cuquantum">
+<span id="phase-alg-2-port-tequila_simulatorrs-primitives-to-cuda-q-kernels--cuquantum"></span><h3>Phase ALG-2: Port <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> Primitives to CUDA-Q Kernels &amp; <code class="docutils literal notranslate"><span class="pre">cuQuantum</span></code><a class="headerlink" href="#phase-alg-2-port-tequila-simulator-rs-primitives-to-cuda-q-kernels-cuquantum" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Native Multi-Qubit <code class="docutils literal notranslate"><span class="pre">ExpPauli</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> Ansätze:</strong></p>
+<ul class="simple">
+<li><p>Map <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code>’s native <code class="docutils literal notranslate"><span class="pre">ExpPauli</span></code> gate (<span class="math notranslate nohighlight">\(e^{-i\theta P / 2}\)</span>) directly to <code class="docutils literal notranslate"><span class="pre">cudaq.exp_pauli(theta,</span> <span class="pre">qubits,</span> <span class="pre">pauli_word)</span></code> inside <code class="docutils literal notranslate"><span class="pre">&#64;cudaq.kernel</span></code> builders, avoiding CNOT-ladder overhead in Python compilation.</p></li>
+<li><p>Implement an <code class="docutils literal notranslate"><span class="pre">hcb_spa_ansatz</span></code> kernel generator in <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms/stateprep/</span></code> that prepares Hardcore-Boson (<code class="docutils literal notranslate"><span class="pre">HCB</span></code>) pair states on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(n_{\mathrm{occ}}, n_{\mathrm{orb}})\)</span> with <code class="docutils literal notranslate"><span class="pre">RY</span></code> + <code class="docutils literal notranslate"><span class="pre">CNOT</span></code> pair-excitation blocks.</p></li>
+</ul>
+</li>
+<li><p><strong>QFIM / Fubini–Study <code class="docutils literal notranslate"><span class="pre">QNG</span></code> &amp; Quantum Trajectories (<code class="docutils literal notranslate"><span class="pre">cuDensityMat</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Port the Kähler-regularized Quantum Natural Gradient (<code class="docutils literal notranslate"><span class="pre">compute_natural_gradient</span></code>, respecting <span class="math notranslate nohighlight">\(F_{\mu\mu} = 4 g_{\mu\mu}^{\mathrm{FS}}\)</span> so <span class="math notranslate nohighlight">\(\Delta\theta_{\mathrm{QNG}}(F) = \frac{1}{4}\Delta\theta_{\mathrm{QNG}}(g^{\mathrm{FS}})\)</span>) into a <code class="docutils literal notranslate"><span class="pre">cudaq.optimizers</span></code> driver using <code class="docutils literal notranslate"><span class="pre">cudaq.observe</span></code> parameter-shift batches (parallelizable across GPUs via <code class="docutils literal notranslate"><span class="pre">cudaq.observe_async</span></code>).</p></li>
+<li><p>Map <code class="docutils literal notranslate"><span class="pre">simulate_quantum_trajectories</span></code> (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code> + Kraus + McWeeny <span class="math notranslate nohighlight">\(3\rho^2 - 2\rho^3\)</span>) to CUDA-Q’s <code class="docutils literal notranslate"><span class="pre">dynamics</span></code> / <code class="docutils literal notranslate"><span class="pre">cudensitymat</span></code> backend (<code class="docutils literal notranslate"><span class="pre">cudaq.evolve</span></code>) for GPU-accelerated open-system Lindblad validation.</p></li>
+</ul>
+</li>
+<li><p><strong>Optional CUDA Sparse-Plücker Engine (<code class="docutils literal notranslate"><span class="pre">u128</span></code> <span class="math notranslate nohighlight">\(\to\)</span> CUDA <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code> / Thrust):</strong></p>
+<ul class="simple">
+<li><p>For particle-number-conserving chemistry beyond the <span class="math notranslate nohighlight">\(n \approx 30\)</span> dense GPU VRAM wall, port the <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> 128-bit sparse Plücker hash/sorted-vector kernel to a custom CUDA/C++ extension using <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code> bitmasks and warp-level butterfly reductions, bridging directly into <code class="docutils literal notranslate"><span class="pre">cudaq_algorithms</span></code> and <code class="docutils literal notranslate"><span class="pre">tequila</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="gpu-optional-devcontainer-devcontainer-json-for-local-workstations-github-codespaces">
+<span id="4-gpu-optional-devcontainerdevcontainerjson-for-local-workstations--github-codespaces"></span><h2>4. GPU-Optional <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> for Local Workstations &amp; GitHub Codespaces<a class="headerlink" href="#gpu-optional-devcontainer-devcontainer-json-for-local-workstations-github-codespaces" title="Link to this heading">¶</a></h2>
+<p>Currently, <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> passes hard GPU flags in <code class="docutils literal notranslate"><span class="pre">runArgs</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"runArgs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"--userns=keep-id"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"--security-opt=label=disable"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"--net=host"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"--gpus=all"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"--device"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/dev/dri"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"-e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video"</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p><strong>Why this fails on GitHub Codespaces (and non-GPU hosts):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--gpus=all</span></code> causes Docker/Podman container creation to fail immediately on hosts without <code class="docutils literal notranslate"><span class="pre">nvidia-container-toolkit</span></code> or an NVIDIA GPU.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--device</span> <span class="pre">/dev/dri</span></code> fails on headless cloud runners that lack DRI render nodes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--userns=keep-id</span></code> and the host Podman socket bind-mount (<code class="docutils literal notranslate"><span class="pre">${localEnv:XDG_RUNTIME_DIR}/podman/podman.sock</span></code>) are specific to local rootless Podman workstations and are unavailable on standard Docker-based GitHub Codespaces.</p></li>
+</ul>
+<section id="recommended-portable-architecture">
+<h3>Recommended Portable Architecture<a class="headerlink" href="#recommended-portable-architecture" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p><strong>Default <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code> (Codespaces + CPU/GPU auto-capable):</strong></p>
+<ul class="simple">
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">--gpus=all</span></code>, <code class="docutils literal notranslate"><span class="pre">--device</span> <span class="pre">/dev/dri</span></code>, and <code class="docutils literal notranslate"><span class="pre">--userns=keep-id</span></code> from <code class="docutils literal notranslate"><span class="pre">runArgs</span></code>.</p></li>
+<li><p>Declare <code class="docutils literal notranslate"><span class="pre">&quot;hostRequirements&quot;:</span> <span class="pre">{</span> <span class="pre">&quot;gpu&quot;:</span> <span class="pre">&quot;optional&quot;</span> <span class="pre">}</span></code> (supported by the Dev Containers specification and GitHub Codespaces GPU machine types: allocates a GPU when available, and silently falls back to CPU when not).</p></li>
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">NVIDIA_DRIVER_CAPABILITIES=compute,utility</span></code> as a harmless environment variable (ignored when no NVIDIA runtime is attached).</p></li>
+<li><p>In Python/CUDA-Q code, auto-select the target at runtime:</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cudaq</span>
+
+<span class="k">if</span> <span class="n">cudaq</span><span class="o">.</span><span class="n">num_available_gpus</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">cudaq</span><span class="o">.</span><span class="n">set_target</span><span class="p">(</span><span class="s2">"nvidia"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">cudaq</span><span class="o">.</span><span class="n">set_target</span><span class="p">(</span><span class="s2">"qpp-cpu"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Local Workstation GPU Override (<code class="docutils literal notranslate"><span class="pre">.devcontainer/gpu-podman/devcontainer.json</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Keep the existing rootless Podman + <code class="docutils literal notranslate"><span class="pre">--gpus=all</span></code> + <code class="docutils literal notranslate"><span class="pre">--device</span> <span class="pre">/dev/dri</span></code> + Podman socket bind-mount configuration in <code class="docutils literal notranslate"><span class="pre">.devcontainer/gpu-podman/devcontainer.json</span></code> so VS Code / Dev Containers CLI users on local Linux+NVIDIA+Podman machines can select <strong>“Sustainable Factory (Local GPU + Podman)”</strong> while GitHub Codespaces and CI automatically pick the portable default <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="verification-optional-tequila-cuda-q-benchmark-integration">
+<span id="5-verification--optional-tequila--cuda-q-benchmark-integration"></span><h2>5. Verification &amp; Optional Tequila + CUDA-Q Benchmark Integration<a class="headerlink" href="#verification-optional-tequila-cuda-q-benchmark-integration" title="Link to this heading">¶</a></h2>
+<p>To establish a reproducible baseline before porting kernels into <code class="docutils literal notranslate"><span class="pre">src/cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms</span></code>, we integrated <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> as an optional backend in Tequila’s benchmark runner:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/tequila/src/tequila/simulators/simulator_signals.py</span></code>: Added <code class="docutils literal notranslate"><span class="pre">&quot;cudaq&quot;</span></code> to the auto-detected candidate backend lists across <code class="docutils literal notranslate"><span class="pre">benchmark_dense_expectation_scaling</span></code>, <code class="docutils literal notranslate"><span class="pre">benchmark_dense_memory_wall_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">benchmark_plucker_hcb_chemistry_scaling</span></code>, and <code class="docutils literal notranslate"><span class="pre">benchmark_vqe_optimization_and_wavefunction</span></code> (skipped automatically when <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> is not installed).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Makefile</span></code>: Added <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-tequila-cudaq</span></code> (<code class="docutils literal notranslate"><span class="pre">TEQUILA_BACKENDS_CUDAQ</span> <span class="pre">?=</span> <span class="pre">signals,qulacs,cudaq</span></code>), writing JSON and Markdown reports to <code class="docutils literal notranslate"><span class="pre">docs/reports/tequila/</span></code>.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the optional CUDA-Q comparative benchmark (requires `pip install cuda-quantum-cu12`)</span>
+make<span class="w"> </span>test-tequila-cudaq
+</pre></div>
+</div>
+<p>Live benchmark measurements comparing <code class="docutils literal notranslate"><span class="pre">signals</span></code>, <code class="docutils literal notranslate"><span class="pre">qulacs</span></code>, and <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (<code class="docutils literal notranslate"><span class="pre">CUDA-Q</span> <span class="pre">0.17.0</span></code>, <code class="docutils literal notranslate"><span class="pre">target:</span> <span class="pre">nvidia</span></code> / <code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code>) on this workstation (<strong>NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB VRAM</strong>) are logged in <code class="docutils literal notranslate"><span class="pre">docs/reports/tequila/tequila_simulator_benchmark__suite:quick__max:4__backends:signals,qulacs,cudaq.{json,md}</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Benchmark Regime</p></th>
+<th class="head text-center"><p>Configuration</p></th>
+<th class="head text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rust/PyO3)</strong></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">qulacs</span></code> (CPU C++)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (GPU <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>)</p></th>
+<th class="head text-center"><p>Speedup (<code class="docutils literal notranslate"><span class="pre">signals</span></code> vs. <code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> Expectation</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(n=4, M=16\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.376\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(7.063\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(10.578\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(28.15\times\)</span></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> Expectation</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(n=10, M=40\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(1.239\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(59.132\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(19.167\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(15.47\times\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">cudaq</span></code> beats <code class="docutils literal notranslate"><span class="pre">qulacs</span></code> by <span class="math notranslate nohighlight">\(3.1\times\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> Warm Statevec</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(n=14\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(1.61\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(84.14\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(11.13\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(6.91\times\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">cudaq</span></code> beats <code class="docutils literal notranslate"><span class="pre">qulacs</span></code> by <span class="math notranslate nohighlight">\(7.6\times\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> Chemistry</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(4,14)\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.147\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(101.219\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(10.293\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(70.17\times\)</span></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> Chemistry</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(6,64)\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(1.183\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">SKIPPED_DENSE_WALL</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">SKIPPED_DENSE_WALL</span></code></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(\infty\)</span></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> Chemistry</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(8,126)\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(4.680\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">SKIPPED_DENSE_WALL</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">SKIPPED_DENSE_WALL</span></code></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(\infty\)</span></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Full VQE <code class="docutils literal notranslate"><span class="pre">tq.minimize</span></code></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(n=4\)</span>, BFGS</p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(66.327\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1{,}058.623\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2{,}557.809\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(38.56\times\)</span></strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>Full details and cross-backend comparisons are also recorded in <a class="reference internal" href="grassmannian-tequila-rust-pyo3-quantum-simulator-paper.html"><span class="std std-doc">Section 4.5 of the Tequila Rust/PyO3 Simulator Paper</span></a>.</p>
+<section id="signals-rust-vs-cudaq-gpu-nvidia-vs-cudaq-cpp-c-20-openmp-uint128-t-variant-comparison">
+<span id="51-signals-rust-vs-cudaq-gpu-nvidia-vs-cudaq-cpp-c20openmp--__uint128_t-variant-comparison"></span><h3>5.1 <code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rust) vs. <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (GPU <code class="docutils literal notranslate"><span class="pre">nvidia</span></code>) vs. <code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (C++20/OpenMP + <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code>) Variant Comparison<a class="headerlink" href="#signals-rust-vs-cudaq-gpu-nvidia-vs-cudaq-cpp-c-20-openmp-uint128-t-variant-comparison" title="Link to this heading">¶</a></h3>
+<p>To eliminate Python <code class="docutils literal notranslate"><span class="pre">&#64;cudaq.kernel</span></code> list-encoding overhead and bring our 128-bit sparse Plücker engine directly into C++20 for <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code>, we implemented <a class="reference download internal" download="" href="_downloads/15e4e1814e62aff26292eb8506dc9642/grassmann_cudaq_cpp.hpp"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/cpp/grassmann_cudaq_cpp.hpp</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">run_dense_benchmark_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">run_plucker_hcb_cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">decode_syndrome_weight1_cpp</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Regime &amp; Configuration</p></th>
+<th class="head text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rust/PyO3)</strong></p></th>
+<th class="head text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (C++20/OpenMP + <code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code>)</strong></p></th>
+<th class="head text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">cudaq</span></code> (Python GPU <code class="docutils literal notranslate"><span class="pre">nvidia</span></code> / <code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code>)</strong></p></th>
+<th class="head text-left"><p>Winning Variant</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> (<span class="math notranslate nohighlight">\(n=4\)</span>, <span class="math notranslate nohighlight">\(L=2, M=16\)</span>)</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.065\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.040\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(8.918\text{ ms}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (<span class="math notranslate nohighlight">\(220\times\)</span> faster than Python <code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> (<span class="math notranslate nohighlight">\(n=6\)</span>, <span class="math notranslate nohighlight">\(L=3, M=30\text{–}40\)</span>)</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.138\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.126\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(11.688\text{ ms}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (<span class="math notranslate nohighlight">\(93\times\)</span> faster than Python <code class="docutils literal notranslate"><span class="pre">cudaq</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> (<span class="math notranslate nohighlight">\(n=14\)</span>, <span class="math notranslate nohighlight">\(L=4, M=120\)</span>)</strong></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(3.161\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(34.401\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(18.569\text{ ms}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals</span></code> (Rayon SIMD butterfly)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> (<span class="math notranslate nohighlight">\(n=24\)</span>, <span class="math notranslate nohighlight">\(L=4, M=120\)</span>)</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2{,}459.68\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(6{,}752.77\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(406.105\text{ ms}\)</span></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq</span></code> GPU <code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code> (<span class="math notranslate nohighlight">\(6.06\times\)</span> faster than <code class="docutils literal notranslate"><span class="pre">signals</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Dense <span class="math notranslate nohighlight">\(2^n\)</span> (<span class="math notranslate nohighlight">\(n=28\)</span>, <span class="math notranslate nohighlight">\(4.00\text{ GiB}\)</span>)</strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(9{,}443.78\text{ ms}\)</span></p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(891.45\text{ ms}\)</span></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq</span></code> GPU <code class="docutils literal notranslate"><span class="pre">cuStateVec</span></code> (<span class="math notranslate nohighlight">\(10.59\times\)</span> faster than <code class="docutils literal notranslate"><span class="pre">signals</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(4,14)\)</span></strong></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.044\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0.106\text{ ms}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(7.181\text{ ms}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals</span></code> / <code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (<span class="math notranslate nohighlight">\(68\times\text{–}163\times\)</span> faster than GPU)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(6,64)\)</span></strong></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.342\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(0.347\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p>OOM (<span class="math notranslate nohighlight">\(256\text{ EiB}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (tie at <span class="math notranslate nohighlight">\(\sim 0.34\text{ ms}\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(8,126)\)</span></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1.819\text{ ms}\)</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(1.434\text{ ms}\)</span></strong></p></td>
+<td class="text-center"><p>OOM (<span class="math notranslate nohighlight">\(8.5\times 10^{37}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cudaq-cpp</span></code> (<code class="docutils literal notranslate"><span class="pre">__uint128_t</span></code>, <span class="math notranslate nohighlight">\(1.27\times\)</span> faster than Rust)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="before-and-after-test-coverage-verification-100-python-c-branch-coverage">
+<span id="52-before-and-after-test-coverage-verification-100-python--c-branch-coverage"></span><h3>5.2 Before-and-After Test Coverage Verification (100% Python &amp; C++ Branch Coverage)<a class="headerlink" href="#before-and-after-test-coverage-verification-100-python-c-branch-coverage" title="Link to this heading">¶</a></h3>
+<p>Every Python and C++ module introduced by this porting plan was verified with <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">--branch</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/test_cudaq_porting_plan.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">g++</span> <span class="pre">-std=c++20</span> <span class="pre">-O0</span> <span class="pre">--coverage</span></code> + <code class="docutils literal notranslate"><span class="pre">gcov</span> <span class="pre">-b</span></code> (<code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/cpp/test_grassmann_cudaq_cpp.cpp</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Module</p></th>
+<th class="head text-center"><p>Language</p></th>
+<th class="head text-center"><p>Before (Line / Branch)</p></th>
+<th class="head text-center"><p>After (Line / Branch)</p></th>
+<th class="head text-left"><p>Tool &amp; Test Suite</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/python/cudaq_algorithms/grassmann_gxc.py</span></code></p></td>
+<td class="text-center"><p>Python</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">100%</span></code> (48/48, 2/2 br)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100%</span></code> (48/48, 2/2 br)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">--branch</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/python/cudaq_algorithms/stateprep/hcb_spa.py</span></code></p></td>
+<td class="text-center"><p>Python</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">59%</span></code> (22/33, 6/8 br)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100%</span></code> (23/23, 4/4 br)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">--branch</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/codes/plabic_layer_code.py</span></code></p></td>
+<td class="text-center"><p>Python</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">54%</span></code> (65/103, 20/22 br)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100%</span></code> (82/82, 6/6 br)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">--branch</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/decoders/plabic_vrc_decoder.py</span></code></p></td>
+<td class="text-center"><p>Python</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">66%</span></code> (53/70, 23/30 br)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100%</span></code> (70/70, 30/30 br)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">--branch</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Python Subtotal (4 new modules)</strong></p></td>
+<td class="text-center"><p>Python</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">66%</span></code> (188/254, 51/62 br)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100%</span></code> (223/223, 42/42 br)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_cudaq_porting_plan.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/cpp/grassmann_cudaq_cpp.hpp</span></code></p></td>
+<td class="text-center"><p>C++20</p></td>
+<td class="text-center"><p>N/A (new)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">100.00%</span></code> lines (125/125), <code class="docutils literal notranslate"><span class="pre">100.00%</span></code> branches executed (106/106)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">g++</span> <span class="pre">--coverage</span></code> + <code class="docutils literal notranslate"><span class="pre">gcov</span> <span class="pre">-b</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-checklist">
+<span id="6-phased-implementation-checklist"></span><h2>6. Phased Implementation Checklist<a class="headerlink" href="#phased-implementation-checklist" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Target Repo / File</p></th>
+<th class="head text-left"><p>Deliverable</p></th>
+<th class="head text-left"><p>Validation Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>0. Baseline &amp; DevContainer</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Makefile</span></code>, <code class="docutils literal notranslate"><span class="pre">src/tequila/.../simulator_signals.py</span></code>, <code class="docutils literal notranslate"><span class="pre">.devcontainer/</span></code></p></td>
+<td class="text-left"><p>Optional <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> Tequila benchmark + Codespaces-safe <code class="docutils literal notranslate"><span class="pre">devcontainer.json</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-tequila-cudaq</span></code> logs JSON/MD; <code class="docutils literal notranslate"><span class="pre">cudaq</span></code> target auto-fallback works on CPU &amp; GPU</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>1. <code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> Layer Code</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/codes/plabic_layer_code.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Plabic.lean</span></code> / <code class="docutils literal notranslate"><span class="pre">QECLean</span></code> CSS <span class="math notranslate nohighlight">\((H_X, H_Z)\)</span> plugin + <code class="docutils literal notranslate"><span class="pre">&#64;cudaq.kernel</span></code> syndrome circuit</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">H_X</span> <span class="pre">&#64;</span> <span class="pre">H_Z.T</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code> verified; DEM sampling via <code class="docutils literal notranslate"><span class="pre">custabilizer</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>2. <code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> VRC Decoder</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-qec/libs/qec/python/cudaq_qec/plugins/decoders/plabic_vrc_decoder.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">nv_qldpc</span></code> baseline + soft-information <code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">K^T</span></code> residual &amp; McWeeny decoder</p></td>
+<td class="text-left"><p>Logical error rate benchmark vs. standard <code class="docutils literal notranslate"><span class="pre">BP+OSD</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>3. <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code> QCI-GXC</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/python/cudaq_algorithms/grassmann_gxc.py</span></code></p></td>
+<td class="text-left"><p>Riemannian Cayley BFGS orbital pre-optimizer <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">double_factorization</span></code> / <code class="docutils literal notranslate"><span class="pre">chemistry.py</span></code></p></td>
+<td class="text-left"><p>Exact energy match vs. <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code> on <span class="math notranslate nohighlight">\(\mathrm{H}_2\)</span>, <span class="math notranslate nohighlight">\(\mathrm{LiH}\)</span>, <span class="math notranslate nohighlight">\(\mathrm{H}_2\mathrm{O}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>4. <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code> Kernels</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/cudaq-algorithms/python/cudaq_algorithms/stateprep/hcb_spa.py</span></code></p></td>
+<td class="text-left"><p>Native <code class="docutils literal notranslate"><span class="pre">cudaq.exp_pauli</span></code> <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> ansatz, Givens rotations, QFIM <code class="docutils literal notranslate"><span class="pre">QNG</span></code></p></td>
+<td class="text-left"><p>Agreement to <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span> with <code class="docutils literal notranslate"><span class="pre">signals</span></code> backend; GPU vs. CPU scaling report</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html" title="Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, &amp; Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater" >previous</a></li>
+        <li><a href="quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html" title="Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

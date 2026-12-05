@@ -607,8 +607,8 @@ window.runMermaid = runMermaid;</script>
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="holographic-gr-mathbb-c-2-4-depth-recovery-and-convergent-multi-beam-volumetric-imaging-plucker-axial-variance-inversion-perspective-range-tomography-and-self-calibrating-phase-conjugation-in-lean-4">
-<span id="grassmannian-holographic-imaging-depth-recovery-paper"></span><h1>Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Depth Recovery and Convergent Multi-Beam Volumetric Imaging: Plücker Axial Variance Inversion, Perspective Range Tomography, and Self-Calibrating Phase Conjugation in Lean 4<a class="headerlink" href="#holographic-gr-mathbb-c-2-4-depth-recovery-and-convergent-multi-beam-volumetric-imaging-plucker-axial-variance-inversion-perspective-range-tomography-and-self-calibrating-phase-conjugation-in-lean-4" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-holographic-imaging-depth-recovery-paper">
+<span id="holographic-gr-mathbb-c-2-4-depth-recovery-and-convergent-multi-beam-volumetric-imaging-plucker-axial-variance-inversion-perspective-range-tomography-and-self-calibrating-phase-conjugation-in-lean-4"></span><span id="holographic--depth-recovery-and-convergent-multi-beam-volumetric-imaging-plücker-axial-variance-inversion-perspective-range-tomography-and-self-calibrating-phase-conjugation-in-lean-4"></span><h1>Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Depth Recovery and Convergent Multi-Beam Volumetric Imaging: Plücker Axial Variance Inversion, Perspective Range Tomography, and Self-Calibrating Phase Conjugation in Lean 4<a class="headerlink" href="#grassmannian-holographic-imaging-depth-recovery-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -649,17 +649,13 @@ window.runMermaid = runMermaid;</script>
 <li><p><strong>Exact Plücker Inversion of the Unseen 3rd Principal Variance <span class="math notranslate nohighlight">\(\sigma_3^2\)</span> (<code class="docutils literal notranslate"><span class="pre">recoverDepthVarianceSq</span></code>)</strong>:
 By encoding the lateral-to-axial variance anisotropy <span class="math notranslate nohighlight">\(\delta_{\mathrm{depth}} = \frac{(\sigma_1^2 + \sigma_2^2) - \sigma_3^2}{(\sigma_1^2 + \sigma_2^2) + \sigma_3^2} \in (-1, 1)\)</span> into a complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> twistor matrix <span class="math notranslate nohighlight">\(M_{\mathrm{depth}} = \operatorname{ddfThermalGr24Matrix}(\delta_{\mathrm{depth}}, \theta_z)\)</span> (measured experimentally via dual-plane defocus homodyne in <code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code>, off-axis digital holography quadratures, or dispersive phase-fingerprint channels in <code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>), the ratio of the two uncrossed <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker channel intensities is <span class="math notranslate nohighlight">\(R_{\mathrm{depth}} = \frac{|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2}{|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2} = \frac{\sigma_1^2 + \sigma_2^2}{\sigma_3^2}\)</span>. Combining <span class="math notranslate nohighlight">\(R_{\mathrm{depth}}\)</span> with the 2D screen trace <span class="math notranslate nohighlight">\(\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} = \sigma_1^2 + \sigma_2^2\)</span> reconstructs in closed form:</p>
 <div class="math notranslate nohighlight">
-\[
-   \sigma_3^2 = \frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{R_{\mathrm{depth}}}, \qquad \operatorname{Tr}\Sigma_{\mathrm{3D}} = \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\!\left(1 + \frac{1}{R_{\mathrm{depth}}}\right), \qquad \det\Sigma_{\mathrm{3D}} = \det\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\,\frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{R_{\mathrm{depth}}},
-   \]</div>
+\[   \sigma_3^2 = \frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{R_{\mathrm{depth}}}, \qquad \operatorname{Tr}\Sigma_{\mathrm{3D}} = \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\!\left(1 + \frac{1}{R_{\mathrm{depth}}}\right), \qquad \det\Sigma_{\mathrm{3D}} = \det\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\,\frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{R_{\mathrm{depth}}},\]</div>
 <p>and recovers the full 3D repulsive core Bohm quantum potential <span class="math notranslate nohighlight">\(Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}) + \frac{\hbar^2}{4m}\frac{R_{\mathrm{depth}}}{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}\)</span>.</p>
 </li>
 <li><p><strong>Depth-Invariant Lateral Fingerprinting &amp; Perspective Range (<span class="math notranslate nohighlight">\(z_c^2\)</span>) Tomography (<code class="docutils literal notranslate"><span class="pre">recoverFocalDepthSq</span></code>)</strong>:
 Under perspective projection <span class="math notranslate nohighlight">\(s = f / z_c\)</span>, the lateral <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> anisotropy <span class="math notranslate nohighlight">\(\frac{\sigma_{1,\mathrm{persp}}^2 - \sigma_{2,\mathrm{persp}}^2}{\sigma_{1,\mathrm{persp}}^2 + \sigma_{2,\mathrm{persp}}^2} = \frac{\sigma_1^2 - \sigma_2^2}{\sigma_1^2 + \sigma_2^2}\)</span> is strictly independent of <span class="math notranslate nohighlight">\(z_c\)</span>, enabling range-free shape classification, while the focal depth <span class="math notranslate nohighlight">\(z_c^2\)</span> is recovered from the trace ratio or 2D Bohm potential ratio:</p>
 <div class="math notranslate nohighlight">
-\[
-   z_c^2 = f^2\,\frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{persp}}} = f^2\,\frac{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{persp}})}{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}})}.
-   \]</div>
+\[   z_c^2 = f^2\,\frac{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}}{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{persp}}} = f^2\,\frac{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{persp}})}{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}})}.\]</div>
 </li>
 <li><p><strong>Convergent Multi-Beam Confocal Axial Precision Compression (<code class="docutils literal notranslate"><span class="pre">convergentCrossedAxialPrecision</span></code>)</strong>:
 Connecting our formalization to the convergent holography discussions in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/docs/chats/IQ-Sampling-for-Signal-Phase.myst.md#L9073-L9300">docs/chats/IQ-Sampling-for-Signal-Phase.myst.md</a> and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/docs/chats/CNT%20Bandgap%20Creation%20with%20Lignin%20Vitrimer%20.myst.md#L5320">docs/chats/CNT Bandgap Creation with Lignin Vitrimer .myst.md</a>, we prove that crossing orthogonal convergent Gaussian beams with transverse waist <span class="math notranslate nohighlight">\(\sigma_\perp\)</span> and elongated axial Rayleigh depth <span class="math notranslate nohighlight">\(\sigma_\parallel &gt; \sigma_\perp\)</span> sums their inverse-covariance precisions (<span class="math notranslate nohighlight">\(\tau_{z,\mathrm{conv}} = \sigma_\parallel^{-2} + \sigma_\perp^{-2} &gt; 2\sigma_\parallel^{-2}\)</span>), eliminating the single-beam axial depth-of-focus bottleneck while synchronous <span class="math notranslate nohighlight">\(N_{\mathrm{beam}}\)</span> phase locking boosts coherent focal intensity by <span class="math notranslate nohighlight">\((N_{\mathrm{beam}} A_0)^2 = N_{\mathrm{beam}}(N_{\mathrm{beam}} A_0^2)\)</span>.</p></li>
@@ -669,9 +665,9 @@ We formalize how opposite-mask pilot-tone phase conjugation cancels thermal/mech
 </section>
 <hr class="docutils" />
 <section id="the-axial-depth-bottleneck-in-2d-projection-imaging-and-how-gr-mathbb-c-2-4-solves-it">
-<h2>1. The Axial Depth Bottleneck in 2D Projection Imaging and How <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Solves It<a class="headerlink" href="#the-axial-depth-bottleneck-in-2d-projection-imaging-and-how-gr-mathbb-c-2-4-solves-it" title="Link to this heading">¶</a></h2>
+<span id="1-the-axial-depth-bottleneck-in-2d-projection-imaging-and-how--solves-it"></span><h2>1. The Axial Depth Bottleneck in 2D Projection Imaging and How <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Solves It<a class="headerlink" href="#the-axial-depth-bottleneck-in-2d-projection-imaging-and-how-gr-mathbb-c-2-4-solves-it" title="Link to this heading">¶</a></h2>
 <section id="why-standard-2d-projections-lose-sigma-3-2-and-entangle-z-c">
-<h3>1.1 Why Standard 2D Projections Lose <span class="math notranslate nohighlight">\(\sigma_3^2\)</span> and Entangle <span class="math notranslate nohighlight">\(z_c\)</span><a class="headerlink" href="#why-standard-2d-projections-lose-sigma-3-2-and-entangle-z-c" title="Link to this heading">¶</a></h3>
+<span id="11-why-standard-2d-projections-lose--and-entangle-"></span><h3>1.1 Why Standard 2D Projections Lose <span class="math notranslate nohighlight">\(\sigma_3^2\)</span> and Entangle <span class="math notranslate nohighlight">\(z_c\)</span><a class="headerlink" href="#why-standard-2d-projections-lose-sigma-3-2-and-entangle-z-c" title="Link to this heading">¶</a></h3>
 <p>Consider a 3D volumetric Gaussian feature <code class="docutils literal notranslate"><span class="pre">splat</span> <span class="pre">:</span> <span class="pre">NormedTensorGaussianSplat3D</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5225-L5240">…/src/signals/Signals/DDF.lean</a>) centered at <span class="math notranslate nohighlight">\((x_c, y_c, z_c)\)</span> with principal variances <span class="math notranslate nohighlight">\((\sigma_1^2, \sigma_2^2, \sigma_3^2)\)</span>. When imaged onto a 2D detector plane <span class="math notranslate nohighlight">\((x, y)\)</span>:</p>
 <ol class="arabic">
 <li><p><strong>Orthographic X-Ray / Radon Marginal Projection (<code class="docutils literal notranslate"><span class="pre">projectOrthographic2D</span></code>)</strong>:
@@ -679,15 +675,13 @@ Integrating along the beam axis <span class="math notranslate nohighlight">\(z\)
 <li><p><strong>Perspective Pinhole / EWA Projection (<code class="docutils literal notranslate"><span class="pre">projectPerspective2D</span></code>)</strong>:
 Projecting from bulk depth <span class="math notranslate nohighlight">\(z_c &gt; 0\)</span> through focal length <span class="math notranslate nohighlight">\(f &gt; 0\)</span> scales the screen coordinates and lateral widths by <span class="math notranslate nohighlight">\(s = f / z_c\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \sigma_{1,\mathrm{persp}} = \frac{f}{z_c}\,\sigma_1, \qquad \sigma_{2,\mathrm{persp}} = \frac{f}{z_c}\,\sigma_2.
-   \]</div>
+\[   \sigma_{1,\mathrm{persp}} = \frac{f}{z_c}\,\sigma_1, \qquad \sigma_{2,\mathrm{persp}} = \frac{f}{z_c}\,\sigma_2.\]</div>
 <p>A small object close to the lens (<span class="math notranslate nohighlight">\(z_c\)</span> small) and a large object far from the lens (<span class="math notranslate nohighlight">\(z_c\)</span> large) produce identical 2D screen widths unless an independent depth channel is available.</p>
 </li>
 </ol>
 </section>
 <section id="dual-twistor-gr-mathbb-c-2-4-times-gr-mathbb-c-2-4-encoding-of-a-3d-voxel">
-<h3>1.2 Dual-Twistor <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4) \times Gr_{\mathbb{C}}(2,4)\)</span> Encoding of a 3D Voxel<a class="headerlink" href="#dual-twistor-gr-mathbb-c-2-4-times-gr-mathbb-c-2-4-encoding-of-a-3d-voxel" title="Link to this heading">¶</a></h3>
+<span id="12-dual-twistor--encoding-of-a-3d-voxel"></span><h3>1.2 Dual-Twistor <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4) \times Gr_{\mathbb{C}}(2,4)\)</span> Encoding of a 3D Voxel<a class="headerlink" href="#dual-twistor-gr-mathbb-c-2-4-times-gr-mathbb-c-2-4-encoding-of-a-3d-voxel" title="Link to this heading">¶</a></h3>
 <p>The key insight of <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.splitMajor3D_and_holographic_gr24_projection_identities</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5441-L5656">…/src/signals/Signals/DDF.lean</a>) and <code class="docutils literal notranslate"><span class="pre">holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5938-L6065">…/src/signals/Signals/DDF.lean</a>) is that a 3D anisotropic covariance tensor <span class="math notranslate nohighlight">\((\sigma_1^2, \sigma_2^2, \sigma_3^2)\)</span> is completely determined by the 2D lateral trace <span class="math notranslate nohighlight">\(\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} = \sigma_1^2 + \sigma_2^2\)</span> together with <strong>two</strong> complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> twistor matrices:</p>
 <pre  class="mermaid">
         flowchart LR
@@ -715,22 +709,16 @@ Projecting from bulk depth <span class="math notranslate nohighlight">\(z_c &gt;
 <li><p><strong>Lateral <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Channel (<span class="math notranslate nohighlight">\(M_{\mathrm{lat}}\)</span>)</strong>:
 Encodes the in-plane principal variance asymmetry:</p>
 <div class="math notranslate nohighlight">
-\[
-   \delta_{\mathrm{lat}} = \frac{\sigma_1^2 - \sigma_2^2}{\sigma_1^2 + \sigma_2^2} = \frac{\sigma_{1,\mathrm{persp}}^2 - \sigma_{2,\mathrm{persp}}^2}{\sigma_{1,\mathrm{persp}}^2 + \sigma_{2,\mathrm{persp}}^2} \in (-1, 1).
-   \]</div>
+\[   \delta_{\mathrm{lat}} = \frac{\sigma_1^2 - \sigma_2^2}{\sigma_1^2 + \sigma_2^2} = \frac{\sigma_{1,\mathrm{persp}}^2 - \sigma_{2,\mathrm{persp}}^2}{\sigma_{1,\mathrm{persp}}^2 + \sigma_{2,\mathrm{persp}}^2} \in (-1, 1).\]</div>
 <p>Because <span class="math notranslate nohighlight">\((f/z_c)^2\)</span> cancels identically between numerator and denominator (<code class="docutils literal notranslate"><span class="pre">h_depth_inv</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5596-L5611">…/src/signals/Signals/DDF.lean</a>), <span class="math notranslate nohighlight">\(\delta_{\mathrm{lat}}\)</span> is an <strong>exact projective depth invariant</strong>: a 2D sensor immediately reads out the intrinsic lateral eccentricity of the 3D feature at any unknown depth <span class="math notranslate nohighlight">\(z_c &gt; 0\)</span>.</p>
 </li>
 <li><p><strong>Holographic Depth <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Channel (<span class="math notranslate nohighlight">\(M_{\mathrm{depth}}\)</span>)</strong>:
 Encodes the lateral-to-axial variance balance (<code class="docutils literal notranslate"><span class="pre">holographicDepthAnisotropy</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5386-L5391">…/src/signals/Signals/DDF.lean</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \delta_{\mathrm{depth}} = \frac{(\sigma_1^2 + \sigma_2^2) - \sigma_3^2}{(\sigma_1^2 + \sigma_2^2) + \sigma_3^2} \in (-1, 1), \qquad M_{\mathrm{depth}} = \operatorname{ddfThermalGr24Matrix}(\delta_{\mathrm{depth}}, \theta_z).
-   \]</div>
+\[   \delta_{\mathrm{depth}} = \frac{(\sigma_1^2 + \sigma_2^2) - \sigma_3^2}{(\sigma_1^2 + \sigma_2^2) + \sigma_3^2} \in (-1, 1), \qquad M_{\mathrm{depth}} = \operatorname{ddfThermalGr24Matrix}(\delta_{\mathrm{depth}}, \theta_z).\]</div>
 <p>Evaluating the two uncrossed <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker channel intensities <span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2 = 1 + \delta_{\mathrm{depth}}\)</span> and <span class="math notranslate nohighlight">\(|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2 = 1 - \delta_{\mathrm{depth}}\)</span> yields the <strong>Plücker Depth Ratio</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   R_{\mathrm{depth}} := \frac{|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2}{|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2} = \frac{1 + \delta_{\mathrm{depth}}}{1 - \delta_{\mathrm{depth}}} = \frac{\sigma_1^2 + \sigma_2^2}{\sigma_3^2}.
-   \]</div>
+\[   R_{\mathrm{depth}} := \frac{|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2}{|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2} = \frac{1 + \delta_{\mathrm{depth}}}{1 - \delta_{\mathrm{depth}}} = \frac{\sigma_1^2 + \sigma_2^2}{\sigma_3^2}.\]</div>
 </li>
 <li><p><strong>Physical Realization of the Depth Channel <span class="math notranslate nohighlight">\(M_{\mathrm{depth}}\)</span> in Optical, Holographic, and X-Ray Imaging</strong>:
 How does a physical imaging instrument measure <span class="math notranslate nohighlight">\(R_{\mathrm{depth}}\)</span> or <span class="math notranslate nohighlight">\(\delta_{\mathrm{depth}}\)</span>?</p>
@@ -743,7 +731,7 @@ How does a physical imaging instrument measure <span class="math notranslate noh
 </ol>
 </section>
 <section id="direct-higher-rank-gr-mathbb-c-3-6-gr-mathbb-c-3-n-volumetric-splat-imaging-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities">
-<h3>1.3 Direct Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> / <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, n)\)</span> Volumetric Splat Imaging (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_volumetric_imaging_and_plucker_identities</span></code>)<a class="headerlink" href="#direct-higher-rank-gr-mathbb-c-3-6-gr-mathbb-c-3-n-volumetric-splat-imaging-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities" title="Link to this heading">¶</a></h3>
+<span id="13-direct-higher-rank----volumetric-splat-imaging-normedtensorgaussiansplat3dgr36_volumetric_imaging_and_plucker_identities"></span><h3>1.3 Direct Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> / <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, n)\)</span> Volumetric Splat Imaging (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_volumetric_imaging_and_plucker_identities</span></code>)<a class="headerlink" href="#direct-higher-rank-gr-mathbb-c-3-6-gr-mathbb-c-3-n-volumetric-splat-imaging-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities" title="Link to this heading">¶</a></h3>
 <p>Rather than factoring a 3D voxel into two rank-2 <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> projections (<span class="math notranslate nohighlight">\(M_{\mathrm{lat}}, M_{\mathrm{depth}}\)</span>), we can embed all three principal axes <span class="math notranslate nohighlight">\((\sigma_1 e^{i\phi_1}, \sigma_2 e^{i\phi_2}, \sigma_3 e^{i\phi_3})\)</span>—or the 3-element Debye–Wolf focal electric field <span class="math notranslate nohighlight">\((E_x, E_y, E_z)^T \in \mathbb{C}^3\)</span>—directly into the self-dual rank-3 complex Grassmannian <strong><span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36TwistorMatrix</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L6095-L6308">…/src/signals/Signals/DDF.lean</a>; see the full companion paper <a class="reference internal" href="grassmannian-vectorial-longitudinal-polarization-paper.html"><span class="std std-doc">grassmannian-vectorial-longitudinal-polarization-paper.md</span></a>). Theorem <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_volumetric_imaging_and_plucker_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">&quot;thm:signals-ddf-gr36-volumetric-imaging-identities&quot;]</span></code>) proves that the <span class="math notranslate nohighlight">\(3 \times 3\)</span> complex Plücker minors <span class="math notranslate nohighlight">\(\Delta_{abc}^{\mathbb{C}}(M_3)\)</span> (<code class="docutils literal notranslate"><span class="pre">complexThreeRowMinor</span></code>) directly yield:</p>
 <ul class="simple">
 <li><p><strong>All three 1D principal variances</strong>: <span class="math notranslate nohighlight">\(|\Delta_{045}^{\mathbb{C}}|^2 = \sigma_1^2\)</span>, <span class="math notranslate nohighlight">\(|\Delta_{315}^{\mathbb{C}}|^2 = \sigma_2^2\)</span>, <span class="math notranslate nohighlight">\(|\Delta_{342}^{\mathbb{C}}|^2 = \sigma_3^2\)</span>,</p></li>
@@ -756,7 +744,7 @@ How does a physical imaging instrument measure <span class="math notranslate noh
 </section>
 <hr class="docutils" />
 <section id="synthesis-with-our-convergent-holography-discussions-in-docs-chats">
-<h2>2. Synthesis with Our Convergent Holography Discussions in <code class="docutils literal notranslate"><span class="pre">docs/chats/</span></code><a class="headerlink" href="#synthesis-with-our-convergent-holography-discussions-in-docs-chats" title="Link to this heading">¶</a></h2>
+<span id="2-synthesis-with-our-convergent-holography-discussions-in-docschats"></span><h2>2. Synthesis with Our Convergent Holography Discussions in <code class="docutils literal notranslate"><span class="pre">docs/chats/</span></code><a class="headerlink" href="#synthesis-with-our-convergent-holography-discussions-in-docs-chats" title="Link to this heading">¶</a></h2>
 <p>Across the research chat corpus, convergent multi-beam holography was developed to overcome the serial scanning bottleneck and axial depth-of-focus limits of single-beam lithography and imaging. Below we map each chat-derived concept to its verified mathematical counterpart in <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> and its falsifiable boundary contract in <code class="docutils literal notranslate"><span class="pre">Signals.Antennas</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>:</p>
 <table class="docutils align-default">
 <thead>
@@ -797,73 +785,55 @@ How does a physical imaging instrument measure <span class="math notranslate noh
 </section>
 <hr class="docutils" />
 <section id="formal-theorems-machine-checked-lean-4-verification">
-<h2>3. Formal Theorems &amp; Machine-Checked Lean 4 Verification<a class="headerlink" href="#formal-theorems-machine-checked-lean-4-verification" title="Link to this heading">¶</a></h2>
+<span id="3-formal-theorems--machine-checked-lean-4-verification"></span><h2>3. Formal Theorems &amp; Machine-Checked Lean 4 Verification<a class="headerlink" href="#formal-theorems-machine-checked-lean-4-verification" title="Link to this heading">¶</a></h2>
 <section id="summary-of-the-11-laws-in-normedtensorgaussiansplat3d-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities">
-<h3>3.1 Summary of the 11 Laws in <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code><a class="headerlink" href="#summary-of-the-11-laws-in-normedtensorgaussiansplat3d-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities" title="Link to this heading">¶</a></h3>
+<span id="31-summary-of-the-11-laws-in-normedtensorgaussiansplat3dholographic_gr24_imaging_depth_recovery_and_convergent_beam_identities"></span><h3>3.1 Summary of the 11 Laws in <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code><a class="headerlink" href="#summary-of-the-11-laws-in-normedtensorgaussiansplat3d-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities" title="Link to this heading">¶</a></h3>
 <p>In <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5938-L6065">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-holographic-gr24-imaging-depth-recovery</span></code>), we prove for any <code class="docutils literal notranslate"><span class="pre">splat</span> <span class="pre">:</span> <span class="pre">NormedTensorGaussianSplat3D</span></code> with <span class="math notranslate nohighlight">\(z_c &gt; 0\)</span>, focal scale <span class="math notranslate nohighlight">\(f &gt; 0\)</span>, <span class="math notranslate nohighlight">\(m &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\hbar \ne 0\)</span>, transverse waist <span class="math notranslate nohighlight">\(0 &lt; \sigma_\perp &lt; \sigma_\parallel\)</span>, beam count <span class="math notranslate nohighlight">\(N_{\mathrm{beam}} &gt; 1\)</span>, and per-beam amplitude <span class="math notranslate nohighlight">\(A_0 &gt; 0\)</span>:</p>
 <ol class="arabic">
 <li><p><strong>Exact 3rd Principal Variance Inversion</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{recoverDepthVarianceSq}\bigl(\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}},\, R_{\mathrm{depth}}\bigr) = \frac{\sigma_1^2 + \sigma_2^2}{\left(\frac{|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2}{|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2}\right)} = \sigma_3^2.
-   \]</div>
+\[   \operatorname{recoverDepthVarianceSq}\bigl(\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}},\, R_{\mathrm{depth}}\bigr) = \frac{\sigma_1^2 + \sigma_2^2}{\left(\frac{|w_A^{\mathbb{C}}(M_{\mathrm{depth}})|^2}{|w_B^{\mathbb{C}}(M_{\mathrm{depth}})|^2}\right)} = \sigma_3^2.\]</div>
 </li>
 <li><p><strong>Exact 3D Covariance Trace Reconstruction</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} + \sigma_{3,\mathrm{rec}}^2 = \sigma_1^2 + \sigma_2^2 + \sigma_3^2 = \operatorname{Tr}\Sigma_{\mathrm{3D}}.
-   \]</div>
+\[   \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} + \sigma_{3,\mathrm{rec}}^2 = \sigma_1^2 + \sigma_2^2 + \sigma_3^2 = \operatorname{Tr}\Sigma_{\mathrm{3D}}.\]</div>
 </li>
 <li><p><strong>Exact 3D Covariance Determinant (Volume) Reconstruction</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \det\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} \cdot \sigma_{3,\mathrm{rec}}^2 = (\sigma_1^2\sigma_2^2)\sigma_3^2 = \det\Sigma_{\mathrm{3D}}.
-   \]</div>
+\[   \det\Sigma_{\mathrm{2D}}^{\mathrm{ortho}} \cdot \sigma_{3,\mathrm{rec}}^2 = (\sigma_1^2\sigma_2^2)\sigma_3^2 = \det\Sigma_{\mathrm{3D}}.\]</div>
 </li>
 <li><p><strong>Exact 3D Core Bohm Quantum Potential Reconstruction from 2D Screen Data</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   Q_{\mathrm{core,2D}}\bigl(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\bigr) + \frac{\hbar^2}{4m}\frac{R_{\mathrm{depth}}}{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}} = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2} + \frac{1}{\sigma_3^2}\right) = Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}).
-   \]</div>
+\[   Q_{\mathrm{core,2D}}\bigl(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}\bigr) + \frac{\hbar^2}{4m}\frac{R_{\mathrm{depth}}}{\operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}}} = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2} + \frac{1}{\sigma_3^2}\right) = Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}).\]</div>
 </li>
 <li><p><strong>Exact Focal-Depth Squared (<span class="math notranslate nohighlight">\(z_c^2\)</span>) Tomography from 2D Screen Traces</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{recoverFocalDepthSq}\bigl(f,\, \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}},\, \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{persp}}\bigr) = f^2\,\frac{\sigma_1^2 + \sigma_2^2}{(f/z_c)^2(\sigma_1^2 + \sigma_2^2)} = z_c^2.
-   \]</div>
+\[   \operatorname{recoverFocalDepthSq}\bigl(f,\, \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{ortho}},\, \operatorname{Tr}\Sigma_{\mathrm{2D}}^{\mathrm{persp}}\bigr) = f^2\,\frac{\sigma_1^2 + \sigma_2^2}{(f/z_c)^2(\sigma_1^2 + \sigma_2^2)} = z_c^2.\]</div>
 </li>
 <li><p><strong>Exact Focal-Depth Squared (<span class="math notranslate nohighlight">\(z_c^2\)</span>) Tomography from 2D Core Bohm Potentials</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   f^2\,\frac{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{persp}})}{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}})} = z_c^2.
-   \]</div>
+\[   f^2\,\frac{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{persp}})}{Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}^{\mathrm{ortho}})} = z_c^2.\]</div>
 </li>
 <li><p><strong>Collinear Two-Beam vs. Single-Beam Axial Precision</strong>:
 $<span class="math notranslate nohighlight">\(\frac{1}{\sigma_\parallel^2} &lt; \frac{2}{\sigma_\parallel^2}.\)</span>$</p></li>
 <li><p><strong>Crossed Orthogonal Convergent-Beam Confocal Axial Precision Boost</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \frac{2}{\sigma_\parallel^2} &lt; \frac{1}{\sigma_\parallel^2} + \frac{1}{\sigma_\perp^2} = \operatorname{convergentCrossedAxialPrecision}(\sigma_\perp, \sigma_\parallel).
-   \]</div>
+\[   \frac{2}{\sigma_\parallel^2} &lt; \frac{1}{\sigma_\parallel^2} + \frac{1}{\sigma_\perp^2} = \operatorname{convergentCrossedAxialPrecision}(\sigma_\perp, \sigma_\parallel).\]</div>
 </li>
 <li><p><strong>Synchronous <span class="math notranslate nohighlight">\(N\)</span>-Beam Coherent vs. Incoherent Focal Intensity Ratio</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   (N_{\mathrm{beam}}\,A_0)^2 = N_{\mathrm{beam}} \cdot \bigl(N_{\mathrm{beam}}\,A_0^2\bigr).
-   \]</div>
+\[   (N_{\mathrm{beam}}\,A_0)^2 = N_{\mathrm{beam}} \cdot \bigl(N_{\mathrm{beam}}\,A_0^2\bigr).\]</div>
 </li>
 <li><p><strong>Strict Coherent Multi-Beam Focal Intensity Gain (<span class="math notranslate nohighlight">\(N_{\mathrm{beam}} &gt; 1\)</span>)</strong>:
 $<span class="math notranslate nohighlight">\(N_{\mathrm{beam}}\,A_0^2 &lt; (N_{\mathrm{beam}}\,A_0)^2.\)</span>$</p></li>
 <li><p><strong>Self-Calibrating Pilot-Tone Phase-Conjugate Aberration Cancellation</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-    \operatorname{ddfThermalGr24Matrix}(\delta_{\mathrm{depth}},\, \theta_z + \phi_{\mathrm{err}} - \phi_{\mathrm{err}}) = M_{\mathrm{depth}}.
-    \]</div>
+\[    \operatorname{ddfThermalGr24Matrix}(\delta_{\mathrm{depth}},\, \theta_z + \phi_{\mathrm{err}} - \phi_{\mathrm{err}}) = M_{\mathrm{depth}}.\]</div>
 </li>
 </ol>
 </section>
 <section id="self-contained-machine-checked-lean-4-proof-block">
-<h3>3.2 Self-Contained Machine-Checked Lean 4 Proof Block<a class="headerlink" href="#self-contained-machine-checked-lean-4-proof-block" title="Link to this heading">¶</a></h3>
+<span id="32-self-contained-machine-checked-lean-4-proof-block"></span><h3>3.2 Self-Contained Machine-Checked Lean 4 Proof Block<a class="headerlink" href="#self-contained-machine-checked-lean-4-proof-block" title="Link to this heading">¶</a></h3>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Signals</span>
 <span class="kn">import</span><span class="w"> </span><span class="n">SignalsPending</span>
 
@@ -912,7 +882,7 @@ $<span class="math notranslate nohighlight">\(N_{\mathrm{beam}}\,A_0^2 &lt; (N_{
 </section>
 <hr class="docutils" />
 <section id="practical-imaging-workflows-falsifiable-validation-protocol">
-<h2>4. Practical Imaging Workflows &amp; Falsifiable Validation Protocol<a class="headerlink" href="#practical-imaging-workflows-falsifiable-validation-protocol" title="Link to this heading">¶</a></h2>
+<span id="4-practical-imaging-workflows--falsifiable-validation-protocol"></span><h2>4. Practical Imaging Workflows &amp; Falsifiable Validation Protocol<a class="headerlink" href="#practical-imaging-workflows-falsifiable-validation-protocol" title="Link to this heading">¶</a></h2>
 <p>To apply Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Depth Recovery in real laboratory and clinical/industrial imaging pipelines while respecting the verification boundaries in <a class="reference internal" href="flat-light-proca-nlig-validation-plan.html"><span class="std std-doc">flat-light-proca-nlig-validation-plan.md</span></a> and <a class="reference internal" href="dispersive-homodyne-plan.html"><span class="std std-doc">dispersive-homodyne-plan.md</span></a>:</p>
 <ol class="arabic simple">
 <li><p><strong>Step 1 — 2D Lateral Gaussian Splat Fitting &amp; Depth-Invariant Classification</strong>:
@@ -1064,7 +1034,7 @@ In <a class="reference internal" href="grassmannian-multispectral-hubble-medical
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

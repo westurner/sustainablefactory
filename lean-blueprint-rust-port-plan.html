@@ -274,9 +274,9 @@ entirely when inputs are unchanged and streaming build output to
 </ul>
 </section>
 <section id="root-cause-diagnosis-and-remediation-of-signals-api-plastex-bottlenecks-2026-11-11">
-<h2>Root-Cause Diagnosis and Remediation of <code class="docutils literal notranslate"><span class="pre">signals-api</span></code> / <code class="docutils literal notranslate"><span class="pre">plasTeX</span></code> Bottlenecks (2026-11-11)<a class="headerlink" href="#root-cause-diagnosis-and-remediation-of-signals-api-plastex-bottlenecks-2026-11-11" title="Link to this heading">¶</a></h2>
+<span id="root-cause-diagnosis-and-remediation-of-signals-api--plastex-bottlenecks-2026-11-11"></span><h2>Root-Cause Diagnosis and Remediation of <code class="docutils literal notranslate"><span class="pre">signals-api</span></code> / <code class="docutils literal notranslate"><span class="pre">plasTeX</span></code> Bottlenecks (2026-11-11)<a class="headerlink" href="#root-cause-diagnosis-and-remediation-of-signals-api-plastex-bottlenecks-2026-11-11" title="Link to this heading">¶</a></h2>
 <section id="why-plastex-repeatedly-printed-sect0002-html-and-warning-using-default-renderer-for-active">
-<h3>1. Why <code class="docutils literal notranslate"><span class="pre">plasTeX</span></code> Repeatedly Printed <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">sect0002.html</span> <span class="pre">]</span></code> and <code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">Using</span> <span class="pre">default</span> <span class="pre">renderer</span> <span class="pre">for</span> <span class="pre">active::&amp;</span></code><a class="headerlink" href="#why-plastex-repeatedly-printed-sect0002-html-and-warning-using-default-renderer-for-active" title="Link to this heading">¶</a></h3>
+<span id="1-why-plastex-repeatedly-printed--sect0002html--and-warning-using-default-renderer-for-active"></span><h3>1. Why <code class="docutils literal notranslate"><span class="pre">plasTeX</span></code> Repeatedly Printed <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">sect0002.html</span> <span class="pre">]</span></code> and <code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">Using</span> <span class="pre">default</span> <span class="pre">renderer</span> <span class="pre">for</span> <span class="pre">active::&amp;</span></code><a class="headerlink" href="#why-plastex-repeatedly-printed-sect0002-html-and-warning-using-default-renderer-for-active" title="Link to this heading">¶</a></h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">split-level</span> <span class="pre">=</span> <span class="pre">0</span></code> in <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/plastex.cfg</span></code>, the single
 <code class="docutils literal notranslate"><span class="pre">\chapter{Signals</span> <span class="pre">Lean</span> <span class="pre">library}</span></code> in <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/content.tex</span></code>
 should emit only <code class="docutils literal notranslate"><span class="pre">index.html</span></code>, <code class="docutils literal notranslate"><span class="pre">sect0001.html</span></code> (containing Sections <code class="docutils literal notranslate"><span class="pre">1.1</span></code>–<code class="docutils literal notranslate"><span class="pre">1.9</span></code>
@@ -321,7 +321,7 @@ are completely eliminated, and <code class="docutils literal notranslate"><span 
 and 1,540 theorem/definition/lemma nodes cleanly.</p>
 </section>
 <section id="why-signals-api-and-blueprint-rebuilt-every-time-and-how-incremental-caching-works">
-<h3>2. Why <code class="docutils literal notranslate"><span class="pre">signals-api</span></code> and <code class="docutils literal notranslate"><span class="pre">blueprint</span></code> Rebuilt Every Time (and How Incremental Caching Works)<a class="headerlink" href="#why-signals-api-and-blueprint-rebuilt-every-time-and-how-incremental-caching-works" title="Link to this heading">¶</a></h3>
+<span id="2-why-signals-api-and-blueprint-rebuilt-every-time-and-how-incremental-caching-works"></span><h3>2. Why <code class="docutils literal notranslate"><span class="pre">signals-api</span></code> and <code class="docutils literal notranslate"><span class="pre">blueprint</span></code> Rebuilt Every Time (and How Incremental Caching Works)<a class="headerlink" href="#why-signals-api-and-blueprint-rebuilt-every-time-and-how-incremental-caching-works" title="Link to this heading">¶</a></h3>
 <p>Four separate issues caused every <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code> or <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">src/signals</span> <span class="pre">blueprint</span></code>
 run to rebuild from scratch:</p>
 <ol class="arabic simple">
@@ -481,7 +481,7 @@ diagnostics.</p></li>
 </ul>
 </section>
 <section id="phase-2-5-optional-lean-lsp-semantic-enrichment">
-<h3>Phase 2.5: Optional Lean LSP Semantic Enrichment<a class="headerlink" href="#phase-2-5-optional-lean-lsp-semantic-enrichment" title="Link to this heading">¶</a></h3>
+<span id="phase-25-optional-lean-lsp-semantic-enrichment"></span><h3>Phase 2.5: Optional Lean LSP Semantic Enrichment<a class="headerlink" href="#phase-2-5-optional-lean-lsp-semantic-enrichment" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Reuse dsport’s planned <code class="docutils literal notranslate"><span class="pre">SourceLspClient</span></code> and source-provider boundary rather
 than creating a blueprint-specific LSP process manager. Start with its
@@ -535,7 +535,7 @@ unsupported schema versions instead of dropping fields.</p></li>
 </ul>
 </section>
 <section id="phase-4-sphinxdocrs-blueprint-api-extension-with-incremental-sqlite-json-caching">
-<h3>Phase 4: Sphinxdocrs Blueprint &amp; API Extension (with Incremental SQLite + JSON Caching)<a class="headerlink" href="#phase-4-sphinxdocrs-blueprint-api-extension-with-incremental-sqlite-json-caching" title="Link to this heading">¶</a></h3>
+<span id="phase-4-sphinxdocrs-blueprint--api-extension-with-incremental-sqlite--json-caching"></span><h3>Phase 4: Sphinxdocrs Blueprint &amp; API Extension (with Incremental SQLite + JSON Caching)<a class="headerlink" href="#phase-4-sphinxdocrs-blueprint-api-extension-with-incremental-sqlite-json-caching" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Add a Rust crate/module (<code class="docutils literal notranslate"><span class="pre">sphinxdocrs::blueprint</span></code> and PyO3 wrapper
 <code class="docutils literal notranslate"><span class="pre">sphinxcontrib_lean_blueprint_rs</span></code>) that consumes <strong>both</strong> LeanArchitect’s
@@ -674,7 +674,7 @@ single dependency edge; do not begin with a whole-library rewrite.</p></li>
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

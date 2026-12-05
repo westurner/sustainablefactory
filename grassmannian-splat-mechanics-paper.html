@@ -256,8 +256,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="normed-tensor-gaussian-splat-mechanics-for-complex-gr-mathbb-c-2-4-twistors-advantages-limitations-webgl2-wasm-practicality-and-unification-across-double-slit-qism-ddf-and-planetary-gravity-in-lean-4">
-<span id="grassmannian-splat-mechanics-paper"></span><h1>Normed Tensor Gaussian Splat Mechanics for Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistors: Advantages, Limitations, WebGL2/WASM Practicality, and Unification Across Double-Slit, QISM, DDF, and Planetary Gravity in Lean 4<a class="headerlink" href="#normed-tensor-gaussian-splat-mechanics-for-complex-gr-mathbb-c-2-4-twistors-advantages-limitations-webgl2-wasm-practicality-and-unification-across-double-slit-qism-ddf-and-planetary-gravity-in-lean-4" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-splat-mechanics-paper">
+<span id="normed-tensor-gaussian-splat-mechanics-for-complex-gr-mathbb-c-2-4-twistors-advantages-limitations-webgl2-wasm-practicality-and-unification-across-double-slit-qism-ddf-and-planetary-gravity-in-lean-4"></span><span id="normed-tensor-gaussian-splat-mechanics-for-complex--twistors-advantages-limitations-webgl2wasm-practicality-and-unification-across-double-slit-qism-ddf-and-planetary-gravity-in-lean-4"></span><h1>Normed Tensor Gaussian Splat Mechanics for Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistors: Advantages, Limitations, WebGL2/WASM Practicality, and Unification Across Double-Slit, QISM, DDF, and Planetary Gravity in Lean 4<a class="headerlink" href="#grassmannian-splat-mechanics-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -303,9 +303,7 @@ A complex 2-plane in twistor space <span class="math notranslate nohighlight">\(
 <li><p><strong>Core Bohm Quantum Potential &amp; Madelung Quantum Pressure Tensor (<code class="docutils literal notranslate"><span class="pre">coreBohmPotential_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumPressureTensor_identities</span></code>)</strong>:
 Because Gaussian splats are <span class="math notranslate nohighlight">\(C^\infty\)</span> smooth with <span class="math notranslate nohighlight">\(\det\Sigma &gt; 0\)</span> and have a spatially constant negative log-density Hessian <span class="math notranslate nohighlight">\(-\partial_i\partial_j \ln G(x,y) = (\Sigma^{-1})_{ij}\)</span>, both the core Bohm quantum potential and the full Madelung quantum pressure tensor <span class="math notranslate nohighlight">\(\Pi_{ij}(x,y) = -\frac{\hbar^2}{4m^2} G(x,y) \partial_i\partial_j \ln G(x,y)\)</span> reduce to pure <span class="math notranslate nohighlight">\(2 \times 2\)</span> precision-matrix algebra:</p>
 <div class="math notranslate nohighlight">
-\[
-   Q_{\mathrm{core}}(\Sigma) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4 m\,\det\Sigma} &gt; 0, \qquad \Pi_{ij}(x, y) = \frac{\hbar^2}{4m^2}\,G(x, y)\,(\Sigma^{-1})_{ij}, \qquad \frac{\Pi_{11}^{\mathrm{DDF}}(x,y)}{\Pi_{22}^{\mathrm{DDF}}(x,y)} = \gamma_\varphi(v)^2,
-   \]</div>
+\[   Q_{\mathrm{core}}(\Sigma) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4 m\,\det\Sigma} &gt; 0, \qquad \Pi_{ij}(x, y) = \frac{\hbar^2}{4m^2}\,G(x, y)\,(\Sigma^{-1})_{ij}, \qquad \frac{\Pi_{11}^{\mathrm{DDF}}(x,y)}{\Pi_{22}^{\mathrm{DDF}}(x,y)} = \gamma_\varphi(v)^2,\]</div>
 <p>preventing <span class="math notranslate nohighlight">\(1/r \to \infty\)</span> point-core singularities in both vortex reconnection and relativistic horizon compression.</p>
 </li>
 <li><p><strong>Justification, Advantages, and Limitations Across All Four Companion Papers</strong>:
@@ -316,35 +314,29 @@ We explain why compiling the physics core to <code class="docutils literal notra
 </section>
 <hr class="docutils" />
 <section id="how-do-normed-tensor-gaussian-splatters-represent-gr-mathbb-c-2-4-twistors">
-<h2>1. How Do Normed Tensor Gaussian Splatters Represent <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistors?<a class="headerlink" href="#how-do-normed-tensor-gaussian-splatters-represent-gr-mathbb-c-2-4-twistors" title="Link to this heading">¶</a></h2>
+<span id="1-how-do-normed-tensor-gaussian-splatters-represent--twistors"></span><h2>1. How Do Normed Tensor Gaussian Splatters Represent <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistors?<a class="headerlink" href="#how-do-normed-tensor-gaussian-splatters-represent-gr-mathbb-c-2-4-twistors" title="Link to this heading">¶</a></h2>
 <section id="from-mathbb-c-4-twistors-and-penrose-incidence-to-gr-mathbb-c-2-4-plucker-channels">
-<h3>1.1 From <span class="math notranslate nohighlight">\(\mathbb{C}^4\)</span> Twistors and Penrose Incidence to <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker Channels<a class="headerlink" href="#from-mathbb-c-4-twistors-and-penrose-incidence-to-gr-mathbb-c-2-4-plucker-channels" title="Link to this heading">¶</a></h3>
+<span id="11-from--twistors-and-penrose-incidence-to--plücker-channels"></span><h3>1.1 From <span class="math notranslate nohighlight">\(\mathbb{C}^4\)</span> Twistors and Penrose Incidence to <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker Channels<a class="headerlink" href="#from-mathbb-c-4-twistors-and-penrose-incidence-to-gr-mathbb-c-2-4-plucker-channels" title="Link to this heading">¶</a></h3>
 <p>In <code class="docutils literal notranslate"><span class="pre">Signals.Geometry</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean#L168-L240">src/signals/Signals/Geometry.lean</a>), a four-component twistor <span class="math notranslate nohighlight">\(Z = (\lambda_\alpha, \mu^{\dot{\alpha}}) \in \mathbb{C}^2 \oplus \mathbb{C}^2 \cong \mathbb{C}^4\)</span> (<code class="docutils literal notranslate"><span class="pre">Twistor</span></code>) is linked to a spacetime coordinate matrix <span class="math notranslate nohighlight">\(x^{\alpha\dot{\alpha}}\)</span> by Penrose’s incidence relation (<code class="docutils literal notranslate"><span class="pre">Twistor.incident</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\mu^{\dot{\alpha}} = -i\,x^{\alpha\dot{\alpha}}\,\lambda_\alpha.
-\]</div>
+\[\mu^{\dot{\alpha}} = -i\,x^{\alpha\dot{\alpha}}\,\lambda_\alpha.\]</div>
 <p>Under a spacetime translation <span class="math notranslate nohighlight">\(x \mapsto x + a\)</span> (<code class="docutils literal notranslate"><span class="pre">Twistor.translate</span></code>, <code class="docutils literal notranslate"><span class="pre">Twistor.translate_incident_iff</span></code>), the primary Weyl spinor <span class="math notranslate nohighlight">\(\lambda_\alpha\)</span> is invariant while <span class="math notranslate nohighlight">\(\mu^{\dot{\alpha}}\)</span> acquires the oscillatory phase shift <span class="math notranslate nohighlight">\(-i a^{\alpha\dot{\alpha}}\lambda_\alpha\)</span>. A complex 2-plane in twistor space is a point in the complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, represented by a <span class="math notranslate nohighlight">\(2 \times 4\)</span> complex matrix <span class="math notranslate nohighlight">\(M_{\mathbb{C}} \in \mathbb{C}^{2 \times 4}\)</span> whose six <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker minors <span class="math notranslate nohighlight">\(\Delta_{ab}^{\mathbb{C}}(M_{\mathbb{C}})\)</span> (<code class="docutils literal notranslate"><span class="pre">complexTwoRowMinor</span></code>) obey the 3-term Plücker identity (<code class="docutils literal notranslate"><span class="pre">complexTwoRowMinor_pluecker</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\underbrace{\Delta_{01}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{23}^{\mathbb{C}}(M_{\mathbb{C}})}_{w_A^{\mathbb{C}}(M_{\mathbb{C}})}
+\[\underbrace{\Delta_{01}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{23}^{\mathbb{C}}(M_{\mathbb{C}})}_{w_A^{\mathbb{C}}(M_{\mathbb{C}})}
 + \underbrace{\Delta_{03}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{12}^{\mathbb{C}}(M_{\mathbb{C}})}_{w_B^{\mathbb{C}}(M_{\mathbb{C}})}
-= \Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}}).
-\]</div>
+= \Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}}).\]</div>
 </section>
 <section id="the-fundamental-critique-why-a-purely-real-gaussian-splat-is-only-half-of-a-twistor">
-<h3>1.2 The Fundamental Critique: Why a Purely Real Gaussian Splat Is Only Half of a Twistor<a class="headerlink" href="#the-fundamental-critique-why-a-purely-real-gaussian-splat-is-only-half-of-a-twistor" title="Link to this heading">¶</a></h3>
+<span id="12-the-fundamental-critique-why-a-purely-real-gaussian-splat-is-only-half-of-a-twistor"></span><h3>1.2 The Fundamental Critique: Why a Purely Real Gaussian Splat Is Only Half of a Twistor<a class="headerlink" href="#the-fundamental-critique-why-a-purely-real-gaussian-splat-is-only-half-of-a-twistor" title="Link to this heading">¶</a></h3>
 <p>A classical 2D anisotropic Gaussian splat (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2445-L2505">src/signals/Signals/DDF.lean</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-G(x, y) = w\,\mathcal{N}(\Sigma)\,\exp\!\left(-\frac{1}{2} Q_\Sigma(x, y)\right), \qquad
+\[G(x, y) = w\,\mathcal{N}(\Sigma)\,\exp\!\left(-\frac{1}{2} Q_\Sigma(x, y)\right), \qquad
 \mathcal{N}(\Sigma) = \frac{1}{2\pi \sigma_1 \sigma_2}, \qquad
-Q_\Sigma(x, y) = \frac{u_1^2}{\sigma_1^2} + \frac{u_2^2}{\sigma_2^2},
-\]</div>
+Q_\Sigma(x, y) = \frac{u_1^2}{\sigma_1^2} + \frac{u_2^2}{\sigma_2^2},\]</div>
 <p>is <strong>strictly positive</strong> (<span class="math notranslate nohighlight">\(G(x, y) &gt; 0\)</span> for <span class="math notranslate nohighlight">\(w &gt; 0\)</span>). If we map <span class="math notranslate nohighlight">\(M_{\mathbb{C}} \in Gr_{\mathbb{C}}(2,4)\)</span> <em>only</em> to its real covariance matrix <span class="math notranslate nohighlight">\(\Sigma = R(\theta)\operatorname{diag}(\sigma_1^2, \sigma_2^2)R(\theta)^T\)</span>, we retain the channel moduli <span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}|^2\)</span> and <span class="math notranslate nohighlight">\(|w_B^{\mathbb{C}}|^2\)</span> but discard the relative Penrose twistor phase <span class="math notranslate nohighlight">\(\Delta\phi = \arg(w_A^{\mathbb{C}}\,\overline{w_B^{\mathbb{C}}})\)</span>. Just like the real positive Grassmannian <span class="math notranslate nohighlight">\(Gr_{\ge 0}(2,4)\)</span> (<code class="docutils literal notranslate"><span class="pre">gr24UnphasedDoubleSlit_onAxis_relative_error_half</span></code>), a sum of positive real Gaussian densities cannot cancel at destructive dark fringes!</p>
 </section>
 <section id="the-dual-layer-solution-covariance-tensor-sigma-complex-plucker-wavepacket-psi-mathrm-splat">
-<h3>1.3 The Dual-Layer Solution: Covariance Tensor <span class="math notranslate nohighlight">\(\Sigma\)</span> + Complex Plücker Wavepacket <span class="math notranslate nohighlight">\(\Psi_{\mathrm{splat}}\)</span><a class="headerlink" href="#the-dual-layer-solution-covariance-tensor-sigma-complex-plucker-wavepacket-psi-mathrm-splat" title="Link to this heading">¶</a></h3>
+<span id="13-the-dual-layer-solution-covariance-tensor---complex-plücker-wavepacket-"></span><h3>1.3 The Dual-Layer Solution: Covariance Tensor <span class="math notranslate nohighlight">\(\Sigma\)</span> + Complex Plücker Wavepacket <span class="math notranslate nohighlight">\(\Psi_{\mathrm{splat}}\)</span><a class="headerlink" href="#the-dual-layer-solution-covariance-tensor-sigma-complex-plucker-wavepacket-psi-mathrm-splat" title="Link to this heading">¶</a></h3>
 <p>To represent <span class="math notranslate nohighlight">\(M_{\mathbb{C}} \in Gr_{\mathbb{C}}(2,4)\)</span> faithfully without losing either <span class="math notranslate nohighlight">\(L^1\)</span> energy conservation or coherent twistor phase interference, <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> formalizes a <strong>dual-layer representation</strong>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>               Complex Twistor 2-Plane M_C ∈ Gr_C(2,4)
      w_A^C = Δ_01^C Δ_23^C = |w_A^C| e^{iϕ_A},  w_B^C = Δ_03^C Δ_12^C = |w_B^C| e^{iϕ_B}
@@ -364,20 +356,14 @@ Q_\Sigma(x, y) = \frac{u_1^2}{\sigma_1^2} + \frac{u_2^2}{\sigma_2^2},
 <li><p><strong>Layer 1 — Covariance Tensor Dictionary (<code class="docutils literal notranslate"><span class="pre">MovingSheath.ddfTensorSplat_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">PlanetaryOrbit.gr24TensorSplat_identities</span></code>)</strong>:
 For canonical <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> twistor matrices with <span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}|^2 = 1 + d_{\mathrm{bary}}\)</span> and <span class="math notranslate nohighlight">\(|w_B^{\mathbb{C}}|^2 = 1 - d_{\mathrm{bary}}\)</span> (<span class="math notranslate nohighlight">\(d_{\mathrm{bary}} \in (-1, 1)\)</span>), setting <span class="math notranslate nohighlight">\(\sigma_1 = \sigma_0\sqrt{1 + d_{\mathrm{bary}}}\)</span> and <span class="math notranslate nohighlight">\(\sigma_2 = \sigma_0\sqrt{1 - d_{\mathrm{bary}}}\)</span> encodes:</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{Tr}\Sigma = 2\sigma_0^2, \qquad \frac{\sigma_1^2 - \sigma_2^2}{2\sigma_0^2} = d_{\mathrm{bary}}, \qquad \det\Sigma = \sigma_0^4(1 - d_{\mathrm{bary}}^2) = \sigma_0^4\,\mathcal{V}^2 = \sigma_0^4\,\gamma_\varphi(v)^{-2} = \sigma_0^4\,\frac{p}{a}.
-   \]</div>
+\[   \operatorname{Tr}\Sigma = 2\sigma_0^2, \qquad \frac{\sigma_1^2 - \sigma_2^2}{2\sigma_0^2} = d_{\mathrm{bary}}, \qquad \det\Sigma = \sigma_0^4(1 - d_{\mathrm{bary}}^2) = \sigma_0^4\,\mathcal{V}^2 = \sigma_0^4\,\gamma_\varphi(v)^{-2} = \sigma_0^4\,\frac{p}{a}.\]</div>
 </li>
 <li><p><strong>Layer 2 — Coherent Twistor Wavepacket &amp; Intensity (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.complexTwistor_representation_identities</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2720-L2840">DDF.lean</a>)</strong>:
 Weighting the square-root Gaussian envelope <span class="math notranslate nohighlight">\(\sqrt{G(x,y)}\)</span> by <span class="math notranslate nohighlight">\(w_A^{\mathbb{C}}(M_{\mathbb{C}}) + w_B^{\mathbb{C}}(M_{\mathbb{C}})\)</span> yields:</p>
 <div class="math notranslate nohighlight">
-\[
-   \Psi_{\mathrm{splat}}(M_{\mathbb{C}}; x, y) = \sqrt{G(x,y)}\,\Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}}),
-   \]</div>
+\[   \Psi_{\mathrm{splat}}(M_{\mathbb{C}}; x, y) = \sqrt{G(x,y)}\,\Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}}),\]</div>
 <div class="math notranslate nohighlight">
-\[
-   I_{\mathrm{splat}}(M_{\mathbb{C}}; x, y) = G(x,y)\,\bigl|\Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}})\bigr|^2 = G(x,y)\,\Bigl(|w_A^{\mathbb{C}}|^2 + |w_B^{\mathbb{C}}|^2 + 2\operatorname{Re}\bigl(w_A^{\mathbb{C}}\,\overline{w_B^{\mathbb{C}}}\bigr)\Bigr).
-   \]</div>
+\[   I_{\mathrm{splat}}(M_{\mathbb{C}}; x, y) = G(x,y)\,\bigl|\Delta_{02}^{\mathbb{C}}(M_{\mathbb{C}})\,\Delta_{13}^{\mathbb{C}}(M_{\mathbb{C}})\bigr|^2 = G(x,y)\,\Bigl(|w_A^{\mathbb{C}}|^2 + |w_B^{\mathbb{C}}|^2 + 2\operatorname{Re}\bigl(w_A^{\mathbb{C}}\,\overline{w_B^{\mathbb{C}}}\bigr)\Bigr).\]</div>
 <p>Because <span class="math notranslate nohighlight">\(\int_{\mathbb{R}^2} G(x,y)\,dx\,dy = w\)</span>, the spatially integrated intensity of the twistor splat is conserved and equals <span class="math notranslate nohighlight">\(w\,\bigl|\Delta_{02}^{\mathbb{C}}\Delta_{13}^{\mathbb{C}}\bigr|^2\)</span>, while vanishing identically at dark fringes (<span class="math notranslate nohighlight">\(w_A^{\mathbb{C}} + w_B^{\mathbb{C}} = 0\)</span>).</p>
 </li>
 </ol>
@@ -408,7 +394,7 @@ Weighting the square-root Gaussian envelope <span class="math notranslate nohigh
 </div>
 </section>
 <section id="what-doesnt-gr-mathbb-c-2-4-cover-in-this-domain">
-<h3>1.4 What Doesn’t <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Cover in This Domain?<a class="headerlink" href="#what-doesnt-gr-mathbb-c-2-4-cover-in-this-domain" title="Link to this heading">¶</a></h3>
+<span id="14-what-doesnt--cover-in-this-domain"></span><h3>1.4 What Doesn’t <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Cover in This Domain?<a class="headerlink" href="#what-doesnt-gr-mathbb-c-2-4-cover-in-this-domain" title="Link to this heading">¶</a></h3>
 <p>While a complex 2-plane <span class="math notranslate nohighlight">\(M_{\mathbb{C}} \in Gr_{\mathbb{C}}(2,4)\)</span> completely parameterizes <strong>scale-free, unitary, two-channel phase and barycentric coherence</strong>, four physical features lie strictly <strong>outside</strong> bare projective <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> and are supplied by the paired <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Scattering</span></code>, and <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> layers (detailed in <a class="reference internal" href="grassmannian-thermal-compton-raman-paper.html"><span class="std std-doc">grassmannian-thermal-compton-raman-paper.md</span></a>):</p>
 <ol class="arabic simple">
 <li><p><strong>Absolute Rest-Mass &amp; Klein–Nishina Recoil Scale (<span class="math notranslate nohighlight">\(m_e c^2\)</span>)</strong>: Homogeneous projective <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> is conformally scale-free (<span class="math notranslate nohighlight">\(M_{\mathbb{C}} \sim g M_{\mathbb{C}}\)</span>) and encodes the massless Thomson Inverse Compton Doppler upshift <span class="math notranslate nohighlight">\(\frac{|w_A^{\mathbb{C}}|^2}{|w_B^{\mathbb{C}}|^2} = \frac{1+\beta}{1-\beta}\)</span>, but not the electron rest-mass recoil denominator <span class="math notranslate nohighlight">\(1 + \epsilon_{\mathrm{rec}}\)</span> (<code class="docutils literal notranslate"><span class="pre">inverseCompton_thomson_and_recoil_identities</span></code>), which requires an infinity twistor <span class="math notranslate nohighlight">\(I_{\alpha\beta}\)</span> or DDF cutoff <span class="math notranslate nohighlight">\((\varrho_{\max}^\varphi, j_{\min}^\varphi)\)</span>.</p></li>
@@ -420,7 +406,7 @@ Weighting the square-root Gaussian envelope <span class="math notranslate nohigh
 </section>
 <hr class="docutils" />
 <section id="advantages-limitations-and-justification-across-all-five-grassmannian-paper-domains">
-<h2>2. Advantages, Limitations, and Justification Across All Five <code class="docutils literal notranslate"><span class="pre">grassmannian-*-paper</span></code> Domains<a class="headerlink" href="#advantages-limitations-and-justification-across-all-five-grassmannian-paper-domains" title="Link to this heading">¶</a></h2>
+<span id="2-advantages-limitations-and-justification-across-all-five-grassmannian--paper-domains"></span><h2>2. Advantages, Limitations, and Justification Across All Five <code class="docutils literal notranslate"><span class="pre">grassmannian-*-paper</span></code> Domains<a class="headerlink" href="#advantages-limitations-and-justification-across-all-five-grassmannian-paper-domains" title="Link to this heading">¶</a></h2>
 <p>The table below synthesizes the mathematical justification, computational advantages, and physical/numerical limitations of normed Tensor Gaussian Splatters across each of the five companion papers:</p>
 <table class="docutils align-default">
 <thead>
@@ -459,35 +445,25 @@ Weighting the square-root Gaussian envelope <span class="math notranslate nohigh
 </tbody>
 </table>
 <section id="machine-checked-core-bohm-quantum-potential-madelung-quantum-pressure-tensor-corebohmpotential-identities-quantumpressuretensor-identities">
-<h3>2.1 Machine-Checked Core Bohm Quantum Potential &amp; Madelung Quantum Pressure Tensor (<code class="docutils literal notranslate"><span class="pre">coreBohmPotential_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumPressureTensor_identities</span></code>)<a class="headerlink" href="#machine-checked-core-bohm-quantum-potential-madelung-quantum-pressure-tensor-corebohmpotential-identities-quantumpressuretensor-identities" title="Link to this heading">¶</a></h3>
+<span id="21-machine-checked-core-bohm-quantum-potential--madelung-quantum-pressure-tensor-corebohmpotential_identities-quantumpressuretensor_identities"></span><h3>2.1 Machine-Checked Core Bohm Quantum Potential &amp; Madelung Quantum Pressure Tensor (<code class="docutils literal notranslate"><span class="pre">coreBohmPotential_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumPressureTensor_identities</span></code>)<a class="headerlink" href="#machine-checked-core-bohm-quantum-potential-madelung-quantum-pressure-tensor-corebohmpotential-identities-quantumpressuretensor-identities" title="Link to this heading">¶</a></h3>
 <p>In <span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id179" title="Wesley Turner and Google Gemini. Grassmannian splat mechanics and vortex space emergence. 2026. Referenced in docs/gaussian-splat-tensors-normed-paper.md.; Referenced in docs/grassmannian-gravity-from-qed-scattering-paper.md.">Turner and Gemini, 2026</a>]</span> (lines 658–691 and 1414–1435), a central physical justification for normed tensor Gaussian splatters is that their <span class="math notranslate nohighlight">\(C^\infty\)</span> smoothness regularizes both the scalar Bohm quantum potential <span class="math notranslate nohighlight">\(Q = -\frac{\hbar^2}{2m}\frac{\nabla^2 \sqrt{\rho}}{\sqrt{\rho}}\)</span> and the <strong>Madelung Quantum Pressure Tensor</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-\Pi_{ij}(x, y) = -\frac{\hbar^2}{4m^2}\,\rho(x, y)\,\partial_i \partial_j \ln \rho(x, y).
-\]</div>
+\[\Pi_{ij}(x, y) = -\frac{\hbar^2}{4m^2}\,\rho(x, y)\,\partial_i \partial_j \ln \rho(x, y).\]</div>
 <p>For a normed Tensor Gaussian Splat <span class="math notranslate nohighlight">\(\rho(x, y) = G(x, y) = w\,\mathcal{N}(\Sigma)\,\exp\!\left(-\frac{1}{2}(\mathbf{x}-\mathbf{x}_0)^T \Sigma^{-1} (\mathbf{x}-\mathbf{x}_0)\right)\)</span>, the negative Hessian of the log-density is <strong>spatially constant everywhere</strong> and equals the <span class="math notranslate nohighlight">\(2 \times 2\)</span> precision matrix <span class="math notranslate nohighlight">\(\Sigma^{-1} = R(\theta)\operatorname{diag}(\sigma_1^{-2}, \sigma_2^{-2})R(\theta)^T\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
--\partial_i \partial_j \ln G(x, y) = (\Sigma^{-1})_{ij}
+\[-\partial_i \partial_j \ln G(x, y) = (\Sigma^{-1})_{ij}
 \quad \Longrightarrow \quad
-\Pi_{ij}(x, y) = \frac{\hbar^2}{4m^2}\,G(x, y)\,(\Sigma^{-1})_{ij}.
-\]</div>
+\Pi_{ij}(x, y) = \frac{\hbar^2}{4m^2}\,G(x, y)\,(\Sigma^{-1})_{ij}.\]</div>
 <p>In <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2842-L3025">src/signals/Signals/DDF.lean</a>, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.coreBohmPotential_identities</span></code> and <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.quantumPressureTensor_identities</span></code> prove:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_{\mathrm{core}}(\Sigma) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}\right) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4m\,\det\Sigma} &gt; 0, \qquad
-Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma_\varphi(v)^2 + 1\bigr),
-\]</div>
+\[Q_{\mathrm{core}}(\Sigma) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}\right) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4m\,\det\Sigma} &gt; 0, \qquad
+Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma_\varphi(v)^2 + 1\bigr),\]</div>
 <div class="math notranslate nohighlight">
-\[
-\operatorname{Tr}\Pi(x, y) = \frac{1}{m}\,Q_{\mathrm{core}}(\Sigma)\,G(x, y) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4m^2\,\det\Sigma}\,G(x, y), \qquad
-\det\Pi(x, y) = \left(\frac{\hbar^2}{4m^2}\right)^2 \frac{G(x, y)^2}{\det\Sigma},
-\]</div>
+\[\operatorname{Tr}\Pi(x, y) = \frac{1}{m}\,Q_{\mathrm{core}}(\Sigma)\,G(x, y) = \frac{\hbar^2\,\operatorname{Tr}\Sigma}{4m^2\,\det\Sigma}\,G(x, y), \qquad
+\det\Pi(x, y) = \left(\frac{\hbar^2}{4m^2}\right)^2 \frac{G(x, y)^2}{\det\Sigma},\]</div>
 <p>and for a DDF moving sheath (<code class="docutils literal notranslate"><span class="pre">s.ddfTensorSplat</span></code>), the longitudinal principal quantum stress exceeds the transverse quantum stress by <span class="math notranslate nohighlight">\(\gamma_\varphi(v)^2\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\Pi_{11}^{\mathrm{DDF}}(x, y) = \gamma_\varphi(v)^2\,\Pi_{22}^{\mathrm{DDF}}(x, y).
-\]</div>
+\[\Pi_{11}^{\mathrm{DDF}}(x, y) = \gamma_\varphi(v)^2\,\Pi_{22}^{\mathrm{DDF}}(x, y).\]</div>
 <p>As <span class="math notranslate nohighlight">\(v \to c\)</span>, <span class="math notranslate nohighlight">\(\gamma_\varphi(v) \to \infty\)</span> and both <span class="math notranslate nohighlight">\(Q_{\mathrm{core}}^{\mathrm{DDF}}(s)\)</span> and <span class="math notranslate nohighlight">\(\Pi_{11}^{\mathrm{DDF}}(x, y)\)</span> grow quadratically with <span class="math notranslate nohighlight">\(\gamma_\varphi(v)\)</span>, providing the exact quantum-hydrodynamic counter-pressure that prevents singular horizon or vortex-core collapse.</p>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="c1">-- 2. DDF MovingSheath and Gr_C(2,4) PlanetaryOrbit tensor splat covariance, core Bohm potential, and Quantum Pressure Tensor Π_ij laws</span>
 <span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">sub</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DDFSubstrate</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MovingSheath</span><span class="w"> </span><span class="n">sub</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">orb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">PlanetaryOrbit</span><span class="o">)</span>
@@ -583,7 +559,7 @@ Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma
 </div>
 </section>
 <section id="adaptive-two-child-splat-splitting-conservation-splitmajor-conservation-identities-3d-to-2d-holographic-gr-mathbb-c-2-4-projection-schurplucker-inversion-free-trick-normedtensorgaussiansplat3d">
-<h3>2.5 Adaptive Two-Child Splat Splitting Conservation (<code class="docutils literal notranslate"><span class="pre">splitMajor_conservation_identities</span></code>) &amp; 3D-to-2D Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Projection / Schur–Plücker Inversion-Free Trick (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>)<a class="headerlink" href="#adaptive-two-child-splat-splitting-conservation-splitmajor-conservation-identities-3d-to-2d-holographic-gr-mathbb-c-2-4-projection-schurplucker-inversion-free-trick-normedtensorgaussiansplat3d" title="Link to this heading">¶</a></h3>
+<span id="25-adaptive-two-child-splat-splitting-conservation-splitmajor_conservation_identities--3d-to-2d-holographic--projection--schurplücker-inversion-free-trick-normedtensorgaussiansplat3d"></span><h3>2.5 Adaptive Two-Child Splat Splitting Conservation (<code class="docutils literal notranslate"><span class="pre">splitMajor_conservation_identities</span></code>) &amp; 3D-to-2D Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Projection / Schur–Plücker Inversion-Free Trick (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>)<a class="headerlink" href="#adaptive-two-child-splat-splitting-conservation-splitmajor-conservation-identities-3d-to-2d-holographic-gr-mathbb-c-2-4-projection-schurplucker-inversion-free-trick-normedtensorgaussiansplat3d" title="Link to this heading">¶</a></h3>
 <p>When Anosov hyperbolic stretching (<span class="math notranslate nohighlight">\(\lambda t \gg 1\)</span>) or <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> OPA squeezing (<span class="math notranslate nohighlight">\(r_{\mathrm{sq}} \gg 1\)</span>) elongates a <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code> beyond a prescribed aspect-ratio threshold, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.splitMajorPlus</span></code> and <code class="docutils literal notranslate"><span class="pre">splitMajorMinus</span></code> (paired with <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D::split_if_anisotropic</span></code> and <code class="docutils literal notranslate"><span class="pre">OrbitalSplatScene::adaptive_remesh</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs">orbital_splat.rs</a>) split the parent splat along its major axis <span class="math notranslate nohighlight">\((\cos\theta, \sin\theta)\)</span> into two child splats with weights <span class="math notranslate nohighlight">\(w_\pm = w/2\)</span>, halved major width <span class="math notranslate nohighlight">\(\tilde{\sigma}_1 = \sigma_1/2\)</span>, and displacements <span class="math notranslate nohighlight">\(\pm\delta_1 = \pm\frac{\sqrt{3}}{2}\sigma_1\)</span>. Theorem <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.splitMajor_conservation_identities</span></code> proves:</p>
 <ol class="arabic simple">
 <li><p><strong>Exact <span class="math notranslate nohighlight">\(L^1(\mathbb{R}^2)\)</span> Mass Conservation</strong>: <span class="math notranslate nohighlight">\(w_+ + w_- = w\)</span>,</p></li>
@@ -611,9 +587,7 @@ Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma
 <li><p>In <code class="docutils literal notranslate"><span class="pre">TensorCFDSolver</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/docs/chats/LBGPC-Fluid-Datacenter-Energy-Savings.myst.md#L2299-L2348">LBGPC-Fluid-Datacenter-Energy-Savings.myst.md</a>), updating <span class="math notranslate nohighlight">\(\Sigma' = J(s,\tau)\Sigma J(s,\tau)^T\)</span> and evaluating the Schur complement <span class="math notranslate nohighlight">\(\Sigma_{\mathrm{3D}} = A - B D^{-1} C\)</span> requires <span class="math notranslate nohighlight">\(4 \times 4\)</span> matrix multiplications and a matrix pseudo-inverse <code class="docutils literal notranslate"><span class="pre">pinv(D)</span></code> per particle per frame.</p></li>
 <li><p>By the <strong>Schur determinant identity</strong>, <span class="math notranslate nohighlight">\(\det(\Sigma_{4\times 4}) = D_{33}\,\det(\Sigma_{\mathrm{3D}})\)</span> where <span class="math notranslate nohighlight">\(\det J(s,\tau) = 1 - \tau^2\)</span> and <span class="math notranslate nohighlight">\(D_{33} = 1 + \tau^2\)</span>, so the exact 3D Schur-complement volume is given in <span class="math notranslate nohighlight">\(O(1)\)</span> inversion-free closed form by the <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker channel product <span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}(M_\tau)|^2|w_B^{\mathbb{C}}(M_\tau)|^2 = 1 - \tau^2\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-    \det(\Sigma_{\mathrm{3D}}) = \frac{(1 - \tau^2)^2}{1 + \tau^2} = \frac{\bigl(|w_A^{\mathbb{C}}(M_\tau)|^2\,|w_B^{\mathbb{C}}(M_\tau)|^2\bigr)^2}{1 + \tau^2}.
-    \]</div>
+\[    \det(\Sigma_{\mathrm{3D}}) = \frac{(1 - \tau^2)^2}{1 + \tau^2} = \frac{\bigl(|w_A^{\mathbb{C}}(M_\tau)|^2\,|w_B^{\mathbb{C}}(M_\tau)|^2\bigr)^2}{1 + \tau^2}.\]</div>
 </li>
 <li><p>Our theorem also identifies and fixes a sign/triangularity bug in the chat’s <code class="docutils literal notranslate"><span class="pre">AmplituhedronFluidSplat</span></code> (<code class="docutils literal notranslate"><span class="pre">chatAmplituhedronTwistorMatrix</span></code> has upper-triangular determinant <span class="math notranslate nohighlight">\(1 + s\tau\)</span>, which increases with turbulence <span class="math notranslate nohighlight">\(\tau &gt; 0\)</span>, whereas <code class="docutils literal notranslate"><span class="pre">correctedTwistorShearMatrix</span></code> and <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker channels give <span class="math notranslate nohighlight">\(1 - \tau^2 \in (0, 1)\)</span>, strictly favoring vortical vanes <span class="math notranslate nohighlight">\(\tau = 0\)</span>).</p></li>
 </ul>
@@ -623,7 +597,7 @@ Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma
 </section>
 <hr class="docutils" />
 <section id="practical-browser-execution-why-rust-to-wasm-webgl2-glsl-wins-today-vs-webgpu-webnn-and-webtpu">
-<h2>3. Practical Browser Execution: Why Rust <span class="math notranslate nohighlight">\(\to\)</span> WASM + WebGL2 GLSL Wins Today (vs. WebGPU, WebNN, and WebTPU)<a class="headerlink" href="#practical-browser-execution-why-rust-to-wasm-webgl2-glsl-wins-today-vs-webgpu-webnn-and-webtpu" title="Link to this heading">¶</a></h2>
+<span id="3-practical-browser-execution-why-rust--wasm--webgl2-glsl-wins-today-vs-webgpu-webnn-and-webtpu"></span><h2>3. Practical Browser Execution: Why Rust <span class="math notranslate nohighlight">\(\to\)</span> WASM + WebGL2 GLSL Wins Today (vs. WebGPU, WebNN, and WebTPU)<a class="headerlink" href="#practical-browser-execution-why-rust-to-wasm-webgl2-glsl-wins-today-vs-webgpu-webnn-and-webtpu" title="Link to this heading">¶</a></h2>
 <p>A decisive practical benefit of formulating <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, DDF, and <span class="math notranslate nohighlight">\(N\)</span>-body orbital mechanics in terms of <strong>normed 2D/3D anisotropic Tensor Gaussian Splatters</strong> is that per-step dynamical evolution reduces to low-dimensional <span class="math notranslate nohighlight">\(2 \times 2\)</span> or <span class="math notranslate nohighlight">\(3 \times 3\)</span> matrix algebra in <strong>Rust + WebAssembly (<code class="docutils literal notranslate"><span class="pre">wasm32-unknown-unknown</span></code>)</strong>, while spatial field evaluation reduces to embarrassingly parallel Mahalanobis quadratic forms in <strong>WebGL2 GLSL (<code class="docutils literal notranslate"><span class="pre">#version</span> <span class="pre">300</span> <span class="pre">es</span></code>)</strong>:</p>
 <table class="docutils align-default">
 <thead>
@@ -657,7 +631,7 @@ Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma
 </tbody>
 </table>
 <section id="how-the-hybrid-rust-wasm-f64-webgl2-glsl-f32-pipeline-splits-the-workload">
-<h3>3.1 How the Hybrid Rust/WASM (<code class="docutils literal notranslate"><span class="pre">f64</span></code>) + WebGL2 GLSL (<code class="docutils literal notranslate"><span class="pre">f32</span></code>) Pipeline Splits the Workload<a class="headerlink" href="#how-the-hybrid-rust-wasm-f64-webgl2-glsl-f32-pipeline-splits-the-workload" title="Link to this heading">¶</a></h3>
+<span id="31-how-the-hybrid-rustwasm-f64--webgl2-glsl-f32-pipeline-splits-the-workload"></span><h3>3.1 How the Hybrid Rust/WASM (<code class="docutils literal notranslate"><span class="pre">f64</span></code>) + WebGL2 GLSL (<code class="docutils literal notranslate"><span class="pre">f32</span></code>) Pipeline Splits the Workload<a class="headerlink" href="#how-the-hybrid-rust-wasm-f64-webgl2-glsl-f32-pipeline-splits-the-workload" title="Link to this heading">¶</a></h3>
 <p>In <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs">src/signals/numerical_adapter/src/orbital_splat.rs</a> and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/double_slit.rs">src/signals/numerical_adapter/src/double_slit.rs</a>:</p>
 <ol class="arabic simple">
 <li><p><strong>CPU / WASM (<code class="docutils literal notranslate"><span class="pre">f64</span></code> Exact Invariant Layer)</strong>:</p>
@@ -688,7 +662,7 @@ Q_{\mathrm{core}}^{\mathrm{DDF}}(s) = \frac{\hbar^2}{4 m \sigma_0^2}\bigl(\gamma
 </section>
 <hr class="docutils" />
 <section id="conclusion-reproducibility">
-<h2>4. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
+<span id="4-conclusion--reproducibility"></span><h2>4. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
 <p>Normed anisotropic Tensor Gaussian Splatters provide a mathematically verified, conservation-preserving bridge between abstract Grassmannian twistor geometry (<span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> and <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span>) and continuum quantum-hydrodynamic / orbital simulations (<code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>). By pairing the covariance tensor <span class="math notranslate nohighlight">\(\Sigma\)</span> (<span class="math notranslate nohighlight">\(\det\Sigma = \sigma_0^4 \mathcal{V}^2 = \sigma_0^4 \gamma_\varphi(v)^{-2} = \sigma_0^4 (p/a)\)</span>) with the complex Plücker wavepacket <span class="math notranslate nohighlight">\(\Psi_{\mathrm{splat}} = \sqrt{G}\,\Delta_{02}^{\mathbb{C}}\Delta_{13}^{\mathbb{C}}\)</span> and executing the pipeline in Rust/WASM (<code class="docutils literal notranslate"><span class="pre">f64</span></code>) + WebGL2 GLSL (<code class="docutils literal notranslate"><span class="pre">#version</span> <span class="pre">300</span> <span class="pre">es</span></code>), the entire framework runs with machine-checked mathematical rigor and universal browser compatibility.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>signals_build
 <span class="nb">pushd</span><span class="w"> </span>src/signals
@@ -753,7 +727,7 @@ cargo<span class="w"> </span>build<span class="w"> </span>--lib<span class="w"> 
 </div>
 </section>
 <section id="schema-org-metadata-json-ld">
-<h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
+<span id="schemaorg-metadata-json-ld"></span><h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
@@ -820,7 +794,7 @@ cargo<span class="w"> </span>build<span class="w"> </span>--lib<span class="w"> 
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

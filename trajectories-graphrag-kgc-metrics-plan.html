@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on CausalBench, BEELINE, STREAMLINE, and BEELINE-KGC (QTG-1–QTG-5) &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical \(\mathrm{CO}_2\)-Carbonate \(\mathbb{Z}_6\) OAM Braiding for a Soliton Bus" href="grassmannian-quantum-tautochrone-soliton-bus-section.html" />
+    <link rel="prev" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" href="dream3-4-5-loop-scattering-auroc-plan.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-NUICnw3MZpOClkFZKOnTeBf9LERIV1LgqYGow2SR77XIceDanqZI/zWw6T2xU+w8"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-GmKoTC///fksx0/w01AtirjxfgX0d2h/3O2i6jseHNUGX6OVNal55KnWqz+jb1I7"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code>, <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code>, and <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)</a><ul>
+<li><a class="reference internal" href="#benchmark-metrics-phased-plan-qtg-1qtg-5">1. Benchmark Metrics &amp; Phased Plan (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-extension-tautological-vector-bundle-pi-mathcal-t-to-mathrm-gr-k-n-for-bio-qci-6-channel-dual-schubert-trajectories-qtg-6qtg-8">2. Phase 2 Extension: Tautological Vector Bundle <span class="math notranslate nohighlight">\(\pi : \mathcal{T} \to \mathrm{Gr}(k, n)\)</span> for <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; 6-Channel Dual-Schubert Trajectories (<code class="docutils literal notranslate"><span class="pre">QTG-6</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-8</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="dream3-4-5-loop-scattering-auroc-plan.html" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-quantum-tautochrone-soliton-bus-section.html" title="Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical \(\mathrm{CO}_2\)-Carbonate \(\mathbb{Z}_6\) OAM Braiding for a Soliton Bus" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/trajectories-graphrag-kgc-metrics-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code>, <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code>, and <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)</a><ul>
+<li><a class="reference internal" href="#benchmark-metrics-phased-plan-qtg-1qtg-5">1. Benchmark Metrics &amp; Phased Plan (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-extension-tautological-vector-bundle-pi-mathcal-t-to-mathrm-gr-k-n-for-bio-qci-6-channel-dual-schubert-trajectories-qtg-6qtg-8">2. Phase 2 Extension: Tautological Vector Bundle <span class="math notranslate nohighlight">\(\pi : \mathcal{T} \to \mathrm{Gr}(k, n)\)</span> for <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; 6-Channel Dual-Schubert Trajectories (<code class="docutils literal notranslate"><span class="pre">QTG-6</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-8</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="dream3-4-5-loop-scattering-auroc-plan.html"
+                          title="previous chapter">Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear <code class="docutils literal notranslate"><span class="pre">MI-CLR</span></code> / <code class="docutils literal notranslate"><span class="pre">GENIE3</span></code> Fusion for <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> (<code class="docutils literal notranslate"><span class="pre">DRM-LOOP-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-LOOP-5</span></code>)</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-quantum-tautochrone-soliton-bus-section.html"
+                          title="next chapter">Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-Carbonate <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> OAM Braiding for a Soliton Bus</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/trajectories-graphrag-kgc-metrics-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="trajectories-graphrag-kgc-metrics-plan">
+<span id="implementation-plan-testing-three-channel-quantum-trajectories-lehmermpemba-slow-mode-projection-and-qci-semantic-graphrag-on-causalbench-beeline-streamline-and-beeline-kgc-qtg-1qtg-5"></span><h1>Implementation Plan: Testing Three-Channel Quantum Trajectories, Lehmer–Mpemba Slow-Mode Projection, and QCI Semantic GraphRAG on <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code>, <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code>, and <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)<a class="headerlink" href="#trajectories-graphrag-kgc-metrics-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Reviewed Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.html"><span class="std std-doc">Beyond <span class="math notranslate nohighlight">\(6{,}400\times\)</span> Volumetric Efficiency: Jeffrey’s Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging &amp; Surgical Navigation, and Quantum Causal Semantic GraphRAG</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories in Complex Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n)\)</span>, Three-Channel Plücker–Madelung–QFIM, Dual-Schubert <code class="docutils literal notranslate"><span class="pre">iGPE</span></code>, and DDF Mechanics</span></a></p></li>
+<li><p><a class="reference internal" href="riemann-spectral-bridges-plan.html"><span class="std std-doc">Riemann Spectral Bridges Plan (Sec. 2: Lehmer–Mpemba–Trajectory Synthesis)</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.html"><span class="std std-doc">TSB &amp; BIO-QCI Complexity and Performance Paper</span></a></p></li>
+</ul>
+</li>
+<li><p><strong>Benchmark Citations:</strong> <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code> (<span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id683" title="Aditya Pratapa, Amogh P. Jalihal, Jeffrey N. Law, Aditya Bharadwaj, and T. M. Murali. Benchmarking algorithms for gene regulatory network inference from single-cell transcriptomic data. Nature Methods, 17(2):147–154, 2020. doi:10.1038/s41592-019-0690-6.">Pratapa <em>et al.</em>, 2020</a>]</span>), <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code> (<span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id684" title="Mathieu Chevalley, Yusuf Roohani, Arash Mehrjou, Jure Leskovec, and Patrick Schwab. CausalBench: a large-scale benchmark for network inference from single-cell perturbation data. In NeurIPS Workshop on Learning Meaningful Representations of Life / arXiv:2210.17283. 2022. URL: https://arxiv.org/abs/2210.17283, arXiv:2210.17283.">Chevalley <em>et al.</em>, 2022</a>]</span>), <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>/<code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> (<span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id679" title="Daniel Marbach, Robert J. Prill, Thomas Schaffter, Claudio Mattiussi, Dario Floreano, and Gustavo Stolovitzky. Revealing strengths and weaknesses of methods for gene network inference. Proceedings of the National Academy of Sciences, 107(14):6286–6291, 2010. doi:10.1073/pnas.0913357107.">Marbach <em>et al.</em>, 2010</a>, <a class="reference internal" href="references.html#id681" title="Daniel Marbach, James C. Costello, Robert Küffner, Nicole M. Vega, Robert J. Prill, Diogo M. Camacho, Kyle R. Allison, The DREAM5 Consortium, Manolis Kellis, James J. Collins, and Gustavo Stolovitzky. Wisdom of crowds for robust gene network inference. Nature Methods, 9(8):796–804, 2012. URL: https://zenodo.org/records/17854236, doi:10.1038/nmeth.2016.">Marbach <em>et al.</em>, 2012</a>]</span>).</p></li>
+<li><p><strong>Status:</strong> Implemented &amp; Verified (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-8</span></code>: <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code> 3-ch &amp; 6-ch Dual-Schubert <code class="docutils literal notranslate"><span class="pre">tau=0.9617</span></code>, <code class="docutils literal notranslate"><span class="pre">16×</span></code> tighter <code class="docutils literal notranslate"><span class="pre">|dt_bif|=0.0125</span></code>; <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code> <code class="docutils literal notranslate"><span class="pre">EPR=21.64×</span></code>; <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> <code class="docutils literal notranslate"><span class="pre">Bundle-QCI-GraphRAG</span></code> <code class="docutils literal notranslate"><span class="pre">MRR=0.1914</span></code> (<code class="docutils literal notranslate"><span class="pre">+69.4%</span></code> vs <code class="docutils literal notranslate"><span class="pre">Cosine-RAG</span></code>, <code class="docutils literal notranslate"><span class="pre">Hits&#64;10=0.3498</span></code>, <code class="docutils literal notranslate"><span class="pre">+16.6%</span></code> over bare <code class="docutils literal notranslate"><span class="pre">QCI-GraphRAG</span></code>) and hybrid <code class="docutils literal notranslate"><span class="pre">Bundle-QCI-GraphRAG+Expr</span></code> <code class="docutils literal notranslate"><span class="pre">Hits&#64;10=0.6736</span></code>, <code class="docutils literal notranslate"><span class="pre">MRR_low=0.4359</span></code>; <code class="docutils literal notranslate"><span class="pre">3/3</span></code> <code class="docutils literal notranslate"><span class="pre">pytest</span></code> passing)</p></li>
+</ul>
+<hr class="docutils" />
+<section id="benchmark-metrics-phased-plan-qtg-1qtg-5">
+<span id="1-benchmark-metrics--phased-plan-qtg-1qtg-5"></span><h2>1. Benchmark Metrics &amp; Phased Plan (<code class="docutils literal notranslate"><span class="pre">QTG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-5</span></code>)<a class="headerlink" href="#benchmark-metrics-phased-plan-qtg-1qtg-5" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Target Files</p></th>
+<th class="head text-left"><p>Falsifiable Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-1</span></code></strong> (Metrics Engine)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code> (<span class="math notranslate nohighlight">\(W_1\)</span>, <code class="docutils literal notranslate"><span class="pre">MIE</span></code>, interventional F1), <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code> (<code class="docutils literal notranslate"><span class="pre">EP</span></code>, <code class="docutils literal notranslate"><span class="pre">EPR</span></code>, <code class="docutils literal notranslate"><span class="pre">AUPR_ratio</span></code>), <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code> (Kendall <span class="math notranslate nohighlight">\(\tau\)</span>, Spearman <span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(\Delta t_{\mathrm{bif}}\)</span>, ms/step), and <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> (filtered <code class="docutils literal notranslate"><span class="pre">MRR</span></code>, <code class="docutils literal notranslate"><span class="pre">Hits&#64;1/3/10</span></code>, hub-stratified <code class="docutils literal notranslate"><span class="pre">MRR</span></code>, directionality flip accuracy)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/grn_kgc_metrics.py</span></code></p></td>
+<td class="text-left"><p>Exact analytical edge-case unit tests (<code class="docutils literal notranslate"><span class="pre">MRR=1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">Hits&#64;1=1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">EPR=1.0</span></code> random baseline, exact <span class="math notranslate nohighlight">\(W_1\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-2</span></code></strong> (3-Channel Trajectory &amp; Lehmer–Mpemba Tests)</p></td>
+<td class="text-left"><p>Compare 1-channel (<code class="docutils literal notranslate"><span class="pre">v_phase</span></code>) vs. 3-channel (<code class="docutils literal notranslate"><span class="pre">v_phase</span> <span class="pre">+</span> <span class="pre">v_osm</span> <span class="pre">+</span> <span class="pre">v_FS</span></code> + Strong Mpemba <span class="math notranslate nohighlight">\(P_{\perp v_{\mathrm{slow}}}\)</span> + Channel B Bohm curvature <span class="math notranslate nohighlight">\(-Z Z''\)</span>) on bifurcating/cyclic <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code> trajectories &amp; <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code> <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/trajectory_benchmarks.py</span></code></p></td>
+<td class="text-left"><p>3-channel + Bohm curvature strictly beats 1-channel on <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code> <span class="math notranslate nohighlight">\(\Delta t_{\mathrm{bif}}\)</span> and <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code> <code class="docutils literal notranslate"><span class="pre">EPR</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-3</span></code></strong> (QCI Semantic GraphRAG KGC Ranker)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">QciGraphRagKgcRanker</span></code> (tautological projection <span class="math notranslate nohighlight">\(\Pi_{Z_q} v_i\)</span> + Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-deconfounded Jeffrey hub damping + LGV disjoint-trek determinant + Quantum Switch antisymmetric commutator) and benchmark vs. Cosine-RAG and DistMult on real 80/20 <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> KGC splits</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/qci_graphrag_kgc.py</span></code></p></td>
+<td class="text-left"><p>Strict filtered <code class="docutils literal notranslate"><span class="pre">MRR</span></code>, <code class="docutils literal notranslate"><span class="pre">Hits&#64;1/3/10</span></code>, hub-stratified <code class="docutils literal notranslate"><span class="pre">MRR</span></code>, and directionality gains over Cosine-RAG &amp; DistMult</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-4</span></code></strong> (Automated Tests)</p></td>
+<td class="text-left"><p>End-to-end <code class="docutils literal notranslate"><span class="pre">pytest</span></code> verification of all 4 metric suites, trajectory saddle-passage, and KGC ranking ablations</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tests/test_trajectories_graphrag_kgc_metrics.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_trajectories_graphrag_kgc_metrics.py</span></code> passing</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-5</span></code></strong> (Paper Update)</p></td>
+<td class="text-left"><p>Add Section 8 with measured <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code>, <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>, <code class="docutils literal notranslate"><span class="pre">STREAMLINE</span></code>, and <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code> (<code class="docutils literal notranslate"><span class="pre">MRR</span></code>, <code class="docutils literal notranslate"><span class="pre">Hits&#64;1/3/10</span></code>) tables to Paper 2</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">0</span></code> Markdown hygiene findings + <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code> clean</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phase-2-extension-tautological-vector-bundle-pi-mathcal-t-to-mathrm-gr-k-n-for-bio-qci-6-channel-dual-schubert-trajectories-qtg-6qtg-8">
+<span id="2-phase-2-extension-tautological-vector-bundle--for-bio-qci--6-channel-dual-schubert-trajectories-qtg-6qtg-8"></span><h2>2. Phase 2 Extension: Tautological Vector Bundle <span class="math notranslate nohighlight">\(\pi : \mathcal{T} \to \mathrm{Gr}(k, n)\)</span> for <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; 6-Channel Dual-Schubert Trajectories (<code class="docutils literal notranslate"><span class="pre">QTG-6</span></code>–<code class="docutils literal notranslate"><span class="pre">QTG-8</span></code>)<a class="headerlink" href="#phase-2-extension-tautological-vector-bundle-pi-mathcal-t-to-mathrm-gr-k-n-for-bio-qci-6-channel-dual-schubert-trajectories-qtg-6qtg-8" title="Link to this heading">¶</a></h2>
+<p>Building on Section 3.1 of <a class="reference internal" href="grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.html"><span class="std std-doc">Quantum Causal Grassmannian Transformers &amp; Bundle-Transformer</span></a> (<em>Five Provable Advantages of the Tautological Bundle</em>, <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id38" title="Charles De Clercq. Bundle-transformer: a geometric position paper. Université Sorbonne Paris Nord, LAGA; local copy: data/papers/bundle_transformer.pdf, sep 2026.">De Clercq, 2026</a>]</span>) and Dual-Schubert <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n) \times \mathrm{Gr}_{\mathbb{C}}(k, n)^\vee\)</span> 6-channel mechanics (<code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Target Files</p></th>
+<th class="head text-left"><p>Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-6</span></code></strong> (6-Channel Dual-Schubert Trajectory)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">6ch_dual_schubert_mpemba</span></code> (forward 3-ch <span class="math notranslate nohighlight">\(\Psi \in \mathrm{Gr}_{\mathbb{C}}\)</span> + Hodge-dual retrodictive 3-ch <span class="math notranslate nohighlight">\(\Phi \in \mathrm{Gr}_{\mathbb{C}}^\vee\)</span> + symmetric Dual-Schubert Bohm/QFIM curvature) to <code class="docutils literal notranslate"><span class="pre">run_beeline_bifurcation_trajectory_benchmark</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/trajectory_benchmarks.py</span></code></p></td>
+<td class="text-left"><p>Compare 1-ch vs. 3-ch vs. 6-ch on Kendall <span class="math notranslate nohighlight">\(\tau\)</span>, Spearman <span class="math notranslate nohighlight">\(\rho\)</span>, <span class="math notranslate nohighlight">\(|\Delta t_{\mathrm{bif}}|\)</span>, saddle speed, and ms/step</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-7</span></code></strong> (Tautological Bundle KGC &amp; <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> Mapping)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">TautologicalBundleKgcRanker</span></code> (<span class="math notranslate nohighlight">\(\mathcal{T} = \{(Z_i, v_i) \mid v_i \in Z_i\}\)</span>, bounded chordal similarity <span class="math notranslate nohighlight">\(e^{-d_{\mathrm{chord}}^2/\sigma}\)</span> with <span class="math notranslate nohighlight">\(d_{\mathrm{chord}}^2 \le k\)</span>, vertical/horizontal factorization) and benchmark on DREAM4 80/20 <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/qci_graphrag_kgc.py</span></code></p></td>
+<td class="text-left"><p>Verify bundle invariants (<span class="math notranslate nohighlight">\(0 \le d_{\mathrm{chord}}^2 \le k\)</span>, <span class="math notranslate nohighlight">\(\Pi_{Z_i} v_i = v_i\)</span>) and filtered <code class="docutils literal notranslate"><span class="pre">MRR</span></code> / <code class="docutils literal notranslate"><span class="pre">Hits&#64;1/3/10</span></code> vs. bare <code class="docutils literal notranslate"><span class="pre">QCI-GraphRAG</span></code> &amp; baselines</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">QTG-8</span></code></strong> (Tests &amp; Paper 2 Update)</p></td>
+<td class="text-left"><p>Extend <code class="docutils literal notranslate"><span class="pre">tests/test_trajectories_graphrag_kgc_metrics.py</span></code> and add 6-ch table + Tautological Bundle 5-advantage <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> mapping &amp; KGC results to Paper 2 Section 8</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tests/test_trajectories_graphrag_kgc_metrics.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_trajectories_graphrag_kgc_metrics.py</span></code> + <code class="docutils literal notranslate"><span class="pre">0</span></code> Markdown hygiene findings</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="dream3-4-5-loop-scattering-auroc-plan.html" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" >previous</a></li>
+        <li><a href="grassmannian-quantum-tautochrone-soliton-bus-section.html" title="Quantum Tautochrone Synchronization, Quartic Semi-Dirac Compensation, and All-Optical \(\mathrm{CO}_2\)-Carbonate \(\mathbb{Z}_6\) OAM Braiding for a Soliton Bus" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

@@ -227,7 +227,7 @@
 <div><p>message time: 2026-09-26 00:00:00</p>
 <p>Hot to use MLIR SIMD with tensors? Unroll first?</p>
 <p>—</p>
-<p class="rubric" id="id1">googlesearch response</p>
+<p class="rubric" id="id1"><span id="googlesearch-response-1"></span>googlesearch response</p>
 <p><strong>No, do not unroll first.</strong> In the standard MLIR CodeGen philosophy, unrolling happens at a much lower abstraction level. Unrolling loops or expanding expressions before vectorization obscures the high-level math, destroys regular access patterns, and makes the vectorizer’s job significantly harder.</p>
 <p>Instead, you use a <strong>structured compilation pipeline</strong>. In MLIR, tensors are vectorized while still structured (usually inside the <code class="docutils literal notranslate"><span class="pre">linalg</span></code> dialect), and unrolling is performed later on the resulting virtual vectors.</p>
 <p>* * *</p>
@@ -294,7 +294,7 @@
 <div><p>message time: 2026-09-26 00:00:00</p>
 <p>Yes</p>
 <p>—</p>
-<p class="rubric" id="id2">googlesearch response</p>
+<p class="rubric" id="id2"><span id="googlesearch-response-2"></span>googlesearch response</p>
 <p>The following <strong>mlir-opt command-line pipeline</strong> and accompanying <strong>Transform Dialect script</strong> execute the entire flow: from high-level, dynamically shaped tensor operations down to target-independent vector code.</p>
 <p>1. The Compilation Pass Pipeline</p>
 <p>To run this compilation pipeline via command-line, pipe your input through mlir-opt using these explicit scheduling passes:</p>
@@ -375,7 +375,7 @@ module attributes {transform.with_named_sequence} {
 <div><p>message time: 2026-09-26 00:00:00</p>
 <p>So in MLIR only tensors which are unrolled to arrays are mutable?</p>
 <p>—</p>
-<p class="rubric" id="id3">googlesearch response</p>
+<p class="rubric" id="id3"><span id="googlesearch-response-3"></span>googlesearch response</p>
 <p><strong>No, tensors are never unrolled to arrays to become mutable, because tensors are</strong> <strong><em>never</em> mutable in MLIR.</strong></p>
 <p>In MLIR, <code class="docutils literal notranslate"><span class="pre">tensor</span></code> is a purely mathematical, immutable SSA value. Think of a tensor like the number <code class="docutils literal notranslate"><span class="pre">7</span></code>—you cannot mutate <code class="docutils literal notranslate"><span class="pre">7</span></code> into <code class="docutils literal notranslate"><span class="pre">8</span></code>; you can only perform an operation that returns a completely new value.</p>
 <p>When you see a vectorizer generate a pipeline that updates values, it uses an explicitly non-mutating, functional dataflow pattern.</p>
@@ -438,7 +438,7 @@ module attributes {transform.with_named_sequence} {
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

@@ -35,14 +35,16 @@ help:
 	@echo "help  #  Display available tasks and their descriptions"
 	@grep -E '^\s+@echo "[^:]+  #  ' Makefile | sed 's/^\s*@echo "//' | sed 's/"$$//'
 
-.PHONY: docs docs_local docs_deploy
+.PHONY: docs
 docs: docs_local
 
+.PHONY: docs_local
 docs_local:
 	@echo "docs_local  #  Build the sustainablefactory Sphinx documentation locally"
 	rm -f -- docs/tables_and_figures* "docs/_static/docindex.nt"
 	$(MAKE) -C docs html
 
+.PHONY: docs_deploy
 docs_deploy:
 	@echo "docs_deploy  #  Publish locally built documentation to GitHub Pages (gh-pages)"
 	@set -eu; \
@@ -75,15 +77,17 @@ docs_deploy:
 			git -C "$$worktree" push origin HEAD:gh-pages; \
 		fi
 
-.PHONY: signals_build signals_blueprint signals_blueprint_profile
+.PHONY: signals_build
 signals_build:
 	@echo "signals_build  #  Build the sustainablefactory/src/signals library"
 	$(MAKE) -C src/signals lean-cache lean-build
 
+.PHONY: signals_blueprint
 signals_blueprint:
 	@echo "signals_blueprint  #  Build the Signals HTML blueprint and API reference"
 	$(MAKE) -C src/signals blueprint
 
+.PHONY: signals_blueprint_profile
 signals_blueprint_profile:
 	@echo "signals_blueprint_profile  #  Profile the Signals blueprint build phases"
 	$(MAKE) -C src/signals blueprint-profile
@@ -107,6 +111,8 @@ signals_build_e2e:
 
 .PHONY: signals_e2e_image signals_build_e2e_build_image
 signals_e2e_image: signals_build_e2e_build_image
+
+.PHONY: signals_build_e2e_build_image
 signals_build_e2e_build_image:
 	@echo "signals_e2e_image  #  Build the Lean-capable E2E image"
 	$(SIGNALS_CONTAINER_RUNTIME) build --security-opt=label=disable -f Dockerfile.e2e -t "$(SIGNALS_E2E_IMAGE)" .
@@ -368,6 +374,7 @@ serve:
 
 
 TEQUILA_BACKENDS_ALL ?= signals,qulacs,cirq,qiskit
+TEQUILA_BACKENDS_CUDAQ ?= signals,qulacs,cudaq
 TEQUILA_BACKENDS ?= signals
 
 TEQUILA_MAX_RAM_GB ?= 12
@@ -379,10 +386,13 @@ TEQUILA_REPORTS_DIR?=./docs/reports/tequila
 
 TEQUILA_REPORT_JSON=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:${TEQUILA_TEST_SUITE}__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS_ALL}.json
 TEQUILA_REPORT_MDMD=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:${TEQUILA_TEST_SUITE}__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS_ALL}.md
-TEQUILA_REPORT_JSON_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS}.json
-TEQUILA_REPORT_MDMD_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB}__backends:${TEQUILA_BACKENDS}.md
+TEQUILA_REPORT_JSON_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS}.json
+TEQUILA_REPORT_MDMD_QUICK=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS}.md
+TEQUILA_REPORT_JSON_CUDAQ=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS_CUDAQ}.json
+TEQUILA_REPORT_MDMD_CUDAQ=${TEQUILA_REPORTS_DIR}/tequila_simulator_benchmark__suite:quick__max:${TEQUILA_MAX_RAM_GB_QUICK}__backends:${TEQUILA_BACKENDS_CUDAQ}.md
 
 # --suite {all,quick,dense,memory-wall,chemistry,vqe,plucker}
+.PHONY: test-tequila-all
 test-tequila-all:
 	mkdir -p ${TEQUILA_REPORTS_DIR}
 	python -m tequila.simulators.simulator_signals -v --log-level=DEBUG \
@@ -394,6 +404,7 @@ test-tequila-all:
 	# ${TEQUILA_REPORT_JSON}
 	# ${TEQUILA_REPORT_MDMD}
 
+.PHONY: test-tequila-quick
 test-tequila-quick:
 	mkdir -p ${TEQUILA_REPORTS_DIR}
 	python -m tequila.simulators.simulator_signals -v --log-level=DEBUG \
@@ -405,13 +416,243 @@ test-tequila-quick:
 	# ${TEQUILA_REPORT_JSON_QUICK}
 	# ${TEQUILA_REPORT_MDMD_QUICK}
 
+.PHONY: test-tequila-cudaq
+test-tequila-cudaq:
+	mkdir -p ${TEQUILA_REPORTS_DIR}
+	python -m tequila.simulators.simulator_signals -v --log-level=DEBUG \
+		--json-out ${TEQUILA_REPORT_JSON_CUDAQ} \
+		--markdown-out ${TEQUILA_REPORT_MDMD_CUDAQ} \
+		--max-dense-ram-gb=${TEQUILA_MAX_RAM_GB_QUICK} \
+		--quick \
+		--backends=${TEQUILA_BACKENDS_CUDAQ}
+	# ${TEQUILA_REPORT_JSON_CUDAQ}
+	# ${TEQUILA_REPORT_MDMD_CUDAQ}
+
+.PHONY: patch-css
 patch-css:
 	$(MAKE) -C src/wrd_sphinx_theme localcss
 	cp src/wrd_sphinx_theme/wrd_sphinx_theme/template/static/css/custom.css docs/_build/html/_static/css/
 	cp src/wrd_sphinx_theme/wrd_sphinx_theme/template/static/css/local.css docs/_build/html/_static/css/
 
+.PHONY: patch-js
 patch-js:
 	$(MAKE) -C src/wrd_sphinx_theme localjs
 	cp src/wrd_sphinx_theme/wrd_sphinx_theme/template/static/js/local.js docs/_build/html/_static/js/
 
+.PHONY: patch-theme
 patch-theme: patch-css patch-js
+
+# ==============================================================================
+# Quantum Tautochrone Soliton Bus & Quantum Biological Simulation (TSB-6, BIO)
+# ==============================================================================
+PYTHON_BIN ?= python3
+TAUTOCHRONE_SHADERS := \
+	web/shaders/tautochrone_fft_radix2.wgsl \
+	web/shaders/tautochrone_bpm_step.wgsl \
+	web/shaders/tautochrone_oam_reduce.wgsl \
+	web/shaders/gksl_mpemba.wgsl
+
+TAUTOCHRONE_PYTESTS := \
+	tests/test_tautochrone_soliton_bus_integration.py \
+	tests/test_bpm_tautochrone_oam_3d.py \
+	tests/test_bpm_oam_superposition.py \
+	tests/test_bpm_xpm_calibration.py \
+	tests/test_tautochrone_usdz_export.py
+
+BIO_QCI_PYTESTS := \
+	tests/test_gr24_repressilator.py \
+	tests/test_bio_qci_suite.py \
+	tests/test_bio_qci_06.py \
+	tests/test_bio_qci_07_quantumgrn.py \
+	tests/test_bio_qci_08_epigenetic_bridge.py \
+	tests/test_bio_qci_14_amyloid_orbifold.py \
+	tests/test_bio_qci_unification_09_to_16.py \
+	tests/test_provenance_earl.py
+
+.PHONY: tautochrone_lean
+tautochrone_lean:
+	cd src/signals && lake build \
+		Signals.Bio \
+		Signals.SatoGrassmannian.MetaplecticTautochrone \
+		Signals.SatoGrassmannian.SegalWilsonGr24 \
+		SignalsPending \
+		SignalsTests
+
+.PHONY: tautochrone_wgsl
+tautochrone_wgsl:
+	@if command -v naga >/dev/null 2>&1; then \
+		for shader in $(TAUTOCHRONE_SHADERS); do \
+			if [ -f "$$shader" ]; then naga --validate "$$shader"; fi; \
+		done; \
+	else \
+		echo "naga not found in PATH; skipping static WGSL check."; \
+	fi
+
+.PHONY: tautochrone_rust
+tautochrone_rust:
+	cd src/signals/numerical_adapter && cargo test --release --lib tautochrone && \
+		cargo test --release --test bio_qci_check_figures --test bio_qci_06_check_figures --test bio_qci_unification_check_figures
+
+.PHONY: tautochrone_pyo3
+tautochrone_pyo3:
+	cd src/signals/numerical_adapter && maturin develop --release --features extension-module
+
+.PHONY: tautochrone_golden
+tautochrone_golden:
+	$(PYTHON_BIN) scripts/generate_tautochrone_golden.py
+
+.PHONY: tautochrone_pytest
+tautochrone_pytest:
+	pytest -v $(TAUTOCHRONE_PYTESTS) $(BIO_QCI_PYTESTS)
+
+.PHONY: tautochrone_vitest
+tautochrone_vitest:
+	@if command -v npx >/dev/null 2>&1; then \
+		npx vitest run --config /dev/null web/components/__tests__/TautochroneBpmRunner.test.ts; \
+	else \
+		echo "npx not found in PATH; skipping Vitest."; \
+	fi
+
+.PHONY: tautochrone_golden_rust
+tautochrone_golden_rust:
+	cd src/signals/numerical_adapter && \
+		cargo test --release --test tautochrone_golden_regression -- --nocapture
+
+.PHONY: tautochrone_all
+tautochrone_all: \
+	tautochrone_lean \
+	tautochrone_wgsl \
+	tautochrone_rust \
+	tautochrone_pyo3 \
+	tautochrone_golden \
+	tautochrone_pytest \
+	tautochrone_vitest \
+	tautochrone_golden_rust
+
+.PHONY: tautochrone_fast
+tautochrone_fast: \
+	tautochrone_lean \
+	tautochrone_wgsl \
+	tautochrone_rust \
+	tautochrone_golden \
+	tautochrone_pytest \
+	tautochrone_vitest \
+	tautochrone_golden_rust
+
+.PHONY: bio_qci_all
+bio_qci_all:
+	cd src/signals && lake build Signals.Bio
+	cd src/signals/numerical_adapter && cargo test --release --test bio_qci_check_figures --test bio_qci_06_check_figures --test bio_qci_unification_check_figures
+	pytest -v $(BIO_QCI_PYTESTS)
+
+.PHONY: bio_qci_paper
+bio_qci_paper:
+	# 1. Lean 4 formal verification (Signals.Bio, Signals.SatoGrassmannian.MetaplecticTautochrone, Signals.Pending)
+	cd src/signals && lake build Signals.Bio Signals.SatoGrassmannian.MetaplecticTautochrone Signals.Pending
+	cd ../..
+
+	# 2. Rust/PyO3 native tests (hdf5-pure + columnar Vortex/Arrow + GrQscGRN + VRC/Model 17a + SuperradiantBio + WGSL)
+	cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --features "hdf5 vortex" bio::
+	cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --features "hdf5 vortex" --test tautochrone_golden_regression
+	(cd src/signals/numerical_adapter && TMPDIR=/workspaces/sustainablefactory/.tmp \
+	maturin develop --release --features "extension-module hdf5 vortex")
+
+	# 3. Extract DREAM3, DREAM4, and DREAM5 open-access datasets via GENECI (Zenodo 13940397 & 17854236)
+	geneci extract-data expression-data --database DREAM3 --database DREAM4 --database DREAM5 --output-dir .tmp/dream_data
+
+	# 4. Run GENECI natively with all canonical GR_* Grassmannian techniques (no Docker required)
+	geneci infer-network --expression-data src/geneci/examples/input.csv \
+	--technique GR_QSCGRN --technique GR_QCI_OSID --technique GR_DREAM --technique GR_LOOP \
+	--technique GR_VRC_17A --technique GR_PRODUCT_C --technique GR_ONLINE_HEDGE --technique GR_ONLINE_JEFFREY \
+	--output-dir .tmp/geneci_out
+
+	# 5. Full Python pytest validation (28,208-cell QuantumGRN, MADNESS HDF5/Vortex, SuperradiantBio,
+	#    DREAM3/4/5 tie-invariant AUROC/AUPR, CausalBench/BEELINE/STREAMLINE/BEELINE-KGC, & Online/Active GR_*)
+	pytest -v \
+		tests/test_rust_gr_qscgrn_and_madness_io.py \
+		tests/test_bio_qci_superradiance.py \
+		tests/test_dream345_and_geneci.py \
+		tests/test_trajectories_graphrag_kgc_metrics.py \
+		tests/test_online_grassmann_grn.py
+
+	# 6. WebGPU / TypeScript coupled MetaplecticTautochrone + GKSL Mpemba chaperonin Vitest suite
+	npx vitest run --config /dev/null web/components/__tests__/TautochroneBpmRunner.test.ts
+
+	# 7. Regenerate Sections 2.2, 2.3, 8, and 9.5 summary tables via the named argparse CLI
+	python3 -m sustainablefactory.bio.benchmark_cli --suite all --markdown --json-out .tmp/paper2-tables.json
+	# Or run individual suites: --suite {dream3,dream4,dream5,streamline,kgc,online}
+	python3 -m sustainablefactory.bio.benchmark_cli --suite streamline --markdown
+	python3 -m sustainablefactory.bio.benchmark_cli --suite kgc --markdown
+
+# ==============================================================================
+# Time Crystals, Optical Time-Reflection (arXiv:2605.15632), & Fresnel-Kirchhoff
+# ==============================================================================
+.PHONY: time_crystals_lean
+time_crystals_lean:
+	@echo "time_crystals_lean  #  Build Lean 4 TimeCrystals, Huygens, Superradiance, and test targets"
+	cd src/signals && PATH="$(HOME)/.elan/bin:$$PATH" lake build \
+		Signals.TimeCrystals Signals.Huygens Signals.Superradiance \
+		Signals.QuantumTrajectories Signals.DFT Signals.Pending \
+		SignalsTests SignalsPendingTests
+
+.PHONY: time_crystals_rust
+time_crystals_rust:
+	@echo "time_crystals_rust  #  Run Rust unit tests for time_crystals, double_slit, and superradiance"
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib time_crystals
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib double_slit
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib superradiance
+
+.PHONY: time_crystals_pyo3
+time_crystals_pyo3:
+	@echo "time_crystals_pyo3  #  Rebuild signals_numerical_adapter PyO3 extension in active venv"
+	cd src/signals/numerical_adapter && VIRTUAL_ENV="$(abspath $(dir $(PYTHON))/..)" \
+		PATH="$(HOME)/.cargo/bin:$(abspath $(dir $(PYTHON))):$$PATH" \
+		TMPDIR="$(abspath .tmp)" maturin develop --release --features extension-module
+
+.PHONY: time_crystals_pytest
+time_crystals_pytest:
+	@echo "time_crystals_pytest  #  Run SymPy/mpmath/PyO3 and MyST math-hygiene pytest checks"
+	$(PYTHON) -m pytest -v \
+		tests/test_time_crystals.py \
+		tests/test_superradiance.py \
+		tests/test_markdown_display_math_spacing.py \
+		tests/test_markdown_table_math_pipes.py
+
+.PHONY: time_crystals_paper
+time_crystals_paper:
+	@echo "time_crystals_paper  #  Run factored validation pipeline in sustainablefactory.time_crystals"
+	$(PYTHON) -m sustainablefactory.time_crystals --json-out .tmp/time-crystals-validation.json
+
+# ==============================================================================
+# Carbon-Based Materials (rGO-polyCBD, RTG/RPG, LCS) for QC & Time Crystals
+# ==============================================================================
+.PHONY: carbon_qc_tc_lean
+carbon_qc_tc_lean:
+	@echo "carbon_qc_tc_lean  #  Build Lean 4 CarbonMaterialsQCTC and coupled targets"
+	cd src/signals && PATH="$(HOME)/.elan/bin:$$PATH" lake build \
+		Signals.CarbonMaterialsQCTC Signals.TimeCrystals Signals.Nanolithography \
+		Signals.SolitonBus Signals.DFT Signals.EMT Signals.Pending \
+		SignalsTests SignalsPendingTests
+
+.PHONY: carbon_qc_tc_rust
+carbon_qc_tc_rust:
+	@echo "carbon_qc_tc_rust  #  Run Rust unit tests for carbon_qc_tc and time_crystals"
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib carbon_qc_tc
+	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib time_crystals
+
+.PHONY: carbon_qc_tc_pyo3
+carbon_qc_tc_pyo3: time_crystals_pyo3
+
+.PHONY: carbon_qc_tc_pytest
+carbon_qc_tc_pytest:
+	@echo "carbon_qc_tc_pytest  #  Run SymPy/mpmath/PyO3 and MyST math-hygiene pytest checks"
+	$(PYTHON) -m pytest -v \
+		tests/test_carbon_qc_tc.py \
+		tests/test_time_crystals.py \
+		tests/test_markdown_display_math_spacing.py \
+		tests/test_markdown_table_math_pipes.py
+
+.PHONY: carbon_qc_tc_paper
+carbon_qc_tc_paper:
+	@echo "carbon_qc_tc_paper  #  Run factored validation pipeline in sustainablefactory.carbon_qc_tc"
+	$(PYTHON) -m sustainablefactory.carbon_qc_tc --json-out .tmp/carbon-qc-tc-validation.json

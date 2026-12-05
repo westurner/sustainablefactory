@@ -657,8 +657,8 @@ window.runMermaid = runMermaid;</script>
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="normed-2d-and-3d-tensor-gaussian-splats-in-lean-4-simultaneous-conservation-laws-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-affine-projection-inversion-free-schurplucker-calculus-and-multi-domain-applications">
-<span id="gaussian-splat-tensors-normed-paper"></span><h1>Normed 2D and 3D Tensor Gaussian Splats in Lean 4: Simultaneous Conservation Laws, Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Affine Projection, Inversion-Free Schur–Plücker Calculus, and Multi-Domain Applications<a class="headerlink" href="#normed-2d-and-3d-tensor-gaussian-splats-in-lean-4-simultaneous-conservation-laws-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-affine-projection-inversion-free-schurplucker-calculus-and-multi-domain-applications" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="gaussian-splat-tensors-normed-paper">
+<span id="normed-2d-and-3d-tensor-gaussian-splats-in-lean-4-simultaneous-conservation-laws-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-affine-projection-inversion-free-schurplucker-calculus-and-multi-domain-applications"></span><span id="normed-2d-and-3d-tensor-gaussian-splats-in-lean-4-simultaneous-conservation-laws-holographic----affine-projection-inversion-free-schurplücker-calculus-and-multi-domain-applications"></span><h1>Normed 2D and 3D Tensor Gaussian Splats in Lean 4: Simultaneous Conservation Laws, Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Affine Projection, Inversion-Free Schur–Plücker Calculus, and Multi-Domain Applications<a class="headerlink" href="#gaussian-splat-tensors-normed-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -718,9 +718,9 @@ Appendices A–I detail how 2D and 3D normed tensor Gaussian splats apply across
 </section>
 <hr class="docutils" />
 <section id="mathematical-architecture-of-normed-tensor-gaussian-splats-in-2d-and-3d">
-<h2>1. Mathematical Architecture of Normed Tensor Gaussian Splats in 2D and 3D<a class="headerlink" href="#mathematical-architecture-of-normed-tensor-gaussian-splats-in-2d-and-3d" title="Link to this heading">¶</a></h2>
+<span id="1-mathematical-architecture-of-normed-tensor-gaussian-splats-in-2d-and-3d"></span><h2>1. Mathematical Architecture of Normed Tensor Gaussian Splats in 2D and 3D<a class="headerlink" href="#mathematical-architecture-of-normed-tensor-gaussian-splats-in-2d-and-3d" title="Link to this heading">¶</a></h2>
 <section id="why-normed-anisotropic-tensor-gaussian-splats">
-<h3>1.1 Why Normed Anisotropic Tensor Gaussian Splats?<a class="headerlink" href="#why-normed-anisotropic-tensor-gaussian-splats" title="Link to this heading">¶</a></h3>
+<span id="11-why-normed-anisotropic-tensor-gaussian-splats"></span><h3>1.1 Why Normed Anisotropic Tensor Gaussian Splats?<a class="headerlink" href="#why-normed-anisotropic-tensor-gaussian-splats" title="Link to this heading">¶</a></h3>
 <p>Standard visual 3D Gaussian Splatting (<span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id60" title="Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 3d gaussian splatting for real-time radiance field rendering. ACM Transactions on Graphics, 42(4):1–14, 2023. URL: https://doi.org/10.1145/3592433, doi:10.1145/3592433.">Kerbl <em>et al.</em>, 2023</a>]</span>; <span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id61" title="Matthias Zwicker, Hanspeter Pfister, Jeroen van Baar, and Markus Gross. Ewa volume splatting. Proceedings Visualization, 2001. VIS '01, pages 29–538, 2001. URL: https://doi.org/10.1109/VISUAL.2001.964490, doi:10.1109/VISUAL.2001.964490.">Zwicker <em>et al.</em>, 2001</a>]</span>) treats each Gaussian primitive as an empirical radiance kernel optimized by stochastic gradient descent for novel-view synthesis, without enforcing <span class="math notranslate nohighlight">\(L^1\)</span> mass/energy conservation, symplectic volume preservation, or quantum-hydrodynamic pressure balance. Conversely, in unified Complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> and Dilatant Dark Fluid (DDF) mechanics (<span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id188" title="Marco Fedi. Dilatant dark fluid: toward a unified quantum-hydrodynamic origin of Lorentz invariance, gravity, and cosmological phenomenology. SSRN Electronic Journal, 2026. DDF: Dilatant Dark Fluid ; SSRN Preprint 7406660. URL: https://dx.doi.org/10.2139/ssrn.7406660, doi:10.2139/ssrn.7406660.">Fedi, 2026</a>]</span>; <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id179" title="Wesley Turner and Google Gemini. Grassmannian splat mechanics and vortex space emergence. 2026. Referenced in docs/gaussian-splat-tensors-normed-paper.md.; Referenced in docs/grassmannian-gravity-from-qed-scattering-paper.md.">Turner and Gemini, 2026</a>]</span>), a <strong>Normed Tensor Gaussian Splat</strong> is a conservation-enforcing Lagrangian wavepacket primitive:</p>
 <pre  class="mermaid">
         flowchart TD
@@ -759,7 +759,7 @@ Appendices A–I detail how 2D and 3D normed tensor Gaussian splats apply across
     S2 --&gt; Split2D
     </pre></section>
 <section id="the-three-splat-structures-in-the-signals-lean-4-library">
-<h3>1.2 The Three Splat Structures in the <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library<a class="headerlink" href="#the-three-splat-structures-in-the-signals-lean-4-library" title="Link to this heading">¶</a></h3>
+<span id="12-the-three-splat-structures-in-the-signals-lean-4-library"></span><h3>1.2 The Three Splat Structures in the <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library<a class="headerlink" href="#the-three-splat-structures-in-the-signals-lean-4-library" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Structure Name &amp; Module Location</p></th>
@@ -787,54 +787,42 @@ Appendices A–I detail how 2D and 3D normed tensor Gaussian splats apply across
 </tbody>
 </table>
 <section id="exact-2d-definitions-normedtensorgaussiansplat2d">
-<h4>1.2.1 Exact 2D Definitions (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code>)<a class="headerlink" href="#exact-2d-definitions-normedtensorgaussiansplat2d" title="Link to this heading">¶</a></h4>
+<span id="121-exact-2d-definitions-normedtensorgaussiansplat2d"></span><h4>1.2.1 Exact 2D Definitions (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code>)<a class="headerlink" href="#exact-2d-definitions-normedtensorgaussiansplat2d" title="Link to this heading">¶</a></h4>
 <p>For a <code class="docutils literal notranslate"><span class="pre">splat</span> <span class="pre">:</span> <span class="pre">NormedTensorGaussianSplat2D</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2466-L2538">…/src/signals/Signals/DDF.lean</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-\det\Sigma_{\mathrm{2D}} = \sigma_1^2\,\sigma_2^2 &gt; 0, \qquad
+\[\det\Sigma_{\mathrm{2D}} = \sigma_1^2\,\sigma_2^2 &gt; 0, \qquad
 \operatorname{Tr}\Sigma_{\mathrm{2D}} = \sigma_1^2 + \sigma_2^2 &gt; 0, \qquad
-\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}}) = \frac{1}{2\pi\,\sigma_1\,\sigma_2} &gt; 0,
-\]</div>
+\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}}) = \frac{1}{2\pi\,\sigma_1\,\sigma_2} &gt; 0,\]</div>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-Q_{\Sigma_{\mathrm{2D}}}(x, y) = \left(\frac{u_1}{\sigma_1}\right)^2 + \left(\frac{u_2}{\sigma_2}\right)^2 \ge 0, \qquad
+\[\begin{split}Q_{\Sigma_{\mathrm{2D}}}(x, y) = \left(\frac{u_1}{\sigma_1}\right)^2 + \left(\frac{u_2}{\sigma_2}\right)^2 \ge 0, \qquad
 \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} =
 \begin{pmatrix} \cos\theta &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta \end{pmatrix}
-\begin{pmatrix} x - x_c \\ y - y_c \end{pmatrix},
-\end{split}\]</div>
+\begin{pmatrix} x - x_c \\ y - y_c \end{pmatrix},\end{split}\]</div>
 <div class="math notranslate nohighlight">
-\[
-G_{\mathrm{2D}}(x, y) = w\,\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}})\,\exp\!\left(-\frac{1}{2} Q_{\Sigma_{\mathrm{2D}}}(x, y)\right) \in \bigl[0,\, w\,\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}})\bigr].
-\]</div>
+\[G_{\mathrm{2D}}(x, y) = w\,\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}})\,\exp\!\left(-\frac{1}{2} Q_{\Sigma_{\mathrm{2D}}}(x, y)\right) \in \bigl[0,\, w\,\mathcal{N}_{\mathrm{2D}}(\Sigma_{\mathrm{2D}})\bigr].\]</div>
 <p>Its core repulsive Bohm quantum potential and Madelung quantum pressure tensor <span class="math notranslate nohighlight">\(\Pi_{ij}(x,y) = -\frac{\hbar^2}{4m^2}G_{\mathrm{2D}}(x,y)\partial_i\partial_j\ln G_{\mathrm{2D}}(x,y)\)</span> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2838-L3025">…/src/signals/Signals/DDF.lean</a>) are:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}\right) = \frac{\hbar^2\,\operatorname{Tr}\Sigma_{\mathrm{2D}}}{4m\,\det\Sigma_{\mathrm{2D}}} &gt; 0, \qquad
-\operatorname{Tr}\Pi(x, y) = \frac{1}{m}\,Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}})\,G_{\mathrm{2D}}(x, y).
-\]</div>
+\[Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}\right) = \frac{\hbar^2\,\operatorname{Tr}\Sigma_{\mathrm{2D}}}{4m\,\det\Sigma_{\mathrm{2D}}} &gt; 0, \qquad
+\operatorname{Tr}\Pi(x, y) = \frac{1}{m}\,Q_{\mathrm{core,2D}}(\Sigma_{\mathrm{2D}})\,G_{\mathrm{2D}}(x, y).\]</div>
 </section>
 <section id="exact-3d-definitions-normedtensorgaussiansplat3d">
-<h4>1.2.2 Exact 3D Definitions (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>)<a class="headerlink" href="#exact-3d-definitions-normedtensorgaussiansplat3d" title="Link to this heading">¶</a></h4>
+<span id="122-exact-3d-definitions-normedtensorgaussiansplat3d"></span><h4>1.2.2 Exact 3D Definitions (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>)<a class="headerlink" href="#exact-3d-definitions-normedtensorgaussiansplat3d" title="Link to this heading">¶</a></h4>
 <p>For a <code class="docutils literal notranslate"><span class="pre">splat</span> <span class="pre">:</span> <span class="pre">NormedTensorGaussianSplat3D</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5225-L5285">…/src/signals/Signals/DDF.lean</a>) with unit major axis <span class="math notranslate nohighlight">\(\mathbf{u}_1 = (\cos\psi\cos\theta,\, \cos\psi\sin\theta,\, \sin\psi) \in S^2\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\det\Sigma_{\mathrm{3D}} = \sigma_1^2\,\sigma_2^2\,\sigma_3^2 &gt; 0, \qquad
+\[\det\Sigma_{\mathrm{3D}} = \sigma_1^2\,\sigma_2^2\,\sigma_3^2 &gt; 0, \qquad
 \operatorname{Tr}\Sigma_{\mathrm{3D}} = \sigma_1^2 + \sigma_2^2 + \sigma_3^2 &gt; 0, \qquad
-\mathcal{N}_{\mathrm{3D}}(\Sigma_{\mathrm{3D}}) = \frac{1}{(2\pi)^{3/2}\,\sigma_1\,\sigma_2\,\sigma_3} &gt; 0,
-\]</div>
+\mathcal{N}_{\mathrm{3D}}(\Sigma_{\mathrm{3D}}) = \frac{1}{(2\pi)^{3/2}\,\sigma_1\,\sigma_2\,\sigma_3} &gt; 0,\]</div>
 <div class="math notranslate nohighlight">
-\[
-Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2} + \frac{1}{\sigma_3^2}\right) &gt; 0.
-\]</div>
+\[Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2} + \frac{1}{\sigma_3^2}\right) &gt; 0.\]</div>
 </section>
 </section>
 </section>
 <hr class="docutils" />
 <section id="complete-catalog-of-simultaneous-conservation-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-projection-and-schurplucker-laws">
-<h2>2. Complete Catalog of Simultaneous Conservation, Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Projection, and Schur–Plücker Laws<a class="headerlink" href="#complete-catalog-of-simultaneous-conservation-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-projection-and-schurplucker-laws" title="Link to this heading">¶</a></h2>
+<span id="2-complete-catalog-of-simultaneous-conservation-holographic----projection-and-schurplücker-laws"></span><h2>2. Complete Catalog of Simultaneous Conservation, Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Projection, and Schur–Plücker Laws<a class="headerlink" href="#complete-catalog-of-simultaneous-conservation-holographic-gr-mathbb-c-2-4-gr-mathbb-c-3-6-projection-and-schurplucker-laws" title="Link to this heading">¶</a></h2>
 <p>Below is the complete, cross-referenced list of simultaneous conservation, holographic projection, and Schur–Plücker laws machine-checked in <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> across both <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> (<span class="math notranslate nohighlight">\(2\times 2\)</span> Plücker minors) and higher-rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> (<span class="math notranslate nohighlight">\(3\times 3\)</span> Plücker minors).</p>
 <section id="the-9-simultaneous-2d-adaptive-splat-splitting-conservation-laws-normedtensorgaussiansplat2d-splitmajor-conservation-identities">
-<h3>2.1 The 9 Simultaneous 2D Adaptive Splat-Splitting Conservation Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.splitMajor_conservation_identities</span></code>)<a class="headerlink" href="#the-9-simultaneous-2d-adaptive-splat-splitting-conservation-laws-normedtensorgaussiansplat2d-splitmajor-conservation-identities" title="Link to this heading">¶</a></h3>
+<span id="21-the-9-simultaneous-2d-adaptive-splat-splitting-conservation-laws-normedtensorgaussiansplat2dsplitmajor_conservation_identities"></span><h3>2.1 The 9 Simultaneous 2D Adaptive Splat-Splitting Conservation Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.splitMajor_conservation_identities</span></code>)<a class="headerlink" href="#the-9-simultaneous-2d-adaptive-splat-splitting-conservation-laws-normedtensorgaussiansplat2d-splitmajor-conservation-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5071-L5221">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-splat2d-split-major-conservation</span></code>) and implemented in Rust in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L633-L674"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D::split_if_anisotropic</span></code></a>. For parent <code class="docutils literal notranslate"><span class="pre">splat</span></code> and children <code class="docutils literal notranslate"><span class="pre">c_plus</span> <span class="pre">=</span> <span class="pre">splat.splitMajorPlus</span></code>, <code class="docutils literal notranslate"><span class="pre">c_minus</span> <span class="pre">=</span> <span class="pre">splat.splitMajorMinus</span></code> with offset <span class="math notranslate nohighlight">\(\delta_1 = \frac{\sqrt{3}}{2}\sigma_1\)</span> and halved major width <span class="math notranslate nohighlight">\(\tilde{\sigma}_1 = \sigma_1 / 2\)</span>:</p>
 <table class="docutils align-default">
 <thead>
@@ -895,7 +883,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="the-10-simultaneous-3d-splitting-conservation-holographic-gr-mathbb-c-2-4-affine-projection-laws-normedtensorgaussiansplat3d-splitmajor3d-and-holographic-gr24-projection-identities">
-<h3>2.2 The 10 Simultaneous 3D Splitting Conservation &amp; Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Affine Projection Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.splitMajor3D_and_holographic_gr24_projection_identities</span></code>)<a class="headerlink" href="#the-10-simultaneous-3d-splitting-conservation-holographic-gr-mathbb-c-2-4-affine-projection-laws-normedtensorgaussiansplat3d-splitmajor3d-and-holographic-gr24-projection-identities" title="Link to this heading">¶</a></h3>
+<span id="22-the-10-simultaneous-3d-splitting-conservation--holographic--affine-projection-laws-normedtensorgaussiansplat3dsplitmajor3d_and_holographic_gr24_projection_identities"></span><h3>2.2 The 10 Simultaneous 3D Splitting Conservation &amp; Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Affine Projection Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.splitMajor3D_and_holographic_gr24_projection_identities</span></code>)<a class="headerlink" href="#the-10-simultaneous-3d-splitting-conservation-holographic-gr-mathbb-c-2-4-affine-projection-laws-normedtensorgaussiansplat3d-splitmajor3d-and-holographic-gr24-projection-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5441-L5656">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-splat3d-and-holographic-gr24-projection-trick</span></code>, comprising 16 formal conjuncts grouped into 10 physical laws) and implemented in Rust in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L789-L832"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::split_if_anisotropic</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L835-L846"><code class="docutils literal notranslate"><span class="pre">project_orthographic_2d</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L851-L865"><code class="docutils literal notranslate"><span class="pre">project_perspective_2d</span></code></a>, and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L877-L887"><code class="docutils literal notranslate"><span class="pre">holographic_gr24_depth_invariants</span></code></a>:</p>
 <table class="docutils align-default">
 <thead>
@@ -961,7 +949,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="the-11-simultaneous-inversion-free-schurplucker-momentum-twistor-shear-laws-schur-plucker-inversion-free-and-twistor-vane-identities">
-<h3>2.3 The 11 Simultaneous Inversion-Free Schur–Plücker &amp; Momentum-Twistor Shear Laws (<code class="docutils literal notranslate"><span class="pre">schur_plucker_inversion_free_and_twistor_vane_identities</span></code>)<a class="headerlink" href="#the-11-simultaneous-inversion-free-schurplucker-momentum-twistor-shear-laws-schur-plucker-inversion-free-and-twistor-vane-identities" title="Link to this heading">¶</a></h3>
+<span id="23-the-11-simultaneous-inversion-free-schurplücker--momentum-twistor-shear-laws-schur_plucker_inversion_free_and_twistor_vane_identities"></span><h3>2.3 The 11 Simultaneous Inversion-Free Schur–Plücker &amp; Momentum-Twistor Shear Laws (<code class="docutils literal notranslate"><span class="pre">schur_plucker_inversion_free_and_twistor_vane_identities</span></code>)<a class="headerlink" href="#the-11-simultaneous-inversion-free-schurplucker-momentum-twistor-shear-laws-schur-plucker-inversion-free-and-twistor-vane-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5744-L5860">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-schur-plucker-inversion-free-identities</span></code>) and implemented in Rust in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L896-L914"><code class="docutils literal notranslate"><span class="pre">schur_plucker_inversion_free_volume</span></code></a>, resolving Prompts 16–18 of <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/docs/chats/LBGPC-Fluid-Datacenter-Energy-Savings.myst.md#L2218-L2462">LBGPC-Fluid-Datacenter-Energy-Savings.myst.md</a>:</p>
 <table class="docutils align-default">
 <thead>
@@ -1032,7 +1020,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="the-11-simultaneous-holographic-gr-mathbb-c-2-4-imaging-depth-recovery-convergent-beam-laws-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities">
-<h3>2.4 The 11 Simultaneous Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Imaging Depth-Recovery &amp; Convergent-Beam Laws (<code class="docutils literal notranslate"><span class="pre">holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code>)<a class="headerlink" href="#the-11-simultaneous-holographic-gr-mathbb-c-2-4-imaging-depth-recovery-convergent-beam-laws-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities" title="Link to this heading">¶</a></h3>
+<span id="24-the-11-simultaneous-holographic--imaging-depth-recovery--convergent-beam-laws-holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities"></span><h3>2.4 The 11 Simultaneous Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Imaging Depth-Recovery &amp; Convergent-Beam Laws (<code class="docutils literal notranslate"><span class="pre">holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code>)<a class="headerlink" href="#the-11-simultaneous-holographic-gr-mathbb-c-2-4-imaging-depth-recovery-convergent-beam-laws-holographic-gr24-imaging-depth-recovery-and-convergent-beam-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5938-L6065">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-holographic-gr24-imaging-depth-recovery</span></code>) and analyzed in detail in our companion imaging paper <a class="reference internal" href="grassmannian-holographic-imaging-depth-recovery-paper.html"><span class="std std-doc">grassmannian-holographic-imaging-depth-recovery-paper.md</span></a>:</p>
 <table class="docutils align-default">
 <thead>
@@ -1103,7 +1091,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="the-12-simultaneous-higher-rank-gr-mathbb-c-3-6-direct-3d-volumetric-splat-imaging-plucker-syzygy-laws-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities">
-<h3>2.5 The 12 Simultaneous Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> Direct 3D Volumetric Splat Imaging &amp; Plücker Syzygy Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_volumetric_imaging_and_plucker_identities</span></code>)<a class="headerlink" href="#the-12-simultaneous-higher-rank-gr-mathbb-c-3-6-direct-3d-volumetric-splat-imaging-plucker-syzygy-laws-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities" title="Link to this heading">¶</a></h3>
+<span id="25-the-12-simultaneous-higher-rank--direct-3d-volumetric-splat-imaging--plücker-syzygy-laws-normedtensorgaussiansplat3dgr36_volumetric_imaging_and_plucker_identities"></span><h3>2.5 The 12 Simultaneous Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> Direct 3D Volumetric Splat Imaging &amp; Plücker Syzygy Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_volumetric_imaging_and_plucker_identities</span></code>)<a class="headerlink" href="#the-12-simultaneous-higher-rank-gr-mathbb-c-3-6-direct-3d-volumetric-splat-imaging-plucker-syzygy-laws-normedtensorgaussiansplat3d-gr36-volumetric-imaging-and-plucker-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L6124-L6211">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-gr36-volumetric-imaging-identities</span></code>) and implemented in Rust in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L891-L904"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::gr36_volumetric_invariants</span></code></a>. Embedding a 3D normed tensor Gaussian splat directly into <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> via <span class="math notranslate nohighlight">\(M_3 = \bigl[\,I_3 \;\big|\; \operatorname{diag}(\sigma_1 e^{i\phi_1},\, \sigma_2 e^{i\phi_2},\, \sigma_3 e^{i\phi_3})\,\bigr]\)</span> (<code class="docutils literal notranslate"><span class="pre">splat.gr36TwistorMatrix</span></code>) encodes all 1D, 2D, and 3D covariance invariants into <span class="math notranslate nohighlight">\(3\times 3\)</span> Plücker minors <span class="math notranslate nohighlight">\(\Delta_{ijk}^{\mathbb{C}}(M_3)\)</span> (<code class="docutils literal notranslate"><span class="pre">complexThreeRowMinor</span></code>):</p>
 <table class="docutils align-default">
 <thead>
@@ -1179,7 +1167,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="the-24-simultaneous-higher-rank-gr-mathbb-c-3-6-splitting-conservation-holographic-perspective-projection-and-inversion-free-schurplucker-laws-normedtensorgaussiansplat3d-gr36-simultaneous-conservation-holographic-projection-and-schur-identities">
-<h3>2.6 The 24 Simultaneous Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> Splitting Conservation, Holographic Perspective Projection, and Inversion-Free Schur–Plücker Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_simultaneous_conservation_holographic_projection_and_schur_identities</span></code>)<a class="headerlink" href="#the-24-simultaneous-higher-rank-gr-mathbb-c-3-6-splitting-conservation-holographic-perspective-projection-and-inversion-free-schurplucker-laws-normedtensorgaussiansplat3d-gr36-simultaneous-conservation-holographic-projection-and-schur-identities" title="Link to this heading">¶</a></h3>
+<span id="26-the-24-simultaneous-higher-rank--splitting-conservation-holographic-perspective-projection-and-inversion-free-schurplücker-laws-normedtensorgaussiansplat3dgr36_simultaneous_conservation_holographic_projection_and_schur_identities"></span><h3>2.6 The 24 Simultaneous Higher-Rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3, 6)\)</span> Splitting Conservation, Holographic Perspective Projection, and Inversion-Free Schur–Plücker Laws (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.gr36_simultaneous_conservation_holographic_projection_and_schur_identities</span></code>)<a class="headerlink" href="#the-24-simultaneous-higher-rank-gr-mathbb-c-3-6-splitting-conservation-holographic-perspective-projection-and-inversion-free-schurplucker-laws-normedtensorgaussiansplat3d-gr36-simultaneous-conservation-holographic-projection-and-schur-identities" title="Link to this heading">¶</a></h3>
 <p>Defined in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L6365-L6593">…/src/signals/Signals/DDF.lean</a> (Blueprint node <code class="docutils literal notranslate"><span class="pre">thm:signals-ddf-gr36-simultaneous-conservation-projection-schur</span></code>) and implemented in Rust in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L909-L931"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::gr36_perspective_invariants</span></code></a> and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L938-L958"><code class="docutils literal notranslate"><span class="pre">gr36_schur_shear_invariants</span></code></a>. Let:</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(M_3 = \text{splat}.\mathrm{gr36TwistorMatrix}(\phi_1, \phi_2, \phi_3)\)</span> be the parent <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> twistor frame,</p></li>
@@ -1188,7 +1176,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 <li><p><span class="math notranslate nohighlight">\(M_{3,\tau} = \operatorname{gr36SchurShearMatrix}(\tau, \phi_1, \phi_2, \phi_3)\)</span> be the higher-rank <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Schur–Plücker shear frame with entries <span class="math notranslate nohighlight">\(\bigl(\sqrt{1+\tau}\,e^{i\phi_1},\, \sqrt{1-\tau}\,e^{i\phi_2},\, \frac{1-\tau^2}{\sqrt{1+\tau^2}}\,e^{i\phi_3}\bigr)\)</span>.</p></li>
 </ul>
 <section id="part-i-gr-mathbb-c-3-6-adaptive-3d-two-child-splat-splitting-conservation-g3-sc1-to-g3-sc11">
-<h4>Part I — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Adaptive 3D Two-Child Splat-Splitting Conservation (<code class="docutils literal notranslate"><span class="pre">G3-SC1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-SC11</span></code>)<a class="headerlink" href="#part-i-gr-mathbb-c-3-6-adaptive-3d-two-child-splat-splitting-conservation-g3-sc1-to-g3-sc11" title="Link to this heading">¶</a></h4>
+<span id="part-i---adaptive-3d-two-child-splat-splitting-conservation-g3-sc1-to-g3-sc11"></span><h4>Part I — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Adaptive 3D Two-Child Splat-Splitting Conservation (<code class="docutils literal notranslate"><span class="pre">G3-SC1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-SC11</span></code>)<a class="headerlink" href="#part-i-gr-mathbb-c-3-6-adaptive-3d-two-child-splat-splitting-conservation-g3-sc1-to-g3-sc11" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>#</p></th>
@@ -1257,7 +1245,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </table>
 </section>
 <section id="part-ii-gr-mathbb-c-3-6-holographic-perspective-projection-tomographic-depth-recovery-g3-hp1-to-g3-hp6">
-<h4>Part II — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Holographic Perspective Projection &amp; Tomographic Depth Recovery (<code class="docutils literal notranslate"><span class="pre">G3-HP1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-HP6</span></code>)<a class="headerlink" href="#part-ii-gr-mathbb-c-3-6-holographic-perspective-projection-tomographic-depth-recovery-g3-hp1-to-g3-hp6" title="Link to this heading">¶</a></h4>
+<span id="part-ii---holographic-perspective-projection--tomographic-depth-recovery-g3-hp1-to-g3-hp6"></span><h4>Part II — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Holographic Perspective Projection &amp; Tomographic Depth Recovery (<code class="docutils literal notranslate"><span class="pre">G3-HP1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-HP6</span></code>)<a class="headerlink" href="#part-ii-gr-mathbb-c-3-6-holographic-perspective-projection-tomographic-depth-recovery-g3-hp1-to-g3-hp6" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>#</p></th>
@@ -1301,7 +1289,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </table>
 </section>
 <section id="part-iii-gr-mathbb-c-3-6-inversion-free-schurplucker-determinant-calculus-g3-sp1-to-g3-sp7">
-<h4>Part III — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Inversion-Free Schur–Plücker Determinant Calculus (<code class="docutils literal notranslate"><span class="pre">G3-SP1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-SP7</span></code>)<a class="headerlink" href="#part-iii-gr-mathbb-c-3-6-inversion-free-schurplucker-determinant-calculus-g3-sp1-to-g3-sp7" title="Link to this heading">¶</a></h4>
+<span id="part-iii---inversion-free-schurplücker-determinant-calculus-g3-sp1-to-g3-sp7"></span><h4>Part III — <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,6)\)</span> Inversion-Free Schur–Plücker Determinant Calculus (<code class="docutils literal notranslate"><span class="pre">G3-SP1</span></code> to <code class="docutils literal notranslate"><span class="pre">G3-SP7</span></code>)<a class="headerlink" href="#part-iii-gr-mathbb-c-3-6-inversion-free-schurplucker-determinant-calculus-g3-sp1-to-g3-sp7" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>#</p></th>
@@ -1353,9 +1341,9 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="leanarchitect-blueprint-node-index-machine-checked-lean-4-proofs">
-<h2>3. LeanArchitect (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) Node Index &amp; Machine-Checked Lean 4 Proofs<a class="headerlink" href="#leanarchitect-blueprint-node-index-machine-checked-lean-4-proofs" title="Link to this heading">¶</a></h2>
+<span id="3-leanarchitect-blueprint-node-index--machine-checked-lean-4-proofs"></span><h2>3. LeanArchitect (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) Node Index &amp; Machine-Checked Lean 4 Proofs<a class="headerlink" href="#leanarchitect-blueprint-node-index-machine-checked-lean-4-proofs" title="Link to this heading">¶</a></h2>
 <section id="leanarchitect-blueprint-node-registry-signals-ddf">
-<h3>3.1 LeanArchitect Blueprint Node Registry (<code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>)<a class="headerlink" href="#leanarchitect-blueprint-node-registry-signals-ddf" title="Link to this heading">¶</a></h3>
+<span id="31-leanarchitect-blueprint-node-registry-signalsddf"></span><h3>3.1 LeanArchitect Blueprint Node Registry (<code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>)<a class="headerlink" href="#leanarchitect-blueprint-node-registry-signals-ddf" title="Link to this heading">¶</a></h3>
 <p>Every definition and theorem in the 2D and 3D Tensor Gaussian Splat hierarchy is annotated with LeanArchitect’s <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">&quot;...&quot;]</span></code> attribute in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">…/src/signals/Signals/DDF.lean</a> and indexed by <code class="docutils literal notranslate"><span class="pre">\inputleanmodule{Signals.DDF}</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/blueprint/src/content.tex#L247">…/src/signals/blueprint/src/content.tex</a>:</p>
 <table class="docutils align-default">
 <thead>
@@ -1517,7 +1505,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </table>
 </section>
 <section id="self-contained-machine-checked-lean-4-verification-block">
-<h3>3.2 Self-Contained Machine-Checked Lean 4 Verification Block<a class="headerlink" href="#self-contained-machine-checked-lean-4-verification-block" title="Link to this heading">¶</a></h3>
+<span id="32-self-contained-machine-checked-lean-4-verification-block"></span><h3>3.2 Self-Contained Machine-Checked Lean 4 Verification Block<a class="headerlink" href="#self-contained-machine-checked-lean-4-verification-block" title="Link to this heading">¶</a></h3>
 <p>The following Lean 4 block is verified directly against <code class="docutils literal notranslate"><span class="pre">Signals</span></code> and <code class="docutils literal notranslate"><span class="pre">SignalsPending</span></code>:</p>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Signals</span>
 <span class="kn">import</span><span class="w"> </span><span class="n">SignalsPending</span>
@@ -1653,9 +1641,9 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </section>
 <hr class="docutils" />
 <section id="appendices-multi-domain-applications-across-the-grassmannian-paper-md-series">
-<h2>4. Appendices: Multi-Domain Applications Across the <code class="docutils literal notranslate"><span class="pre">grassmannian-*-paper.md</span></code> Series<a class="headerlink" href="#appendices-multi-domain-applications-across-the-grassmannian-paper-md-series" title="Link to this heading">¶</a></h2>
+<span id="4-appendices-multi-domain-applications-across-the-grassmannian--papermd-series"></span><h2>4. Appendices: Multi-Domain Applications Across the <code class="docutils literal notranslate"><span class="pre">grassmannian-*-paper.md</span></code> Series<a class="headerlink" href="#appendices-multi-domain-applications-across-the-grassmannian-paper-md-series" title="Link to this heading">¶</a></h2>
 <section id="appendix-a-coherent-wave-optics-multi-slit-interferometry-oam-vortex-beams">
-<h3>Appendix A: Coherent Wave Optics, Multi-Slit Interferometry, &amp; OAM Vortex Beams<a class="headerlink" href="#appendix-a-coherent-wave-optics-multi-slit-interferometry-oam-vortex-beams" title="Link to this heading">¶</a></h3>
+<span id="appendix-a-coherent-wave-optics-multi-slit-interferometry--oam-vortex-beams"></span><h3>Appendix A: Coherent Wave Optics, Multi-Slit Interferometry, &amp; OAM Vortex Beams<a class="headerlink" href="#appendix-a-coherent-wave-optics-multi-slit-interferometry-oam-vortex-beams" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-huygens-double-slit-oam-paper.html"><span class="std std-doc">grassmannian-huygens-double-slit-oam-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 &amp; Rust Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean"><code class="docutils literal notranslate"><span class="pre">Signals.Huygens</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2771-L2835"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.complexTwistor_representation_identities</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/double_slit.rs"><code class="docutils literal notranslate"><span class="pre">double_slit.rs</span></code></a></p></li>
@@ -1663,7 +1651,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-b-quantum-inverse-scattering-method-qism-bethe-ansatz-soliton-bus">
-<h3>Appendix B: Quantum Inverse Scattering Method (QISM), Bethe Ansatz, &amp; Soliton Bus<a class="headerlink" href="#appendix-b-quantum-inverse-scattering-method-qism-bethe-ansatz-soliton-bus" title="Link to this heading">¶</a></h3>
+<span id="appendix-b-quantum-inverse-scattering-method-qism-bethe-ansatz--soliton-bus"></span><h3>Appendix B: Quantum Inverse Scattering Method (QISM), Bethe Ansatz, &amp; Soliton Bus<a class="headerlink" href="#appendix-b-quantum-inverse-scattering-method-qism-bethe-ansatz-soliton-bus" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-qism-bethe-ansatz-paper.html"><span class="std std-doc">grassmannian-qism-bethe-ansatz-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean"><code class="docutils literal notranslate"><span class="pre">Signals.QISM</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/SolitonBus.lean"><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code></a></p></li>
@@ -1671,7 +1659,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-c-dilatant-dark-fluid-ddf-moving-sheaths-anosov-flows-datacenter-impeller-cfd">
-<h3>Appendix C: Dilatant Dark Fluid (DDF) Moving Sheaths, Anosov Flows, &amp; Datacenter Impeller CFD<a class="headerlink" href="#appendix-c-dilatant-dark-fluid-ddf-moving-sheaths-anosov-flows-datacenter-impeller-cfd" title="Link to this heading">¶</a></h3>
+<span id="appendix-c-dilatant-dark-fluid-ddf-moving-sheaths-anosov-flows--datacenter-impeller-cfd"></span><h3>Appendix C: Dilatant Dark Fluid (DDF) Moving Sheaths, Anosov Flows, &amp; Datacenter Impeller CFD<a class="headerlink" href="#appendix-c-dilatant-dark-fluid-ddf-moving-sheaths-anosov-flows-datacenter-impeller-cfd" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Papers</strong>: <a class="reference internal" href="grassmannian-ddf-moving-sheath-paper.html"><span class="std std-doc">grassmannian-ddf-moving-sheath-paper.md</span></a>, <a class="reference internal" href="grassmannian-splat-mechanics-paper.html"><span class="std std-doc">grassmannian-splat-mechanics-paper.md</span></a></p></li>
 <li><p><strong>Chat Provenance</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/docs/chats/LBGPC-Fluid-Datacenter-Energy-Savings.myst.md#L2218-L2462">LBGPC-Fluid-Datacenter-Energy-Savings.myst.md, lines 2218–2462</a>; <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/Grassmannian%20Splat%20Mechanics%20and%20Vortex%20Space%20Emergence.md#L658-L691">Grassmannian Splat Mechanics and Vortex Space Emergence.md, lines 658–691</a></p></li>
@@ -1680,7 +1668,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-d-relativistic-planetary-orbits-bcj-double-copy-n-body-sink-gravity">
-<h3>Appendix D: Relativistic Planetary Orbits, BCJ Double Copy, &amp; <span class="math notranslate nohighlight">\(N\)</span>-Body Sink Gravity<a class="headerlink" href="#appendix-d-relativistic-planetary-orbits-bcj-double-copy-n-body-sink-gravity" title="Link to this heading">¶</a></h3>
+<span id="appendix-d-relativistic-planetary-orbits-bcj-double-copy---body-sink-gravity"></span><h3>Appendix D: Relativistic Planetary Orbits, BCJ Double Copy, &amp; <span class="math notranslate nohighlight">\(N\)</span>-Body Sink Gravity<a class="headerlink" href="#appendix-d-relativistic-planetary-orbits-bcj-double-copy-n-body-sink-gravity" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-gravity-from-qed-scattering-paper.html"><span class="std std-doc">grassmannian-gravity-from-qed-scattering-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 &amp; Rust Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L2661"><code class="docutils literal notranslate"><span class="pre">PlanetaryOrbit.gr24TensorSplat</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/orbital_splat.rs#L676"><code class="docutils literal notranslate"><span class="pre">OrbitalSplatScene</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/shaders/orbital_splat.frag.glsl"><code class="docutils literal notranslate"><span class="pre">orbital_splat.frag.glsl</span></code></a></p></li>
@@ -1688,7 +1676,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-e-inverse-compton-raman-scattering-cattaneovernotte-second-sound-heat-splatting">
-<h3>Appendix E: Inverse Compton, Raman Scattering, &amp; Cattaneo–Vernotte Second-Sound Heat Splatting<a class="headerlink" href="#appendix-e-inverse-compton-raman-scattering-cattaneovernotte-second-sound-heat-splatting" title="Link to this heading">¶</a></h3>
+<span id="appendix-e-inverse-compton-raman-scattering--cattaneovernotte-second-sound-heat-splatting"></span><h3>Appendix E: Inverse Compton, Raman Scattering, &amp; Cattaneo–Vernotte Second-Sound Heat Splatting<a class="headerlink" href="#appendix-e-inverse-compton-raman-scattering-cattaneovernotte-second-sound-heat-splatting" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-thermal-compton-raman-paper.html"><span class="std std-doc">grassmannian-thermal-compton-raman-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 &amp; Rust Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L3499"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.evolveThermal</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L3740"><code class="docutils literal notranslate"><span class="pre">evolveThermal_semigroup_and_bohm_decay</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/thermal_inelastic.rs"><code class="docutils literal notranslate"><span class="pre">thermal_inelastic.rs</span></code></a></p></li>
@@ -1696,7 +1684,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-f-polaritons-surface-plasmon-polaritons-spps-chi-2-shg-opa-squeezed-splats">
-<h3>Appendix F: Polaritons, Surface Plasmon Polaritons (SPPs), &amp; <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> SHG-OPA Squeezed Splats<a class="headerlink" href="#appendix-f-polaritons-surface-plasmon-polaritons-spps-chi-2-shg-opa-squeezed-splats" title="Link to this heading">¶</a></h3>
+<span id="appendix-f-polaritons-surface-plasmon-polaritons-spps---shg-opa-squeezed-splats"></span><h3>Appendix F: Polaritons, Surface Plasmon Polaritons (SPPs), &amp; <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> SHG-OPA Squeezed Splats<a class="headerlink" href="#appendix-f-polaritons-surface-plasmon-polaritons-spps-chi-2-shg-opa-squeezed-splats" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-polariton-spp-mechanics-paper.html"><span class="std std-doc">grassmannian-polariton-spp-mechanics-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 &amp; Rust Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L4136"><code class="docutils literal notranslate"><span class="pre">sppHotspotTensorSplat</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L4668"><code class="docutils literal notranslate"><span class="pre">opaSqueezedTensorSplat</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/numerical_adapter/src/polariton_spp.rs"><code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code></a></p></li>
@@ -1704,7 +1692,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-g-horizon-holography-planck-uv-bohm-cutoff-ads-cft-holographic-rg-flow">
-<h3>Appendix G: Horizon Holography, Planck UV Bohm Cutoff, &amp; AdS/CFT Holographic RG Flow<a class="headerlink" href="#appendix-g-horizon-holography-planck-uv-bohm-cutoff-ads-cft-holographic-rg-flow" title="Link to this heading">¶</a></h3>
+<span id="appendix-g-horizon-holography-planck-uv-bohm-cutoff--adscft-holographic-rg-flow"></span><h3>Appendix G: Horizon Holography, Planck UV Bohm Cutoff, &amp; AdS/CFT Holographic RG Flow<a class="headerlink" href="#appendix-g-horizon-holography-planck-uv-bohm-cutoff-ads-cft-holographic-rg-flow" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Papers</strong>: <a class="reference internal" href="grassmannian-holographic-principle-paper.html"><span class="std std-doc">grassmannian-holographic-principle-paper.md</span></a>, <a class="reference internal" href="grassmannian-ads-cft-ddf-paper.html"><span class="std std-doc">grassmannian-ads-cft-ddf-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L4476"><code class="docutils literal notranslate"><span class="pre">holographicPlanckSplat</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L4862"><code class="docutils literal notranslate"><span class="pre">adsHolographicRGSplat</span></code></a></p></li>
@@ -1712,7 +1700,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-h-holographic-gr-mathbb-c-2-4-depth-recovery-in-imaging-convergent-volumetric-holography">
-<h3>Appendix H: Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Depth Recovery in Imaging &amp; Convergent Volumetric Holography<a class="headerlink" href="#appendix-h-holographic-gr-mathbb-c-2-4-depth-recovery-in-imaging-convergent-volumetric-holography" title="Link to this heading">¶</a></h3>
+<span id="appendix-h-holographic--depth-recovery-in-imaging--convergent-volumetric-holography"></span><h3>Appendix H: Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Depth Recovery in Imaging &amp; Convergent Volumetric Holography<a class="headerlink" href="#appendix-h-holographic-gr-mathbb-c-2-4-depth-recovery-in-imaging-convergent-volumetric-holography" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Companion Paper</strong>: <a class="reference internal" href="grassmannian-holographic-imaging-depth-recovery-paper.html"><span class="std std-doc">grassmannian-holographic-imaging-depth-recovery-paper.md</span></a></p></li>
 <li><p><strong>Lean 4 Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L5938"><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.holographic_gr24_imaging_depth_recovery_and_convergent_beam_identities</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L743"><code class="docutils literal notranslate"><span class="pre">LVPDirectConversionImaging</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L2509"><code class="docutils literal notranslate"><span class="pre">MultiBeamHolographyResult</span></code></a></p></li>
@@ -1720,7 +1708,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
 </ul>
 </section>
 <section id="appendix-i-atmospheric-species-scavenging-velocity-space-tensor-gaussian-splats">
-<h3>Appendix I: Atmospheric Species Scavenging &amp; Velocity-Space Tensor Gaussian Splats<a class="headerlink" href="#appendix-i-atmospheric-species-scavenging-velocity-space-tensor-gaussian-splats" title="Link to this heading">¶</a></h3>
+<span id="appendix-i-atmospheric-species-scavenging--velocity-space-tensor-gaussian-splats"></span><h3>Appendix I: Atmospheric Species Scavenging &amp; Velocity-Space Tensor Gaussian Splats<a class="headerlink" href="#appendix-i-atmospheric-species-scavenging-velocity-space-tensor-gaussian-splats" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Lean 4 Sources</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L813"><code class="docutils literal notranslate"><span class="pre">TensorGaussianSplat</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L829"><code class="docutils literal notranslate"><span class="pre">AtmosphericMixture</span></code></a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L846"><code class="docutils literal notranslate"><span class="pre">AtmosphericScavenging</span></code></a></p></li>
 <li><p><strong>Chat Provenance</strong>: <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/data/chats/Twistors-and-Positive-Grassmannian-Interference.md#L279-L620">Twistors-and-Positive-Grassmannian-Interference.md, lines 279–620</a></p></li>
@@ -1837,7 +1825,7 @@ Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\left(\frac{1}{\s
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

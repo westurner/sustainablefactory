@@ -302,9 +302,9 @@
 </section>
 <hr class="docutils" />
 <section id="system-architecture">
-<h2>1. System Architecture<a class="headerlink" href="#system-architecture" title="Link to this heading">¶</a></h2>
+<span id="1-system-architecture"></span><h2>1. System Architecture<a class="headerlink" href="#system-architecture" title="Link to this heading">¶</a></h2>
 <section id="components">
-<h3>1.1 Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h3>
+<span id="11-components"></span><h3>1.1 Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────────────┐
 │                    Data Processing Pipeline                 │
 └─────────────────────────────────────────────────────────────┘
@@ -327,7 +327,7 @@
 </div>
 </section>
 <section id="key-integration-points">
-<h3>1.2 Key Integration Points<a class="headerlink" href="#key-integration-points" title="Link to this heading">¶</a></h3>
+<span id="12-key-integration-points"></span><h3>1.2 Key Integration Points<a class="headerlink" href="#key-integration-points" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Document Sources</strong>: Chat exports (JSON/Markdown), Sphinx-built HTML, MyST markdown</p></li>
 <li><p><strong>Indexing Strategy</strong>:</p>
@@ -363,7 +363,7 @@ page context, and compact doctree metadata through <code class="docutils literal
 </section>
 <hr class="docutils" />
 <section id="file-structure">
-<h2>2. File Structure<a class="headerlink" href="#file-structure" title="Link to this heading">¶</a></h2>
+<span id="2-file-structure"></span><h2>2. File Structure<a class="headerlink" href="#file-structure" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sustainablefactory/
 ├── Dockerfile.meilisearch          # Fedora toolbox container
 ├── requirements-meilisearch.txt    # Python dependencies
@@ -387,9 +387,9 @@ page context, and compact doctree metadata through <code class="docutils literal
 </section>
 <hr class="docutils" />
 <section id="data-model-indexing-strategy">
-<h2>3. Data Model &amp; Indexing Strategy<a class="headerlink" href="#data-model-indexing-strategy" title="Link to this heading">¶</a></h2>
+<span id="3-data-model--indexing-strategy"></span><h2>3. Data Model &amp; Indexing Strategy<a class="headerlink" href="#data-model-indexing-strategy" title="Link to this heading">¶</a></h2>
 <section id="document-structure-in-meilisearch">
-<h3>3.1 Document Structure in Meilisearch<a class="headerlink" href="#document-structure-in-meilisearch" title="Link to this heading">¶</a></h3>
+<span id="31-document-structure-in-meilisearch"></span><h3>3.1 Document Structure in Meilisearch<a class="headerlink" href="#document-structure-in-meilisearch" title="Link to this heading">¶</a></h3>
 <p>Each indexed document represents a <strong>searchable unit</strong> (can vary by source):</p>
 <div class="highlight-typescript notranslate"><div class="highlight"><pre><span></span><span class="c1">// Chat document (from docs/chats/)</span>
 <span class="p">{</span>
@@ -447,9 +447,9 @@ page context, and compact doctree metadata through <code class="docutils literal
 </div>
 </section>
 <section id="indexing-strategy">
-<h3>3.2 Indexing Strategy<a class="headerlink" href="#indexing-strategy" title="Link to this heading">¶</a></h3>
+<span id="32-indexing-strategy"></span><h3>3.2 Indexing Strategy<a class="headerlink" href="#indexing-strategy" title="Link to this heading">¶</a></h3>
 <section id="source-1-chat-exports-json-markdown">
-<h4>Source 1: Chat Exports (JSON/Markdown)<a class="headerlink" href="#source-1-chat-exports-json-markdown" title="Link to this heading">¶</a></h4>
+<span id="source-1-chat-exports-jsonmarkdown"></span><h4>Source 1: Chat Exports (JSON/Markdown)<a class="headerlink" href="#source-1-chat-exports-json-markdown" title="Link to this heading">¶</a></h4>
 <p><strong>Input</strong>: <code class="docutils literal notranslate"><span class="pre">data/chats/*.json</span></code> or <code class="docutils literal notranslate"><span class="pre">docs/chats/*.myst.md</span></code>
 <strong>Strategy</strong>: Split by conversation turns or sections
 <strong>Frequency</strong>: On-demand or via <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">meilisearch_index_chats</span></code></p>
@@ -518,9 +518,9 @@ page context, and compact doctree metadata through <code class="docutils literal
 </section>
 <hr class="docutils" />
 <section id="hook-system-django-haystack-style">
-<h2>4. Hook System (Django-Haystack Style)<a class="headerlink" href="#hook-system-django-haystack-style" title="Link to this heading">¶</a></h2>
+<span id="4-hook-system-django-haystack-style"></span><h2>4. Hook System (Django-Haystack Style)<a class="headerlink" href="#hook-system-django-haystack-style" title="Link to this heading">¶</a></h2>
 <section id="sphinx-build-hooks">
-<h3>4.1 Sphinx Build Hooks<a class="headerlink" href="#sphinx-build-hooks" title="Link to this heading">¶</a></h3>
+<span id="41-sphinx-build-hooks"></span><h3>4.1 Sphinx Build Hooks<a class="headerlink" href="#sphinx-build-hooks" title="Link to this heading">¶</a></h3>
 <p>Integrate with Sphinx’s event system to auto-index on document changes:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># sustainablefactory/src/meilisearch_integration/hooks.py</span>
 
@@ -559,7 +559,7 @@ page context, and compact doctree metadata through <code class="docutils literal
 </div>
 </section>
 <section id="make-targets-with-hooks">
-<h3>4.2 Make Targets with Hooks<a class="headerlink" href="#make-targets-with-hooks" title="Link to this heading">¶</a></h3>
+<span id="42-make-targets-with-hooks"></span><h3>4.2 Make Targets with Hooks<a class="headerlink" href="#make-targets-with-hooks" title="Link to this heading">¶</a></h3>
 <div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="c"># Makefile additions</span>
 
 <span class="nf">.PHONY</span><span class="o">:</span><span class="w"> </span><span class="n">meilisearch_start</span>
@@ -596,7 +596,7 @@ page context, and compact doctree metadata through <code class="docutils literal
 </div>
 </section>
 <section id="file-change-tracking">
-<h3>4.3 File Change Tracking<a class="headerlink" href="#file-change-tracking" title="Link to this heading">¶</a></h3>
+<span id="43-file-change-tracking"></span><h3>4.3 File Change Tracking<a class="headerlink" href="#file-change-tracking" title="Link to this heading">¶</a></h3>
 <p>Use file hashing to avoid re-indexing unchanged documents:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># sustainablefactory/src/meilisearch_integration/cache.py</span>
 
@@ -642,7 +642,7 @@ page context, and compact doctree metadata through <code class="docutils literal
 </section>
 <hr class="docutils" />
 <section id="cli-interface">
-<h2>5. CLI Interface<a class="headerlink" href="#cli-interface" title="Link to this heading">¶</a></h2>
+<span id="5-cli-interface"></span><h2>5. CLI Interface<a class="headerlink" href="#cli-interface" title="Link to this heading">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Index chat exports</span>
 $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>sustainablefactory.meilisearch_integration.cli<span class="w"> </span>index-chats<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source<span class="w"> </span>docs/chats<span class="w"> </span><span class="se">\</span>
@@ -675,9 +675,9 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </section>
 <hr class="docutils" />
 <section id="search-ui-integration">
-<h2>6. Search UI Integration<a class="headerlink" href="#search-ui-integration" title="Link to this heading">¶</a></h2>
+<span id="6-search-ui-integration"></span><h2>6. Search UI Integration<a class="headerlink" href="#search-ui-integration" title="Link to this heading">¶</a></h2>
 <section id="sphinx-pagefind">
-<h3>6.1 Sphinx-Pagefind<a class="headerlink" href="#sphinx-pagefind" title="Link to this heading">¶</a></h3>
+<span id="61-sphinx-pagefind"></span><h3>6.1 Sphinx-Pagefind<a class="headerlink" href="#sphinx-pagefind" title="Link to this heading">¶</a></h3>
 <p><a class="reference external" href="https://github.com/lelouch77/sphinx-pagefind">Sphinx-Pagefind</a> provides static site search without requiring a server.</p>
 <p><strong>Configuration</strong> (<code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
@@ -690,7 +690,7 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </div>
 </section>
 <section id="custom-json-api-search-ui">
-<h3>6.2 Custom JSON API Search UI<a class="headerlink" href="#custom-json-api-search-ui" title="Link to this heading">¶</a></h3>
+<span id="62-custom-json-api-search-ui"></span><h3>6.2 Custom JSON API Search UI<a class="headerlink" href="#custom-json-api-search-ui" title="Link to this heading">¶</a></h3>
 <p>Lightweight HTML/JS interface querying Meilisearch directly:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- docs/_static/meilisearch-search.html --&gt;</span>
 <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"meilisearch-search"</span><span class="p">&gt;</span>
@@ -735,9 +735,9 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </section>
 <hr class="docutils" />
 <section id="performance-considerations">
-<h2>7. Performance Considerations<a class="headerlink" href="#performance-considerations" title="Link to this heading">¶</a></h2>
+<span id="7-performance-considerations"></span><h2>7. Performance Considerations<a class="headerlink" href="#performance-considerations" title="Link to this heading">¶</a></h2>
 <section id="batch-indexing">
-<h3>7.1 Batch Indexing<a class="headerlink" href="#batch-indexing" title="Link to this heading">¶</a></h3>
+<span id="71-batch-indexing"></span><h3>7.1 Batch Indexing<a class="headerlink" href="#batch-indexing" title="Link to this heading">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Batch documents to avoid hitting Meilisearch limits</span>
 <span class="n">BATCH_SIZE</span> <span class="o">=</span> <span class="mi">1000</span>
 
@@ -750,7 +750,7 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </div>
 </section>
 <section id="selective-re-indexing">
-<h3>7.2 Selective Re-indexing<a class="headerlink" href="#selective-re-indexing" title="Link to this heading">¶</a></h3>
+<span id="72-selective-re-indexing"></span><h3>7.2 Selective Re-indexing<a class="headerlink" href="#selective-re-indexing" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Track file hashes to skip unchanged files</p></li>
 <li><p>Use Meilisearch’s <code class="docutils literal notranslate"><span class="pre">updateDocuments</span></code> for modifications only</p></li>
@@ -758,7 +758,7 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </ul>
 </section>
 <section id="index-management">
-<h3>7.3 Index Management<a class="headerlink" href="#index-management" title="Link to this heading">¶</a></h3>
+<span id="73-index-management"></span><h3>7.3 Index Management<a class="headerlink" href="#index-management" title="Link to this heading">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Meilisearch settings for optimal search</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"searchableAttributes"</span><span class="p">:</span> <span class="p">[</span>
@@ -786,9 +786,9 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </section>
 <hr class="docutils" />
 <section id="integration-with-build-pipeline">
-<h2>8. Integration with Build Pipeline<a class="headerlink" href="#integration-with-build-pipeline" title="Link to this heading">¶</a></h2>
+<span id="8-integration-with-build-pipeline"></span><h2>8. Integration with Build Pipeline<a class="headerlink" href="#integration-with-build-pipeline" title="Link to this heading">¶</a></h2>
 <section id="extended-makefile">
-<h3>8.1 Extended Makefile<a class="headerlink" href="#extended-makefile" title="Link to this heading">¶</a></h3>
+<span id="81-extended-makefile"></span><h3>8.1 Extended Makefile<a class="headerlink" href="#extended-makefile" title="Link to this heading">¶</a></h3>
 <div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nf">.PHONY</span><span class="o">:</span><span class="w"> </span><span class="n">build</span>
 <span class="nf">build</span><span class="o">:</span><span class="w"> </span><span class="n">aggregate_data</span> <span class="n">transform_md_all</span> <span class="n">docs</span> <span class="n">meilisearch_index_html</span>
 <span class="w">	</span>@echo<span class="w"> </span><span class="s2">"build  #  Full build pipeline with search indexing"</span>
@@ -803,7 +803,7 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </div>
 </section>
 <section id="ci-cd-considerations">
-<h3>8.2 CI/CD Considerations<a class="headerlink" href="#ci-cd-considerations" title="Link to this heading">¶</a></h3>
+<span id="82-cicd-considerations"></span><h3>8.2 CI/CD Considerations<a class="headerlink" href="#ci-cd-considerations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Index builds in CI to pre-populate production Meilisearch</p></li>
 <li><p>Store index data in persistent volume for containerized deployments</p></li>
@@ -813,9 +813,9 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </section>
 <hr class="docutils" />
 <section id="deployment-scenarios">
-<h2>9. Deployment Scenarios<a class="headerlink" href="#deployment-scenarios" title="Link to this heading">¶</a></h2>
+<span id="9-deployment-scenarios"></span><h2>9. Deployment Scenarios<a class="headerlink" href="#deployment-scenarios" title="Link to this heading">¶</a></h2>
 <section id="local-development">
-<h3>9.1 Local Development<a class="headerlink" href="#local-development" title="Link to this heading">¶</a></h3>
+<span id="91-local-development"></span><h3>9.1 Local Development<a class="headerlink" href="#local-development" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start Meilisearch</span>
 make<span class="w"> </span>meilisearch_start
 
@@ -828,7 +828,7 @@ make<span class="w"> </span>serve
 </div>
 </section>
 <section id="container-podman">
-<h3>9.2 Container (Podman)<a class="headerlink" href="#container-podman" title="Link to this heading">¶</a></h3>
+<span id="92-container-podman"></span><h3>9.2 Container (Podman)<a class="headerlink" href="#container-podman" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Build container</span>
 podman<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.meilisearch<span class="w"> </span>-t<span class="w"> </span>sustainablefactory-search:latest
 
@@ -842,7 +842,7 @@ podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 </div>
 </section>
 <section id="production">
-<h3>9.3 Production<a class="headerlink" href="#production" title="Link to this heading">¶</a></h3>
+<span id="93-production"></span><h3>9.3 Production<a class="headerlink" href="#production" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Run Meilisearch as a separate service</p></li>
 <li><p>Use persistent storage for indices</p></li>
@@ -853,7 +853,7 @@ podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 </section>
 <hr class="docutils" />
 <section id="future-enhancements">
-<h2>10. Future Enhancements<a class="headerlink" href="#future-enhancements" title="Link to this heading">¶</a></h2>
+<span id="10-future-enhancements"></span><h2>10. Future Enhancements<a class="headerlink" href="#future-enhancements" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p><strong>GraphRAG Integration</strong>: Use Meilisearch as vector store for graph-based retrieval</p></li>
 <li><p><strong>Semantic Search</strong>: Add embedding-based search using sentence-transformers</p></li>
@@ -907,7 +907,7 @@ podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

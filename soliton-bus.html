@@ -340,11 +340,9 @@ Those claims remain conditional in the model.</p>
 <p>The propagation layer now records the standard finite nonlinear-envelope
 quantities used in hollow-core soliton work:</p>
 <div class="math notranslate nohighlight">
-\[
-L_D = \frac{T_0^2}{|\beta_2|}, \qquad
+\[L_D = \frac{T_0^2}{|\beta_2|}, \qquad
 L_{NL} = \frac{1}{\gamma P_0}, \qquad
-N^2 = \frac{L_D}{L_{NL}}.
-\]</div>
+N^2 = \frac{L_D}{L_{NL}}.\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">SolitonPropagationDynamics</span></code> stores the pulse duration <span class="math notranslate nohighlight">\(T_0\)</span>, peak power
 <span class="math notranslate nohighlight">\(P_0\)</span>, anomalous group-velocity dispersion <span class="math notranslate nohighlight">\(\beta_2\)</span>, nonlinear coefficient
 <span class="math notranslate nohighlight">\(\gamma\)</span>, both characteristic lengths, and the supplied soliton order. The
@@ -353,9 +351,7 @@ hypotheses, because those outcomes depend on gas pressure, core geometry,
 loss, mode matching, and photoionization.</p>
 <p><code class="docutils literal notranslate"><span class="pre">SolitonCollisionDynamics</span></code> makes the two-pulse interaction explicit:</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta\phi_{probe,XPM} = \gamma_{XPM} P_{signal} L_{eff}.
-\]</div>
+\[\Delta\phi_{probe,XPM} = \gamma_{XPM} P_{signal} L_{eff}.\]</div>
 <p>The phase law is checked algebraically. The coefficient includes the chosen
 XPM convention and modal-overlap factor; it is not a universal material
 constant. Collision observation, nonabsorption, and crosstalk remain measured
@@ -394,7 +390,7 @@ not demonstrate soliton propagation or N-LIG fabrication.</p>
 </table>
 </section>
 <section id="multi-lane-n-0-interferometric-couplers-gr-mathbb-c-2-4-twistor-channels-and-yangbaxter-soliton-collisions">
-<h2>Multi-Lane (<span class="math notranslate nohighlight">\(N &gt; 0\)</span>) Interferometric Couplers, <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Channels, and Yang–Baxter Soliton Collisions<a class="headerlink" href="#multi-lane-n-0-interferometric-couplers-gr-mathbb-c-2-4-twistor-channels-and-yangbaxter-soliton-collisions" title="Link to this heading">¶</a></h2>
+<span id="multi-lane--interferometric-couplers--twistor-channels-and-yangbaxter-soliton-collisions"></span><h2>Multi-Lane (<span class="math notranslate nohighlight">\(N &gt; 0\)</span>) Interferometric Couplers, <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Channels, and Yang–Baxter Soliton Collisions<a class="headerlink" href="#multi-lane-n-0-interferometric-couplers-gr-mathbb-c-2-4-twistor-channels-and-yangbaxter-soliton-collisions" title="Link to this heading">¶</a></h2>
 <p>In <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/SolitonBus.lean">src/signals/Signals/SolitonBus.lean</a>,
 <code class="docutils literal notranslate"><span class="pre">SolitonMultiLaneCoupler</span></code> connects the <span class="math notranslate nohighlight">\(N\)</span>-lane soliton-bus architecture to the
 multi-model interferometric and Quantum Inverse Scattering frameworks developed
@@ -417,9 +413,7 @@ the output matches <code class="docutils literal notranslate"><span class="pre">
 Encoding a dual-rail OAM soliton coupler in the complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>
 with <span class="math notranslate nohighlight">\(\mathbb{C}^4\)</span>-projected twistor entries</p>
 <div class="math notranslate nohighlight">
-\[
-   z_{1,2} = \sqrt{1 \pm d_{\mathrm{bary}}}\,e^{\pm i\left(\frac{\pi d x}{\lambda L} + \frac{\Delta\ell\,\phi}{2}\right)}
-   \]</div>
+\[   z_{1,2} = \sqrt{1 \pm d_{\mathrm{bary}}}\,e^{\pm i\left(\frac{\pi d x}{\lambda L} + \frac{\Delta\ell\,\phi}{2}\right)}\]</div>
 <p>reproduces the partially coherent Huygens–Steiner OAM coupler output with
 visibility <span class="math notranslate nohighlight">\(\mathcal{V} = \sqrt{1 - d_{\mathrm{bary}}^2}\)</span> identically across all
 <span class="math notranslate nohighlight">\((x, y, \phi)\)</span> with <strong>zero relative predictive error</strong>, eliminating the <span class="math notranslate nohighlight">\(50\%\)</span>
@@ -431,9 +425,7 @@ interact pairwise in an integrable NLSE / Yangian zone, <code class="docutils li
 combines <code class="docutils literal notranslate"><span class="pre">Signals.QISM.yang_baxter_equation_matrix8</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.QISM.baxterTQResidual_wronskian_zero</span></code>
 to certify that the <span class="math notranslate nohighlight">\(8 \times 8\)</span> three-mode scattering product satisfies</p>
 <div class="math notranslate nohighlight">
-\[
-   R_{12}(u-v;\eta)\,R_{13}(u-w;\eta)\,R_{23}(v-w;\eta) = R_{23}(v-w;\eta)\,R_{13}(u-w;\eta)\,R_{12}(u-v;\eta)
-   \]</div>
+\[   R_{12}(u-v;\eta)\,R_{13}(u-w;\eta)\,R_{23}(v-w;\eta) = R_{23}(v-w;\eta)\,R_{13}(u-w;\eta)\,R_{12}(u-v;\eta)\]</div>
 <p>and the three-point Casorati Wronskians on <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> satisfy Baxter’s <span class="math notranslate nohighlight">\(TQ\)</span> difference equation identically.</p>
 </li>
 <li><p><strong>Rust + WebAssembly (<code class="docutils literal notranslate"><span class="pre">wasm32-unknown-unknown</span></code>) + WebGL2 GLSL Implementation</strong>:
@@ -690,7 +682,7 @@ pre-existing Physlib <code class="docutils literal notranslate"><span class="pre
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

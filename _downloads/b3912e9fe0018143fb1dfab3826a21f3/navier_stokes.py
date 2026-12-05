@@ -24,18 +24,15 @@ Cross-verifies all three Lean 4 modules (`PluckerFrame.lean`, `Incompressible.le
 2. **Rust/PyO3 Analytical & Time-Marching Convergence Audits (`run_pyo3_navier_stokes_benchmark_suite`).**
 """
 
-from __future__ import annotations
-
 import math
-from typing import Dict
-import sympy as sp
 
 import signals_numerical_adapter as sna
+import sympy as sp
 
 
-def verify_symbolic_navier_stokes_qfim_identities() -> Dict[str, bool]:
+def verify_symbolic_navier_stokes_qfim_identities() -> dict[str, bool]:
     """Run 14 exact symbolic SymPy proofs mirroring `Signals.NavierStokes.*`."""
-    res: Dict[str, bool] = {}
+    res: dict[str, bool] = {}
 
     # 1. 4×2 1-jet Stiefel frame Klein quadric & 1/p01² denominator cancellation
     z = sp.Matrix(4, 2, lambda i, j: sp.Symbol(f"z{i}{j}"))
@@ -294,7 +291,7 @@ def verify_symbolic_navier_stokes_qfim_identities() -> Dict[str, bool]:
     return res
 
 
-def run_pyo3_navier_stokes_benchmark_suite() -> Dict[str, float]:
+def run_pyo3_navier_stokes_benchmark_suite() -> dict[str, float]:
     """Run all Rust/PyO3 analytical auditors + 2D incompressible / 1D compressible solvers."""
     schubert = sna.py_audit_schubert_chart_transition_vortex(0.0, 0.0, 0.8)
     bateman = sna.py_audit_bateman_vs_chat_heff(1.2, 1.0, 0.05, 3.0, 0.7, -0.4, 0.5, 0.6)

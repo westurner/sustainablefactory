@@ -102,14 +102,14 @@
 <li><a class="reference internal" href="#">gemini_google-gemini_2026-01-25T18-37-29-0500</a></li>
 <li><a class="reference internal" href="#google-gemini">Google Gemini</a><ul>
 <li><a class="reference internal" href="#chat-1">chat-1</a><ul>
-<li><a class="reference internal" href="#the-schema-industrial-ontologies-foundry-iof"><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong></a></li>
-<li><a class="reference internal" href="#the-technology-rdf-star-sparql-star"><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong></a><ul>
+<li><a class="reference internal" href="#chat-heading-3"><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong></a></li>
+<li><a class="reference internal" href="#chat-heading-4"><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong></a><ul>
 <li><a class="reference internal" href="#conceptual-model"><strong>Conceptual Model</strong></a></li>
 <li><a class="reference internal" href="#syntax-example-turtle-star"><strong>Syntax Example (Turtle-star)</strong></a></li>
 <li><a class="reference internal" href="#querying-sparql-star"><strong>Querying (SPARQL-star)</strong></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#open-source-tooling-stack"><strong>3. Open Source Tooling Stack</strong></a></li>
+<li><a class="reference internal" href="#chat-heading-8"><strong>3. Open Source Tooling Stack</strong></a></li>
 <li><a class="reference internal" href="#summary-of-recommendation"><strong>Summary of Recommendation</strong></a></li>
 </ul>
 </li>
@@ -161,14 +161,14 @@
 <li><a class="reference internal" href="#">gemini_google-gemini_2026-01-25T18-37-29-0500</a></li>
 <li><a class="reference internal" href="#google-gemini">Google Gemini</a><ul>
 <li><a class="reference internal" href="#chat-1">chat-1</a><ul>
-<li><a class="reference internal" href="#the-schema-industrial-ontologies-foundry-iof"><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong></a></li>
-<li><a class="reference internal" href="#the-technology-rdf-star-sparql-star"><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong></a><ul>
+<li><a class="reference internal" href="#chat-heading-3"><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong></a></li>
+<li><a class="reference internal" href="#chat-heading-4"><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong></a><ul>
 <li><a class="reference internal" href="#conceptual-model"><strong>Conceptual Model</strong></a></li>
 <li><a class="reference internal" href="#syntax-example-turtle-star"><strong>Syntax Example (Turtle-star)</strong></a></li>
 <li><a class="reference internal" href="#querying-sparql-star"><strong>Querying (SPARQL-star)</strong></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#open-source-tooling-stack"><strong>3. Open Source Tooling Stack</strong></a></li>
+<li><a class="reference internal" href="#chat-heading-8"><strong>3. Open Source Tooling Stack</strong></a></li>
 <li><a class="reference internal" href="#summary-of-recommendation"><strong>Summary of Recommendation</strong></a></li>
 </ul>
 </li>
@@ -211,7 +211,7 @@
                 <div class="body">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="gemini-google-gemini-2026-01-25t18-37-29-0500">
-<h1>gemini_google-gemini_2026-01-25T18-37-29-0500<a class="headerlink" href="#gemini-google-gemini-2026-01-25t18-37-29-0500" title="Link to this heading">¶</a></h1>
+<span id="gemini_google-gemini_2026-01-25t18-37-29-0500"></span><h1>gemini_google-gemini_2026-01-25T18-37-29-0500<a class="headerlink" href="#gemini-google-gemini-2026-01-25t18-37-29-0500" title="Link to this heading">¶</a></h1>
 </section>
 <section class="tex2jax_ignore mathjax_ignore" id="google-gemini">
 <span id="id1"></span><h1>Google Gemini<a class="headerlink" href="#google-gemini" title="Link to this heading">¶</a></h1>
@@ -225,8 +225,8 @@
 <p>open source</p>
 </div></blockquote>
 <p>This research summarizes the optimal open-source path for modeling production processes (Inputs, Processes, Outputs) using Linked Data standards that bridge the gap between semantic richness (RDF) and developer usability (Property Graphs).</p>
-<section id="the-schema-industrial-ontologies-foundry-iof">
-<span id="chat-heading-3"></span><h3><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong><a class="headerlink" href="#the-schema-industrial-ontologies-foundry-iof" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-3">
+<span id="the-schema-industrial-ontologies-foundry-iof"></span><span id="1-the-schema-industrial-ontologies-foundry-iof"></span><h3><strong>1. The Schema: Industrial Ontologies Foundry (IOF)</strong><a class="headerlink" href="#chat-heading-3" title="Link to this heading">¶</a></h3>
 <p>For modeling production, you should not invent a schema from scratch. The <strong>Industrial Ontologies Foundry (IOF)</strong> provides a standard, BFO-compliant vocabulary specifically designed for manufacturing.</p>
 <ul class="simple">
 <li><p><strong>Core Ontology:</strong> <strong>IOF Core</strong> (based on <strong>BFO</strong> - Basic Formal Ontology).</p></li>
@@ -241,8 +241,8 @@
 <p><strong>Why this fits your goal:</strong>
 Standard RDF often forces you to create intermediate nodes just to say “Input X entered Process Y <em>at 10:00 AM</em>.” This creates “node explosion.” <strong>RDF-star</strong> solves this by allowing you to attach the timestamp directly to the relationship, just like a Property Graph.</p>
 </section>
-<section id="the-technology-rdf-star-sparql-star">
-<span id="chat-heading-4"></span><h3><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong><a class="headerlink" href="#the-technology-rdf-star-sparql-star" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-4">
+<span id="the-technology-rdf-star-sparql-star"></span><span id="2-the-technology-rdf-star--sparql-star"></span><h3><strong>2. The Technology: RDF-star &amp; SPARQL-star</strong><a class="headerlink" href="#chat-heading-4" title="Link to this heading">¶</a></h3>
 <p>RDF-star (RDF*) allows you to treat a “triple” (a relationship) as a node itself. This enables <strong>Property Graph behavior</strong> within Linked Data.</p>
 <section id="conceptual-model">
 <span id="id3"></span><h4><strong>Conceptual Model</strong><a class="headerlink" href="#conceptual-model" title="Link to this heading">¶</a></h4>
@@ -288,8 +288,8 @@ WHERE {
 </div>
 </section>
 </section>
-<section id="open-source-tooling-stack">
-<span id="chat-heading-8"></span><h3><strong>3. Open Source Tooling Stack</strong><a class="headerlink" href="#open-source-tooling-stack" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-8">
+<span id="open-source-tooling-stack"></span><span id="3-open-source-tooling-stack"></span><h3><strong>3. Open Source Tooling Stack</strong><a class="headerlink" href="#chat-heading-8" title="Link to this heading">¶</a></h3>
 <p>To implement this <em>specifically</em> with open-source tools that support the “star” extensions:</p>
 <table class="docutils align-default">
 <thead>
@@ -365,7 +365,7 @@ WHERE {
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

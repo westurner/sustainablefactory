@@ -356,8 +356,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="huygens-diffraction-grassmannians-and-positive-geometry">
-<span id="huygens-grassmannian-amplituhedron-plan"></span><h1>Huygens Diffraction, Grassmannians, and Positive Geometry<a class="headerlink" href="#huygens-diffraction-grassmannians-and-positive-geometry" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="huygens-grassmannian-amplituhedron-plan">
+<span id="huygens-diffraction-grassmannians-and-positive-geometry"></span><h1>Huygens Diffraction, Grassmannians, and Positive Geometry<a class="headerlink" href="#huygens-grassmannian-amplituhedron-plan" title="Link to this heading">¶</a></h1>
 <section id="recommendation-and-scope">
 <h2>Recommendation and Scope<a class="headerlink" href="#recommendation-and-scope" title="Link to this heading">¶</a></h2>
 <p>Develop two independently verified mathematical tracks: classical scalar
@@ -565,20 +565,14 @@ scattering channel. These are theoretical sources, not diffraction experiments.<
 <h3>Translation and the Parallel-Axis Boundary<a class="headerlink" href="#translation-and-the-parallel-axis-boundary" title="Link to this heading">¶</a></h3>
 <p>Keep the three laws distinct:</p>
 <div class="math notranslate nohighlight">
-\[
-\mu=-i x\lambda,
+\[\mu=-i x\lambda,
 \qquad T_a(\lambda,\mu)=(\lambda,\mu-i a\lambda),
-\qquad T_bT_a=T_{a+b}.
-\]</div>
+\qquad T_bT_a=T_{a+b}.\]</div>
 <div class="math notranslate nohighlight">
-\[
-M_{\mu\nu}(x,p)=x_\mu p_\nu-x_\nu p_\mu,
-\qquad M(x+a,p)=M(x,p)+a\wedge p.
-\]</div>
+\[M_{\mu\nu}(x,p)=x_\mu p_\nu-x_\nu p_\mu,
+\qquad M(x+a,p)=M(x,p)+a\wedge p.\]</div>
 <div class="math notranslate nohighlight">
-\[
-I_{\mathrm{parallel}}=I_{\mathrm{CM}}+m d_\perp^2.
-\]</div>
+\[I_{\mathrm{parallel}}=I_{\mathrm{CM}}+m d_\perp^2.\]</div>
 <p>The last identity is the separate scalar model in
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Coherence.lean#L37">Coherence.lean</a>.
 For a physical derivation, <span class="math notranslate nohighlight">\(d_\perp\)</span> is the perpendicular separation of parallel
@@ -613,19 +607,15 @@ All blocks can be concatenated in order for the validation described below.</p>
 <span class="math notranslate nohighlight">\(k=2\pi/\lambda&gt;0\)</span>. For noncoincident points, use the normalized outgoing
 Helmholtz Green function</p>
 <div class="math notranslate nohighlight">
-\[
-G_k(x,y)=\frac{e^{ik\lVert x-y\rVert}}{4\pi\lVert x-y\rVert},
-\qquad (\Delta_x+k^2)G_k(x,y)=-\delta_y(x).
-\]</div>
+\[G_k(x,y)=\frac{e^{ik\lVert x-y\rVert}}{4\pi\lVert x-y\rVert},
+\qquad (\Delta_x+k^2)G_k(x,y)=-\delta_y(x).\]</div>
 <p>For a smooth bounded source-free domain with the outward normal convention,
 Green’s second identity gives the target representation</p>
 <div class="math notranslate nohighlight">
-\[
-u(x)=\int_{\partial\Omega}
+\[u(x)=\int_{\partial\Omega}
 \left[G_k(x,q)\,\partial_n u(q)
       -u(q)\,\partial_n G_k(x,q)\right]d\Sigma(q),
-\qquad x\in\Omega.
-\]</div>
+\qquad x\in\Omega.\]</div>
 <p>This is not the same definition as the staged product of two scalar kernels.
 Aperture-only Kirchhoff, Rayleigh-Sommerfeld, Fresnel, and Fraunhofer models
 require their own boundary conditions or approximation arguments. Select one
@@ -633,11 +623,9 @@ before claiming continuum convergence. For an exterior problem, separately
 state the radiation condition and treatment of the boundary at infinity.</p>
 <p>A controlled finite-aperture approximation can target</p>
 <div class="math notranslate nohighlight">
-\[
-U_A(D)=\int_A Q(S,q,D)G_k(S,q)G_k(q,D)\,d\Sigma(q),
+\[U_A(D)=\int_A Q(S,q,D)G_k(S,q)G_k(q,D)\,d\Sigma(q),
 \qquad
-U_{A,N}(D)=\sum_{j=1}^{N}w_{A,j}G_k(S,q_{A,j})G_k(q_{A,j},D).
-\]</div>
+U_{A,N}(D)=\sum_{j=1}^{N}w_{A,j}G_k(S,q_{A,j})G_k(q_{A,j},D).\]</div>
 <p>Here <span class="math notranslate nohighlight">\(Q\)</span> includes the chosen boundary approximation, source scaling,
 transmission and obliquity convention; the weights approximate that integrand
 and surface measure. A <span class="math notranslate nohighlight">\(4\pi\)</span> factor may be absorbed into weights, but only
@@ -645,11 +633,9 @@ through an explicit consistent normalization. Document field and weight units
 before converting <span class="math notranslate nohighlight">\(|U|^2\)</span> into watts per square metre.</p>
 <p>For fixed integrable aperture data on disjoint sets <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[
-U_{A\cup B}=U_A+U_B,
+\[U_{A\cup B}=U_A+U_B,
 \qquad
-|U_A+U_B|^2=|U_A|^2+|U_B|^2+2\operatorname{Re}(U_A\overline{U_B}).
-\]</div>
+|U_A+U_B|^2=|U_A|^2+|U_B|^2+2\operatorname{Re}(U_A\overline{U_B}).\]</div>
 <p>Additivity holds for a fixed linear propagation operator and fixed incident
 aperture field. Opening a slit can change the exact boundary solution; the
 fixed-mask approximation must not silently become an exact Maxwell theorem.</p>
@@ -657,10 +643,8 @@ fixed-mask approximation must not silently become an exact Maxwell theorem.</p>
 <span class="math notranslate nohighlight">\(\delta&gt;0\)</span> from source and aperture singularities. Prove, or bound with explicit
 hypotheses,</p>
 <div class="math notranslate nohighlight">
-\[
-\sup_{D\in\mathcal D}|U_{A,N}(D)-U_A(D)|\leq\varepsilon_N,
-\qquad \varepsilon_N\longrightarrow0.
-\]</div>
+\[\sup_{D\in\mathcal D}|U_{A,N}(D)-U_A(D)|\leq\varepsilon_N,
+\qquad \varepsilon_N\longrightarrow0.\]</div>
 <p>Integrability alone proves neither uniform convergence nor a quadrature rate.
 Mesh size, smoothness, wavelength range, geometry, and oscillatory phase
 variation determine the required error theorem.</p>
@@ -694,13 +678,11 @@ derive a Helmholtz solution, or prove convergence of the existing finite sums.</
 width <span class="math notranslate nohighlight">\(a\)</span>, height <span class="math notranslate nohighlight">\(b\)</span>, and center separation <span class="math notranslate nohighlight">\(d\)</span> give the scalar far-field
 approximation on <span class="math notranslate nohighlight">\(D=(x,y,L)\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-I(x,y)\approx 4I_0\,
+\[I(x,y)\approx 4I_0\,
 \operatorname{sinc}^2\!\left(\frac{\pi a x}{\lambda L}\right)
 \operatorname{sinc}^2\!\left(\frac{\pi b y}{\lambda L}\right)
 \cos^2\!\left(\frac{\pi d x}{\lambda L}\right),
-\qquad \operatorname{sinc}(z)=\frac{\sin z}{z},\quad\operatorname{sinc}(0)=1.
-\]</div>
+\qquad \operatorname{sinc}(z)=\frac{\sin z}{z},\quad\operatorname{sinc}(0)=1.\]</div>
 <p><span class="math notranslate nohighlight">\(I_0\)</span> is the single-slit on-axis scale under the same propagation convention.
 This formula is a benchmark under paraxial/Fraunhofer assumptions, not a proved
 statement about the current samples. Its expected fringe spacing is
@@ -711,11 +693,9 @@ the benchmark outside its regime.</p>
 <h3>Grassmannian Representatives and Network Cells<a class="headerlink" href="#grassmannian-representatives-and-network-cells" title="Link to this heading">¶</a></h3>
 <p>For <span class="math notranslate nohighlight">\(C\in\mathbb R^{k\times n}\)</span> of row rank <span class="math notranslate nohighlight">\(k\)</span>, ordered maximal minors obey</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta_I(C)=\det C_{[:,I]},
+\[\Delta_I(C)=\det C_{[:,I]},
 \qquad
-\Delta_I(RC)=\det(R)\Delta_I(C).
-\]</div>
+\Delta_I(RC)=\det(R)\Delta_I(C).\]</div>
 <p>Prove this basis-change law before defining positive representatives modulo
 orientation-preserving changes <span class="math notranslate nohighlight">\(R\in GL^+(k)\)</span>. Positivity of a chosen
 representative is not invariant under an arbitrary negative-determinant row
@@ -723,10 +703,8 @@ change. Require <span class="math notranslate nohighlight">\(k\leq n\)</span> or
 minor predicate with no available column selections must not certify rank.</p>
 <p>Extend the existing <span class="math notranslate nohighlight">\(2\times4\)</span> relation</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta_{12}\Delta_{34}-\Delta_{13}\Delta_{24}
-+\Delta_{14}\Delta_{23}=0
-\]</div>
+\[\Delta_{12}\Delta_{34}-\Delta_{13}\Delta_{24}
++\Delta_{14}\Delta_{23}=0\]</div>
 <p>to the general relations only after specifying ordered index and sign
 conventions. Do not identify every vanishing minor with a codimension-one facet
 of every chart or amplituhedron image.</p>
@@ -752,10 +730,8 @@ phase or boundary measurement matrix.</p>
 <h3>Canonical Forms: Small Examples First<a class="headerlink" href="#canonical-forms-small-examples-first" title="Link to this heading">¶</a></h3>
 <p>Start from the interval, with its orientation and coordinate fixed:</p>
 <div class="math notranslate nohighlight">
-\[
-\Omega_{[0,1]}=\frac{dt}{t(1-t)}
-=\frac{dt}{t}-\frac{dt}{t-1}.
-\]</div>
+\[\Omega_{[0,1]}=\frac{dt}{t(1-t)}
+=\frac{dt}{t}-\frac{dt}{t-1}.\]</div>
 <p>As a meromorphic one-form its residues in the displayed coordinate are <span class="math notranslate nohighlight">\(+1\)</span>
 at zero and <span class="math notranslate nohighlight">\(-1\)</span> at one. Boundary orientation conventions must account for
 these signs. A coefficient identity is a useful first check, but it does not
@@ -776,9 +752,7 @@ by itself formalize a meromorphic form, residue, or projective invariance.</p>
 meromorphic chart coefficients, and the boundary residue operator. Prove the
 interval residues and absence of other poles, then the triangle form</p>
 <div class="math notranslate nohighlight">
-\[
-\Omega_{\triangle}=\frac{dx\wedge dy}{xy(1-x-y)}.
-\]</div>
+\[\Omega_{\triangle}=\frac{dx\wedge dy}{xy(1-x-y)}.\]</div>
 <p>Only after these checks, prove a quadrilateral triangulation identity and the
 cancellation of the artificial diagonal pole with compatible orientations.
 Additivity of oriented forms applies under specific triangulation hypotheses;
@@ -787,12 +761,10 @@ overlapping regions cannot simply be added without multiplicity accounting.</p>
 parameter <span class="math notranslate nohighlight">\(m\)</span>. The staged generic matrix map has an output-width parameter;
 it does not already encode the conventional tree-level data</p>
 <div class="math notranslate nohighlight">
-\[
-C\in Gr_{\geq0}(k,n),
+\[C\in Gr_{\geq0}(k,n),
 \quad Z\in\mathbb R^{n\times(k+m)},
 \quad \Delta_J(Z)&gt;0\ \text{for ordered }|J|=k+m,
-\quad Y=CZ.
-\]</div>
+\quad Y=CZ.\]</div>
 <p>Require admissible dimensions, external-data positivity, image rank, quotient
 compatibility, boundary structure, and a well-defined pushforward before using
 this map as a positive geometry. Work on a low-dimensional example first;
@@ -802,9 +774,7 @@ canonical-form existence and uniqueness are proof obligations, not new axioms.</
 <h3>A Falsifiable Bridge<a class="headerlink" href="#a-falsifiable-bridge" title="Link to this heading">¶</a></h3>
 <p>Specify an independently constructed candidate</p>
 <div class="math notranslate nohighlight">
-\[
-\mathcal E(P,Z,S,A,B,D,k)\in\mathbb C
-\]</div>
+\[\mathcal E(P,Z,S,A,B,D,k)\in\mathbb C\]</div>
 <p>from a positive geometry <span class="math notranslate nohighlight">\(P\)</span>, external data <span class="math notranslate nohighlight">\(Z\)</span>, physical embedding, oriented
 form, and evaluation operation. State whether that operation is a contour
 integral, pullback followed by integration, a residue sum, or a weighted network
@@ -818,10 +788,8 @@ representation of the answer, not an independent derivation.</p>
 <p>Choose a nonempty compact detector domain and a wavenumber interval before fitting or
 testing. A proposed analytic bridge theorem has the form</p>
 <div class="math notranslate nohighlight">
-\[
-\sup_{D\in\mathcal D}
-|\mathcal E(D)-U_{A\cup B}(D)|\leq\varepsilon,
-\]</div>
+\[\sup_{D\in\mathcal D}
+|\mathcal E(D)-U_{A\cup B}(D)|\leq\varepsilon,\]</div>
 <p>with separately bounded continuum, quadrature, and approximation errors. Exact
 equality is a stronger goal and must be restricted to an explicitly stated
 model and regime. A calibrated experiment adds measurement uncertainty; it is
@@ -852,10 +820,8 @@ evaluator must be defined before that field can be discharged independently;
 comparison errors must not be adjusted after seeing every detector sample.</p>
 <p>An amplitude error bound controls intensity through</p>
 <div class="math notranslate nohighlight">
-\[
-\left||E|^2-|U|^2\right|
-\leq |E-U|\,(|E|+|U|).
-\]</div>
+\[\left||E|^2-|U|^2\right|
+\leq |E-U|\,(|E|+|U|).\]</div>
 <p>Prove this inequality and supply finite amplitude bounds. Near an exact dark
 fringe, use absolute rather than relative intensity error: dividing by the
 classical zero intensity would conceal the failure mode.</p>
@@ -1084,10 +1050,8 @@ The cell measures decompose the original measure, their weights sum to its
 finite total area, and the continuum integral decomposes over those cells.</p>
 <p>The finite weighted sum obeys the derived error bound</p>
 <div class="math notranslate nohighlight">
-\[
-\left|Q_h(f)-\int f\,d\mu\right|
-\leq K h\,\mu(X),
-\]</div>
+\[\left|Q_h(f)-\int f\,d\mu\right|
+\leq K h\,\mu(X),\]</div>
 <p>from an explicit cellwise Lipschitz inequality and almost-everywhere sample
 distance bound. Global Lipschitz regularity discharges the density inequality.
 As the mesh bound tends to zero with one fixed <span class="math notranslate nohighlight">\(K\)</span>, the amplitude error tends
@@ -1252,9 +1216,7 @@ with two sources, two sinks and four independent nonnegative edge weights.
 finite transfer sum. <code class="docutils literal notranslate"><span class="pre">twoChannelRepresentative</span></code> converts that measured matrix
 to real entries, and <code class="docutils literal notranslate"><span class="pre">twoChannelRepresentative_det</span></code> proves</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=ad-bc.
-\end{split}\]</div>
+\[\begin{split}\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=ad-bc.\end{split}\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">twoChannelRepresentative_det_pos_iff</span></code> gives the exact criterion <span class="math notranslate nohighlight">\(bc&lt;ad\)</span>.
 Controls recover a positive diagonal minor and a negative crossed-channel
 minor, and exercise the positive-product-dominance criterion. They also reject
@@ -1278,9 +1240,7 @@ boundary entries from actual two-edge path products. For incoming weights
 real measured matrix <span class="math notranslate nohighlight">\([uv,uw;xv,xw]\)</span>. <code class="docutils literal notranslate"><span class="pre">singleHubRepresentative_det</span></code> proves
 that its two signed path-pair products cancel for arbitrary edge weights:</p>
 <div class="math notranslate nohighlight">
-\[
-(uv)(xw)-(uw)(xv)=0.
-\]</div>
+\[(uv)(xw)-(uw)(xv)=0.\]</div>
 <p>Controls recover the independent fixture <span class="math notranslate nohighlight">\([10,14;15,21]\)</span>, prove all its
 entries positive, and check the vanishing ordered maximal minor and failure
 of strict positivity. A parametrized rejection proves that no full-rank
@@ -1299,10 +1259,8 @@ destructive interference without a separately justified evaluator.</p>
 with real incoming and outgoing matrices <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>. It derives the actual
 two-channel matrix-product determinant as</p>
 <div class="math notranslate nohighlight">
-\[
-\det(AB)=\sum_i\sum_j A_{0i}A_{1j}
-  \left(B_{i0}B_{j1}-B_{i1}B_{j0}\right).
-\]</div>
+\[\det(AB)=\sum_i\sum_j A_{0i}A_{1j}
+  \left(B_{i0}B_{j1}-B_{i1}B_{j0}\right).\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">twoStep_sameMiddle_term</span></code> proves that each repeated-intermediate term <span class="math notranslate nohighlight">\(i=j\)</span>
 vanishes. Neither desired minors nor a determinant sign are assumed.
 Controls cover zero, one and two intermediate vertices, recover independent
@@ -1321,11 +1279,9 @@ optical phase, units, calibrated data, or geometric/classical evaluator.</p>
 two-by-two minors for a pair of intermediate vertices. Reversing both index
 orders reverses both minor signs. <code class="docutils literal notranslate"><span class="pre">twoStep_minorPairs_sum</span></code> derives</p>
 <div class="math notranslate nohighlight">
-\[
-D_{ij}=(A_{0i}A_{1j}-A_{0j}A_{1i})
+\[D_{ij}=(A_{0i}A_{1j}-A_{0j}A_{1i})
   (B_{i0}B_{j1}-B_{i1}B_{j0}),\qquad
-\sum_i\sum_j D_{ij}=2\det(AB).
-\]</div>
+\sum_i\sum_j D_{ij}=2\det(AB).\]</div>
 <p>The factor two counts both orders of each distinct intermediate pair; diagonal
 pairs contribute zero. <code class="docutils literal notranslate"><span class="pre">twoStep_det_nonnegative</span></code> proves a nonnegative output
 determinant when all input minor-pair contributions are nonnegative.
@@ -1352,9 +1308,7 @@ columns commutes with the two-step product. <code class="docutils literal notran
 therefore extends the paired-minor identity to every ordered output maximal
 minor, for any finite intermediate and sink counts:</p>
 <div class="math notranslate nohighlight">
-\[
-\sum_i\sum_j D_{ij}(A,B_J)=2\Delta_J(AB),
-\]</div>
+\[\sum_i\sum_j D_{ij}(A,B_J)=2\Delta_J(AB),\]</div>
 <p>where <span class="math notranslate nohighlight">\(B_J\)</span> is the selected outgoing-column matrix. No output minor value or
 positivity condition is supplied as an assumption.</p>
 <p>An independent three-sink fixture produces <span class="math notranslate nohighlight">\([3,4,5;1,5,9]\)</span>, with ordered
@@ -1389,7 +1343,7 @@ quotient/cell correspondence, or optical calibration. General embedding and
 path obligations and an independently justified complex evaluator remain open.</p>
 </section>
 <section id="iteration-21-general-2-times-n-four-column-pluecker-relations">
-<h3>Iteration 21: General <span class="math notranslate nohighlight">\(2 \times n\)</span> Four-Column Pluecker Relations<a class="headerlink" href="#iteration-21-general-2-times-n-four-column-pluecker-relations" title="Link to this heading">¶</a></h3>
+<span id="iteration-21-general--four-column-pluecker-relations"></span><h3>Iteration 21: General <span class="math notranslate nohighlight">\(2 \times n\)</span> Four-Column Pluecker Relations<a class="headerlink" href="#iteration-21-general-2-times-n-four-column-pluecker-relations" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">twoRowMinor</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean">Geometry.lean</a> evaluates
 arbitrary two-column determinants of any real <span class="math notranslate nohighlight">\(2 \times n\)</span> matrix and agrees
 with <code class="docutils literal notranslate"><span class="pre">selectedMinor</span></code> on every strictly ordered column pair
@@ -1399,10 +1353,8 @@ quadratic Pluecker identity for any four column indices in <span class="math not
 specialize this identity to any ordered four-column selection
 <span class="math notranslate nohighlight">\(c_0 &lt; c_1 &lt; c_2 &lt; c_3\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta_{c_0 c_2}\Delta_{c_1 c_3}
-=\Delta_{c_0 c_1}\Delta_{c_2 c_3}+\Delta_{c_0 c_3}\Delta_{c_1 c_2}.
-\]</div>
+\[\Delta_{c_0 c_2}\Delta_{c_1 c_3}
+=\Delta_{c_0 c_1}\Delta_{c_2 c_3}+\Delta_{c_0 c_3}\Delta_{c_1 c_2}.\]</div>
 <p>Controls verify a four-of-five column selection <span class="math notranslate nohighlight">\((0,1,3,4)\)</span> on an explicit
 <span class="math notranslate nohighlight">\(2 \times 5\)</span> matrix and evaluate its crossing product <span class="math notranslate nohighlight">\(15\)</span>. A separate
 negative control (<code class="docutils literal notranslate"><span class="pre">negatedPlueckerMatrix</span></code>) shows that because the quadratic
@@ -1421,9 +1373,7 @@ zero feeding two parallel intermediate vertices at level one, which both feed
 one sink at level two. <code class="docutils literal notranslate"><span class="pre">diamond_transfer</span></code> derives its actual finite transfer
 sum as the sum of the two parallel two-edge path products:</p>
 <div class="math notranslate nohighlight">
-\[
-T_{0,3}=a_1 b_1 + a_2 b_2.
-\]</div>
+\[T_{0,3}=a_1 b_1 + a_2 b_2.\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">parallel_reduction_boundary</span></code> proves that replacing the two parallel two-edge
 paths by <code class="docutils literal notranslate"><span class="pre">oneEdgePath</span> <span class="pre">(a_1</span> <span class="pre">b_1</span> <span class="pre">+</span> <span class="pre">a_2</span> <span class="pre">b_2)</span></code> preserves the complete
 one-source/one-sink boundary measurement matrix. Controls check
@@ -1438,12 +1388,10 @@ series-parallel graph reductions remain open.</p>
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean">Huygens.lean</a> formalize the analytic
 paraxial/Fraunhofer benchmark stated above:</p>
 <div class="math notranslate nohighlight">
-\[
-I_{\mathrm{F}}(x,y)=4I_0\,
+\[I_{\mathrm{F}}(x,y)=4I_0\,
 \operatorname{sinc}^2\!\left(\frac{\pi a x}{\lambda L}\right)
 \operatorname{sinc}^2\!\left(\frac{\pi b y}{\lambda L}\right)
-\cos^2\!\left(\frac{\pi d x}{\lambda L}\right).
-\]</div>
+\cos^2\!\left(\frac{\pi d x}{\lambda L}\right).\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">unnormalizedSinc_int_mul_pi</span></code> proves <span class="math notranslate nohighlight">\(\operatorname{sinc}(n\pi)=0\)</span> for every
 nonzero integer <span class="math notranslate nohighlight">\(n \in \mathbb Z\)</span>. <code class="docutils literal notranslate"><span class="pre">fraunhoferRectangularDoubleSlit_nonnegative</span></code>,
 <code class="docutils literal notranslate"><span class="pre">fraunhoferRectangularDoubleSlit_onAxis</span></code>, and <code class="docutils literal notranslate"><span class="pre">fraunhoferRectangularDoubleSlit_even</span></code>
@@ -1459,7 +1407,7 @@ fringe. Connecting the finite aperture integral to this far-field benchmark
 via an explicit paraxial error bound remains a Phase 2 obligation.</p>
 </section>
 <section id="iteration-24-five-model-double-slit-superposition-gr-2-4-pluecker-channels-qianizadi-parallel-axis-coherence-and-oam-relative-predictive-error">
-<h3>Iteration 24: Five-Model Double-Slit Superposition, <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Pluecker Channels, Qian–Izadi Parallel-Axis Coherence, and OAM Relative Predictive Error<a class="headerlink" href="#iteration-24-five-model-double-slit-superposition-gr-2-4-pluecker-channels-qianizadi-parallel-axis-coherence-and-oam-relative-predictive-error" title="Link to this heading">¶</a></h3>
+<span id="iteration-24-five-model-double-slit-superposition--pluecker-channels-qianizadi-parallel-axis-coherence-and-oam-relative-predictive-error"></span><h3>Iteration 24: Five-Model Double-Slit Superposition, <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Pluecker Channels, Qian–Izadi Parallel-Axis Coherence, and OAM Relative Predictive Error<a class="headerlink" href="#iteration-24-five-model-double-slit-superposition-gr-2-4-pluecker-channels-qianizadi-parallel-axis-coherence-and-oam-relative-predictive-error" title="Link to this heading">¶</a></h3>
 <p><a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean">Huygens.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Coherence.lean">Coherence.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean">Geometry.lean</a>,
@@ -1469,36 +1417,30 @@ superposition and its relative predictive error across five mathematical
 frameworks, both for standard planar wavefronts and for beams carrying
 <strong>Orbital Angular Momentum (OAM)</strong>:</p>
 <section id="a-connection-to-qian-izadi-2023-physrevresearch-5-033110">
-<h4>A. Connection to Qian &amp; Izadi (2023) (<a class="reference internal" href="#scholarly-qian-izadi">PhysRevResearch.5.033110</a>)<a class="headerlink" href="#a-connection-to-qian-izadi-2023-physrevresearch-5-033110" title="Link to this heading">¶</a></h4>
+<span id="a-connection-to-qian--izadi-2023-physrevresearch5033110"></span><h4>A. Connection to Qian &amp; Izadi (2023) (<a class="reference internal" href="#scholarly-qian-izadi">PhysRevResearch.5.033110</a>)<a class="headerlink" href="#a-connection-to-qian-izadi-2023-physrevresearch-5-033110" title="Link to this heading">¶</a></h4>
 <p>In <a class="reference internal" href="#scholarly-qian-izadi">Qian &amp; Izadi (2023)</a>
 (<a class="reference download internal" download="" href="_downloads/35916ddc7a2f69a6c0e3b251018ebb7c/PhysRevResearch.5.033110.pdf"><code class="xref download docutils literal notranslate"><span class="pre">PhysRevResearch.5.033110.pdf,</span> <span class="pre">pp.</span> <span class="pre">1-6</span></code></a>),
 an <span class="math notranslate nohighlight">\(N\)</span>-dimensional optical coherence matrix with normalized eigenvalues
 <span class="math notranslate nohighlight">\(m_i \ge 0\)</span> (<span class="math notranslate nohighlight">\(\sum_{i=1}^N m_i = 1\)</span>, formalized in <code class="docutils literal notranslate"><span class="pre">Signals.Coherence.CoherenceSpectrum</span></code>)
 has squared degree of polarization and squared Schmidt-weight entanglement/visibility:</p>
 <div class="math notranslate nohighlight">
-\[
-P_N^2 = \frac{N}{N-1}\sum_{i=1}^N m_i^2 - \frac{1}{N-1},\qquad
+\[P_N^2 = \frac{N}{N-1}\sum_{i=1}^N m_i^2 - \frac{1}{N-1},\qquad
 K_N^2 = \frac{N}{N-1}\left(1 - \sum_{i=1}^N m_i^2\right),\qquad
-P_N^2 + K_N^2 = 1.
-\]</div>
+P_N^2 + K_N^2 = 1.\]</div>
 <p>Placing the eigenvalues <span class="math notranslate nohighlight">\(m_i\)</span> as point masses at the vertices of a regular
 simplex (<span class="math notranslate nohighlight">\(m_{\mathrm{tot}} = 1\)</span>) maps the optical complementarity relation via
 the <strong>Huygens–Steiner parallel-axis theorem</strong> <span class="math notranslate nohighlight">\(I_O = I_M + m_{\mathrm{tot}} d_{\mathrm{bary}}^2\)</span>
 (<code class="docutils literal notranslate"><span class="pre">Signals.Coherence.HuygensSteinerMapping</span></code>) to:</p>
 <div class="math notranslate nohighlight">
-\[
-P_N^2 = I_O - I_M = d_{\mathrm{bary}}^2,\qquad
-K_N^2 = 1 - (I_O - I_M) = 1 - d_{\mathrm{bary}}^2 = \mathcal{V}^2.
-\]</div>
+\[P_N^2 = I_O - I_M = d_{\mathrm{bary}}^2,\qquad
+K_N^2 = 1 - (I_O - I_M) = 1 - d_{\mathrm{bary}}^2 = \mathcal{V}^2.\]</div>
 <ul>
 <li><p><strong>Arbitrary-<span class="math notranslate nohighlight">\(N\)</span> Spectrum Relative Error (<code class="docutils literal notranslate"><span class="pre">huygensSteiner_relative_error_from_coherenceComplementarity</span></code>)</strong>:
 For any <span class="math notranslate nohighlight">\(N \ge 2\)</span> and any <code class="docutils literal notranslate"><span class="pre">CoherenceComplementarity</span> <span class="pre">N</span></code> record with visibility
 <span class="math notranslate nohighlight">\(\mathcal{V} = K_N\)</span>, the on-axis double-slit relative predictive error against
 the coherent Fraunhofer peak is governed directly by the eigenvalue spectrum:</p>
 <div class="math notranslate nohighlight">
-\[
-  \varepsilon_{\mathrm{rel}}^{\mathrm{HS}}(0,0) = \frac{1 - K_N}{2} = \frac{P_N^2}{2(1 + K_N)} = \frac{d_{\mathrm{bary}}^2}{2(1 + \mathcal{V})}.
-  \]</div>
+\[  \varepsilon_{\mathrm{rel}}^{\mathrm{HS}}(0,0) = \frac{1 - K_N}{2} = \frac{P_N^2}{2(1 + K_N)} = \frac{d_{\mathrm{bary}}^2}{2(1 + \mathcal{V})}.\]</div>
 </li>
 <li><p><strong>Binary (<span class="math notranslate nohighlight">\(N=2\)</span>) Two-Slit Weight Imbalance (<code class="docutils literal notranslate"><span class="pre">CoherenceSpectrum.binary_polarization_and_entanglement</span></code>)</strong>:
 For <span class="math notranslate nohighlight">\(N = 2\)</span> with normalized slit weights <span class="math notranslate nohighlight">\(m_0 + m_1 = 1\)</span>, Lean proves the
@@ -1508,15 +1450,11 @@ exact identities <span class="math notranslate nohighlight">\(P_2^2 = (m_0 - m_1
 For any real <span class="math notranslate nohighlight">\(2 \times 4\)</span> matrix <span class="math notranslate nohighlight">\(M\)</span>, defining the Pluecker barycentric
 parallel-axis shift between the two uncrossed slit channels as</p>
 <div class="math notranslate nohighlight">
-\[
-  d_{\mathrm{bary}}(M) = \frac{\Delta_{01}(M)\Delta_{23}(M) - \Delta_{03}(M)\Delta_{12}(M)}{2},
-  \]</div>
+\[  d_{\mathrm{bary}}(M) = \frac{\Delta_{01}(M)\Delta_{23}(M) - \Delta_{03}(M)\Delta_{12}(M)}{2},\]</div>
 <p>the 3-term Pluecker identity <span class="math notranslate nohighlight">\(\Delta_{01}\Delta_{23} + \Delta_{03}\Delta_{12} = \Delta_{02}\Delta_{13}\)</span>
 implies the universal Pythagorean relation:</p>
 <div class="math notranslate nohighlight">
-\[
-  d_{\mathrm{bary}}(M)^2 + \underbrace{\Delta_{01}(M)\Delta_{23}(M)\,\Delta_{03}(M)\Delta_{12}(M)}_{\mathcal{V}_{Gr(2,4)}(M)^2} = \left(\frac{\Delta_{02}(M)\Delta_{13}(M)}{2}\right)^2.
-  \]</div>
+\[  d_{\mathrm{bary}}(M)^2 + \underbrace{\Delta_{01}(M)\Delta_{23}(M)\,\Delta_{03}(M)\Delta_{12}(M)}_{\mathcal{V}_{Gr(2,4)}(M)^2} = \left(\frac{\Delta_{02}(M)\Delta_{13}(M)}{2}\right)^2.\]</div>
 <p>When <span class="math notranslate nohighlight">\(\Delta_{02}(M)\Delta_{13}(M) = 2\)</span>, this becomes <span class="math notranslate nohighlight">\(d_{\mathrm{bary}}(M)^2 + \mathcal{V}_{Gr(2,4)}(M)^2 = 1\)</span>.
 Furthermore, lifting to the complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> with
 <span class="math notranslate nohighlight">\(z_1 = \sqrt{1 + d_{\mathrm{bary}}}\,e^{i\theta}\)</span> and <span class="math notranslate nohighlight">\(z_2 = \sqrt{1 - d_{\mathrm{bary}}}\,e^{-i\theta}\)</span>
@@ -1529,7 +1467,7 @@ for all <span class="math notranslate nohighlight">\(d_{\mathrm{bary}} \in [-1, 
 </ul>
 </section>
 <section id="b-five-model-double-slit-superposition-relative-predictive-error-table">
-<h4>B. Five-Model Double-Slit Superposition &amp; Relative Predictive Error Table<a class="headerlink" href="#b-five-model-double-slit-superposition-relative-predictive-error-table" title="Link to this heading">¶</a></h4>
+<span id="b-five-model-double-slit-superposition--relative-predictive-error-table"></span><h4>B. Five-Model Double-Slit Superposition &amp; Relative Predictive Error Table<a class="headerlink" href="#b-five-model-double-slit-superposition-relative-predictive-error-table" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Double-Slit Formulation</p></th>
@@ -1674,7 +1612,7 @@ azimuthal phase twist <span class="math notranslate nohighlight">\(\Delta\ell\,\
 </section>
 </section>
 <section id="iteration-25-quantum-inverse-scattering-method-qism-8-times-8-matrix-quantum-yangbaxter-equation-gr-2-4-baxter-qq-tq-wronskians-and-n-slit-n-0-generalization">
-<h3>Iteration 25: Quantum Inverse Scattering Method (QISM), <span class="math notranslate nohighlight">\(8 \times 8\)</span> Matrix Quantum Yang–Baxter Equation, <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Baxter <span class="math notranslate nohighlight">\(QQ/TQ\)</span> Wronskians, and <span class="math notranslate nohighlight">\(N\)</span>-Slit (<span class="math notranslate nohighlight">\(N &gt; 0\)</span>) Generalization<a class="headerlink" href="#iteration-25-quantum-inverse-scattering-method-qism-8-times-8-matrix-quantum-yangbaxter-equation-gr-2-4-baxter-qq-tq-wronskians-and-n-slit-n-0-generalization" title="Link to this heading">¶</a></h3>
+<span id="iteration-25-quantum-inverse-scattering-method-qism--matrix-quantum-yangbaxter-equation--baxter--wronskians-and--slit--generalization"></span><h3>Iteration 25: Quantum Inverse Scattering Method (QISM), <span class="math notranslate nohighlight">\(8 \times 8\)</span> Matrix Quantum Yang–Baxter Equation, <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Baxter <span class="math notranslate nohighlight">\(QQ/TQ\)</span> Wronskians, and <span class="math notranslate nohighlight">\(N\)</span>-Slit (<span class="math notranslate nohighlight">\(N &gt; 0\)</span>) Generalization<a class="headerlink" href="#iteration-25-quantum-inverse-scattering-method-qism-8-times-8-matrix-quantum-yangbaxter-equation-gr-2-4-baxter-qq-tq-wronskians-and-n-slit-n-0-generalization" title="Link to this heading">¶</a></h3>
 <p>Implemented across <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QISM.lean">QISM.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Scattering.lean">Scattering.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/OAM.lean">OAM.lean</a>,
@@ -1704,7 +1642,7 @@ generalized all five double-slit models to <span class="math notranslate nohighl
 </ul>
 </section>
 <section id="iteration-26-pluecker-sink-flux-hydrodynamics-dilatant-dark-fluid-ddf-moving-sheaths-anosov-symplectic-invariance-and-n-ary-gr-mathbb-c-2-n-2-sorkin-triple-slit-unification">
-<h3>Iteration 26: Pluecker Sink-Flux Hydrodynamics, Dilatant Dark Fluid (DDF) Moving Sheaths, Anosov Symplectic Invariance, and <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Sorkin Triple-Slit Unification<a class="headerlink" href="#iteration-26-pluecker-sink-flux-hydrodynamics-dilatant-dark-fluid-ddf-moving-sheaths-anosov-symplectic-invariance-and-n-ary-gr-mathbb-c-2-n-2-sorkin-triple-slit-unification" title="Link to this heading">¶</a></h3>
+<span id="iteration-26-pluecker-sink-flux-hydrodynamics-dilatant-dark-fluid-ddf-moving-sheaths-anosov-symplectic-invariance-and--ary--sorkin-triple-slit-unification"></span><h3>Iteration 26: Pluecker Sink-Flux Hydrodynamics, Dilatant Dark Fluid (DDF) Moving Sheaths, Anosov Symplectic Invariance, and <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Sorkin Triple-Slit Unification<a class="headerlink" href="#iteration-26-pluecker-sink-flux-hydrodynamics-dilatant-dark-fluid-ddf-moving-sheaths-anosov-symplectic-invariance-and-n-ary-gr-mathbb-c-2-n-2-sorkin-triple-slit-unification" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean">Geometry.lean</a>, and
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean">Huygens.lean</a>, and documented in
@@ -1727,7 +1665,7 @@ vanishing Sorkin third-order quantum interference parameter <span class="math no
 </ul>
 </section>
 <section id="iteration-27-grassmannian-gravity-from-qed-gauge-scattering-amplitudes-bcj-double-copy-on-gr-mathbb-c-2-4-precessing-polar-conics-and-mercurys-42-98-text-cy-perihelion-precession">
-<h3>Iteration 27: Grassmannian Gravity from QED/Gauge Scattering Amplitudes, BCJ Double Copy on <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, Precessing Polar Conics, and Mercury’s <span class="math notranslate nohighlight">\(42.98''/\text{cy}\)</span> Perihelion Precession<a class="headerlink" href="#iteration-27-grassmannian-gravity-from-qed-gauge-scattering-amplitudes-bcj-double-copy-on-gr-mathbb-c-2-4-precessing-polar-conics-and-mercurys-42-98-text-cy-perihelion-precession" title="Link to this heading">¶</a></h3>
+<span id="iteration-27-grassmannian-gravity-from-qedgauge-scattering-amplitudes-bcj-double-copy-on--precessing-polar-conics-and-mercurys--perihelion-precession"></span><h3>Iteration 27: Grassmannian Gravity from QED/Gauge Scattering Amplitudes, BCJ Double Copy on <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, Precessing Polar Conics, and Mercury’s <span class="math notranslate nohighlight">\(42.98''/\text{cy}\)</span> Perihelion Precession<a class="headerlink" href="#iteration-27-grassmannian-gravity-from-qed-gauge-scattering-amplitudes-bcj-double-copy-on-gr-mathbb-c-2-4-precessing-polar-conics-and-mercurys-42-98-text-cy-perihelion-precession" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a> and
 <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/orbital_splat.rs</span></code>, and documented in
 <a class="reference internal" href="grassmannian-gravity-from-qed-scattering-paper.html"><span class="std std-doc">grassmannian-gravity-from-qed-scattering-paper.md</span></a>:</p>
@@ -1747,7 +1685,7 @@ together with the <span class="math notranslate nohighlight">\(N\)</span>-body <
 </ul>
 </section>
 <section id="iteration-28-normed-2d-anisotropic-tensor-gaussian-splat-mechanics-dual-layer-gr-mathbb-c-2-4-twistor-wavepackets-core-bohm-potential-and-madelung-quantum-pressure-tensor-pi-ij">
-<h3>Iteration 28: Normed 2D Anisotropic Tensor Gaussian Splat Mechanics, Dual-Layer <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Wavepackets, Core Bohm Potential, and Madelung Quantum Pressure Tensor <span class="math notranslate nohighlight">\(\Pi_{ij}\)</span><a class="headerlink" href="#iteration-28-normed-2d-anisotropic-tensor-gaussian-splat-mechanics-dual-layer-gr-mathbb-c-2-4-twistor-wavepackets-core-bohm-potential-and-madelung-quantum-pressure-tensor-pi-ij" title="Link to this heading">¶</a></h3>
+<span id="iteration-28-normed-2d-anisotropic-tensor-gaussian-splat-mechanics-dual-layer--twistor-wavepackets-core-bohm-potential-and-madelung-quantum-pressure-tensor-"></span><h3>Iteration 28: Normed 2D Anisotropic Tensor Gaussian Splat Mechanics, Dual-Layer <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Twistor Wavepackets, Core Bohm Potential, and Madelung Quantum Pressure Tensor <span class="math notranslate nohighlight">\(\Pi_{ij}\)</span><a class="headerlink" href="#iteration-28-normed-2d-anisotropic-tensor-gaussian-splat-mechanics-dual-layer-gr-mathbb-c-2-4-twistor-wavepackets-core-bohm-potential-and-madelung-quantum-pressure-tensor-pi-ij" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a> and
 <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/orbital_splat.rs</span></code> (with WebGL2 <code class="docutils literal notranslate"><span class="pre">#version</span> <span class="pre">300</span> <span class="pre">es</span></code>
 shaders <code class="docutils literal notranslate"><span class="pre">orbital_splat.vert.glsl</span></code> and <code class="docutils literal notranslate"><span class="pre">orbital_splat.frag.glsl</span></code>), and documented in
@@ -1768,7 +1706,7 @@ $<span class="math notranslate nohighlight">\(Q_{\mathrm{core}}(\Sigma) = \frac{
 </ul>
 </section>
 <section id="iteration-29-inelastic-scattering-inverse-compton-stokes-anti-stokes-raman-what-gr-mathbb-c-2-4-does-not-cover-and-the-heat-problem-fourier-cattaneovernotte-splat-free-continuum-gr-mathbb-c-2-4-ddf-and-thermal-splat-evolution">
-<h3>Iteration 29: Inelastic Scattering (Inverse Compton &amp; Stokes/Anti-Stokes Raman), What <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Does Not Cover, and the Heat Problem (Fourier, Cattaneo–Vernotte, Splat-Free Continuum <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>–DDF, and Thermal Splat Evolution)<a class="headerlink" href="#iteration-29-inelastic-scattering-inverse-compton-stokes-anti-stokes-raman-what-gr-mathbb-c-2-4-does-not-cover-and-the-heat-problem-fourier-cattaneovernotte-splat-free-continuum-gr-mathbb-c-2-4-ddf-and-thermal-splat-evolution" title="Link to this heading">¶</a></h3>
+<span id="iteration-29-inelastic-scattering-inverse-compton--stokesanti-stokes-raman-what--does-not-cover-and-the-heat-problem-fourier-cattaneovernotte-splat-free-continuum-ddf-and-thermal-splat-evolution"></span><h3>Iteration 29: Inelastic Scattering (Inverse Compton &amp; Stokes/Anti-Stokes Raman), What <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Does Not Cover, and the Heat Problem (Fourier, Cattaneo–Vernotte, Splat-Free Continuum <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>–DDF, and Thermal Splat Evolution)<a class="headerlink" href="#iteration-29-inelastic-scattering-inverse-compton-stokes-anti-stokes-raman-what-gr-mathbb-c-2-4-does-not-cover-and-the-heat-problem-fourier-cattaneovernotte-splat-free-continuum-gr-mathbb-c-2-4-ddf-and-thermal-splat-evolution" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Scattering.lean">Scattering.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a>, and
 <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/thermal_inelastic.rs</span></code>, and documented in
@@ -1834,7 +1772,7 @@ and obeys Ohmic-thermal semigroup identity/additivity and monotonic Bohm relaxat
 </ul>
 </section>
 <section id="iteration-31-coherent-synchrotron-radiation-csr-on-cylindrical-spp-microtubes-cnts-cavity-qed-vs-cherenkov-phase-matching-t-hooftsusskind-holography-and-second-harmonic-chi-2-resonant-opa-with-and-without-splats">
-<h3>Iteration 31: Coherent Synchrotron Radiation (CSR) on Cylindrical SPP Microtubes/CNTs, Cavity QED vs. Cherenkov Phase Matching, ‘t Hooft–Susskind Holography, and Second-Harmonic (<span class="math notranslate nohighlight">\(\chi^{(2)}\)</span>) Resonant OPA (With and Without Splats)<a class="headerlink" href="#iteration-31-coherent-synchrotron-radiation-csr-on-cylindrical-spp-microtubes-cnts-cavity-qed-vs-cherenkov-phase-matching-t-hooftsusskind-holography-and-second-harmonic-chi-2-resonant-opa-with-and-without-splats" title="Link to this heading">¶</a></h3>
+<span id="iteration-31-coherent-synchrotron-radiation-csr-on-cylindrical-spp-microtubescnts-cavity-qed-vs-cherenkov-phase-matching-t-hooftsusskind-holography-and-second-harmonic--resonant-opa-with-and-without-splats"></span><h3>Iteration 31: Coherent Synchrotron Radiation (CSR) on Cylindrical SPP Microtubes/CNTs, Cavity QED vs. Cherenkov Phase Matching, ‘t Hooft–Susskind Holography, and Second-Harmonic (<span class="math notranslate nohighlight">\(\chi^{(2)}\)</span>) Resonant OPA (With and Without Splats)<a class="headerlink" href="#iteration-31-coherent-synchrotron-radiation-csr-on-cylindrical-spp-microtubes-cnts-cavity-qed-vs-cherenkov-phase-matching-t-hooftsusskind-holography-and-second-harmonic-chi-2-resonant-opa-with-and-without-splats" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Scattering.lean">Scattering.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a>, and
 <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/polariton_spp.rs</span></code>, and documented in
@@ -1868,7 +1806,7 @@ and Madelung quantum pressure squeezing anisotropy <span class="math notranslate
 </ul>
 </section>
 <section id="iteration-32-maldacena-gkpw-ads-cft-correspondence-planar-integrability-arxiv-1012-3982-secret-symmetries-arxiv-1204-2366-and-complex-gr-mathbb-c-2-4-ddf-holographic-rg-unification-with-and-without-splats">
-<h3>Iteration 32: Maldacena/GKPW AdS/CFT Correspondence, Planar Integrability (<code class="docutils literal notranslate"><span class="pre">arXiv:1012.3982</span></code>), Secret Symmetries (<code class="docutils literal notranslate"><span class="pre">arXiv:1204.2366</span></code>), and Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> / DDF Holographic RG Unification (With and Without Splats)<a class="headerlink" href="#iteration-32-maldacena-gkpw-ads-cft-correspondence-planar-integrability-arxiv-1012-3982-secret-symmetries-arxiv-1204-2366-and-complex-gr-mathbb-c-2-4-ddf-holographic-rg-unification-with-and-without-splats" title="Link to this heading">¶</a></h3>
+<span id="iteration-32-maldacenagkpw-adscft-correspondence-planar-integrability-arxiv10123982-secret-symmetries-arxiv12042366-and-complex---ddf-holographic-rg-unification-with-and-without-splats"></span><h3>Iteration 32: Maldacena/GKPW AdS/CFT Correspondence, Planar Integrability (<code class="docutils literal notranslate"><span class="pre">arXiv:1012.3982</span></code>), Secret Symmetries (<code class="docutils literal notranslate"><span class="pre">arXiv:1204.2366</span></code>), and Complex <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> / DDF Holographic RG Unification (With and Without Splats)<a class="headerlink" href="#iteration-32-maldacena-gkpw-ads-cft-correspondence-planar-integrability-arxiv-1012-3982-secret-symmetries-arxiv-1204-2366-and-complex-gr-mathbb-c-2-4-ddf-holographic-rg-unification-with-and-without-splats" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Scattering.lean">Scattering.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean">DDF.lean</a>, and
 <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/polariton_spp.rs</span></code>, and documented in
@@ -1904,7 +1842,7 @@ and relaxes both the continuum and splat core Bohm potentials by <span class="ma
 </ul>
 </section>
 <section id="iteration-33-paraxial-fresnel-to-fraunhofer-remainder-bound-higher-rank-gr-3-n-gr-mathbb-c-3-n-four-term-plucker-relations-multi-layer-three-channel-k-3-lgv-disjoint-path-positivity-and-full-16-times-16-mathfrak-psl-2-2-c-worldsheet-r-matrix-secret-intertwining">
-<h3>Iteration 33: Paraxial Fresnel-to-Fraunhofer Remainder Bound, Higher-Rank <span class="math notranslate nohighlight">\(Gr(3,n)\)</span> / <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,n)\)</span> Four-Term Plücker Relations, Multi-Layer &amp; Three-Channel (<span class="math notranslate nohighlight">\(k=3\)</span>) LGV Disjoint-Path Positivity, and Full <span class="math notranslate nohighlight">\(16 \times 16\)</span> <span class="math notranslate nohighlight">\(\mathfrak{psl}(2|2)_c\)</span> Worldsheet <span class="math notranslate nohighlight">\(R\)</span>-Matrix Secret Intertwining<a class="headerlink" href="#iteration-33-paraxial-fresnel-to-fraunhofer-remainder-bound-higher-rank-gr-3-n-gr-mathbb-c-3-n-four-term-plucker-relations-multi-layer-three-channel-k-3-lgv-disjoint-path-positivity-and-full-16-times-16-mathfrak-psl-2-2-c-worldsheet-r-matrix-secret-intertwining" title="Link to this heading">¶</a></h3>
+<span id="iteration-33-paraxial-fresnel-to-fraunhofer-remainder-bound-higher-rank----four-term-plücker-relations-multi-layer--three-channel--lgv-disjoint-path-positivity-and-full---worldsheet--matrix-secret-intertwining"></span><h3>Iteration 33: Paraxial Fresnel-to-Fraunhofer Remainder Bound, Higher-Rank <span class="math notranslate nohighlight">\(Gr(3,n)\)</span> / <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,n)\)</span> Four-Term Plücker Relations, Multi-Layer &amp; Three-Channel (<span class="math notranslate nohighlight">\(k=3\)</span>) LGV Disjoint-Path Positivity, and Full <span class="math notranslate nohighlight">\(16 \times 16\)</span> <span class="math notranslate nohighlight">\(\mathfrak{psl}(2|2)_c\)</span> Worldsheet <span class="math notranslate nohighlight">\(R\)</span>-Matrix Secret Intertwining<a class="headerlink" href="#iteration-33-paraxial-fresnel-to-fraunhofer-remainder-bound-higher-rank-gr-3-n-gr-mathbb-c-3-n-four-term-plucker-relations-multi-layer-three-channel-k-3-lgv-disjoint-path-positivity-and-full-16-times-16-mathfrak-psl-2-2-c-worldsheet-r-matrix-secret-intertwining" title="Link to this heading">¶</a></h3>
 <p>Implemented in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean">Huygens.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Quadrature.lean">Quadrature.lean</a>,
 <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean">Geometry.lean</a>,
@@ -1919,9 +1857,7 @@ and Fresnel number <span class="math notranslate nohighlight">\(N_{\mathrm{F}}(\
 Proved that for <span class="math notranslate nohighlight">\(\xi^2 + \eta^2 \le \rho_{\max}^2\)</span>, <span class="math notranslate nohighlight">\(0 \le \Delta\phi_{\mathrm{Fresnel}} \le \pi N_{\mathrm{F}}\)</span>
 and the unit-phasor chord error satisfies</p>
 <div class="math notranslate nohighlight">
-\[
-  |e^{i\phi_{\mathrm{Fresnel}}} - e^{i\phi_{\mathrm{Fraun}}}|^2 = 4\sin^2(\Delta\phi_{\mathrm{Fresnel}}/2) \le (\Delta\phi_{\mathrm{Fresnel}})^2 \le (\pi N_{\mathrm{F}})^2.
-  \]</div>
+\[  |e^{i\phi_{\mathrm{Fresnel}}} - e^{i\phi_{\mathrm{Fraun}}}|^2 = 4\sin^2(\Delta\phi_{\mathrm{Fresnel}}/2) \le (\Delta\phi_{\mathrm{Fresnel}})^2 \le (\pi N_{\mathrm{F}})^2.\]</div>
 <p>Combined this in <code class="docutils literal notranslate"><span class="pre">CellQuadrature.fresnelFraunhoferComparison</span></code> with <code class="docutils literal notranslate"><span class="pre">CellQuadrature.uniformComparison</span></code>
 via <code class="docutils literal notranslate"><span class="pre">AmplitudeComparison.compose</span></code> to obtain the unified discrete-to-Fraunhofer tolerance
 <span class="math notranslate nohighlight">\(\bigl(L_{\mathrm{Lip}} h + \pi N_{\mathrm{F}}(\rho_{\max}, \lambda, L)\bigr)\mu(X)\)</span>.</p>
@@ -1932,9 +1868,7 @@ proving <span class="math notranslate nohighlight">\(GL(3, \mathbb{R})\)</span> 
 with <code class="docutils literal notranslate"><span class="pre">selectedMinor</span></code> on ordered triples (<code class="docutils literal notranslate"><span class="pre">threeRowMinor_eq_selectedMinor</span></code>), the general
 4-term quadratic Plücker syzygy</p>
 <div class="math notranslate nohighlight">
-\[
-  \Delta_{i_1 i_2 j_0}\Delta_{j_1 j_2 j_3} - \Delta_{i_1 i_2 j_1}\Delta_{j_0 j_2 j_3} + \Delta_{i_1 i_2 j_2}\Delta_{j_0 j_1 j_3} - \Delta_{i_1 i_2 j_3}\Delta_{j_0 j_1 j_2} = 0,
-  \]</div>
+\[  \Delta_{i_1 i_2 j_0}\Delta_{j_1 j_2 j_3} - \Delta_{i_1 i_2 j_1}\Delta_{j_0 j_2 j_3} + \Delta_{i_1 i_2 j_2}\Delta_{j_0 j_1 j_3} - \Delta_{i_1 i_2 j_3}\Delta_{j_0 j_1 j_2} = 0,\]</div>
 <p>and the ordered five-column <code class="docutils literal notranslate"><span class="pre">selectedMinor</span></code> specialization <code class="docutils literal notranslate"><span class="pre">selectedMinor_pluecker_rank3_five</span></code>.</p>
 </li>
 <li><p><strong>Multi-Layer &amp; Three-Channel (<span class="math notranslate nohighlight">\(k = 3\)</span>) Lindström–Gessel–Viennot Disjoint-Path Positivity (<code class="docutils literal notranslate"><span class="pre">lgv_multiLayer_det_prod</span></code>, <code class="docutils literal notranslate"><span class="pre">lgv_multiLayer_det_positive</span></code>, <code class="docutils literal notranslate"><span class="pre">planar_threeChannel_lgv_and_bottleneck_identities</span></code>)</strong>:
@@ -1956,9 +1890,7 @@ off-diagonal Yangian tail <span class="math notranslate nohighlight">\(\Delta_{\
 the mixed boson–fermion diagonal commutator residual <span class="math notranslate nohighlight">\(2(B_2 - B_1)L_{BF}\)</span> at state
 <span class="math notranslate nohighlight">\(|\phi^1 \otimes \psi^1\rangle\)</span>, and exact full <span class="math notranslate nohighlight">\(16 \times 16\)</span> intertwining with the Yangian tail</p>
 <div class="math notranslate nohighlight">
-\[
-  \Delta_{\mathrm{full}}^{\mathrm{op}}(\widehat{\mathbb{B}})(B_1, B_2, G_{BF}, L_{BF})\,R_{16}(A_B, B_B, D_F, E_F, G_{BF}, L_{BF}) = R_{16}(A_B, B_B, D_F, E_F, G_{BF}, L_{BF})\,\Delta_{\mathrm{full}}(\widehat{\mathbb{B}})(B_1, B_2, G_{BF}, L_{BF})
-  \]</div>
+\[  \Delta_{\mathrm{full}}^{\mathrm{op}}(\widehat{\mathbb{B}})(B_1, B_2, G_{BF}, L_{BF})\,R_{16}(A_B, B_B, D_F, E_F, G_{BF}, L_{BF}) = R_{16}(A_B, B_B, D_F, E_F, G_{BF}, L_{BF})\,\Delta_{\mathrm{full}}(\widehat{\mathbb{B}})(B_1, B_2, G_{BF}, L_{BF})\]</div>
 <p>for arbitrary <span class="math notranslate nohighlight">\(B_1, B_2, A_B, B_B, D_F, E_F, G_{BF}, L_{BF} \in \mathbb{R}\)</span>.</p>
 </li>
 <li><p><strong>Adaptive Two-Child Splat Splitting Conservation (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D.splitMajor_conservation_identities</span></code>) &amp; Coupled Electro-Thermal-Optical OPA Gain</strong>:
@@ -2100,7 +2032,7 @@ and Fresnel/rank-3 Plücker evaluators in <code class="docutils literal notransl
 <h3>Synthesis: Implications of the Nine-Paper Unification, Concrete Applications, and Next Steps for Research<a class="headerlink" href="#synthesis-implications-of-the-nine-paper-unification-concrete-applications-and-next-steps-for-research" title="Link to this heading">¶</a></h3>
 <p><em>(See also the standalone capstone paper <a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html"><span class="std std-doc">Unification, Engineering Applications, and Research Roadmap of Complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> and Dilatant Dark Fluid (DDF) Mechanics</span></a>.)</em></p>
 <section id="theoretical-structural-implications-of-the-unification">
-<h4>1. Theoretical &amp; Structural Implications of the Unification<a class="headerlink" href="#theoretical-structural-implications-of-the-unification" title="Link to this heading">¶</a></h4>
+<span id="1-theoretical--structural-implications-of-the-unification"></span><h4>1. Theoretical &amp; Structural Implications of the Unification<a class="headerlink" href="#theoretical-structural-implications-of-the-unification" title="Link to this heading">¶</a></h4>
 <p>Across Iterations 24–32 and the nine companion papers, a single machine-checked
 algebraic structure—the <strong>complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span></strong> (and its
 <span class="math notranslate nohighlight">\(N\)</span>-ary generalization <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span>) with uncrossed Pluecker channel
@@ -2209,7 +2141,7 @@ Mercury <span class="math notranslate nohighlight">\(42.98''/\text{cy}\)</span>)
 </ol>
 </section>
 <section id="concrete-engineering-scientific-applications">
-<h4>2. Concrete Engineering &amp; Scientific Applications<a class="headerlink" href="#concrete-engineering-scientific-applications" title="Link to this heading">¶</a></h4>
+<span id="2-concrete-engineering--scientific-applications"></span><h4>2. Concrete Engineering &amp; Scientific Applications<a class="headerlink" href="#concrete-engineering-scientific-applications" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
 <li><p><strong>Photonic, Plasmonic, &amp; Soliton-Bus Interconnect Design (<code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code>)</strong>:</p>
 <ul class="simple">
@@ -2255,7 +2187,7 @@ WebGL2 (<code class="docutils literal notranslate"><span class="pre">#version</s
 </ol>
 </section>
 <section id="prioritized-next-steps-for-research">
-<h4>3. Prioritized Next Steps for Research<a class="headerlink" href="#prioritized-next-steps-for-research" title="Link to this heading">¶</a></h4>
+<span id="3-prioritized-next-steps-for-research"></span><h4>3. Prioritized Next Steps for Research<a class="headerlink" href="#prioritized-next-steps-for-research" title="Link to this heading">¶</a></h4>
 <p>With Iteration 33 completing the paraxial Fresnel-to-Fraunhofer remainder bound (<code class="docutils literal notranslate"><span class="pre">fresnel_to_fraunhofer_remainder_bound</span></code>, <code class="docutils literal notranslate"><span class="pre">CellQuadrature.fresnelFraunhoferComparison</span></code>), higher-rank <span class="math notranslate nohighlight">\(Gr(3,n)\)</span> / <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(3,n)\)</span> four-term Plücker relations (<code class="docutils literal notranslate"><span class="pre">threeRowMinor_pluecker</span></code>), multi-layer and three-channel (<span class="math notranslate nohighlight">\(k=3\)</span>) LGV disjoint-path positivity (<code class="docutils literal notranslate"><span class="pre">lgv_multiLayer_det_positive</span></code>, <code class="docutils literal notranslate"><span class="pre">planar_threeChannel_lgv_and_bottleneck_identities</span></code>), full <span class="math notranslate nohighlight">\(16 \times 16\)</span> <span class="math notranslate nohighlight">\(\mathfrak{psl}(2|2)_c\)</span> worldsheet <span class="math notranslate nohighlight">\(R\)</span>-matrix and Yangian-tail secret coproduct intertwining (<code class="docutils literal notranslate"><span class="pre">psl22_rmatrix16_secret_coproduct_intertwining</span></code>), and adaptive two-child splat splitting conservation (<code class="docutils literal notranslate"><span class="pre">splitMajor_conservation_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">split_if_anisotropic</span></code>), the remaining priorities are:</p>
 <ol class="arabic simple">
 <li><p><strong>Mathematical &amp; Lean 4 Formalization Track</strong>:</p>
@@ -2456,7 +2388,7 @@ simplex point masses and the Huygens–Steiner parallel-axis theorem
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

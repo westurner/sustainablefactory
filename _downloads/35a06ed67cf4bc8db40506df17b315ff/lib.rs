@@ -6,7 +6,9 @@ use std::fmt;
 
 pub mod antimatter_gravity;
 pub mod arc_dsl;
+pub mod bio;
 pub mod cannon_mask_cad;
+pub mod carbon_qc_tc;
 pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
 pub mod double_slit;
@@ -26,8 +28,11 @@ pub mod riemann_spectral;
 pub mod sato_grassmannian;
 pub mod slavnov_dpp;
 pub mod superradiance;
+pub mod tautochrone_bus_bench;
+pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
+pub mod time_crystals;
 pub mod yang_mills_higgs_cpt;
 
 #[cfg(feature = "python")]
@@ -2512,6 +2517,193 @@ fn py_audit_shg_opa_iodine_lhat_heatpump<'py>(py: Python<'py>) -> PyResult<Bound
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_time_crystals<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = time_crystals::evaluate_time_crystals_audit();
+    let d = PyDict::new(py);
+    d.set_item("segal_probe_cycle_fs", rep.segal_probe_cycle_fs)?;
+    d.set_item("segal_modulator_to_cycle_ratio", rep.segal_modulator_to_cycle_ratio)?;
+    d.set_item("segal_n1_cdo", rep.segal_n1_cdo)?;
+    d.set_item("segal_n2_cdo", rep.segal_n2_cdo)?;
+    d.set_item("segal_blue_shift_freq_ratio", rep.segal_blue_shift_freq_ratio)?;
+    d.set_item("segal_su11_alpha", rep.segal_su11_alpha)?;
+    d.set_item("segal_su11_beta", rep.segal_su11_beta)?;
+    d.set_item("segal_su11_symplectic_err", rep.segal_su11_symplectic_err)?;
+    d.set_item("segal_energy_amplification_ratio", rep.segal_energy_amplification_ratio)?;
+    d.set_item("segal_rise_decay_8fs_to_40fs_ratio", rep.segal_rise_decay_8fs_to_40fs_ratio)?;
+    d.set_item("ptc_quarter_wave_half_trace", rep.ptc_quarter_wave_half_trace)?;
+    d.set_item("ptc_quarter_wave_floquet_gain_eig", rep.ptc_quarter_wave_floquet_gain_eig)?;
+    d.set_item("vrc_band_edge_qfim_0_0", rep.vrc_band_edge_qfim_0_0)?;
+    d.set_item("euler_gimbal_lock_det_pi_div_2", rep.euler_gimbal_lock_det_pi_div_2)?;
+    d.set_item("cp1_bloch_norm_sq_circular", rep.cp1_bloch_norm_sq_circular)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n1=1.70, n2=1.05, tau_rise_cycles=0.15, n_grid=900))]
+fn py_simulate_segal_2026_time_reflection_fdtd<'py>(
+    py: Python<'py>,
+    n1: f64,
+    n2: f64,
+    tau_rise_cycles: f64,
+    n_grid: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = time_crystals::simulate_segal_2026_time_reflection_fdtd(
+        n1, n2, tau_rise_cycles, n_grid,
+    );
+    let d = PyDict::new(py);
+    d.set_item("n1", rep.n1)?;
+    d.set_item("n2", rep.n2)?;
+    d.set_item("tau_rise_cycles", rep.tau_rise_cycles)?;
+    d.set_item("forward_energy", rep.forward_energy)?;
+    d.set_item("backward_tr_energy", rep.backward_tr_energy)?;
+    d.set_item("tr_to_forward_energy_ratio", rep.tr_to_forward_energy_ratio)?;
+    d.set_item("total_energy_ratio", rep.total_energy_ratio)?;
+    d.set_item("momentum_conservation_rel_err", rep.momentum_conservation_rel_err)?;
+    d.set_item("forward_freq_ratio", rep.forward_freq_ratio)?;
+    d.set_item("backward_freq_ratio", rep.backward_freq_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n1=1.70, n2=1.05))]
+fn py_simulate_circular_polarization_time_vs_space<'py>(
+    py: Python<'py>,
+    n1: f64,
+    n2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = time_crystals::simulate_circular_polarization_time_vs_space_reflection(n1, n2);
+    let d = PyDict::new(py);
+    d.set_item("incident_helicity", rep.incident_helicity)?;
+    d.set_item("spatial_reflected_helicity", rep.spatial_reflected_helicity)?;
+    d.set_item("temporal_reflected_helicity", rep.temporal_reflected_helicity)?;
+    d.set_item(
+        "temporal_retracted_handedness_preserved",
+        rep.temporal_retracted_handedness_preserved,
+    )?;
+    d.set_item("cp1_bloch_norm_sq_err", rep.cp1_bloch_norm_sq_err)?;
+    d.set_item("cp1_qfim_equals_4_gfs_err", rep.cp1_qfim_equals_4_gfs_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n1=1.70, n2=1.05, n_k_samples=200, n_periods=12))]
+fn py_simulate_ptc_floquet_k_gap<'py>(
+    py: Python<'py>,
+    n1: f64,
+    n2: f64,
+    n_k_samples: usize,
+    n_periods: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = time_crystals::simulate_ptc_floquet_k_gap(n1, n2, n_k_samples, n_periods);
+    let d = PyDict::new(py);
+    d.set_item("det_monodromy_max_err", rep.det_monodromy_max_err)?;
+    d.set_item("k_gap_sample_count", rep.k_gap_sample_count)?;
+    d.set_item("total_k_samples", rep.total_k_samples)?;
+    d.set_item("max_abs_half_trace", rep.max_abs_half_trace)?;
+    d.set_item("max_floquet_gain_per_period", rep.max_floquet_gain_per_period)?;
+    d.set_item("quarter_wave_subharmonic_flip_err", rep.quarter_wave_subharmonic_flip_err)?;
+    d.set_item("multi_period_saturated_peak", rep.multi_period_saturated_peak)?;
+    d.set_item("vrc_band_edge_qfim", rep.vrc_band_edge_qfim)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (mu_ctc=1.0, g_sat=2.0, eps_imperfection=0.08, n_dtc_periods=20))]
+fn py_simulate_ctc_and_dtc_cp1_dynamics<'py>(
+    py: Python<'py>,
+    mu_ctc: f64,
+    g_sat: f64,
+    eps_imperfection: f64,
+    n_dtc_periods: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = time_crystals::simulate_ctc_and_dtc_cp1_dynamics(
+        mu_ctc, g_sat, eps_imperfection, n_dtc_periods,
+    );
+    let d = PyDict::new(py);
+    d.set_item("ctc_limit_cycle_radius", rep.ctc_limit_cycle_radius)?;
+    d.set_item("ctc_analytic_radius", rep.ctc_analytic_radius)?;
+    d.set_item("ctc_radius_err", rep.ctc_radius_err)?;
+    d.set_item("dtc_odd_period_inversion_w", rep.dtc_odd_period_inversion_w)?;
+    d.set_item("dtc_even_period_recovery_w", rep.dtc_even_period_recovery_w)?;
+    d.set_item("dtc_max_bloch_norm_err", rep.dtc_max_bloch_norm_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_carbon_qc_tc<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = carbon_qc_tc::evaluate_carbon_qc_tc_audit();
+    let d = PyDict::new(py);
+    d.set_item("rgo_polycbd_f_enz", rep.rgo_polycbd_f_enz)?;
+    d.set_item("rgo_polycbd_gte_phase_boost", rep.rgo_polycbd_gte_phase_boost)?;
+    d.set_item("rgo_acnt_reset_ns", rep.rgo_acnt_reset_ns)?;
+    d.set_item("rgo_polycbd_ptc_n1", rep.rgo_polycbd_ptc_n1)?;
+    d.set_item("rgo_polycbd_ptc_n2", rep.rgo_polycbd_ptc_n2)?;
+    d.set_item("rgo_polycbd_blue_shift_ratio", rep.rgo_polycbd_blue_shift_ratio)?;
+    d.set_item("rgo_polycbd_su11_symplectic_err", rep.rgo_polycbd_su11_symplectic_err)?;
+    d.set_item("rgo_polycbd_virtual_pair_density", rep.rgo_polycbd_virtual_pair_density)?;
+    d.set_item("rgo_polycbd_ptc_half_trace", rep.rgo_polycbd_ptc_half_trace)?;
+    d.set_item("rgo_polycbd_floquet_growth_log", rep.rgo_polycbd_floquet_growth_log)?;
+    d.set_item("lcs_sted_linewidth_nm", rep.lcs_sted_linewidth_nm)?;
+    d.set_item("rtg_bandwidth_mev", rep.rtg_bandwidth_mev)?;
+    d.set_item("rpg_bandwidth_mev", rep.rpg_bandwidth_mev)?;
+    d.set_item("rtg_van_hove_exp", rep.rtg_van_hove_exp)?;
+    d.set_item("rpg_van_hove_exp", rep.rpg_van_hove_exp)?;
+    d.set_item("flat_band_geom_stiffness_t0", rep.flat_band_geom_stiffness_t0)?;
+    d.set_item("semi_dirac_klein_ratio_kl10", rep.semi_dirac_klein_ratio_kl10)?;
+    d.set_item("gddf_rel_magneto_elastic_sq", rep.gddf_rel_magneto_elastic_sq)?;
+    d.set_item("gddf_tic_ybco_quench_margin", rep.gddf_tic_ybco_quench_margin)?;
+    d.set_item("gddf_supersolid_second_sound_sq", rep.gddf_supersolid_second_sound_sq)?;
+    d.set_item("pet_shock_threshold_gpa", rep.pet_shock_threshold_gpa)?;
+    d.set_item("methane_teal_carbon_net_cost", rep.methane_teal_carbon_net_cost)?;
+    d.set_item("co2_scrubbing_net_cost_70pct", rep.co2_scrubbing_net_cost_70pct)?;
+    d.set_item("ox_scnt_butt_reflectance", rep.ox_scnt_butt_reflectance)?;
+    d.set_item("pcqd_purcell_lifetime_ns", rep.pcqd_purcell_lifetime_ns)?;
+    d.set_item("vacnt_kapitza_reset_ps", rep.vacnt_kapitza_reset_ps)?;
+    d.set_item("lhat_v2_capacity_tb", rep.lhat_v2_capacity_tb)?;
+    d.set_item("lhat_v2_shg_opa_recovery_ratio", rep.lhat_v2_shg_opa_recovery_ratio)?;
+    d.set_item("superradiant_anti_stokes_cop", rep.superradiant_anti_stokes_cop)?;
+    d.set_item("super_hpbh_practical_cop", rep.super_hpbh_practical_cop)?;
+    d.set_item("qci_ncm_destructive_exclusion_prob", rep.qci_ncm_destructive_exclusion_prob)?;
+    d.set_item("qci_g_ncm_flop_speedup", rep.qci_g_ncm_flop_speedup)?;
+    d.set_item("qci_ncm_oam_mbr_xsum_steps", rep.qci_ncm_oam_mbr_xsum_steps)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (f1=0.005, f2=0.020, l_ind1=2.0, l_ind2=1.0, floquet_drive_period_ns=10.0))]
+fn py_simulate_rgo_polycbd_ptc_and_rtg_dtc<'py>(
+    py: Python<'py>,
+    f1: f64,
+    f2: f64,
+    l_ind1: f64,
+    l_ind2: f64,
+    floquet_drive_period_ns: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = carbon_qc_tc::simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc(
+        f1, f2, l_ind1, l_ind2, floquet_drive_period_ns,
+    );
+    let d = PyDict::new(py);
+    d.set_item("ptc_k_gap_count", rep.ptc_k_gap_count)?;
+    d.set_item("ptc_max_gain_per_period", rep.ptc_max_gain_per_period)?;
+    d.set_item("ptc_det_max_err", rep.ptc_det_max_err)?;
+    d.set_item("ptc_energy_injection_ratio", rep.ptc_energy_injection_ratio)?;
+    d.set_item("lk_floquet_half_trace", rep.lk_floquet_half_trace)?;
+    d.set_item("lk_floquet_gain_eig", rep.lk_floquet_gain_eig)?;
+    d.set_item("dtc_odd_inversion_w", rep.dtc_odd_inversion_w)?;
+    d.set_item("dtc_even_recovery_w", rep.dtc_even_recovery_w)?;
+    d.set_item("dtc_bloch_norm_max_err", rep.dtc_bloch_norm_max_err)?;
+    d.set_item("thermal_margin_ns", rep.thermal_margin_ns)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (x, psi_re_batch, psi_im_batch, v_bg, c_s, n_grid=160, eps=2e-2))]
 fn py_boffetta_osborne_zs_extract(
     py: Python<'_>,
@@ -2750,9 +2942,36 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_shg_opa_iodine_lhat_heatpump,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_time_crystals, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_segal_2026_time_reflection_fdtd,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_circular_polarization_time_vs_space,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_ptc_floquet_k_gap, m)?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_ctc_and_dtc_cp1_dynamics, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_carbon_qc_tc, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_rgo_polycbd_ptc_and_rtg_dtc,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;
     m.add_class::<tequila_simulator::RustFastCircuit>()?;
     m.add_class::<tequila_simulator::RustFastHamiltonianSet>()?;
+    m.add_class::<tautochrone_bus_bench::TautochroneAuditResult>()?;
+    m.add_function(wrap_pyfunction!(
+        tautochrone_bus_bench::py_benchmark_tautochrone_soliton_bus,
+        m
+    )?)?;
+    m.add_class::<cannon_mask_cad::TautochroneWaistSpec>()?;
+    m.add_function(wrap_pyfunction!(
+        tautochrone_usdz_export::py_export_tautochrone_oam_usdz,
+        m
+    )?)?;
+    bio::register_bio_submodule(m)?;
     m.add_class::<sato_grassmannian::Kp2Jet>()?;
     m.add_class::<sato_grassmannian::PlabicGr24Solver>()?;
     m.add_class::<sato_grassmannian::PlabicGrKNSolver>()?;

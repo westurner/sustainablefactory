@@ -258,8 +258,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="complex-grassmannian-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-unification-with-dilatant-dark-fluid-ddf-moving-sheaths-plucker-sink-fluxes-anosov-invariance-and-sorkin-triple-slit-interferometry-in-lean-4">
-<span id="grassmannian-ddf-moving-sheath-paper"></span><h1>Complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Unification with Dilatant Dark Fluid (DDF) Moving Sheaths, Plücker Sink Fluxes, Anosov Invariance, and Sorkin Triple-Slit Interferometry in Lean 4<a class="headerlink" href="#complex-grassmannian-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-unification-with-dilatant-dark-fluid-ddf-moving-sheaths-plucker-sink-fluxes-anosov-invariance-and-sorkin-triple-slit-interferometry-in-lean-4" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-ddf-moving-sheath-paper">
+<span id="complex-grassmannian-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-unification-with-dilatant-dark-fluid-ddf-moving-sheaths-plucker-sink-fluxes-anosov-invariance-and-sorkin-triple-slit-interferometry-in-lean-4"></span><span id="complex-grassmannian----ary--unification-with-dilatant-dark-fluid-ddf-moving-sheaths-plücker-sink-fluxes-anosov-invariance-and-sorkin-triple-slit-interferometry-in-lean-4"></span><h1>Complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Unification with Dilatant Dark Fluid (DDF) Moving Sheaths, Plücker Sink Fluxes, Anosov Invariance, and Sorkin Triple-Slit Interferometry in Lean 4<a class="headerlink" href="#grassmannian-ddf-moving-sheath-paper" title="Link to this heading">¶</a></h1>
 <p><strong>Authors:</strong> Wes Turner
 <strong>Subjects:</strong> Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); General Relativity and Quantum Cosmology (<code class="docutils literal notranslate"><span class="pre">gr-qc</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Optics (<code class="docutils literal notranslate"><span class="pre">physics.optics</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)
 <strong>Formal Verification Artifact:</strong> <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library (<code class="docutils literal notranslate"><span class="pre">leanprover/lean4:v4.35.0-rc3</span></code>, Mathlib <code class="docutils literal notranslate"><span class="pre">v4.35.0-rc3</span></code>)
@@ -283,16 +283,12 @@
 <li><p><strong>Plücker Hydrodynamic Sink Fluxes &amp; Reciprocal Jamming–Visibility Duality</strong>:
 Interpreting the uncrossed <span class="math notranslate nohighlight">\(Gr(2,4)\)</span> Plücker channel products <span class="math notranslate nohighlight">\(Q_A(M) = \Delta_{01}(M)\Delta_{23}(M)\)</span> and <span class="math notranslate nohighlight">\(Q_B(M) = \Delta_{03}(M)\Delta_{12}(M)\)</span> as localized sink fluxes across the coupled <span class="math notranslate nohighlight">\((\phi, \varphi)\)</span> bosonic sectors yields total flux conservation <span class="math notranslate nohighlight">\(Q_A(M) + Q_B(M) = \Delta_{02}(M)\Delta_{13}(M)\)</span> and barycentric shear asymmetry <span class="math notranslate nohighlight">\((Q_A(M) - Q_B(M))/2 = d_{\mathrm{bary}}(M)\)</span>. Identifying <span class="math notranslate nohighlight">\(|d_{\mathrm{bary}}|\)</span> with the dimensionless sheath speed ratio <span class="math notranslate nohighlight">\(\beta(s) = v/c \in [0, 1)\)</span> of a subluminal <code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code> proves that optical fringe visibility is the exact reciprocal of the DDF constitutive Lorentz jamming factor:</p>
 <div class="math notranslate nohighlight">
-\[
-   \mathcal{V}(s) = \sqrt{1 - \beta(s)^2} = \frac{1}{\gamma_\varphi(v)}, \qquad \beta(s)^2 + \mathcal{V}(s)^2 = 1.
-   \]</div>
+\[   \mathcal{V}(s) = \sqrt{1 - \beta(s)^2} = \frac{1}{\gamma_\varphi(v)}, \qquad \beta(s)^2 + \mathcal{V}(s)^2 = 1.\]</div>
 </li>
 <li><p><strong>Tight Quadratic Power-Law Bounds, Kinetic-Energy Ratio, &amp; Constitutive Substrate Recovery</strong>:
 The on-axis relative predictive error against the coherent Fraunhofer reference equals the ratio of reversible shear-jamming kinetic energy <span class="math notranslate nohighlight">\(K_D(v) = m c^2(\gamma_\varphi(v) - 1)\)</span> to twice the total relativistic sheath energy <span class="math notranslate nohighlight">\(2 E_\varphi(v) = 2\gamma_\varphi(v) m c^2\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \varepsilon_{\mathrm{rel}}(0,0) = \frac{\gamma_\varphi(v) - 1}{2\,\gamma_\varphi(v)} = \frac{K_D(v)}{2\,\gamma_\varphi(v) m c^2}, \qquad \frac{\beta^2}{4} \le \varepsilon_{\mathrm{rel}}(0,0) \le \frac{\beta^2}{2},
-   \]</div>
+\[   \varepsilon_{\mathrm{rel}}(0,0) = \frac{\gamma_\varphi(v) - 1}{2\,\gamma_\varphi(v)} = \frac{K_D(v)}{2\,\gamma_\varphi(v) m c^2}, \qquad \frac{\beta^2}{4} \le \varepsilon_{\mathrm{rel}}(0,0) \le \frac{\beta^2}{2},\]</div>
 <p>and admits exact closed-form inversion for both the dimensionless jamming parameters and the dimensionful DDF dispersed-phase compressibility-density product <span class="math notranslate nohighlight">\(\varrho_{\max}^\varphi j_{\min}^\varphi = c^{-2} = 4\varepsilon(1 - \varepsilon)/v^2\)</span>.</p>
 </li>
 <li><p><strong>Constructive Resolutions of Three Formal Critiques (Symmetric Zero-Shear Point, Non-Symplectic Anosov Jamming, and Gravitomagnetic Vortex Swirl)</strong>:
@@ -303,16 +299,14 @@ We construct <code class="docutils literal notranslate"><span class="pre">Moving
 </section>
 <hr class="docutils" />
 <section id="introduction-architecture-overview">
-<h2>1. Introduction &amp; Architecture Overview<a class="headerlink" href="#introduction-architecture-overview" title="Link to this heading">¶</a></h2>
+<span id="1-introduction--architecture-overview"></span><h2>1. Introduction &amp; Architecture Overview<a class="headerlink" href="#introduction-architecture-overview" title="Link to this heading">¶</a></h2>
 <p>In Marco Fedi’s Dilatant Dark Fluid (DDF) framework (<span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id188" title="Marco Fedi. Dilatant dark fluid: toward a unified quantum-hydrodynamic origin of Lorentz invariance, gravity, and cosmological phenomenology. SSRN Electronic Journal, 2026. DDF: Dilatant Dark Fluid ; SSRN Preprint 7406660. URL: https://dx.doi.org/10.2139/ssrn.7406660, doi:10.2139/ssrn.7406660.">Fedi, 2026</a>]</span>), relativistic kinematics and gravitation emerge from a two-component quantum-hydrodynamic medium (<code class="docutils literal notranslate"><span class="pre">DDFSubstrate</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L39-L77">src/signals/Signals/DDF.lean</a>):</p>
 <ul class="simple">
 <li><p>A <strong>continuous superfluid condensate (<span class="math notranslate nohighlight">\(\phi\)</span>)</strong> of boson mass <span class="math notranslate nohighlight">\(m_\phi &gt; 0\)</span> supporting quantized vortices with circulation quantum <span class="math notranslate nohighlight">\(\kappa_\phi = 2\pi\hbar / m_\phi\)</span> and Painlevé–Gullstrand river inflow <span class="math notranslate nohighlight">\(v_\phi(r) = -\sqrt{2 G_\phi M / r}\)</span> (<code class="docutils literal notranslate"><span class="pre">RiverExterior</span></code>), and</p></li>
 <li><p>A <strong>dispersed dilatant phase (<span class="math notranslate nohighlight">\(\varphi\)</span>)</strong> of mass <span class="math notranslate nohighlight">\(m_\varphi &gt; 0\)</span> with saturated jamming density <span class="math notranslate nohighlight">\(\varrho_{\max}^\varphi &gt; 0\)</span> and minimum compressibility <span class="math notranslate nohighlight">\(j_{\min}^\varphi &gt; 0\)</span>, supporting transverse phonons propagating at the emergent speed of light:</p></li>
 </ul>
 <div class="math notranslate nohighlight">
-\[
-c = \frac{1}{\sqrt{\varrho_{\max}^\varphi\,j_{\min}^\varphi}}, \qquad c^2 = \left(\varrho_{\max}^\varphi\,j_{\min}^\varphi\right)^{-1}.
-\]</div>
+\[c = \frac{1}{\sqrt{\varrho_{\max}^\varphi\,j_{\min}^\varphi}}, \qquad c^2 = \left(\varrho_{\max}^\varphi\,j_{\min}^\varphi\right)^{-1}.\]</div>
 <p>In our companion paper <a class="reference internal" href="grassmannian-huygens-double-slit-oam-paper.html"><span class="std std-doc">grassmannian-huygens-double-slit-oam-paper.md</span></a>, we proved that lifting four-terminal double-slit channels from <span class="math notranslate nohighlight">\(Gr_{\ge 0}(2,4)\)</span> to <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> eliminates the <span class="math notranslate nohighlight">\(50\%\)</span> unphased crossing-minor error and reproduces the Huygens–Steiner coherence profile <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id163" title="X.-F Qian and M Izadi. Bridging coherence optics and classical mechanics: a generic light polarization-entanglement complementary relation. Physical Review Research, 2023. Referenced in docs/grassmannian-huygens-double-slit-oam-paper.md.; Referenced in docs/grassmannian-ddf-moving-sheath-paper.md. URL: https://doi.org/10.1103/PhysRevResearch.5.033110, doi:10.1103/PhysRevResearch.5.033110.">Qian and Izadi, 2023</a>]</span>. Here, we formalize the complete algebraic and geometric unification between <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> (<span class="math notranslate nohighlight">\(N \ge 3\)</span>), and DDF (<code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code>, <code class="docutils literal notranslate"><span class="pre">DDFSubstrate</span></code>, <code class="docutils literal notranslate"><span class="pre">RiverExterior</span></code>), as synthesized in <span class="bibtex-citation" id="id5">[<a class="reference internal" href="references.html#id160" title="Turner, Wesley and Google Gemini. Plücker channel weights, hydrodynamic sinks, Anosov flows, and Dilatant Dark Fluid. AI chat log, 2026. Source: data/chats/Google-Search_I've-discovered-a-remarkable-identity-the-sum-of-two-slit-channel-weights,-$w_A-+-w_B$,-precisely-equals-a-specific-Plü_20261024-0322.md, lines 6-228. URL: ../data/chats/Google-Search\_I've-discovered-a-remarkable-identity-the-sum-of-two-slit-channel-weights,-$w\_A-+-w\_B$,-precisely-equals-a-specific-Plü\_20261024-0322.md.">Turner, Wesley and Google Gemini, 2026</a>]</span>:</p>
 <table class="docutils align-default">
 <thead>
@@ -381,59 +375,47 @@ c = \frac{1}{\sqrt{\varrho_{\max}^\varphi\,j_{\min}^\varphi}}, \qquad c^2 = \lef
 </section>
 <hr class="docutils" />
 <section id="plucker-sink-flux-superposition-ddf-shear-jamming-and-power-law-inversion">
-<h2>2. Plücker Sink-Flux Superposition, DDF Shear Jamming, and Power-Law Inversion<a class="headerlink" href="#plucker-sink-flux-superposition-ddf-shear-jamming-and-power-law-inversion" title="Link to this heading">¶</a></h2>
+<span id="2-plücker-sink-flux-superposition-ddf-shear-jamming-and-power-law-inversion"></span><h2>2. Plücker Sink-Flux Superposition, DDF Shear Jamming, and Power-Law Inversion<a class="headerlink" href="#plucker-sink-flux-superposition-ddf-shear-jamming-and-power-law-inversion" title="Link to this heading">¶</a></h2>
 <section id="slit-weights-as-coupled-phi-varphi-sink-fluxes">
-<h3>2.1 Slit Weights as Coupled <span class="math notranslate nohighlight">\((\phi, \varphi)\)</span> Sink Fluxes<a class="headerlink" href="#slit-weights-as-coupled-phi-varphi-sink-fluxes" title="Link to this heading">¶</a></h3>
+<span id="21-slit-weights-as-coupled--sink-fluxes"></span><h3>2.1 Slit Weights as Coupled <span class="math notranslate nohighlight">\((\phi, \varphi)\)</span> Sink Fluxes<a class="headerlink" href="#slit-weights-as-coupled-phi-varphi-sink-fluxes" title="Link to this heading">¶</a></h3>
 <p>For any real <span class="math notranslate nohighlight">\(2 \times 4\)</span> Grassmannian matrix <span class="math notranslate nohighlight">\(M \in \mathbb{R}^{2 \times 4}\)</span>, <code class="docutils literal notranslate"><span class="pre">pluckerSinkFluxA</span></code> and <code class="docutils literal notranslate"><span class="pre">pluckerSinkFluxB</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L549-L580">DDF.lean</a>) define the two uncrossed boundary channel weights:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_A(M) = \Delta_{01}(M)\Delta_{23}(M), \qquad Q_B(M) = \Delta_{03}(M)\Delta_{12}(M).
-\]</div>
+\[Q_A(M) = \Delta_{01}(M)\Delta_{23}(M), \qquad Q_B(M) = \Delta_{03}(M)\Delta_{12}(M).\]</div>
 <p>Theorem <code class="docutils literal notranslate"><span class="pre">pluckerSinkFlux_conservation_and_asymmetry</span></code> proves that the total two-sink drain equals the crossing Plücker product while the half-difference equals the Plücker barycentric parallel-axis shift:</p>
 <div class="math notranslate nohighlight">
-\[
-Q_A(M) + Q_B(M) = \Delta_{02}(M)\Delta_{13}(M), \qquad
-\frac{Q_A(M) - Q_B(M)}{2} = d_{\mathrm{bary}}(M).
-\]</div>
+\[Q_A(M) + Q_B(M) = \Delta_{02}(M)\Delta_{13}(M), \qquad
+\frac{Q_A(M) - Q_B(M)}{2} = d_{\mathrm{bary}}(M).\]</div>
 </section>
 <section id="reciprocal-jammingvisibility-duality-power-law-bounds-and-substrate-parameter-recovery">
-<h3>2.2 Reciprocal Jamming–Visibility Duality, Power-Law Bounds, and Substrate Parameter Recovery<a class="headerlink" href="#reciprocal-jammingvisibility-duality-power-law-bounds-and-substrate-parameter-recovery" title="Link to this heading">¶</a></h3>
+<span id="22-reciprocal-jammingvisibility-duality-power-law-bounds-and-substrate-parameter-recovery"></span><h3>2.2 Reciprocal Jamming–Visibility Duality, Power-Law Bounds, and Substrate Parameter Recovery<a class="headerlink" href="#reciprocal-jammingvisibility-duality-power-law-bounds-and-substrate-parameter-recovery" title="Link to this heading">¶</a></h3>
 <p>For a subluminal <code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code> <span class="math notranslate nohighlight">\(s\)</span> translating at speed <span class="math notranslate nohighlight">\(0 \le v &lt; c\)</span> through <code class="docutils literal notranslate"><span class="pre">sub</span> <span class="pre">:</span> <span class="pre">DDFSubstrate</span></code>, the constitutive Lorentz jamming factor is <span class="math notranslate nohighlight">\(\gamma_\varphi(v) = (1 - v^2/c^2)^{-1/2}\)</span> (<code class="docutils literal notranslate"><span class="pre">MovingSheath.jammingFactor</span></code>). Defining the dual coherence visibility <span class="math notranslate nohighlight">\(\mathcal{V}(s) = \sqrt{1 - \beta^2}\)</span> (<code class="docutils literal notranslate"><span class="pre">MovingSheath.coherenceVisibility</span></code>), we prove in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L582-L775">DDF.lean</a>:</p>
 <ol class="arabic">
 <li><p><strong>Zero-Shear / Zero-Jamming Limit (<code class="docutils literal notranslate"><span class="pre">MovingSheath.zero_shear_no_jamming</span></code>)</strong>:
 When <span class="math notranslate nohighlight">\(v = 0\)</span>, <span class="math notranslate nohighlight">\(\beta^2 = 0\)</span>, <span class="math notranslate nohighlight">\(\gamma_\varphi(0) = 1\)</span>, and <span class="math notranslate nohighlight">\(K_D(0) = m c^2(\gamma_\varphi(0) - 1) = 0\)</span>.</p></li>
 <li><p><strong>Reciprocal Duality (<code class="docutils literal notranslate"><span class="pre">MovingSheath.visibility_jamming_duality</span></code>)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \mathcal{V}(s) = \gamma_\varphi(v)^{-1}, \qquad \gamma_\varphi(v)\,\mathcal{V}(s) = 1, \qquad \beta^2 + \mathcal{V}(s)^2 = 1.
-   \]</div>
+\[   \mathcal{V}(s) = \gamma_\varphi(v)^{-1}, \qquad \gamma_\varphi(v)\,\mathcal{V}(s) = 1, \qquad \beta^2 + \mathcal{V}(s)^2 = 1.\]</div>
 </li>
 <li><p><strong>On-Axis Relative Error as Relativistic Sheath Kinetic-Energy Ratio (<code class="docutils literal notranslate"><span class="pre">ddf_sheath_relative_error_eq_jamming</span></code>)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \varepsilon_{\mathrm{rel}}\bigl(I_{\mathrm{HS}}(0,0;\mathcal{V}(s)),\,I_{\mathrm{F}}(0,0)\bigr) = \frac{\gamma_\varphi(v) - 1}{2\,\gamma_\varphi(v)} = \frac{K_D(v)}{2\,\gamma_\varphi(v)\,m c^2}.
-   \]</div>
+\[   \varepsilon_{\mathrm{rel}}\bigl(I_{\mathrm{HS}}(0,0;\mathcal{V}(s)),\,I_{\mathrm{F}}(0,0)\bigr) = \frac{\gamma_\varphi(v) - 1}{2\,\gamma_\varphi(v)} = \frac{K_D(v)}{2\,\gamma_\varphi(v)\,m c^2}.\]</div>
 </li>
 <li><p><strong>Tight Quadratic Power-Law Bounds &amp; Exact Substrate Recovery (<code class="docutils literal notranslate"><span class="pre">ddf_relative_error_power_law_and_inversion</span></code>, <code class="docutils literal notranslate"><span class="pre">MovingSheath.inverse_recovery_from_relative_error</span></code>, <code class="docutils literal notranslate"><span class="pre">MovingSheath.ddf_critique3_solved_substrate_parameter_recovery</span></code>)</strong>:
 For <span class="math notranslate nohighlight">\(\varepsilon = (1 - \mathcal{V}(s))/2 \in [0, 1/2)\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[
-   \frac{\beta^2}{4} \le \varepsilon \le \frac{\beta^2}{2}, \qquad \mathcal{V}(s) = 1 - 2\varepsilon, \qquad \gamma_\varphi(v) = \frac{1}{1 - 2\varepsilon}, \qquad \beta^2 = 4\varepsilon(1 - \varepsilon),
-   \]</div>
+\[   \frac{\beta^2}{4} \le \varepsilon \le \frac{\beta^2}{2}, \qquad \mathcal{V}(s) = 1 - 2\varepsilon, \qquad \gamma_\varphi(v) = \frac{1}{1 - 2\varepsilon}, \qquad \beta^2 = 4\varepsilon(1 - \varepsilon),\]</div>
 <p>and using <span class="math notranslate nohighlight">\(c^2 = (\varrho_{\max}^\varphi j_{\min}^\varphi)^{-1}\)</span> (<code class="docutils literal notranslate"><span class="pre">DDFSubstrate.c_sq</span></code>),</p>
 <div class="math notranslate nohighlight">
-\[
-   \varrho_{\max}^\varphi\,j_{\min}^\varphi\,v^2 = 4\varepsilon(1 - \varepsilon), \qquad v^2 = \frac{4\varepsilon(1 - \varepsilon)}{\varrho_{\max}^\varphi\,j_{\min}^\varphi}, \qquad \varrho_{\max}^\varphi\,j_{\min}^\varphi = \frac{4\varepsilon(1 - \varepsilon)}{v^2} \quad (v \neq 0).
-   \]</div>
+\[   \varrho_{\max}^\varphi\,j_{\min}^\varphi\,v^2 = 4\varepsilon(1 - \varepsilon), \qquad v^2 = \frac{4\varepsilon(1 - \varepsilon)}{\varrho_{\max}^\varphi\,j_{\min}^\varphi}, \qquad \varrho_{\max}^\varphi\,j_{\min}^\varphi = \frac{4\varepsilon(1 - \varepsilon)}{v^2} \quad (v \neq 0).\]</div>
 </li>
 </ol>
 </section>
 </section>
 <hr class="docutils" />
 <section id="constructive-resolutions-of-critiques-13-symmetric-point-non-symplectic-jamming-and-vortex-swirl">
-<h2>3. Constructive Resolutions of Critiques 1–3: Symmetric Point, Non-Symplectic Jamming, and Vortex Swirl<a class="headerlink" href="#constructive-resolutions-of-critiques-13-symmetric-point-non-symplectic-jamming-and-vortex-swirl" title="Link to this heading">¶</a></h2>
+<span id="3-constructive-resolutions-of-critiques-13-symmetric-point-non-symplectic-jamming-and-vortex-swirl"></span><h2>3. Constructive Resolutions of Critiques 1–3: Symmetric Point, Non-Symplectic Jamming, and Vortex Swirl<a class="headerlink" href="#constructive-resolutions-of-critiques-13-symmetric-point-non-symplectic-jamming-and-vortex-swirl" title="Link to this heading">¶</a></h2>
 <section id="critique-1-resolution-amplitude-level-squared-crossing-product-vs-unphased-sum-at-0-0">
-<h3>3.1 Critique 1 &amp; Resolution: Amplitude-Level Squared Crossing Product vs. Unphased Sum at <span class="math notranslate nohighlight">\((0,0)\)</span><a class="headerlink" href="#critique-1-resolution-amplitude-level-squared-crossing-product-vs-unphased-sum-at-0-0" title="Link to this heading">¶</a></h3>
+<span id="31-critique-1--resolution-amplitude-level-squared-crossing-product-vs-unphased-sum-at-"></span><h3>3.1 Critique 1 &amp; Resolution: Amplitude-Level Squared Crossing Product vs. Unphased Sum at <span class="math notranslate nohighlight">\((0,0)\)</span><a class="headerlink" href="#critique-1-resolution-amplitude-level-squared-crossing-product-vs-unphased-sum-at-0-0" title="Link to this heading">¶</a></h3>
 <p>If <span class="math notranslate nohighlight">\(Q_A(M) = Q_B(M) = 1\)</span> at the symmetric point (<span class="math notranslate nohighlight">\(d_{\mathrm{bary}}(M) = 0\)</span>) is substituted into the <em>unphased</em> intensity proxy <span class="math notranslate nohighlight">\(I_{Gr(2,4)}^{\mathrm{unphased}} = I_0 E_{\mathrm{slit}}(Q_A + Q_B) = 2 I_0 E_{\mathrm{slit}}\)</span>, it underpredicts the coherent Fraunhofer peak <span class="math notranslate nohighlight">\(4 I_0\)</span> by <span class="math notranslate nohighlight">\(50\%\)</span> (<code class="docutils literal notranslate"><span class="pre">ddf_symmetric_zero_shear_vs_unphased_critique</span></code>). Theorem <code class="docutils literal notranslate"><span class="pre">ddf_critique1_solved_squared_crossing_and_complex_gr24</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L1140-L1203">DDF.lean</a>) resolves this in two ways:</p>
 <ul class="simple">
 <li><p><strong>At the symmetric origin <span class="math notranslate nohighlight">\((0,0)\)</span> in real <span class="math notranslate nohighlight">\(Gr(2,4)\)</span></strong>: Because <span class="math notranslate nohighlight">\(Q_A, Q_B\)</span> represent coherent field amplitudes at zero path difference, the intensity is proportional to the <strong>squared</strong> crossing product <span class="math notranslate nohighlight">\((\Delta_{02}(M)\Delta_{13}(M))^2 = (Q_A + Q_B)^2 = 4\)</span> (<code class="docutils literal notranslate"><span class="pre">gr24SquaredCrossingDoubleSlit</span></code>), yielding <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{rel}} = 0\)</span> at <span class="math notranslate nohighlight">\((0,0)\)</span>.</p></li>
@@ -441,31 +423,25 @@ For <span class="math notranslate nohighlight">\(\varepsilon = (1 - \mathcal{V}(
 </ul>
 </section>
 <section id="critique-2-resolution-projective-plucker-invariance-under-arbitrary-non-symplectic-jamming">
-<h3>3.2 Critique 2 &amp; Resolution: Projective Plücker Invariance Under Arbitrary Non-Symplectic Jamming<a class="headerlink" href="#critique-2-resolution-projective-plucker-invariance-under-arbitrary-non-symplectic-jamming" title="Link to this heading">¶</a></h3>
+<span id="32-critique-2--resolution-projective-plücker-invariance-under-arbitrary-non-symplectic-jamming"></span><h3>3.2 Critique 2 &amp; Resolution: Projective Plücker Invariance Under Arbitrary Non-Symplectic Jamming<a class="headerlink" href="#critique-2-resolution-projective-plucker-invariance-under-arbitrary-non-symplectic-jamming" title="Link to this heading">¶</a></h3>
 <p>Under a symplectic 2D Anosov hyperbolic stretch <span class="math notranslate nohighlight">\(A_{\mathrm{Anosov}}(\lambda, t) = \operatorname{diag}(e^{\lambda t}, e^{-\lambda t})\)</span> (<span class="math notranslate nohighlight">\(\det = 1\)</span>), every <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker minor and <span class="math notranslate nohighlight">\(d_{\mathrm{bary}}(M)\)</span> is invariant (<code class="docutils literal notranslate"><span class="pre">anosov_plucker_invariance</span></code>). Under a non-symplectic compressive jamming matrix <span class="math notranslate nohighlight">\(B(\lambda_1, \lambda_2, t) = \operatorname{diag}(e^{\lambda_1 t}, e^{\lambda_2 t})\)</span> with <span class="math notranslate nohighlight">\(\lambda_1 + \lambda_2 \neq 0\)</span>, the unnormalized shift scales by <span class="math notranslate nohighlight">\(e^{2(\lambda_1 + \lambda_2)t}\)</span> (<code class="docutils literal notranslate"><span class="pre">nonSymplectic_jamming_barycentricShift_scaling</span></code>).</p>
 <p>Theorem <code class="docutils literal notranslate"><span class="pre">ddf_critique2_solved_projective_and_trace_renormalized_jamming</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L1205-L1260">DDF.lean</a>) resolves this completely:</p>
 <ol class="arabic">
 <li><p>The projectively normalized Plücker barycentric shift and squared visibility (<code class="docutils literal notranslate"><span class="pre">gr24ProjectiveBarycentricShift</span></code>, <code class="docutils literal notranslate"><span class="pre">gr24ProjectiveVisibilitySq</span></code> in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean#L1090-L1210">Geometry.lean</a>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \widehat{d}_{\mathrm{bary}}(M) = \frac{\Delta_{01}\Delta_{23} - \Delta_{03}\Delta_{12}}{\Delta_{02}\Delta_{13}}, \qquad \widehat{\mathcal{V}}_{Gr(2,4)}(M)^2 = \frac{4\,\Delta_{01}\Delta_{23}\,\Delta_{03}\Delta_{12}}{(\Delta_{02}\Delta_{13})^2}
-   \]</div>
+\[   \widehat{d}_{\mathrm{bary}}(M) = \frac{\Delta_{01}\Delta_{23} - \Delta_{03}\Delta_{12}}{\Delta_{02}\Delta_{13}}, \qquad \widehat{\mathcal{V}}_{Gr(2,4)}(M)^2 = \frac{4\,\Delta_{01}\Delta_{23}\,\Delta_{03}\Delta_{12}}{(\Delta_{02}\Delta_{13})^2}\]</div>
 <p>satisfy <span class="math notranslate nohighlight">\(\widehat{d}_{\mathrm{bary}}(M)^2 + \widehat{\mathcal{V}}_{Gr(2,4)}(M)^2 = 1\)</span> for every <span class="math notranslate nohighlight">\(\Delta_{02}\Delta_{13} \neq 0\)</span> (<code class="docutils literal notranslate"><span class="pre">gr24_projective_pythagorean_complementarity</span></code>) and are <strong>strictly invariant under every <span class="math notranslate nohighlight">\(B \in GL(2, \mathbb{R})\)</span></strong>, including arbitrary non-symplectic jamming:</p>
 <div class="math notranslate nohighlight">
-\[
-   \widehat{d}_{\mathrm{bary}}(B M) = \widehat{d}_{\mathrm{bary}}(M), \qquad \widehat{\mathcal{V}}_{Gr(2,4)}(B M)^2 = \widehat{\mathcal{V}}_{Gr(2,4)}(M)^2.
-   \]</div>
+\[   \widehat{d}_{\mathrm{bary}}(B M) = \widehat{d}_{\mathrm{bary}}(M), \qquad \widehat{\mathcal{V}}_{Gr(2,4)}(B M)^2 = \widehat{\mathcal{V}}_{Gr(2,4)}(M)^2.\]</div>
 </li>
 <li><p>Factoring out the isotropic trace dilation <span class="math notranslate nohighlight">\(e^{-(\lambda_1 + \lambda_2)t / 2}\)</span> reduces <span class="math notranslate nohighlight">\(B(\lambda_1, \lambda_2, t)\)</span> to the symplectic Anosov matrix <span class="math notranslate nohighlight">\(A_{\mathrm{Anosov}}((\lambda_1 - \lambda_2)/2, t)\)</span>, which preserves even the unnormalized Plücker minors.</p></li>
 </ol>
 </section>
 <section id="critique-3-resolution-quantized-vortex-circulation-gravitomagnetic-frame-dragging-swirl">
-<h3>3.3 Critique 3 &amp; Resolution: Quantized Vortex Circulation &amp; Gravitomagnetic Frame-Dragging Swirl<a class="headerlink" href="#critique-3-resolution-quantized-vortex-circulation-gravitomagnetic-frame-dragging-swirl" title="Link to this heading">¶</a></h3>
+<span id="33-critique-3--resolution-quantized-vortex-circulation--gravitomagnetic-frame-dragging-swirl"></span><h3>3.3 Critique 3 &amp; Resolution: Quantized Vortex Circulation &amp; Gravitomagnetic Frame-Dragging Swirl<a class="headerlink" href="#critique-3-resolution-quantized-vortex-circulation-gravitomagnetic-frame-dragging-swirl" title="Link to this heading">¶</a></h3>
 <p>When two sinks carry quantized <span class="math notranslate nohighlight">\(\phi\)</span>-superfluid vortex charges <span class="math notranslate nohighlight">\(\ell_1, \ell_2 \in \mathbb{Z}\)</span> with differential circulation <span class="math notranslate nohighlight">\(\Delta\Gamma(\ell_1, \ell_2) = (\ell_2 - \ell_1)\kappa_\phi\)</span> (<code class="docutils literal notranslate"><span class="pre">DDFSubstrate.differentialVortexCirculation</span></code>), <code class="docutils literal notranslate"><span class="pre">RiverExterior.quantized_vortex_swirl_from_circulation</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L1308-L1336">DDF.lean</a>) proves that the Kerr/Lense–Thirring frame-dragging swirl velocity at radius <span class="math notranslate nohighlight">\(r\)</span> for differential angular momentum <span class="math notranslate nohighlight">\(J = (\ell_2 - \ell_1)\hbar\)</span> is:</p>
 <div class="math notranslate nohighlight">
-\[
-v_{\phi,\mathrm{swirl}}\bigl((\ell_2 - \ell_1)\hbar, r\bigr) = \frac{G_\phi\,m_\phi\,\varrho_{\max}^\varphi\,j_{\min}^\varphi}{\pi r^2}\,\Delta\Gamma(\ell_1, \ell_2),
-\]</div>
+\[v_{\phi,\mathrm{swirl}}\bigl((\ell_2 - \ell_1)\hbar, r\bigr) = \frac{G_\phi\,m_\phi\,\varrho_{\max}^\varphi\,j_{\min}^\varphi}{\pi r^2}\,\Delta\Gamma(\ell_1, \ell_2),\]</div>
 <p>which vanishes identically at the symmetric irrotational point <span class="math notranslate nohighlight">\(\ell_1 = \ell_2\)</span>.</p>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="c1">-- 2. Constructive resolutions of Critiques 1-3: projective jamming invariance, substrate recovery, and vortex swirl</span>
 <span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">sub</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DDFSubstrate</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MovingSheath</span><span class="w"> </span><span class="n">sub</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">re</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">RiverExterior</span><span class="w"> </span><span class="n">sub</span><span class="o">)</span>
@@ -490,81 +466,61 @@ v_{\phi,\mathrm{swirl}}\bigl((\ell_2 - \ell_1)\hbar, r\bigr) = \frac{G_\phi\,m_\
 </section>
 <hr class="docutils" />
 <section id="master-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-n-ge-3-ddf-sheath-twistor-unification">
-<h2>4. Master <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> (<span class="math notranslate nohighlight">\(N \ge 3\)</span>) DDF Sheath Twistor Unification<a class="headerlink" href="#master-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-n-ge-3-ddf-sheath-twistor-unification" title="Link to this heading">¶</a></h2>
+<span id="4-master----ary---ddf-sheath-twistor-unification"></span><h2>4. Master <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> &amp; <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> (<span class="math notranslate nohighlight">\(N \ge 3\)</span>) DDF Sheath Twistor Unification<a class="headerlink" href="#master-gr-mathbb-c-2-4-n-ary-gr-mathbb-c-2-n-2-n-ge-3-ddf-sheath-twistor-unification" title="Link to this heading">¶</a></h2>
 <section id="binary-n-2-gr-mathbb-c-2-4-ddf-sheath-twistor-matrix-movingsheath-gr24twistormatrix">
-<h3>4.1 Binary (<span class="math notranslate nohighlight">\(N = 2\)</span>) <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>–DDF Sheath Twistor Matrix (<code class="docutils literal notranslate"><span class="pre">MovingSheath.gr24TwistorMatrix</span></code>)<a class="headerlink" href="#binary-n-2-gr-mathbb-c-2-4-ddf-sheath-twistor-matrix-movingsheath-gr24twistormatrix" title="Link to this heading">¶</a></h3>
+<span id="41-binary--ddf-sheath-twistor-matrix-movingsheathgr24twistormatrix"></span><h3>4.1 Binary (<span class="math notranslate nohighlight">\(N = 2\)</span>) <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>–DDF Sheath Twistor Matrix (<code class="docutils literal notranslate"><span class="pre">MovingSheath.gr24TwistorMatrix</span></code>)<a class="headerlink" href="#binary-n-2-gr-mathbb-c-2-4-ddf-sheath-twistor-matrix-movingsheath-gr24twistormatrix" title="Link to this heading">¶</a></h3>
 <p>For any subluminal <code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code> <span class="math notranslate nohighlight">\(s\)</span> with reduced speed <span class="math notranslate nohighlight">\(\beta(s) = v/c \in [0, 1)\)</span> (<code class="docutils literal notranslate"><span class="pre">MovingSheath.beta</span></code>), <code class="docutils literal notranslate"><span class="pre">MovingSheath.gr24TwistorMatrix</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L1375-L1405">DDF.lean</a>) embeds the forward- and reverse-sheared <span class="math notranslate nohighlight">\((\phi \pm \varphi)\)</span> channels into <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-M_{\mathbb{C}}^{\mathrm{DDF}}(s) =
+\[\begin{split}M_{\mathbb{C}}^{\mathrm{DDF}}(s) =
 \begin{pmatrix}
 1 &amp; 1 &amp; 0 &amp; -1 \\
 0 &amp; \sqrt{1 + \beta(s)}\,e^{i\theta} &amp; 1 &amp; \sqrt{1 - \beta(s)}\,e^{-i\theta}
 \end{pmatrix}, \qquad
-\theta = \frac{\pi d x}{\lambda L} + \frac{\Delta\ell\,\phi}{2}.
-\end{split}\]</div>
+\theta = \frac{\pi d x}{\lambda L} + \frac{\Delta\ell\,\phi}{2}.\end{split}\]</div>
 <p>We prove:</p>
 <ul>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">MovingSheath.gr24TwistorMatrix_madelung_sector_identities</span></code></strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-  |w_A^{\mathbb{C}}|^2 = 1 + \beta(s), \quad |w_B^{\mathbb{C}}|^2 = 1 - \beta(s), \quad |w_A^{\mathbb{C}}|^2 + |w_B^{\mathbb{C}}|^2 = 2, \quad |w_A^{\mathbb{C}}|^2\,|w_B^{\mathbb{C}}|^2 = \mathcal{V}(s)^2 = \gamma_\varphi(v)^{-2}.
-  \]</div>
+\[  |w_A^{\mathbb{C}}|^2 = 1 + \beta(s), \quad |w_B^{\mathbb{C}}|^2 = 1 - \beta(s), \quad |w_A^{\mathbb{C}}|^2 + |w_B^{\mathbb{C}}|^2 = 2, \quad |w_A^{\mathbb{C}}|^2\,|w_B^{\mathbb{C}}|^2 = \mathcal{V}(s)^2 = \gamma_\varphi(v)^{-2}.\]</div>
 </li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">MovingSheath.gr24TwistorMatrix_crossing_eq_ddf_oam_intensity</span></code></strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-  I_{Gr_{\mathbb{C}}(2,4)}^{\times}\!\bigl(M_{\mathbb{C}}^{\mathrm{DDF}}(s); x, y\bigr) = I_{\mathrm{HS,OAM}}\!\bigl(x, y, \phi; \Delta\ell, \gamma_\varphi(v)^{-1}\bigr), \qquad \varepsilon_{\mathrm{rel}} = 0.
-  \]</div>
+\[  I_{Gr_{\mathbb{C}}(2,4)}^{\times}\!\bigl(M_{\mathbb{C}}^{\mathrm{DDF}}(s); x, y\bigr) = I_{\mathrm{HS,OAM}}\!\bigl(x, y, \phi; \Delta\ell, \gamma_\varphi(v)^{-1}\bigr), \qquad \varepsilon_{\mathrm{rel}} = 0.\]</div>
 </li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">complexGr24_sl2c_crossing_intensity_invariant</span></code></strong>:
 Invariant under any <span class="math notranslate nohighlight">\(B_{\mathbb{C}} \in \mathbb{C}^{2 \times 2}\)</span> with <span class="math notranslate nohighlight">\(|\det B_{\mathbb{C}}|^2 = 1\)</span>.</p></li>
 </ul>
 </section>
 <section id="n-ary-n-ge-3-gr-mathbb-c-2-n-2-channel-matrix-triple-slit-n-3-ddf-sheath-and-sorkin-kappa-3-0">
-<h3>4.2 <span class="math notranslate nohighlight">\(N\)</span>-ary (<span class="math notranslate nohighlight">\(N \ge 3\)</span>) <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Channel Matrix, Triple-Slit (<span class="math notranslate nohighlight">\(N = 3\)</span>) DDF Sheath, and Sorkin <span class="math notranslate nohighlight">\(\kappa_3 = 0\)</span><a class="headerlink" href="#n-ary-n-ge-3-gr-mathbb-c-2-n-2-channel-matrix-triple-slit-n-3-ddf-sheath-and-sorkin-kappa-3-0" title="Link to this heading">¶</a></h3>
+<span id="42--ary---channel-matrix-triple-slit--ddf-sheath-and-sorkin-"></span><h3>4.2 <span class="math notranslate nohighlight">\(N\)</span>-ary (<span class="math notranslate nohighlight">\(N \ge 3\)</span>) <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> Channel Matrix, Triple-Slit (<span class="math notranslate nohighlight">\(N = 3\)</span>) DDF Sheath, and Sorkin <span class="math notranslate nohighlight">\(\kappa_3 = 0\)</span><a class="headerlink" href="#n-ary-n-ge-3-gr-mathbb-c-2-n-2-channel-matrix-triple-slit-n-3-ddf-sheath-and-sorkin-kappa-3-0" title="Link to this heading">¶</a></h3>
 <p>To extend the Grassmannian–DDF correspondence to <span class="math notranslate nohighlight">\(N \ge 3\)</span> slits/sinks (triple-slit <span class="math notranslate nohighlight">\(N = 3\)</span>, quadruple-slit <span class="math notranslate nohighlight">\(N = 4\)</span>, and general <span class="math notranslate nohighlight">\(N\)</span>), <code class="docutils literal notranslate"><span class="pre">complexGr2NChannelMatrix</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean#L1212-L1325">Geometry.lean</a>) constructs the canonical <span class="math notranslate nohighlight">\(2 \times (N + 2)\)</span> complex Grassmannian matrix <span class="math notranslate nohighlight">\(M_{\mathbb{C}}^{(N)}(z) \in \mathbb{C}^{2 \times (N + 2)}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-M_{\mathbb{C}}^{(N)}(z) =
+\[\begin{split}M_{\mathbb{C}}^{(N)}(z) =
 \begin{pmatrix}
 1 &amp; 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \\
 0 &amp; \sum_{j=0}^{N-1} z_j &amp; z_0 &amp; z_1 &amp; \cdots &amp; z_{N-1}
-\end{pmatrix}.
-\end{split}\]</div>
+\end{pmatrix}.\end{split}\]</div>
 <p>We prove in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Geometry.lean#L1255-L1355">Geometry.lean</a>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Huygens.lean#L2010-L2200">Huygens.lean</a>, and <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/DDF.lean#L1560-L1765">DDF.lean</a>:</p>
 <ol class="arabic">
 <li><p><strong><span class="math notranslate nohighlight">\(N\)</span>-ary Plücker Minor &amp; Madelung Sector Laws (<code class="docutils literal notranslate"><span class="pre">complexGr2NChannelMatrix_minors</span></code>, <code class="docutils literal notranslate"><span class="pre">complexGr2N_madelung_sector_identities</span></code>)</strong>:
 For any <span class="math notranslate nohighlight">\(N \in \mathbb{N}\)</span> and <span class="math notranslate nohighlight">\(z_j = \sqrt{w_j}\,e^{i\theta_j}\)</span> (<span class="math notranslate nohighlight">\(w_j \ge 0\)</span>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = z_j, \qquad \Delta_{j+2, k+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = z_k - z_j, \qquad \Delta_{0, 1}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = \sum_{j=0}^{N-1} \Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr),
-   \]</div>
+\[   \Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = z_j, \qquad \Delta_{j+2, k+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = z_k - z_j, \qquad \Delta_{0, 1}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr) = \sum_{j=0}^{N-1} \Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr),\]</div>
 <div class="math notranslate nohighlight">
-\[
-   \bigl|\Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr)\bigr|^2 = w_j, \qquad \sum_{j=0}^{N-1} \bigl|\Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr)\bigr|^2 = \sum_{j=0}^{N-1} w_j.
-   \]</div>
+\[   \bigl|\Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr)\bigr|^2 = w_j, \qquad \sum_{j=0}^{N-1} \bigl|\Delta_{0, j+2}^{\mathbb{C}}\bigl(M_{\mathbb{C}}^{(N)}\bigr)\bigr|^2 = \sum_{j=0}^{N-1} w_j.\]</div>
 </li>
 <li><p><strong>Triple-Slit (<span class="math notranslate nohighlight">\(N = 3\)</span>) Principal Peak, Secondary Null, and Relative Error Law (<code class="docutils literal notranslate"><span class="pre">multiSlitInterferenceFactor_three</span></code>, <code class="docutils literal notranslate"><span class="pre">tripleSlit_peak_and_secondary_null</span></code>, <code class="docutils literal notranslate"><span class="pre">tripleSlit_onAxis_relative_error</span></code>)</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-   \mathcal{G}_3(\mathcal{V}, \beta) = 3 + 2\mathcal{V}\bigl(2\cos(2\beta) + \cos(4\beta)\bigr), \qquad \mathcal{G}_3(1, 0) = 9, \qquad \mathcal{G}_3(1, \pi/3) = 0,
-   \]</div>
+\[   \mathcal{G}_3(\mathcal{V}, \beta) = 3 + 2\mathcal{V}\bigl(2\cos(2\beta) + \cos(4\beta)\bigr), \qquad \mathcal{G}_3(1, 0) = 9, \qquad \mathcal{G}_3(1, \pi/3) = 0,\]</div>
 <div class="math notranslate nohighlight">
-\[
-   \varepsilon_{\mathrm{rel}}\bigl(I_{\mathrm{HS}}^{(3)}(3,0,0,0;\Delta\ell,\mathcal{V}),\,I_{\mathrm{F}}^{(3)}(3,0,0,0;\Delta\ell)\bigr) = \frac{2}{3}(1 - \mathcal{V}).
-   \]</div>
+\[   \varepsilon_{\mathrm{rel}}\bigl(I_{\mathrm{HS}}^{(3)}(3,0,0,0;\Delta\ell,\mathcal{V}),\,I_{\mathrm{F}}^{(3)}(3,0,0,0;\Delta\ell)\bigr) = \frac{2}{3}(1 - \mathcal{V}).\]</div>
 </li>
 <li><p><strong>Triple-Slit <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,5)\)</span>–DDF Sheath Twistor Matrix &amp; Sorkin <span class="math notranslate nohighlight">\(\kappa_3 = 0\)</span> (<code class="docutils literal notranslate"><span class="pre">MovingSheath.gr25TripleSlitTwistorMatrix_madelung_sector_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">MovingSheath.gr25TripleSlitTwistorMatrix_zero_shear_eq_fraunhoferMultiSlit</span></code>, <code class="docutils literal notranslate"><span class="pre">sorkinTripleSlitParameter_zero</span></code>)</strong>:
 Embedding a <code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code> <span class="math notranslate nohighlight">\(s\)</span> into <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,5)\)</span> with outer sheared channels <span class="math notranslate nohighlight">\(\mathcal{A}_0 = \sqrt{1+\beta(s)}\,e^{2i\beta_{\mathrm{opt}}}\)</span>, central channel <span class="math notranslate nohighlight">\(\mathcal{A}_1 = 1\)</span>, and <span class="math notranslate nohighlight">\(\mathcal{A}_2 = \sqrt{1-\beta(s)}\,e^{-2i\beta_{\mathrm{opt}}}\)</span> satisfies:</p>
 <div class="math notranslate nohighlight">
-\[
-   |\mathcal{A}_0|^2 + |\mathcal{A}_1|^2 + |\mathcal{A}_2|^2 = 3, \qquad \frac{|\mathcal{A}_0|^2 - |\mathcal{A}_2|^2}{2} = \beta(s), \qquad |\mathcal{A}_0|^2\,|\mathcal{A}_1|^2\,|\mathcal{A}_2|^2 = \gamma_\varphi(v)^{-2},
-   \]</div>
+\[   |\mathcal{A}_0|^2 + |\mathcal{A}_1|^2 + |\mathcal{A}_2|^2 = 3, \qquad \frac{|\mathcal{A}_0|^2 - |\mathcal{A}_2|^2}{2} = \beta(s), \qquad |\mathcal{A}_0|^2\,|\mathcal{A}_1|^2\,|\mathcal{A}_2|^2 = \gamma_\varphi(v)^{-2},\]</div>
 <div class="math notranslate nohighlight">
-\[
-   \kappa_3(\mathcal{A}_0, \mathcal{A}_1, \mathcal{A}_2) = |\mathcal{A}_0 + \mathcal{A}_1 + \mathcal{A}_2|^2 - \bigl(|\mathcal{A}_0 + \mathcal{A}_1|^2 + |\mathcal{A}_0 + \mathcal{A}_2|^2 + |\mathcal{A}_1 + \mathcal{A}_2|^2\bigr) + \bigl(|\mathcal{A}_0|^2 + |\mathcal{A}_1|^2 + |\mathcal{A}_2|^2\bigr) = 0,
-   \]</div>
+\[   \kappa_3(\mathcal{A}_0, \mathcal{A}_1, \mathcal{A}_2) = |\mathcal{A}_0 + \mathcal{A}_1 + \mathcal{A}_2|^2 - \bigl(|\mathcal{A}_0 + \mathcal{A}_1|^2 + |\mathcal{A}_0 + \mathcal{A}_2|^2 + |\mathcal{A}_1 + \mathcal{A}_2|^2\bigr) + \bigl(|\mathcal{A}_0|^2 + |\mathcal{A}_1|^2 + |\mathcal{A}_2|^2\bigr) = 0,\]</div>
 <p>and at <span class="math notranslate nohighlight">\(v = 0\)</span>, <code class="docutils literal notranslate"><span class="pre">complexGr2NCollectorMultiSlit</span> <span class="pre">3</span></code> matches <code class="docutils literal notranslate"><span class="pre">fraunhoferMultiSlit</span> <span class="pre">3</span></code> with <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{rel}} = 0\)</span> everywhere.</p>
 </li>
 </ol>
@@ -592,7 +548,7 @@ Embedding a <code class="docutils literal notranslate"><span class="pre">MovingS
 </section>
 <hr class="docutils" />
 <section id="conclusion-reproducibility">
-<h2>5. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
+<span id="5-conclusion--reproducibility"></span><h2>5. Conclusion &amp; Reproducibility<a class="headerlink" href="#conclusion-reproducibility" title="Link to this heading">¶</a></h2>
 <p>By unifying <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> and <span class="math notranslate nohighlight">\(N\)</span>-ary <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2, N+2)\)</span> (<span class="math notranslate nohighlight">\(N \ge 3\)</span>) with <code class="docutils literal notranslate"><span class="pre">DDFSubstrate</span></code>, <code class="docutils literal notranslate"><span class="pre">MovingSheath</span></code>, and <code class="docutils literal notranslate"><span class="pre">RiverExterior</span></code> in Lean 4 and Rust/WASM (<code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/double_slit.rs</span></code>), we have proved that optical coherence visibility <span class="math notranslate nohighlight">\(\mathcal{V}\)</span> and the DDF constitutive Lorentz jamming factor <span class="math notranslate nohighlight">\(\gamma_\varphi(v)\)</span> are exact reciprocals (<span class="math notranslate nohighlight">\(\mathcal{V} = \gamma_\varphi(v)^{-1}\)</span>), resolved all three Plücker–DDF–Anosov critique obligations constructively, and extended the Madelung sector and Sorkin <span class="math notranslate nohighlight">\(\kappa_3 = 0\)</span> identities to <span class="math notranslate nohighlight">\(N \ge 3\)</span> multi-slit systems.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>signals_build
 <span class="nb">pushd</span><span class="w"> </span>src/signals
@@ -670,7 +626,7 @@ cargo<span class="w"> </span>build<span class="w"> </span>--lib<span class="w"> 
 </div>
 </section>
 <section id="schema-org-metadata-json-ld">
-<h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
+<span id="schemaorg-metadata-json-ld"></span><h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
@@ -735,7 +691,7 @@ cargo<span class="w"> </span>build<span class="w"> </span>--lib<span class="w"> 
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

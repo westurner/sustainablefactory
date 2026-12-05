@@ -430,6 +430,29 @@ end DoubleSlitPaperVerification
 
 ---
 
+### 5.5 Fresnel–Kirchhoff Correction to the Huygens–Steiner Parallel-Axis Theorem (`fresnel_kirchhoff_huygens_steiner_correction_identities`)
+
+In Sections 2–3, the Qian–Izadi Huygens–Steiner parallel-axis theorem ($I_O = I_M + m_{\mathrm{tot}} d_{\mathrm{bary}}^2 \implies d_{\mathrm{bary}}^2 + \mathcal{V}^2 = 1$) evaluates the two-slit coherence spectrum using fixed source weights $(w_1, w_2)$ in the paraxial Fraunhofer limit ($L \to \infty$, $\theta_1 \approx \theta_2 \approx 0$). At finite screen distance $L$ and off-axis diffraction angles $\theta_1 \neq \theta_2$ (`Signals.Huygens` Section 9 and `double_slit.rs`), the **Fresnel–Kirchhoff scalar diffraction integral** dresses each secondary wavelet by:
+1. the **Fresnel–Kirchhoff obliquity (inclination) factor** $K(\theta_j) = \frac{1 + \cos\theta_j}{2} \in [0, 1]$ (`fresnelKirchhoffObliquity`, where $K(0) = 1$ in the forward direction and $K(\pi) = 0$ eliminates the spurious spatial backward wave),
+2. spherical $1/r_j$ amplitude spreading, giving effective channel weights $w_j^{\mathrm{FK}} = w_j \bigl(K(\theta_j)/r_j\bigr)^2$ (`fresnelKirchhoffChannelWeight`), and
+3. the quadratic Fresnel phase remainder $\Delta\phi_{\mathrm{Fresnel}}(\xi_j, \eta_j)$ (Section 5.4).
+
+Normalizing $(w_1^{\mathrm{FK}}, w_2^{\mathrm{FK}})$ induces the **Fresnel–Kirchhoff-corrected Huygens–Steiner parallel-axis shift and visibility** (`fresnel_kirchhoff_huygens_steiner_correction_identities`):
+
+$$
+d_{\mathrm{bary}}^{\mathrm{FK}} = \frac{w_1^{\mathrm{FK}} - w_2^{\mathrm{FK}}}{w_1^{\mathrm{FK}} + w_2^{\mathrm{FK}}}, \qquad
+\mathcal{V}_{\mathrm{FK}} = \frac{2\sqrt{w_1^{\mathrm{FK}} w_2^{\mathrm{FK}}}}{w_1^{\mathrm{FK}} + w_2^{\mathrm{FK}}}, \qquad
+(d_{\mathrm{bary}}^{\mathrm{FK}})^2 + \mathcal{V}_{\mathrm{FK}}^2 = 1.
+$$
+
+This establishes four physical predictions proved in Lean 4 and Rust:
+- **Far-Field Paraxial Reduction**: When $\theta_1 = \theta_2 = 0$ and $r_1 = r_2$, $K(0) = 1$ and $d_{\mathrm{bary}}^{\mathrm{FK}} = (w_1 - w_2)/(w_1 + w_2)$ reduces identically to the bare Huygens–Steiner shift.
+- **Obliquity-Induced Parallel-Axis Shift for Coherent Sources**: Even for a $100\%$ spatially coherent, symmetric source ($w_1 = w_2 \implies d_{\mathrm{bary}}^{(0)} = 0$), unequal off-axis obliquity or distances ($K(\theta_1)/r_1 \neq K(\theta_2)/r_2$) generates a non-zero effective shift $d_{\mathrm{bary}}^{\mathrm{FK}} \neq 0$ and lowers local fringe visibility strictly below unity ($\mathcal{V}_{\mathrm{FK}} < 1$).
+- **Off-Axis Balancing**: Conversely, for an asymmetric source ($w_1 \neq w_2$), observing at the off-axis diffraction angle where $w_1 (K(\theta_1)/r_1)^2 = w_2 (K(\theta_2)/r_2)^2$ cancels the parallel-axis shift ($d_{\mathrm{bary}}^{\mathrm{FK}} = 0$) and restores $\mathcal{V}_{\mathrm{FK}} = 1$.
+- **Complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Dressing & Contrast with Optical Time-Reflection**: Encoding $d_{\mathrm{bary}}^{\mathrm{FK}}$ in `complexGr24ChannelMatrix` reproduces `huygensSteinerDoubleSlit` at visibility $\mathcal{V}_{\mathrm{FK}}$ identically. Moreover, as shown in our companion monograph [Time Crystals and Optical Time-Reflection (`arXiv:2605.15632`)](grassmannian-time-crystals-optical-time-reflection-paper.md), whereas spatial Fresnel–Kirchhoff enforces $K(\pi) = 0$ to extinguish backward waves in static space, a sub-cycle optical **time-interface** ($n_1 \to n_2$) genuinely emits the $\theta = \pi$ backward wave via $\mathrm{SU}(1,1)$ Bogoliubov pair creation ($\beta_T \neq 0$).
+
+---
+
 ## 6. Conclusion & Reproducibility
 
 By formalizing five-model double-slit and OAM superposition (`Signals.Geometry`, `Signals.Coherence`, `Signals.Huygens`, `Signals.DDF`, `Signals.OAM`, `Signals.SolitonBus`) in Lean 4 and implementing all $N$-slit ($N > 0$) models in Rust, WebAssembly (`wasm32-unknown-unknown`), and WebGL2 GLSL (`src/signals/numerical_adapter/`), we have demonstrated that:
@@ -437,14 +460,15 @@ By formalizing five-model double-slit and OAM superposition (`Signals.Geometry`,
 2. Lifting from the real positive Grassmannian $Gr_{\ge 0}(2,4)$ to the complex Grassmannian $Gr_{\mathbb{C}}(2,4)$ (carrying $\mathbb{C}^4$ twistor phases) eliminates the $50\%$ unphased crossing-minor error completely and matches the partially coherent Huygens–Steiner profile $I_{\mathrm{HS}}(x,y;\sqrt{1 - d_{\mathrm{bary}}^2})$ (and its helical OAM generalization) identically across the entire screen for all $d_{\mathrm{bary}} \in [-1, 1]$.
 3. Identifying $|d_{\mathrm{bary}}|$ with the reduced DDF shear speed $\beta = v/c$ yields the exact reciprocal duality $\mathcal{V} = \gamma_\varphi(v)^{-1}$, the tight quadratic error bounds $d_{\mathrm{bary}}^2 / 4 \le \varepsilon \le d_{\mathrm{bary}}^2 / 2$, the exact inversion $d_{\mathrm{bary}}^2 = 4\varepsilon(1 - \varepsilon)$, and symplectic Anosov hyperbolic invariance of all $2 \times 2$ Plücker minors.
 
-To reproduce all Lean proofs, blueprint artifacts, and Rust/WASM builds from the repository root:
+To reproduce all Lean proofs, blueprint artifacts, Rust/WASM builds, and the Fresnel–Kirchhoff Huygens–Steiner validation suite from the repository root:
 
 ```bash
 make signals_build
+make time_crystals_paper   # Factored runner: Lean TimeCrystals/Huygens + Rust + SymPy/mpmath + docs
 pushd src/signals
 lake build :blueprint :blueprintJson
 pushd numerical_adapter
-cargo test
+cargo test --lib double_slit
 cargo build --lib --target wasm32-unknown-unknown --release
 popd
 popd

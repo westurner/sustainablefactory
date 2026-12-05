@@ -102,11 +102,11 @@
 <li><a class="reference internal" href="#">_Humanoid-Robot-Safety-Controls</a><ul>
 <li><a class="reference internal" href="#prompt-1">Prompt: 1</a></li>
 <li><a class="reference internal" href="#response-1">Response: 1</a></li>
-<li><a class="reference internal" href="#out-of-band-oob-safety-architecture">1. Out-of-Band (OOB) Safety Architecture</a></li>
-<li><a class="reference internal" href="#dynamic-fall-zone-projection">2. Dynamic Fall-Zone Projection</a></li>
-<li><a class="reference internal" href="#state-dependent-thermal-overrides">3. State-Dependent Thermal Overrides</a></li>
-<li><a class="reference internal" href="#immutable-incident-data-recorder-idr">4. Immutable Incident Data Recorder (IDR)</a></li>
-<li><a class="reference internal" href="#pinch-point-and-shear-hazard-sheathing">5. Pinch-Point and Shear-Hazard Sheathing</a><ul>
+<li><a class="reference internal" href="#chat-heading-3">1. Out-of-Band (OOB) Safety Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-4">2. Dynamic Fall-Zone Projection</a></li>
+<li><a class="reference internal" href="#chat-heading-5">3. State-Dependent Thermal Overrides</a></li>
+<li><a class="reference internal" href="#chat-heading-6">4. Immutable Incident Data Recorder (IDR)</a></li>
+<li><a class="reference internal" href="#chat-heading-7">5. Pinch-Point and Shear-Hazard Sheathing</a><ul>
 <li><a class="reference internal" href="#suggested-inserts-for-your-drafts">Suggested Inserts for Your Drafts</a></li>
 </ul>
 </li>
@@ -160,11 +160,11 @@
 <li><a class="reference internal" href="#">_Humanoid-Robot-Safety-Controls</a><ul>
 <li><a class="reference internal" href="#prompt-1">Prompt: 1</a></li>
 <li><a class="reference internal" href="#response-1">Response: 1</a></li>
-<li><a class="reference internal" href="#out-of-band-oob-safety-architecture">1. Out-of-Band (OOB) Safety Architecture</a></li>
-<li><a class="reference internal" href="#dynamic-fall-zone-projection">2. Dynamic Fall-Zone Projection</a></li>
-<li><a class="reference internal" href="#state-dependent-thermal-overrides">3. State-Dependent Thermal Overrides</a></li>
-<li><a class="reference internal" href="#immutable-incident-data-recorder-idr">4. Immutable Incident Data Recorder (IDR)</a></li>
-<li><a class="reference internal" href="#pinch-point-and-shear-hazard-sheathing">5. Pinch-Point and Shear-Hazard Sheathing</a><ul>
+<li><a class="reference internal" href="#chat-heading-3">1. Out-of-Band (OOB) Safety Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-4">2. Dynamic Fall-Zone Projection</a></li>
+<li><a class="reference internal" href="#chat-heading-5">3. State-Dependent Thermal Overrides</a></li>
+<li><a class="reference internal" href="#chat-heading-6">4. Immutable Incident Data Recorder (IDR)</a></li>
+<li><a class="reference internal" href="#chat-heading-7">5. Pinch-Point and Shear-Hazard Sheathing</a><ul>
 <li><a class="reference internal" href="#suggested-inserts-for-your-drafts">Suggested Inserts for Your Drafts</a></li>
 </ul>
 </li>
@@ -209,7 +209,7 @@
                 <div class="body">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="humanoid-robot-safety-controls">
-<h1>_Humanoid-Robot-Safety-Controls<a class="headerlink" href="#humanoid-robot-safety-controls" title="Link to this heading">¶</a></h1>
+<span id="_humanoid-robot-safety-controls"></span><h1>_Humanoid-Robot-Safety-Controls<a class="headerlink" href="#humanoid-robot-safety-controls" title="Link to this heading">¶</a></h1>
 <blockquote>
 <div><p>From: <a class="reference external" href="https://gemini.google.com/app/7c03b49bd969d0ad">https://gemini.google.com/app/7c03b49bd969d0ad</a></p>
 </div></blockquote>
@@ -380,36 +380,36 @@ and no specific concerns with any particular product at present.</p>
 <p>Given the context of recent mass-produced humanoid exploits and the shift from controlled industrial floors to unstructured public spaces, the safety framework must assume the primary operating system will eventually fail or be compromised.</p>
 <p>Here are five additional, critical controls that should be integrated into your technical review and specification:</p>
 </section>
-<section id="out-of-band-oob-safety-architecture">
-<span id="chat-heading-3"></span><h2>1. Out-of-Band (OOB) Safety Architecture<a class="headerlink" href="#out-of-band-oob-safety-architecture" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-3">
+<span id="out-of-band-oob-safety-architecture"></span><span id="1-out-of-band-oob-safety-architecture"></span><h2>1. Out-of-Band (OOB) Safety Architecture<a class="headerlink" href="#chat-heading-3" title="Link to this heading">¶</a></h2>
 <p>If a humanoid’s primary AI, navigation stack, or network interface is exploited, any software-routed stop command is useless.</p>
 <ul class="simple">
 <li><p><strong>The Control:</strong> The Emergency Deactivation System (EDS) must operate on a completely isolated, air-gapped hardware circuit (e.g., SIL 3 / PL e rated). The Non-Contact Stop Receiver (NCSR) and physical E-stops must trigger mechanical contactors that sever power to the actuators directly, bypassing the robot’s main compute logic entirely.</p></li>
 </ul>
 </section>
-<section id="dynamic-fall-zone-projection">
-<span id="chat-heading-4"></span><h2>2. Dynamic Fall-Zone Projection<a class="headerlink" href="#dynamic-fall-zone-projection" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-4">
+<span id="dynamic-fall-zone-projection"></span><span id="2-dynamic-fall-zone-projection"></span><h2>2. Dynamic Fall-Zone Projection<a class="headerlink" href="#chat-heading-4" title="Link to this heading">¶</a></h2>
 <p>Unlike fixed machinery, a walking robot’s hazard zone changes based on its speed, mass distribution, and center of gravity.</p>
 <ul class="simple">
 <li><p><strong>The Control:</strong> The standard should require MHRs to continuously broadcast their kinematic footprint. This can be achieved via downward-facing lasers (similar to forklift safety halos) that dynamically project a visible boundary on the floor. If the robot is moving at 1.5 m/s, the projected radius expands to show the unavoidable fall zone, giving the public intuitive visual warning.</p></li>
 </ul>
 </section>
-<section id="state-dependent-thermal-overrides">
-<span id="chat-heading-5"></span><h2>3. State-Dependent Thermal Overrides<a class="headerlink" href="#state-dependent-thermal-overrides" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-5">
+<span id="state-dependent-thermal-overrides"></span><span id="3-state-dependent-thermal-overrides"></span><h2>3. State-Dependent Thermal Overrides<a class="headerlink" href="#chat-heading-5" title="Link to this heading">¶</a></h2>
 <p>Your “Safe-Stop” crouch is perfect for a logic error or mechanical fault. However, if the robot experiences battery thermal runaway, crouching in a public space turns it into a stationary hazard.</p>
 <ul class="simple">
 <li><p><strong>The Control:</strong> The EDS must include independent thermal monitoring. If a thermal event is detected, the standard Safe-Stop must be overridden. The robot should emit a distinct, high-decibel fire-hazard alarm and, if navigation is still possible, move to a pre-defined clear zone away from flammable materials before executing the hardware disconnect. Furthermore, hot-swappable battery systems must require arc-flash protected, interlocked connectors to prevent separation under active load.</p></li>
 </ul>
 </section>
-<section id="immutable-incident-data-recorder-idr">
-<span id="chat-heading-6"></span><h2>4. Immutable Incident Data Recorder (IDR)<a class="headerlink" href="#immutable-incident-data-recorder-idr" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-6">
+<span id="immutable-incident-data-recorder-idr"></span><span id="4-immutable-incident-data-recorder-idr"></span><h2>4. Immutable Incident Data Recorder (IDR)<a class="headerlink" href="#chat-heading-6" title="Link to this heading">¶</a></h2>
 <p>Drawing from your hospital IT background, medical device frameworks heavily emphasize traceability and logging for post-market surveillance.</p>
 <ul class="simple">
 <li><p><strong>The Control:</strong> Mandate a hardened, read-only “black box.” This IDR must continuously buffer the last 60 seconds of telemetry, video, and safety-circuit states. Upon any Tier 1, 2, or 3 EDS activation, this buffer must lock immutably. This ensures that when a vendor’s robot is exploited or causes an injury, regulatory bodies have tamper-proof forensic data.</p></li>
 </ul>
 </section>
-<section id="pinch-point-and-shear-hazard-sheathing">
-<span id="chat-heading-7"></span><h2>5. Pinch-Point and Shear-Hazard Sheathing<a class="headerlink" href="#pinch-point-and-shear-hazard-sheathing" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-7">
+<span id="pinch-point-and-shear-hazard-sheathing"></span><span id="5-pinch-point-and-shear-hazard-sheathing"></span><h2>5. Pinch-Point and Shear-Hazard Sheathing<a class="headerlink" href="#chat-heading-7" title="Link to this heading">¶</a></h2>
 <p>When a 150+ lb bipedal robot collapses into your Safe-Stop state, untrained bystanders may instinctively try to catch it or push it away.</p>
 <ul class="simple">
 <li><p><strong>The Control:</strong> All high-torque joints capable of generating forces that exceed standard biomechanical limits (e.g., &gt;140 N for upper limbs) must be enclosed in compliant sheathing or engineered with sufficient physical gap tolerances. This prevents accidental finger amputation or limb crushing as the unpowered chassis folds in on itself.</p></li>
@@ -547,7 +547,7 @@ Powered by [AI Exporter](https://saveai.net)
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

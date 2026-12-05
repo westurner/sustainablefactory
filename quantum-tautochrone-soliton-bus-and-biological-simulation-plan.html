@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" />
+    <link rel="prev" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-NUICnw3MZpOClkFZKOnTeBf9LERIV1LgqYGow2SR77XIceDanqZI/zWw6T2xU+w8"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-GmKoTC///fksx0/w01AtirjxfgX0d2h/3O2i6jseHNUGX6OVNal55KnWqz+jb1I7"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation</a><ul>
+<li><a class="reference internal" href="#chat-code-patches-extraction-audit-epistemic-boundaries">1. <code class="docutils literal notranslate"><span class="pre">/chat-code-patches</span></code> Extraction Audit &amp; Epistemic Boundaries</a><ul>
+<li><a class="reference internal" href="#epistemic-signals-pending-boundaries">1.1 Epistemic &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Boundaries</a></li>
+<li><a class="reference internal" href="#workspace-path-alignment-notes">1.2 Workspace Path Alignment Notes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#part-a-quantum-tautochrone-soliton-bus-integration-tsb-1-through-tsb-6">2. Part A: Quantum Tautochrone Soliton Bus Integration (<code class="docutils literal notranslate"><span class="pre">TSB-1</span></code> through <code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>)</a><ul>
+<li><a class="reference internal" href="#tsb-1-lean-4-formalization-blueprint-annotations-regression-tests"><code class="docutils literal notranslate"><span class="pre">TSB-1</span></code>: Lean 4 Formalization, Blueprint Annotations, &amp; Regression Tests</a></li>
+<li><a class="reference internal" href="#tsb-2-rust-pyo3-solvers-stage-3-cad-eda-kicad-vol-cbom-yaml-ld-usdz-3d-export"><code class="docutils literal notranslate"><span class="pre">TSB-2</span></code>: Rust/PyO3 Solvers, Stage 3 CAD/EDA, <code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code>, CBOM YAML-LD, &amp; USDZ 3D Export</a></li>
+<li><a class="reference internal" href="#tsb-3-python-1-1-d-2-1-d-bpm-mathrm-co-2-carbonate-xpm-lindblad-fidelity-cad-suites"><code class="docutils literal notranslate"><span class="pre">TSB-3</span></code>: Python (1+1)D &amp; (2+1)D BPM, <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-Carbonate XPM, Lindblad Fidelity, &amp; CAD Suites</a></li>
+<li><a class="reference internal" href="#tsb-4-webgpu-wgsl-compute-shaders-subgroup-oam-reduction-r3f-viewer-vitest"><code class="docutils literal notranslate"><span class="pre">TSB-4</span></code>: WebGPU/WGSL Compute Shaders, Subgroup OAM Reduction, R3F Viewer, &amp; Vitest</a></li>
+<li><a class="reference internal" href="#tsb-5-offscreen-wgpu-mesa-lavapipe-visual-regression-subgroup-oam-tests"><code class="docutils literal notranslate"><span class="pre">TSB-5</span></code>: Offscreen <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + Mesa Lavapipe Visual-Regression &amp; Subgroup OAM Tests</a></li>
+<li><a class="reference internal" href="#tsb-6-8-stage-build-ci-pipeline-paper-documentation"><code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>: 8-Stage Build/CI Pipeline &amp; Paper Documentation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#part-b-quantum-biological-simulation-bio-1-through-bio-7-benchmarks-bio-qci-01bio-qci-16">3. Part B: Quantum Biological Simulation (<code class="docutils literal notranslate"><span class="pre">BIO-1</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>, Benchmarks <code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)</a><ul>
+<li><a class="reference internal" href="#master-benchmark-specification-matrix-bio-qci-01-through-bio-qci-16">3.1 Master Benchmark Specification Matrix (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-1-lean-4-formalization-signals-bio-of-ludersjeffrey-plucker-preservation-pending-contracts"><code class="docutils literal notranslate"><span class="pre">BIO-1</span></code>: Lean 4 Formalization (<code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code>) of Lüders–Jeffrey Plücker Preservation &amp; Pending Contracts</a></li>
+<li><a class="reference internal" href="#bio-2-core-rust-wasm-pyo3-bio-submodule-wgsl-biological-simulation-engines-bio-qci-01-02-04-06-14"><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>: Core Rust/WASM/PyO3 (<code class="docutils literal notranslate"><span class="pre">bio</span></code> Submodule) &amp; WGSL Biological Simulation Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>, <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>, <code class="docutils literal notranslate"><span class="pre">06</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-3-python-sustainablefactory-bio-multiscale-quantum-chemistry-davydov-akns-gr-qscgrn-engines-bio-qci-03-05-07-08"><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>: Python (<code class="docutils literal notranslate"><span class="pre">sustainablefactory.bio</span></code>) Multiscale Quantum Chemistry, Davydov AKNS, &amp; <code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>, <code class="docutils literal notranslate"><span class="pre">05</span></code>, <code class="docutils literal notranslate"><span class="pre">07</span></code>, <code class="docutils literal notranslate"><span class="pre">08</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-4-w3c-prov-o-earl-json-ld-provenance-shacl-validation"><code class="docutils literal notranslate"><span class="pre">BIO-4</span></code>: W3C PROV-O + EARL JSON-LD Provenance &amp; SHACL Validation</a></li>
+<li><a class="reference internal" href="#bio-5-parameterized-rstest-pytest-verification-suites-bio-qci-0108-14"><code class="docutils literal notranslate"><span class="pre">BIO-5</span></code>: Parameterized <code class="docutils literal notranslate"><span class="pre">rstest</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Verification Suites (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">08</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-6-unification-driven-grn-extension-benchmarks-bio-qci-09bio-qci-12"><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code>: Unification-Driven GRN Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-12</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-7-unification-driven-protein-folding-extension-benchmarks-bio-qci-13-15-16"><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>: Unification-Driven Protein-Folding Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cross-track-synergies-execution-order-commit-roadmap">4. Cross-Track Synergies, Execution Order, &amp; Commit Roadmap</a><ul>
+<li><a class="reference internal" href="#direct-mathematical-infrastructure-bridges-between-part-a-and-part-b">4.1 Direct Mathematical &amp; Infrastructure Bridges Between Part A and Part B</a></li>
+<li><a class="reference internal" href="#recommended-commit-sequence">4.2 Recommended Commit Sequence</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phase-7-cross-track-unification-layer-groups-tequila-signals-reuse-native-i-o-tsb-7-bio-8bio-11">Phase 7: Cross-Track Unification, Layer Groups, <code class="docutils literal notranslate"><span class="pre">Tequila</span></code>/<code class="docutils literal notranslate"><span class="pre">Signals</span></code> Reuse, &amp; Native I/O (<code class="docutils literal notranslate"><span class="pre">TSB-7</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-8</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-11</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" accesskey="P">previous </a></li>
+              <li><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/quantum-tautochrone-soliton-bus-and-biological-simulation-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation</a><ul>
+<li><a class="reference internal" href="#chat-code-patches-extraction-audit-epistemic-boundaries">1. <code class="docutils literal notranslate"><span class="pre">/chat-code-patches</span></code> Extraction Audit &amp; Epistemic Boundaries</a><ul>
+<li><a class="reference internal" href="#epistemic-signals-pending-boundaries">1.1 Epistemic &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Boundaries</a></li>
+<li><a class="reference internal" href="#workspace-path-alignment-notes">1.2 Workspace Path Alignment Notes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#part-a-quantum-tautochrone-soliton-bus-integration-tsb-1-through-tsb-6">2. Part A: Quantum Tautochrone Soliton Bus Integration (<code class="docutils literal notranslate"><span class="pre">TSB-1</span></code> through <code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>)</a><ul>
+<li><a class="reference internal" href="#tsb-1-lean-4-formalization-blueprint-annotations-regression-tests"><code class="docutils literal notranslate"><span class="pre">TSB-1</span></code>: Lean 4 Formalization, Blueprint Annotations, &amp; Regression Tests</a></li>
+<li><a class="reference internal" href="#tsb-2-rust-pyo3-solvers-stage-3-cad-eda-kicad-vol-cbom-yaml-ld-usdz-3d-export"><code class="docutils literal notranslate"><span class="pre">TSB-2</span></code>: Rust/PyO3 Solvers, Stage 3 CAD/EDA, <code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code>, CBOM YAML-LD, &amp; USDZ 3D Export</a></li>
+<li><a class="reference internal" href="#tsb-3-python-1-1-d-2-1-d-bpm-mathrm-co-2-carbonate-xpm-lindblad-fidelity-cad-suites"><code class="docutils literal notranslate"><span class="pre">TSB-3</span></code>: Python (1+1)D &amp; (2+1)D BPM, <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-Carbonate XPM, Lindblad Fidelity, &amp; CAD Suites</a></li>
+<li><a class="reference internal" href="#tsb-4-webgpu-wgsl-compute-shaders-subgroup-oam-reduction-r3f-viewer-vitest"><code class="docutils literal notranslate"><span class="pre">TSB-4</span></code>: WebGPU/WGSL Compute Shaders, Subgroup OAM Reduction, R3F Viewer, &amp; Vitest</a></li>
+<li><a class="reference internal" href="#tsb-5-offscreen-wgpu-mesa-lavapipe-visual-regression-subgroup-oam-tests"><code class="docutils literal notranslate"><span class="pre">TSB-5</span></code>: Offscreen <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + Mesa Lavapipe Visual-Regression &amp; Subgroup OAM Tests</a></li>
+<li><a class="reference internal" href="#tsb-6-8-stage-build-ci-pipeline-paper-documentation"><code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>: 8-Stage Build/CI Pipeline &amp; Paper Documentation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#part-b-quantum-biological-simulation-bio-1-through-bio-7-benchmarks-bio-qci-01bio-qci-16">3. Part B: Quantum Biological Simulation (<code class="docutils literal notranslate"><span class="pre">BIO-1</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>, Benchmarks <code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)</a><ul>
+<li><a class="reference internal" href="#master-benchmark-specification-matrix-bio-qci-01-through-bio-qci-16">3.1 Master Benchmark Specification Matrix (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-1-lean-4-formalization-signals-bio-of-ludersjeffrey-plucker-preservation-pending-contracts"><code class="docutils literal notranslate"><span class="pre">BIO-1</span></code>: Lean 4 Formalization (<code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code>) of Lüders–Jeffrey Plücker Preservation &amp; Pending Contracts</a></li>
+<li><a class="reference internal" href="#bio-2-core-rust-wasm-pyo3-bio-submodule-wgsl-biological-simulation-engines-bio-qci-01-02-04-06-14"><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>: Core Rust/WASM/PyO3 (<code class="docutils literal notranslate"><span class="pre">bio</span></code> Submodule) &amp; WGSL Biological Simulation Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>, <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>, <code class="docutils literal notranslate"><span class="pre">06</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-3-python-sustainablefactory-bio-multiscale-quantum-chemistry-davydov-akns-gr-qscgrn-engines-bio-qci-03-05-07-08"><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>: Python (<code class="docutils literal notranslate"><span class="pre">sustainablefactory.bio</span></code>) Multiscale Quantum Chemistry, Davydov AKNS, &amp; <code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>, <code class="docutils literal notranslate"><span class="pre">05</span></code>, <code class="docutils literal notranslate"><span class="pre">07</span></code>, <code class="docutils literal notranslate"><span class="pre">08</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-4-w3c-prov-o-earl-json-ld-provenance-shacl-validation"><code class="docutils literal notranslate"><span class="pre">BIO-4</span></code>: W3C PROV-O + EARL JSON-LD Provenance &amp; SHACL Validation</a></li>
+<li><a class="reference internal" href="#bio-5-parameterized-rstest-pytest-verification-suites-bio-qci-0108-14"><code class="docutils literal notranslate"><span class="pre">BIO-5</span></code>: Parameterized <code class="docutils literal notranslate"><span class="pre">rstest</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Verification Suites (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">08</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-6-unification-driven-grn-extension-benchmarks-bio-qci-09bio-qci-12"><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code>: Unification-Driven GRN Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-12</span></code>)</a></li>
+<li><a class="reference internal" href="#bio-7-unification-driven-protein-folding-extension-benchmarks-bio-qci-13-15-16"><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>: Unification-Driven Protein-Folding Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cross-track-synergies-execution-order-commit-roadmap">4. Cross-Track Synergies, Execution Order, &amp; Commit Roadmap</a><ul>
+<li><a class="reference internal" href="#direct-mathematical-infrastructure-bridges-between-part-a-and-part-b">4.1 Direct Mathematical &amp; Infrastructure Bridges Between Part A and Part B</a></li>
+<li><a class="reference internal" href="#recommended-commit-sequence">4.2 Recommended Commit Sequence</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phase-7-cross-track-unification-layer-groups-tequila-signals-reuse-native-i-o-tsb-7-bio-8bio-11">Phase 7: Cross-Track Unification, Layer Groups, <code class="docutils literal notranslate"><span class="pre">Tequila</span></code>/<code class="docutils literal notranslate"><span class="pre">Signals</span></code> Reuse, &amp; Native I/O (<code class="docutils literal notranslate"><span class="pre">TSB-7</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-8</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-11</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html"
+                          title="previous chapter">Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (<code class="docutils literal notranslate"><span class="pre">cudaq-qec</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-algorithms</span></code>)</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html"
+                          title="next chapter">Implementation Plan: Employing Grassmannian <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/quantum-tautochrone-soliton-bus-and-biological-simulation-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="quantum-tautochrone-soliton-bus-and-biological-simulation-plan">
+<span id="written-plan-quantum-tautochrone-soliton-bus-integration-quantum-biological-simulation"></span><span id="written-plan-quantum-tautochrone-soliton-bus-integration--quantum-biological-simulation"></span><h1>Written Plan: Quantum Tautochrone Soliton Bus Integration &amp; Quantum Biological Simulation<a class="headerlink" href="#quantum-tautochrone-soliton-bus-and-biological-simulation-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Status:</strong> Implemented &amp; Verified (<code class="docutils literal notranslate"><span class="pre">TSB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">TSB-6</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">BIO-1</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>)</p></li>
+<li><p><strong>Primary Source Chat Provenance (Extracted via <code class="docutils literal notranslate"><span class="pre">/chat-code-patches</span></code>):</strong></p>
+<ul>
+<li><p><a class="reference download internal" download="" href="_downloads/d89daa254d082250eb60090caa4421c3/Quantum-Tautochrone-Soliton-Bus-Integration.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Quantum-Tautochrone-Soliton-Bus-Integration.md</span></code></a> (<code class="docutils literal notranslate"><span class="pre">6,247</span></code> lines, <code class="docutils literal notranslate"><span class="pre">sha256:</span> <span class="pre">08d93a0f9073ac8b719b90fe7ee8371d19465a87358e967ebb617812bf465fc3</span></code>; <code class="docutils literal notranslate"><span class="pre">55</span></code> fenced code blocks extracted to <code class="docutils literal notranslate"><span class="pre">.tmp/chat-code-blocks/quantum-tautochrone-soliton-bus-integration/chatpatches.json</span></code>; <code class="docutils literal notranslate"><span class="pre">0</span></code> <code class="docutils literal notranslate"><span class="pre">diff</span></code>/<code class="docutils literal notranslate"><span class="pre">patch</span></code> blocks).</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/1f09ba53780c69031a5de70705317fc6/Quantum-biological-simulation.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Quantum-biological-simulation.md</span></code></a> (<code class="docutils literal notranslate"><span class="pre">3,328</span></code> lines, <code class="docutils literal notranslate"><span class="pre">sha256:</span> <span class="pre">27f5ba3e5954768c5871a87b19a47148a6be43adace54edc72a3183f11661c24</span></code>; <code class="docutils literal notranslate"><span class="pre">29</span></code> fenced code blocks extracted to <code class="docutils literal notranslate"><span class="pre">.tmp/chat-code-blocks/quantum-biological-simulation/chatpatches.json</span></code>; <code class="docutils literal notranslate"><span class="pre">0</span></code> <code class="docutils literal notranslate"><span class="pre">diff</span></code>/<code class="docutils literal notranslate"><span class="pre">patch</span></code> blocks).</p></li>
+</ul>
+</li>
+<li><p><strong>Existing Repository Foundations Reused:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/SegalWilsonGr24.lean</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">DeterminantBundle.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">UP-1</span></code> axiom-free <code class="docutils literal notranslate"><span class="pre">finiteRankDet</span></code> and <code class="docutils literal notranslate"><span class="pre">gl2ResAlg</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SolitonBus.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">co2CarbonateChi3CphaseLength</span></code>, Stage 3 semi-Dirac soliton bus)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumCausalInference.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/DFT.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/LayerGroups.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/{cannon_mask_cad.rs,sato_grassmannian.rs,dft_plabic_vrc.rs,quantum_causal_inference.rs,slavnov_dpp.rs,ebr_benchmark.rs,layer_groups.rs}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/SolitonBus_SemiDirac_CROW_StarVia_RDMA_QRAM.kicad_vol</span></code></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="chat-code-patches-extraction-audit-epistemic-boundaries">
+<span id="1-chat-code-patches-extraction-audit--epistemic-boundaries"></span><h2>1. <code class="docutils literal notranslate"><span class="pre">/chat-code-patches</span></code> Extraction Audit &amp; Epistemic Boundaries<a class="headerlink" href="#chat-code-patches-extraction-audit-epistemic-boundaries" title="Link to this heading">¶</a></h2>
+<p>Running <code class="docutils literal notranslate"><span class="pre">tools/extract_chat_code_blocks.py</span> <span class="pre">extract</span></code> on both chats yielded <strong>84 fenced code blocks</strong> (Lean 4, Rust, Python, WGSL, TypeScript/TSX, Lisp/KiCad, YAML-LD, Makefile, Bash, Markdown, JSON, TOML) and <strong>0 unified-diff (<code class="docutils literal notranslate"><span class="pre">diff</span></code>/<code class="docutils literal notranslate"><span class="pre">patch</span></code>) blocks</strong>. Per <code class="docutils literal notranslate"><span class="pre">/chat-code-patches</span></code> policy, no <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">apply</span></code> was executed and no raw snippet blocks were blindly copied into target files. Instead, every planned artifact is organized below into falsifiable, test-gated workstreams.</p>
+<section id="epistemic-signals-pending-boundaries">
+<span id="11-epistemic--signalspending-boundaries"></span><h3>1.1 Epistemic &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Boundaries<a class="headerlink" href="#epistemic-signals-pending-boundaries" title="Link to this heading">¶</a></h3>
+<p>Following the repository’s <code class="docutils literal notranslate"><span class="pre">signals-evidence-modeling</span></code> discipline, verified Lean 4 theorems and deterministic numerical check figures prove only the algebraic and algorithmic consequences of their supplied model parameters. They do <strong>not</strong> validate physical hardware or wet-lab biology on their own:</p>
+<ol class="arabic simple">
+<li><p><strong>Part A — Quantum Tautochrone Soliton Bus (<code class="docutils literal notranslate"><span class="pre">TSB</span></code>):</strong></p>
+<ul class="simple">
+<li><p><strong>Verified / Machine-Checkable:</strong> Quarter-period harmonic phase lock (<span class="math notranslate nohighlight">\(e^{-i\omega T_{\mathrm{arr}}} = -i\)</span>), restricted loop-algebra closure (<code class="docutils literal notranslate"><span class="pre">gl2ResAlg</span></code>), axiom-free <code class="docutils literal notranslate"><span class="pre">UP-1</span></code> <code class="docutils literal notranslate"><span class="pre">finiteRankDet</span></code> conjugation invariance, first-order quartic semi-Dirac arrival-time cancellation (<span class="math notranslate nohighlight">\(\lambda_4 = -\frac{1}{2}\alpha_4 m_x^{*4}\omega^4\)</span>), exact algebraic <span class="math notranslate nohighlight">\(5\times\)</span> <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-carbonate XPM power-compression ratio (<code class="docutils literal notranslate"><span class="pre">co2CarbonateChi3CphaseLength</span></code> bridge), second-order residual jitter inequality (<span class="math notranslate nohighlight">\(\delta T_{\mathrm{res}} &lt; 15\text{ fs} &lt; \frac{1}{2000}\tau_{\mathrm{CdGM}}\)</span>), CAD DRC/CBOM schema checks, and GPU-vs-CPU BPM numerical parity.</p></li>
+<li><p><strong>Pending Hardware Gates (must remain in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Physical realization of etch-free RTG <span class="math notranslate nohighlight">\(20\,\mu\text{eV}\)</span> CdGM vortex mini-gaps, measured <span class="math notranslate nohighlight">\(5\times\chi^{(3)}\)</span> <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-carbonate Kerr enhancement, <span class="math notranslate nohighlight">\(532\text{ nm}\)</span> LCS quartic strain calibration, physical MZM / <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> parafermion braiding fidelity (<span class="math notranslate nohighlight">\(F &gt; 0.99\)</span>), and thermal/sp<span class="math notranslate nohighlight">\(^3\)</span>-hazard wafer metrology (<span class="math notranslate nohighlight">\(105.47\text{ mW} &lt; 110\text{ mW}\)</span>).</p></li>
+</ul>
+</li>
+<li><p><strong>Part B — Quantum Biological Simulation (<code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code>):</strong></p>
+<ul class="simple">
+<li><p><strong>Verified / Machine-Checkable:</strong> Exact Klein quadric preservation under <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Lüders–Jeffrey conditioning (<code class="docutils literal notranslate"><span class="pre">JeffreyKleinQuadric.lean</span></code>), generalized <span class="math notranslate nohighlight">\((k,n)\)</span> three-term Grassmann–Plücker preservation (<code class="docutils literal notranslate"><span class="pre">JeffreyPluckerGeneral.lean</span></code>), deterministic numerical invariants across <code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code> (Stiefel orthogonality, Plücker residuals <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>, QCI-OSID Zero-One Law jump at <span class="math notranslate nohighlight">\(m = k\)</span>, exact AKNS <span class="math notranslate nohighlight">\(L^2\)</span> norm <span class="math notranslate nohighlight">\(4(\eta_1 + \eta_2)\)</span>, strong-coupling cooperativity <span class="math notranslate nohighlight">\(C\)</span>, Boltzmann-to-Hill occupancy coupling, and 80 layer-group orbifold equivariance).</p></li>
+<li><p><strong>Pending Experimental / Clinical Gates (must remain in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Wet-lab CRISPRi / Perturb-seq validation, causal ground-truth verification on biological scRNA-seq datasets (beyond observational <code class="docutils literal notranslate"><span class="pre">QuantumGRN</span></code> Pearson residuals), ab initio solvent/entropic calibration for Zif268–5mCpG <span class="math notranslate nohighlight">\(\Delta\Delta G_{\mathrm{bind}}\)</span>, closed-loop Landauer/bath calorimetry for any biological Mpemba entropy-siphoning claim, and clinical/diagnostic amyloid biosensor or IDP condensate claims.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="workspace-path-alignment-notes">
+<span id="12-workspace-path-alignment-notes"></span><h3>1.2 Workspace Path Alignment Notes<a class="headerlink" href="#workspace-path-alignment-notes" title="Link to this heading">¶</a></h3>
+<p>Neither <code class="docutils literal notranslate"><span class="pre">runtests.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">web/</span></code>, nor <code class="docutils literal notranslate"><span class="pre">scripts/</span></code> currently exists at the repository root. During implementation, keep workspace layout clean and consistent with existing conventions:</p>
+<ul class="simple">
+<li><p>Lean 4 modules live under <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/</span></code> (for Part A <code class="docutils literal notranslate"><span class="pre">MetaplecticTautochrone</span></code>) and <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio/</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code> umbrella <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio.lean</span></code> for Part B biological applications), with tests in <code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> nodes in <code class="docutils literal notranslate"><span class="pre">src/signals/SignalsPending.lean</span></code>.</p></li>
+<li><p>Rust/PyO3 modules live under <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/</span></code> (Part A) and a dedicated <code class="docutils literal notranslate"><span class="pre">bio</span></code> submodule <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/</span></code> (<code class="docutils literal notranslate"><span class="pre">pub</span> <span class="pre">mod</span> <span class="pre">bio;</span></code> in <code class="docutils literal notranslate"><span class="pre">src/lib.rs</span></code>, with integration tests in <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/tests/</span></code>).</p></li>
+<li><p>Python modules live under <code class="docutils literal notranslate"><span class="pre">sustainablefactory/</span></code> (Part A BPM/CAD) and a dedicated <code class="docutils literal notranslate"><span class="pre">bio</span></code> subpackage <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/</span></code> (Part B <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> engines &amp; provenance), with <code class="docutils literal notranslate"><span class="pre">pytest</span></code> suites under <code class="docutils literal notranslate"><span class="pre">tests/</span></code>.</p></li>
+<li><p>WebGPU shaders and React Three Fiber viewer components live under <code class="docutils literal notranslate"><span class="pre">web/shaders/</span></code> and <code class="docutils literal notranslate"><span class="pre">web/components/</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="part-a-quantum-tautochrone-soliton-bus-integration-tsb-1-through-tsb-6">
+<span id="2-part-a-quantum-tautochrone-soliton-bus-integration-tsb-1-through-tsb-6"></span><h2>2. Part A: Quantum Tautochrone Soliton Bus Integration (<code class="docutils literal notranslate"><span class="pre">TSB-1</span></code> through <code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>)<a class="headerlink" href="#part-a-quantum-tautochrone-soliton-bus-integration-tsb-1-through-tsb-6" title="Link to this heading">¶</a></h2>
+<p>Source: <code class="docutils literal notranslate"><span class="pre">data/chats/Quantum-Tautochrone-Soliton-Bus-Integration.md</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1–6247</span></code>, <code class="docutils literal notranslate"><span class="pre">55</span></code> extracted blocks).</p>
+<section id="tsb-1-lean-4-formalization-blueprint-annotations-regression-tests">
+<span id="tsb-1-lean-4-formalization-blueprint-annotations--regression-tests"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-1</span></code>: Lean 4 Formalization, Blueprint Annotations, &amp; Regression Tests<a class="headerlink" href="#tsb-1-lean-4-formalization-blueprint-annotations-regression-tests" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">001</span></code> (lines <code class="docutils literal notranslate"><span class="pre">97–197</span></code>), <code class="docutils literal notranslate"><span class="pre">005</span></code> (lines <code class="docutils literal notranslate"><span class="pre">697–736</span></code>), <code class="docutils literal notranslate"><span class="pre">047</span></code>–<code class="docutils literal notranslate"><span class="pre">049</span></code> (lines <code class="docutils literal notranslate"><span class="pre">5609–5883</span></code>), <code class="docutils literal notranslate"><span class="pre">051</span></code>–<code class="docutils literal notranslate"><span class="pre">052</span></code> (lines <code class="docutils literal notranslate"><span class="pre">5905–6019</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/MetaplecticTautochrone.lean</span></code> (new; imported in <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian.lean</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">MetaplecticTautochroneTests</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsPending.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">MetaplecticTautochroneBlueprint</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">TautochroneSolitonBusPendingBoundary</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Deliverables (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, zero custom axioms):</strong></p>
+<ol class="arabic simple">
+<li><p>Quarter-period focal phase lock: <code class="docutils literal notranslate"><span class="pre">tautochrone_focal_phase_eq_neg_I</span></code> (<span class="math notranslate nohighlight">\(e^{-i\omega T_{\mathrm{arr}}} = -i\)</span> at <span class="math notranslate nohighlight">\(T_{\mathrm{arr}} = \frac{\pi}{2\omega}\)</span>).</p></li>
+<li><p>Restricted loop algebra closure: <code class="docutils literal notranslate"><span class="pre">TautochroneGenerator.propagator_mem_gl2</span></code> in <code class="docutils literal notranslate"><span class="pre">gl2ResAlg</span></code>.</p></li>
+<li><p>Axiom-free <code class="docutils literal notranslate"><span class="pre">UP-1</span></code> determinant invariance: <code class="docutils literal notranslate"><span class="pre">finiteRankDet_tautochrone_conj_eq</span></code> on arbitrary infinite-dimensional Hilbert spaces.</p></li>
+<li><p>First-order semi-Dirac quartic non-parabolicity cancellation: <code class="docutils literal notranslate"><span class="pre">quarticTrimCoeff</span></code>, <code class="docutils literal notranslate"><span class="pre">semiDiracPerturbedFreq_eq_base_of_quarticTrim</span></code>, <code class="docutils literal notranslate"><span class="pre">semiDirac_tautochrone_arrival_time_invariant</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-carbonate <span class="math notranslate nohighlight">\(5\times\chi^{(3)}\)</span> XPM power compression for <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> parafermions: <code class="docutils literal notranslate"><span class="pre">cphaseLength</span></code>, <code class="docutils literal notranslate"><span class="pre">z6XpmControlPower</span></code>, <code class="docutils literal notranslate"><span class="pre">z6_phase_length_matches_cphaseLength</span></code>, <code class="docutils literal notranslate"><span class="pre">z6XpmControlPower_co2_carbonate_fivefold</span></code>, <code class="docutils literal notranslate"><span class="pre">z6XpmControlPower_co2_carbonate_lt</span></code>, plus definitional bridge <code class="docutils literal notranslate"><span class="pre">cphaseLength_eq_co2CarbonateChi3CphaseLength</span></code> and <code class="docutils literal notranslate"><span class="pre">z6_phase_length_matches_solitonBus_co2Carbonate</span></code> to <code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus.co2CarbonateChi3CphaseLength</span></code>.</p></li>
+<li><p>Second-order residual jitter vs. <span class="math notranslate nohighlight">\(32.9\text{ ps}\)</span> CdGM mini-gap (<code class="docutils literal notranslate"><span class="pre">ω₀</span> <span class="pre">=</span> <span class="pre">20</span> <span class="pre">μeV</span></code>): <code class="docutils literal notranslate"><span class="pre">secondOrderQuarticResidualJitter_lt_cdgmCoherenceTime</span></code> and concrete Stage 3 bound <code class="docutils literal notranslate"><span class="pre">stage3_semiDirac_residual_jitter_lt_cdgm_minigap</span></code> (<span class="math notranslate nohighlight">\(\delta T_{\mathrm{res}} &lt; 15\text{ fs}\)</span>, <span class="math notranslate nohighlight">\(2000\times \delta T_{\mathrm{res}} &lt; 32.9\text{ ps} &lt; \tau_{\mathrm{CdGM}}\)</span>).</p></li>
+<li><p>Five <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> nodes in <code class="docutils literal notranslate"><span class="pre">SignalsPending.lean</span></code> and regression examples in <code class="docutils literal notranslate"><span class="pre">SignalsTests.lean</span></code>.</p></li>
+</ol>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">src/signals</span> <span class="pre">&amp;&amp;</span> <span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals.SatoGrassmannian.MetaplecticTautochrone</span> <span class="pre">Signals.SatoGrassmannian.SegalWilsonGr24</span> <span class="pre">SignalsPending</span> <span class="pre">SignalsTests</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">signals_build</span></code>.</p></li>
+</ul>
+</section>
+<section id="tsb-2-rust-pyo3-solvers-stage-3-cad-eda-kicad-vol-cbom-yaml-ld-usdz-3d-export">
+<span id="tsb-2-rustpyo3-solvers-stage-3-cadeda-kicad_vol-cbom-yaml-ld--usdz-3d-export"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-2</span></code>: Rust/PyO3 Solvers, Stage 3 CAD/EDA, <code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code>, CBOM YAML-LD, &amp; USDZ 3D Export<a class="headerlink" href="#tsb-2-rust-pyo3-solvers-stage-3-cad-eda-kicad-vol-cbom-yaml-ld-usdz-3d-export" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">002</span></code> (lines <code class="docutils literal notranslate"><span class="pre">235–409</span></code>), <code class="docutils literal notranslate"><span class="pre">006</span></code> (lines <code class="docutils literal notranslate"><span class="pre">741–875</span></code>), <code class="docutils literal notranslate"><span class="pre">008</span></code>–<code class="docutils literal notranslate"><span class="pre">009</span></code> (lines <code class="docutils literal notranslate"><span class="pre">978–1096</span></code>), <code class="docutils literal notranslate"><span class="pre">011</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1224–1336</span></code>), <code class="docutils literal notranslate"><span class="pre">028</span></code>–<code class="docutils literal notranslate"><span class="pre">029</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3325–3508</span></code>), <code class="docutils literal notranslate"><span class="pre">037</span></code> (lines <code class="docutils literal notranslate"><span class="pre">4475–4510</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/Cargo.toml</span></code> (add <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>, <code class="docutils literal notranslate"><span class="pre">bytemuck</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">image-compare</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav-usdz</span></code> under appropriate feature/dev-dep gates)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/tautochrone_bus_bench.rs</span></code> (2-soliton arrival jitter collapse &amp; <code class="docutils literal notranslate"><span class="pre">finiteRankDet</span></code> stability benchmark)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/cannon_mask_cad.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">TautochroneWaistSpec</span></code> polygon taper, Klein gates, Stage 4 <span class="math notranslate nohighlight">\(C_8\)</span> star-via, DRC checks)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/tautochrone_usdz_export.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">oxideav-usdz</span></code> uncompressed <code class="docutils literal notranslate"><span class="pre">.usdz</span></code> exporter for Stage 3 taper + HSV-colored 3-petal OAM isosurface)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/sato_grassmannian.rs</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">lib.rs</span></code> (PyO3 bindings: <code class="docutils literal notranslate"><span class="pre">TautochroneWaistSpec</span></code>, <code class="docutils literal notranslate"><span class="pre">py_export_tautochrone_oam_usdz</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/SemiDirac_Tautochrone_FocalWaist_C8_Coupler.{gds,kicad_mod,kicad_vol,_CBOM.yaml-ld}</span></code> (<span class="math notranslate nohighlight">\(0\)</span> <span class="math notranslate nohighlight">\(sp^3\)</span> hazards, <span class="math notranslate nohighlight">\(105.47\text{ mW} &lt; 110\text{ mW}\)</span>, IOF/EMMO/PROV-O CBOM)</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals/numerical_adapter/Cargo.toml</span> <span class="pre">--release</span> <span class="pre">--lib</span></code> and <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals/numerical_adapter/Cargo.toml</span> <span class="pre">--release</span> <span class="pre">--features</span> <span class="pre">extension-module</span></code>.</p></li>
+</ul>
+</section>
+<section id="tsb-3-python-1-1-d-2-1-d-bpm-mathrm-co-2-carbonate-xpm-lindblad-fidelity-cad-suites">
+<span id="tsb-3-python-11d--21d-bpm--carbonate-xpm-lindblad-fidelity--cad-suites"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-3</span></code>: Python (1+1)D &amp; (2+1)D BPM, <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-Carbonate XPM, Lindblad Fidelity, &amp; CAD Suites<a class="headerlink" href="#tsb-3-python-1-1-d-2-1-d-bpm-mathrm-co-2-carbonate-xpm-lindblad-fidelity-cad-suites" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">003</span></code>–<code class="docutils literal notranslate"><span class="pre">004</span></code> (lines <code class="docutils literal notranslate"><span class="pre">412–675</span></code>), <code class="docutils literal notranslate"><span class="pre">007</span></code> (lines <code class="docutils literal notranslate"><span class="pre">883–969</span></code>), <code class="docutils literal notranslate"><span class="pre">010</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1115–1216</span></code>), <code class="docutils literal notranslate"><span class="pre">012</span></code>–<code class="docutils literal notranslate"><span class="pre">017</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1344–2263</span></code>), <code class="docutils literal notranslate"><span class="pre">022</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2985–3057</span></code>), <code class="docutils literal notranslate"><span class="pre">030</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3516–3634</span></code>), <code class="docutils literal notranslate"><span class="pre">038</span></code> (lines <code class="docutils literal notranslate"><span class="pre">4513–4554</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/tautochrone_focal_waist_cad.py</span></code> (Calma GDSII v6.0 + KiCAD v8 <code class="docutils literal notranslate"><span class="pre">.kicad_mod</span></code> generator)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bpm_tautochrone_waist.py</span></code> ((1+1)D quartic-compensated split-step Fourier BPM)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bpm_lindblad_braid.py</span></code> (BPM-coupled RK4 Lindblad master equation for MZM <span class="math notranslate nohighlight">\(d=2\)</span> &amp; <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> <span class="math notranslate nohighlight">\(d=6\)</span> gate fidelity, <span class="math notranslate nohighlight">\(F &gt; 0.99\)</span> at <span class="math notranslate nohighlight">\(D_{\mathrm{it}} = 10^{10}\text{ cm}^{-2}\text{eV}^{-1}\)</span>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bpm_tautochrone_oam_3d.py</span></code> ((2+1)D helical OAM BPM across <span class="math notranslate nohighlight">\(\ell \in [-24, +24]\)</span>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bpm_tautochrone_oam_superposition.py</span></code> ((2+1)D <span class="math notranslate nohighlight">\((\ell_1=1, \ell_2=4)\)</span> 3-petal interferometric phase-readout BPM)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bpm_tautochrone_xpm_calibration.py</span></code> (coupled signal + <span class="math notranslate nohighlight">\(\ell_{\mathrm{ctrl}}=4\)</span> control XPM solver verifying <span class="math notranslate nohighlight">\(5.0\times\)</span> power compression across <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> cycle)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/generate_tautochrone_golden.py</span></code> (generates <code class="docutils literal notranslate"><span class="pre">tests/golden/tautochrone_sig_out.{f32,png}</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/test_tautochrone_soliton_bus_integration.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bpm_tautochrone_oam_3d.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bpm_oam_superposition.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bpm_xpm_calibration.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_tautochrone_usdz_export.py</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_tautochrone_*.py</span> <span class="pre">tests/test_bpm_*.py</span></code> passes 100%.</p></li>
+</ul>
+</section>
+<section id="tsb-4-webgpu-wgsl-compute-shaders-subgroup-oam-reduction-r3f-viewer-vitest">
+<span id="tsb-4-webgpuwgsl-compute-shaders-subgroup-oam-reduction-r3f-viewer--vitest"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-4</span></code>: WebGPU/WGSL Compute Shaders, Subgroup OAM Reduction, R3F Viewer, &amp; Vitest<a class="headerlink" href="#tsb-4-webgpu-wgsl-compute-shaders-subgroup-oam-reduction-r3f-viewer-vitest" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">018</span></code>–<code class="docutils literal notranslate"><span class="pre">021</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2274–2975</span></code>), <code class="docutils literal notranslate"><span class="pre">033</span></code>–<code class="docutils literal notranslate"><span class="pre">034</span></code> (lines <code class="docutils literal notranslate"><span class="pre">4103–4209</span></code>), <code class="docutils literal notranslate"><span class="pre">039</span></code>–<code class="docutils literal notranslate"><span class="pre">041</span></code> (lines <code class="docutils literal notranslate"><span class="pre">4562–5305</span></code>), <code class="docutils literal notranslate"><span class="pre">045</span></code>–<code class="docutils literal notranslate"><span class="pre">046</span></code> (lines <code class="docutils literal notranslate"><span class="pre">5512–5601</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/shaders/tautochrone_fft_radix2.wgsl</span></code> (Radix-2 Stockham 2D FFT compute pass)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/shaders/tautochrone_bpm_step.wgsl</span></code> (Semi-Dirac kinetic half-step + coupled <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-carbonate XPM pass)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/shaders/tautochrone_oam_reduce.wgsl</span></code> (4th-order centered finite difference + two-level <code class="docutils literal notranslate"><span class="pre">subgroupAdd</span></code> reduction for <span class="math notranslate nohighlight">\(\langle \hat{L}_y \rangle\)</span> and total power with 512-byte partial readback)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/components/TautochroneBpmRunner.ts</span></code> (WebGPU host runner with <code class="docutils literal notranslate"><span class="pre">subgroups</span></code> feature detection, CPU fallback, and <code class="docutils literal notranslate"><span class="pre">THREE.DataTexture</span></code> packing)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/components/TautochroneOamViewer.tsx</span></code> (React Three Fiber interactive 3-petal waist viewer + live OAM HUD)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/components/__tests__/TautochroneBpmRunner.test.ts</span></code> (Vitest unit suite for texture packing and CPU OAM fallback)</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">naga</span> <span class="pre">--validate</span> <span class="pre">web/shaders/tautochrone_*.wgsl</span></code> (0 errors) and <code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">vitest</span> <span class="pre">run</span> <span class="pre">web/components/__tests__/TautochroneBpmRunner.test.ts</span></code>.</p></li>
+</ul>
+</section>
+<section id="tsb-5-offscreen-wgpu-mesa-lavapipe-visual-regression-subgroup-oam-tests">
+<span id="tsb-5-offscreen-wgpu--mesa-lavapipe-visual-regression--subgroup-oam-tests"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-5</span></code>: Offscreen <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + Mesa Lavapipe Visual-Regression &amp; Subgroup OAM Tests<a class="headerlink" href="#tsb-5-offscreen-wgpu-mesa-lavapipe-visual-regression-subgroup-oam-tests" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">031</span></code>–<code class="docutils literal notranslate"><span class="pre">032</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3640–4086</span></code>), <code class="docutils literal notranslate"><span class="pre">036</span></code> (lines <code class="docutils literal notranslate"><span class="pre">4296–4466</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/tests/wgpu_tautochrone_visual_regression.rs</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Acceptance criteria:</strong></p>
+<ul>
+<li><p>Runs headless under Mesa Lavapipe (<code class="docutils literal notranslate"><span class="pre">VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json</span></code>, <code class="docutils literal notranslate"><span class="pre">WGPU_BACKEND=vulkan</span></code>).</p></li>
+<li><p>Complex &amp; intensity rel-<span class="math notranslate nohighlight">\(L_2 &lt; 5 \times 10^{-3}\)</span> against <code class="docutils literal notranslate"><span class="pre">tests/golden/tautochrone_sig_out.f32</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">image-compare</span></code> hybrid SSIM <span class="math notranslate nohighlight">\(&gt; 0.995\)</span> against <code class="docutils literal notranslate"><span class="pre">tests/golden/tautochrone_sig_out.png</span></code>.</p></li>
+<li><p>On-GPU subgroup reduction matches reference <span class="math notranslate nohighlight">\(\langle \hat{L}_y \rangle \approx 2.5\)</span> within <span class="math notranslate nohighlight">\(\lvert\langle L_y \rangle_{\mathrm{gpu}} - \langle L_y \rangle_{\mathrm{ref}}\rvert &lt; 2 \times 10^{-3}\)</span>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="tsb-6-8-stage-build-ci-pipeline-paper-documentation">
+<span id="tsb-6-8-stage-buildci-pipeline--paper-documentation"></span><h3><code class="docutils literal notranslate"><span class="pre">TSB-6</span></code>: 8-Stage Build/CI Pipeline &amp; Paper Documentation<a class="headerlink" href="#tsb-6-8-stage-build-ci-pipeline-paper-documentation" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">023</span></code>–<code class="docutils literal notranslate"><span class="pre">027</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3064–3317</span></code>), <code class="docutils literal notranslate"><span class="pre">042</span></code> (lines <code class="docutils literal notranslate"><span class="pre">5313–5376</span></code>), <code class="docutils literal notranslate"><span class="pre">053</span></code>–<code class="docutils literal notranslate"><span class="pre">055</span></code> (lines <code class="docutils literal notranslate"><span class="pre">6026–6234</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Makefile</span></code> (<code class="docutils literal notranslate"><span class="pre">tautochrone_lean</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_wgsl</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_rust</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_pyo3</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_golden</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_pytest</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_vitest</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_lavapipe</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_all</span></code>, <code class="docutils literal notranslate"><span class="pre">tautochrone_fast</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">runtests.sh</span></code> (single-source-of-truth wrapper delegating to <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tautochrone_all</span></code> / <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tautochrone_fast</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/tautochrone-ci.yml</span></code> (Lean 4, <code class="docutils literal notranslate"><span class="pre">naga</span></code>, Rust/<code class="docutils literal notranslate"><span class="pre">maturin</span></code>, Python <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, Node 20 <code class="docutils literal notranslate"><span class="pre">vitest</span></code>, Mesa Lavapipe <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/grassmannian-quantum-tautochrone-soliton-bus-section.md</span></code> (MyST paper section + Mermaid diagram + artifact traceability matrix + JSON-LD provenance)</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tautochrone_all</span></code>, math/table hygiene audits (<code class="docutils literal notranslate"><span class="pre">0</span></code> findings), <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">html</span></code>, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="part-b-quantum-biological-simulation-bio-1-through-bio-7-benchmarks-bio-qci-01bio-qci-16">
+<span id="3-part-b-quantum-biological-simulation-bio-1-through-bio-7-benchmarks-bio-qci-01bio-qci-16"></span><h2>3. Part B: Quantum Biological Simulation (<code class="docutils literal notranslate"><span class="pre">BIO-1</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>, Benchmarks <code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)<a class="headerlink" href="#part-b-quantum-biological-simulation-bio-1-through-bio-7-benchmarks-bio-qci-01bio-qci-16" title="Link to this heading">¶</a></h2>
+<p>Source: <code class="docutils literal notranslate"><span class="pre">data/chats/Quantum-biological-simulation.md</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1–3328</span></code>, <code class="docutils literal notranslate"><span class="pre">29</span></code> extracted blocks).</p>
+<section id="master-benchmark-specification-matrix-bio-qci-01-through-bio-qci-16">
+<span id="31-master-benchmark-specification-matrix-bio-qci-01-through-bio-qci-16"></span><h3>3.1 Master Benchmark Specification Matrix (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code> through <code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code>)<a class="headerlink" href="#master-benchmark-specification-matrix-bio-qci-01-through-bio-qci-16" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>ID</p></th>
+<th class="head text-left"><p>Biological Target</p></th>
+<th class="head text-left"><p>Grassmannian / Mathematical Engine</p></th>
+<th class="head text-left"><p>Implementation Track</p></th>
+<th class="head text-left"><p>Primary Deterministic Check Figures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code></strong></p></td>
+<td class="text-left"><p>3-Gene Repressilator (<code class="docutils literal notranslate"><span class="pre">TetR</span></code>, <code class="docutils literal notranslate"><span class="pre">λcI</span></code>, <code class="docutils literal notranslate"><span class="pre">LacI</span></code>) + CRISPRi</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plabic VRC + RK4 Hill-ODE + Lüders–Jeffrey conditioning</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(|Q_4(W')| &lt; 10^{-12}\)</span>, <span class="math notranslate nohighlight">\(|W'W'^\dagger - I_2|_F &lt; 10^{-12}\)</span>, <span class="math notranslate nohighlight">\(p'_{\text{TetR}} = (1-\eta)p_{\text{TetR}}\)</span> (<span class="math notranslate nohighlight">\(\pm 10^{-9}\)</span>), <span class="math notranslate nohighlight">\([\text{TetR}]_{\text{pert}}/[\text{TetR}]_{\text{ctrl}} \in [0.15, 0.55]\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-02</span></code></strong></p></td>
+<td class="text-left"><p>One-Shot GRN Identification</p></td>
+<td class="text-left"><p>QCI-OSID Zero-One Law (rank-<span class="math notranslate nohighlight">\(k\)</span> Jacobian) + 6-Ch QFIM (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4g^{\mathrm{FS}}_{\mu\nu}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">identifiable</span> <span class="pre">==</span> <span class="pre">False</span></code> for <span class="math notranslate nohighlight">\(m &lt; k=4\)</span>, <code class="docutils literal notranslate"><span class="pre">True</span></code> for <span class="math notranslate nohighlight">\(m \ge 4\)</span>; rel-err <span class="math notranslate nohighlight">\(&gt; 0.20\)</span> (<span class="math notranslate nohighlight">\(m&lt;4\)</span>) and <span class="math notranslate nohighlight">\(&lt; 10^{-7}\)</span> (<span class="math notranslate nohighlight">\(m \ge 4\)</span>); QFIM symmetric PSD; <span class="math notranslate nohighlight">\(\sum w_c = 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code></strong></p></td>
+<td class="text-left"><p>Zif268–5mCpG Epigenetic TF–DNA Binding</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> + <code class="docutils literal notranslate"><span class="pre">MADNESS</span> <span class="pre">MRA-PNO</span></code> + <code class="docutils literal notranslate"><span class="pre">Tequila</span></code> UpCCGSD VQE</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Exact <span class="math notranslate nohighlight">\(0.0\text{ kcal/mol}\)</span> BSSE; <span class="math notranslate nohighlight">\(E_{\mathrm{VQE}} \le E_{\mathrm{HF}} + 10^{-6}\text{ Ha}\)</span>; <span class="math notranslate nohighlight">\(|\nabla_{\mathrm{Gr}}\mathcal{L}|_\infty &lt; 10^{-4}\text{ Ha}\)</span>; <span class="math notranslate nohighlight">\(|\Delta\Delta G_{\mathrm{bind}}| \in [0.2, 4.5]\text{ kcal/mol}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\beta\)</span>-Hairpin Quantum Mpemba Folding</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3,12)\)</span> GKSL Lindblad RK2 (<code class="docutils literal notranslate"><span class="pre">gksl_mpemba.wgsl</span></code>) + Givens <span class="math notranslate nohighlight">\(U_{\mathrm{siphon}}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(|\operatorname{Tr}(\rho)-1| &lt; 10^{-5}\)</span>; <span class="math notranslate nohighlight">\(|\rho - \rho^\dagger|_F &lt; 10^{-5}\)</span>; trap overlap <span class="math notranslate nohighlight">\(&lt; 0.15\times\)</span> baseline; Mpemba trace-distance crossover <span class="math notranslate nohighlight">\(\exists t^* &gt; 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-05</span></code></strong></p></td>
+<td class="text-left"><p>Davydov <span class="math notranslate nohighlight">\(\alpha\)</span>-Helix Amide-I <span class="math notranslate nohighlight">\(N\)</span>-Soliton</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(2,4)\)</span> 2-component AKNS Cauchy-Gram Hirota <span class="math notranslate nohighlight">\(\tau\)</span>-function</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Exact <span class="math notranslate nohighlight">\(L^2\)</span> norm <span class="math notranslate nohighlight">\(= 4(\eta_1 + \eta_2) = 4.8000\)</span> (<span class="math notranslate nohighlight">\(\pm 5\times 10^{-3}\)</span>); time invariance <span class="math notranslate nohighlight">\(&lt; 10^{-4}\)</span>; <span class="math notranslate nohighlight">\(|\tau(x,t)| \ge 1.0\)</span>; peak H-bond strain <span class="math notranslate nohighlight">\(\in [10^{-12}, 5\times 10^{-11}]\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code></strong></p></td>
+<td class="text-left"><p>Amyloid Cross-<span class="math notranslate nohighlight">\(\beta\)</span> Polariton Biosensor</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span> 6-mode moiré graphene polariton VSC (<span class="math notranslate nohighlight">\(1625\text{ cm}^{-1}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Stiefel error <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>; all 15 <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span> Plücker relations <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>; <span class="math notranslate nohighlight">\(C(0.25) = 4.033 \pm 10^{-3}\)</span>, <span class="math notranslate nohighlight">\(C(1.0) = 16.133 \pm 10^{-3}\)</span>; <span class="math notranslate nohighlight">\(\Delta\omega_R(1.0) \in [40, 50]\text{ cm}^{-1}\)</span>; <span class="math notranslate nohighlight">\(F_{f_\beta} &gt; 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-07</span></code></strong></p></td>
+<td class="text-left"><p>Single-Cell GRN Inference (<code class="docutils literal notranslate"><span class="pre">QuantumGRN</span></code> Parity)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span> + QCI-OSID + QFIM natural gradient)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Polynomial <span class="math notranslate nohighlight">\(\mathcal{O}(n^2 k)\)</span> scaling on <code class="docutils literal notranslate"><span class="pre">expr_matrix_pearsonresidual_*.txt</span></code>; Stiefel/Plücker invariants <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>; KL/edge parity with <code class="docutils literal notranslate"><span class="pre">qscGRN</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-08</span></code></strong></p></td>
+<td class="text-left"><p>Multiscale Epigenetic GRN Perturbation Bridge</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code> <span class="math notranslate nohighlight">\(\Delta\Delta G_{\mathrm{bind}} \to\)</span> Hill occupancy <span class="math notranslate nohighlight">\(\to\)</span> signed <code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> Jeffrey update</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-4</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Neutral control (<span class="math notranslate nohighlight">\(\Delta\Delta G = 0 \implies \rho_{\mathrm{occ}} = 1\)</span>, identity map); repelled TF (<span class="math notranslate nohighlight">\(\Delta\Delta G &gt; 0 \implies \rho_{\mathrm{occ}} &lt; 1\)</span>); methyl-reader (<span class="math notranslate nohighlight">\(\Delta\Delta G &lt; 0 \implies \rho_{\mathrm{occ}} &gt; 1\)</span>); PROV-O + EARL JSON-LD valid</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code></strong></p></td>
+<td class="text-left"><p>Non-Markovian Chromatin Hysteresis &amp; Pol II Pausing</p></td>
+<td class="text-left"><p>Time-Linear <code class="docutils literal notranslate"><span class="pre">G-GKBA</span></code> (Problem 04) on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{O}(T)\)</span> wall-clock scaling; exact Markovian limit as memory kernel <span class="math notranslate nohighlight">\(\tau_m \to 0\)</span>; Stiefel error <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-10</span></code></strong></p></td>
+<td class="text-left"><p>Combinatorial CRISPRi/a Perturb-Seq Panel Design</p></td>
+<td class="text-left"><p>Adaptive <code class="docutils literal notranslate"><span class="pre">G-EBR</span></code> + Slavnov DPP repulsion + QFIM transverse Hessian halting</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code></p></td>
+<td class="text-left"><p>Strictly higher submodular diversity vs. random/greedy; QFIM Hessian halting triggers near <span class="math notranslate nohighlight">\(m \approx k\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-11</span></code></strong></p></td>
+<td class="text-left"><p>Cell-Fate Bifurcation &amp; EMT Tipping-Point Detection</p></td>
+<td class="text-left"><p>Gauge-invariant non-Abelian Berry Curvature (<code class="docutils literal notranslate"><span class="pre">G-TBC</span></code>, Problem 05) on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(U(k)\)</span> gauge invariance under <span class="math notranslate nohighlight">\(W \mapsto UW\)</span>; peak <span class="math notranslate nohighlight">\(\operatorname{Tr}(\Omega)\)</span> aligns with saddle-point bifurcation (<span class="math notranslate nohighlight">\(\Delta t &lt; 0.05\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-12</span></code></strong></p></td>
+<td class="text-left"><p>Cellular Reprogramming Metabolic / ATP Cost Bounds</p></td>
+<td class="text-left"><p>Landauer–Bures geodesic length <span class="math notranslate nohighlight">\(\mathcal{L}_{\mathrm{FS}}\)</span> + DDF/NTGS spatial transcriptomics</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code></p></td>
+<td class="text-left"><p>Triangle inequality on <span class="math notranslate nohighlight">\(\mathcal{L}_{\mathrm{FS}}\)</span>; non-negative closed-loop entropy-siphoning accounting</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code></strong></p></td>
+<td class="text-left"><p>Knotted Proteins (<span class="math notranslate nohighlight">\(3_1\)</span> Trefoil) &amp; Slipknot Barriers</p></td>
+<td class="text-left"><p>Twistor-spinor / Hopf parameterization &amp; Plücker vortex-loop invariants on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code></p></td>
+<td class="text-left"><p>Gauss linking / writhe integer invariance under ambient isotopy; Klein quadric residual <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-14</span></code></strong></p></td>
+<td class="text-left"><p>Cross-<span class="math notranslate nohighlight">\(\beta\)</span> Amyloid Steric-Zipper Polymorphs</p></td>
+<td class="text-left"><p>8 Sawaya–Eisenberg classes on 80 crystallographic layer-group orbifolds of <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span> (<code class="docutils literal notranslate"><span class="pre">G-EBR</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p>Exact equivariance under layer-group generators; Stiefel &amp; Klein quadric <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>; energy ranking separates parallel vs. antiparallel <span class="math notranslate nohighlight">\(\beta\)</span>-sheets</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-15</span></code></strong></p></td>
+<td class="text-left"><p>IDP Liquid–Liquid Phase Separation &amp; Condensate Aging</p></td>
+<td class="text-left"><p>DDF shear-thickening hydrodynamics + 4D Normed Tensor Gaussian Splats (<code class="docutils literal notranslate"><span class="pre">NTGS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code></p></td>
+<td class="text-left"><p>Mass/volume conservation of 4D splat density; dilatant viscosity jump at sticker percolation threshold</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code></strong></p></td>
+<td class="text-left"><p>Cryptic Pockets, Excited Ensembles, &amp; Chaperonin Cages</p></td>
+<td class="text-left"><p>Adaptive <code class="docutils literal notranslate"><span class="pre">G-EBR</span></code> + Slavnov DPP + Metaplectic Tautochrone confinement + <code class="docutils literal notranslate"><span class="pre">G-IEP</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code></p></td>
+<td class="text-left"><p>Strictly higher pairwise RMSD / Fubini–Study diversity than unrepulsed sampling; QFIM Hessian halting convergence</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="bio-1-lean-4-formalization-signals-bio-of-ludersjeffrey-plucker-preservation-pending-contracts">
+<span id="bio-1-lean-4-formalization-signalsbio-of-lüdersjeffrey-plücker-preservation--pending-contracts"></span><h3><code class="docutils literal notranslate"><span class="pre">BIO-1</span></code>: Lean 4 Formalization (<code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code>) of Lüders–Jeffrey Plücker Preservation &amp; Pending Contracts<a class="headerlink" href="#bio-1-lean-4-formalization-signals-bio-of-ludersjeffrey-plucker-preservation-pending-contracts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">007</span></code> (lines <code class="docutils literal notranslate"><span class="pre">766–873</span></code>), <code class="docutils literal notranslate"><span class="pre">008</span></code> (lines <code class="docutils literal notranslate"><span class="pre">913–1042</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio.lean</span></code> (umbrella module imported in <code class="docutils literal notranslate"><span class="pre">src/signals/Signals.lean</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio/JeffreyKleinQuadric.lean</span></code> (new; namespace <code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio/JeffreyPluckerGeneral.lean</span></code> (new; namespace <code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">QuantumBiologicalSimulationPendingBoundary</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code> (regression examples for <code class="docutils literal notranslate"><span class="pre">Signals.Bio.JeffreyKleinQuadric</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.Bio.JeffreyPluckerGeneral</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Deliverables (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, zero custom axioms):</strong></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.Bio.JeffreyKleinQuadric</span></code>: <code class="docutils literal notranslate"><span class="pre">Frame24</span></code>, <code class="docutils literal notranslate"><span class="pre">plucker</span></code>, <code class="docutils literal notranslate"><span class="pre">kleinQuadricPoly</span></code>, <code class="docutils literal notranslate"><span class="pre">klein_quadric_identity</span></code>, <code class="docutils literal notranslate"><span class="pre">ludersJeffreyUpdate</span></code>, <code class="docutils literal notranslate"><span class="pre">plucker_ludersJeffrey_covariant</span></code>, <code class="docutils literal notranslate"><span class="pre">kleinQuadric_ludersJeffrey_homogeneous</span></code>, <code class="docutils literal notranslate"><span class="pre">ludersJeffrey_preserves_kleinQuadric</span></code>, <code class="docutils literal notranslate"><span class="pre">jeffreyWeights_prod_eq_alpha_beta_cubed</span></code>, plus Modified Gram–Schmidt invertibility (<span class="math notranslate nohighlight">\(\det G \ne 0\)</span>) so the projective Plücker point <span class="math notranslate nohighlight">\([W'] \in \mathbb{P}^5\)</span> is non-degenerate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.Bio.JeffreyPluckerGeneral</span></code>: arbitrary <span class="math notranslate nohighlight">\((k, n)\)</span> <code class="docutils literal notranslate"><span class="pre">Frame</span> <span class="pre">k</span> <span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">pluckerK</span></code>, <code class="docutils literal notranslate"><span class="pre">ludersJeffreyUpdateK</span></code>, <code class="docutils literal notranslate"><span class="pre">pluckerK_ludersJeffrey_covariant</span></code>, <span class="math notranslate nohighlight">\((k-2)\)</span>-core <code class="docutils literal notranslate"><span class="pre">prependTwo</span></code> three-term Grassmann–Plücker polynomial, homogeneous scaling theorem, and preservation theorem.</p></li>
+<li><p>Optional bridge lemma connecting <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> rank-<span class="math notranslate nohighlight">\(k\)</span> exact recovery (<span class="math notranslate nohighlight">\(m \ge k\)</span>, <span class="math notranslate nohighlight">\(\operatorname{range}(A^T) \subseteq \operatorname{range}(X)\)</span>) to <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code>.</p></li>
+</ol>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">signals_build</span></code> passes with zero errors and zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>.</p></li>
+</ul>
+</section>
+<section id="bio-2-core-rust-wasm-pyo3-bio-submodule-wgsl-biological-simulation-engines-bio-qci-01-02-04-06-14">
+<span id="bio-2-core-rustwasmpyo3-bio-submodule--wgsl-biological-simulation-engines-bio-qci-01-02-04-06-14"></span><h3><code class="docutils literal notranslate"><span class="pre">BIO-2</span></code>: Core Rust/WASM/PyO3 (<code class="docutils literal notranslate"><span class="pre">bio</span></code> Submodule) &amp; WGSL Biological Simulation Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>, <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>, <code class="docutils literal notranslate"><span class="pre">06</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)<a class="headerlink" href="#bio-2-core-rust-wasm-pyo3-bio-submodule-wgsl-biological-simulation-engines-bio-qci-01-02-04-06-14" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">001</span></code>–<code class="docutils literal notranslate"><span class="pre">002</span></code> (lines <code class="docutils literal notranslate"><span class="pre">123–433</span></code>), <code class="docutils literal notranslate"><span class="pre">005</span></code>–<code class="docutils literal notranslate"><span class="pre">006</span></code> (lines <code class="docutils literal notranslate"><span class="pre">587–733</span></code>), <code class="docutils literal notranslate"><span class="pre">009</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1144–1269</span></code>), <code class="docutils literal notranslate"><span class="pre">015</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1630–1808</span></code>), <code class="docutils literal notranslate"><span class="pre">028</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3038–3283</span></code>).</p></li>
+<li><p><strong>Target files (under <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/</span></code>):</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/bio/mod.rs</span></code> (submodule root registered via <code class="docutils literal notranslate"><span class="pre">pub</span> <span class="pre">mod</span> <span class="pre">bio;</span></code> in <code class="docutils literal notranslate"><span class="pre">src/lib.rs</span></code>, exposing PyO3 submodule/classes)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/bio/repressilator_plabic_vrc.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Gr24RepressilatorSim</span></code> + PyO3 wrapper, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/bio/qci_osid_grn.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">QciOsidGrnEngine</span></code>: rank-<span class="math notranslate nohighlight">\(k\)</span> recovery + 6-channel QFIM probe weights, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-02</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">web/shaders/gksl_mpemba.wgsl</span></code> + <code class="docutils literal notranslate"><span class="pre">src/bio/mpemba_optimizer.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">mpemba_hairpin_wgpu</span></code>: RK2 GKSL Lindblad propagator + Givens <span class="math notranslate nohighlight">\(U_{\text{siphon}}\)</span> spectral optimizer, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/bio/moire_polariton_biosensor.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code>: 6-mode <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span> amyloid VSC biosensor, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/bio/amyloid_orbifold_gebr.rs</span></code> (8 Sawaya–Eisenberg steric-zipper classes on 80 layer-group orbifolds of <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span>, reusing <code class="docutils literal notranslate"><span class="pre">crate::layer_groups</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-14</span></code>)</p></li>
+<li><p>Register <code class="docutils literal notranslate"><span class="pre">bio</span></code> PyO3 submodule (<code class="docutils literal notranslate"><span class="pre">signals_numerical_adapter.bio</span></code>) and classes in <code class="docutils literal notranslate"><span class="pre">src/lib.rs</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals/numerical_adapter/Cargo.toml</span> <span class="pre">--release</span></code>, <code class="docutils literal notranslate"><span class="pre">naga</span> <span class="pre">--validate</span> <span class="pre">web/shaders/gksl_mpemba.wgsl</span></code>, and <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--release</span> <span class="pre">--features</span> <span class="pre">extension-module</span></code>.</p></li>
+</ul>
+</section>
+<section id="bio-3-python-sustainablefactory-bio-multiscale-quantum-chemistry-davydov-akns-gr-qscgrn-engines-bio-qci-03-05-07-08">
+<span id="bio-3-python-sustainablefactorybio-multiscale-quantum-chemistry-davydov-akns--gr-qscgrn-engines-bio-qci-03-05-07-08"></span><h3><code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>: Python (<code class="docutils literal notranslate"><span class="pre">sustainablefactory.bio</span></code>) Multiscale Quantum Chemistry, Davydov AKNS, &amp; <code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> Engines (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>, <code class="docutils literal notranslate"><span class="pre">05</span></code>, <code class="docutils literal notranslate"><span class="pre">07</span></code>, <code class="docutils literal notranslate"><span class="pre">08</span></code>)<a class="headerlink" href="#bio-3-python-sustainablefactory-bio-multiscale-quantum-chemistry-davydov-akns-gr-qscgrn-engines-bio-qci-03-05-07-08" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">004</span></code> (lines <code class="docutils literal notranslate"><span class="pre">486–578</span></code>), <code class="docutils literal notranslate"><span class="pre">010</span></code>–<code class="docutils literal notranslate"><span class="pre">011</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1272–1382</span></code>), <code class="docutils literal notranslate"><span class="pre">018</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1940–2083</span></code>), <code class="docutils literal notranslate"><span class="pre">020</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2194–2320</span></code>), <code class="docutils literal notranslate"><span class="pre">022</span></code>–<code class="docutils literal notranslate"><span class="pre">023</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2400–2579</span></code>).</p></li>
+<li><p><strong>Target files (under <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/</span></code>):</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/__init__.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/qci_gxc_zif268_benchmark.py</span></code> (<code class="docutils literal notranslate"><span class="pre">Tequila</span></code> + <code class="docutils literal notranslate"><span class="pre">MADNESS</span> <span class="pre">MRA-PNO</span></code> Zif268–5mCpG active-site UpCCGSD VQE benchmark with synthetic 6e/6o fallback and 12e/12o MADNESS import, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/davydov_akns_sato.py</span></code> (<code class="docutils literal notranslate"><span class="pre">SatoAknsDavydovSolver</span></code>: <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(2,4)\)</span> 2-component AKNS <span class="math notranslate nohighlight">\(N\)</span>-soliton Hirota <span class="math notranslate nohighlight">\(\tau\)</span>-function, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-05</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/gr_qscgrn.py</span></code> (<code class="docutils literal notranslate"><span class="pre">GrQscGRN</span></code>: drop-in solver for <code class="docutils literal notranslate"><span class="pre">cailab-tamu/QuantumGRN</span></code> Pearson-residual scRNA-seq datasets, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-07</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/gr_qscgrn_epigenetic.py</span></code> (<code class="docutils literal notranslate"><span class="pre">EpigeneticGrQscGRN</span></code>: <span class="math notranslate nohighlight">\(\Delta\Delta G_{\mathrm{bind}} \to\)</span> Hill occupancy <span class="math notranslate nohighlight">\(\to\)</span> signed Lüders–Jeffrey conditioning for global and locus-specific CpG methylation, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-08</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/run_multiscale_epigenetic_grn.py</span></code> (3-stage end-to-end CLI with <code class="docutils literal notranslate"><span class="pre">--prov-out</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> CLI smoke run on synthetic NF-<span class="math notranslate nohighlight">\(\kappa\)</span>B / 7-gene dataset completes cleanly and produces deterministic JSON outputs.</p></li>
+</ul>
+</section>
+<section id="bio-4-w3c-prov-o-earl-json-ld-provenance-shacl-validation">
+<span id="bio-4-w3c-prov-o--earl-json-ld-provenance--shacl-validation"></span><h3><code class="docutils literal notranslate"><span class="pre">BIO-4</span></code>: W3C PROV-O + EARL JSON-LD Provenance &amp; SHACL Validation<a class="headerlink" href="#bio-4-w3c-prov-o-earl-json-ld-provenance-shacl-validation" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">024</span></code>–<code class="docutils literal notranslate"><span class="pre">027</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2599–2867</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/provenance_earl.py</span></code> (W3C PROV-O + EARL JSON-LD emitter wired into <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/run_multiscale_epigenetic_grn.py</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">schema/bio_qci_provenance_shapes.ttl</span></code> (W3C SHACL shapes validating emitted PROV-O + EARL graphs)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/test_provenance_earl.py</span></code> (schema + <code class="docutils literal notranslate"><span class="pre">pyshacl</span></code> validation of all 3 stages)</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_provenance_earl.py</span></code> passes with 0 SHACL violations.</p></li>
+</ul>
+</section>
+<section id="bio-5-parameterized-rstest-pytest-verification-suites-bio-qci-0108-14">
+<span id="bio-5-parameterized-rstest--pytest-verification-suites-bio-qci-0108-14"></span><h3><code class="docutils literal notranslate"><span class="pre">BIO-5</span></code>: Parameterized <code class="docutils literal notranslate"><span class="pre">rstest</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Verification Suites (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>–<code class="docutils literal notranslate"><span class="pre">08</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>)<a class="headerlink" href="#bio-5-parameterized-rstest-pytest-verification-suites-bio-qci-0108-14" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> Blocks <code class="docutils literal notranslate"><span class="pre">003</span></code> (lines <code class="docutils literal notranslate"><span class="pre">436–478</span></code>), <code class="docutils literal notranslate"><span class="pre">012</span></code>–<code class="docutils literal notranslate"><span class="pre">014</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1422–1600</span></code>), <code class="docutils literal notranslate"><span class="pre">016</span></code>–<code class="docutils literal notranslate"><span class="pre">017</span></code> (lines <code class="docutils literal notranslate"><span class="pre">1814–1901</span></code>), <code class="docutils literal notranslate"><span class="pre">019</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2094–2154</span></code>), <code class="docutils literal notranslate"><span class="pre">021</span></code> (lines <code class="docutils literal notranslate"><span class="pre">2331–2382</span></code>), <code class="docutils literal notranslate"><span class="pre">029</span></code> (lines <code class="docutils literal notranslate"><span class="pre">3289–3319</span></code>).</p></li>
+<li><p><strong>Target files:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/Cargo.toml</span></code> (<code class="docutils literal notranslate"><span class="pre">rstest</span> <span class="pre">=</span> <span class="pre">&quot;0.23&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">[dev-dependencies]</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/tests/bio_qci_check_figures.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>, <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/tests/bio_qci_06_check_figures.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/test_gr24_repressilator.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_suite.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_06.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_07_quantumgrn.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_08_epigenetic_bridge.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_bio_qci_14_amyloid_orbifold.py</span></code></p></li>
+<li><p>Optional Hypothesis property-based fuzz tests for arbitrary <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span> frames and multi-channel Jeffrey updates.</p></li>
+</ul>
+</li>
+<li><p><strong>Gate:</strong> Unified Rust + Python run (<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--release</span> <span class="pre">--tests</span></code> and <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_bio_qci_*.py</span> <span class="pre">tests/test_gr24_repressilator.py</span> <span class="pre">tests/test_provenance_earl.py</span></code>) passes 100%.</p></li>
+</ul>
+</section>
+<section id="bio-6-unification-driven-grn-extension-benchmarks-bio-qci-09bio-qci-12">
+<h3><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code>: Unification-Driven GRN Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-QCI-12</span></code>)<a class="headerlink" href="#bio-6-unification-driven-grn-extension-benchmarks-bio-qci-09bio-qci-12" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> <code class="docutils literal notranslate"><span class="pre">data/chats/Quantum-biological-simulation.md</span></code> lines <code class="docutils literal notranslate"><span class="pre">2875–2957</span></code>.</p></li>
+<li><p><strong>Deliverables:</strong></p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code> (Time-Linear <code class="docutils literal notranslate"><span class="pre">G-GKBA</span></code>):</strong> Extend <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/dft_plabic_vrc.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">G-GKBA</span></code>) to model non-Markovian chromatin hysteresis and RNA Pol II pausing in <code class="docutils literal notranslate"><span class="pre">Gr-qscGRN</span></code> with <span class="math notranslate nohighlight">\(\mathcal{O}(T)\)</span> scaling and exact Markovian limit recovery.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-10</span></code> (Adaptive <code class="docutils literal notranslate"><span class="pre">G-EBR</span></code> + Slavnov DPP):</strong> Reuse <code class="docutils literal notranslate"><span class="pre">src/slavnov_dpp.rs</span></code> and <code class="docutils literal notranslate"><span class="pre">src/ebr_benchmark.rs</span></code> for combinatorial multi-gene CRISPRi/a Perturb-seq panel selection with QFIM transverse Hessian halting.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-11</span></code> (Topological Berry Curvature <code class="docutils literal notranslate"><span class="pre">G-TBC</span></code>):</strong> Gauge-invariant non-Abelian Berry curvature <span class="math notranslate nohighlight">\(\Omega_{\mu\nu}\)</span> calculator on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span> detecting cell-fate bifurcations / EMT tipping points along single-cell trajectories.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-12</span></code> (Landauer–Bures Bounds &amp; DDF/NTGS Spatial Transcriptomics):</strong> Compute Fubini–Study / Bures–Wasserstein geodesic bounds <span class="math notranslate nohighlight">\(\mathcal{L}_{\mathrm{FS}}\)</span> on <code class="docutils literal notranslate"><span class="pre">EpigeneticGrQscGRN</span></code> reprogramming cocktails, coupled with DDF/NTGS spatial tissue fields.</p></li>
+</ol>
+</li>
+<li><p><strong>Gate:</strong> Parameterized <code class="docutils literal notranslate"><span class="pre">rstest</span></code> and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> check-figure suites plus W3C EARL reports for <code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code>–<code class="docutils literal notranslate"><span class="pre">12</span></code>.</p></li>
+</ul>
+</section>
+<section id="bio-7-unification-driven-protein-folding-extension-benchmarks-bio-qci-13-15-16">
+<h3><code class="docutils literal notranslate"><span class="pre">BIO-7</span></code>: Unification-Driven Protein-Folding Extension Benchmarks (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>)<a class="headerlink" href="#bio-7-unification-driven-protein-folding-extension-benchmarks-bio-qci-13-15-16" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Source provenance:</strong> <code class="docutils literal notranslate"><span class="pre">data/chats/Quantum-biological-simulation.md</span></code> lines <code class="docutils literal notranslate"><span class="pre">2959–3035</span></code>.</p></li>
+<li><p><strong>Deliverables:</strong></p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code> (Twistor-Spinor / Plücker Backbone Knotting):</strong> Map <span class="math notranslate nohighlight">\(C_\alpha\)</span> Frenet–Serret frames onto <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> and verify Gauss linking / writhe invariance on trefoil (<span class="math notranslate nohighlight">\(3_1\)</span>) vs. unknotted chains.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-15</span></code> (DDF Hydrodynamics + 4D <code class="docutils literal notranslate"><span class="pre">NTGS</span></code>):</strong> Couple DDF shear-thickening viscosity to 4D Normed Tensor Gaussian Splats (<code class="docutils literal notranslate"><span class="pre">orbital_splat.rs</span></code>) for IDP LLPS and viscoelastic condensate aging.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code> (Adaptive <code class="docutils literal notranslate"><span class="pre">G-EBR</span></code> + Slavnov DPP + Metaplectic Tautochrone Confinement + <code class="docutils literal notranslate"><span class="pre">G-IEP</span></code>):</strong> Reuse <code class="docutils literal notranslate"><span class="pre">slavnov_dpp.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">ebr_benchmark.rs</span></code>, and Part A’s <code class="docutils literal notranslate"><span class="pre">MetaplecticTautochrone</span></code> confining potential for cryptic-pocket ensemble discovery, GroEL/GroES chaperonin collapse-time modeling, and sparse restraint Hamiltonian reconstruction (<code class="docutils literal notranslate"><span class="pre">G-IEP</span></code>).</p></li>
+</ol>
+</li>
+<li><p><strong>Gate:</strong> Parameterized <code class="docutils literal notranslate"><span class="pre">rstest</span></code> and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> check-figure suites plus W3C EARL reports for <code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="cross-track-synergies-execution-order-commit-roadmap">
+<span id="4-cross-track-synergies-execution-order--commit-roadmap"></span><h2>4. Cross-Track Synergies, Execution Order, &amp; Commit Roadmap<a class="headerlink" href="#cross-track-synergies-execution-order-commit-roadmap" title="Link to this heading">¶</a></h2>
+<section id="direct-mathematical-infrastructure-bridges-between-part-a-and-part-b">
+<span id="41-direct-mathematical--infrastructure-bridges-between-part-a-and-part-b"></span><h3>4.1 Direct Mathematical &amp; Infrastructure Bridges Between Part A and Part B<a class="headerlink" href="#direct-mathematical-infrastructure-bridges-between-part-a-and-part-b" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Shared <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code> Core:</strong> Part A extends <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/</span></code> (<code class="docutils literal notranslate"><span class="pre">MetaplecticTautochrone.lean</span></code>) and Part B introduces <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Bio/</span></code> (<code class="docutils literal notranslate"><span class="pre">Bio.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">JeffreyKleinQuadric.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">JeffreyPluckerGeneral.lean</span></code>) on top of <code class="docutils literal notranslate"><span class="pre">SegalWilsonGr24.lean</span></code> and <code class="docutils literal notranslate"><span class="pre">DeterminantBundle.lean</span></code> with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code> and zero custom axioms.</p></li>
+<li><p><strong>Shared WebGPU / WGSL / Lavapipe Harness:</strong> Both Part A (<code class="docutils literal notranslate"><span class="pre">tautochrone_*.wgsl</span></code>) and Part B (<code class="docutils literal notranslate"><span class="pre">gksl_mpemba.wgsl</span></code>) share <code class="docutils literal notranslate"><span class="pre">naga</span> <span class="pre">--validate</span></code> static checks and offscreen Mesa Lavapipe <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> regression testing.</p></li>
+<li><p><strong>Metaplectic Tautochrone <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Chaperonin Folding Bridge:</strong> Part A’s isochronous harmonic/quartic-trimmed confinement directly feeds Part B’s <code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code> (Mpemba folding) and <code class="docutils literal notranslate"><span class="pre">BIO-QCI-16</span></code> (GroEL/GroES cavity confinement).</p></li>
+<li><p><strong>Unified Provenance:</strong> Part A emits IOF/EMMO/PROV-O CBOM YAML-LD (<code class="docutils literal notranslate"><span class="pre">_CBOM.yaml-ld</span></code>); Part B emits W3C PROV-O + EARL JSON-LD (<code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/provenance_earl.py</span></code>) with SHACL validation.</p></li>
+</ol>
+</section>
+<section id="recommended-commit-sequence">
+<span id="42-recommended-commit-sequence"></span><h3>4.2 Recommended Commit Sequence<a class="headerlink" href="#recommended-commit-sequence" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Order</p></th>
+<th class="head text-left"><p>Prefix &amp; Scope</p></th>
+<th class="head text-left"><p>Workstreams</p></th>
+<th class="head text-left"><p>Primary Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PRO:</span></code> Written implementation plan (this document + <code class="docutils literal notranslate"><span class="pre">plan-index.md</span></code> + <code class="docutils literal notranslate"><span class="pre">_toc.yml</span></code>)</p></td>
+<td class="text-left"><p>Plan</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">html</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH:</span></code> Lean 4 <code class="docutils literal notranslate"><span class="pre">MetaplecticTautochrone</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Bio</span></code> (<code class="docutils literal notranslate"><span class="pre">JeffreyKleinQuadric</span></code>, <code class="docutils literal notranslate"><span class="pre">JeffreyPluckerGeneral</span></code>), <code class="docutils literal notranslate"><span class="pre">SignalsPending</span></code>, <code class="docutils literal notranslate"><span class="pre">SignalsTests</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-1</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-1</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">signals_build</span></code> (0 <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, 0 custom axioms)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH:</span></code> Rust/PyO3 Soliton Bus CAD/bench/USDZ &amp; <code class="docutils literal notranslate"><span class="pre">bio</span></code> submodule (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-01</span></code>, <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>, <code class="docutils literal notranslate"><span class="pre">06</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>) engines</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-2</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-2</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--release</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--release</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH,TST:</span></code> Python BPM/XPM/Lindblad/CAD &amp; <code class="docutils literal notranslate"><span class="pre">sustainablefactory.bio</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>, <code class="docutils literal notranslate"><span class="pre">05</span></code>, <code class="docutils literal notranslate"><span class="pre">07</span></code>, <code class="docutils literal notranslate"><span class="pre">08</span></code>) + PROV-O/EARL suites</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-3</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-4</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-5</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span></code> + <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--release</span> <span class="pre">--tests</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>5</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH,TST:</span></code> WebGPU/WGSL shaders, R3F viewer, Vitest, &amp; Lavapipe offscreen visual regression</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-4</span></code>, <code class="docutils literal notranslate"><span class="pre">TSB-5</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">naga</span> <span class="pre">--validate</span></code>, <code class="docutils literal notranslate"><span class="pre">vitest</span></code>, Lavapipe <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> test</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>6</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH,TST:</span></code> Unification GRN (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-09</span></code>–<code class="docutils literal notranslate"><span class="pre">12</span></code>) &amp; Protein Folding (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-13</span></code>, <code class="docutils literal notranslate"><span class="pre">15</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>) benchmarks under <code class="docutils literal notranslate"><span class="pre">bio</span></code> submodules</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BIO-6</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-7</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">rstest</span></code> + <code class="docutils literal notranslate"><span class="pre">pytest</span></code> + SHACL/EARL reports</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>7</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">BLD,DOC:</span></code> 8-stage <code class="docutils literal notranslate"><span class="pre">Makefile</span></code>, <code class="docutils literal notranslate"><span class="pre">runtests.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">.github/workflows/tautochrone-ci.yml</span></code>, &amp; companion MyST paper sections</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-6</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tautochrone_all</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">html</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>8</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ENH,TST,DOC:</span></code> Phase 7 Cross-Track Unification: Rust/PyO3 <code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code> (<code class="docutils literal notranslate"><span class="pre">O(n^2</span> <span class="pre">k)</span></code>), <code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code> HDF5 (<code class="docutils literal notranslate"><span class="pre">hdf5-pure</span></code>) + Vortex/Arrow I/O, <code class="docutils literal notranslate"><span class="pre">gksl_mpemba.wgsl</span></code> Metaplectic Tautochrone chaperonin coupling, <code class="docutils literal notranslate"><span class="pre">BioQciComputationalVerificationCertificate</span></code> in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>, &amp; 80 Layer-Group / <code class="docutils literal notranslate"><span class="pre">Tequila</span></code> / <code class="docutils literal notranslate"><span class="pre">Signals</span></code> reuse matrix</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TSB-7</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-8</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-11</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals.Pending</span></code>, <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--features</span> <span class="pre">&quot;hdf5</span> <span class="pre">vortex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--release</span> <span class="pre">--features</span> <span class="pre">&quot;extension-module</span> <span class="pre">hdf5</span> <span class="pre">vortex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, <code class="docutils literal notranslate"><span class="pre">vitest</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="phase-7-cross-track-unification-layer-groups-tequila-signals-reuse-native-i-o-tsb-7-bio-8bio-11">
+<span id="phase-7-cross-track-unification-layer-groups-tequilasignals-reuse--native-io-tsb-7-bio-8bio-11"></span><h2>Phase 7: Cross-Track Unification, Layer Groups, <code class="docutils literal notranslate"><span class="pre">Tequila</span></code>/<code class="docutils literal notranslate"><span class="pre">Signals</span></code> Reuse, &amp; Native I/O (<code class="docutils literal notranslate"><span class="pre">TSB-7</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-8</span></code>–<code class="docutils literal notranslate"><span class="pre">BIO-11</span></code>)<a class="headerlink" href="#phase-7-cross-track-unification-layer-groups-tequila-signals-reuse-native-i-o-tsb-7-bio-8bio-11" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-8</span></code> (Native Rust/PyO3 <code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">EpigeneticGrQscGRN</span></code>):</strong> Implemented in <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/gr_qscgrn.rs</span></code> using exact low-rank factored <span class="math notranslate nohighlight">\(P_{\mathrm{sub}} = W^\top W\)</span> QFIM updates (<code class="docutils literal notranslate"><span class="pre">O(n^2</span> <span class="pre">k)</span></code>), achieving <code class="docutils literal notranslate"><span class="pre">5.39</span> <span class="pre">ms</span></code> on the real 28,208-cell <code class="docutils literal notranslate"><span class="pre">QuantumGRN</span></code> dataset and <code class="docutils literal notranslate"><span class="pre">10×–21×</span></code> speedup over NumPy up to <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">1,000</span></code> genes (<code class="docutils literal notranslate"><span class="pre">528.35</span> <span class="pre">ms</span></code>, Stiefel error <code class="docutils literal notranslate"><span class="pre">9.28e-16</span></code>), verified by <code class="docutils literal notranslate"><span class="pre">rstest</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/test_rust_gr_qscgrn_and_madness_io.py</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-9</span></code> (Live <code class="docutils literal notranslate"><span class="pre">MADNESS</span> <span class="pre">MRA-PNO</span></code> HDF5 + Vortex/Arrow Tensor I/O for <code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code>):</strong> Implemented in <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/madness_pno_io.rs</span></code> (reusing <code class="docutils literal notranslate"><span class="pre">hdf5-pure</span></code>, <code class="docutils literal notranslate"><span class="pre">sha2</span></code>, and <code class="docutils literal notranslate"><span class="pre">vortex</span></code>/<code class="docutils literal notranslate"><span class="pre">vortex-arrow</span></code> from <code class="docutils literal notranslate"><span class="pre">jhtdb.rs</span></code>/<code class="docutils literal notranslate"><span class="pre">jhtdb_vortex_export.rs</span></code>) and <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/qci_gxc_zif268_benchmark.py</span></code>, with SHA-256 verification and round-trip <code class="docutils literal notranslate"><span class="pre">pytest</span></code> + <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code> coverage.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">TSB-7</span></code> (Coupled <code class="docutils literal notranslate"><span class="pre">MetaplecticTautochrone</span></code> Chaperonin Confinement in <code class="docutils literal notranslate"><span class="pre">gksl_mpemba.wgsl</span></code>):</strong> Coupled quartic-compensated tautochrone cavity potential and quarter-period collapse rate into <code class="docutils literal notranslate"><span class="pre">web/shaders/gksl_mpemba.wgsl</span></code> (fixing a trace-leakage defect on site 1), mirrored in <code class="docutils literal notranslate"><span class="pre">stepGkslMpembaTautochroneCpu</span></code> (<code class="docutils literal notranslate"><span class="pre">web/components/TautochroneBpmRunner.ts</span></code>) and verified in Vitest (<code class="docutils literal notranslate"><span class="pre">7/7</span></code>) and <code class="docutils literal notranslate"><span class="pre">tautochrone_golden_regression.rs</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-10</span></code> (Constructive Mathematical Discharge in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Added <code class="docutils literal notranslate"><span class="pre">BioQciComputationalVerificationCertificate.verified</span></code> to <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code>, linking <code class="docutils literal notranslate"><span class="pre">Signals.LayerGroups.eighty_layer_groups_family_partition</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Bio.ludersJeffrey_preserves_kleinQuadric</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.MetaplecticTautochrone.tautochrone_focal_phase_eq_neg_I</span></code>, and <code class="docutils literal notranslate"><span class="pre">InferenceThermodynamicCycleContract.closedCycle_secondLaw_bound</span></code>, while keeping the five empirical wet-lab/calorimetric/clinical gates explicitly Pending.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BIO-11</span></code> (Next-Wave <code class="docutils literal notranslate"><span class="pre">Signals</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Tequila</span></code> Deep Reuse Backlog):</strong> Wire <code class="docutils literal notranslate"><span class="pre">layer_groups.rs</span></code> exact orbit quotienting into <code class="docutils literal notranslate"><span class="pre">AmyloidOrbifoldGEBR</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-14</span></code>) and <code class="docutils literal notranslate"><span class="pre">MoirePolaritonGr26</span></code> (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-06</span></code>); replace proxy DPP in <code class="docutils literal notranslate"><span class="pre">BIO-QCI-10</span></code>/<code class="docutils literal notranslate"><span class="pre">16</span></code> with <code class="docutils literal notranslate"><span class="pre">slavnov_dpp.rs</span></code>; connect <code class="docutils literal notranslate"><span class="pre">multi_reference_noci.rs</span></code> + <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> to <code class="docutils literal notranslate"><span class="pre">BIO-QCI-03</span></code> stretched <span class="math notranslate nohighlight">\(\mathrm{Zn}^{2+}\)</span> active spaces; and attach <code class="docutils literal notranslate"><span class="pre">multi_array_imaging.rs</span></code> 2D PCA invariants to <code class="docutils literal notranslate"><span class="pre">BIO-QCI-15</span></code> condensate droplets and <code class="docutils literal notranslate"><span class="pre">TSB-4</span></code> beam-profile audits.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-cudaq-qec-algorithms-porting-plan-paper.html" title="Porting Grassmannian, Plabic VRC, and QCI-GXC Quantum Circuit &amp; Chemistry Simulators to NVIDIA CUDA-Q (cudaq-qec and cudaq-algorithms)" >previous</a></li>
+        <li><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

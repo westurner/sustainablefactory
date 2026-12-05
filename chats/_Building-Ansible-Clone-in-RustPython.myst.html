@@ -131,55 +131,55 @@
 </li>
 <li><a class="reference internal" href="#prompt-3">Prompt: 3</a></li>
 <li><a class="reference internal" href="#response-3">Response: 3</a><ul>
-<li><a class="reference internal" href="#the-ansiblers-workspace-architecture">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture</a></li>
-<li><a class="reference internal" href="#setting-the-gplv3-foundation">2. Setting the GPLv3 Foundation</a></li>
-<li><a class="reference internal" href="#the-module-utils-the-core-library">3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)</a></li>
-<li><a class="reference internal" href="#the-transit-payload-a-minimal-module">4. The Transit Payload: A Minimal Module</a></li>
+<li><a class="reference internal" href="#chat-heading-16">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-17">2. Setting the GPLv3 Foundation</a></li>
+<li><a class="reference internal" href="#chat-heading-18">3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)</a></li>
+<li><a class="reference internal" href="#chat-heading-19">4. The Transit Payload: A Minimal Module</a></li>
 <li><a class="reference internal" href="#the-new-execution-flow">The New Execution Flow</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-4">Prompt: 4</a></li>
 <li><a class="reference internal" href="#response-4">Response: 4</a></li>
-<li><a class="reference internal" href="#deconstructing-upstream-architectures">1. Deconstructing Upstream Architectures</a><ul>
-<li><a class="reference internal" href="#ansible-ansible-ansible-core-layout">Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout</a></li>
-<li><a class="reference internal" href="#molecule-ansible-molecule-layout">Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout</a></li>
+<li><a class="reference internal" href="#chat-heading-23">1. Deconstructing Upstream Architectures</a><ul>
+<li><a class="reference internal" href="#ansible-ansibleansible-core-layout">Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout</a></li>
+<li><a class="reference internal" href="#molecule-ansiblemolecule-layout">Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#target-workspace-layout-for-ansiblers">2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code></a></li>
-<li><a class="reference internal" href="#deep-dive-into-root-configuration-files">3. Deep Dive into Root Configuration Files</a><ul>
-<li><a class="reference internal" href="#pyproject-toml"><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></a></li>
-<li><a class="reference internal" href="#root-cargo-toml">Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-26">2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-27">3. Deep Dive into Root Configuration Files</a><ul>
+<li><a class="reference internal" href="#pyprojecttoml"><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></a></li>
+<li><a class="reference internal" href="#root-cargotoml">Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#architectural-boundaries">4. Architectural Boundaries</a><ul>
+<li><a class="reference internal" href="#chat-heading-30">4. Architectural Boundaries</a><ul>
 <li><a class="reference internal" href="#why-split-ansiblers-engine-from-ansiblers-bindings">Why split <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> from <code class="docutils literal notranslate"><span class="pre">ansiblers-bindings</span></code>?</a></li>
 <li><a class="reference internal" href="#handling-the-molecule-driver-lifecycle">Handling the Molecule Driver Lifecycle</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-5">Prompt: 5</a></li>
 <li><a class="reference internal" href="#response-5">Response: 5</a><ul>
-<li><a class="reference internal" href="#the-build-rs-orchestrator">The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator</a></li>
+<li><a class="reference internal" href="#the-buildrs-orchestrator">The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator</a></li>
 <li><a class="reference internal" href="#how-the-engine-handles-the-dual-target-strategy">How the Engine Handles the Dual-Target Strategy</a></li>
 <li><a class="reference internal" href="#the-next-step">The Next Step</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-6">Prompt: 6</a></li>
 <li><a class="reference internal" href="#response-6">Response: 6</a><ul>
-<li><a class="reference internal" href="#the-transport-plugin-trait">1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait</a></li>
-<li><a class="reference internal" href="#the-webrtc-zero-trust-transport-plugin">2. The WebRTC Zero-Trust Transport Plugin</a><ul>
+<li><a class="reference internal" href="#chat-heading-40">1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait</a></li>
+<li><a class="reference internal" href="#chat-heading-41">2. The WebRTC Zero-Trust Transport Plugin</a><ul>
 <li><a class="reference internal" href="#a-the-post-quantum-handshake">A. The Post-Quantum Handshake</a></li>
 <li><a class="reference internal" href="#b-identity-and-did-authorization">B. Identity and DID Authorization</a></li>
 <li><a class="reference internal" href="#c-payload-signing-and-non-repudiation">C. Payload Signing and Non-Repudiation</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#exposing-the-plugins-to-python">3. Exposing the Plugins to Python</a></li>
+<li><a class="reference internal" href="#chat-heading-45">3. Exposing the Plugins to Python</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-7">Prompt: 7</a></li>
 <li><a class="reference internal" href="#response-7">Response: 7</a><ul>
 <li><a class="reference internal" href="#the-signaling-architecture">The Signaling Architecture</a><ul>
-<li><a class="reference internal" href="#the-external-signaling-provider">1. The External Signaling Provider</a></li>
-<li><a class="reference internal" href="#the-embedded-masterless-signaling-mesh">2. The Embedded “Masterless” Signaling Mesh</a></li>
+<li><a class="reference internal" href="#chat-heading-49">1. The External Signaling Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-50">2. The Embedded “Masterless” Signaling Mesh</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#execution-flow-in-python">Execution Flow in Python</a></li>
@@ -187,17 +187,17 @@
 </li>
 <li><a class="reference internal" href="#prompt-8">Prompt: 8</a></li>
 <li><a class="reference internal" href="#response-8">Response: 8</a><ul>
-<li><a class="reference internal" href="#the-cli-surface-area-python">1. The CLI Surface Area (Python)</a></li>
-<li><a class="reference internal" href="#the-playbook-ast-schema-rust">2. The Playbook AST Schema (Rust)</a></li>
-<li><a class="reference internal" href="#the-context-variable-precedence-engine">3. The Context &amp; Variable Precedence Engine</a></li>
+<li><a class="reference internal" href="#chat-heading-54">1. The CLI Surface Area (Python)</a></li>
+<li><a class="reference internal" href="#chat-heading-55">2. The Playbook AST Schema (Rust)</a></li>
+<li><a class="reference internal" href="#chat-heading-56">3. The Context &amp; Variable Precedence Engine</a></li>
 <li><a class="reference internal" href="#next-steps-for-the-compatibility-layer">Next Steps for the Compatibility Layer</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-9">Prompt: 9</a></li>
 <li><a class="reference internal" href="#response-9">Response: 9</a><ul>
-<li><a class="reference internal" href="#the-ansiblers-build-generator">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator</a></li>
-<li><a class="reference internal" href="#the-c2w-container-to-wasm-pipeline">2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline</a></li>
-<li><a class="reference internal" href="#integration-with-repo2jupyter-and-repo2jupyterlite">3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code></a><ul>
+<li><a class="reference internal" href="#chat-heading-60">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator</a></li>
+<li><a class="reference internal" href="#chat-heading-61">2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline</a></li>
+<li><a class="reference internal" href="#chat-heading-62">3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code></a><ul>
 <li><a class="reference internal" href="#the-jupyterlite-edge">The JupyterLite Edge</a></li>
 </ul>
 </li>
@@ -205,25 +205,25 @@
 </li>
 <li><a class="reference internal" href="#prompt-10">Prompt: 10</a></li>
 <li><a class="reference internal" href="#response-10">Response: 10</a><ul>
-<li><a class="reference internal" href="#the-bubblewrap-architecture">1. The Bubblewrap Architecture</a></li>
-<li><a class="reference internal" href="#the-rust-executor-implementation">2. The Rust Executor Implementation</a></li>
-<li><a class="reference internal" href="#handling-preview-mode-vs-diff-output">3. Handling Preview Mode vs. Diff Output</a></li>
+<li><a class="reference internal" href="#chat-heading-66">1. The Bubblewrap Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-67">2. The Rust Executor Implementation</a></li>
+<li><a class="reference internal" href="#chat-heading-68">3. Handling Preview Mode vs. Diff Output</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-11">Prompt: 11</a></li>
 <li><a class="reference internal" href="#response-11">Response: 11</a><ul>
 <li><a class="reference internal" href="#the-kernel-reality-unprivileged-overlayfs">The Kernel Reality: Unprivileged OverlayFS</a></li>
 <li><a class="reference internal" href="#architecture-1-the-pure-rust-micro-runtime-bypassing-bwrap">Architecture 1: The Pure Rust “Micro-Runtime” (Bypassing bwrap)</a></li>
-<li><a class="reference internal" href="#architecture-2-rootless-oci-e-g-crun">Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)</a></li>
+<li><a class="reference internal" href="#architecture-2-rootless-oci-eg-crun">Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)</a></li>
 <li><a class="reference internal" href="#the-verdict">The Verdict</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-12">Prompt: 12</a></li>
 <li><a class="reference internal" href="#response-12">Response: 12</a><ul>
-<li><a class="reference internal" href="#the-zero-extraction-payload-via-artifact-fs">1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)</a></li>
-<li><a class="reference internal" href="#priority-1-the-podman-execution-provider">2. Priority 1: The Podman Execution Provider</a></li>
-<li><a class="reference internal" href="#priority-2-the-crun-fallback-provider">3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider</a></li>
-<li><a class="reference internal" href="#test-parametrization-molecule-clone">4. Test Parametrization (Molecule Clone)</a></li>
+<li><a class="reference internal" href="#chat-heading-77">1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)</a></li>
+<li><a class="reference internal" href="#chat-heading-78">2. Priority 1: The Podman Execution Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-79">3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-80">4. Test Parametrization (Molecule Clone)</a></li>
 </ul>
 </li>
 </ul>
@@ -291,55 +291,55 @@
 </li>
 <li><a class="reference internal" href="#prompt-3">Prompt: 3</a></li>
 <li><a class="reference internal" href="#response-3">Response: 3</a><ul>
-<li><a class="reference internal" href="#the-ansiblers-workspace-architecture">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture</a></li>
-<li><a class="reference internal" href="#setting-the-gplv3-foundation">2. Setting the GPLv3 Foundation</a></li>
-<li><a class="reference internal" href="#the-module-utils-the-core-library">3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)</a></li>
-<li><a class="reference internal" href="#the-transit-payload-a-minimal-module">4. The Transit Payload: A Minimal Module</a></li>
+<li><a class="reference internal" href="#chat-heading-16">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-17">2. Setting the GPLv3 Foundation</a></li>
+<li><a class="reference internal" href="#chat-heading-18">3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)</a></li>
+<li><a class="reference internal" href="#chat-heading-19">4. The Transit Payload: A Minimal Module</a></li>
 <li><a class="reference internal" href="#the-new-execution-flow">The New Execution Flow</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-4">Prompt: 4</a></li>
 <li><a class="reference internal" href="#response-4">Response: 4</a></li>
-<li><a class="reference internal" href="#deconstructing-upstream-architectures">1. Deconstructing Upstream Architectures</a><ul>
-<li><a class="reference internal" href="#ansible-ansible-ansible-core-layout">Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout</a></li>
-<li><a class="reference internal" href="#molecule-ansible-molecule-layout">Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout</a></li>
+<li><a class="reference internal" href="#chat-heading-23">1. Deconstructing Upstream Architectures</a><ul>
+<li><a class="reference internal" href="#ansible-ansibleansible-core-layout">Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout</a></li>
+<li><a class="reference internal" href="#molecule-ansiblemolecule-layout">Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#target-workspace-layout-for-ansiblers">2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code></a></li>
-<li><a class="reference internal" href="#deep-dive-into-root-configuration-files">3. Deep Dive into Root Configuration Files</a><ul>
-<li><a class="reference internal" href="#pyproject-toml"><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></a></li>
-<li><a class="reference internal" href="#root-cargo-toml">Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-26">2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code></a></li>
+<li><a class="reference internal" href="#chat-heading-27">3. Deep Dive into Root Configuration Files</a><ul>
+<li><a class="reference internal" href="#pyprojecttoml"><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></a></li>
+<li><a class="reference internal" href="#root-cargotoml">Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#architectural-boundaries">4. Architectural Boundaries</a><ul>
+<li><a class="reference internal" href="#chat-heading-30">4. Architectural Boundaries</a><ul>
 <li><a class="reference internal" href="#why-split-ansiblers-engine-from-ansiblers-bindings">Why split <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> from <code class="docutils literal notranslate"><span class="pre">ansiblers-bindings</span></code>?</a></li>
 <li><a class="reference internal" href="#handling-the-molecule-driver-lifecycle">Handling the Molecule Driver Lifecycle</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-5">Prompt: 5</a></li>
 <li><a class="reference internal" href="#response-5">Response: 5</a><ul>
-<li><a class="reference internal" href="#the-build-rs-orchestrator">The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator</a></li>
+<li><a class="reference internal" href="#the-buildrs-orchestrator">The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator</a></li>
 <li><a class="reference internal" href="#how-the-engine-handles-the-dual-target-strategy">How the Engine Handles the Dual-Target Strategy</a></li>
 <li><a class="reference internal" href="#the-next-step">The Next Step</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-6">Prompt: 6</a></li>
 <li><a class="reference internal" href="#response-6">Response: 6</a><ul>
-<li><a class="reference internal" href="#the-transport-plugin-trait">1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait</a></li>
-<li><a class="reference internal" href="#the-webrtc-zero-trust-transport-plugin">2. The WebRTC Zero-Trust Transport Plugin</a><ul>
+<li><a class="reference internal" href="#chat-heading-40">1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait</a></li>
+<li><a class="reference internal" href="#chat-heading-41">2. The WebRTC Zero-Trust Transport Plugin</a><ul>
 <li><a class="reference internal" href="#a-the-post-quantum-handshake">A. The Post-Quantum Handshake</a></li>
 <li><a class="reference internal" href="#b-identity-and-did-authorization">B. Identity and DID Authorization</a></li>
 <li><a class="reference internal" href="#c-payload-signing-and-non-repudiation">C. Payload Signing and Non-Repudiation</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#exposing-the-plugins-to-python">3. Exposing the Plugins to Python</a></li>
+<li><a class="reference internal" href="#chat-heading-45">3. Exposing the Plugins to Python</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-7">Prompt: 7</a></li>
 <li><a class="reference internal" href="#response-7">Response: 7</a><ul>
 <li><a class="reference internal" href="#the-signaling-architecture">The Signaling Architecture</a><ul>
-<li><a class="reference internal" href="#the-external-signaling-provider">1. The External Signaling Provider</a></li>
-<li><a class="reference internal" href="#the-embedded-masterless-signaling-mesh">2. The Embedded “Masterless” Signaling Mesh</a></li>
+<li><a class="reference internal" href="#chat-heading-49">1. The External Signaling Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-50">2. The Embedded “Masterless” Signaling Mesh</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#execution-flow-in-python">Execution Flow in Python</a></li>
@@ -347,17 +347,17 @@
 </li>
 <li><a class="reference internal" href="#prompt-8">Prompt: 8</a></li>
 <li><a class="reference internal" href="#response-8">Response: 8</a><ul>
-<li><a class="reference internal" href="#the-cli-surface-area-python">1. The CLI Surface Area (Python)</a></li>
-<li><a class="reference internal" href="#the-playbook-ast-schema-rust">2. The Playbook AST Schema (Rust)</a></li>
-<li><a class="reference internal" href="#the-context-variable-precedence-engine">3. The Context &amp; Variable Precedence Engine</a></li>
+<li><a class="reference internal" href="#chat-heading-54">1. The CLI Surface Area (Python)</a></li>
+<li><a class="reference internal" href="#chat-heading-55">2. The Playbook AST Schema (Rust)</a></li>
+<li><a class="reference internal" href="#chat-heading-56">3. The Context &amp; Variable Precedence Engine</a></li>
 <li><a class="reference internal" href="#next-steps-for-the-compatibility-layer">Next Steps for the Compatibility Layer</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-9">Prompt: 9</a></li>
 <li><a class="reference internal" href="#response-9">Response: 9</a><ul>
-<li><a class="reference internal" href="#the-ansiblers-build-generator">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator</a></li>
-<li><a class="reference internal" href="#the-c2w-container-to-wasm-pipeline">2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline</a></li>
-<li><a class="reference internal" href="#integration-with-repo2jupyter-and-repo2jupyterlite">3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code></a><ul>
+<li><a class="reference internal" href="#chat-heading-60">1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator</a></li>
+<li><a class="reference internal" href="#chat-heading-61">2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline</a></li>
+<li><a class="reference internal" href="#chat-heading-62">3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code></a><ul>
 <li><a class="reference internal" href="#the-jupyterlite-edge">The JupyterLite Edge</a></li>
 </ul>
 </li>
@@ -365,25 +365,25 @@
 </li>
 <li><a class="reference internal" href="#prompt-10">Prompt: 10</a></li>
 <li><a class="reference internal" href="#response-10">Response: 10</a><ul>
-<li><a class="reference internal" href="#the-bubblewrap-architecture">1. The Bubblewrap Architecture</a></li>
-<li><a class="reference internal" href="#the-rust-executor-implementation">2. The Rust Executor Implementation</a></li>
-<li><a class="reference internal" href="#handling-preview-mode-vs-diff-output">3. Handling Preview Mode vs. Diff Output</a></li>
+<li><a class="reference internal" href="#chat-heading-66">1. The Bubblewrap Architecture</a></li>
+<li><a class="reference internal" href="#chat-heading-67">2. The Rust Executor Implementation</a></li>
+<li><a class="reference internal" href="#chat-heading-68">3. Handling Preview Mode vs. Diff Output</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-11">Prompt: 11</a></li>
 <li><a class="reference internal" href="#response-11">Response: 11</a><ul>
 <li><a class="reference internal" href="#the-kernel-reality-unprivileged-overlayfs">The Kernel Reality: Unprivileged OverlayFS</a></li>
 <li><a class="reference internal" href="#architecture-1-the-pure-rust-micro-runtime-bypassing-bwrap">Architecture 1: The Pure Rust “Micro-Runtime” (Bypassing bwrap)</a></li>
-<li><a class="reference internal" href="#architecture-2-rootless-oci-e-g-crun">Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)</a></li>
+<li><a class="reference internal" href="#architecture-2-rootless-oci-eg-crun">Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)</a></li>
 <li><a class="reference internal" href="#the-verdict">The Verdict</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#prompt-12">Prompt: 12</a></li>
 <li><a class="reference internal" href="#response-12">Response: 12</a><ul>
-<li><a class="reference internal" href="#the-zero-extraction-payload-via-artifact-fs">1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)</a></li>
-<li><a class="reference internal" href="#priority-1-the-podman-execution-provider">2. Priority 1: The Podman Execution Provider</a></li>
-<li><a class="reference internal" href="#priority-2-the-crun-fallback-provider">3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider</a></li>
-<li><a class="reference internal" href="#test-parametrization-molecule-clone">4. Test Parametrization (Molecule Clone)</a></li>
+<li><a class="reference internal" href="#chat-heading-77">1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)</a></li>
+<li><a class="reference internal" href="#chat-heading-78">2. Priority 1: The Podman Execution Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-79">3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider</a></li>
+<li><a class="reference internal" href="#chat-heading-80">4. Test Parametrization (Molecule Clone)</a></li>
 </ul>
 </li>
 </ul>
@@ -425,7 +425,7 @@
                 <div class="body">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="building-ansible-clone-in-rustpython">
-<h1>_Building-Ansible-Clone-in-RustPython<a class="headerlink" href="#building-ansible-clone-in-rustpython" title="Link to this heading">¶</a></h1>
+<span id="_building-ansible-clone-in-rustpython"></span><h1>_Building-Ansible-Clone-in-RustPython<a class="headerlink" href="#building-ansible-clone-in-rustpython" title="Link to this heading">¶</a></h1>
 <blockquote>
 <div><p>From: <a class="reference external" href="https://gemini.google.com/app/0b8166d7044c5666">https://gemini.google.com/app/0b8166d7044c5666</a></p>
 </div></blockquote>
@@ -675,7 +675,7 @@ The worker binary acts as a CLI router. It takes the module name as an argument 
 </div>
 </section>
 <section id="phase-2-the-ssh-transport-execution-the-engine">
-<span id="id7"></span><h3>Phase 2: The SSH Transport &amp; Execution (The Engine)<a class="headerlink" href="#phase-2-the-ssh-transport-execution-the-engine" title="Link to this heading">¶</a></h3>
+<span id="id7"></span><span id="phase-2-the-ssh-transport--execution-the-engine"></span><h3>Phase 2: The SSH Transport &amp; Execution (The Engine)<a class="headerlink" href="#phase-2-the-ssh-transport-execution-the-engine" title="Link to this heading">¶</a></h3>
 <p>Now, your PyO3/Rust engine needs to orchestrate sending this binary and executing it.</p>
 <p><strong>1. The Hashing Strategy (Caching)</strong>
 You do not want to SCP a 5MB Rust binary to the target node on every single task.</p>
@@ -740,8 +740,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>To achieve an <code class="docutils literal notranslate"><span class="pre">ansiballz</span></code>-like minimalist payload in compiled Rust, we need to abandon the monolith and move to a <strong>Cargo Workspace</strong> architecture. This allows you to compile dozens of tiny, distinct module binaries that share a common underlying utility library, shipping only the exact binary required for a given task.</p>
 <p>Here is how we structure <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> to achieve this.</p>
 <hr />
-<section id="the-ansiblers-workspace-architecture">
-<span id="chat-heading-16"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture<a class="headerlink" href="#the-ansiblers-workspace-architecture" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-16">
+<span id="the-ansiblers-workspace-architecture"></span><span id="1-the-ansiblers-workspace-architecture"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Workspace Architecture<a class="headerlink" href="#chat-heading-16" title="Link to this heading">¶</a></h3>
 <p>Instead of one big Rust project, we structure it as a workspace. The engine lives at the top, the shared utilities (the equivalent of <code class="docutils literal notranslate"><span class="pre">module_utils</span></code>) live in a library crate, and every module is its own tiny, isolated binary.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ansiblers/
 ├── Cargo.toml                  # Workspace definition
@@ -762,8 +762,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 </section>
-<section id="setting-the-gplv3-foundation">
-<span id="chat-heading-17"></span><h3>2. Setting the GPLv3 Foundation<a class="headerlink" href="#setting-the-gplv3-foundation" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-17">
+<span id="setting-the-gplv3-foundation"></span><span id="2-setting-the-gplv3-foundation"></span><h3>2. Setting the GPLv3 Foundation<a class="headerlink" href="#chat-heading-17" title="Link to this heading">¶</a></h3>
 <p>At the root of your workspace, you define your <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code> to enforce the license and link the members.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ansiblers/Cargo.toml</span></code></strong></p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[workspace]</span>
@@ -790,8 +790,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </div>
 <p><em>Note: Setting <code class="docutils literal notranslate"><span class="pre">opt-level</span> <span class="pre">=</span> <span class="pre">&quot;z&quot;</span></code>, enabling LTO (Link Time Optimization), and <code class="docutils literal notranslate"><span class="pre">strip</span> <span class="pre">=</span> <span class="pre">true</span></code> will drastically reduce the compiled binary sizes, keeping your SSH transit times razor-thin.</em></p>
 </section>
-<section id="the-module-utils-the-core-library">
-<span id="chat-heading-18"></span><h3>3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)<a class="headerlink" href="#the-module-utils-the-core-library" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-18">
+<span id="the-module-utils-the-core-library"></span><span id="3-the-module_utils-the-core-library"></span><h3>3. The <code class="docutils literal notranslate"><span class="pre">module_utils</span></code> (The Core Library)<a class="headerlink" href="#chat-heading-18" title="Link to this heading">¶</a></h3>
 <p>This crate contains the standard <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> return schemas and helper functions. It is compiled statically <em>into</em> the specific module that needs it, meaning there are no dynamic <code class="docutils literal notranslate"><span class="pre">.so</span></code> or <code class="docutils literal notranslate"><span class="pre">.dll</span></code> files to ship over SSH.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ansiblers/module_utils/src/lib.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">serde</span><span class="p">::{</span><span class="n">Deserialize</span><span class="p">,</span><span class="w"> </span><span class="n">Serialize</span><span class="p">};</span>
@@ -823,8 +823,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 </section>
-<section id="the-transit-payload-a-minimal-module">
-<span id="chat-heading-19"></span><h3>4. The Transit Payload: A Minimal Module<a class="headerlink" href="#the-transit-payload-a-minimal-module" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-19">
+<span id="the-transit-payload-a-minimal-module"></span><span id="4-the-transit-payload-a-minimal-module"></span><h3>4. The Transit Payload: A Minimal Module<a class="headerlink" href="#chat-heading-19" title="Link to this heading">¶</a></h3>
 <p>When the playbook calls the <code class="docutils literal notranslate"><span class="pre">shell</span></code> module, the <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> engine grabs the pre-compiled <code class="docutils literal notranslate"><span class="pre">shell</span></code> binary (which is just a few hundred kilobytes) and ships <em>only</em> that file over SSH.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ansiblers/modules/shell/src/main.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">module_utils</span><span class="p">::{</span><span class="n">exit_json</span><span class="p">,</span><span class="w"> </span><span class="n">fail_json</span><span class="p">,</span><span class="w"> </span><span class="n">ModuleResponse</span><span class="p">};</span>
@@ -901,10 +901,10 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>To establish a rock-solid foundation for <strong><code class="docutils literal notranslate"><span class="pre">ansiblers</span></code></strong>, we can analyze how the upstream <code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code> and <code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code> repositories organize their internal architectures. We will translate their architectural patterns into a highly optimized, modern Rust Cargo workspace bundled inside a Python extension module via PyO3/Maturin.</p>
 <hr />
 </section>
-<section id="deconstructing-upstream-architectures">
-<span id="chat-heading-23"></span><h2>1. Deconstructing Upstream Architectures<a class="headerlink" href="#deconstructing-upstream-architectures" title="Link to this heading">¶</a></h2>
-<section id="ansible-ansible-ansible-core-layout">
-<span id="ansible-ansibleansible-core-layout"></span><h3>Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout<a class="headerlink" href="#ansible-ansible-ansible-core-layout" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-23">
+<span id="deconstructing-upstream-architectures"></span><span id="1-deconstructing-upstream-architectures"></span><h2>1. Deconstructing Upstream Architectures<a class="headerlink" href="#chat-heading-23" title="Link to this heading">¶</a></h2>
+<section id="ansible-ansibleansible-core-layout">
+<span id="ansible-ansible-ansible-core-layout"></span><h3>Ansible (<code class="docutils literal notranslate"><span class="pre">ansible/ansible</span></code>) Core Layout<a class="headerlink" href="#ansible-ansibleansible-core-layout" title="Link to this heading">¶</a></h3>
 <p>Ansible consolidates its entire engine into a single Python library (<code class="docutils literal notranslate"><span class="pre">lib/ansible/</span></code>) split by operational domain:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">parsing/</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">inventory/</span></code>:</strong> Reads YAML and maps string targets to host objects.</p></li>
@@ -913,8 +913,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">modules/</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">module_utils/</span></code>:</strong> The atomic units sent to target machines.</p></li>
 </ul>
 </section>
-<section id="molecule-ansible-molecule-layout">
-<span id="molecule-ansiblemolecule-layout"></span><h3>Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout<a class="headerlink" href="#molecule-ansible-molecule-layout" title="Link to this heading">¶</a></h3>
+<section id="molecule-ansiblemolecule-layout">
+<span id="molecule-ansible-molecule-layout"></span><h3>Molecule (<code class="docutils literal notranslate"><span class="pre">ansible/molecule</span></code>) Layout<a class="headerlink" href="#molecule-ansiblemolecule-layout" title="Link to this heading">¶</a></h3>
 <p>Molecule behaves as a finite state machine wrapped around distinct sub-commands (<code class="docutils literal notranslate"><span class="pre">create</span></code>, <code class="docutils literal notranslate"><span class="pre">converge</span></code>, <code class="docutils literal notranslate"><span class="pre">verify</span></code>, <code class="docutils literal notranslate"><span class="pre">destroy</span></code>). It relies heavily on:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">scenarios/</span></code>:</strong> Organizing test environments.</p></li>
@@ -923,8 +923,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <hr />
 </section>
 </section>
-<section id="target-workspace-layout-for-ansiblers">
-<span id="chat-heading-26"></span><h2>2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code><a class="headerlink" href="#target-workspace-layout-for-ansiblers" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-26">
+<span id="target-workspace-layout-for-ansiblers"></span><span id="2-target-workspace-layout-for-ansiblers"></span><h2>2. Target Workspace Layout for <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code><a class="headerlink" href="#chat-heading-26" title="Link to this heading">¶</a></h2>
 <p>To marry these two projects into a singular, high-performance hybrid workspace, we will segregate the performance-critical engine components into distinct Rust crates, while keeping a clean Python boundary for CLI composition and third-party integrations (like Docker Python SDK).</p>
 <p>Here is the proposed <code class="docutils literal notranslate"><span class="pre">GPLv3</span></code> workspace layout:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ansiblers/
@@ -973,10 +973,10 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </div>
 <hr />
 </section>
-<section id="deep-dive-into-root-configuration-files">
-<span id="chat-heading-27"></span><h2>3. Deep Dive into Root Configuration Files<a class="headerlink" href="#deep-dive-into-root-configuration-files" title="Link to this heading">¶</a></h2>
-<section id="pyproject-toml">
-<span id="pyprojecttoml"></span><h3><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code><a class="headerlink" href="#pyproject-toml" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-27">
+<span id="deep-dive-into-root-configuration-files"></span><span id="3-deep-dive-into-root-configuration-files"></span><h2>3. Deep Dive into Root Configuration Files<a class="headerlink" href="#chat-heading-27" title="Link to this heading">¶</a></h2>
+<section id="pyprojecttoml">
+<span id="pyproject-toml"></span><h3><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code><a class="headerlink" href="#pyprojecttoml" title="Link to this heading">¶</a></h3>
 <p>This file instructs Python tools to use <code class="docutils literal notranslate"><span class="pre">maturin</span></code> to build the Rust crates in <code class="docutils literal notranslate"><span class="pre">crates/ansiblers-bindings/</span></code> and overlay them directly onto the <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> Python package.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[build-system]</span>
 <span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"maturin&gt;=1.0,&lt;2.0"</span><span class="p">]</span>
@@ -1001,8 +1001,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 </section>
-<section id="root-cargo-toml">
-<span id="root-cargotoml"></span><h3>Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code><a class="headerlink" href="#root-cargo-toml" title="Link to this heading">¶</a></h3>
+<section id="root-cargotoml">
+<span id="root-cargo-toml"></span><h3>Root <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code><a class="headerlink" href="#root-cargotoml" title="Link to this heading">¶</a></h3>
 <p>The root file acts as the orchestrator for all internal crates and defines global profile optimizations to guarantee that transit module binaries remain incredibly small.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[workspace]</span>
 <span class="n">resolver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2"</span>
@@ -1032,8 +1032,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <hr />
 </section>
 </section>
-<section id="architectural-boundaries">
-<span id="chat-heading-30"></span><h2>4. Architectural Boundaries<a class="headerlink" href="#architectural-boundaries" title="Link to this heading">¶</a></h2>
+<section id="chat-heading-30">
+<span id="architectural-boundaries"></span><span id="4-architectural-boundaries"></span><h2>4. Architectural Boundaries<a class="headerlink" href="#chat-heading-30" title="Link to this heading">¶</a></h2>
 <section id="why-split-ansiblers-engine-from-ansiblers-bindings">
 <span id="id11"></span><h3>Why split <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> from <code class="docutils literal notranslate"><span class="pre">ansiblers-bindings</span></code>?<a class="headerlink" href="#why-split-ansiblers-engine-from-ansiblers-bindings" title="Link to this heading">¶</a></h3>
 <p>By keeping <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> as a pure, standard Rust library without any PyO3 dependencies, you gain two massive advantages:</p>
@@ -1078,8 +1078,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>That said, in modern edge-computing and containerized environments, WASM runtimes are becoming ubiquitous. Supporting both <code class="docutils literal notranslate"><span class="pre">musl</span></code> (for legacy/strict agentless) and <code class="docutils literal notranslate"><span class="pre">wasm32-wasi</span></code> (for modern universal deployment) is the ultimate power move.</p>
 <p>Here is how we orchestrate this build pipeline natively in Rust without relying on external Makefiles.</p>
 <hr />
-<section id="the-build-rs-orchestrator">
-<span id="the-buildrs-orchestrator"></span><h3>The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator<a class="headerlink" href="#the-build-rs-orchestrator" title="Link to this heading">¶</a></h3>
+<section id="the-buildrs-orchestrator">
+<span id="the-build-rs-orchestrator"></span><h3>The <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> Orchestrator<a class="headerlink" href="#the-buildrs-orchestrator" title="Link to this heading">¶</a></h3>
 <p>Instead of a Python Makefile, we use a <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> script inside your <code class="docutils literal notranslate"><span class="pre">ansiblers-bindings</span></code> crate. When Maturin triggers the build of your Python wheel, <code class="docutils literal notranslate"><span class="pre">build.rs</span></code> executes first. It will programmatically invoke <code class="docutils literal notranslate"><span class="pre">cargo</span></code> to cross-compile all your tiny module binaries into a staging directory that gets bundled into the final Python wheel.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-bindings/build.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">;</span>
@@ -1194,8 +1194,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>To build a modern, zero-trust orchestration engine, we must abstract the transport layer. This allows <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> to support standard multiplexed SSH (<code class="docutils literal notranslate"><span class="pre">russh</span></code>) out of the box, while paving the way for advanced, asynchronous event transports over WebRTC, secured by post-quantum cryptography.</p>
 <p>Here is how we architect the pluggable transport layer in Rust, integrating RAET-like asynchronous messaging, ML-KEM, and W3C DIDs.</p>
 <hr />
-<section id="the-transport-plugin-trait">
-<span id="chat-heading-40"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait<a class="headerlink" href="#the-transport-plugin-trait" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-40">
+<span id="the-transport-plugin-trait"></span><span id="1-the-transport-plugin-trait"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">Transport</span></code> Plugin Trait<a class="headerlink" href="#chat-heading-40" title="Link to this heading">¶</a></h3>
 <p>At the core of the <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> crate, we define an asynchronous trait. Every connection method (SSH, WebRTC, local) must implement this interface. Instead of a blocking RPC model (like legacy ZeroMQ or standard SSH), we design this trait around an asynchronous event loop, heavily inspired by the non-blocking, masterless architecture of RAET and Dask.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-engine/src/transport.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">async_trait</span><span class="p">::</span><span class="n">async_trait</span><span class="p">;</span>
@@ -1220,8 +1220,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>By keeping the interface strictly asynchronous and event-driven, the <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> engine can orchestrate thousands of concurrent host connections without blocking on network IO, maximizing the Tokio runtime’s efficiency.</p>
 <hr />
 </section>
-<section id="the-webrtc-zero-trust-transport-plugin">
-<span id="chat-heading-41"></span><h3>2. The WebRTC Zero-Trust Transport Plugin<a class="headerlink" href="#the-webrtc-zero-trust-transport-plugin" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-41">
+<span id="the-webrtc-zero-trust-transport-plugin"></span><span id="2-the-webrtc-zero-trust-transport-plugin"></span><h3>2. The WebRTC Zero-Trust Transport Plugin<a class="headerlink" href="#chat-heading-41" title="Link to this heading">¶</a></h3>
 <p>While <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> will ship with a standard <code class="docutils literal notranslate"><span class="pre">russh</span></code> implementation of the <code class="docutils literal notranslate"><span class="pre">ConnectionProvider</span></code> trait, the real power unlocks when we build the <strong>WebRTC Data Channel</strong> plugin.</p>
 <p>Standard SSH is point-to-point and relies on traditional PKI. A WebRTC plugin (utilizing SCTP over DTLS over UDP) allows for highly resilient, firewall-traversing, RAET-style asynchronous messaging.</p>
 <p>Here is the protocol flow for the <code class="docutils literal notranslate"><span class="pre">WebRTCConnection</span></code> implementation:</p>
@@ -1246,8 +1246,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <hr />
 </section>
 </section>
-<section id="exposing-the-plugins-to-python">
-<span id="chat-heading-45"></span><h3>3. Exposing the Plugins to Python<a class="headerlink" href="#exposing-the-plugins-to-python" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-45">
+<span id="exposing-the-plugins-to-python"></span><span id="3-exposing-the-plugins-to-python"></span><h3>3. Exposing the Plugins to Python<a class="headerlink" href="#chat-heading-45" title="Link to this heading">¶</a></h3>
 <p>Because we are using PyO3, we can expose these Rust-native connection plugins back to the Python frontend. This allows users to configure the transport layer directly from their <code class="docutils literal notranslate"><span class="pre">ansiblers.cfg</span></code> or inventory files, exactly like Ansible.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-bindings/src/lib.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="cp">#[pyclass]</span>
@@ -1320,16 +1320,16 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 <p>By injecting this trait into our <code class="docutils literal notranslate"><span class="pre">WebRtcPqConnection</span></code> plugin, <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> can dynamically route the signaling phase based on the user’s inventory configuration.</p>
-<section id="the-external-signaling-provider">
-<span id="chat-heading-49"></span><h4>1. The External Signaling Provider<a class="headerlink" href="#the-external-signaling-provider" title="Link to this heading">¶</a></h4>
+<section id="chat-heading-49">
+<span id="the-external-signaling-provider"></span><span id="1-the-external-signaling-provider"></span><h4>1. The External Signaling Provider<a class="headerlink" href="#chat-heading-49" title="Link to this heading">¶</a></h4>
 <p>This is the standard, infrastructure-reliant approach. It is ideal for enterprise environments with strict ingress/egress controls where a central broker is necessary.</p>
 <ul class="simple">
 <li><p><strong>Mechanism:</strong> The inventory defines a variable like <code class="docutils literal notranslate"><span class="pre">ansiblers_signaling_url=wss://signal.internal.corp</span></code>.</p></li>
 <li><p><strong>Flow:</strong> The <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> engine opens a WebSocket to the external server, routes the SDP offer to the target’s DID, receives the answer, and immediately drops the WebSocket connection once the WebRTC Data Channel is successfully established.</p></li>
 </ul>
 </section>
-<section id="the-embedded-masterless-signaling-mesh">
-<span id="chat-heading-50"></span><h4>2. The Embedded “Masterless” Signaling Mesh<a class="headerlink" href="#the-embedded-masterless-signaling-mesh" title="Link to this heading">¶</a></h4>
+<section id="chat-heading-50">
+<span id="the-embedded-masterless-signaling-mesh"></span><span id="2-the-embedded-masterless-signaling-mesh"></span><h4>2. The Embedded “Masterless” Signaling Mesh<a class="headerlink" href="#chat-heading-50" title="Link to this heading">¶</a></h4>
 <p>This is where the engine aligns with a truly decentralized, RAET-like asynchronous event model. If no external signaling server is defined, <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> handles the SDP exchange natively using an embedded mesh.</p>
 <ul class="simple">
 <li><p><strong>Mechanism:</strong> We integrate a lightweight peer-to-peer routing protocol (such as <code class="docutils literal notranslate"><span class="pre">libp2p</span></code>’s Kademlia DHT or a simplified embedded Headscale logic) directly into the Rust engine and the target worker binaries.</p></li>
@@ -1379,8 +1379,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 <p>To achieve true drop-in compatibility, <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> must respect Ansible’s CLI surface area, its complex variable precedence hierarchy, and its YAML Abstract Syntax Tree (AST).</p>
 <p>Here is the architectural roadmap for building the MVP compatibility layer, focusing heavily on bridging the Python CLI with your existing Rust <code class="docutils literal notranslate"><span class="pre">jinja2rs</span></code> engine.</p>
 <hr />
-<section id="the-cli-surface-area-python">
-<span id="chat-heading-54"></span><h3>1. The CLI Surface Area (Python)<a class="headerlink" href="#the-cli-surface-area-python" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-54">
+<span id="the-cli-surface-area-python"></span><span id="1-the-cli-surface-area-python"></span><h3>1. The CLI Surface Area (Python)<a class="headerlink" href="#chat-heading-54" title="Link to this heading">¶</a></h3>
 <p>Users should be able to alias <code class="docutils literal notranslate"><span class="pre">ansible-playbook</span></code> to <code class="docutils literal notranslate"><span class="pre">ansiblers-playbook</span></code> without breaking their CI/CD pipelines. This means the Python frontend must accept standard arguments and translate them into the configuration struct expected by your PyO3 engine.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ansiblers/cli/playbook.py</span></code></strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">click</span>
@@ -1429,8 +1429,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 </section>
-<section id="the-playbook-ast-schema-rust">
-<span id="chat-heading-55"></span><h3>2. The Playbook AST Schema (Rust)<a class="headerlink" href="#the-playbook-ast-schema-rust" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-55">
+<span id="the-playbook-ast-schema-rust"></span><span id="2-the-playbook-ast-schema-rust"></span><h3>2. The Playbook AST Schema (Rust)<a class="headerlink" href="#chat-heading-55" title="Link to this heading">¶</a></h3>
 <p>Ansible playbooks are highly permissive YAML documents. To parse them effectively without panicking, we define a strict subset of the AST using <code class="docutils literal notranslate"><span class="pre">serde</span></code> with careful default handling.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-engine/src/ast.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">serde</span><span class="p">::</span><span class="n">Deserialize</span><span class="p">;</span>
@@ -1486,8 +1486,8 @@ Instead of executing a Python script, you pipe the rendered YAML/JSON arguments 
 </pre></div>
 </div>
 </section>
-<section id="the-context-variable-precedence-engine">
-<span id="chat-heading-56"></span><h3>3. The Context &amp; Variable Precedence Engine<a class="headerlink" href="#the-context-variable-precedence-engine" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-56">
+<span id="the-context-variable-precedence-engine"></span><span id="3-the-context--variable-precedence-engine"></span><h3>3. The Context &amp; Variable Precedence Engine<a class="headerlink" href="#chat-heading-56" title="Link to this heading">¶</a></h3>
 <p>Ansible’s variable precedence rulebook is massive (ranging from role defaults up to <code class="docutils literal notranslate"><span class="pre">-e</span></code> extra vars). Since you already have <code class="docutils literal notranslate"><span class="pre">jinja2rs</span></code> and rudimentary YAML inventory parsing, we need a central <code class="docutils literal notranslate"><span class="pre">Context</span></code> manager in Rust to flatten these layers before execution.</p>
 <p>For every single task, on every single host, the engine must compute a flattened JSON object representing that host’s exact variable state.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-engine/src/context.rs</span></code></strong></p>
@@ -1578,8 +1578,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 <p>Instead of just compiling raw binaries, <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> can package entire execution contexts. By generating these artifacts, you enable users to test playbooks in isolated containers, compile legacy dependencies into single <code class="docutils literal notranslate"><span class="pre">.wasm</span></code> payloads via <code class="docutils literal notranslate"><span class="pre">c2w</span></code>, and spin up decentralized, browser-based runbooks using <code class="docutils literal notranslate"><span class="pre">jupyterlite</span></code>.</p>
 <p>Here is the architectural design to add this code-generation capability to the workspace.</p>
 <hr />
-<section id="the-ansiblers-build-generator">
-<span id="chat-heading-60"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator<a class="headerlink" href="#the-ansiblers-build-generator" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-60">
+<span id="the-ansiblers-build-generator"></span><span id="1-the-ansiblers-build-generator"></span><h3>1. The <code class="docutils literal notranslate"><span class="pre">ansiblers-build</span></code> Generator<a class="headerlink" href="#chat-heading-60" title="Link to this heading">¶</a></h3>
 <p>We need a dedicated component to handle artifact generation. This sits perfectly within the Python CLI as a new subcommand, or as a dedicated Rust crate (e.g., <code class="docutils literal notranslate"><span class="pre">crates/ansiblers-build</span></code>) that the PyO3 engine exposes.</p>
 <p>Let’s look at the generated output. The key to fast Rust container builds is aggressive caching. We will utilize Docker BuildKit’s cache mounts to prevent re-downloading crates and re-compiling standard libraries on every build.</p>
 <p><strong>The Generated Multi-Stage <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code></strong></p>
@@ -1614,8 +1614,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 </div>
 <hr />
 </section>
-<section id="the-c2w-container-to-wasm-pipeline">
-<span id="chat-heading-61"></span><h3>2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline<a class="headerlink" href="#the-c2w-container-to-wasm-pipeline" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-61">
+<span id="the-c2w-container-to-wasm-pipeline"></span><span id="2-the-c2w-container-to-wasm-pipeline"></span><h3>2. The <code class="docutils literal notranslate"><span class="pre">c2w</span></code> (Container-to-WASM) Pipeline<a class="headerlink" href="#chat-heading-61" title="Link to this heading">¶</a></h3>
 <p>While compiling your Rust modules directly to <code class="docutils literal notranslate"><span class="pre">wasm32-wasi</span></code> is the most efficient path, some modules might require complex underlying C-libraries or system utilities that are notoriously difficult to cross-compile natively to WASM.</p>
 <p>This is where generating a <code class="docutils literal notranslate"><span class="pre">c2w</span></code> compatible container is a game-changer.</p>
 <p>Instead of fighting the Rust compiler on C-bindings, the generator outputs a Dockerfile, builds the container, and then utilizes <code class="docutils literal notranslate"><span class="pre">c2w</span></code> to snapshot the entire Alpine filesystem + your <code class="docutils literal notranslate"><span class="pre">musl</span></code> binaries into a single, shipable WebAssembly file.</p>
@@ -1629,8 +1629,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 <p>Now, your WebRTC engine can ship <code class="docutils literal notranslate"><span class="pre">ansiblers-shell-payload.wasm</span></code> to the target. The target node runs it via <code class="docutils literal notranslate"><span class="pre">wasmtime</span></code>, and the module executes inside an ephemeral, containerized WASM sandbox.</p>
 <hr />
 </section>
-<section id="integration-with-repo2jupyter-and-repo2jupyterlite">
-<span id="chat-heading-62"></span><h3>3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code><a class="headerlink" href="#integration-with-repo2jupyter-and-repo2jupyterlite" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-62">
+<span id="integration-with-repo2jupyter-and-repo2jupyterlite"></span><span id="3-integration-with-repo2jupyter-and-repo2jupyterlite"></span><h3>3. Integration with <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> and <code class="docutils literal notranslate"><span class="pre">repo2jupyterlite</span></code><a class="headerlink" href="#chat-heading-62" title="Link to this heading">¶</a></h3>
 <p>This is where the orchestration engine becomes an interactive, decentralized workspace. By analyzing the <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> workspace, we can generate the necessary <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> or <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> to trigger <code class="docutils literal notranslate"><span class="pre">repo2jupyter</span></code> tools.</p>
 <section id="the-jupyterlite-edge">
 <span id="id21"></span><h4>The JupyterLite Edge<a class="headerlink" href="#the-jupyterlite-edge" title="Link to this heading">¶</a></h4>
@@ -1674,8 +1674,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 <p>In standard Ansible, <code class="docutils literal notranslate"><span class="pre">--check</span></code> mode relies on the honor system: the Python module reads <code class="docutils literal notranslate"><span class="pre">&quot;_ansible_check_mode&quot;:</span> <span class="pre">true</span></code> from the JSON payload and is <em>supposed</em> to skip making actual changes. By wrapping the execution in <code class="docutils literal notranslate"><span class="pre">bubblewrap</span></code>, you move from an honor-based system to an <strong>immutable, cryptographically enforced OS boundary</strong>. The payload physically cannot modify the host filesystem, network, or process tree.</p>
 <p>Here is how to architect the target-node execution engine to wrap your <code class="docutils literal notranslate"><span class="pre">musl</span></code> and <code class="docutils literal notranslate"><span class="pre">wasm</span></code> payloads inside a <code class="docutils literal notranslate"><span class="pre">bwrap</span></code> sandbox for “Preview Mode.”</p>
 <hr />
-<section id="the-bubblewrap-architecture">
-<span id="chat-heading-66"></span><h3>1. The Bubblewrap Architecture<a class="headerlink" href="#the-bubblewrap-architecture" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-66">
+<span id="the-bubblewrap-architecture"></span><span id="1-the-bubblewrap-architecture"></span><h3>1. The Bubblewrap Architecture<a class="headerlink" href="#chat-heading-66" title="Link to this heading">¶</a></h3>
 <p>To create a secure preview sandbox, <code class="docutils literal notranslate"><span class="pre">bwrap</span></code> must isolate the payload while still providing enough context (read-only) for the module to inspect the host state (e.g., checking if a file exists or reading <code class="docutils literal notranslate"><span class="pre">/etc/os-release</span></code>).</p>
 <p><strong>The Sandbox Rules:</strong></p>
 <ul class="simple">
@@ -1685,8 +1685,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 <li><p><strong>The Payload:</strong> The transit payload (and <code class="docutils literal notranslate"><span class="pre">wasmtime</span></code> if applicable) is bind-mounted into the ephemeral <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> space.</p></li>
 </ul>
 </section>
-<section id="the-rust-executor-implementation">
-<span id="chat-heading-67"></span><h3>2. The Rust Executor Implementation<a class="headerlink" href="#the-rust-executor-implementation" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-67">
+<span id="the-rust-executor-implementation"></span><span id="2-the-rust-executor-implementation"></span><h3>2. The Rust Executor Implementation<a class="headerlink" href="#chat-heading-67" title="Link to this heading">¶</a></h3>
 <p>On the target node, the minimal receiving agent (or the <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> executing via SSH) receives the payload, writes it to a secure temporary directory, and then constructs the <code class="docutils literal notranslate"><span class="pre">bwrap</span></code> execution command.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-engine/src/sandbox.rs</span></code></strong></p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::{</span><span class="n">Command</span><span class="p">,</span><span class="w"> </span><span class="n">Stdio</span><span class="p">};</span>
@@ -1774,8 +1774,8 @@ in addition to the ansiballz-style .wasm and other builds</p>
 </pre></div>
 </div>
 </section>
-<section id="handling-preview-mode-vs-diff-output">
-<span id="chat-heading-68"></span><h3>3. Handling Preview Mode vs. Diff Output<a class="headerlink" href="#handling-preview-mode-vs-diff-output" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-68">
+<span id="handling-preview-mode-vs-diff-output"></span><span id="3-handling-preview-mode-vs-diff-output"></span><h3>3. Handling Preview Mode vs. Diff Output<a class="headerlink" href="#chat-heading-68" title="Link to this heading">¶</a></h3>
 <p>If a module attempts to write to a configuration file (e.g., <code class="docutils literal notranslate"><span class="pre">copy</span></code> module trying to write to <code class="docutils literal notranslate"><span class="pre">/etc/nginx/nginx.conf</span></code>), <code class="docutils literal notranslate"><span class="pre">bwrap</span></code> will immediately throw a standard Unix <code class="docutils literal notranslate"><span class="pre">Read-only</span> <span class="pre">file</span> <span class="pre">system</span></code> error.</p>
 <p>This creates a design fork in how you handle the UI output:</p>
 <ul class="simple">
@@ -1877,8 +1877,8 @@ When the module finishes, the <code class="docutils literal notranslate"><span c
 <p>Your Rust engine walks the <code class="docutils literal notranslate"><span class="pre">upper</span></code> directory. If it finds <code class="docutils literal notranslate"><span class="pre">/tmp/.../upper/etc/nginx/nginx.conf</span></code>, it runs an in-memory diff against the host’s actual <code class="docutils literal notranslate"><span class="pre">/etc/nginx/nginx.conf</span></code> and packages that diff into the JSON response sent back over the WebRTC/SSH channel.</p>
 <hr />
 </section>
-<section id="architecture-2-rootless-oci-e-g-crun">
-<span id="architecture-2-rootless-oci-eg-crun"></span><h3>Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)<a class="headerlink" href="#architecture-2-rootless-oci-e-g-crun" title="Link to this heading">¶</a></h3>
+<section id="architecture-2-rootless-oci-eg-crun">
+<span id="architecture-2-rootless-oci-e-g-crun"></span><h3>Architecture 2: Rootless OCI (e.g., <code class="docutils literal notranslate"><span class="pre">crun</span></code>)<a class="headerlink" href="#architecture-2-rootless-oci-eg-crun" title="Link to this heading">¶</a></h3>
 <p>If managing <code class="docutils literal notranslate"><span class="pre">unshare</span></code>, <code class="docutils literal notranslate"><span class="pre">pivot_root</span></code>, and FUSE fallbacks directly in Rust feels too brittle, the alternative is to drop <code class="docutils literal notranslate"><span class="pre">bwrap</span></code> and use a lightweight, rootless OCI runtime like <strong><code class="docutils literal notranslate"><span class="pre">crun</span></code></strong> (written in C, very fast, native WASM integration).</p>
 <p>Instead of <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> managing the mounts, it simply writes an OCI <code class="docutils literal notranslate"><span class="pre">config.json</span></code> file to <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>.</p>
 <p><strong>How it works:</strong></p>
@@ -1923,8 +1923,8 @@ When the module finishes, the <code class="docutils literal notranslate"><span c
 <p>Cloudflare’s <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code> is the secret weapon here. Instead of the traditional Ansible bottleneck (transfer archive <span class="math notranslate nohighlight">\(\rightarrow\)</span> write to disk <span class="math notranslate nohighlight">\(\rightarrow\)</span> unzip <span class="math notranslate nohighlight">\(\rightarrow\)</span> write to disk again <span class="math notranslate nohighlight">\(\rightarrow\)</span> execute), <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code> allows the target node to instantly FUSE-mount a transit artifact as the read-only <code class="docutils literal notranslate"><span class="pre">lowerdir</span></code> without ever unpacking it.</p>
 <p>Here is the architecture for building this next-generation, rootless preview and execution sandbox.</p>
 <hr />
-<section id="the-zero-extraction-payload-via-artifact-fs">
-<span id="chat-heading-77"></span><h3>1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)<a class="headerlink" href="#the-zero-extraction-payload-via-artifact-fs" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-77">
+<span id="the-zero-extraction-payload-via-artifact-fs"></span><span id="1-the-zero-extraction-payload-via-artifact-fs"></span><h3>1. The Zero-Extraction Payload (via <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code>)<a class="headerlink" href="#chat-heading-77" title="Link to this heading">¶</a></h3>
 <p>When the <code class="docutils literal notranslate"><span class="pre">ansiblers-engine</span></code> ships a complex payload (like a <code class="docutils literal notranslate"><span class="pre">c2w</span></code> WASM module or a bundled Python environment), it ships it as a single compressed artifact (e.g., <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">.zip</span></code>, or SquashFS).</p>
 <p>Upon arrival, the target node does not extract it.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Target node setup flow (orchestrated by the engine)</span>
@@ -1937,8 +1937,8 @@ artifact-fs<span class="w"> </span>mount<span class="w"> </span>payload.tar.gz<s
 <p>This drastically reduces Disk I/O, which is critical for edge nodes and heavily provisioned cloud instances.</p>
 <hr />
 </section>
-<section id="priority-1-the-podman-execution-provider">
-<span id="chat-heading-78"></span><h3>2. Priority 1: The Podman Execution Provider<a class="headerlink" href="#priority-1-the-podman-execution-provider" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-78">
+<span id="priority-1-the-podman-execution-provider"></span><span id="2-priority-1-the-podman-execution-provider"></span><h3>2. Priority 1: The Podman Execution Provider<a class="headerlink" href="#chat-heading-78" title="Link to this heading">¶</a></h3>
 <p>We target <code class="docutils literal notranslate"><span class="pre">podman</span></code> first because it handles the complex rootless namespace mapping seamlessly and has a built-in killer feature for our “Preview Mode”: <code class="docutils literal notranslate"><span class="pre">podman</span> <span class="pre">diff</span></code>.</p>
 <p>If Podman is installed, we don’t even need to manually configure the OverlayFS; Podman manages it.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">crates/ansiblers-engine/src/sandbox/podman.rs</span></code></strong></p>
@@ -2001,8 +2001,8 @@ artifact-fs<span class="w"> </span>mount<span class="w"> </span>payload.tar.gz<s
 </div>
 <hr />
 </section>
-<section id="priority-2-the-crun-fallback-provider">
-<span id="chat-heading-79"></span><h3>3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider<a class="headerlink" href="#priority-2-the-crun-fallback-provider" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-79">
+<span id="priority-2-the-crun-fallback-provider"></span><span id="3-priority-2-the-crun-fallback-provider"></span><h3>3. Priority 2: The <code class="docutils literal notranslate"><span class="pre">crun</span></code> Fallback Provider<a class="headerlink" href="#chat-heading-79" title="Link to this heading">¶</a></h3>
 <p>If the target is an ultra-minimal environment without the Podman daemon/CLI, we drop down to <code class="docutils literal notranslate"><span class="pre">crun</span></code>. This path utilizes <code class="docutils literal notranslate"><span class="pre">artifact-fs</span></code> directly to construct the OCI bundle.</p>
 <p><strong>The Workflow:</strong></p>
 <ol class="arabic simple">
@@ -2015,8 +2015,8 @@ artifact-fs<span class="w"> </span>mount<span class="w"> </span>payload.tar.gz<s
 <p>This path is exceptionally lean and natively supports the <code class="docutils literal notranslate"><span class="pre">runwasi</span></code> spec if the payload is a raw WebAssembly file.</p>
 <hr />
 </section>
-<section id="test-parametrization-molecule-clone">
-<span id="chat-heading-80"></span><h3>4. Test Parametrization (Molecule Clone)<a class="headerlink" href="#test-parametrization-molecule-clone" title="Link to this heading">¶</a></h3>
+<section id="chat-heading-80">
+<span id="test-parametrization-molecule-clone"></span><span id="4-test-parametrization-molecule-clone"></span><h3>4. Test Parametrization (Molecule Clone)<a class="headerlink" href="#chat-heading-80" title="Link to this heading">¶</a></h3>
 <p>To guarantee that a module behaves identically whether it executes via bare-metal standard SSH, <code class="docutils literal notranslate"><span class="pre">podman</span></code>, or <code class="docutils literal notranslate"><span class="pre">crun</span></code>, your testing framework (your Python-based <code class="docutils literal notranslate"><span class="pre">ansiblers-molecule</span></code> clone) must heavily parameterize the test matrix.</p>
 <p>Using <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, we can define a matrix that forces the <code class="docutils literal notranslate"><span class="pre">ansiblers</span></code> PyO3 engine to switch its sandbox provider dynamically.</p>
 <p><strong><code class="docutils literal notranslate"><span class="pre">tests/test_shell_module.py</span></code></strong></p>
@@ -2088,7 +2088,7 @@ artifact-fs<span class="w"> </span>mount<span class="w"> </span>payload.tar.gz<s
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

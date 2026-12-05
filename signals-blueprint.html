@@ -327,7 +327,7 @@ contracts in <a class="reference external" href="https://github.com/westurner/su
 </section>
 <hr class="docutils" />
 <section id="neon-glow-discharge-lamp-2-cathode-ray-tube-crt-benchmarks">
-<h3>1. Neon Glow-Discharge Lamp &amp; 2. Cathode Ray Tube (CRT) Benchmarks<a class="headerlink" href="#neon-glow-discharge-lamp-2-cathode-ray-tube-crt-benchmarks" title="Link to this heading">¶</a></h3>
+<span id="1-neon-glow-discharge-lamp--2-cathode-ray-tube-crt-benchmarks"></span><h3>1. Neon Glow-Discharge Lamp &amp; 2. Cathode Ray Tube (CRT) Benchmarks<a class="headerlink" href="#neon-glow-discharge-lamp-2-cathode-ray-tube-crt-benchmarks" title="Link to this heading">¶</a></h3>
 <p>In <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">Twistors-and-Positive-Grassmannian-Interference.md,</span> <span class="pre">lines</span> <span class="pre">2167-2245</span></code></a>,
 the neon lamp and CRT serve as classical baselines:</p>
 <ul class="simple">
@@ -350,22 +350,20 @@ expelling electrons charges the vehicle positively and stalls the beam.</p></li>
 </section>
 <hr class="docutils" />
 <section id="argon-mhd-wakefield-electricity-plant-pulsed-monolithic-thruster">
-<h3>3. Argon MHD Wakefield Electricity Plant &amp; Pulsed Monolithic Thruster<a class="headerlink" href="#argon-mhd-wakefield-electricity-plant-pulsed-monolithic-thruster" title="Link to this heading">¶</a></h3>
+<span id="3-argon-mhd-wakefield-electricity-plant--pulsed-monolithic-thruster"></span><h3>3. Argon MHD Wakefield Electricity Plant &amp; Pulsed Monolithic Thruster<a class="headerlink" href="#argon-mhd-wakefield-electricity-plant-pulsed-monolithic-thruster" title="Link to this heading">¶</a></h3>
 <section id="a-resonant-langmuir-cavity-inverse-landau-amplification-sections-67">
-<h4>A. Resonant Langmuir Cavity &amp; Inverse Landau Amplification (Sections 6–7)<a class="headerlink" href="#a-resonant-langmuir-cavity-inverse-landau-amplification-sections-67" title="Link to this heading">¶</a></h4>
+<span id="a-resonant-langmuir-cavity--inverse-landau-amplification-sections-67"></span><h4>A. Resonant Langmuir Cavity &amp; Inverse Landau Amplification (Sections 6–7)<a class="headerlink" href="#a-resonant-langmuir-cavity-inverse-landau-amplification-sections-67" title="Link to this heading">¶</a></h4>
 <p>The plant traps longitudinal electrostatic plasma waves inside a Fabry-Pérot
 cavity (<span class="math notranslate nohighlight">\(L = n\lambda/2\)</span>, <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">2046-2065</span></code></a>)
 governed by the warm <strong>Bohm-Gross dispersion relation</strong>
 (<a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">3590-3637</span></code></a>,
 <a class="reference download internal" download="" href="_downloads/7b25188b3712562714177e29f9e4f7dd/Twistors-and-Positive-Grassmannian-Interference.md.lean"><code class="xref download docutils literal notranslate"><span class="pre">Twistors-and-Positive-Grassmannian-Interference.md.lean,</span> <span class="pre">lines</span> <span class="pre">539-626</span></code></a>):</p>
 <div class="math notranslate nohighlight">
-\[
-\omega^2(k) = \omega_p^2 + 3 k^2 v_{\mathrm{th}}^2,
+\[\omega^2(k) = \omega_p^2 + 3 k^2 v_{\mathrm{th}}^2,
 \qquad
 v_\phi = \frac{\omega}{k},
 \qquad
-v_g = \frac{\partial\omega}{\partial k} = \frac{3 k v_{\mathrm{th}}^2}{\omega}.
-\]</div>
+v_g = \frac{\partial\omega}{\partial k} = \frac{3 k v_{\mathrm{th}}^2}{\omega}.\]</div>
 <ul class="simple">
 <li><p><strong>Blueprint nodes</strong>: <code class="docutils literal notranslate"><span class="pre">def:signals-bohm-gross-omega-sq</span></code>,
 <code class="docutils literal notranslate"><span class="pre">def:signals-langmuir-phase-velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">def:signals-bohm-gross-group-velocity</span></code>,
@@ -381,10 +379,8 @@ velocity-distribution slope <span class="math notranslate nohighlight">\(\partia
 yields linear growth rate</p></li>
 </ul>
 <div class="math notranslate nohighlight">
-\[
-\gamma = \frac{\pi \omega_p^3}{2 k |k| n_0}\left.\frac{\partial f_0}{\partial v}\right|_{v=\omega/k} &gt; 0
-\quad (\text{\texttt{thm:signals-inverse-landau-growth-pos}}),
-\]</div>
+\[\gamma = \frac{\pi \omega_p^3}{2 k |k| n_0}\left.\frac{\partial f_0}{\partial v}\right|_{v=\omega/k} &gt; 0
+\quad (\text{\texttt{thm:signals-inverse-landau-growth-pos}}),\]</div>
 <p>whereas a thermal Maxwellian damps both forward waves (<span class="math notranslate nohighlight">\(k &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\partial_v f_0 &lt; 0\)</span>,
 <code class="docutils literal notranslate"><span class="pre">thm:signals-thermal-landau-damping-neg</span></code>) and backward waves (<span class="math notranslate nohighlight">\(k &lt; 0\)</span>, <span class="math notranslate nohighlight">\(\partial_v f_0 &gt; 0\)</span>
 at <span class="math notranslate nohighlight">\(v_\phi = \omega/k &lt; 0\)</span>, <code class="docutils literal notranslate"><span class="pre">thm:signals-backward-thermal-landau-damping</span></code>), and
@@ -403,7 +399,7 @@ bounding the electrostatic energy density
 </ul>
 </section>
 <section id="b-halbach-transverse-mhd-extraction-uhv-substation-hull-sections-4-9">
-<h4>B. Halbach Transverse MHD Extraction &amp; UHV Substation Hull (Sections 4 &amp; 9)<a class="headerlink" href="#b-halbach-transverse-mhd-extraction-uhv-substation-hull-sections-4-9" title="Link to this heading">¶</a></h4>
+<span id="b-halbach-transverse-mhd-extraction--uhv-substation-hull-sections-4--9"></span><h4>B. Halbach Transverse MHD Extraction &amp; UHV Substation Hull (Sections 4 &amp; 9)<a class="headerlink" href="#b-halbach-transverse-mhd-extraction-uhv-substation-hull-sections-4-9" title="Link to this heading">¶</a></h4>
 <p>To convert axial electron oscillations <span class="math notranslate nohighlight">\(v_z\)</span> into transverse current <span class="math notranslate nohighlight">\(J_x\)</span> for
 B-LIG electrode capture (<a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">2354-2378</span></code></a>,
 <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">2461-2525</span></code></a>):</p>
@@ -437,7 +433,7 @@ circulation is invariant under vertex gauge transformations.</p></li>
 </ol>
 </section>
 <section id="c-ponderomotive-thruster-aerodynamic-hull-moments-bi-twistor-sink-sections-12">
-<h4>C. Ponderomotive Thruster, Aerodynamic Hull Moments, &amp; Bi-Twistor Sink (Sections 1–2)<a class="headerlink" href="#c-ponderomotive-thruster-aerodynamic-hull-moments-bi-twistor-sink-sections-12" title="Link to this heading">¶</a></h4>
+<span id="c-ponderomotive-thruster-aerodynamic-hull-moments--bi-twistor-sink-sections-12"></span><h4>C. Ponderomotive Thruster, Aerodynamic Hull Moments, &amp; Bi-Twistor Sink (Sections 1–2)<a class="headerlink" href="#c-ponderomotive-thruster-aerodynamic-hull-moments-bi-twistor-sink-sections-12" title="Link to this heading">¶</a></h4>
 <p>When operated as an Earth-to-orbit or high-G thruster
 (<a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">279-337</span></code></a>,
 <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">2289-2341</span></code></a>,
@@ -478,7 +474,7 @@ conservation <span class="math notranslate nohighlight">\(\Delta\mathbf P_{\math
 </section>
 <hr class="docutils" />
 <section id="deborah-number-shear-fracture-dilatant-dark-fluid-ddf-thruster-sections-3-8">
-<h3>4. Deborah-Number Shear-Fracture / Dilatant Dark Fluid (DDF) Thruster (Sections 3 &amp; 8)<a class="headerlink" href="#deborah-number-shear-fracture-dilatant-dark-fluid-ddf-thruster-sections-3-8" title="Link to this heading">¶</a></h3>
+<span id="4-deborah-number-shear-fracture--dilatant-dark-fluid-ddf-thruster-sections-3--8"></span><h3>4. Deborah-Number Shear-Fracture / Dilatant Dark Fluid (DDF) Thruster (Sections 3 &amp; 8)<a class="headerlink" href="#deborah-number-shear-fracture-dilatant-dark-fluid-ddf-thruster-sections-3-8" title="Link to this heading">¶</a></h3>
 <p>In <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">Twistors-and-Positive-Grassmannian-Interference.md,</span> <span class="pre">lines</span> <span class="pre">1268-1346</span></code></a>
 and <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">lines</span> <span class="pre">1546-1618</span></code></a>,
 the alternative vacuum thruster replaces plasma ions with Marco Fedi’s
@@ -508,7 +504,7 @@ external drive power (<span class="math notranslate nohighlight">\(P_{\mathrm{dr
 </section>
 <hr class="docutils" />
 <section id="text-d-he3-aneutronic-deep-space-reactor-amb-centrifugal-cooling-spool-section-5">
-<h3>5. <span class="math notranslate nohighlight">\(\text{D-He3}\)</span> Aneutronic Deep-Space Reactor &amp; AMB Centrifugal Cooling Spool (Section 5)<a class="headerlink" href="#text-d-he3-aneutronic-deep-space-reactor-amb-centrifugal-cooling-spool-section-5" title="Link to this heading">¶</a></h3>
+<span id="5--aneutronic-deep-space-reactor--amb-centrifugal-cooling-spool-section-5"></span><h3>5. <span class="math notranslate nohighlight">\(\text{D-He3}\)</span> Aneutronic Deep-Space Reactor &amp; AMB Centrifugal Cooling Spool (Section 5)<a class="headerlink" href="#text-d-he3-aneutronic-deep-space-reactor-amb-centrifugal-cooling-spool-section-5" title="Link to this heading">¶</a></h3>
 <p>In <a class="reference download internal" download="" href="_downloads/1b1946822e2cb2de6bdf60cebdce437f/Twistors-and-Positive-Grassmannian-Interference.md"><code class="xref download docutils literal notranslate"><span class="pre">Twistors-and-Positive-Grassmannian-Interference.md,</span> <span class="pre">lines</span> <span class="pre">2577-2798</span></code></a>,
 deep-space transit pairs aneutronic <span class="math notranslate nohighlight">\(\text{D-He3}\)</span> direct conversion with a
 levitated centrifugal cooling spool:</p>
@@ -575,7 +571,7 @@ seal below <span class="math notranslate nohighlight">\(3.4\text{ MPa}\)</span> 
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

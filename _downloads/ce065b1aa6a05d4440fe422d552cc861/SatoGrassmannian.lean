@@ -27,6 +27,7 @@ import Signals.SatoGrassmannian.AlpogeRHBridge
 import Signals.SatoGrassmannian.AutomorphicGLNWeil
 import Signals.SatoGrassmannian.ConnesProlateOperator
 import Signals.SatoGrassmannian.AdelicRenormalization
+import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps

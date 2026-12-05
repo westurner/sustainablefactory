@@ -232,8 +232,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="written-plan-compressible-incompressible-navierstokes-via-three-channel-pluckermadelung-and-six-channel-dual-schubert-qfim-f-mu-nu-4-g-mu-nu-mathrm-fs">
-<span id="dual-schubert-qfim-navier-stokes-plan"></span><h1>Written Plan: Compressible &amp; Incompressible Navier–Stokes via Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert QFIM (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>)<a class="headerlink" href="#written-plan-compressible-incompressible-navierstokes-via-three-channel-pluckermadelung-and-six-channel-dual-schubert-qfim-f-mu-nu-4-g-mu-nu-mathrm-fs" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="dual-schubert-qfim-navier-stokes-plan">
+<span id="written-plan-compressible-incompressible-navierstokes-via-three-channel-pluckermadelung-and-six-channel-dual-schubert-qfim-f-mu-nu-4-g-mu-nu-mathrm-fs"></span><span id="written-plan-compressible--incompressible-navierstokes-via-three-channel-plückermadelung-and-six-channel-dual-schubert-qfim-"></span><h1>Written Plan: Compressible &amp; Incompressible Navier–Stokes via Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert QFIM (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>)<a class="headerlink" href="#dual-schubert-qfim-navier-stokes-plan" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Author:</strong> Wes Turner</p></li>
 <li><p><strong>Owning Paper:</strong> <a class="reference internal" href="grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.html"><span class="std std-doc">Compressible and Incompressible Navier–Stokes via Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert QFIM (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>)</span></a> (Paper 53)</p></li>
@@ -254,7 +254,7 @@
 </ul>
 <hr class="docutils" />
 <section id="audit-of-the-source-chat-epistemic-boundaries">
-<h2>1. Audit of the Source Chat &amp; Epistemic Boundaries<a class="headerlink" href="#audit-of-the-source-chat-epistemic-boundaries" title="Link to this heading">¶</a></h2>
+<span id="1-audit-of-the-source-chat--epistemic-boundaries"></span><h2>1. Audit of the Source Chat &amp; Epistemic Boundaries<a class="headerlink" href="#audit-of-the-source-chat-epistemic-boundaries" title="Link to this heading">¶</a></h2>
 <p>Before implementing any Lean 4 or numerical code, an audit of <code class="docutils literal notranslate"><span class="pre">data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md</span></code> identifies <strong>three mathematical defects or overclaims</strong> that must be proved, corrected, and explicitly bounded:</p>
 <ol class="arabic simple">
 <li><p><strong>Defect 1 — Matrix-Shape Mismatch in the <span class="math notranslate nohighlight">\(4\times 2\)</span> Stiefel Frame (lines 57–71):</strong>
@@ -279,12 +279,10 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </section>
 <hr class="docutils" />
 <section id="unified-mathematical-architecture-dual-schubert-qfim-to-incompressible-compressible-navierstokes">
-<h2>2. Unified Mathematical Architecture: Dual-Schubert QFIM to Incompressible &amp; Compressible Navier–Stokes<a class="headerlink" href="#unified-mathematical-architecture-dual-schubert-qfim-to-incompressible-compressible-navierstokes" title="Link to this heading">¶</a></h2>
+<span id="2-unified-mathematical-architecture-dual-schubert-qfim-to-incompressible--compressible-navierstokes"></span><h2>2. Unified Mathematical Architecture: Dual-Schubert QFIM to Incompressible &amp; Compressible Navier–Stokes<a class="headerlink" href="#unified-mathematical-architecture-dual-schubert-qfim-to-incompressible-compressible-navierstokes" title="Link to this heading">¶</a></h2>
 <p>Building directly on <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.DualSchubertQFIM</span></code> (<code class="docutils literal notranslate"><span class="pre">three_channel_plucker_madelung_qfim</span></code>, <code class="docutils literal notranslate"><span class="pre">dual_schubert_six_channel_decomposition</span></code>) and <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Section 27 (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>), a normalized Plücker / Clebsch-spinor fluid state <span class="math notranslate nohighlight">\(\Psi = \sqrt{\rho}\,\hat{p}\)</span> (<span class="math notranslate nohighlight">\(\|\hat{p}\| = 1\)</span>) obeys:</p>
 <div class="math notranslate nohighlight">
-\[
-\frac{\hbar^2}{2m}\|\nabla\Psi\|^2 = \underbrace{\frac{1}{2}m\rho\|\mathbf{v}\|^2}_{\text{Ch. 1: Macroscopic flow } \mathbf{v} = \frac{\hbar}{m}\mathbf{A}_{\mathrm{Berry}}} + \underbrace{\frac{\hbar^2}{8m}\frac{\|\nabla\rho\|^2}{\rho}}_{\text{Ch. 2: Compressible osmotic/Fisher}} + \underbrace{\frac{\hbar^2}{8m}\rho\operatorname{Tr}(F_{\mu\nu})}_{\text{Ch. 3: Projective QFIM } (= \frac{\hbar^2}{2m}\rho\operatorname{Tr}(g_{\mu\nu}^{\mathrm{FS}}))}.
-\]</div>
+\[\frac{\hbar^2}{2m}\|\nabla\Psi\|^2 = \underbrace{\frac{1}{2}m\rho\|\mathbf{v}\|^2}_{\text{Ch. 1: Macroscopic flow } \mathbf{v} = \frac{\hbar}{m}\mathbf{A}_{\mathrm{Berry}}} + \underbrace{\frac{\hbar^2}{8m}\frac{\|\nabla\rho\|^2}{\rho}}_{\text{Ch. 2: Compressible osmotic/Fisher}} + \underbrace{\frac{\hbar^2}{8m}\rho\operatorname{Tr}(F_{\mu\nu})}_{\text{Ch. 3: Projective QFIM } (= \frac{\hbar^2}{2m}\rho\operatorname{Tr}(g_{\mu\nu}^{\mathrm{FS}}))}.\]</div>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Fluid Regime</p></th>
@@ -309,9 +307,9 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </section>
 <hr class="docutils" />
 <section id="phased-implementation-workstreams-ns-1-through-ns-5">
-<h2>3. Phased Implementation Workstreams (<code class="docutils literal notranslate"><span class="pre">NS-1</span></code> Through <code class="docutils literal notranslate"><span class="pre">NS-5</span></code>)<a class="headerlink" href="#phased-implementation-workstreams-ns-1-through-ns-5" title="Link to this heading">¶</a></h2>
+<span id="3-phased-implementation-workstreams-ns-1-through-ns-5"></span><h2>3. Phased Implementation Workstreams (<code class="docutils literal notranslate"><span class="pre">NS-1</span></code> Through <code class="docutils literal notranslate"><span class="pre">NS-5</span></code>)<a class="headerlink" href="#phased-implementation-workstreams-ns-1-through-ns-5" title="Link to this heading">¶</a></h2>
 <section id="ns-1-lean-4-formalization-signals-navierstokes-signals-pending">
-<h3><code class="docutils literal notranslate"><span class="pre">NS-1</span></code>: Lean 4 Formalization (<code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes.*</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#ns-1-lean-4-formalization-signals-navierstokes-signals-pending" title="Link to this heading">¶</a></h3>
+<span id="ns-1-lean-4-formalization-signalsnavierstokes--signalspending"></span><h3><code class="docutils literal notranslate"><span class="pre">NS-1</span></code>: Lean 4 Formalization (<code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes.*</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#ns-1-lean-4-formalization-signals-navierstokes-signals-pending" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong></p>
 <ul>
@@ -335,7 +333,7 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </ul>
 </section>
 <section id="ns-2-rust-pyo3-maturin-analytical-auditors-time-marching-solvers">
-<h3><code class="docutils literal notranslate"><span class="pre">NS-2</span></code>: Rust + PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) Analytical Auditors &amp; Time-Marching Solvers<a class="headerlink" href="#ns-2-rust-pyo3-maturin-analytical-auditors-time-marching-solvers" title="Link to this heading">¶</a></h3>
+<span id="ns-2-rust--pyo3-maturin-analytical-auditors--time-marching-solvers"></span><h3><code class="docutils literal notranslate"><span class="pre">NS-2</span></code>: Rust + PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) Analytical Auditors &amp; Time-Marching Solvers<a class="headerlink" href="#ns-2-rust-pyo3-maturin-analytical-auditors-time-marching-solvers" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/navier_stokes.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -349,7 +347,7 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </ul>
 </section>
 <section id="ns-3-sympy-exact-proofs-pytest-cross-verification-suite">
-<h3><code class="docutils literal notranslate"><span class="pre">NS-3</span></code>: SymPy Exact Proofs &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Cross-Verification Suite<a class="headerlink" href="#ns-3-sympy-exact-proofs-pytest-cross-verification-suite" title="Link to this heading">¶</a></h3>
+<span id="ns-3-sympy-exact-proofs--pytest-cross-verification-suite"></span><h3><code class="docutils literal notranslate"><span class="pre">NS-3</span></code>: SymPy Exact Proofs &amp; <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Cross-Verification Suite<a class="headerlink" href="#ns-3-sympy-exact-proofs-pytest-cross-verification-suite" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/navier_stokes.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_navier_stokes_dual_schubert_qfim.py</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -362,7 +360,7 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </ul>
 </section>
 <section id="ns-4-myst-markdown-paper-paper-53-documentation-integration">
-<h3><code class="docutils literal notranslate"><span class="pre">NS-4</span></code>: MyST Markdown Paper (Paper 53) &amp; Documentation Integration<a class="headerlink" href="#ns-4-myst-markdown-paper-paper-53-documentation-integration" title="Link to this heading">¶</a></h3>
+<span id="ns-4-myst-markdown-paper-paper-53--documentation-integration"></span><h3><code class="docutils literal notranslate"><span class="pre">NS-4</span></code>: MyST Markdown Paper (Paper 53) &amp; Documentation Integration<a class="headerlink" href="#ns-4-myst-markdown-paper-paper-53-documentation-integration" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong></p>
 <ul>
@@ -385,7 +383,7 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
 </ol>
 </section>
 <section id="ns-6-constructive-certificate-closure-cross-boundary-unification-dualschubertnavierstokespendingboundary">
-<h3><code class="docutils literal notranslate"><span class="pre">NS-6</span></code>: Constructive Certificate Closure &amp; Cross-Boundary Unification (<code class="docutils literal notranslate"><span class="pre">DualSchubertNavierStokesPendingBoundary</span></code>)<a class="headerlink" href="#ns-6-constructive-certificate-closure-cross-boundary-unification-dualschubertnavierstokespendingboundary" title="Link to this heading">¶</a></h3>
+<span id="ns-6-constructive-certificate-closure--cross-boundary-unification-dualschubertnavierstokespendingboundary"></span><h3><code class="docutils literal notranslate"><span class="pre">NS-6</span></code>: Constructive Certificate Closure &amp; Cross-Boundary Unification (<code class="docutils literal notranslate"><span class="pre">DualSchubertNavierStokesPendingBoundary</span></code>)<a class="headerlink" href="#ns-6-constructive-certificate-closure-cross-boundary-unification-dualschubertnavierstokespendingboundary" title="Link to this heading">¶</a></h3>
 <p>Integrated with <a class="reference internal" href="unified-pending-closure-roadmap-plan.html"><span class="std std-doc">unified-pending-closure-roadmap-plan.md</span></a>:</p>
 <ul class="simple">
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">NavierStokes3DRegularityCertificate</span></code>, <code class="docutils literal notranslate"><span class="pre">NavierStokes3DHirotaLinearizabilityCertificate</span></code>, <code class="docutils literal notranslate"><span class="pre">TurbulenceSubgridClosureCertificate</span></code>, and <code class="docutils literal notranslate"><span class="pre">ExperimentalFluidTelemetryCertificate</span></code> in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>.</p></li>
@@ -427,7 +425,7 @@ The Klein quadric removes <strong>Madelung coordinate denominators</strong> (<sp
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

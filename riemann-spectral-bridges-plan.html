@@ -268,8 +268,8 @@
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="written-plan-error-minimization-mpembatrajectory-synthesis-and-phased-workstreams-rb-1rb-6-for-the-remaining-riemann-hypothesis-analytical-bridges">
-<span id="riemann-spectral-bridges-plan"></span><h1>Written Plan: Error Minimization, Mpemba–Trajectory Synthesis, and Phased Workstreams (<code class="docutils literal notranslate"><span class="pre">RB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RB-6</span></code>) for the Remaining Riemann Hypothesis Analytical Bridges<a class="headerlink" href="#written-plan-error-minimization-mpembatrajectory-synthesis-and-phased-workstreams-rb-1rb-6-for-the-remaining-riemann-hypothesis-analytical-bridges" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="riemann-spectral-bridges-plan">
+<span id="written-plan-error-minimization-mpembatrajectory-synthesis-and-phased-workstreams-rb-1rb-6-for-the-remaining-riemann-hypothesis-analytical-bridges"></span><h1>Written Plan: Error Minimization, Mpemba–Trajectory Synthesis, and Phased Workstreams (<code class="docutils literal notranslate"><span class="pre">RB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RB-6</span></code>) for the Remaining Riemann Hypothesis Analytical Bridges<a class="headerlink" href="#riemann-spectral-bridges-plan" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Author:</strong> Wes Turner</p></li>
 <li><p><strong>Owning Paper:</strong> <a class="reference internal" href="grassmannian-riemann-spectral-ihara-jensen-polya-paper.html"><span class="std std-doc">Finite Spectral Contracts for Riemann Hypothesis Approaches</span></a></p></li>
@@ -285,12 +285,12 @@
 </ul>
 <hr class="docutils" />
 <section id="epistemic-scope-what-can-be-proved-minimized-now-vs-open-millennium-bridges">
-<h2>1. Epistemic Scope: What Can Be Proved &amp; Minimized Now vs. Open Millennium Bridges<a class="headerlink" href="#epistemic-scope-what-can-be-proved-minimized-now-vs-open-millennium-bridges" title="Link to this heading">¶</a></h2>
+<span id="1-epistemic-scope-what-can-be-proved--minimized-now-vs-open-millennium-bridges"></span><h2>1. Epistemic Scope: What Can Be Proved &amp; Minimized Now vs. Open Millennium Bridges<a class="headerlink" href="#epistemic-scope-what-can-be-proved-minimized-now-vs-open-millennium-bridges" title="Link to this heading">¶</a></h2>
 <p>This plan distinguishes sharply between <strong>five executable engineering and finite-mathematics workstreams (<code class="docutils literal notranslate"><span class="pre">RB-1</span></code> through <code class="docutils literal notranslate"><span class="pre">RB-5</span></code>)</strong> that close every numerical, algorithmic, and finite-contract gap in our tri-language stack (<code class="docutils literal notranslate"><span class="pre">Lean</span> <span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">Rust/PyO3</span></code>, <code class="docutils literal notranslate"><span class="pre">Python/SymPy/mpmath</span></code>), and <strong>Workstream <code class="docutils literal notranslate"><span class="pre">RB-6</span></code></strong>, which formally tracks the four open infinite-dimensional analytical theorems required to resolve the classical Riemann Hypothesis for <span class="math notranslate nohighlight">\(\zeta(s)\)</span> (<code class="docutils literal notranslate"><span class="pre">Signals.Pending.RiemannHypothesisPendingBoundary</span></code>). No finite check, higher-order Riemann–Siegel expansion, or finite-dimensional Weil/GORZ probe proves classical RH; each executable workstream instead tightens error bounds by orders of magnitude, eliminates numerical failure modes, and sharpens the exact analytical obstructions.</p>
 </section>
 <hr class="docutils" />
 <section id="synthesis-connecting-the-de-bruijnnewman-lehmer-collision-theorem-to-mpemba-relaxation-and-three-channel-quantum-trajectories">
-<h2>2. Synthesis: Connecting the De Bruijn–Newman Lehmer Collision Theorem to Mpemba Relaxation and Three-Channel Quantum Trajectories<a class="headerlink" href="#synthesis-connecting-the-de-bruijnnewman-lehmer-collision-theorem-to-mpemba-relaxation-and-three-channel-quantum-trajectories" title="Link to this heading">¶</a></h2>
+<span id="2-synthesis-connecting-the-de-bruijnnewman-lehmer-collision-theorem-to-mpemba-relaxation-and-three-channel-quantum-trajectories"></span><h2>2. Synthesis: Connecting the De Bruijn–Newman Lehmer Collision Theorem to Mpemba Relaxation and Three-Channel Quantum Trajectories<a class="headerlink" href="#synthesis-connecting-the-de-bruijnnewman-lehmer-collision-theorem-to-mpemba-relaxation-and-three-channel-quantum-trajectories" title="Link to this heading">¶</a></h2>
 <p>Three mechanisms from our companion papers interlock directly at the <strong>De Bruijn–Newman Lehmer Collision Theorem</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.RiemannSpectral.dbnQuadraticHeat_collides_and_leaves_real_axis</span></code>):</p>
 <ol class="arabic simple">
 <li><p><strong>Strong Mpemba Orthogonal Projection (<span class="math notranslate nohighlight">\(P_{\perp v_2} \in \mathrm{Gr}_{\mathbb{R}}(N-1, N)\)</span>) &amp; Spectral-Gap Conditioning:</strong></p>
@@ -319,7 +319,7 @@
 </section>
 <hr class="docutils" />
 <section id="quantitative-error-minimization-budget">
-<h2>3. Quantitative Error-Minimization Budget<a class="headerlink" href="#quantitative-error-minimization-budget" title="Link to this heading">¶</a></h2>
+<span id="3-quantitative-error-minimization-budget"></span><h2>3. Quantitative Error-Minimization Budget<a class="headerlink" href="#quantitative-error-minimization-budget" title="Link to this heading">¶</a></h2>
 <p>Our baseline <code class="docutils literal notranslate"><span class="pre">a3350536</span></code> implementation already achieved <span class="math notranslate nohighlight">\(2.84 \times 10^{-14}\)</span> error on the first 30 zeros via Euler–Maclaurin, but left five concrete numerical/truncation error sources that this plan targets directly:</p>
 <table class="docutils align-default">
 <thead>
@@ -366,9 +366,9 @@
 </section>
 <hr class="docutils" />
 <section id="phased-implementation-workstreams-rb-1-through-rb-6">
-<h2>4. Phased Implementation Workstreams (<code class="docutils literal notranslate"><span class="pre">RB-1</span></code> Through <code class="docutils literal notranslate"><span class="pre">RB-6</span></code>)<a class="headerlink" href="#phased-implementation-workstreams-rb-1-through-rb-6" title="Link to this heading">¶</a></h2>
+<span id="4-phased-implementation-workstreams-rb-1-through-rb-6"></span><h2>4. Phased Implementation Workstreams (<code class="docutils literal notranslate"><span class="pre">RB-1</span></code> Through <code class="docutils literal notranslate"><span class="pre">RB-6</span></code>)<a class="headerlink" href="#phased-implementation-workstreams-rb-1-through-rb-6" title="Link to this heading">¶</a></h2>
 <section id="rb-1-rust-pyo3-precision-upgrades-c-3-c-4-riemannsiegel-exact-analytic-z-z">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-1</span></code>: Rust/PyO3 Precision Upgrades (<code class="docutils literal notranslate"><span class="pre">C_3/C_4</span></code> Riemann–Siegel &amp; Exact Analytic <span class="math notranslate nohighlight">\(Z', Z''\)</span>)<a class="headerlink" href="#rb-1-rust-pyo3-precision-upgrades-c-3-c-4-riemannsiegel-exact-analytic-z-z" title="Link to this heading">¶</a></h3>
+<span id="rb-1-rustpyo3-precision-upgrades-c_3c_4-riemannsiegel--exact-analytic-"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-1</span></code>: Rust/PyO3 Precision Upgrades (<code class="docutils literal notranslate"><span class="pre">C_3/C_4</span></code> Riemann–Siegel &amp; Exact Analytic <span class="math notranslate nohighlight">\(Z', Z''\)</span>)<a class="headerlink" href="#rb-1-rust-pyo3-precision-upgrades-c-3-c-4-riemannsiegel-exact-analytic-z-z" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/riemann_spectral.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -382,7 +382,7 @@
 </ul>
 </section>
 <section id="rb-2-lean-4-quartic-de-bruijnnewman-heat-pde-strong-mpemba-slow-mode-projection-multi-zero-calogeromoser">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-2</span></code>: Lean 4 Quartic de Bruijn–Newman Heat PDE, Strong Mpemba Slow-Mode Projection, &amp; Multi-Zero Calogero–Moser<a class="headerlink" href="#rb-2-lean-4-quartic-de-bruijnnewman-heat-pde-strong-mpemba-slow-mode-projection-multi-zero-calogeromoser" title="Link to this heading">¶</a></h3>
+<span id="rb-2-lean-4-quartic-de-bruijnnewman-heat-pde-strong-mpemba-slow-mode-projection--multi-zero-calogeromoser"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-2</span></code>: Lean 4 Quartic de Bruijn–Newman Heat PDE, Strong Mpemba Slow-Mode Projection, &amp; Multi-Zero Calogero–Moser<a class="headerlink" href="#rb-2-lean-4-quartic-de-bruijnnewman-heat-pde-strong-mpemba-slow-mode-projection-multi-zero-calogeromoser" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/RiemannSpectral.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -396,7 +396,7 @@
 </ul>
 </section>
 <section id="rb-3-sympy-mpmath-orthonormal-hermitegaussian-weil-gram-conditioning-gorz-d-2-text-8-multi-zero-lehmer-neighbor-audit">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-3</span></code>: SymPy / <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> Orthonormal Hermite–Gaussian Weil Gram Conditioning, GORZ <span class="math notranslate nohighlight">\(d = 2\text{..}8\)</span>, &amp; Multi-Zero Lehmer Neighbor Audit<a class="headerlink" href="#rb-3-sympy-mpmath-orthonormal-hermitegaussian-weil-gram-conditioning-gorz-d-2-text-8-multi-zero-lehmer-neighbor-audit" title="Link to this heading">¶</a></h3>
+<span id="rb-3-sympy--mpmath-orthonormal-hermitegaussian-weil-gram-conditioning-gorz---multi-zero-lehmer-neighbor-audit"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-3</span></code>: SymPy / <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> Orthonormal Hermite–Gaussian Weil Gram Conditioning, GORZ <span class="math notranslate nohighlight">\(d = 2\text{..}8\)</span>, &amp; Multi-Zero Lehmer Neighbor Audit<a class="headerlink" href="#rb-3-sympy-mpmath-orthonormal-hermitegaussian-weil-gram-conditioning-gorz-d-2-text-8-multi-zero-lehmer-neighbor-audit" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/riemann_rh_bridges.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_riemann_spectral_sympy_pyo3.py</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -410,7 +410,7 @@
 </ul>
 </section>
 <section id="rb-4-finite-graph-ramanujan-tower-vs-non-ramanujan-mixing-spectral-gap-diagnostics">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-4</span></code>: Finite-Graph Ramanujan Tower vs. Non-Ramanujan Mixing &amp; Spectral-Gap Diagnostics<a class="headerlink" href="#rb-4-finite-graph-ramanujan-tower-vs-non-ramanujan-mixing-spectral-gap-diagnostics" title="Link to this heading">¶</a></h3>
+<span id="rb-4-finite-graph-ramanujan-tower-vs-non-ramanujan-mixing--spectral-gap-diagnostics"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-4</span></code>: Finite-Graph Ramanujan Tower vs. Non-Ramanujan Mixing &amp; Spectral-Gap Diagnostics<a class="headerlink" href="#rb-4-finite-graph-ramanujan-tower-vs-non-ramanujan-mixing-spectral-gap-diagnostics" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/riemann_spectral.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_riemann_spectral_sympy_pyo3.py</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -422,7 +422,7 @@
 </ul>
 </section>
 <section id="rb-5-sphinxcontrib-bibtex-cite-p-migration-paper-integration">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-5</span></code>: <code class="docutils literal notranslate"><span class="pre">sphinxcontrib-bibtex</span></code> <code class="docutils literal notranslate"><span class="pre">{cite:p}</span></code> Migration &amp; Paper Integration<a class="headerlink" href="#rb-5-sphinxcontrib-bibtex-cite-p-migration-paper-integration" title="Link to this heading">¶</a></h3>
+<span id="rb-5-sphinxcontrib-bibtex-citep-migration--paper-integration"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-5</span></code>: <code class="docutils literal notranslate"><span class="pre">sphinxcontrib-bibtex</span></code> <code class="docutils literal notranslate"><span class="pre">{cite:p}</span></code> Migration &amp; Paper Integration<a class="headerlink" href="#rb-5-sphinxcontrib-bibtex-cite-p-migration-paper-integration" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Files:</strong> <code class="docutils literal notranslate"><span class="pre">docs/citations.bib</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/grassmannian-riemann-spectral-ihara-jensen-polya-paper.md</span></code></p></li>
 <li><p><strong>Deliverables:</strong></p>
@@ -436,7 +436,7 @@
 </ul>
 </section>
 <section id="rb-6-open-infinite-dimensional-millennium-problem-bridges-signals-pending-epistemic-gate">
-<h3><code class="docutils literal notranslate"><span class="pre">RB-6</span></code>: Open Infinite-Dimensional Millennium-Problem Bridges (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Epistemic Gate)<a class="headerlink" href="#rb-6-open-infinite-dimensional-millennium-problem-bridges-signals-pending-epistemic-gate" title="Link to this heading">¶</a></h3>
+<span id="rb-6-open-infinite-dimensional-millennium-problem-bridges-signalspending-epistemic-gate"></span><h3><code class="docutils literal notranslate"><span class="pre">RB-6</span></code>: Open Infinite-Dimensional Millennium-Problem Bridges (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> Epistemic Gate)<a class="headerlink" href="#rb-6-open-infinite-dimensional-millennium-problem-bridges-signals-pending-epistemic-gate" title="Link to this heading">¶</a></h3>
 <p>To discharge <code class="docutils literal notranslate"><span class="pre">Signals.Pending.RiemannHypothesisPendingBoundary.allFourBridgesClosed</span></code>, four global analytical theorems remain open in pure mathematics (none is discharged by <code class="docutils literal notranslate"><span class="pre">RB-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RB-5</span></code>; see <a class="reference internal" href="sato-riemann-spectral-pending-closure-plan.html"><span class="std std-doc">sato-riemann-spectral-pending-closure-plan.md</span></a> and <a class="reference internal" href="unified-pending-closure-roadmap-plan.html"><span class="std std-doc">unified-pending-closure-roadmap-plan.md</span></a> for the constructive certificate contracts <code class="docutils literal notranslate"><span class="pre">RiemannHypothesisPendingBoundary.solved_of_certificates</span></code> and <code class="docutils literal notranslate"><span class="pre">SatoRiemannSpectralPendingBoundary.solved_of_certificates</span></code>):</p>
 <ol class="arabic simple">
 <li><p><strong>Bridge 1 (Global de Bruijn–Newman Upper Bound):</strong> Prove <span class="math notranslate nohighlight">\(\Lambda_{\mathrm{dBN}} \le 0\)</span> for all heights <span class="math notranslate nohighlight">\(\gamma \to \infty\)</span> (combining with Rodgers–Tao 2020’s <span class="math notranslate nohighlight">\(\Lambda_{\mathrm{dBN}} \ge 0\)</span> to yield <span class="math notranslate nohighlight">\(\Lambda_{\mathrm{dBN}} = 0\)</span>).</p></li>
@@ -447,7 +447,7 @@
 </section>
 </section>
 <section id="literature-status-and-existing-partial-results-reviewed-2026-11-19">
-<h2>5. Literature Status and Existing Partial Results (Reviewed 2026-11-19)<a class="headerlink" href="#literature-status-and-existing-partial-results-reviewed-2026-11-19" title="Link to this heading">¶</a></h2>
+<span id="5-literature-status-and-existing-partial-results-reviewed-2026-11-19"></span><h2>5. Literature Status and Existing Partial Results (Reviewed 2026-11-19)<a class="headerlink" href="#literature-status-and-existing-partial-results-reviewed-2026-11-19" title="Link to this heading">¶</a></h2>
 <p>This is a targeted literature check, not a proof review. Primary papers and source records were checked for the four RB-6 claims. Targeted arXiv searches on 2026-11-19 for <code class="docutils literal notranslate"><span class="pre">adelic</span> <span class="pre">Sato</span> <span class="pre">Grassmannian</span> <span class="pre">trace</span> <span class="pre">norm</span></code>, <code class="docutils literal notranslate"><span class="pre">Plabic</span> <span class="pre">transfer</span> <span class="pre">operators</span> <span class="pre">trace</span> <span class="pre">norm</span> <span class="pre">Ramanujan</span></code>, and <code class="docutils literal notranslate"><span class="pre">trace-norm</span> <span class="pre">adelic</span> <span class="pre">Grassmannian</span></code> returned no exact results. That limited search is not evidence that no related work exists; the relevant finite graph and planar-network results below do not by themselves establish the proposed adelic limit.</p>
 <table class="docutils align-default">
 <thead>
@@ -496,28 +496,22 @@
 </section>
 </section>
 <section id="rb-6-finite-contract-problem-definitions">
-<h2>6. RB-6 Finite Contract Problem Definitions<a class="headerlink" href="#rb-6-finite-contract-problem-definitions" title="Link to this heading">¶</a></h2>
+<span id="6-rb-6-finite-contract-problem-definitions"></span><h2>6. RB-6 Finite Contract Problem Definitions<a class="headerlink" href="#rb-6-finite-contract-problem-definitions" title="Link to this heading">¶</a></h2>
 <p>The following finite problems make the four bridges testable at bounded scale. Each uses supplied finite data and proves only a consequence of those inputs. None provides evidence that its assumptions hold for the zeta function, proves convergence of an infinite family, or closes the corresponding global bridge.</p>
 <section id="contract-1-bounded-quartic-heat-on-a-finite-box">
 <h3>Contract 1: Bounded Quartic Heat on a Finite Box<a class="headerlink" href="#contract-1-bounded-quartic-heat-on-a-finite-box" title="Link to this heading">¶</a></h3>
 <p><strong>Instance:</strong> Real coefficients <span class="math notranslate nohighlight">\(z_0,z_2,z_4\)</span>, time and spatial bounds <span class="math notranslate nohighlight">\(T,X\)</span>, coefficient bounds <span class="math notranslate nohighlight">\(B_0,B_2,B_4\)</span>, and a point <span class="math notranslate nohighlight">\((t,\Delta z)\)</span> satisfying <span class="math notranslate nohighlight">\(|z_j|\le B_j\)</span> for <span class="math notranslate nohighlight">\(j\in\{0,2,4\}\)</span>, <span class="math notranslate nohighlight">\(|t|\le T\)</span>, <span class="math notranslate nohighlight">\(|\Delta z|\le X\)</span>, and <span class="math notranslate nohighlight">\(B_2,B_4\ge 0\)</span>.</p>
 <p><strong>Finite claim:</strong> At the center, prove <span class="math notranslate nohighlight">\(|H_t(0)|\le B_0+B_2T+\frac{1}{2}B_4T^2\)</span>. Uniformly over the full box <span class="math notranslate nohighlight">\(|t|\le T\)</span>, <span class="math notranslate nohighlight">\(|\Delta z|\le X\)</span>, prove</p>
 <div class="math notranslate nohighlight">
-\[
-|H_t(\Delta z)|\le B_0+B_2T+\frac{1}{2}B_4T^2+\frac{1}{2}(B_2+B_4T)X^2+\frac{1}{24}B_4X^4.
-\]</div>
+\[|H_t(\Delta z)|\le B_0+B_2T+\frac{1}{2}B_4T^2+\frac{1}{2}(B_2+B_4T)X^2+\frac{1}{24}B_4X^4.\]</div>
 <p>The Lean contracts are <code class="docutils literal notranslate"><span class="pre">dbnQuarticHeat_peak_abs_le</span></code> and <code class="docutils literal notranslate"><span class="pre">dbnQuarticHeat_abs_le_on_box</span></code>.</p>
 <p><strong>Finite Grassmannian interpretation:</strong> Encode the coefficient vector as the plane generated by <span class="math notranslate nohighlight">\((a_0,a_2,a_4,0)\)</span> and <span class="math notranslate nohighlight">\((0,0,0,1)\)</span>, with generator</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-C(a_0,a_2,a_4)=\begin{pmatrix}a_0&amp;a_2&amp;a_4&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix},\qquad
-(p_{12},p_{13},p_{14},p_{23},p_{24},p_{34})=(0,0,a_0,0,a_2,a_4).
-\end{split}\]</div>
+\[\begin{split}C(a_0,a_2,a_4)=\begin{pmatrix}a_0&amp;a_2&amp;a_4&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix},\qquad
+(p_{12},p_{13},p_{14},p_{23},p_{24},p_{34})=(0,0,a_0,0,a_2,a_4).\end{split}\]</div>
 <p>The Plucker relation holds identically. A nonzero coefficient triple gives a nonzero minor and hence a point in the real locus of <span class="math notranslate nohighlight">\(\mathrm{Gr}(2,4)\)</span> (which embeds into <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb C}(2,4)\)</span>); the zero triple gives the zero Plucker vector and is not itself a Grassmannian point. The heat step acts on the right by the invertible lower-triangular ambient matrix</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix},\qquad C(t+h)=C(t)U_h,\qquad U_{h_1}U_{h_2}=U_{h_1+h_2}.
-\end{split}\]</div>
+\[\begin{split}U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix},\qquad C(t+h)=C(t)U_h,\qquad U_{h_1}U_{h_2}=U_{h_1+h_2}.\end{split}\]</div>
 <p>In Lean this is the finite coefficient-plane orbit (<code class="docutils literal notranslate"><span class="pre">DBNQuarticHeatGr24State</span></code>, <code class="docutils literal notranslate"><span class="pre">dbnQuarticHeatGr24GeneratorMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">dbnQuarticHeatGr24PluckerCoordinates</span></code>, and <code class="docutils literal notranslate"><span class="pre">dbnQuarticHeatGr24AmbientAction</span></code>). It is not the Sato Grassmannian, an operator model for zeta zeros, or a physical second-sound/temperature evolution.</p>
 <p><strong>What remains to define:</strong> This bounds a supplied quartic polynomial on a compact box, not the actual analytic heat flow or the de Bruijn-Newman constant. A finite approximation to the analytic problem must specify the height interval, how the coefficients are obtained from the relevant zeta-derived function, and a uniform Taylor-remainder bound relating the polynomial to the actual heat flow on that box. The global bridge additionally requires control uniformly over all heights.</p>
 </section>
@@ -546,7 +540,7 @@ U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&am
 </section>
 <hr class="docutils" />
 <section id="post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5">
-<h2>7. Post-Review Engineering Roadmap (<code class="docutils literal notranslate"><span class="pre">RB-6</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>)<a class="headerlink" href="#post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5" title="Link to this heading">¶</a></h2>
+<span id="7-post-review-engineering-roadmap-rb-6--rh-eng-0rh-eng-5"></span><h2>7. Post-Review Engineering Roadmap (<code class="docutils literal notranslate"><span class="pre">RB-6</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code>)<a class="headerlink" href="#post-review-engineering-roadmap-rb-6-to-rh-eng-0rh-eng-5" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Design Provenance:</strong> <a class="reference download internal" download="" href="_downloads/c6e814f8f4f194823ff276a657f46366/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/RH-and-QG-analytical-gaps-and-bridges_RH-ENG.md</span></code></a> (lines <code class="docutils literal notranslate"><span class="pre">3366–4708</span></code>)</p></li>
 </ul>
@@ -602,7 +596,7 @@ U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&am
 </section>
 <hr class="docutils" />
 <section id="remaining-open-gate-closure-tracks-rh-open-1rh-open-4">
-<h2>8. Remaining Open-Gate Closure Tracks (<code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code>)<a class="headerlink" href="#remaining-open-gate-closure-tracks-rh-open-1rh-open-4" title="Link to this heading">¶</a></h2>
+<span id="8-remaining-open-gate-closure-tracks-rh-open-1rh-open-4"></span><h2>8. Remaining Open-Gate Closure Tracks (<code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code>)<a class="headerlink" href="#remaining-open-gate-closure-tracks-rh-open-1rh-open-4" title="Link to this heading">¶</a></h2>
 <p>With <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code> implemented and verified, four concrete follow-on tracks sharpen the remaining open obligations in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> without axiomatizing classical RH or any unproved global theorem:</p>
 <table class="docutils align-default">
 <thead>
@@ -636,7 +630,7 @@ U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&am
 </tbody>
 </table>
 <section id="verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier">
-<h3>8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier<a class="headerlink" href="#verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier" title="Link to this heading">¶</a></h3>
+<span id="81-verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier"></span><h3>8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier<a class="headerlink" href="#verified-implementation-status-vs-genuinely-open-pure-mathematics-frontier" title="Link to this heading">¶</a></h3>
 <p>All executable engineering deliverables in <code class="docutils literal notranslate"><span class="pre">RH-ENG-0</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-ENG-5</span></code> and <code class="docutils literal notranslate"><span class="pre">RH-OPEN-1</span></code>–<code class="docutils literal notranslate"><span class="pre">RH-OPEN-4</span></code> are now <strong>implemented and machine-verified</strong> (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">signals_build</span></code>: <code class="docutils literal notranslate"><span class="pre">3,851/3,851</span></code> Lake jobs with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>; <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code>: <code class="docutils literal notranslate"><span class="pre">198/198</span></code>; <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_sato_grassmannian_sympy_pyo3.py</span></code>: <code class="docutils literal notranslate"><span class="pre">14/14</span></code>):</p>
 <ul class="simple">
 <li><p><strong>Verified in Lean 4 + Rust/PyO3 + SymPy:</strong> <code class="docutils literal notranslate"><span class="pre">TraceClassFredholmDet</span></code> (Simon Theorem 3.4 Lipschitz bound, density extension, multiplicativity, conjugation, rank-1 scaling, Neumann invertibility), <code class="docutils literal notranslate"><span class="pre">SchurPolarTraceBound</span></code>, <code class="docutils literal notranslate"><span class="pre">LidskiiInstanceBridge</span></code> (<code class="docutils literal notranslate"><span class="pre">instFredholmDetTheoryOfTraceIdealNorm</span></code> + <code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate.ofTraceIdealNorm</span></code> + <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> lemma <code class="docutils literal notranslate"><span class="pre">pending_lidskii_of_trace_ideal_norm</span></code>), <code class="docutils literal notranslate"><span class="pre">AlpogeRHBridge</span></code> (strictly conditional <code class="docutils literal notranslate"><span class="pre">AlpogeRHWitness</span></code>), <code class="docutils literal notranslate"><span class="pre">AutomorphicGLNWeil</span></code> (unit-circle equivalence and full two-sided off-line Cayley growth dichotomy <code class="docutils literal notranslate"><span class="pre">gln_offline_cayley_norm_gt_one</span></code> / <code class="docutils literal notranslate"><span class="pre">gln_functional_eq_partner_offline_cayley_gt_one</span></code>), <code class="docutils literal notranslate"><span class="pre">ConnesProlateOperator</span></code> (exact Legendre recurrence, diagonal &amp; off-diagonal positivity, multi-<span class="math notranslate nohighlight">\(\lambda\)</span> Rust Sturm tower), <code class="docutils literal notranslate"><span class="pre">AdelicRenormalization</span></code> (exact finite-cutoff <span class="math notranslate nohighlight">\(\det_3\)</span> counterterm factorization and disjoint prime-shell defect law), and <code class="docutils literal notranslate"><span class="pre">PostAlpogeRHPendingBoundary</span></code>.</p></li>
@@ -684,7 +678,7 @@ U_h=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-2h&amp;1&amp;0&amp;0\\12h^2&amp;-12h&am
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

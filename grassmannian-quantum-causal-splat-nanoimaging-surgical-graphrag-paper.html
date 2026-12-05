@@ -635,8 +635,8 @@ window.runMermaid = runMermaid;</script>
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="beyond-6-400-times-volumetric-efficiency-jeffreys-kinematic-engine-normed-tensor-gaussian-splat-nanoimaging-surgical-navigation-and-quantum-causal-semantic-graphrag-in-lean-4-and-rust-wasm">
-<span id="grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper"></span><h1>Beyond <span class="math notranslate nohighlight">\(6{,}400\times\)</span> Volumetric Efficiency: Jeffrey’s Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging &amp; Surgical Navigation, and Quantum Causal Semantic GraphRAG in Lean 4 and Rust/WASM<a class="headerlink" href="#beyond-6-400-times-volumetric-efficiency-jeffreys-kinematic-engine-normed-tensor-gaussian-splat-nanoimaging-surgical-navigation-and-quantum-causal-semantic-graphrag-in-lean-4-and-rust-wasm" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper">
+<span id="beyond-6-400-times-volumetric-efficiency-jeffreys-kinematic-engine-normed-tensor-gaussian-splat-nanoimaging-surgical-navigation-and-quantum-causal-semantic-graphrag-in-lean-4-and-rust-wasm"></span><span id="beyond--volumetric-efficiency-jeffreys-kinematic-engine-normed-tensor-gaussian-splat-nanoimaging--surgical-navigation-and-quantum-causal-semantic-graphrag-in-lean-4-and-rustwasm"></span><h1>Beyond <span class="math notranslate nohighlight">\(6{,}400\times\)</span> Volumetric Efficiency: Jeffrey’s Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging &amp; Surgical Navigation, and Quantum Causal Semantic GraphRAG in Lean 4 and Rust/WASM<a class="headerlink" href="#grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -712,7 +712,7 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 </section>
 <hr class="docutils" />
 <section id="beyond-6-400-times-volumetric-efficiency-splat-sparse-grassmannian-plucker-mixing">
-<h2>1. Beyond <span class="math notranslate nohighlight">\(6{,}400\times\)</span> Volumetric Efficiency: Splat-Sparse Grassmannian Plücker Mixing<a class="headerlink" href="#beyond-6-400-times-volumetric-efficiency-splat-sparse-grassmannian-plucker-mixing" title="Link to this heading">¶</a></h2>
+<span id="1-beyond--volumetric-efficiency-splat-sparse-grassmannian-plücker-mixing"></span><h2>1. Beyond <span class="math notranslate nohighlight">\(6{,}400\times\)</span> Volumetric Efficiency: Splat-Sparse Grassmannian Plücker Mixing<a class="headerlink" href="#beyond-6-400-times-volumetric-efficiency-splat-sparse-grassmannian-plucker-mixing" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart LR
     subgraph DenseAttn[&quot;1. Standard 3D Spatiotemporal Self-Attention&quot;]
@@ -729,12 +729,10 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 
     DenseAttn --&gt;|&quot;Replace O(N^2) attention&lt;br/&gt;by O(N) Plücker wedges&quot;| DenseGrass --&gt;|&quot;Prune homogeneous voxels&lt;br/&gt;via 3D Normed Splats&quot;| SplatGrass
     </pre><section id="exact-complexity-ledger-and-the-6-400-times-efficiency-theorem">
-<h3>1.1 Exact Complexity Ledger and the <span class="math notranslate nohighlight">\(&gt; 6{,}400\times\)</span> Efficiency Theorem<a class="headerlink" href="#exact-complexity-ledger-and-the-6-400-times-efficiency-theorem" title="Link to this heading">¶</a></h3>
+<span id="11-exact-complexity-ledger-and-the--efficiency-theorem"></span><h3>1.1 Exact Complexity Ledger and the <span class="math notranslate nohighlight">\(&gt; 6{,}400\times\)</span> Efficiency Theorem<a class="headerlink" href="#exact-complexity-ledger-and-the-6-400-times-efficiency-theorem" title="Link to this heading">¶</a></h3>
 <p>Consider a 3D spatiotemporal or volumetric grid of dimensions <span class="math notranslate nohighlight">\(T \times H \times W\)</span> with total voxel/patch count <span class="math notranslate nohighlight">\(N_{\mathrm{vox}} = T \cdot H \cdot W\)</span> and per-head feature dimension <span class="math notranslate nohighlight">\(d_{\mathrm{head}} &gt; 0\)</span>. In standard 3D spatiotemporal self-attention <span class="bibtex-citation" id="id8">[<a class="reference internal" href="references.html#id380" title="A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I Polosukhin. Attention is all you need. 2017. Referenced in docs/grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md.; Referenced in docs/grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md. URL: https://arxiv.org/abs/1706.03762, arXiv:1706.03762.">Vaswani <em>et al.</em>, 2017</a>]</span>, every voxel attends to every other voxel across the volume, incurring quadratic FLOP complexity (<code class="docutils literal notranslate"><span class="pre">spatiotemporalFullAttentionComplexity</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\mathcal{C}_{\mathrm{attn}}(T, H, W, d_{\mathrm{head}}) = (T \cdot H \cdot W)^2 \, d_{\mathrm{head}} = N_{\mathrm{vox}}^2 \, d_{\mathrm{head}}.
-\]</div>
+\[\mathcal{C}_{\mathrm{attn}}(T, H, W, d_{\mathrm{head}}) = (T \cdot H \cdot W)^2 \, d_{\mathrm{head}} = N_{\mathrm{vox}}^2 \, d_{\mathrm{head}}.\]</div>
 <p>When we replace dense pairwise self-attention by <strong>splat-sparse Grassmannian Plücker mixing</strong> (<code class="docutils literal notranslate"><span class="pre">splatSparseGrassmannVideoComplexity</span></code>), two orthogonal geometric reductions compound multiplicatively:</p>
 <ol class="arabic simple">
 <li><p><strong>Linear-in-Token Plücker Wedge Reduction</strong>: Each active token projects onto a reduced subspace of dimension <span class="math notranslate nohighlight">\(r\)</span> and forms exterior 2-vectors <span class="math notranslate nohighlight">\(z_i \wedge z_{i-\Delta} \in \Lambda^2(\mathbb{R}^r) \cong \mathbb{R}^{\binom{r}{2}}\)</span> across <span class="math notranslate nohighlight">\(m_{\mathrm{lags}}\)</span> causal/spatial offsets (<span class="math notranslate nohighlight">\(d_{\mathrm{pl\ddot{u}cker}} = \binom{r}{2}\)</span>), eliminating the <span class="math notranslate nohighlight">\(N_{\mathrm{vox}} \times N_{\mathrm{vox}}\)</span> attention matrix.</p></li>
@@ -742,14 +740,10 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 </ol>
 <p>The resulting splat-sparse Grassmannian complexity is (<code class="docutils literal notranslate"><span class="pre">splatSparseGrassmannVideoComplexity</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\mathcal{C}_{\mathrm{splat\text{-}grass}}(N_{\mathrm{splats}}, m_{\mathrm{lags}}, d_{\mathrm{pl\ddot{u}cker}}) = N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}},
-\]</div>
+\[\mathcal{C}_{\mathrm{splat\text{-}grass}}(N_{\mathrm{splats}}, m_{\mathrm{lags}}, d_{\mathrm{pl\ddot{u}cker}}) = N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}},\]</div>
 <p>and the <strong>dimensionless volumetric attention efficiency gain ratio</strong> (<code class="docutils literal notranslate"><span class="pre">volumetricAttentionEfficiencyRatio</span></code>) is:</p>
 <div class="math notranslate nohighlight">
-\[
-\eta_{\mathrm{vol}} = \frac{\mathcal{C}_{\mathrm{attn}}(T, H, W, d_{\mathrm{head}})}{\mathcal{C}_{\mathrm{splat\text{-}grass}}(N_{\mathrm{splats}}, m_{\mathrm{lags}}, d_{\mathrm{pl\ddot{u}cker}})} = \frac{(T \cdot H \cdot W)^2 \, d_{\mathrm{head}}}{N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}}}.
-\]</div>
+\[\eta_{\mathrm{vol}} = \frac{\mathcal{C}_{\mathrm{attn}}(T, H, W, d_{\mathrm{head}})}{\mathcal{C}_{\mathrm{splat\text{-}grass}}(N_{\mathrm{splats}}, m_{\mathrm{lags}}, d_{\mathrm{pl\ddot{u}cker}})} = \frac{(T \cdot H \cdot W)^2 \, d_{\mathrm{head}}}{N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}}}.\]</div>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Volumetric Regime</p></th>
@@ -839,7 +833,7 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 <p>All seven regimes—and the strict inequalities <span class="math notranslate nohighlight">\(13{,}107.2 &gt; 6{,}400\)</span>, <span class="math notranslate nohighlight">\(104{,}857.6 &gt; 6{,}400\)</span>, <span class="math notranslate nohighlight">\(1{,}310{,}720 &gt; 6{,}400\)</span>, and <span class="math notranslate nohighlight">\(6{,}553.6 &gt; 6{,}400\)</span>—are machine-checked in <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference.quantum_causal_jeffrey_kinematics_splat_volumetric_and_semantic_graphrag_identities</span></code> and <code class="docutils literal notranslate"><span class="pre">quantum_causal_overhead_boundary_commutativity_and_splat_moment_identities</span></code> (<a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/QuantumCausalInference.lean#L1680-L1895">…/src/signals/Signals/QuantumCausalInference.lean</a>).</p>
 </section>
 <section id="adversarial-systems-critique-accounting-for-per-splat-linear-projections-and-3d-radix-sorting-overhead-effectivevolumetricspeedupwithoverhead">
-<h3>1.2 Adversarial Systems Critique: Accounting for Per-Splat Linear Projections and 3D Radix-Sorting Overhead (<code class="docutils literal notranslate"><span class="pre">effectiveVolumetricSpeedupWithOverhead</span></code>)<a class="headerlink" href="#adversarial-systems-critique-accounting-for-per-splat-linear-projections-and-3d-radix-sorting-overhead-effectivevolumetricspeedupwithoverhead" title="Link to this heading">¶</a></h3>
+<span id="12-adversarial-systems-critique-accounting-for-per-splat-linear-projections-and-3d-radix-sorting-overhead-effectivevolumetricspeedupwithoverhead"></span><h3>1.2 Adversarial Systems Critique: Accounting for Per-Splat Linear Projections and 3D Radix-Sorting Overhead (<code class="docutils literal notranslate"><span class="pre">effectiveVolumetricSpeedupWithOverhead</span></code>)<a class="headerlink" href="#adversarial-systems-critique-accounting-for-per-splat-linear-projections-and-3d-radix-sorting-overhead-effectivevolumetricspeedupwithoverhead" title="Link to this heading">¶</a></h3>
 <p>A natural systems-engineering critique of the bare Plücker interaction ratio <span class="math notranslate nohighlight">\(\eta_{\mathrm{vol}}\)</span> is that it counts only the pairwise exterior-wedge operations <span class="math notranslate nohighlight">\(N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}}\)</span>, omitting:</p>
 <ol class="arabic simple">
 <li><p>Per-splat linear reduction <span class="math notranslate nohighlight">\(W_{\mathrm{red}} \in \mathbb{R}^{r \times d}\)</span> and Plücker expansion <span class="math notranslate nohighlight">\(W_{\mathrm{pl\ddot{u}}} \in \mathbb{R}^{d \times \binom{r}{2}}\)</span>, and</p></li>
@@ -847,20 +841,16 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 </ol>
 <p>To close this gap rigorously, we define the <strong>overhead-inclusive volumetric speedup ratio</strong> (<code class="docutils literal notranslate"><span class="pre">effectiveVolumetricSpeedupWithOverhead</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-\eta_{\mathrm{overhead}} = \frac{(T \cdot H \cdot W)^2 \, d_{\mathrm{head}}}{N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}} + C_{\mathrm{overhead}}}.
-\]</div>
+\[\eta_{\mathrm{overhead}} = \frac{(T \cdot H \cdot W)^2 \, d_{\mathrm{head}}}{N_{\mathrm{splats}} \cdot m_{\mathrm{lags}} \cdot d_{\mathrm{pl\ddot{u}cker}} + C_{\mathrm{overhead}}}.\]</div>
 <p>In <strong>Master Theorem 8 (<code class="docutils literal notranslate"><span class="pre">quantum_causal_overhead_boundary_commutativity_and_splat_moment_identities</span></code>)</strong>, we prove that on the <span class="math notranslate nohighlight">\(32 \times 32 \times 40\)</span> surgical OCT/endoscopic slab (<span class="math notranslate nohighlight">\(N_{\mathrm{vox}} = 40{,}960\)</span>, <span class="math notranslate nohighlight">\(d_{\mathrm{head}} = 64\)</span>, <span class="math notranslate nohighlight">\(N_{\mathrm{splats}} = 4{,}096\)</span>, <span class="math notranslate nohighlight">\(m_{\mathrm{lags}} = 2\)</span>, <span class="math notranslate nohighlight">\(d_{\mathrm{pl\ddot{u}cker}} = 10\)</span>), <strong>even when we add <span class="math notranslate nohighlight">\(C_{\mathrm{overhead}} = 16{,}302{,}080\)</span> FLOPs of projection and spatial sorting overhead</strong> (<span class="math notranslate nohighlight">\(199\times\)</span> larger than the <span class="math notranslate nohighlight">\(81{,}920\)</span> Plücker wedge FLOPs, bringing total denominator cost to <span class="math notranslate nohighlight">\(16{,}384{,}000 = 200 \times 81{,}920\)</span>), the end-to-end speedup is:</p>
 <div class="math notranslate nohighlight">
-\[
-\operatorname{effectiveVolumetricSpeedupWithOverhead}(32, 32, 40, 64, 4096, 2, 10, 16302080) = 6{,}553.6 &gt; 6{,}400.
-\]</div>
+\[\operatorname{effectiveVolumetricSpeedupWithOverhead}(32, 32, 40, 64, 4096, 2, 10, 16302080) = 6{,}553.6 &gt; 6{,}400.\]</div>
 <p>Thus the <span class="math notranslate nohighlight">\(&gt; 6{,}400\times\)</span> efficiency bound holds even under a <span class="math notranslate nohighlight">\(200\times\)</span> end-to-end projection and sorting multiplier.</p>
 </section>
 </section>
 <hr class="docutils" />
 <section id="jeffreys-kinematic-engine-probability-kinematics-pearl-operatorname-do-deconfounding-and-quantum-ludersplucker-interference">
-<h2>2. Jeffrey’s Kinematic Engine: Probability Kinematics, Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-Deconfounding, and Quantum Lüders–Plücker Interference<a class="headerlink" href="#jeffreys-kinematic-engine-probability-kinematics-pearl-operatorname-do-deconfounding-and-quantum-ludersplucker-interference" title="Link to this heading">¶</a></h2>
+<span id="2-jeffreys-kinematic-engine-probability-kinematics-pearl--deconfounding-and-quantum-lüdersplücker-interference"></span><h2>2. Jeffrey’s Kinematic Engine: Probability Kinematics, Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-Deconfounding, and Quantum Lüders–Plücker Interference<a class="headerlink" href="#jeffreys-kinematic-engine-probability-kinematics-pearl-operatorname-do-deconfounding-and-quantum-ludersplucker-interference" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart TB
     subgraph Sensor[&quot;1. Noisy Sensor Stream / Partial Evidence&quot;]
@@ -877,93 +867,71 @@ We formulate <strong>Quantum Causal Semantic GraphRAG</strong> by representing e
 
     Sensor --&gt;|&quot;Soft kinematic shift&lt;br/&gt;(q_1 - p_1, q_2 - p_2)&quot;| JKE --&gt;|&quot;Coherent sensor channels&lt;br/&gt;with phase reference&quot;| QJKE
     </pre><section id="why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries">
-<h3>2.1 Why Classical Bayes Conditioning Fails on Physical Sensor Streams and Soft Queries<a class="headerlink" href="#why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries" title="Link to this heading">¶</a></h3>
+<span id="21-why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries"></span><h3>2.1 Why Classical Bayes Conditioning Fails on Physical Sensor Streams and Soft Queries<a class="headerlink" href="#why-classical-bayes-conditioning-fails-on-physical-sensor-streams-and-soft-queries" title="Link to this heading">¶</a></h3>
 <p>In classical Bayesian conditioning, an agent updates a prior probability distribution <span class="math notranslate nohighlight">\(P\)</span> upon learning that a proposition <span class="math notranslate nohighlight">\(E\)</span> is <strong>certainly true</strong> (<span class="math notranslate nohighlight">\(Q(E) = 1\)</span>):</p>
 <div class="math notranslate nohighlight">
-\[
-P(S \mid E) = \frac{P(S \cap E)}{P(E)}.
-\]</div>
+\[P(S \mid E) = \frac{P(S \cap E)}{P(E)}.\]</div>
 <p>However, in both physical sensing (nanoimaging interferometry, surgical endoscopy/OCT, dispersive homodyne readout) and semantic retrieval (ambiguous natural-language queries over knowledge graphs), an observation <strong>never</strong> makes an intermediate latent partition element <span class="math notranslate nohighlight">\(E_k\)</span> strictly certain. Instead, a sensor reading or soft query shifts the probability distribution across a mutually exclusive and exhaustive partition <span class="math notranslate nohighlight">\(\{E_1, E_2, \dots, E_m\}\)</span> from prior weights <span class="math notranslate nohighlight">\(P(E_k) = p_k\)</span> to posterior weights <span class="math notranslate nohighlight">\(Q(E_k) = q_k \in (0, 1)\)</span> with <span class="math notranslate nohighlight">\(\sum_k q_k = 1\)</span>.</p>
 <p>In Chapter 11 of <em>The Logic of Decision</em> (<em>Probability Kinematics</em>, <span class="bibtex-citation" id="id9">[<a class="reference internal" href="references.html#id55" title="Richard C. Jeffrey. The Logic of Decision. McGraw-Hill, New York, 1965.">Jeffrey, 1965</a>]</span>; <span class="bibtex-citation" id="id10">[<a class="reference internal" href="references.html#id56" title="Persi Diaconis and Sandy L. Zabell. Updating subjective probability. Journal of the American Statistical Association, 77(380):822–830, 1982. URL: https://doi.org/10.1080/01621459.1982.10477893, doi:10.1080/01621459.1982.10477893.">Diaconis and Zabell, 1982</a>]</span>), <strong>Richard Jeffrey</strong> solved this problem by formulating <strong>Jeffrey’s Rule (<code class="docutils literal notranslate"><span class="pre">Jeffrey's</span> <span class="pre">Kinematic</span> <span class="pre">Engine</span></code>)</strong>: the update from <span class="math notranslate nohighlight">\(P\)</span> to <span class="math notranslate nohighlight">\(Q\)</span> is governed by <strong>Jeffrey Rigidity</strong> (<span class="math notranslate nohighlight">\(Q(S \mid E_k) = P(S \mid E_k)\)</span> for each partition cell <span class="math notranslate nohighlight">\(E_k\)</span>), yielding the updated belief (<code class="docutils literal notranslate"><span class="pre">jeffreyKinematicUpdate</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-Q(S) = \sum_{k=1}^m Q(E_k)\, P(S \mid E_k) = q_1 c_1 + q_2 c_2 \quad (m = 2),
-\]</div>
+\[Q(S) = \sum_{k=1}^m Q(E_k)\, P(S \mid E_k) = q_1 c_1 + q_2 c_2 \quad (m = 2),\]</div>
 <p>where <span class="math notranslate nohighlight">\(c_k = P(S \mid E_k)\)</span> is the invariant conditional mechanism linking sensor state <span class="math notranslate nohighlight">\(E_k\)</span> to target state <span class="math notranslate nohighlight">\(S\)</span>.</p>
 </section>
 <section id="geometric-meaning-of-jeffreys-kinematic-engine-on-the-tautological-bundle-mathcal-t-mathrm-gr-k-n">
-<h3>2.2 Geometric Meaning of Jeffrey’s Kinematic Engine on the Tautological Bundle <span class="math notranslate nohighlight">\(\mathcal{T}(\mathrm{Gr}(k,n))\)</span><a class="headerlink" href="#geometric-meaning-of-jeffreys-kinematic-engine-on-the-tautological-bundle-mathcal-t-mathrm-gr-k-n" title="Link to this heading">¶</a></h3>
+<span id="22-geometric-meaning-of-jeffreys-kinematic-engine-on-the-tautological-bundle-"></span><h3>2.2 Geometric Meaning of Jeffrey’s Kinematic Engine on the Tautological Bundle <span class="math notranslate nohighlight">\(\mathcal{T}(\mathrm{Gr}(k,n))\)</span><a class="headerlink" href="#geometric-meaning-of-jeffreys-kinematic-engine-on-the-tautological-bundle-mathcal-t-mathrm-gr-k-n" title="Link to this heading">¶</a></h3>
 <p>Within our Grassmannian Tautological Bundle architecture (<span class="bibtex-citation" id="id11">[<a class="reference internal" href="references.html#id38" title="Charles De Clercq. Bundle-transformer: a geometric position paper. Université Sorbonne Paris Nord, LAGA; local copy: data/papers/bundle_transformer.pdf, sep 2026.">De Clercq, 2026</a>]</span>; <code class="docutils literal notranslate"><span class="pre">tautologicalProjectorVec</span></code>), <strong>Jeffrey’s Kinematic Engine</strong> acquires an exact differential-geometric interpretation:</p>
 <ul>
 <li><p><strong>Base Manifold vs. Fiber Coordinates</strong>: Each partition cell <span class="math notranslate nohighlight">\(E_k\)</span> corresponds to an invariant causal subspace <span class="math notranslate nohighlight">\(Z_k \in \mathrm{Gr}(k, n)\)</span> with conditional mechanism <span class="math notranslate nohighlight">\(c_k = P(S \mid \operatorname{do}(E_k))\)</span> along its fiber, while the sensor telemetry updates only the base convex combination weights <span class="math notranslate nohighlight">\(p_k \mapsto q_k\)</span>.</p></li>
 <li><p><strong>Exact Conservation Under Zero Sensor Shift</strong>: When sensor weights are unchanged (<span class="math notranslate nohighlight">\(q_1 = p_1, q_2 = p_2\)</span>), the kinematic shift (<code class="docutils literal notranslate"><span class="pre">jeffreyKinematicShift</span></code>) vanishes identically:</p>
 <div class="math notranslate nohighlight">
-\[
-  \Delta Q(S) = \operatorname{jeffreyKinematicShift}(p_1, p_2, p_1, p_2, c_1, c_2) = (p_1 - p_1)c_1 + (p_2 - p_2)c_2 = 0.
-  \]</div>
+\[  \Delta Q(S) = \operatorname{jeffreyKinematicShift}(p_1, p_2, p_1, p_2, c_1, c_2) = (p_1 - p_1)c_1 + (p_2 - p_2)c_2 = 0.\]</div>
 </li>
 <li><p><strong>Exact Reduction to Bayes’ Rule at Crisp Certainty</strong>: When a sensor achieves crisp certainty on partition <span class="math notranslate nohighlight">\(E_1\)</span> (<span class="math notranslate nohighlight">\(q_1 = 1, q_2 = 0\)</span>), Jeffrey’s Kinematic Engine reduces to classical/causal Bayes conditioning:</p>
 <div class="math notranslate nohighlight">
-\[
-  \operatorname{jeffreyKinematicUpdate}(1, 0, c_1, c_2) = c_1 = P(S \mid \operatorname{do}(E_1)).
-  \]</div>
+\[  \operatorname{jeffreyKinematicUpdate}(1, 0, c_1, c_2) = c_1 = P(S \mid \operatorname{do}(E_1)).\]</div>
 </li>
 <li><p><strong>Binary Partition Sensitivity Law</strong>: For any binary partition (<span class="math notranslate nohighlight">\(p_2 = 1 - p_1\)</span> and <span class="math notranslate nohighlight">\(q_2 = 1 - q_1\)</span>), the kinematic shift factorizes into the product of the <strong>sensor weight shift</strong> <span class="math notranslate nohighlight">\((q_1 - p_1)\)</span> and the <strong>causal mechanism contrast</strong> <span class="math notranslate nohighlight">\((c_1 - c_2)\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-  \operatorname{jeffreyKinematicShift}(p_1, 1 - p_1, q_1, 1 - q_1, c_1, c_2) = (q_1 - p_1)(c_1 - c_2).
-  \]</div>
+\[  \operatorname{jeffreyKinematicShift}(p_1, 1 - p_1, q_1, 1 - q_1, c_1, c_2) = (q_1 - p_1)(c_1 - c_2).\]</div>
 </li>
 </ul>
 </section>
 <section id="pearl-operatorname-do-deconfounding-and-the-quantum-ludersplucker-kinematic-engine">
-<h3>2.3 Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-Deconfounding and the Quantum Lüders–Plücker Kinematic Engine<a class="headerlink" href="#pearl-operatorname-do-deconfounding-and-the-quantum-ludersplucker-kinematic-engine" title="Link to this heading">¶</a></h3>
+<span id="23-pearl--deconfounding-and-the-quantum-lüdersplücker-kinematic-engine"></span><h3>2.3 Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-Deconfounding and the Quantum Lüders–Plücker Kinematic Engine<a class="headerlink" href="#pearl-operatorname-do-deconfounding-and-the-quantum-ludersplucker-kinematic-engine" title="Link to this heading">¶</a></h3>
 <p>Standard Jeffrey conditioning uses <strong>observational</strong> conditionals <span class="math notranslate nohighlight">\(c_k^{\mathrm{obs}} = P(S \mid E_k)\)</span>. In surgical imaging and nanoimaging, however, an exogenous confounder <span class="math notranslate nohighlight">\(U\)</span> (such as respiratory tissue motion, laser intensity drift, or endoscopic specular reflection) simultaneously perturbs both the sensor partition <span class="math notranslate nohighlight">\(E_k\)</span> and the apparent tissue state <span class="math notranslate nohighlight">\(S\)</span>, introducing backdoor confounding <span class="math notranslate nohighlight">\(c_k^{\mathrm{obs}} = c_k^{\operatorname{do}} + b_k\)</span> where <span class="math notranslate nohighlight">\(c_k^{\operatorname{do}} = P(S \mid \operatorname{do}(E_k))\)</span>.</p>
 <p>We prove in Lean 4 (<code class="docutils literal notranslate"><span class="pre">quantum_causal_jeffrey_kinematics_splat_volumetric_and_semantic_graphrag_identities</span></code>) that:</p>
 <ol class="arabic">
 <li><p><strong>Exact Deconfounding Law</strong>: Observational Jeffrey kinematics overestimates the target posterior by the exact weighted confounding bias:</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}} + b_1, c_2^{\operatorname{do}} + b_2) - \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}) = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, b_1, b_2).
-   \]</div>
+\[   \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}} + b_1, c_2^{\operatorname{do}} + b_2) - \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}) = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, b_1, b_2).\]</div>
 <p>Applying Pearl’s <span class="math notranslate nohighlight">\(\operatorname{do}(E_k)\)</span> incoming-edge surgery (<code class="docutils literal notranslate"><span class="pre">causalInterventionalDoTransfer</span></code>) severs the confounder trek <span class="math notranslate nohighlight">\(U \to E_k\)</span> (<code class="docutils literal notranslate"><span class="pre">b_k</span> <span class="pre">=</span> <span class="pre">0</span></code>) before executing Jeffrey’s Kinematic Engine.</p>
 </li>
 <li><p><strong>Quantum Lüders–Plücker Kinematic Engine (<code class="docutils literal notranslate"><span class="pre">quantumJeffreyPluckerKinematicUpdate</span></code>)</strong>: When sensor evidence arrives through coherent optical/quantum channels (such as dual-quadrature homodyne interferometry or <code class="docutils literal notranslate"><span class="pre">LIFU</span></code>/<code class="docutils literal notranslate"><span class="pre">AOT</span></code>/<code class="docutils literal notranslate"><span class="pre">TRUE</span></code> phase-conjugated wavefronts), the non-selective <strong>Lüders measurement update</strong> <span class="math notranslate nohighlight">\(\rho \mapsto \sum_k \sqrt{q_k / p_k}\, \Pi_k \rho \Pi_k \sqrt{q_k / p_k}\)</span> (<span class="bibtex-citation" id="id12">[<a class="reference internal" href="references.html#id57" title="Gerhart Lüders. Über die zustandsänderung durch den meßprozeß. Annalen der Physik, 443(5-8):322–328, 1950. URL: https://doi.org/10.1002/andp.19504430510, doi:10.1002/andp.19504430510.">Lüders, 1950</a>]</span>; <span class="bibtex-citation" id="id13">[<a class="reference internal" href="references.html#id58" title="Matthew S. Leifer and Robert W. Spekkens. Towards a formulation of quantum theory as a causally neutral theory of bayesian inference. Physical Review A, 88(5):052130, 2013. URL: https://doi.org/10.1103/PhysRevA.88.052130, doi:10.1103/PhysRevA.88.052130.">Leifer and Spekkens, 2013</a>]</span>) on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> augments the classical Jeffrey update with the Plücker cross-channel interference term:</p>
 <div class="math notranslate nohighlight">
-\[
-   Q_{\mathrm{QJE}}(S) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + \gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).
-   \]</div>
+\[   Q_{\mathrm{QJE}}(S) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + \gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).\]</div>
 <p>Crucially, by toggling a <span class="math notranslate nohighlight">\(\pi\)</span> phase shift on the reference local oscillator (<span class="math notranslate nohighlight">\(w_B^{\mathbb{C}} \mapsto -w_B^{\mathbb{C}}\)</span>), the symmetric average cancels coherent speckle/interference artifacts and isolates the exact deconfounded classical Jeffrey posterior:</p>
 <div class="math notranslate nohighlight">
-\[
-   \frac{1}{2}\Bigl[Q_{\mathrm{QJE}}(+w_B^{\mathbb{C}}) + Q_{\mathrm{QJE}}(-w_B^{\mathbb{C}})\Bigr] = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.
-   \]</div>
+\[   \frac{1}{2}\Bigl[Q_{\mathrm{QJE}}(+w_B^{\mathbb{C}}) + Q_{\mathrm{QJE}}(-w_B^{\mathbb{C}})\Bigr] = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.\]</div>
 </li>
 </ol>
 </section>
 <section id="adversarial-critique-simplex-boundary-rigidity-partitionweightedquantumjeffreyupdate-diaconiszabell-sequential-non-commutativity-sequentialjeffreypool">
-<h3>2.4 Adversarial Critique: Simplex Boundary Rigidity (<code class="docutils literal notranslate"><span class="pre">partitionWeightedQuantumJeffreyUpdate</span></code>) &amp; Diaconis–Zabell Sequential Non-Commutativity (<code class="docutils literal notranslate"><span class="pre">sequentialJeffreyPool</span></code>)<a class="headerlink" href="#adversarial-critique-simplex-boundary-rigidity-partitionweightedquantumjeffreyupdate-diaconiszabell-sequential-non-commutativity-sequentialjeffreypool" title="Link to this heading">¶</a></h3>
+<span id="24-adversarial-critique-simplex-boundary-rigidity-partitionweightedquantumjeffreyupdate--diaconiszabell-sequential-non-commutativity-sequentialjeffreypool"></span><h3>2.4 Adversarial Critique: Simplex Boundary Rigidity (<code class="docutils literal notranslate"><span class="pre">partitionWeightedQuantumJeffreyUpdate</span></code>) &amp; Diaconis–Zabell Sequential Non-Commutativity (<code class="docutils literal notranslate"><span class="pre">sequentialJeffreyPool</span></code>)<a class="headerlink" href="#adversarial-critique-simplex-boundary-rigidity-partitionweightedquantumjeffreyupdate-diaconiszabell-sequential-non-commutativity-sequentialjeffreypool" title="Link to this heading">¶</a></h3>
 <p>Two deeper foundational critiques arise when deploying Jeffrey’s Kinematic Engine on physical sensor streams:</p>
 <ol class="arabic">
 <li><p><strong>Crisp Simplex Boundary Rigidity (<code class="docutils literal notranslate"><span class="pre">partitionWeightedQuantumJeffreyUpdate</span></code>)</strong>:
 In the additive formula <span class="math notranslate nohighlight">\(Q_{\mathrm{QJE}}(S) = q_1 c_1 + q_2 c_2 + \gamma_{\mathrm{coh}} I_{\mathrm{Pl\ddot{u}cker}}\)</span>, if <span class="math notranslate nohighlight">\(\gamma_{\mathrm{coh}}\)</span> is held constant as <span class="math notranslate nohighlight">\((q_1, q_2) \to (1, 0)\)</span> or <span class="math notranslate nohighlight">\((0, 1)\)</span>, a nonzero interference term could persist even when one partition cell has zero probability. Under genuine <strong>Lüders–Jeffrey quantum kinematics</strong> (<span class="math notranslate nohighlight">\(\rho' = \sum_k \sqrt{q_k/p_k}\,\Pi_k \rho \Pi_k\)</span>), cross-partition coherence scales with the partition product <span class="math notranslate nohighlight">\(q_1 q_2\)</span> (<code class="docutils literal notranslate"><span class="pre">partitionWeightedQuantumJeffreyUpdate</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-   Q_{\mathrm{pw}}(S) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + q_1 q_2\,\gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).
-   \]</div>
+\[   Q_{\mathrm{pw}}(S) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + q_1 q_2\,\gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).\]</div>
 <p>In <strong>Master Theorem 8</strong>, we prove that <span class="math notranslate nohighlight">\(Q_{\mathrm{pw}}\)</span> satisfies <strong>unconditional boundary rigidity</strong>: at crisp certainty <span class="math notranslate nohighlight">\((q_1, q_2) = (1, 0)\)</span> or <span class="math notranslate nohighlight">\((0, 1)\)</span>, the cross-partition interference vanishes identically (<span class="math notranslate nohighlight">\(1 \cdot 0 = 0\)</span>), recovering exact causal Bayes conditioning <span class="math notranslate nohighlight">\(Q_{\mathrm{pw}}(1, 0) = c_1^{\operatorname{do}}\)</span> and <span class="math notranslate nohighlight">\(Q_{\mathrm{pw}}(0, 1) = c_2^{\operatorname{do}}\)</span> for arbitrary <span class="math notranslate nohighlight">\(\gamma_{\mathrm{coh}}\)</span>.</p>
 </li>
 <li><p><strong>Diaconis–Zabell (1982) Sequential Non-Commutativity vs. Additive Log-Odds Commutativity (<code class="docutils literal notranslate"><span class="pre">sequentialJeffreyPool</span></code>, <code class="docutils literal notranslate"><span class="pre">diaconisZabellLogOddsUpdate</span></code>)</strong>:
 As proved by <span class="bibtex-citation" id="id14">[<a class="reference internal" href="references.html#id56" title="Persi Diaconis and Sandy L. Zabell. Updating subjective probability. Journal of the American Statistical Association, 77(380):822–830, 1982. URL: https://doi.org/10.1080/01621459.1982.10477893, doi:10.1080/01621459.1982.10477893.">Diaconis and Zabell, 1982</a>]</span>, sequential Jeffrey updates over distinct partitions or sequential linear soft-evidence pools <span class="math notranslate nohighlight">\(\operatorname{sequentialJeffreyPool}(p_0, q_1, q_2, \lambda_1, \lambda_2) = (1 - \lambda_2)\bigl((1 - \lambda_1)p_0 + \lambda_1 q_1\bigr) + \lambda_2 q_2\)</span> <strong>do not commute</strong>: for equal trust rates <span class="math notranslate nohighlight">\(\lambda_1 = \lambda_2 = \lambda\)</span>, reversing the sensor arrival order <span class="math notranslate nohighlight">\(q_1 \prec q_2\)</span> vs. <span class="math notranslate nohighlight">\(q_2 \prec q_1\)</span> produces the exact recency bias (<code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Theorem</span> <span class="pre">8</span></code>, conjunct 8):</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{sequentialJeffreyPool}(p_0, q_1, q_2, \lambda, \lambda) - \operatorname{sequentialJeffreyPool}(p_0, q_2, q_1, \lambda, \lambda) = \lambda^2 (q_2 - q_1).
-   \]</div>
+\[   \operatorname{sequentialJeffreyPool}(p_0, q_1, q_2, \lambda, \lambda) - \operatorname{sequentialJeffreyPool}(p_0, q_2, q_1, \lambda, \lambda) = \lambda^2 (q_2 - q_1).\]</div>
 <p>Whenever order-independent sensor fusion is required across conditionally independent channels, parameterizing the update in <strong>Diaconis–Zabell additive log-odds coordinates</strong> (<code class="docutils literal notranslate"><span class="pre">diaconisZabellLogOddsUpdate</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{diaconisZabellLogOddsUpdate}(\ell_0, \Delta\ell_1, \Delta\ell_2) = \ell_0 + \Delta\ell_1 + \Delta\ell_2 = \operatorname{diaconisZabellLogOddsUpdate}(\ell_0, \Delta\ell_2, \Delta\ell_1)
-   \]</div>
+\[   \operatorname{diaconisZabellLogOddsUpdate}(\ell_0, \Delta\ell_1, \Delta\ell_2) = \ell_0 + \Delta\ell_1 + \Delta\ell_2 = \operatorname{diaconisZabellLogOddsUpdate}(\ell_0, \Delta\ell_2, \Delta\ell_1)\]</div>
 <p>restores exact commutativity while preserving Quantum Switch commutator channels for genuinely non-commuting physical operations.</p>
 </li>
 </ol>
@@ -971,7 +939,7 @@ As proved by <span class="bibtex-citation" id="id14">[<a class="reference intern
 </section>
 <hr class="docutils" />
 <section id="volumetric-reconstruction-from-sensors-and-normed-tensor-gaussian-splats-in-nanoimaging-surgical-medicine">
-<h2>3. Volumetric Reconstruction from Sensors and Normed Tensor Gaussian Splats in Nanoimaging &amp; Surgical Medicine<a class="headerlink" href="#volumetric-reconstruction-from-sensors-and-normed-tensor-gaussian-splats-in-nanoimaging-surgical-medicine" title="Link to this heading">¶</a></h2>
+<span id="3-volumetric-reconstruction-from-sensors-and-normed-tensor-gaussian-splats-in-nanoimaging--surgical-medicine"></span><h2>3. Volumetric Reconstruction from Sensors and Normed Tensor Gaussian Splats in Nanoimaging &amp; Surgical Medicine<a class="headerlink" href="#volumetric-reconstruction-from-sensors-and-normed-tensor-gaussian-splats-in-nanoimaging-surgical-medicine" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart LR
     subgraph Sensors[&quot;1. Multi-Modal Sensor Telemetry&quot;]
@@ -988,12 +956,10 @@ As proved by <span class="bibtex-citation" id="id14">[<a class="reference intern
 
     Sensors --&gt;|&quot;Soft partition (q_1, q_2)&lt;br/&gt;+ Plücker ratio R_depth&quot;| SplatEngine --&gt;|&quot;High gradient at tumour&lt;br/&gt;margin or nano-defect&quot;| Split
     </pre><section id="the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline">
-<h3>3.1 The 3D Normed Tensor Gaussian Splat (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>) Sensor Pipeline<a class="headerlink" href="#the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline" title="Link to this heading">¶</a></h3>
+<span id="31-the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline"></span><h3>3.1 The 3D Normed Tensor Gaussian Splat (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>) Sensor Pipeline<a class="headerlink" href="#the-3d-normed-tensor-gaussian-splat-normedtensorgaussiansplat3d-sensor-pipeline" title="Link to this heading">¶</a></h3>
 <p>In both <strong>sub-nanometer optical/X-ray nanoimaging</strong> (<a class="reference internal" href="grassmannian-multispectral-hubble-medical-nanoimaging-paper.html"><span class="std std-doc">grassmannian-multispectral-hubble-medical-nanoimaging-paper.md</span></a>) and <strong>image-guided surgical navigation</strong> (neurosurgical resection, retinal microsurgery, robotic laparoscopy, and endovascular intervention), the 3D scene is represented as a sparse collection of <strong>3D Normed Tensor Gaussian Splats</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.DDF.NormedTensorGaussianSplat3D</span></code>, <a class="reference internal" href="gaussian-splat-tensors-normed-paper.html"><span class="std std-doc">gaussian-splat-tensors-normed-paper.md</span></a>):</p>
 <div class="math notranslate nohighlight">
-\[
-\mathcal{G}_i = \bigl(\boldsymbol{\mu}_i \in \mathbb{R}^3,\; w_i \ge 0,\; \Sigma_{\mathrm{3D},i} = \operatorname{diag}(\sigma_{1,i}^2, \sigma_{2,i}^2, \sigma_{3,i}^2)\bigr),
-\]</div>
+\[\mathcal{G}_i = \bigl(\boldsymbol{\mu}_i \in \mathbb{R}^3,\; w_i \ge 0,\; \Sigma_{\mathrm{3D},i} = \operatorname{diag}(\sigma_{1,i}^2, \sigma_{2,i}^2, \sigma_{3,i}^2)\bigr),\]</div>
 <p>equipped with <span class="math notranslate nohighlight">\(L^p\)</span>-normed anisotropic Mahalanobis level sets (<code class="docutils literal notranslate"><span class="pre">lpFilteredDensity</span></code>) that model sharp faceting (<span class="math notranslate nohighlight">\(0 &lt; p \le 1\)</span>), standard ellipsoidal tissue blobs (<span class="math notranslate nohighlight">\(p = 2\)</span>), or boxy lithographic/anatomical boundaries (<span class="math notranslate nohighlight">\(p &gt; 2\)</span>).</p>
 <p>When streaming sensor frames arrive at time step <span class="math notranslate nohighlight">\(t\)</span>, our <strong>Quantum Causal Splat Reconstruction Pipeline</strong> executes four formally verified stages:</p>
 <ol class="arabic">
@@ -1002,22 +968,16 @@ An incoming sensor measurement partitions the local tissue/material hypothesis s
 <li><p><strong>Stage 2 — Jeffrey Kinematic Splat Weight Update with Geometric Rigidity (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D.jeffreyKinematicWeightUpdate</span></code>)</strong>:
 Each splat updates its weight via <code class="docutils literal notranslate"><span class="pre">splat.jeffreyKinematicWeightUpdate</span> <span class="pre">q1</span> <span class="pre">q2</span> <span class="pre">c1_do</span> <span class="pre">c2_do</span> <span class="pre">hq1</span> <span class="pre">hq2</span> <span class="pre">hc1</span> <span class="pre">hc2</span></code>:</p>
 <div class="math notranslate nohighlight">
-\[
-   w_i' = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.
-   \]</div>
+\[   w_i' = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}) = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.\]</div>
 <p>We prove in Lean 4 that this kinematic update satisfies <strong>Jeffrey Geometric Rigidity</strong>:</p>
 <ul>
 <li><p>The 3D covariance determinant is strictly invariant:</p>
 <div class="math notranslate nohighlight">
-\[
-     \bigl(\text{splat}.\operatorname{jeffreyKinematicWeightUpdate}(\dots)\bigr).\operatorname{covDet} = \text{splat}.\operatorname{covDet} = \sigma_1^2 \sigma_2^2 \sigma_3^2.
-     \]</div>
+\[     \bigl(\text{splat}.\operatorname{jeffreyKinematicWeightUpdate}(\dots)\bigr).\operatorname{covDet} = \text{splat}.\operatorname{covDet} = \sigma_1^2 \sigma_2^2 \sigma_3^2.\]</div>
 </li>
 <li><p>The 2D orthographic projection trace is strictly invariant:</p>
 <div class="math notranslate nohighlight">
-\[
-     \bigl(\text{splat}.\operatorname{jeffreyKinematicWeightUpdate}(\dots)\bigr).\operatorname{ortho2DCovTrace} = \text{splat}.\operatorname{ortho2DCovTrace} = \sigma_1^2 + \sigma_2^2.
-     \]</div>
+\[     \bigl(\text{splat}.\operatorname{jeffreyKinematicWeightUpdate}(\dots)\bigr).\operatorname{ortho2DCovTrace} = \text{splat}.\operatorname{ortho2DCovTrace} = \sigma_1^2 + \sigma_2^2.\]</div>
 </li>
 </ul>
 <p>Consequently, noisy radiometric or interferometric intensity fluctuations update voxel opacity <span class="math notranslate nohighlight">\(w_i'\)</span> <strong>without corrupting the geometric covariance fiber</strong> <span class="math notranslate nohighlight">\(\Sigma_{\mathrm{3D},i}\)</span>.</p>
@@ -1025,48 +985,36 @@ Each splat updates its weight via <code class="docutils literal notranslate"><sp
 <li><p><strong>Stage 3 — Holographic <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span> Plücker Depth Variance Recovery (<code class="docutils literal notranslate"><span class="pre">recoverDepthVarianceSq</span></code>)</strong>:
 A single 2D endoscopic camera or orthographic microscope measures only the in-plane covariance trace <span class="math notranslate nohighlight">\(\operatorname{Tr}\Sigma_{\mathrm{2D}} = \sigma_1^2 + \sigma_2^2\)</span>, losing the axial depth variance <span class="math notranslate nohighlight">\(\sigma_3^2\)</span> (<code class="docutils literal notranslate"><span class="pre">ortho2DCovDet_independent_of_sigma3</span></code>). By pairing the 2D view with a coherent phase-conjugate or dual-angle channel (<code class="docutils literal notranslate"><span class="pre">LIFU</span></code>/<code class="docutils literal notranslate"><span class="pre">AOT</span></code>/<code class="docutils literal notranslate"><span class="pre">TRUE</span></code> ultrasonic virtual guide star or OCT reference arm) encoded on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span>, the Plücker channel norm ratio (<code class="docutils literal notranslate"><span class="pre">pluckerDepthRatio</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-   R_{\mathrm{depth}} = \frac{\|w_A^{\mathbb{C}}\|^2}{\|w_B^{\mathbb{C}}\|^2} = \frac{\sigma_1^2 + \sigma_2^2}{\sigma_3^2}
-   \]</div>
+\[   R_{\mathrm{depth}} = \frac{\|w_A^{\mathbb{C}}\|^2}{\|w_B^{\mathbb{C}}\|^2} = \frac{\sigma_1^2 + \sigma_2^2}{\sigma_3^2}\]</div>
 <p>algebraically recovers the exact 3rd principal depth variance (<code class="docutils literal notranslate"><span class="pre">recoverDepthVarianceSq_exact</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \operatorname{recoverDepthVarianceSq}\bigl(\text{splat}.\operatorname{ortho2DCovTrace},\, R_{\mathrm{depth}}\bigr) = \frac{\sigma_1^2 + \sigma_2^2}{R_{\mathrm{depth}}} = \sigma_3^2.
-   \]</div>
+\[   \operatorname{recoverDepthVarianceSq}\bigl(\text{splat}.\operatorname{ortho2DCovTrace},\, R_{\mathrm{depth}}\bigr) = \frac{\sigma_1^2 + \sigma_2^2}{R_{\mathrm{depth}}} = \sigma_3^2.\]</div>
 </li>
 <li><p><strong>Stage 4 — Mass- and Moment-Conserving Adaptive Splat Splitting at Surgical Margins &amp; Nanoscale Defects (<code class="docutils literal notranslate"><span class="pre">splitMajorPlus</span></code>, <code class="docutils literal notranslate"><span class="pre">splitMajorMinus</span></code>)</strong>:
 Whenever the deconfounded Jeffrey weight <span class="math notranslate nohighlight">\(w_i'\)</span> and local spatial gradient exceed the refinement threshold along a tumour resection margin, cerebral vessel wall, or sub-nanometer lithographic feature, the splat splits along its major axis into two children (<code class="docutils literal notranslate"><span class="pre">splitMajorPlus</span></code> and <code class="docutils literal notranslate"><span class="pre">splitMajorMinus</span></code>) at <span class="math notranslate nohighlight">\(\mu_1 \pm \delta_1\)</span> where <span class="math notranslate nohighlight">\(\delta_1 = \frac{\sqrt{3}}{2}\sigma_1\)</span> (<code class="docutils literal notranslate"><span class="pre">splitMajorOffset</span></code>) with <span class="math notranslate nohighlight">\(\sigma_{1,\pm} = \sigma_1 / 2\)</span> and <span class="math notranslate nohighlight">\(w_\pm = w_i' / 2\)</span>. We prove in <strong>Master Theorems 7 and 8</strong> that on the Jeffrey-updated splat <code class="docutils literal notranslate"><span class="pre">splat_j</span></code>, this exact choice of offset <span class="math notranslate nohighlight">\(\delta_1 = \frac{\sqrt{3}}{2}\sigma_1\)</span> simultaneously satisfies <strong>four conservation and sharpening laws</strong>:</p>
 <ul>
 <li><p><strong>0th Moment (<span class="math notranslate nohighlight">\(L^1\)</span> Mass/Opacity) Conservation</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-     w_+ + w_- = \frac{w_i'}{2} + \frac{w_i'}{2} = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}},
-     \]</div>
+\[     w_+ + w_- = \frac{w_i'}{2} + \frac{w_i'}{2} = q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}},\]</div>
 </li>
 <li><p><strong>1st Moment (Center-of-Mass) Conservation</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-     \frac{1}{2}\bigl(c_+.\mathrm{centerX} + c_-.\mathrm{centerX}\bigr) = \mathrm{splat}_j.\mathrm{centerX},
-     \]</div>
+\[     \frac{1}{2}\bigl(c_+.\mathrm{centerX} + c_-.\mathrm{centerX}\bigr) = \mathrm{splat}_j.\mathrm{centerX},\]</div>
 </li>
 <li><p><strong>2nd Central Moment (Huygens–Steiner Parallel-Axis Mixture Variance) Conservation</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-     \frac{1}{2}\Bigl[\bigl(\sigma_{1,+}^2 + \delta_1^2\bigr) + \bigl(\sigma_{1,-}^2 + \delta_1^2\bigr)\Bigr] = \left(\frac{1}{4} + \frac{3}{4}\right)\sigma_1^2 = \sigma_1^2,
-     \]</div>
+\[     \frac{1}{2}\Bigl[\bigl(\sigma_{1,+}^2 + \delta_1^2\bigr) + \bigl(\sigma_{1,-}^2 + \delta_1^2\bigr)\Bigr] = \left(\frac{1}{4} + \frac{3}{4}\right)\sigma_1^2 = \sigma_1^2,\]</div>
 </li>
 <li><p><strong>Exact <span class="math notranslate nohighlight">\(4\times\)</span> Local Covariance Determinant Sharpening</strong>:</p>
 <div class="math notranslate nohighlight">
-\[
-     \det\Sigma_{\mathrm{3D},+} = \frac{1}{4}\det\Sigma_{\mathrm{3D}}, \qquad \det\Sigma_{\mathrm{3D},-} = \frac{1}{4}\det\Sigma_{\mathrm{3D}}.
-     \]</div>
+\[     \det\Sigma_{\mathrm{3D},+} = \frac{1}{4}\det\Sigma_{\mathrm{3D}}, \qquad \det\Sigma_{\mathrm{3D},-} = \frac{1}{4}\det\Sigma_{\mathrm{3D}}.\]</div>
 </li>
 </ul>
 </li>
 </ol>
 </section>
 <section id="application-comparison-sub-nanometer-nanoimaging-vs-real-time-surgical-medicine">
-<h3>3.2 Application Comparison: Sub-Nanometer Nanoimaging vs. Real-Time Surgical Medicine<a class="headerlink" href="#application-comparison-sub-nanometer-nanoimaging-vs-real-time-surgical-medicine" title="Link to this heading">¶</a></h3>
+<span id="32-application-comparison-sub-nanometer-nanoimaging-vs-real-time-surgical-medicine"></span><h3>3.2 Application Comparison: Sub-Nanometer Nanoimaging vs. Real-Time Surgical Medicine<a class="headerlink" href="#application-comparison-sub-nanometer-nanoimaging-vs-real-time-surgical-medicine" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Pipeline Stage</p></th>
@@ -1112,7 +1060,7 @@ Whenever the deconfounded Jeffrey weight <span class="math notranslate nohighlig
 </section>
 <hr class="docutils" />
 <section id="solving-semantic-graphrag-with-quantum-causal-inference-and-jeffreys-kinematic-engine">
-<h2>4. Solving Semantic GraphRAG with Quantum Causal Inference and Jeffrey’s Kinematic Engine<a class="headerlink" href="#solving-semantic-graphrag-with-quantum-causal-inference-and-jeffreys-kinematic-engine" title="Link to this heading">¶</a></h2>
+<span id="4-solving-semantic-graphrag-with-quantum-causal-inference-and-jeffreys-kinematic-engine"></span><h2>4. Solving Semantic GraphRAG with Quantum Causal Inference and Jeffrey’s Kinematic Engine<a class="headerlink" href="#solving-semantic-graphrag-with-quantum-causal-inference-and-jeffreys-kinematic-engine" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart TB
     subgraph Query[&quot;1. Query &amp; Knowledge Graph Bundle Encoding&quot;]
@@ -1129,7 +1077,7 @@ Whenever the deconfounded Jeffrey weight <span class="math notranslate nohighlig
 
     Query --&gt;|&quot;Filter orthogonal&lt;br/&gt;out-of-domain noise&quot;| HubSurgery --&gt;|&quot;Deconfound hubs &amp;&lt;br/&gt;resolve hop ordering&quot;| QSwitchRAG
     </pre><section id="four-structural-failure-modes-of-classical-vector-rag-and-graphrag">
-<h3>4.1 Four Structural Failure Modes of Classical Vector RAG and GraphRAG<a class="headerlink" href="#four-structural-failure-modes-of-classical-vector-rag-and-graphrag" title="Link to this heading">¶</a></h3>
+<span id="41-four-structural-failure-modes-of-classical-vector-rag-and-graphrag"></span><h3>4.1 Four Structural Failure Modes of Classical Vector RAG and GraphRAG<a class="headerlink" href="#four-structural-failure-modes-of-classical-vector-rag-and-graphrag" title="Link to this heading">¶</a></h3>
 <p>Standard <strong>Retrieval-Augmented Generation (<code class="docutils literal notranslate"><span class="pre">RAG</span></code>)</strong> and <strong>Community-Summary GraphRAG</strong> <span class="bibtex-citation" id="id15">[<a class="reference internal" href="references.html#id59" title="Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, and Jonathan Larson. From local to global: a graph rag approach to query-focused summarization. arXiv preprint arXiv:2404.16130, 2024. URL: https://arxiv.org/abs/2404.16130, doi:10.48550/arXiv.2404.16130.">Edge <em>et al.</em>, 2024</a>]</span> retrieve context from a knowledge graph <span class="math notranslate nohighlight">\(\mathcal{G} = (\mathcal{V}, \mathcal{E})\)</span> by embedding text chunks or graph community summaries as flat vectors <span class="math notranslate nohighlight">\(v_i \in \mathbb{R}^d\)</span> and scoring them against a query vector <span class="math notranslate nohighlight">\(v_q \in \mathbb{R}^d\)</span> via cosine similarity or personalized PageRank. This classical pipeline exhibits four mathematical failure modes:</p>
 <ol class="arabic simple">
 <li><p><strong>Flat Vector Conflation of Concept and Instance</strong>: A single Euclidean vector <span class="math notranslate nohighlight">\(v_i \in \mathbb{R}^d\)</span> conflates the <strong>semantic schema/concept subspace</strong> <span class="math notranslate nohighlight">\(Z_i \in \mathrm{Gr}(k, n)\)</span> (e.g., <em>pharmacokinetic CYP3A4 inhibition</em>) with the <strong>specific contextual assertion</strong> <span class="math notranslate nohighlight">\(v_i \in Z_i\)</span> (e.g., <em>dosage <span class="math notranslate nohighlight">\(50\text{ mg}\)</span> in patient cohort B</em>), allowing off-topic chunks with high lexical overlap to pollute retrieval.</p></li>
@@ -1139,7 +1087,7 @@ Whenever the deconfounded Jeffrey weight <span class="math notranslate nohighlig
 </ol>
 </section>
 <section id="the-four-stage-quantum-causal-semantic-graphrag-architecture">
-<h3>4.2 The Four-Stage Quantum Causal Semantic GraphRAG Architecture<a class="headerlink" href="#the-four-stage-quantum-causal-semantic-graphrag-architecture" title="Link to this heading">¶</a></h3>
+<span id="42-the-four-stage-quantum-causal-semantic-graphrag-architecture"></span><h3>4.2 The Four-Stage Quantum Causal Semantic GraphRAG Architecture<a class="headerlink" href="#the-four-stage-quantum-causal-semantic-graphrag-architecture" title="Link to this heading">¶</a></h3>
 <p>We solve all four failure modes via the <strong>Quantum Causal Semantic GraphRAG</strong> architecture formalized in <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code>:</p>
 <ol class="arabic">
 <li><p><strong>Stage 1 — Tautological Fiber Bundle Encoding &amp; Orthogonal Noise Annihilation (<code class="docutils literal notranslate"><span class="pre">tautologicalProjectorVec</span></code>)</strong>:
@@ -1160,22 +1108,16 @@ To verify that a multi-hop subgraph connecting query entities <span class="math 
 <li><p><strong>Stage 3 — Jeffrey’s Kinematic Engine for Soft Subgraph Belief Propagation (<code class="docutils literal notranslate"><span class="pre">quantumCausalGraphRAGScore</span></code>)</strong>:
 Given soft query-to-community routing weights <span class="math notranslate nohighlight">\((q_1, q_2)\)</span> across partition <span class="math notranslate nohighlight">\(\{E_1, E_2\}\)</span>, <strong>Jeffrey’s Kinematic Engine</strong> combines the tautological subspace similarity <span class="math notranslate nohighlight">\(s_{\mathrm{taut}}\)</span> with the deconfounded Jeffrey update and <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plücker path interference (<code class="docutils literal notranslate"><span class="pre">quantumCausalGraphRAGScore</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[
-   \mathcal{S}_{\mathrm{GraphRAG}}\bigl(s_{\mathrm{taut}}, q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}, \gamma_{\mathrm{coh}}, w_A^{\mathbb{C}}, w_B^{\mathbb{C}}\bigr) = s_{\mathrm{taut}} + q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + \gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).
-   \]</div>
+\[   \mathcal{S}_{\mathrm{GraphRAG}}\bigl(s_{\mathrm{taut}}, q_1, q_2, c_1^{\operatorname{do}}, c_2^{\operatorname{do}}, \gamma_{\mathrm{coh}}, w_A^{\mathbb{C}}, w_B^{\mathbb{C}}\bigr) = s_{\mathrm{taut}} + q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}} + \gamma_{\mathrm{coh}} \cdot 2\bigl(w_{A,\mathrm{re}} w_{B,\mathrm{re}} + w_{A,\mathrm{im}} w_{B,\mathrm{im}}\bigr).\]</div>
 <p>We prove in Master Theorem 7 that:</p>
 <ul>
 <li><p><strong>Exact Hub Confounding Removal</strong>: The difference between observational GraphRAG and <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-surgical GraphRAG is exactly the Jeffrey-weighted hub bias:</p>
 <div class="math notranslate nohighlight">
-\[
-     \mathcal{S}_{\mathrm{GraphRAG}}^{\mathrm{obs}} - \mathcal{S}_{\mathrm{GraphRAG}}^{\operatorname{do}} = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, b_1, b_2) = q_1 b_1 + q_2 b_2.
-     \]</div>
+\[     \mathcal{S}_{\mathrm{GraphRAG}}^{\mathrm{obs}} - \mathcal{S}_{\mathrm{GraphRAG}}^{\operatorname{do}} = \operatorname{jeffreyKinematicUpdate}(q_1, q_2, b_1, b_2) = q_1 b_1 + q_2 b_2.\]</div>
 </li>
 <li><p><strong>Destructive Cancellation of Contradictory Multi-Hop Hallucinations</strong>: When two competing multi-hop paths have opposite semantic phase (<span class="math notranslate nohighlight">\(w_B^{\mathbb{C}} \mapsto -w_B^{\mathbb{C}}\)</span>), averaging the phase-switched GraphRAG scores cancels the Plücker cross-term and isolates the pure tautological + deconfounded Jeffrey score:</p>
 <div class="math notranslate nohighlight">
-\[
-     \frac{1}{2}\Bigl[\mathcal{S}_{\mathrm{GraphRAG}}(+w_B^{\mathbb{C}}) + \mathcal{S}_{\mathrm{GraphRAG}}(-w_B^{\mathbb{C}})\Bigr] = s_{\mathrm{taut}} + q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.
-     \]</div>
+\[     \frac{1}{2}\Bigl[\mathcal{S}_{\mathrm{GraphRAG}}(+w_B^{\mathbb{C}}) + \mathcal{S}_{\mathrm{GraphRAG}}(-w_B^{\mathbb{C}})\Bigr] = s_{\mathrm{taut}} + q_1 c_1^{\operatorname{do}} + q_2 c_2^{\operatorname{do}}.\]</div>
 </li>
 </ul>
 </li>
@@ -1187,16 +1129,14 @@ When a multi-hop query traverses two non-commuting relational operators <span cl
 satisfying the exact algebraic reconstruction (<code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Theorem</span> <span class="pre">7</span></code>, conjunct 10):</p></li>
 </ul>
 <div class="math notranslate nohighlight">
-\[
-   w_+ + w_- = w_{AB}, \qquad w_+ - w_- = w_{BA}.
-   \]</div>
+\[   w_+ + w_- = w_{AB}, \qquad w_+ - w_- = w_{BA}.\]</div>
 </li>
 </ol>
 </section>
 </section>
 <hr class="docutils" />
 <section id="self-contained-lean-4-formal-verification-block">
-<h2>5. Self-Contained Lean 4 Formal Verification Block<a class="headerlink" href="#self-contained-lean-4-formal-verification-block" title="Link to this heading">¶</a></h2>
+<span id="5-self-contained-lean-4-formal-verification-block"></span><h2>5. Self-Contained Lean 4 Formal Verification Block<a class="headerlink" href="#self-contained-lean-4-formal-verification-block" title="Link to this heading">¶</a></h2>
 <p>The following self-contained Lean 4 snippet reproduces the core definitions and theorems from <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code> (Section 11) and can be verified standalone against Mathlib:</p>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic</span>
 
@@ -1311,7 +1251,7 @@ satisfying the exact algebraic reconstruction (<code class="docutils literal not
 </section>
 <hr class="docutils" />
 <section id="evidence-triage-and-verification-boundaries-signals-pending">
-<h2>6. Evidence Triage and Verification Boundaries (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#evidence-triage-and-verification-boundaries-signals-pending" title="Link to this heading">¶</a></h2>
+<span id="6-evidence-triage-and-verification-boundaries-signalspending"></span><h2>6. Evidence Triage and Verification Boundaries (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#evidence-triage-and-verification-boundaries-signals-pending" title="Link to this heading">¶</a></h2>
 <p>Following the repository’s research evidence boundaries (<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>), we maintain a strict separation between <strong>verified mathematical and algorithmic identities</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code>) and <strong>hardware, clinical, and deployment hypotheses</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.Pending.QuantumCausalSurgicalSplatGraphRAGHypothesis</span></code>, <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean#L5750-L5867">…/src/signals/Signals/Pending.lean</a>):</p>
 <table class="docutils align-default">
 <thead>
@@ -1352,7 +1292,7 @@ satisfying the exact algebraic reconstruction (<code class="docutils literal not
 </section>
 <hr class="docutils" />
 <section id="scholarly-references-bibtex-and-schema-org-metadata">
-<h2>7. Scholarly References, BibTeX, and <code class="docutils literal notranslate"><span class="pre">schema.org</span></code> Metadata<a class="headerlink" href="#scholarly-references-bibtex-and-schema-org-metadata" title="Link to this heading">¶</a></h2>
+<span id="7-scholarly-references-bibtex-and-schemaorg-metadata"></span><h2>7. Scholarly References, BibTeX, and <code class="docutils literal notranslate"><span class="pre">schema.org</span></code> Metadata<a class="headerlink" href="#scholarly-references-bibtex-and-schema-org-metadata" title="Link to this heading">¶</a></h2>
 <section id="scholarly-references">
 <h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
 <p id="qcs-jeffrey1965"><a id="qcs-jeffrey1965"></a></p>
@@ -1432,7 +1372,7 @@ satisfying the exact algebraic reconstruction (<code class="docutils literal not
 </div>
 </section>
 <section id="schema-org-json-ld-metadata">
-<h3><code class="docutils literal notranslate"><span class="pre">schema.org</span></code> JSON-LD Metadata<a class="headerlink" href="#schema-org-json-ld-metadata" title="Link to this heading">¶</a></h3>
+<span id="schemaorg-json-ld-metadata"></span><h3><code class="docutils literal notranslate"><span class="pre">schema.org</span></code> JSON-LD Metadata<a class="headerlink" href="#schema-org-json-ld-metadata" title="Link to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
@@ -1495,7 +1435,7 @@ satisfying the exact algebraic reconstruction (<code class="docutils literal not
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

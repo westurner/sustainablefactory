@@ -524,9 +524,7 @@ proportional to phase” assertion.</p>
 CW Proca field, followed by Faraday MHD extraction. It writes the idealized
 power-density relation</p>
 <div class="math notranslate nohighlight">
-\[
-P_{\mathrm{elec}} = \sigma v^2 B^2 K(1-K)
-\]</div>
+\[P_{\mathrm{elec}} = \sigma v^2 B^2 K(1-K)\]</div>
 <p>and identifies <span class="math notranslate nohighlight">\(K=0.5\)</span> as the matched-load maximum (source:
 <code class="docutils literal notranslate"><span class="pre">docs/chats/IQ-Sampling-for-Signal-Phase.myst.md</span></code>, lines 4898-5121). The same
 proposal defines a purported <span class="math notranslate nohighlight">\(Q\)</span> ratio against optical and magnet power and
@@ -543,9 +541,7 @@ continuous operation.</p>
 <p>The energy accounting is the decisive issue. The flow carries classical kinetic
 power</p>
 <div class="math notranslate nohighlight">
-\[
-P_{\mathrm{kin}} = \frac{1}{2}\dot{m}v^2,
-\]</div>
+\[P_{\mathrm{kin}} = \frac{1}{2}\dot{m}v^2,\]</div>
 <p>and the MHD generator extracts energy from that flow. A closed loop must pay
 the pump, ionization, field, cooling, pressure-drop, conversion, and control
 costs. A ratio of electrical output to optical control power can exceed one
@@ -1031,17 +1027,13 @@ lines 33-80).</p>
 <p>For a probe-arm measurement, define the demodulated phase residual from the
 balanced-homodyne traces as</p>
 <div class="math notranslate nohighlight">
-\[
-\Delta\phi_{\mathrm{probe}}(t) =
+\[\Delta\phi_{\mathrm{probe}}(t) =
 \operatorname{unwrap}\!\left(\operatorname{atan2}(Q_{\mathrm{on}}(t), I_{\mathrm{on}}(t)) -
-\operatorname{atan2}(Q_{\mathrm{off}}(t), I_{\mathrm{off}}(t))\right).
-\]</div>
+\operatorname{atan2}(Q_{\mathrm{off}}(t), I_{\mathrm{off}}(t))\right).\]</div>
 <p>Here “on” and “off” are matched probe shots with and without the signal
 interaction. The wake response is then the calibrated impulse response</p>
 <div class="math notranslate nohighlight">
-\[
-W(\tau) = \int \Delta\phi_{\mathrm{probe}}(t)\,w(t-\tau)\,dt,
-\]</div>
+\[W(\tau) = \int \Delta\phi_{\mathrm{probe}}(t)\,w(t-\tau)\,dt,\]</div>
 <p>where <span class="math notranslate nohighlight">\(w\)</span> is an explicitly recorded pulse or analysis window. Report at least
 the peak phase, integrated phase, arrival/group delay, decay time, residual
 after the interaction window, and uncertainty. A nonzero post-pulse residual
@@ -1497,7 +1489,7 @@ extrapolate a controlled-medium result to ordinary atmosphere or clouds.</p>
 connect them to experimental or numerical data adapters.]</p>
 </section>
 <section id="phase-4c-represent-the-hawking-like-igpe-iqft-als-pipeline">
-<h3>Phase 4C: Represent the Hawking-like iGPE/iQFT/ALS Pipeline<a class="headerlink" href="#phase-4c-represent-the-hawking-like-igpe-iqft-als-pipeline" title="Link to this heading">¶</a></h3>
+<span id="phase-4c-represent-the-hawking-like-igpeiqftals-pipeline"></span><h3>Phase 4C: Represent the Hawking-like iGPE/iQFT/ALS Pipeline<a class="headerlink" href="#phase-4c-represent-the-hawking-like-igpe-iqft-als-pipeline" title="Link to this heading">¶</a></h3>
 <p>[Complete finite Pending bookkeeping] Add a bounded decoding composition for
 the source-chat chain:</p>
 <ul class="simple">
@@ -1683,7 +1675,7 @@ vitrimer, squeezed-state, and room-temperature performance claims conditional
 on measured observations.</p>
 </section>
 <section id="phase-11-define-the-rust-wasm-boundary">
-<h3>Phase 11: Define the Rust/WASM Boundary<a class="headerlink" href="#phase-11-define-the-rust-wasm-boundary" title="Link to this heading">¶</a></h3>
+<span id="phase-11-define-the-rustwasm-boundary"></span><h3>Phase 11: Define the Rust/WASM Boundary<a class="headerlink" href="#phase-11-define-the-rust-wasm-boundary" title="Link to this heading">¶</a></h3>
 <p>[Partially complete] Treat the Rust iQFT demodulation and visualization references
 as a runtime layer
 separate from the Lean verification target.</p>
@@ -1849,7 +1841,7 @@ Pending physical hypothesis.</p>
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

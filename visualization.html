@@ -636,6 +636,11 @@ window.runMermaid = runMermaid;</script>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">prov:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/prov#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">otel:</span><span class="w"> </span><span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">openinference:</span><span class="w"> </span><span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span><span class="w"> </span><span class="p">.</span>
+
+
 
 <span class="nn">sf</span><span class="p">:</span><span class="nt">SustainableProcessSchema</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Sustainable Factory Process Schema"</span> <span class="p">;</span>
@@ -683,6 +688,121 @@ window.runMermaid = runMermaid;</script>
 <span class="nn">sf</span><span class="p">:</span><span class="nt">extractionSource</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"extraction source"</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">.</span>
+
+<span class="c"># Chat Transcript &amp; Observability Classes</span>
+<span class="nn">sf</span><span class="p">:</span><span class="nt">ChatTranscript</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">Entity</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Chat Transcript"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A document or record containing a series of conversational messages exchanged between agents or users."</span> <span class="p">.</span>
+
+<span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">Entity</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Chat Message"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"An individual communication or utterance within a chat transcript."</span> <span class="p">.</span>
+
+<span class="nn">sf</span><span class="p">:</span><span class="nt">AgentSkill</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">Entity</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Agent Skill"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A reusable action, script, or behavioral instruction set extracted from engineering transcripts."</span> <span class="p">.</span>
+
+<span class="c"># OpenTelemetry Linked Data Mapping</span>
+<span class="nn">otel</span><span class="p">:</span><span class="nt">Trace</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">Bundle</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"OpenTelemetry Trace"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A representation of a complete transaction or execution flow."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">prov</span><span class="p">:</span><span class="nt">Activity</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"OpenTelemetry Span"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A single continuous segment of work inside a trace execution."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="c"># Relationships &amp; Properties for Chats and OTel</span>
+<span class="nn">sf</span><span class="p">:</span><span class="nt">hasMessage</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatTranscript</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"has message"</span> <span class="p">.</span>
+
+<span class="nn">sf</span><span class="p">:</span><span class="nt">sender</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"message sender"</span> <span class="p">.</span>
+
+<span class="nn">sf</span><span class="p">:</span><span class="nt">messageContent</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"message content"</span> <span class="p">.</span>
+
+<span class="nn">sf</span><span class="p">:</span><span class="nt">extractedSkill</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatTranscript</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">AgentSkill</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"extracted skill"</span> <span class="p">.</span>
+
+<span class="nn">otel</span><span class="p">:</span><span class="nt">traceId</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"trace ID"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">otel</span><span class="p">:</span><span class="nt">spanId</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"span ID"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">otel</span><span class="p">:</span><span class="nt">parentSpanId</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"parent span ID"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">otel</span><span class="p">:</span><span class="nt">hasSpan</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Trace</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"has span"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/otel/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="c"># OpenInference LLM Tracing Classes</span>
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">otel</span><span class="p">:</span><span class="nt">Span</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"LLM Span"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A tracing span capturing an invocation of a Large Language Model."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="c"># OpenInference Datatype Properties</span>
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">modelName</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"model name"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">promptTokens</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">integer</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"prompt tokens"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">completionTokens</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">integer</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"completion tokens"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="c"># OpenInference Object Properties linking to Dialogue (SIOC alignment)</span>
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">inputMessage</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"input message"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"Links the LLM span to the conversational input message it processed."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
+
+<span class="nn">openinference</span><span class="p">:</span><span class="nt">outputMessage</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">openinference</span><span class="p">:</span><span class="nt">LlmSpan</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">sf</span><span class="p">:</span><span class="nt">ChatMessage</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"output message"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"Links the LLM span to the conversational output message it generated."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nv">&lt;https://w3id.org/openinference/ontology/&gt;</span> <span class="p">.</span>
 </pre></div>
 </div>
 </section>
@@ -3343,6 +3463,334 @@ window.runMermaid = runMermaid;</script>
 <li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
 </ul>
 </li>
+<li><p><strong>elite</strong>: <a class="reference external" href="https://w3id.org/emmo/elite#">https://w3id.org/emmo/elite#</a> (Local: <code class="docutils literal notranslate"><span class="pre">elite/elite.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">elite/elite.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">elite/elite.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">elite/elite.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>emmo</strong>: <a class="reference external" href="https://w3id.org/emmo#">https://w3id.org/emmo#</a> (Local: <code class="docutils literal notranslate"><span class="pre">emmo/emmo.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">emmo/emmo.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">emmo/emmo.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">emmo/emmo.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>bibo</strong>: <a class="reference external" href="http://purl.org/ontology/bibo/">http://purl.org/ontology/bibo/</a> (Local: <code class="docutils literal notranslate"><span class="pre">bibo/bibo.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">bibo/bibo.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">bibo/bibo.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">bibo/bibo.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dc1</strong>: <a class="reference external" href="http://purl.org/dc/terms/">http://purl.org/dc/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dc1/dc1.ttl</span></code>)</p></li>
+<li><p><strong>vs</strong>: <a class="reference external" href="http://www.w3.org/2003/06/sw-vocab-status/ns#">http://www.w3.org/2003/06/sw-vocab-status/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vs/vs.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">vs/vs.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">vs/vs.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">vs/vs.compacted.jsonld</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>brick</strong>: <a class="reference external" href="https://brickschema.org/schema/Brick#">https://brickschema.org/schema/Brick#</a> (Local: <code class="docutils literal notranslate"><span class="pre">brick/brick.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">brick/brick.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">brick/brick.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">brick/brick.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>csvw</strong>: <a class="reference external" href="http://www.w3.org/ns/csvw#">http://www.w3.org/ns/csvw#</a> (Local: <code class="docutils literal notranslate"><span class="pre">csvw/csvw.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">csvw/csvw.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">csvw/csvw.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">csvw/csvw.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>as</strong>: <a class="reference external" href="https://www.w3.org/ns/activitystreams#">https://www.w3.org/ns/activitystreams#</a> (Local: <code class="docutils literal notranslate"><span class="pre">as/as.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">as/as.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">as/as.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">as/as.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>cc</strong>: <a class="reference external" href="http://creativecommons.org/ns#">http://creativecommons.org/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">cc/cc.ttl</span></code>)</p></li>
+<li><p><strong>ctag</strong>: <a class="reference external" href="http://commontag.org/ns#">http://commontag.org/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">ctag/ctag.ttl</span></code>)</p></li>
+<li><p><strong>dc11</strong>: <a class="reference external" href="http://purl.org/dc/elements/1.1/">http://purl.org/dc/elements/1.1/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dc11/dc11.ttl</span></code>)</p></li>
+<li><p><strong>dcam</strong>: <a class="reference external" href="http://purl.org/dc/dcam/">http://purl.org/dc/dcam/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcam/dcam.ttl</span></code>)</p></li>
+<li><p><strong>dcat</strong>: <a class="reference external" href="http://www.w3.org/ns/dcat#">http://www.w3.org/ns/dcat#</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcat/dcat.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">dcat/dcat.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">dcat/dcat.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">dcat/dcat.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>adms</strong>: <a class="reference external" href="http://www.w3.org/ns/adms#">http://www.w3.org/ns/adms#</a> (Local: <code class="docutils literal notranslate"><span class="pre">adms/adms.ttl</span></code>)</p></li>
+<li><p><strong>bibo</strong>: <a class="reference external" href="http://purl.org/ontology/bibo/">http://purl.org/ontology/bibo/</a> (Local: <code class="docutils literal notranslate"><span class="pre">bibo/bibo.ttl</span></code>)</p></li>
+<li><p><strong>dcam</strong>: <a class="reference external" href="http://purl.org/dc/dcam/">http://purl.org/dc/dcam/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcam/dcam.ttl</span></code>)</p></li>
+<li><p><strong>dctype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dctype/dctype.ttl</span></code>)</p></li>
+<li><p><strong>doap</strong>: <a class="reference external" href="http://usefulinc.com/ns/doap#">http://usefulinc.com/ns/doap#</a> (Local: <code class="docutils literal notranslate"><span class="pre">doap/doap.ttl</span></code>)</p></li>
+<li><p><strong>geo</strong>: <a class="reference external" href="http://www.opengis.net/ont/geosparql#">http://www.opengis.net/ont/geosparql#</a> (Local: <code class="docutils literal notranslate"><span class="pre">geo/geo.ttl</span></code>)</p></li>
+<li><p><strong>odrl</strong>: <a class="reference external" href="http://www.w3.org/ns/odrl/2/">http://www.w3.org/ns/odrl/2/</a> (Local: <code class="docutils literal notranslate"><span class="pre">odrl/odrl.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>)</p></li>
+<li><p><strong>pav</strong>: <a class="reference external" href="http://purl.org/pav/">http://purl.org/pav/</a> (Local: <code class="docutils literal notranslate"><span class="pre">pav/pav.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sdo</strong>: <a class="reference external" href="http://schema.org/">http://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sdo/sdo.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>vcard</strong>: <a class="reference external" href="http://www.w3.org/2006/vcard/ns#">http://www.w3.org/2006/vcard/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vcard/vcard.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+<li><p><strong>xhv</strong>: <a class="reference external" href="http://www.w3.org/1999/xhtml/vocab#">http://www.w3.org/1999/xhtml/vocab#</a> (Local: <code class="docutils literal notranslate"><span class="pre">xhv/xhv.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>dctypes</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dctypes/dctypes.ttl</span></code>)</p></li>
+<li><p><strong>doap</strong>: <a class="reference external" href="http://usefulinc.com/ns/doap#">http://usefulinc.com/ns/doap#</a> (Local: <code class="docutils literal notranslate"><span class="pre">doap/doap.ttl</span></code>)</p></li>
+<li><p><strong>dqv</strong>: <a class="reference external" href="http://www.w3.org/ns/dqv#">http://www.w3.org/ns/dqv#</a> (Local: <code class="docutils literal notranslate"><span class="pre">dqv/dqv.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">dqv/dqv.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">dqv/dqv.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">dqv/dqv.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>daq</strong>: <a class="reference external" href="http://purl.org/eis/vocab/daq#">http://purl.org/eis/vocab/daq#</a> (Local: <code class="docutils literal notranslate"><span class="pre">daq/daq.ttl</span></code>)</p></li>
+<li><p><strong>duv</strong>: <a class="reference external" href="http://www.w3.org/ns/duv#">http://www.w3.org/ns/duv#</a> (Local: <code class="docutils literal notranslate"><span class="pre">duv/duv.ttl</span></code>)</p></li>
+<li><p><strong>oa</strong>: <a class="reference external" href="http://www.w3.org/ns/oa#">http://www.w3.org/ns/oa#</a> (Local: <code class="docutils literal notranslate"><span class="pre">oa/oa.ttl</span></code>)</p></li>
+<li><p><strong>voaf</strong>: <a class="reference external" href="http://purl.org/vocommons/voaf#">http://purl.org/vocommons/voaf#</a> (Local: <code class="docutils literal notranslate"><span class="pre">voaf/voaf.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>duv</strong>: <a class="reference external" href="https://www.w3.org/TR/vocab-duv#">https://www.w3.org/TR/vocab-duv#</a> (Local: <code class="docutils literal notranslate"><span class="pre">duv/duv.ttl</span></code>)</p></li>
+<li><p><strong>geo</strong>: <a class="reference external" href="http://www.opengis.net/ont/geosparql#">http://www.opengis.net/ont/geosparql#</a> (Local: <code class="docutils literal notranslate"><span class="pre">geo/geo.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">geo/geo.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">geo/geo.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">geo/geo.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>catalog</strong>: <a class="reference external" href="https://www.opengis.net/def/catalog/">https://www.opengis.net/def/catalog/</a> (Local: <code class="docutils literal notranslate"><span class="pre">catalog/catalog.ttl</span></code>)</p></li>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>ns1127</strong>: <a class="reference external" href="https://defs.opengis.net/org/">https://defs.opengis.net/org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ns1127/ns1127.ttl</span></code>)</p></li>
+<li><p><strong>ns1130</strong>: <a class="reference external" href="mailto:john&#46;herring&#37;&#52;&#48;">mailto:john<span>&#46;</span>herring<span>&#64;</span></a> (Local: <code class="docutils literal notranslate"><span class="pre">ns1130/ns1130.ttl</span></code>)</p></li>
+<li><p><strong>ns1131</strong>: <a class="reference external" href="mailto:joseph&#46;abhayaratna&#37;&#52;&#48;">mailto:joseph<span>&#46;</span>abhayaratna<span>&#64;</span></a> (Local: <code class="docutils literal notranslate"><span class="pre">ns1131/ns1131.ttl</span></code>)</p></li>
+<li><p><strong>ns1135</strong>: <a class="reference external" href="http://www.opengis.net/ont/geosparql/">http://www.opengis.net/ont/geosparql/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ns1135/ns1135.ttl</span></code>)</p></li>
+<li><p><strong>ns349</strong>: <a class="reference external" href="http://www.opengis.net/ont/">http://www.opengis.net/ont/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ns349/ns349.ttl</span></code>)</p></li>
+<li><p><strong>odrl</strong>: <a class="reference external" href="http://www.w3.org/ns/odrl/2/">http://www.w3.org/ns/odrl/2/</a> (Local: <code class="docutils literal notranslate"><span class="pre">odrl/odrl.ttl</span></code>)</p></li>
+<li><p><strong>ogc-cat</strong>: <a class="reference internal" href="#urn:ogc:defs/catalogs/"><span class="xref myst">urn:ogc:defs/catalogs/</span></a> (Local: <code class="docutils literal notranslate"><span class="pre">ogc-cat/ogc-cat.ttl</span></code>)</p></li>
+<li><p><strong>orc</strong>: <a class="reference external" href="https://orcid.org/">https://orcid.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">orc/orc.ttl</span></code>)</p></li>
+<li><p><strong>orcidorg</strong>: <a class="reference internal" href="#ttps://orcid.org/"><span class="xref myst">ttps://orcid.org/</span></a> (Local: <code class="docutils literal notranslate"><span class="pre">orcidorg/orcidorg.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>)</p></li>
+<li><p><strong>prez</strong>: <a class="reference external" href="https://prez.dev/">https://prez.dev/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prez/prez.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>profile</strong>: <a class="reference external" href="https://prez.dev/profile/">https://prez.dev/profile/</a> (Local: <code class="docutils literal notranslate"><span class="pre">profile/profile.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>sdo</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sdo/sdo.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>gr</strong>: <a class="reference external" href="http://purl.org/goodrelations/v1#">http://purl.org/goodrelations/v1#</a> (Local: <code class="docutils literal notranslate"><span class="pre">gr/gr.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">gr/gr.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">gr/gr.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">gr/gr.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>grddl</strong>: <a class="reference external" href="http://www.w3.org/2003/g/data-view#">http://www.w3.org/2003/g/data-view#</a> (Local: <code class="docutils literal notranslate"><span class="pre">grddl/grddl.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">grddl/grddl.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">grddl/grddl.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">grddl/grddl.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>admin</strong>: <a class="reference external" href="http://webns.net/mvcb/">http://webns.net/mvcb/</a> (Local: <code class="docutils literal notranslate"><span class="pre">admin/admin.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>ical</strong>: <a class="reference external" href="http://www.w3.org/2002/12/cal/icaltzd#">http://www.w3.org/2002/12/cal/icaltzd#</a> (Local: <code class="docutils literal notranslate"><span class="pre">ical/ical.ttl</span></code>)</p></li>
+<li><p><strong>ldp</strong>: <a class="reference external" href="http://www.w3.org/ns/ldp#">http://www.w3.org/ns/ldp#</a> (Local: <code class="docutils literal notranslate"><span class="pre">ldp/ldp.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">ldp/ldp.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">ldp/ldp.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">ldp/ldp.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>vs</strong>: <a class="reference external" href="http://www.w3.org/2003/06/sw-vocab-status/ns#">http://www.w3.org/2003/06/sw-vocab-status/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vs/vs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>ma</strong>: <a class="reference external" href="http://www.w3.org/ns/ma-ont#">http://www.w3.org/ns/ma-ont#</a> (Local: <code class="docutils literal notranslate"><span class="pre">ma/ma.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">ma/ma.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">ma/ma.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">ma/ma.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>oa</strong>: <a class="reference external" href="http://www.w3.org/ns/oa#">http://www.w3.org/ns/oa#</a> (Local: <code class="docutils literal notranslate"><span class="pre">oa/oa.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">oa/oa.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">oa/oa.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">oa/oa.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>acl</strong>: <a class="reference external" href="http://www.w3.org/ns/auth/acl#">http://www.w3.org/ns/auth/acl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">acl/acl.ttl</span></code>)</p></li>
+<li><p><strong>as</strong>: <a class="reference external" href="http://www.w3.org/ns/activitystreams#">http://www.w3.org/ns/activitystreams#</a> (Local: <code class="docutils literal notranslate"><span class="pre">as/as.ttl</span></code>)</p></li>
+<li><p><strong>bibo</strong>: <a class="reference external" href="http://purl.org/ontology/bibo/">http://purl.org/ontology/bibo/</a> (Local: <code class="docutils literal notranslate"><span class="pre">bibo/bibo.ttl</span></code>)</p></li>
+<li><p><strong>cnt</strong>: <a class="reference external" href="http://www.w3.org/2011/content#">http://www.w3.org/2011/content#</a> (Local: <code class="docutils literal notranslate"><span class="pre">cnt/cnt.ttl</span></code>)</p></li>
+<li><p><strong>exif</strong>: <a class="reference external" href="http://www.w3.org/2003/12/exif/ns#">http://www.w3.org/2003/12/exif/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">exif/exif.ttl</span></code>)</p></li>
+<li><p><strong>geo1</strong>: <a class="reference external" href="http://www.w3.org/2003/01/geo/wgs84_pos#">http://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">geo1/geo1.ttl</span></code>)</p></li>
+<li><p><strong>iana</strong>: <a class="reference external" href="http://www.iana.org/assignments/relation/">http://www.iana.org/assignments/relation/</a> (Local: <code class="docutils literal notranslate"><span class="pre">iana/iana.ttl</span></code>)</p></li>
+<li><p><strong>iiif</strong>: <a class="reference external" href="http://iiif.io/api/image/2#">http://iiif.io/api/image/2#</a> (Local: <code class="docutils literal notranslate"><span class="pre">iiif/iiif.ttl</span></code>)</p></li>
+<li><p><strong>ore</strong>: <a class="reference external" href="http://www.openarchives.org/ore/terms/">http://www.openarchives.org/ore/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ore/ore.ttl</span></code>)</p></li>
+<li><p><strong>pcdm</strong>: <a class="reference external" href="http://pcdm.org/models#">http://pcdm.org/models#</a> (Local: <code class="docutils literal notranslate"><span class="pre">pcdm/pcdm.ttl</span></code>)</p></li>
+<li><p><strong>sc</strong>: <a class="reference external" href="http://iiif.io/api/presentation/2#">http://iiif.io/api/presentation/2#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sc/sc.ttl</span></code>)</p></li>
+<li><p><strong>sioc</strong>: <a class="reference external" href="http://rdfs.org/sioc/ns#">http://rdfs.org/sioc/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sioc/sioc.ttl</span></code>)</p></li>
+<li><p><strong>svcs</strong>: <a class="reference external" href="http://rdfs.org/sioc/services#">http://rdfs.org/sioc/services#</a> (Local: <code class="docutils literal notranslate"><span class="pre">svcs/svcs.ttl</span></code>)</p></li>
+<li><p><strong>trig</strong>: <a class="reference external" href="http://www.w3.org/2004/03/trix/rdfg-1/">http://www.w3.org/2004/03/trix/rdfg-1/</a> (Local: <code class="docutils literal notranslate"><span class="pre">trig/trig.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>odrl</strong>: <a class="reference external" href="http://www.w3.org/ns/odrl/2/">http://www.w3.org/ns/odrl/2/</a> (Local: <code class="docutils literal notranslate"><span class="pre">odrl/odrl.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">odrl/odrl.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">odrl/odrl.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">odrl/odrl.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>cc</strong>: <a class="reference external" href="http://creativecommons.org/ns#">http://creativecommons.org/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">cc/cc.ttl</span></code>)</p></li>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>dct</strong>: <a class="reference external" href="http://purl.org/dc/terms/">http://purl.org/dc/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dct/dct.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>schema1</strong>: <a class="reference external" href="http://schema.org/">http://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema1/schema1.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>vcard</strong>: <a class="reference external" href="http://www.w3.org/2006/vcard/ns#">http://www.w3.org/2006/vcard/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vcard/vcard.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>og</strong>: <a class="reference external" href="http://ogp.me/ns#">http://ogp.me/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">og/og.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">org/org.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">org/org.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">org/org.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>dct</strong>: <a class="reference external" href="http://purl.org/dc/terms/">http://purl.org/dc/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dct/dct.ttl</span></code>)</p></li>
+<li><p><strong>gr</strong>: <a class="reference external" href="http://purl.org/goodrelations/v1#">http://purl.org/goodrelations/v1#</a> (Local: <code class="docutils literal notranslate"><span class="pre">gr/gr.ttl</span></code>)</p></li>
+<li><p><strong>owlTime</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">owlTime/owlTime.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>vcard</strong>: <a class="reference external" href="http://www.w3.org/2006/vcard/ns#">http://www.w3.org/2006/vcard/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vcard/vcard.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">prof/prof.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">prof/prof.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">prof/prof.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>dct</strong>: <a class="reference external" href="http://purl.org/dc/terms/">http://purl.org/dc/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dct/dct.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">prov/prov.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">prov/prov.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">prov/prov.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">qb/qb.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">qb/qb.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">qb/qb.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>scovo</strong>: <a class="reference external" href="http://purl.org/NET/scovo#">http://purl.org/NET/scovo#</a> (Local: <code class="docutils literal notranslate"><span class="pre">scovo/scovo.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>rdfa</strong>: <a class="reference external" href="http://www.w3.org/ns/rdfa#">http://www.w3.org/ns/rdfa#</a> (Local: <code class="docutils literal notranslate"><span class="pre">rdfa/rdfa.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">rdfa/rdfa.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">rdfa/rdfa.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">rdfa/rdfa.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>rev</strong>: <a class="reference external" href="http://purl.org/stuff/rev#">http://purl.org/stuff/rev#</a> (Local: <code class="docutils literal notranslate"><span class="pre">rev/rev.ttl</span></code>)</p></li>
+<li><p><strong>rif</strong>: <a class="reference external" href="http://www.w3.org/2007/rif#">http://www.w3.org/2007/rif#</a> (Local: <code class="docutils literal notranslate"><span class="pre">rif/rif.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">rif/rif.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">rif/rif.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">rif/rif.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>xs</strong>: <a class="reference external" href="http://www.w3.org/2001/XMLSchema">http://www.w3.org/2001/XMLSchema</a> (Local: <code class="docutils literal notranslate"><span class="pre">xs/xs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>rr</strong>: <a class="reference external" href="http://www.w3.org/ns/r2rml#">http://www.w3.org/ns/r2rml#</a> (Local: <code class="docutils literal notranslate"><span class="pre">rr/rr.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">rr/rr.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">rr/rr.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">rr/rr.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>vaem</strong>: <a class="reference external" href="http://www.linkedmodel.org/schema/vaem#">http://www.linkedmodel.org/schema/vaem#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vaem/vaem.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>schema1</strong>: <a class="reference external" href="http://schema.org/">http://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema1/schema1.ttl</span></code>)</p></li>
+<li><p><strong>sd</strong>: <a class="reference external" href="http://www.w3.org/ns/sparql-service-description#">http://www.w3.org/ns/sparql-service-description#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sd/sd.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">sd/sd.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">sd/sd.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">sd/sd.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">sh/sh.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">sh/sh.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">sh/sh.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>sioc</strong>: <a class="reference external" href="http://rdfs.org/sioc/ns#">http://rdfs.org/sioc/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sioc/sioc.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">sioc/sioc.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">sioc/sioc.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">sioc/sioc.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>skosxl</strong>: <a class="reference external" href="http://www.w3.org/2008/05/skos-xl#">http://www.w3.org/2008/05/skos-xl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">skosxl/skosxl.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">skosxl/skosxl.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">skosxl/skosxl.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">skosxl/skosxl.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">sosa/sosa.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">sosa/sosa.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">sosa/sosa.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>schema1</strong>: <a class="reference external" href="http://schema.org/">http://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema1/schema1.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>voaf</strong>: <a class="reference external" href="http://purl.org/vocommons/voaf#">http://purl.org/vocommons/voaf#</a> (Local: <code class="docutils literal notranslate"><span class="pre">voaf/voaf.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">ssn/ssn.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">ssn/ssn.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">ssn/ssn.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>voaf</strong>: <a class="reference external" href="http://purl.org/vocommons/voaf#">http://purl.org/vocommons/voaf#</a> (Local: <code class="docutils literal notranslate"><span class="pre">voaf/voaf.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">time/time.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">time/time.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">time/time.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>dct</strong>: <a class="reference external" href="http://purl.org/dc/terms/">http://purl.org/dc/terms/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dct/dct.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>v</strong>: <a class="reference external" href="http://rdf.data-vocabulary.org/#">http://rdf.data-vocabulary.org/#</a> (Local: <code class="docutils literal notranslate"><span class="pre">v/v.ttl</span></code>)</p></li>
+<li><p><strong>vcard</strong>: <a class="reference external" href="http://www.w3.org/2006/vcard/ns#">http://www.w3.org/2006/vcard/ns#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vcard/vcard.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">vcard/vcard.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">vcard/vcard.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">vcard/vcard.compacted.jsonld</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wdr</strong>: <a class="reference external" href="http://www.w3.org/2007/05/powder#">http://www.w3.org/2007/05/powder#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wdr/wdr.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">wgs/wgs.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">wgs/wgs.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">wgs/wgs.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>wrds</strong>: <a class="reference external" href="http://www.w3.org/2007/05/powder-s#">http://www.w3.org/2007/05/powder-s#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wrds/wrds.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">wrds/wrds.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">wrds/wrds.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">wrds/wrds.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>voaf</strong>: <a class="reference external" href="http://purl.org/vocommons/voaf#">http://purl.org/vocommons/voaf#</a> (Local: <code class="docutils literal notranslate"><span class="pre">voaf/voaf.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>xhv</strong>: <a class="reference external" href="http://www.w3.org/1999/xhtml/vocab#">http://www.w3.org/1999/xhtml/vocab#</a> (Local: <code class="docutils literal notranslate"><span class="pre">xhv/xhv.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>dcam</strong>: <a class="reference external" href="http://purl.org/dc/dcam/">http://purl.org/dc/dcam/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcam/dcam.ttl</span></code>)</p></li>
+<li><p><strong>dcat</strong>: <a class="reference external" href="http://www.w3.org/ns/dcat#">http://www.w3.org/ns/dcat#</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcat/dcat.ttl</span></code>)</p></li>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>doap</strong>: <a class="reference external" href="http://usefulinc.com/ns/doap#">http://usefulinc.com/ns/doap#</a> (Local: <code class="docutils literal notranslate"><span class="pre">doap/doap.ttl</span></code>)</p></li>
+<li><p><strong>geo</strong>: <a class="reference external" href="http://www.opengis.net/ont/geosparql#">http://www.opengis.net/ont/geosparql#</a> (Local: <code class="docutils literal notranslate"><span class="pre">geo/geo.ttl</span></code>)</p></li>
+<li><p><strong>odrl</strong>: <a class="reference external" href="http://www.w3.org/ns/odrl/2/">http://www.w3.org/ns/odrl/2/</a> (Local: <code class="docutils literal notranslate"><span class="pre">odrl/odrl.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>qudt</strong>: <a class="reference external" href="http://qudt.org/schema/qudt/">http://qudt.org/schema/qudt/</a> (Local: <code class="docutils literal notranslate"><span class="pre">qudt/qudt.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">qudt/qudt.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">qudt/qudt.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">qudt/qudt.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>dtype</strong>: <a class="reference external" href="http://www.linkedmodel.org/schema/dtype#">http://www.linkedmodel.org/schema/dtype#</a> (Local: <code class="docutils literal notranslate"><span class="pre">dtype/dtype.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">dtype/dtype.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">dtype/dtype.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">dtype/dtype.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>vaem</strong>: <a class="reference external" href="http://www.linkedmodel.org/schema/vaem#">http://www.linkedmodel.org/schema/vaem#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vaem/vaem.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>vaem</strong>: <a class="reference external" href="http://www.linkedmodel.org/schema/vaem#">http://www.linkedmodel.org/schema/vaem#</a> (Local: <code class="docutils literal notranslate"><span class="pre">vaem/vaem.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">vaem/vaem.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">vaem/vaem.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">vaem/vaem.compacted.jsonld</span></code>)</p>
+<ul>
+<li><p><strong>voag</strong>: <a class="reference external" href="http://voag.linkedmodel.org/voag/">http://voag.linkedmodel.org/voag/</a> (Local: <code class="docutils literal notranslate"><span class="pre">voag/voag.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>voag</strong>: <a class="reference external" href="http://voag.linkedmodel.org/schema/voag#">http://voag.linkedmodel.org/schema/voag#</a> (Local: <code class="docutils literal notranslate"><span class="pre">voag/voag.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sdo</strong>: <a class="reference external" href="http://schema.org/">http://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sdo/sdo.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>csvw</strong>: <a class="reference external" href="http://www.w3.org/ns/csvw#">http://www.w3.org/ns/csvw#</a> (Local: <code class="docutils literal notranslate"><span class="pre">csvw/csvw.ttl</span></code>)</p></li>
+<li><p><strong>dcam</strong>: <a class="reference external" href="http://purl.org/dc/dcam/">http://purl.org/dc/dcam/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcam/dcam.ttl</span></code>)</p></li>
+<li><p><strong>dcat</strong>: <a class="reference external" href="http://www.w3.org/ns/dcat#">http://www.w3.org/ns/dcat#</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcat/dcat.ttl</span></code>)</p></li>
+<li><p><strong>dcmitype</strong>: <a class="reference external" href="http://purl.org/dc/dcmitype/">http://purl.org/dc/dcmitype/</a> (Local: <code class="docutils literal notranslate"><span class="pre">dcmitype/dcmitype.ttl</span></code>)</p></li>
+<li><p><strong>doap</strong>: <a class="reference external" href="http://usefulinc.com/ns/doap#">http://usefulinc.com/ns/doap#</a> (Local: <code class="docutils literal notranslate"><span class="pre">doap/doap.ttl</span></code>)</p></li>
+<li><p><strong>geo</strong>: <a class="reference external" href="http://www.opengis.net/ont/geosparql#">http://www.opengis.net/ont/geosparql#</a> (Local: <code class="docutils literal notranslate"><span class="pre">geo/geo.ttl</span></code>)</p></li>
+<li><p><strong>locn</strong>: <a class="reference external" href="http://www.w3.org/ns/locn#">http://www.w3.org/ns/locn#</a> (Local: <code class="docutils literal notranslate"><span class="pre">locn/locn.ttl</span></code>)</p></li>
+<li><p><strong>odrl</strong>: <a class="reference external" href="http://www.w3.org/ns/odrl/2/">http://www.w3.org/ns/odrl/2/</a> (Local: <code class="docutils literal notranslate"><span class="pre">odrl/odrl.ttl</span></code>)</p></li>
+<li><p><strong>org</strong>: <a class="reference external" href="http://www.w3.org/ns/org#">http://www.w3.org/ns/org#</a> (Local: <code class="docutils literal notranslate"><span class="pre">org/org.ttl</span></code>)</p></li>
+<li><p><strong>prof</strong>: <a class="reference external" href="http://www.w3.org/ns/dx/prof/">http://www.w3.org/ns/dx/prof/</a> (Local: <code class="docutils literal notranslate"><span class="pre">prof/prof.ttl</span></code>)</p></li>
+<li><p><strong>prov</strong>: <a class="reference external" href="http://www.w3.org/ns/prov#">http://www.w3.org/ns/prov#</a> (Local: <code class="docutils literal notranslate"><span class="pre">prov/prov.ttl</span></code>)</p></li>
+<li><p><strong>qb</strong>: <a class="reference external" href="http://purl.org/linked-data/cube#">http://purl.org/linked-data/cube#</a> (Local: <code class="docutils literal notranslate"><span class="pre">qb/qb.ttl</span></code>)</p></li>
+<li><p><strong>schema</strong>: <a class="reference external" href="https://schema.org/">https://schema.org/</a> (Local: <code class="docutils literal notranslate"><span class="pre">schema/schema.ttl</span></code>)</p></li>
+<li><p><strong>sh</strong>: <a class="reference external" href="http://www.w3.org/ns/shacl#">http://www.w3.org/ns/shacl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">sh/sh.ttl</span></code>)</p></li>
+<li><p><strong>sosa</strong>: <a class="reference external" href="http://www.w3.org/ns/sosa/">http://www.w3.org/ns/sosa/</a> (Local: <code class="docutils literal notranslate"><span class="pre">sosa/sosa.ttl</span></code>)</p></li>
+<li><p><strong>ssn</strong>: <a class="reference external" href="http://www.w3.org/ns/ssn/">http://www.w3.org/ns/ssn/</a> (Local: <code class="docutils literal notranslate"><span class="pre">ssn/ssn.ttl</span></code>)</p></li>
+<li><p><strong>swrl</strong>: <a class="reference external" href="http://www.w3.org/2003/11/swrl#">http://www.w3.org/2003/11/swrl#</a> (Local: <code class="docutils literal notranslate"><span class="pre">swrl/swrl.ttl</span></code>)</p></li>
+<li><p><strong>time</strong>: <a class="reference external" href="http://www.w3.org/2006/time#">http://www.w3.org/2006/time#</a> (Local: <code class="docutils literal notranslate"><span class="pre">time/time.ttl</span></code>)</p></li>
+<li><p><strong>void</strong>: <a class="reference external" href="http://rdfs.org/ns/void#">http://rdfs.org/ns/void#</a> (Local: <code class="docutils literal notranslate"><span class="pre">void/void.ttl</span></code>)</p></li>
+<li><p><strong>wgs</strong>: <a class="reference external" href="https://www.w3.org/2003/01/geo/wgs84_pos#">https://www.w3.org/2003/01/geo/wgs84_pos#</a> (Local: <code class="docutils literal notranslate"><span class="pre">wgs/wgs.ttl</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>hume</strong>: <a class="reference external" href="https://w3id.org/emmo/hume#">https://w3id.org/emmo/hume#</a> (Local: <code class="docutils literal notranslate"><span class="pre">hume/hume.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">hume/hume.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">hume/hume.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">hume/hume.compacted.jsonld</span></code>)</p></li>
 <li><p><strong>iof</strong>: <a class="reference external" href="https://spec.industrialontologies.org/ontology/core/Core/">https://spec.industrialontologies.org/ontology/core/Core/</a> (Local: <code class="docutils literal notranslate"><span class="pre">iof/iof.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">iof/iof.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">iof/iof.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">iof/iof.compacted.jsonld</span></code>)</p>
 <ul>
 <li><p><strong>bfo</strong>: <a class="reference external" href="http://purl.obolibrary.org/obo/">http://purl.obolibrary.org/obo/</a> (Local: <code class="docutils literal notranslate"><span class="pre">bfo/bfo.ttl</span></code>, <code class="docutils literal notranslate"><span class="pre">bfo/bfo.rdf</span></code>, <code class="docutils literal notranslate"><span class="pre">bfo/bfo.jsonld</span></code>, <code class="docutils literal notranslate"><span class="pre">bfo/bfo.compacted.jsonld</span></code>)</p></li>
@@ -4743,7 +5191,7 @@ window.runMermaid = runMermaid;</script>
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

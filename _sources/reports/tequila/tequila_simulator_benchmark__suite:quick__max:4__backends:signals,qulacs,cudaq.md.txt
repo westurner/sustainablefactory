@@ -1,0 +1,57 @@
+### Table 1: Dense $2^n$ Parametrized Circuit + Pauli Hamiltonian Scaling
+
+| Qubits $n$ | $2^n$ | Terms $M$ | Backend | Status | Median (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 4 | 16 | 16 | `signals` | OK | 0.376 | 1.00x | 2.919638 |
+| 4 | 16 | 16 | `qulacs` | OK | 7.063 | 18.80x | 2.919638 |
+| 4 | 16 | 16 | `cudaq` | OK | 10.578 | 28.15x | 2.919635 |
+| 6 | 64 | 24 | `signals` | OK | 0.783 | 1.00x | 5.113512 |
+| 6 | 64 | 24 | `qulacs` | OK | 10.759 | 13.74x | 5.113512 |
+| 6 | 64 | 24 | `cudaq` | OK | 11.678 | 14.92x | 5.113510 |
+| 10 | 1024 | 40 | `signals` | OK | 1.239 | 1.00x | 13.033999 |
+| 10 | 1024 | 40 | `qulacs` | OK | 59.132 | 47.73x | 13.033999 |
+| 10 | 1024 | 40 | `cudaq` | OK | 19.167 | 15.47x | 13.033994 |
+
+### Table 2: High-$n$ Dense $2^n$ Statevector Hardware RAM Ceiling
+
+| Qubits $n$ | Statevector (GiB) | Backend | Status | Cold (ms) | Warm (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 12 | 0.0001 | `signals` | OK | 1.19 | 0.91 | 1.00x | 5.727970 |
+| 12 | 0.0001 | `qulacs` | OK | 47.16 | 46.55 | 51.05x | 5.727970 |
+| 12 | 0.0001 | `cudaq` | OK | 250.89 | 9.13 | 10.01x | 5.727972 |
+| 14 | 0.0002 | `signals` | OK | 10.98 | 1.61 | 1.00x | 6.682261 |
+| 14 | 0.0002 | `qulacs` | OK | 138.32 | 84.14 | 52.24x | 6.682261 |
+| 14 | 0.0002 | `cudaq` | OK | 296.21 | 11.13 | 6.91x | 6.682262 |
+
+### Table 3: Particle-Number-Conserving `HCB-SPA` / `MRA-PNO` Chemistry Scaling ($n \le 126$ Qubits)
+
+| Active Space | Qubits $n$ | Support $\|\mathrm{supp}\|$ | Backend | Status | Median (ms) | Speedup vs `signals` | $\langle H \rangle$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 6 | 4 | `signals` | OK | 0.089 | 1.00x | -25.379441 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 6 | 64 | `qulacs` | OK | 7.108 | 79.51x | -25.379441 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 6 | 64 | `cudaq` | OK | 8.852 | 99.02x | -25.379444 |
+| $\mathrm{Gr}_{\mathbb{C}}(4,14)$ | 14 | 16 | `signals` | OK | 0.147 | 1.00x | -117.674525 |
+| $\mathrm{Gr}_{\mathbb{C}}(4,14)$ | 14 | 16384 | `qulacs` | OK | 101.219 | 690.09x | -117.674525 |
+| $\mathrm{Gr}_{\mathbb{C}}(4,14)$ | 14 | 16384 | `cudaq` | OK | 10.293 | 70.17x | -117.674543 |
+| $\mathrm{Gr}_{\mathbb{C}}(6,64)$ | 64 | 64 | `signals` | OK | 1.183 | 1.00x | -166.144938 |
+| $\mathrm{Gr}_{\mathbb{C}}(6,64)$ | 64 | — | `qulacs` | SKIPPED_DENSE_WALL | — | — | — |
+| $\mathrm{Gr}_{\mathbb{C}}(6,64)$ | 64 | — | `cudaq` | SKIPPED_DENSE_WALL | — | — | — |
+| $\mathrm{Gr}_{\mathbb{C}}(8,126)$ | 126 | 256 | `signals` | OK | 4.680 | 1.00x | -158.569069 |
+| $\mathrm{Gr}_{\mathbb{C}}(8,126)$ | 126 | — | `qulacs` | SKIPPED_DENSE_WALL | — | — | — |
+| $\mathrm{Gr}_{\mathbb{C}}(8,126)$ | 126 | — | `cudaq` | SKIPPED_DENSE_WALL | — | — | — |
+
+### Table 4: Full VQE BFGS Optimization (`tq.minimize`) & Wavefunction Simulation
+
+| Backend | Status | VQE `tq.minimize` (ms) | Wavefunction (ms) | Sampling (ms) | Speedup vs `signals` | $E_{\mathrm{opt}}$ (Ha) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `signals` | OK | 66.327 | 2.482 | 2.013 | 1.00x | -1.40998396 |
+| `qulacs` | OK | 1058.623 | 5.395 | 5.991 | 15.96x | -1.40998396 |
+| `cudaq` | OK | 2557.809 | 225.847 | — | 38.56x | -1.40998397 |
+
+### Table 5: Grassmannian Plücker Fermionic Determinant ($\det$) vs. Bosonic Permanent ($\operatorname{perm}$)
+
+| Manifold | $2^{n_{\mathrm{orb}}}$ | $\binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}}$ | Compression | $\det$ Norm$^2$ | $\det$ (ms) | $\operatorname{perm}$ (ms) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\mathrm{Gr}_{\mathbb{C}}(2,4)$ | 16 | 6 | 2.67x | 1.000000 | 0.036 | 0.007 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,6)$ | 64 | 15 | 4.27x | 1.000000 | 0.013 | 0.007 |
+| $\mathrm{Gr}_{\mathbb{C}}(2,10)$ | 1024 | 45 | 22.76x | 1.000000 | 0.163 | 0.013 |

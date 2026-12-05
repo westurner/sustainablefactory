@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &amp; Integrating Grassmannian Solvers into GENECI &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" href="dream3-4-5-loop-scattering-auroc-plan.html" />
+    <link rel="prev" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-NUICnw3MZpOClkFZKOnTeBf9LERIV1LgqYGow2SR77XIceDanqZI/zWw6T2xU+w8"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-GmKoTC///fksx0/w01AtirjxfgX0d2h/3O2i6jseHNUGX6OVNal55KnWqz+jb1I7"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Solving <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and Genome-Scale <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> GRN Benchmarks &amp; Integrating Grassmannian Solvers into <code class="docutils literal notranslate"><span class="pre">GENECI</span></code></a><ul>
+<li><a class="reference internal" href="#scientific-algorithmic-design-across-dream3-dream4-and-dream5">1. Scientific &amp; Algorithmic Design Across <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code></a></li>
+<li><a class="reference internal" href="#phased-implementation-plan-drm-1drm-5">2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">DRM-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-5</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-extension-extended-plabic-vrc-turner-model-17a-pole-free-non-gaussian-upgrades-drm-vrc-1drm-vrc-4">3. Phase 2 Extension: Extended Plabic (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>) &amp; Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> Pole-Free / Non-Gaussian Upgrades (<code class="docutils literal notranslate"><span class="pre">DRM-VRC-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-VRC-4</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-3-extension-product-grassmannian-taxonomy-mathrm-gr-mathbb-r-k-c-n-mathrm-chips-times-mathrm-gr-mathbb-r-k-g-n-mathrm-genes-x-l-s-background-removal-latent-tfa-mathrm-gr-mathbb-r-3-n-3-body-synergy-drm-prod-1drm-prod-4">4. Phase 3 Extension: Product-Grassmannian Taxonomy (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k_c, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})\)</span>, <span class="math notranslate nohighlight">\(X = L + S\)</span> Background Removal, Latent TFA, &amp; <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(3, n)\)</span> 3-Body Synergy) (<code class="docutils literal notranslate"><span class="pre">DRM-PROD-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-PROD-4</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" accesskey="P">previous </a></li>
+              <li><a href="dream3-4-5-loop-scattering-auroc-plan.html" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/dream3-4-5-and-geneci-grassmannian-grn-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Implementation Plan: Solving <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and Genome-Scale <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> GRN Benchmarks &amp; Integrating Grassmannian Solvers into <code class="docutils literal notranslate"><span class="pre">GENECI</span></code></a><ul>
+<li><a class="reference internal" href="#scientific-algorithmic-design-across-dream3-dream4-and-dream5">1. Scientific &amp; Algorithmic Design Across <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code></a></li>
+<li><a class="reference internal" href="#phased-implementation-plan-drm-1drm-5">2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">DRM-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-5</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-extension-extended-plabic-vrc-turner-model-17a-pole-free-non-gaussian-upgrades-drm-vrc-1drm-vrc-4">3. Phase 2 Extension: Extended Plabic (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>) &amp; Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> Pole-Free / Non-Gaussian Upgrades (<code class="docutils literal notranslate"><span class="pre">DRM-VRC-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-VRC-4</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-3-extension-product-grassmannian-taxonomy-mathrm-gr-mathbb-r-k-c-n-mathrm-chips-times-mathrm-gr-mathbb-r-k-g-n-mathrm-genes-x-l-s-background-removal-latent-tfa-mathrm-gr-mathbb-r-3-n-3-body-synergy-drm-prod-1drm-prod-4">4. Phase 3 Extension: Product-Grassmannian Taxonomy (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k_c, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})\)</span>, <span class="math notranslate nohighlight">\(X = L + S\)</span> Background Removal, Latent TFA, &amp; <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(3, n)\)</span> 3-Body Synergy) (<code class="docutils literal notranslate"><span class="pre">DRM-PROD-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-PROD-4</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html"
+                          title="previous chapter">Implementation Plan: Employing Grassmannian <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in <code class="docutils literal notranslate"><span class="pre">BIO-QCI</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TSB</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="dream3-4-5-loop-scattering-auroc-plan.html"
+                          title="next chapter">Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear <code class="docutils literal notranslate"><span class="pre">MI-CLR</span></code> / <code class="docutils literal notranslate"><span class="pre">GENIE3</span></code> Fusion for <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> (<code class="docutils literal notranslate"><span class="pre">DRM-LOOP-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-LOOP-5</span></code>)</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/dream3-4-5-and-geneci-grassmannian-grn-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dream3-4-5-and-geneci-grassmannian-grn-plan">
+<span id="implementation-plan-solving-dream3-dream4-and-genome-scale-dream5-grn-benchmarks-integrating-grassmannian-solvers-into-geneci"></span><span id="implementation-plan-solving-dream3-dream4-and-genome-scale-dream5-grn-benchmarks--integrating-grassmannian-solvers-into-geneci"></span><h1>Implementation Plan: Solving <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and Genome-Scale <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> GRN Benchmarks &amp; Integrating Grassmannian Solvers into <code class="docutils literal notranslate"><span class="pre">GENECI</span></code><a class="headerlink" href="#dream3-4-5-and-geneci-grassmannian-grn-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Companion Paper:</strong> <a class="reference internal" href="grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.html"><span class="std std-doc">TSB &amp; BIO-QCI Complexity and Performance Paper</span></a></p></li>
+<li><p><strong>Existing Verified Owners Reused:</strong></p>
+<ul>
+<li><p>Rust/PyO3: <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/gr_qscgrn.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/qci_osid_grn.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">QciOsidGrnEngine</span></code>)</p></li>
+<li><p>Python: <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/gr_qscgrn.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/gr_qscgrn_epigenetic.py</span></code></p></li>
+<li><p>External Framework Fork: <code class="docutils literal notranslate"><span class="pre">src/geneci/</span></code> (<code class="docutils literal notranslate"><span class="pre">AdrianSeguraOrtiz/GENECI</span></code> v4.0.1.2)</p></li>
+</ul>
+</li>
+<li><p><strong>Open-Access Benchmark Provenance:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">DREAM3</span></code> (In Silico Size 50, 5 networks: <code class="docutils literal notranslate"><span class="pre">Ecoli1</span></code>, <code class="docutils literal notranslate"><span class="pre">Ecoli2</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeast1</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeast2</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeast3</span></code>) &amp; <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code> (In Silico Size 100, 5 networks: <code class="docutils literal notranslate"><span class="pre">insilico_size100_1..5</span></code> with wildtype, knockouts, knockdowns, timeseries, and gold standards) via Zenodo open-access mirror <code class="docutils literal notranslate"><span class="pre">13940397</span></code> (<code class="docutils literal notranslate"><span class="pre">BiGSM.zip</span></code>, <span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id679" title="Daniel Marbach, Robert J. Prill, Thomas Schaffter, Claudio Mattiussi, Dario Floreano, and Gustavo Stolovitzky. Revealing strengths and weaknesses of methods for gene network inference. Proceedings of the National Academy of Sciences, 107(14):6286–6291, 2010. doi:10.1073/pnas.0913357107.">Marbach <em>et al.</em>, 2010</a>, <a class="reference internal" href="references.html#id680" title="Thomas Schaffter, Daniel Marbach, and Dario Floreano. GeneNetWeaver: in silico benchmark generation and performance profiling of network inference methods. Bioinformatics, 27(16):2263–2270, 2011. doi:10.1093/bioinformatics/btr373.">Schaffter <em>et al.</em>, 2011</a>]</span>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DREAM5</span></code> (Genome-Scale Challenge Data Supplement: <code class="docutils literal notranslate"><span class="pre">Network1</span></code> In silico <code class="docutils literal notranslate"><span class="pre">1,643</span></code> genes, <code class="docutils literal notranslate"><span class="pre">Network3</span></code> <em>E. coli</em> <code class="docutils literal notranslate"><span class="pre">4,511</span></code> genes, <code class="docutils literal notranslate"><span class="pre">Network4</span></code> <em>S. cerevisiae</em> <code class="docutils literal notranslate"><span class="pre">5,950</span></code> genes, with TF lists, chip features, and official gold standards) via Zenodo open-access mirror <code class="docutils literal notranslate"><span class="pre">17854236</span></code> (<code class="docutils literal notranslate"><span class="pre">1_Challenge_Data_Supplement.zip</span></code>, <span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id681" title="Daniel Marbach, James C. Costello, Robert Küffner, Nicole M. Vega, Robert J. Prill, Diogo M. Camacho, Kyle R. Allison, The DREAM5 Consortium, Manolis Kellis, James J. Collins, and Gustavo Stolovitzky. Wisdom of crowds for robust gene network inference. Nature Methods, 9(8):796–804, 2012. URL: https://zenodo.org/records/17854236, doi:10.1038/nmeth.2016.">Marbach <em>et al.</em>, 2012</a>]</span>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GENECI</span></code> CLI &amp; ensemble framework (<span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id682" title="Adrián Segura-Ortiz, José García-Nieto, José F. Aldana-Montes, and Ismael Navas-Delgado. GENECI: a novel evolutionary machine learning consensus-based approach for the inference of gene regulatory networks. Briefings in Bioinformatics, 24(5):bbad274, 2023. URL: https://github.com/AdrianSeguraOrtiz/GENECI, doi:10.1093/bib/bbad274.">Segura-Ortiz <em>et al.</em>, 2023</a>]</span>).</p></li>
+</ul>
+</li>
+<li><p><strong>Status:</strong> Implemented &amp; Verified (<code class="docutils literal notranslate"><span class="pre">DRM-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-5</span></code> + Phase 2 <code class="docutils literal notranslate"><span class="pre">DRM-VRC-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-VRC-4</span></code> + Phase 3 <code class="docutils literal notranslate"><span class="pre">DRM-PROD-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-PROD-4</span></code>: tie-invariant <code class="docutils literal notranslate"><span class="pre">sklearn.metrics</span></code> audit, DREAM4 AUROC <code class="docutils literal notranslate"><span class="pre">0.8580</span></code>, DREAM5 <code class="docutils literal notranslate"><span class="pre">Net3</span></code> <em>E. coli</em> AUPR <code class="docutils literal notranslate"><span class="pre">0.1379</span></code> (<code class="docutils literal notranslate"><span class="pre">+20.4%</span></code>), <code class="docutils literal notranslate"><span class="pre">Net4</span></code> yeast <code class="docutils literal notranslate"><span class="pre">0.5598</span></code>/<code class="docutils literal notranslate"><span class="pre">0.0278</span></code>, <code class="docutils literal notranslate"><span class="pre">GENECI</span></code> 6 native Grassmannian techniques incl. <code class="docutils literal notranslate"><span class="pre">GR_PRODUCT_C</span></code>, <code class="docutils literal notranslate"><span class="pre">4/4</span></code> <code class="docutils literal notranslate"><span class="pre">pytest</span></code>)</p></li>
+</ul>
+<hr class="docutils" />
+<section id="scientific-algorithmic-design-across-dream3-dream4-and-dream5">
+<span id="1-scientific--algorithmic-design-across-dream3-dream4-and-dream5"></span><h2>1. Scientific &amp; Algorithmic Design Across <code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>, <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>, and <code class="docutils literal notranslate"><span class="pre">DREAM5</span></code><a class="headerlink" href="#scientific-algorithmic-design-across-dream3-dream4-and-dream5" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Challenge</p></th>
+<th class="head text-left"><p>Scale &amp; Modalities</p></th>
+<th class="head text-left"><p>Official Scoring Schema</p></th>
+<th class="head text-left"><p>Grassmannian Solver Architecture (<code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DREAM3</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">InSilicoSize50</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">50</span></code> genes <span class="math notranslate nohighlight">\(\times\)</span> 5 networks (<code class="docutils literal notranslate"><span class="pre">Ecoli1/2</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeast1/2/3</span></code>), steady-state knockouts</p></td>
+<td class="text-left"><p>Directed <code class="docutils literal notranslate"><span class="pre">Regulator</span> <span class="pre">\t</span> <span class="pre">Target</span> <span class="pre">\t</span> <span class="pre">Score</span></code> (no self-loops); AUROC &amp; AUPR vs. <code class="docutils literal notranslate"><span class="pre">_goldstandard.tsv</span></code></p></td>
+<td class="text-left"><p><strong>Interventional <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> Knockout <span class="math notranslate nohighlight">\(z\)</span>-Score + Grassmannian Resolvent Deconvolution</strong> (<span class="math notranslate nohighlight">\(G_{\mathrm{dir}} = G_{\mathrm{obs}}(I + \alpha G_{\mathrm{obs}})^{-1}\)</span>) + <code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code> subspace filtering</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DREAM4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">insilico_size100_1..5</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">100</span></code> genes <span class="math notranslate nohighlight">\(\times\)</span> 5 networks, wildtype + knockouts + knockdowns + <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">×</span> <span class="pre">21</span></code> time-series</p></td>
+<td class="text-left"><p>Directed <code class="docutils literal notranslate"><span class="pre">Regulator</span> <span class="pre">\t</span> <span class="pre">Target</span> <span class="pre">\t</span> <span class="pre">Score</span></code> (no self-loops); AUROC &amp; AUPR vs. <code class="docutils literal notranslate"><span class="pre">_goldstandard.tsv</span></code></p></td>
+<td class="text-left"><p><strong>3-Channel Rank-Fused Grassmannian Ensemble:</strong> (1) <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> interventional KO/KD <span class="math notranslate nohighlight">\(z\)</span>-scores + resolvent deconvolution, (2) <code class="docutils literal notranslate"><span class="pre">G-GKBA</span></code> lagged time-series ridge Jacobian projected onto <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k, n)\)</span>, (3) <code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code> QFIM directed matrix <span class="math notranslate nohighlight">\(\Theta\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DREAM5</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">net1</span></code>, <code class="docutils literal notranslate"><span class="pre">net3</span></code>, <code class="docutils literal notranslate"><span class="pre">net4</span></code>)</p></td>
+<td class="text-left"><p>Genome-scale <code class="docutils literal notranslate"><span class="pre">1,643</span></code>–<code class="docutils literal notranslate"><span class="pre">5,950</span></code> genes, <code class="docutils literal notranslate"><span class="pre">195</span></code>–<code class="docutils literal notranslate"><span class="pre">334</span></code> candidate TFs, <code class="docutils literal notranslate"><span class="pre">536</span></code>–<code class="docutils literal notranslate"><span class="pre">805</span></code> microarray chips + <code class="docutils literal notranslate"><span class="pre">chip_features.tsv</span></code></p></td>
+<td class="text-left"><p>Directed <code class="docutils literal notranslate"><span class="pre">TF</span> <span class="pre">\t</span> <span class="pre">Target</span> <span class="pre">\t</span> <span class="pre">Score</span></code> restricted to candidate TFs (no self-loops); AUROC &amp; AUPR vs. <code class="docutils literal notranslate"><span class="pre">DREAM5_NetworkInference_GoldStandard_NetworkX.tsv</span></code></p></td>
+<td class="text-left"><p><strong>TF-Restricted Genome-Scale Grassmannian <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> + CLR + Ridge TF Regression + Deletion/Overexpression Chip Boost</strong> (sub-second per network; exact <span class="math notranslate nohighlight">\(O(n \cdot n_{\mathrm{TF}} \cdot m)\)</span> scaling)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-plan-drm-1drm-5">
+<span id="2-phased-implementation-plan-drm-1drm-5"></span><h2>2. Phased Implementation Plan (<code class="docutils literal notranslate"><span class="pre">DRM-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-5</span></code>)<a class="headerlink" href="#phased-implementation-plan-drm-1drm-5" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Owning Files</p></th>
+<th class="head text-left"><p>Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-1</span></code></strong> (Citations &amp; Data)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">marbach2010revealing</span></code>, <code class="docutils literal notranslate"><span class="pre">marbach2012wisdom</span></code>, <code class="docutils literal notranslate"><span class="pre">schaffter2011genenetweaver</span></code>, <code class="docutils literal notranslate"><span class="pre">seguraortiz2023geneci</span></code> to <code class="docutils literal notranslate"><span class="pre">docs/citations.bib</span></code>; extract DREAM3, DREAM4, and DREAM5 via <code class="docutils literal notranslate"><span class="pre">geneci</span> <span class="pre">extract-data</span> <span class="pre">--database</span> <span class="pre">[DREAM3|DREAM4|DREAM5]</span></code> (with open-access Zenodo fallback)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">docs/citations.bib</span></code>, <code class="docutils literal notranslate"><span class="pre">src/geneci/</span></code>, <code class="docutils literal notranslate"><span class="pre">.tmp/dream_data/</span></code></p></td>
+<td class="text-left"><p>Verified non-empty expression matrices, TF lists, and gold standards for DREAM3, DREAM4, DREAM5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-2</span></code></strong> (Grassmannian DREAM Solver)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code> (supporting DREAM3, DREAM4, DREAM5 schemas, official 3-column submission writer, exact AUROC/AUPR evaluator, and <code class="docutils literal notranslate"><span class="pre">RustGrQscGRN</span></code> + <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> + dynamic/CLR/ridge ensemble)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/__init__.py</span></code></p></td>
+<td class="text-left"><p>Real AUROC/AUPR &amp; wall-clock benchmarks across all DREAM3 (5), DREAM4 (5), and DREAM5 (3 scored) networks</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-3</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">GENECI</span></code> Integration)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">GR_QSCGRN</span></code>, <code class="docutils literal notranslate"><span class="pre">GR_QCI_OSID</span></code>, and <code class="docutils literal notranslate"><span class="pre">GR_DREAM</span></code> to <code class="docutils literal notranslate"><span class="pre">Technique</span></code> enum in <code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code> with native Python execution (no Docker required) + open-access Zenodo fallback in <code class="docutils literal notranslate"><span class="pre">extract_data</span></code>; add <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/geneci_adapter.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code>, <code class="docutils literal notranslate"><span class="pre">src/geneci/pyproject.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/geneci_adapter.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">geneci</span> <span class="pre">extract-data</span></code> and <code class="docutils literal notranslate"><span class="pre">geneci</span> <span class="pre">infer-network</span> <span class="pre">--technique</span> <span class="pre">GR_QSCGRN</span> <span class="pre">--technique</span> <span class="pre">GR_DREAM</span></code> CLI runs end-to-end</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-4</span></code></strong> (Automated Tests)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">tests/test_dream345_and_geneci.py</span></code> verifying DREAM3/4/5 loading, submission schema constraints (no self-loops, TF-only for DREAM5, descending sort), AUROC/AUPR check figures, and <code class="docutils literal notranslate"><span class="pre">geneci</span></code> CLI/adapter integration</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tests/test_dream345_and_geneci.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_dream345_and_geneci.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-5</span></code></strong> (Paper Update)</p></td>
+<td class="text-left"><p>Update <code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code> with real DREAM3, DREAM4, and DREAM5 AUROC/AUPR tables, wall-clock runtimes, and <code class="docutils literal notranslate"><span class="pre">GENECI</span></code> integration section</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p>Markdown math/table fixers (<code class="docutils literal notranslate"><span class="pre">0</span></code> findings) + <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phase-2-extension-extended-plabic-vrc-turner-model-17a-pole-free-non-gaussian-upgrades-drm-vrc-1drm-vrc-4">
+<span id="3-phase-2-extension-extended-plabic-vrc--turner-model-17a-pole-free--non-gaussian-upgrades-drm-vrc-1drm-vrc-4"></span><h2>3. Phase 2 Extension: Extended Plabic (<code class="docutils literal notranslate"><span class="pre">VRC</span></code>) &amp; Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> Pole-Free / Non-Gaussian Upgrades (<code class="docutils literal notranslate"><span class="pre">DRM-VRC-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-VRC-4</span></code>)<a class="headerlink" href="#phase-2-extension-extended-plabic-vrc-turner-model-17a-pole-free-non-gaussian-upgrades-drm-vrc-1drm-vrc-4" title="Link to this heading">¶</a></h2>
+<p>Building on Section 4.3 of <a class="reference internal" href="grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.html"><span class="std std-doc">TSB &amp; BIO-QCI Complexity and Performance Paper</span></a> and our companion <code class="docutils literal notranslate"><span class="pre">VRC</span></code> / Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> monographs (<a class="reference internal" href="grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.html"><span class="std std-doc">Kohn–Sham DFT VRC</span></a>, <a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">Quantum Gravity Sufficiency</span></a>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Owning Files</p></th>
+<th class="head text-left"><p>Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-VRC-1</span></code></strong> (Rust/PyO3 Signed <code class="docutils literal notranslate"><span class="pre">VRC</span></code> Cut)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">vrc_signed_pole_free_cut</span></code> (<code class="docutils literal notranslate"><span class="pre">py_vrc_signed_pole_free_cut</span></code>) over signed <span class="math notranslate nohighlight">\(\mathbb{R}\)</span>: cuts sign-consistent indirect 2-hop cascades (<span class="math notranslate nohighlight">\(S_{ij} \cdot S_{ik} S_{kj} &gt; 0\)</span>) while protecting sign-opposite incoherent feed-forward loops (IFFLs near <span class="math notranslate nohighlight">\(x_X = -1\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/gr_qscgrn.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/mod.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--features</span> <span class="pre">&quot;hdf5</span> <span class="pre">vortex&quot;</span> <span class="pre">bio::</span></code> verifies IFFL preservation vs. cascade cutting</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-VRC-2</span></code></strong> (Rust/PyO3 Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> Entire Damping)</p></td>
+<td class="text-left"><p>Implement <code class="docutils literal notranslate"><span class="pre">entire_exp_dyson_silencing</span></code> (<code class="docutils literal notranslate"><span class="pre">py_entire_exp_dyson_silencing</span></code>): replaces rational <span class="math notranslate nohighlight">\((I + \alpha S)^{-1}\)</span> with pole-free Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> entire-function damping <span class="math notranslate nohighlight">\(S_{\mathrm{norm}}\exp(-\gamma S_{\mathrm{norm}}^2)\)</span> (<code class="docutils literal notranslate"><span class="pre">entire_exp_formFactor_no_extra_poles</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/gr_qscgrn.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/mod.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code> verifies pole-free convergence even at <span class="math notranslate nohighlight">\(\lambda = -1/\alpha\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-VRC-3</span></code></strong> (Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> 4-Point Ursell Cumulant)</p></td>
+<td class="text-left"><p>Implement vectorized <code class="docutils literal notranslate"><span class="pre">_ursell_4pt_non_gaussian_tf_score</span></code> (<span class="math notranslate nohighlight">\(u_4(i, j) = \mathbb{E}[Z_i^2 Z_j^2] - (1 + 2 r_{ij}^2)\)</span>, <code class="docutils literal notranslate"><span class="pre">ursellFourPointCumulant</span></code>) for DREAM5 + wire <code class="docutils literal notranslate"><span class="pre">VRC</span></code> signed cut &amp; entire damping into DREAM3/4/5</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code></p></td>
+<td class="text-left"><p>Real DREAM3/4/5 ablation benchmarks verifying AUROC/AUPR stability or gain</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-VRC-4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">GENECI</span></code> <code class="docutils literal notranslate"><span class="pre">GR_VRC_17A</span></code> &amp; Tests)</p></td>
+<td class="text-left"><p>Add <code class="docutils literal notranslate"><span class="pre">GR_VRC_17A</span></code> native technique to <code class="docutils literal notranslate"><span class="pre">geneci_adapter.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code>; add <code class="docutils literal notranslate"><span class="pre">pytest</span></code> coverage and update Paper 2</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/geneci_adapter.py</span></code>, <code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_dream345_and_geneci.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_dream345_and_geneci.py</span></code> + <code class="docutils literal notranslate"><span class="pre">0</span></code> Markdown hygiene findings</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phase-3-extension-product-grassmannian-taxonomy-mathrm-gr-mathbb-r-k-c-n-mathrm-chips-times-mathrm-gr-mathbb-r-k-g-n-mathrm-genes-x-l-s-background-removal-latent-tfa-mathrm-gr-mathbb-r-3-n-3-body-synergy-drm-prod-1drm-prod-4">
+<span id="4-phase-3-extension-product-grassmannian-taxonomy---background-removal-latent-tfa---3-body-synergy-drm-prod-1drm-prod-4"></span><h2>4. Phase 3 Extension: Product-Grassmannian Taxonomy (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k_c, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_g, N_{\mathrm{genes}})\)</span>, <span class="math notranslate nohighlight">\(X = L + S\)</span> Background Removal, Latent TFA, &amp; <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(3, n)\)</span> 3-Body Synergy) (<code class="docutils literal notranslate"><span class="pre">DRM-PROD-1</span></code>–<code class="docutils literal notranslate"><span class="pre">DRM-PROD-4</span></code>)<a class="headerlink" href="#phase-3-extension-product-grassmannian-taxonomy-mathrm-gr-mathbb-r-k-c-n-mathrm-chips-times-mathrm-gr-mathbb-r-k-g-n-mathrm-genes-x-l-s-background-removal-latent-tfa-mathrm-gr-mathbb-r-3-n-3-body-synergy-drm-prod-1drm-prod-4" title="Link to this heading">¶</a></h2>
+<p>Directly applying the real/complex Grassmannian sensor-array taxonomy from Section 1.3 of <a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html"><span class="std std-doc">Grassmannian Unification &amp; Applications Roadmap</span></a> (<code class="docutils literal notranslate"><span class="pre">Signals.MultiArrayImaging</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Sec. 18) to genome-scale DREAM5 and multi-modal DREAM4 GRNs:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Grassmannian Manifold (Roadmap Sec. 1.3)</p></th>
+<th class="head text-left"><p>GRN Biological Mapping (<code class="docutils literal notranslate"><span class="pre">DREAM3</span></code>/<code class="docutils literal notranslate"><span class="pre">4</span></code>/<code class="docutils literal notranslate"><span class="pre">5</span></code>)</p></th>
+<th class="head text-left"><p>Concrete Mechanism Implemented</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{bg}}, N_{\mathrm{chips}}) \times \mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{gene}}, N_{\mathrm{genes}})\)</span></strong> (analogous to Hubble <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(4, N_{\mathrm{pixels}}) \times \mathrm{Gr}_{\mathbb{R}}(d, \Lambda)\)</span>)</p></td>
+<td class="text-left"><p>Separates low-rank global stress/batch/growth-rate background <span class="math notranslate nohighlight">\(L\)</span> from sparse TF-specific regulatory hits <span class="math notranslate nohighlight">\(S = Z - L\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_product_grassmann_background_and_tfa</span></code>: SVD rank-<span class="math notranslate nohighlight">\(k_{\mathrm{bg}}\)</span> background projection on chip space + Bass–Ihara CLR on sparse residual <span class="math notranslate nohighlight">\(S\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(k_{\mathrm{TFA}}, N_{\mathrm{chips}})\)</span></strong> (Latent Regulon Activity)</p></td>
+<td class="text-left"><p>Recovers constitutively transcribed allosteric TFs (<em>E. coli</em> <code class="docutils literal notranslate"><span class="pre">CRP</span></code>/<code class="docutils literal notranslate"><span class="pre">FNR</span></code>, yeast <code class="docutils literal notranslate"><span class="pre">Gal4</span></code>/<code class="docutils literal notranslate"><span class="pre">Msn2</span></code>) whose own mRNA is flat</p></td>
+<td class="text-left"><p>Projects each TF’s top target-regulon module onto chip space to form latent Transcription Factor Activity (<code class="docutils literal notranslate"><span class="pre">TFA</span></code>), fused with mRNA CLR</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)\)</span></strong> (<span class="math notranslate nohighlight">\(\Lambda = 4\)</span> DREAM4 layers)</p></td>
+<td class="text-left"><p>Unmixes <code class="docutils literal notranslate"><span class="pre">wildtype</span></code>, <code class="docutils literal notranslate"><span class="pre">knockouts</span></code>, <code class="docutils literal notranslate"><span class="pre">knockdowns</span></code>, and <code class="docutils literal notranslate"><span class="pre">timeseries</span></code> experimental layers without channel bleeding</p></td>
+<td class="text-left"><p>Already realized in <code class="docutils literal notranslate"><span class="pre">solve_dream4_network</span></code> multi-modal fusion (<code class="docutils literal notranslate"><span class="pre">0.8580</span></code> AUROC)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(3, n)\)</span> / <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3, 6)\)</span></strong> (3-Plane Plücker Minors)</p></td>
+<td class="text-left"><p>Captures 3-body combinatorial <code class="docutils literal notranslate"><span class="pre">AND</span></code>/<code class="docutils literal notranslate"><span class="pre">OR</span></code> TF-pair cooperativity <span class="math notranslate nohighlight">\((\mathrm{TF}_a, \mathrm{TF}_b) \to \text{Target}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_gr3n_synergy_tf_score</span></code>: vectorized 3×3 Gram/partial-<span class="math notranslate nohighlight">\(R^2\)</span> excess over pairwise correlation</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phase</p></th>
+<th class="head text-left"><p>Deliverables</p></th>
+<th class="head text-left"><p>Owning Files</p></th>
+<th class="head text-left"><p>Verification Gate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-PROD-1</span></code></strong></p></td>
+<td class="text-left"><p>Product-Grassmannian <span class="math notranslate nohighlight">\(X = L + S\)</span> background separation + Latent <code class="docutils literal notranslate"><span class="pre">TFA</span></code> estimator (<code class="docutils literal notranslate"><span class="pre">_product_grassmann_background_and_tfa</span></code>) for DREAM5</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code></p></td>
+<td class="text-left"><p>Controlled ablation on DREAM5 <code class="docutils literal notranslate"><span class="pre">Net1</span></code>, <code class="docutils literal notranslate"><span class="pre">Net3</span></code> (<em>E. coli</em>), <code class="docutils literal notranslate"><span class="pre">Net4</span></code> (<em>S. cerevisiae</em>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-PROD-2</span></code></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(3, n)\)</span> 3-plane cooperative TF-pair synergy channel (<code class="docutils literal notranslate"><span class="pre">_gr3n_synergy_tf_score</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/dream_grassmann_grn.py</span></code></p></td>
+<td class="text-left"><p>Vectorized <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">200</span> <span class="pre">ms</span></code> execution + strict AUROC/AUPR check on DREAM5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-PROD-3</span></code></strong></p></td>
+<td class="text-left"><p>Native <code class="docutils literal notranslate"><span class="pre">GENECI</span></code> <code class="docutils literal notranslate"><span class="pre">GR_PRODUCT_C</span></code> technique (<code class="docutils literal notranslate"><span class="pre">geneci_adapter.py</span></code>, <code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/bio/geneci_adapter.py</span></code>, <code class="docutils literal notranslate"><span class="pre">src/geneci/geneci/main.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">geneci</span> <span class="pre">infer-network</span> <span class="pre">--technique</span> <span class="pre">GR_PRODUCT_C</span></code> passes end-to-end</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">DRM-PROD-4</span></code></strong></p></td>
+<td class="text-left"><p>Update <code class="docutils literal notranslate"><span class="pre">tests/test_dream345_and_geneci.py</span></code> and Paper 2 ablation/taxonomy table</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tests/test_dream345_and_geneci.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_dream345_and_geneci.py</span></code> + <code class="docutils literal notranslate"><span class="pre">0</span></code> Markdown hygiene findings</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="bio-qci-superradiance-superabsorption-maxwell-bloch-plan.html" title="Implementation Plan: Employing Grassmannian \(\mathbb{CP}^1\)/ENZ Maxwell–Bloch Solitons, Collective Superradiance, Time-Reversed Superabsorption, and Zel’dovich OAM Amplification in BIO-QCI &amp; TSB" >previous</a></li>
+        <li><a href="dream3-4-5-loop-scattering-auroc-plan.html" title="Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE3 Fusion for DREAM3, DREAM4, and DREAM5 (DRM-LOOP-1–DRM-LOOP-5)" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

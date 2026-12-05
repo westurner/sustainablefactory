@@ -595,8 +595,8 @@ window.runMermaid = runMermaid;</script>
               <div class="bodywrapper">
                 <div class="body">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="hosting-pressed-mask-locked-1-trillion-parameter-llms-on-lignolux-holographic-archival-tape-lhat-with-passive-optical-matrix-vector-multiplication-mvm-soliton-oam-qram-and-active-n-lig-b-lig-lora-steering-layers-in-lean-4-rust-wasm-python-and-kicad-v8">
-<span id="grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper"></span><h1>Hosting Pressed / Mask-Locked 1-Trillion-Parameter LLMs on Lignolux Holographic Archival Tape (<code class="docutils literal notranslate"><span class="pre">LHAT</span></code>) with Passive Optical Matrix-Vector Multiplication (<code class="docutils literal notranslate"><span class="pre">MVM</span></code>), Soliton/OAM QRAM, and Active <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> LoRA Steering Layers in Lean 4, Rust/WASM, Python, and KiCAD v8<a class="headerlink" href="#hosting-pressed-mask-locked-1-trillion-parameter-llms-on-lignolux-holographic-archival-tape-lhat-with-passive-optical-matrix-vector-multiplication-mvm-soliton-oam-qram-and-active-n-lig-b-lig-lora-steering-layers-in-lean-4-rust-wasm-python-and-kicad-v8" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper">
+<span id="hosting-pressed-mask-locked-1-trillion-parameter-llms-on-lignolux-holographic-archival-tape-lhat-with-passive-optical-matrix-vector-multiplication-mvm-soliton-oam-qram-and-active-n-lig-b-lig-lora-steering-layers-in-lean-4-rust-wasm-python-and-kicad-v8"></span><span id="hosting-pressed--mask-locked-1-trillion-parameter-llms-on-lignolux-holographic-archival-tape-lhat-with-passive-optical-matrix-vector-multiplication-mvm-solitonoam-qram-and-active-n-ligb-lig-lora-steering-layers-in-lean-4-rustwasm-python-and-kicad-v8"></span><h1>Hosting Pressed / Mask-Locked 1-Trillion-Parameter LLMs on Lignolux Holographic Archival Tape (<code class="docutils literal notranslate"><span class="pre">LHAT</span></code>) with Passive Optical Matrix-Vector Multiplication (<code class="docutils literal notranslate"><span class="pre">MVM</span></code>), Soliton/OAM QRAM, and Active <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> LoRA Steering Layers in Lean 4, Rust/WASM, Python, and KiCAD v8<a class="headerlink" href="#grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><strong>Authors:</strong> Wes Turner</p></li>
 <li><p><strong>Subjects:</strong></p>
@@ -638,10 +638,8 @@ In conventional electronic AI accelerators, autoregressively decoding a 1-trilli
 <li><p><strong>Integrating Soliton/OAM QRAM with Active <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> Steering Layers (<code class="docutils literal notranslate"><span class="pre">pressedLlmSteeredActivation</span></code>)</strong>:
 Because mask-locked / pressed weights <span class="math notranslate nohighlight">\(W^{\mathrm{pressed}}\)</span> are frozen at fabrication time, dynamic fine-tuning, RLHF alignment, activation steering, and context-specific KV-cache updates are injected via a parallel <strong>Active <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> Low-Rank Adaptation (<code class="docutils literal notranslate"><span class="pre">LoRA</span></code>) Steering Layer</strong> driven by the Tiered 128-to-64-bit RDMA Soliton/OAM QRAM (<a class="reference internal" href="grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.html"><span class="std std-doc">Paper 33</span></a>) and 4-wire Kelvin <code class="docutils literal notranslate"><span class="pre">AQM</span></code> phase shifters (<a class="reference internal" href="grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.html"><span class="std std-doc">Paper 36</span></a>):</p>
 <div class="math notranslate nohighlight">
-\[
-   Y_i = \underbrace{\sum_j W_{ij}^{\mathrm{pressed}}\,X_j}_{\text{Passive LHAT Bragg Tape MVM}} + \underbrace{\sum_{r=1}^{R_{\mathrm{LoRA}}} A_{ir}^{\mathrm{steer}}\sum_j B_{rj}^{\mathrm{steer}}\,X_j}_{\text{Active N-LIG / B-LIG Steering Bus}}
-   \implies Y_i - W^{\mathrm{pressed}}X_i = \Delta W^{\mathrm{steer}}X_i,
-   \]</div>
+\[   Y_i = \underbrace{\sum_j W_{ij}^{\mathrm{pressed}}\,X_j}_{\text{Passive LHAT Bragg Tape MVM}} + \underbrace{\sum_{r=1}^{R_{\mathrm{LoRA}}} A_{ir}^{\mathrm{steer}}\sum_j B_{rj}^{\mathrm{steer}}\,X_j}_{\text{Active N-LIG / B-LIG Steering Bus}}
+   \implies Y_i - W^{\mathrm{pressed}}X_i = \Delta W^{\mathrm{steer}}X_i,\]</div>
 <p>proved in <code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus.pressedLlmSteeredActivation</span></code>.</p>
 </li>
 <li><p><strong>Selective Weight Patching via <span class="math notranslate nohighlight">\(635\text{ nm}\)</span> <code class="docutils literal notranslate"><span class="pre">QFT-RK</span></code> Photo-Assisted Transesterification</strong>:
@@ -650,7 +648,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
 </section>
 <hr class="docutils" />
 <section id="end-to-end-architecture-pressed-1t-parameter-llm-on-lhat-tape-soliton-qram-n-lig-b-lig-steering">
-<h2>1. End-to-End Architecture: Pressed 1T-Parameter LLM on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> Tape + Soliton QRAM + <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> Steering<a class="headerlink" href="#end-to-end-architecture-pressed-1t-parameter-llm-on-lhat-tape-soliton-qram-n-lig-b-lig-steering" title="Link to this heading">¶</a></h2>
+<span id="1-end-to-end-architecture-pressed-1t-parameter-llm-on-lhat-tape--soliton-qram--n-ligb-lig-steering"></span><h2>1. End-to-End Architecture: Pressed 1T-Parameter LLM on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> Tape + Soliton QRAM + <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> Steering<a class="headerlink" href="#end-to-end-architecture-pressed-1t-parameter-llm-on-lhat-tape-soliton-qram-n-lig-b-lig-steering" title="Link to this heading">¶</a></h2>
 <pre  class="mermaid">
         flowchart LR
     subgraph PromptQRAM[&quot;1. Soliton / OAM QRAM Prompt Bus&quot;]
@@ -674,7 +672,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
     Tape --&gt; Det
     LoRA --&gt; Det
     </pre><section id="architectural-comparison-hbm3e-gpu-cluster-vs-silicon-photonic-mzi-vs-lignolux-pressed-lhat-steering">
-<h3>1.1 Architectural Comparison: HBM3e GPU Cluster vs. Silicon Photonic MZI vs. Lignolux Pressed-<code class="docutils literal notranslate"><span class="pre">LHAT</span></code> + Steering<a class="headerlink" href="#architectural-comparison-hbm3e-gpu-cluster-vs-silicon-photonic-mzi-vs-lignolux-pressed-lhat-steering" title="Link to this heading">¶</a></h3>
+<span id="11-architectural-comparison-hbm3e-gpu-cluster-vs-silicon-photonic-mzi-vs-lignolux-pressed-lhat--steering"></span><h3>1.1 Architectural Comparison: HBM3e GPU Cluster vs. Silicon Photonic MZI vs. Lignolux Pressed-<code class="docutils literal notranslate"><span class="pre">LHAT</span></code> + Steering<a class="headerlink" href="#architectural-comparison-hbm3e-gpu-cluster-vs-silicon-photonic-mzi-vs-lignolux-pressed-lhat-steering" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>System Metric</p></th>
@@ -715,7 +713,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
 </section>
 <hr class="docutils" />
 <section id="generated-kicad-v8-kicad-mod-kicad-sch-kicad-pcb-volumetric-kicad-vol-gdsii-gds-kicad-happy-verification">
-<h2>2. Generated KiCAD v8 (<code class="docutils literal notranslate"><span class="pre">.kicad_mod</span></code>, <code class="docutils literal notranslate"><span class="pre">.kicad_sch</span></code>, <code class="docutils literal notranslate"><span class="pre">.kicad_pcb</span></code>), Volumetric (<code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code>), GDSII (<code class="docutils literal notranslate"><span class="pre">.gds</span></code>), &amp; <code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> Verification<a class="headerlink" href="#generated-kicad-v8-kicad-mod-kicad-sch-kicad-pcb-volumetric-kicad-vol-gdsii-gds-kicad-happy-verification" title="Link to this heading">¶</a></h2>
+<span id="2-generated-kicad-v8-kicad_mod-kicad_sch-kicad_pcb-volumetric-kicad_vol-gdsii-gds--kicad-happy-verification"></span><h2>2. Generated KiCAD v8 (<code class="docutils literal notranslate"><span class="pre">.kicad_mod</span></code>, <code class="docutils literal notranslate"><span class="pre">.kicad_sch</span></code>, <code class="docutils literal notranslate"><span class="pre">.kicad_pcb</span></code>), Volumetric (<code class="docutils literal notranslate"><span class="pre">.kicad_vol</span></code>), GDSII (<code class="docutils literal notranslate"><span class="pre">.gds</span></code>), &amp; <code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> Verification<a class="headerlink" href="#generated-kicad-v8-kicad-mod-kicad-sch-kicad-pcb-volumetric-kicad-vol-gdsii-gds-kicad-happy-verification" title="Link to this heading">¶</a></h2>
 <p>All 6 hardware artifacts for <code class="docutils literal notranslate"><span class="pre">Pressed_LLM_1T_LHAT_Tape_Soliton_QRAM_NLIG_BLIG_Steering</span></code> are generated in <a class="reference external" href="https://github.com/westurner/sustainablefactory/blob/main/src/signals/kicad/semi_dirac/Pressed_LLM_1T_LHAT_Tape_Soliton_QRAM_NLIG_BLIG_Steering.kicad_vol"><code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/</span></code></a> and verified with the <code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> suite:</p>
 <table class="docutils align-default">
 <thead>
@@ -750,7 +748,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
 </section>
 <hr class="docutils" />
 <section id="machine-checked-lean-4-verification-signals-solitonbus">
-<h2>3. Machine-Checked Lean 4 Verification (<code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>)<a class="headerlink" href="#machine-checked-lean-4-verification-signals-solitonbus" title="Link to this heading">¶</a></h2>
+<span id="3-machine-checked-lean-4-verification-signalssolitonbus"></span><h2>3. Machine-Checked Lean 4 Verification (<code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>)<a class="headerlink" href="#machine-checked-lean-4-verification-signals-solitonbus" title="Link to this heading">¶</a></h2>
 <div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Signals</span>
 
 <span class="kn">namespace</span><span class="w"> </span><span class="n">PressedLlmHolographicTapePaper38Verification</span>
@@ -780,7 +778,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
 <li id="id370"><p>Y Shen and others. Deep learning with coherent nanophotonic circuits. <em>Nature Photonics</em>, 2017. Referenced in docs/grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper.md. URL: <a class="reference external" href="https://doi.org/10.1038/nphoton.2017.93">https://doi.org/10.1038/nphoton.2017.93</a>, <a class="reference external" href="https://doi.org/10.1038/nphoton.2017.93">doi:10.1038/nphoton.2017.93</a>.</p></li>
 </ul>
 <section id="schema-org-metadata-json-ld">
-<h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
+<span id="schemaorg-metadata-json-ld"></span><h3><a class="reference external" href="http://Schema.org">Schema.org</a> Metadata (JSON-LD)<a class="headerlink" href="#schema-org-metadata-json-ld" title="Link to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
@@ -836,7 +834,7 @@ When a base model checkpoint must be permanently updated (“re-pressed”) with
       <!-- footer -->
       <footer role="contentinfo">
           &copy; Copyright 2026, @westurner.
-        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.0.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
       </footer>
       <!-- /footer -->
 

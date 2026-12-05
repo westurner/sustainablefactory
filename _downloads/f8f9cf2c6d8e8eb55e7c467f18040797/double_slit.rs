@@ -492,6 +492,33 @@ pub fn fresnel_to_fraunhofer_chord_error_sq(
     (exact_chord_sq, delta_phi * delta_phi, nf_bound * nf_bound)
 }
 
+/// Fresnel–Kirchhoff obliquity factor $K(\theta) = (1 + \cos\theta) / 2 \in [0, 1]$,
+/// matching `Signals.Huygens.fresnelKirchhoffObliquity`.
+#[inline]
+pub fn fresnel_kirchhoff_obliquity(theta: f64) -> f64 {
+    0.5 * (1.0 + theta.cos())
+}
+
+/// Fresnel–Kirchhoff-corrected Huygens–Steiner parallel-axis shift and visibility
+/// `(d_bary_fk, visibility_fk)`, matching `Signals.Huygens.fresnel_kirchhoff_huygens_steiner_correction_identities`.
+#[inline]
+pub fn fresnel_kirchhoff_huygens_steiner_correction(
+    w1: f64,
+    w2: f64,
+    theta1: f64,
+    r1: f64,
+    theta2: f64,
+    r2: f64,
+) -> (f64, f64) {
+    let k1 = fresnel_kirchhoff_obliquity(theta1) / r1;
+    let k2 = fresnel_kirchhoff_obliquity(theta2) / r2;
+    let a1 = w1 * k1 * k1;
+    let a2 = w2 * k2 * k2;
+    let d_fk = (a1 - a2) / (a1 + a2);
+    let v_fk = 2.0 * (a1 * a2).sqrt() / (a1 + a2);
+    (d_fk, v_fk)
+}
+
 /// Real $3 \times n$ three-row Plücker minor $\Delta_{c_0 c_1 c_2}(M)$,
 /// matching `Signals.Geometry.threeRowMinor`.
 pub fn three_row_minor_real<const N: usize>(
@@ -1167,6 +1194,17 @@ mod tests {
         let (chord_sq, rem_sq, nf_sq) = fresnel_to_fraunhofer_chord_error_sq(0.3, 0.4, 1.0, 0.5, 10.0);
         assert!(chord_sq <= rem_sq + 1e-15);
         assert!(rem_sq <= nf_sq + 1e-15);
+
+        // Verify Fresnel-Kirchhoff obliquity & distance correction to Huygens-Steiner
+        assert!((fresnel_kirchhoff_obliquity(0.0) - 1.0).abs() < 1e-15);
+        assert!(fresnel_kirchhoff_obliquity(PI).abs() < 1e-15);
+        let (d_fk, v_fk) = fresnel_kirchhoff_huygens_steiner_correction(1.0, 1.0, PI / 3.0, 4.0, 0.0, 5.0);
+        assert!((d_fk * d_fk + v_fk * v_fk - 1.0).abs() < 1e-14);
+        assert!(d_fk.abs() > 0.0 && v_fk < 1.0);
+        // Far-field paraxial reduction recovers bare (w1 - w2)/(w1 + w2)
+        let (d_far, v_far) = fresnel_kirchhoff_huygens_steiner_correction(3.0, 1.0, 0.0, 5.0, 0.0, 5.0);
+        assert!((d_far - 0.5).abs() < 1e-15);
+        assert!((d_far * d_far + v_far * v_far - 1.0).abs() < 1e-15);
 
         // Verify higher-rank Gr(3,6) 4-term quadratic Plucker relation
         let m36 = [
