@@ -10632,24 +10632,32 @@ example (sigma_xy e_x e_y : ℝ) :
   exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
 example (m_num m_depth s_in wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
-    (hm_dep : m_depth ≠ 0) :
+    (b_conf l_real a_scale theta lambda_nm length_nm dn_dT : ℝ)
+    (hm_dep : m_depth ≠ 0) (ha : a_scale ≠ 0) (k_order : ℕ) :
     Signals.SolitonBus.petEndogenousOxygenShockThresholdGPa <
         Signals.SolitonBus.hydrocarbonUnassistedShockThresholdGPa ∧
-      Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 ∧
+      Signals.SolitonBus.lhatCartridgeCapacityTb (6 / 25) 2 5 10 60 = 1440 ∧
       Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
           (Real.log 4 / 2) m_num (2 * m_depth) s_in =
         Signals.Superradiance.lhatBraggDiffractionEfficiency m_num m_depth * s_in ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 ∧
       Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
         wA_re wA_im (-wA_re) (-wA_im) = 0 ∧
+      Signals.QuantumCausalInference.ncmCorruptionDeconfoundedBias 1 b_conf = 0 ∧
+      Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT (k_order + 1) =
+        (1 / 2) * Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT k_order ∧
       Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 8 <
         Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps 16 8 := by
   have h := Signals.CarbonMaterialsQCTC.nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
     m_num m_depth s_in 4 (1 / 2) 10 1 1 20 1 (2 / 25)
-    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f
+    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f b_conf l_real a_scale theta lambda_nm length_nm dn_dT
     hm_dep (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨h.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+    (by norm_num) (by norm_num) (by norm_num) ha k_order
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 end CarbonMaterialsQCTCTests
 

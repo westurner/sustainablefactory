@@ -2704,6 +2704,73 @@ fn py_simulate_rgo_polycbd_ptc_and_rtg_dtc<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (m_num=30.0, r_sq_opa=0.6931471805599453, r_sq_abs=1.0, amp_a=0.75, amp_b=0.75, alpha_c=0.5, v_c=2.0, alpha_f=-0.25, v_f=4.0))]
+fn py_simulate_lhat_v2_and_qci_ncm_mbr<'py>(
+    py: Python<'py>,
+    m_num: f64,
+    r_sq_opa: f64,
+    r_sq_abs: f64,
+    amp_a: f64,
+    amp_b: f64,
+    alpha_c: f64,
+    v_c: f64,
+    alpha_f: f64,
+    v_f: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let sim = carbon_qc_tc::simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr(
+        m_num, r_sq_opa, r_sq_abs, amp_a, amp_b, alpha_c, v_c, alpha_f, v_f,
+    );
+    let d = PyDict::new(py);
+    d.set_item("lhat_v2_raw_tb", sim.lhat_v2_raw_tb)?;
+    d.set_item("lhat_v2_usable_tb", sim.lhat_v2_usable_tb)?;
+    d.set_item(
+        "unamplified_60layer_efficiency",
+        sim.unamplified_60layer_efficiency,
+    )?;
+    d.set_item(
+        "shg_opa_recovered_efficiency",
+        sim.shg_opa_recovered_efficiency,
+    )?;
+    d.set_item(
+        "squeezed_capture_time_ratio",
+        sim.squeezed_capture_time_ratio,
+    )?;
+    d.set_item("vrc_destructive_min_prob", sim.vrc_destructive_min_prob)?;
+    d.set_item("vrc_constructive_max_prob", sim.vrc_constructive_max_prob)?;
+    d.set_item("vrc_pi_avg_prob_err", sim.vrc_pi_avg_prob_err)?;
+    d.set_item("steered_two_scale_residual", sim.steered_two_scale_residual)?;
+    d.set_item("xsum_mbr_speedup", sim.xsum_mbr_speedup)?;
+    d.set_item("wmt14_mbr_speedup", sim.wmt14_mbr_speedup)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (w1=1.0, w2=1.0, theta1=std::f64::consts::FRAC_PI_3, r1=4.0, theta2=0.0, r2=5.0))]
+fn py_audit_fresnel_kirchhoff_huygens_steiner<'py>(
+    py: Python<'py>,
+    w1: f64,
+    w2: f64,
+    theta1: f64,
+    r1: f64,
+    theta2: f64,
+    r2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let k1 = double_slit::fresnel_kirchhoff_obliquity(theta1);
+    let k2 = double_slit::fresnel_kirchhoff_obliquity(theta2);
+    let (d_fk, v_fk) =
+        double_slit::fresnel_kirchhoff_huygens_steiner_correction(w1, w2, theta1, r1, theta2, r2);
+    let d = PyDict::new(py);
+    d.set_item("k1", k1)?;
+    d.set_item("k2", k2)?;
+    d.set_item("d_bary_fk", d_fk)?;
+    d.set_item("visibility_fk", v_fk)?;
+    d.set_item("pythagorean_err", (d_fk * d_fk + v_fk * v_fk - 1.0).abs())?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (x, psi_re_batch, psi_im_batch, v_bg, c_s, n_grid=160, eps=2e-2))]
 fn py_boffetta_osborne_zs_extract(
     py: Python<'_>,
@@ -2956,6 +3023,14 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_carbon_qc_tc, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_simulate_rgo_polycbd_ptc_and_rtg_dtc,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_lhat_v2_and_qci_ncm_mbr,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_fresnel_kirchhoff_huygens_steiner,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;

@@ -7948,6 +7948,8 @@ example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
 example (b : Signals.Pending.CarbonQCTimeCrystalPendingBoundary) :
     0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
       |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+      b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
       b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
   Signals.Pending.carbon_qc_time_crystal_pending_bounds b
 

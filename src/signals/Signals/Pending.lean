@@ -12252,6 +12252,18 @@ structure CarbonQCTimeCrystalPendingBoundary where
   etchFreeDitAndSemiDiracMobilityMeasured : Prop
   floquetDtcCoherenceTimeT2Measured : Prop
   topologicalBraidingFidelityVerified : Prop
+  -- Theorem 4 hardware gates: 2DHG / P-CQD / Ox-s-CNT, LHAT-v2 SHG-OPA / Super-HPBH, & QCI-NCM
+  nanodiamond2dhgGateLeakageMeasured : Prop
+  biodegradablePcqdOxScntQuantumYieldMeasured : Prop
+  lhatV2ShgOpaQuantumNoiseFigureMeasured : Prop
+  lhatV2ModeCrosstalk : ℝ
+  lhatV2ModeCrosstalkLimit : ℝ
+  lhatV2CrosstalkWithinLimit : lhatV2ModeCrosstalk ≤ lhatV2ModeCrosstalkLimit
+  superHpbhCarnotCop : ℝ
+  superHpbhMeasuredCop : ℝ
+  superHpbhCarnotBounded : superHpbhMeasuredCop ≤ superHpbhCarnotCop
+  iodineDarkShelfQuantumYieldMeasured : Prop
+  qciNcmOamSteeringCalibrationVerified : Prop
 
 /-- Predicate asserting all hardware and calibration gates for a carbon QC / time-crystal chip are closed. -/
 def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
@@ -12262,16 +12274,27 @@ def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
     b.intrabandRgoLossTanDeltaMeasured ∧
     b.etchFreeDitAndSemiDiracMobilityMeasured ∧
     b.floquetDtcCoherenceTimeT2Measured ∧
-    b.topologicalBraidingFidelityVerified
+    b.topologicalBraidingFidelityVerified ∧
+    b.nanodiamond2dhgGateLeakageMeasured ∧
+    b.biodegradablePcqdOxScntQuantumYieldMeasured ∧
+    b.lhatV2ShgOpaQuantumNoiseFigureMeasured ∧
+    b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+    b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
+    b.iodineDarkShelfQuantumYieldMeasured ∧
+    b.qciNcmOamSteeringCalibrationVerified
 
-/-- Certifies that any carbon `rGO-polyCBD` + `RTG`/`RPG` + `LCS` quantum/time-crystal hardware
-record respects positive Floquet thermal recovery margin, bounded `LCS` strain deviation,
-and sub-cycle pump-energy conservation. -/
+/-- Certifies that any carbon `rGO-polyCBD` + `RTG`/`RPG` + `LCS` + `2DHG`/`LHAT-v2`/`QCI-NCM`
+quantum/time-crystal hardware record respects positive Floquet thermal recovery margin, bounded
+`LCS` strain deviation, `LHAT-v2` crosstalk limits, Carnot-bounded `Super-HPBH` COP, and
+sub-cycle pump-energy conservation. -/
 theorem carbon_qc_time_crystal_pending_bounds
     (b : CarbonQCTimeCrystalPendingBoundary) :
     0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
       |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+      b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
       b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
-  ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.ptcBoundary.parametricEnergyLedger⟩
+  ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.lhatV2CrosstalkWithinLimit,
+    b.superHpbhCarnotBounded, b.ptcBoundary.parametricEnergyLedger⟩
 
 end Signals.Pending

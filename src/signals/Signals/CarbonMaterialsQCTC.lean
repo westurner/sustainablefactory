@@ -384,9 +384,11 @@ Proves simultaneously:
 theorem nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
     (m_num m_depth s_in n0 rho_eg n_atoms g_c r_sq n_coh gamma_r gamma_nr : ℝ)
     (wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
+    (b_conf l_real a_scale theta lambda_nm length_nm dn_dT : ℝ)
     (hm_dep : m_depth ≠ 0) (hn0 : 0 < n0) (hrho : 0 < rho_eg)
     (hN : 0 < n_atoms) (hg : 0 < g_c) (hr : 0 < r_sq)
-    (hncoh : 1 < n_coh) (hgr : 0 < gamma_r) (hgnr : 0 < gamma_nr) :
+    (hncoh : 1 < n_coh) (hgr : 0 < gamma_r) (hgnr : 0 < gamma_nr)
+    (ha : a_scale ≠ 0) (k_order : ℕ) :
     Signals.SolitonBus.petEndogenousOxygenShockThresholdGPa <
         Signals.SolitonBus.hydrocarbonUnassistedShockThresholdGPa ∧
       Signals.SolitonBus.methanePyrolysisNetCarbonCostPerKg 1 (1 / 3) 2 = 1 / 3 ∧
@@ -398,6 +400,8 @@ theorem nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
         Signals.SolitonBus.fresnelButtJointReflectance (31 / 20) (16 / 5) ∧
       Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 ∧
       Signals.SolitonBus.vacntKapitzaCoolingTimePs (5 / 10 ^ 9) (2 * 10 ^ 6) (1 / 10 ^ 8) = 100 ∧
+      Signals.SolitonBus.lhatCartridgeCapacityTb (6 / 25) 2 5 10 60 = 1440 ∧
+      18 < Signals.SolitonBus.lhatCartridgeCapacityTb (6 / 25) 2 5 10 60 ∧
       Signals.Superradiance.lhatBraggDiffractionEfficiency m_num (2 * m_depth) =
         (1 / 4) * Signals.Superradiance.lhatBraggDiffractionEfficiency m_num m_depth ∧
       Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
@@ -407,15 +411,24 @@ theorem nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
         Signals.Superradiance.superabsorptionCompleteTime n0 rho_eg n_atoms g_c ∧
       Signals.Superradiance.superradiantRadiativeQuantumEfficiency 1 gamma_r gamma_nr <
         Signals.Superradiance.superradiantRadiativeQuantumEfficiency n_coh gamma_r gamma_nr ∧
+      0 < Signals.Superradiance.antiStokesOpticalCoolingCop
+        (Signals.Superradiance.superradiantRadiativeQuantumEfficiency 20 1 (2 / 25)) (24 / 25) 1 ∧
       Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 = 1221 / 400 ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 ∧
       Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
         wA_re wA_im (-wA_re) (-wA_im) = 0 ∧
+      Signals.QuantumCausalInference.ncmCorruptionDeconfoundedBias 1 b_conf = 0 ∧
       Signals.QuantumCausalInference.dlmFullSequenceAttentionComplexity 128 128 64 /
           Signals.QuantumCausalInference.qciGrassmannNcmFourLevelComplexity 16 32 64 128 2 10 =
         2097152 / 75 ∧
       Signals.QuantumCausalInference.ncmPressedTwoScaleSteeredLatent
           z_c z_f alpha_c v_c alpha_f v_f - (z_c + z_f) =
         alpha_c * v_c + alpha_f * v_f ∧
+      Signals.SolitonBus.logPolarUnwrappedPhase l_real a_scale (a_scale * theta) =
+        l_real * theta ∧
+      Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT (k_order + 1) =
+        (1 / 2) * Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT k_order ∧
       Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 8 <
         Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps 16 8 ∧
       Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 11 <
@@ -429,26 +442,35 @@ theorem nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
     hn0 hrho hN hg hr hm_dep (by norm_num) (by norm_num) hncoh hgr hgnr
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)
-  have h_ncm := Signals.QuantumCausalInference.qci_ncm_multiscale_counterfactual_corruption_vrc_and_pressed_llm_identities
-    0 0 0 0 0 0 0 0 0 0 0 0 (by unfold Signals.QuantumCausalInference.ncmPointMassElbo; norm_num)
-    0 0 0 1 1 (by norm_num) (by norm_num)
-    wA_re wA_im 0 0 z_c z_f alpha_c v_c alpha_f v_f
-  refine ⟨h_nano.1, h_nano.2.1, h_scrub.2.2.2.2.2.2.2.1, ?_, ?_, ?_, ?_,
-    h_lhat.2.2.1, h_lhat.2.2.2.1, h_lhat.2.1, h_lhat.2.2.2.2.2.1,
-    h_lhat.2.2.2.2.2.2.2.2.2.2.2.2.1, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨h_nano.1, h_nano.2.1, h_scrub.2.2.2.2.2.2.2.1, ?_, ?_, ?_, ?_, ?_, ?_,
+    h_lhat.2.2.1, h_lhat.2.2.2.1, h_lhat.2.1, h_lhat.2.2.2.2.2.1, ?_,
+    h_lhat.2.2.2.2.2.2.2.2.2.2.2.2.1, h_lhat.2.2.2.2.2.2.2.2.2.2.1,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact h_nano.2.2.2.1
   · exact h_nano.2.2.2.2.2.1
   · unfold Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs; norm_num
   · unfold Signals.SolitonBus.vacntKapitzaCoolingTimePs; norm_num
+  · unfold Signals.SolitonBus.lhatCartridgeCapacityTb
+      Signals.SolitonBus.lhatVolumetricMultiplexFactor
+    norm_num
+  · unfold Signals.SolitonBus.lhatCartridgeCapacityTb
+      Signals.SolitonBus.lhatVolumetricMultiplexFactor
+    norm_num
+  · unfold Signals.Superradiance.antiStokesOpticalCoolingCop
+      Signals.Superradiance.superradiantRadiativeQuantumEfficiency
+    norm_num
   · unfold Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
       Signals.QuantumCausalInference.qcdtPluckerInterferenceTerm
     ring
+  · unfold Signals.QuantumCausalInference.ncmCorruptionDeconfoundedBias; ring
   · unfold Signals.QuantumCausalInference.dlmFullSequenceAttentionComplexity
       Signals.QuantumCausalInference.qciGrassmannNcmFourLevelComplexity
     norm_num
   · unfold Signals.QuantumCausalInference.ncmPressedTwoScaleSteeredLatent
       Signals.SolitonBus.pressedLlmSteeredActivation
     ring
+  · unfold Signals.SolitonBus.logPolarUnwrappedPhase; field_simp [ha]
+  · unfold Signals.SolitonBus.qftRkRequiredTempDelta; ring
   · unfold Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps
       Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps
     norm_num
