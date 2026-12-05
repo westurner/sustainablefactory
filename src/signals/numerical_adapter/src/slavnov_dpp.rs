@@ -16,10 +16,10 @@ use crate::finite_constraint_solvers::{
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum DppError {
     EmptyFeatures,
-    RaggedFeatures,
     InvalidRegularization,
-    NotPositiveDefinite,
     InvalidSelectionCount,
+    NotPositiveDefinite,
+    RaggedFeatures,
 }
 
 /// Output of evaluating `log det(Xᵀ X + ε I_K)` and its gradient w.r.t. `X`.
