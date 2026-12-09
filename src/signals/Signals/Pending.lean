@@ -12613,4 +12613,48 @@ theorem MultipartiteEntropySiphoningPendingBoundary.not_allGatesClosed_of_any_re
   · exact hr h4
   · exact hr h5
 
+/-- Explicit epistemic boundary for the Penrose / Zel'dovich rotational energy recovery plan
+(`PZ-1` – `PZ-5`). Isolates benchtop zero-torque null & negative induced resistance calibration,
+closed-loop ionized Argon MHD net-power testing, FRC $n=2$ helical OAM damping, wakefield
+wall-plug calibration, and cryogenic NV-diamond Carnot/Landauer thermometry as open gates. -/
+structure PenroseZeldovichEnergyPendingBoundary where
+  /-- Benchtop spinning-conductor helical OAM stator $R_{\mathrm{ind}} < 0$ & zero-torque null verified. -/
+  benchtopZeldovichNegativeResistanceVerified : Prop
+  /-- Closed-loop ionized Argon MHD operating costs (`MHDOperatingCosts`) & net power measured. -/
+  argonMhdOperatingCostsMeasured : Prop
+  /-- FRC $n=2$ rotational mode damping via helical OAM extraction & Stage-1 split-bus coupling verified. -/
+  frcN2OamDampingAndSplitBusVerified : Prop
+  /-- Wakefield vortex wall-plug efficiency $\eta_{\mathrm{wp}} < 1$ & ENZ driver durability measured. -/
+  wakefieldWallPlugAndEnzVerified : Prop
+  /-- Cryogenic NV-diamond OAM receiver Carnot COP & parasitic-loss cutoff (`MPE-10`) measured. -/
+  cryogenicReceiverCarnotThermometryVerified : Prop
+
+/-- Predicate asserting all five `PZ-1`..`PZ-5` experimental gates are closed. -/
+def PenroseZeldovichEnergyPendingBoundary.allPzGatesClosed
+    (b : PenroseZeldovichEnergyPendingBoundary) : Prop :=
+  b.benchtopZeldovichNegativeResistanceVerified ∧
+    b.argonMhdOperatingCostsMeasured ∧
+    b.frcN2OamDampingAndSplitBusVerified ∧
+    b.wakefieldWallPlugAndEnzVerified ∧
+    b.cryogenicReceiverCarnotThermometryVerified
+
+/-- Falsifiability of `PenroseZeldovichEnergyPendingBoundary`: refuting any single gate
+rules out `allPzGatesClosed`. -/
+theorem PenroseZeldovichEnergyPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : PenroseZeldovichEnergyPendingBoundary)
+    (h_refuted : ¬ b.benchtopZeldovichNegativeResistanceVerified ∨
+      ¬ b.argonMhdOperatingCostsMeasured ∨
+      ¬ b.frcN2OamDampingAndSplitBusVerified ∨
+      ¬ b.wakefieldWallPlugAndEnzVerified ∨
+      ¬ b.cryogenicReceiverCarnotThermometryVerified) :
+    ¬ b.allPzGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
 end Signals.Pending

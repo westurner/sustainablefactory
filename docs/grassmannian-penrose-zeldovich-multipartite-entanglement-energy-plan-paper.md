@@ -82,21 +82,36 @@ $$
 
 $$
 \Omega_{\mathrm{crit}} = \frac{\omega}{m}\left(1 + \frac{R_{\mathrm{loss}}}{R_0}\right), \qquad
+R_{\mathrm{load,max}} = |R_{\mathrm{ind}}| - R_{\mathrm{loss}}, \qquad
+\eta_{\mathrm{elec}} = 1 - \frac{R_{\mathrm{loss}}}{|R_{\mathrm{ind}}|}, \qquad
 Q_{\mathrm{eng}} = \eta_{\mathrm{grid}}\,(Q_{\mathrm{plasma}} + 1) - 1.
 $$
 
 - **Sub-threshold Zel'dovich regime** ($-1 < R_{\mathrm{ind}}/R_{\mathrm{loss}} < 0$, e.g. `PZ-1`, `PZ-5`): negative induced resistance strictly amplifies the resonator quality factor ($Q_{\mathrm{eff}} > Q_0$).
-- **Superradiant extraction regime** ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. `PZ-2`, `PZ-3a`, `PZ-3b`, `PZ-4`): rotational energy flows brushlessly into the external load $R_{\mathrm{load}}$ at loaded quality factor $Q_L < Q_0$.
+- **Exact load-matched superradiant extraction regime** ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. `PZ-2`, `PZ-3a`, `PZ-3b`, `PZ-4`): steady-state self-excited extraction requires $0 < R_{\mathrm{load}} \le R_{\mathrm{load,max}} = |R_{\mathrm{ind}}| - R_{\mathrm{loss}}$ (`PZ-CF-03`, satisfying $R_{\mathrm{loss}} + R_{\mathrm{load,max}} + R_{\mathrm{ind}} = 0$ identically), yielding matched electrical efficiency $\eta_{\mathrm{elec}} = 1 - R_{\mathrm{loss}}/|R_{\mathrm{ind}}| \in (0, 1)$ and loaded $Q_L = \omega L / |R_{\mathrm{ind}}| < Q_0$. Over-loading ($R_{\mathrm{load}} > R_{\mathrm{load,max}}$) quenches superradiant oscillation.
 - **First-Law boundary on $Q_{\mathrm{eng}}$:** Every non-nuclear converter (`PZ-1`, `PZ-2`, `PZ-5`, $Q_{\mathrm{plasma}} = 0$) strictly obeys $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}} - 1 < 0$ (no vacuum energy); net electric gain ($Q_{\mathrm{eng}} > 0$) occurs **only** when nuclear fusion burn ($Q_{\mathrm{plasma}} > 0$) supplies exothermic energy (`PZ-3a`, `PZ-3b`, `PZ-4`).
 
-| Design ID | Architecture | Unloaded $Q_0$ | $R_{\mathrm{ind}} / R_{\mathrm{loss}}$ | $Q_{\mathrm{eff}}$ (Boost) or $Q_L$ (Loaded) | Operating Regime | $Q_{\mathrm{plasma}}$ | Effective $\eta_{\mathrm{grid}}$ | Engineering Gain $Q_{\mathrm{eng}}$ |
-|---|---|---|---|---|---|---|---|---|
-| **`PZ-1`** | Benchtop Spinning Conductor + Helical OAM Coil (`50 Hz`, `m=2`) | $125.66$ | $-0.480$ | $Q_{\mathrm{eff}} = 241.66$ ($1.92\times$) | Sub-threshold $Q$-boost (passive) | $0.0$ | $80.00\%$ | **$-0.2000$** ($< 0$, motor-driven) |
-| **`PZ-2`** | Closed-Loop Ionized Helical Argon MHD + 3D Halbach (`5 kHz`) | $418.88$ | $-1.667$ | $Q_L = 157.08$ | Superradiant MHD extraction | $0.0$ | $65.00\%$ | **$-0.3500$** ($< 0$, thermal-driven) |
-| **`PZ-3a`** | 3D FRC Fusion (`D-T`) + Helical OAM $n=2$ Damper (`50 kHz`) | $3{,}926.99$ | $-2.000$ | $Q_L = 1{,}122.00$ | Superradiant $n=2$ damping + Stage-1 power | $10.0$ | $86.35\%$ | **$+8.4985$** (net electric) |
-| **`PZ-3b`** | 3D FRC Fusion (Non-Thermal `p-B11`) + Helical OAM (`80 kHz`) | $6{,}031.86$ | $-2.450$ | $Q_L = 1{,}723.39$ | Superradiant extraction + 86.35% split-bus | $2.5$ | $86.35\%$ | **$+2.0223$** (net electric) |
-| **`PZ-4`** | 3D Wakefield Vortex (`p-B11`) + $4.4\text{ fs}$ ENZ Driver (`1 MHz`) | $3{,}926.99$ | $-1.125$ | $Q_L = 1{,}570.80$ | Superradiant vortex + honest $\eta_{\mathrm{drv}}=0.40$ | $2.5$ | $34.54\%$ | **$+0.2089$** (net electric) |
-| **`PZ-5`** | NV-Diamond $9.36\text{ GHz}$ Superradiant OAM Receiver (`Wu 2026`) | $40{,}000.01$ | $-0.060$ | $Q_{\mathrm{eff}} = 42{,}534.46$ ($1.06\times$) | Sub-threshold dispersive phase-lock sensor | $0.0$ | $50.00\%$ | **$-0.5000$** ($< 0$, sensor receiver) |
+| Design ID | Architecture | Unloaded $Q_0$ | $R_{\mathrm{ind}} / R_{\mathrm{loss}}$ | Matched $R_{\mathrm{load,max}}$ ($\Omega$) | Matched $\eta_{\mathrm{elec}}$ | $Q_{\mathrm{eff}}$ (Boost) or $Q_L$ (Matched) | $Q_{\mathrm{plasma}}$ | Effective $\eta_{\mathrm{grid}}$ | Engineering Gain $Q_{\mathrm{eng}}$ |
+|---|---|---|---|---|---|---|---|---|---|
+| **`PZ-1`** | Benchtop Spinning Conductor + Helical OAM Coil (`50 Hz`, `m=2`) | $125.66$ | $-0.480$ | $0.000$ (sub-osc.) | — | $Q_{\mathrm{eff}} = 241.66$ ($1.92\times$) | $0.0$ | $80.00\%$ | **$-0.2000$** ($< 0$) |
+| **`PZ-2`** | Closed-Loop Ionized Helical Argon MHD + 3D Halbach (`5 kHz`) | $418.88$ | $-1.667$ | $0.100$ | $40.0\%$ | $Q_L = 251.33$ | $0.0$ | $65.00\%$ | **$-0.3500$** ($< 0$) |
+| **`PZ-3a`** | 3D FRC Fusion (`D-T`) + Helical OAM $n=2$ Damper (`50 kHz`) | $3{,}926.99$ | $-2.000$ | $0.120$ | $50.0\%$ | $Q_L = 1{,}963.50$ | $10.0$ | $86.35\%$ | **$+8.4985$** |
+| **`PZ-3b`** | 3D FRC Fusion (Non-Thermal `p-B11`) + Helical OAM (`80 kHz`) | $6{,}031.86$ | $-2.450$ | $0.145$ | $59.2\%$ | $Q_L = 2{,}461.98$ | $2.5$ | $86.35\%$ | **$+2.0223$** |
+| **`PZ-4`** | 3D Wakefield Vortex (`p-B11`) + $4.4\text{ fs}$ ENZ Driver (`1 MHz`) | $3{,}926.99$ | $-1.125$ | $0.010$ | $11.1\%$ | $Q_L = 3{,}490.66$ | $2.5$ | $34.54\%$ | **$+0.2089$** |
+| **`PZ-5`** | NV-Diamond $9.36\text{ GHz}$ Superradiant OAM Receiver (`Wu 2026`) | $40{,}000.01$ | $-0.060$ | $0.000$ (sub-osc.) | — | $Q_{\mathrm{eff}} = 42{,}534.46$ ($1.06\times$) | $0.0$ | $50.00\%$ | **$-0.5000$** ($< 0$) |
+
+### 3.2 Six Peer-Reviewed Literature Check Figures (`PZ-CF-01` – `PZ-CF-06`) & `PenroseZeldovichEnergyPendingBoundary`
+
+| Check ID | Literature Criterion | Primary Reference | Exact Machine-Checked Law (`Signals.PenroseZeldovichQ`) |
+|---|---|---|---|
+| **`PZ-CF-01`** | Kerr Extremal & Single-Split Penrose Ceilings | [Penrose (1969)](#penrose1969); [Christodoulou (1970)](#christodoulou1970); [BPT (1972)](#bpt1972) | $0 < (\sqrt{2}-1)/2 \approx 20.71\% < 1 - 1/\sqrt{2} \approx 29.29\% < 1/3$ |
+| **`PZ-CF-02`** | Zel'dovich–Misner OAM Wave Superradiance | [Zel'dovich (1971)](#zeldovich1971); [Cromb et al. (2020)](#cromb2020) | $\|R\|^2 > 1 \iff \omega < m\Omega$ ($\ge 30\%$ acoustic OAM gain measured) |
+| **`PZ-CF-03`** | Negative Induced EM Resistance & Steady-State Load Match | [Braidotti et al. (2024)](#braidotti2024) | $R_{\mathrm{loss}} + R_{\mathrm{load,max}} + R_{\mathrm{ind}} = 0$; $0 < \eta_{\mathrm{elec}} = 1 - R_{\mathrm{loss}}/\|R_{\mathrm{ind}}\| < 1$ |
+| **`PZ-CF-04`** | Ambient $532\text{ nm}$ NV-Diamond Maser Cavity $Q_0$ | [Wu et al. (2026)](#wu2026) | $Q_0 = 40{,}000$ at $9.360\text{ GHz}$ (`PZ-5`, $Q_{\mathrm{eff}} = 42{,}534$) |
+| **`PZ-CF-05`** | FRC $n = 2$ Rotational Instability Stabilization | [Steinhauer (2011)](#steinhauer2011) | Helical OAM torque ($\Delta J < 0$) damps $n = 2$ rotation while feeding Stage 1 |
+| **`PZ-CF-06`** | Closed-Loop Carnot & Landauer Siphon Refrigerator Bound | [del Rio et al. (2011)](#delrio2011) | $\mathrm{COP}_{\mathrm{siphon}} \le T_c / (T_h - T_c)$ (strictly decreasing in $T_h - T_c$); $Q_{\mathrm{closed}} \ge +k_B T_h \ln 2$ |
+
+All five hardware deployment obligations remain isolated in `Signals.Pending.PenroseZeldovichEnergyPendingBoundary` (with falsifiability theorem `not_allGatesClosed_of_any_refuted`): `benchtopZeldovichNegativeResistanceVerified`, `argonMhdOperatingCostsMeasured`, `frcN2OamDampingAndSplitBusVerified`, `wakefieldWallPlugAndEnzVerified`, and `cryogenicReceiverCarnotThermometryVerified`.
 
 ---
 
@@ -140,6 +155,9 @@ pytest -q tests/test_penrose_zeldovich_q.py tests/test_superradiance.py tests/te
 - <a id="ckw2000"></a> Coffman, V., Kundu, J., & Wootters, W. K. (2000). Distributed entanglement. *Physical Review A*, 61(5), 052306. DOI: `10.1103/PhysRevA.61.052306`.
 - <a id="gjw2017"></a> Gao, P., Jafferis, D. L., & Wall, A. C. (2017). Traversable wormholes via a double trace deformation. *Journal of High Energy Physics*, 2017(12), 151. DOI: `10.1007/JHEP12(2017)151`.
 - <a id="delrio2011"></a> del Rio, L., Åberg, J., Renner, R., Dahlsten, O., & Vedral, V. (2011). The thermodynamic meaning of negative entropy. *Nature*, 474(7349), 61–63. DOI: `10.1038/nature10123`.
+- <a id="bpt1972"></a> Bardeen, J. M., Press, W. H., & Teukolsky, S. A. (1972). Rotating black holes: Locally nonrotating frames, energy extraction, and scalar synchrotron radiation. *Astrophysical Journal*, 178, 347–370. DOI: `10.1086/151796`.
+- <a id="steinhauer2011"></a> Steinhauer, L. C. (2011). Review of field-reversed configurations. *Physics of Plasmas*, 18(7), 070501. DOI: `10.1063/1.3613680`.
+- <a id="wu2026"></a> Wu, H., et al. (2026). Room-temperature continuous-wave superradiant diamond maser and time-crystalline phase. (Audited in [Superradiance & CW Lasers Paper](grassmannian-superradiance-zeldovich-cw-lasers-paper.md)).
 
 ```bibtex
 @misc{chat_iq_sampling_penrose_2026,

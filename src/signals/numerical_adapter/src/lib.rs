@@ -3333,6 +3333,8 @@ fn py_compute_pz_design_q_factors<'py>(py: Python<'py>) -> PyResult<Bound<'py, P
         d.set_item("design_name", r.design_name)?;
         d.set_item("q0_unloaded", r.q0_unloaded)?;
         d.set_item("rind_over_rloss", r.rind_over_rloss)?;
+        d.set_item("r_load_matched_ohm", r.r_load_matched_ohm)?;
+        d.set_item("eta_elec_matched", r.eta_elec_matched)?;
         d.set_item("q_eff_or_loaded", r.q_eff_or_loaded)?;
         d.set_item("superradiant_active", r.superradiant_active)?;
         d.set_item("q_plasma", r.q_plasma)?;

@@ -31,10 +31,27 @@ def verify_penrose_zeldovich_q_factor_model() -> dict[str, bool]:
     q_p_be = sp.solve(sp.Eq(q_eng, 0), q_p)[0]
     breakeven_ok = sp.simplify(q_p_be - (1 / eta_g - 1)) == 0
 
+    # 5. PZ-CF-01 & PZ-CF-03 & PZ-CF-06: Kerr ceilings, exact load matching, Carnot COP
+    kerr_single = (sp.sqrt(2) - 1) / 2
+    kerr_total = 1 - 1 / sp.sqrt(2)
+    kerr_ok = bool(0 < kerr_single < kerr_total < sp.Rational(1, 3))
+
+    r_ind_abs = sp.Symbol("R_ind_abs", positive=True)
+    rl_max = r_ind_abs - r_loss
+    load_balance_ok = sp.simplify((r_loss + rl_max) - r_ind_abs) == 0
+    eta_elec = sp.simplify(rl_max / (r_loss + rl_max) - (1 - r_loss / r_ind_abs)) == 0
+
+    t_c, d_t = sp.symbols("T_c dT", positive=True)
+    cop_carnot = t_c / d_t
+    cop_decreases_with_th = sp.diff(cop_carnot, d_t).is_negative is True
+
     return {
         "pz_q_factor_amplification_ratio": q_ratio_ok,
         "pz_superradiant_threshold_omega_crit": om_crit_ok,
         "pz_loaded_ql_lt_q0": ql_lt_q0_ok,
         "pz_q_eng_increases_with_eta_grid": dq_deta_pos,
         "pz_q_eng_breakeven_identity": breakeven_ok,
+        "pz_cf01_kerr_penrose_ceilings": kerr_ok,
+        "pz_cf03_exact_zeldovich_load_matching": load_balance_ok and eta_elec,
+        "pz_cf06_carnot_siphon_cop_monotonicity": cop_decreases_with_th,
     }
