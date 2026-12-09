@@ -10796,6 +10796,14 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
+example (z : ℂ) :
+    0 < Signals.MagneticsAndMetals.splat3DCovDet (1 / 5) (1 / 10) ∧
+      Signals.MagneticsAndMetals.cylinderConstraintResidual (2 * Real.cos 1) (2 * Real.sin 1) 2 = 0 ∧
+      Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 z ≠ 0 := by
+  have h := Signals.MagneticsAndMetals.reactor_cylinder_3d_splat_nbody_and_turner17ab_bridge
+    (1 / 5) (1 / 10) 0 2 1 1 1 z (by norm_num) (by norm_num) (le_refl _)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1⟩
+
 end MagneticsAndMetalsTests
 
 end SignalsTests

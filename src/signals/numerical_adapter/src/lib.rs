@@ -2964,6 +2964,48 @@ fn py_audit_magnetics_dft_gddf_tem_qci_gxc<'py>(py: Python<'py>) -> PyResult<Bou
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_simulate_reactor_cylinder_magnets_3d<'py>(
+    py: Python<'py>,
+    radius_m: f64,
+    length_m: f64,
+    n_rings: usize,
+    n_azim: usize,
+    p_order: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let free = vec![magnetics_and_metals::MagnetBody3D {
+        id: 0,
+        pos: [0.15 * radius_m, 0.05 * radius_m, 0.0],
+        vel: [0.0, 0.0, 0.0],
+        moment: [0.0, 100.0, 0.0],
+        mass: 0.5,
+        fixed_to_cylinder: false,
+        sigma_par: 0.10,
+        sigma_perp: 0.05,
+    }];
+    let mut field = magnetics_and_metals::ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+        radius_m, length_m, n_rings, n_azim, p_order, 5000.0, free,
+    );
+    for _ in 0..steps {
+        field.step_nbody(0.01, 0.02, 0.5);
+    }
+    let b_center = field.eval_magnetic_field_at([0.0, 0.0, 0.0], None);
+    let free_after = field.bodies.last().unwrap();
+    let d = PyDict::new(py);
+    d.set_item("total_bodies", field.bodies.len())?;
+    d.set_item("center_b_tesla", b_center)?;
+    d.set_item("free_pos", free_after.pos)?;
+    d.set_item("free_moment", free_after.moment)?;
+    d.set_item(
+        "splat_density_at_free",
+        field.eval_normed_tensor_splat_density(free_after.pos),
+    )?;
+    d.set_item("usda_scene", field.export_usda_scene())?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3110,6 +3152,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_evaluate_fusion_literature_check_figures, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_magnetics_and_metals, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_magnetics_dft_gddf_tem_qci_gxc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_reactor_cylinder_magnets_3d, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

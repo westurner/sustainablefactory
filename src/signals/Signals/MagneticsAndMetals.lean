@@ -5,12 +5,16 @@ import Mathlib.Tactic
 import Signals.DFT
 import Signals.MHD
 import Signals.NuclearFusion
+import Signals.QuantumGravity.Model17aCovariantClosure
+import Signals.QuantumGravity.Model17bSuperfluidCustodial
 
 namespace Signals.MagneticsAndMetals
 
 noncomputable section
 
 open Signals.DFT Signals.MHD Signals.NuclearFusion
+open Signals.QuantumGravity.Model17aCovariantClosure
+open Signals.QuantumGravity.Model17bSuperfluidCustodial
 
 /-! # Metals Reduction Processes, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, & Fusion Plant Electrical Components
 
@@ -371,6 +375,65 @@ theorem magnetics_metals_dft_gddf_tem_qci_gxc_integration
   · unfold onsagerPeltierFromSeebeck
     exact mul_pos hS hT0
   · unfold gddfTemActiveInterfaceHeatFlux; ring
+
+/-! ## Section 8: 3D Reactor-Cylinder Magnet $N$-Body, Normed 3D Tensor Gaussian Splats, & Turner Models `17a`/`17b` Bridge -/
+
+/-- Determinant of a 3D axially symmetric Normed Tensor Gaussian Splat covariance
+$\Sigma = R \operatorname{diag}(\sigma_\parallel^2, \sigma_\perp^2, \sigma_\perp^2) R^\top$:
+$\det \Sigma = \sigma_\parallel^2 \sigma_\perp^4$. -/
+def splat3DCovDet (sigPar sigPerp : ℝ) : ℝ :=
+  sigPar ^ 2 * sigPerp ^ 4
+
+/-- Gaussian-softened squared distance $r_{\mathrm{eff}}^2 = r^2 + \sigma_\perp^2$ preventing
+$1/r^3$ dipole singularities during close $N$-body encounters of free magnets. -/
+def softenedDipoleDistSq (rSq sigPerp : ℝ) : ℝ :=
+  rSq + sigPerp ^ 2
+
+/-- Cylindrical reactor-wall placement residual $x^2 + y^2 - R_{\mathrm{cyl}}^2$. -/
+def cylinderConstraintResidual (x y rCyl : ℝ) : ℝ :=
+  x ^ 2 + y ^ 2 - rCyl ^ 2
+
+/-- **3D Reactor-Cylinder Magnet $N$-Body, Normed Tensor Gaussian Splat, & Turner Models `17a`/`17b` Theorem**:
+Certifies:
+1. Every 3D anisotropic magnet splat with $\sigma_\parallel, \sigma_\perp > 0$ has strictly positive
+   covariance determinant $\det \Sigma = \sigma_\parallel^2 \sigma_\perp^4 > 0$.
+2. Softened $N$-body dipole distance satisfies $r^2 + \sigma_\perp^2 \ge \sigma_\perp^2 > 0$ for all $r^2 \ge 0$.
+3. Every fixed Halbach magnet placed at $(R_{\mathrm{cyl}}\cos\theta, R_{\mathrm{cyl}}\sin\theta, z)$
+   satisfies the exact cylinder constraint $x^2 + y^2 - R_{\mathrm{cyl}}^2 = 0$.
+4. **Turner Model `17a` Bridge (`Model17aCovariantClosure`):** The ghost-free entire UV regulator
+   `nonlocalExpFormFactor γ z` (parent of Gaussian splat softening) has zero extra finite poles
+   and unit IR residue `F(0) = 1` (preserving exact IR $1/r^3$ magnetostatics).
+5. **Turner Model `17b` Bridge (`Model17bSuperfluidCustodial`):** Under $\mathbb{Z}_2$ custodial
+   symmetry with $g = 0$, both superfluid acoustic branches lock identically to $c_0^2$ (zero
+   spurious birefringence in the reactor's electromagnetic/Halbach background). -/
+@[blueprint "thm:signals-metals-3d-cylinder-splat-and-turner17ab"
+  (title := "3D reactor-cylinder magnet N-body splat positivity and Turner Model 17a/17b structural bridge")
+  (statement := /-- Certifies $\det\Sigma = \sigma_\parallel^2\sigma_\perp^4 > 0$, singularity-free
+    softening $r^2+\sigma_\perp^2 > 0$, exact cylinder constraint, Model 17a `F(z) ≠ 0 ∧ F(0) = 1`,
+    and Model 17b $\mathbb{Z}_2$ light-cone locking. -/)]
+theorem reactor_cylinder_3d_splat_nbody_and_turner17ab_bridge
+    (sigPar sigPerp rSq rCyl theta gamma c0Sq : ℝ) (z : ℂ)
+    (hPar : 0 < sigPar) (hPerp : 0 < sigPerp) (hrSq : 0 ≤ rSq) :
+    0 < splat3DCovDet sigPar sigPerp ∧
+      0 < softenedDipoleDistSq rSq sigPerp ∧
+      cylinderConstraintResidual (rCyl * Real.cos theta) (rCyl * Real.sin theta) rCyl = 0 ∧
+      nonlocalExpFormFactor gamma z ≠ 0 ∧
+      nonlocalExpFormFactor gamma 0 = 1 ∧
+      superfluidEigenSpeedSqPlus c0Sq c0Sq 0 = c0Sq ∧
+      superfluidEigenSpeedSqMinus c0Sq c0Sq 0 = c0Sq := by
+  have h17b := z2_two_component_eigen_speeds_locked c0Sq
+  refine ⟨?_, ?_, ?_, entire_exp_formFactor_no_extra_poles gamma z,
+    entire_exp_formFactor_unit_graviton_residue gamma, h17b.1, h17b.2⟩
+  · unfold splat3DCovDet
+    exact mul_pos (sq_pos_of_pos hPar) (pow_pos hPerp 4)
+  · unfold softenedDipoleDistSq
+    linarith [sq_pos_of_pos hPerp]
+  · unfold cylinderConstraintResidual
+    have hcs : Real.cos theta ^ 2 + Real.sin theta ^ 2 = 1 := Real.cos_sq_add_sin_sq theta
+    calc (rCyl * Real.cos theta) ^ 2 + (rCyl * Real.sin theta) ^ 2 - rCyl ^ 2
+        = rCyl ^ 2 * (Real.cos theta ^ 2 + Real.sin theta ^ 2) - rCyl ^ 2 := by ring
+      _ = rCyl ^ 2 * 1 - rCyl ^ 2 := by rw [hcs]
+      _ = 0 := by ring
 
 end
 

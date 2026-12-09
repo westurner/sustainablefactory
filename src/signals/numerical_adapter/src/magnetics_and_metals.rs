@@ -259,6 +259,221 @@ pub fn audit_magnetics_dft_gddf_tem_qci_gxc() -> MagneticsDftGddfTemAudit {
     }
 }
 
+/// One 3D magnet body (either fixed to the fusion reactor cylinder or free in $N$-body space),
+/// carrying its magnetic dipole moment $\mathbf{m}$ (A m^2) and 3D Normed Tensor Gaussian Splat
+/// semi-axes $(\sigma_\parallel, \sigma_\perp)$ aligned to $\hat{\mathbf{m}}$.
+#[derive(Debug, Clone)]
+pub struct MagnetBody3D {
+    pub id: usize,
+    pub pos: [f64; 3],
+    pub vel: [f64; 3],
+    pub moment: [f64; 3],
+    pub mass: f64,
+    pub fixed_to_cylinder: bool,
+    pub sigma_par: f64,
+    pub sigma_perp: f64,
+}
+
+/// 3D fusion-reactor cylindrical magnet array supporting fixed Halbach cylinder magnets,
+/// free levitating/reorienting magnets, softened $N$-body dipole dynamics, 3D Normed Tensor
+/// Gaussian Splat evaluation, and ASCII `#usda 1.0` scene export.
+#[derive(Debug, Clone)]
+pub struct ReactorCylinderMagnetField {
+    pub cylinder_radius_m: f64,
+    pub cylinder_length_m: f64,
+    pub bodies: Vec<MagnetBody3D>,
+}
+
+fn vec3_sub(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+}
+fn vec3_dot(a: [f64; 3], b: [f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+fn vec3_cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+    [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    ]
+}
+fn vec3_norm(a: [f64; 3]) -> f64 {
+    vec3_dot(a, a).sqrt()
+}
+
+impl ReactorCylinderMagnetField {
+    /// Construct a 3D Halbach cylinder of `n_rings * n_azim` fixed magnets at `cylinder_radius_m`
+    /// with multipole order `p_order` (1 = dipole, 2 = quadrupole) plus optional free magnets.
+    pub fn build_halbach_cylinder_with_free(
+        cylinder_radius_m: f64,
+        cylinder_length_m: f64,
+        n_rings: usize,
+        n_azim: usize,
+        p_order: usize,
+        moment_mag: f64,
+        free_bodies: Vec<MagnetBody3D>,
+    ) -> Self {
+        let mut bodies = Vec::with_capacity(n_rings * n_azim + free_bodies.len());
+        let mut id = 0usize;
+        for iz in 0..n_rings {
+            let z = if n_rings <= 1 {
+                0.0
+            } else {
+                -0.5 * cylinder_length_m + cylinder_length_m * (iz as f64) / ((n_rings - 1) as f64)
+            };
+            for ia in 0..n_azim {
+                let phi = 2.0 * PI * (ia as f64) / (n_azim as f64);
+                let theta_m = ((p_order + 1) as f64) * phi;
+                bodies.push(MagnetBody3D {
+                    id,
+                    pos: [
+                        cylinder_radius_m * phi.cos(),
+                        cylinder_radius_m * phi.sin(),
+                        z,
+                    ],
+                    vel: [0.0, 0.0, 0.0],
+                    moment: [moment_mag * theta_m.cos(), moment_mag * theta_m.sin(), 0.0],
+                    mass: 5.0,
+                    fixed_to_cylinder: true,
+                    sigma_par: 0.12,
+                    sigma_perp: 0.06,
+                });
+                id += 1;
+            }
+        }
+        for mut fb in free_bodies {
+            fb.id = id;
+            bodies.push(fb);
+            id += 1;
+        }
+        Self {
+            cylinder_radius_m,
+            cylinder_length_m,
+            bodies,
+        }
+    }
+
+    /// Evaluate the 3D softened magnetic dipole field $\mathbf{B}(\mathbf{r})$ in Tesla.
+    pub fn eval_magnetic_field_at(&self, r: [f64; 3], exclude_idx: Option<usize>) -> [f64; 3] {
+        let mu0_over_4pi = 1e-7_f64;
+        let mut b = [0.0_f64; 3];
+        for (idx, body) in self.bodies.iter().enumerate() {
+            if exclude_idx == Some(idx) {
+                continue;
+            }
+            let d = vec3_sub(r, body.pos);
+            let r_eff_sq = vec3_dot(d, d) + body.sigma_perp * body.sigma_perp;
+            let r_eff = r_eff_sq.sqrt();
+            let r3 = r_eff_sq * r_eff;
+            let r5 = r3 * r_eff_sq;
+            let m_dot_d = vec3_dot(body.moment, d);
+            for k in 0..3 {
+                b[k] += mu0_over_4pi * (3.0 * m_dot_d * d[k] / r5 - body.moment[k] / r3);
+            }
+        }
+        b
+    }
+
+    /// Evaluate the 3D Normed Anisotropic Tensor Gaussian Splat density $\sum_i G_i(\mathbf{r})$
+    /// aligned with each magnet's dipole axis $\hat{\mathbf{m}}_i$.
+    pub fn eval_normed_tensor_splat_density(&self, r: [f64; 3]) -> f64 {
+        let norm_const = (2.0 * PI).powf(1.5);
+        let mut total = 0.0_f64;
+        for body in &self.bodies {
+            let d = vec3_sub(r, body.pos);
+            let m_norm = vec3_norm(body.moment).max(1e-12);
+            let m_hat = [
+                body.moment[0] / m_norm,
+                body.moment[1] / m_norm,
+                body.moment[2] / m_norm,
+            ];
+            let d_par = vec3_dot(d, m_hat);
+            let d_sq = vec3_dot(d, d);
+            let d_perp_sq = (d_sq - d_par * d_par).max(0.0);
+            let quad = (d_par * d_par) / (body.sigma_par * body.sigma_par)
+                + d_perp_sq / (body.sigma_perp * body.sigma_perp);
+            let det_sqrt = body.sigma_par * body.sigma_perp * body.sigma_perp;
+            total += (-0.5 * quad).exp() / (norm_const * det_sqrt);
+        }
+        total
+    }
+
+    /// Advance all free magnets by one symplectic step `dt` under softened dipole forces
+    /// $\mathbf{F}_i = \nabla(\mathbf{m}_i\cdot\mathbf{B})$ (finite-difference gradient) and
+    /// damped rotational alignment toward $\mathbf{B}_i$, while keeping fixed magnets locked
+    /// on the cylinder $x^2 + y^2 = R_{\mathrm{cyl}}^2$.
+    pub fn step_nbody(&mut self, dt: f64, vel_damping: f64, rot_rate: f64) {
+        let eps = 1e-4_f64;
+        let n = self.bodies.len();
+        let mut forces = vec![[0.0_f64; 3]; n];
+        let mut fields = vec![[0.0_f64; 3]; n];
+        for i in 0..n {
+            if self.bodies[i].fixed_to_cylinder {
+                continue;
+            }
+            let pos = self.bodies[i].pos;
+            let m = self.bodies[i].moment;
+            fields[i] = self.eval_magnetic_field_at(pos, Some(i));
+            for axis in 0..3 {
+                let mut p_plus = pos;
+                let mut p_minus = pos;
+                p_plus[axis] += eps;
+                p_minus[axis] -= eps;
+                let u_plus = vec3_dot(m, self.eval_magnetic_field_at(p_plus, Some(i)));
+                let u_minus = vec3_dot(m, self.eval_magnetic_field_at(p_minus, Some(i)));
+                forces[i][axis] = (u_plus - u_minus) / (2.0 * eps);
+            }
+        }
+        for i in 0..n {
+            if self.bodies[i].fixed_to_cylinder {
+                continue;
+            }
+            let inv_m = 1.0 / self.bodies[i].mass.max(1e-9);
+            for k in 0..3 {
+                self.bodies[i].vel[k] =
+                    (self.bodies[i].vel[k] + dt * forces[i][k] * inv_m) * (1.0 - vel_damping);
+                self.bodies[i].pos[k] += dt * self.bodies[i].vel[k];
+            }
+            // Damped Landau-Lifshitz alignment of dipole moment toward local B
+            let m = self.bodies[i].moment;
+            let m_mag = vec3_norm(m);
+            let b = fields[i];
+            let tau = vec3_cross(m, b);
+            let dm = vec3_cross(tau, m);
+            let mut m_new = [
+                m[0] + rot_rate * dt * dm[0],
+                m[1] + rot_rate * dt * dm[1],
+                m[2] + rot_rate * dt * dm[2],
+            ];
+            let m_new_mag = vec3_norm(m_new).max(1e-12);
+            for k in 0..3 {
+                m_new[k] *= m_mag / m_new_mag;
+            }
+            self.bodies[i].moment = m_new;
+        }
+    }
+
+    /// Export the 3D reactor cylinder and all fixed/free magnet splats as a portable ASCII `#usda 1.0` scene.
+    pub fn export_usda_scene(&self) -> String {
+        let mut out = String::from(
+            "#usda 1.0\n(\n    defaultPrim = \"FusionReactorMagnets\"\n    metersPerUnit = 1\n    upAxis = \"Z\"\n)\n\ndef Xform \"FusionReactorMagnets\" {\n",
+        );
+        out.push_str(&format!(
+            "    def Cylinder \"ReactorCylinder\" {{\n        double radius = {:.4}\n        double height = {:.4}\n        token axis = \"Z\"\n    }}\n",
+            self.cylinder_radius_m, self.cylinder_length_m
+        ));
+        for b in &self.bodies {
+            let kind = if b.fixed_to_cylinder { "FixedHalbach" } else { "FreeMagnet" };
+            out.push_str(&format!(
+                "    def Sphere \"{}_{}\" {{\n        double radius = {:.4}\n        double3 xformOp:translate = ({:.5}, {:.5}, {:.5})\n        float3 xformOp:scale = ({:.4}, {:.4}, {:.4})\n        uniform token[] xformOpOrder = [\"xformOp:translate\", \"xformOp:scale\"]\n    }}\n",
+                kind, b.id, 1.0, b.pos[0], b.pos[1], b.pos[2], b.sigma_par, b.sigma_perp, b.sigma_perp
+            ));
+        }
+        out.push_str("}\n");
+        out
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -307,5 +522,44 @@ mod tests {
         assert!((rep.jt_quench_temp_drop_k - 50.0).abs() < 1e-12);
         assert!(rep.onsager_peltier_v > 0.09);
         assert!((rep.active_interface_flux_w_m2 - 1.5e9).abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_3d_reactor_cylinder_magnet_nbody_splat_and_usda() {
+        let free = vec![MagnetBody3D {
+            id: 0,
+            pos: [0.15, 0.05, 0.0],
+            vel: [0.0, 0.0, 0.0],
+            moment: [0.0, 100.0, 0.0],
+            mass: 0.5,
+            fixed_to_cylinder: false,
+            sigma_par: 0.10,
+            sigma_perp: 0.05,
+        }];
+        let mut field = ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+            1.0, 1.2, 3, 12, 1, 5000.0, free,
+        );
+        // Fixed magnets stay strictly on cylinder radius 1.0 m
+        for b in field.bodies.iter().filter(|b| b.fixed_to_cylinder) {
+            let r_cyl = (b.pos[0] * b.pos[0] + b.pos[1] * b.pos[1]).sqrt();
+            assert!((r_cyl - 1.0).abs() < 1e-12);
+        }
+        // Center Halbach dipole field is finite and strictly nonzero
+        let b_center = field.eval_magnetic_field_at([0.0, 0.0, 0.0], None);
+        assert!(vec3_norm(b_center) > 1e-3);
+        // 3D Normed Tensor Gaussian Splat density is strictly positive
+        let rho_splat = field.eval_normed_tensor_splat_density([0.15, 0.05, 0.0]);
+        assert!(rho_splat > 0.0);
+        // Advance N-body simulation 5 steps; dipole magnitude of free magnet is conserved
+        for _ in 0..5 {
+            field.step_nbody(0.01, 0.02, 0.5);
+        }
+        let free_after = field.bodies.last().unwrap();
+        assert!((vec3_norm(free_after.moment) - 100.0).abs() < 1e-9);
+        // Verify portable ASCII #usda 1.0 export
+        let usda = field.export_usda_scene();
+        assert!(usda.starts_with("#usda 1.0"));
+        assert!(usda.contains("ReactorCylinder"));
+        assert!(usda.contains("FreeMagnet_36"));
     }
 }

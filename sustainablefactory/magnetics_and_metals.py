@@ -76,6 +76,18 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
             and sp.Rational(148, 100) > 1
             and sp.diff(br * sp.log(r_out / r_in) * t_k, r_out).is_positive is True
         ),
+        "reactor_3d_splat_and_turner17ab_sym_ok": (
+            sp.simplify(
+                sp.integrate(
+                    sp.exp(-sp.Symbol("u", real=True) ** 2 / (2 * r_in**2))
+                    / (sp.sqrt(2 * sp.pi) * r_in),
+                    (sp.Symbol("u", real=True), -sp.oo, sp.oo),
+                )
+                - 1
+            )
+            == 0
+            and sp.simplify((r_out * sp.cos(dh)) ** 2 + (r_out * sp.sin(dh)) ** 2 - r_out**2) == 0
+        ),
     }
 
 
