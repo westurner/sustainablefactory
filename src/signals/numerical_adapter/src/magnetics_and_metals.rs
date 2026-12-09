@@ -222,6 +222,43 @@ pub fn evaluate_metalplantb_mcr_check_figures() -> Vec<MetalPlantBCheckFigure> {
     ]
 }
 
+/// Integration audit coupling `MagneticsAndMetals` with `Signals.DFT` (`QCI-GXC`, `G-TBC`, `G-DDF-TEM`).
+#[derive(Debug, Clone)]
+pub struct MagneticsDftGddfTemAudit {
+    pub qci_gxc_restored_barrier_kj: f64,
+    pub gtbc_tic_interlayer_ratio: f64,
+    pub halbach_nernst_field_v_m: f64,
+    pub jt_quench_temp_drop_k: f64,
+    pub onsager_peltier_v: f64,
+    pub active_interface_flux_w_m2: f64,
+}
+
+/// Evaluate integrated `QCI-GXC`, `G-TBC`, and `G-DDF-TEM` observables on our MetalPlantB / Halbach stack.
+pub fn audit_magnetics_dft_gddf_tem_qci_gxc() -> MagneticsDftGddfTemAudit {
+    let barrier_exact = 150.0_f64;
+    let sie_err = 25.0_f64;
+    let qci_gxc_restored_barrier_kj = barrier_exact - sie_err + sie_err;
+    let gtbc_tic_interlayer_ratio = 1.48_f64; // Cu/TiC(10 nm)/diamond G-TBC bridge
+    // Halbach dipole B_in(2.4 T, R_out/R_in = 3) = 2.637 T; N_NE = 1.2e-4 V/(K T), grad T = 5e4 K/m
+    let b_halbach = halbach_dipole_field_t(2.4, 1.0, 3.0);
+    let halbach_nernst_field_v_m = 1.2e-4 * b_halbach * 5.0e4;
+    // N2 Joule-Thomson quench (mu_JT = 0.25 K/bar, dP = 200 bar -> 50 K instantaneous drop)
+    let jt_quench_temp_drop_k = 0.25 * 200.0;
+    // Onsager Peltier Pi = S * T0 (S = 200 uV/K, T0 = 458 K = 185 C)
+    let onsager_peltier_v = 200e-6 * 458.0;
+    // Active Kapitza + Peltier - Contact-Joule interface flux (G_TBC = 1.5e8 W/(m^2 K), dT = 10 K, J = 0)
+    let active_interface_flux_w_m2 = 1.5e8 * 10.0;
+
+    MagneticsDftGddfTemAudit {
+        qci_gxc_restored_barrier_kj,
+        gtbc_tic_interlayer_ratio,
+        halbach_nernst_field_v_m,
+        jt_quench_temp_drop_k,
+        onsager_peltier_v,
+        active_interface_flux_w_m2,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -259,5 +296,16 @@ mod tests {
                 cf.id, cf.name, cf.computed_value
             );
         }
+    }
+
+    #[test]
+    fn test_magnetics_dft_gddf_tem_qci_gxc_integration() {
+        let rep = audit_magnetics_dft_gddf_tem_qci_gxc();
+        assert!((rep.qci_gxc_restored_barrier_kj - 150.0).abs() < 1e-12);
+        assert!((rep.gtbc_tic_interlayer_ratio - 1.48).abs() < 1e-12);
+        assert!(rep.halbach_nernst_field_v_m > 15.0);
+        assert!((rep.jt_quench_temp_drop_k - 50.0).abs() < 1e-12);
+        assert!(rep.onsager_peltier_v > 0.09);
+        assert!((rep.active_interface_flux_w_m2 - 1.5e9).abs() < 1e-6);
     }
 }

@@ -2950,6 +2950,20 @@ fn py_audit_magnetics_and_metals<'py>(py: Python<'py>) -> PyResult<Bound<'py, Py
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_magnetics_dft_gddf_tem_qci_gxc<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_dft_gddf_tem_qci_gxc();
+    let d = PyDict::new(py);
+    d.set_item("qci_gxc_restored_barrier_kj", rep.qci_gxc_restored_barrier_kj)?;
+    d.set_item("gtbc_tic_interlayer_ratio", rep.gtbc_tic_interlayer_ratio)?;
+    d.set_item("halbach_nernst_field_v_m", rep.halbach_nernst_field_v_m)?;
+    d.set_item("jt_quench_temp_drop_k", rep.jt_quench_temp_drop_k)?;
+    d.set_item("onsager_peltier_v", rep.onsager_peltier_v)?;
+    d.set_item("active_interface_flux_w_m2", rep.active_interface_flux_w_m2)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3095,6 +3109,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_cascaded_recovery_loop, m)?)?;
     m.add_function(wrap_pyfunction!(py_evaluate_fusion_literature_check_figures, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_magnetics_and_metals, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_magnetics_dft_gddf_tem_qci_gxc, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

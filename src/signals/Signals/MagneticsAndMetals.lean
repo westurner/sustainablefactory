@@ -2,6 +2,7 @@ import Architect
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
+import Signals.DFT
 import Signals.MHD
 import Signals.NuclearFusion
 
@@ -9,7 +10,7 @@ namespace Signals.MagneticsAndMetals
 
 noncomputable section
 
-open Signals.MHD Signals.NuclearFusion
+open Signals.DFT Signals.MHD Signals.NuclearFusion
 
 /-! # Metals Reduction Processes, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, & Fusion Plant Electrical Components
 
@@ -318,6 +319,58 @@ theorem metalplantb_al_steel_ti_carbothermic_mcr_identities
     exact div_lt_div_of_pos_right hRhoLt hDen
   · unfold biocharChargeMassRatio
     exact (lt_div_iff₀ hfFC0).mpr (by nlinarith)
+
+/-! ## Section 7: `Signals.DFT` Integration (`QCI-GXC`, `G-TBC`, & `G-DDF-TEM` Lord–Shulman Alternative) -/
+
+/-- **Integrated `MagneticsAndMetals` + `Signals.DFT` (`QCI-GXC`, `G-TBC`, `G-DDF-TEM`) Theorem**:
+Composes five verified `Signals.DFT` primitives directly with `Signals.MagneticsAndMetals`:
+1. **`QCI-GXC` SIE Activation-Barrier Restoration (`aldBarrierWithSIERestoration`):**
+   Exact Grassmannian exchange-correlation restoration ($\Delta_{\mathrm{GXC}} = \Delta_{\mathrm{SIE}}$)
+   recovers the exact oxide-reduction / $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ diffusion
+   barrier $\Delta E^\ddagger_{\mathrm{exact}}$ identically.
+2. **`G-TBC` Carbothermic `TiC` Interlayer Conductance (`gtbcCuTiCDiamondRatio`):**
+   MetalPlantB's carbothermic $\mathrm{TiC}$ interlayer ($10\text{ nm}$) yields a $1.48\times > 1$
+   thermal boundary conductance enhancement across metal–carbon/diamond interfaces.
+3. **`G-DDF-TEM` Halbach Nernst–Ettingshausen Transverse Field (`nernstTransverseElectricField`):**
+   An ideal Halbach dipole ($B_r > 0, R_{\mathrm{out}} > R_{\mathrm{in}} > 0$) under a positive
+   radial thermal gradient ($\partial_x T > 0, N_{\mathrm{NE}} > 0$) generates a strictly positive
+   transverse Nernst electric field $E_y = N_{\mathrm{NE}} B_{\mathrm{Halbach}} \partial_x T > 0$.
+4. **`G-DDF-TEM` Joule–Thomson Flash-Quench & Onsager Peltier (`jouleThomsonCoolingTempDrop`, `onsagerPeltierFromSeebeck`):**
+   Positive $\mu_{\mathrm{JT}} \Delta P > 0$ yields a positive quench temperature drop for RBPM
+   carbon-nanosphere freezing, and $\Pi = S T_0 > 0$ for $S, T_0 > 0$.
+5. **`G-DDF-TEM` Active Interface Heat Balance (`gddfTemActiveInterfaceHeatFlux`):**
+   At zero contact current ($J_e = 0$), the active Kapitza + Peltier + contact-Joule interface
+   reduces identically to pure Kapitza conduction $G_{\mathrm{TBC}} \Delta T$. -/
+@[blueprint "thm:signals-metals-dft-gddf-tem-qci-gxc-integration"
+  (title := "Integration of MagneticsAndMetals with Signals.DFT (QCI-GXC, G-TBC, and G-DDF-TEM)")
+  (statement := /-- Certifies exact QCI-GXC barrier restoration, G-TBC $1.48\times$ TiC interlayer
+    enhancement, positive Halbach Nernst–Ettingshausen transverse field, Joule–Thomson flash-quench
+    cooling, Onsager Peltier reciprocity, and zero-current Kapitza interface reduction. -/)]
+theorem magnetics_metals_dft_gddf_tem_qci_gxc_integration
+    (barrierExact sieErr br rIn rOut nNE gradT muJT deltaP seebeck t0 gTbc deltaT rContact : ℝ)
+    (hBr : 0 < br) (hIn : 0 < rIn) (hOut : rIn < rOut)
+    (hNE : 0 < nNE) (hGrad : 0 < gradT)
+    (hMuJT : 0 < muJT) (hDP : 0 < deltaP)
+    (hS : 0 < seebeck) (hT0 : 0 < t0) :
+    aldBarrierWithSIERestoration barrierExact sieErr sieErr = barrierExact ∧
+      (1 : ℝ) < gtbcCuTiCDiamondRatio ∧
+      0 < nernstTransverseElectricField nNE (halbachDipoleField br rIn rOut) gradT ∧
+      0 < jouleThomsonCoolingTempDrop muJT deltaP ∧
+      0 < onsagerPeltierFromSeebeck seebeck t0 ∧
+      gddfTemActiveInterfaceHeatFlux gTbc deltaT seebeck t0 0 rContact = gTbc * deltaT := by
+  have hDipPos : 0 < halbachDipoleField br rIn rOut := by
+    unfold halbachDipoleField
+    exact mul_pos hBr (Real.log_pos ((one_lt_div hIn).mpr hOut))
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold aldBarrierWithSIERestoration; ring
+  · unfold gtbcCuTiCDiamondRatio; norm_num
+  · unfold nernstTransverseElectricField
+    exact mul_pos (mul_pos hNE hDipPos) hGrad
+  · unfold jouleThomsonCoolingTempDrop
+    exact mul_pos hMuJT hDP
+  · unfold onsagerPeltierFromSeebeck
+    exact mul_pos hS hT0
+  · unfold gddfTemActiveInterfaceHeatFlux; ring
 
 end
 

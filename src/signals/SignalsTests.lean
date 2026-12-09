@@ -10785,6 +10785,17 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.1⟩
 
+example :
+    Signals.DFT.aldBarrierWithSIERestoration 150 25 25 = 150 ∧
+      (1 : ℝ) < Signals.DFT.gtbcCuTiCDiamondRatio ∧
+      0 < Signals.DFT.nernstTransverseElectricField 1
+        (Signals.MagneticsAndMetals.halbachDipoleField (24 / 10) 1 2) 100 := by
+  have h := Signals.MagneticsAndMetals.magnetics_metals_dft_gddf_tem_qci_gxc_integration
+    150 25 (24 / 10) 1 2 1 100 1 1 1 300 100 10 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
 end MagneticsAndMetalsTests
 
 end SignalsTests

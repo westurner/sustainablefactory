@@ -8,7 +8,7 @@ from sustainablefactory.magnetics_and_metals import (
 
 def test_symbolic_magnetics_and_metals_identities():
     res = verify_symbolic_magnetics_and_metals()
-    assert len(res) == 6
+    assert len(res) == 7
     assert all(res.values()), f"Failed symbolic checks: {res}"
 
 

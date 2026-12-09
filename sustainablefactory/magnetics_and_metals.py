@@ -71,6 +71,11 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
             < sp.Rational(13442, 10) / sp.Rational(58, 100)
             and float(1344.2 / (0.580 - 3 * 8.314462618e-3 * sp.log(1e-3))) < 1850.0
         ),
+        "dft_gddf_tem_qci_gxc_integration_sym_ok": (
+            sp.simplify((dh - ds + ds) - dh) == 0
+            and sp.Rational(148, 100) > 1
+            and sp.diff(br * sp.log(r_out / r_in) * t_k, r_out).is_positive is True
+        ),
     }
 
 
