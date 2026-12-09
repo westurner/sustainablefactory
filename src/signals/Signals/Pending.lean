@@ -12460,4 +12460,67 @@ theorem MagneticsAndMetalsPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h5
   · exact hr h6
 
+/-! ### Induction Welding & Material-Specific Carbon-Loading Pending Boundary -/
+
+/-- Epistemic boundary isolating the unvalidated induction-welding carbon-loading schedule in
+Section 4 of `docs/grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md`
+(carbon-loading $\mathrm{wt\%}$ targets, percolation thresholds, induction frequencies, weld
+temperatures, and $\$50/\text{km}$ joining-cost estimates) from five required experimental gates:
+1. Measured 3D percolation conductivity $\sigma_{\mathrm{eff}}(p)$ and induction coupling calorimetry
+   (`percolationConductivityMeasured`),
+2. Measured weld-joint tensile, shear, and cyclic fatigue performance (`jointMechanicalFatigueMeasured`),
+3. Post-weld HAZ XRD/microscopy confirming absence of brittle $\mathrm{M}_3\mathrm{C}$ carbides,
+   $\mathrm{Al}_4\mathrm{C}_3$, or decomposed $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$
+   (`hazPhaseAndCarbideExclusionVerified`),
+4. Measured electrical contact resistance and pilot-scale joining cost per km
+   (`contactResistanceAndCostCalibrated`), and
+5. Verified interstitial-carbon / ASTM impurity compliance (`interstitialCarbonLimitVerified`). -/
+structure InductionWeldingCarbonLoadingPendingBoundary where
+  /-- Proposed or measured carbon-susceptor loading ($\mathrm{wt\%}$) above percolation $p_c$ (for insulating matrices). -/
+  percolationThresholdWtPct : ℝ
+  carbonLoadingWtPct : ℝ
+  loadingAbovePercolation : percolationThresholdWtPct < carbonLoadingWtPct
+  /-- Proposed or measured weld temperature (°C) strictly below substrate decomposition/damage limit. -/
+  weldTempC : ℝ
+  maxSafeSubstrateTempC : ℝ
+  weldTempWithinSafeCeiling : weldTempC < maxSafeSubstrateTempC
+  /-- Open experimental percolation conductivity & induction coupling gate. -/
+  percolationConductivityMeasured : Prop
+  /-- Open weld-joint tensile & fatigue mechanical testing gate. -/
+  jointMechanicalFatigueMeasured : Prop
+  /-- Open HAZ XRD phase & brittle-carbide exclusion gate. -/
+  hazPhaseAndCarbideExclusionVerified : Prop
+  /-- Open electrical contact resistance & $/km pilot cost calibration gate. -/
+  contactResistanceAndCostCalibrated : Prop
+  /-- Open interstitial-carbon / ASTM impurity compliance gate. -/
+  interstitialCarbonLimitVerified : Prop
+
+/-- Predicate asserting all five induction-welding & carbon-loading experimental gates are closed. -/
+def InductionWeldingCarbonLoadingPendingBoundary.allInductionWeldingGatesClosed
+    (b : InductionWeldingCarbonLoadingPendingBoundary) : Prop :=
+  b.percolationConductivityMeasured ∧
+    b.jointMechanicalFatigueMeasured ∧
+    b.hazPhaseAndCarbideExclusionVerified ∧
+    b.contactResistanceAndCostCalibrated ∧
+    b.interstitialCarbonLimitVerified
+
+/-- Falsifiability of `InductionWeldingCarbonLoadingPendingBoundary`: refuting any single
+experimental gate rules out `allInductionWeldingGatesClosed`. -/
+theorem InductionWeldingCarbonLoadingPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : InductionWeldingCarbonLoadingPendingBoundary)
+    (h_refuted : ¬ b.percolationConductivityMeasured ∨
+      ¬ b.jointMechanicalFatigueMeasured ∨
+      ¬ b.hazPhaseAndCarbideExclusionVerified ∨
+      ¬ b.contactResistanceAndCostCalibrated ∨
+      ¬ b.interstitialCarbonLimitVerified) :
+    ¬ b.allInductionWeldingGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
 end Signals.Pending

@@ -7970,4 +7970,9 @@ example (b : Signals.Pending.MagneticsAndMetalsPendingBoundary)
     ¬ b.allMagneticsMetalsGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inl h)))
 
+example (b : Signals.Pending.InductionWeldingCarbonLoadingPendingBoundary)
+    (h : ¬ b.percolationConductivityMeasured) :
+    ¬ b.allInductionWeldingGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
 end SignalsPendingTests
