@@ -10523,11 +10523,11 @@ noncomputable def SatoRiemannSpectralPendingBoundary.ofCertificates
        let ρ : ℝ := Real.exp (-2 * κbar * cEv.xCoord) * Real.cosh (2 * δκ * cEv.xCoord)
        let dρ : ℝ := 2 * ρ * (-κbar + δκ * Real.tanh (2 * δκ * cEv.xCoord))
        let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * cEv.xCoord))
-       let p : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let p : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((Real.cosh (δκ * cEv.xCoord) / r : ℝ) : ℂ)
          else if i = 1 then ((Real.sinh (δκ * cEv.xCoord) / r : ℝ) : ℂ)
          else 0)
-       let dp : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let dp : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((-(δκ * Real.sinh (δκ * cEv.xCoord)) /
            (r * Real.cosh (2 * δκ * cEv.xCoord)) : ℝ) : ℂ)
          else if i = 1 then (((δκ * Real.cosh (δκ * cEv.xCoord)) /
@@ -10535,7 +10535,7 @@ noncomputable def SatoRiemannSpectralPendingBoundary.ofCertificates
          else 0)
        (cEv.hbar / cEv.mass) ^ 2 *
          ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 +
-           Signals.SatoGrassmannian.DualSchubertQFIM.qfim p dp / 4) =
+           Signals.SatoGrassmannian.SchubertQFIM.qfim p dp / 4) =
          (2 / cEv.mass) * (cEv.eAbs - cEv.hbar * cEv.j0 * Real.tanh (2 * δκ * cEv.xCoord)))
 
 /-- **Constructive Solver for `SatoRiemannSpectralPendingBoundary`**:
@@ -10575,7 +10575,7 @@ theorem SatoRiemannSpectralPendingBoundary.solved_of_certificates
     cLidskii.instDet cLidskii.v cLidskii.w cLidskii.hp23 cLidskii.t1 cLidskii.t2 cLidskii.t3
   have hW := Signals.SatoGrassmannian.WeilGaussianL1.weilInfiniteSum_nonneg_of_allRealZeros
     cWeil.zSeq cWeil.multSeq cWeil.hReal cWeil.hf cWeil.hSumm
-  have hEv := Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+  have hEv := Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
     cEv.hHbar cEv.hMass cEv.hkp cEv.hkm cEv.xCoord
   have hSchw := Signals.SatoGrassmannian.SchwingerCocycle.schwingerCocycle_shiftInv_shift
   exact ⟨⟨hRH.1, ⟨cLidskii.lidskiiConstructed_holds, hSW⟩,
@@ -10755,11 +10755,11 @@ noncomputable def SatoRiemannSpectralPendingBoundary.ofAxiomFreeFiniteRankAndStr
        let ρ : ℝ := Real.exp (-2 * κbar * cEv.xCoord) * Real.cosh (2 * δκ * cEv.xCoord)
        let dρ : ℝ := 2 * ρ * (-κbar + δκ * Real.tanh (2 * δκ * cEv.xCoord))
        let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * cEv.xCoord))
-       let p : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let p : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((Real.cosh (δκ * cEv.xCoord) / r : ℝ) : ℂ)
          else if i = 1 then ((Real.sinh (δκ * cEv.xCoord) / r : ℝ) : ℂ)
          else 0)
-       let dp : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let dp : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((-(δκ * Real.sinh (δκ * cEv.xCoord)) /
            (r * Real.cosh (2 * δκ * cEv.xCoord)) : ℝ) : ℂ)
          else if i = 1 then (((δκ * Real.cosh (δκ * cEv.xCoord)) /
@@ -10767,7 +10767,7 @@ noncomputable def SatoRiemannSpectralPendingBoundary.ofAxiomFreeFiniteRankAndStr
          else 0)
        (cEv.hbar / cEv.mass) ^ 2 *
          ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 +
-           Signals.SatoGrassmannian.DualSchubertQFIM.qfim p dp / 4) =
+           Signals.SatoGrassmannian.SchubertQFIM.qfim p dp / 4) =
          (2 / cEv.mass) * (cEv.eAbs - cEv.hbar * cEv.j0 * Real.tanh (2 * δκ * cEv.xCoord)))
 
 /-- **Axiom-Free Finite-Rank + Strip-Gaussian Solver for `SatoRiemannSpectralPendingBoundary`**:
@@ -10804,7 +10804,7 @@ theorem SatoRiemannSpectralPendingBoundary.solved_of_axiomFree_finiteRank_and_st
     v w hp23 t1 t2 t3
   have hW := Signals.SatoGrassmannian.WeilGaussianL1.weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros
     cStrip.zSeq cStrip.multSeq cStrip.hReal cStrip.hGauss cStrip.delta cStrip.poly
-  have hEv := Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+  have hEv := Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
     cEv.hHbar cEv.hMass cEv.hkp cEv.hkm cEv.xCoord
   exact ⟨⟨hRH.1, ⟨hp23, hSW⟩, ⟨cStrip.globalWeilProved_holds, hW.1, hW.2⟩,
       ⟨cEv.evanescentValidated_holds, cEv.telemetryConsistent, hEv.2.2.2⟩⟩,
@@ -10888,8 +10888,8 @@ structure TurbulenceSubgridClosureCertificate where
   hHbar : 0 < hbar
   hMass : 0 < mass
   hRho : 0 < rho
-  p : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6
-  dp : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6
+  p : Signals.SatoGrassmannian.SchubertQFIM.Plucker6
+  dp : Signals.SatoGrassmannian.SchubertQFIM.Plucker6
   hp : ‖p‖ = 1
   htang : (⟪p, dp⟫_ℂ).re = 0
   closureValidated : Prop

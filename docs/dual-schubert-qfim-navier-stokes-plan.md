@@ -37,7 +37,7 @@ Before implementing any Lean 4 or numerical code, an audit of `data/chats/bohmia
 
 ## 2. Unified Mathematical Architecture: Dual-Schubert QFIM to Incompressible & Compressible Navier–Stokes
 
-Building directly on `Signals.SatoGrassmannian.DualSchubertQFIM` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`) and `Signals.DFT` Section 27 ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), a normalized Plücker / Clebsch-spinor fluid state $\Psi = \sqrt{\rho}\,\hat{p}$ ($\|\hat{p}\| = 1$) obeys:
+Building directly on `Signals.SatoGrassmannian.SchubertQFIM` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`) and `Signals.DFT` Section 27 ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), a normalized Plücker / Clebsch-spinor fluid state $\Psi = \sqrt{\rho}\,\hat{p}$ ($\|\hat{p}\| = 1$) obeys:
 
 $$
 \frac{\hbar^2}{2m}\|\nabla\Psi\|^2 = \underbrace{\frac{1}{2}m\rho\|\mathbf{v}\|^2}_{\text{Ch. 1: Macroscopic flow } \mathbf{v} = \frac{\hbar}{m}\mathbf{A}_{\mathrm{Berry}}} + \underbrace{\frac{\hbar^2}{8m}\frac{\|\nabla\rho\|^2}{\rho}}_{\text{Ch. 2: Compressible osmotic/Fisher}} + \underbrace{\frac{\hbar^2}{8m}\rho\operatorname{Tr}(F_{\mu\nu})}_{\text{Ch. 3: Projective QFIM } (= \frac{\hbar^2}{2m}\rho\operatorname{Tr}(g_{\mu\nu}^{\mathrm{FS}}))}.

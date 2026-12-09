@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -56,6 +57,7 @@ def zakharovShabatComm (J : KPJet) : ℂ :=
 
 /-- **Theorem 1.1 (Exact Commutator Collapse):** All terms of order `≥ 2` in `∂_x ψ` cancel identically,
 leaving a first-order operator in `ψ_x` and `ψ`. -/
+@[blueprint "the:sato-laxpair-zakharovshabatcomm-eq" (title := "sato-laxpair: zakharovShabatComm_eq")]
 theorem zakharovShabatComm_eq (J : KPJet) :
     zakharovShabatComm J =
       (2 * J.w_x - (3 / 2 : ℂ) * J.u_xx - (3 / 2 : ℂ) * J.u_y) * J.ψ_x +
@@ -67,6 +69,7 @@ theorem zakharovShabatComm_eq (J : KPJet) :
 `[∂_y - B₂, ∂_t - B₃] = 0` on all jets `ψ` iff `4 w_x = 3(u_{xx} + u_y)` and
 `4 u_t - u_{xxx} - 6 u u_x = 4 w_y - 3 u_{xy}`; differentiating once in `x`
 eliminates `w` to yield the KP-II PDE `∂_x(4 u_t - u_{xxx} - 6 u u_x) = 3 u_{yy}`. -/
+@[blueprint "the:sato-laxpair-zakharovshabat-kpii-iff" (title := "sato-laxpair: zakharovShabat_kpII_iff")]
 theorem zakharovShabat_kpII_iff
     (u u_x u_xx u_xxx u_y u_xy u_xxy u_yy u_t u_xt u_xxxx w w_x w_xx w_y w_xy : ℂ) :
     (∀ ψ ψ_x ψ_xx ψ_xxx ψ_xxxx ψ_xxxxx : ℂ,
@@ -87,6 +90,7 @@ theorem zakharovShabat_kpII_iff
     rw [h1', h2]; ring
 
 /-- Eliminating `w` from the differentiated compatibility relations yields KP-II. -/
+@[blueprint "the:sato-laxpair-kpii-of-zakharovshabat" (title := "sato-laxpair: kpII_of_zakharovShabat")]
 theorem kpII_of_zakharovShabat
     {u u_x u_xx u_xxx _u_y u_xy u_xxy u_yy u_t u_xt u_xxxx w_xx w_y w_xy : ℂ}
     (_hCompat : u_t - w_y + w_xx - u_xxx - (3 / 2 : ℂ) * u * u_x = 0)
@@ -110,6 +114,7 @@ def baWave (k : ℝ) (z : ℂ) (x y t : ℝ) : ℂ :=
   (z - (k : ℂ) * (Real.tanh (k * x + k ^ 3 * t) : ℂ)) *
     Complex.exp (z * (x : ℂ) + z ^ 2 * (y : ℂ) + z ^ 3 * (t : ℂ))
 
+@[blueprint "lem:sato-laxpair-hasderivat-real-tanh" (title := "sato-laxpair: hasDerivAt_real_tanh")]
 lemma hasDerivAt_real_tanh (k t r : ℝ) :
     HasDerivAt (fun s : ℝ => Real.tanh (k * s + k ^ 3 * t))
       (k / Real.cosh (k * r + k ^ 3 * t) ^ 2) r := by
@@ -137,6 +142,7 @@ lemma hasDerivAt_real_tanh (k t r : ℝ) :
 For all `k, x, y, t ∈ ℝ` and `z ∈ ℂ`, `ψ = baWave k z` simultaneously satisfies:
 1. `∂_y ψ = (∂_x² + u) ψ` (`B₂` Lax equation), and
 2. `∂_t ψ = (∂_x³ + (3/2) u ∂_x + (3/4) u_x) ψ` (`B₃` Lax equation). -/
+@[blueprint "the:sato-laxpair-bawave-lax-equations" (title := "sato-laxpair: baWave_lax_equations")]
 theorem baWave_lax_equations (k : ℝ) (z : ℂ) (x y t : ℝ) :
     let ψ := baWave k z
     let u : ℂ := (kdvOneSoliton k x t : ℂ)

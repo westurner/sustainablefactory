@@ -39,7 +39,7 @@ description: "An arXiv-ready MyST Markdown formal verification and computational
 
 ## Abstract
 
-Standard Madelung hydrodynamics {cite:p}`madelung1927,bohm1952a,bohm1952b` transforms a scalar Schrödinger wavefunction $\psi = \sqrt{\rho}\,e^{iS/\hbar}$ into an **irrotational, inviscid, compressible** Euler–Korteweg fluid whose velocity $\mathbf{v} = \frac{\hbar}{m}\nabla S$ and Bohmian quantum potential $Q = -\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqrt{\rho}}$ diverge at nodal vortex cores ($\rho \to 0$) and cannot represent continuous vorticity ($\nabla \times \mathbf{v} \ne \mathbf{0}$) or viscous dissipation ($\nu > 0$). We show how lifting the fluid state into our **Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert Quantum Fisher Information Metric (`QFIM`)** architecture ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$ on $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$, `Signals.SatoGrassmannian.DualSchubertQFIM`) unifies **both incompressible and compressible Navier–Stokes / Navier–Stokes–Korteweg (NSK) equations** within a single machine-checked framework in **Lean 4**, **Rust/PyO3**, and **SymPy**.
+Standard Madelung hydrodynamics {cite:p}`madelung1927,bohm1952a,bohm1952b` transforms a scalar Schrödinger wavefunction $\psi = \sqrt{\rho}\,e^{iS/\hbar}$ into an **irrotational, inviscid, compressible** Euler–Korteweg fluid whose velocity $\mathbf{v} = \frac{\hbar}{m}\nabla S$ and Bohmian quantum potential $Q = -\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqrt{\rho}}$ diverge at nodal vortex cores ($\rho \to 0$) and cannot represent continuous vorticity ($\nabla \times \mathbf{v} \ne \mathbf{0}$) or viscous dissipation ($\nu > 0$). We show how lifting the fluid state into our **Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert Quantum Fisher Information Metric (`QFIM`)** architecture ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$ on $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$, `Signals.SatoGrassmannian.SchubertQFIM`) unifies **both incompressible and compressible Navier–Stokes / Navier–Stokes–Korteweg (NSK) equations** within a single machine-checked framework in **Lean 4**, **Rust/PyO3**, and **SymPy**.
 
 Our formalization establishes six principal results:
 
@@ -56,7 +56,7 @@ Our formalization establishes six principal results:
 
 ```{mermaid}
 flowchart TB
-    Q["Three-Channel Plücker–Madelung & Six-Channel Dual-Schubert QFIM\nSignals.SatoGrassmannian.DualSchubertQFIM (F_μν = 4 g^FS_μν)\n(ℏ²/2m) ‖∇Ψ‖² = (1/2)mρ‖v‖² + (ℏ²/8m)‖∇ρ‖²/ρ + (ℏ²/8m)ρ Tr(F_μν)"]
+    Q["Three-Channel Plücker–Madelung & Six-Channel Dual-Schubert QFIM\nSignals.SatoGrassmannian.SchubertQFIM (F_μν = 4 g^FS_μν)\n(ℏ²/2m) ‖∇Ψ‖² = (1/2)mρ‖v‖² + (ℏ²/8m)‖∇ρ‖²/ρ + (ℏ²/8m)ρ Tr(F_μν)"]
 
     PF["PluckerFrame.lean\n• 4×2 1-Jet Stiefel Frame & Klein Quadric Q_4\n• Smooth Schubert Transition Ω₀ ↔ Ω₀₂ across Σ₁={p₀₁=0}\n• 2-Spinor Clebsch Berry Vorticity ω_z ≠ 0\n• Chat Defect #2 Fix: Bateman diag(E-iℏνk², E+iℏνk²)"]
 

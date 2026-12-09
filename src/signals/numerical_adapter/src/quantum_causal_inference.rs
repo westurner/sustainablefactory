@@ -3348,7 +3348,7 @@ fn c4_bump_jet(u: f64, m: usize) -> [f64; 5] {
 }
 
 /// Integration of our Sato Grassmannian PDE solvers (`PlabicGr24Solver`, `PlabicGrKNSolver`,
-/// `AKNS`, `DualSchubertQFIM`) with `QCI-OSID` weak-form `CPQR` recovery, zero-one positroid
+/// `AKNS`, `SchubertQFIM`) with `QCI-OSID` weak-form `CPQR` recovery, zero-one positroid
 /// & `N`-soliton stratification, far-field overflow-proof extrapolation, and 6-channel QCRB.
 #[derive(Clone, Debug)]
 pub struct OsidSatoPdeIntegrationAudit {

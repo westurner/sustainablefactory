@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.Units
@@ -35,6 +36,7 @@ structure InspectionRecord where
   response_nonnegative : 0 ≤ response
 
 /-- The inspection record exposes its nondestructive state invariant. -/
+@[blueprint "lem:nondestructive-inspectionrecord-state-preserved" (title := "nondestructive: InspectionRecord.state_preserved")]
 lemma InspectionRecord.state_preserved (record : InspectionRecord) :
     record.specimenStateAfter = record.specimenStateBefore :=
   record.statePreserved
@@ -48,6 +50,7 @@ structure InSituRemediation where
   stimulusPower_nonnegative : 0 ≤ stimulusPower.watts
 
 /-- The remediation preserves or improves the modeled host integrity. -/
+@[blueprint "lem:nondestructive-insituremediation-integrity-bound" (title := "nondestructive: InSituRemediation.integrity_bound")]
 lemma InSituRemediation.integrity_bound (remediation : InSituRemediation) :
     remediation.hostIntegrityBefore ≤ remediation.hostIntegrityAfter :=
   remediation.integrity_non_decreased
@@ -70,22 +73,26 @@ structure PhaseFingerprint where
   absorbedTargetEnergy_zero : absorbedTargetEnergy.joules = 0
 
 /-- The phase fingerprint is the measured target phase difference. -/
+@[blueprint "lem:nondestructive-phasefingerprint-phase-shift-holds" (title := "nondestructive: PhaseFingerprint.phase_shift_holds")]
 lemma PhaseFingerprint.phase_shift_holds (fingerprint : PhaseFingerprint) :
     fingerprint.phaseShift =
       fingerprint.targetPhaseAfter - fingerprint.targetPhaseBefore :=
   fingerprint.phaseShiftLaw
 
 /-- A phase fingerprint preserves the modeled target energy. -/
+@[blueprint "lem:nondestructive-phasefingerprint-energy-preserved" (title := "nondestructive: PhaseFingerprint.energy_preserved")]
 lemma PhaseFingerprint.energy_preserved (fingerprint : PhaseFingerprint) :
     fingerprint.targetEnergyAfter = fingerprint.targetEnergyBefore :=
   fingerprint.energyPreserved
 
 /-- A phase fingerprint preserves the modeled target polarization. -/
+@[blueprint "lem:nondestructive-phasefingerprint-polarization-preserved" (title := "nondestructive: PhaseFingerprint.polarization_preserved")]
 lemma PhaseFingerprint.polarization_preserved (fingerprint : PhaseFingerprint) :
     fingerprint.polarizationAfter = fingerprint.polarizationBefore :=
   fingerprint.polarizationPreserved
 
 /-- The phase fingerprint has no modeled absorbed target energy. -/
+@[blueprint "lem:nondestructive-phasefingerprint-no-absorbed-target-energy" (title := "nondestructive: PhaseFingerprint.no_absorbed_target_energy")]
 lemma PhaseFingerprint.no_absorbed_target_energy (fingerprint : PhaseFingerprint) :
     fingerprint.absorbedTargetEnergy.joules = 0 :=
   fingerprint.absorbedTargetEnergy_zero
@@ -114,36 +121,42 @@ structure DispersiveReadout (state : Type u) where
   absorbedProbeEnergy_zero : absorbedProbeEnergy.joules = 0
 
 /-- A dispersive readout leaves the signal state unchanged. -/
+@[blueprint "lem:nondestructive-dispersivereadout-signal-preserved" (title := "nondestructive: DispersiveReadout.signal_preserved")]
 lemma DispersiveReadout.signal_preserved
     {state : Type u} (readout : DispersiveReadout state) :
     readout.signalAfter = readout.signalBefore :=
   readout.signalPreserved
 
 /-- A dispersive readout preserves the modeled signal energy. -/
+@[blueprint "lem:nondestructive-dispersivereadout-signal-energy-preserved" (title := "nondestructive: DispersiveReadout.signal_energy_preserved")]
 lemma DispersiveReadout.signal_energy_preserved
     {state : Type u} (readout : DispersiveReadout state) :
     readout.signalEnergyAfter = readout.signalEnergyBefore :=
   readout.signalEnergyPreserved
 
 /-- The dispersive readout has no modeled absorbed signal energy. -/
+@[blueprint "lem:nondestructive-dispersivereadout-no-absorbed-signal-energy" (title := "nondestructive: DispersiveReadout.no_absorbed_signal_energy")]
 lemma DispersiveReadout.no_absorbed_signal_energy
     {state : Type u} (readout : DispersiveReadout state) :
     readout.absorbedSignalEnergy.joules = 0 :=
   readout.absorbedSignalEnergy_zero
 
 /-- The probe phase response follows the supplied dispersive coupling law. -/
+@[blueprint "lem:nondestructive-dispersivereadout-phase-shift-holds" (title := "nondestructive: DispersiveReadout.phase_shift_holds")]
 lemma DispersiveReadout.phase_shift_holds
     {state : Type u} (readout : DispersiveReadout state) :
     readout.probePhaseShift = readout.coupling * readout.signalObservable :=
   readout.probePhaseShiftLaw
 
 /-- The probe phase after readout follows the supplied phase-shift law. -/
+@[blueprint "lem:nondestructive-dispersivereadout-probe-phase-holds" (title := "nondestructive: DispersiveReadout.probe_phase_holds")]
 lemma DispersiveReadout.probe_phase_holds
     {state : Type u} (readout : DispersiveReadout state) :
     readout.probePhaseAfter = readout.probePhaseBefore + readout.probePhaseShift :=
   readout.probePhaseLaw
 
 /-- The dispersive readout has no modeled absorbed probe energy. -/
+@[blueprint "lem:nondestructive-dispersivereadout-no-absorbed-probe-energy" (title := "nondestructive: DispersiveReadout.no_absorbed_probe_energy")]
 lemma DispersiveReadout.no_absorbed_probe_energy
     {state : Type u} (readout : DispersiveReadout state) :
   readout.absorbedProbeEnergy.joules = 0 :=
@@ -156,6 +169,7 @@ structure DispersivePhaseFingerprint (state : Type u) where
   phaseShiftAgreement : fingerprint.phaseShift = readout.probePhaseShift
 
 /-- The combined record exposes agreement between the fingerprint and probe phase. -/
+@[blueprint "lem:nondestructive-dispersivephasefingerprint-phase-shift-agrees" (title := "nondestructive: DispersivePhaseFingerprint.phase_shift_agrees")]
 lemma DispersivePhaseFingerprint.phase_shift_agrees
     {state : Type u} (record : DispersivePhaseFingerprint state) :
     record.fingerprint.phaseShift = record.readout.probePhaseShift :=
@@ -173,11 +187,13 @@ structure CalibrationRecord where
   calibrationLaw : calibrated = multiplier * rawAfter + offset
 
 /-- The raw calibration reading is retained unchanged. -/
+@[blueprint "lem:nondestructive-calibrationrecord-raw-preserved" (title := "nondestructive: CalibrationRecord.raw_preserved")]
 lemma CalibrationRecord.raw_preserved (record : CalibrationRecord) :
     record.rawAfter = record.rawBefore :=
   record.rawPreserved
 
 /-- The calibrated value follows the supplied transformation. -/
+@[blueprint "lem:nondestructive-calibrationrecord-calibration-holds" (title := "nondestructive: CalibrationRecord.calibration_holds")]
 lemma CalibrationRecord.calibration_holds (record : CalibrationRecord) :
   record.calibrated = record.multiplier * record.rawAfter + record.offset :=
   record.calibrationLaw
@@ -192,6 +208,7 @@ structure NonDestructiveRecovery where
   recoveredQuantity_nonnegative : 0 ≤ recoveredQuantity
 
 /-- The recovery process leaves its modeled source state unchanged. -/
+@[blueprint "lem:nondestructive-nondestructiverecovery-source-preserved" (title := "nondestructive: NonDestructiveRecovery.source_preserved")]
 lemma NonDestructiveRecovery.source_preserved
     (recovery : NonDestructiveRecovery) :
     recovery.sourceStateAfter = recovery.sourceStateBefore :=
@@ -216,6 +233,7 @@ structure ReversibleOperation where
   restoreLaw : restoredState = stateBefore
 
 /-- The undo operation restores the original modeled state. -/
+@[blueprint "lem:nondestructive-reversibleoperation-restores-state" (title := "nondestructive: ReversibleOperation.restores_state")]
 lemma ReversibleOperation.restores_state (operation : ReversibleOperation) :
     operation.restoredState = operation.stateBefore :=
   operation.restoreLaw

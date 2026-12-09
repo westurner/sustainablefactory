@@ -1431,7 +1431,7 @@ def naiveScalarBohmNodalCushion (im_sq rho0 : ℝ) : ℝ :=
 
 /-- **Bohmian Nodal-Singularity-Free Nonsingular & Horizonless Core Audit (`qg_eng5_bohmian_nodal_singularity_free_core_audit`)**:
 Formally certifies that **no latent Bohmian nodal singularities** exist in candidate Turner Model `17`'s
-nonsingular/horizonless core or its `Signals.QuantumTrajectories` / `DualSchubertQFIM` quantum-trajectory sector:
+nonsingular/horizonless core or its `Signals.QuantumTrajectories` / `SchubertQFIM` quantum-trajectory sector:
 1. **Explicit Contrast Against Naive Scalar Bohmian Nodal Blowup**: For any $\mathcal{N}_{\mathrm{im}} > 0$
    and any arbitrary ceiling $M > 0$, there exists a small nodal density $\rho_0 > 0$ where
    `naiveScalarBohmNodalCushion im_sq rho0 > M`, proving unregularized scalar Madelung/Bohmian equations

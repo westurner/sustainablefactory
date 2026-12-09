@@ -9304,17 +9304,17 @@ example (x : ℝ) :
     let km : ℝ := Real.sqrt 8
     let δκ : ℝ := (km - kp) / 2
     let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * x))
-    let p : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let p : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((Real.cosh (δκ * x) / r : ℝ) : ℂ)
       else if i = 1 then ((Real.sinh (δκ * x) / r : ℝ) : ℂ)
       else 0)
-    let dp : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let dp : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((-(δκ * Real.sinh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
       else if i = 1 then (((δκ * Real.cosh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
       else 0)
-    Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p dp =
+    Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p dp =
       δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 := by
-  have h := Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+  have h := Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
     (ℏ := 1) (m := 1) (E_abs := 5 / 2) (J₀ := 3 / 2)
     (κ_plus := Real.sqrt 2) (κ_minus := Real.sqrt 8)
     (by norm_num) (by norm_num)
@@ -9409,7 +9409,7 @@ example (Z : Signals.NavierStokes.PluckerFrame.Stiefel4x2)
         Signals.NavierStokes.PluckerFrame.pluckerMinor Z 0 2) =
       Signals.NavierStokes.PluckerFrame.pluckerMinor Z 2 3 /
         Signals.NavierStokes.PluckerFrame.pluckerMinor Z 0 1 ∧
-    Signals.SatoGrassmannian.DualSchubertQFIM.qfim
+    Signals.SatoGrassmannian.SchubertQFIM.qfim
       (Signals.NavierStokes.PluckerFrame.clebschSpinor θ φ₁ φ₂)
       (Signals.NavierStokes.PluckerFrame.clebschSpinorDeriv θ φ₁ φ₂ dθ dφ₁ dφ₂) =
       dθ ^ 2 + Real.sin θ ^ 2 * (dφ₁ - dφ₂) ^ 2 ∧
@@ -10852,7 +10852,7 @@ end WakefieldReactorTests
 
 section MultipartiteAndPenroseZeldovichQTests
 
-example (kBT_ln2 : ℝ) (hkT : 0 < kBT_ln2) :
+example (kBT_ln2 : ℝ) :
     Signals.MultipartiteEntanglement.ckwThreeTangle 1 0 0 = 1 ∧
       Signals.MultipartiteEntanglement.mermin3LocalBound <
         Signals.MultipartiteEntanglement.mermin3GhzValue ∧

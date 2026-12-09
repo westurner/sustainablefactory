@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -5,14 +6,14 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Signals.DDF
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 import Signals.NavierStokes.PluckerFrame
 
 open scoped InnerProductSpace
 
 namespace Signals.NavierStokes.Compressible
 
-open Signals.SatoGrassmannian.DualSchubertQFIM
+open Signals.SatoGrassmannian.SchubertQFIM
 
 /-!
 # Compressible Navier–Stokes & Navier–Stokes–Korteweg via Dual-Schubert QFIM
@@ -61,6 +62,7 @@ noncomputable def compressibleViscousDissipation
    `Φ_visc = (2μ/3)((s11-s22)² + (s22-s33)² + (s33-s11)²) + 4μ(s12² + s13² + s23²) + ζ(s11+s22+s33)²`.
 2. For all `μ ≥ 0, ζ ≥ 0`, viscous dissipation is everywhere nonnegative (`0 ≤ Φ_visc`).
 3. Stokes' hypothesis: `ζ = 0 ↔ lameSecondViscosity μ ζ = -(2/3) μ`. -/
+@[blueprint "the:ns-comp-compressible-viscous-dissipation-nonneg" (title := "ns-comp: compressible_viscous_dissipation_nonneg")]
 theorem compressible_viscous_dissipation_nonneg
     {μ ζ : ℝ} (hμ : 0 ≤ μ) (hζ : 0 ≤ ζ) (s11 s22 s33 s12 s13 s23 : ℝ) :
     compressibleViscousDissipation μ ζ s11 s22 s33 s12 s13 s23 =
@@ -103,6 +105,7 @@ noncomputable def kortewegStressDiv1D (ℏ m ρ ρ_x ρ_xx ρ_xxx : ℝ) : ℝ :
 /-- **Theorem 2.1 (Exact Korteweg Capillary Stress Divergence = Bohmian Quantum Force):**
 For any `m ≠ 0` and `ρ ≠ 0`, the non-conservative Bohmian quantum force `-(ρ / m) ∂_x Q`
 equals the exact conservative divergence `∂_x K_{xx}` of the Korteweg capillary stress tensor. -/
+@[blueprint "the:ns-comp-korteweg-stress-div-eq-quantum-force" (title := "ns-comp: korteweg_stress_div_eq_quantum_force")]
 theorem korteweg_stress_div_eq_quantum_force
     {m ρ : ℝ} (hm : m ≠ 0) (hρ : ρ ≠ 0) (ℏ ρ_x ρ_xx ρ_xxx : ℝ) :
     -(ρ / m) * bohmQuantumPotentialGrad1D ℏ m ρ ρ_x ρ_xx ρ_xxx =
@@ -116,6 +119,7 @@ For any smooth positive density field `ρ : ℝ → ℝ` with `HasDerivAt ρ (ρ
 1. `deriv (Q ∘ ρ) x = bohmQuantumPotentialGrad1D ℏ m (ρ x) (ρ' x) (ρ'' x) (ρ''' x)`;
 2. `deriv (K_{xx} ∘ ρ) x = kortewegStressDiv1D ℏ m (ρ x) (ρ' x) (ρ'' x) (ρ''' x)`;
 3. `-(ρ x / m) * deriv (Q ∘ ρ) x = deriv (K_{xx} ∘ ρ) x` identically. -/
+@[blueprint "the:ns-comp-korteweg-stress-div-eq-quantum-force-calculus" (title := "ns-comp: korteweg_stress_div_eq_quantum_force_calculus")]
 theorem korteweg_stress_div_eq_quantum_force_calculus
     {ℏ m x : ℝ} (hm : m ≠ 0)
     {ρ ρ' ρ'' ρ''' : ℝ → ℝ} (hρ_ne : ρ x ≠ 0)
@@ -169,6 +173,7 @@ noncomputable def bdVelocityMinus (v ν ρ ρ_x : ℝ) : ℝ := v - ν * (ρ_x /
 2. At the quantum kinematic viscosity `ν = ℏ / (2 m)` with `v = (ℏ / m) Im ⟪p, dp⟫`,
    the BD Dual-Schubert kinetic energy plus projective QFIM energy `(ℏ² / (8 m)) ρ QFIM(p, dp)`
    recovers the exact Plücker–Madelung kinetic energy `(ℏ² / (2 m)) ‖dΨ‖²`. -/
+@[blueprint "the:ns-comp-breschdesjardins-dual-schubert-qfim-split" (title := "ns-comp: breschDesjardins_dual_schubert_qfim_split")]
 theorem breschDesjardins_dual_schubert_qfim_split
     {ℏ m ρ dρ : ℝ} (hℏ : 0 < ℏ) (hm : 0 < m) (hρ : 0 < ρ)
     (ν v : ℝ) {p dp : Plucker6} (hp : ‖p‖ = 1) (htang : (⟪p, dp⟫_ℂ).re = 0) :
@@ -199,6 +204,7 @@ theorem breschDesjardins_dual_schubert_qfim_split
 If `τ ≠ 0` obeys the 1D heat equation `τ_t = ν τ_xx` (with spatial derivative `τ_xt = ν τ_xxx`),
 then `v = -2 ν τ_x / τ` obeys the exact 1D nonlinear viscous Burgers equation
 `v_t + v v_x - ν v_xx = 0`. -/
+@[blueprint "the:ns-comp-colehopf-heat-implies-viscous-burgers" (title := "ns-comp: coleHopf_heat_implies_viscous_burgers")]
 theorem coleHopf_heat_implies_viscous_burgers
     {τ : ℝ} (hτ : τ ≠ 0) (ν τ_x τ_xx τ_xxx : ℝ) :
     let τ_t := ν * τ_xx
@@ -219,6 +225,7 @@ noncomputable def burgersTanhShock (c a ν x t : ℝ) : ℝ :=
 /-- **Theorem 4.2 (Exact Moving Viscous Burgers Tanh Shock PDE — Full Calculus Proof):**
 For `ν ≠ 0` and all `(c, a, x, t) ∈ ℝ⁴`, `burgersTanhShock` satisfies the exact nonlinear
 viscous Burgers equation `∂_t v + v ∂_x v = ν ∂_x² v` identically via `deriv` and `iteratedDeriv 2`. -/
+@[blueprint "the:ns-comp-burgers-tanh-shock-solves-pde" (title := "ns-comp: burgers_tanh_shock_solves_pde")]
 theorem burgers_tanh_shock_solves_pde
     {ν : ℝ} (hν : ν ≠ 0) (c a x t : ℝ) :
     let v := burgersTanhShock c a ν x t
@@ -299,6 +306,7 @@ In the underdamped regime `δ² k⁴ / 4 ≤ c_s² k²` with `δ ≥ 0`:
    `ω₊² + i δ k² ω₊ - c_s² k² = 0`;
 2. The attenuation rate satisfies `Im(ω₊) = -(1/2) δ k² ≤ 0` (causal viscous damping);
 3. In the inviscid Euler / superfluid limit `δ = 0`, `ω₊ = |c_s k|` (undamped acoustic speed `c_s`). -/
+@[blueprint "the:ns-comp-stokes-acoustic-attenuation-dispersion" (title := "ns-comp: stokes_acoustic_attenuation_dispersion")]
 theorem stokes_acoustic_attenuation_dispersion
     {c_s δ k : ℝ} (hδ : 0 ≤ δ) (hunder : δ ^ 2 * k ^ 4 / 4 ≤ c_s ^ 2 * k ^ 2) :
     let ω := stokesAcousticOmega c_s δ k
@@ -353,6 +361,7 @@ sound diffusivity `δ ≥ 0` in the underdamped regime `δ² k⁴ / 4 ≤ c_s² 
    `Signals.DDF.standardBogoliubovPhaseVelSq m g₀ ρ₀ ℏ k` squared phase velocity;
 4. Positive Korteweg capillarity (`κ_K > 0`, `k ≠ 0`) strictly increases the underdamped
    stability discriminant over pure Stokes acoustics (`κ_K = 0`). -/
+@[blueprint "the:ns-comp-compressible-nsk-bogoliubov-stokes-dispersion" (title := "ns-comp: compressible_nsk_bogoliubov_stokes_dispersion")]
 theorem compressible_nsk_bogoliubov_stokes_dispersion
     {c_s κ_K δ k : ℝ} (hδ : 0 ≤ δ) (hunder : δ ^ 2 * k ^ 4 / 4 ≤ c_s ^ 2 * k ^ 2 + κ_K * k ^ 4) :
     let ω := bogoliubovStokesOmega c_s κ_K δ k
@@ -414,6 +423,7 @@ the shock-frame mass flux `J = ρ_L (u_L - s) = ρ_R (u_R - s)` is conserved ide
 and lab-frame momentum jump `s (ρ_R u_R - ρ_L u_L) = (ρ_R u_R² + P_R) - (ρ_L u_L² + P_L)`
 is equivalent to shock-frame total momentum-flux balance
 `ρ_R (u_R - s)² + P_R = ρ_L (u_L - s)² + P_L`. -/
+@[blueprint "the:ns-comp-rankine-hugoniot-compressible-jump" (title := "ns-comp: rankine_hugoniot_compressible_jump")]
 theorem rankine_hugoniot_compressible_jump
     {ρ_L ρ_R : ℝ} (hdiff : ρ_R - ρ_L ≠ 0) (u_L u_R P_L P_R : ℝ) :
     let s : ℝ := (ρ_R * u_R - ρ_L * u_L) / (ρ_R - ρ_L)

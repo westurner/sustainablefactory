@@ -1,13 +1,14 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.Matrix.Basic
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 
 open scoped InnerProductSpace Matrix
 
 namespace Signals.NavierStokes.PluckerFrame
 
-open Signals.SatoGrassmannian.DualSchubertQFIM
+open Signals.SatoGrassmannian.SchubertQFIM
 
 /-!
 # Plücker 1-Jet Stiefel Frame, Clebsch Spinor Vorticity, & Bateman Viscous Audit
@@ -53,6 +54,7 @@ def jetFrame (ψ₁ ψ₂ ψ₁t ψ₂t dψ₁ dψ₂ dψ₁t dψ₂t : ℂ) : S
 
 /-- **Theorem 1.1 (Klein Quadric Identity for Any `4 × 2` Frame):**
 The six Plücker minors satisfy `p₀₁ p₂₃ - p₀₂ p₁₃ + p₀₃ p₁₂ = 0` identically. -/
+@[blueprint "the:ns-plucker-stiefel4x2-klein-quadric" (title := "ns-plucker: stiefel4x2_klein_quadric")]
 theorem stiefel4x2_klein_quadric (Z : Stiefel4x2) :
     pluckerMinor Z 0 1 * pluckerMinor Z 2 3 -
     pluckerMinor Z 0 2 * pluckerMinor Z 1 3 +
@@ -63,6 +65,7 @@ theorem stiefel4x2_klein_quadric (Z : Stiefel4x2) :
 /-- **Theorem 1.2 (Madelung `1 / p₀₁²` Denominator Cancellation via Klein Quadric):**
 On the big Schubert cell `Ω₀ = {p₀₁ ≠ 0}`, the quadratic combination
 `(p₀₂ p₁₃ - p₀₃ p₁₂) / p₀₁²` collapses identically to the linear stress ratio `p₂₃ / p₀₁`. -/
+@[blueprint "the:ns-plucker-jetframe-klein-quadric-cancellation" (title := "ns-plucker: jetFrame_klein_quadric_cancellation")]
 theorem jetFrame_klein_quadric_cancellation (Z : Stiefel4x2)
     (h01 : pluckerMinor Z 0 1 ≠ 0) :
     (pluckerMinor Z 0 2 * pluckerMinor Z 1 3 - pluckerMinor Z 0 3 * pluckerMinor Z 1 2) /
@@ -82,6 +85,7 @@ theorem jetFrame_klein_quadric_cancellation (Z : Stiefel4x2)
    `u₁₃ = u₀₃ u₁₂ + u₀₁ u₂₃`.
 3. On the overlap `Ω₀ ∩ Ω₀₂`, the `Ω₀` ratio `p₂₃ / p₀₁` and the `Ω₀₂` ratios satisfy
    the exact smooth rational transition law `(p₂₃ / p₀₂) / (p₀₁ / p₀₂) = p₂₃ / p₀₁`. -/
+@[blueprint "the:ns-plucker-schubert-chart-transition-omega0-to-omega02" (title := "ns-plucker: schubert_chart_transition_omega0_to_omega02")]
 theorem schubert_chart_transition_omega0_to_omega02 (Z : Stiefel4x2)
     (h02 : pluckerMinor Z 0 2 ≠ 0) :
     (pluckerMinor Z 0 1 = 0 →
@@ -139,6 +143,7 @@ For any smooth 2-component Clebsch spinor `ψ̂(θ, φ₁, φ₂)` embedded in `
 2. `⟪ψ̂, ∂_μ ψ̂⟫ = i (cos²(θ/2) dφ₁ + sin²(θ/2) dφ₂)` (purely imaginary tangency);
 3. `g_FS(ψ̂, ∂_μ ψ̂) = (1/4) (dθ² + sin² θ (dφ₁ - dφ₂)²)`;
 4. `QFIM(ψ̂, ∂_μ ψ̂) = 4 g_FS(ψ̂, ∂_μ ψ̂) = dθ² + sin² θ (dφ₁ - dφ₂)²`. -/
+@[blueprint "the:ns-plucker-clebsch-spinor-berry-and-qfim" (title := "ns-plucker: clebsch_spinor_berry_and_qfim")]
 theorem clebsch_spinor_berry_and_qfim (θ φ₁ φ₂ dθ dφ₁ dφ₂ : ℝ) :
     let p := clebschSpinor θ φ₁ φ₂
     let dp := clebschSpinorDeriv θ φ₁ φ₂ dθ dφ₁ dφ₂
@@ -223,6 +228,7 @@ Differentiating `A_μ = cos²(θ/2) ∂_μ φ₁ + sin²(θ/2) ∂_μ φ₂` wit
 (`φ₁_xy = φ₁_yx`, `φ₂_xy = φ₂_yx`) cancels all second-order phase derivatives identically and
 yields the exact continuous vorticity `clebschBerryVorticityZ`:
 `(ℏ / m) (∂_x A_y - ∂_y A_x) = (ℏ / (2 m)) sin θ (∂_x θ ∂_y(φ₂ - φ₁) - ∂_y θ ∂_x(φ₂ - φ₁))`. -/
+@[blueprint "the:ns-plucker-clebsch-berry-curl-eq-vorticityz" (title := "ns-plucker: clebsch_berry_curl_eq_vorticityZ")]
 theorem clebsch_berry_curl_eq_vorticityZ
     (ℏ m θ θ_x θ_y φ₁_x φ₁_y φ₂_x φ₂_y φ₁_xy φ₂_xy : ℝ) :
     let dA_y_dx : ℝ :=
@@ -247,6 +253,7 @@ theorem clebsch_berry_curl_eq_vorticityZ
 Unlike scalar Madelung flow (which is irrotational wherever `ρ > 0`), a smooth Clebsch
 spinor with non-collinear `(∇θ, ∇(φ₂ - φ₁))` carries strictly positive vorticity
 `ω_z = ℏ / (2 m) > 0` at `θ = π/2`. -/
+@[blueprint "the:ns-plucker-clebsch-berry-vorticity-nonzero" (title := "ns-plucker: clebsch_berry_vorticity_nonzero")]
 theorem clebsch_berry_vorticity_nonzero {ℏ m : ℝ} (hℏ : 0 < ℏ) (hm : 0 < m) :
     clebschBerryVorticityZ ℏ m (Real.pi / 2) 1 0 0 1 = ℏ / (2 * m) ∧
     0 < clebschBerryVorticityZ ℏ m (Real.pi / 2) 1 0 0 1 := by
@@ -267,6 +274,7 @@ For any orthonormal `4 × 2` Stiefel frame `Z` (`Z† Z = 1`) and **any** `4 × 
 (Hermitian or non-Hermitian), the Riccati-projected tangent vector `Ż = c • (H Z - Z (Z† H Z))`
 satisfies exact horizontal orthogonality `Z† Ż = 0` and identically preserves the Gram matrix
 `d/dt (Z† Z) = Ż† Z + Z† Ż = 0`. -/
+@[blueprint "the:ns-plucker-riccati-grassmann-projection-orthogonal" (title := "ns-plucker: riccati_grassmann_projection_orthogonal")]
 theorem riccati_grassmann_projection_orthogonal
     (H : Matrix (Fin 4) (Fin 4) ℂ) (Z : Stiefel4x2) (hortho : Zᴴ * Z = 1) (c : ℂ) :
     let dZ : Stiefel4x2 := c • riccatiTangentProj H Z
@@ -305,6 +313,7 @@ def batemanDoubledViscousMatrix (E ℏ ν k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ 
 1. `chatOffdiagViscousMatrix E ℏ ν k` is strictly Hermitian (`H† = H`), NOT dissipative.
 2. Under `i ℏ ∂_t Φ = H_chat Φ`, the total norm rate `d/dt (|ψ|² + |ψ̃|²)` vanishes
    identically for all `ν, k`. -/
+@[blueprint "the:ns-plucker-chat-offdiag-viscous-matrix-is-hermitian" (title := "ns-plucker: chat_offdiag_viscous_matrix_is_hermitian")]
 theorem chat_offdiag_viscous_matrix_is_hermitian (E ℏ ν k : ℝ) :
     (chatOffdiagViscousMatrix E ℏ ν k)ᴴ = chatOffdiagViscousMatrix E ℏ ν k := by
   ext i j
@@ -318,6 +327,7 @@ def twoChannelNormRateScaled (H : Matrix (Fin 2) (Fin 2) ℂ) (ψ ψt : ℂ) : �
   let rhs1 := (-Complex.I) * (H 1 0 * ψ + H 1 1 * ψt)
   2 * (starRingEnd ℂ ψ * rhs0 + starRingEnd ℂ ψt * rhs1).re
 
+@[blueprint "the:ns-plucker-chat-heff-conserves-norm-zero-dissipation" (title := "ns-plucker: chat_heff_conserves_norm_zero_dissipation")]
 theorem chat_heff_conserves_norm_zero_dissipation (E ℏ ν k : ℝ) (ψ ψt : ℂ) :
     twoChannelNormRateScaled (chatOffdiagViscousMatrix E ℏ ν k) ψ ψt = 0 := by
   unfold twoChannelNormRateScaled chatOffdiagViscousMatrix
@@ -334,6 +344,7 @@ Under `i ℏ ∂_t (ψ, ψ̃) = batemanDoubledViscousMatrix(E, ℏ, ν, k) (ψ, 
 2. Dual density grows symmetrically at `+2 ν k² |ψ̃|²`;
 3. The indefinite Bateman / Keldysh bilinear pairing `conj(ψ̃) · ψ` has identically zero
    time derivative (`d/dt (conj(ψ̃) ψ) = 0`), conserving the doubled symplectic inner product. -/
+@[blueprint "the:ns-plucker-bateman-doubled-viscous-pairing-conserved-and-primal-dissipates" (title := "ns-plucker: bateman_doubled_viscous_pairing_conserved_and_primal_dissipates")]
 theorem bateman_doubled_viscous_pairing_conserved_and_primal_dissipates
     {E ℏ ν k : ℝ} (hℏ : 0 < ℏ) (hν : 0 ≤ ν) (ψ ψt : ℂ) :
     let dψ : ℂ := ((-Complex.I) / (ℏ : ℂ)) *

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -5,14 +6,14 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 import Signals.NavierStokes.PluckerFrame
 
 open scoped InnerProductSpace
 
 namespace Signals.NavierStokes.Incompressible
 
-open Signals.SatoGrassmannian.DualSchubertQFIM
+open Signals.SatoGrassmannian.SchubertQFIM
 
 /-!
 # Incompressible Navier–Stokes via Dual-Schubert QFIM (`Ch. 2 = 0`)
@@ -43,6 +44,7 @@ framework:
 For constant fluid density (`dρ = 0`), the Three-Channel Plücker–Madelung–QFIM kinetic
 decomposition loses the scalar osmotic/Fisher channel identically, splitting purely into
 Channel 1 (macroscopic Clebsch velocity) and Channel 3 (projective QFIM spin-tension). -/
+@[blueprint "the:ns-incomp-incompressible-channel2-vanishes" (title := "ns-incomp: incompressible_channel2_vanishes")]
 theorem incompressible_channel2_vanishes
     {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀) {p dp : Plucker6}
     (hp : ‖p‖ = 1) (htang : (⟪p, dp⟫_ℂ).re = 0) :
@@ -55,6 +57,7 @@ theorem incompressible_channel2_vanishes
 Pairing primal velocity (`Ψ₁`) and dual vorticity/shear (`Ψ₂`) at constant densities
 `ρ₁, ρ₂ > 0` (`dρ₁ = dρ₂ = 0`) yields a clean 4-term primal+dual hydrodynamic & QFIM split
 with identically zero osmotic energy. -/
+@[blueprint "the:ns-incomp-incompressible-dual-schubert-energy-enstrophy-split" (title := "ns-incomp: incompressible_dual_schubert_energy_enstrophy_split")]
 theorem incompressible_dual_schubert_energy_enstrophy_split
     {ρ₁ ρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂)
     {p₁ dp₁ p₂ dp₂ : Plucker6}
@@ -124,6 +127,7 @@ For any `ρ₀ ≠ 0` and all `(U₀, ν, k, x, y, t) ∈ ℝ⁶`:
 3. `y`-momentum: `∂_t v + u ∂_x v + v ∂_y v + (1/ρ₀) ∂_y P - ν (∂_x² v + ∂_y² v) = 0`;
 4. Exact vorticity `∂_x v - ∂_y u = taylorGreenVorticity U₀ ν k x y t`;
 5. Exact viscous energy–enstrophy dissipation `dE/dt = -2 ν 𝒵 = -4 ν k² E`. -/
+@[blueprint "the:ns-incomp-taylorgreen2d-solves-incompressible-ns" (title := "ns-incomp: taylorGreen2D_solves_incompressible_ns")]
 theorem taylorGreen2D_solves_incompressible_ns
     {ρ₀ : ℝ} (hρ₀ : ρ₀ ≠ 0) (U₀ ν k x y t : ℝ) :
     let u := taylorGreenU U₀ ν k x y t
@@ -278,6 +282,7 @@ For `ν > 0, t > 0`:
 1. `ω(x, y, t)` satisfies the exact 2D viscous vorticity equation `∂_t ω = ν (∂_x² ω + ∂_y² ω)`.
 2. For `Γ > 0`, peak vorticity at the vortex core `(0, 0)` is strictly positive and finite
    (`ω(0, 0, t) = Γ / (4 π ν t) > 0`), regularizing the singular inviscid point vortex. -/
+@[blueprint "the:ns-incomp-lamboseen2d-vorticity-heat-pde" (title := "ns-incomp: lambOseen2D_vorticity_heat_pde")]
 theorem lambOseen2D_vorticity_heat_pde
     {Γ ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (x y : ℝ) :
     deriv (fun s => lambOseenVorticity Γ ν x y s) t =
@@ -369,6 +374,7 @@ noncomputable def lambOseenAzimuthalVelocity (Γ ν r t : ℝ) : ℝ :=
 /-- **Theorem 3.2 (Lamb–Oseen Cylindrical Curl Recovery `(1/r) ∂_r(r u_θ) = ω(r, 0, t)`):**
 For all `r > 0, ν > 0, t > 0`, the exact radial derivative of circulation `2 π r u_θ(r, t)`
 recovers the Lamb–Oseen Gaussian vorticity `lambOseenVorticity Γ ν r 0 t` via `deriv`. -/
+@[blueprint "the:ns-incomp-lamboseen-velocity-recovers-vorticity" (title := "ns-incomp: lambOseen_velocity_recovers_vorticity")]
 theorem lambOseen_velocity_recovers_vorticity
     {Γ ν r t : ℝ} (hν : 0 < ν) (hr : 0 < r) (ht : 0 < t) :
     (1 / r) * deriv (fun s => s * lambOseenAzimuthalVelocity Γ ν s t) r =
@@ -408,6 +414,7 @@ balance includes the projective QFIM / Landau–Lifshitz spin-tension force
 Consequently, ISF momentum acceleration equals classical incompressible Navier–Stokes
 acceleration if and only if `divF_QFIM = 0` (or the spin-tension force is explicitly
 subtracted in the Clebsch-to-NS projection). -/
+@[blueprint "the:ns-incomp-isf-spin-tension-vs-classical-incompressible-ns" (title := "ns-incomp: isf_spin_tension_vs_classical_incompressible_ns")]
 theorem isf_spin_tension_vs_classical_incompressible_ns
     {ℏ m ρ₀ : ℝ} (hℏ : 0 < ℏ) (hm : 0 < m) (hρ₀ : 0 < ρ₀)
     (gradP_div_rho ν lapV divF_qfim : ℝ) :
@@ -435,6 +442,7 @@ noncomputable def poiseuilleU (G μ h y : ℝ) : ℝ :=
 /-- **Theorem 4.1 (Plane Poiseuille Exact Steady Incompressible Navier–Stokes Solution):**
 For `μ ≠ 0`, `poiseuilleU` satisfies no-slip wall boundary conditions `u(±h) = 0` and exact
 steady viscous-pressure momentum balance `μ ∂_y² u + G = 0`. -/
+@[blueprint "the:ns-incomp-poiseuille-solves-incompressible-ns" (title := "ns-incomp: poiseuille_solves_incompressible_ns")]
 theorem poiseuille_solves_incompressible_ns {μ : ℝ} (hμ : μ ≠ 0) (G h y : ℝ) :
     poiseuilleU G μ h h = 0 ∧
     poiseuilleU G μ h (-h) = 0 ∧
@@ -484,6 +492,7 @@ For any `ρ₀ ≠ 0` and all `(A, B, C, ν, k, x, y, z, t) ∈ ℝ⁹`:
 2. Exact 3D Helmholtz Laplacian `Δ v = -k² v` (all three components);
 3. Exact 3D decaying viscous incompressible Navier–Stokes momentum satisfaction
    `∂_t v + (v · ∇) v + (1/ρ₀) ∇ P - ν Δ v = 0` (all three components). -/
+@[blueprint "the:ns-incomp-beltramiabc-solves-3d-incompressible-ns" (title := "ns-incomp: beltramiABC_solves_3d_incompressible_ns")]
 theorem beltramiABC_solves_3d_incompressible_ns
     {ρ₀ : ℝ} (hρ₀ : ρ₀ ≠ 0) (A B C ν k x y z t : ℝ) :
     let u := abcU A C ν k y z t

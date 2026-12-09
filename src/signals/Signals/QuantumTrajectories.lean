@@ -5,7 +5,7 @@ import Mathlib.Tactic
 import Signals.DDF
 import Signals.DFT
 import Signals.Huygens
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 
 namespace Signals.QuantumTrajectories
 
@@ -1177,7 +1177,7 @@ theorem tequila_quantum_trajectory_mcwf_qng_and_nonlinear_gate_identities
 
 /-! ## Section 9: Resolving Scalar Bohmian Node Blowup and the Sharoglazova–Klaers Evanescent Stall Paradox in $\mathrm{ER}=\mathrm{EPR}$ Wormhole Throat Stability (`E_throat ≤ B_Bohm_QFIM`)
 
-Connects `Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law`,
+Connects `Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law`,
 `three_channel_plucker_madelung_qfim`, and `dual_schubert_six_channel_decomposition` directly to
 the $\mathrm{ER}=\mathrm{EPR}$ Raychaudhuri non-collapse criterion `wormholeNetNullDefocusingFlux`
 (`E_throat ≤ B_Bohm`) in `Signals.DFT` Sections 23 and 25:
@@ -1246,7 +1246,7 @@ def evanescentThroatStoredEnergy (p_in l_throat v_eff : ℝ) : ℝ :=
         ($10 < 12 \le 15$), and persistence of genuine Raychaudhuri collapse above $\mathcal{B}_{\mathrm{Bohm\text{-}QFIM}}$ ($20 > 15$);
     (4) Elimination of stalled-packet throat pile-up ($v \to 0^+$ collapses vs. 3-channel $v_{\mathrm{eff}} = 2$ transits); and
     (5) Blockade-saturated 3-packet non-collapse ($E_3^{\mathrm{sat}} = 12 \le 15 < 16 = E_3^{\mathrm{pair}}$). -/)
-  (proof := /-- Invoke \texttt{Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova\_klaers\_evanescent\_speed\_law}
+  (proof := /-- Invoke \texttt{Signals.SatoGrassmannian.SchubertQFIM.sharoglazova\_klaers\_evanescent\_speed\_law}
     at $x = 0$, quotient bounds over $(1 + w_{\mathrm{hs\_sq}} + \det_w^2)^2 \ge 1$, positivity, and \texttt{norm\_num}. -/)]
 theorem er_epr_wormhole_bohm_blowup_and_sharoglazova_klaers_qfim_cushion_identities
     (hbar mass e_abs j0 kappa_plus kappa_minus im_sq w_hs_sq det_w
@@ -1278,7 +1278,7 @@ theorem er_epr_wormhole_bohm_blowup_and_sharoglazova_klaers_qfim_cushion_identit
       Signals.DFT.wormholeNetNullDefocusingFlux (saturatedBlockadeThreeBodyEnergy 4) 15 ≤ 0 ∧
       0 < Signals.DFT.wormholeNetNullDefocusingFlux (pairwiseMcGuireThreeBodyEnergy 4) 15 := by
   have h_sk :=
-    Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+    Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
       hhbar hmass hkp hkm 0
   have h_sk0 :
       (hbar / mass) ^ 2 *
@@ -1288,7 +1288,7 @@ theorem er_epr_wormhole_bohm_blowup_and_sharoglazova_klaers_qfim_cushion_identit
     have hg := h_sk.2.2.1
     have hi := h_sk.2.1
     rw [hi, Complex.zero_im, zero_pow two_ne_zero, zero_add,
-      Signals.SatoGrassmannian.DualSchubertQFIM.qfim_eq_four_fubiniStudy, hg] at h4
+      Signals.SatoGrassmannian.SchubertQFIM.qfim_eq_four_fubiniStudy, hg] at h4
     simp only [mul_zero, Real.exp_zero, Real.cosh_zero, Real.tanh_zero,
       mul_one, add_zero, one_pow, div_one, sub_zero] at h4
     linear_combination h4

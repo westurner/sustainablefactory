@@ -7,7 +7,7 @@ import Signals.DFT
 import Signals.Huygens
 import Signals.QuantumTrajectories
 import Signals.SatoGrassmannian.AKNS
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 import Signals.SatoGrassmannian.HirotaKP
 import Signals.Scattering
 
@@ -42,7 +42,7 @@ nanoscale, and interferometric generalizations across:
      `keldyshBarrierDecayKappaSq`, and `keldyshTunnelingWidth`: reduces identically to Einstein's
      formula at $n = 1, s = 0, U_p = 0$, and bridges directly to Three-Channel Plücker–Madelung–QFIM
      tunneling (`Signals.QuantumTrajectories.evanescentOsmoticSpeed`,
-     `Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law`), proving
+     `Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law`), proving
      $100\%$ relative error in standard Bohmian velocity ($v_{\mathrm{Bohm}} = 0$) vs. $0\%$ error
      in the Plücker–Madelung–QFIM model!
 5. **AKNS Focusing NLS Driver Solitons, Defocusing GPE Surface Kinks, & Two-Pathway `Gr_C(2,4)` / `QFIM` Interference**:
@@ -220,11 +220,11 @@ theorem photoelectric_unified_qci_gxc_twistor_akns_qfim_identities
     let dκ := (km - kp) / 2
     let κbar := (km + kp) / 2
     let r_c := Real.sqrt (Real.cosh (2 * dκ * x))
-    let p_vec : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let p_vec : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((Real.cosh (dκ * x) / r_c : ℝ) : ℂ)
       else if i = 1 then ((Real.sinh (dκ * x) / r_c : ℝ) : ℂ)
       else 0)
-    let dp_vec : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let dp_vec : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((-(dκ * Real.sinh (dκ * x)) / (r_c * Real.cosh (2 * dκ * x)) : ℝ) : ℂ)
       else if i = 1 then (((dκ * Real.cosh (dκ * x)) / (r_c * Real.cosh (2 * dκ * x)) : ℝ) : ℂ)
       else 0)
@@ -261,7 +261,7 @@ theorem photoelectric_unified_qci_gxc_twistor_akns_qfim_identities
         (2 * phi_w / mass_e) = 0 ∧
       (hbar / mass_e) ^ 2 *
           ((⟪p_vec, dp_vec⟫_ℂ).im ^ 2 + (dρ_c / (2 * ρ_c)) ^ 2 +
-            Signals.SatoGrassmannian.DualSchubertQFIM.qfim p_vec dp_vec / 4) =
+            Signals.SatoGrassmannian.SchubertQFIM.qfim p_vec dp_vec / 4) =
         (2 / mass_e) * (phi_w - hbar * j0 * Real.tanh (2 * dκ * x))) ∧
     (Complex.I * deriv (fun s => Signals.SatoGrassmannian.AKNS.brightSoliton amp x s) t +
         iteratedDeriv 2 (fun r => Signals.SatoGrassmannian.AKNS.brightSoliton amp r t) x +
@@ -327,7 +327,7 @@ theorem photoelectric_unified_qci_gxc_twistor_akns_qfim_identities
       Signals.QuantumTrajectories.standardBohmEvanescentVelocity
     rw [zero_sub, abs_neg, abs_of_pos h_vosm_pos, div_self h_vosm_pos.ne']
   have h_sk :=
-    Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+    Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
       (ℏ := hbar) (m := mass_e) (E_abs := phi_w) (J₀ := j0)
       (κ_plus := kp) (κ_minus := km) hhbar hme
       (by

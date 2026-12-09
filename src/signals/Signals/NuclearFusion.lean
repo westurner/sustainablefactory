@@ -5,7 +5,7 @@ import Mathlib.Tactic
 import Signals.MHD
 import Signals.QuantumCausalInference
 import Signals.QuantumTrajectories
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 import Signals.SatoGrassmannian.PDESolver
 import Signals.Scattering
 import Signals.YangMillsHiggsCPT
@@ -511,7 +511,7 @@ Certifies:
    guaranteeing zero unphysical plasma-density blow-up during colliding FRC plasmoid waves.
 2. Transverse wavevector $k_y \ne 0$ strictly increases the KP-II plasma dispersion frequency above
    the 1D KdV limit ($k_y = 0$) for $k_x > 0$.
-3. Coupling to `Signals.SatoGrassmannian.DualSchubertQFIM`: $F_Q(p, v) = 4\,g_{\mathrm{FS}}(p, v) \ge 0$
+3. Coupling to `Signals.SatoGrassmannian.SchubertQFIM`: $F_Q(p, v) = 4\,g_{\mathrm{FS}}(p, v) \ge 0$
    for any unit Plücker state $\|p\| = 1$, and doubling the number of interferometric probe shots
    halves the QCRB variance floor (`qfimPlasmaDiagnosticVarianceFloor (2*M) g = (1/2) * ...`).
 4. For aneutronic non-thermal plasmas ($0 < T_e < T_i$), electron-temperature decoupling strictly
@@ -520,30 +520,30 @@ Certifies:
 @[blueprint "thm:signals-nuclear-sato-kp2-fusion-qfim-and-nonthermal"
   (title := "Sato Grassmannian N-soliton KP-II fusion plasma positivity, Dual-Schubert QFIM QCRB, and non-thermal T_i > T_e bremsstrahlung suppression")
   (statement := /-- Bridges `Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau_pos_and_y_invariant`
-    and `DualSchubertQFIM.qfim_eq_four_fubiniStudy` into applied FRC plasma modeling, proving
+    and `SchubertQFIM.qfim_eq_four_fubiniStudy` into applied FRC plasma modeling, proving
     global non-singularity of $N$-soliton plasma waves, transverse KP-II dispersion shift,
     QCRB shot scaling, and strict $\sqrt{T_e/T_i} < 1$ bremsstrahlung suppression. -/)]
 theorem sato_kp2_fusion_plasma_qfim_and_nonthermal_identities
     {N : ℕ} (k δ : Fin N → ℝ) (x y t kx ky mShots tElectron tIon : ℝ)
-    (p v : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6)
+    (p v : Signals.SatoGrassmannian.SchubertQFIM.Plucker6)
     (hp : ‖p‖ = 1)
     (hkx : 0 < kx) (hky : ky ≠ 0)
-    (hm : 0 < mShots) (hgPos : 0 < Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p v)
+    (hm : 0 < mShots) (hgPos : 0 < Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p v)
     (hTe : 0 < tElectron) (hTeLtTi : tElectron < tIon) :
     (0 < (Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k δ (x : ℂ) (y : ℂ) (t : ℂ)).re ∧
       Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau k δ (x : ℂ) (y : ℂ) (t : ℂ) ≠ 0) ∧
     kp2PlasmaDispersionFreq kx 0 < kp2PlasmaDispersionFreq kx ky ∧
-    Signals.SatoGrassmannian.DualSchubertQFIM.qfim p v =
-      4 * Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p v ∧
-    0 ≤ Signals.SatoGrassmannian.DualSchubertQFIM.qfim p v ∧
+    Signals.SatoGrassmannian.SchubertQFIM.qfim p v =
+      4 * Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p v ∧
+    0 ≤ Signals.SatoGrassmannian.SchubertQFIM.qfim p v ∧
     qfimPlasmaDiagnosticVarianceFloor (2 * mShots)
-        (Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p v) =
+        (Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p v) =
       (1 / 2) * qfimPlasmaDiagnosticVarianceFloor mShots
-        (Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p v) ∧
+        (Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p v) ∧
     nonThermalBremsstrahlungSuppression tElectron tIon < 1 := by
   have hTau := (Signals.SatoGrassmannian.PDESolver.kdvNSolitonTau_pos_and_y_invariant k δ).1 x y t
-  have hFS := Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy_nonneg hp v
-  have hQfim := Signals.SatoGrassmannian.DualSchubertQFIM.qfim_eq_four_fubiniStudy p v
+  have hFS := Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy_nonneg hp v
+  have hQfim := Signals.SatoGrassmannian.SchubertQFIM.qfim_eq_four_fubiniStudy p v
   refine ⟨hTau, ?_, hQfim, ?_, ?_, ?_⟩
   · unfold kp2PlasmaDispersionFreq
     have hkySq : 0 < ky ^ 2 := sq_pos_of_ne_zero hky
@@ -554,7 +554,7 @@ theorem sato_kp2_fusion_plasma_qfim_and_nonthermal_identities
   · rw [hQfim]; linarith
   · unfold qfimPlasmaDiagnosticVarianceFloor
     have hm_ne : mShots ≠ 0 := ne_of_gt hm
-    have hg_ne : Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p v ≠ 0 := ne_of_gt hgPos
+    have hg_ne : Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p v ≠ 0 := ne_of_gt hgPos
     field_simp [hm_ne, hg_ne]
   · unfold nonThermalBremsstrahlungSuppression
     have hTi : 0 < tIon := by linarith

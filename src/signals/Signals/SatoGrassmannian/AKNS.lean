@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -33,6 +34,7 @@ noncomputable def hardyPlus2 : Submodule ℂ HCircle2 where
 /-- Negative frequency subspace `H₋⁽²⁾ = (H₊⁽²⁾)ᗮ = H₋ × H₋`. -/
 noncomputable def hardyMinus2 : Submodule ℂ HCircle2 := hardyPlus2ᗮ
 
+@[blueprint "lem:sato-akns-mem-hardyminus2-iff" (title := "sato-akns: mem_hardyMinus2_iff")]
 lemma mem_hardyMinus2_iff (v : HCircle2) :
     v ∈ hardyMinus2 ↔ v.ofLp.1 ∈ hardyMinus ∧ v.ofLp.2 ∈ hardyMinus := by
   constructor
@@ -186,6 +188,7 @@ noncomputable def aknsFlowGLRes (t : KPTime) : GLRes aknsPolarization :=
     rw [hPM_eq]
     exact (((kpFlow t).2.1.comp_clm π₁).clm_comp j₁).add (((kpFlow (-t)).2.1.comp_clm π₂).clm_comp j₂)⟩
 
+@[blueprint "the:sato-akns-glresindex-aknsflow" (title := "sato-akns: glResIndex_aknsFlow")]
 theorem glResIndex_aknsFlow (t : KPTime) :
     glResIndex aknsPolarization (aknsFlowGLRes t) = 0 := by
   let ePlus2 : aknsPolarization.HPlus ≃L[ℂ] aknsPolarization.HPlus :=
@@ -222,6 +225,7 @@ def aknsV (q q_x r r_x lam : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
 `U_t - V_x + U V - V U = 0` holds for all spectral parameters `λ ∈ ℂ` if and only if
 `(q, r)` solves the coupled AKNS / 1D cubic NLS hierarchy:
 `i q_t + q_{xx} - 2 q² r = 0` and `-i r_t + r_{xx} - 2 r² q = 0`. -/
+@[blueprint "the:sato-akns-akns-zero-curvature-iff" (title := "sato-akns: akns_zero_curvature_iff")]
 theorem akns_zero_curvature_iff (q q_x q_xx q_t r r_x r_xx r_t : ℂ) :
     let Ut : Matrix (Fin 2) (Fin 2) ℂ := !![0, q_t; r_t, 0]
     let Vx : ℂ → Matrix (Fin 2) (Fin 2) ℂ := fun lam =>
@@ -267,6 +271,7 @@ noncomputable def darkSoliton (A x t : ℝ) : ℂ :=
 
 /-- **Theorem 2.4 (Focusing 1D Cubic NLS Bright Soliton):**
 `i q_t + q_{xx} + 2 |q|² q = 0` identically for all `A, x, t ∈ ℝ`. -/
+@[blueprint "the:sato-akns-brightsoliton-nls-pde" (title := "sato-akns: brightSoliton_nls_pde")]
 theorem brightSoliton_nls_pde (A x t : ℝ) :
     Complex.I * deriv (fun s => brightSoliton A x s) t +
     iteratedDeriv 2 (fun r => brightSoliton A r t) x +
@@ -343,6 +348,7 @@ theorem brightSoliton_nls_pde (A x t : ℝ) :
 
 /-- **Theorem 2.5 (Defocusing 1D Cubic NLS / 1D GPE Dark Soliton):**
 `i q_t + q_{xx} - 2 |q|² q = 0` identically for all `A, x, t ∈ ℝ`. -/
+@[blueprint "the:sato-akns-darksoliton-gpe-pde" (title := "sato-akns: darkSoliton_gpe_pde")]
 theorem darkSoliton_gpe_pde (A x t : ℝ) :
     Complex.I * deriv (fun s => darkSoliton A x s) t +
     iteratedDeriv 2 (fun r => darkSoliton A r t) x -

@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 open scoped InnerProductSpace BigOperators
 
-namespace Signals.SatoGrassmannian.DualSchubertQFIM
+namespace Signals.SatoGrassmannian.SchubertQFIM
 
 /-- Ambient 6D complex Plücker space `ℂ⁶ ≅ ⋀² ℂ⁴` containing the Klein quadric `𝒬₄ ≅ Gr_ℂ(2, 4)`. -/
 abbrev Plucker6 := EuclideanSpace ℂ (Fin 6)
@@ -262,4 +262,4 @@ theorem sharoglazova_klaers_evanescent_speed_law
   rw [hinner_sum, hsum_sq, hprod]
   field_simp [hℏ.ne', hm.ne']
 
-end Signals.SatoGrassmannian.DualSchubertQFIM
+end Signals.SatoGrassmannian.SchubertQFIM

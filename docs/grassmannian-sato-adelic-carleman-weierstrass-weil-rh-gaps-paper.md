@@ -166,8 +166,8 @@ To unify our existing finite `Signals.RiemannSpectral` library with the new infi
 | `finiteDiagonalSymmetricOp` | `finiteDiagonalOperator_symmetric` | `RHGaps.SymmetricOp`, `katoRellich_closure` | Finite real diagonal spectra promote to everywhere-defined `SymmetricOp` on $\mathbb{C}^n$ |
 | `celestialChiralCasimir_and_cayley_critical_line_equiv` | `celestialChiralCasimir_im_eq_zero_iff_critical_line` | `RHGaps.cayley` | For $\gamma \ne 0$, $\operatorname{Im}(h(h-1)) = 0 \iff \|1 - 1/\rho\|^2 = 1 \iff \sigma_{\mathrm{dev}} = 0$ |
 | `det3_critical_line_and_li_cayley_bridge` | `liTransformModulusSq_eq_one_iff_critical_line` | `CarlemanWeierstrass.det3Diag_mul_anomaly` | Critical-line $\det_3 \ne 0$ and $\ell^3$ multiplicative anomaly paired with unit-circle Li positivity |
-| `weil_infinite_real_vs_evanescent_qfim_bridge` | `finiteDiagonalOperator_symmetric` | `WeilGaussianL1.weilInfiniteSum_nonneg_of_allRealZeros`, `DualSchubertQFIM` | Real-axis infinite Weil positivity paired with Sharoglazova–Klaers evanescent speed law |
-| `weil_infinite_gaussianCombo_strip_vs_evanescent_qfim_bridge` | `finiteDiagonalOperator_symmetric` | `WeilGaussianL1.weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros`, `DualSchubertQFIM` | Automatic strip sub-Gaussian Weil positivity (`gaussianCombo`, no `hSumm`) paired with evanescent QFIM |
+| `weil_infinite_real_vs_evanescent_qfim_bridge` | `finiteDiagonalOperator_symmetric` | `WeilGaussianL1.weilInfiniteSum_nonneg_of_allRealZeros`, `SchubertQFIM` | Real-axis infinite Weil positivity paired with Sharoglazova–Klaers evanescent speed law |
+| `weil_infinite_gaussianCombo_strip_vs_evanescent_qfim_bridge` | `finiteDiagonalOperator_symmetric` | `WeilGaussianL1.weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros`, `SchubertQFIM` | Automatic strip sub-Gaussian Weil positivity (`gaussianCombo`, no `hSumm`) paired with evanescent QFIM |
 
 ---
 

@@ -3299,12 +3299,12 @@ def osidSatoKdv1SolitonGalileanKernel (alpha c_wave u_x : ℝ) : ℝ :=
   alpha * (c_wave * u_x) - (alpha * c_wave) * u_x
 
 /-- Combined forward + dual-Schubert 6-channel Quantum Fisher Information Metric
-(`Signals.SatoGrassmannian.DualSchubertQFIM`: `F_Q = 4 g_FS_fwd + 4 g_FS_dual`). -/
+(`Signals.SatoGrassmannian.SchubertQFIM`: `F_Q = 4 g_FS_fwd + 4 g_FS_dual`). -/
 def osidSatoDualSchubertTotalQfim (g_fs_fwd g_fs_dual : ℝ) : ℝ :=
   osidQfimFromFubiniStudy g_fs_fwd + osidQfimFromFubiniStudy g_fs_dual
 
 /-- **Master Theorem 11.3 (Sato Grassmannian $\mathrm{Gr}_{\ge 0}(2,4)$ Positroid Zero-One Dichotomy, AKNS Focusing/Defocusing Sign Separation, & 6-Channel Dual-Schubert QCRB Conditioning)**:
-Bridges `Signals.SatoGrassmannian` (`PlabicGr24Solver`, `AKNS`, `DualSchubertQFIM`) to `QCI-OSID`:
+Bridges `Signals.SatoGrassmannian` (`PlabicGr24Solver`, `AKNS`, `SchubertQFIM`) to `QCI-OSID`:
 1. **KP-II Top-Cell Positroid Recovery**: Normalized weak-form KP-II coefficients
    `(-1/4, -3/4, -3/4)` satisfy
    `4 * osidSatoKp2WeakOperatorCombination u_xt u_xxxx u2_xx u_yy (-1/4) (-3/4) (-3/4) = 4 * u_xt - u_xxxx - 3 * u2_xx - 3 * u_yy`,

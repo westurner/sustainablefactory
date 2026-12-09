@@ -8,7 +8,7 @@ description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2, and Python/
 
 - **Author:** Wes Turner
 - **Formal Verification & Simulation Artifacts:**
-  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`, `multi_sector_three_m_channel_qfim_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_g_shp_osid_identities`), `src/signals/Signals/Pending.lean` (`GShpOsidSimulatorsPendingBoundary`), `src/signals/Signals/QuantumTrajectories.lean`
+  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/SchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`, `multi_sector_three_m_channel_qfim_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_g_shp_osid_identities`), `src/signals/Signals/Pending.lean` (`GShpOsidSimulatorsPendingBoundary`), `src/signals/Signals/QuantumTrajectories.lean`
   - **Rust / WASM / PyO3 & WebGL2 Shaders:** `src/signals/numerical_adapter/src/fusion_reactor_3d.rs`, `src/signals/numerical_adapter/src/wakefield_reactor.rs`, `src/signals/numerical_adapter/src/welding_3d.rs`, `src/signals/numerical_adapter/src/shaders/{fusion_reactor_3d,wakefield_plasma,welding_thermal_splat}.{vert,frag}.glsl`, `src/signals/numerical_adapter/src/lib.rs`
   - **Python / SymPy:** `sustainablefactory/fusion_reactor_3d.py`, `sustainablefactory/wakefield_reactor.py`, `tests/test_fusion_reactor_3d.py`, `tests/test_wakefield_reactor.py`
 - **Companion Papers & Plans:**
@@ -34,7 +34,7 @@ We establish machine-checked Lean 4 theorems (`3,754` Lake jobs, zero `sorry`), 
 
 ## 1. Mathematical Foundation: 3-, 6-, and 9-Channel Orthogonal Plücker–Madelung–QFIM Decompositions
 
-For any smooth Plücker spinor $\Psi = \sqrt{\rho}\,\hat{p} \in \mathbb{C}^6 \supset \mathcal{Q}_4 \cong \mathrm{Gr}_{\mathbb{C}}(2,4)$ with $\rho > 0$, $\|\hat{p}\| = 1$, and unit-norm tangency $\operatorname{Re}\langle\hat{p}, d\hat{p}\rangle = 0$, the exact **3-Channel Plücker–Madelung–QFIM** identity (`Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim`) splits the kinetic norm orthogonally into three nonnegative terms:
+For any smooth Plücker spinor $\Psi = \sqrt{\rho}\,\hat{p} \in \mathbb{C}^6 \supset \mathcal{Q}_4 \cong \mathrm{Gr}_{\mathbb{C}}(2,4)$ with $\rho > 0$, $\|\hat{p}\| = 1$, and unit-norm tangency $\operatorname{Re}\langle\hat{p}, d\hat{p}\rangle = 0$, the exact **3-Channel Plücker–Madelung–QFIM** identity (`Signals.SatoGrassmannian.SchubertQFIM.three_channel_plucker_madelung_qfim`) splits the kinetic norm orthogonally into three nonnegative terms:
 
 $$
 \|d\Psi\|^2 = \underbrace{\rho\,(\operatorname{Im}\langle\hat{p}, d\hat{p}\rangle)^2}_{\text{Ch. 1: Phase / Weak-Value Flow}} + \underbrace{\frac{(d\rho)^2}{4\rho}}_{\text{Ch. 2: Density-Fisher / Osmotic}} + \underbrace{\rho\,\frac{F(\hat{p}, d\hat{p})}{4}}_{\text{Ch. 3: Projective QFIM } (F = 4 g^{\mathrm{FS}})}.
@@ -46,7 +46,7 @@ $$
 \sum_{a=1}^m \|d\Psi_a\|^2 = \sum_{a=1}^m \rho_a\,(\operatorname{Im}\langle\hat{p}_a, d\hat{p}_a\rangle)^2 + \sum_{a=1}^m \frac{(d\rho_a)^2}{4\rho_a} + \sum_{a=1}^m \rho_a\,\frac{F(\hat{p}_a, d\hat{p}_a)}{4},
 $$
 
-proved for $m = 2$ in `dual_schubert_six_channel_decomposition` (6 channels), for $m = 3$ in `triple_schubert_nine_channel_decomposition` (9 channels), and for arbitrary $m \in \mathbb{N}$ in `multi_sector_three_m_channel_qfim_decomposition` (`DualSchubertQFIM.lean`), and audited numerically to `0.0` closure error in `evaluate_triple_schubert_9channel_qfim` (`wakefield_reactor.rs`).
+proved for $m = 2$ in `dual_schubert_six_channel_decomposition` (6 channels), for $m = 3$ in `triple_schubert_nine_channel_decomposition` (9 channels), and for arbitrary $m \in \mathbb{N}$ in `multi_sector_three_m_channel_qfim_decomposition` (`SchubertQFIM.lean`), and audited numerically to `0.0` closure error in `evaluate_triple_schubert_9channel_qfim` (`wakefield_reactor.rs`).
 
 ---
 
@@ -151,7 +151,7 @@ Every theorem, numerical residual, PyO3 binding, and symbolic proof reported in 
 
 ```bash
 cd src/signals && lake build \
-  Signals.SatoGrassmannian.DualSchubertQFIM \
+  Signals.SatoGrassmannian.SchubertQFIM \
   Signals.QuantumTrajectories \
   Signals.NuclearFusion \
   Signals.WakefieldReactor \
@@ -159,10 +159,10 @@ cd src/signals && lake build \
 ```
 
 Key machine-checked theorems verified by this build:
-- `Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim`
-- `Signals.SatoGrassmannian.DualSchubertQFIM.dual_schubert_six_channel_decomposition`
-- `Signals.SatoGrassmannian.DualSchubertQFIM.triple_schubert_nine_channel_decomposition`
-- `Signals.SatoGrassmannian.DualSchubertQFIM.multi_sector_three_m_channel_qfim_decomposition`
+- `Signals.SatoGrassmannian.SchubertQFIM.three_channel_plucker_madelung_qfim`
+- `Signals.SatoGrassmannian.SchubertQFIM.dual_schubert_six_channel_decomposition`
+- `Signals.SatoGrassmannian.SchubertQFIM.triple_schubert_nine_channel_decomposition`
+- `Signals.SatoGrassmannian.SchubertQFIM.multi_sector_three_m_channel_qfim_decomposition`
 - `Signals.NuclearFusion.frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities` (`FCR-11`, `FCR-12`)
 - `Signals.NuclearFusion.quantum_trajectories_fusion_wakefield_integration_identities` (`QTF-01` – `QTF-04`)
 - `Signals.WakefieldReactor.breit_wigner_resonance_and_betatron_identities` (`WKF-07`, `WKF-08`)

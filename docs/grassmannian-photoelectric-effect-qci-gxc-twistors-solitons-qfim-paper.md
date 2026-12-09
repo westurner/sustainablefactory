@@ -192,7 +192,7 @@ $$
 v_{\mathrm{Bohm}} = \frac{\hbar}{m_e}\partial_x S = 0 \qquad (\mathbf{100\%}\text{ relative error against osmotic/experimental barrier speeds!}).
 $$
 
-Our recent Sato–Dual-Schubert-QFIM work ([Sato Grassmannian Paper](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md); [Quantum Trajectories Paper](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md); `Signals.SatoGrassmannian.DualSchubertQFIM`) resolves this completely using the **Three-Channel Plücker–Madelung–QFIM kinetic identity** ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$):
+Our recent Sato–Dual-Schubert-QFIM work ([Sato Grassmannian Paper](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md); [Quantum Trajectories Paper](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md); `Signals.SatoGrassmannian.SchubertQFIM`) resolves this completely using the **Three-Channel Plücker–Madelung–QFIM kinetic identity** ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$):
 
 $$
 \frac{\hbar^2}{2 m_e}\|\partial_x\Psi\|^2 =
@@ -208,7 +208,7 @@ v_{\mathrm{osm}} = \frac{\hbar}{2 m_e}\left|\frac{\partial_x\rho}{\rho}\right| =
 \gamma_K = \frac{\omega\,\hbar\,\kappa}{e E_0} = \omega\,\tau_K,
 $$
 
-yielding **`0%` relative error** (`relativePredictiveError (pluckerThreeChannelSpeedSq 0 v_osm 0) (2*phi_w/m_e) = 0`) and proving that the Keldysh tunneling time $\tau_K = \gamma_K/\omega = x_{\mathrm{turn}} / (v_{\mathrm{osm}}/2)$ is literally set by the Channel-2 osmotic wavenumber $\kappa$! Moreover, when two evanescent modes couple with amplitude $J_0$ (as in the Sharoglazova–Klaers coupled-waveguide experiment {cite:p}`sharoglazova_energyspeed_2025`), **Theorem 4.3** (`sharoglazova_klaers_evanescent_speed_law` in `DualSchubertQFIM.lean`, proved inside `Signals.Photoelectric`) shows that Channel 2 and Channel 3 (`QFIM = 4 g_FS`) combine smoothly to yield:
+yielding **`0%` relative error** (`relativePredictiveError (pluckerThreeChannelSpeedSq 0 v_osm 0) (2*phi_w/m_e) = 0`) and proving that the Keldysh tunneling time $\tau_K = \gamma_K/\omega = x_{\mathrm{turn}} / (v_{\mathrm{osm}}/2)$ is literally set by the Channel-2 osmotic wavenumber $\kappa$! Moreover, when two evanescent modes couple with amplitude $J_0$ (as in the Sharoglazova–Klaers coupled-waveguide experiment {cite:p}`sharoglazova_energyspeed_2025`), **Theorem 4.3** (`sharoglazova_klaers_evanescent_speed_law` in `SchubertQFIM.lean`, proved inside `Signals.Photoelectric`) shows that Channel 2 and Channel 3 (`QFIM = 4 g_FS`) combine smoothly to yield:
 
 $$
 v_{\mathrm{eff}}^2(x) = \left(\frac{\hbar}{m_e}\right)^2\left[0 + \left(\frac{\partial_x\rho}{2\rho}\right)^2 + \frac{F_{xx}}{4}\right] = \frac{2}{m_e}\bigl(\Phi_W - \hbar J_0\tanh(2\delta\kappa\,x)\bigr).
