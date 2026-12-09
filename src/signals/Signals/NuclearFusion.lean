@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import Signals.MHD
 import Signals.QuantumCausalInference
+import Signals.QuantumTrajectories
 import Signals.SatoGrassmannian.DualSchubertQFIM
 import Signals.SatoGrassmannian.PDESolver
 import Signals.Scattering
@@ -1136,6 +1137,86 @@ theorem frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities
     exact div_lt_div_of_pos_left hNum hDen1 hDenLt
   · unfold reactorEngineeringGain
     constructor <;> intro h <;> linarith
+
+/-! ## Section 15: Integration with `Signals.QuantumTrajectories` (`QTF-01` – `QTF-04`) -/
+
+/-- Sub-barrier Coulomb Gamow evanescent wavenumber $\kappa(r) = \sqrt{2\mu (V_C - E)} / \hbar$
+bridging Sharoglazova et al. (*Nature* 2025) Channel 2 osmotic speed to nuclear fusion tunneling. -/
+def gamowCoulombBarrierKappa (hbar mu vCoulomb eKin : ℝ) : ℝ :=
+  Real.sqrt (2 * mu * (vCoulomb - eKin)) / hbar
+
+/-- ENZ ITO vs. thermal optical rise-time compression gain $\tau_{\mathrm{thermal}} / \tau_{\mathrm{ENZ}}$
+for ultrafast LWFA wakefield driver chirping (Tirole et al., *Nat. Phys.* 2023). -/
+def enzDriverRiseCompression (tauThermal tauEnz : ℝ) : ℝ :=
+  tauThermal / tauEnz
+
+/-- **Quantum Trajectories $\leftrightarrow$ 3D Fusion & Wakefield Integration Theorem (`QTF-01` – `QTF-04`)**:
+Directly bridges `Signals.QuantumTrajectories` into `Signals.NuclearFusion` and `WakefieldReactor`:
+1. **`QTF-01` (Channel 2 Evanescent Osmotic Gamow Tunneling, Sharoglazova et al. 2025)**:
+   Under a repulsive Coulomb barrier ($V_C > E$), Channel 2 `evanescentOsmoticSpeed` satisfies
+   $(v_{\mathrm{osm}}^{\mathrm{Gamow}})^2 = \frac{2(V_C - E)}{\mu} > 0$, matching
+   `mirrorSymmetricEnergySpeedSq` identically and strictly replacing the singular standard Bohmian $v_S = 0$.
+2. **`QTF-02` (Channel 3 Spin-Polarized Fuel Homodyne Meridian Lock, Murch 2013 / Roch 2014 $\leftrightarrow$ `FCR-09`)**:
+   At $\phi_{\mathrm{LO}} = \pi/2$, `homodyneEquatorPhaseKickPhi` vanishes while
+   `homodyneMeridianDriftZ` is strictly positive for $g_m > 0, |z| < 1$, locking spin polarization
+   towards the $3/2$ D–T reactivity boost with exact `pluckerLindbladCompressionRatio 4 2 = 128 / 3`.
+3. **`QTF-03` (Channel 1 Kähler-Regularized Weak-Value Velocity in Blowout Troughs, Foo et al. 2022)**:
+   For any $\|W\|_{\mathrm{HS}}^2 \ge 0$ and $\det W \in \mathbb{R}$,
+   `kahlerRegularizedWeakVelocity` satisfies $|V_{\mathrm{reg}}| \le |j_{\mathrm{num}}|$ (bounded
+   even as plasma trough density $\rho_e \to 0$).
+4. **`QTF-04` (ENZ Time-Slit LWFA Driver Gating, Tirole et al. 2023)**:
+   The $4.4\text{ fs}$ ENZ ITO rise time achieves an exact $25\times$ compression over the
+   $110\text{ fs}$ equilibrium thermal response. -/
+@[blueprint "thm:signals-nuclear-quantum-trajectories-integration"
+  (title := "Integration of Signals.QuantumTrajectories with 3D Fusion and Wakefield Reactors (QTF-01 through QTF-04)")
+  (statement := /-- Certifies Channel 2 Coulomb-barrier osmotic tunneling speed (`QTF-01`),
+    Channel 3 homodyne spin-polarization meridian lock & Plücker 128/3 compression (`QTF-02`),
+    Channel 1 Kähler-regularized weak-value trough bound (`QTF-03`), and 25x ENZ driver
+    rise-time compression (`QTF-04`). -/)]
+theorem quantum_trajectories_fusion_wakefield_integration_identities
+    (hbar mu vCoulomb eKin gMeas z jNum wHsSq detW : ℝ)
+    (hhbar : 0 < hbar) (hmu : 0 < mu) (hbarrier : eKin < vCoulomb)
+    (hg : 0 < gMeas) (hz : z ^ 2 < 1) (hw : 0 ≤ wHsSq) :
+    (Signals.QuantumTrajectories.evanescentOsmoticSpeed hbar mu
+        (gamowCoulombBarrierKappa hbar mu vCoulomb eKin)) ^ 2 =
+      2 * (vCoulomb - eKin) / mu ∧
+    0 < Signals.QuantumTrajectories.evanescentOsmoticSpeed hbar mu
+        (gamowCoulombBarrierKappa hbar mu vCoulomb eKin) ∧
+    (Signals.QuantumTrajectories.homodyneEquatorPhaseKickPhi gMeas (Real.pi / 2) = 0 ∧
+      0 < Signals.QuantumTrajectories.homodyneMeridianDriftZ gMeas z (Real.pi / 2) ∧
+      Signals.QuantumTrajectories.pluckerLindbladCompressionRatio 4 2 = 128 / 3) ∧
+    |Signals.QuantumTrajectories.kahlerRegularizedWeakVelocity jNum wHsSq detW| ≤ |jNum| ∧
+    enzDriverRiseCompression 110 (44 / 10) = 25 := by
+  have hDiff : 0 < vCoulomb - eKin := by linarith
+  have hRad : 0 < 2 * mu * (vCoulomb - eKin) := by positivity
+  have hhbar_ne : hbar ≠ 0 := ne_of_gt hhbar
+  have hmu_ne : mu ≠ 0 := ne_of_gt hmu
+  refine ⟨?_, ?_, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
+  · unfold Signals.QuantumTrajectories.evanescentOsmoticSpeed gamowCoulombBarrierKappa
+    have hEq :
+        hbar / (2 * mu) * (2 * (Real.sqrt (2 * mu * (vCoulomb - eKin)) / hbar)) =
+          Real.sqrt (2 * mu * (vCoulomb - eKin)) / mu := by
+      field_simp [hhbar_ne, hmu_ne]
+    rw [hEq, div_pow, Real.sq_sqrt (le_of_lt hRad)]
+    field_simp [hmu_ne]
+  · unfold Signals.QuantumTrajectories.evanescentOsmoticSpeed gamowCoulombBarrierKappa
+    have hSqrtPos : 0 < Real.sqrt (2 * mu * (vCoulomb - eKin)) := Real.sqrt_pos.mpr hRad
+    positivity
+  · unfold Signals.QuantumTrajectories.homodyneEquatorPhaseKickPhi
+    rw [Real.cos_pi_div_two, mul_zero]
+  · unfold Signals.QuantumTrajectories.homodyneMeridianDriftZ
+    rw [Real.sin_pi_div_two, mul_one]
+    have h1z : 0 < 1 - z ^ 2 := by linarith
+    exact mul_pos hg h1z
+  · unfold Signals.QuantumTrajectories.pluckerLindbladCompressionRatio
+    norm_num [Nat.choose]
+  · unfold Signals.QuantumTrajectories.kahlerRegularizedWeakVelocity
+    have hDenGe1 : 1 ≤ 1 + wHsSq + detW ^ 2 := by nlinarith [sq_nonneg detW]
+    have hDenPos : 0 < 1 + wHsSq + detW ^ 2 := by linarith
+    rw [abs_div, abs_of_pos hDenPos]
+    exact div_le_self (abs_nonneg jNum) hDenGe1
+  · unfold enzDriverRiseCompression
+    norm_num
 
 end
 

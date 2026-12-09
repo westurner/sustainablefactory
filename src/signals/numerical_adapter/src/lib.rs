@@ -3238,7 +3238,29 @@ fn py_run_fusion_reactor_3d_sim<'py>(
     d.set_item("zone2_b10_shielded_count", rep.zone2_b10_shielded_count)?;
     d.set_item("wall_thermal_splat_count", rep.wall_thermal_splat_count)?;
     d.set_item("hills_vortex_field_reversal_err", rep.hills_vortex_field_reversal_err)?;
+    d.set_item("gamow_subbarrier_osmotic_speed_m_s", rep.gamow_subbarrier_osmotic_speed_m_s)?;
+    d.set_item("spin_polarized_plucker_compression", rep.spin_polarized_plucker_compression)?;
+    d.set_item("kahler_regularized_trough_vel_m_s", rep.kahler_regularized_trough_vel_m_s)?;
     d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_quantum_trajectories_fusion_wakefield<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let a = fusion_reactor_3d::audit_quantum_trajectories_fusion_wakefield();
+    let d = PyDict::new(py);
+    d.set_item("qtf01_gamow_osmotic_speed_m_s", a.qtf01_gamow_osmotic_speed_m_s)?;
+    d.set_item("qtf01_mirror_speed_identity_err", a.qtf01_mirror_speed_identity_err)?;
+    d.set_item("qtf02_homodyne_equator_kick_at_pi_2", a.qtf02_homodyne_equator_kick_at_pi_2)?;
+    d.set_item("qtf02_homodyne_meridian_drift_z", a.qtf02_homodyne_meridian_drift_z)?;
+    d.set_item("qtf02_plucker_compression_4_2", a.qtf02_plucker_compression_4_2)?;
+    d.set_item("qtf03_kahler_reg_vel_bounded", a.qtf03_kahler_reg_vel_bounded)?;
+    d.set_item("qtf03_three_channel_speed_sq", a.qtf03_three_channel_speed_sq)?;
+    d.set_item("qtf04_enz_rise_compression", a.qtf04_enz_rise_compression)?;
+    d.set_item("all_four_qtf_passed", a.all_four_qtf_passed)?;
     Ok(d)
 }
 
@@ -3404,6 +3426,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_nonthermal_pb11_efficiency, m)?)?;
     m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

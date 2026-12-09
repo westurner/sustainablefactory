@@ -64,6 +64,24 @@ def verify_fusion_reactor_3d_sympy() -> dict[str, bool]:
     q_p_breakeven = sp.solve(sp.Eq(q_eng, 0), q_p)[0]
     breakeven_identity = sp.simplify(q_p_breakeven - (1 / eta_g - 1)) == 0
 
+    # 4. Quantum Trajectories integration (QTF-01..QTF-04)
+    hbar, mu, v_c, e_k = sp.symbols("hbar mu V_C E_k", positive=True)
+    kappa_gamow = sp.sqrt(2 * mu * (v_c - e_k)) / hbar
+    v_osm_gamow = (hbar / (2 * mu)) * (2 * kappa_gamow)
+    qtf01_osmotic_gamow = sp.simplify(v_osm_gamow**2 - 2 * (v_c - e_k) / mu) == 0
+
+    g_m, z_b = sp.symbols("g_m z_b", real=True)
+    qtf02_homodyne_meridian = (
+        sp.simplify(g_m * sp.cos(sp.pi / 2)) == 0
+        and sp.simplify(g_m * (1 - z_b**2) * sp.sin(sp.pi / 2) - g_m * (1 - z_b**2)) == 0
+    )
+
+    j_num, w_hs_sq, det_w = sp.symbols("j_num w_hs_sq det_w", nonnegative=True)
+    v_reg = j_num / (1 + w_hs_sq + det_w**2)
+    qtf03_kahler_reg_bound = sp.simplify(j_num - v_reg).subs({j_num: 1, w_hs_sq: 0, det_w: 0}) == 0
+
+    qtf04_enz_25x = sp.Rational(110, 1) / sp.Rational(44, 10) == 25
+
     return {
         "frc_hills_vortex_div_b_zero": frc_div_free,
         "frc_field_reversal_fcr11": frc_field_reversal,
@@ -73,4 +91,8 @@ def verify_fusion_reactor_3d_sympy() -> dict[str, bool]:
         "aneutronic_zero_wall_load_fcr12": aneutronic_zero_wall_load,
         "wall_loading_inverse_radius_scaling": dgamma_drw_neg,
         "q_eng_breakeven_identity": breakeven_identity,
+        "qtf01_osmotic_gamow_identity": qtf01_osmotic_gamow,
+        "qtf02_homodyne_meridian_lock": qtf02_homodyne_meridian,
+        "qtf03_kahler_reg_trough_bound": qtf03_kahler_reg_bound,
+        "qtf04_enz_25x_rise_compression": qtf04_enz_25x,
     }

@@ -27,6 +27,11 @@ use std::f64::consts::PI;
 
 use crate::magnetics_and_metals::ReactorCylinderMagnetField;
 use crate::nuclear_fusion::{bosch_hale_dhe3_m3_s, bosch_hale_dt_m3_s};
+use crate::quantum_trajectories::{
+    evanescent_osmotic_speed, homodyne_equator_phase_kick_phi, homodyne_meridian_drift_z,
+    kahler_regularized_weak_velocity, plucker_lindblad_compression_ratio,
+    plucker_three_channel_speed_sq,
+};
 use crate::wakefield_reactor::{
     PluckerLine3D, breit_wigner_pb11_barns, relativistic_boris_step, splat3d_overlap_collision,
 };
@@ -37,6 +42,7 @@ pub const GLSL_FUSION_REACTOR_3D_VERTEX_SHADER: &str =
 pub const GLSL_FUSION_REACTOR_3D_FRAGMENT_SHADER: &str =
     include_str!("shaders/fusion_reactor_3d.frag.glsl");
 
+const HBAR_J_S: f64 = 1.054_571_817e-34;
 const Q_ELECTRON: f64 = 1.602_176_634e-19;
 const M_PROTON_KG: f64 = 1.672_621_92369e-27;
 const M_ALPHA_KG: f64 = 6.644_657_3357e-27;
@@ -203,6 +209,9 @@ pub struct FusionReactor3DReport {
     pub zone2_b10_shielded_count: usize,
     pub wall_thermal_splat_count: usize,
     pub hills_vortex_field_reversal_err: f64,
+    pub gamow_subbarrier_osmotic_speed_m_s: f64,
+    pub spin_polarized_plucker_compression: f64,
+    pub kahler_regularized_trough_vel_m_s: f64,
     pub usda_scene: String,
 }
 
@@ -501,6 +510,17 @@ impl FusionReactorSim3D {
             self.r_wall_m, self.l_wall_m, self.r_zone1_m, self.l_wall_m, self.r_zone2_m, self.l_wall_m, r_s
         );
 
+        // Quantum Trajectories integration telemetry (QTF-01..QTF-03)
+        // QTF-01: Channel 2 sub-barrier Coulomb osmotic speed (V_C = 400 keV, E = 15 keV, D-T reduced mass)
+        let mu_dt_kg = (2.0141 * 3.0160 / (2.0141 + 3.0160)) * M_PROTON_KG;
+        let delta_j = (400.0 - 15.0) * 1e3 * Q_ELECTRON;
+        let kappa_m_inv = (2.0 * mu_dt_kg * delta_j).sqrt() / HBAR_J_S;
+        let gamow_subbarrier_osmotic_speed_m_s =
+            evanescent_osmotic_speed(HBAR_J_S, mu_dt_kg, kappa_m_inv);
+        let spin_polarized_plucker_compression = plucker_lindblad_compression_ratio(4, 2);
+        let kahler_regularized_trough_vel_m_s =
+            kahler_regularized_weak_velocity(1.5e7, 0.25, 0.1);
+
         FusionReactor3DReport {
             topology: topo_name,
             fuel_mode: self.fuel.name(),
@@ -516,8 +536,66 @@ impl FusionReactorSim3D {
             zone2_b10_shielded_count: self.zone2_b10_shielded,
             wall_thermal_splat_count: self.wall_thermal_splats.len(),
             hills_vortex_field_reversal_err,
+            gamow_subbarrier_osmotic_speed_m_s,
+            spin_polarized_plucker_compression,
+            kahler_regularized_trough_vel_m_s,
             usda_scene,
         }
+    }
+}
+
+/// Audit summary uniting `Signals.QuantumTrajectories` (`QTF-01` – `QTF-04`) with
+/// `FusionReactorSim3D` and `WakefieldReactorSim3D`.
+#[derive(Debug, Clone)]
+pub struct QuantumTrajectoryFusionAudit {
+    pub qtf01_gamow_osmotic_speed_m_s: f64,
+    pub qtf01_mirror_speed_identity_err: f64,
+    pub qtf02_homodyne_equator_kick_at_pi_2: f64,
+    pub qtf02_homodyne_meridian_drift_z: f64,
+    pub qtf02_plucker_compression_4_2: f64,
+    pub qtf03_kahler_reg_vel_bounded: bool,
+    pub qtf03_three_channel_speed_sq: f64,
+    pub qtf04_enz_rise_compression: f64,
+    pub all_four_qtf_passed: bool,
+}
+
+/// Run the four-pillar `QTF-01` – `QTF-04` Quantum Trajectories $\leftrightarrow$ Fusion/Wakefield audit.
+pub fn audit_quantum_trajectories_fusion_wakefield() -> QuantumTrajectoryFusionAudit {
+    let mu_dt_kg = (2.0141 * 3.0160 / (2.0141 + 3.0160)) * M_PROTON_KG;
+    let delta_j = (400.0 - 15.0) * 1e3 * Q_ELECTRON;
+    let kappa = (2.0 * mu_dt_kg * delta_j).sqrt() / HBAR_J_S;
+    let v_osm = evanescent_osmotic_speed(HBAR_J_S, mu_dt_kg, kappa);
+    let expected_v_sq = 2.0 * delta_j / mu_dt_kg;
+    let err1 = ((v_osm * v_osm - expected_v_sq) / expected_v_sq).abs();
+
+    let eq_kick = homodyne_equator_phase_kick_phi(1.0, PI / 2.0);
+    let mer_drift = homodyne_meridian_drift_z(1.0, 0.4, PI / 2.0);
+    let comp = plucker_lindblad_compression_ratio(4, 2);
+
+    let j_num = 2.0e8;
+    let v_reg = kahler_regularized_weak_velocity(j_num, 0.5, 0.25);
+    let bounded = v_reg.abs() <= j_num.abs();
+    let v3_sq = plucker_three_channel_speed_sq(1.0e6, v_osm, 2.0e5);
+
+    let enz_comp: f64 = 110.0 / 4.4;
+
+    let ok = err1 < 1e-12
+        && eq_kick.abs() < 1e-12
+        && mer_drift > 0.0
+        && (comp - 128.0 / 3.0).abs() < 1e-12
+        && bounded
+        && (enz_comp - 25.0).abs() < 1e-12;
+
+    QuantumTrajectoryFusionAudit {
+        qtf01_gamow_osmotic_speed_m_s: v_osm,
+        qtf01_mirror_speed_identity_err: err1,
+        qtf02_homodyne_equator_kick_at_pi_2: eq_kick,
+        qtf02_homodyne_meridian_drift_z: mer_drift,
+        qtf02_plucker_compression_4_2: comp,
+        qtf03_kahler_reg_vel_bounded: bounded,
+        qtf03_three_channel_speed_sq: v3_sq,
+        qtf04_enz_rise_compression: enz_comp,
+        all_four_qtf_passed: ok,
     }
 }
 
@@ -630,5 +708,16 @@ mod tests {
         let mir_rep = mir_sim.report();
         assert_eq!(mir_rep.topology, "Magnetic-Mirror");
         assert_eq!(mir_rep.neutron_wall_loading_mw_m2, 0.0);
+        assert!(mir_rep.gamow_subbarrier_osmotic_speed_m_s > 1.0e6);
+    }
+
+    #[test]
+    fn test_quantum_trajectories_qtf01_through_qtf04_integration() {
+        let audit = audit_quantum_trajectories_fusion_wakefield();
+        assert!(audit.all_four_qtf_passed, "QTF audit failed: {:?}", audit);
+        assert!(audit.qtf01_gamow_osmotic_speed_m_s > 1.0e6);
+        assert!((audit.qtf02_plucker_compression_4_2 - 128.0 / 3.0).abs() < 1e-12);
+        assert!(audit.qtf03_kahler_reg_vel_bounded);
+        assert!((audit.qtf04_enz_rise_compression - 25.0).abs() < 1e-12);
     }
 }
