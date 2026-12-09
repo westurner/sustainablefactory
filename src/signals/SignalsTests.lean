@@ -10804,6 +10804,15 @@ example (z : ℂ) :
     (1 / 5) (1 / 10) 0 2 1 1 1 z (by norm_num) (by norm_num) (le_refl _)
   exact ⟨h.1, h.2.2.1, h.2.2.2.1⟩
 
+example :
+    Signals.DFT.maxwellStressEnergyTraceInDim 4 10 = 0 ∧
+      Signals.Photoelectric.schottkyEffectiveWorkFunction 4 1 1 1 < 4 := by
+  have h := Signals.MagneticsAndMetals.magnetics_grc_maxwell_twistor_and_photoelectric_integration
+    (24 / 10) 1 2 1 10 1 1 1 1 1 4 1 1 1 1 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2.2.1⟩
+
 end MagneticsAndMetalsTests
 
 end SignalsTests

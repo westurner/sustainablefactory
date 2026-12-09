@@ -3006,6 +3006,22 @@ fn py_simulate_reactor_cylinder_magnets_3d<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_magnetics_maxwell_twistor_photoelectric<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_maxwell_twistor_and_photoelectric();
+    let d = PyDict::new(py);
+    d.set_item("halbach_lorentz_lagrange_inv", rep.halbach_lorentz_lagrange_inv)?;
+    d.set_item("stress_energy_trace_4d", rep.stress_energy_trace_4d)?;
+    d.set_item("slm_longitudinal_ez_v_m", rep.slm_longitudinal_ez_v_m)?;
+    d.set_item("schottky_lowering_ev", rep.schottky_lowering_ev)?;
+    d.set_item("keldysh_sq_vitrimer_heating", rep.keldysh_sq_vitrimer_heating)?;
+    d.set_item("keldysh_sq_nlig_ablation", rep.keldysh_sq_nlig_ablation)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3153,6 +3169,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_magnetics_and_metals, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_magnetics_dft_gddf_tem_qci_gxc, m)?)?;
     m.add_function(wrap_pyfunction!(py_simulate_reactor_cylinder_magnets_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_magnetics_maxwell_twistor_photoelectric,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

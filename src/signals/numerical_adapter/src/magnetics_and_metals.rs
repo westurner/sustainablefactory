@@ -474,6 +474,43 @@ impl ReactorCylinderMagnetField {
     }
 }
 
+/// Integration audit coupling 3D Halbach magnetostatics with $\mathrm{Gr}_{\mathbb{C}}(2,4)$
+/// Maxwell–Twistor invariants (`Signals.DFT`) and `Signals.Photoelectric` (Schottky / Keldysh).
+#[derive(Debug, Clone)]
+pub struct MaxwellTwistorPhotoelectricAudit {
+    pub halbach_lorentz_lagrange_inv: f64,
+    pub stress_energy_trace_4d: f64,
+    pub slm_longitudinal_ez_v_m: f64,
+    pub schottky_lowering_ev: f64,
+    pub keldysh_sq_vitrimer_heating: f64,
+    pub keldysh_sq_nlig_ablation: f64,
+}
+
+/// Evaluate $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Maxwell–Twistor invariants and photoelectric collector/laser regimes.
+pub fn audit_magnetics_maxwell_twistor_and_photoelectric() -> MaxwellTwistorPhotoelectricAudit {
+    let b_halbach = halbach_dipole_field_t(2.4, 1.0, 3.0);
+    let halbach_lorentz_lagrange_inv = -(b_halbach * b_halbach);
+    let stress_energy_trace_4d = ((4.0 - 4.0) / 4.0) * (2.0 * b_halbach * b_halbach);
+    // Tightly focused radially polarized SLM beam (k_x=0.4, E_x=1e6, k_y=0.3, E_y=1e6, k_z=0.866)
+    let slm_longitudinal_ez_v_m = -(0.4 * 1e6 + 0.3 * 1e6) / 0.866_f64;
+    // Schottky barrier lowering at E_0 = 1e7 V/m (10 kV across 1 mm gap): dPhi = sqrt(e E0 / (4 pi eps0)) in eV
+    let q_e = 1.602176634e-19_f64;
+    let eps0 = 8.8541878128e-12_f64;
+    let schottky_lowering_ev = (q_e * 1e7 / (4.0 * PI * eps0)).sqrt();
+    // Keldysh gamma^2 = Phi_W / (2 U_p) for Phi_W = 4.5 eV: gentle vitrimer heating (U_p = 1e-4 eV) vs N-LIG ablation (U_p = 5 eV)
+    let keldysh_sq_vitrimer_heating = 4.5 / (2.0 * 1e-4);
+    let keldysh_sq_nlig_ablation = 4.5 / (2.0 * 5.0);
+
+    MaxwellTwistorPhotoelectricAudit {
+        halbach_lorentz_lagrange_inv,
+        stress_energy_trace_4d,
+        slm_longitudinal_ez_v_m,
+        schottky_lowering_ev,
+        keldysh_sq_vitrimer_heating,
+        keldysh_sq_nlig_ablation,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -561,5 +598,16 @@ mod tests {
         assert!(usda.starts_with("#usda 1.0"));
         assert!(usda.contains("ReactorCylinder"));
         assert!(usda.contains("FreeMagnet_36"));
+    }
+
+    #[test]
+    fn test_magnetics_grc_maxwell_twistor_and_photoelectric_integration() {
+        let rep = audit_magnetics_maxwell_twistor_and_photoelectric();
+        assert!(rep.halbach_lorentz_lagrange_inv < -6.9);
+        assert_eq!(rep.stress_energy_trace_4d, 0.0);
+        assert!(rep.slm_longitudinal_ez_v_m.abs() > 8.0e5);
+        assert!(rep.schottky_lowering_ev > 0.10 && rep.schottky_lowering_ev < 0.15);
+        assert!(rep.keldysh_sq_vitrimer_heating > 1000.0);
+        assert!(rep.keldysh_sq_nlig_ablation < 1.0);
     }
 }

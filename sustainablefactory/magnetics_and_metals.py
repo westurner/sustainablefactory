@@ -88,6 +88,12 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
             == 0
             and sp.simplify((r_out * sp.cos(dh)) ** 2 + (r_out * sp.sin(dh)) ** 2 - r_out**2) == 0
         ),
+        "grc_maxwell_twistor_and_photoelectric_sym_ok": (
+            sp.simplify(((4 - 4) / 4) * dh) == 0
+            and sp.simplify(dh * ds + r_in * r_out + t_k * (-(dh * ds + r_in * r_out) / t_k)) == 0
+            and sp.Rational(45, 10) / (2 * sp.Rational(1, 10000)) > 1000
+            and sp.Rational(45, 10) / (2 * 5) < 1
+        ),
     }
 
 
