@@ -15,6 +15,7 @@ pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod layer_groups;
 pub mod madelung_lagrangian;
+pub mod magnetics_and_metals;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod navier_stokes;
@@ -2930,6 +2931,25 @@ fn py_evaluate_fusion_literature_check_figures<'py>(py: Python<'py>) -> PyResult
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_magnetics_and_metals<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_and_metals();
+    let d = PyDict::new(py);
+    d.set_item("fe2o3_carbothermic_crossover_k", rep.fe2o3_carbothermic_crossover_k)?;
+    d.set_item("fe2o3_delta_g_800c_kj", rep.fe2o3_delta_g_800c_kj)?;
+    d.set_item("hpr_h2_kg_per_t_fe", rep.hpr_h2_kg_per_t_fe)?;
+    d.set_item("skin_depth_10khz_mm", rep.skin_depth_10khz_mm)?;
+    d.set_item("skin_depth_100khz_mm", rep.skin_depth_100khz_mm)?;
+    d.set_item("fe16n2_window_valid", rep.fe16n2_window_valid)?;
+    d.set_item("halbach_dipole_r2_t", rep.halbach_dipole_r2_t)?;
+    d.set_item("halbach_dipole_r3_t", rep.halbach_dipole_r3_t)?;
+    d.set_item("halbach_quad_r2_t", rep.halbach_quad_r2_t)?;
+    d.set_item("sendust_to_sisteel_loss_ratio", rep.sendust_to_sisteel_loss_ratio)?;
+    d.set_item("power_electronics_chain_eff", rep.power_electronics_chain_eff)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3074,6 +3094,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_discover_and_score_fusion_loops, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_cascaded_recovery_loop, m)?)?;
     m.add_function(wrap_pyfunction!(py_evaluate_fusion_literature_check_figures, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_magnetics_and_metals, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

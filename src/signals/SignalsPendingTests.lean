@@ -7965,4 +7965,9 @@ example (b : Signals.Pending.AppliedFusionBreederPendingBoundary)
     ¬ b.allFusionBreederGatesClosed :=
   b.not_allFusionBreederGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr (Or.inl h))))
 
+example (b : Signals.Pending.MagneticsAndMetalsPendingBoundary)
+    (h : ¬ b.fe16n2PhaseAndRemanenceMeasured) :
+    ¬ b.allMagneticsMetalsGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inl h)))
+
 end SignalsPendingTests

@@ -22,6 +22,7 @@ import Signals.IQ
 import Signals.Lasers
 import Signals.LayerGroups
 import Signals.MHD
+import Signals.MagneticsAndMetals
 import Signals.Maxwell
 import Signals.MultiArrayImaging
 import Signals.Nanolithography

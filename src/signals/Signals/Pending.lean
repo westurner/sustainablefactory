@@ -12397,4 +12397,67 @@ theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_a
   · exact hr h7
   · exact hr h8
 
+/-! ### Metals Reduction, Rare-Earth-Free Magnets, Laser-Programmed Domains, & Fusion Power Electronics Pending Boundary -/
+
+/-- Epistemic boundary isolating the verified Ellingham, HPR, induction skin-depth,
+vitrimer-softening $\mathrm{Fe}_{16}\mathrm{N}_2$ window, Halbach cylinder, and Steinmetz/electronics
+theorems in `Signals.MagneticsAndMetals` from six unvalidated experimental/pilot gates:
+1. MetalPlantB $800\text{–}1450^\circ\mathrm{C}$ induction carbothermic kinetics & nanostructure retention,
+2. HPSR ($40\text{–}60\%$ HUE) vs. cold-plasma ($150\text{–}500\text{ \AA}$) pilot mass/energy balance,
+3. Bulk $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ phase purity & vitrimer-rotation ($185^\circ\mathrm{C}$) remanence ($B_r, BH_{\max}$),
+4. SLM / FPGA thermal-jump anti-erasure voxel programming accuracy on $200\,\mu\mathrm{m}$ gyroids,
+5. Red-mud-derived Sendust ($\mathrm{Fe}_{85}\mathrm{Si}_{9.5}\mathrm{Al}_{5.5}$) $1\text{–}10\text{ kHz}$ hysteresis & zero-magnetostriction calorimetry, and
+6. Radial I-1 PWM inverter, hBN radiation hardening, and LIG/Boron geometric rectifier switching loss. -/
+structure MagneticsAndMetalsPendingBoundary where
+  /-- Audited $\mathrm{Fe}_{16}\mathrm{N}_2$ vitrimer write temperature (°C) in $(175, 200)$. -/
+  writeTempC : ℝ
+  writeTempAboveTv : 175 < writeTempC
+  writeTempBelowDecomp : writeTempC < 200
+  /-- Audited 3-stage power-electronics efficiency in $(0, 1)$. -/
+  electronicsEfficiency : ℝ
+  electronicsEff_pos : 0 < electronicsEfficiency
+  electronicsEff_lt_one : electronicsEfficiency < 1
+  /-- Open pilot carbothermic reduction kinetics gate. -/
+  carbothermicKineticsMeasured : Prop
+  /-- Open HPSR / cold-plasma HUE mass-energy gate. -/
+  hprPilotBalanceMeasured : Prop
+  /-- Open bulk $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ phase-purity & vitrimer alignment gate. -/
+  fe16n2PhaseAndRemanenceMeasured : Prop
+  /-- Open SLM / FPGA voxel anti-erasure programming gate. -/
+  slmVoxelAntiErasureVerified : Prop
+  /-- Open Sendust high-frequency core-loss & magnetostriction gate. -/
+  sendustCoreLossCalibrated : Prop
+  /-- Open Radial I-1 / LIG-Boron radiation-hard switching gate. -/
+  fusionPowerElectronicsVerified : Prop
+
+/-- Predicate asserting all six metals, magnetics, and fusion power-electronics gates are closed. -/
+def MagneticsAndMetalsPendingBoundary.allMagneticsMetalsGatesClosed
+    (b : MagneticsAndMetalsPendingBoundary) : Prop :=
+  b.carbothermicKineticsMeasured ∧
+    b.hprPilotBalanceMeasured ∧
+    b.fe16n2PhaseAndRemanenceMeasured ∧
+    b.slmVoxelAntiErasureVerified ∧
+    b.sendustCoreLossCalibrated ∧
+    b.fusionPowerElectronicsVerified
+
+/-- Falsifiability of `MagneticsAndMetalsPendingBoundary`. -/
+theorem MagneticsAndMetalsPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : MagneticsAndMetalsPendingBoundary)
+    (h_refuted : ¬ b.carbothermicKineticsMeasured ∨
+      ¬ b.hprPilotBalanceMeasured ∨
+      ¬ b.fe16n2PhaseAndRemanenceMeasured ∨
+      ¬ b.slmVoxelAntiErasureVerified ∨
+      ¬ b.sendustCoreLossCalibrated ∨
+      ¬ b.fusionPowerElectronicsVerified) :
+    ¬ b.allMagneticsMetalsGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6⟩
+  rcases h_refuted with hr | hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+  · exact hr h6
+
 end Signals.Pending

@@ -10755,4 +10755,25 @@ example :
 
 end NuclearFusionTests
 
+section MagneticsAndMetalsTests
+
+example :
+    Signals.MagneticsAndMetals.fe16n2SafeVitrimerWriteWindow 175 185 200 540 ∧
+      ¬ Signals.MagneticsAndMetals.fe16n2SafeVitrimerWriteWindow 175 540 200 540 :=
+  Signals.MagneticsAndMetals.fe16n2_vitrimer_window_vs_curie_decomposition 540 (le_refl _)
+
+example :
+    0 < Signals.MagneticsAndMetals.halbachDipoleField (24 / 10) 1 2 ∧
+      0 < Signals.MagneticsAndMetals.halbachQuadrupoleField (24 / 10) 1 2 := by
+  have h := Signals.MagneticsAndMetals.halbach_dipole_and_quadrupole_identities
+    (24 / 10) 1 2 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by
+      have he : Real.exp 1 < 2.72 := by
+        have h1 := Real.exp_one_lt_d9
+        linarith
+      linarith)
+  exact ⟨h.1, h.2.1⟩
+
+end MagneticsAndMetalsTests
+
 end SignalsTests

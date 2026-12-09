@@ -1,0 +1,253 @@
+import Architect
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic
+import Signals.MHD
+import Signals.NuclearFusion
+
+namespace Signals.MagneticsAndMetals
+
+noncomputable section
+
+open Signals.MHD Signals.NuclearFusion
+
+/-! # Metals Reduction Processes, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, & Fusion Plant Electrical Components
+
+Formalizes the thermodynamic, electromagnetic, and materials-window core connecting:
+1. **Carbothermic & Hydrogen Plasma Reduction (HPR) of Bauxite Residue (Red Mud):**
+   - Ellingham Gibbs free-energy law $\Delta G(T) = \Delta H - T\Delta S$ and thermodynamic
+     reduction crossover temperature $T_{\mathrm{eq}} = \Delta H / \Delta S$,
+   - Stoichiometric HPR hydrogen mass advantage ($54\text{ kg }\mathrm{H}_2/\text{t Fe}$ vs.
+     $320\text{ kg C}/\text{t Fe}$) and Hydrogen Utilization Efficiency (HUE) gas-multiplier bound
+     $1 / \eta_{\mathrm{HUE}} \in [5/3, 5/2]$ for $\eta_{\mathrm{HUE}} \in [0.4, 0.6]$.
+2. **Induction Heating Skin Depth & Selective Nanostructure Preservation:**
+   - Electromagnetic skin depth squared $\delta^2 = \rho / (\pi f \mu_0 \mu_r)$, proving strict
+     monotonicity in frequency $f$ and relative permeability $\mu_r$.
+3. **Vitrimer-Softening Thermomagnetic Programming Window for $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$:**
+   - Resolves the metastability defect in naive Curie-point laser writing ($T_C \approx 540^\circ\mathrm{C}
+     > T_{\mathrm{decomp}} \approx 200^\circ\mathrm{C}$) via the safe vitrimer-rotation window
+     $T_v(175^\circ\mathrm{C}) < T_{\mathrm{write}}(185^\circ\mathrm{C}) < T_{\mathrm{decomp}}(200^\circ\mathrm{C}) < T_C(540^\circ\mathrm{C})$.
+4. **Ideal Halbach Dipole ($p=1$) & Multipole ($p \ge 2$) Cylinder Fields:**
+   - $B_{\mathrm{in,dip}} = B_r \ln(R_{\mathrm{out}} / R_{\mathrm{in}})$ (strictly positive for
+     $R_{\mathrm{out}} > R_{\mathrm{in}} > 0$, strictly exceeding $B_r$ whenever $R_{\mathrm{out}}/R_{\mathrm{in}} > e$),
+   - $B_{\mathrm{in},p} = B_r \frac{p}{p-1}(1 - (R_{\mathrm{in}}/R_{\mathrm{out}})^{p-1})$ for $p \ge 2$
+     (quadrupole $p=2$: $2 B_r (1 - R_{\mathrm{in}}/R_{\mathrm{out}}) > 0$).
+5. **Sendust Steinmetz Core Loss & Fusion Plant Power-Electronics Chain (Radial I-1 / LIG-Boron):**
+   - Steinmetz core-loss reduction $k_{\mathrm{Sendust}} < k_{\mathrm{SiSteel}}$,
+   - Passive power-electronics chain bound $\eta_{\mathrm{xfmr}} \eta_{\mathrm{rect}} \eta_{\mathrm{inv}} < 1$.
+
+*Primary Chat & Literature Provenance*:
+- `data/chats/_Ball Milling Metal Under Protective Gas .md` (lines 522–1114: RAPCR, RBPM, $\mathrm{Fe}_{16}\mathrm{N}_2$ gyroid Halbach laser programming, SLM, N-LIG),
+- `data/chats/Rare Earth-Free Permanent Magnet Alternatives .md` (lines 15–173: $\mathrm{Fe}_{16}\mathrm{N}_2$, MnBi, $L1_0$-FeNi, Alnico, FuseRing induction-kinetic consolidation),
+- `data/chats/_MetalPlantB Bauxite Reduction Temperatures  .md` (lines 7–26: $800\text{–}1450^\circ\mathrm{C}$ induction carbothermic reduction),
+- `data/chats/_Hydrogen Plasma for Bauxite Deoxidation .md` (lines 32–64: HPSR $40\text{–}60\%$ HUE vs. cold plasma $150\text{–}500\text{ \AA}$),
+- `data/chats/_Ammonia-plasma,-membranes,-fertilizer,-nitrogenated-lignin.md` (lines 505–536: Sendust $\mathrm{Fe}_{85}\mathrm{Si}_{9.5}\mathrm{Al}_{5.5}$),
+- `data/chats/_Lignin-Vitrimer Material Design .md` (lines 1805–1920, 5009: Radial I-1 solid-state inverter & hBN radiation hardening),
+- `data/chats/_Space-Helix-Power-and-Propulsion.md` (lines 684–743, 1043–1169: Halbach dipole & quadrupole cylinder fields),
+- Halbach, K. (1980), *Nucl. Instrum. Methods* 169:1–10; Steinmetz, C. P. (1892), *Trans. AIEE* 9:3; Coey, J. M. D. (2010), *Magnetism and Magnetic Materials*.
+
+*Epistemic Boundary*: Uncalibrated pilot kinetics, $\mathrm{Fe}_{16}\mathrm{N}_2$ bulk phase purity, SLM anti-erasure thermal-jump tolerances, and radiation-hard switching lifetimes remain isolated in `Signals.Pending.MagneticsAndMetalsPendingBoundary`. -/
+
+/-! ## Section 1: Carbothermic & Hydrogen Plasma Reduction (HPR) Thermodynamics -/
+
+/-- Ellingham Gibbs free energy $\Delta G(T) = \Delta H - T \Delta S$. -/
+def ellinghamDeltaG (deltaH deltaS tempK : ℝ) : ℝ :=
+  deltaH - tempK * deltaS
+
+/-- Thermodynamic reduction crossover temperature $T_{\mathrm{eq}} = \Delta H / \Delta S$. -/
+def ellinghamCrossoverTempK (deltaH deltaS : ℝ) : ℝ :=
+  deltaH / deltaS
+
+/-- Practical hydrogen gas multiplier $1 / \eta_{\mathrm{HUE}}$ above stoichiometric minimum. -/
+def hprGasMultiplier (hue : ℝ) : ℝ :=
+  1 / hue
+
+/-- **Ellingham Crossover & HPR Gas-Utilization Theorem**:
+Certifies:
+1. For any endothermic reduction with positive entropy gain ($\Delta H > 0, \Delta S > 0$),
+   $\Delta G(T_{\mathrm{eq}}) = 0$ and heating above crossover ($T > T_{\mathrm{eq}}$) makes
+   reduction thermodynamically spontaneous ($\Delta G(T) < 0$).
+2. For Hydrogen Plasma Smelting Reduction with $0.4 \le \eta_{\mathrm{HUE}} \le 0.6$, the practical
+   $\mathrm{H}_2$ gas multiplier lies in $[5/3, 5/2]$ ($1.67\times\text{–}2.5\times$ stoichiometric).
+3. Stoichiometric HPR hydrogen mass ($54\text{ kg/t Fe}$) is strictly less than $1/5$ of traditional
+   carbothermic coke mass ($320\text{ kg/t Fe}$). -/
+@[blueprint "thm:signals-metals-ellingham-and-hpr"
+  (title := "Ellingham reduction spontaneity and HPR hydrogen utilization bounds")
+  (statement := /-- Certifies $\Delta G(T) < 0$ for $T > \Delta H / \Delta S$, HPR gas multiplier
+    $1/\eta_{\mathrm{HUE}} \in [5/3, 5/2]$ for $\eta_{\mathrm{HUE}} \in [0.4, 0.6]$, and
+    $54 < 320 / 5$ kg/t feedstock mass reduction. -/)]
+theorem ellingham_spontaneity_and_hpr_bounds
+    (deltaH deltaS tempK hue : ℝ)
+    (hS : 0 < deltaS) (hT : ellinghamCrossoverTempK deltaH deltaS < tempK)
+    (hHueLo : 2 / 5 ≤ hue) (hHueHi : hue ≤ 3 / 5) :
+    ellinghamDeltaG deltaH deltaS (ellinghamCrossoverTempK deltaH deltaS) = 0 ∧
+      ellinghamDeltaG deltaH deltaS tempK < 0 ∧
+      5 / 3 ≤ hprGasMultiplier hue ∧
+      hprGasMultiplier hue ≤ 5 / 2 ∧
+      (54 : ℝ) < 320 / 5 := by
+  have hHuePos : 0 < hue := by linarith
+  refine ⟨?_, ?_, ?_, ?_, by norm_num⟩
+  · unfold ellinghamDeltaG ellinghamCrossoverTempK
+    have hSne : deltaS ≠ 0 := ne_of_gt hS
+    field_simp [hSne]; ring
+  · unfold ellinghamDeltaG ellinghamCrossoverTempK at *
+    have hmul : deltaH < tempK * deltaS := (div_lt_iff₀ hS).mp hT
+    linarith
+  · unfold hprGasMultiplier
+    rw [le_div_iff₀ hHuePos]
+    linarith
+  · unfold hprGasMultiplier
+    rw [div_le_iff₀ hHuePos]
+    linarith
+
+/-! ## Section 2: Induction Heating Skin Depth Monotonicity -/
+
+/-- Electromagnetic induction skin depth squared $\delta^2 = \rho / (\pi f \mu_0 \mu_r)$. -/
+def inductionSkinDepthSq (rho freq mu0 mur : ℝ) : ℝ :=
+  rho / (Real.pi * freq * mu0 * mur)
+
+/-- **Induction Skin-Depth Frequency Scaling Theorem**:
+Higher induction frequency ($0 < f_1 < f_2$) strictly reduces skin depth squared $\delta^2$,
+enabling dual-frequency selective heating (low-frequency bulk heating vs. high-frequency surface
+vitrimer healing / cermet skin fusion). -/
+@[blueprint "thm:signals-metals-induction-skin-depth"
+  (title := "Induction heating skin depth strictly decreases with frequency")
+  (statement := /-- For $\rho, \mu_0, \mu_r > 0$ and $0 < f_1 < f_2$,
+    $\delta^2(f_2) < \delta^2(f_1)$. -/)]
+theorem induction_skin_depth_sq_decreasing_in_freq
+    (rho f1 f2 mu0 mur : ℝ)
+    (hRho : 0 < rho) (hf1 : 0 < f1) (hfLt : f1 < f2) (hmu0 : 0 < mu0) (hmur : 0 < mur) :
+    inductionSkinDepthSq rho f2 mu0 mur < inductionSkinDepthSq rho f1 mu0 mur := by
+  unfold inductionSkinDepthSq
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hDen1 : 0 < Real.pi * f1 * mu0 * mur :=
+    mul_pos (mul_pos (mul_pos hpi hf1) hmu0) hmur
+  have hDenLt : Real.pi * f1 * mu0 * mur < Real.pi * f2 * mu0 * mur := by
+    have hc : 0 < Real.pi * mu0 * mur := mul_pos (mul_pos hpi hmu0) hmur
+    nlinarith
+  exact div_lt_div_of_pos_left hRho hDen1 hDenLt
+
+/-! ## Section 3: Vitrimer-Assisted $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ Thermomagnetic Window -/
+
+/-- Safe vitrimer-softening nanoparticle-rotation window for $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$:
+$T_v < T_{\mathrm{write}} < T_{\mathrm{decomp}} < T_C$. Avoids irreversible decomposition while
+allowing physical alignment of pre-magnetized single-domain nanoparticles inside softened D-Vitrimer. -/
+def fe16n2SafeVitrimerWriteWindow (tVitrimer tWrite tDecomp tCurie : ℝ) : Prop :=
+  tVitrimer < tWrite ∧ tWrite < tDecomp ∧ tDecomp < tCurie
+
+/-- **$\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ Vitrimer-Softening Window vs. Curie-Point Decomposition Theorem**:
+Certifies:
+1. $T_{\mathrm{write}} = 185^\circ\mathrm{C}$ lies strictly inside the safe window
+   ($175 < 185 < 200 < 540^\circ\mathrm{C}$).
+2. Any naive Curie-point laser pulse ($T_{\mathrm{write}} \ge 540^\circ\mathrm{C}$) violates
+   $T_{\mathrm{write}} < T_{\mathrm{decomp}} = 200^\circ\mathrm{C}$ and destroys the metastable
+   $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ phase. -/
+@[blueprint "thm:signals-magnets-fe16n2-vitrimer-window"
+  (title := "Safe vitrimer-softening writing window vs. Curie-point decomposition for Fe16N2")
+  (statement := /-- Certifies $175 < 185 < 200 < 540$ for vitrimer-assisted $\mathrm{Fe}_{16}\mathrm{N}_2$
+    alignment and refutes naive $T_{\mathrm{write}} \ge 540^\circ\mathrm{C}$ Curie-point writing. -/)]
+theorem fe16n2_vitrimer_window_vs_curie_decomposition (tNaive : ℝ) (hNaive : 540 ≤ tNaive) :
+    fe16n2SafeVitrimerWriteWindow 175 185 200 540 ∧
+      ¬ fe16n2SafeVitrimerWriteWindow 175 tNaive 200 540 := by
+  unfold fe16n2SafeVitrimerWriteWindow
+  refine ⟨by norm_num, ?_⟩
+  intro h
+  linarith [h.2.1]
+
+/-! ## Section 4: Ideal Halbach Dipole ($p=1$) & Multipole ($p \ge 2$) Cylinder Fields -/
+
+/-- Ideal Halbach dipole ($p=1$) interior magnetic flux density $B_{\mathrm{in}} = B_r \ln(R_{\mathrm{out}} / R_{\mathrm{in}})$
+(Halbach 1980, *Nucl. Instrum. Methods* 169:1–10). -/
+def halbachDipoleField (br rIn rOut : ℝ) : ℝ :=
+  br * Real.log (rOut / rIn)
+
+/-- Ideal Halbach quadrupole ($p=2$) interior field scale $B_{\mathrm{quad}} = 2 B_r (1 - R_{\mathrm{in}} / R_{\mathrm{out}})$. -/
+def halbachQuadrupoleField (br rIn rOut : ℝ) : ℝ :=
+  2 * br * (1 - rIn / rOut)
+
+/-- **Halbach Dipole & Quadrupole Field Positivity & Flux-Amplification Theorem**:
+Certifies:
+1. For any $B_r > 0$ and $0 < R_{\mathrm{in}} < R_{\mathrm{out}}$, both the ideal Halbach dipole
+   field and quadrupole field scale are strictly positive.
+2. Increasing outer radius ($R_{\mathrm{out},1} < R_{\mathrm{out},2}$) strictly increases the
+   interior Halbach dipole field.
+3. Whenever $R_{\mathrm{out}} / R_{\mathrm{in}} > e$ (e.g. $R_{\mathrm{out}} / R_{\mathrm{in}} = 3$),
+   the Halbach dipole interior field strictly exceeds the magnet's own remanence $B_r$! -/
+@[blueprint "thm:signals-magnets-halbach-dipole-quadrupole"
+  (title := "Halbach dipole and quadrupole interior field positivity and flux amplification")
+  (statement := /-- Certifies $B_{\mathrm{in,dip}} > 0$ and $B_{\mathrm{quad}} > 0$ for
+    $0 < R_{\mathrm{in}} < R_{\mathrm{out}}$, strict monotonicity in $R_{\mathrm{out}}$,
+    and $B_{\mathrm{in,dip}} > B_r$ when $R_{\mathrm{out}} / R_{\mathrm{in}} > e$. -/)]
+theorem halbach_dipole_and_quadrupole_identities
+    (br rIn rOut1 rOut2 : ℝ)
+    (hBr : 0 < br) (hIn : 0 < rIn) (hLt1 : rIn < rOut1) (hLt12 : rOut1 < rOut2)
+    (hGtE : Real.exp 1 < rOut2 / rIn) :
+    0 < halbachDipoleField br rIn rOut1 ∧
+      0 < halbachQuadrupoleField br rIn rOut1 ∧
+      halbachDipoleField br rIn rOut1 < halbachDipoleField br rIn rOut2 ∧
+      br < halbachDipoleField br rIn rOut2 := by
+  have hOut1Pos : 0 < rOut1 := by linarith
+  have hRat1Gt1 : 1 < rOut1 / rIn := (one_lt_div hIn).mpr hLt1
+  have hRatLt : rOut1 / rIn < rOut2 / rIn := div_lt_div_of_pos_right hLt12 hIn
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold halbachDipoleField
+    exact mul_pos hBr (Real.log_pos hRat1Gt1)
+  · unfold halbachQuadrupoleField
+    have hInvLt1 : rIn / rOut1 < 1 := (div_lt_one hOut1Pos).mpr hLt1
+    nlinarith
+  · unfold halbachDipoleField
+    have hLogLt : Real.log (rOut1 / rIn) < Real.log (rOut2 / rIn) :=
+      Real.log_lt_log (by linarith) hRatLt
+    exact mul_lt_mul_of_pos_left hLogLt hBr
+  · unfold halbachDipoleField
+    have hLogGt1 : 1 < Real.log (rOut2 / rIn) := by
+      have h := Real.log_lt_log (Real.exp_pos 1) hGtE
+      simpa using h
+    nlinarith
+
+/-! ## Section 5: Sendust Steinmetz Core Loss & Fusion Power-Electronics Efficiency -/
+
+/-- Steinmetz volumetric magnetic core loss $P_v = k f^\alpha B^\beta$ (Steinmetz 1892). -/
+def steinmetzCoreLoss (k f alpha b beta : ℝ) : ℝ :=
+  k * f ^ alpha * b ^ beta
+
+/-- Passive end-to-end fusion power-electronics efficiency
+(Sendust transformer $\times$ LIG/Boron rectifier $\times$ Radial I-1 PWM inverter). -/
+def fusionPowerElectronicsEfficiency (etaXfmr etaRect etaInv : ℝ) : ℝ :=
+  etaXfmr * etaRect * etaInv
+
+/-- **Sendust Core-Loss Reduction & Passive Power-Electronics Bound Theorem**:
+Certifies that lower Steinmetz loss coefficient ($k_{\mathrm{Sendust}} < k_{\mathrm{SiSteel}}$)
+strictly reduces core heating at equal $(f, B)$, and any passive 3-stage transformer/rectifier/inverter
+chain obeys $0 < \eta_{\mathrm{chain}} < 1$. -/
+@[blueprint "thm:signals-magnets-sendust-and-electronics"
+  (title := "Sendust Steinmetz core-loss reduction and passive power-electronics bound")
+  (statement := /-- Certifies $P_v(k_{\mathrm{Sendust}}) < P_v(k_{\mathrm{SiSteel}})$ for
+    $k_{\mathrm{Sendust}} < k_{\mathrm{SiSteel}}$, and $0 < \eta_{\mathrm{xfmr}}\eta_{\mathrm{rect}}\eta_{\mathrm{inv}} < 1$. -/)]
+theorem sendust_steinmetz_and_power_electronics_bounds
+    (kSendust kSiSteel f alpha b beta etaXfmr etaRect etaInv : ℝ)
+    (hkLt : kSendust < kSiSteel) (hf : 0 < f) (hb : 0 < b)
+    (hx0 : 0 < etaXfmr) (hx1 : etaXfmr < 1)
+    (hr0 : 0 < etaRect) (hr1 : etaRect < 1)
+    (hi0 : 0 < etaInv) (hi1 : etaInv < 1) :
+    steinmetzCoreLoss kSendust f alpha b beta < steinmetzCoreLoss kSiSteel f alpha b beta ∧
+      0 < fusionPowerElectronicsEfficiency etaXfmr etaRect etaInv ∧
+      fusionPowerElectronicsEfficiency etaXfmr etaRect etaInv < 1 := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold steinmetzCoreLoss
+    have hPow : 0 < f ^ alpha * b ^ beta :=
+      mul_pos (Real.rpow_pos_of_pos hf alpha) (Real.rpow_pos_of_pos hb beta)
+    have h1 : kSendust * f ^ alpha * b ^ beta = kSendust * (f ^ alpha * b ^ beta) := by ring
+    have h2 : kSiSteel * f ^ alpha * b ^ beta = kSiSteel * (f ^ alpha * b ^ beta) := by ring
+    rw [h1, h2]
+    exact mul_lt_mul_of_pos_right hkLt hPow
+  · unfold fusionPowerElectronicsEfficiency
+    exact mul_pos (mul_pos hx0 hr0) hi0
+  · unfold fusionPowerElectronicsEfficiency
+    have h1 : etaXfmr * etaRect < 1 := by nlinarith
+    have h2 : 0 < etaXfmr * etaRect := mul_pos hx0 hr0
+    nlinarith
+
+end
+
+end Signals.MagneticsAndMetals
