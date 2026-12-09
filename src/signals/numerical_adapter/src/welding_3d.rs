@@ -8,6 +8,7 @@
 //!
 //! Mirrors `Signals.MagneticsAndMetals` Section 12 (`welding_3d_heat_fourier_cattaneo_gtbc_and_splat_identities`).
 
+use crate::magnetics_and_metals::{MagnetBody3D, ReactorCylinderMagnetField};
 use std::f64::consts::PI;
 
 /// Embedded WebGL2 (`#version 300 es`) vertex shader for 3D welding thermal tensor splats.
@@ -329,6 +330,186 @@ pub extern "C" fn signals_glsl_welding_splat_fragment_shader_len() -> usize {
     GLSL_WELDING_THERMAL_SPLAT_FRAGMENT_SHADER.len()
 }
 
+/// Summary report from a coupled 3D Thermo-Magnetic Reactor-Cylinder simulation combining
+/// `ReactorCylinderMagnetField` (`MagnetBody3D`) and `ThermalGaussianSplat3D` heat packets.
+#[derive(Debug, Clone)]
+pub struct CoupledThermoMagneticReport {
+    pub sim_time_s: f64,
+    pub max_magnet_temp_k: f64,
+    pub vitrimer_unlocked_count: usize,
+    pub decomposed_magnet_count: usize,
+    pub center_b_tesla: [f64; 3],
+    pub total_magnetic_moment_sum: f64,
+    pub usda_scene: String,
+}
+
+/// Coupled 3D multiphysics simulator uniting `ReactorCylinderMagnetField` (`MagnetBody3D`)
+/// with `ThermalGaussianSplat3D` (Fourier or hyperbolic Cattaneo–Vernotte / `G-DDF-TEM`):
+/// - Fixed D-Vitrimer magnets unlock rotationally inside $T_v \le T < T_{\mathrm{decomp}}$
+///   ($448.15\text{ K} \le T < 473.15\text{ K}$) and align with `external_programming_b_t + B_local`,
+/// - Exceeding $T_{\mathrm{decomp}}$ ($473.15\text{ K} = 200^\circ\mathrm{C}$) degrades
+///   $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ remanence and increments `decomposed_magnet_count`.
+#[derive(Debug, Clone)]
+pub struct CoupledThermoMagneticReactorSim {
+    pub magnet_field: ReactorCylinderMagnetField,
+    pub thermal_splats: Vec<ThermalGaussianSplat3D>,
+    pub material: WeldMaterialProps,
+    pub heat_model: WeldHeatModel,
+    pub ambient_k: f64,
+    pub vitrimer_tv_k: f64,
+    pub fe16n2_decomp_k: f64,
+    pub seam_transmission: f64,
+    pub external_programming_b_t: [f64; 3],
+    pub sim_time_s: f64,
+    pub magnet_temps_k: Vec<f64>,
+    pub magnet_decomposed: Vec<bool>,
+}
+
+impl CoupledThermoMagneticReactorSim {
+    pub fn new(
+        magnet_field: ReactorCylinderMagnetField,
+        thermal_splats: Vec<ThermalGaussianSplat3D>,
+        material: WeldMaterialProps,
+        heat_model: WeldHeatModel,
+        ambient_k: f64,
+        external_programming_b_t: [f64; 3],
+    ) -> Self {
+        let n = magnet_field.bodies.len();
+        Self {
+            magnet_field,
+            thermal_splats,
+            material,
+            heat_model,
+            ambient_k,
+            vitrimer_tv_k: 448.15,   // 175 C D-Vitrimer T_v
+            fe16n2_decomp_k: 473.15, // 200 C alpha''-Fe16N2 decomposition ceiling
+            seam_transmission: 0.95,
+            external_programming_b_t,
+            sim_time_s: 0.0,
+            magnet_temps_k: vec![ambient_k; n],
+            magnet_decomposed: vec![false; n],
+        }
+    }
+
+    /// Evaluate combined 3D temperature $T(\mathbf{r}, t)$ from all active thermal Gaussian splats.
+    pub fn eval_temp_at(&self, r: [f64; 3]) -> f64 {
+        let dt_sum: f64 = self
+            .thermal_splats
+            .iter()
+            .map(|s| {
+                s.eval_delta_temp_k(
+                    r,
+                    self.sim_time_s,
+                    &self.material,
+                    self.heat_model,
+                    self.seam_transmission,
+                )
+            })
+            .sum();
+        self.ambient_k + dt_sum
+    }
+
+    /// Advance the coupled 3D thermo-magnetic simulation by `dt` seconds.
+    pub fn step_coupled(&mut self, dt: f64, vel_damping: f64, rot_rate: f64) -> CoupledThermoMagneticReport {
+        self.sim_time_s += dt;
+        // 1. Advance free magnets under N-body dipole forces & torques
+        self.magnet_field.step_nbody(dt, vel_damping, rot_rate);
+
+        // 2. Sample 3D ThermalGaussianSplat3D temperature at every MagnetBody3D
+        let n = self.magnet_field.bodies.len();
+        let mut max_temp = self.ambient_k;
+        let mut unlocked = 0usize;
+        let mut decomposed = 0usize;
+
+        for i in 0..n {
+            let pos = self.magnet_field.bodies[i].pos;
+            let t_k = self.eval_temp_at(pos);
+            self.magnet_temps_k[i] = t_k;
+            if t_k > max_temp {
+                max_temp = t_k;
+            }
+
+            if t_k >= self.fe16n2_decomp_k {
+                // Irreversible thermal decomposition of metastable alpha''-Fe16N2 above 200 C
+                if !self.magnet_decomposed[i] {
+                    self.magnet_decomposed[i] = true;
+                    for k in 0..3 {
+                        self.magnet_field.bodies[i].moment[k] *= 0.35;
+                    }
+                }
+            } else if t_k >= self.vitrimer_tv_k {
+                // Safe vitrimer-softening alignment window (175 C <= T < 200 C):
+                // fixed cylinder magnets unlock rotationally and align with external + local B!
+                unlocked += 1;
+                let b_loc = self.magnet_field.eval_magnetic_field_at(pos, Some(i));
+                let b_tot = [
+                    b_loc[0] + self.external_programming_b_t[0],
+                    b_loc[1] + self.external_programming_b_t[1],
+                    b_loc[2] + self.external_programming_b_t[2],
+                ];
+                let b_norm = (b_tot[0] * b_tot[0] + b_tot[1] * b_tot[1] + b_tot[2] * b_tot[2]).sqrt();
+                if b_norm > 1e-12 {
+                    let m = self.magnet_field.bodies[i].moment;
+                    let m_mag = (m[0] * m[0] + m[1] * m[1] + m[2] * m[2]).sqrt();
+                    let blend = (rot_rate * dt).min(1.0);
+                    let mut m_new = [
+                        (1.0 - blend) * m[0] + blend * m_mag * (b_tot[0] / b_norm),
+                        (1.0 - blend) * m[1] + blend * m_mag * (b_tot[1] / b_norm),
+                        (1.0 - blend) * m[2] + blend * m_mag * (b_tot[2] / b_norm),
+                    ];
+                    let m_new_mag =
+                        (m_new[0] * m_new[0] + m_new[1] * m_new[1] + m_new[2] * m_new[2])
+                            .sqrt()
+                            .max(1e-12);
+                    for k in 0..3 {
+                        m_new[k] *= m_mag / m_new_mag;
+                    }
+                    self.magnet_field.bodies[i].moment = m_new;
+                }
+            }
+            if self.magnet_decomposed[i] {
+                decomposed += 1;
+            }
+        }
+
+        let total_magnetic_moment_sum: f64 = self
+            .magnet_field
+            .bodies
+            .iter()
+            .map(|b| (b.moment[0] * b.moment[0] + b.moment[1] * b.moment[1] + b.moment[2] * b.moment[2]).sqrt())
+            .sum();
+
+        CoupledThermoMagneticReport {
+            sim_time_s: self.sim_time_s,
+            max_magnet_temp_k: max_temp,
+            vitrimer_unlocked_count: unlocked,
+            decomposed_magnet_count: decomposed,
+            center_b_tesla: self.magnet_field.eval_magnetic_field_at([0.0, 0.0, 0.0], None),
+            total_magnetic_moment_sum,
+            usda_scene: self.export_coupled_usda_scene(),
+        }
+    }
+
+    /// Export a unified ASCII `#usda 1.0` scene containing the reactor cylinder, all fixed/free
+    /// `MagnetBody3D` splats, and all active `ThermalGaussianSplat3D` heat packets.
+    pub fn export_coupled_usda_scene(&self) -> String {
+        let alpha = self.material.thermal_diffusivity_m2_s();
+        let mut usda = self.magnet_field.export_usda_scene();
+        if let Some(pos) = usda.rfind('}') {
+            usda.truncate(pos);
+        }
+        for (idx, s) in self.thermal_splats.iter().enumerate() {
+            let sig = s.sigma_at(self.sim_time_s, alpha);
+            usda.push_str(&format!(
+                "    def Sphere \"CoupledThermalSplat_{}\" {{\n        double3 xformOp:translate = ({:.5}, {:.5}, {:.5})\n        float3 xformOp:scale = ({:.5}, {:.5}, {:.5})\n        uniform token[] xformOpOrder = [\"xformOp:translate\", \"xformOp:scale\"]\n    }}\n",
+                idx, s.pos[0], s.pos[1], s.pos[2], sig[0], sig[1], sig[2]
+            ));
+        }
+        usda.push_str("}\n");
+        usda
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -368,5 +549,72 @@ mod tests {
         assert!(ratio > 0.0 && ratio < 0.5);
         let dt = signals_welding_thermal_splat_eval(0.0, 0.0, 0.0, 0.1, 0.002, 1e-5, 100.0, 2.4e6);
         assert!(dt > 0.0);
+    }
+
+    #[test]
+    fn test_coupled_thermo_magnetic_reactor_splat_sim() {
+        let free = vec![MagnetBody3D {
+            id: 0,
+            pos: [0.1, 0.0, 0.0],
+            vel: [0.0, 0.0, 0.0],
+            moment: [0.0, 100.0, 0.0],
+            mass: 0.5,
+            fixed_to_cylinder: false,
+            sigma_par: 0.08,
+            sigma_perp: 0.04,
+        }];
+        let field_safe = ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+            1.0, 0.8, 2, 8, 1, 5000.0, free.clone(),
+        );
+        let target_pos = field_safe.bodies[0].pos;
+        let mat = WeldMaterialProps::d_vitrimer_cermet();
+        // Tune splat energy to land right inside the safe 175-200 C (448-473 K) vitrimer window
+        let rho_cv = mat.density_kg_m3 * mat.specific_heat_j_kg_k;
+        let sig0 = 0.015_f64;
+        let norm_vol = (2.0 * PI).powf(1.5) * sig0.powi(3);
+        let safe_energy_j = 160.0 * rho_cv * norm_vol; // ~300 + 160 = 460 K (187 C)
+
+        let mut sim_safe = CoupledThermoMagneticReactorSim::new(
+            field_safe,
+            vec![ThermalGaussianSplat3D {
+                pos: target_pos,
+                sigma0: [sig0, sig0, sig0],
+                thermal_energy_j: safe_energy_j,
+                injection_time_s: 0.0,
+            }],
+            mat,
+            WeldHeatModel::HyperbolicCattaneoGddfTem,
+            300.0,
+            [0.0, 0.0, 3.0], // External +Z programming field
+        );
+        let rep_safe = sim_safe.step_coupled(0.01, 0.01, 5.0);
+        assert!(rep_safe.max_magnet_temp_k >= 448.15 && rep_safe.max_magnet_temp_k < 473.15);
+        assert_eq!(rep_safe.vitrimer_unlocked_count, 1);
+        assert_eq!(rep_safe.decomposed_magnet_count, 0);
+        assert!(sim_safe.magnet_field.bodies[0].moment[2] > 0.0); // Rotated toward +Z!
+        assert!(rep_safe.usda_scene.contains("CoupledThermalSplat_0"));
+        assert!(rep_safe.usda_scene.contains("ReactorCylinder"));
+
+        // Now overheat above 200 C (e.g. +260 K -> 560 K = 287 C): triggers Fe16N2 decomposition!
+        let field_hot = ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+            1.0, 0.8, 2, 8, 1, 5000.0, free,
+        );
+        let mut sim_hot = CoupledThermoMagneticReactorSim::new(
+            field_hot,
+            vec![ThermalGaussianSplat3D {
+                pos: target_pos,
+                sigma0: [sig0, sig0, sig0],
+                thermal_energy_j: 260.0 * rho_cv * norm_vol,
+                injection_time_s: 0.0,
+            }],
+            mat,
+            WeldHeatModel::HyperbolicCattaneoGddfTem,
+            300.0,
+            [0.0, 0.0, 3.0],
+        );
+        let rep_hot = sim_hot.step_coupled(0.01, 0.01, 5.0);
+        assert!(rep_hot.max_magnet_temp_k > 473.15);
+        assert_eq!(rep_hot.decomposed_magnet_count, 1);
+        assert!(rep_hot.total_magnetic_moment_sum < rep_safe.total_magnetic_moment_sum);
     }
 }

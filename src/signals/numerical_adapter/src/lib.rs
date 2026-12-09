@@ -3060,6 +3060,59 @@ fn py_simulate_welding_3d<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_simulate_coupled_thermo_magnetic_reactor<'py>(
+    py: Python<'py>,
+    splat_delta_t_k: f64,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let free = vec![magnetics_and_metals::MagnetBody3D {
+        id: 0,
+        pos: [0.1, 0.0, 0.0],
+        vel: [0.0, 0.0, 0.0],
+        moment: [0.0, 100.0, 0.0],
+        mass: 0.5,
+        fixed_to_cylinder: false,
+        sigma_par: 0.08,
+        sigma_perp: 0.04,
+    }];
+    let field = magnetics_and_metals::ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+        1.0, 0.8, 2, 8, 1, 5000.0, free,
+    );
+    let target_pos = field.bodies[0].pos;
+    let mat = welding_3d::WeldMaterialProps::d_vitrimer_cermet();
+    let rho_cv = mat.density_kg_m3 * mat.specific_heat_j_kg_k;
+    let sig0 = 0.015_f64;
+    let norm_vol = (2.0 * std::f64::consts::PI).powf(1.5) * sig0.powi(3);
+    let mut sim = welding_3d::CoupledThermoMagneticReactorSim::new(
+        field,
+        vec![welding_3d::ThermalGaussianSplat3D {
+            pos: target_pos,
+            sigma0: [sig0, sig0, sig0],
+            thermal_energy_j: splat_delta_t_k * rho_cv * norm_vol,
+            injection_time_s: 0.0,
+        }],
+        mat,
+        welding_3d::WeldHeatModel::HyperbolicCattaneoGddfTem,
+        300.0,
+        [0.0, 0.0, 3.0],
+    );
+    let mut rep = sim.step_coupled(0.01, 0.01, 5.0);
+    for _ in 1..steps.max(1) {
+        rep = sim.step_coupled(0.01, 0.01, 5.0);
+    }
+    let d = PyDict::new(py);
+    d.set_item("sim_time_s", rep.sim_time_s)?;
+    d.set_item("max_magnet_temp_k", rep.max_magnet_temp_k)?;
+    d.set_item("vitrimer_unlocked_count", rep.vitrimer_unlocked_count)?;
+    d.set_item("decomposed_magnet_count", rep.decomposed_magnet_count)?;
+    d.set_item("center_b_tesla", rep.center_b_tesla)?;
+    d.set_item("total_magnetic_moment_sum", rep.total_magnetic_moment_sum)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3212,6 +3265,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_simulate_welding_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_coupled_thermo_magnetic_reactor,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
