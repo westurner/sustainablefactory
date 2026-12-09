@@ -14,7 +14,10 @@ description: "Formal verification (Lean 4), Rust/PyO3, and Python/SymPy + 45-dig
 - **Companion Papers:**
   - [Grassmannian Quantum Causal Inference, Counterfactual Semantics, Quantum Switch, Mpemba Shortcuts, & Conditional Landauer Erasure](grassmannian-quantum-causal-inference-mpemba-paper.md)
   - [Quantum Trajectories in Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Three-Channel Plücker–Madelung–QFIM, & Nonlinear Photon Vortices](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md)
+  - [Formalizing the Infinite-Dimensional Sato Grassmannian $\mathrm{Gr}_p(H)$, Plabic $\mathrm{Gr}_{\ge 0}(2,4)$ KP-II / KdV / AKNS Soliton PDE Solvers, Baker–Akhiezer Lax Pairs, & 6-Channel Dual-Schubert QFIM](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md)
+  - [3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, & `G-SHP` / `G-SHP-OSID` Pipelines](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)
   - [DDF Fracture-Based Communication vs. $\mathrm{ER}=\mathrm{EPR}$ Entanglement & Wormholes](grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md)
+  - [Quantum Gravity Sufficiency Audit & Turner Models `17a`/`17b`](grassmannian-quantum-gravity-sufficiency-turner-models-paper.md)
   - [A Rust/PyO3 (`maturin`) Quantum Simulation Backend for `Tequila`](grassmannian-tequila-rust-pyo3-quantum-simulator-paper.md)
 
 ---
@@ -74,6 +77,18 @@ Q_{\mathrm{closed}} = Q_{\mathrm{local}}(F) + Q_{\mathrm{reset}} \ge k_B T \ln 2
 $$
 
    Thus multi-photon entanglement + dispersive readout acts as a **reversible entropy siphon / quantum heat pump** shifting heat away from cold/sensitive qubits $A$ to a remote bath $O$ while strictly obeying the Second Law globally.
+
+### 3.1 Multi-Vortex Synthesis Across Sato KP-II / AKNS, `G-SHP`, & Elimination of Latent Bohmian Nodal Singularities
+
+Multi-photon vortices (`MPE-02`) share an exact geometric and analytic backbone with five other multi-vortex and nodal-regularization results across our companion papers:
+
+| Multi-Vortex / Nodal Regime | Companion Paper(s) | Verified Lean 4 / Rust Engine | Key Resolution & `G-SHP` Connection |
+|---|---|---|---|
+| **Sato KP-II / KdV $N$-Soliton & Multi-Vortex Webs ($\mathrm{Gr}_{>0}(2,5)$, $\mathrm{Gr}_{>0}(3,6)$)** | [Sato KP-II / AKNS Paper](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md), [`G-SHP-OSID` Paper](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md) | `PlabicGrKNSolver`, `solitonTauKN_pos_of_totallyNonneg`, `brightSoliton_nls_pde`, `darkSoliton_gpe_pde` | Totally nonnegative Plabic weights guarantee $\tau(x,y,t) > 0$ globally (zero density blowup); `G-SHP` evaluates $N=4, 5$ KdV and 20-term $\mathrm{Gr}_{>0}(3,6)$ webs directly in $O(\binom{n}{k})$ (`KP-II residual < 5e-15`; AKNS NLS `2.48e-16`, dark GPE `2.29e-16`). |
+| **Elimination of Latent Bohmian Nodal Singularities ($1/\rho_0^2 \to +\infty$) at Vortex Cores & Wormhole Waists** | [QG Sufficiency Paper](grassmannian-quantum-gravity-sufficiency-turner-models-paper.md) (Sec. 4.5), [Hawking Paper](grassmannian-hawking-radiation-decoding-paper.md), [DDF vs. ER=EPR Paper](grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md) (Sec. 3.3.5) | `kahlerRegularizedBohmCushion`, `dualSchubertQfimWormholeCushion`, `qg_eng5_bohmian_nodal_singularity_free_core_audit` | Replaces singular scalar $\rho_0^2$ with the $\mathcal{Q}_4 = \mathrm{Gr}_{\mathbb{C}}(2,4)$ Kähler norm $(1 + \|W\|_{\mathrm{HS}}^2 + (\det W)^2)^2 \ge 1$, eliminating $1/\rho_0^2$ blowup at dark fringes, vortex cores, and wormhole waists while keeping 6-channel QFIM cushion strictly positive (`5.0 > 0`) at symmetric centers ($\partial_r\rho = 0$). |
+| **3-Photon Rydberg Vortex Lines + Central Vortex Ring ($\mathrm{Gr}_{\mathbb{C}}(3,6)$)** | [Quantum Trajectories Paper](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md) | `Signals.QuantumTrajectories`, `RydbergBlockadePhase` (`tequila_simulator.rs`) | Reproduces $\phi_{\mathrm{sat}}^{(3)} = -2\pi$, $E_3 = 3 E_2$, $g_{c,\min}^{(3)} = -2.5 < 0$, and multi-mode vortex-core floor $g^{(2)} = 6/25 = 0.24 > 0$. |
+| **2D Nonlinear Multi-Mode Vortex Pairs & Nonlocal Tubular OAM Soliton Stability** | [Navier–Stokes Paper](grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.md), [Maxwell Twistors Paper](grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md) | `IncompressibleDualSchubertSolver2D`, `clebsch_berry_vorticity_nonzero`, `nonlocalStabilizedAzimuthalMiGain` | Clebsch spinor Berry curvature yields continuous multi-mode vortex pairs; nonlocal stabilization cures local-Kerr azimuthal modulational instability of tubular OAM vortices (`-798/101 < 0`). |
+| **Supersolid Vortices in Rhombohedral & Moiré Graphene ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$)** | [Rhombohedral Graphene Paper](grassmannian-rhombohedral-graphene-superconductivity-qc-paper.md) | `Signals.DFT` Sec. 18 (`G-MGS`) | Couples supersolid vortex lattices with $C = \pm 5$ QAHE, Jain FQAH, and $\mathbb{Z}_6$ parafermion topological QC. |
 
 ---
 
