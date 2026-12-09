@@ -10850,4 +10850,36 @@ example :
 
 end WakefieldReactorTests
 
+section MultipartiteAndPenroseZeldovichQTests
+
+example (kBT_ln2 : ℝ) (hkT : 0 < kBT_ln2) :
+    Signals.MultipartiteEntanglement.ckwThreeTangle 1 0 0 = 1 ∧
+      Signals.MultipartiteEntanglement.mermin3LocalBound <
+        Signals.MultipartiteEntanglement.mermin3GhzValue ∧
+      Signals.MultipartiteEntanglement.svetlichny3BiseparableBound <
+        Signals.MultipartiteEntanglement.svetlichny3GhzValue ∧
+      Signals.QuantumCausalInference.delRioConditionalLandauerHeat kBT_ln2 1 = -kBT_ln2 := by
+  have h1 := Signals.MultipartiteEntanglement.gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities
+    1000 1000 4 kBT_ln2 (2 * kBT_ln2) (le_refl _)
+  have h2 := Signals.MultipartiteEntanglement.literature_check_figures_mpe08_through_mpe10_identities
+    1 2 kBT_ln2 1 0 (by norm_num) (by norm_num)
+  exact ⟨by unfold Signals.MultipartiteEntanglement.ckwThreeTangle; norm_num,
+    h2.1.1, h2.1.2, h1.2.2.1⟩
+
+example :
+    Signals.PenroseZeldovichQ.zeldovichInducedResistance (12 / 100) 50 2 45 < 0 ∧
+      Signals.PenroseZeldovichQ.designEngineeringQ (8 / 10) 0 < 0 ∧
+      Signals.PenroseZeldovichQ.kerrSingleSplitPenroseCeiling <
+        Signals.PenroseZeldovichQ.kerrExtremalPenroseCeiling := by
+  have h1 := Signals.PenroseZeldovichQ.penrose_zeldovich_q_factor_model_identities
+    (12 / 100) 50 (8 / 100) (2 / 10) (1 / 10) 2 45 (8 / 10) (8635 / 10000) 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by unfold Signals.PenroseZeldovichQ.zeldovichInducedResistance; norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  have h2 := Signals.PenroseZeldovichQ.penrose_zeldovich_load_matching_and_literature_cf_identities
+    (12 / 100) (-(24 / 100)) 4 300 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h1.1, h1.2.2.2.1, h2.1.2.1⟩
+
+end MultipartiteAndPenroseZeldovichQTests
+
 end SignalsTests

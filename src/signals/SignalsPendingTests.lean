@@ -7975,4 +7975,19 @@ example (b : Signals.Pending.InductionWeldingCarbonLoadingPendingBoundary)
     ¬ b.allInductionWeldingGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inl h)
 
+example (b : Signals.Pending.GShpOsidSimulatorsPendingBoundary)
+    (h : ¬ b.externalPicAndNeutronicsBenchmarked) :
+    ¬ b.allGShpOsidGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
+example (b : Signals.Pending.MultipartiteEntropySiphoningPendingBoundary)
+    (h : ¬ b.bolometricThermometryAndZeroControlMeasured) :
+    ¬ b.allMultipartiteGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inl h)))
+
+example (b : Signals.Pending.PenroseZeldovichEnergyPendingBoundary)
+    (h : ¬ b.benchtopZeldovichNegativeResistanceVerified) :
+    ¬ b.allPzGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
 end SignalsPendingTests
