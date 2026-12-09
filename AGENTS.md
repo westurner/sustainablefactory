@@ -122,6 +122,31 @@ Fix source delimiters before changing global MathJax configuration. Change
 `mathjax_path` or MathJax settings only when the failure reproduces across
 correctly delimited source and is attributable to site-wide rendering setup.
 
+## Lean Blueprint (`@[blueprint]`) Best Practices
+
+See [`docs/howto-blueprint-annotations.md`](docs/howto-blueprint-annotations.md)
+for the complete guide. When authoring or editing Lean 4 modules under
+`src/signals/Signals/`:
+
+1. **Keep `/-- ... -/` docstrings and `@[blueprint ...]` complementary:** put
+   physical intuition, units, DOI citations, and epistemic boundaries in `/-- ... -/`
+   (Markdown for `doc-gen4` / IDE hover), and put stable unique labels
+   (`def:<mod>-<sym>`, `thm:<mod>-<sym>`, `lem:<mod>-<sym>`), concise human
+   `title`s, and LaTeX-safe `(statement := /-- ... -/)` blocks in `@[blueprint]`.
+2. **Curate signal over noise:** annotate public `structure`/`inductive`
+   contracts, main `theorem`s, check-figure certifications, and `Signals.Pending`
+   falsifiability theorems; skip `private` helpers, trivial `rfl`/`simp` glue,
+   and `SignalsTests` fixtures so the `plastex` dependency graph stays clean.
+3. **Follow strict Lean 4 attribute syntax:** always place `/-- ... -/` *before*
+   `@[blueprint ...]`, combine `@[simp]` in a single bracket
+   (`@[simp, blueprint "..."]`) rather than stacking separate attribute lines,
+   and check for existing multi-line `@[blueprint ...]` blocks to prevent duplicates.
+4. **Keep `(statement := /-- ... -/)` valid LaTeX:** escape underscores inside
+   `\texttt{foo\_bar}` and avoid Markdown backticks or unescaped `%`/`#`, because
+   `plastex` compiles blueprint statements as LaTeX.
+5. **Verify after edits:** run `cd src/signals && lake build Signals` (and
+   `lake build :blueprint` when changing blueprint statements) plus `git diff --check`.
+
 ## GPE Terminology
 
 The Signals Pending model uses distinct records for the three meanings that
