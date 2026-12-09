@@ -94,6 +94,11 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
             and sp.Rational(45, 10) / (2 * sp.Rational(1, 10000)) > 1000
             and sp.Rational(45, 10) / (2 * 5) < 1
         ),
+        "holographic_laser_processing_lpo_sym_ok": (
+            sp.Rational(1, 1) / (sp.Rational(1, 10) ** 2) == 100
+            and (sp.Rational(2025, 14) ** 2) / 64 < 400
+            and float(sp.exp(-4)) < 0.02
+        ),
     }
 
 

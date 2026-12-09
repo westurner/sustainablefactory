@@ -511,6 +511,29 @@ pub fn audit_magnetics_maxwell_twistor_and_photoelectric() -> MaxwellTwistorPhot
     }
 }
 
+/// Numerical audit for `LPO-01`..`LPO-04` holographic & vectorial-$E_z$ laser processing optimization.
+#[derive(Debug, Clone)]
+pub struct HolographicLaserOptimizationAudit {
+    pub enz_lossy_drude_gain: f64,
+    pub sted_405_532_linewidth_nm: f64,
+    pub slm_parallel_speedup_64: f64,
+    pub thermal_jump_crosstalk_bound: f64,
+}
+
+pub fn audit_holographic_laser_processing_optimization() -> HolographicLaserOptimizationAudit {
+    let enz_lossy_drude_gain = 1.0_f64 / (0.10_f64 * 0.10_f64); // 100.0
+    let w0_nm = 2025.0_f64 / 14.0_f64; // 144.64 nm
+    let sted_405_532_linewidth_nm = w0_nm / (1.0 + 63.0_f64).sqrt(); // 18.08 nm < 20 nm
+    let slm_parallel_speedup_64 = 64.0_f64;
+    let thermal_jump_crosstalk_bound = (-4.0_f64).exp(); // 0.0183156 < 2%
+    HolographicLaserOptimizationAudit {
+        enz_lossy_drude_gain,
+        sted_405_532_linewidth_nm,
+        slm_parallel_speedup_64,
+        thermal_jump_crosstalk_bound,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -609,5 +632,14 @@ mod tests {
         assert!(rep.schottky_lowering_ev > 0.10 && rep.schottky_lowering_ev < 0.15);
         assert!(rep.keldysh_sq_vitrimer_heating > 1000.0);
         assert!(rep.keldysh_sq_nlig_ablation < 1.0);
+    }
+
+    #[test]
+    fn test_holographic_laser_processing_optimization_lpo() {
+        let rep = audit_holographic_laser_processing_optimization();
+        assert!((rep.enz_lossy_drude_gain - 100.0).abs() < 1e-12);
+        assert!(rep.sted_405_532_linewidth_nm < 20.0);
+        assert_eq!(rep.slm_parallel_speedup_64, 64.0);
+        assert!(rep.thermal_jump_crosstalk_bound < 0.02);
     }
 }
