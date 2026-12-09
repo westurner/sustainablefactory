@@ -1,0 +1,49 @@
+---
+title: "Research & Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine"
+description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2 shader, and Python/SymPy plan uniting relativistic LWFA/PWFA wakefield dynamics (Tajima-Dawson wave-breaking, Lu blowout bubble, Esarey dephasing/depletion, relativistic Boris pusher in 3D Halbach fields, beam-target fusion, wall-plug ledger, WKF-01..WKF-06) with a 4-stage fast 3D object collision engine using Plücker coordinates on Gr_R(2,4), Penrose twistors, and analytic 3D Normed Tensor Gaussian Splat overlap integrals."
+---
+
+(wakefield-plasma-reactor-simulator-plan)=
+# Research & Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine
+
+- **Author:** Wes Turner
+- **Target Software Artifacts:**
+  - **Lean 4:** `src/signals/Signals/WakefieldReactor.lean` + `SignalsTests.lean`
+  - **Rust / WASM / PyO3 & WebGL2 Shaders:** `src/signals/numerical_adapter/src/wakefield_reactor.rs`, `src/signals/numerical_adapter/src/shaders/wakefield_plasma.{vert,frag}.glsl`, `py_simulate_wakefield_reactor` in `lib.rs`
+  - **Python / SymPy:** `sustainablefactory/wakefield_reactor.py` & `tests/test_wakefield_reactor.py`
+
+---
+
+## 1. Wakefield Plasma Reactor Simulator Architecture
+
+```{mermaid}
+flowchart TB
+    DRV["Laser / Beam Driver (a_0 >= 1)\nAKNS NLS Envelope + Pump Depletion L_pd"] --> WKF["Relativistic Cold-Fluid Wakefield ODE\nd^2 phi / d xi^2 = k_p^2 ((1+a^2/2)/(2(1+phi)^2) - 1/2)\nTajima-Dawson E_WB & Lu Blowout k_p R_b = 2 sqrt(a_0)"]
+    WKF --> BOR["3D Relativistic Boris Particle Pusher\nWitness e- & Target Ions (p, D, 11B, Ar+)\nin E_wake(xi, r) + 3D Halbach B_Halbach(r)"]
+    BOR --> COLL["4-Stage Fast 3D Collision Engine\n1. Broad-Phase AABB -> 2. Plucker Gr_R(2,4) Swept Rays\n3. Analytic 3D Splat Overlap -> 4. Twistor Null Rays"]
+    COLL --> FUS["Beam-Target Fusion & 4-Stage Cascaded Recovery\nCoupled to CoupledThermoMagneticReactorSim\n+ Honest Wall-Plug Ledger (eta_laser * eta_wake * eta_grid)"]
+```
+
+---
+
+## 2. Fast 3D Object Collisions: Plücker Coordinates, Twistors, & Normed Tensor Gaussian Splats
+
+| Collision Stage | Mathematical Primitive | Cost per Pair | Why It Is Faster / Better |
+|---|---|---|---|
+| **1. Broad-Phase** | Spatial Hash / Sweep-and-Prune AABB | $O(N \log N)$ total | Culls distant non-overlapping magnets, plasma bunches, and wall tiles before narrow-phase math. |
+| **2. Continuous Swept Ray / Edge Collision** | **Plücker Coordinates** $L = (\mathbf{d}, \mathbf{m}) \in \mathrm{Gr}_{\mathbb{R}}(2,4)$, $\mathbf{m} = \mathbf{p}\times\mathbf{d}$, $\mathbf{d}\cdot\mathbf{m}=0$ | **$O(1)$ (6 multiplies, 0 divisions!)** | Reciprocal side-operator $\operatorname{side}(L_1, L_2) = \mathbf{d}_1\cdot\mathbf{m}_2 + \mathbf{d}_2\cdot\mathbf{m}_1 = 0$ detects exact ray–ray and ray–triangle intersections branchlessly; closest approach $d_{\min} = |\operatorname{side}|/\|\mathbf{d}_1\times\mathbf{d}_2\|$ prevents high-speed tunneling of fast ions/free magnets. |
+| **3. Soft Anisotropic Narrow-Phase & Repulsion** | **3D Normed Tensor Gaussian Splat Overlap** $\int G_1 G_2\,d^3r$ | **Closed-form analytic ($3\times 3$ symmetric)** | Exact Mahalanobis predicate $\Delta\boldsymbol{\mu}^\top (\Sigma_1+\Sigma_2)^{-1}\Delta\boldsymbol{\mu} \le \chi^2$ handles anisotropic ellipsoidal magnets & plasma bunches with smooth differentiable repulsion force $-\nabla U_{\mathrm{overlap}}$ and zero triangle-mesh overhead. |
+| **4. Relativistic Laser / X-Ray Null Rays** | **Penrose Twistors** $\mathbb{PT} = \mathbb{CP}^3$ ($\mathrm{Gr}_{\mathbb{C}}(2,4)$) | **$O(1)$ skew incidence** | Unifies null-cone optical/betatron X-ray tracing with Plücker mechanical collisions in one geometric algebra. |
+
+---
+
+## 3. Named Wakefield & Collision Check Figures (`WKF-01` – `WKF-06`)
+
+| Check ID | Named Criterion | Reference | Target / Bound |
+|---|---|---|---|
+| **`WKF-01`** | Tajima–Dawson Cold Wave-Breaking Field $E_0 = m_e c \omega_p / e$ | Tajima & Dawson (1979), *PRL* 43:267 | $E_0(n_e = 10^{18}\text{ cm}^{-3}) \approx 96.0\text{ GV/m}$ ($\pm 1\%$) |
+| **`WKF-02`** | Lu Matched Blowout Radius $k_p R_b = 2\sqrt{a_0}$ | Lu et al. (2007), *PRST-AB* 10:061301 | Exact $R_b = 2\sqrt{a_0}/k_p$ ($2\sqrt{4}/k_p = 4/k_p$ at $a_0=4$) |
+| **`WKF-03`** | Esarey Dephasing Length $L_d$ & Pump Depletion $L_{\mathrm{pd}}$ | Esarey et al. (2009), *Rev. Mod. Phys.* 81:1229 | Positive scaling $L_d \propto (\omega_0/\omega_p)^2 \lambda_p$ |
+| **`WKF-04`** | Relativistic Boris Pure-$\mathbf{B}$ Kinetic Energy Conservation | Boris (1970); Birdsall & Langdon | $|\gamma_{\mathrm{final}} - \gamma_{\mathrm{init}}| < 10^{-12}$ under $\mathbf{E}=0$ |
+| **`WKF-05`** | Plücker 3D Side-Operator Self-Null, Symmetry, & Closest Approach | $\mathrm{Gr}_{\mathbb{R}}(2,4)$ Klein Quadric | $\operatorname{side}(L, L) = 0$; exact $d_{\min}$ for skew trajectories |
+| **`WKF-06`** | Analytic 3D Normed Tensor Gaussian Splat Overlap Positivity & Wall-Plug Bound | `Signals.WakefieldReactor` + `Signals.Pending` | $0 < \int G_1 G_2\,d^3r \le ((4\pi)^{3/2}\sqrt{\det\Sigma})^{-1}$; $\eta_{\mathrm{wp}} < 1$ |
