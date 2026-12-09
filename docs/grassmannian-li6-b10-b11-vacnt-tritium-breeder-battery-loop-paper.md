@@ -101,17 +101,43 @@ $$
 | **Mode B (Exothermic $^3\mathrm{He}$ Decay-Bank)** | `D-He3 + D-D(n)` (`Semi-Cat-D`), `D-T + D-D(p)` | D-Vitrimer / $^{11}\mathrm{B}$ moderator ($\sim 25$ $^2\mathrm{H}$ coll.) | $^6\mathrm{Li}$ / VA-CNT + external $\mathrm{T} \to ^3\mathrm{He}$ decay-bank | $^{10}\mathrm{B}_4\mathrm{C}$ + D-Vitrimer | **$2.95\times$ exothermic $2.45\text{ MeV}$ neutron gain** + $26.0\text{ mW/g}$ betavoltaic + pure $^3\mathrm{He}$ |
 | **Mode C (Passive Aneutronic Shield)** | `D-He3 + p-Li6` (#1 $f_n = 0$), `p-B11`, `He3-He3 + 2*p-Li6` | $^{11}\mathrm{B}$ X-ray / bremsstrahlung armor | Bulk CNT/CNS thermal liner (no T sweep) | $^{10}\mathrm{B}_4\mathrm{C}$ / D-Vitrimer passive $^4\mathrm{He}$ vent | Zero active tritium inventory; OmniKinetic $96.7\%$ pulse buffer |
 
-### 2.2 VA-CNT Micro-Capillary Inventory Reduction & Doubling Time
+(vacnt-breeder-18-loops-table)=
+### 2.2 Complete Table: Automatically Discovered 18 Elementary Closed Loops with Breeder-Compatibility Scores
+
+The table below lists all **18 irreducible closed fusion loops** (up to 4 reaction steps, enforcing exact EFM intermediate closure $\mathrm{net}[\mathrm{T}] = \mathrm{net}[^3\mathrm{He}] = 0$ and $\mathrm{net}[n] \ge 0$) enumerated and ranked under the `FRC Direct-Recovery` profile ($w_n = 0.75$, $E_{G,\mathrm{ref}} = 5{,}000\text{ keV}$, zoned blanket $\mathrm{TBR}_{\mathrm{blanket}} = 1.150$) by `discover_and_score_fusion_loops(4, "frc")` in `nuclear_fusion.rs` and `sustainablefactory/nuclear_fusion.py`:
+
+| Rank | Discovered Elementary Loop | Net Reaction | $Q_{\mathrm{net}}$ (MeV) | $q_{\mathrm{spec}}$ (MeV/u) | $f_{n,\mathrm{eff}}$ | $E_{G,\max}$ (keV) | $Z_{\mathrm{eff},\max}$ | Blanket Mode | Base $J_{\mathrm{frc}}$ | Breeder-Compat Score $J_{\mathrm{breeder}}$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `D-T + D-D(p)` | $3\mathrm{D} \to p + n + ^4\mathrm{He}$ | $21.62$ | $3.60$ | $0.651$ | $1{,}190.8$ | $1.00$ | Mode B | $1.4899$ | **$1.7879$** |
+| 2 | `2*D-D(p) + T-T` | $4\mathrm{D} \to 2p + 2n + ^4\mathrm{He}$ | $19.40$ | $2.42$ | $0.514$ | $1{,}487.1$ | $1.00$ | Mode B | $1.1483$ | **$1.3780$** |
+| 3 | `D-T + 6Li(n,a)T` | $\mathrm{D} + ^6\mathrm{Li} \to 2\,^4\mathrm{He}$ | $22.37$ | $2.80$ | $0.629$ | $1{,}190.8$ | $1.00$ | Mode A | $1.1933$ | **$1.3722$** |
+| 4 | `D-He3 + D-D(n)` (`Semi-Cat-D`) | $3\mathrm{D} \to p + n + ^4\mathrm{He}$ | $21.62$ | $3.60$ | $0.113$ | $4{,}763.4$ | $1.67$ | Mode B | $1.0112$ | **$1.2135$** |
+| 5 | `D-D(p) + T-T + 6Li(n,a)T` | $2\mathrm{D} + ^6\mathrm{Li} \to p + n + 2\,^4\mathrm{He}$ | $20.15$ | $2.01$ | $0.495$ | $1{,}487.1$ | $1.00$ | Mode A | $0.9765$ | **$1.1230$** |
+| 6 | `T-T + 2*6Li(n,a)T` | $2\,^6\mathrm{Li} \to 3\,^4\mathrm{He}$ | $20.90$ | $1.74$ | $0.477$ | $1{,}487.1$ | $1.00$ | Mode A | $0.8620$ | **$0.9913$** |
+| 7 | `D-He3 + p-Li6` (#1 $f_n=0$) | $\mathrm{D} + ^6\mathrm{Li} \to 2\,^4\mathrm{He}$ | $22.37$ | $2.80$ | $0.000$ | $7{,}660.6$ | $2.50$ | Mode C | $0.4418$ | **$0.4859$** |
+| 8 | `p-Li7` | $p + ^7\mathrm{Li} \to 2\,^4\mathrm{He}$ | $17.35$ | $2.17$ | $0.000$ | $7{,}820.7$ | $2.50$ | Mode C | $0.3383$ | **$0.3721$** |
+| 9 | `D-Li6(2a)` | $\mathrm{D} + ^6\mathrm{Li} \to 2\,^4\mathrm{He}$ | $22.37$ | $2.80$ | $0.000$ | $13{,}391.1$ | $2.50$ | Mode C | $0.3041$ | **$0.3345$** |
+| 10 | `2*D-D(n) + He3-He3` | $4\mathrm{D} \to 2p + 2n + ^4\mathrm{He}$ | $19.40$ | $2.42$ | $0.252$ | $23{,}792.6$ | $2.00$ | Mode B | $0.1707$ | **$0.2048$** |
+| 11 | `D-D(n) + He3-He3 + p-Li6` | $2\mathrm{D} + ^6\mathrm{Li} \to p + n + 2\,^4\mathrm{He}$ | $20.15$ | $2.01$ | $0.122$ | $23{,}792.6$ | $2.50$ | Mode B | $0.1272$ | **$0.1526$** |
+| 12 | `He3-He3 + 2*p-Li6` | $2\,^6\mathrm{Li} \to 3\,^4\mathrm{He}$ | $20.90$ | $1.74$ | $0.000$ | $23{,}792.6$ | $2.50$ | Mode C | $0.1210$ | **$0.1331$** |
+| 13 | `D-D(n) + He3-Li6` | $2\mathrm{D} + ^6\mathrm{Li} \to p + n + 2\,^4\mathrm{He}$ | $20.15$ | $2.01$ | $0.122$ | $71{,}311.1$ | $2.60$ | Mode B | $0.0461$ | **$0.0554$** |
+| 14 | `p-Li6 + He3-Li6` | $2\,^6\mathrm{Li} \to 3\,^4\mathrm{He}$ | $20.90$ | $1.74$ | $0.000$ | $71{,}311.1$ | $2.60$ | Mode C | $0.0439$ | **$0.0483$** |
+| 15 | `D-B10(3a)` | $\mathrm{D} + ^{10}\mathrm{B} \to 3\,^4\mathrm{He}$ | $17.91$ | $1.49$ | $0.000$ | $41{,}337.6$ | $4.33$ | Mode C | $0.0372$ | **$0.0409$** |
+| 16 | `p-B11` | $p + ^{11}\mathrm{B} \to 3\,^4\mathrm{He}$ | $8.68$ | $0.72$ | $0.000$ | $22{,}761.2$ | $4.33$ | Mode C | $0.0301$ | **$0.0331$** |
+| 17 | `p-Be9(Li6+a)` | $p + ^9\mathrm{Be} \to ^6\mathrm{Li} + ^4\mathrm{He}$ | $2.13$ | $0.21$ | $0.000$ | $14{,}301.7$ | $3.40$ | Mode C | $0.0162$ | **$0.0178$** |
+| 18 | `p-N15` | $p + ^{15}\mathrm{N} \to ^4\mathrm{He} + ^{12}\mathrm{C}$ | $4.96$ | $0.31$ | $0.000$ | $45{,}631.1$ | $6.25$ | Mode C | $0.0049$ | **$0.0054$** |
+
+### 2.3 VA-CNT Micro-Capillary Inventory Reduction & Doubling Time
 
 Per {cite:p}`chat_lignolux_fusion_2026` (lines 4160–4165), vertically aligned carbon nanotubes provide anisotropic axial thermal conduction to a $20\text{ bar}$ $\mathrm{sCO}_2$ cooling manifold and vertical interstitial micro-capillaries for rapid tritium desorption. In `Signals.NuclearFusion.vacnt_breeder_inventory_doubling_and_buffer_identities`, we prove that reducing tritium residence time from $\tau_{\mathrm{ceramic}} = 24\text{ h}$ to $\tau_{\mathrm{VA\text{-}CNT}} = 0.25\text{ h}$ (15 minutes) at a $50\text{ MW}_{\mathrm{th}}$ burn rate ($\dot{m}_{\mathrm{burn}} \approx 7.67\text{ g/day}$, $\mathrm{TBR} = 1.150$) cuts active blanket tritium inventory by **$96\times$** (from $8.82\text{ g}$ down to $0.092\text{ g}$), while achieving a $500\text{ g}$ startup-inventory doubling time of $t_d = I_{\mathrm{start}} / (\dot{m}_{\mathrm{burn}}(\mathrm{TBR} - 1)) \approx 434.6\text{ days}$.
 
-### 2.2 Dual "Breeder / Battery" Architecture: Betavoltaic Telemetry & OmniKinetic $\mathrm{Al}^{3+}$ Buffer
+### 2.4 Dual "Breeder / Battery" Architecture: Betavoltaic Telemetry & OmniKinetic $\mathrm{Al}^{3+}$ Buffer
 
 The breeder and energy-storage subsystems form a coupled dual-timescale battery:
 1. **Long-Duration Betavoltaic Telemetry Source:** Tritium $\beta^-$ decay ($t_{1/2} = 12.32\text{ yr}$, $E_{\beta,\mathrm{avg}} = 5.7\text{ keV}$, specific activity $3.57 \times 10^{14}\text{ Bq/g}$) delivers $P_\beta = A_{\mathrm{Bq}} E_{\beta,\mathrm{avg}} \eta_\beta \approx 26.0\text{ mW/g}$ at $\eta_\beta = 8\%$ conversion efficiency—sufficient for passive, self-powered ZnO / N-LIG structural health telemetry without external grid power.
 2. **High-Power $1\text{ Hz}$ OmniKinetic $\mathrm{Al}^{3+}$ Pulse Buffer ({cite:p}`chat_lignolux_fusion_2026`, lines 3529–3780):** Hierarchical bast-fiber / carbon-nanosphere $\mathrm{Al}^{3+}$ hybrid capacitors absorb $1\text{ Hz}$ FRC inductive recovery spikes and discharge into Cermet-Z compression coils. With $94.5\%$ electrical round-trip efficiency and $40\%$ $\mathrm{sCO}_2$ Brayton recovery of internal Joule heating (`omnikineticRecoveredEnergy`), combined passive energy utilization reaches $0.945 + 0.40(1 - 0.945) = 96.7\% \le 100\%$.
 
-### 2.3 D-Vitrimer Permeation Containment & Sonic / ICP End-of-Life Loop
+### 2.5 D-Vitrimer Permeation Containment & Sonic / ICP End-of-Life Loop
 
 Encasing Zone 2 in **Deuterated Vitrimer Lignolux** ($T_v = 175^\circ\mathrm{C}$; {cite:p}`chat_lignolux_fusion_2026`, lines 3950–3965, 4171) pre-saturates hydrogenic exchange sites with deuterium to inhibit protium–tritium isotopic exchange and permeation into surrounding Sendust/$\mathrm{Fe}_{16}\mathrm{N}_2$ magnets. At end of service life, resonant acoustic excitation of embedded ZnO particles or induction-coupled plasma (ICP) dissolution recovers residual $^6\mathrm{Li}$, $^{10}\mathrm{B}$, $^{11}\mathrm{B}$, and carbon feedstock into the closed-loop foundry (`Lignolux Enhances Fusion Production Design .md`, lines 3707–3724, 4172).
 
