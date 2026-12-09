@@ -481,12 +481,35 @@ The scalar Bohm expression $Q=-\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqr
 - **Universal $3m$-Channel Schubert–QFIM & `G-SHP` / `G-SHP-OSID` Complexity Reduction vs. RK4**:
   Proves `multi_sector_three_m_channel_qfim_decomposition` for arbitrary $m \in \mathbb{N}$ alongside the $m \le 3$ cross-sector coupling cap ($3 < m(m-1)/2$ for $m \ge 4$), lifting $N > 3$ modes into `PlabicGrKNSolver` ($N = 4, 5$ KdV & $\mathrm{Gr}_{>0}(3,6)$, residual $< 1.5\times 10^{-14}$). Replaces 4-stage RK4 with `G-SHP` / `G-SHP-OSID`: $O(\binom{n}{k})$ direct Sato queries ($6.83 \times 10^5\times$), $O(K)$ analytic 3D splats ($> 6{,}400\times$), 1-eval/step symplectic Störmer–Verlet / Boris ($4.0\times$ fewer RHS evals and strictly lower equal-compute-budget long-time Hamiltonian drift than RK4), 1-shot linear (`9.13e-10`) & nonlinear (`< 1e-4`) `QCI-OSID` recovery, and Lehmer–Mpemba `100×` stiffness reduction, with 5 open experimental/PIC gates isolated in `GShpOsidSimulatorsPendingBoundary`.
 
-### 2.18 `QCI-OSID`, Superradiant / SHG-OPA Iodine LHAT Heat Pumps, Time Crystals, CUDA-Q QEC, Quantum Tautochrone Soliton Bus (`TSB`), & `BIO-QCI` / DREAM3–5 GRN (`Signals.Superradiance`, `Signals.TimeCrystals`, `Signals.Bio`)
+### 2.18 Quantum-Causal One-Shot System Identification (`QCI-OSID`) (`Signals.QuantumCausalInference`, `one_shot_sysid.py`)
 
-- **One-Shot Identification, Collective Optics, & Floquet Time Crystals ([QCI-OSID Paper](grassmannian-quantum-causal-one-shot-system-identification-paper.md), [Superradiance Paper](grassmannian-superradiance-zeldovich-cw-lasers-paper.md), [Iodine LHAT Paper](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md), [Time Crystals Paper](grassmannian-time-crystals-optical-time-reflection-paper.md))**:
-  Applies Plücker Gram injectivity & Pearl $\operatorname{do}$-deconfounding to 1-shot operator identification (`QCI-OSID`), Dicke superradiance & time-reversed superabsorption to $\mathrm{I}_2$ SHG-OPA LHAT heat pumps and Zel'dovich OAM amplification, and Floquet discrete time-crystal / photonic time-reflection laws to `rGO-polyCBD` and graphene-LC cavities.
-- **CUDA-Q QEC, Quantum Tautochrone Soliton Bus (`TSB`), & `BIO-QCI` / DREAM3–5 GRN / GraphRAG-KGC ([CUDA-Q Paper](grassmannian-cudaq-qec-algorithms-porting-plan-paper.md), [TSB Paper](grassmannian-quantum-tautochrone-soliton-bus-paper.md), [Complexity Paper](grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md))**:
-  Extends Grassmannian Plabic / loop-scattering & QCI-OSID solvers to CUDA-Q QEC porting, tautochrone soliton buses, biophotonic superradiance/superabsorption (`BIO-QCI`), genome-scale DREAM3/4/5 gene regulatory network inference (`GENECI` `GR_LOOP`), and `QciGraphRagKgcRanker` knowledge-graph completion.
+- **Plücker Gram Injectivity, Pearl $\operatorname{do}$-Deconfounding, & Coherent Single-Shot Probing ([QCI-OSID Paper](grassmannian-quantum-causal-one-shot-system-identification-paper.md), [Plan](quantum-causal-one-shot-system-identification-plan.md))**:
+  Reimplements the Boullé, Halikias, Otto, & Townsend (2026) zero-one law on $\mathrm{Gr}_{\mathbb{R}}(N, r_0)$ via Cauchy–Binet Plücker injectivity ($\det(G^\top G) = \sum \Delta_I(G)^2 > 0$), Pearl $\operatorname{do}(f := f_{\mathrm{probe}})$ backdoor deconfounding, Giarmatzi–Costa exogenous abduction, coherent $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Quantum Switch commutator/anticommutator extraction, Jeffrey's soft-partition kinematics, and $M\times$ closed-loop Landauer heat reduction.
+
+### 2.19 Superradiance, Zel'dovich OAM Amplification, & SHG-OPA Iodine LHAT Heat Pumps (`Signals.Superradiance`, `superradiance.rs`)
+
+- **Collective Superradiance, Time-Reversed Superabsorption, & Iodine LHAT Thermodynamics ([Superradiance Paper](grassmannian-superradiance-zeldovich-cw-lasers-paper.md), [Iodine LHAT Paper](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md))**:
+  Formalizes Dicke collective superradiance, time-reversed superabsorption, selective $\ell = 1, 4$ Zel'dovich OAM mode amplification, and $\mathrm{I}_2$ SHG-OPA Light-Harvesting / Assisted-Thermal (`LHAT`) heat-pump COP and Carnot bounds while isolating optical/hardware claims inside `Signals.Pending`.
+
+### 2.20 Floquet Discrete Time Crystals & Optical Time Reflection (`Signals.TimeCrystals`, `time_crystals.rs`)
+
+- **Subharmonic Floquet Locking & Photonic Time-Reflection Cavities ([Time Crystals Paper](grassmannian-time-crystals-optical-time-reflection-paper.md), [`rGO-polyCBD` Time Crystals Paper](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md))**:
+  Formalizes Floquet discrete time-crystal subharmonic rigidity, temporal-interface optical time-reflection frequency conversion, and `rGO-polyCBD` / rhombohedral graphene / liquid-crystal (`LC`) tunable photonic time-crystal cavities.
+
+### 2.21 CUDA-Q Quantum Error Correction (`QEC`) Algorithm Porting (`grassmannian-cudaq-qec-algorithms-porting-plan-paper.md`)
+
+- **GPU-Accelerated Grassmannian & Stabilizer QEC Workflows ([CUDA-Q QEC Paper](grassmannian-cudaq-qec-algorithms-porting-plan-paper.md))**:
+  Maps our verified stabilizer, Plabic, and Grassmannian QEC / decoding kernels onto NVIDIA CUDA-Q heterogeneous CPU/GPU execution pipelines for scalable fault-tolerant syndrome extraction and benchmarking.
+
+### 2.22 Quantum Tautochrone Soliton Bus (`TSB`) (`Signals.SolitonBus`, `tautochrone_bus_bench.rs`)
+
+- **Isochronous Soliton Routing & Zel'dovich OAM Bus Interconnects ([TSB Paper](grassmannian-quantum-tautochrone-soliton-bus-paper.md), [TSB Section](grassmannian-quantum-tautochrone-soliton-bus-section.md), [Complexity Paper](grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md))**:
+  Formalizes isochronous cycloidal / tautochrone soliton transport with amplitude-independent arrival times, selective OAM mode amplification, and deterministic Rust/USDZ routing benchmarks (`tautochrone_bus_bench.rs`, `tautochrone_usdz_export.rs`).
+
+### 2.23 `BIO-QCI`, Genome-Scale `DREAM3`–`5` GRN Inference (`GENECI` `GR_LOOP`), & `QciGraphRagKgcRanker` (`Signals.Bio`, `bio.rs`)
+
+- **Biophotonics, Loop-Scattering Regulatory Networks, & Causal Knowledge-Graph Completion ([BIO-QCI Superradiance Plan](bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md), [DREAM3–5 Plan](dream3-4-5-and-geneci-grassmannian-grn-plan.md), [Loop-Scattering Plan](dream3-4-5-loop-scattering-auroc-plan.md), [GraphRAG-KGC Plan](trajectories-graphrag-kgc-metrics-plan.md))**:
+  Integrates ENZ-Maxwell–Bloch superradiance/superabsorption across `BIO-QCI-06/17/18` (LH2 B850, microtubule UV networks), solves `DREAM3`, `DREAM4`, and genome-scale `DREAM5` gene regulatory networks via signed Dyson–Barzel silencing, $2\times 2$ Plabic 1-loop fan-out cuts, Bass–Ihara non-backtracking normalization, and native `GENECI` `GR_LOOP` / `GR_QSCGRN` Rust/PyO3 solvers, and benchmarks `QciGraphRagKgcRanker` across `CausalBench`, `BEELINE`, `STREAMLINE`, and `BEELINE-KGC`.
 
 ---
 
