@@ -10774,6 +10774,17 @@ example :
       linarith)
   exact ⟨h.1, h.2.1⟩
 
+example :
+    Signals.MagneticsAndMetals.ellinghamCrossoverTempK (4927 / 10) (5426 / 10000) <
+        Signals.MagneticsAndMetals.ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) ∧
+      Signals.MagneticsAndMetals.ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) <
+        Signals.MagneticsAndMetals.ellinghamCrossoverTempK (13442 / 10) (58 / 100) := by
+  have h := Signals.MagneticsAndMetals.metalplantb_al_steel_ti_carbothermic_mcr_identities
+    1344 (58 / 100) 3 (8314 / 1000000) (1 / 1000) 1 (1 / 2000) 1000 100000 1 1 (45 / 100) (75 / 100)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1⟩
+
 end MagneticsAndMetalsTests
 
 end SignalsTests

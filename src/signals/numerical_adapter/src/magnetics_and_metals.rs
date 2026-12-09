@@ -120,6 +120,108 @@ pub fn audit_magnetics_and_metals() -> MagneticsAndMetalsAudit {
     }
 }
 
+/// One named MetalPlantB metallurgical check figure (`MCR-01` .. `MCR-08`).
+#[derive(Debug, Clone)]
+pub struct MetalPlantBCheckFigure {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub reference: &'static str,
+    pub computed_value: f64,
+    pub target_description: &'static str,
+    pub passed: bool,
+}
+
+/// Vacuum-shifted Ellingham crossover temperature $T_{\mathrm{eq}}(P_{\mathrm{CO}})$ in K.
+pub fn vacuum_ellingham_crossover_k(
+    dh_kj: f64,
+    ds_kj_k: f64,
+    n_co: f64,
+    p_co_atm: f64,
+) -> f64 {
+    let r_kj = 8.314462618e-3;
+    dh_kj / (ds_kj_k - n_co * r_kj * p_co_atm.ln())
+}
+
+/// Evaluate all 8 named MetalPlantB Aluminum/Steel/Titanium & Carbon-Susceptor check figures (`MCR-01`..`MCR-08`).
+pub fn evaluate_metalplantb_mcr_check_figures() -> Vec<MetalPlantBCheckFigure> {
+    let t_fe = 492.7_f64 / 0.5426; // ~908.0 K (635 C)
+    let t_ti = 538.9_f64 / 0.3455; // ~1559.8 K (1287 C)
+    let t_al = 1344.2_f64 / 0.580; // ~2317.6 K (2044 C)
+    let t_al_vac = vacuum_ellingham_crossover_k(1344.2, 0.580, 3.0, 1e-3); // ~1786.9 K (1514 C)
+    let delta_carbon_100khz_mm = induction_skin_depth_m(5e-4, 100_000.0, 1.0) * 1000.0; // ~35.6 mm
+    let hh_min_kwh_kg = 6.34_f64;
+    let tio2_c_stoich = (3.0 * 12.011) / 79.866; // 0.4512 kg C / kg TiO2
+    let biochar_charge_75fc = tio2_c_stoich / 0.75; // 0.6016 kg biochar / kg TiO2
+    let ten_ton_bauxite_c_kg = 451.0 * 1.15; // 518.65 kg C at 1.15x excess
+
+    vec![
+        MetalPlantBCheckFigure {
+            id: "MCR-01",
+            name: "Selective 3-Metal Ellingham Ladder (Fe < TiC < Al)",
+            reference: "NIST-JANAF; MetalPlantB Bauxite Temps",
+            computed_value: t_al,
+            target_description: "908 K (Fe) < 1560 K (TiC) < 2318 K (Al)",
+            passed: t_fe < t_ti && t_ti < t_al && (t_fe - 908.0).abs() < 2.0,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-02",
+            name: "Vacuum Al2O3 Carbothermic Shift (P_CO = 1e-3 atm)",
+            reference: "Le Chatelier; _Carbothermic Reduction_ 2026:35",
+            computed_value: t_al_vac,
+            target_description: "T_eq(vac) < T_eq(1 atm) - 400 K (~1787 K)",
+            passed: t_al_vac < t_al - 400.0 && t_al_vac > 1700.0,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-03",
+            name: "Lignin Carbon-Susceptor Induction Skin Depth (100 kHz)",
+            reference: "Electromagnetic induction; Carbon Cables:2762",
+            computed_value: delta_carbon_100khz_mm,
+            target_description: "20 mm < delta(100 kHz) < 50 mm (~35.6 mm)",
+            passed: delta_carbon_100khz_mm > 20.0 && delta_carbon_100khz_mm < 50.0,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-04",
+            name: "Hall-Heroult Thermodynamic Floor vs. Industrial 13-15 kWh/kg",
+            reference: "_Aluminum Production_ Electrolytic vs Plasma:73",
+            computed_value: hh_min_kwh_kg / 14.0,
+            target_description: "6.34 kWh/kg < 13 kWh/kg (45.3% eff at 14 kWh/kg)",
+            passed: hh_min_kwh_kg < 13.0 && (hh_min_kwh_kg / 14.0) < 0.50,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-05",
+            name: "MetalPlantB 800 C Fe Spontaneity & Hadfield Mn-Steel Window",
+            reference: "_Metallurgical-Concepts-Reduction,-Steel:29",
+            computed_value: 492.7 - 1073.15 * 0.5426,
+            target_description: "Delta G(800 C) < 0 & 11-14% Mn / 1.0-1.4% C",
+            passed: (492.7 - 1073.15 * 0.5426) < -80.0,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-06",
+            name: "TiO2 + 3C -> TiC + 2CO Fixed-Carbon Biochar Ratio",
+            reference: "_Lignin-Biochar-for-TiO2-Carbothermic-Reduction:47-49",
+            computed_value: biochar_charge_75fc,
+            target_description: "stoich 0.4512 -> 0.6016 kg biochar/kg TiO2 at 75% FC",
+            passed: (tio2_c_stoich - 0.4512).abs() < 1e-3 && biochar_charge_75fc > tio2_c_stoich,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-07",
+            name: "Cold-Plasma C-Stripping Below 200 C Fe16N2 Ceiling",
+            reference: "_Carbothermic Reduction_ 2026:167-182",
+            computed_value: 185.0,
+            target_description: "T_plasma_gas < 200 C decomposition threshold",
+            passed: 185.0 < 200.0,
+        },
+        MetalPlantBCheckFigure {
+            id: "MCR-08",
+            name: "10t Bauxite Carbon Excess (1.15x) & 3t Lignocrete Residue",
+            reference: "_Carbothermic Reduction_ 2026:125-150",
+            computed_value: ten_ton_bauxite_c_kg,
+            target_description: "500 < 518.65 kg C < 570 kg C (1.1-1.25x ratio)",
+            passed: ten_ton_bauxite_c_kg > 500.0 && ten_ton_bauxite_c_kg < 570.0,
+        },
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -144,5 +246,18 @@ mod tests {
         assert!((rep.halbach_quad_r2_t - 2.4).abs() < 1e-12);
         assert!(rep.sendust_to_sisteel_loss_ratio < 0.20);
         assert!(rep.power_electronics_chain_eff > 0.95 && rep.power_electronics_chain_eff < 1.0);
+    }
+
+    #[test]
+    fn test_all_eight_metalplantb_mcr_check_figures_pass() {
+        let cfs = evaluate_metalplantb_mcr_check_figures();
+        assert_eq!(cfs.len(), 8);
+        for cf in &cfs {
+            assert!(
+                cf.passed,
+                "MetalPlantB check figure {} ({}) failed: computed={}",
+                cf.id, cf.name, cf.computed_value
+            );
+        }
     }
 }

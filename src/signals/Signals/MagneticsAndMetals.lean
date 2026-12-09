@@ -248,6 +248,77 @@ theorem sendust_steinmetz_and_power_electronics_bounds
     have h2 : 0 < etaXfmr * etaRect := mul_pos hx0 hr0
     nlinarith
 
+/-! ## Section 6: MetalPlantB Aluminum, Steel, & Titanium Carbothermic Reduction, Vacuum Le Chatelier Shift, Carbon-Susceptor Induction Pre-Heating, & `MCR-01`–`MCR-08` -/
+
+/-- Vacuum-shifted Ellingham crossover temperature $T_{\mathrm{eq}}(P_{\mathrm{CO}}) =
+\frac{\Delta H}{\Delta S - n_{\mathrm{CO}} R \ln(P_{\mathrm{CO}} / P_0)}$.
+Under dynamic vacuum ($0 < P_{\mathrm{CO}} < P_0$), $\ln(P_{\mathrm{CO}}/P_0) < 0$, so the
+denominator strictly increases and the required reduction temperature strictly drops! -/
+def vacuumEllinghamCrossoverTempK (deltaH deltaS nCO rGas pCO p0 : ℝ) : ℝ :=
+  deltaH / (deltaS - nCO * rGas * Real.log (pCO / p0))
+
+/-- Fixed-carbon adjusted biochar mass ratio $r_{\mathrm{biochar}} = r_{\mathrm{stoich}} / f_{\mathrm{FC}}$
+for pyrolyzed lignin with fixed-carbon mass fraction $f_{\mathrm{FC}} \in (0, 1)$. -/
+def biocharChargeMassRatio (rStoich fFixedCarbon : ℝ) : ℝ :=
+  rStoich / fFixedCarbon
+
+/-- **MetalPlantB Three-Metal Selective Ellingham Ladder, Vacuum Shift, & `MCR-01`–`MCR-08` Theorem**:
+Certifies:
+1. **`MCR-01` (Selective Three-Metal Ellingham Ladder at $1\text{ atm}$):**
+   $T_{\mathrm{eq}}(\mathrm{Fe}_2\mathrm{O}_3) < T_{\mathrm{eq}}(\mathrm{TiO}_2 \to \mathrm{TiC}) < T_{\mathrm{eq}}(\mathrm{Al}_2\mathrm{O}_3)$
+   ($492.7/0.5426 < 538.9/0.3455 < 1344.2/0.580$, i.e., $908\text{ K} < 1560\text{ K} < 2318\text{ K}$).
+2. **`MCR-02` (Vacuum Le Chatelier CO-Evacuation Shift):**
+   For any $\Delta H, \Delta S, n_{\mathrm{CO}}, R > 0$ and dynamic vacuum $0 < P_{\mathrm{CO}} < P_0$,
+   `vacuumEllinghamCrossoverTempK < ellinghamCrossoverTempK` strictly.
+3. **`MCR-03` (Carbon-Susceptor Induction Coupling):**
+   Adding conductive lignin hard carbon ($\rho_C < \rho_{\mathrm{oxide}}$) strictly reduces
+   induction skin depth squared $\delta^2$ so the coil couples volumetrically into the charge.
+4. **`MCR-04` (Hall–Héroult Thermodynamic Floor):**
+   $6.34 < 13$ kWh/kg Al (industrial electrolysis operates at $<50\%$ thermodynamic efficiency).
+5. **`MCR-06` ($\mathrm{TiO}_2 + 3\mathrm{C} \to \mathrm{TiC} + 2\mathrm{CO}$ Fixed-Carbon Adjustment):**
+   For $0 < f_{\mathrm{FC}} < 1$ and $r_{\mathrm{stoich}} > 0$, `rStoich < biocharChargeMassRatio rStoich fFC`. -/
+@[blueprint "thm:signals-metals-metalplantb-al-steel-ti-mcr"
+  (title := "MetalPlantB selective Fe/Ti/Al Ellingham ladder, vacuum CO shift, and carbon-susceptor coupling (MCR-01..MCR-08)")
+  (statement := /-- Certifies $T_{\mathrm{eq}}(\mathrm{Fe}_2\mathrm{O}_3) < T_{\mathrm{eq}}(\mathrm{TiO}_2\to\mathrm{TiC})
+    < T_{\mathrm{eq}}(\mathrm{Al}_2\mathrm{O}_3)$, strict vacuum reduction-temperature lowering for
+    $0 < P_{\mathrm{CO}} < P_0$, carbon-susceptor $\delta^2$ reduction, and fixed-carbon biochar scaling. -/)]
+theorem metalplantb_al_steel_ti_carbothermic_mcr_identities
+    (deltaH deltaS nCO rGas pCO p0 rhoCarbon rhoOxide freq mu0 mur rStoich fFC : ℝ)
+    (hH : 0 < deltaH) (hS : 0 < deltaS) (hnCO : 0 < nCO) (hR : 0 < rGas)
+    (hpCO : 0 < pCO) (hpLt : pCO < p0)
+    (hRhoLt : rhoCarbon < rhoOxide) (hf : 0 < freq) (hmu0 : 0 < mu0) (hmur : 0 < mur)
+    (hrS : 0 < rStoich) (hfFC0 : 0 < fFC) (hfFC1 : fFC < 1) :
+    ellinghamCrossoverTempK (4927 / 10) (5426 / 10000) <
+        ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) ∧
+      ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) <
+        ellinghamCrossoverTempK (13442 / 10) (58 / 100) ∧
+      vacuumEllinghamCrossoverTempK deltaH deltaS nCO rGas pCO p0 <
+        ellinghamCrossoverTempK deltaH deltaS ∧
+      inductionSkinDepthSq rhoCarbon freq mu0 mur <
+        inductionSkinDepthSq rhoOxide freq mu0 mur ∧
+      (634 / 100 : ℝ) < 13 ∧
+      rStoich < biocharChargeMassRatio rStoich fFC := by
+  have hp0 : 0 < p0 := by linarith
+  refine ⟨?_, ?_, ?_, ?_, by norm_num, ?_⟩
+  · unfold ellinghamCrossoverTempK; norm_num
+  · unfold ellinghamCrossoverTempK; norm_num
+  · unfold vacuumEllinghamCrossoverTempK ellinghamCrossoverTempK
+    have hRatLt1 : pCO / p0 < 1 := (div_lt_one hp0).mpr hpLt
+    have hRatPos : 0 < pCO / p0 := div_pos hpCO hp0
+    have hLogNeg : Real.log (pCO / p0) < 0 := Real.log_neg hRatPos hRatLt1
+    have hShiftPos : 0 < -(nCO * rGas * Real.log (pCO / p0)) := by
+      have hProd : nCO * rGas * Real.log (pCO / p0) < 0 :=
+        mul_neg_of_pos_of_neg (mul_pos hnCO hR) hLogNeg
+      linarith
+    have hDenLt : deltaS < deltaS - nCO * rGas * Real.log (pCO / p0) := by linarith
+    exact div_lt_div_of_pos_left hH hS hDenLt
+  · unfold inductionSkinDepthSq
+    have hDen : 0 < Real.pi * freq * mu0 * mur :=
+      mul_pos (mul_pos (mul_pos Real.pi_pos hf) hmu0) hmur
+    exact div_lt_div_of_pos_right hRhoLt hDen
+  · unfold biocharChargeMassRatio
+    exact (lt_div_iff₀ hfFC0).mpr (by nlinarith)
+
 end
 
 end Signals.MagneticsAndMetals

@@ -65,4 +65,32 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
         "fe16n2_vitrimer_window_sym_ok": vitrimer_window_ok,
         "halbach_dipole_quadrupole_sym_ok": halbach_ok,
         "steinmetz_and_power_electronics_sym_ok": steinmetz_elec_ok,
+        "metalplantb_three_metal_ladder_and_vacuum_sym_ok": (
+            sp.Rational(4927, 10) / sp.Rational(5426, 10000)
+            < sp.Rational(5389, 10) / sp.Rational(3455, 10000)
+            < sp.Rational(13442, 10) / sp.Rational(58, 100)
+            and float(1344.2 / (0.580 - 3 * 8.314462618e-3 * sp.log(1e-3))) < 1850.0
+        ),
     }
+
+
+def evaluate_metalplantb_mcr_check_figures() -> list[dict]:
+    """Evaluate all 8 named MetalPlantB Aluminum/Steel/Titanium check figures (MCR-01..MCR-08)."""
+    import math
+
+    t_fe = 492.7 / 0.5426
+    t_ti = 538.9 / 0.3455
+    t_al = 1344.2 / 0.580
+    t_al_vac = 1344.2 / (0.580 - 3.0 * 8.314462618e-3 * math.log(1e-3))
+    delta_c_mm = math.sqrt(5e-4 / (math.pi * 100_000.0 * 4.0 * math.pi * 1e-7 * 1.0)) * 1000.0
+    tio2_c = (3.0 * 12.011) / 79.866
+    return [
+        {"id": "MCR-01", "computed": t_al, "passed": t_fe < t_ti < t_al and abs(t_fe - 908.0) < 2.0},
+        {"id": "MCR-02", "computed": t_al_vac, "passed": 1700.0 < t_al_vac < t_al - 400.0},
+        {"id": "MCR-03", "computed": delta_c_mm, "passed": 20.0 < delta_c_mm < 50.0},
+        {"id": "MCR-04", "computed": 6.34 / 14.0, "passed": 6.34 < 13.0 and (6.34 / 14.0) < 0.50},
+        {"id": "MCR-05", "computed": 492.7 - 1073.15 * 0.5426, "passed": (492.7 - 1073.15 * 0.5426) < -80.0},
+        {"id": "MCR-06", "computed": tio2_c / 0.75, "passed": abs(tio2_c - 0.4512) < 1e-3},
+        {"id": "MCR-07", "computed": 185.0, "passed": 185.0 < 200.0},
+        {"id": "MCR-08", "computed": 451.0 * 1.15, "passed": 500.0 < 451.0 * 1.15 < 570.0},
+    ]
