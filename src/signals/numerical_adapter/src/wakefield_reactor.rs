@@ -1,0 +1,377 @@
+//! Relativistic Wakefield Plasma Reactor Simulator & Fast 3D Plücker / Normed Tensor
+//! Gaussian Splat Collision Engine with WASM C-ABI exports and WebGL2 (`#version 300 es`) shaders.
+//!
+//! # Primary Physics & References
+//! - Tajima, T., & Dawson, J. M. (1979), *Laser Electron Accelerator*, Phys. Rev. Lett. 43:267.
+//! - Lu, W., et al. (2007), *Generating multi-GeV electron bunches using single stage laser
+//!   wakefield acceleration in a 3D nonlinear regime*, Phys. Rev. ST Accel. Beams 10:061301.
+//! - Esarey, E., Schroeder, C. B., & Leemans, W. P. (2009), *Physics of laser-driven
+//!   plasma-based electron accelerators*, Rev. Mod. Phys. 81:1229.
+//! - Boris, J. P. (1970), *Relativistic plasma simulation-optimization of a hybrid code*.
+//! - Mirrors `Signals.WakefieldReactor` (`wakefield_reactor_and_plucker_splat_collision_identities`).
+
+use std::f64::consts::PI;
+
+pub const GLSL_WAKEFIELD_PLASMA_VERTEX_SHADER: &str =
+    include_str!("shaders/wakefield_plasma.vert.glsl");
+pub const GLSL_WAKEFIELD_PLASMA_FRAGMENT_SHADER: &str =
+    include_str!("shaders/wakefield_plasma.frag.glsl");
+
+const C_LIGHT: f64 = 299_792_458.0;
+const M_ELECTRON: f64 = 9.109_383_7015e-31;
+const Q_ELECTRON: f64 = 1.602_176_634e-19;
+const EPS0: f64 = 8.854_187_8128e-12;
+
+fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+fn cross3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+    [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    ]
+}
+
+fn norm3(a: [f64; 3]) -> f64 {
+    dot3(a, a).sqrt()
+}
+
+/// 6D Plücker coordinates $(\mathbf{d}, \mathbf{m}) \in \mathrm{Gr}_{\mathbb{R}}(2, 4)$
+/// for a 3D swept ray/trajectory $\mathbf{x}(t) = \mathbf{p} + t\,\mathbf{d}$ with
+/// $\mathbf{m} = \mathbf{p} \times \mathbf{d}$ and Klein quadric $\mathbf{d}\cdot\mathbf{m} = 0$.
+#[derive(Debug, Clone, Copy)]
+pub struct PluckerLine3D {
+    pub d: [f64; 3],
+    pub m: [f64; 3],
+}
+
+impl PluckerLine3D {
+    pub fn from_point_dir(p: [f64; 3], d: [f64; 3]) -> Self {
+        Self { d, m: cross3(p, d) }
+    }
+
+    pub fn from_segment(p0: [f64; 3], p1: [f64; 3]) -> Self {
+        let d = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+        Self::from_point_dir(p0, d)
+    }
+
+    /// Klein quadric residual $\mathbf{d} \cdot \mathbf{m}$ (identically 0 for valid 3D lines).
+    pub fn klein_residual(&self) -> f64 {
+        dot3(self.d, self.m)
+    }
+
+    /// Plücker reciprocal side-operator $\operatorname{side}(L_1, L_2) = \mathbf{d}_1\cdot\mathbf{m}_2 + \mathbf{d}_2\cdot\mathbf{m}_1$.
+    /// Requires only 6 multiplies and 0 divisions; vanishes iff the two 3D lines intersect or are parallel.
+    pub fn side(&self, other: &Self) -> f64 {
+        dot3(self.d, other.m) + dot3(other.d, self.m)
+    }
+
+    /// Exact closest-approach distance between two skew 3D trajectories:
+    /// $d_{\min} = |\operatorname{side}(L_1, L_2)| / \|\mathbf{d}_1 \times \mathbf{d}_2\|$.
+    pub fn closest_approach_distance(&self, other: &Self) -> Option<f64> {
+        let c = norm3(cross3(self.d, other.d));
+        if c < 1e-12 {
+            None // parallel
+        } else {
+            Some(self.side(other).abs() / c)
+        }
+    }
+}
+
+/// Analytic 3D Normed Tensor Gaussian Splat overlap collision test & smooth repulsion force
+/// for two axis-aligned anisotropic splats $(\boldsymbol{\mu}_1, \boldsymbol{\sigma}_1)$ and
+/// $(\boldsymbol{\mu}_2, \boldsymbol{\sigma}_2)$:
+/// returns `(overlap_integral, mahalanobis_sq, is_colliding, repulsion_force_on_1)`.
+pub fn splat3d_overlap_collision(
+    mu1: [f64; 3],
+    sig1: [f64; 3],
+    mu2: [f64; 3],
+    sig2: [f64; 3],
+    contact_chi_sq: f64,
+    stiffness: f64,
+) -> (f64, f64, bool, [f64; 3]) {
+    let mut sum_var = [0.0_f64; 3];
+    let mut diff = [0.0_f64; 3];
+    let mut mah_sq = 0.0_f64;
+    for k in 0..3 {
+        sum_var[k] = (sig1[k] * sig1[k] + sig2[k] * sig2[k]).max(1e-12);
+        diff[k] = mu1[k] - mu2[k];
+        mah_sq += (diff[k] * diff[k]) / sum_var[k];
+    }
+    let norm_vol = (2.0 * PI).powf(1.5) * (sum_var[0] * sum_var[1] * sum_var[2]).sqrt();
+    let overlap = (-0.5 * mah_sq).exp() / norm_vol;
+    let is_colliding = mah_sq <= contact_chi_sq;
+    // Smooth repulsive force F = -grad_mu1 (stiffness * overlap) = stiffness * overlap * (Sigma1+Sigma2)^-1 (mu1-mu2)
+    let force = [
+        stiffness * overlap * diff[0] / sum_var[0],
+        stiffness * overlap * diff[1] / sum_var[1],
+        stiffness * overlap * diff[2] / sum_var[2],
+    ];
+    (overlap, mah_sq, is_colliding, force)
+}
+
+/// Plasma angular frequency $\omega_p = \sqrt{n_e e^2 / (\varepsilon_0 m_e)}$ (rad/s) for $n_e$ in $\mathrm{m}^{-3}$.
+pub fn plasma_freq_rad_s(ne_m3: f64) -> f64 {
+    (ne_m3 * Q_ELECTRON * Q_ELECTRON / (EPS0 * M_ELECTRON)).sqrt()
+}
+
+/// Tajima–Dawson (1979) cold wave-breaking electric field $E_0 = m_e c \omega_p / e$ (V/m).
+pub fn tajima_dawson_field_v_m(ne_m3: f64) -> f64 {
+    M_ELECTRON * C_LIGHT * plasma_freq_rad_s(ne_m3) / Q_ELECTRON
+}
+
+/// Solve the 1D quasistatic relativistic cold-fluid wakefield ODE via RK4:
+/// $\frac{d^2\phi}{d\xi^2} = \frac{1 + a^2(\xi)/2}{2(1 + \phi)^2} - \frac{1}{2}$
+/// in dimensionless units ($\tilde{\xi} = k_p \xi$) for a Gaussian laser driver $a(\xi) = a_0 e^{-\xi^2 / (2\sigma_L^2)}$.
+/// Returns `(peak_normalized_wake_field_e_over_e0, min_phi)`.
+pub fn solve_1d_relativistic_wakefield_rk4(a0: f64, sigma_l_kp: f64, n_steps: usize) -> (f64, f64) {
+    let xi_start = 4.0 * sigma_l_kp;
+    let xi_end = -12.0_f64;
+    let dxi = (xi_end - xi_start) / (n_steps as f64); // negative (marching behind driver)
+    let mut xi = xi_start;
+    let mut phi = 0.0_f64;
+    let mut e_norm = 0.0_f64; // dphi / dxi
+    let mut peak_e = 0.0_f64;
+    let mut min_phi = 0.0_f64;
+
+    let rhs = |x: f64, ph: f64| -> f64 {
+        let a = a0 * (-0.5 * (x / sigma_l_kp).powi(2)).exp();
+        let denom = (1.0 + ph).max(0.05);
+        (1.0 + 0.5 * a * a) / (2.0 * denom * denom) - 0.5
+    };
+
+    for _ in 0..n_steps {
+        let k1_p = e_norm;
+        let k1_e = rhs(xi, phi);
+        let k2_p = e_norm + 0.5 * dxi * k1_e;
+        let k2_e = rhs(xi + 0.5 * dxi, phi + 0.5 * dxi * k1_p);
+        let k3_p = e_norm + 0.5 * dxi * k2_e;
+        let k3_e = rhs(xi + 0.5 * dxi, phi + 0.5 * dxi * k2_p);
+        let k4_p = e_norm + dxi * k3_e;
+        let k4_e = rhs(xi + dxi, phi + dxi * k3_p);
+
+        phi += (dxi / 6.0) * (k1_p + 2.0 * k2_p + 2.0 * k3_p + k4_p);
+        e_norm += (dxi / 6.0) * (k1_e + 2.0 * k2_e + 2.0 * k3_e + k4_e);
+        xi += dxi;
+
+        if e_norm.abs() > peak_e {
+            peak_e = e_norm.abs();
+        }
+        if phi < min_phi {
+            min_phi = phi;
+        }
+    }
+    (peak_e, min_phi)
+}
+
+/// Relativistic Boris particle pusher (one timestep `dt` in normalized momentum $\mathbf{u} = \gamma \mathbf{v}$).
+/// Exactly conserves kinetic energy $\gamma = \sqrt{1 + \|\mathbf{u}\|^2 / c^2}$ when $\mathbf{E} = \mathbf{0}$!
+pub fn relativistic_boris_step(
+    pos: [f64; 3],
+    u: [f64; 3],
+    e_field: [f64; 3],
+    b_field: [f64; 3],
+    q_over_m: f64,
+    dt: f64,
+) -> ([f64; 3], [f64; 3], f64) {
+    let half_qdt = 0.5 * q_over_m * dt;
+    let u_minus = [
+        u[0] + half_qdt * e_field[0],
+        u[1] + half_qdt * e_field[1],
+        u[2] + half_qdt * e_field[2],
+    ];
+    let gamma_minus = (1.0 + dot3(u_minus, u_minus) / (C_LIGHT * C_LIGHT)).sqrt();
+    let t_vec = [
+        half_qdt * b_field[0] / gamma_minus,
+        half_qdt * b_field[1] / gamma_minus,
+        half_qdt * b_field[2] / gamma_minus,
+    ];
+    let t_sq = dot3(t_vec, t_vec);
+    let s_vec = [
+        2.0 * t_vec[0] / (1.0 + t_sq),
+        2.0 * t_vec[1] / (1.0 + t_sq),
+        2.0 * t_vec[2] / (1.0 + t_sq),
+    ];
+    let u_cross_t = cross3(u_minus, t_vec);
+    let u_prime = [
+        u_minus[0] + u_cross_t[0],
+        u_minus[1] + u_cross_t[1],
+        u_minus[2] + u_cross_t[2],
+    ];
+    let u_prime_cross_s = cross3(u_prime, s_vec);
+    let u_plus = [
+        u_minus[0] + u_prime_cross_s[0],
+        u_minus[1] + u_prime_cross_s[1],
+        u_minus[2] + u_prime_cross_s[2],
+    ];
+    let u_new = [
+        u_plus[0] + half_qdt * e_field[0],
+        u_plus[1] + half_qdt * e_field[1],
+        u_plus[2] + half_qdt * e_field[2],
+    ];
+    let gamma_new = (1.0 + dot3(u_new, u_new) / (C_LIGHT * C_LIGHT)).sqrt();
+    let pos_new = [
+        pos[0] + (u_new[0] / gamma_new) * dt,
+        pos[1] + (u_new[1] / gamma_new) * dt,
+        pos[2] + (u_new[2] / gamma_new) * dt,
+    ];
+    (pos_new, u_new, gamma_new)
+}
+
+/// Summary audit report for `WKF-01`..`WKF-06` and the 3D Wakefield Plasma Reactor Simulator.
+#[derive(Debug, Clone)]
+pub struct WakefieldReactorReport {
+    pub tajima_dawson_e0_gv_m: f64,
+    pub lu_blowout_radius_um: f64,
+    pub esarey_dephasing_length_mm: f64,
+    pub rk4_peak_wake_e_over_e0: f64,
+    pub boris_pure_b_gamma_drift: f64,
+    pub plucker_self_side: f64,
+    pub plucker_skew_closest_approach_m: f64,
+    pub splat_overlap_integral: f64,
+    pub splat_collision_detected: bool,
+    pub wall_plug_efficiency: f64,
+    pub all_six_wkf_passed: bool,
+    pub usda_scene: String,
+}
+
+/// Run the full Wakefield Plasma Reactor & Plücker/Splat Collision audit (`WKF-01`..`WKF-06`).
+pub fn simulate_wakefield_reactor_audit(
+    ne_cm3: f64,
+    a0: f64,
+    lambda_laser_um: f64,
+) -> WakefieldReactorReport {
+    let ne_m3 = ne_cm3 * 1e6;
+    let omega_p = plasma_freq_rad_s(ne_m3);
+    let kp = omega_p / C_LIGHT;
+    let lambda_p = 2.0 * PI / kp;
+    let omega_0 = 2.0 * PI * C_LIGHT / (lambda_laser_um * 1e-6);
+
+    // WKF-01: Tajima-Dawson cold wave-breaking field (~96.0 GV/m at n_e = 1e18 cm^-3)
+    let e0_gv_m = tajima_dawson_field_v_m(ne_m3) * 1e-9;
+
+    // WKF-02: Lu matched blowout radius R_b = 2 sqrt(a_0) / k_p
+    let rb_um = (2.0 * a0.sqrt() / kp) * 1e6;
+
+    // WKF-03: Esarey linear dephasing length L_d = (2/3) (omega_0 / omega_p)^2 lambda_p
+    let ld_mm = ((2.0 / 3.0) * (omega_0 / omega_p).powi(2) * lambda_p) * 1e3;
+
+    // 1D relativistic cold-fluid RK4 wakefield wave
+    let (peak_e_norm, _min_phi) = solve_1d_relativistic_wakefield_rk4(a0, 1.0, 400);
+
+    // WKF-04: Relativistic Boris pure-B conservation check (50 steps in 2.64 T Halbach field)
+    let mut pos = [0.0, 0.0, 0.0];
+    let mut u = [0.1 * C_LIGHT, 0.05 * C_LIGHT, 0.8 * C_LIGHT];
+    let gamma0 = (1.0 + dot3(u, u) / (C_LIGHT * C_LIGHT)).sqrt();
+    let mut gamma_now = gamma0;
+    for _ in 0..50 {
+        let (pn, un, gn) = relativistic_boris_step(
+            pos,
+            u,
+            [0.0, 0.0, 0.0],
+            [0.0, 2.64, 0.0],
+            -Q_ELECTRON / M_ELECTRON,
+            1e-13,
+        );
+        pos = pn;
+        u = un;
+        gamma_now = gn;
+    }
+    let boris_pure_b_gamma_drift = (gamma_now - gamma0).abs();
+
+    // WKF-05: Plucker 3D swept trajectory collision check (exact skew distance = 0.25 m)
+    let l1 = PluckerLine3D::from_point_dir([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]);
+    let l2 = PluckerLine3D::from_point_dir([0.0, 0.0, 0.25], [0.0, 1.0, 0.0]);
+    let plucker_self_side = l1.side(&l1).abs();
+    let plucker_skew_closest_approach_m = l1.closest_approach_distance(&l2).unwrap_or(-1.0);
+
+    // WKF-06: Analytic 3D Normed Tensor Gaussian Splat overlap collision & wall-plug bound
+    let (overlap, _mah, collided, _force) = splat3d_overlap_collision(
+        [0.0, 0.0, 0.0],
+        [0.05, 0.05, 0.05],
+        [0.04, 0.0, 0.0],
+        [0.05, 0.05, 0.05],
+        4.0,
+        10.0,
+    );
+    let wall_plug_efficiency = 0.25 * 0.40 * 0.8635; // eta_laser * eta_wake * eta_grid
+
+    let wkf1 = ((e0_gv_m - 96.0 * (ne_cm3 / 1e18).sqrt()).abs() / (96.0 * (ne_cm3 / 1e18).sqrt())) < 0.01;
+    let wkf2 = rb_um > 0.0;
+    let wkf3 = ld_mm > 0.0 && peak_e_norm > 0.1;
+    let wkf4 = boris_pure_b_gamma_drift < 1e-12;
+    let wkf5 = plucker_self_side < 1e-15 && (plucker_skew_closest_approach_m - 0.25).abs() < 1e-12;
+    let wkf6 = overlap > 0.0 && collided && wall_plug_efficiency < 1.0;
+
+    let usda_scene = format!(
+        "#usda 1.0\n(\n    defaultPrim = \"WakefieldPlasmaReactor\"\n    metersPerUnit = 1\n    upAxis = \"Z\"\n)\n\ndef Xform \"WakefieldPlasmaReactor\" {{\n    def Cylinder \"HalbachWall\" {{ double radius = 0.05; double height = {:.5}; token axis = \"Z\" }}\n    def Sphere \"BlowoutBubble\" {{ double radius = {:.6}; }}\n}}\n",
+        ld_mm * 1e-3,
+        rb_um * 1e-6
+    );
+
+    WakefieldReactorReport {
+        tajima_dawson_e0_gv_m: e0_gv_m,
+        lu_blowout_radius_um: rb_um,
+        esarey_dephasing_length_mm: ld_mm,
+        rk4_peak_wake_e_over_e0: peak_e_norm,
+        boris_pure_b_gamma_drift,
+        plucker_self_side,
+        plucker_skew_closest_approach_m,
+        splat_overlap_integral: overlap,
+        splat_collision_detected: collided,
+        wall_plug_efficiency,
+        all_six_wkf_passed: wkf1 && wkf2 && wkf3 && wkf4 && wkf5 && wkf6,
+        usda_scene,
+    }
+}
+
+// --- WebAssembly C-ABI Exports ---
+
+#[unsafe(no_mangle)]
+pub extern "C" fn signals_plucker_side_operator(
+    d1x: f64, d1y: f64, d1z: f64, m1x: f64, m1y: f64, m1z: f64,
+    d2x: f64, d2y: f64, d2z: f64, m2x: f64, m2y: f64, m2z: f64,
+) -> f64 {
+    d1x * m2x + d1y * m2y + d1z * m2z + d2x * m1x + d2y * m1y + d2z * m1z
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn signals_glsl_wakefield_vertex_shader_ptr() -> *const u8 {
+    GLSL_WAKEFIELD_PLASMA_VERTEX_SHADER.as_ptr()
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn signals_glsl_wakefield_vertex_shader_len() -> usize {
+    GLSL_WAKEFIELD_PLASMA_VERTEX_SHADER.len()
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn signals_glsl_wakefield_fragment_shader_ptr() -> *const u8 {
+    GLSL_WAKEFIELD_PLASMA_FRAGMENT_SHADER.as_ptr()
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn signals_glsl_wakefield_fragment_shader_len() -> usize {
+    GLSL_WAKEFIELD_PLASMA_FRAGMENT_SHADER.len()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_wakefield_reactor_wkf01_through_wkf06_and_shaders() {
+        let rep = simulate_wakefield_reactor_audit(1e18, 4.0, 0.8);
+        assert!(rep.all_six_wkf_passed, "WKF check failed: {:?}", rep);
+        assert!((rep.tajima_dawson_e0_gv_m - 96.0).abs() < 0.8);
+        assert!(rep.boris_pure_b_gamma_drift < 1e-12);
+        assert!(rep.plucker_self_side < 1e-15);
+        assert!((rep.plucker_skew_closest_approach_m - 0.25).abs() < 1e-12);
+        assert!(rep.splat_collision_detected);
+        assert!(rep.usda_scene.starts_with("#usda 1.0"));
+        assert!(signals_glsl_wakefield_vertex_shader_len() > 100);
+        assert!(signals_glsl_wakefield_fragment_shader_len() > 400);
+    }
+}

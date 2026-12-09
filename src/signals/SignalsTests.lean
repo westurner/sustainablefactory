@@ -10825,4 +10825,21 @@ example :
 
 end MagneticsAndMetalsTests
 
+section WakefieldReactorTests
+
+example (vx vy vz bx0 by0 bz0 px py pz dx dy dz : ℝ) :
+    Signals.WakefieldReactor.dot3 vx vy vz (vy * bz0 - vz * by0) (vz * bx0 - vx * bz0) (vx * by0 - vy * bx0) = 0 ∧
+      Signals.WakefieldReactor.dot3 dx dy dz
+        (Signals.WakefieldReactor.pluckerMomentX py pz dy dz)
+        (Signals.WakefieldReactor.pluckerMomentY px pz dx dz)
+        (Signals.WakefieldReactor.pluckerMomentZ px py dx dy) = 0 := by
+  have h := Signals.WakefieldReactor.wakefield_reactor_and_plucker_splat_collision_identities
+    1 1 10 1 1 4 1 1 vx vy vz bx0 by0 bz0 px py pz dx dy dz 1 0 0 0 0 0 0 1 (1 / 2) (1 / 2) (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (le_refl _) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+end WakefieldReactorTests
+
 end SignalsTests

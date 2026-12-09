@@ -64,4 +64,5 @@ import Signals.SolitonBus
 import Signals.Superradiance
 import Signals.TimeCrystals
 import Signals.Units
+import Signals.WakefieldReactor
 import Signals.YangMillsHiggsCPT

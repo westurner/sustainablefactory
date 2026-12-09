@@ -35,6 +35,7 @@ pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
 pub mod time_crystals;
+pub mod wakefield_reactor;
 pub mod welding_3d;
 pub mod yang_mills_higgs_cpt;
 
@@ -3113,6 +3114,31 @@ fn py_simulate_coupled_thermo_magnetic_reactor<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_simulate_wakefield_reactor<'py>(
+    py: Python<'py>,
+    ne_cm3: f64,
+    a0: f64,
+    lambda_laser_um: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = wakefield_reactor::simulate_wakefield_reactor_audit(ne_cm3, a0, lambda_laser_um);
+    let d = PyDict::new(py);
+    d.set_item("tajima_dawson_e0_gv_m", rep.tajima_dawson_e0_gv_m)?;
+    d.set_item("lu_blowout_radius_um", rep.lu_blowout_radius_um)?;
+    d.set_item("esarey_dephasing_length_mm", rep.esarey_dephasing_length_mm)?;
+    d.set_item("rk4_peak_wake_e_over_e0", rep.rk4_peak_wake_e_over_e0)?;
+    d.set_item("boris_pure_b_gamma_drift", rep.boris_pure_b_gamma_drift)?;
+    d.set_item("plucker_self_side", rep.plucker_self_side)?;
+    d.set_item("plucker_skew_closest_approach_m", rep.plucker_skew_closest_approach_m)?;
+    d.set_item("splat_overlap_integral", rep.splat_overlap_integral)?;
+    d.set_item("splat_collision_detected", rep.splat_collision_detected)?;
+    d.set_item("wall_plug_efficiency", rep.wall_plug_efficiency)?;
+    d.set_item("all_six_wkf_passed", rep.all_six_wkf_passed)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3269,6 +3295,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_simulate_coupled_thermo_magnetic_reactor,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_wakefield_reactor, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
