@@ -3139,6 +3139,22 @@ fn py_simulate_wakefield_reactor<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_nonthermal_pb11_efficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = wakefield_reactor::audit_nonthermal_pb11_efficiency_levers();
+    let d = PyDict::new(py);
+    d.set_item("z_eff_equimolar", rep.z_eff_equimolar)?;
+    d.set_item("z_eff_proton_rich_020", rep.z_eff_proton_rich_020)?;
+    d.set_item("ne_sq_reduction_factor", rep.ne_sq_reduction_factor)?;
+    d.set_item("alpha_channeling_gain_30pct", rep.alpha_channeling_gain_30pct)?;
+    d.set_item("q_req_steam_35pct", rep.q_req_steam_35pct)?;
+    d.set_item("q_req_cascaded_8635pct", rep.q_req_cascaded_8635pct)?;
+    d.set_item("q_req_reduction_ratio", rep.q_req_reduction_ratio)?;
+    d.set_item("rider_drag_ratio_50kev_vs_10kev", rep.rider_drag_ratio_50kev_vs_10kev)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3296,6 +3312,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_simulate_wakefield_reactor, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nonthermal_pb11_efficiency, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

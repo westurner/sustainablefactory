@@ -10840,6 +10840,14 @@ example (vx vy vz bx0 by0 bz0 px py pz dx dy dz : ℝ) :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.2.2.2.1, h.2.2.2.2.1⟩
 
+example :
+    Signals.WakefieldReactor.pb11ProtonRichZEff (1 / 5) = 3 ∧
+      Signals.WakefieldReactor.requiredPlasmaQForBreakeven (40 / 100) (8635 / 10000) <
+        Signals.WakefieldReactor.requiredPlasmaQForBreakeven (40 / 100) (35 / 100) := by
+  have h := Signals.WakefieldReactor.nonthermal_pb11_efficiency_levers_and_rider_guardrails
+    1 (1 / 4) 10 50 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.1⟩
+
 end WakefieldReactorTests
 
 end SignalsTests

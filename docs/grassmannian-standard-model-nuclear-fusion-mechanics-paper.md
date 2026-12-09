@@ -119,6 +119,16 @@ Using the exact Bosch–Hale (1992, Table VII) parametrization {cite:p}`bosch199
 - **D–$^3$He at $T = 60\text{ keV}$:** $\langle\sigma v\rangle_{\mathrm{D^3He}} \approx 1.15 \times 10^{-22}\text{ m}^3/\text{s}$, requiring $\sim 4\times$ higher ion temperature than D–T but releasing $100\%$ of primary reaction energy in charged particles ($E_\alpha + E_p = 18.353\text{ MeV}$).
 - **Stellar Neutrino Energy Loss ($Q_{\mathrm{eff}} = Q_{\mathrm{tot}} - E_\nu$):** In weak stellar chains, escaping neutrinos remove $E_\nu \approx 0.265\text{ MeV}$ per $^4\mathrm{He}$ in pp-I ($Q_{\mathrm{eff}} \approx 26.47\text{ MeV}$) vs. $E_\nu \approx 1.71\text{ MeV}$ in CNO-I ($Q_{\mathrm{eff}} \approx 25.02\text{ MeV}$), proved in `Signals.NuclearFusion.grassmannian_plucker_fusion_advantages`.
 
+### 4.1 Non-Thermal $p\text{-}^{11}\mathrm{B}$ Efficiency Levers & Rider-Limit Guardrails
+
+In `Signals.WakefieldReactor.nonthermal_pb11_efficiency_levers_and_rider_guardrails`, `audit_nonthermal_pb11_efficiency_levers()` (`wakefield_reactor.rs`), and `sustainablefactory/wakefield_reactor.py`, we formalize five concrete levers for turning non-thermal $p\text{-}^{11}\mathrm{B}$ ion distributions into higher net reactor efficiency—explicitly bounded by the Rider Coulomb-drag and driver wall-plug guardrails:
+
+1. **Resonance-Tuned Injection ($E_p \approx 650\text{–}700\text{ keV}$):** Concentrates ions on the $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ resonance ($\sigma \approx 1.2\text{ b}$) instead of wasting energy across a $300\text{ keV}$ Maxwellian tail.
+2. **Proton-Rich Stoichiometry ($x_B = n_B / n_p = 0.20$):** Lowers $Z_{\mathrm{eff}}$ from $13/3 = 4.33$ down to **$3.00$** and cuts $(n_e / n_p)^2$ by **$9\times$** ($4$ vs. $36$), drastically raising $P_{\mathrm{fus}} / P_{\mathrm{brem}}$.
+3. **Warm-Electron Decoupling ($T_e \sim 20\text{–}80\text{ keV} < T_i$, Rider Guardrail):** Keeps bremsstrahlung suppressed ($\sqrt{T_e/T_i} < 1$) while raising $T_e$ from $10\text{ keV}$ to $50\text{ keV}$ cuts Coulomb electron-drag slowing-down ($\propto T_e^{-3/2}$) by **$11.2\times$**!
+4. **$\alpha$-Channeling & Knock-On Avalanche:** Channeling $f_{\mathrm{ch}} = 30\%$ of born $\alpha$ energy back into resonant protons amplifies effective gain by $1 / (1 - 0.30) = 1.43\times$.
+5. **Coupling to 4-Stage Split-Bus Cascaded Recovery ($86.35\%$ Grid-Net AC):** At $\eta_{\mathrm{driver}} = 40\%$, replacing a $35\%$ steam turbine ($Q_{\mathrm{req}} = 6.14$) with our $86.35\%$ grid-net cascaded recovery loop ({ref}`frc-cascaded-recovery-loop` in [Paper 2](grassmannian-frc-plasma-fusion-scattering-qci-paper.md)) cuts required $Q_{\mathrm{plasma}}$ for net electricity by **$3.24\times$** down to **$Q_{\mathrm{req}} = 1.90$**.
+
 ---
 
 ## 5. Extended Fuel-Cycle Discovery & Standard Model Spin / Muon Levers

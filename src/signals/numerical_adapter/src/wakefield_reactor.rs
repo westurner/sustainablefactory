@@ -357,6 +357,45 @@ pub extern "C" fn signals_glsl_wakefield_fragment_shader_len() -> usize {
     GLSL_WAKEFIELD_PLASMA_FRAGMENT_SHADER.len()
 }
 
+/// Audit report for the five non-thermal $p\text{-}^{11}\mathrm{B}$ efficiency levers
+/// and Rider-limit warm-electron / driver wall-plug guardrails.
+#[derive(Debug, Clone)]
+pub struct NonThermalPb11EfficiencyAudit {
+    pub z_eff_equimolar: f64,
+    pub z_eff_proton_rich_020: f64,
+    pub ne_sq_reduction_factor: f64,
+    pub alpha_channeling_gain_30pct: f64,
+    pub q_req_steam_35pct: f64,
+    pub q_req_cascaded_8635pct: f64,
+    pub q_req_reduction_ratio: f64,
+    pub rider_drag_ratio_50kev_vs_10kev: f64,
+}
+
+/// Compute quantitative non-thermal $p\text{-}^{11}\mathrm{B}$ efficiency lever gains
+/// (at $\eta_{\mathrm{driver}} = 40\%$ and $f_{\mathrm{ch}} = 30\%$ $\alpha$-channeling).
+pub fn audit_nonthermal_pb11_efficiency_levers() -> NonThermalPb11EfficiencyAudit {
+    let z_eff_equimolar = (1.0 + 25.0 * 1.0) / (1.0 + 5.0 * 1.0); // 4.3333
+    let z_eff_proton_rich_020 = (1.0 + 25.0 * 0.2) / (1.0 + 5.0 * 0.2); // 3.0000
+    let ne_sq_reduction_factor = (1.0_f64 + 5.0 * 1.0).powi(2) / (1.0_f64 + 5.0 * 0.2).powi(2); // 9.0
+    let alpha_channeling_gain_30pct = 1.0 / (1.0 - 0.30); // 1.4286x
+    let eta_drv = 0.40_f64;
+    let q_req_steam_35pct = 1.0 / (eta_drv * 0.35) - 1.0; // 6.1429
+    let q_req_cascaded_8635pct = 1.0 / (eta_drv * 0.8635) - 1.0; // 1.8952
+    let q_req_reduction_ratio = q_req_steam_35pct / q_req_cascaded_8635pct; // 3.24x lower Q_plasma needed
+    let rider_drag_ratio_50kev_vs_10kev = 50.0_f64.powf(-1.5) / 10.0_f64.powf(-1.5); // 0.0894 (11.2x less drag)
+
+    NonThermalPb11EfficiencyAudit {
+        z_eff_equimolar,
+        z_eff_proton_rich_020,
+        ne_sq_reduction_factor,
+        alpha_channeling_gain_30pct,
+        q_req_steam_35pct,
+        q_req_cascaded_8635pct,
+        q_req_reduction_ratio,
+        rider_drag_ratio_50kev_vs_10kev,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -373,5 +412,16 @@ mod tests {
         assert!(rep.usda_scene.starts_with("#usda 1.0"));
         assert!(signals_glsl_wakefield_vertex_shader_len() > 100);
         assert!(signals_glsl_wakefield_fragment_shader_len() > 400);
+    }
+
+    #[test]
+    fn test_nonthermal_pb11_efficiency_levers_and_rider_guardrails() {
+        let rep = audit_nonthermal_pb11_efficiency_levers();
+        assert!((rep.z_eff_proton_rich_020 - 3.0).abs() < 1e-12);
+        assert!((rep.ne_sq_reduction_factor - 9.0).abs() < 1e-12);
+        assert!(rep.alpha_channeling_gain_30pct > 1.42);
+        assert!(rep.q_req_cascaded_8635pct < 2.0 && rep.q_req_steam_35pct > 6.0);
+        assert!(rep.q_req_reduction_ratio > 3.2);
+        assert!(rep.rider_drag_ratio_50kev_vs_10kev < 0.10);
     }
 }

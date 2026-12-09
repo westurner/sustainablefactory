@@ -49,4 +49,11 @@ def verify_symbolic_wakefield_and_plucker_collisions() -> dict[str, bool]:
         "boris_pure_b_null_sym_ok": boris_null_ok,
         "plucker_klein_and_side_sym_ok": plucker_ok,
         "splat_gaussian_overlap_sym_ok": splat_overlap_ok,
+        "nonthermal_pb11_levers_and_rider_sym_ok": (
+            sp.Rational(1 + 25 * sp.Rational(1, 5), 1 + 5 * sp.Rational(1, 5)) == 3
+            and (1 + 5) ** 2 / (1 + 5 * sp.Rational(1, 5)) ** 2 == 9
+            and (1 / (sp.Rational(4, 10) * sp.Rational(8635, 10000)) - 1)
+            < (1 / (sp.Rational(4, 10) * sp.Rational(35, 100)) - 1)
+            and sp.diff(s1 ** sp.Rational(-3, 2), s1).is_negative is True
+        ),
     }

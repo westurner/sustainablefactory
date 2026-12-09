@@ -123,6 +123,73 @@ theorem wakefield_reactor_and_plucker_splat_collision_identities
     have h2 : 0 < etaL * etaW := mul_pos hL0 hW0
     nlinarith
 
+/-! ## Section 2: Non-Thermal $p\text{-}^{11}\mathrm{B}$ Efficiency Levers & Rider-Limit Guardrails -/
+
+/-- Effective ionic charge $Z_{\mathrm{eff}}(x_B) = (1 + 25 x_B) / (1 + 5 x_B)$ for a
+$p\text{-}^{11}\mathrm{B}$ plasma with boron-to-proton density ratio $x_B = n_B / n_p$. -/
+def pb11ProtonRichZEff (xB : ℝ) : ℝ :=
+  (1 + 25 * xB) / (1 + 5 * xB)
+
+/-- Normalized squared electron density $(n_e / n_p)^2 = (1 + 5 x_B)^2$ in $p\text{-}^{11}\mathrm{B}$. -/
+def pb11ElectronDensityRatioSq (xB : ℝ) : ℝ :=
+  (1 + 5 * xB) ^ 2
+
+/-- $\alpha$-channeling effective gain amplification $Q_{\mathrm{eff}} = Q_{\mathrm{base}} / (1 - f_{\mathrm{ch}})$
+when fraction $f_{\mathrm{ch}} \in (0, 1)$ of born $\alpha$ energy is channeled back into resonant protons. -/
+def alphaChannelingEffectiveGain (qBase fChannel : ℝ) : ℝ :=
+  qBase / (1 - fChannel)
+
+/-- Minimum plasma fusion gain $Q_{\mathrm{plasma}}$ required for net electrical breakeven ($Q_E = 1$)
+given driver wall-plug efficiency $\eta_{\mathrm{driver}}$ and grid-net recovery efficiency $\eta_{\mathrm{rec}}$:
+$Q_{\mathrm{req}} = 1 / (\eta_{\mathrm{driver}} \eta_{\mathrm{rec}}) - 1$. -/
+def requiredPlasmaQForBreakeven (etaDriver etaRec : ℝ) : ℝ :=
+  1 / (etaDriver * etaRec) - 1
+
+/-- Rider-limit Coulomb electron-drag scaling $\propto T_e^{-3/2}$: warmer electrons ($20\text{–}80\text{ keV}$)
+strictly reduce beam slowing-down drag relative to cold electrons. -/
+def riderCoulombDragScale (tElectron : ℝ) : ℝ :=
+  tElectron ^ (-(3 / 2 : ℝ))
+
+/-- **Non-Thermal $p\text{-}^{11}\mathrm{B}$ Efficiency Levers & Rider-Limit Guardrails Theorem**:
+Certifies:
+1. Proton-rich stoichiometry ($x_B = 1/5$ vs. equimolar $x_B = 1$) lowers $Z_{\mathrm{eff}}$ from
+   $13/3$ to $3$ and cuts $(n_e/n_p)^2$ by exactly $9\times$ ($4$ vs. $36$).
+2. Positive $\alpha$-channeling ($0 < f_{\mathrm{ch}} < 1$) strictly amplifies effective gain.
+3. Replacing a $35\%$ steam turbine with our $86.35\%$ grid-net 4-stage cascaded recovery loop
+   at $\eta_{\mathrm{driver}} = 40\%$ strictly lowers required $Q_{\mathrm{plasma}}$ ($1.90 < 6.14$).
+4. Warm-electron Rider guardrail: raising $T_e$ ($0 < T_{e,1} < T_{e,2}$) strictly reduces
+   Coulomb electron-drag scaling $T_e^{-3/2}$. -/
+@[blueprint "thm:signals-wakefield-nonthermal-pb11-levers"
+  (title := "Non-thermal p-B11 efficiency levers (proton-rich Z_eff, alpha-channeling, cascaded Q_req) and Rider warm-electron guardrail")
+  (statement := /-- Certifies $Z_{\mathrm{eff}}(1/5) = 3 < 13/3$, $9\times$ $n_e^2$ reduction,
+    strict $\alpha$-channeling gain, strict $Q_{\mathrm{req}}$ reduction under $86.35\%$ cascaded
+    recovery, and strict $T_e^{-3/2}$ Coulomb-drag reduction for warm electrons. -/)]
+theorem nonthermal_pb11_efficiency_levers_and_rider_guardrails
+    (qBase fChannel te1 te2 : ℝ)
+    (hq : 0 < qBase) (hf0 : 0 < fChannel) (hf1 : fChannel < 1)
+    (hte1 : 0 < te1) (hteLt : te1 < te2) :
+    pb11ProtonRichZEff (1 / 5) = 3 ∧
+      pb11ProtonRichZEff (1 / 5) < pb11ProtonRichZEff 1 ∧
+      9 * pb11ElectronDensityRatioSq (1 / 5) = pb11ElectronDensityRatioSq 1 ∧
+      qBase < alphaChannelingEffectiveGain qBase fChannel ∧
+      requiredPlasmaQForBreakeven (40 / 100) (8635 / 10000) <
+        requiredPlasmaQForBreakeven (40 / 100) (35 / 100) ∧
+      riderCoulombDragScale te2 < riderCoulombDragScale te1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold pb11ProtonRichZEff; norm_num
+  · unfold pb11ProtonRichZEff; norm_num
+  · unfold pb11ElectronDensityRatioSq; norm_num
+  · unfold alphaChannelingEffectiveGain
+    have hDen : 0 < 1 - fChannel := by linarith
+    exact (lt_div_iff₀ hDen).mpr (by nlinarith)
+  · unfold requiredPlasmaQForBreakeven; norm_num
+  · unfold riderCoulombDragScale
+    have hte2 : 0 < te2 := by linarith
+    have hPos : te1 ^ (3 / 2 : ℝ) < te2 ^ (3 / 2 : ℝ) :=
+      Real.rpow_lt_rpow hte1.le hteLt (by norm_num)
+    rw [Real.rpow_neg hte2.le, Real.rpow_neg hte1.le]
+    exact inv_strictAnti₀ (Real.rpow_pos_of_pos hte1 _) hPos
+
 end
 
 end Signals.WakefieldReactor
