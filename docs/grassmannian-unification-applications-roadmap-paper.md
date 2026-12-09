@@ -596,6 +596,28 @@ With the paraxial Fresnel-to-Fraunhofer remainder bound (`fresnel_to_fraunhofer_
    - **Calibrated Open-Dataset & Laboratory Ingestion**: Populate `ControlledMeasurement` and `FlowBoundaryEvidence` in [src/signals/Signals/Pending.lean](https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean) with measured double-slit/OAM interferograms, calibrated Stokes/anti-Stokes Raman spectra, and multi-frame JHTDB/PIV vortex-reconnection cutouts.
    - **Experimental Discriminator Tests**: Execute (a) the preregistered CW vs. pulsed N-LIG Raman/XPS/HAZ material controls in [flat-light-proca-nlig-validation-plan.md](flat-light-proca-nlig-validation-plan.md) and (b) high-sensitivity non-co-propagating crossed-laser-beam deflection interferometry to test the decisive DDF ($\eta_{\mathrm{act}}^\gamma = 0$, `ddf_photon_deflection_null`) vs. General Relativity ($\eta_{\mathrm{act}}^\gamma = 1$, `gr_photon_deflection_active`) active radiation sourcing prediction.
 
+### 4.1 Epistemic Quarantine & Closure Architecture: `Signals.Pending`, `SignalsPending`, `SignalsPendingTests`, & the 19 `PendingBoundary` Gates
+
+A defining invariant of the `Signals` codebase is the strict compile-time separation between **verified mathematics** (`Signals.*`) and **unvalidated physical, hardware, material, or non-perturbative Millennium claims**, enforced across four coordinated layers:
+
+1. **[`src/signals/Signals/Pending.lean`](https://github.com/westurner/sustainablefactory/blob/main/src/signals/Signals/Pending.lean):** Houses conditional hypothesis records (`ControlledMeasurement`, `FlowBoundaryObservation`, `MagnusEffectControl`, `DDFFractureCommunicationEvidence`, `TwistorMomentumSinkHypothesis`, `PulsedWakefieldHalbachHypothesis`, `DDFPhaseSlipHullStressHypothesis`, `QuantumNonDemolitionParity`, etc.), all **19 top-level `*PendingBoundary` structures**, constructive `.ofCertificates` / `.solved_of_certificates` closure theorems, and explicit falsifiability proofs (`not_allGatesClosed_of_any_refuted`) guaranteeing that refuting any single gate blocks closure.
+2. **[`src/signals/SignalsPending.lean`](https://github.com/westurner/sustainablefactory/blob/main/src/signals/SignalsPending.lean):** Exports `@[blueprint]`-annotated summary lemmas (e.g., `twistor_sink_momentum_balance`, `pulsed_wakefield_energy_ceiling`, `ddf_phase_slip_zero_drive_zero_thrust`) that surface the exact momentum, Dawson-ceiling, and zero-drive conservation consequences of Pending contracts into the Lean Blueprint without promoting any unmeasured physical premise.
+3. **[`src/signals/SignalsPendingTests.lean`](https://github.com/westurner/sustainablefactory/blob/main/src/signals/SignalsPendingTests.lean):** Provides compile-time positive, boundary, and rejection witnesses ensuring every Pending record stays synchronized with `Signals` and cannot be silently weakened.
+4. **[Unified Pending Closure Roadmap Plan](unified-pending-closure-roadmap-plan.md):** Coordinates shared cross-domain certificates (`ContinuumYangMillsOSCertificate`, `ActivePhotonSourcingCertificate`, `PlancherelLoopMeasurementCertificate`, axiom-free infinite-dimensional `finiteRankDet`, and strip sub-Gaussian $L^1(\mathbb{R})$ Weil summability) across overlapping boundaries.
+
+| Domain Group | `*PendingBoundary` Structures in `Signals.Pending` | Open Obligations Quarantined |
+|---|---|---|
+| **Millennium & Spectral / Field-Theory Foundations (`7` boundaries)** | `RiemannHypothesisPendingBoundary`, `ToupinCelestialMillenniumPendingBoundary`, `SatoRiemannSpectralPendingBoundary`, `PostAlpogeRHPendingBoundary`, `DualSchubertNavierStokesPendingBoundary`, `YangMillsMassGapHiggsCPTPendingBoundary`, `QuantumGravitySufficiencyPendingBoundary` | Non-perturbative RH / Weil / Fredholm trace limits, 3D Navier–Stokes global regularity, 4D continuum Yang–Mills Wightman reconstruction, all-loop UV completion beyond Goroff–Sagnotti, dynamical Page-curve islands, & laboratory `BMV` / $\eta_{\mathrm{act}}^\gamma$ tests |
+| **Precision Optics, Antimatter, & One-Shot Causal ID (`3` boundaries)** | `PhotoelectricEmissionPendingBoundary`, `AntimatterAnnihilationAlphaGPendingBoundary`, `OneShotQuantumSysIdPendingBoundary` | Experimental work-function / Keldysh / attosecond calibration, `ALPHA-g` / positronium WEP precision & active photon sourcing, and noisy hardware-in-the-loop `QCI-OSID` recovery |
+| **Time Crystals, Soliton Bus, & `BIO-QCI` / Superradiance (`5` boundaries)** | `TautochroneSolitonBusPendingBoundary`, `QuantumBiologicalSimulationPendingBoundary`, `BioSuperradiancePendingBoundary`, `OpticalTimeReflectionPTCPendingBoundary`, `CarbonQCTimeCrystalPendingBoundary` | Isochronous soliton-bus hardware routing loss, biological room-temperature coherence & superradiance measurements, photonic time-reflection modulation depth, & Floquet `rGO-polyCBD` time-crystal lifetime |
+| **Applied Fusion, Metallurgy/Magnets/Welding, & 3D `G-SHP-OSID` Simulators (`4` boundaries)** | `AppliedFusionBreederPendingBoundary`, `MagneticsAndMetalsPendingBoundary`, `InductionWeldingCarbonLoadingPendingBoundary`, `GShpOsidSimulatorsPendingBoundary` | FRC $\tau_E$ & 3D OpenMC/MCNP TBR, VA-CNT $14.1\text{ MeV}$ swelling, $\mathrm{Fe}_{16}\mathrm{N}_2$ vitrimer alignment & pilot metallurgy, carbon-percolation weld fatigue/HAZ XRD, 3D PIC (`WarpX`/`Gkeyll`) benchmarking, sustained $T_i > T_e$, $p\text{-}^{11}\mathrm{B}$ yield, & ENZ $4.4\text{ fs}$ damage threshold |
+
+Verify the full Pending quarantine layer directly via:
+
+```bash
+cd src/signals && lake build Signals.Pending SignalsPending SignalsPendingTests
+```
+
 ---
 
 ## 5. Machine-Checked Capstone Lean 4 Verification Across All Thirty Unified Domains
