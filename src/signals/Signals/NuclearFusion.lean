@@ -136,6 +136,7 @@ def nuclHe4 : NuclideAZ := ⟨4, 2⟩
 def nuclLi6 : NuclideAZ := ⟨6, 3⟩
 def nuclLi7 : NuclideAZ := ⟨7, 3⟩
 def nuclBe7 : NuclideAZ := ⟨7, 4⟩
+def nuclBe9 : NuclideAZ := ⟨9, 4⟩
 def nuclB10 : NuclideAZ := ⟨10, 5⟩
 def nuclB11 : NuclideAZ := ⟨11, 5⟩
 def nuclC12 : NuclideAZ := ⟨12, 6⟩
@@ -627,6 +628,70 @@ theorem grassmannian_plucker_fusion_advantages
   · unfold cauchyBinetBlanketDet
     simpa using mul_pos haZ hdZ
   · unfold effectiveStellarQMeV; norm_num
+
+/-! ## Section 9: Extended Fuel-Cycle Discovery (`Cat-D`, `p-6Li` Catalytic Chain, `D-B10`, `p-Be9`, `T-He3`, `T-T`, `p-N15`, Triple-Alpha) & Standard Model Spin / Muon Levers -/
+
+/-- Spin-polarized $J^\pi = 3/2^+$ resonant reactivity multiplier $1 + \frac{1}{2} P_D P_T$
+for $\mathrm{D\text{-}T}$ and $\mathrm{D\text{-}^3He}$ ($3/2$ at full parallel polarization $P_D = P_T = 1$). -/
+def spinPolarizedReactivityBoost (pD pT : ℝ) : ℝ :=
+  1 + (1 / 2) * pD * pT
+
+/-- Muon-catalyzed fusion ($\mu\text{CF}$) $\alpha$-sticking cycle ceiling $N_{\max} = 1 / \omega_s$
+and maximum fusion energy per muon $E_{\mu} = N_{\max} Q$. -/
+def muonStickingEnergyCeilingMeV (omegaStick qMeV : ℝ) : ℝ :=
+  (1 / omegaStick) * qMeV
+
+/-- **Extended Fusion Fuel Cycles, Spin-Polarization Boost, & Muon-Catalysis Sticking Theorem**:
+Certifies:
+1. Exact $(A, Z)$ conservation for all 10 newly formalized reactions: `D-D` (n & p branches),
+   net `Cat-D` ($6\mathrm{D} \to 2\alpha + 2p + 2n$), `T-T`, `T-He3` (aneutronic D & $p+n$ branches),
+   `p-Be9` ($^6\mathrm{Li}+\alpha$ & $2\alpha+\mathrm{D}$), `D-B10` ($3\alpha$), `p-N15` ($^{12}\mathrm{C}+\alpha$),
+   the proton-catalyzed $^6\mathrm{Li}$ net chain ($2\,^6\mathrm{Li} \to 3\alpha$), and Triple-Alpha ($3\alpha \to ^{12}\mathrm{C}$).
+2. Full parallel nuclear spin polarization ($P_D = P_T = 1$) yields an exact $3/2$ ($+50\%$)
+   reactivity boost, and any partial positive polarization $0 < P_D, P_T \le 1$ lies in $(1, 3/2]$.
+3. At $\alpha$-sticking probability $\omega_s = 1/200$ ($0.5\%$), $\mu\text{CF}$ D–T energy per muon
+   ($3517.8\text{ MeV}$) remains strictly below the $5000\text{ MeV}$ muon production cost. -/
+@[blueprint "thm:signals-nuclear-extended-cycles-spin-muon"
+  (title := "Extended fusion fuel cycles conservation, spin-polarization 3/2 boost, and muon-catalysis alpha-sticking ceiling")
+  (statement := /-- Certifies $(A, Z)$ conservation across Cat-D, T-T, T-He3, p-Be9, D-B10, p-N15,
+    proton-catalyzed $2\,^6\mathrm{Li}\to 3\alpha$, and Triple-Alpha; exact $3/2$ spin-polarization boost;
+    and the $\mu\text{CF}$ $\alpha$-sticking energy deficit below $5\text{ GeV}/\mu^-$. -/)]
+theorem extended_fusion_cycles_spin_polarization_and_muon_catalysis
+    (pD pT : ℝ) (hpD0 : 0 < pD) (hpD1 : pD ≤ 1) (hpT0 : 0 < pT) (hpT1 : pT ≤ 1) :
+    reactionConservesAZ [nuclD, nuclD] [nuclHe3, nuclNeutron] ∧
+    reactionConservesAZ [nuclD, nuclD] [nuclT, nuclP] ∧
+    reactionConservesAZ [nuclD, nuclD, nuclD, nuclD, nuclD, nuclD]
+      [nuclHe4, nuclHe4, nuclP, nuclP, nuclNeutron, nuclNeutron] ∧
+    reactionConservesAZ [nuclT, nuclT] [nuclHe4, nuclNeutron, nuclNeutron] ∧
+    reactionConservesAZ [nuclT, nuclHe3] [nuclHe4, nuclD] ∧
+    reactionConservesAZ [nuclT, nuclHe3] [nuclHe4, nuclP, nuclNeutron] ∧
+    reactionConservesAZ [nuclP, nuclBe9] [nuclLi6, nuclHe4] ∧
+    reactionConservesAZ [nuclP, nuclBe9] [nuclHe4, nuclHe4, nuclD] ∧
+    reactionConservesAZ [nuclD, nuclB10] [nuclHe4, nuclHe4, nuclHe4] ∧
+    reactionConservesAZ [nuclP, nuclN15] [nuclC12, nuclHe4] ∧
+    reactionConservesAZ [nuclLi6, nuclLi6] [nuclHe4, nuclHe4, nuclHe4] ∧
+    reactionConservesAZ [nuclHe4, nuclHe4, nuclHe4] [nuclC12] ∧
+    spinPolarizedReactivityBoost 1 1 = 3 / 2 ∧
+    1 < spinPolarizedReactivityBoost pD pT ∧
+    spinPolarizedReactivityBoost pD pT ≤ 3 / 2 ∧
+    muonStickingEnergyCeilingMeV (1 / 200) (17589 / 1000) < 5000 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold reactionConservesAZ nuclD nuclHe3 nuclNeutron; simp
+  · unfold reactionConservesAZ nuclD nuclT nuclP; simp
+  · unfold reactionConservesAZ nuclD nuclHe4 nuclP nuclNeutron; simp
+  · unfold reactionConservesAZ nuclT nuclHe4 nuclNeutron; simp
+  · unfold reactionConservesAZ nuclT nuclHe3 nuclHe4 nuclD; simp
+  · unfold reactionConservesAZ nuclT nuclHe3 nuclHe4 nuclP nuclNeutron; simp
+  · unfold reactionConservesAZ nuclP nuclBe9 nuclLi6 nuclHe4; simp
+  · unfold reactionConservesAZ nuclP nuclBe9 nuclHe4 nuclD; simp
+  · unfold reactionConservesAZ nuclD nuclB10 nuclHe4; simp
+  · unfold reactionConservesAZ nuclP nuclN15 nuclC12 nuclHe4; simp
+  · unfold reactionConservesAZ nuclLi6 nuclHe4; simp
+  · unfold reactionConservesAZ nuclHe4 nuclC12; simp
+  · unfold spinPolarizedReactivityBoost; norm_num
+  · unfold spinPolarizedReactivityBoost; nlinarith
+  · unfold spinPolarizedReactivityBoost; nlinarith
+  · unfold muonStickingEnergyCeilingMeV; norm_num
 
 end
 

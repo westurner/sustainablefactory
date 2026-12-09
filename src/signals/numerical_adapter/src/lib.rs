@@ -2833,6 +2833,20 @@ fn py_audit_nuclear_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>>
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_extended_fusion_levers<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_extended_fusion_levers();
+    let d = PyDict::new(py);
+    d.set_item("num_extended_cycles", rep.num_extended_cycles)?;
+    d.set_item("cat_d_net_q_mev", rep.cat_d_net_q_mev)?;
+    d.set_item("p_li6_catalytic_net_q_mev", rep.p_li6_catalytic_net_q_mev)?;
+    d.set_item("spin_polarized_dt_lawson_15kev", rep.spin_polarized_dt_lawson_15kev)?;
+    d.set_item("unpolarized_dt_lawson_15kev", rep.unpolarized_dt_lawson_15kev)?;
+    d.set_item("muon_cf_energy_per_muon_mev", rep.muon_cf_energy_per_muon_mev)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -2973,6 +2987,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_yang_mills_higgs_cpt, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nuclear_fusion, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_extended_fusion_levers, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

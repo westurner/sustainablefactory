@@ -134,6 +134,18 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
     cb_unzoned_det = sp.expand(a_z * (lam_u * c_u) - (lam_u * a_z) * c_u)
     plucker_advantages_ok = klein_null == 0 and sl2_factor == 0 and cb_unzoned_det == 0
 
+    # 9. Extended discovered cycles (Cat-D, p-6Li catalytic chain) & spin-polarization / muon levers
+    p_d, p_t = sp.symbols("p_d p_t", positive=True)
+    spin_boost = 1 + sp.Rational(1, 2) * p_d * p_t
+    extended_levers_ok = (
+        sp.simplify(spin_boost.subs({p_d: 1, p_t: 1}) - sp.Rational(3, 2)) == 0
+        and sp.simplify(1 / spin_boost.subs({p_d: 1, p_t: 1}) - sp.Rational(2, 3)) == 0
+        and sp.Rational(3269, 1000) + sp.Rational(4033, 1000) + sp.Rational(17589, 1000) + sp.Rational(18353, 1000)
+        == sp.Rational(43244, 1000)
+        and sp.Rational(4019, 1000) + sp.Rational(16878, 1000) == sp.Rational(20897, 1000)
+        and 200 * sp.Rational(17589, 1000) < 5000
+    )
+
     return {
         "sm_higgs_fermi_and_kinematics_sym_ok": sm_kinematics_ok,
         "gamow_peak_calculus_sym_ok": gamow_peak_ok,
@@ -143,6 +155,7 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         "vacnt_breeder_and_omnikinetic_ledger_sym_ok": breeder_loop_ok,
         "sato_kp2_pde_qfim_and_nonthermal_sym_ok": kp2_qfim_nonthermal_ok,
         "grassmannian_plucker_fusion_advantages_sym_ok": plucker_advantages_ok,
+        "extended_cycles_spin_and_muon_sym_ok": extended_levers_ok,
     }
 
 

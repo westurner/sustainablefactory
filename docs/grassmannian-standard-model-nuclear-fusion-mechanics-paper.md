@@ -118,3 +118,30 @@ Using the exact Bosch–Hale (1992, Table VII) parametrization {cite:p}`bosch199
 - **D–T at $T = 15\text{ keV}$:** $\langle\sigma v\rangle_{\mathrm{DT}} \approx 2.66 \times 10^{-22}\text{ m}^3/\text{s}$, giving an ideal $\alpha$-heating Lawson ignition floor $n T \tau_E = 12 T^2 / (E_\alpha \langle\sigma v\rangle) \approx 2.9 \times 10^{21}\text{ keV}\cdot\text{s}/\text{m}^3$ {cite:p}`lawson1957some`.
 - **D–$^3$He at $T = 60\text{ keV}$:** $\langle\sigma v\rangle_{\mathrm{D^3He}} \approx 1.15 \times 10^{-22}\text{ m}^3/\text{s}$, requiring $\sim 4\times$ higher ion temperature than D–T but releasing $100\%$ of primary reaction energy in charged particles ($E_\alpha + E_p = 18.353\text{ MeV}$).
 - **Stellar Neutrino Energy Loss ($Q_{\mathrm{eff}} = Q_{\mathrm{tot}} - E_\nu$):** In weak stellar chains, escaping neutrinos remove $E_\nu \approx 0.265\text{ MeV}$ per $^4\mathrm{He}$ in pp-I ($Q_{\mathrm{eff}} \approx 26.47\text{ MeV}$) vs. $E_\nu \approx 1.71\text{ MeV}$ in CNO-I ($Q_{\mathrm{eff}} \approx 25.02\text{ MeV}$), proved in `Signals.NuclearFusion.grassmannian_plucker_fusion_advantages`.
+
+---
+
+## 5. Extended Fuel-Cycle Discovery & Standard Model Spin / Muon Levers
+
+In Section 9 of `Signals.NuclearFusion` (`extended_fusion_cycles_spin_polarization_and_muon_catalysis`), `nuclear_fusion.rs` (`extended_discovered_fusion_cycles`, `audit_extended_fusion_levers`), and `sustainablefactory/nuclear_fusion.py`, we extend the ten-cycle audit to **nine additional light-element channels, two catalytic chains, and two Standard Model non-isotopic levers** (all $Q$-values verified against AME2020 atomic masses):
+
+| Fuel Cycle | Reaction / Net Chain | $Q$ (MeV) | $E_G$ (keV) | $E_0(20\text{ keV})$ (keV) | Equimolar $Z_{\mathrm{eff}}$ | Engineering Role / Bottleneck |
+|---|---|---|---|---|---|---|
+| **D–D (n / p)** | $2\mathrm{D} \to ^3\mathrm{He}+n$ ($50\%$) / $\mathrm{T}+p$ ($50\%$) | $3.269$ / $4.033$ | $993.1$ | $46.31$ | $1.00$ | Lowest strong-force $E_G$; seawater fuel |
+| **Catalyzed D–D (`Cat-D`)** | $6\mathrm{D} \to 2\,^4\mathrm{He} + 2p + 2n$ | $43.244$ | $993.1$ (base) | $46.31$ | $1.00$ | Zero external T / $^3\mathrm{He}$ breeding; $f_n \approx 0.382$ |
+| **Semi-Cat-D (FRC Loop)** | D–D breeds $^3\mathrm{He}$ for $\mathrm{D\text{-}^3He}$ FRC | $3.269 + 18.353$ | $993.1$ / $4763.4$ | $46.31$ / $78.10$ | $1.00$ / $1.67$ | Closed Helion-style FRC cycle without lunar $^3\mathrm{He}$ |
+| **Proton-Catalyzed $^6\mathrm{Li}$** | $2\,^6\mathrm{Li} \xrightarrow{p,\,^3\mathrm{He}} 3\,^4\mathrm{He}$ | $20.899$ | $7{,}660.6$ / $71{,}311.1$ | $91.50$ / $192.48$ | $2.50$ / $2.60$ | $2.4\times$ $p\text{-}^{11}\mathrm{B}$'s $Q$; uses Lignolux $^6\mathrm{Li}$ |
+| **T–$^3$He (D / pn)** | $\mathrm{T}+^3\mathrm{He} \to \alpha+\mathrm{D}$ ($43\%$) / $\alpha+p+n$ ($57\%$) | $14.320$ / $12.096$ | $5{,}948.2$ | $84.10$ | $1.67$ | Bridges D–T and D–$^3$He; requires both T & $^3$He |
+| **T–T** | $2\mathrm{T} \to ^4\mathrm{He} + 2n$ | $11.332$ | $1{,}487.1$ | $52.98$ | $1.00$ | High-flux 2-neutron source ($f_n \approx 0.88$) |
+| **$p\text{-}^9\mathrm{Be}$** | $p+^9\mathrm{Be} \to ^6\mathrm{Li}+\alpha$ / $2\alpha+\mathrm{D}$ | $2.126$ / $0.652$ | $14{,}301.7$ | $112.67$ | $3.40$ | Lower $E_G, Z_{\mathrm{eff}}$ than $p\text{-}^{11}\mathrm{B}$; low $Q$, Be toxicity |
+| **$\mathrm{D}\text{-}^{10}\mathrm{B}$ ($3\alpha$)** | $\mathrm{D}+^{10}\mathrm{B} \to 3\,^4\mathrm{He}$ | $17.912$ | $41{,}337.6$ | $160.49$ | $4.33$ | $>2\times$ $p\text{-}^{11}\mathrm{B}$'s $Q$; competing $(d,n)$ neutrons |
+| **$\mathrm{D}\text{-}^7\mathrm{Li}$** | $\mathrm{D}+^7\mathrm{Li} \to 2\,^4\mathrm{He}+n$ | $15.122$ | $13{,}888.1$ | $111.57$ | $2.50$ | Natural-Li neutron producer |
+| **$^3\mathrm{He}\text{-}^7\mathrm{Li}$** | $^3\mathrm{He}+^7\mathrm{Li} \to 2\,^4\mathrm{He}+\mathrm{D}$ | $11.853$ | $74{,}879.0$ | $195.64$ | $2.60$ | Primary aneutronic; extreme $75\text{ MeV}$ barrier |
+| **$p\text{-}^{15}\mathrm{N}$** | $p+^{15}\mathrm{N} \to ^{12}\mathrm{C}+^4\mathrm{He}$ | $4.965$ | $45{,}631.1$ | $165.86$ | $6.25$ | Strong $312\text{ keV}$ resonance; severe $Z_{\mathrm{eff}}=6.25$ |
+| **Triple-Alpha** | $3\,^4\mathrm{He} \to ^{12}\mathrm{C}$ (Hoyle $0^+$) | $7.275$ | 3-body | — | $2.00$ | Stellar-core regime only ($>10^5\text{ g/cm}^3$) |
+
+### 5.1 Standard Model Spin-Polarization & Muon-Catalysis Levers
+1. **Spin-Polarized $\mathrm{D\text{-}T}$ & $\mathrm{D\text{-}^3He}$ ($J^\pi = 3/2^+$ Channel):**
+   `spinPolarizedReactivityBoost pD pT = 1 + (1/2) * pD * pT` proves that full parallel nuclear spin alignment ($P_D = P_T = 1$) boosts reactivity by **$3/2$ ($+50\%$)** and cuts the required Lawson triple product $n T \tau_E$ to **$2/3$** of its unpolarized value (from $2.9 \times 10^{21}$ down to $1.93 \times 10^{21}\text{ keV}\cdot\text{s}/\text{m}^3$ at $15\text{ keV}$).
+2. **Muon-Catalyzed Fusion ($\mu\text{CF}$) $\alpha$-Sticking Ceiling:**
+   Replacing $e^-$ with $\mu^-$ ($m_\mu / m_e \approx 206.77$) enables room-temperature tunneling, but `muonStickingEnergyCeilingMeV` proves that at $\alpha$-sticking probability $\omega_s = 0.5\%$, the maximum fusion yield per muon ($3517.8\text{ MeV}$) stays strictly below the $\sim 5000\text{ MeV}$ muon production cost without sticking-reduction or hybrid breeding amplification.

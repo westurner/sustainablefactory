@@ -10714,6 +10714,13 @@ example (v w : Fin 4 → ℝ) :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
 
+example :
+    Signals.NuclearFusion.spinPolarizedReactivityBoost 1 1 = 3 / 2 ∧
+      Signals.NuclearFusion.muonStickingEnergyCeilingMeV (1 / 200) (17589 / 1000) < 5000 := by
+  have h := Signals.NuclearFusion.extended_fusion_cycles_spin_polarization_and_muon_catalysis
+    1 1 (by norm_num) (le_refl _) (by norm_num) (le_refl _)
+  exact ⟨h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end NuclearFusionTests
 
 end SignalsTests

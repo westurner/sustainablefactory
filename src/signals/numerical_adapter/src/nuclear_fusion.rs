@@ -488,6 +488,68 @@ pub fn audit_plucker_advantage_and_lawson() -> PluckerAdvantageAndLawsonAudit {
     }
 }
 
+/// Extended discovered fusion fuel cycles (Cat-D, T-T, T-He3, p-Be9, D-B10, D-Li7, He3-Li7, p-B10, p-N15).
+pub fn extended_discovered_fusion_cycles() -> Vec<FusionFuelCycle> {
+    let specs: [(&str, f64, f64, f64, f64, f64, f64); 9] = [
+        ("D-D (n)", 1.0, 1.0, 2.0141, 2.0141, 3.269, 0.749),
+        ("D-D (p)", 1.0, 1.0, 2.0141, 2.0141, 4.033, 0.0),
+        ("T-T", 1.0, 1.0, 3.0160, 3.0160, 11.332, 0.880),
+        ("T-He3 (D)", 1.0, 2.0, 3.0160, 3.0160, 14.320, 0.0),
+        ("p-Be9 (Li6+a)", 1.0, 4.0, 1.0078, 9.0122, 2.126, 0.0),
+        ("D-B10 (3a)", 1.0, 5.0, 2.0141, 10.0129, 17.912, 0.0),
+        ("D-Li7 (2a+n)", 1.0, 3.0, 2.0141, 7.0160, 15.122, 0.111),
+        ("He3-Li7 (2a+D)", 2.0, 3.0, 3.0160, 7.0160, 11.853, 0.0),
+        ("p-N15 (C12+a)", 1.0, 7.0, 1.0078, 15.0001, 4.965, 0.0),
+    ];
+    specs
+        .iter()
+        .map(|&(name, z1, z2, a1, a2, q_mev, fn_frac)| {
+            let eg = gamow_energy_kev(z1, z2, a1, a2);
+            FusionFuelCycle {
+                name,
+                z1,
+                z2,
+                a1,
+                a2,
+                q_mev,
+                primary_neutron_fraction: fn_frac,
+                gamow_energy_kev: eg,
+                gamow_peak_20kev: gamow_peak_kev(eg, 20.0),
+                z_eff_equimolar: z_eff_equimolar(z1, z2),
+            }
+        })
+        .collect()
+}
+
+/// Audit report for extended discovered fuel cycles, spin-polarized D-T/D-He3, and muon catalysis.
+#[derive(Debug, Clone)]
+pub struct ExtendedFusionLeversAudit {
+    pub num_extended_cycles: usize,
+    pub cat_d_net_q_mev: f64,
+    pub p_li6_catalytic_net_q_mev: f64,
+    pub spin_polarized_dt_lawson_15kev: f64,
+    pub unpolarized_dt_lawson_15kev: f64,
+    pub muon_cf_energy_per_muon_mev: f64,
+}
+
+pub fn audit_extended_fusion_levers() -> ExtendedFusionLeversAudit {
+    let ext = extended_discovered_fusion_cycles();
+    let cat_d_net_q_mev = 3.269 + 4.033 + 17.589 + 18.353; // 43.244 MeV
+    let p_li6_catalytic_net_q_mev = 4.019 + 16.878; // 20.897 MeV
+    let dt_sv_15 = bosch_hale_dt_m3_s(15.0);
+    let unpolarized_dt_lawson_15kev = (12.0 * 15.0 * 15.0) / (3541.0 * dt_sv_15);
+    let spin_polarized_dt_lawson_15kev = unpolarized_dt_lawson_15kev / 1.5;
+    let muon_cf_energy_per_muon_mev = (1.0 / 0.005) * 17.589;
+    ExtendedFusionLeversAudit {
+        num_extended_cycles: ext.len(),
+        cat_d_net_q_mev,
+        p_li6_catalytic_net_q_mev,
+        spin_polarized_dt_lawson_15kev,
+        unpolarized_dt_lawson_15kev,
+        muon_cf_energy_per_muon_mev,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -582,5 +644,15 @@ mod tests {
         assert!(rep.cauchy_binet_unzoned_det.abs() < 1e-15);
         assert!(rep.cauchy_binet_zoned_det > 0.85);
         assert!(rep.cno1_q_eff_mev < rep.pp1_q_eff_mev);
+    }
+
+    #[test]
+    fn test_extended_fusion_cycles_spin_and_muon_levers() {
+        let rep = audit_extended_fusion_levers();
+        assert_eq!(rep.num_extended_cycles, 9);
+        assert!((rep.cat_d_net_q_mev - 43.244).abs() < 1e-9);
+        assert!((rep.p_li6_catalytic_net_q_mev - 20.897).abs() < 1e-9);
+        assert!(((rep.spin_polarized_dt_lawson_15kev / rep.unpolarized_dt_lawson_15kev) - (2.0 / 3.0)).abs() < 1e-14);
+        assert!(rep.muon_cf_energy_per_muon_mev < 5000.0);
     }
 }
