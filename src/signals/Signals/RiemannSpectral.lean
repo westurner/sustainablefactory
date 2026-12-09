@@ -10,7 +10,6 @@ namespace Signals.RiemannSpectral
 noncomputable section
 
 /-! ### Exact Shadow-Normalization Identities -/
-/-! ### Exact Shadow-Normalization Identities -/
 
 /-- Normalized complex dimension associated with a parameter `s`, given by `Δ(s) = 2s`. -/
 def riemannSpectralNormalizedDimension (s : ℂ) : ℂ := 2 * s
