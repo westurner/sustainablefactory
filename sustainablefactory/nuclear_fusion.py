@@ -146,6 +146,21 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         and 200 * sp.Rational(17589, 1000) < 5000
     )
 
+    # 10. Multi-objective fusion loop Pareto gradient signs (dJ/dqSpec > 0, dJ/dfn < 0, dJ/dEG < 0, dJ/dZeff < 0)
+    q_sp, fn_e, eg_m, eg_r, z_m, w_n = sp.symbols(
+        "q_sp fn_e eg_m eg_r z_m w_n", positive=True
+    )
+    j_score = (q_sp * (1 - w_n * fn_e)) / ((1 + eg_m / eg_r) * z_m)
+    loop_pareto_ok = (
+        sp.simplify(sp.diff(j_score, q_sp).subs({w_n: sp.Rational(1, 2), fn_e: sp.Rational(1, 2)})).is_positive
+        is True
+        and sp.simplify(sp.diff(j_score, fn_e)).is_negative is True
+        and sp.simplify(sp.diff(j_score, eg_m).subs({w_n: sp.Rational(1, 2), fn_e: sp.Rational(1, 2)})).is_negative
+        is True
+        and sp.simplify(sp.diff(j_score, z_m).subs({w_n: sp.Rational(1, 2), fn_e: sp.Rational(1, 2)})).is_negative
+        is True
+    )
+
     return {
         "sm_higgs_fermi_and_kinematics_sym_ok": sm_kinematics_ok,
         "gamow_peak_calculus_sym_ok": gamow_peak_ok,
@@ -156,6 +171,7 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         "sato_kp2_pde_qfim_and_nonthermal_sym_ok": kp2_qfim_nonthermal_ok,
         "grassmannian_plucker_fusion_advantages_sym_ok": plucker_advantages_ok,
         "extended_cycles_spin_and_muon_sym_ok": extended_levers_ok,
+        "loop_pareto_gradients_sym_ok": loop_pareto_ok,
     }
 
 
@@ -243,3 +259,118 @@ def audit_nuclear_fusion_high_precision(dps: int = 45) -> dict[str, Any]:
         "fe16n2_bias_savings_15t": float(bias_savings_15t),
         "omnikinetic_combined_efficiency": float(omnikinetic_eff),
     }
+
+
+LOOP_SPECIES_NAMES = (
+    "p", "D", "6Li", "7Li", "9Be", "10B", "11B", "15N", "n", "T", "3He", "4He", "12C"
+)
+LOOP_SPECIES_A = (1, 2, 6, 7, 9, 10, 11, 15, 1, 3, 3, 4, 12)
+LOOP_SPECIES_Z = (1, 1, 3, 3, 4, 5, 5, 7, 0, 1, 2, 2, 6)
+
+# (name, {species_idx: delta}, q_mev, fn_frac, gamow_kev, z_eff)
+CANONICAL_LOOP_REACTIONS: list[tuple[str, dict[int, int], float, float, float, float]] = [
+    ("D-T", {1: -1, 9: -1, 11: 1, 8: 1}, 17.589, 0.800, 1190.85, 1.00),
+    ("D-He3", {1: -1, 10: -1, 11: 1, 0: 1}, 18.353, 0.000, 4763.40, 1.67),
+    ("D-D(n)", {1: -2, 10: 1, 8: 1}, 3.269, 0.749, 993.10, 1.00),
+    ("D-D(p)", {1: -2, 9: 1, 0: 1}, 4.033, 0.000, 993.10, 1.00),
+    ("T-T", {9: -2, 11: 1, 8: 2}, 11.332, 0.880, 1487.10, 1.00),
+    ("He3-He3", {10: -2, 11: 1, 0: 2}, 12.860, 0.000, 23792.62, 2.00),
+    ("p-B11", {0: -1, 6: -1, 11: 3}, 8.682, 0.000, 22761.21, 4.33),
+    ("p-Li6", {0: -1, 2: -1, 11: 1, 10: 1}, 4.019, 0.000, 7660.62, 2.50),
+    ("He3-Li6", {10: -1, 2: -1, 11: 2, 0: 1}, 16.878, 0.000, 71311.08, 2.60),
+    ("p-Li7", {0: -1, 3: -1, 11: 2}, 17.347, 0.000, 7820.73, 2.50),
+    ("D-Li6(2a)", {1: -1, 2: -1, 11: 2}, 22.372, 0.000, 13391.06, 2.50),
+    ("D-B10(3a)", {1: -1, 5: -1, 11: 3}, 17.912, 0.000, 41337.60, 4.33),
+    ("p-Be9(Li6+a)", {0: -1, 4: -1, 2: 1, 11: 1}, 2.126, 0.000, 14301.70, 3.40),
+    ("p-N15", {0: -1, 7: -1, 12: 1, 11: 1}, 4.965, 0.000, 45631.10, 6.25),
+    ("6Li(n,a)T", {2: -1, 8: -1, 9: 1, 11: 1}, 4.784, 0.000, 0.0, 1.00),
+]
+
+LOOP_SCORING_PROFILES: dict[str, tuple[float, float]] = {
+    "frc": (0.75, 5000.0),
+    "aneutronic": (0.98, 25000.0),
+    "low_barrier": (0.25, 1500.0),
+}
+
+
+def discover_and_score_fusion_loops(
+    max_total_steps: int = 4,
+    profile: str = "frc",
+) -> list[dict[str, Any]]:
+    """Discover and rank all elementary (irreducible) closed fusion reaction / net chain loops."""
+    w_n, e_g_ref = LOOP_SCORING_PROFILES.get(profile, LOOP_SCORING_PROFILES["frc"])
+    m = len(CANONICAL_LOOP_REACTIONS)
+    stoichs = []
+    for _, pairs, *_ in CANONICAL_LOOP_REACTIONS:
+        row = [0] * 13
+        for idx, delta in pairs.items():
+            row[idx] += delta
+        stoichs.append(row)
+
+    raw_valid: list[tuple[int, ...]] = []
+    current = [0] * m
+
+    def dfs(idx: int, remaining: int, used: int) -> None:
+        if used > 0:
+            net = [0] * 13
+            for j, c in enumerate(current):
+                if c:
+                    for s in range(13):
+                        net[s] += c * stoichs[j][s]
+            if net[8] >= 0 and net[9] == 0 and net[10] == 0 and any(net[s] < 0 for s in range(8)):
+                raw_valid.append(tuple(current))
+        if idx == m or remaining == 0:
+            return
+        cap = min(remaining, 3)
+        for c in range(cap + 1):
+            current[idx] = c
+            if c > 0 or idx + 1 < m:
+                dfs(idx + 1, remaining - c, used + c)
+        current[idx] = 0
+
+    dfs(0, max_total_steps, 0)
+    raw_valid.sort(key=sum)
+    elementary: list[tuple[int, ...]] = []
+    for v in raw_valid:
+        if not any(all(uj <= vj for uj, vj in zip(u, v)) for u in elementary):
+            elementary.append(v)
+
+    results: list[dict[str, Any]] = []
+    for counts in elementary:
+        net = [0] * 13
+        q_net = 0.0
+        q_n = 0.0
+        e_g_max = 0.0
+        z_eff_max = 1.0
+        rc = []
+        for j, c in enumerate(counts):
+            if c:
+                name, _, q_mev, fn_frac, gamow_kev, z_eff = CANONICAL_LOOP_REACTIONS[j]
+                rc.append((name, c))
+                q_net += c * q_mev
+                q_n += c * q_mev * fn_frac
+                e_g_max = max(e_g_max, gamow_kev)
+                z_eff_max = max(z_eff_max, z_eff)
+                for s in range(13):
+                    net[s] += c * stoichs[j][s]
+        feed_a = sum(-net[s] * LOOP_SPECIES_A[s] for s in range(8) if net[s] < 0)
+        q_spec = q_net / feed_a if feed_a > 0 else 0.0
+        fn_eff = q_n / q_net if q_net > 0 else 0.0
+        is_exact_cat = net[8] == 0 and net[9] == 0 and net[10] == 0
+        score = (q_spec * (1.0 - w_n * fn_eff)) / ((1.0 + e_g_max / e_g_ref) * z_eff_max)
+        results.append(
+            {
+                "reaction_counts": rc,
+                "total_steps": sum(counts),
+                "net_stoich": {LOOP_SPECIES_NAMES[s]: net[s] for s in range(13) if net[s] != 0},
+                "q_net_mev": q_net,
+                "q_specific_mev_per_nucleon": q_spec,
+                "fn_effective": fn_eff,
+                "e_g_max_kev": e_g_max,
+                "z_eff_max": z_eff_max,
+                "is_exact_catalytic": is_exact_cat,
+                "score": score,
+            }
+        )
+    results.sort(key=lambda d: d["score"], reverse=True)
+    return results

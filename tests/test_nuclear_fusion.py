@@ -5,13 +5,14 @@ the applied FRC fusion + 6Li/10B/11B/VA-CNT tritium breeder papers.
 
 from sustainablefactory.nuclear_fusion import (
     audit_nuclear_fusion_high_precision,
+    discover_and_score_fusion_loops,
     verify_symbolic_nuclear_fusion_identities,
 )
 
 
 def test_symbolic_nuclear_fusion_identities():
     sym_res = verify_symbolic_nuclear_fusion_identities()
-    assert len(sym_res) == 9
+    assert len(sym_res) == 10
     assert all(sym_res.values()), f"Failed symbolic checks: {sym_res}"
 
 
@@ -41,3 +42,23 @@ def test_high_precision_nuclear_fusion_and_breeder_audit():
     # Fe16N2 2.4 T bias on 15 T coil saves 29.44% of pulsed coil energy
     assert abs(rep["fe16n2_bias_savings_15t"] - 0.2944) < 1e-6
     assert abs(rep["omnikinetic_combined_efficiency"] - 0.967) < 1e-6
+
+
+def test_discover_and_score_fusion_loops_across_profiles():
+    frc_loops = discover_and_score_fusion_loops(max_total_steps=4, profile="frc")
+    aneu_loops = discover_and_score_fusion_loops(max_total_steps=4, profile="aneutronic")
+    low_loops = discover_and_score_fusion_loops(max_total_steps=4, profile="low_barrier")
+    assert len(frc_loops) >= 10
+    assert len(frc_loops) == len(aneu_loops) == len(low_loops)
+    # Key multi-step closed loops are automatically discovered:
+    rc_set = {tuple(lp["reaction_counts"]) for lp in frc_loops}
+    assert (("D-T", 1), ("6Li(n,a)T", 1)) in rc_set
+    assert (("T-T", 1), ("6Li(n,a)T", 2)) in rc_set
+    assert (("D-He3", 1), ("D-D(n)", 1)) in rc_set
+    assert (("p-Li6", 1), ("He3-Li6", 1)) in rc_set
+    assert (("D-He3", 1), ("p-Li6", 1)) in rc_set
+    assert (("He3-He3", 1), ("p-Li6", 2)) in rc_set
+    # Top aneutronic-weighted loop is Semi-Cat-D (fn = 0.113), and top strictly-aneutronic (fn = 0) loop is D-He3 + p-Li6
+    assert tuple(aneu_loops[0]["reaction_counts"]) == (("D-He3", 1), ("D-D(n)", 1))
+    strict_zero_n = [lp for lp in aneu_loops if lp["fn_effective"] == 0.0]
+    assert tuple(strict_zero_n[0]["reaction_counts"]) == (("D-He3", 1), ("p-Li6", 1))

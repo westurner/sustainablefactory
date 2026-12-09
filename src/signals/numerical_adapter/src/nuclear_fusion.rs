@@ -550,6 +550,229 @@ pub fn audit_extended_fusion_levers() -> ExtendedFusionLeversAudit {
     }
 }
 
+/// Species index for the stoichiometric Reaction / Net Chain Loop Discovery Engine.
+/// Feedstocks (0..7): p, D, 6Li, 7Li, 9Be, 10B, 11B, 15N
+/// Intermediates (8..10): n, T, 3He  (must satisfy net stoichiometry >= 0 in closed loops!)
+/// Ash (11..12): 4He, 12C
+pub const LOOP_SPECIES_NAMES: [&str; 13] = [
+    "p", "D", "6Li", "7Li", "9Be", "10B", "11B", "15N", "n", "T", "3He", "4He", "12C",
+];
+pub const LOOP_SPECIES_A: [i32; 13] = [1, 2, 6, 7, 9, 10, 11, 15, 1, 3, 3, 4, 12];
+pub const LOOP_SPECIES_Z: [i32; 13] = [1, 1, 3, 3, 4, 5, 5, 7, 0, 1, 2, 2, 6];
+
+/// Elementary reaction step in the stoichiometric loop library.
+#[derive(Debug, Clone)]
+pub struct ElementaryLoopReaction {
+    pub name: &'static str,
+    /// Net stoichiometry (products - reactants) over `LOOP_SPECIES_NAMES`.
+    pub stoich: [i32; 13],
+    pub q_mev: f64,
+    pub fn_frac: f64,
+    pub gamow_kev: f64,
+    pub z_eff: f64,
+}
+
+/// Mission profile weights for scoring discovered fusion loops.
+#[derive(Debug, Clone, Copy)]
+pub struct LoopScoringProfile {
+    pub name: &'static str,
+    /// Neutron penalty weight $w_n \in [0, 1)$.
+    pub w_n: f64,
+    /// Reference Gamow energy scale $E_{G,\mathrm{ref}}$ in keV.
+    pub e_g_ref_kev: f64,
+}
+
+pub const PROFILE_FRC_DIRECT_RECOVERY: LoopScoringProfile = LoopScoringProfile {
+    name: "FRC Direct-Recovery",
+    w_n: 0.75,
+    e_g_ref_kev: 5000.0,
+};
+
+pub const PROFILE_ANEUTRONIC_STRICT: LoopScoringProfile = LoopScoringProfile {
+    name: "Aneutronic-Strict",
+    w_n: 0.98,
+    e_g_ref_kev: 25000.0,
+};
+
+pub const PROFILE_NEAR_TERM_LOW_BARRIER: LoopScoringProfile = LoopScoringProfile {
+    name: "Near-Term Low-Barrier",
+    w_n: 0.25,
+    e_g_ref_kev: 1500.0,
+};
+
+/// A discovered elementary (irreducible) closed fusion reaction / net chain loop.
+#[derive(Debug, Clone)]
+pub struct DiscoveredFusionLoop {
+    pub reaction_counts: Vec<(&'static str, u32)>,
+    pub net_stoich: [i32; 13],
+    pub total_steps: u32,
+    pub q_net_mev: f64,
+    pub q_specific_mev_per_nucleon: f64,
+    pub fn_effective: f64,
+    pub e_g_max_kev: f64,
+    pub z_eff_max: f64,
+    pub is_exact_catalytic: bool,
+    pub score: f64,
+}
+
+/// Canonical 15-reaction stoichiometric library spanning baseline fusion, extended cycles,
+/// and $^6\mathrm{Li}/^{10}\mathrm{B}/^7\mathrm{Li}$ neutron-breeding reactions.
+pub fn canonical_loop_reaction_library() -> Vec<ElementaryLoopReaction> {
+    let mut r = Vec::new();
+    let mut add = |name: &'static str, pairs: &[(usize, i32)], q_mev: f64, fn_frac: f64, gamow_kev: f64, z_eff: f64| {
+        let mut s = [0i32; 13];
+        for &(idx, delta) in pairs {
+            s[idx] += delta;
+        }
+        r.push(ElementaryLoopReaction { name, stoich: s, q_mev, fn_frac, gamow_kev, z_eff });
+    };
+    // 0:p, 1:D, 2:6Li, 3:7Li, 4:9Be, 5:10B, 6:11B, 7:15N, 8:n, 9:T, 10:3He, 11:4He, 12:12C
+    add("D-T", &[(1, -1), (9, -1), (11, 1), (8, 1)], 17.589, 0.800, 1190.85, 1.00);
+    add("D-He3", &[(1, -1), (10, -1), (11, 1), (0, 1)], 18.353, 0.000, 4763.40, 1.67);
+    add("D-D(n)", &[(1, -2), (10, 1), (8, 1)], 3.269, 0.749, 993.10, 1.00);
+    add("D-D(p)", &[(1, -2), (9, 1), (0, 1)], 4.033, 0.000, 993.10, 1.00);
+    add("T-T", &[(9, -2), (11, 1), (8, 2)], 11.332, 0.880, 1487.10, 1.00);
+    add("He3-He3", &[(10, -2), (11, 1), (0, 2)], 12.860, 0.000, 23792.62, 2.00);
+    add("p-B11", &[(0, -1), (6, -1), (11, 3)], 8.682, 0.000, 22761.21, 4.33);
+    add("p-Li6", &[(0, -1), (2, -1), (11, 1), (10, 1)], 4.019, 0.000, 7660.62, 2.50);
+    add("He3-Li6", &[(10, -1), (2, -1), (11, 2), (0, 1)], 16.878, 0.000, 71311.08, 2.60);
+    add("p-Li7", &[(0, -1), (3, -1), (11, 2)], 17.347, 0.000, 7820.73, 2.50);
+    add("D-Li6(2a)", &[(1, -1), (2, -1), (11, 2)], 22.372, 0.000, 13391.06, 2.50);
+    add("D-B10(3a)", &[(1, -1), (5, -1), (11, 3)], 17.912, 0.000, 41337.60, 4.33);
+    add("p-Be9(Li6+a)", &[(0, -1), (4, -1), (2, 1), (11, 1)], 2.126, 0.000, 14301.70, 3.40);
+    add("p-N15", &[(0, -1), (7, -1), (12, 1), (11, 1)], 4.965, 0.000, 45631.10, 6.25);
+    add("6Li(n,a)T", &[(2, -1), (8, -1), (9, 1), (11, 1)], 4.784, 0.000, 0.0, 1.00);
+    r
+}
+
+/// Discover and score all elementary (irreducible) closed fusion reaction / net chain loops
+/// up to `max_total_steps` reaction firings under the given `LoopScoringProfile`.
+/// A loop is valid iff all scarce/bred intermediates (`n`, `T`, `3He`) have net stoichiometry >= 0
+/// (and `n` is allowed as an output if not consumed, while `T` and `3He` must be net >= 0),
+/// at least one feedstock is consumed, and no proper non-zero sub-vector is also a valid loop.
+pub fn discover_and_score_fusion_loops(
+    max_total_steps: u32,
+    profile: LoopScoringProfile,
+) -> Vec<DiscoveredFusionLoop> {
+    let lib = canonical_loop_reaction_library();
+    let m = lib.len();
+    let mut raw_valid: Vec<Vec<u32>> = Vec::new();
+    let mut current = vec![0u32; m];
+
+    fn dfs(
+        idx: usize,
+        remaining: u32,
+        total_used: u32,
+        lib: &[ElementaryLoopReaction],
+        current: &mut [u32],
+        out: &mut Vec<Vec<u32>>,
+    ) {
+        if total_used > 0 {
+            // Check intermediate closure: T (idx 9) >= 0, 3He (idx 10) >= 0, n (idx 8) >= 0
+            let mut net = [0i32; 13];
+            for (j, &c) in current.iter().enumerate() {
+                if c > 0 {
+                    for s in 0..13 {
+                        net[s] += (c as i32) * lib[j].stoich[s];
+                    }
+                }
+            }
+            // Enforce exact EFM closure on bred fuel intermediates: T (idx 9) == 0, 3He (idx 10) == 0,
+            // and non-negative neutron balance n (idx 8) >= 0 (0 for exact neutron-closed breeder loops).
+            let inter_ok = net[8] >= 0 && net[9] == 0 && net[10] == 0;
+            let consumes_feed = (0..8).any(|s| net[s] < 0);
+            if inter_ok && consumes_feed {
+                out.push(current.to_vec());
+            }
+        }
+        if idx == lib.len() || remaining == 0 {
+            return;
+        }
+        // Branch: try counts 0..=min(remaining, 3) for reaction `idx`
+        let cap = remaining.min(3);
+        for c in 0..=cap {
+            current[idx] = c;
+            if c > 0 || idx + 1 < lib.len() {
+                dfs(idx + 1, remaining - c, total_used + c, lib, current, out);
+            }
+        }
+        current[idx] = 0;
+    }
+
+    dfs(0, max_total_steps, 0, &lib, &mut current, &mut raw_valid);
+
+    // Filter to elementary (minimal) loops: discard any vector `v` that strictly dominates
+    // another valid loop `u` (i.e. u[j] <= v[j] for all j and u != v).
+    let mut elementary: Vec<Vec<u32>> = Vec::new();
+    raw_valid.sort_by_key(|v| v.iter().sum::<u32>());
+    for v in &raw_valid {
+        let is_dominated = elementary.iter().any(|u| {
+            u.iter().zip(v.iter()).all(|(&uj, &vj)| uj <= vj)
+        });
+        if !is_dominated {
+            elementary.push(v.clone());
+        }
+    }
+
+    let mut scored: Vec<DiscoveredFusionLoop> = elementary
+        .into_iter()
+        .map(|counts| {
+            let mut net = [0i32; 13];
+            let mut q_net = 0.0_f64;
+            let mut q_n = 0.0_f64;
+            let mut e_g_max = 0.0_f64;
+            let mut z_eff_max = 1.0_f64;
+            let mut steps = 0u32;
+            let mut reaction_counts = Vec::new();
+            for (j, &c) in counts.iter().enumerate() {
+                if c > 0 {
+                    steps += c;
+                    reaction_counts.push((lib[j].name, c));
+                    q_net += (c as f64) * lib[j].q_mev;
+                    q_n += (c as f64) * lib[j].q_mev * lib[j].fn_frac;
+                    if lib[j].gamow_kev > e_g_max {
+                        e_g_max = lib[j].gamow_kev;
+                    }
+                    if lib[j].z_eff > z_eff_max {
+                        z_eff_max = lib[j].z_eff;
+                    }
+                    for s in 0..13 {
+                        net[s] += (c as i32) * lib[j].stoich[s];
+                    }
+                }
+            }
+            let feed_nucleons: f64 = (0..8)
+                .filter(|&s| net[s] < 0)
+                .map(|s| (-net[s] * LOOP_SPECIES_A[s]) as f64)
+                .sum();
+            let q_spec = if feed_nucleons > 0.0 {
+                q_net / feed_nucleons
+            } else {
+                0.0
+            };
+            let fn_eff = if q_net > 0.0 { q_n / q_net } else { 0.0 };
+            let is_exact_catalytic = net[8] == 0 && net[9] == 0 && net[10] == 0;
+            let score = (q_spec * (1.0 - profile.w_n * fn_eff))
+                / ((1.0 + e_g_max / profile.e_g_ref_kev) * z_eff_max);
+            DiscoveredFusionLoop {
+                reaction_counts,
+                net_stoich: net,
+                total_steps: steps,
+                q_net_mev: q_net,
+                q_specific_mev_per_nucleon: q_spec,
+                fn_effective: fn_eff,
+                e_g_max_kev: e_g_max,
+                z_eff_max,
+                is_exact_catalytic,
+                score,
+            }
+        })
+        .collect();
+
+    scored.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal));
+    scored
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -654,5 +877,37 @@ mod tests {
         assert!((rep.p_li6_catalytic_net_q_mev - 20.897).abs() < 1e-9);
         assert!(((rep.spin_polarized_dt_lawson_15kev / rep.unpolarized_dt_lawson_15kev) - (2.0 / 3.0)).abs() < 1e-14);
         assert!(rep.muon_cf_energy_per_muon_mev < 5000.0);
+    }
+
+    #[test]
+    fn test_discover_and_score_elementary_fusion_loops() {
+        let loops = discover_and_score_fusion_loops(4, PROFILE_FRC_DIRECT_RECOVERY);
+        assert!(loops.len() >= 10);
+        // Verify exact (A, Z) conservation for EVERY discovered loop!
+        for lp in &loops {
+            let d_a: i32 = (0..13).map(|s| lp.net_stoich[s] * LOOP_SPECIES_A[s]).sum();
+            let d_z: i32 = (0..13).map(|s| lp.net_stoich[s] * LOOP_SPECIES_Z[s]).sum();
+            assert_eq!(d_a, 0, "baryon conservation failed for {:?}", lp.reaction_counts);
+            assert_eq!(d_z, 0, "charge conservation failed for {:?}", lp.reaction_counts);
+            assert!(lp.net_stoich[8] >= 0 && lp.net_stoich[9] >= 0 && lp.net_stoich[10] >= 0);
+            assert!(lp.score > 0.0);
+        }
+        // Verify key multi-step loops were automatically discovered:
+        let has_dt_li6 = loops.iter().any(|lp| {
+            lp.reaction_counts == vec![("D-T", 1), ("6Li(n,a)T", 1)]
+        });
+        let has_tt_2li6 = loops.iter().any(|lp| {
+            lp.reaction_counts == vec![("T-T", 1), ("6Li(n,a)T", 2)]
+        });
+        let has_semi_cat_d = loops.iter().any(|lp| {
+            lp.reaction_counts == vec![("D-He3", 1), ("D-D(n)", 1)]
+        });
+        let has_p_li6_cat = loops.iter().any(|lp| {
+            lp.reaction_counts == vec![("p-Li6", 1), ("He3-Li6", 1)]
+        });
+        assert!(has_dt_li6, "missing D-T + 6Li(n,a)T breeder loop");
+        assert!(has_tt_2li6, "missing T-T + 2*6Li(n,a)T catalytic loop");
+        assert!(has_semi_cat_d, "missing Semi-Cat-D (D-D(n) + D-He3) loop");
+        assert!(has_p_li6_cat, "missing proton-catalyzed 6Li loop");
     }
 }

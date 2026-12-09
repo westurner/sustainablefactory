@@ -10721,6 +10721,15 @@ example :
     1 1 (by norm_num) (le_refl _) (by norm_num) (le_refl _)
   exact ⟨h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example :
+    Signals.NuclearFusion.fusionLoopCompositeScore 1 0 1000 1000 1 (1 / 2) <
+      Signals.NuclearFusion.fusionLoopCompositeScore 2 0 1000 1000 1 (1 / 2) := by
+  have h := Signals.NuclearFusion.fusion_loop_pareto_monotonicity_and_closure
+    1 2 0 (1 / 2) 1000 2000 1000 1 2 (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact h.1
+
 end NuclearFusionTests
 
 end SignalsTests

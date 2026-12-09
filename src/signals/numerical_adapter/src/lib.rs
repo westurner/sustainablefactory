@@ -2847,6 +2847,41 @@ fn py_audit_extended_fusion_levers<'py>(py: Python<'py>) -> PyResult<Bound<'py, 
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_discover_and_score_fusion_loops<'py>(
+    py: Python<'py>,
+    max_total_steps: u32,
+    profile_name: &str,
+) -> PyResult<Bound<'py, PyList>> {
+    let profile = match profile_name {
+        "aneutronic" => nuclear_fusion::PROFILE_ANEUTRONIC_STRICT,
+        "low_barrier" => nuclear_fusion::PROFILE_NEAR_TERM_LOW_BARRIER,
+        _ => nuclear_fusion::PROFILE_FRC_DIRECT_RECOVERY,
+    };
+    let loops = nuclear_fusion::discover_and_score_fusion_loops(max_total_steps, profile);
+    let list = PyList::empty(py);
+    for lp in loops {
+        let d = PyDict::new(py);
+        let rc: Vec<(String, u32)> = lp
+            .reaction_counts
+            .into_iter()
+            .map(|(n, c)| (n.to_string(), c))
+            .collect();
+        d.set_item("reaction_counts", rc)?;
+        d.set_item("total_steps", lp.total_steps)?;
+        d.set_item("q_net_mev", lp.q_net_mev)?;
+        d.set_item("q_specific_mev_per_nucleon", lp.q_specific_mev_per_nucleon)?;
+        d.set_item("fn_effective", lp.fn_effective)?;
+        d.set_item("e_g_max_kev", lp.e_g_max_kev)?;
+        d.set_item("z_eff_max", lp.z_eff_max)?;
+        d.set_item("is_exact_catalytic", lp.is_exact_catalytic)?;
+        d.set_item("score", lp.score)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -2988,6 +3023,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_yang_mills_higgs_cpt, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nuclear_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_extended_fusion_levers, m)?)?;
+    m.add_function(wrap_pyfunction!(py_discover_and_score_fusion_loops, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

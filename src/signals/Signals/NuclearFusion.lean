@@ -693,6 +693,95 @@ theorem extended_fusion_cycles_spin_polarization_and_muon_catalysis
   · unfold spinPolarizedReactivityBoost; nlinarith
   · unfold muonStickingEnergyCeilingMeV; norm_num
 
+/-! ## Section 10: Stoichiometric Reaction / Net Chain Loop Discovery & Multi-Objective Pareto Scoring -/
+
+/-- Net weighted neutron energy fraction $f_{n,\mathrm{eff}}(x)$ of a composite reaction loop
+from total fusion energy $Q_{\mathrm{tot}}$ and total neutron kinetic energy $Q_n$. -/
+def loopEffectiveNeutronFraction (qNeutron qTotal : ℝ) : ℝ :=
+  qNeutron / qTotal
+
+/-- Multi-objective composite optimization score $J$ for a closed nuclear fusion reaction loop:
+$J = \frac{q_{\mathrm{spec}} (1 - w_n f_{n,\mathrm{eff}})}{(1 + E_{G,\max} / E_{G,\mathrm{ref}}) \, Z_{\mathrm{eff},\max}}$.
+Higher specific energy per feedstock nucleon, lower neutron fraction, lower bottleneck Gamow
+barrier, and lower worst-case bremsstrahlung $Z_{\mathrm{eff}}$ all strictly increase $J$. -/
+def fusionLoopCompositeScore (qSpec fnEff eGMax eGRef zEffMax wN : ℝ) : ℝ :=
+  (qSpec * (1 - wN * fnEff)) / ((1 + eGMax / eGRef) * zEffMax)
+
+/-- **Linear Stoichiometric Conservation for Composite Reaction Loops**:
+If every elementary reaction $j \in \mathrm{Fin}\,m$ has zero net baryon change $\Delta A_j = 0$
+and zero net charge change $\Delta Z_j = 0$, then every composite chain with nonnegative integer
+multiplicities $x : \mathrm{Fin}\,m \to \mathbb{N}$ automatically conserves both $A$ and $Z$. -/
+@[blueprint "thm:signals-nuclear-loop-linear-conservation"
+  (title := "Linear baryon and charge conservation for arbitrary composite fusion loops")
+  (statement := /-- Any nonnegative integer combination $x$ of $(A, Z)$-conserving elementary
+    reactions satisfies $\sum_j x_j \Delta A_j = 0$ and $\sum_j x_j \Delta Z_j = 0$. -/)]
+theorem reaction_loop_linear_conservation {m : ℕ}
+    (x : Fin m → ℕ) (dA dZ : Fin m → ℤ)
+    (hA : ∀ j, dA j = 0) (hZ : ∀ j, dZ j = 0) :
+    (∑ j : Fin m, (x j : ℤ) * dA j) = 0 ∧
+      (∑ j : Fin m, (x j : ℤ) * dZ j) = 0 := by
+  constructor
+  · exact Finset.sum_eq_zero fun j _ => by rw [hA j, mul_zero]
+  · exact Finset.sum_eq_zero fun j _ => by rw [hZ j, mul_zero]
+
+/-- **Composite Reaction-Loop Pareto Monotonicity & Self-Closed Loop Theorem**:
+Certifies:
+1. **Strict 4-Axis Pareto Monotonicity of `fusionLoopCompositeScore`**:
+   - Strictly increasing in specific energy $q_{\mathrm{spec},1} < q_{\mathrm{spec},2}$,
+   - Strictly decreasing in neutron fraction $f_{n,1} < f_{n,2}$ (for $w_n > 0$),
+   - Strictly decreasing in bottleneck Gamow barrier $E_{G,1} < E_{G,2}$,
+   - Strictly decreasing in worst-case bremsstrahlung $Z_{\mathrm{eff},1} < Z_{\mathrm{eff},2}$.
+2. **Exact Net Stoichiometric Closure of Multi-Step Discovered Loops**:
+   - `D-T + 6Li` breeder loop: $\mathrm{D} + ^6\mathrm{Li} \xrightarrow{\mathrm{T},\,n} 2\,^4\mathrm{He}$,
+   - `T-T + 2 6Li` neutron-tritium catalytic loop: $2\,^6\mathrm{Li} \xrightarrow{\mathrm{T},\,n} 3\,^4\mathrm{He}$,
+   - `D-D(n) + D-He3` (`Semi-Cat-D`): $3\mathrm{D} \xrightarrow{^3\mathrm{He}} ^4\mathrm{He} + p + n$. -/
+@[blueprint "thm:signals-nuclear-loop-pareto-and-closure"
+  (title := "Multi-objective Pareto monotonicity of fusion loop scoring and net multi-step loop closure")
+  (statement := /-- Certifies strict monotonicity of `fusionLoopCompositeScore` across
+    $(q_{\mathrm{spec}}, f_n, E_{G,\max}, Z_{\mathrm{eff},\max})$ and exact $(A, Z)$ closure
+    of the D–T+$^6$Li, T–T+$2\,^6$Li, and Semi-Cat-D multi-step loops. -/)]
+theorem fusion_loop_pareto_monotonicity_and_closure
+    (q1 q2 fn1 fn2 eG1 eG2 eGRef z1 z2 wN : ℝ)
+    (hq1 : 0 < q1) (hqLt : q1 < q2)
+    (_hfn1 : 0 ≤ fn1) (hfnLt : fn1 < fn2) (hwN : 0 < wN) (hKeep : wN * fn2 < 1)
+    (heG1 : 0 ≤ eG1) (heGLt : eG1 < eG2) (heGRef : 0 < eGRef)
+    (hz1 : 0 < z1) (hzLt : z1 < z2) :
+    fusionLoopCompositeScore q1 fn1 eG1 eGRef z1 wN <
+        fusionLoopCompositeScore q2 fn1 eG1 eGRef z1 wN ∧
+      fusionLoopCompositeScore q1 fn2 eG1 eGRef z1 wN <
+        fusionLoopCompositeScore q1 fn1 eG1 eGRef z1 wN ∧
+      fusionLoopCompositeScore q1 fn1 eG2 eGRef z1 wN <
+        fusionLoopCompositeScore q1 fn1 eG1 eGRef z1 wN ∧
+      fusionLoopCompositeScore q1 fn1 eG1 eGRef z2 wN <
+        fusionLoopCompositeScore q1 fn1 eG1 eGRef z1 wN ∧
+      reactionConservesAZ [nuclD, nuclLi6] [nuclHe4, nuclHe4] ∧
+      reactionConservesAZ [nuclLi6, nuclLi6] [nuclHe4, nuclHe4, nuclHe4] ∧
+      reactionConservesAZ [nuclD, nuclD, nuclD] [nuclHe4, nuclP, nuclNeutron] := by
+  have hNumFactor1 : 0 < 1 - wN * fn1 := by nlinarith
+  have hDen1 : 0 < (1 + eG1 / eGRef) * z1 :=
+    mul_pos (by linarith [div_nonneg heG1 heGRef.le]) hz1
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold fusionLoopCompositeScore
+    exact div_lt_div_of_pos_right (mul_lt_mul_of_pos_right hqLt hNumFactor1) hDen1
+  · unfold fusionLoopCompositeScore
+    have hSub : 1 - wN * fn2 < 1 - wN * fn1 := by nlinarith
+    exact div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hSub hq1) hDen1
+  · unfold fusionLoopCompositeScore
+    have hNum : 0 < q1 * (1 - wN * fn1) := mul_pos hq1 hNumFactor1
+    have hDenLt : (1 + eG1 / eGRef) * z1 < (1 + eG2 / eGRef) * z1 := by
+      have hDiv : eG1 / eGRef < eG2 / eGRef := div_lt_div_of_pos_right heGLt heGRef
+      nlinarith
+    exact div_lt_div_of_pos_left hNum hDen1 hDenLt
+  · unfold fusionLoopCompositeScore
+    have hNum : 0 < q1 * (1 - wN * fn1) := mul_pos hq1 hNumFactor1
+    have hB1 : 0 < 1 + eG1 / eGRef := by linarith [div_nonneg heG1 heGRef.le]
+    have hDenLt : (1 + eG1 / eGRef) * z1 < (1 + eG1 / eGRef) * z2 :=
+      mul_lt_mul_of_pos_left hzLt hB1
+    exact div_lt_div_of_pos_left hNum hDen1 hDenLt
+  · unfold reactionConservesAZ nuclD nuclLi6 nuclHe4; simp
+  · unfold reactionConservesAZ nuclLi6 nuclHe4; simp
+  · unfold reactionConservesAZ nuclD nuclHe4 nuclP nuclNeutron; simp
+
 end
 
 end Signals.NuclearFusion
