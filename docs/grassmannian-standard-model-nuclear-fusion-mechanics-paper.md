@@ -1,0 +1,120 @@
+---
+title: "Standard Model Foundations, Grassmannian Scattering & Trajectories, Quantum Causal Inference, and Applied Nuclear Fusion Physics Across Ten Fuel Cycles"
+description: "An arXiv-ready MyST Markdown formal verification and physics synthesis paper reviewing the Standard Model (QCD mass gap, electroweak Higgs SSB, Fermi weak coupling) through Signals.Scattering, Signals.QuantumTrajectories, and Signals.QuantumCausalInference, then formalizing conservation laws, Gamow tunneling, bremsstrahlung penalties, and Lawson criteria across D-T, D-He3, He3-He3, He3-Li6, p-B11, p-Li6, p-Li7, D-Li6, p-p, and CNO-I in Lean 4, Rust, and Python/SymPy."
+---
+
+(grassmannian-standard-model-nuclear-fusion-mechanics-paper)=
+# Standard Model Foundations, Grassmannian Scattering & Trajectories, Quantum Causal Inference, and Applied Nuclear Fusion Physics Across Ten Fuel Cycles
+
+- **Authors:** Wes Turner
+- **Subjects:**
+  - Nuclear Theory (`nucl-th`); Plasma Physics (`physics.plasm-ph`); High Energy Physics - Phenomenology (`hep-ph`); Logic & Formal Verification (`cs.LO`)
+- **Epistemic Status & Scope Declaration:**
+  - **Verified Mathematical & Computational Core (`Signals.NuclearFusion`, Rust, SymPy, 45-digit `mpmath`):** Machine-checked with zero `sorry` axioms in {download}`src/signals/Signals/NuclearFusion.lean <../src/signals/Signals/NuclearFusion.lean>`, cross-checked in {download}`src/signals/numerical_adapter/src/nuclear_fusion.rs <../src/signals/numerical_adapter/src/nuclear_fusion.rs>` and {download}`sustainablefactory/nuclear_fusion.py <../sustainablefactory/nuclear_fusion.py>` / {download}`tests/test_nuclear_fusion.py <../tests/test_nuclear_fusion.py>`.
+  - **Companion Documents:**
+    - [Research Plan](standard-model-applied-frc-fusion-breeder-research-plan.md)
+    - [Paper 2: Applied FRC Fusion, Pulsed Electromagnets, Neutron Scattering, & QCI Control](grassmannian-frc-plasma-fusion-scattering-qci-paper.md)
+    - [Paper 3: Hybrid $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT Tritium Breeder / Battery & Processing Loop](grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.md)
+    - [Yang–Mills Mass Gap, Higgs SSB, CP Violation, & Jost CPT](grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper.md)
+
+---
+
+## Abstract
+
+Applied nuclear fusion engineering sits directly at the intersection of all three non-gravitational sectors of the Standard Model of particle physics: **Quantum Chromodynamics (QCD)** generates $\sim 99\%$ of nucleon mass and the short-range residual strong force binding light nuclei; **Quantum Electrodynamics (QED)** erects the long-range Coulomb barrier governing sub-barrier Gamow tunneling and bremsstrahlung radiation losses; and the **Electroweak Higgs mechanism** fixes the vacuum expectation value $v \approx 246.22\text{ GeV}$ and $W$-boson mass $m_W = \frac{1}{2}g_2 v$, thereby setting the Fermi constant $G_F / \sqrt{2} = 1/(2v^2)$ that suppresses weak-interaction fusion ($p\text{-}p$ and CNO $\beta^+$ steps) by more than $20$ orders of magnitude relative to strong-interaction terrestrial fusion.
+
+We first review the Standard Model through the unified mathematical machinery of our `src/signals` library—connecting `Signals.YangMillsHiggsCPT`, coherent $S$-matrix scattering (`Signals.Scattering`), Madelung/Bohmian quantum trajectories (`Signals.QuantumTrajectories`, `Signals.DDF`), and Pearl/Plabic Quantum Causal Inference (`Signals.QuantumCausalInference`). We then formalize and numerically audit **ten nuclear fusion fuel cycles**: $\mathrm{D\text{-}T}$, $\mathrm{D\text{-}^3He}$, $^3\mathrm{He}\text{-}^3\mathrm{He}$, $^3\mathrm{He}\text{-}^6\mathrm{Li}$, $p\text{-}^{11}\mathrm{B}$, $p\text{-}^6\mathrm{Li}$, $p\text{-}^7\mathrm{Li}$, $\mathrm{D\text{-}^6Li}$, $p\text{-}p$, and the full 6-step catalytic **CNO-I** cycle.
+
+---
+
+## 1. Standard Model Review: Gauge Structure, Higgs SSB, & Nuclear Binding
+
+The Standard Model gauge group $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ governs nuclear fusion through three distinct physical scales:
+
+1. **$\mathrm{SU}(3)_C$ Yang–Mills Confinement & Residual Nuclear Force:**
+   As formalized in `Signals.YangMillsHiggsCPT.yang_mills_mass_gap_and_transmutation_identities`, pure $\mathrm{SU}(3)$ asymptotic freedom ($b_0 = 11 > 0$) generates the dynamical scale $\Lambda_{\mathrm{QCD}} \approx 200\text{ MeV}$ via dimensional transmutation. Confined color-singlet nucleons ($m_p \approx 938.272\text{ MeV}$, $m_n \approx 939.565\text{ MeV}$) interact via pion-exchange residual strong forces with range $r_0 \sim \hbar / (m_\pi c) \approx 1.4\text{ fm}$, creating the binding-energy-per-nucleon curve whose steep rise from $^1\mathrm{H}$ to $^4\mathrm{He}$ ($B/A \approx 7.074\text{ MeV/nucleon}$) powers light-element fusion.
+2. **Electroweak $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y \to \mathrm{U}(1)_{\mathrm{EM}}$ Higgs Mechanism:**
+   From `Signals.YangMillsHiggsCPT.higgs_ssb_electroweak_masses_and_self_conjugacy`, spontaneous symmetry breaking of the Higgs doublet ($v = \sqrt{\mu^2 / \lambda} \approx 246.22\text{ GeV}$) generates the charged weak boson mass $m_W = \frac{1}{2} g_2 v \approx 80.27\text{ GeV}$ and light-quark current masses ($m_u, m_d$). In `Signals.NuclearFusion.standard_model_higgs_fermi_and_two_body_kinematics`, we prove the exact tree-level low-energy bridge:
+
+   $$
+   \frac{g_2^2}{8 m_W^2} = \frac{g_2^2}{8 \left(\frac{1}{2} g_2 v\right)^2} = \frac{1}{2 v^2} = \frac{G_F}{\sqrt{2}}
+   $$
+
+   yielding $G_F \approx 1.16638 \times 10^{-5}\text{ GeV}^{-2}$ (verified to $< 10^{-40}$ residual in 45-digit `mpmath`). Because $p + p \to ^2\mathrm{H} + e^+ + \nu_e$ requires a virtual $W^+$ conversion of a proton into a neutron during the $\sim 10^{-21}\text{ s}$ nuclear encounter, the Higgs VEV $v$ directly stabilizes main-sequence stars over gigayear lifetimes while rendering $p\text{-}p$ fusion unusable in terrestrial reactors {cite:p}`adelberger2011solar`.
+3. **$\mathrm{U}(1)_{\mathrm{EM}}$ Coulomb Repulsion & Bremsstrahlung:**
+   Unbroken electromagnetism ($m_\gamma = 0$) produces the repulsive Coulomb barrier $V_C(r) = Z_1 Z_2 e^2 / (4\pi\varepsilon_0 r)$ and electron–ion bremsstrahlung radiation $P_{\mathrm{brem}} \propto n_e^2 Z_{\mathrm{eff}} \sqrt{T_e}$, which sharply separates low-$Z$ fuels ($\mathrm{D\text{-}T}$, $\mathrm{D\text{-}^3He}$) from high-$Z$ aneutronic fuels ($p\text{-}^{11}\mathrm{B}$, $^3\mathrm{He}\text{-}^6\mathrm{Li}$).
+
+---
+
+## 2. Bridging Standard Model Nuclear Fusion to Our `src/signals` Mechanics
+
+Our repository's mathematical abstractions map directly onto the physical stages of a nuclear fusion reaction:
+
+1. **Coherent Scattering & Gamow Barrier Transmission (`Signals.Scattering`):**
+   Every fusion cross section factorizes into a geometric de Broglie area, an exponential Coulomb tunneling probability, and a nuclear astrophysical $S$-factor {cite:p}`bosch1992improved,adelberger2011solar`:
+
+   $$
+   \sigma(E) = \frac{S(E)}{E} \exp\!\left(-\sqrt{\frac{E_G}{E}}\right), \qquad E_G = 2\pi^2 \alpha_{\mathrm{EM}}^2 \mu c^2 (Z_1 Z_2)^2 \approx 986.10\,(Z_1 Z_2)^2 \mu_{\mathrm{amu}}\text{ keV}
+   $$
+
+   In `Signals.Scattering`, the incident/scattered amplitude ratio $S = \psi_{\mathrm{out}} / \psi_{\mathrm{in}}$ models resonant compound-nucleus scattering (such as the $3/2^+$ $^5\mathrm{He}^*$ resonance at $E_{\mathrm{cm}} \approx 64\text{ keV}$ that boosts $\mathrm{D\text{-}T}$ reactivity by two orders of magnitude).
+2. **Bohmian / Madelung Quantum Trajectories (`Signals.QuantumTrajectories`, `Signals.DDF`):**
+   In the Madelung hydrodynamic representation $\psi = \sqrt{\rho}\,e^{iS/\hbar}$, the quantum potential $Q_B = -\frac{\hbar^2}{2\mu} \frac{\nabla^2 \sqrt{\rho}}{\sqrt{\rho}}$ lowers the effective classical barrier $V_{\mathrm{eff}} = V_C + Q_B$, allowing continuous sub-barrier Bohmian trajectories to traverse the classically forbidden Coulomb region without violating energy conservation.
+3. **Quantum Causal Inference on Competing Reaction Networks (`Signals.QuantumCausalInference`):**
+   Multi-species fusion plasmas and tritium-breeding blankets are directed reaction DAGs with competing channels (e.g., $\mathrm{D\text{-}^3He}$ primary fusion vs. $\mathrm{D\text{-}D}$ neutron side-reactions; $^6\mathrm{Li}(n,\alpha)\mathrm{T}$ vs. $^{10}\mathrm{B}(n,\alpha)^7\mathrm{Li}$ parasitic capture). Applying Pearl's $\operatorname{do}$-intervention operator (`Signals.QuantumCausalInference`) isolates the causal effect of fuel stoichiometry $\operatorname{do}(n_1/n_2)$, ion temperature $\operatorname{do}(T_i)$, and blanket isotope zoning $\operatorname{do}(n_{^{10}\mathrm{B}})$ on net fusion gain and neutron yield.
+
+---
+
+## 3. Exact Conservation, Kinematics, & Audit of Ten Nuclear Fusion Fuel Cycles
+
+In `Signals.NuclearFusion.ten_fusion_cycles_and_breeder_conservation`, we machine-check baryon ($A$) and charge ($Z$) conservation for all ten cycles, including every intermediate step of the 6-step catalytic **CNO-I** cycle {cite:p}`bethe1939energy`:
+
+$$
+^{12}\mathrm{C}(p,\gamma)^{13}\mathrm{N}(\beta^+\nu_e)^{13}\mathrm{C}(p,\gamma)^{14}\mathrm{N}(p,\gamma)^{15}\mathrm{O}(\beta^+\nu_e)^{15}\mathrm{N}(p,\alpha)^{12}\mathrm{C}
+$$
+
+whose net transformation $4p \to ^4\mathrm{He} + 2e^+ + 2\nu_e$ ($Q_{\mathrm{tot}} = 26.731\text{ MeV}$) returns $^{12}\mathrm{C}$ identically unchanged.
+
+For any exothermic two-body reaction $1 + 2 \to 3 + 4$ at rest in the center-of-mass frame, `standard_model_higgs_fermi_and_two_body_kinematics` proves:
+
+$$
+E_1 = \frac{m_2}{m_1 + m_2} Q, \qquad E_2 = \frac{m_1}{m_1 + m_2} Q, \qquad E_1 + E_2 = Q, \qquad m_1 E_1 = m_2 E_2
+$$
+
+For $\mathrm{D\text{-}T}$ ($Q = 17.589\text{ MeV}$), the lighter neutron ($m_n = 1.008665\text{ u}$) carries $E_n = 14.048\text{ MeV}$ ($80.0\%$) while the alpha particle ($m_\alpha = 4.001506\text{ u}$) carries $E_\alpha = 3.541\text{ MeV}$ ($20.0\%$).
+
+### 3.1 Verified Comparative Table of All Ten Fuel Cycles
+
+Convolving the Maxwell–Boltzmann tail $e^{-E/T}$ with the Gamow factor $e^{-\sqrt{E_G/E}}$ yields the **Gamow peak energy**, whose exact stationary maximum is proved in SymPy (`gamow_peak_calculus_sym_ok`):
+
+$$
+\frac{\partial}{\partial E}\!\left(-\frac{E}{T} - \sqrt{\frac{E_G}{E}}\right) = 0 \implies E_0(T) = \left(\frac{E_G T^2}{4}\right)^{1/3}
+$$
+
+The table below reports exact 45-digit `mpmath` / Rust values from `sustainablefactory/nuclear_fusion.py` and `nuclear_fusion.rs`:
+
+| # | Fuel Cycle | Primary Reaction | $Q$ (MeV) | Primary $f_n$ | $E_G$ (keV) | $E_0(20\text{ keV})$ (keV) | Equimolar $Z_{\mathrm{eff}}$ | Primary Regime / Bottleneck |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **D–T** | $^2\mathrm{H} + ^3\mathrm{H} \to ^4\mathrm{He} + n$ | $17.589$ | $0.800$ | $1{,}190.85$ | $49.20$ | $1.00$ | Lowest barrier; $^5\mathrm{He}^*$ resonance; requires T breeder |
+| 2 | **D–$^3$He** | $^2\mathrm{H} + ^3\mathrm{He} \to ^4\mathrm{He} + p$ | $18.353$ | $0.000^\dagger$ | $4{,}763.40$ | $78.10$ | $1.67$ | High-$T$ FRC target; D–D side neutrons ($f_n \sim 1\text{–}5\%$) |
+| 3 | **$^3$He–$^3$He** | $^3\mathrm{He} + ^3\mathrm{He} \to ^4\mathrm{He} + 2p$ | $12.860$ | $0.000$ | $23{,}792.62$ | $133.50$ | $2.00$ | Truly aneutronic; very high $E_G$ and scarce $^3\mathrm{He}$ |
+| 4 | **$^3$He–$^6$Li** | $^3\mathrm{He} + ^6\mathrm{Li} \to 2\,^4\mathrm{He} + p$ | $16.878$ | $0.000^\dagger$ | $71{,}311.08$ | $192.48$ | $2.60$ | Extreme Coulomb barrier ($Z_1 Z_2 = 6$); secondary branches |
+| 5 | **p–$^{11}$B** | $p + ^{11}\mathrm{B} \to 3\,^4\mathrm{He}$ | $8.682$ | $0.000^\dagger$ | $22{,}761.21$ | $131.54$ | $4.33$ | $4.33\times$ bremsstrahlung $Z_{\mathrm{eff}}$ penalty; needs $T_i > T_e$ {cite:p}`nevins2000thermonuclear` |
+| 6 | **p–$^6$Li** | $p + ^6\mathrm{Li} \to ^4\mathrm{He} + ^3\mathrm{He}$ | $4.019$ | $0.000$ | $7{,}660.62$ | $91.50$ | $2.50$ | Low $Q$; can chain-breed $^3\mathrm{He}$ for $^3\mathrm{He}\text{-}^6\mathrm{Li}$ |
+| 7 | **p–$^7$Li** | $p + ^7\mathrm{Li} \to 2\,^4\mathrm{He}$ | $17.347$ | $0.000$ | $7{,}820.73$ | $92.13$ | $2.50$ | High $Q$, low reactivity below $500\text{ keV}$ |
+| 8 | **D–$^6$Li** | $^2\mathrm{H} + ^6\mathrm{Li} \to 2\,^4\mathrm{He}$ (+ $^7\mathrm{Be}+n$) | $22.372$ | $0.000^\dagger$ | $13{,}391.06$ | $110.22$ | $2.50$ | Multi-branch; $^7\mathrm{Be}+n$ ($Q=3.381\text{ MeV}$) adds neutrons |
+| 9 | **p–p** | $4p \to ^4\mathrm{He} + 2e^+ + 2\nu_e$ | $26.731$ | $0.000$ | $496.90$ | $36.76$ | $1.00$ | Weak $W^+$-exchange suppressed by $G_F^2 \propto v^{-4}$ |
+| 10 | **CNO-I** | $4p \xrightarrow{^{12}\mathrm{C}} ^4\mathrm{He} + 2e^+ + 2\nu_e$ | $26.731$ | $0.000$ | $45{,}426.46^*$ | $165.62^*$ | $6.25^*$ | Stellar catalytic cycle; bottleneck $^{14}\mathrm{N}(p,\gamma)^{15}\mathrm{O}$ |
+
+$^\dagger$ *Primary channel is charged-particle only; secondary D–D, $^{11}\mathrm{B}(\alpha,n)^{14}\mathrm{N}$, or competing $^7\mathrm{Be}+n$ branches still produce finite neutron fluxes.* $^*$ *Evaluated on the rate-limiting $^{14}\mathrm{N} + p$ bottleneck step.*
+
+---
+
+## 4. Bremsstrahlung Radiation Barrier, Bosch–Hale Reactivities, Neutrino $Q_{\mathrm{eff}}$, & Lawson Triple Product
+
+In `Signals.NuclearFusion.gamow_barrier_and_bremsstrahlung_penalty`, we prove that for an equimolar $50{:}50$ plasma, $Z_{\mathrm{eff}}$ increases from $1$ ($\mathrm{D\text{-}T}$) to $5/3$ ($\mathrm{D\text{-}^3He}$) to $13/3$ ($p\text{-}^{11}\mathrm{B}$). Because bremsstrahlung scales as $P_{\mathrm{brem}} \propto n_e^2 Z_{\mathrm{eff}} \sqrt{T_e}$, thermalized $p\text{-}^{11}\mathrm{B}$ ignition faces a severe radiation wall {cite:p}`nevins2000thermonuclear,lawson1957some` unless electron temperature is decoupled below ion temperature ($T_e < T_i$, reducing bremsstrahlung by $\sqrt{T_e/T_i} < 1$), non-Maxwellian beam-target distributions are maintained, or direct inductive energy recovery in a high-$\beta$ FRC lowers the required $Q_{\mathrm{plasma}}$—the subject of [Paper 2](grassmannian-frc-plasma-fusion-scattering-qci-paper.md).
+
+Using the exact Bosch–Hale (1992, Table VII) parametrization {cite:p}`bosch1992improved` implemented in `nuclear_fusion.rs` (`bosch_hale_dt_m3_s`, `bosch_hale_dhe3_m3_s`), we verify:
+- **D–T at $T = 15\text{ keV}$:** $\langle\sigma v\rangle_{\mathrm{DT}} \approx 2.66 \times 10^{-22}\text{ m}^3/\text{s}$, giving an ideal $\alpha$-heating Lawson ignition floor $n T \tau_E = 12 T^2 / (E_\alpha \langle\sigma v\rangle) \approx 2.9 \times 10^{21}\text{ keV}\cdot\text{s}/\text{m}^3$ {cite:p}`lawson1957some`.
+- **D–$^3$He at $T = 60\text{ keV}$:** $\langle\sigma v\rangle_{\mathrm{D^3He}} \approx 1.15 \times 10^{-22}\text{ m}^3/\text{s}$, requiring $\sim 4\times$ higher ion temperature than D–T but releasing $100\%$ of primary reaction energy in charged particles ($E_\alpha + E_p = 18.353\text{ MeV}$).
+- **Stellar Neutrino Energy Loss ($Q_{\mathrm{eff}} = Q_{\mathrm{tot}} - E_\nu$):** In weak stellar chains, escaping neutrinos remove $E_\nu \approx 0.265\text{ MeV}$ per $^4\mathrm{He}$ in pp-I ($Q_{\mathrm{eff}} \approx 26.47\text{ MeV}$) vs. $E_\nu \approx 1.71\text{ MeV}$ in CNO-I ($Q_{\mathrm{eff}} \approx 25.02\text{ MeV}$), proved in `Signals.NuclearFusion.grassmannian_plucker_fusion_advantages`.
