@@ -104,6 +104,20 @@ $$
 (vacnt-breeder-18-loops-table)=
 ### 2.2 Complete Table: Automatically Discovered 18 Elementary Closed Loops with Breeder-Compatibility Scores
 
+Borrowed from metabolic and chemical reaction-network theory, an **Elementary Flux Mode (`EFM`)** is a minimal, non-decomposable nonnegative integer combination $x \in \mathbb{N}^m$ of elementary nuclear reactions that **exactly closes scarce and radioactive intermediates**:
+
+$$
+\mathrm{net}[\mathrm{T}] = 0, \qquad \mathrm{net}[^3\mathrm{He}] = 0, \qquad \mathrm{net}[n] \ge 0.
+$$
+
+Every triton or $^3\mathrm{He}$ nucleus consumed by a fusion burn step is bred in situ by another step in the same loop (with exact linear baryon $A$ and charge $Z$ conservation certified in Lean 4 by `Signals.NuclearFusion.reaction_loop_linear_conservation`), and each loop is scored across four simultaneous physics axes via `fusionLoopCompositeScore`:
+
+$$
+J = \frac{q_{\mathrm{spec}}\,(1 - w_n f_{n,\mathrm{eff}})}{(1 + E_{G,\max} / E_{G,\mathrm{ref}})\,Z_{\mathrm{eff},\max}},
+$$
+
+rewarding higher specific energy per feedstock nucleon ($q_{\mathrm{spec}}$), lower effective neutron energy fraction ($f_{n,\mathrm{eff}}$), lower bottleneck Gamow tunneling barrier ($E_{G,\max}$), and lower worst-case bremsstrahlung charge ($Z_{\mathrm{eff},\max}$). Notably, Catalyzed Deuterium (`Cat-D`) is *not* an elementary mode—it is the exact conic sum of Rank 1 (`D-T + D-D(p)`) + Rank 4 (`Semi-Cat-D`: `D-D(n) + D-He3`).
+
 The table below lists all **18 irreducible closed fusion loops** (up to 4 reaction steps, enforcing exact EFM intermediate closure $\mathrm{net}[\mathrm{T}] = \mathrm{net}[^3\mathrm{He}] = 0$ and $\mathrm{net}[n] \ge 0$) enumerated and ranked under the `FRC Direct-Recovery` profile ($w_n = 0.75$, $E_{G,\mathrm{ref}} = 5{,}000\text{ keV}$, zoned blanket $\mathrm{TBR}_{\mathrm{blanket}} = 1.150$) by `discover_and_score_fusion_loops(4, "frc")` in `nuclear_fusion.rs` and `sustainablefactory/nuclear_fusion.py`:
 
 | Rank | Discovered Elementary Loop | Net Reaction | $Q_{\mathrm{net}}$ (MeV) | $q_{\mathrm{spec}}$ (MeV/u) | $f_{n,\mathrm{eff}}$ | $E_{G,\max}$ (keV) | $Z_{\mathrm{eff},\max}$ | Blanket Mode | Base $J_{\mathrm{frc}}$ | Breeder-Compat Score $J_{\mathrm{breeder}}$ |
