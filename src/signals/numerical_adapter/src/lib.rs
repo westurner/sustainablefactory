@@ -3266,10 +3266,10 @@ fn py_audit_quantum_trajectories_fusion_wakefield<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
-fn py_audit_triple_schubert_and_beat_rk4_hybrid<'py>(
+fn py_audit_triple_schubert_and_g_shp_osid<'py>(
     py: Python<'py>,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = wakefield_reactor::audit_triple_schubert_and_beat_rk4_hybrid();
+    let r = wakefield_reactor::audit_triple_schubert_and_g_shp_osid();
     let d = PyDict::new(py);
     d.set_item("fusion_9ch_closure_err", r.fusion_9ch_closure_err)?;
     d.set_item("wakefield_9ch_closure_err", r.wakefield_9ch_closure_err)?;
@@ -3448,7 +3448,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
-    m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_beat_rk4_hybrid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

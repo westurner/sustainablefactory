@@ -575,8 +575,8 @@ pub fn wakefield_cold_fluid_hamiltonian(phi: f64, dphi: f64, a0: f64) -> f64 {
     0.5 * dphi * dphi + 0.5 * (one_p + (1.0 + 0.5 * a0 * a0) / one_p)
 }
 
-/// **Beat-RK4 Symplectic Störmer–Verlet 1D Relativistic Wakefield Solver**:
-/// Uses **1 RHS force evaluation per step** (exact **4× fewer evaluations than RK4**)
+/// **`G-SHP` Symplectic Störmer–Verlet 1D Relativistic Wakefield Solver**:
+/// Uses **1 RHS force evaluation per step** (exact **4× fewer evaluations than classical 4-stage RK4**)
 /// while preserving the cold-fluid wakefield Hamiltonian with zero secular energy drift.
 /// Returns `(peak_e_norm, max_hamiltonian_drift, total_rhs_evals)`.
 pub fn solve_1d_relativistic_wakefield_symplectic_verlet(
@@ -623,17 +623,18 @@ pub fn solve_1d_relativistic_wakefield_symplectic_verlet(
     (peak_e, max_h_drift, n_steps)
 }
 
-/// **Beat-RK4 Hybrid Pipeline + $N > 3$ Grassmannian Rank Lift Audit**:
+/// **`G-SHP-OSID` (Grassmannian–Symplectic Hybrid Pipeline with One-Shot System Identification) +
+/// $N > 3$ Grassmannian Rank Lift Audit (vs. Classical RK4)**:
 /// Combines:
 /// 1. Triple-Schubert 9-channel QFIM for 3-species fusion (`ions`, `electrons`, `alpha_ash`)
 ///    and 3-sector wakefield (`driver`, `sheath`, `witness`),
 /// 2. $N > 3$ interacting modes lifted into Sato Grassmannian `PlabicGrKNSolver`
 ///    ($N=4$ & $N=5$ KdV soliton trains + $\mathrm{Gr}_{>0}(3,6)$ 20-term Plabic web, keeping $m \le 3$),
-/// 3. Symplectic Störmer–Verlet (4× fewer evals than RK4, Hamiltonian drift $< 10^{-3}$),
-/// 4. `QCI-OSID` 1-shot weak-form identification of $k_p^2$ from a single probe,
+/// 3. `G-SHP` Symplectic Störmer–Verlet (4× fewer RHS evals than RK4, Hamiltonian drift $< 10^{-3}$),
+/// 4. `QCI-OSID` 1-shot weak-form identification of $k_p^2$ from a single probe (eliminating $M$-run RK4 sweeps),
 /// 5. Lehmer–Mpemba slow-mode stiffness reduction factor.
 #[derive(Debug, Clone)]
-pub struct TripleSchubertAndBeatRk4Report {
+pub struct TripleSchubertAndGShpOsidReport {
     pub fusion_9ch_closure_err: f64,
     pub wakefield_9ch_closure_err: f64,
     pub n4_kdv_kp2_residual: f64,
@@ -647,8 +648,8 @@ pub struct TripleSchubertAndBeatRk4Report {
     pub all_checks_passed: bool,
 }
 
-/// Run the complete Triple-Schubert (9-channel), $N > 3$ Grassmannian rank-lift, and Beat-RK4 audit.
-pub fn audit_triple_schubert_and_beat_rk4_hybrid() -> TripleSchubertAndBeatRk4Report {
+/// Run the complete Triple-Schubert (9-channel), $N > 3$ Grassmannian rank-lift, and `G-SHP-OSID` audit.
+pub fn audit_triple_schubert_and_g_shp_osid() -> TripleSchubertAndGShpOsidReport {
     // 1. Triple-Schubert 9-channel QFIM for 3-species fusion & 3-sector wakefield
     let fus9 = evaluate_triple_schubert_9channel_qfim([
         SectorThreeChannelQFIM { label: "fuel_ions", rho: 1.0, drho: 0.3, berry_im: 0.8, g_fs: 0.25 },
@@ -683,7 +684,7 @@ pub fn audit_triple_schubert_and_beat_rk4_hybrid() -> TripleSchubertAndBeatRk4Re
     .expect("valid totally positive Gr(3,6) 20-term web");
     let jet36 = gr36.eval_jet_rust(0.15, -0.1, 0.05);
 
-    // 3. Beat-RK4 Symplectic Störmer-Verlet vs RK4 (4x fewer RHS evaluations)
+    // 3. G-SHP Symplectic Störmer-Verlet vs RK4 (4x fewer RHS evaluations)
     let n_steps = 800usize;
     let (verlet_peak_e, verlet_h_drift, verlet_evals) =
         solve_1d_relativistic_wakefield_symplectic_verlet(1.5, 1.0, n_steps);
@@ -733,7 +734,7 @@ pub fn audit_triple_schubert_and_beat_rk4_hybrid() -> TripleSchubertAndBeatRk4Re
         && qci_osid_kp2_recovery_err < 1e-8
         && (lehmer_mpemba_step_gain - 100.0).abs() < 1e-12;
 
-    TripleSchubertAndBeatRk4Report {
+    TripleSchubertAndGShpOsidReport {
         fusion_9ch_closure_err: fus9.orthogonality_closure_err,
         wakefield_9ch_closure_err: wkf9.orthogonality_closure_err,
         n4_kdv_kp2_residual: jet4.kp2_residual.abs(),
@@ -792,9 +793,9 @@ mod tests {
     }
 
     #[test]
-    fn test_triple_schubert_9ch_n_gt_3_rank_lift_and_beat_rk4_hybrid() {
-        let rep = audit_triple_schubert_and_beat_rk4_hybrid();
-        assert!(rep.all_checks_passed, "Triple-Schubert / Beat-RK4 audit failed: {:?}", rep);
+    fn test_triple_schubert_9ch_n_gt_3_rank_lift_and_g_shp_osid() {
+        let rep = audit_triple_schubert_and_g_shp_osid();
+        assert!(rep.all_checks_passed, "Triple-Schubert / G-SHP-OSID audit failed: {:?}", rep);
         assert!(rep.fusion_9ch_closure_err < 1e-14);
         assert!(rep.wakefield_9ch_closure_err < 1e-14);
         assert!(rep.n4_kdv_kp2_residual < 1e-11);

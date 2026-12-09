@@ -1,14 +1,14 @@
 ---
-title: "3-, 6-, 9-, 12-, and 3m-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for N > 3 Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators"
-description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2, and Python/SymPy synthesis establishing when 6-channel Dual-Schubert QFIM is optimal vs. when 9-channel Triple-Schubert or Grassmannian rank lifting Gr_C(k,n) / Flag Bundles are required, mapping all 9 channels across FusionReactorSim3D, WakefieldReactorSim3D, and CoupledThermoMagneticReactorSim, and proving the Beat-RK4 hybrid simulation pipeline."
+title: "3-, 6-, 9-, 12-, and 3m-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for N > 3 Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators"
+description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2, and Python/SymPy synthesis establishing when 6-channel Dual-Schubert QFIM is optimal vs. when 9-channel Triple-Schubert or Grassmannian rank lifting Gr_C(k,n) / Flag Bundles are required, mapping all 9 channels across FusionReactorSim3D, WakefieldReactorSim3D, and CoupledThermoMagneticReactorSim, and proving the G-SHP (Grassmannian-Symplectic Hybrid Pipeline) and G-SHP-OSID complexity advantages over classical 4-stage RK4."
 ---
 
-(grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper)=
-# 3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators
+(grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper)=
+# 3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, and the `G-SHP` / `G-SHP-OSID` Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators
 
 - **Author:** Wes Turner
 - **Formal Verification & Simulation Artifacts:**
-  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_beat_rk4_identities`), `src/signals/Signals/QuantumTrajectories.lean`
+  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_g_shp_osid_identities`), `src/signals/Signals/QuantumTrajectories.lean`
   - **Rust / WASM / PyO3 & WebGL2 Shaders:** `src/signals/numerical_adapter/src/fusion_reactor_3d.rs`, `src/signals/numerical_adapter/src/wakefield_reactor.rs`, `src/signals/numerical_adapter/src/welding_3d.rs`, `src/signals/numerical_adapter/src/shaders/{fusion_reactor_3d,wakefield_plasma,welding_thermal_splat}.{vert,frag}.glsl`, `src/signals/numerical_adapter/src/lib.rs`
   - **Python / SymPy:** `sustainablefactory/fusion_reactor_3d.py`, `sustainablefactory/wakefield_reactor.py`, `tests/test_fusion_reactor_3d.py`, `tests/test_wakefield_reactor.py`
 - **Companion Papers & Plans:**
@@ -55,7 +55,7 @@ proved for $m = 2$ in `dual_schubert_six_channel_decomposition` (6 channels) and
 Before adding extra sectors, it is critical to recognize the exact geometric boundary where **6-channel Dual-Schubert QFIM is already optimal**:
 
 1. **Hodge Duality Is an Involution:** On $\mathrm{Gr}_{\mathbb{C}}(2,4)$, the dual Schubert cell $\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ satisfies $(\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee)^\vee \cong \mathrm{Gr}_{\mathbb{C}}(2,4)$. Any physical system governed by a single conjugate or bipartite pairing—such as forward vs. backward evanescent tunneling ($j_+ + j_- = 0$ with $v_{\mathrm{osm}} > 0$, Sharoglazova et al. 2025), two colliding left/right FRC plasmoids, two-temperature ions + electrons ($T_i > T_e$), or coupled electromagnetic + thermal fields—is **completely spanned** by 6 channels.
-2. **Quadratic Cross-Sector Coupling Penalty for $m \ge 4$:** Adding $m$ distinct sectors introduces $\binom{m}{2} = \frac{m(m-1)}{2}$ pairwise cross-sector coupling terms. As proved in `Signals.WakefieldReactor.triple_schubert_rank_lift_and_beat_rk4_identities`:
+2. **Quadratic Cross-Sector Coupling Penalty for $m \ge 4$:** Adding $m$ distinct sectors introduces $\binom{m}{2} = \frac{m(m-1)}{2}$ pairwise cross-sector coupling terms. As proved in `Signals.WakefieldReactor.triple_schubert_rank_lift_and_g_shp_osid_identities`:
 
 $$
 \forall m \ge 4, \quad \frac{m(m-1)}{2} > 3.
@@ -98,24 +98,34 @@ The table below maps all **9 channels**—Sector 1 (Primal: Ch. $1_1, 2_1, 3_1$)
 
 ---
 
-## 5. The Beat-RK4 Hybrid Simulation Pipeline
+## 5. `G-SHP` and `G-SHP-OSID`: Complexity Reduction Compared to Classical RK4
 
-Classical 4-stage Runge–Kutta (`RK4`) requires **4 RHS evaluations per time step** ($O(N_{\mathrm{dof}} N_t)$), suffers from severe **CFL / dispersive stiffness** ($\Delta t \propto \Delta x^3$ for KP-II/KdV; $\Delta t \ll \omega_p^{-1}, \omega_c^{-1}$ for magnetized plasmas), and exhibits **secular energy drift** over long integrations. Our Beat-RK4 hybrid pipeline replaces RK4 at every layer where exact geometric or causal structure exists:
+We distinguish two nested architectures:
+- **`G-SHP` (Grassmannian–Symplectic Hybrid Pipeline):** Replaces explicit time-marching in the integrable/diffusive bulk with direct Sato $\mathrm{Gr}_{\ge 0}(k,n)$ and analytic 3D Normed Tensor Gaussian Splat queries, and replaces 4-stage RK4 on non-integrable residual orbits with 1-evaluation/step symplectic integrators (Störmer–Verlet & relativistic Boris) plus 6-multiply Plücker collisions.
+- **`G-SHP-OSID` (`G-SHP` + One-Shot System Identification):** Augments `G-SHP` with `QCI-OSID` weak-form operator identification and Lehmer–Mpemba slow-mode projection, eliminating multi-trajectory RK4 parameter sweeps and fast-eigenvalue stiffness bottlenecks.
+
+### 5.1 Asymptotic & Per-Step Complexity Difference vs. Classical 4-Stage RK4
+
+Classical 4-stage Runge–Kutta (`RK4`) requires **$4$ right-hand-side force evaluations per time step**, scaling as $O(4\,N_{\mathrm{dof}}\,N_t)$ per trajectory (and $O(4\,M\,N_{\mathrm{dof}}\,N_t)$ across an $M$-run parameter sweep), suffers from severe **CFL / dispersive stiffness** ($\Delta t \propto \Delta x^3$ for KP-II/KdV; $\Delta t \ll \omega_p^{-1}, \omega_c^{-1}$ for magnetized plasmas), and accumulates **secular energy drift** over long runs. By contrast:
+- **Bulk integrable waves (`G-SHP` Sato $\mathrm{Gr}_{\ge 0}(k,n)$):** drops $O(4\,N_x N_y N_t)$ grid RK4 to **$O(\binom{n}{k})$ direct $(x,y,t)$ evaluation** (zero time-stepping, zero CFL limit; $6.83 \times 10^5\times$ speedup for $64^2 \times 1000$ vs. $6$ Plücker terms).
+- **3D thermal / plasmoid bulk (`G-SHP` Analytic Splats):** drops $O(4\,N_x N_y N_z N_t)$ volumetric RK4 to **$O(K)$ closed-form Green's-function evaluation** ($> 6{,}400\times$ to $1.31 \times 10^6\times$ speedup).
+- **Non-integrable residual particles (`G-SHP` Symplectic Verlet / Boris):** drops $4\,N_t$ RHS evaluations to **$1\,N_t$ ($4.0\times$ fewer evaluations per step)** with **zero secular energy drift** (`WKF-04` $< 10^{-12}$, Hamiltonian drift $3.53 \times 10^{-5}$).
+- **Inverse / control sweeps (`G-SHP-OSID`):** drops $M$-trajectory RK4 sweeps to **1 Gaussian probe + 1 weak-form QR** ($O(r_0 N^2)$, saving $M\times$ compute and $M\times$ Landauer heat), while Lehmer–Mpemba slow-mode projection cuts step count $N_t$ by $\lambda_{\mathrm{fast}} / \lambda_{\mathrm{slow}}$ (`100×`).
 
 ```{mermaid}
 flowchart LR
-    BULK["1. Integrable Bulk & Thermal Diffusion\nSato PlabicGrKNSolver: O(C(n,k)) direct (x,y,t) query\n+ Analytic 3D Gaussian Splats (Sigma(t) = Sigma_0 + 2 alpha t I)\n-> ZERO time-stepping (6.83e5x - 1.31e6x speedup)"] --> OSID["2. Operator ID & Stiffness Removal\nQCI-OSID: 1 Gaussian probe + weak test-fn QR\n(err = 9.13e-10, M x less compute & Landauer heat)\n+ Lehmer-Mpemba slow-mode projection (100x larger dt)"]
-    OSID --> SYMP["3. Non-Integrable Residual Dynamics\n1-eval/step Symplectic Stormer-Verlet (wakefield, 4x fewer evals)\n+ 1-eval/step Relativistic Boris (3D ions, drift < 1e-12)\n+ 6-multiply PluckerLine3D collisions & G-GKBA O(N_t)"]
+    BULK["1. G-SHP Integrable Bulk & Thermal Diffusion\nSato PlabicGrKNSolver: O(C(n,k)) direct (x,y,t) query\n+ Analytic 3D Gaussian Splats (Sigma(t) = Sigma_0 + 2 alpha t I)\n-> ZERO time-stepping (6.83e5x - 1.31e6x vs. grid RK4)"] --> OSID["2. G-SHP-OSID Operator ID & Stiffness Removal\nQCI-OSID: 1 Gaussian probe + weak test-fn QR\n(err = 9.13e-10, M x less compute & Landauer heat vs. RK4 sweeps)\n+ Lehmer-Mpemba slow-mode projection (100x larger dt)"]
+    OSID --> SYMP["3. G-SHP Non-Integrable Residual Dynamics\n1-eval/step Symplectic Stormer-Verlet (4x fewer evals than RK4)\n+ 1-eval/step Relativistic Boris (3D ions, drift < 1e-12)\n+ 6-multiply PluckerLine3D collisions & G-GKBA O(N_t)"]
 ```
 
-| Pipeline Component | Verified Implementation | Complexity / Gain vs. RK4 | Measured Audit Metric |
+| Pipeline Component | Verified Implementation | Complexity / Gain vs. Classical 4-Stage RK4 | Measured Audit Metric |
 |---|---|---|---|
-| **Sato $\mathrm{Gr}_{\ge 0}(k,n)$ Direct Query** | `PlabicGrKNSolver` (`sato_grassmannian.rs`, `wakefield_reactor.rs`) | $O(\binom{n}{k})$ direct vs. $O(N_x N_y N_t)$ RK4 ($> 6.83 \times 10^5\times$) | $N=4$ KdV: `1.42e-14`; $N=5$ KdV: `3.55e-15`; $\mathrm{Gr}_{>0}(3,6)$: `1.42e-14` |
-| **Symplectic Störmer–Verlet Wakefield** | `solve_1d_relativistic_wakefield_symplectic_verlet` (`wakefield_reactor.rs`) | **1 eval/step = $4.0\times$ fewer RHS evals** than RK4 + Hamiltonian conservation | `rk4_over_verlet_eval_ratio = 4.0`; Hamiltonian drift `3.53e-5` |
-| **Relativistic Boris + Plücker 3D** | `relativistic_boris_step` + `PluckerLine3D::side` (`wakefield_reactor.rs`, `fusion_reactor_3d.rs`) | **1 field eval/step ($4\times$ cheaper)** + 6-multiply branchless collisions | Pure-$\mathbf{B}$ Lorentz drift `< 1e-12` (`WKF-04`); Klein residual `0.0` |
-| **`QCI-OSID` 1-Shot Weak-Form ID** | `audit_triple_schubert_and_beat_rk4_hybrid` (`wakefield_reactor.rs`) | **1 probe** + weak integration vs. $M$-trajectory RK4 parameter sweeps | $k_p^2$ recovery error `9.13e-10` from a single half-period probe |
-| **Lehmer–Mpemba Slow-Mode Projection** | `Signals.WakefieldReactor.explicitStabilityStep` | Strips stiff $\lambda_{\mathrm{fast}}$, multiplying stable $\Delta t$ by $\lambda_{\mathrm{fast}}/\lambda_{\mathrm{slow}}$ | `100.0×` larger stable $\Delta t$ ($\lambda_{\mathrm{fast}}=50$ vs. $\lambda_{\mathrm{slow}}=0.5$) |
-| **Analytic 3D Normed Tensor Splats** | `ThermalGaussianSplat3D`, `splat3d_overlap_collision` (`welding_3d.rs`, `wakefield_reactor.rs`) | $O(K)$ closed-form Green's function vs. $O(N_x N_y N_z N_t)$ 3D grid RK4 | Exact analytic overlap & thermal diffusion ($> 6{,}400\times$ volumetric speedup) |
+| **Sato $\mathrm{Gr}_{\ge 0}(k,n)$ Direct Query (`G-SHP`)** | `PlabicGrKNSolver` (`sato_grassmannian.rs`, `wakefield_reactor.rs`) | $O(\binom{n}{k})$ direct vs. $O(4\,N_x N_y N_t)$ RK4 ($> 6.83 \times 10^5\times$) | $N=4$ KdV: `1.42e-14`; $N=5$ KdV: `3.55e-15`; $\mathrm{Gr}_{>0}(3,6)$: `1.42e-14` |
+| **Symplectic Störmer–Verlet Wakefield (`G-SHP`)** | `solve_1d_relativistic_wakefield_symplectic_verlet` (`wakefield_reactor.rs`) | **1 eval/step = $4.0\times$ fewer RHS evals** than RK4 + Hamiltonian conservation | `rk4_over_verlet_eval_ratio = 4.0`; Hamiltonian drift `3.53e-5` |
+| **Relativistic Boris + Plücker 3D (`G-SHP`)** | `relativistic_boris_step` + `PluckerLine3D::side` (`wakefield_reactor.rs`, `fusion_reactor_3d.rs`) | **1 field eval/step ($4\times$ cheaper)** + 6-multiply branchless collisions | Pure-$\mathbf{B}$ Lorentz drift `< 1e-12` (`WKF-04`); Klein residual `0.0` |
+| **`QCI-OSID` 1-Shot Weak-Form ID (`G-SHP-OSID`)** | `audit_triple_schubert_and_g_shp_osid` (`wakefield_reactor.rs`) | **1 probe** ($O(r_0 N^2)$ QR) vs. $M$-trajectory RK4 parameter sweeps | $k_p^2$ recovery error `9.13e-10` from a single half-period probe |
+| **Lehmer–Mpemba Slow-Mode Projection (`G-SHP-OSID`)** | `Signals.WakefieldReactor.explicitStabilityStep` | Strips stiff $\lambda_{\mathrm{fast}}$, multiplying stable $\Delta t$ by $\lambda_{\mathrm{fast}}/\lambda_{\mathrm{slow}}$ | `100.0×` larger stable $\Delta t$ ($\lambda_{\mathrm{fast}}=50$ vs. $\lambda_{\mathrm{slow}}=0.5$) |
+| **Analytic 3D Normed Tensor Splats (`G-SHP`)** | `ThermalGaussianSplat3D`, `splat3d_overlap_collision` (`welding_3d.rs`, `wakefield_reactor.rs`) | $O(K)$ closed-form Green's function vs. $O(4\,N_x N_y N_z N_t)$ 3D grid RK4 | Exact analytic overlap & thermal diffusion ($> 6{,}400\times$ volumetric speedup) |
 
 ---
 
@@ -140,7 +150,7 @@ Key machine-checked theorems verified by this build:
 - `Signals.NuclearFusion.frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities` (`FCR-11`, `FCR-12`)
 - `Signals.NuclearFusion.quantum_trajectories_fusion_wakefield_integration_identities` (`QTF-01` – `QTF-04`)
 - `Signals.WakefieldReactor.breit_wigner_resonance_and_betatron_identities` (`WKF-07`, `WKF-08`)
-- `Signals.WakefieldReactor.triple_schubert_rank_lift_and_beat_rk4_identities`
+- `Signals.WakefieldReactor.triple_schubert_rank_lift_and_g_shp_osid_identities`
 
 ### 6.2 Rust Unit Tests & PyO3 Python-Bindings Check
 
@@ -161,10 +171,10 @@ pytest -q tests/test_fusion_reactor_3d.py tests/test_wakefield_reactor.py
 ```bash
 mkdir -p .tmp && chmod 1777 .tmp
 python3 tools/fix_markdown_table_math_pipes.py \
-  --file docs/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md \
+  --file docs/grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md \
   --report .tmp/multi-schubert-pipes.json
 python3 tools/fix_markdown_display_math_spacing.py \
-  --file docs/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md \
+  --file docs/grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md \
   --report .tmp/multi-schubert-spacing.json
 git diff --check
 ```
