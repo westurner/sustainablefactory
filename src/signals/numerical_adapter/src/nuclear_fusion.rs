@@ -134,7 +134,16 @@ pub fn li6_capture_fraction(
     num / (num + n_b10 * sig_b10 + n_b11 * sig_b11)
 }
 
-/// Build the ten canonical fusion fuel cycles.
+/// Build the ten canonical fusion fuel cycles (`D-T`, `D-He3`, `He3-He3`, `He3-Li6`, `p-B11`,
+/// `p-Li6`, `p-Li7`, `D-Li6`, `p-p`, `CNO-I`).
+///
+/// # Data Sources & Citations
+/// - Atomic masses & Q-values: Wang et al. (2021), *AME 2020*, Chin. Phys. C 45(3):030003
+///   (`doi:10.1088/1674-1137/abddaf`); CODATA 2022 (`C_G = 986.10 keV`).
+/// - Cross sections & neutron fractions: Bosch & Hale (1992), Nucl. Fusion 32(4):611–631
+///   (`doi:10.1088/0029-5515/32/4/I07`); Nevins & Swain (2000), Nucl. Fusion 40(4):865–872
+///   (`doi:10.1088/0029-5515/40/4/310`); Adelberger et al. (2011), Rev. Mod. Phys. 83(1):195–245
+///   (`doi:10.1103/RevModPhys.83.195`).
 pub fn ten_fusion_fuel_cycles() -> Vec<FusionFuelCycle> {
     let specs: [(&str, f64, f64, f64, f64, f64, f64); 10] = [
         ("D-T", 1.0, 1.0, 2.0141, 3.0160, 17.589, 0.800),
@@ -625,6 +634,13 @@ pub struct DiscoveredFusionLoop {
 
 /// Canonical 15-reaction stoichiometric library spanning baseline fusion, extended cycles,
 /// and $^6\mathrm{Li}/^{10}\mathrm{B}/^7\mathrm{Li}$ neutron-breeding reactions.
+///
+/// # Data Sources & Citations
+/// - Atomic masses & Q-values: AME2020 (Wang et al., 2021, `doi:10.1088/1674-1137/abddaf`).
+/// - Gamow barriers & branching: Bosch & Hale (1992, `doi:10.1088/0029-5515/32/4/I07`),
+///   Nevins & Swain (2000, `doi:10.1088/0029-5515/40/4/310`), Putvinski et al. (2019,
+///   `doi:10.1088/1741-4326/ab1a60`), ENDF/B-VIII.0 (Brown et al., 2018,
+///   `doi:10.1016/j.nds.2018.02.001`).
 pub fn canonical_loop_reaction_library() -> Vec<ElementaryLoopReaction> {
     let mut r = Vec::new();
     let mut add = |name: &'static str, pairs: &[(usize, i32)], q_mev: f64, fn_frac: f64, gamow_kev: f64, z_eff: f64| {
@@ -843,6 +859,13 @@ pub struct CascadedRecoveryLoopAudit {
 
 /// Audit the physically consistent (zero double-counting) 4-stage cascaded recovery loop
 /// and the 12.88x split-bus OmniKinetic supercapacitor mass optimization.
+///
+/// # Data Sources & Citations
+/// - Recompression sCO2 Brayton (45% thermal efficiency at 550 C / 50 C, Carnot = 60.75%):
+///   Dostal, Driscoll, & Hejzlar (2004), MIT-ANP-TR-100.
+/// - Halbach / Diamond-BZO alphavoltaic / 10 Hz supercapacitor baseline & audit provenance:
+///   `data/chats/Argon-Plasma-Wave-Energy.md` (lines 1111–1340);
+///   `data/chats/Lignolux Enhances Fusion Production Design .md` (lines 3523–3780, 4240–4272).
 pub fn audit_cascaded_recovery_loop() -> CascadedRecoveryLoopAudit {
     let p_core_mw = 304.0_f64;
     let eta1 = 0.85_f64; // Halbach / direct inductive recovery

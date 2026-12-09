@@ -206,7 +206,26 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
 
 
 def audit_nuclear_fusion_high_precision(dps: int = 45) -> dict[str, Any]:
-    """Run 45-digit `mpmath` audit of all 10 fusion cycles, FRC scaling, and VA-CNT breeder zoning."""
+    """Run 45-digit ``mpmath`` audit of all 10 fusion cycles, FRC scaling, and VA-CNT breeder zoning.
+
+    Data Sources & Citations:
+        - **Electroweak Higgs VEV & Fermi Constant:** ``v = 246.22 GeV``, ``g_2 = 0.652``,
+          ``G_F = 1.1663788e-5 GeV^-2`` — Particle Data Group (2024), *Review of Particle Physics*,
+          Phys. Rev. D 110, 030001; Weinberg, S. (1967), Phys. Rev. Lett. 19, 1264.
+        - **Atomic Masses & Nuclear Q-Values (10 Baseline Cycles):** Wang, M., Huang, W. J.,
+          Kondev, F. G., Audi, G., & Naimi, S. (2021), *The AME 2020 atomic mass evaluation (II)*,
+          Chin. Phys. C 45(3), 030003, doi:10.1088/1674-1137/abddaf; Gamow constant
+          ``C_G = 2 pi^2 alpha_EM^2 m_u c^2 = 986.10 keV`` from CODATA 2022.
+        - **Solar p-p & CNO-I Q-Values:** Adelberger, E. G., et al. (2011), *Solar fusion cross
+          sections. II. The pp chain and CNO cycles*, Rev. Mod. Phys. 83(1), 195–245,
+          doi:10.1103/RevModPhys.83.195; Bethe, H. A. (1939), Phys. Rev. 55, 434.
+        - **Thermal Neutron Cross Sections (6Li = 940 b, 10B = 3835 b, 11B = 0.0055 b):**
+          Brown, D. A., et al. (2018), *ENDF/B-VIII.0: The 8th Major Release of the Nuclear
+          Reaction Data Library*, Nucl. Data Sheets 148, 1–142, doi:10.1016/j.nds.2018.02.001;
+          Abdou, M., et al. (2015), Fusion Eng. Des. 100, 2–43, doi:10.1016/j.fusengdes.2015.07.021.
+        - **Fe16N2 Bias Field (2.4 T / 15 T) & OmniKinetic Al3+ (94.5% RT) Design Inputs:**
+          ``data/chats/Lignolux Enhances Fusion Production Design .md``, lines 3523–3965, 4135–4285.
+    """
     mp.mp.dps = dps
     sym_res = verify_symbolic_nuclear_fusion_identities()
 
@@ -327,7 +346,22 @@ def discover_and_score_fusion_loops(
     max_total_steps: int = 4,
     profile: str = "frc",
 ) -> list[dict[str, Any]]:
-    """Discover and rank all elementary (irreducible) closed fusion reaction / net chain loops."""
+    """Discover and rank all elementary (irreducible) closed fusion reaction / net chain loops.
+
+    Data Sources & Citations for ``CANONICAL_LOOP_REACTIONS``:
+        - **Q-Values & Nuclide Stoichiometry (15 Elementary Reactions):** Computed from AME2020
+          atomic masses (Wang et al., 2021, Chin. Phys. C 45, 030003,
+          doi:10.1088/1674-1137/abddaf) with CODATA 2022 ``m_u c^2 = 931.49410242 MeV``.
+        - **Gamow Barriers ``E_G`` & Primary Neutron Fractions ``f_n``:** Bosch, H.-S., &
+          Hale, G. M. (1992), Nucl. Fusion 32(4), 611–631, doi:10.1088/0029-5515/32/4/I07;
+          Nevins, W. M., & Swain, R. (2000), Nucl. Fusion 40(4), 865–872,
+          doi:10.1088/0029-5515/40/4/310; Putvinski, S. V., et al. (2019), Nucl. Fusion 59(7),
+          076018, doi:10.1088/1741-4326/ab1a60.
+        - **6Li(n,a)T Breeder Channel (Q = 4.784 MeV) & Zoned Blanket TBR = 1.15:**
+          ENDF/B-VIII.0 (Brown et al., 2018, doi:10.1016/j.nds.2018.02.001); Abdou et al. (2015),
+          doi:10.1016/j.fusengdes.2015.07.021; ``data/chats/Lignolux Enhances Fusion Production
+          Design .md``, lines 4135–4180.
+    """
     w_n, e_g_ref = LOOP_SCORING_PROFILES.get(profile, LOOP_SCORING_PROFILES["frc"])
     m = len(CANONICAL_LOOP_REACTIONS)
     stoichs = []
@@ -425,7 +459,16 @@ def discover_and_score_fusion_loops(
 
 
 def bosch_hale_dt_m3_s(t_kev: float) -> float:
-    """Bosch & Hale (1992, Table VII) D-T thermal reactivity in m^3/s."""
+    """Compute D-T thermal fusion reactivity ``<sigma v>(T)`` in ``m^3/s``.
+
+    Parameters from Bosch, H.-S., & Hale, G. M. (1992), *Improved formulas for fusion
+    cross-sections and thermal reactivities*, Nuclear Fusion 32(4), 611–631, Table VII
+    (doi:10.1088/0029-5515/32/4/I07):
+        - ``B_G = 34.3827 keV^(1/2)``, ``m_r c^2 = 1,124,656 keV``,
+        - ``C1..C7 = [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35000e-2,
+          -1.06750e-4, 1.36600e-5]`` (valid for ``0.2 <= T <= 100 keV``, Table VIII check
+          figure at ``T = 15 keV``: ``2.740e-22 m^3/s``).
+    """
     bg, mrc2 = 34.3827, 1_124_656.0
     c1, c2, c3, c4, c5, c6, c7 = (
         1.17302e-9,
@@ -445,7 +488,27 @@ def bosch_hale_dt_m3_s(t_kev: float) -> float:
 
 
 def evaluate_ten_literature_check_figures() -> list[dict[str, Any]]:
-    """Evaluate all 10 named peer-reviewed fusion literature check figures (FCR-01..FCR-10)."""
+    """Evaluate all 10 named peer-reviewed fusion literature check figures (``FCR-01``..``FCR-10``).
+
+    Literature References by Check Figure:
+        - ``FCR-01``: PDG (2024), Phys. Rev. D 110, 030001; Weinberg, S. (1967), PRL 19, 1264.
+        - ``FCR-02``: Bosch, H.-S., & Hale, G. M. (1992), Nucl. Fusion 32(4), 611–631 (Table VII/VIII).
+        - ``FCR-03``: Lawson, J. D. (1957), Proc. Phys. Soc. B 70, 6; Wurzel, S. E., & Hsu, S. C.
+          (2022), Phys. Plasmas 29, 062103, doi:10.1063/5.0083990.
+        - ``FCR-04``: Nevins, W. M., & Swain, R. (2000), Nucl. Fusion 40, 865; Putvinski, S. V.,
+          et al. (2019), Nucl. Fusion 59, 076018, doi:10.1088/1741-4326/ab1a60.
+        - ``FCR-05``: Adelberger, E. G., et al. (2011), Rev. Mod. Phys. 83, 195; Bethe (1939).
+        - ``FCR-06``: Steinhauer, L. C. (2011), Phys. Plasmas 18, 070501, doi:10.1063/1.3613680;
+          Slough, J., et al. (2011), Nucl. Fusion 51, 053008, doi:10.1088/0029-5515/51/5/053008.
+        - ``FCR-07``: Lamarsh, J. R., & Baratta, A. J., *Introduction to Nuclear Engineering*;
+          Stacey, W. M., *Nuclear Reactor Physics*.
+        - ``FCR-08``: ENDF/B-VIII.0 (Brown et al., 2018, doi:10.1016/j.nds.2018.02.001);
+          Abdou, M., et al. (2015), Fusion Eng. Des. 100, 2–43.
+        - ``FCR-09``: Kulsrud, R. M., et al. (1982), Phys. Rev. Lett. 49, 1248,
+          doi:10.1103/PhysRevLett.49.1248; Cohen, J. S. (1989), *Muon-Catalyzed Fusion*.
+        - ``FCR-10``: Dostal, V., Driscoll, M. J., & Hejzlar, P. (2004), MIT-ANP-TR-100;
+          ``data/chats/Argon-Plasma-Wave-Energy.md``, lines 1111–1340.
+    """
     hp = audit_nuclear_fusion_high_precision(dps=45)
     dt_15 = bosch_hale_dt_m3_s(15.0)
     dt_64 = bosch_hale_dt_m3_s(64.0)

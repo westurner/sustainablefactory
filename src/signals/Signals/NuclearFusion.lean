@@ -49,6 +49,24 @@ Formalizes the algebraic, kinematic, thermodynamic, and causal-intervention core
      $t_d = I_{\mathrm{start}} / (\dot{m}_{\mathrm{burn}}(\mathrm{TBR} - 1))$, betavoltaic telemetry power,
      and OmniKinetic $\mathrm{Al}^{3+}$ round-trip energy ledger with $\mathrm{sCO}_2$ waste-heat recovery.
 
+*Primary Literature & Provenance Citations*:
+- **Electroweak Higgs / Fermi Bridge (`FCR-01`):** PDG (2024), *Phys. Rev. D* 110, 030001;
+  Weinberg (1967), *Phys. Rev. Lett.* 19, 1264.
+- **Nuclear Masses, Q-Values, & Reactivities (`FCR-02`–`FCR-05`):** Wang et al. (2021), *AME 2020*,
+  *Chin. Phys. C* 45(3):030003 (`doi:10.1088/1674-1137/abddaf`); Bosch & Hale (1992), *Nucl. Fusion*
+  32(4):611–631 (`doi:10.1088/0029-5515/32/4/I07`); Lawson (1957), *Proc. Phys. Soc. B* 70:6;
+  Wurzel & Hsu (2022), *Phys. Plasmas* 29:062103 (`doi:10.1063/5.0083990`); Nevins & Swain (2000),
+  *Nucl. Fusion* 40(4):865–872; Putvinski et al. (2019), *Nucl. Fusion* 59(7):076018;
+  Adelberger et al. (2011), *Rev. Mod. Phys.* 83(1):195–245; Bethe (1939), *Phys. Rev.* 55:434.
+- **FRC Equilibrium, Neutron Moderation, & TBR (`FCR-06`–`FCR-08`):** Steinhauer (2011),
+  *Phys. Plasmas* 18:070501 (`doi:10.1063/1.3613680`); Slough et al. (2011), *Nucl. Fusion*
+  51:053008; ENDF/B-VIII.0 (Brown et al. 2018, `doi:10.1016/j.nds.2018.02.001`);
+  Abdou et al. (2015), *Fusion Eng. Des.* 100:2–43 (`doi:10.1016/j.fusengdes.2015.07.021`).
+- **Spin Polarization, $\mu\text{CF}$, & Cascaded $\mathrm{sCO}_2$ Recovery (`FCR-09`–`FCR-10`):**
+  Kulsrud et al. (1982), *Phys. Rev. Lett.* 49:1248; Dostal et al. (2004), `MIT-ANP-TR-100`;
+  `data/chats/Lignolux Enhances Fusion Production Design .md` (lines 3523–3965, 4135–4285);
+  `data/chats/Argon-Plasma-Wave-Energy.md` (lines 1111–1340).
+
 *Epistemic Boundary*: These theorems verify conservation laws, kinematics, equilibrium scaling, and
 causal-intervention monotonicity; experimental FRC confinement time $\tau_E$, Cermet-Z hoop stress,
 VA-CNT $14.1\text{ MeV}$ radiation swelling, and 3D MCNP/OpenMC neutronics calibration remain isolated in
