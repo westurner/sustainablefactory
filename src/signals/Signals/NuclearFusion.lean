@@ -950,6 +950,74 @@ theorem grid_net_cascaded_efficiency_lt_gross
     nlinarith
   linarith
 
+/-! ## Section 13: Ten Named Literature Check Figures (`FCR-01` – `FCR-10`) -/
+
+/-- Steinhauer (2011) kinetic FLR FRC tilt-stability ratio $S^*/E$ (empirically stable for $S^*/E \le 3.5$). -/
+def frcKineticTiltStabilityRatio (sStar elongation : ℝ) : ℝ :=
+  sStar / elongation
+
+/-- **Master Ten Literature Check-Figure Certification Theorem (`FCR-01` – `FCR-10`)**:
+Bundles exact machine-checked algebraic and inequality witnesses for all ten named literature
+check figures across PDG/Weinberg, Bosch–Hale, Lawson, Nevins–Swain, Adelberger, Steinhauer,
+Lamarsh, ENDF/Abdou, Kulsrud/Cohen, and Dostal/Carnot:
+1. `FCR-01`: $g_2^2 / (8 m_W^2) = 1 / (2 v^2)$ (PDG / Weinberg electroweak Fermi bridge),
+2. `FCR-02`: D–T lighter-product neutron kinetic partition $E_n > E_\alpha$ ($14.05 > 3.54\text{ MeV}$),
+3. `FCR-03`: Equimolar D–T $Z_{\mathrm{eff}} = 1$ (minimum bremsstrahlung floor),
+4. `FCR-04`: $p\text{-}^{11}\mathrm{B}$ $Z_{\mathrm{eff}} = 13/3$ & non-thermal $\sqrt{100/300} < 1$ (Nevins–Swain),
+5. `FCR-05`: CNO-I $Q_{\mathrm{eff}} <$ pp-I $Q_{\mathrm{eff}}$ (Adelberger 2011),
+6. `FCR-06`: FRC $\langle\beta\rangle(0.5) = 7/8$ and kinetic tilt ratio $S^*/E \le 7/2$ at $S^*=2, E=5$ (Steinhauer 2011),
+7. `FCR-07`: Exact elastic neutron moderation $\alpha(^2\mathrm{H}) = 1/9$ and $\alpha(^{12}\mathrm{C}) = 121/169$ (Lamarsh),
+8. `FCR-08`: Zoned $^6\mathrm{Li}$ capture strictly exceeds unzoned $^{10}\mathrm{B}$-poisoned capture (ENDF / Abdou 2015),
+9. `FCR-09`: Spin-polarized $3/2$ boost (Kulsrud 1982) & $\mu\text{CF}$ $\alpha$-sticking deficit $< 5000\text{ MeV}$,
+10. `FCR-10`: $\mathrm{sCO}_2$ Carnot compliance ($0.45 < 1 - 323/823$), $\eta_{\mathrm{grid}} < \eta_{\mathrm{cascade}} < 1$, and $>12\times$ split-bus reduction (Dostal 2004). -/
+@[blueprint "thm:signals-nuclear-ten-literature-check-figures"
+  (title := "Master certification of ten named nuclear fusion literature check figures (FCR-01 through FCR-10)")
+  (statement := /-- Certifies all ten named literature check-figure inequalities and identities
+    across electroweak Higgs, D-T/p-B11/CNO fusion, FRC equilibrium and tilt stability, neutron
+    moderation, zoned TBR, spin/muon levers, and Carnot-bounded cascaded recovery. -/)]
+theorem fusion_ten_literature_check_figures_certified
+    (g2 vev n0 : ℝ) (hg2 : g2 ≠ 0) (hvev : vev ≠ 0) (hn0 : 0 < n0) :
+    weakExchangeAmplitude g2 (wBosonMass g2 vev) = fermiCouplingOverSqrt2 vev ∧
+    twoBodyKineticEnergy2 1 4 (17589 / 1000) < twoBodyKineticEnergy1 1 4 (17589 / 1000) ∧
+    plasmaZEff n0 1 n0 1 = 1 ∧
+    (plasmaZEff n0 1 n0 5 = 13 / 3 ∧ nonThermalBremsstrahlungSuppression 100 300 < 1) ∧
+    effectiveStellarQMeV (26731 / 1000) (171 / 100) < effectiveStellarQMeV (26731 / 1000) (265 / 1000) ∧
+    (frcAverageBeta (1 / 2) = 7 / 8 ∧ frcKineticTiltStabilityRatio 2 5 ≤ 7 / 2) ∧
+    (neutronAlpha 2 = 1 / 9 ∧ neutronAlpha 12 = 121 / 169) ∧
+    li6ThermalCaptureFraction 1 940 1 3835 1 (11 / 2000) <
+      li6ThermalCaptureFraction 1 940 0 3835 1 (11 / 2000) ∧
+    (spinPolarizedReactivityBoost 1 1 = 3 / 2 ∧
+      muonStickingEnergyCeilingMeV (1 / 200) (17589 / 1000) < 5000) ∧
+    ((45 / 100 : ℝ) < carnotThermalCeiling 323 823 ∧
+      gridNetCascadedEfficiency (85 / 100) (22 / 100) (45 / 100) (916 / 1000) (955 / 1000) <
+        cascadedThreeStageEfficiency (85 / 100) (22 / 100) (45 / 100) ∧
+      (12 : ℝ) < splitBusCapacitanceReduction (98 / 100) (70 / 100)) := by
+  have h1 := standard_model_higgs_fermi_and_two_body_kinematics g2 vev 1 4 (17589 / 1000)
+    hg2 hvev (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have h3 := gamow_barrier_and_bremsstrahlung_penalty 1 1 n0 1 1 1
+    (by norm_num) (by norm_num) hn0 (by norm_num) (by norm_num) (by norm_num)
+  have h7 := neutron_moderation_and_causal_b10_zoning 12 1 940 0 1 3835 1 (11 / 2000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  have h9 := extended_fusion_cycles_spin_polarization_and_muon_catalysis 1 1
+    (by norm_num) (le_refl _) (by norm_num) (le_refl _)
+  have h10a := cascaded_recovery_loop_and_split_bus_identities (85 / 100) (22 / 100) (45 / 100)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have h10b := grid_net_cascaded_efficiency_lt_gross (85 / 100) (22 / 100) (45 / 100)
+    (916 / 1000) (955 / 1000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  refine ⟨h1.1, h1.2.2.2, h3.2.2.1, ⟨h3.2.2.2.2.1, ?_⟩, ?_, ⟨?_, ?_⟩, ⟨h7.2.1, h7.2.2.1⟩,
+    h7.2.2.2.2.2, ⟨h9.2.2.2.2.2.2.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩,
+    ⟨h10a.2.2.2.1, h10b.1, h10a.2.2.2.2⟩⟩
+  · unfold nonThermalBremsstrahlungSuppression
+    have hs : Real.sqrt ((100 : ℝ) / 300) < Real.sqrt 1 :=
+      Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    simpa using hs
+  · unfold effectiveStellarQMeV; norm_num
+  · unfold frcAverageBeta; norm_num
+  · unfold frcKineticTiltStabilityRatio; norm_num
+
 end
 
 end Signals.NuclearFusion

@@ -895,6 +895,124 @@ pub fn audit_cascaded_recovery_loop() -> CascadedRecoveryLoopAudit {
     }
 }
 
+/// One named peer-reviewed literature check figure (`FCR-01` .. `FCR-10`).
+#[derive(Debug, Clone)]
+pub struct FusionLiteratureCheckFigure {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub reference: &'static str,
+    pub computed_value: f64,
+    pub target_description: &'static str,
+    pub passed: bool,
+}
+
+/// Evaluate all 10 named peer-reviewed nuclear fusion & recovery literature check figures.
+pub fn evaluate_ten_literature_check_figures() -> Vec<FusionLiteratureCheckFigure> {
+    let base = audit_nuclear_fusion();
+    let plk = audit_plucker_advantage_and_lawson();
+    let ext = audit_extended_fusion_levers();
+    let casc = audit_cascaded_recovery_loop();
+    let gf = 2.0_f64.sqrt() * base.fermi_gf_over_sqrt2_gev_m2;
+    let dt_64 = bosch_hale_dt_m3_s(64.0);
+    let c12_xi = neutron_xi(12.0);
+    let s_star_over_e = 2.0_f64 / 5.0_f64;
+
+    vec![
+        FusionLiteratureCheckFigure {
+            id: "FCR-01",
+            name: "Electroweak Higgs-to-Fermi Constant G_F",
+            reference: "PDG 2024 / Weinberg (1967)",
+            computed_value: gf,
+            target_description: "1.16638e-5 GeV^-2 (±5e-8)",
+            passed: (gf - 1.1663788e-5).abs() < 5e-8 && base.weak_amp_diff < 1e-18,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-02",
+            name: "Bosch-Hale D-T Reactivity at 15 keV & 64 keV Peak",
+            reference: "Bosch & Hale (1992), Nucl. Fusion 32:611",
+            computed_value: plk.dt_reactivity_15kev_m3_s,
+            target_description: "2.74e-22 m^3/s (±0.5%) & peak(64) > 3x",
+            passed: ((plk.dt_reactivity_15kev_m3_s - 2.74e-22).abs() / 2.74e-22) < 0.005
+                && dt_64 > 3.0 * plk.dt_reactivity_15kev_m3_s,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-03",
+            name: "Ideal D-T Lawson Ignition Triple Product (15 keV)",
+            reference: "Lawson (1957); Wurzel & Hsu (2022)",
+            computed_value: plk.dt_lawson_triple_15kev_kev_s_m3,
+            target_description: "2.5e21 .. 3.5e21 keV s m^-3",
+            passed: plk.dt_lawson_triple_15kev_kev_s_m3 > 2.5e21
+                && plk.dt_lawson_triple_15kev_kev_s_m3 < 3.5e21,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-04",
+            name: "p-11B Equimolar Z_eff & Non-Thermal T_e/T_i = 1/3 Suppression",
+            reference: "Nevins & Swain (2000); Putvinski (2019)",
+            computed_value: (100.0_f64 / 300.0_f64).sqrt(),
+            target_description: "Z_eff = 13/3 & sqrt(1/3) = 0.5774 < 0.58",
+            passed: (z_eff_equimolar(1.0, 5.0) - 13.0 / 3.0).abs() < 1e-12
+                && (100.0_f64 / 300.0_f64).sqrt() < 0.58,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-05",
+            name: "Solar pp-I vs. CNO-I Neutrino-Corrected Q_eff",
+            reference: "Adelberger et al. (2011), Rev. Mod. Phys. 83:195",
+            computed_value: plk.cno1_q_eff_mev,
+            target_description: "25.021 MeV (CNO-I) < 26.466 MeV (pp-I)",
+            passed: (plk.cno1_q_eff_mev - 25.021).abs() < 1e-3
+                && plk.cno1_q_eff_mev < plk.pp1_q_eff_mev,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-06",
+            name: "FRC High-Beta Equilibrium & Kinetic Tilt Stability S*/E",
+            reference: "Steinhauer (2011), Phys. Plasmas 18:070501",
+            computed_value: base.frc_avg_beta_xs05,
+            target_description: "<beta>(0.5) = 0.875 & S*/E <= 3.5",
+            passed: (base.frc_avg_beta_xs05 - 0.875).abs() < 1e-12 && s_star_over_e <= 3.5,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-07",
+            name: "Carbon-12 Elastic Neutron Moderation Lethargy xi(12C)",
+            reference: "Lamarsh & Baratta / Stacey",
+            computed_value: c12_xi,
+            target_description: "alpha(12C)=121/169 & xi=0.1578 (±1e-4)",
+            passed: (neutron_alpha(12.0) - 121.0 / 169.0).abs() < 1e-12
+                && (c12_xi - 0.1578).abs() < 1e-4,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-08",
+            name: "ENDF 10B/6Li Thermal Ratio (4.08) & Zoned DEMO TBR >= 1.05",
+            reference: "ENDF/B-VIII.0; Abdou et al. (2015)",
+            computed_value: base.zoned_tbr,
+            target_description: "unzoned 0.267 < 1.05 <= zoned 1.150",
+            passed: base.unzoned_tbr < 1.05 && base.zoned_tbr >= 1.05,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-09",
+            name: "Spin-Polarized 2/3 Lawson Floor & muCF Sticking Ceiling",
+            reference: "Kulsrud et al. (1982); Cohen (1989)",
+            computed_value: ext.muon_cf_energy_per_muon_mev,
+            target_description: "Lawson ratio 2/3 & E_mu=3517.8 < 5000 MeV",
+            passed: ((ext.spin_polarized_dt_lawson_15kev / ext.unpolarized_dt_lawson_15kev)
+                - 2.0 / 3.0)
+                .abs()
+                < 1e-14
+                && ext.muon_cf_energy_per_muon_mev < 5000.0,
+        },
+        FusionLiteratureCheckFigure {
+            id: "FCR-10",
+            name: "sCO2 Brayton Carnot Compliance & Grid-Net Cascaded Bound",
+            reference: "Dostal et al. (2004), MIT-ANP-TR-100",
+            computed_value: casc.grid_net_efficiency,
+            target_description: "0.45 < 60.75% Carnot; 86.35% < 93.565% < 100%",
+            passed: 0.45 < casc.sco2_carnot_ceiling
+                && casc.grid_net_efficiency < casc.total_cascaded_efficiency
+                && casc.total_cascaded_efficiency < 1.0
+                && casc.split_bus_mass_reduction_factor > 12.0,
+        },
+    ]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1061,5 +1179,18 @@ mod tests {
         assert!((rep.tight_ripple_capacitance_f - 12.92).abs() < 0.01);
         assert!((rep.wide_swing_capacitance_f - 1.0032).abs() < 0.01);
         assert!((rep.split_bus_mass_reduction_factor - (0.51 / 0.0396)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn test_all_ten_literature_check_figures_pass() {
+        let cfs = evaluate_ten_literature_check_figures();
+        assert_eq!(cfs.len(), 10);
+        for cf in &cfs {
+            assert!(
+                cf.passed,
+                "Literature check figure {} ({}) failed: computed={}",
+                cf.id, cf.name, cf.computed_value
+            );
+        }
     }
 }

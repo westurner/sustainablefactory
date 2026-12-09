@@ -10745,6 +10745,14 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.2.2.1, h.2.2.2.2⟩
 
+example :
+    Signals.NuclearFusion.frcKineticTiltStabilityRatio 2 5 ≤ 7 / 2 ∧
+      Signals.NuclearFusion.gridNetCascadedEfficiency (85 / 100) (22 / 100) (45 / 100) (916 / 1000) (955 / 1000) <
+        Signals.NuclearFusion.cascadedThreeStageEfficiency (85 / 100) (22 / 100) (45 / 100) := by
+  have h := Signals.NuclearFusion.fusion_ten_literature_check_figures_certified
+    (652 / 1000) (24622 / 100) 1 (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.2.2.2.1.2, h.2.2.2.2.2.2.2.2.2.2.1⟩
+
 end NuclearFusionTests
 
 end SignalsTests

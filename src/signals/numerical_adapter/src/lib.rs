@@ -2912,6 +2912,24 @@ fn py_audit_cascaded_recovery_loop<'py>(py: Python<'py>) -> PyResult<Bound<'py, 
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_evaluate_fusion_literature_check_figures<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    let cfs = nuclear_fusion::evaluate_ten_literature_check_figures();
+    let list = PyList::empty(py);
+    for cf in cfs {
+        let d = PyDict::new(py);
+        d.set_item("id", cf.id)?;
+        d.set_item("name", cf.name)?;
+        d.set_item("reference", cf.reference)?;
+        d.set_item("computed_value", cf.computed_value)?;
+        d.set_item("target_description", cf.target_description)?;
+        d.set_item("passed", cf.passed)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3055,6 +3073,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_extended_fusion_levers, m)?)?;
     m.add_function(wrap_pyfunction!(py_discover_and_score_fusion_loops, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_cascaded_recovery_loop, m)?)?;
+    m.add_function(wrap_pyfunction!(py_evaluate_fusion_literature_check_figures, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

@@ -6,6 +6,7 @@ the applied FRC fusion + 6Li/10B/11B/VA-CNT tritium breeder papers.
 from sustainablefactory.nuclear_fusion import (
     audit_nuclear_fusion_high_precision,
     discover_and_score_fusion_loops,
+    evaluate_ten_literature_check_figures,
     verify_symbolic_nuclear_fusion_identities,
 )
 
@@ -68,3 +69,9 @@ def test_discover_and_score_fusion_loops_across_profiles():
     assert dt_li6["recommended_breeder_mode"].startswith("Mode A")
     assert abs(dt_li6["tbr_required"] - 1.0) < 1e-12
     assert dt_li6["breeder_compatibility"] == 1.0
+
+
+def test_ten_literature_check_figures_all_pass():
+    cfs = evaluate_ten_literature_check_figures()
+    assert len(cfs) == 10
+    assert all(cf["passed"] for cf in cfs), f"Failed check figures: {[c for c in cfs if not c['passed']]}"
