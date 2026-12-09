@@ -12,7 +12,7 @@ from sustainablefactory.nuclear_fusion import (
 
 def test_symbolic_nuclear_fusion_identities():
     sym_res = verify_symbolic_nuclear_fusion_identities()
-    assert len(sym_res) == 11
+    assert len(sym_res) == 12
     assert all(sym_res.values()), f"Failed symbolic checks: {sym_res}"
 
 

@@ -10737,6 +10737,14 @@ example :
     1 (1 / 5) (115 / 100) (3 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.2.2.2.2⟩
 
+example :
+    Signals.NuclearFusion.cascadedThreeStageEfficiency (85 / 100) (22 / 100) (45 / 100) < 1 ∧
+      (12 : ℝ) < Signals.NuclearFusion.splitBusCapacitanceReduction (98 / 100) (70 / 100) := by
+  have h := Signals.NuclearFusion.cascaded_recovery_loop_and_split_bus_identities
+    (85 / 100) (22 / 100) (45 / 100)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2⟩
+
 end NuclearFusionTests
 
 end SignalsTests

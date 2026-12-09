@@ -2886,6 +2886,30 @@ fn py_discover_and_score_fusion_loops<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_cascaded_recovery_loop<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_cascaded_recovery_loop();
+    let d = PyDict::new(py);
+    d.set_item("core_charged_power_mw", rep.core_charged_power_mw)?;
+    d.set_item("stage1_inductive_mw", rep.stage1_inductive_mw)?;
+    d.set_item("stage2_alphavoltaic_mw", rep.stage2_alphavoltaic_mw)?;
+    d.set_item("stage3_sco2_brayton_mw", rep.stage3_sco2_brayton_mw)?;
+    d.set_item("rejected_waste_heat_mw", rep.rejected_waste_heat_mw)?;
+    d.set_item("total_cascaded_efficiency", rep.total_cascaded_efficiency)?;
+    d.set_item("sco2_carnot_ceiling", rep.sco2_carnot_ceiling)?;
+    d.set_item("sco2_mass_flow_kg_s", rep.sco2_mass_flow_kg_s)?;
+    d.set_item("tight_ripple_capacitance_f", rep.tight_ripple_capacitance_f)?;
+    d.set_item("tight_ripple_bank_mass_kg", rep.tight_ripple_bank_mass_kg)?;
+    d.set_item("wide_swing_capacitance_f", rep.wide_swing_capacitance_f)?;
+    d.set_item("wide_swing_bank_mass_kg", rep.wide_swing_bank_mass_kg)?;
+    d.set_item(
+        "split_bus_mass_reduction_factor",
+        rep.split_bus_mass_reduction_factor,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3028,6 +3052,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_nuclear_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_extended_fusion_levers, m)?)?;
     m.add_function(wrap_pyfunction!(py_discover_and_score_fusion_loops, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_cascaded_recovery_loop, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

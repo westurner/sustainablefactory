@@ -818,6 +818,73 @@ pub fn discover_and_score_fusion_loops(
     scored
 }
 
+/// Audit report for the redesigned 4-Stage Split-Bus Cascaded Recovery Loop
+/// (Halbach/Inductive AC -> Diamond/BZO Alphavoltaics DC -> Wide-Swing OmniKinetic Al3+ Buffer
+/// -> 20 bar sCO2 Brayton Bottoming Cycle).
+#[derive(Debug, Clone)]
+pub struct CascadedRecoveryLoopAudit {
+    pub core_charged_power_mw: f64,
+    pub stage1_inductive_mw: f64,
+    pub stage2_alphavoltaic_mw: f64,
+    pub stage3_sco2_brayton_mw: f64,
+    pub rejected_waste_heat_mw: f64,
+    pub total_cascaded_efficiency: f64,
+    pub sco2_carnot_ceiling: f64,
+    pub sco2_mass_flow_kg_s: f64,
+    pub tight_ripple_capacitance_f: f64,
+    pub tight_ripple_bank_mass_kg: f64,
+    pub wide_swing_capacitance_f: f64,
+    pub wide_swing_bank_mass_kg: f64,
+    pub split_bus_mass_reduction_factor: f64,
+}
+
+/// Audit the physically consistent (zero double-counting) 4-stage cascaded recovery loop
+/// and the 12.88x split-bus OmniKinetic supercapacitor mass optimization.
+pub fn audit_cascaded_recovery_loop() -> CascadedRecoveryLoopAudit {
+    let p_core_mw = 304.0_f64;
+    let eta1 = 0.85_f64; // Halbach / direct inductive recovery
+    let eta2 = 0.22_f64; // Wide-bandgap Diamond/BZO alphavoltaics on residual ions
+    let eta_th = 0.45_f64; // 20 bar sCO2 Brayton (550 C -> 50 C, Carnot = 60.75%)
+
+    let p1 = p_core_mw * eta1; // 258.40 MW
+    let rem1 = p_core_mw - p1; // 45.60 MW
+    let p2 = rem1 * eta2; // 10.032 MW
+    let rem2 = rem1 - p2; // 35.568 MW thermal load to sCO2
+    let p3 = rem2 * eta_th; // 16.0056 MW
+    let p_waste = rem2 - p3; // 19.5624 MW rejected heat
+    let eta_total = (p1 + p2 + p3) / p_core_mw; // 0.93565
+
+    let sco2_carnot_ceiling = 1.0 - 323.0 / 823.0; // 0.60753
+    // m_dot = P_thermal / (C_p * dT), C_p = 1.25 kJ/(kg K), dT = 200 K
+    let sco2_mass_flow_kg_s = (rem2 * 1000.0) / (1.25 * 200.0);
+
+    // 10 Hz pulse smoothing: dE = 258.4 MW * (0.1 - 0.001) s = 25.5816 MJ at V_max = 10 kV
+    let delta_e_j = p1 * 1e6 * (0.1 - 0.001);
+    let v_max = 10_000.0_f64;
+    let c_tight = (2.0 * delta_e_j) / (v_max * v_max * (1.0 - 0.98 * 0.98));
+    let c_wide = (2.0 * delta_e_j) / (v_max * v_max * (1.0 - 0.70 * 0.70));
+    // Total stored energy E_tot = 0.5 * C * V_max^2; at 20 Wh/kg = 72,000 J/kg:
+    let tight_mass_kg = (0.5 * c_tight * v_max * v_max) / 72_000.0;
+    let wide_mass_kg = (0.5 * c_wide * v_max * v_max) / 72_000.0;
+    let reduction = tight_mass_kg / wide_mass_kg;
+
+    CascadedRecoveryLoopAudit {
+        core_charged_power_mw: p_core_mw,
+        stage1_inductive_mw: p1,
+        stage2_alphavoltaic_mw: p2,
+        stage3_sco2_brayton_mw: p3,
+        rejected_waste_heat_mw: p_waste,
+        total_cascaded_efficiency: eta_total,
+        sco2_carnot_ceiling,
+        sco2_mass_flow_kg_s,
+        tight_ripple_capacitance_f: c_tight,
+        tight_ripple_bank_mass_kg: tight_mass_kg,
+        wide_swing_capacitance_f: c_wide,
+        wide_swing_bank_mass_kg: wide_mass_kg,
+        split_bus_mass_reduction_factor: reduction,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -954,5 +1021,23 @@ mod tests {
         assert!(has_tt_2li6, "missing T-T + 2*6Li(n,a)T catalytic loop");
         assert!(has_semi_cat_d, "missing Semi-Cat-D (D-D(n) + D-He3) loop");
         assert!(has_p_li6_cat, "missing proton-catalyzed 6Li loop");
+    }
+
+    #[test]
+    fn test_cascaded_recovery_loop_and_split_bus_optimization() {
+        let rep = audit_cascaded_recovery_loop();
+        // Exact energy conservation: stage1 + stage2 + stage3 + waste == 304 MW
+        let sum_mw = rep.stage1_inductive_mw
+            + rep.stage2_alphavoltaic_mw
+            + rep.stage3_sco2_brayton_mw
+            + rep.rejected_waste_heat_mw;
+        assert!((sum_mw - rep.core_charged_power_mw).abs() < 1e-10);
+        // Cascaded efficiency = 1 - 0.15 * 0.78 * 0.55 = 0.93565
+        assert!((rep.total_cascaded_efficiency - 0.93565).abs() < 1e-12);
+        assert!(0.45 < rep.sco2_carnot_ceiling);
+        // Tight ripple (2%) requires ~12.92 F (~8,972 kg); active split-bus wide swing (30%) cuts by 12.88x (~1.003 F, ~697 kg)
+        assert!((rep.tight_ripple_capacitance_f - 12.92).abs() < 0.01);
+        assert!((rep.wide_swing_capacitance_f - 1.0032).abs() < 0.01);
+        assert!((rep.split_bus_mass_reduction_factor - (0.51 / 0.0396)).abs() < 1e-9);
     }
 }

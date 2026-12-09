@@ -849,6 +849,73 @@ theorem breeder_compatibility_and_tri_mode_redesign_identities
     nlinarith
   · unfold exothermicNeutronEnergyMultiplier; norm_num
 
+/-! ## Section 12: Four-Stage Split-Bus Cascaded Recovery Loop & Wide-Swing Supercapacitor Optimization -/
+
+/-- Exact three-stage sequential (no-double-counting) cascaded recovery efficiency:
+Stage 1 (Direct Inductive / Halbach RF $\eta_1$) $\to$ Stage 2 (Diamond/BZO Alphavoltaics $\eta_2$
+on residual $(1-\eta_1)$) $\to$ Stage 3 ($20\text{ bar}$ $\mathrm{sCO}_2$ Brayton $\eta_{\mathrm{th}}$
+on remaining thermal heat $(1-\eta_1)(1-\eta_2)$). -/
+def cascadedThreeStageEfficiency (eta1 eta2 etaTh : ℝ) : ℝ :=
+  eta1 + (1 - eta1) * eta2 + (1 - eta1) * (1 - eta2) * etaTh
+
+/-- Carnot thermodynamic efficiency ceiling $\eta_C = 1 - T_c / T_h$. -/
+def carnotThermalCeiling (tCold tHot : ℝ) : ℝ :=
+  1 - tCold / tHot
+
+/-- Capacitance and total-stored-energy reduction factor achieved by decoupling the pulsed
+OmniKinetic $\mathrm{Al}^{3+}$ supercapacitor bank behind an active bidirectional buck-boost
+converter, widening its voltage swing from $r_{\mathrm{tight}} = V_{\min}/V_{\max}$ (e.g. $0.98$)
+to $r_{\mathrm{wide}}$ (e.g. $0.70$): $(1 - r_{\mathrm{wide}}^2) / (1 - r_{\mathrm{tight}}^2)$. -/
+def splitBusCapacitanceReduction (rTight rWide : ℝ) : ℝ :=
+  (1 - rWide ^ 2) / (1 - rTight ^ 2)
+
+/-- **Four-Stage Cascaded Recovery Loop & Split-Bus Supercapacitor Optimization Theorem**:
+Certifies:
+1. Exact product-complement conservation law (zero double-counting):
+   `cascadedThreeStageEfficiency eta1 eta2 etaTh = 1 - (1 - eta1) * (1 - eta2) * (1 - etaTh)`.
+2. For passive stages $\eta_1, \eta_2, \eta_{\mathrm{th}} \in (0, 1)$, the cascaded loop strictly
+   outperforms single-stage recovery ($\eta_1 < \eta_{\mathrm{cascade}}$) while strictly obeying
+   Second-Law energy conservation ($\eta_{\mathrm{cascade}} < 1$).
+3. The $550^\circ\mathrm{C}$ / $50^\circ\mathrm{C}$ ($823\text{ K}$ / $323\text{ K}$) $\mathrm{sCO}_2$
+   Brayton stage ($\eta_{\mathrm{th}} = 0.45$) sits strictly below its Carnot ceiling ($60.75\%$).
+4. Widening the OmniKinetic buffer voltage swing from $r_{\mathrm{tight}} = 0.98$ ($2\%$ ripple)
+   to $r_{\mathrm{wide}} = 0.70$ ($30\%$ swing) cuts required capacitance and bank mass by $> 12\times$
+   ($5100 / 396 \approx 12.88\times$). -/
+@[blueprint "thm:signals-nuclear-cascaded-recovery-and-split-bus"
+  (title := "Four-stage cascaded recovery loop conservation, Carnot compliance, and 12.88x split-bus supercapacitor reduction")
+  (statement := /-- Certifies $\eta_{\mathrm{cascade}} = 1 - (1-\eta_1)(1-\eta_2)(1-\eta_{\mathrm{th}}) \in (\eta_1, 1)$,
+    $\mathrm{sCO}_2$ Carnot compliance ($0.45 < 1 - 323/823$), and $> 12\times$ capacitance/mass
+    reduction via active split-bus buck-boost voltage decoupling ($0.98 \to 0.70$). -/)]
+theorem cascaded_recovery_loop_and_split_bus_identities
+    (eta1 eta2 etaTh : ℝ)
+    (h10 : 0 < eta1) (h11 : eta1 < 1)
+    (h20 : 0 < eta2) (h21 : eta2 < 1)
+    (ht0 : 0 < etaTh) (ht1 : etaTh < 1) :
+    cascadedThreeStageEfficiency eta1 eta2 etaTh =
+        1 - (1 - eta1) * (1 - eta2) * (1 - etaTh) ∧
+      eta1 < cascadedThreeStageEfficiency eta1 eta2 etaTh ∧
+      cascadedThreeStageEfficiency eta1 eta2 etaTh < 1 ∧
+      (45 / 100 : ℝ) < carnotThermalCeiling 323 823 ∧
+      (12 : ℝ) < splitBusCapacitanceReduction (98 / 100) (70 / 100) := by
+  have _ := h10
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold cascadedThreeStageEfficiency; ring
+  · unfold cascadedThreeStageEfficiency
+    have hRem1 : 0 < 1 - eta1 := by linarith
+    have hRem2 : 0 < 1 - eta2 := by linarith
+    have h2pos : 0 < (1 - eta1) * eta2 := mul_pos hRem1 h20
+    have h3pos : 0 < (1 - eta1) * (1 - eta2) * etaTh := mul_pos (mul_pos hRem1 hRem2) ht0
+    linarith
+  · have hEq : cascadedThreeStageEfficiency eta1 eta2 etaTh =
+        1 - (1 - eta1) * (1 - eta2) * (1 - etaTh) := by
+      unfold cascadedThreeStageEfficiency; ring
+    rw [hEq]
+    have hProd : 0 < (1 - eta1) * (1 - eta2) * (1 - etaTh) :=
+      mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)
+    linarith
+  · unfold carnotThermalCeiling; norm_num
+  · unfold splitBusCapacitanceReduction; norm_num
+
 end
 
 end Signals.NuclearFusion

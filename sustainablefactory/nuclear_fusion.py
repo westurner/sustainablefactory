@@ -167,6 +167,21 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
     exo_mult_245 = (sp.Rational(245, 100) + sp.Rational(4784, 1000)) / sp.Rational(245, 100)
     breeder_compat_ok = compat_deficit_id == 0 and exo_mult_245 > sp.Rational(295, 100)
 
+    # 12. 4-Stage Cascaded Recovery Loop (no double-counting) & 12.88x split-bus capacitor reduction
+    e1_s, e2_s, eth_s = sp.symbols("e1_s e2_s eth_s", positive=True)
+    eta_casc = e1_s + (1 - e1_s) * e2_s + (1 - e1_s) * (1 - e2_s) * eth_s
+    casc_id = sp.expand(eta_casc - (1 - (1 - e1_s) * (1 - e2_s) * (1 - eth_s)))
+    casc_num = eta_casc.subs(
+        {e1_s: sp.Rational(85, 100), e2_s: sp.Rational(22, 100), eth_s: sp.Rational(45, 100)}
+    )
+    split_bus_red = (1 - sp.Rational(70, 100) ** 2) / (1 - sp.Rational(98, 100) ** 2)
+    cascaded_recovery_ok = (
+        casc_id == 0
+        and casc_num == sp.Rational(93565, 100000)
+        and split_bus_red == sp.Rational(5100, 396)
+        and split_bus_red > 12
+    )
+
     return {
         "sm_higgs_fermi_and_kinematics_sym_ok": sm_kinematics_ok,
         "gamow_peak_calculus_sym_ok": gamow_peak_ok,
@@ -179,6 +194,7 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         "extended_cycles_spin_and_muon_sym_ok": extended_levers_ok,
         "loop_pareto_gradients_sym_ok": loop_pareto_ok,
         "breeder_compatibility_and_exothermic_gain_sym_ok": breeder_compat_ok,
+        "cascaded_recovery_and_split_bus_sym_ok": cascaded_recovery_ok,
     }
 
 

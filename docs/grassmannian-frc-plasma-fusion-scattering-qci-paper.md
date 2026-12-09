@@ -68,6 +68,41 @@ Per `Lignolux Enhances Fusion Production Design .md` (lines 4240–4272), the pr
 
 Using `biasFieldCoilEnergyFraction`, a passive bias field $B_{\mathrm{bias}}$ reduces the pulsed capacitor-bank energy fraction to $((B_{\mathrm{total}} - B_{\mathrm{bias}}) / B_{\mathrm{total}})^2$: for $B_{\mathrm{bias}} = 2.4\text{ T}$ on a $15\text{ T}$ peak pulse, pulsed bank energy drops by exactly $1 - (12.6/15)^2 = 29.44\%$, matching the chat's $25\text{–}30\%$ engineering target.
 
+(frc-cascaded-recovery-loop)=
+### 2.3 Optimized Four-Stage Split-Bus Cascaded Recovery Loop & $12.88\times$ Supercapacitor Mass Reduction
+
+Auditing the multi-stage Halbach / Alphavoltaic / $\mathrm{sCO}_2$ / supercapacitor recovery architecture in {download}`data/chats/Argon-Plasma-Wave-Energy.md <../data/chats/Argon-Plasma-Wave-Energy.md>` (lines 1111–1340) {cite:p}`chat_argon_plasma_wave_2026` alongside `Lignolux Enhances Fusion Production Design .md` (lines 3523–3780, 4240–4272) and `IQ-Sampling-for-Signal-Phase.md` (line 2528) reveals two subtle accounting bugs that we correct in `Signals.NuclearFusion.cascaded_recovery_loop_and_split_bus_identities` and `audit_cascaded_recovery_loop()` (`nuclear_fusion.rs`):
+
+1. **Zero-Double-Counting Cascaded Conservation Law ($\eta_{\mathrm{cascade}} = 93.565\%$):**
+   The raw chat table (`Argon-Plasma-Wave-Energy.md`, lines 1134–1137, 1227–1236) applied $45\%$ $\mathrm{sCO}_2$ conversion to the full $45.6\text{ MW}$ residual without subtracting the alphavoltaic extraction, and assumed an aggressive $53.3\%$ alphavoltaic efficiency on residual ions. Enforcing exact sequential conservation without double-counting:
+
+   $$
+   \eta_{\mathrm{cascade}} = \eta_1 + (1 - \eta_1)\eta_2 + (1 - \eta_1)(1 - \eta_2)\eta_{\mathrm{th}} = 1 - (1 - \eta_1)(1 - \eta_2)(1 - \eta_{\mathrm{th}}) < 1
+   $$
+
+   with realistic wide-bandgap Diamond/BZO alphavoltaic efficiency $\eta_2 = 0.22$ and Carnot-compliant $20\text{ bar}$ $\mathrm{sCO}_2$ Brayton efficiency $\eta_{\mathrm{th}} = 0.45 < \eta_C(323\text{ K}, 823\text{ K}) = 60.75\%$ yields a physically consistent **$93.565\%$ cascaded recovery** on a $304\text{ MW}$ charged-particle core:
+
+| Recovery Stage | Subsystem | Input (MW) | Stage $\eta$ | Extracted (MW) | Residual Thermal (MW) |
+|---|---|---|---|---|---|
+| **Stage 1** | Halbach / Direct Inductive AC Loops | $304.00$ | $85.0\%$ | $258.40$ (AC) | $45.60$ |
+| **Stage 2** | Diamond / BZO Alphavoltaic Liner (on D-LDCF armor) | $45.60$ | $22.0\%$ | $10.03$ (DC) | $35.57$ |
+| **Stage 3** | $20\text{ bar}$ $\mathrm{sCO}_2$ Brayton ($\dot{m} = 142.3\text{ kg/s}$, $\Delta T = 200\text{ K}$) | $35.57$ | $45.0\%$ | $16.01$ (AC) | $19.56$ (rejected) |
+| **Total** | **Physically Consistent Cascaded Loop** | **$304.00$** | **$93.565\%$** | **$284.44\text{ MW}$** | **$19.56\text{ MW}$ (2nd Law)** |
+
+2. **$12.88\times$ Split-Bus OmniKinetic $\mathrm{Al}^{3+}$ Supercapacitor Mass Reduction:**
+   Smoothing $\Delta E = 258.4\text{ MW} \times 0.099\text{ s} = 25.58\text{ MJ}$ directly on a $10\text{ kV}$ bus at $2\%$ ripple ($r_{\mathrm{tight}} = 0.98$) requires $C = 12.92\text{ F}$, whose total stored energy $\frac{1}{2} C V_{\max}^2 = 646\text{ MJ}$ weighs **$8{,}972\text{ kg}$** at $20\text{ Wh/kg}$ (correcting the chat's $350\text{–}450\text{ kg}$ estimate on line 1339). Decoupling the **OmniKinetic $\mathrm{Al}^{3+}$ / CNS bank** behind an active SiC / CNT-FET bidirectional buck-boost converter that allows a $30\%$ bank voltage swing ($r_{\mathrm{wide}} = 0.70$, utilizing $51.0\%$ of stored energy vs. $3.96\%$) while holding the grid DC bus within $\pm 1\%$ ripple cuts capacitance and bank mass by $(1 - 0.70^2)/(1 - 0.98^2) = \mathbf{12.88\times}$—down to **$1.003\text{ F}$ and $697\text{ kg}$**:
+
+```{mermaid}
+flowchart LR
+    HAL["Stage 1: Halbach / Cermet-Z AC\n(258.4 MW pulsed)"] --> RECT["Fast IGBT / LIG Rectifier"]
+    RECT --> BUS["Regulated 10 kV DC Bus\n(±1% Ripple)"]
+    ALPHA["Stage 2: Diamond/BZO Alphavoltaics\n(10.03 MW DC on D-LDCF Armor)"] --> MPPT["Isolated MPPT Buck-Boost"]
+    MPPT --> BUS
+    BUS <-->|"Bidirectional Buck-Boost\n(30% Swing: 10 kV <-> 7 kV)"| OMNI["OmniKinetic Al3+ Bank\n1.003 F / 697 kg (12.88x lighter)"]
+    BUS --> INV["PWM Grid Inverter + LC Filter\n(284.44 MW Combined AC)"]
+    SCO2["Stage 3: 20 bar sCO2 Brayton\n(16.01 MW from 35.57 MW heat\n+ OmniKinetic Joule Heat)"] --> INV
+```
+
 ---
 
 ## 3. Neutron Elastic Scattering Trajectories & Moderation Kinematics
