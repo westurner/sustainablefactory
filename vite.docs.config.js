@@ -34,6 +34,21 @@ export default defineConfig({
   root: "docs/_build/html",
   plugins: [
     {
+      name: "ignore-optional-mathjax-lab-import",
+      enforce: "pre",
+      transform(code, id) {
+        const normalizedId = id.split("?")[0].replaceAll("\\", "/");
+        if (!normalizedId.endsWith("/_static/mathjax/sre/speech-worker.js")) {
+          return null;
+        }
+
+        return code.replace(
+          'import("./sre-lab.js")',
+          'import(/* @vite-ignore */ "./sre-" + "lab.js")',
+        );
+      },
+    },
+    {
       name: "normalize-generated-documentation-html",
       transformIndexHtml: normalizeDocumentationHtml,
     },
