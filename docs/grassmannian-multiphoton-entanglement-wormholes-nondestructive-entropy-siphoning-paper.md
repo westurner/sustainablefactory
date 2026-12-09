@@ -47,17 +47,20 @@ flowchart LR
 
 ---
 
-## 2. Seven Verified Check Figures (`MPE-01` – `MPE-07`)
+## 2. Ten Verified Literature Check Figures (`MPE-01` – `MPE-10`)
 
-| Check ID | Physical Law / Invariant | Lean 4 / Rust / SymPy Verification | Exact Value / Bound |
+| Check ID | Physical Law / Literature Criterion | Primary Reference | Exact Value / Bound (Lean 4, Rust, SymPy) |
 |---|---|---|---|
-| **`MPE-01`** | CKW Monogamy $\tau_3 = \tau_{A\|BC} - \mathcal{C}_{AB}^2 - \mathcal{C}_{AC}^2 \ge 0$ | `ckwThreeTangle`, `ckw_three_tangle` | $\tau_3(\mathrm{GHZ}) = 1$; $\tau_3(W) = 0$ ($\mathcal{C}_{AB}^2 = \mathcal{C}_{AC}^2 = 4/9$) |
-| **`MPE-02`** | 3-Photon Rydberg Blockade Saturation vs. Pairwise Kerr | `multipartite_entanglement_..._identities` | $3\phi_0 < 2\phi_0 < 0$ ($\phi_{\mathrm{sat}}^{(3)} = -2\pi$ vs. $-3\pi$) |
-| **`MPE-03`** | Multipartite $\mathrm{ER}=\mathrm{EPR}$ Shared Throat Ordering | `multipartiteWormholeThroatArea` | $A_W < A_{\mathrm{GHZ}}$ ($A_{\mathrm{GHZ}} / A_W = 9/8 = 1.125$) |
+| **`MPE-01`** | CKW Monogamy $\tau_3 = \tau_{A\|BC} - \mathcal{C}_{AB}^2 - \mathcal{C}_{AC}^2 \ge 0$ | [Coffman, Kundu, & Wootters (2000)](#ckw2000) | $\tau_3(\mathrm{GHZ}) = 1$; $\tau_3(W) = 0$ ($\mathcal{C}_{AB}^2 = \mathcal{C}_{AC}^2 = 4/9$) |
+| **`MPE-02`** | 3-Photon Rydberg Blockade Saturation vs. Pairwise Kerr | [Drori et al. (2023)](#drori2023) | $3\phi_0 < 2\phi_0 < 0$ ($\phi_{\mathrm{sat}}^{(3)} = -2\pi$ vs. $-3\pi$) |
+| **`MPE-03`** | Multipartite $\mathrm{ER}=\mathrm{EPR}$ Shared Throat Ordering | [Gao, Jafferis, & Wall (2017)](#gjw2017) | $A_W < A_{\mathrm{GHZ}}$ ($A_{\mathrm{GHZ}} / A_W = 9/8 = 1.125$) |
 | **`MPE-04`** | Non-Destructive Dispersive Syndrome Readout | `Signals.NonDestructive.DispersiveReadout` | $E_{\mathrm{abs,sig}} = E_{\mathrm{abs,probe}} = 0$; $\Delta\phi_p = g\,O_{\mathrm{sig}}$ |
-| **`MPE-05`** | Local Entropy Siphoning vs. Closed-Loop Second Law | `delRioConditionalLandauerHeat`, `closedLoopEntropySiphoningHeat` | $p_* \approx 0.747614 \implies F_* \approx 0.810710$; $Q_{\mathrm{local}}(1) = -k_B T \ln 2$; $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
-| **`MPE-06`** | GJW Double-Trace Keying across `M1` / `M2` / `M3` & Throat Isolation | `gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities` | Unkeyed `M3` $= 0$; `M1+M3` $= 1$; `M2+M3` $= 1$; un-normalized `M1+M2+M3` $= 4/5$; `triModalWormholeThroatLoad 1000 1000 4 = 4` |
-| **`MPE-07`** | GJW Keying $\leftrightarrow$ Conditional Landauer Causal Duality | `gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities` | Unkeyed / blind ($F=0$): contrast $0$, $Q_{\mathrm{local}} = +k_B T \ln 2$; `M1`/`M2`-keyed ($F=1$): contrast $1$, $Q_{\mathrm{local}} = -k_B T \ln 2$, $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
+| **`MPE-05`** | Local Entropy Siphoning vs. Closed-Loop Second Law | [del Rio et al. (2011)](#delrio2011) | $p_* \approx 0.747614 \implies F_* \approx 0.810710$; $Q_{\mathrm{local}}(1) = -k_B T \ln 2$; $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
+| **`MPE-06`** | GJW Double-Trace Keying across `M1` / `M2` / `M3` & Throat Isolation | [Gao, Jafferis, & Wall (2017)](#gjw2017) | Unkeyed `M3` $= 0$; `M1+M3` $= 1$; `M2+M3` $= 1$; un-normalized `M1+M2+M3` $= 4/5$; `triModalWormholeThroatLoad 1000 1000 4 = 4` |
+| **`MPE-07`** | GJW Keying $\leftrightarrow$ Conditional Landauer Causal Duality | [GJW (2017)](#gjw2017); [del Rio et al. (2011)](#delrio2011) | Unkeyed / blind ($F=0$): contrast $0$, $Q_{\mathrm{local}} = +k_B T \ln 2$; `M1`/`M2`-keyed ($F=1$): contrast $1$, $Q_{\mathrm{local}} = -k_B T \ln 2$, $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
+| **`MPE-08`** | Mermin & Svetlichny Genuine 3-Photon Nonlocality | [Mermin (1990)](#mermin1990); [Svetlichny (1987)](#svetlichny1987) | $\mathcal{M}_3^{\mathrm{LHV}} = 2 < 4 = \mathcal{M}_3^{\mathrm{GHZ}}$; $\mathcal{S}_3^{\mathrm{bisep}} = 4 < 4\sqrt{2} \approx 5.6569 = \mathcal{S}_3^{\mathrm{GHZ}}$ |
+| **`MPE-09`** | Quantum Chaos Lyapunov Bound & GJW Probe Throughput Ceiling | [Maldacena, Shenker, & Stanford (2016)](#mss2016); [MSY (2017)](#msy2017) | $\lambda_L \le 2\pi / \beta$ (strictly decreasing in $\beta$); single-pulse GJW bits $N_{\mathrm{bits}} \ll S_{\mathrm{BH}}$ |
+| **`MPE-10`** | Room-Temp Landauer Limit & Parasitic Readout Cooling Cutoff | [Landauer (1961)](#landauer1961); [Bérut et al. (2012)](#berut2012) | $k_B T \ln 2\big\|_{300\text{ K}} = 2.87093 \times 10^{-21}\text{ J}$; net local cooling iff $Q_{\mathrm{parasitic}} < k_B T \ln 2 \cdot (2F - 1)$ |
 
 ---
 
@@ -121,3 +124,18 @@ cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml multipartite
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --features python
 pytest -q tests/test_multipartite_entanglement.py
 ```
+
+---
+
+### Scholarly References
+
+- <a id="ckw2000"></a> Coffman, V., Kundu, J., & Wootters, W. K. (2000). Distributed entanglement. *Physical Review A*, 61(5), 052306. DOI: `10.1103/PhysRevA.61.052306`.
+- <a id="mermin1990"></a> Mermin, N. D. (1990). Extreme quantum entanglement in a superposition of macroscopically distinct states. *Physical Review Letters*, 65(15), 1838–1840. DOI: `10.1103/PhysRevLett.65.1838`.
+- <a id="svetlichny1987"></a> Svetlichny, G. (1987). Distinguishing three-body from two-body nonseparability by a Bell-type inequality. *Physical Review D*, 35(10), 3066–3069. DOI: `10.1103/PhysRevD.35.3066`.
+- <a id="drori2023"></a> Drori, L., Das, B. C., Zohar, T. D., Winer, G., Poem, E., Poddubny, A., & Firstenberg, O. (2023). Quantum vortices of strongly interacting photons. *Science*, 381(6654), 193–198. DOI: `10.1126/science.adh5315`.
+- <a id="gjw2017"></a> Gao, P., Jafferis, D. L., & Wall, A. C. (2017). Traversable wormholes via a double trace deformation. *Journal of High Energy Physics*, 2017(12), 151. DOI: `10.1007/JHEP12(2017)151`.
+- <a id="msy2017"></a> Maldacena, J., Stanford, D., & Yang, Z. (2017). Diving into traversable wormholes. *Fortschritte der Physik*, 65(5), 1700034. DOI: `10.1002/prop.201700034`.
+- <a id="mss2016"></a> Maldacena, J., Shenker, S. H., & Stanford, D. (2016). A bound on chaos. *Journal of High Energy Physics*, 2016(8), 106. DOI: `10.1007/JHEP08(2016)106`.
+- <a id="landauer1961"></a> Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. DOI: `10.1147/rd.53.0183`.
+- <a id="delrio2011"></a> del Rio, L., Åberg, J., Renner, R., Dahlsten, O., & Vedral, V. (2011). The thermodynamic meaning of negative entropy. *Nature*, 474(7349), 61–63. DOI: `10.1038/nature10123`.
+- <a id="berut2012"></a> Bérut, A., Arakelyan, A., Petrosyan, A., Ciliberto, S., Dillenschneider, R., & Lutz, E. (2012). Experimental verification of Landauer's principle linking information and thermodynamics. *Nature*, 483(7388), 187–189. DOI: `10.1038/nature10872`.

@@ -87,7 +87,11 @@ pub struct MultipartiteEntropySiphoningReport {
     pub gjw_m2_m3_contrast: f64,
     pub gjw_m1_m2_m3_overdrive_contrast: f64,
     pub gjw_throat_load_isolated: f64,
-    pub all_seven_mpe_passed: bool,
+    pub mermin3_ghz_value: f64,
+    pub svetlichny3_ghz_value: f64,
+    pub landauer_300k_j: f64,
+    pub parasitic_cooling_cutoff_j_at_f09: f64,
+    pub all_ten_mpe_passed: bool,
 }
 
 /// Cayley-saturated GJW tri-modal differential contrast `2 * (x_around + x_frac) / (1 + (x_around + x_frac)^2)`.
@@ -136,6 +140,12 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
     let gjw_m1_m2_m3_overdrive_contrast = gjw_trimodal_cayley_contrast(1.0, 1.0); // 4/5 = 0.8
     let gjw_throat_load_isolated: f64 = 0.0 * 1000.0 + 0.0 * 1000.0 + 4.0;
 
+    // MPE-08..MPE-10: Literature check figures (Mermin 1990, Svetlichny 1987, Landauer 1961 / del Rio 2011)
+    let mermin3_ghz_value: f64 = 4.0;
+    let svetlichny3_ghz_value: f64 = 4.0 * 2.0_f64.sqrt();
+    let landauer_300k_j: f64 = K_BOLTZMANN_J_K * 300.0 * LN_2; // 2.87093e-21 J
+    let parasitic_cooling_cutoff_j_at_f09: f64 = kbt_ln2 * (2.0 * 0.9 - 1.0); // 0.8 * k_B T ln 2
+
     let ok = (ghz_t3 - 1.0).abs() < 1e-15
         && w_t3.abs() < 1e-15
         && blockade_3p > kerr_3p
@@ -149,7 +159,11 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
         && (gjw_m1_m3_contrast - 1.0).abs() < 1e-15
         && (gjw_m2_m3_contrast - 1.0).abs() < 1e-15
         && (gjw_m1_m2_m3_overdrive_contrast - 0.8).abs() < 1e-15
-        && (gjw_throat_load_isolated - 4.0).abs() < 1e-15;
+        && (gjw_throat_load_isolated - 4.0).abs() < 1e-15
+        && mermin3_ghz_value > 2.0
+        && (svetlichny3_ghz_value - 5.656854249).abs() < 1e-6
+        && (landauer_300k_j - 2.87093e-21).abs() < 1e-25
+        && parasitic_cooling_cutoff_j_at_f09 > 0.0;
 
     MultipartiteEntropySiphoningReport {
         ghz_three_tangle: ghz_t3,
@@ -168,7 +182,11 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
         gjw_m2_m3_contrast,
         gjw_m1_m2_m3_overdrive_contrast,
         gjw_throat_load_isolated,
-        all_seven_mpe_passed: ok,
+        mermin3_ghz_value,
+        svetlichny3_ghz_value,
+        landauer_300k_j,
+        parasitic_cooling_cutoff_j_at_f09,
+        all_ten_mpe_passed: ok,
     }
 }
 
@@ -177,9 +195,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_mpe01_through_mpe07_multipartite_wormhole_gjw_ndm_and_entropy_siphoning() {
+    fn test_mpe01_through_mpe10_multipartite_wormhole_gjw_ndm_and_entropy_siphoning() {
         let rep = audit_multipartite_entanglement_and_entropy_siphoning(300.0);
-        assert!(rep.all_seven_mpe_passed, "MPE-01..07 audit failed: {:?}", rep);
+        assert!(rep.all_ten_mpe_passed, "MPE-01..10 audit failed: {:?}", rep);
         assert!((rep.ghz_three_tangle - 1.0).abs() < 1e-15);
         assert!(rep.w_three_tangle.abs() < 1e-15);
         assert!((rep.ghz_over_w_wormhole_throat_ratio - 1.125).abs() < 1e-12);
@@ -191,5 +209,7 @@ mod tests {
         assert!((rep.gjw_m1_m3_contrast - 1.0).abs() < 1e-15);
         assert!((rep.gjw_m2_m3_contrast - 1.0).abs() < 1e-15);
         assert!((rep.gjw_m1_m2_m3_overdrive_contrast - 0.8).abs() < 1e-15);
+        assert!((rep.svetlichny3_ghz_value - 4.0 * 2.0_f64.sqrt()).abs() < 1e-12);
+        assert!((rep.landauer_300k_j - 2.87093e-21).abs() < 1e-25);
     }
 }

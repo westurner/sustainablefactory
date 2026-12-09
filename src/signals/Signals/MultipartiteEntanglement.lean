@@ -182,6 +182,66 @@ theorem gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities
   · unfold closedLoopEntropySiphoningHeat delRioConditionalLandauerHeat conditionalEntropyLinearBits
     nlinarith
 
+/-! ## Section 3: Peer-Reviewed Literature Check Figures (`MPE-08` – `MPE-10`) -/
+
+/-- Mermin (1990, *PRL* 65:1838) 3-qubit classical LHV bound ($2$) vs. GHZ value ($4$). -/
+def mermin3LocalBound : ℝ := 2
+def mermin3GhzValue : ℝ := 4
+
+/-- Svetlichny (1987, *PRD* 35:3066) 3-qubit biseparable bound ($4$) vs. GHZ value ($4\sqrt{2}$). -/
+def svetlichny3BiseparableBound : ℝ := 4
+def svetlichny3GhzValue : ℝ := 4 * Real.sqrt 2
+
+/-- Maldacena–Shenker–Stanford (2016, *JHEP* 08:106) quantum chaos Lyapunov bound $2\pi / \beta$. -/
+def mssChaosLyapunovBound (beta : ℝ) : ℝ :=
+  2 * Real.pi / beta
+
+/-- Net local conditional erasure heat including realistic parasitic dispersive probe absorption
+or photon-loss heating $Q_{\mathrm{parasitic}} \ge 0$:
+$Q_{\mathrm{net,local}} = k_B T \ln 2 \cdot (1 - 2F) + Q_{\mathrm{parasitic}}$. -/
+def netLocalErasureHeatWithParasitic (kBT_ln2 fidelity qParasitic : ℝ) : ℝ :=
+  delRioConditionalLandauerHeat kBT_ln2 fidelity + qParasitic
+
+/-- **Literature Check-Figure Certification Theorem (`MPE-08` – `MPE-10`)**:
+Certifies:
+1. **`MPE-08` (Mermin 1990 & Svetlichny 1987 Genuine 3-Photon Nonlocality)**:
+   $\mathcal{M}_3^{\mathrm{LHV}} = 2 < 4 = \mathcal{M}_3^{\mathrm{GHZ}}$ and
+   $\mathcal{S}_3^{\mathrm{bisep}} = 4 < 4\sqrt{2} = \mathcal{S}_3^{\mathrm{GHZ}}$.
+2. **`MPE-09` (MSS 2016 Chaos Bound & GJW/MSY 2017 Throughput Ceiling)**:
+   For inverse temperature $\beta > 0$, the MSS Lyapunov ceiling $2\pi/\beta > 0$ is strictly
+   decreasing in $\beta$ ($\beta_1 < \beta_2 \implies \lambda_{\max}(\beta_2) < \lambda_{\max}(\beta_1)$).
+3. **`MPE-10` (Landauer 1961 / del Rio 2011 / Bérut 2012 Parasitic Absorption Threshold)**:
+   Net local cooling ($Q_{\mathrm{net,local}} < 0$) persists **if and only if** parasitic readout
+   heating satisfies $Q_{\mathrm{parasitic}} < k_B T \ln 2 \cdot (2F - 1)$; exceeding this threshold
+   destroys local cooling even when $F > 1/2$. -/
+@[blueprint "thm:signals-multipartite-literature-check-figures-mpe08-mpe10"
+  (title := "Mermin/Svetlichny nonlocality, MSS chaos bound, and parasitic-loss cooling threshold (MPE-08..MPE-10)")
+  (statement := /-- Certifies $2 < 4$ (Mermin 1990), $4 < 4\sqrt{2}$ (Svetlichny 1987),
+    strict monotonicity of the MSS Lyapunov bound $2\pi/\beta$, and the exact necessary and
+    sufficient parasitic-heating threshold $Q_{\mathrm{net,local}} < 0 \iff Q_{\mathrm{parasitic}} < k_B T \ln 2 (2F - 1)$. -/)]
+theorem literature_check_figures_mpe08_through_mpe10_identities
+    (beta1 beta2 kBT_ln2 fidelity qParasitic : ℝ)
+    (hb1 : 0 < beta1) (hb12 : beta1 < beta2) :
+    (mermin3LocalBound < mermin3GhzValue ∧
+      svetlichny3BiseparableBound < svetlichny3GhzValue) ∧
+    (0 < mssChaosLyapunovBound beta1 ∧
+      mssChaosLyapunovBound beta2 < mssChaosLyapunovBound beta1) ∧
+    (netLocalErasureHeatWithParasitic kBT_ln2 fidelity qParasitic < 0 ↔
+      qParasitic < kBT_ln2 * (2 * fidelity - 1)) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
+  · unfold mermin3LocalBound mermin3GhzValue; norm_num
+  · unfold svetlichny3BiseparableBound svetlichny3GhzValue
+    have hsq : (1 : ℝ) < Real.sqrt 2 := by
+      rw [← Real.sqrt_one]
+      exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    linarith
+  · unfold mssChaosLyapunovBound
+    positivity
+  · unfold mssChaosLyapunovBound
+    exact div_lt_div_of_pos_left (by positivity) hb1 hb12
+  · unfold netLocalErasureHeatWithParasitic delRioConditionalLandauerHeat conditionalEntropyLinearBits
+    constructor <;> intro h <;> linarith
+
 end
 
 end Signals.MultipartiteEntanglement
