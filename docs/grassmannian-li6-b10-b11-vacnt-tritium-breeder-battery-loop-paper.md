@@ -69,22 +69,39 @@ By `Signals.NuclearFusion.grassmannian_plucker_fusion_advantages`, the $2\times 
 
 ---
 
-## 2. Zoned VA-CNT Breeder, Betavoltaic / OmniKinetic Battery, & Closed-Loop Processing Architecture
+## 2. Redesigned Three-Zone Modular "Tri-Mode" VA-CNT Breeder, Betavoltaic / OmniKinetic Battery, & Processing Loop
+
+Coupling our stoichiometric **Elementary Flux Mode (EFM) Reaction-Loop Discovery & Breeder-Compatibility Scorer** (`Signals.NuclearFusion` Sec. 10–11, `discover_and_score_fusion_loops` in `nuclear_fusion.rs` and `sustainablefactory/nuclear_fusion.py`) reveals that a single fixed $14.1\text{ MeV}$ D–T blanket leaves major performance on the table across the 18 discovered closed fusion loops. We therefore redesign the two-zone blanket into a **Three-Zone Modular "Tri-Mode" Chassis** (Zone 0 swappable spectrum shaper + Zone 1 swappable VA-CNT breeding cartridge + Zone 2 permanent $^{10}\mathrm{B}_4\mathrm{C}$/D-Vitrimer shield):
 
 ```{mermaid}
 flowchart LR
-    FRC["FRC Plasma Core\n(D-T / D-He3 + D-D n)"] -->|"14.1 / 2.45 MeV n"| Z1["Zone 1: Breeding Core\n• 6Li + 11B + VA-CNT Forest\n• 12C moderation (~128 coll.)\n• Axial k_|| -> 20 bar sCO2\n• Vertical micro-capillary T2"]
-    Z1 -->|"Residual thermal n"| Z2["Zone 2: Outer Shield\n• 10B4C Thermal Capture\n• 10B(n,alpha)7Li heat sink\n• D-Vitrimer Permeation Shell"]
-    Z1 -->|"Sweep gas (T2/HT)"| SEP["Isotope Separation & Storage\n• Cryo/Membrane T2 cleanup\n• Low steady-state I_T = m_dot * tau"]
-    SEP -->|"Fuel return"| FRC
-    SEP -->|"Trace T2 beta- (5.7 keV)"| BV["Betavoltaic Telemetry\n• ~28.3 mW/g continuous\n• Powers ZnO / N-LIG SIL-3"]
-    Z1 -->|"20 bar sCO2 heat"| BRY["sCO2 Brayton Turbine\n(eta_th ~ 40%)"]
-    BRY --> OMNI["OmniKinetic Al3+ Buffer\n• 94.5% RT electrical\n• 96.7% combined w/ Brayton\n• 1 Hz FRC pulse shaping"]
+    FRC["FRC Plasma Core\n(Mode A: D-T/T-T | Mode B: Semi-Cat-D\n| Mode C: D-He3+p-Li6 / p-B11)"] -->|"14.1 / 2.45 MeV n\nor Bremsstrahlung"| Z0["Zone 0: Swappable Front Liner\n• Mode A: (n,2n) Multiplier (M_n ~ 1.25)\n• Mode B: D-Vitrimer/11B 2.45 MeV Mod.\n• Mode C: 11B X-ray Thermal Armor"]
+    Z0 -->|"Shaped thermal n"| Z1["Zone 1: Swappable Breeding Cartridge\n• 90% 6Li + 11B + VA-CNT Forest\n• Axial k_|| -> 20 bar sCO2\n• Vertical micro-capillary T2 (tau=15m)"]
+    Z1 -->|"Residual thermal n"| Z2["Zone 2: Permanent Outer Shield\n• 10B4C Thermal Capture (det M > 0)\n• D-Vitrimer Permeation Shell (Tv=175C)"]
+    Z1 -->|"Mode A: T2 fuel"| FRC
+    Z1 -->|"Mode B: T2 -> 3He"| DB["Betavoltaic + 3He Decay-Bank\n• 26.0 mW/g continuous telemetry\n• 12.32 yr T -> 3He FRC replenishment"]
+    DB -->|"Pure 3He"| FRC
+    Z1 -->|"20 bar sCO2 + 2.95x Exo Gain"| BRY["sCO2 Brayton Turbine\n(eta_th ~ 40%)"]
+    BRY --> OMNI["OmniKinetic Al3+ Buffer\n• 94.5% RT electrical / 96.7% combined\n• 1 Hz FRC pulse shaping"]
     OMNI -->|"1 Hz Compression Pulse"| FRC
     Z2 -.->|"End-of-life 100 kHz / ICP"| REC["Sonic / ICP Decommissioning\n• Recover 6Li, 10B, 11B, C"]
 ```
 
-### 2.1 VA-CNT Micro-Capillary Inventory Reduction & Doubling Time
+### 2.1 Tri-Mode Modular Configuration Matrix & Breeder-Compatibility Scoring
+
+In `Signals.NuclearFusion.breeder_compatibility_and_tri_mode_redesign_identities`, we define the breeder-compatibility factor $C_{\mathrm{breeder}}(\mathrm{TBR}_{\mathrm{req}}, \mathrm{TBR}_{\mathrm{blanket}}) = 1$ for self-sufficient loops ($\mathrm{TBR}_{\mathrm{req}} \le \mathrm{TBR}_{\mathrm{blanket}} = 1.150$) and $\mathrm{TBR}_{\mathrm{blanket}} / \mathrm{TBR}_{\mathrm{req}} < 1$ for tritium-deficit loops, alongside the **Mode B exothermic neutron energy multiplier**:
+
+$$
+M_{\mathrm{exo}}(2.45\text{ MeV}) = \frac{2.45 + 4.784}{2.45} \approx 2.953\times
+$$
+
+| Blanket Mode | Target Discovered Fuel Loops | Zone 0 Front Liner | Zone 1 Cartridge | Zone 2 Shell | Key Performance Metric |
+|---|---|---|---|---|---|
+| **Mode A (High-TBR Tritium)** | `D-T + 6Li(n,a)T`, `T-T + 2*6Li(n,a)T` | $(n,2n)$ Multiplier ($M_n \approx 1.25$) | $90\%$ $^6\mathrm{Li} + ^{11}\mathrm{B} + \mathrm{VA\text{-}CNT}$ | $^{10}\mathrm{B}_4\mathrm{C}$ + D-Vitrimer | $\mathrm{TBR} = 1.150 > 1.05$; $96\times$ lower $I_T$ ($0.092\text{ g}$) |
+| **Mode B (Exothermic $^3\mathrm{He}$ Decay-Bank)** | `D-He3 + D-D(n)` (`Semi-Cat-D`), `D-T + D-D(p)` | D-Vitrimer / $^{11}\mathrm{B}$ moderator ($\sim 25$ $^2\mathrm{H}$ coll.) | $^6\mathrm{Li}$ / VA-CNT + external $\mathrm{T} \to ^3\mathrm{He}$ decay-bank | $^{10}\mathrm{B}_4\mathrm{C}$ + D-Vitrimer | **$2.95\times$ exothermic $2.45\text{ MeV}$ neutron gain** + $26.0\text{ mW/g}$ betavoltaic + pure $^3\mathrm{He}$ |
+| **Mode C (Passive Aneutronic Shield)** | `D-He3 + p-Li6` (#1 $f_n = 0$), `p-B11`, `He3-He3 + 2*p-Li6` | $^{11}\mathrm{B}$ X-ray / bremsstrahlung armor | Bulk CNT/CNS thermal liner (no T sweep) | $^{10}\mathrm{B}_4\mathrm{C}$ / D-Vitrimer passive $^4\mathrm{He}$ vent | Zero active tritium inventory; OmniKinetic $96.7\%$ pulse buffer |
+
+### 2.2 VA-CNT Micro-Capillary Inventory Reduction & Doubling Time
 
 Per {cite:p}`chat_lignolux_fusion_2026` (lines 4160–4165), vertically aligned carbon nanotubes provide anisotropic axial thermal conduction to a $20\text{ bar}$ $\mathrm{sCO}_2$ cooling manifold and vertical interstitial micro-capillaries for rapid tritium desorption. In `Signals.NuclearFusion.vacnt_breeder_inventory_doubling_and_buffer_identities`, we prove that reducing tritium residence time from $\tau_{\mathrm{ceramic}} = 24\text{ h}$ to $\tau_{\mathrm{VA\text{-}CNT}} = 0.25\text{ h}$ (15 minutes) at a $50\text{ MW}_{\mathrm{th}}$ burn rate ($\dot{m}_{\mathrm{burn}} \approx 7.67\text{ g/day}$, $\mathrm{TBR} = 1.150$) cuts active blanket tritium inventory by **$96\times$** (from $8.82\text{ g}$ down to $0.092\text{ g}$), while achieving a $500\text{ g}$ startup-inventory doubling time of $t_d = I_{\mathrm{start}} / (\dot{m}_{\mathrm{burn}}(\mathrm{TBR} - 1)) \approx 434.6\text{ days}$.
 

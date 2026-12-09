@@ -161,6 +161,12 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         is True
     )
 
+    # 11. Tritium breeder compatibility identity & Mode B 2.45 MeV exothermic 6Li gain (> 2.95x)
+    tbr_r, tbr_b = sp.symbols("tbr_r tbr_b", positive=True)
+    compat_deficit_id = sp.simplify(1 / (1 + (tbr_r / tbr_b - 1)) - tbr_b / tbr_r)
+    exo_mult_245 = (sp.Rational(245, 100) + sp.Rational(4784, 1000)) / sp.Rational(245, 100)
+    breeder_compat_ok = compat_deficit_id == 0 and exo_mult_245 > sp.Rational(295, 100)
+
     return {
         "sm_higgs_fermi_and_kinematics_sym_ok": sm_kinematics_ok,
         "gamow_peak_calculus_sym_ok": gamow_peak_ok,
@@ -172,6 +178,7 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         "grassmannian_plucker_fusion_advantages_sym_ok": plucker_advantages_ok,
         "extended_cycles_spin_and_muon_sym_ok": extended_levers_ok,
         "loop_pareto_gradients_sym_ok": loop_pareto_ok,
+        "breeder_compatibility_and_exothermic_gain_sym_ok": breeder_compat_ok,
     }
 
 
@@ -358,6 +365,20 @@ def discover_and_score_fusion_loops(
         fn_eff = q_n / q_net if q_net > 0 else 0.0
         is_exact_cat = net[8] == 0 and net[9] == 0 and net[10] == 0
         score = (q_spec * (1.0 - w_n * fn_eff)) / ((1.0 + e_g_max / e_g_ref) * z_eff_max)
+        uses_li6_breeder = counts[14] > 0
+        n_emitted_plasma = sum(
+            counts[j] * stoichs[j][8] for j in range(14) if counts[j] > 0 and stoichs[j][8] > 0
+        )
+        tbr_blanket = 1.15
+        tbr_req = (counts[14] / n_emitted_plasma) if (uses_li6_breeder and n_emitted_plasma > 0) else 0.0
+        breeder_compat = 1.0 if tbr_req <= tbr_blanket else (tbr_blanket / tbr_req)
+        if uses_li6_breeder:
+            mode, syn = "Mode A: Zoned 6Li/VA-CNT Tritium Breeder", 0.15
+        elif n_emitted_plasma > 0:
+            mode, syn = "Mode B: Exothermic 6Li -> T -> 3He Decay-Bank", 0.20
+        else:
+            mode, syn = "Mode C: Passive 11B/10B/D-Vitrimer Shield", 0.10
+        breeder_score = score * breeder_compat * (1.0 + syn)
         results.append(
             {
                 "reaction_counts": rc,
@@ -370,7 +391,11 @@ def discover_and_score_fusion_loops(
                 "z_eff_max": z_eff_max,
                 "is_exact_catalytic": is_exact_cat,
                 "score": score,
+                "tbr_required": tbr_req,
+                "breeder_compatibility": breeder_compat,
+                "recommended_breeder_mode": mode,
+                "breeder_compatible_score": breeder_score,
             }
         )
-    results.sort(key=lambda d: d["score"], reverse=True)
+    results.sort(key=lambda d: d["breeder_compatible_score"], reverse=True)
     return results

@@ -613,6 +613,14 @@ pub struct DiscoveredFusionLoop {
     pub z_eff_max: f64,
     pub is_exact_catalytic: bool,
     pub score: f64,
+    /// Required blanket TBR (`T_consumed_plasma / n_emitted_plasma`; 0.0 when no blanket breeding needed).
+    pub tbr_required: f64,
+    /// Breeder compatibility factor against the zoned VA-CNT blanket (`TBR_blanket = 1.15`).
+    pub breeder_compatibility: f64,
+    /// Recommended Tri-Mode modular blanket configuration (`Mode A`, `Mode B`, or `Mode C`).
+    pub recommended_breeder_mode: &'static str,
+    /// Breeder-compatibility-adjusted composite score.
+    pub breeder_compatible_score: f64,
 }
 
 /// Canonical 15-reaction stoichiometric library spanning baseline fusion, extended cycles,
@@ -754,6 +762,35 @@ pub fn discover_and_score_fusion_loops(
             let is_exact_catalytic = net[8] == 0 && net[9] == 0 && net[10] == 0;
             let score = (q_spec * (1.0 - profile.w_n * fn_eff))
                 / ((1.0 + e_g_max / profile.e_g_ref_kev) * z_eff_max);
+
+            // Compute tritium breeder compatibility against the zoned VA-CNT blanket (TBR = 1.15)
+            let uses_li6_breeder = counts[14] > 0; // idx 14 is "6Li(n,a)T"
+            let t_cons_blanket: f64 = counts[14] as f64;
+            let n_emitted_plasma: f64 = (0..14)
+                .filter(|&j| counts[j] > 0 && lib[j].stoich[8] > 0)
+                .map(|j| (counts[j] as i32 * lib[j].stoich[8]) as f64)
+                .sum();
+            let tbr_blanket = 1.15_f64;
+            let tbr_required = if uses_li6_breeder && n_emitted_plasma > 0.0 {
+                t_cons_blanket / n_emitted_plasma
+            } else {
+                0.0
+            };
+            let breeder_compatibility = if tbr_required <= tbr_blanket {
+                1.0
+            } else {
+                tbr_blanket / tbr_required
+            };
+            let (recommended_breeder_mode, synergy_bonus) = if uses_li6_breeder {
+                ("Mode A: Zoned 6Li/VA-CNT Tritium Breeder", 0.15)
+            } else if n_emitted_plasma > 0.0 {
+                // Surplus D-D / plasma neutrons captured in Mode B 6Li -> T -> 3He decay-bank (+4.784 MeV exothermic gain)
+                ("Mode B: Exothermic 6Li -> T -> 3He Decay-Bank", 0.20)
+            } else {
+                ("Mode C: Passive 11B/10B/D-Vitrimer Shield", 0.10)
+            };
+            let breeder_compatible_score = score * breeder_compatibility * (1.0 + synergy_bonus);
+
             DiscoveredFusionLoop {
                 reaction_counts,
                 net_stoich: net,
@@ -765,11 +802,19 @@ pub fn discover_and_score_fusion_loops(
                 z_eff_max,
                 is_exact_catalytic,
                 score,
+                tbr_required,
+                breeder_compatibility,
+                recommended_breeder_mode,
+                breeder_compatible_score,
             }
         })
         .collect();
 
-    scored.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal));
+    scored.sort_by(|a, b| {
+        b.breeder_compatible_score
+            .partial_cmp(&a.breeder_compatible_score)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
     scored
 }
 

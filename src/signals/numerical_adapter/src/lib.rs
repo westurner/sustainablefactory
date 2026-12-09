@@ -2875,6 +2875,10 @@ fn py_discover_and_score_fusion_loops<'py>(
         d.set_item("z_eff_max", lp.z_eff_max)?;
         d.set_item("is_exact_catalytic", lp.is_exact_catalytic)?;
         d.set_item("score", lp.score)?;
+        d.set_item("tbr_required", lp.tbr_required)?;
+        d.set_item("breeder_compatibility", lp.breeder_compatibility)?;
+        d.set_item("recommended_breeder_mode", lp.recommended_breeder_mode)?;
+        d.set_item("breeder_compatible_score", lp.breeder_compatible_score)?;
         list.append(d)?;
     }
     Ok(list)

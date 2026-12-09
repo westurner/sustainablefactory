@@ -12,7 +12,7 @@ from sustainablefactory.nuclear_fusion import (
 
 def test_symbolic_nuclear_fusion_identities():
     sym_res = verify_symbolic_nuclear_fusion_identities()
-    assert len(sym_res) == 10
+    assert len(sym_res) == 11
     assert all(sym_res.values()), f"Failed symbolic checks: {sym_res}"
 
 
@@ -60,5 +60,11 @@ def test_discover_and_score_fusion_loops_across_profiles():
     assert (("He3-He3", 1), ("p-Li6", 2)) in rc_set
     # Top aneutronic-weighted loop is Semi-Cat-D (fn = 0.113), and top strictly-aneutronic (fn = 0) loop is D-He3 + p-Li6
     assert tuple(aneu_loops[0]["reaction_counts"]) == (("D-He3", 1), ("D-D(n)", 1))
+    assert aneu_loops[0]["recommended_breeder_mode"].startswith("Mode B")
     strict_zero_n = [lp for lp in aneu_loops if lp["fn_effective"] == 0.0]
     assert tuple(strict_zero_n[0]["reaction_counts"]) == (("D-He3", 1), ("p-Li6", 1))
+    assert strict_zero_n[0]["recommended_breeder_mode"].startswith("Mode C")
+    dt_li6 = next(lp for lp in frc_loops if tuple(lp["reaction_counts"]) == (("D-T", 1), ("6Li(n,a)T", 1)))
+    assert dt_li6["recommended_breeder_mode"].startswith("Mode A")
+    assert abs(dt_li6["tbr_required"] - 1.0) < 1e-12
+    assert dt_li6["breeder_compatibility"] == 1.0

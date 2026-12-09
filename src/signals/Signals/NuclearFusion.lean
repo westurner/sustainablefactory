@@ -782,6 +782,73 @@ theorem fusion_loop_pareto_monotonicity_and_closure
   · unfold reactionConservesAZ nuclLi6 nuclHe4; simp
   · unfold reactionConservesAZ nuclD nuclHe4 nuclP nuclNeutron; simp
 
+/-! ## Section 11: Tritium Breeder Compatibility Scoring & Three-Zone Tri-Mode Breeder Redesign -/
+
+/-- Tritium breeder compatibility factor $C_{\mathrm{breeder}}(\mathrm{TBR}_{\mathrm{req}}, \mathrm{TBR}_{\mathrm{blanket}})$:
+equals $1$ when the loop's tritium demand is met by the zoned blanket ($\mathrm{TBR}_{\mathrm{req}} \le \mathrm{TBR}_{\mathrm{blanket}}$),
+and strictly penalizes tritium-deficit loops by $\mathrm{TBR}_{\mathrm{blanket}} / \mathrm{TBR}_{\mathrm{req}} < 1$. -/
+def breederCompatibilityFactor (tbrReq tbrBlanket : ℝ) : ℝ :=
+  if tbrReq ≤ tbrBlanket then 1 else tbrBlanket / tbrReq
+
+/-- Breeder-compatible composite loop score combining the 4-axis Pareto base score,
+breeder compatibility factor, and an explicit nonnegative blanket-synergy bonus $w_{\mathrm{syn}} \ge 0$. -/
+def breederCompatibleLoopScore (baseScore compatFactor synergyBonus : ℝ) : ℝ :=
+  baseScore * compatFactor * (1 + synergyBonus)
+
+/-- Exothermic thermal-energy multiplication factor when a fusion neutron of kinetic energy
+$E_n$ is captured in Zone 1 $^6\mathrm{Li}(n,\alpha)\mathrm{T}$ ($Q = 4.784\text{ MeV}$):
+$M_{\mathrm{exo}} = (E_n + Q_{^6\mathrm{Li}}) / E_n$. -/
+def exothermicNeutronEnergyMultiplier (eNeutron qLi6 : ℝ) : ℝ :=
+  (eNeutron + qLi6) / eNeutron
+
+/-- **Tritium Breeder Compatibility & Tri-Mode Blanket Redesign Theorem**:
+Certifies:
+1. Self-sufficient loops ($\mathrm{TBR}_{\mathrm{req}} \le \mathrm{TBR}_{\mathrm{blanket}}$) achieve
+   full compatibility $C_{\mathrm{breeder}} = 1$, while tritium-deficit loops
+   ($0 < \mathrm{TBR}_{\mathrm{blanket}} < \mathrm{TBR}_{\mathrm{req}}$) satisfy the exact
+   rational identity $1 / (1 + (\mathrm{TBR}_{\mathrm{req}} / \mathrm{TBR}_{\mathrm{blanket}} - 1))
+   = \mathrm{TBR}_{\mathrm{blanket}} / \mathrm{TBR}_{\mathrm{req}} \in (0, 1)$.
+2. At equal base score and synergy bonus, any breeder-compatible loop strictly outscores a
+   tritium-deficit loop.
+3. In Mode B (`Semi-Cat-D`), capturing a $2.45\text{ MeV}$ D–D neutron in Zone 1 $^6\mathrm{Li}$
+   ($Q = 4.784\text{ MeV}$) multiplies neutron thermal energy by $> 2.95\times$ while breeding
+   tritium for the $^3\mathrm{He}$ decay-bank. -/
+@[blueprint "thm:signals-nuclear-breeder-compatibility-and-trimode"
+  (title := "Tritium breeder compatibility scoring and Tri-Mode blanket exothermic multiplication")
+  (statement := /-- Certifies $C_{\mathrm{breeder}} = 1$ for self-sufficient loops vs.
+    $\mathrm{TBR}_{\mathrm{blanket}}/\mathrm{TBR}_{\mathrm{req}} < 1$ for tritium-deficit loops,
+    strict score dominance, and $> 2.95\times$ exothermic energy multiplication for $2.45\text{ MeV}$
+    D–D neutrons in $^6\mathrm{Li}$. -/)]
+theorem breeder_compatibility_and_tri_mode_redesign_identities
+    (baseScore synergyBonus tbrBlanket tbrReqDeficit : ℝ)
+    (hBase : 0 < baseScore) (hSyn : 0 ≤ synergyBonus)
+    (hBlanket : 0 < tbrBlanket) (hDeficit : tbrBlanket < tbrReqDeficit) :
+    breederCompatibilityFactor tbrBlanket tbrBlanket = 1 ∧
+      breederCompatibilityFactor tbrReqDeficit tbrBlanket = tbrBlanket / tbrReqDeficit ∧
+      1 / (1 + (tbrReqDeficit / tbrBlanket - 1)) = tbrBlanket / tbrReqDeficit ∧
+      breederCompatibilityFactor tbrReqDeficit tbrBlanket < 1 ∧
+      breederCompatibleLoopScore baseScore
+          (breederCompatibilityFactor tbrReqDeficit tbrBlanket) synergyBonus <
+        breederCompatibleLoopScore baseScore
+          (breederCompatibilityFactor tbrBlanket tbrBlanket) synergyBonus ∧
+      (295 / 100 : ℝ) < exothermicNeutronEnergyMultiplier (245 / 100) (4784 / 1000) := by
+  have hReqPos : 0 < tbrReqDeficit := by linarith
+  have hNotLe : ¬ (tbrReqDeficit ≤ tbrBlanket) := not_le.mpr hDeficit
+  have hFracLt1 : tbrBlanket / tbrReqDeficit < 1 := (div_lt_one hReqPos).mpr hDeficit
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold breederCompatibilityFactor; simp
+  · unfold breederCompatibilityFactor; simp [hNotLe]
+  · have hBne : tbrBlanket ≠ 0 := ne_of_gt hBlanket
+    have hRne : tbrReqDeficit ≠ 0 := ne_of_gt hReqPos
+    field_simp [hBne, hRne]
+    ring
+  · unfold breederCompatibilityFactor; simp [hNotLe, hFracLt1]
+  · unfold breederCompatibleLoopScore breederCompatibilityFactor
+    simp only [le_refl, ↓reduceIte, hNotLe]
+    have hFactor : 0 < baseScore * (1 + synergyBonus) := mul_pos hBase (by linarith)
+    nlinarith
+  · unfold exothermicNeutronEnergyMultiplier; norm_num
+
 end
 
 end Signals.NuclearFusion

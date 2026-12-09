@@ -10730,6 +10730,13 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact h.1
 
+example :
+    Signals.NuclearFusion.breederCompatibilityFactor (115 / 100) (115 / 100) = 1 ∧
+      (295 / 100 : ℝ) < Signals.NuclearFusion.exothermicNeutronEnergyMultiplier (245 / 100) (4784 / 1000) := by
+  have h := Signals.NuclearFusion.breeder_compatibility_and_tri_mode_redesign_identities
+    1 (1 / 5) (115 / 100) (3 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.2⟩
+
 end NuclearFusionTests
 
 end SignalsTests
