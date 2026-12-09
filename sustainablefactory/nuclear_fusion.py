@@ -175,9 +175,16 @@ def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
         {e1_s: sp.Rational(85, 100), e2_s: sp.Rational(22, 100), eth_s: sp.Rational(45, 100)}
     )
     split_bus_red = (1 - sp.Rational(70, 100) ** 2) / (1 - sp.Rational(98, 100) ** 2)
+    eta_grid_num = (
+        sp.Rational(85, 100) * sp.Rational(985, 1000) * sp.Rational(945, 1000) * sp.Rational(985, 1000)
+        + sp.Rational(15, 100) * sp.Rational(22, 100) * sp.Rational(97, 100) * sp.Rational(985, 1000)
+        + sp.Rational(15, 100) * sp.Rational(78, 100) * sp.Rational(45, 100)
+    )
     cascaded_recovery_ok = (
         casc_id == 0
         and casc_num == sp.Rational(93565, 100000)
+        and sp.Rational(85, 100) < eta_grid_num
+        and eta_grid_num < casc_num
         and split_bus_red == sp.Rational(5100, 396)
         and split_bus_red > 12
     )

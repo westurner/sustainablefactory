@@ -836,6 +836,9 @@ pub struct CascadedRecoveryLoopAudit {
     pub wide_swing_capacitance_f: f64,
     pub wide_swing_bank_mass_kg: f64,
     pub split_bus_mass_reduction_factor: f64,
+    /// Grid-net AC power after rectifier (98.5%), OmniKinetic buffer (94.5%), MPPT (97%), and PWM inverter (98.5%) losses.
+    pub grid_net_power_mw: f64,
+    pub grid_net_efficiency: f64,
 }
 
 /// Audit the physically consistent (zero double-counting) 4-stage cascaded recovery loop
@@ -868,6 +871,11 @@ pub fn audit_cascaded_recovery_loop() -> CascadedRecoveryLoopAudit {
     let wide_mass_kg = (0.5 * c_wide * v_max * v_max) / 72_000.0;
     let reduction = tight_mass_kg / wide_mass_kg;
 
+    // Power-electronics conditioning losses: Stage 1 (rect 0.985 * buf 0.945 * inv 0.985),
+    // Stage 2 (MPPT 0.97 * inv 0.985), Stage 3 sCO2 synchronous generator direct AC.
+    let grid_net_power_mw = p1 * (0.985 * 0.945 * 0.985) + p2 * (0.97 * 0.985) + p3;
+    let grid_net_efficiency = grid_net_power_mw / p_core_mw;
+
     CascadedRecoveryLoopAudit {
         core_charged_power_mw: p_core_mw,
         stage1_inductive_mw: p1,
@@ -882,6 +890,8 @@ pub fn audit_cascaded_recovery_loop() -> CascadedRecoveryLoopAudit {
         wide_swing_capacitance_f: c_wide,
         wide_swing_bank_mass_kg: wide_mass_kg,
         split_bus_mass_reduction_factor: reduction,
+        grid_net_power_mw,
+        grid_net_efficiency,
     }
 }
 
@@ -1021,6 +1031,17 @@ mod tests {
         assert!(has_tt_2li6, "missing T-T + 2*6Li(n,a)T catalytic loop");
         assert!(has_semi_cat_d, "missing Semi-Cat-D (D-D(n) + D-He3) loop");
         assert!(has_p_li6_cat, "missing proton-catalyzed 6Li loop");
+        // Verify Tri-Mode assignment & TBR compatibility
+        let dt_li6 = loops
+            .iter()
+            .find(|lp| lp.reaction_counts == vec![("D-T", 1), ("6Li(n,a)T", 1)])
+            .unwrap();
+        assert!(dt_li6.recommended_breeder_mode.starts_with("Mode A"));
+        assert!((dt_li6.tbr_required - 1.0).abs() < 1e-12);
+        assert_eq!(dt_li6.breeder_compatibility, 1.0);
+        let top_aneu = loops.iter().find(|lp| lp.fn_effective == 0.0).unwrap();
+        assert_eq!(top_aneu.reaction_counts, vec![("D-He3", 1), ("p-Li6", 1)]);
+        assert!(top_aneu.recommended_breeder_mode.starts_with("Mode C"));
     }
 
     #[test]
@@ -1032,8 +1053,9 @@ mod tests {
             + rep.stage3_sco2_brayton_mw
             + rep.rejected_waste_heat_mw;
         assert!((sum_mw - rep.core_charged_power_mw).abs() < 1e-10);
-        // Cascaded efficiency = 1 - 0.15 * 0.78 * 0.55 = 0.93565
+        // Cascaded gross efficiency = 0.93565; grid-net after conditioning losses ≈ 0.8635 < gross
         assert!((rep.total_cascaded_efficiency - 0.93565).abs() < 1e-12);
+        assert!(rep.grid_net_efficiency > 0.85 && rep.grid_net_efficiency < rep.total_cascaded_efficiency);
         assert!(0.45 < rep.sco2_carnot_ceiling);
         // Tight ripple (2%) requires ~12.92 F (~8,972 kg); active split-bus wide swing (30%) cuts by 12.88x (~1.003 F, ~697 kg)
         assert!((rep.tight_ripple_capacitance_f - 12.92).abs() < 0.01);

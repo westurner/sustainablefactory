@@ -2905,6 +2905,8 @@ fn py_audit_cascaded_recovery_loop<'py>(py: Python<'py>) -> PyResult<Bound<'py, 
         "split_bus_mass_reduction_factor",
         rep.split_bus_mass_reduction_factor,
     )?;
+    d.set_item("grid_net_power_mw", rep.grid_net_power_mw)?;
+    d.set_item("grid_net_efficiency", rep.grid_net_efficiency)?;
     Ok(d)
 }
 

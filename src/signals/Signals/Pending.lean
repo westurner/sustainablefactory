@@ -12345,8 +12345,10 @@ structure AppliedFusionBreederPendingBoundary where
   dVitrimerPermeationAndHealingMeasured : Prop
   /-- Open OmniKinetic $\mathrm{Al}^{3+}$ cycle-life & ZnO SIL-3 gate. -/
   omnikineticCycleLifeVerified : Prop
+  /-- Open Diamond/BZO alphavoltaic radiation-damage lifetime & D-LDCF helium-blistering gate. -/
+  alphavoltaicAndLdcfErosionMeasured : Prop
 
-/-- Predicate asserting all seven applied FRC fusion and VA-CNT tritium-breeder gates are closed. -/
+/-- Predicate asserting all eight applied FRC fusion, cascaded recovery, and VA-CNT tritium-breeder gates are closed. -/
 def AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed
     (b : AppliedFusionBreederPendingBoundary) : Prop :=
   b.frcConfinementAndStabilityMeasured ∧
@@ -12355,7 +12357,8 @@ def AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed
     b.neutronicsTbrValidated ∧
     b.vacntRadiationLifetimeMeasured ∧
     b.dVitrimerPermeationAndHealingMeasured ∧
-    b.omnikineticCycleLifeVerified
+    b.omnikineticCycleLifeVerified ∧
+    b.alphavoltaicAndLdcfErosionMeasured
 
 /-- Certifies that any applied FRC fusion and VA-CNT breeder record preserves passive inductive
 recovery ($\eta_{\mathrm{rec}} \le 1$), net tritium self-sufficiency ($\mathrm{TBR} > 1$),
@@ -12370,7 +12373,7 @@ theorem applied_fusion_breeder_pending_bounds
     b.fe16n2TempBelowDecomposition⟩
 
 /-- Falsifiability of `AppliedFusionBreederPendingBoundary`: refuting any single one of the
-seven experimental, neutronics, or materials gates rules out `allFusionBreederGatesClosed`. -/
+eight experimental, neutronics, or materials gates rules out `allFusionBreederGatesClosed`. -/
 theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_any_refuted
     (b : AppliedFusionBreederPendingBoundary)
     (h_refuted : ¬ b.frcConfinementAndStabilityMeasured ∨
@@ -12379,11 +12382,12 @@ theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_a
       ¬ b.neutronicsTbrValidated ∨
       ¬ b.vacntRadiationLifetimeMeasured ∨
       ¬ b.dVitrimerPermeationAndHealingMeasured ∨
-      ¬ b.omnikineticCycleLifeVerified) :
+      ¬ b.omnikineticCycleLifeVerified ∨
+      ¬ b.alphavoltaicAndLdcfErosionMeasured) :
     ¬ b.allFusionBreederGatesClosed := by
   intro h_closed
-  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6, h7⟩
-  rcases h_refuted with hr | hr | hr | hr | hr | hr | hr
+  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
+  rcases h_refuted with hr | hr | hr | hr | hr | hr | hr | hr
   · exact hr h1
   · exact hr h2
   · exact hr h3
@@ -12391,5 +12395,6 @@ theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_a
   · exact hr h5
   · exact hr h6
   · exact hr h7
+  · exact hr h8
 
 end Signals.Pending

@@ -916,6 +916,40 @@ theorem cascaded_recovery_loop_and_split_bus_identities
   · unfold carnotThermalCeiling; norm_num
   · unfold splitBusCapacitanceReduction; norm_num
 
+/-- Grid-net cascaded efficiency after deducting power-electronics conditioning efficiencies
+($\eta_{\mathrm{cond},1} = \eta_{\mathrm{rect}}\eta_{\mathrm{buf}}\eta_{\mathrm{inv}} \in (0, 1)$
+on Stage 1 pulsed AC and $\eta_{\mathrm{cond},2} = \eta_{\mathrm{mppt}}\eta_{\mathrm{inv}} \in (0, 1)$
+on Stage 2 alphavoltaic DC, with Stage 3 $\mathrm{sCO}_2$ synchronous AC direct to grid). -/
+def gridNetCascadedEfficiency (eta1 eta2 etaTh etaCond1 etaCond2 : ℝ) : ℝ :=
+  eta1 * etaCond1 + (1 - eta1) * eta2 * etaCond2 + (1 - eta1) * (1 - eta2) * etaTh
+
+/-- **Grid-Net Conditioning Loss Bound Theorem**:
+Proves that any non-ideal power-electronics conditioning chain ($0 < \eta_{\mathrm{cond},1}, \eta_{\mathrm{cond},2} < 1$)
+strictly reduces net grid-delivered efficiency below gross cascaded stage extraction:
+`gridNetCascadedEfficiency < cascadedThreeStageEfficiency < 1`. -/
+@[blueprint "thm:signals-nuclear-grid-net-conditioning-bound"
+  (title := "Strict grid-net efficiency bound under non-ideal power-electronics conditioning")
+  (statement := /-- Certifies $\eta_{\mathrm{grid}} < \eta_{\mathrm{cascade}} < 1$ whenever
+    rectifier/buffer/inverter conditioning efficiencies lie strictly in $(0, 1)$. -/)]
+theorem grid_net_cascaded_efficiency_lt_gross
+    (eta1 eta2 etaTh etaCond1 etaCond2 : ℝ)
+    (h10 : 0 < eta1) (h11 : eta1 < 1)
+    (h20 : 0 < eta2) (h21 : eta2 < 1)
+    (ht0 : 0 < etaTh) (ht1 : etaTh < 1)
+    (hc1 : etaCond1 < 1) (hc2 : etaCond2 < 1) :
+    gridNetCascadedEfficiency eta1 eta2 etaTh etaCond1 etaCond2 <
+        cascadedThreeStageEfficiency eta1 eta2 etaTh ∧
+      cascadedThreeStageEfficiency eta1 eta2 etaTh < 1 := by
+  have hBase := cascaded_recovery_loop_and_split_bus_identities eta1 eta2 etaTh h10 h11 h20 h21 ht0 ht1
+  refine ⟨?_, hBase.2.2.1⟩
+  unfold gridNetCascadedEfficiency cascadedThreeStageEfficiency
+  have hRem1 : 0 < 1 - eta1 := by linarith
+  have h1lt : eta1 * etaCond1 < eta1 := by nlinarith
+  have h2lt : (1 - eta1) * eta2 * etaCond2 < (1 - eta1) * eta2 := by
+    have hPos : 0 < (1 - eta1) * eta2 := mul_pos hRem1 h20
+    nlinarith
+  linarith
+
 end
 
 end Signals.NuclearFusion
