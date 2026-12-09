@@ -35,6 +35,7 @@ pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
 pub mod time_crystals;
+pub mod welding_3d;
 pub mod yang_mills_higgs_cpt;
 
 #[cfg(feature = "python")]
@@ -3022,6 +3023,43 @@ fn py_audit_magnetics_maxwell_twistor_photoelectric<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_simulate_welding_3d<'py>(
+    py: Python<'py>,
+    method: &str,
+    model: &str,
+    material: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let m = match method {
+        "stick" => welding_3d::WeldingMethod::TraditionalStickArc,
+        "mig" => welding_3d::WeldingMethod::TraditionalMig,
+        "vitrimer" => welding_3d::WeldingMethod::FusionInductionVitrimer,
+        "al_sc" => welding_3d::WeldingMethod::FusionInductionAlScSplice,
+        _ => welding_3d::WeldingMethod::FusionInductionFuseRingSteel,
+    };
+    let hm = match model {
+        "fourier" => welding_3d::WeldHeatModel::ParabolicFourier,
+        _ => welding_3d::WeldHeatModel::HyperbolicCattaneoGddfTem,
+    };
+    let mat = match material {
+        "vitrimer" => welding_3d::WeldMaterialProps::d_vitrimer_cermet(),
+        "al_sc" => welding_3d::WeldMaterialProps::al_sc_conductor(),
+        _ => welding_3d::WeldMaterialProps::hadfield_steel(),
+    };
+    let rep = welding_3d::simulate_3d_welding_joint(m, hm, mat, 300.0);
+    let d = PyDict::new(py);
+    d.set_item("peak_seam_temp_k", rep.peak_seam_temp_k)?;
+    d.set_item("weld_fusion_achieved", rep.weld_fusion_achieved)?;
+    d.set_item("haz_half_width_mm", rep.haz_half_width_mm)?;
+    d.set_item("seam_kapitza_drop_k", rep.seam_kapitza_drop_k)?;
+    d.set_item("cattaneo_wave_speed_m_s", rep.cattaneo_wave_speed_m_s)?;
+    d.set_item("grid_peak_temp_k", rep.grid_peak_temp_k)?;
+    d.set_item("total_splat_energy_j", rep.total_splat_energy_j)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3173,6 +3211,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_magnetics_maxwell_twistor_photoelectric,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_welding_3d, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

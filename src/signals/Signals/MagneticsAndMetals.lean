@@ -566,6 +566,62 @@ theorem induction_welding_percolation_monotonicity
   refine ⟨mul_pos hSig (Real.rpow_pos_of_pos hd1 tExp), ?_⟩
   exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow hd1.le hdLt ht) hSig
 
+/-! ## Section 12: 3D Welding Heat Models (Fourier vs. Cattaneo–Vernotte / `G-DDF-TEM`, `G-TBC` Seam Jump, & Normed Thermal Tensor Gaussian Splats) -/
+
+/-- Variance $\sigma^2(t) = \sigma_0^2 + 2 \alpha_{\mathrm{th}} t$ of a 3D Normed Thermal Tensor
+Gaussian Splat evolving under parabolic Fourier heat diffusion. -/
+def fourierThermalSplatVariance (sigma0Sq alphaTh t : ℝ) : ℝ :=
+  sigma0Sq + 2 * alphaTh * t
+
+/-- Squared hyperbolic Cattaneo–Vernotte / `G-DDF-TEM` second-sound thermal wave speed
+$c_{\mathrm{th}}^2 = \alpha_{\mathrm{th}} / \tau_0$. -/
+def cattaneoThermalWaveSpeedSq (alphaTh tau0 : ℝ) : ℝ :=
+  alphaTh / tau0
+
+/-- Kapitza / `G-TBC` interfacial temperature jump $\Delta T_{\mathrm{seam}} = q / G_{\mathrm{TBC}}$
+across a two-body weld seam. -/
+def weldSeamKapitzaTempDrop (qFlux gTbc : ℝ) : ℝ :=
+  qFlux / gTbc
+
+/-- **3D Welding Heat Models & Normed Thermal Splat Theorem**:
+Certifies:
+1. For any positive initial variance $\sigma_0^2 > 0$, thermal diffusivity $\alpha_{\mathrm{th}} > 0$,
+   and time $t > 0$, the 3D thermal Gaussian splat variance strictly grows ($\sigma_0^2 < \sigma^2(t)$).
+2. **Induction vs. Traditional Arc/MIG HAZ Confinement:** Shorter dwell time ($\tau_{\mathrm{ind}} < \tau_{\mathrm{arc}}$)
+   with tighter or equal skin-depth focus ($\sigma_{0,\mathrm{ind}}^2 \le \sigma_{0,\mathrm{arc}}^2$)
+   produces a strictly narrower Heat-Affected Zone (`fourierThermalSplatVariance ... < ...`).
+3. **Hyperbolic `G-DDF-TEM` Second-Sound Speed:** $c_{\mathrm{th}}^2 = \alpha_{\mathrm{th}} / \tau_0 > 0$
+   is finite and strictly positive for $\alpha_{\mathrm{th}}, \tau_0 > 0$.
+4. **`G-TBC` $1.48\times$ `TiC` Seam-Jump Reduction:** Boosting interfacial conductance by
+   `gtbcCuTiCDiamondRatio = 1.48` strictly reduces the Kapitza temperature drop across the weld seam. -/
+@[blueprint "thm:signals-metals-3d-welding-heat-and-splat"
+  (title := "3D welding Fourier/Cattaneo heat transport, induction HAZ reduction, and G-TBC seam jump")
+  (statement := /-- Certifies strict thermal splat variance growth, strict HAZ width reduction
+    for fusion induction welding vs. traditional arc welding, finite Cattaneo wave speed
+    $\alpha_{\mathrm{th}}/\tau_0 > 0$, and $1.48\times$ `G-TBC` Kapitza seam-jump reduction. -/)]
+theorem welding_3d_heat_fourier_cattaneo_gtbc_and_splat_identities
+    (sigIndSq sigArcSq alphaTh tauInd tauArc tau0 qFlux gTbc : ℝ)
+    (hSigInd : 0 < sigIndSq) (hSigLe : sigIndSq ≤ sigArcSq)
+    (hAlpha : 0 < alphaTh) (hTauInd : 0 < tauInd) (hTauLt : tauInd < tauArc)
+    (hTau0 : 0 < tau0) (hQ : 0 < qFlux) (hG : 0 < gTbc) :
+    sigIndSq < fourierThermalSplatVariance sigIndSq alphaTh tauInd ∧
+      fourierThermalSplatVariance sigIndSq alphaTh tauInd <
+        fourierThermalSplatVariance sigArcSq alphaTh tauArc ∧
+      0 < cattaneoThermalWaveSpeedSq alphaTh tau0 ∧
+      weldSeamKapitzaTempDrop qFlux (gtbcCuTiCDiamondRatio * gTbc) <
+        weldSeamKapitzaTempDrop qFlux gTbc := by
+  have _ := hSigInd
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold fourierThermalSplatVariance
+    nlinarith [mul_pos hAlpha hTauInd]
+  · unfold fourierThermalSplatVariance
+    nlinarith
+  · unfold cattaneoThermalWaveSpeedSq
+    exact div_pos hAlpha hTau0
+  · unfold weldSeamKapitzaTempDrop gtbcCuTiCDiamondRatio
+    have hGLt : gTbc < (1.48 : ℝ) * gTbc := by linarith
+    exact div_lt_div_of_pos_left hQ hG hGLt
+
 end
 
 end Signals.MagneticsAndMetals

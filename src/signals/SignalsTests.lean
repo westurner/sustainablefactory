@@ -10813,6 +10813,16 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨h.2.2.1, h.2.2.2.2.2.1⟩
 
+example :
+    Signals.MagneticsAndMetals.fourierThermalSplatVariance 1 1 1 <
+      Signals.MagneticsAndMetals.fourierThermalSplatVariance 2 1 5 ∧
+      0 < Signals.MagneticsAndMetals.cattaneoThermalWaveSpeedSq 1 (1 / 1000) := by
+  have h := Signals.MagneticsAndMetals.welding_3d_heat_fourier_cattaneo_gtbc_and_splat_identities
+    1 2 1 1 5 (1 / 1000) 100 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1⟩
+
 end MagneticsAndMetalsTests
 
 end SignalsTests
