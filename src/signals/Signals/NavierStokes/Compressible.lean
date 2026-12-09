@@ -44,10 +44,12 @@ framework:
 /-! ### Section 1: 3D Compressible Viscous Stress Tensor & Dissipation Positivity -/
 
 /-- Lamé second viscosity `λ = ζ - (2/3) μ` in terms of bulk viscosity `ζ` and shear viscosity `μ`. -/
+@[blueprint "def:navierstokes-compressible-lamesecondviscosity" (title := "navierstokes-compressible: lameSecondViscosity")]
 noncomputable def lameSecondViscosity (μ ζ : ℝ) : ℝ := ζ - (2 / 3) * μ
 
 /-- 3D compressible viscous dissipation rate `Φ_visc = τ_{ij} S_{ij}` for symmetric strain-rate
 components `(s11, s22, s33, s12, s13, s23)`, shear viscosity `μ`, and bulk viscosity `ζ`. -/
+@[blueprint "def:navierstokes-compressible-compressibleviscousdissipation" (title := "navierstokes-compressible: compressibleViscousDissipation")]
 noncomputable def compressibleViscousDissipation
     (μ ζ s11 s22 s33 s12 s13 s23 : ℝ) : ℝ :=
   let divV := s11 + s22 + s33
@@ -87,18 +89,22 @@ theorem compressible_viscous_dissipation_nonneg
 
 /-- Bohmian quantum potential `Q = -(ℏ² / (4 m)) (ρ_xx / ρ - ρ_x² / (2 ρ²))` expressed directly
 in terms of density `ρ` and its derivatives `(ρ_x, ρ_xx)`. -/
+@[blueprint "def:navierstokes-compressible-bohmquantumpotential1d" (title := "navierstokes-compressible: bohmQuantumPotential1D")]
 noncomputable def bohmQuantumPotential1D (ℏ m ρ ρ_x ρ_xx : ℝ) : ℝ :=
   -(ℏ ^ 2 / (4 * m)) * (ρ_xx / ρ - ρ_x ^ 2 / (2 * ρ ^ 2))
 
 /-- Spatial gradient `∂_x Q` of the 1D Bohmian quantum potential. -/
+@[blueprint "def:navierstokes-compressible-bohmquantumpotentialgrad1d" (title := "navierstokes-compressible: bohmQuantumPotentialGrad1D")]
 noncomputable def bohmQuantumPotentialGrad1D (ℏ m ρ ρ_x ρ_xx ρ_xxx : ℝ) : ℝ :=
   -(ℏ ^ 2 / (4 * m)) * (ρ_xxx / ρ - 2 * ρ_x * ρ_xx / ρ ^ 2 + ρ_x ^ 3 / ρ ^ 3)
 
 /-- 1D Korteweg capillary stress tensor component `K_{xx} = (ℏ² / (4 m²)) (ρ_xx - ρ_x² / ρ)`. -/
+@[blueprint "def:navierstokes-compressible-kortewegstress1d" (title := "navierstokes-compressible: kortewegStress1D")]
 noncomputable def kortewegStress1D (ℏ m ρ ρ_x ρ_xx : ℝ) : ℝ :=
   (ℏ ^ 2 / (4 * m ^ 2)) * (ρ_xx - ρ_x ^ 2 / ρ)
 
 /-- Spatial divergence `∂_x K_{xx}` of the 1D Korteweg capillary stress tensor. -/
+@[blueprint "def:navierstokes-compressible-kortewegstressdiv1d" (title := "navierstokes-compressible: kortewegStressDiv1D")]
 noncomputable def kortewegStressDiv1D (ℏ m ρ ρ_x ρ_xx ρ_xxx : ℝ) : ℝ :=
   (ℏ ^ 2 / (4 * m ^ 2)) * (ρ_xxx - 2 * ρ_x * ρ_xx / ρ + ρ_x ^ 3 / ρ ^ 2)
 
@@ -160,9 +166,11 @@ theorem korteweg_stress_div_eq_quantum_force_calculus
 /-! ### Section 3: Bresch–Desjardins (BD) Dual-Schubert Velocity & QFIM Equivalence -/
 
 /-- Forward Bresch–Desjardins effective velocity `v_+ = v + ν (ρ_x / ρ)`. -/
+@[blueprint "def:navierstokes-compressible-bdvelocityplus" (title := "navierstokes-compressible: bdVelocityPlus")]
 noncomputable def bdVelocityPlus (v ν ρ ρ_x : ℝ) : ℝ := v + ν * (ρ_x / ρ)
 
 /-- Backward (dual) Bresch–Desjardins effective velocity `v_- = v - ν (ρ_x / ρ)`. -/
+@[blueprint "def:navierstokes-compressible-bdvelocityminus" (title := "navierstokes-compressible: bdVelocityMinus")]
 noncomputable def bdVelocityMinus (v ν ρ ρ_x : ℝ) : ℝ := v - ν * (ρ_x / ρ)
 
 /-- **Theorem 3.1 (Bresch–Desjardins Dual-Schubert Kinetic+Fisher Split & Three-Channel QFIM Bridge):**
@@ -219,6 +227,7 @@ theorem coleHopf_heat_implies_viscous_burgers
   field_simp [hτ]; ring
 
 /-- Moving 1D viscous Burgers shock wave `v(x, t) = c - a tanh((a / (2 ν))(x - c t))`. -/
+@[blueprint "def:navierstokes-compressible-burgerstanhshock" (title := "navierstokes-compressible: burgersTanhShock")]
 noncomputable def burgersTanhShock (c a ν x t : ℝ) : ℝ :=
   c - a * Real.tanh ((a / (2 * ν)) * (x - c * t))
 
@@ -292,10 +301,12 @@ theorem burgers_tanh_shock_solves_pde
 /-! ### Section 5: Linearized Compressible Stokes Acoustic Dispersion & Attenuation -/
 
 /-- Diffusivity of sound `δ = (4/3) ν + ζ / ρ₀` for a compressible Newtonian fluid. -/
+@[blueprint "def:navierstokes-compressible-stokessounddiffusivity" (title := "navierstokes-compressible: stokesSoundDiffusivity")]
 noncomputable def stokesSoundDiffusivity (ν ζ ρ₀ : ℝ) : ℝ :=
   (4 / 3 : ℝ) * ν + ζ / ρ₀
 
 /-- Underdamped complex acoustic frequency `ω₊(k) = √(c_s² k² - δ² k⁴ / 4) - i (δ k² / 2)`. -/
+@[blueprint "def:navierstokes-compressible-stokesacousticomega" (title := "navierstokes-compressible: stokesAcousticOmega")]
 noncomputable def stokesAcousticOmega (c_s δ k : ℝ) : ℂ :=
   ((Real.sqrt (c_s ^ 2 * k ^ 2 - δ ^ 2 * k ^ 4 / 4) : ℝ) : ℂ) -
     ((δ * k ^ 2 / 2 : ℝ) : ℂ) * Complex.I
@@ -347,6 +358,7 @@ theorem stokes_acoustic_attenuation_dispersion
 
 /-- Underdamped complex acoustic-capillary frequency for compressible Navier–Stokes–Korteweg (NSK):
 `ω₊(k) = √(c_s² k² + κ_K k⁴ - δ² k⁴ / 4) - i (δ k² / 2)`. -/
+@[blueprint "def:navierstokes-compressible-bogoliubovstokesomega" (title := "navierstokes-compressible: bogoliubovStokesOmega")]
 noncomputable def bogoliubovStokesOmega (c_s κ_K δ k : ℝ) : ℂ :=
   ((Real.sqrt (c_s ^ 2 * k ^ 2 + κ_K * k ^ 4 - δ ^ 2 * k ^ 4 / 4) : ℝ) : ℂ) -
     ((δ * k ^ 2 / 2 : ℝ) : ℂ) * Complex.I

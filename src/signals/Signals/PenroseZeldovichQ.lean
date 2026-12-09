@@ -21,24 +21,29 @@ Formalizes the exact boundary between:
    strictly increases $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}}(Q_{\mathrm{plasma}} + 1) - 1$. -/
 
 /-- Unloaded helical OAM stator resonator quality factor $Q_0 = \omega L / R_{\mathrm{loss}}$. -/
+@[blueprint "def:penrosezeldovichq-statorunloadedq" (title := "penrosezeldovichq: statorUnloadedQ")]
 def statorUnloadedQ (omega indL rLoss : ℝ) : ℝ :=
   omega * indL / rLoss
 
 /-- Braidotti et al. (2024) Zel'dovich induced electromagnetic resistance
 $R_{\mathrm{ind}} = R_0 (\omega - m \Omega) / \omega$ (negative when $\omega < m \Omega$). -/
+@[blueprint "def:penrosezeldovichq-zeldovichinducedresistance" (title := "penrosezeldovichq: zeldovichInducedResistance")]
 def zeldovichInducedResistance (r0 omega mMode bigOmega : ℝ) : ℝ :=
   r0 * (omega - mMode * bigOmega) / omega
 
 /-- Effective resonator quality factor under Zel'dovich rotational coupling:
 $Q_{\mathrm{eff}} = \omega L / (R_{\mathrm{loss}} + R_{\mathrm{ind}})$. -/
+@[blueprint "def:penrosezeldovichq-statoreffectiveq" (title := "penrosezeldovichq: statorEffectiveQ")]
 def statorEffectiveQ (omega indL rLoss rInd : ℝ) : ℝ :=
   omega * indL / (rLoss + rInd)
 
 /-- Loaded extraction quality factor $Q_L = \omega L / (R_{\mathrm{loss}} + R_{\mathrm{load}})$. -/
+@[blueprint "def:penrosezeldovichq-statorloadedq" (title := "penrosezeldovichq: statorLoadedQ")]
 def statorLoadedQ (omega indL rLoss rLoad : ℝ) : ℝ :=
   omega * indL / (rLoss + rLoad)
 
 /-- Engineering energy gain $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}} (Q_{\mathrm{plasma}} + 1) - 1$. -/
+@[blueprint "def:penrosezeldovichq-designengineeringq" (title := "penrosezeldovichq: designEngineeringQ")]
 def designEngineeringQ (etaGrid qPlasma : ℝ) : ℝ :=
   etaGrid * (qPlasma + 1) - 1
 
@@ -87,25 +92,30 @@ theorem penrose_zeldovich_q_factor_model_identities
 
 /-- Maximum steady-state matched load resistance $R_{\mathrm{load,max}} = (-R_{\mathrm{ind}}) - R_{\mathrm{loss}}$
 for a self-excited Zel'dovich superradiant stator ($R_{\mathrm{ind}} < -R_{\mathrm{loss}}$). -/
+@[blueprint "def:penrosezeldovichq-zeldovichmatchedloadmax" (title := "penrosezeldovichq: zeldovichMatchedLoadMax")]
 def zeldovichMatchedLoadMax (rLoss rInd : ℝ) : ℝ :=
   -rInd - rLoss
 
 /-- Steady-state electrical extraction efficiency at the matched Zel'dovich load:
 $\eta_{\mathrm{elec}} = R_{\mathrm{load,max}} / (R_{\mathrm{loss}} + R_{\mathrm{load,max}}) = 1 - R_{\mathrm{loss}} / (-R_{\mathrm{ind}})$. -/
+@[blueprint "def:penrosezeldovichq-zeldovichmatchedelecefficiency" (title := "penrosezeldovichq: zeldovichMatchedElecEfficiency")]
 def zeldovichMatchedElecEfficiency (rLoss rInd : ℝ) : ℝ :=
   (-rInd - rLoss) / (-rInd)
 
 /-- Extremal Kerr ($a_* = 1$) Penrose total rotational energy extraction ceiling
 $\eta_{\max}^{\mathrm{Kerr}} = 1 - 1 / \sqrt{2} \approx 29.289\%$ (Christodoulou 1970). -/
+@[blueprint "def:penrosezeldovichq-kerrextremalpenroseceiling" (title := "penrosezeldovichq: kerrExtremalPenroseCeiling")]
 def kerrExtremalPenroseCeiling : ℝ :=
   1 - 1 / Real.sqrt 2
 
 /-- Single-split Bardeen–Press–Teukolsky (1972) Penrose efficiency $(\sqrt{2} - 1) / 2 \approx 20.711\%$. -/
+@[blueprint "def:penrosezeldovichq-kerrsinglesplitpenroseceiling" (title := "penrosezeldovichq: kerrSingleSplitPenroseCeiling")]
 def kerrSingleSplitPenroseCeiling : ℝ :=
   (Real.sqrt 2 - 1) / 2
 
 /-- Carnot refrigerator COP ceiling $T_c / (T_h - T_c)$ bounding any closed-loop conditional
 Landauer entropy-siphoning heat pump operating between cold sensor $T_c$ and hot reset bath $T_h > T_c$. -/
+@[blueprint "def:penrosezeldovichq-carnotrefrigeratorcopceiling" (title := "penrosezeldovichq: carnotRefrigeratorCopCeiling")]
 def carnotRefrigeratorCopCeiling (tCold tHot : ℝ) : ℝ :=
   tCold / (tHot - tCold)
 

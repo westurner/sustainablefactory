@@ -20,6 +20,7 @@ formalization candidate.
 /-- Finite metadata about a CSS stabilizer-code family.
 
 This is not a stabilizer group or a quantum code implementation. -/
+@[blueprint "def:layercodes-cssstabilizercode" (title := "layercodes: CSSStabilizerCode")]
 structure CSSStabilizerCode where
   physicalQubits : ℕ
   physicalQubits_positive : 0 < physicalQubits
@@ -38,6 +39,7 @@ The construction metadata makes its geometric and stabilizer constraints
 explicit. `optimalScalingClaimed` is a status flag supplied by the model and
 is not a theorem about every input code. This is not a Pauli, homology, or
 decoder implementation. -/
+@[blueprint "def:layercodes-layercodelift" (title := "layercodes: LayerCodeLift")]
 structure LayerCodeLift where
   input : CSSStabilizerCode
   layerCount : ℕ

@@ -13,12 +13,15 @@ noncomputable section
 /-! ### Exact Shadow-Normalization Identities -/
 
 /-- Normalized complex dimension associated with a parameter `s`, given by `Δ(s) = 2s`. -/
+@[blueprint "def:riemannspectral-riemannspectralnormalizeddimension" (title := "riemannspectral: riemannSpectralNormalizedDimension")]
 def riemannSpectralNormalizedDimension (s : ℂ) : ℂ := 2 * s
 
 /-- Shadow reflection on normalized dimensions, `Δ ↦ 2 - Δ`. -/
+@[blueprint "def:riemannspectral-riemannspectralshadowdimension" (title := "riemannspectral: riemannSpectralShadowDimension")]
 def riemannSpectralShadowDimension (dimension : ℂ) : ℂ := 2 - dimension
 
 /-- Parameter reflection corresponding to normalized-dimension shadow reflection. -/
+@[blueprint "def:riemannspectral-riemannspectralshadowparameter" (title := "riemannspectral: riemannSpectralShadowParameter")]
 def riemannSpectralShadowParameter (s : ℂ) : ℂ := 1 - s
 
 /-- The parameter shadow reflection is an involution. -/
@@ -108,7 +111,9 @@ theorem negative_transverse_stiffness_bifurcates_off_line
 
 /-- Two real roots `u± = (λ ± √(λ² - 4q)) / (2q)` of `q u² - λ u + 1 = 0` when
 a finite `(q + 1)`-regular graph violates the Ramanujan bound (`λ² > 4q`). -/
+@[blueprint "def:riemannspectral-ihararealrootplus" (title := "riemannspectral: iharaRealRootPlus")]
 def iharaRealRootPlus (q lam discSqrt : ℝ) : ℝ := (lam + discSqrt) / (2 * q)
+@[blueprint "def:riemannspectral-ihararealrootminus" (title := "riemannspectral: iharaRealRootMinus")]
 def iharaRealRootMinus (q lam discSqrt : ℝ) : ℝ := (lam - discSqrt) / (2 * q)
 
 /-- **Non-Ramanujan Off-Circle Splitting Theorem (Converse of Graph RH)**:
@@ -183,12 +188,14 @@ theorem ihara_non_ramanujan_splits_off_critical_circle
 /-! ### 3. Semi-Dirac Confinement, Slavnov/GUE Level Repulsion & Sato Hirota Identity -/
 
 /-- Anisotropic Semi-Dirac critical-strip model energy (massless along `γ`, quadratic along `σ`). -/
+@[blueprint "def:riemannspectral-semidiraccriticalstripenergy" (title := "riemannspectral: semiDiracCriticalStripEnergy")]
 def semiDiracCriticalStripEnergy
     (vF gamma gammaN invTwoMPerp conifoldThroat sigmaDev : ℝ) : ℝ :=
   (vF * (gamma - gammaN)) ^ 2 +
     (invTwoMPerp * sigmaDev ^ 2 + conifoldThroat) ^ 2 - conifoldThroat ^ 2
 
 /-- Transverse QFIM Hessian `∂²E / ∂σ² |_{σ=0} = 4 · (1 / 2m_⊥) · Δ_throat`. -/
+@[blueprint "def:riemannspectral-semidiractransverseqfimhessian" (title := "riemannspectral: semiDiracTransverseQfimHessian")]
 def semiDiracTransverseQfimHessian (invTwoMPerp conifoldThroat : ℝ) : ℝ :=
   4 * invTwoMPerp * conifoldThroat
 
@@ -210,6 +217,7 @@ theorem semi_dirac_transverse_hessian_pos
   linarith
 
 /-- `2 × 2` symmetric sine-kernel / Slavnov correlation determinant `1 - (1 - c δ² / 2)²`. -/
+@[blueprint "def:riemannspectral-guesinekernel2x2det" (title := "riemannspectral: gueSineKernel2x2Det")]
 def gueSineKernel2x2Det (c deltaU : ℝ) : ℝ :=
   let k12 := 1 - (c / 2) * deltaU ^ 2
   1 - k12 * k12
@@ -223,6 +231,7 @@ theorem slavnov_gue_2x2_quadratic_level_repulsion (c deltaU : ℝ) :
   constructor <;> ring
 
 /-- Wronskian Plücker minor `τ_{ij} = f_i f'_j - f_j f'_i` on the Sato Grassmannian. -/
+@[blueprint "def:riemannspectral-wronskianminor" (title := "riemannspectral: wronskianMinor")]
 def wronskianMinor (fi fj dfi dfj : ℝ) : ℝ :=
   fi * dfj - fj * dfi
 
@@ -240,9 +249,11 @@ theorem sato_hirota_bilinear_plucker_identity
 /-! ### 4. Jensen–Pólya Multiplicative Closure, Madelung–Bohm Split, Lehmer Witness & dBN Flow -/
 
 /-- Osmotic Fisher channel on the critical line: `J_osmotic(γ) = (Z'(γ))²`. -/
+@[blueprint "def:riemannspectral-jensenpolyaosmoticchannel" (title := "riemannspectral: jensenPolyaOsmoticChannel")]
 def jensenPolyaOsmoticChannel (z1 : ℝ) : ℝ := z1 ^ 2
 
 /-- Bohm quantum-curvature channel on the critical line: `J_bohm(γ) = -Z(γ) Z''(γ)`. -/
+@[blueprint "def:riemannspectral-jensenpolyabohmchannel" (title := "riemannspectral: jensenPolyaBohmChannel")]
 def jensenPolyaBohmChannel (z0 z2 : ℝ) : ℝ := -z0 * z2
 
 /-- Exact decomposition `J(γ) = J_osmotic(γ) + J_bohm(γ)` and extremum rescue:
@@ -304,6 +315,7 @@ theorem lehmer_pair_failure_destabilizes_and_splits
 under forward heat flow (`t > 0`): for `z₁ < z₂`, the zeros repel symmetrically with
 `dz₁/dt = -2 / (z₂ - z₁) < 0` and `dz₂/dt = +2 / (z₂ - z₁) > 0`, widening the gap at rate
 `4 / (z₂ - z₁) > 0`. -/
+@[blueprint "def:riemannspectral-dbntwozeroforwardseparationrate" (title := "riemannspectral: dbnTwoZeroForwardSeparationRate")]
 def dbnTwoZeroForwardSeparationRate (z1 z2 : ℝ) : ℝ :=
   (2 / (z2 - z1)) - (-2 / (z2 - z1))
 
@@ -320,6 +332,7 @@ theorem dbnTwoZeroForwardSeparationRate_pos (z1 z2 : ℝ) (h : z1 < z2) :
 
 /-- Squared modulus `|1 - 1 / ρ|² = ((Re ρ - 1)² + (Im ρ)²) / ((Re ρ)² + (Im ρ)²)`
 for `ρ = (1/2 + σ_dev) + i γ`. -/
+@[blueprint "def:riemannspectral-litransformmodulussq" (title := "riemannspectral: liTransformModulusSq")]
 def liTransformModulusSq (sigmaDev gamma : ℝ) : ℝ :=
   ((sigmaDev - 1 / 2) ^ 2 + gamma ^ 2) / ((sigmaDev + 1 / 2) ^ 2 + gamma ^ 2)
 
@@ -345,6 +358,7 @@ theorem liTransformModulusSq_eq_one_iff_critical_line
 
 /-- First Li coefficient contribution `Re(1 - (1 - 1/ρ)) + Re(1 - (1 - 1/ρ̄)) = 1 / (1/4 + γ²)`
 for a conjugate pair of critical-line zeros `1/2 ± i γ` is strictly positive. -/
+@[blueprint "def:riemannspectral-lifirstpaircontributioncriticalline" (title := "riemannspectral: liFirstPairContributionCriticalLine")]
 def liFirstPairContributionCriticalLine (gamma : ℝ) : ℝ :=
   1 / ((1 / 4 : ℝ) + gamma ^ 2)
 
@@ -383,6 +397,7 @@ theorem liTransformModulusSq_off_line_splits
 /-- **De Bruijn–Newman / Calogero–Moser 3-Zero Velocity Conservation**:
 Under `dz_k / dt = ∑_{j ≠ k} 2 / (z_j - z_k)`, the sum of velocities of any three
 distinct real zeros `z₁, z₂, z₃` vanishes identically (center-of-mass invariance). -/
+@[blueprint "def:riemannspectral-dbnthreezerovelocitysum" (title := "riemannspectral: dbnThreeZeroVelocitySum")]
 def dbnThreeZeroVelocitySum (z1 z2 z3 : ℝ) : ℝ :=
   (2 / (z2 - z1) + 2 / (z3 - z1)) +
     (2 / (z1 - z2) + 2 / (z3 - z2)) +
@@ -401,6 +416,7 @@ theorem dbnThreeZero_center_of_mass_conserved
 
 /-- `3 × 3` Vandermonde / Slavnov 3-body repulsion determinant
 `det [[1, u₁, u₁²], [1, u₂, u₂²], [1, u₃, u₃²]]`. -/
+@[blueprint "def:riemannspectral-vandermondedet3" (title := "riemannspectral: vandermondeDet3")]
 def vandermondeDet3 (u1 u2 u3 : ℝ) : ℝ :=
   (u2 * u3 ^ 2 - u3 * u2 ^ 2) - (u1 * u3 ^ 2 - u3 * u1 ^ 2) + (u1 * u2 ^ 2 - u2 * u1 ^ 2)
 
@@ -426,6 +442,7 @@ theorem vandermondeDet3_factorization_and_pos (u1 u2 u3 : ℝ) :
 /-- Characteristic polynomial `p(λ) = λ³ - λ² - 6λ + 2` of the `3 × 3` antisymmetric
 equitable quotient matrix `Q_anti = [[-1, 2, 0], [1, 0, 2], [0, 1, 2]]` of the
 14-vertex 3-regular connected barbell graph `G₁₄` (`q = 2`, Ramanujan bound `λ² ≤ 8`). -/
+@[blueprint "def:riemannspectral-nonramanujan14charpoly" (title := "riemannspectral: nonRamanujan14CharPoly")]
 def nonRamanujan14CharPoly (lam : ℝ) : ℝ :=
   lam ^ 3 - lam ^ 2 - 6 * lam + 2
 
@@ -529,6 +546,7 @@ theorem heawood_graph_ramanujan_critical_circle (lam : ℝ) (h_sq : lam ^ 2 = 2)
 
 /-- Exact discriminant `Δ₃ = 18abcd - 4b³d + b²c² - 4ac³ - 27a²d²` of a cubic polynomial
 `a X³ + b X² + c X + d` (including degree-3 Jensen polynomials `J^{3,n}(X)`). -/
+@[blueprint "def:riemannspectral-jensencubicdiscriminant" (title := "riemannspectral: jensenCubicDiscriminant")]
 def jensenCubicDiscriminant (a b c d : ℝ) : ℝ :=
   18 * a * b * c * d - 4 * b ^ 3 * d + b ^ 2 * c ^ 2 - 4 * a * c ^ 3 - 27 * a ^ 2 * d ^ 2
 
@@ -586,6 +604,7 @@ theorem depressedCubic_hermite3_discriminant (c : ℝ) :
 /-! ### 8. Weil Explicit-Formula Quadratic Form Positivity & Disproof Witness Gate -/
 
 /-- `2 × 2` symmetric Weil quadratic form `vᵀ W v = w₀₀ v₀² + 2 w₀₁ v₀ v₁ + w₁₁ v₁²`. -/
+@[blueprint "def:riemannspectral-weilquadform2" (title := "riemannspectral: weilQuadForm2")]
 def weilQuadForm2 (w00 w01 w11 v0 v1 : ℝ) : ℝ :=
   w00 * v0 ^ 2 + 2 * w01 * v0 * v1 + w11 * v1 ^ 2
 
@@ -634,6 +653,7 @@ theorem weilQuadForm2_neg_witness_of_neg_det
 
 /-- Local quadratic solution of the de Bruijn–Newman backward heat equation
 `∂_t H_t = -∂_z² H_t` near a Lehmer extremum `Z(γ*) = z0, Z'(γ*) = 0, Z''(γ*) = z2`. -/
+@[blueprint "def:riemannspectral-dbnquadraticheatsolution" (title := "riemannspectral: dbnQuadraticHeatSolution")]
 def dbnQuadraticHeatSolution (z0 z2 t dz : ℝ) : ℝ :=
   (z0 - z2 * t) + (1 / 2) * z2 * dz ^ 2
 
@@ -668,8 +688,11 @@ theorem dbnQuadraticHeat_collides_and_leaves_real_axis
 /-- First three exact Keiper–Li binomial relations `λ_n = n ∑_{k=1}^n C(n-1, k-1) b_k`
 expressing the infinite-zero Li coefficients directly in terms of Taylor coefficients `b_k`
 of `ln(2 ξ(1 + z)) = ∑_{k≥1} b_k z^k`. -/
+@[blueprint "def:riemannspectral-keiperli1" (title := "riemannspectral: keiperLi1")]
 def keiperLi1 (b1 : ℝ) : ℝ := b1
+@[blueprint "def:riemannspectral-keiperli2" (title := "riemannspectral: keiperLi2")]
 def keiperLi2 (b1 b2 : ℝ) : ℝ := 2 * (b1 + b2)
+@[blueprint "def:riemannspectral-keiperli3" (title := "riemannspectral: keiperLi3")]
 def keiperLi3 (b1 b2 b3 : ℝ) : ℝ := 3 * (b1 + 2 * b2 + b3)
 
 /-- Exact inverse recovery of the Taylor coefficients `b_1, b_2, b_3` of `ln(2 ξ(1 + z))`
@@ -691,6 +714,7 @@ theorem keiperLi_binomial_inversion_123 (b1 b2 b3 : ℝ) :
 /-- Exact 4th-order (quartic) polynomial solution of the de Bruijn–Newman backward heat
 equation `∂_t H_t = -∂_z² H_t` near an even extremum `Z(γ*) = z0, Z''(γ*) = z2, Z⁽⁴⁾(γ*) = z4`:
 `H_t(dz) = (z0 - z2 t + (1/2) z4 t²) + (1/2) (z2 - z4 t) dz² + (1/24) z4 dz⁴`. -/
+@[blueprint "def:riemannspectral-dbnquarticheatsolution" (title := "riemannspectral: dbnQuarticHeatSolution")]
 def dbnQuarticHeatSolution (z0 z2 z4 t dz : ℝ) : ℝ :=
   (z0 - z2 * t + (1 / 2) * z4 * t ^ 2) +
     (1 / 2) * (z2 - z4 * t) * dz ^ 2 +
@@ -721,6 +745,7 @@ theorem dbnQuarticHeat_pde_and_shift
 
 /-- Symmetric `2 × 2` spectral Weil operator `W = λ_slow v_slow v_slowᵀ + λ_fast v_fast v_fastᵀ`
 with orthonormal eigenbasis `v_slow = (c, s)`, `v_fast = (-s, c)` (`c² + s² = 1`). -/
+@[blueprint "def:riemannspectral-weilspectralform2" (title := "riemannspectral: weilSpectralForm2")]
 def weilSpectralForm2 (lamSlow lamFast c s x0 x1 : ℝ) : ℝ :=
   lamSlow * (c * x0 + s * x1) ^ 2 + lamFast * (-s * x0 + c * x1) ^ 2
 
@@ -781,6 +806,7 @@ theorem mpemba_projection_eliminates_slow_weil_mode
 For an inner Lehmer pair at `(-δ, +δ)` flanked by symmetric outer neighbors at `(-D, +D)`
 with `0 < δ < D`, the inner pair's forward separation rate `d(z₃ - z₂)/dt` equals the
 2-zero repulsion `2 / δ` reduced by the exact inward squeezing term `8 δ / (D² - δ²) > 0`. -/
+@[blueprint "def:riemannspectral-dbnfourzerosymmetricinnerrate" (title := "riemannspectral: dbnFourZeroSymmetricInnerRate")]
 def dbnFourZeroSymmetricInnerRate (delta outerD : ℝ) : ℝ :=
   let v3 := 2 / (2 * delta) + 2 / (delta + outerD) + 2 / (delta - outerD)
   let v2 := 2 / (-2 * delta) + 2 / (-delta + outerD) + 2 / (-delta - outerD)
@@ -982,12 +1008,14 @@ of the real locus inside `Gr_C(2,4)` after scalar extension). It is not the Sato
 and it does not identify the zeta zero set with a Grassmannian spectrum. -/
 
 /-- Coefficients of an even quartic polynomial `a0 + a2 z^2 + a4 z^4`. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24state" (title := "riemannspectral: DBNQuarticHeatGr24State")]
 structure DBNQuarticHeatGr24State where
   a0 : ℝ
   a2 : ℝ
   a4 : ℝ
 
 /-- Exact finite-time action of `∂_t H = -∂_z^2 H` on even quartic coefficients. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24state-heatstep" (title := "riemannspectral: DBNQuarticHeatGr24State.heatStep")]
 def DBNQuarticHeatGr24State.heatStep
     (state : DBNQuarticHeatGr24State) (deltaTime : ℝ) : DBNQuarticHeatGr24State :=
   { a0 := state.a0 - 2 * state.a2 * deltaTime + 12 * state.a4 * deltaTime ^ 2
@@ -995,6 +1023,7 @@ def DBNQuarticHeatGr24State.heatStep
     a4 := state.a4 }
 
 /-- Unipotent ambient-coordinate action inducing the quartic heat step on the lifted plane. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24ambientaction" (title := "riemannspectral: dbnQuarticHeatGr24AmbientAction")]
 def dbnQuarticHeatGr24AmbientAction (deltaTime : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   !![1, 0, 0, 0;
      -2 * deltaTime, 1, 0, 0;
@@ -1002,6 +1031,7 @@ def dbnQuarticHeatGr24AmbientAction (deltaTime : ℝ) : Matrix (Fin 4) (Fin 4) �
      0, 0, 0, 1]
 
 /-- Nilpotent finite generator of the quartic coefficient heat action. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24generator" (title := "riemannspectral: dbnQuarticHeatGr24Generator")]
 def dbnQuarticHeatGr24Generator : Matrix (Fin 4) (Fin 4) ℝ :=
   !![0, 0, 0, 0;
      -2, 0, 0, 0;
@@ -1075,6 +1105,7 @@ theorem dbnQuarticHeatGr24AmbientAction_mul_reverse (deltaTime : ℝ) :
       _ = 1 := by rw [show -deltaTime + deltaTime = 0 by ring]; exact dbnQuarticHeatGr24AmbientAction_zero
 
 /-- The quartic Taylor jet used by `dbnQuarticHeatSolution` at deformation time `t`. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24stateat" (title := "riemannspectral: dbnQuarticHeatGr24StateAt")]
 def dbnQuarticHeatGr24StateAt
     (z0 z2 z4 t : ℝ) : DBNQuarticHeatGr24State :=
   { a0 := dbnQuarticHeatSolution z0 z2 z4 t 0
@@ -1112,6 +1143,7 @@ theorem dbnQuarticHeatGr24StateAt_heatStep
 
 /-- Generator matrix whose row span is the plane spanned by the quartic coefficient vector
 `(a0, a2, a4, 0)` and the fixed reference vector `(0, 0, 0, 1)`. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24generatormatrix" (title := "riemannspectral: dbnQuarticHeatGr24GeneratorMatrix")]
 def dbnQuarticHeatGr24GeneratorMatrix
     (state : DBNQuarticHeatGr24State) : Matrix (Fin 2) (Fin 4) ℝ :=
   !![state.a0, state.a2, state.a4, 0;
@@ -1131,6 +1163,7 @@ theorem dbnQuarticHeatGr24GeneratorMatrix_heatStep
       dbnQuarticHeatGr24AmbientAction] <;> ring
 
 /-- The six Plucker coordinates of the finite quartic coefficient plane. -/
+@[blueprint "def:riemannspectral-dbnquarticheatgr24pluckercoordinates" (title := "riemannspectral: dbnQuarticHeatGr24PluckerCoordinates")]
 def dbnQuarticHeatGr24PluckerCoordinates
     (state : DBNQuarticHeatGr24State) : Signals.GrassmannianEBR.PluckerCoordinatesGr24 :=
   { p12 := 0
@@ -1194,6 +1227,7 @@ theorem dbnQuarticHeatGr24StateAt_generator_heatStep
 
 /-- Finite diagonal transfer residual, the sum of absolute coordinate errors. This is the
 trace-norm proxy only for real diagonal matrices, not an adelic operator convergence claim. -/
+@[blueprint "def:riemannspectral-finitediagonaltransfertracedistance" (title := "riemannspectral: finiteDiagonalTransferTraceDistance")]
 def finiteDiagonalTransferTraceDistance {n : Nat}
     (approx target : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, |approx i - target i|
@@ -1227,10 +1261,12 @@ theorem finiteDiagonalTransfer_radius_le {n : Nat}
   constructor <;> linarith
 
 /-- Positivity of the first `cutoff` Li-like entries; this is a finite prefix condition only. -/
+@[blueprint "def:riemannspectral-finitelipositiveprefix" (title := "riemannspectral: finiteLiPositivePrefix")]
 def finiteLiPositivePrefix (cutoff : Nat) (li : Nat → ℝ) : Prop :=
   ∀ n, 1 ≤ n → n ≤ cutoff → 0 ≤ li n
 
 /-- Sum of the Li-like entries in the explicit finite index interval `[1, cutoff]`. -/
+@[blueprint "def:riemannspectral-finiteliprefixsum" (title := "riemannspectral: finiteLiPrefixSum")]
 def finiteLiPrefixSum (cutoff : Nat) (li : Nat → ℝ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 cutoff, li n
 
@@ -1246,11 +1282,13 @@ theorem finiteLiPrefixSum_nonneg
   exact h_positive n (Finset.mem_Icc.mp hn).1 (Finset.mem_Icc.mp hn).2
 
 /-- Real diagonal operator on the finite Euclidean space `Fin n → ℝ`. -/
+@[blueprint "def:riemannspectral-finitediagonaloperator" (title := "riemannspectral: finiteDiagonalOperator")]
 def finiteDiagonalOperator {n : Nat}
     (eigenvalues : Fin n → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
   fun i => eigenvalues i * x i
 
 /-- Standard finite Euclidean inner product on coordinate vectors. -/
+@[blueprint "def:riemannspectral-finiteeuclideaninner" (title := "riemannspectral: finiteEuclideanInner")]
 def finiteEuclideanInner {n : Nat} (x y : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, x i * y i
 
@@ -1267,6 +1305,7 @@ theorem finiteDiagonalOperator_symmetric {n : Nat}
   ring
 
 /-- Finite eigenpair relation for a real diagonal operator. -/
+@[blueprint "def:riemannspectral-finitediagonaleigenvalue" (title := "riemannspectral: finiteDiagonalEigenvalue")]
 def finiteDiagonalEigenvalue {n : Nat}
     (eigenvalues : Fin n → ℝ) (lambda : ℝ) : Prop :=
   ∃ x : Fin n → ℝ,
@@ -1365,11 +1404,13 @@ theorem celestialDictionaryUnique_two_s_and_dim_four
 
 /-- Real part of the chiral `sl(2, ℂ)` Casimir eigenvalue `h(h - 1) = s(s - 1)` for
 `s = (1/2 + σ_dev) + i γ` under `h = Δ/2 = s`. -/
+@[blueprint "def:riemannspectral-celestialchiralcasimirre" (title := "riemannspectral: celestialChiralCasimirRe")]
 def celestialChiralCasimirRe (sigmaDev gamma : ℝ) : ℝ :=
   -(1 / 4 : ℝ) + sigmaDev ^ 2 - gamma ^ 2
 
 /-- Imaginary part of the chiral `sl(2, ℂ)` Casimir eigenvalue `h(h - 1) = s(s - 1)` for
 `s = (1/2 + σ_dev) + i γ`. -/
+@[blueprint "def:riemannspectral-celestialchiralcasimirim" (title := "riemannspectral: celestialChiralCasimirIm")]
 def celestialChiralCasimirIm (sigmaDev gamma : ℝ) : ℝ :=
   2 * sigmaDev * gamma
 
@@ -1411,6 +1452,7 @@ theorem celestialChiralCasimir_im_eq_zero_iff_critical_line
 
 /-- Hasse–Weil finite-field point-count polynomial of `Gr(2,4)(𝔽_q)` from the six Schubert
 cells of dimensions `0, 1, 2, 2, 3, 4` with even Betti numbers `(1, 1, 2, 1, 1)`. -/
+@[blueprint "def:riemannspectral-gr24finitefieldpointcount" (title := "riemannspectral: gr24FiniteFieldPointCount")]
 def gr24FiniteFieldPointCount (q : ℝ) : ℝ :=
   1 + q + 2 * q ^ 2 + q ^ 3 + q ^ 4
 
@@ -1442,12 +1484,15 @@ theorem gr24FiniteFieldPointCount_factorization_and_poincare_duality
 
 /-- Number of missing long-range edges between the complete graph `K_L` (`A_{L-1}` root system)
 and the `L`-vertex planar ladder path graph: `L(L-1)/2 - (L-1) = (L-1)(L-2)/2`. -/
+@[blueprint "def:riemannspectral-celestialloopcompleteminuspathedges" (title := "riemannspectral: celestialLoopCompleteMinusPathEdges")]
 def celestialLoopCompleteMinusPathEdges (loopOrder : ℤ) : ℤ :=
   (loopOrder - 1) * (loopOrder - 2) / 2
 
 /-- Bare 1-loop and 2-loop rational Plancherel weights `M_1 = 1/8` and `M_2 = 1/90` from
 the celestial Stefan–Boltzmann / Parseval integrals. -/
+@[blueprint "def:riemannspectral-celestialbareloopweightm1" (title := "riemannspectral: celestialBareLoopWeightM1")]
 def celestialBareLoopWeightM1 : ℝ := 1 / 8
+@[blueprint "def:riemannspectral-celestialbareloopweightm2" (title := "riemannspectral: celestialBareLoopWeightM2")]
 def celestialBareLoopWeightM2 : ℝ := 1 / 90
 
 /-- Master theorem for the celestial Plancherel–Unruh blackbody identity, exact rational
@@ -1484,12 +1529,14 @@ theorem celestial_plancherel_blackbody_and_loop_dichotomy_identities
 
 /-- Quadratic Taylor approximation `1 + (2/3) σ_dev² L²` of the symmetric adelic Cesàro mean
 `N_reg(σ_dev, L) = (1/(2L)) ∫_{-L}^L e^{2 σ_dev u} du = sinh(2 σ_dev L) / (2 σ_dev L)`. -/
+@[blueprint "def:riemannspectral-adeliccesaroquadraticapprox" (title := "riemannspectral: adelicCesaroQuadraticApprox")]
 def adelicCesaroQuadraticApprox (sigmaDev cutoffL : ℝ) : ℝ :=
   1 + (2 / 3 : ℝ) * sigmaDev ^ 2 * cutoffL ^ 2
 
 /-- Two-mode self-dual cosine/cosh Mellin kernel `M(σ_dev, γ; c) = σ_dev² - γ² - c`, which is
 even under `σ_dev ↦ -σ_dev` (`s ↦ 1 - s`) yet has off-critical-line real zeros at
 `σ_dev = ±√c` whenever `c > 0`. -/
+@[blueprint "def:riemannspectral-selfdualmellintoykernel" (title := "riemannspectral: selfDualMellinToyKernel")]
 def selfDualMellinToyKernel (sigmaDev gamma cParam : ℝ) : ℝ :=
   sigmaDev ^ 2 - gamma ^ 2 - cParam
 
@@ -1525,6 +1572,7 @@ theorem adelic_cesaro_symmetry_and_offline_selfdual_counterexample
 /-- Shifted Gaussian-moment quartic polynomial `P_Mellin(z) = (z² - 3)² + 4 z² + 2 = z⁴ - 2 z² + 11`
 of the smooth nonnegative self-dual Schwartz density `g(u) = (u² - 4)² exp(-u²/2) ≥ 0`
 (`z = s - 1/2`), used in the Pathway 3 critique of `TOUQGA-2.pdf`. -/
+@[blueprint "def:riemannspectral-selfdualschwartzquarticmellin" (title := "riemannspectral: selfDualSchwartzQuarticMellin")]
 def selfDualSchwartzQuarticMellin (z : ℂ) : ℂ :=
   (z ^ 2 - 3) ^ 2 + 4 * z ^ 2 + 2
 
@@ -1610,24 +1658,29 @@ lines 60–167):
 
 /-- One-loop non-Abelian dimensional-transmutation anomalous shift `σ_dev(μ) = b0 g² / (16 π²)`
 generated by `β(g) = -b0 g³ / (16 π²)` (`σ_dev = -β(g)/g`). -/
+@[blueprint "def:riemannspectral-celestialdimtransmutationdev" (title := "riemannspectral: celestialDimTransmutationDev")]
 def celestialDimTransmutationDev (b0 gCoupling : ℝ) : ℝ :=
   b0 * gCoupling ^ 2 / (16 * Real.pi ^ 2)
 
 /-- Shifted celestial real scaling dimension `Δ_re(μ) = 1 + 2 σ_dev(μ)` under RG flow. -/
+@[blueprint "def:riemannspectral-celestialshifteddimensionre" (title := "riemannspectral: celestialShiftedDimensionRe")]
 def celestialShiftedDimensionRe (sigmaDev : ℝ) : ℝ :=
   1 + 2 * sigmaDev
 
 /-- Källén–Lehmann threshold factor `ω² - m_gap²` for the mass-gapped Mellin transform
 over `ω ∈ [m_gap, ∞)`. -/
+@[blueprint "def:riemannspectral-kallenlehmannthresholdsq" (title := "riemannspectral: kallenLehmannThresholdSq")]
 def kallenLehmannThresholdSq (omega mGap : ℝ) : ℝ :=
   omega ^ 2 - mGap ^ 2
 
 /-- Rational IR soft-pole regulator `R_IR(λ; μ_IR ξ_φ) = λ² / (λ² + (μ_IR ξ_φ)²)`. -/
+@[blueprint "def:riemannspectral-celestialirregulatorfactor" (title := "riemannspectral: celestialIrRegulatorFactor")]
 def celestialIrRegulatorFactor (lambda irScaleProd : ℝ) : ℝ :=
   lambda ^ 2 / (lambda ^ 2 + irScaleProd ^ 2)
 
 /-- Combined Cayley–Plancherel IR/UV kernel factor
 `K_IR/UV = (1 / (1 + 4 σ_dev²)) * P_val * (λ² / (λ² + (μ_IR ξ_φ)²))`. -/
+@[blueprint "def:riemannspectral-celestialcayleyplanchereliruvkernel" (title := "riemannspectral: celestialCayleyPlancherelIRUVKernel")]
 def celestialCayleyPlancherelIRUVKernel
     (sigmaDev plancherelVal lambda irScaleProd : ℝ) : ℝ :=
   (1 / (1 + 4 * sigmaDev ^ 2)) * plancherelVal * celestialIrRegulatorFactor lambda irScaleProd

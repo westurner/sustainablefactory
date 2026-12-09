@@ -8,6 +8,7 @@ namespace Signals.NonDestructive
 open Signals.Units
 
 /-- Nondestructive inspection methods found in the local research corpus. -/
+@[blueprint "def:nondestructive-inspectionmethod" (title := "nondestructive: InspectionMethod")]
 inductive InspectionMethod
   | terahertzConductivity
   | terahertzIntegrity
@@ -25,6 +26,7 @@ inductive InspectionMethod
   deriving DecidableEq, Repr
 
 /-- An inspection record whose specimen state is explicitly preserved. -/
+@[blueprint "def:nondestructive-inspectionrecord" (title := "nondestructive: InspectionRecord")]
 structure InspectionRecord where
   method : InspectionMethod
   specimenStateBefore : ℝ
@@ -42,6 +44,7 @@ lemma InspectionRecord.state_preserved (record : InspectionRecord) :
   record.statePreserved
 
 /-- An in-situ remediation record whose host integrity does not decrease. -/
+@[blueprint "def:nondestructive-insituremediation" (title := "nondestructive: InSituRemediation")]
 structure InSituRemediation where
   hostIntegrityBefore : ℝ
   hostIntegrityAfter : ℝ
@@ -57,6 +60,7 @@ lemma InSituRemediation.integrity_bound (remediation : InSituRemediation) :
 
 /-- A phase fingerprint can be observed while target energy and polarization are
 preserved by the model. -/
+@[blueprint "def:nondestructive-phasefingerprint" (title := "nondestructive: PhaseFingerprint")]
 structure PhaseFingerprint where
   targetPhaseBefore : ℝ
   targetPhaseAfter : ℝ
@@ -99,6 +103,7 @@ lemma PhaseFingerprint.no_absorbed_target_energy (fingerprint : PhaseFingerprint
 
 /-- A dispersive probe readout with explicit state preservation and zero absorbed
 probe energy. -/
+@[blueprint "def:nondestructive-dispersivereadout" (title := "nondestructive: DispersiveReadout")]
 structure DispersiveReadout (state : Type u) where
   signalBefore : state
   signalAfter : state
@@ -163,6 +168,7 @@ lemma DispersiveReadout.no_absorbed_probe_energy
   readout.absorbedProbeEnergy_zero
 
 /-- A phase fingerprint and dispersive readout whose measured phase shifts agree. -/
+@[blueprint "def:nondestructive-dispersivephasefingerprint" (title := "nondestructive: DispersivePhaseFingerprint")]
 structure DispersivePhaseFingerprint (state : Type u) where
   readout : DispersiveReadout state
   fingerprint : PhaseFingerprint
@@ -177,6 +183,7 @@ lemma DispersivePhaseFingerprint.phase_shift_agrees
 
 /-- A calibration record preserves the raw reading while exposing a transformed
 value for downstream use. -/
+@[blueprint "def:nondestructive-calibrationrecord" (title := "nondestructive: CalibrationRecord")]
 structure CalibrationRecord where
   rawBefore : ℝ
   rawAfter : ℝ
@@ -200,6 +207,7 @@ lemma CalibrationRecord.calibration_holds (record : CalibrationRecord) :
 
 /-- A continuous recovery process preserves its source while extracting a
 nonnegative recovered quantity. -/
+@[blueprint "def:nondestructive-nondestructiverecovery" (title := "nondestructive: NonDestructiveRecovery")]
 structure NonDestructiveRecovery where
   sourceStateBefore : ℝ
   sourceStateAfter : ℝ
@@ -215,6 +223,7 @@ lemma NonDestructiveRecovery.source_preserved
   recovery.sourceStatePreserved
 
 /-- Vitrimer operations can disassemble, restore, or repair a material. -/
+@[blueprint "def:nondestructive-vitrimeroperationkind" (title := "nondestructive: VitrimerOperationKind")]
 inductive VitrimerOperationKind
   | disassembly
   | restoration
@@ -222,6 +231,7 @@ inductive VitrimerOperationKind
   deriving DecidableEq, Repr
 
 /-- A reversible operation restores the original state after an explicit undo. -/
+@[blueprint "def:nondestructive-reversibleoperation" (title := "nondestructive: ReversibleOperation")]
 structure ReversibleOperation where
   kind : VitrimerOperationKind
   stateBefore : ℝ

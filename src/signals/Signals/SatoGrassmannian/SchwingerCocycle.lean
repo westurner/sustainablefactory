@@ -25,6 +25,7 @@ variable {ι₁ ι₂ : Type*} {E F G : Type*}
   [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
 /-- Hilbert–Schmidt predicate between two complex Hilbert spaces relative to a basis of the domain. -/
+@[blueprint "def:satograssmannian-schwingercocycle-ishs" (title := "satograssmannian-schwingercocycle: IsHS")]
 def IsHS (eE : HilbertBasis ι₁ ℂ E) (T : E →L[ℂ] F) : Prop :=
   Summable (fun i : ι₁ => ‖T (eE i)‖ ^ 2)
 
@@ -127,6 +128,7 @@ theorem IsHS.comp_right {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂
   simpa [ContinuousLinearMap.adjoint_adjoint] using h3
 
 /-- Hilbert–Schmidt trace pairing `Tr_E(X ∘ Y) = ∑' i, ⟪e_i, X (Y e_i)⟫` for `X : F →L E`, `Y : E →L F`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-hspairtrace" (title := "satograssmannian-schwingercocycle: hsPairTrace")]
 noncomputable def hsPairTrace (eE : HilbertBasis ι₁ ℂ E) (X : F →L[ℂ] E) (Y : E →L[ℂ] F) : ℂ :=
   ∑' i : ι₁, ⟪eE i, X (Y (eE i))⟫_ℂ
 
@@ -293,6 +295,7 @@ lemma blockMP_comp (P : PolarizedHilbertSpace ℂ H) (A B : H →L[ℂ] H) :
   rfl
 
 /-- Polarized direct-sum Hilbert basis `eP ⊕ eM` of `H = H₊ ⊕ H₋`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-polarizedbasis" (title := "satograssmannian-schwingercocycle: polarizedBasis")]
 noncomputable def polarizedBasis (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) :
     HilbertBasis (ιP ⊕ ιM) ℂ H := by
@@ -401,6 +404,7 @@ theorem isHS_commutator_J_iff (P : PolarizedHilbertSpace ℂ H)
 
 /-- **Theorem 1.2 (Hilbert–Schmidt Restricted Group `GL_(2)(H)`):**
 Invertible operators with Hilbert–Schmidt off-diagonal blocks form a subgroup of `GL(H)`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-gl2res" (title := "satograssmannian-schwingercocycle: GL2Res")]
 noncomputable def GL2Res (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) :
     Subgroup (H ≃L[ℂ] H) where
@@ -450,6 +454,7 @@ noncomputable def GL2Res (P : PolarizedHilbertSpace ℂ H)
       (g.symm : H →L[ℂ] H)).neg
 
 /-- Restricted Lie algebra `gl_(2)(H)` of bounded operators with Hilbert–Schmidt off-diagonal blocks. -/
+@[blueprint "def:satograssmannian-schwingercocycle-gl2resalg" (title := "satograssmannian-schwingercocycle: gl2ResAlg")]
 noncomputable def gl2ResAlg (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) :
     Subalgebra ℂ (H →L[ℂ] H) where
@@ -490,6 +495,7 @@ noncomputable def gl2ResAlg (P : PolarizedHilbertSpace ℂ H)
     rw [heq]; exact IsHS.zero _
 
 /-- The **Schwinger / Kac–Peterson 2-cocycle** `ω(A, B) = Tr_{H₊}(A₊₋ B₋₊ - B₊₋ A₋₊)`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-schwingercocycle" (title := "satograssmannian-schwingercocycle: schwingerCocycle")]
 noncomputable def schwingerCocycle (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (A B : H →L[ℂ] H) : ℂ :=
   hsPairTrace eP (blockPM P A) (blockMP P B) - hsPairTrace eP (blockPM P B) (blockMP P A)
@@ -578,11 +584,13 @@ theorem schwingerCocycle_jacobi (P : PolarizedHilbertSpace ℂ H)
 
 /-- **Central Extension `gl̂_(2)(H) = gl_(2)(H) ⊕ ℂ·c`:**
 Bracket `[(A, α), (B, β)] = ([A, B], ω(A, B))`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-centralextelem" (title := "satograssmannian-schwingercocycle: CentralExtElem")]
 structure CentralExtElem (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) where
   op : gl2ResAlg P eP eM
   central : ℂ
 
+@[blueprint "def:satograssmannian-schwingercocycle-centralbracket" (title := "satograssmannian-schwingercocycle: centralBracket")]
 noncomputable def centralBracket (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     (X Y : CentralExtElem P eP eM) : CentralExtElem P eP eM :=
@@ -608,6 +616,7 @@ end RestrictedGL2AndCocycle
 section CircleNonTrivialityAndDet2Shadow
 
 /-- Orthonormal Hardy basis `{ eₙ | n ∈ ℕ }` of `H₊ ≤ L²(S¹)`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-hardyplusbasis" (title := "satograssmannian-schwingercocycle: hardyPlusBasis")]
 noncomputable def hardyPlusBasis : HilbertBasis ℕ ℂ hardyPolarization.HPlus := by
   let v : ℕ → hardyPolarization.HPlus := fun n => ⟨eBasis (n : ℤ), mem_hardyPlus_basis n⟩
   have hortho : Orthonormal ℂ v := by
@@ -724,6 +733,7 @@ On the abelian Hilbert–Schmidt torus `(ℓ²(ι), ⋆)` with circle compositio
 `(lam ⋆ μ)_i = lam_i + μ_i + lam_i μ_i`, the multiplicative anomaly
 `Φ(lam, μ) = exp(-∑' i, lam_i μ_i)` from `det2Diag_mul_anomaly` satisfies the exact
 multiplicative group 2-cocycle identity `Φ(lam, μ) Φ(lam ⋆ μ, ν) = Φ(lam, μ ⋆ ν) Φ(μ, ν)`. -/
+@[blueprint "def:satograssmannian-schwingercocycle-det2toruscocycle" (title := "satograssmannian-schwingercocycle: det2TorusCocycle")]
 noncomputable def det2TorusCocycle {ι : Type*} (lam μ : ι → ℂ) : ℂ :=
   Complex.exp (-∑' i : ι, lam i * μ i)
 

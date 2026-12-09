@@ -18,6 +18,7 @@ free energy or passive amplification.
 -/
 
 /-- A second-harmonic frequency relation with an explicitly matched resonance. -/
+@[blueprint "def:activeoptics-secondharmonicresonance" (title := "activeoptics: SecondHarmonicResonance")]
 structure SecondHarmonicResonance where
   fundamentalFrequency : Frequency
   fundamentalFrequency_pos : 0 < fundamentalFrequency.hz
@@ -31,6 +32,7 @@ structure SecondHarmonicResonance where
 
 /-- An active optical amplifier with explicit signal, pump, output, and loss
 power accounting. -/
+@[blueprint "def:activeoptics-activeopticalamplifier" (title := "activeoptics: ActiveOpticalAmplifier")]
 structure ActiveOpticalAmplifier where
   signalInputPower : Power
   signalInputPower_nonnegative : 0 ≤ signalInputPower.watts
@@ -68,6 +70,7 @@ lemma ActiveOpticalAmplifier.gain_gt_one
   exact (lt_mul_iff_one_lt_left signalInput_pos).mp output_gt_input
 
 /-- The integrated thin-film lithium-niobate OPA model reported by Dean et al. -/
+@[blueprint "def:activeoptics-lowpowerintegratedopa" (title := "activeoptics: LowPowerIntegratedOPA")]
 structure LowPowerIntegratedOPA where
   resonance : SecondHarmonicResonance
   amplifier : ActiveOpticalAmplifier
@@ -88,6 +91,7 @@ lemma LowPowerIntegratedOPA.input_power_below_limit
   observation.inputPowerBelowLimit
 
 /-- A free-electron-pumped surface-plasmon-polariton amplifier. -/
+@[blueprint "def:activeoptics-sppfreeelectronamplifier" (title := "activeoptics: SPPFreeElectronAmplifier")]
 structure SPPFreeElectronAmplifier where
   inputPower : Power
   inputPower_nonnegative : 0 ≤ inputPower.watts
@@ -129,6 +133,7 @@ lemma SPPFreeElectronAmplifier.twofold_redshift
 
 /-- Cylindrical SPP excitation data with explicit axial and azimuthal phase
 matching. -/
+@[blueprint "def:activeoptics-cylindricalsppmode" (title := "activeoptics: CylindricalSPPMode")]
 structure CylindricalSPPMode where
   laserWaveNumber : ℝ
   laserWaveNumber_nonnegative : 0 ≤ laserWaveNumber
@@ -164,6 +169,7 @@ lemma CylindricalSPPMode.azimuthal_matching_holds
 /-- A finite coherent-radiation model comparing coherent and incoherent sums.
 The field-amplitude model scales as $N^2$ while the incoherent intensity scales
 as $N$. -/
+@[blueprint "def:activeoptics-coherentradiationscaling" (title := "activeoptics: CoherentRadiationScaling")]
 structure CoherentRadiationScaling where
   electronCount : ℝ
   electronCount_ge_one : 1 ≤ electronCount
@@ -199,6 +205,7 @@ lemma CoherentRadiationScaling.incoherent_le_coherent
 
 /-- A Vavilov-Cherenkov angle relation for a normalized rotating electron
 modulation. It is a supplied kinematic condition, not a causality claim. -/
+@[blueprint "def:activeoptics-cherenkovanglemodel" (title := "activeoptics: CherenkovAngleModel")]
 structure CherenkovAngleModel where
   rotationFrequency : ℝ
   rotationFrequency_pos : 0 < rotationFrequency

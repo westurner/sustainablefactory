@@ -19,6 +19,7 @@ namespace Signals.QuantumGravity.TwistorAnomalySplit
 
 /-- Paired self-dual / anti-self-dual 2-cocycle on `𝔤 × 𝔤` built from any chiral
 2-cocycle `ω : 𝔤 → 𝔤 → ℂ` (instantiated with `SchwingerCocycle.schwingerCocycle`). -/
+@[blueprint "def:quantumgravity-twistoranomalysplit-pairedsdasdcocycle" (title := "quantumgravity-twistoranomalysplit: pairedSdAsdCocycle")]
 def pairedSdAsdCocycle {𝔤 : Type*} (ω : 𝔤 → 𝔤 → ℂ) (X Y : 𝔤 × 𝔤) : ℂ :=
   ω X.1 Y.1 - ω X.2 Y.2
 
@@ -58,9 +59,11 @@ theorem pairedSdAsdCocycle_jacobi {𝔤 : Type*} (bracket : 𝔤 → 𝔤 → �
 /-! ## Collins et al. (2004) Radiative Percolation Bound (`Model 17b`) -/
 
 /-- Fine-structure radiative percolation benchmark `Δc_rad = α / π` (with `α = 1/137`). -/
+@[blueprint "def:quantumgravity-twistoranomalysplit-collinspercolationshift" (title := "quantumgravity-twistoranomalysplit: collinsPercolationShift")]
 noncomputable def collinsPercolationShift : ℝ := (1 / 137 : ℝ) / Real.pi
 
 /-- GW170817 tensor-speed constraint `|c_GW / c - 1| ≤ 3 × 10⁻¹⁵`. -/
+@[blueprint "def:quantumgravity-twistoranomalysplit-gw170817speedbound" (title := "quantumgravity-twistoranomalysplit: gw170817SpeedBound")]
 def gw170817SpeedBound : ℝ := 3e-15
 
 /-- Unscreened Collins percolation exceeds GW170817 by more than `10¹¹×`
@@ -97,6 +100,7 @@ theorem model17b_custodial_suppression_upper_bound
 /-- Effective deformation factor `β_def` in the hypersurface-deformation commutator
 `[H(N₁), H(N₂)] = β_def · D(qᵃᵇ (N₁ ∂_b N₂ - N₂ ∂_b N₁))`.
 Classical Lorentzian GR has `β_def = 1`; `β_def < 0` signals Euclidean signature change. -/
+@[blueprint "def:quantumgravity-twistoranomalysplit-dirachypersurfaceanomaly" (title := "quantumgravity-twistoranomalysplit: diracHypersurfaceAnomaly")]
 def diracHypersurfaceAnomaly (betaDef : ℝ) : ℝ :=
   betaDef - 1
 

@@ -21,12 +21,14 @@ namespace Signals.SatoGrassmannian.AutomorphicGLNWeil
 open Complex
 
 /-- Degree-`N` automorphic `L`-function metadata with conditional GRH witness. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-automorphicglnwitness" (title := "satograssmannian-automorphicglnweil: AutomorphicGLNWitness")]
 structure AutomorphicGLNWitness (N : ℕ) (NonTrivialLZero : ℂ → Prop) where
   degree_pos : 0 < N
   critical_line : ∀ ρ : ℂ, NonTrivialLZero ρ → ρ.re = 1 / 2
   nonzero : ∀ ρ : ℂ, NonTrivialLZero ρ → ρ ≠ 0
 
 /-- Cayley–Li map `w(ρ) = 1 - 1/ρ` for a nontrivial zero `ρ ≠ 0` of `L(s, π)`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-glncayleytransform" (title := "satograssmannian-automorphicglnweil: glnCayleyTransform")]
 noncomputable def glnCayleyTransform (ρ : ℂ) : ℂ :=
   (1 : ℂ) - ρ⁻¹
 

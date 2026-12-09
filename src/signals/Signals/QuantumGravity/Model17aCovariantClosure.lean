@@ -36,6 +36,7 @@ open Complex Signals.QuantumGravity.TwistorAnomalySplit
 /-! ## 1. Ostrogradsky Ghost-Free Entire Exponential Form Factor `F(z) = exp(γ z)` -/
 
 /-- Entire nonlocal UV form factor `F(z) = exp(γ z)` dressing the covariant spin-2 propagator. -/
+@[blueprint "def:quantumgravity-model17acovariantclosure-nonlocalexpformfactor" (title := "quantumgravity-model17acovariantclosure: nonlocalExpFormFactor")]
 noncomputable def nonlocalExpFormFactor (γ : ℝ) (z : ℂ) : ℂ :=
   Complex.exp ((γ : ℂ) * z)
 
@@ -55,6 +56,7 @@ theorem entire_exp_formFactor_unit_graviton_residue (γ : ℝ) :
   simp
 
 /-- Real Euclidean UV damping weight `w(x) = exp(-γ x)` for `x = k_E² / M_*² ≥ 0`. -/
+@[blueprint "def:quantumgravity-model17acovariantclosure-euclideanuvweight" (title := "quantumgravity-model17acovariantclosure: euclideanUvWeight")]
 noncomputable def euclideanUvWeight (γ x : ℝ) : ℝ :=
   Real.exp (-(γ * x))
 
@@ -116,6 +118,7 @@ theorem allLoop_uv_majorant_summable {C0 r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) 
 
 /-- Classical Dirac hypersurface-deformation shift vector
 `S(N₁, N₂) = q⁻¹ (N₁ ∂N₂ - N₂ ∂N₁)` appearing in `[H(N₁), H(N₂)] = β_def · D(S(N₁, N₂))`. -/
+@[blueprint "def:quantumgravity-model17acovariantclosure-diracshiftfield" (title := "quantumgravity-model17acovariantclosure: diracShiftField")]
 def diracShiftField (qInv N1 dN1 N2 dN2 : ℝ) : ℝ :=
   qInv * (N1 * dN2 - N2 * dN1)
 

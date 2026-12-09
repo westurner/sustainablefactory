@@ -2004,15 +2004,18 @@ def psl22ParitySign (idx : Fin 4) : ℝ :=
 
 /-- First tensor-factor index $\lfloor I / 4 \rfloor \in \operatorname{Fin}(4)$ of a composite
 two-site index $I \in \operatorname{Fin}(16)$ in $V \otimes V \cong \mathbb{R}^{16}$. -/
+@[blueprint "def:scattering-psl22firstfactor" (title := "scattering: psl22FirstFactor")]
 def psl22FirstFactor (I : Fin 16) : Fin 4 :=
   ⟨I.val / 4, by omega⟩
 
 /-- Second tensor-factor index $(I \bmod 4) \in \operatorname{Fin}(4)$ of a composite
 two-site index $I \in \operatorname{Fin}(16)$ in $V \otimes V \cong \mathbb{R}^{16}$. -/
+@[blueprint "def:scattering-psl22secondfactor" (title := "scattering: psl22SecondFactor")]
 def psl22SecondFactor (I : Fin 16) : Fin 4 :=
   ⟨I.val % 4, by omega⟩
 
 /-- Composite two-site index $4 a + b \in \operatorname{Fin}(16)$ for $a, b \in \operatorname{Fin}(4)$. -/
+@[blueprint "def:scattering-psl22pairindex" (title := "scattering: psl22PairIndex")]
 def psl22PairIndex (a b : Fin 4) : Fin 16 :=
   ⟨4 * a.val + b.val, by omega⟩
 

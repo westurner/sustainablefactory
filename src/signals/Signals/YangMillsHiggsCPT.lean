@@ -50,27 +50,33 @@ mass-gap problem (isolated in `Signals.Pending.YangMillsMassGapHiggsCPTPendingBo
 /-! ## Section 1: Yang–Mills Mass Gap, Lattice Transfer Decay, Dimensional Transmutation, & GKO Mass -/
 
 /-- One-loop $\mathrm{SU}(N_c)$ beta-function coefficient $b_0 = (11 N_c - 2 n_f) / 3$. -/
+@[blueprint "def:yangmillshiggscpt-sunoneloopbeta0" (title := "yangmillshiggscpt: suNOneLoopBeta0")]
 def suNOneLoopBeta0 (nColor nFlavor : ℝ) : ℝ :=
   (11 * nColor - 2 * nFlavor) / 3
 
 /-- Dimensional-transmutation dynamical scale $\Lambda_{\mathrm{YM}}(\mu) = \mu \exp\!\left(-\frac{8\pi^2}{b_0 g^2}\right)$. -/
+@[blueprint "def:yangmillshiggscpt-dimensionaltransmutationscale" (title := "yangmillshiggscpt: dimensionalTransmutationScale")]
 def dimensionalTransmutationScale (mu b0 gSq : ℝ) : ℝ :=
   mu * Real.exp (-(8 * Real.pi ^ 2) / (b0 * gSq))
 
 /-- Lattice Euclidean transfer-matrix spectral gap $\Delta_{\mathrm{lat}} = \ln(\lambda_0 / \lambda_1) = -\ln(\lambda_1 / \lambda_0)$. -/
+@[blueprint "def:yangmillshiggscpt-latticetransfermatrixgap" (title := "yangmillshiggscpt: latticeTransferMatrixGap")]
 def latticeTransferMatrixGap (lambda0 lambda1 : ℝ) : ℝ :=
   Real.log (lambda0 / lambda1)
 
 /-- Toupin's tree-level celestial GKO coset glueball mass $M_k = \frac{2 N}{k + N} \Lambda_{\mathrm{QCD}}$. -/
+@[blueprint "def:yangmillshiggscpt-toupintreeglueballmass" (title := "yangmillshiggscpt: toupinTreeGlueballMass")]
 def toupinTreeGlueballMass (nColor kLevel lambdaQCD : ℝ) : ℝ :=
   (2 * nColor / (kLevel + nColor)) * lambdaQCD
 
 /-- Massive Proca / glueball dispersion relation $\omega^2(k) = k^2 c^2 + (m_{\mathrm{gap}} c^2 / \hbar)^2$. -/
+@[blueprint "def:yangmillshiggscpt-procadispersionmassgapsq" (title := "yangmillshiggscpt: procaDispersionMassGapSq")]
 def procaDispersionMassGapSq (kWave c mGap hbar : ℝ) : ℝ :=
   kWave ^ 2 * c ^ 2 + (mGap * c ^ 2 / hbar) ^ 2
 
 /-- Finite Abelian $Z_N$ / Haar-sum singlet projection indicator:
 equals $1$ on the trivial singlet character ($r = 0$) and $0$ on all non-singlet modes ($r \ne 0$). -/
+@[blueprint "def:yangmillshiggscpt-finitegrouphaarsingletprojector" (title := "yangmillshiggscpt: finiteGroupHaarSingletProjector")]
 def finiteGroupHaarSingletProjector (modeIndex : ℕ) : ℝ :=
   if modeIndex = 0 then 1 else 0
 
@@ -185,34 +191,42 @@ theorem yang_mills_mass_gap_and_transmutation_identities
 /-! ## Section 2: Electroweak Higgs Spontaneous Symmetry Breaking & Self-Conjugacy -/
 
 /-- Standard Model Higgs Mexican-hat potential $V(\Phi) = -\mu^2 |\Phi|^2 + \lambda |\Phi|^4$. -/
+@[blueprint "def:yangmillshiggscpt-higgsmexicanhatpotential" (title := "yangmillshiggscpt: higgsMexicanHatPotential")]
 def higgsMexicanHatPotential (muSq lambdaQuartic phiNormSq : ℝ) : ℝ :=
   -muSq * phiNormSq + lambdaQuartic * phiNormSq ^ 2
 
 /-- Electroweak vacuum expectation value $v = \sqrt{\mu^2 / \lambda}$ (for $\Phi = (0, (v+h)/\sqrt{2})^T$). -/
+@[blueprint "def:yangmillshiggscpt-higgsvev" (title := "yangmillshiggscpt: higgsVev")]
 def higgsVev (muSq lambdaQuartic : ℝ) : ℝ :=
   Real.sqrt (muSq / lambdaQuartic)
 
 /-- Physical radial Higgs boson mass squared $m_H^2 = 2 \mu^2 = 2 \lambda v^2$. -/
+@[blueprint "def:yangmillshiggscpt-higgsmasssq" (title := "yangmillshiggscpt: higgsMassSq")]
 def higgsMassSq (lambdaQuartic vev : ℝ) : ℝ :=
   2 * lambdaQuartic * vev ^ 2
 
 /-- Charged weak boson mass $m_W = \frac{1}{2} g_2 v$. -/
+@[blueprint "def:yangmillshiggscpt-wbosonmass" (title := "yangmillshiggscpt: wBosonMass")]
 def wBosonMass (g2 vev : ℝ) : ℝ :=
   (1 / 2 : ℝ) * g2 * vev
 
 /-- Neutral weak boson mass $m_Z = \frac{1}{2} \sqrt{g_2^2 + g_1^2}\,v$. -/
+@[blueprint "def:yangmillshiggscpt-zbosonmass" (title := "yangmillshiggscpt: zBosonMass")]
 def zBosonMass (g1 g2 vev : ℝ) : ℝ :=
   (1 / 2 : ℝ) * Real.sqrt (g2 ^ 2 + g1 ^ 2) * vev
 
 /-- Weinberg mixing cosine squared $\cos^2\theta_W = g_2^2 / (g_2^2 + g_1^2)$. -/
+@[blueprint "def:yangmillshiggscpt-weinbergcossq" (title := "yangmillshiggscpt: weinbergCosSq")]
 def weinbergCosSq (g1 g2 : ℝ) : ℝ :=
   g2 ^ 2 / (g2 ^ 2 + g1 ^ 2)
 
 /-- Electroweak $\rho$ parameter $\rho_{\mathrm{EW}} = m_W^2 / (m_Z^2 \cos^2\theta_W)$. -/
+@[blueprint "def:yangmillshiggscpt-electroweakrhoparam" (title := "yangmillshiggscpt: electroweakRhoParam")]
 def electroweakRhoParam (g1 g2 vev : ℝ) : ℝ :=
   (wBosonMass g2 vev) ^ 2 / ((zBosonMass g1 g2 vev) ^ 2 * weinbergCosSq g1 g2)
 
 /-- Charge-conjugation flip on electric charge $Q \mapsto -Q$ (confirming Higgs neutrality $Q_H = 0 \implies \bar{H} = H$). -/
+@[blueprint "def:yangmillshiggscpt-chargeconjugateelectriccharge" (title := "yangmillshiggscpt: chargeConjugateElectricCharge")]
 def chargeConjugateElectricCharge (qCharge : ℝ) : ℝ :=
   -qCharge
 
@@ -300,17 +314,20 @@ theorem higgs_ssb_electroweak_masses_and_self_conjugacy
 /-- CP-violating angular asymmetry factor in mixed CP-even / CP-odd Higgs decays
 ($H \to \tau^+\tau^-, ZZ^* \to 4\ell, \gamma\gamma$):
 `A_CP(κ, κ̃, α_CP) = 2 κ κ̃ sin(α_CP) cos(α_CP) = κ κ̃ sin(2 α_CP)`. -/
+@[blueprint "def:yangmillshiggscpt-higgscpmixeddecayasymmetry" (title := "yangmillshiggscpt: higgsCpMixedDecayAsymmetry")]
 def higgsCpMixedDecayAsymmetry (kappa kappaTilde alphaCP : ℝ) : ℝ :=
   2 * kappa * kappaTilde * Real.sin alphaCP * Real.cos alphaCP
 
 /-- Standard Model CKM Jarlskog invariant
 $J_{\mathrm{CP}} = c_{12} c_{23} c_{13}^2 s_{12} s_{23} s_{13} \sin\delta_{\mathrm{CKM}}$. -/
+@[blueprint "def:yangmillshiggscpt-jarlskogckminvariant" (title := "yangmillshiggscpt: jarlskogCkmInvariant")]
 def jarlskogCkmInvariant (theta12 theta23 theta13 deltaCKM : ℝ) : ℝ :=
   Real.cos theta12 * Real.cos theta23 * (Real.cos theta13) ^ 2 *
     Real.sin theta12 * Real.sin theta23 * Real.sin theta13 * Real.sin deltaCKM
 
 /-- Finite thermal equilibrium baryon-number trace across `n` particle/antiparticle doublets
 with particle energies `E_plus`, antiparticle energies `E_minus`, and baryon charges `+b_k, -b_k`. -/
+@[blueprint "def:yangmillshiggscpt-thermalequilibriumbaryontrace" (title := "yangmillshiggscpt: thermalEquilibriumBaryonTrace")]
 def thermalEquilibriumBaryonTrace {n : ℕ}
     (beta : ℝ) (energyPlus energyMinus baryonCharge : Fin n → ℝ) : ℝ :=
   ∑ k : Fin n,
@@ -365,6 +382,7 @@ theorem higgs_cp_asymmetry_and_sakharov_equilibrium_zero
 
 /-- Finite-dimensional Hilbert-space anti-unitary operator `Θ(ψ) = U * conj(ψ)` on `Fin n → ℂ`,
 representing Jost's axiomatic `Θ = CPT` anti-unitary involution (`Θ² = ±I`). -/
+@[blueprint "def:yangmillshiggscpt-antiunitarycpt" (title := "yangmillshiggscpt: AntiUnitaryCPT")]
 structure AntiUnitaryCPT (n : ℕ) where
   unitaryMat : Matrix (Fin n) (Fin n) ℂ
   involutionSign : ℝ
@@ -373,10 +391,12 @@ structure AntiUnitaryCPT (n : ℕ) where
   involution_law : unitaryMat * unitaryMat.map star = (involutionSign : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ)
 
 /-- Action of the anti-unitary operator `Θ(ψ)_i = ∑_j U_{ij} conj(ψ_j)`. -/
+@[blueprint "def:yangmillshiggscpt-antiunitarycpt-apply" (title := "yangmillshiggscpt: AntiUnitaryCPT.apply")]
 def AntiUnitaryCPT.apply {n : ℕ} (theta : AntiUnitaryCPT n) (psi : Fin n → ℂ) : Fin n → ℂ :=
   fun i => ∑ j : Fin n, theta.unitaryMat i j * star (psi j)
 
 /-- Standard complex Euclidean inner product `⟨ψ, φ⟩ = ∑_i conj(ψ_i) φ_i`. -/
+@[blueprint "def:yangmillshiggscpt-complexhilbertinner" (title := "yangmillshiggscpt: complexHilbertInner")]
 def complexHilbertInner {n : ℕ} (psi phi : Fin n → ℂ) : ℂ :=
   ∑ i : Fin n, star (psi i) * phi i
 
@@ -617,11 +637,13 @@ theorem jost_cpt_antiunitary_involution_and_cp_t_equivalence
 
 /-- Peter–Weyl heat-kernel Casimir suppression weight $c_\lambda(\beta) = \exp(-C_2(\lambda)/\beta)$
 (`TOUQGA-2.pdf` Lemma 11.18, Eq. 11.27, p. 624). -/
+@[blueprint "def:yangmillshiggscpt-strongcouplingcasimirweight" (title := "yangmillshiggscpt: strongCouplingCasimirWeight")]
 def strongCouplingCasimirWeight (casimirC2 beta : ℝ) : ℝ :=
   Real.exp (-casimirC2 / beta)
 
 /-- Strong-coupling transfer-matrix spectral gap lower bound
 $1 - \bigl(\beta / (2 N^2)\bigr)^{d_{\min}}$ (`TOUQGA-2.pdf` Theorem 11.19, Eq. 11.29, p. 624). -/
+@[blueprint "def:yangmillshiggscpt-strongcouplingtransfergaplowerbound" (title := "yangmillshiggscpt: strongCouplingTransferGapLowerBound")]
 def strongCouplingTransferGapLowerBound (beta nColor : ℝ) (dMin : ℕ) : ℝ :=
   1 - (beta / (2 * nColor ^ 2)) ^ dMin
 
@@ -663,6 +685,7 @@ theorem toupin_strong_coupling_casimir_and_gko_ratio_identities
 
 /-- Unitary representation of a finite group `G` on `ℂ^m`, carrying `ρ(g * h) = ρ(g) * ρ(h)`,
 `ρ(1) = 1`, and unitarity `ρ(g)† = ρ(g⁻¹)`. -/
+@[blueprint "def:yangmillshiggscpt-finitegroupunitaryrep" (title := "yangmillshiggscpt: FiniteGroupUnitaryRep")]
 structure FiniteGroupUnitaryRep (G : Type*) [Group G] (m : ℕ) where
   rep : G → Matrix (Fin m) (Fin m) ℂ
   rep_one : rep 1 = 1
@@ -670,6 +693,7 @@ structure FiniteGroupUnitaryRep (G : Type*) [Group G] (m : ℕ) where
   rep_conjTranspose : ∀ g : G, (rep g).conjTranspose = rep g⁻¹
 
 /-- Normalized Haar singlet projector `P_singlet = (|G|⁻¹ : ℂ) • ∑ g : G, ρ(g)`. -/
+@[blueprint "def:yangmillshiggscpt-finitegroupunitaryrep-haarprojector" (title := "yangmillshiggscpt: FiniteGroupUnitaryRep.haarProjector")]
 def FiniteGroupUnitaryRep.haarProjector {G : Type*} [Group G] [Fintype G] {m : ℕ}
     (rho : FiniteGroupUnitaryRep G m) : Matrix (Fin m) (Fin m) ℂ :=
   ((Fintype.card G : ℂ)⁻¹) • (∑ g : G, rho.rep g)
@@ -773,6 +797,7 @@ theorem finiteGroup_haarProjector_properties
 CP-violating determinant `Im det[M_u M_u†, M_d M_d†]`:
 vanishes if any two up-type quarks (`m_u, m_c, m_t`) or any two down-type quarks (`m_d, m_s, m_b`)
 are mass-degenerate. -/
+@[blueprint "def:yangmillshiggscpt-jarlskogquarkmasssplitting" (title := "yangmillshiggscpt: jarlskogQuarkMassSplitting")]
 def jarlskogQuarkMassSplitting (mu mc mt md ms mb : ℝ) : ℝ :=
   (mu ^ 2 - mc ^ 2) * (mc ^ 2 - mt ^ 2) * (mt ^ 2 - mu ^ 2) *
     (md ^ 2 - ms ^ 2) * (ms ^ 2 - mb ^ 2) * (mb ^ 2 - md ^ 2)
@@ -817,22 +842,26 @@ theorem jarlskog_degeneracy_and_sakharov_out_of_equilibrium_nonzero
 
 /-- 1-loop $\mathrm{SU}(N_c)$ asymptotic lattice spacing in units of $\Lambda_{\mathrm{YM}}$:
 $a(\beta)\,\Lambda_{\mathrm{YM}} = \exp\!\left(-\frac{4\pi^2 \beta}{b_0 N_c}\right)$, where $\beta = 2 N_c / g_0^2$. -/
+@[blueprint "def:yangmillshiggscpt-latticeasymptoticspacing" (title := "yangmillshiggscpt: latticeAsymptoticSpacing")]
 def latticeAsymptoticSpacing (b0 nColor beta : ℝ) : ℝ :=
   Real.exp (-(4 * Real.pi ^ 2 * beta) / (b0 * nColor))
 
 /-- Universal pure-gauge 2-loop $\mathrm{SU}(N_c)$ beta-function coefficient $b_1 = 34 N_c^2 / 3$
 (in the normalization $\beta(g) = -\frac{b_0}{16\pi^2} g^3 - \frac{b_1}{(16\pi^2)^2} g^5$). -/
+@[blueprint "def:yangmillshiggscpt-suntwoloopbeta1pureym" (title := "yangmillshiggscpt: suNTwoLoopBeta1PureYM")]
 def suNTwoLoopBeta1PureYM (nColor : ℝ) : ℝ :=
   34 * nColor ^ 2 / 3
 
 /-- 2-loop $\mathrm{SU}(N_c)$ asymptotic lattice spacing in units of $\Lambda_{\mathrm{YM}}$:
 $a_{2\text{-loop}}(\beta)\,\Lambda_{\mathrm{YM}} = \left(\frac{b_0 N_c}{8\pi^2 \beta}\right)^{-b_1 / (2 b_0^2)} \exp\!\left(-\frac{4\pi^2 \beta}{b_0 N_c}\right)$. -/
+@[blueprint "def:yangmillshiggscpt-latticeasymptoticspacingtwoloop" (title := "yangmillshiggscpt: latticeAsymptoticSpacingTwoLoop")]
 def latticeAsymptoticSpacingTwoLoop (b0 b1 nColor beta : ℝ) : ℝ :=
   (b0 * nColor / (8 * Real.pi ^ 2 * beta)) ^ (-(b1 / (2 * b0 ^ 2))) *
     latticeAsymptoticSpacing b0 nColor beta
 
 /-- Strong-coupling transfer-matrix gap lower bound $\Delta_{\mathrm{sc}}(\beta, N_c) = -\ln(\beta / (2 N_c^2))$
 on a unit lattice, vanishing at $\beta = 2 N_c^2$ and turning negative for $\beta > 2 N_c^2$. -/
+@[blueprint "def:yangmillshiggscpt-strongcouplingloggap" (title := "yangmillshiggscpt: strongCouplingLogGap")]
 def strongCouplingLogGap (beta nColor : ℝ) : ℝ :=
   -Real.log (beta / (2 * nColor ^ 2))
 
@@ -893,12 +922,14 @@ theorem lattice_rg_continuum_scaling_and_strong_coupling_breakdown
   exact ⟨h_a2_pos, h_a2_lt_a1, h_a1_lt1, h_sc_zero, h_sc_neg, lt_of_lt_of_le hm0 h_m0_le_inf, h_m0_le_inf⟩
 
 /-- Finite Euclidean Schwinger two-point function $S_2(\tau) = \sum_{k=0}^{m-1} w_k e^{-E_k \tau}$. -/
+@[blueprint "def:yangmillshiggscpt-finiteosschwingertwopoint" (title := "yangmillshiggscpt: finiteOSSchwingerTwoPoint")]
 def finiteOSSchwingerTwoPoint {m : ℕ} (weights energies : Fin m → ℝ) (tau : ℝ) : ℝ :=
   ∑ k : Fin m, weights k * Real.exp (-energies k * tau)
 
 /-- Osterwalder–Schrader reflection-positivity quadratic form
 $\sum_{i,j} \overline{f_i}\,f_j\,S_2(t_i + t_j)$ for test weights `f : Fin r → ℂ`
 supported at positive Euclidean times `t : Fin r → ℝ`. -/
+@[blueprint "def:yangmillshiggscpt-finiteosreflectionform" (title := "yangmillshiggscpt: finiteOSReflectionForm")]
 def finiteOSReflectionForm {m r : ℕ}
     (weights energies : Fin m → ℝ) (times : Fin r → ℝ) (fTest : Fin r → ℂ) : ℂ :=
   ∑ i : Fin r, ∑ j : Fin r,
@@ -1049,6 +1080,7 @@ theorem osReflectionPositivity_and_clustering_of_spectral_weights
 
 /-- Effective continuous level $k_{\mathrm{eff}}(N_c, \Lambda_{\mathrm{QCD}}, M_{\mathrm{phys}}) = N_c (2\Lambda_{\mathrm{QCD}} / M_{\mathrm{phys}} - 1)$
 matching `toupinTreeGlueballMass nColor kEff lambdaQCD = mPhys`. -/
+@[blueprint "def:yangmillshiggscpt-toupineffectiverunninglevel" (title := "yangmillshiggscpt: toupinEffectiveRunningLevel")]
 def toupinEffectiveRunningLevel (nColor lambdaQCD mPhys : ℝ) : ℝ :=
   nColor * (2 * lambdaQCD / mPhys - 1)
 
@@ -1154,15 +1186,18 @@ theorem kallenLehmann_critical_soft_pole_and_two_loop_rg
   exact ⟨mul_le_mul h_rpow h_exp (Real.exp_pos _).le (Real.rpow_nonneg h_2m.le _), h_two_loop_pos⟩
 
 /-- CP-even Yukawa modifier $\kappa_f = \sqrt{\mu_{\mathrm{sig}}} \cos\alpha_{\mathrm{CP}}$. -/
+@[blueprint "def:yangmillshiggscpt-higgscpkappa" (title := "yangmillshiggscpt: higgsCpKappa")]
 def higgsCpKappa (muSig alphaCP : ℝ) : ℝ :=
   Real.sqrt muSig * Real.cos alphaCP
 
 /-- CP-odd Yukawa modifier $\tilde{\kappa}_f = \sqrt{\mu_{\mathrm{sig}}} \sin\alpha_{\mathrm{CP}}$. -/
+@[blueprint "def:yangmillshiggscpt-higgscpkappatilde" (title := "yangmillshiggscpt: higgsCpKappaTilde")]
 def higgsCpKappaTilde (muSig alphaCP : ℝ) : ℝ :=
   Real.sqrt muSig * Real.sin alphaCP
 
 /-- Physical ATLAS/CMS CP-odd interference asymmetry in the EFT parameterization
 $\mathcal{A}_{\mathrm{CP}}^{\mathrm{EFT}}(\mu_{\mathrm{sig}}, \alpha_{\mathrm{CP}}) = 2 \kappa_f \tilde{\kappa}_f = \mu_{\mathrm{sig}}\sin(2\alpha_{\mathrm{CP}})$. -/
+@[blueprint "def:yangmillshiggscpt-higgscpeftsignedasymmetry" (title := "yangmillshiggscpt: higgsCpEftSignedAsymmetry")]
 def higgsCpEftSignedAsymmetry (muSig alphaCP : ℝ) : ℝ :=
   2 * higgsCpKappa muSig alphaCP * higgsCpKappaTilde muSig alphaCP
 
@@ -1243,10 +1278,12 @@ theorem higgsCpEftExclusion_envelope
 
 /-- Finite-temperature 1-loop electroweak effective Higgs potential
 $V_{\mathrm{eff}}(\phi, T) = D(T^2 - T_0^2)\phi^2 - E T \phi^3 + \frac{\lambda_T}{4}\phi^4$. -/
+@[blueprint "def:yangmillshiggscpt-electroweakeffpotential" (title := "yangmillshiggscpt: electroweakEffPotential")]
 def electroweakEffPotential (dCoeff eCoeff lamT t0 temp phi : ℝ) : ℝ :=
   dCoeff * (temp ^ 2 - t0 ^ 2) * phi ^ 2 - eCoeff * temp * phi ^ 3 + (lamT / 4) * phi ^ 4
 
 /-- Critical-temperature broken-minimum order parameter $\phi_c = 2 E T_c / \lambda_T$. -/
+@[blueprint "def:yangmillshiggscpt-electroweakcriticalvev" (title := "yangmillshiggscpt: electroweakCriticalVev")]
 def electroweakCriticalVev (eCoeff lamT tc : ℝ) : ℝ :=
   (2 * eCoeff * tc) / lamT
 

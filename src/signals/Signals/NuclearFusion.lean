@@ -76,18 +76,22 @@ VA-CNT $14.1\text{ MeV}$ radiation swelling, and 3D MCNP/OpenMC neutronics calib
 /-! ## Section 1: Standard Model Higgs-to-Nuclear Bridge & Two-Body Reaction Kinematics -/
 
 /-- Tree-level weak Fermi coupling scale $G_F / \sqrt{2} = 1 / (2 v^2)$ set by the Higgs VEV $v$. -/
+@[blueprint "def:nuclearfusion-fermicouplingoversqrt2" (title := "nuclearfusion: fermiCouplingOverSqrt2")]
 def fermiCouplingOverSqrt2 (vev : ℝ) : ℝ :=
   1 / (2 * vev ^ 2)
 
 /-- Electroweak $W$-boson exchange amplitude $g_2^2 / (8 m_W^2)$. -/
+@[blueprint "def:nuclearfusion-weakexchangeamplitude" (title := "nuclearfusion: weakExchangeAmplitude")]
 def weakExchangeAmplitude (g2 mW : ℝ) : ℝ :=
   g2 ^ 2 / (8 * mW ^ 2)
 
 /-- Two-body reaction kinetic energy carried by product 1 of mass $m_1$: $E_1 = \frac{m_2}{m_1 + m_2} Q$. -/
+@[blueprint "def:nuclearfusion-twobodykineticenergy1" (title := "nuclearfusion: twoBodyKineticEnergy1")]
 def twoBodyKineticEnergy1 (m1 m2 qVal : ℝ) : ℝ :=
   (m2 / (m1 + m2)) * qVal
 
 /-- Two-body reaction kinetic energy carried by product 2 of mass $m_2$: $E_2 = \frac{m_1}{m_1 + m_2} Q$. -/
+@[blueprint "def:nuclearfusion-twobodykineticenergy2" (title := "nuclearfusion: twoBodyKineticEnergy2")]
 def twoBodyKineticEnergy2 (m1 m2 qVal : ℝ) : ℝ :=
   (m1 / (m1 + m2)) * qVal
 
@@ -132,37 +136,60 @@ theorem standard_model_higgs_fermi_and_two_body_kinematics
 /-! ## Section 2: Ten Nuclear Fusion Fuel Cycles & CNO-I Catalytic Closure -/
 
 /-- Minimal nuclear-species state recording baryon number $A$ and nuclear/electric charge $Z$. -/
+@[blueprint "def:nuclearfusion-nuclideaz" (title := "nuclearfusion: NuclideAZ")]
 structure NuclideAZ where
   A : ℕ
   Z : ℕ
   deriving DecidableEq, Repr
 
 /-- Baryon and electric-charge conservation predicate for a nuclear reaction step. -/
+@[blueprint "def:nuclearfusion-reactionconservesaz" (title := "nuclearfusion: reactionConservesAZ")]
 def reactionConservesAZ (reactants products : List NuclideAZ) : Prop :=
   (reactants.map NuclideAZ.A).sum = (products.map NuclideAZ.A).sum ∧
     (reactants.map NuclideAZ.Z).sum = (products.map NuclideAZ.Z).sum
 
 /-- Canonical nuclides appearing across the ten fusion fuel cycles and the tritium breeder. -/
+@[blueprint "def:nuclearfusion-nuclneutron" (title := "nuclearfusion: nuclNeutron")]
 def nuclNeutron : NuclideAZ := ⟨1, 0⟩
+@[blueprint "def:nuclearfusion-nuclpositron" (title := "nuclearfusion: nuclPositron")]
 def nuclPositron : NuclideAZ := ⟨0, 1⟩
+@[blueprint "def:nuclearfusion-nuclneutrino" (title := "nuclearfusion: nuclNeutrino")]
 def nuclNeutrino : NuclideAZ := ⟨0, 0⟩
+@[blueprint "def:nuclearfusion-nuclgamma" (title := "nuclearfusion: nuclGamma")]
 def nuclGamma : NuclideAZ := ⟨0, 0⟩
+@[blueprint "def:nuclearfusion-nuclp" (title := "nuclearfusion: nuclP")]
 def nuclP : NuclideAZ := ⟨1, 1⟩
+@[blueprint "def:nuclearfusion-nucld" (title := "nuclearfusion: nuclD")]
 def nuclD : NuclideAZ := ⟨2, 1⟩
+@[blueprint "def:nuclearfusion-nuclt" (title := "nuclearfusion: nuclT")]
 def nuclT : NuclideAZ := ⟨3, 1⟩
+@[blueprint "def:nuclearfusion-nuclhe3" (title := "nuclearfusion: nuclHe3")]
 def nuclHe3 : NuclideAZ := ⟨3, 2⟩
+@[blueprint "def:nuclearfusion-nuclhe4" (title := "nuclearfusion: nuclHe4")]
 def nuclHe4 : NuclideAZ := ⟨4, 2⟩
+@[blueprint "def:nuclearfusion-nuclli6" (title := "nuclearfusion: nuclLi6")]
 def nuclLi6 : NuclideAZ := ⟨6, 3⟩
+@[blueprint "def:nuclearfusion-nuclli7" (title := "nuclearfusion: nuclLi7")]
 def nuclLi7 : NuclideAZ := ⟨7, 3⟩
+@[blueprint "def:nuclearfusion-nuclbe7" (title := "nuclearfusion: nuclBe7")]
 def nuclBe7 : NuclideAZ := ⟨7, 4⟩
+@[blueprint "def:nuclearfusion-nuclbe9" (title := "nuclearfusion: nuclBe9")]
 def nuclBe9 : NuclideAZ := ⟨9, 4⟩
+@[blueprint "def:nuclearfusion-nuclb10" (title := "nuclearfusion: nuclB10")]
 def nuclB10 : NuclideAZ := ⟨10, 5⟩
+@[blueprint "def:nuclearfusion-nuclb11" (title := "nuclearfusion: nuclB11")]
 def nuclB11 : NuclideAZ := ⟨11, 5⟩
+@[blueprint "def:nuclearfusion-nuclc12" (title := "nuclearfusion: nuclC12")]
 def nuclC12 : NuclideAZ := ⟨12, 6⟩
+@[blueprint "def:nuclearfusion-nuclc13" (title := "nuclearfusion: nuclC13")]
 def nuclC13 : NuclideAZ := ⟨13, 6⟩
+@[blueprint "def:nuclearfusion-nucln13" (title := "nuclearfusion: nuclN13")]
 def nuclN13 : NuclideAZ := ⟨13, 7⟩
+@[blueprint "def:nuclearfusion-nucln14" (title := "nuclearfusion: nuclN14")]
 def nuclN14 : NuclideAZ := ⟨14, 7⟩
+@[blueprint "def:nuclearfusion-nucln15" (title := "nuclearfusion: nuclN15")]
 def nuclN15 : NuclideAZ := ⟨15, 7⟩
+@[blueprint "def:nuclearfusion-nuclo15" (title := "nuclearfusion: nuclO15")]
 def nuclO15 : NuclideAZ := ⟨15, 8⟩
 
 /-- **Ten Nuclear Fusion Fuel Cycles Conservation & Breeder Reaction Theorem**:
@@ -215,19 +242,23 @@ theorem ten_fusion_cycles_and_breeder_conservation :
 /-! ## Section 3: Gamow Tunneling, Bremsstrahlung Radiation Penalty, & Lawson Criterion -/
 
 /-- Gamow energy scaling $E_G = C_G (Z_1 Z_2)^2 \mu_r$. -/
+@[blueprint "def:nuclearfusion-gamowenergy" (title := "nuclearfusion: gamowEnergy")]
 def gamowEnergy (cGamow z1 z2 muReduced : ℝ) : ℝ :=
   cGamow * (z1 * z2) ^ 2 * muReduced
 
 /-- Cube of the Gamow peak energy $E_0^3 = E_G T^2 / 4$. -/
+@[blueprint "def:nuclearfusion-gamowpeakenergycube" (title := "nuclearfusion: gamowPeakEnergyCube")]
 def gamowPeakEnergyCube (eG temp : ℝ) : ℝ :=
   eG * temp ^ 2 / 4
 
 /-- Classical electron bremsstrahlung power density $P_{\mathrm{brem}} = C_B n_e^2 Z_{\mathrm{eff}} \sqrt{T_e}$. -/
+@[blueprint "def:nuclearfusion-bremsstrahlungpowerdensity" (title := "nuclearfusion: bremsstrahlungPowerDensity")]
 def bremsstrahlungPowerDensity (cBrem neSq zEff sqrtTe : ℝ) : ℝ :=
   cBrem * neSq * zEff * sqrtTe
 
 /-- Effective ionic charge $Z_{\mathrm{eff}} = \frac{n_1 Z_1^2 + n_2 Z_2^2}{n_1 Z_1 + n_2 Z_2}$
 for a quasi-neutral two-species fusion plasma. -/
+@[blueprint "def:nuclearfusion-plasmazeff" (title := "nuclearfusion: plasmaZEff")]
 def plasmaZEff (n1 z1 n2 z2 : ℝ) : ℝ :=
   (n1 * z1 ^ 2 + n2 * z2 ^ 2) / (n1 * z1 + n2 * z2)
 
@@ -276,27 +307,32 @@ theorem gamow_barrier_and_bremsstrahlung_penalty
 
 /-- Barnes–Seyler–Anderson volume-averaged beta for an elongated FRC with separatrix-to-wall
 radius ratio $x_s = r_s / r_w \in [0, 1]$: $\langle \beta \rangle = 1 - x_s^2 / 2$. -/
+@[blueprint "def:nuclearfusion-frcaveragebeta" (title := "nuclearfusion: frcAverageBeta")]
 def frcAverageBeta (xs : ℝ) : ℝ :=
   1 - xs ^ 2 / 2
 
 /-- 3D adiabatic compression temperature scaling $T / T_0 = (B / B_0)^{4/5}$ for a $\beta \approx 1$
 FRC with $\gamma = 5/3$. -/
+@[blueprint "def:nuclearfusion-frcadiabatictempratio" (title := "nuclearfusion: frcAdiabaticTempRatio")]
 def frcAdiabaticTempRatio (bRatio : ℝ) : ℝ :=
   bRatio ^ (4 / 5 : ℝ)
 
 /-- 3D adiabatic compression density scaling $n / n_0 = (B / B_0)^{6/5}$ for a $\beta \approx 1$
 FRC with $\gamma = 5/3$. -/
+@[blueprint "def:nuclearfusion-frcadiabaticdensityratio" (title := "nuclearfusion: frcAdiabaticDensityRatio")]
 def frcAdiabaticDensityRatio (bRatio : ℝ) : ℝ :=
   bRatio ^ (6 / 5 : ℝ)
 
 /-- Fractional pulsed-coil magnetic energy required when a passive permanent bias field
 $B_{\mathrm{bias}}$ (e.g. $\mathrm{Fe}_{16}\mathrm{N}_2$) assists the pulsed coil to reach $B_{\mathrm{total}}$. -/
+@[blueprint "def:nuclearfusion-biasfieldcoilenergyfraction" (title := "nuclearfusion: biasFieldCoilEnergyFraction")]
 def biasFieldCoilEnergyFraction (bBias bTotal : ℝ) : ℝ :=
   ((bTotal - bBias) / bTotal) ^ 2
 
 /-- Net electrical energy per FRC pulse with direct inductive recovery $\eta_{\mathrm{rec}}$ on
 magnetic plus charged-particle fusion energy, and thermal conversion $\eta_{\mathrm{th}}$ on
 neutral/radiation fusion energy. -/
+@[blueprint "def:nuclearfusion-frcdirectrecoverynetenergy" (title := "nuclearfusion: frcDirectRecoveryNetEnergy")]
 def frcDirectRecoveryNetEnergy (eMag eFus etaRec etaTh fCharged : ℝ) : ℝ :=
   etaRec * (eMag + fCharged * eFus) + etaTh * (1 - fCharged) * eFus - eMag
 
@@ -353,11 +389,13 @@ theorem frc_equilibrium_adiabatic_bias_and_recovery_identities
 
 /-- Elastic neutron scattering minimum retained energy fraction $\alpha(A) = \left(\frac{A-1}{A+1}\right)^2$
 for a target nucleus of mass number $A$. -/
+@[blueprint "def:nuclearfusion-neutronalpha" (title := "nuclearfusion: neutronAlpha")]
 def neutronAlpha (A : ℝ) : ℝ :=
   ((A - 1) / (A + 1)) ^ 2
 
 /-- Thermal-neutron capture branching probability on $^6\mathrm{Li}$ in a mixed
 $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$ blanket zone. -/
+@[blueprint "def:nuclearfusion-li6thermalcapturefraction" (title := "nuclearfusion: li6ThermalCaptureFraction")]
 def li6ThermalCaptureFraction (nLi6 sigLi6 nB10 sigB10 nB11 sigB11 : ℝ) : ℝ :=
   (nLi6 * sigLi6) / (nLi6 * sigLi6 + nB10 * sigB10 + nB11 * sigB11)
 
@@ -414,23 +452,28 @@ theorem neutron_moderation_and_causal_b10_zoning
 
 /-- Zoned blanket tritium breeding ratio combining Zone 1 thermal $^6\mathrm{Li}$ capture
 (with neutron multiplication $M_n$ and Zone 1 absorption fraction $f_1$) plus fast $^7\mathrm{Li}$ breeding. -/
+@[blueprint "def:nuclearfusion-zonedblankettbr" (title := "nuclearfusion: zonedBlanketTBR")]
 def zonedBlanketTBR (mNeutron fAbsZone1 pLi6Zone1 tbrLi7Fast : ℝ) : ℝ :=
   mNeutron * fAbsZone1 * pLi6Zone1 + tbrLi7Fast
 
 /-- Steady-state active tritium inventory $I_T = \dot{m}_T \tau_{\mathrm{res}}$ in the breeder blanket. -/
+@[blueprint "def:nuclearfusion-tritiumsteadystateinventory" (title := "nuclearfusion: tritiumSteadyStateInventory")]
 def tritiumSteadyStateInventory (genRate tauRes : ℝ) : ℝ :=
   genRate * tauRes
 
 /-- Tritium fuel-cycle doubling time $t_d = I_{\mathrm{start}} / (\dot{m}_{\mathrm{burn}}(\mathrm{TBR} - 1))$. -/
+@[blueprint "def:nuclearfusion-tritiumdoublingtime" (title := "nuclearfusion: tritiumDoublingTime")]
 def tritiumDoublingTime (iStart burnRate tbr : ℝ) : ℝ :=
   iStart / (burnRate * (tbr - 1))
 
 /-- Tritium betavoltaic continuous telemetry power $P_\beta = A_{\mathrm{Bq}} E_{\beta,\mathrm{avg}} \eta_\beta$. -/
+@[blueprint "def:nuclearfusion-betavoltaictelemetrypower" (title := "nuclearfusion: betavoltaicTelemetryPower")]
 def betavoltaicTelemetryPower (activityBq eAvgJoules etaBeta : ℝ) : ℝ :=
   activityBq * eAvgJoules * etaBeta
 
 /-- OmniKinetic $\mathrm{Al}^{3+}$ pulsed buffer round-trip electrical return and thermal waste-heat
 recovered to the $20\text{ bar}$ $\mathrm{sCO}_2$ Brayton loop. -/
+@[blueprint "def:nuclearfusion-omnikineticrecoveredenergy" (title := "nuclearfusion: omnikineticRecoveredEnergy")]
 def omnikineticRecoveredEnergy (ePulseIn etaRT etaBrayton : ℝ) : ℝ :=
   etaRT * ePulseIn + etaBrayton * (1 - etaRT) * ePulseIn
 
@@ -488,18 +531,21 @@ theorem vacnt_breeder_inventory_doubling_and_buffer_identities
 
 /-- Exact KP-II linear dispersion frequency $\omega_{\mathrm{KP}}(k_x, k_y) = \frac{1}{4}(k_x^3 + 3 k_y^2 / k_x)$
 for weakly transverse 2D ion-acoustic / magnetosonic plasma solitons. -/
+@[blueprint "def:nuclearfusion-kp2plasmadispersionfreq" (title := "nuclearfusion: kp2PlasmaDispersionFreq")]
 def kp2PlasmaDispersionFreq (kx ky : ℝ) : ℝ :=
   (kx ^ 3 + 3 * ky ^ 2 / kx) / 4
 
 /-- Non-thermal electron-to-ion temperature decoupling bremsstrahlung suppression ratio:
 $\sqrt{T_e / T_i}$ (when $T_e < T_i$, bremsstrahlung scales down by $\sqrt{T_e / T_i} < 1$
 while ion fusion reactivity at $T_i$ is preserved — key for aneutronic $p\text{-}^{11}\mathrm{B}$). -/
+@[blueprint "def:nuclearfusion-nonthermalbremsstrahlungsuppression" (title := "nuclearfusion: nonThermalBremsstrahlungSuppression")]
 def nonThermalBremsstrahlungSuppression (tElectron tIon : ℝ) : ℝ :=
   Real.sqrt (tElectron / tIon)
 
 /-- Quantum Cramér–Rao variance floor for an interferometric/homodyne FRC plasma diagnostic
 with Dual-Schubert Fubini–Study sensitivity $g_{\mathrm{FS}} > 0$ over $M$ probe shots:
 $\mathrm{Var}_{\mathrm{QCRB}} = 1 / (M \cdot 4 g_{\mathrm{FS}})$. -/
+@[blueprint "def:nuclearfusion-qfimplasmadiagnosticvariancefloor" (title := "nuclearfusion: qfimPlasmaDiagnosticVarianceFloor")]
 def qfimPlasmaDiagnosticVarianceFloor (mShots gFS : ℝ) : ℝ :=
   1 / (mShots * (4 * gFS))
 
@@ -568,25 +614,30 @@ theorem sato_kp2_fusion_plasma_qfim_and_nonthermal_identities
 /-- Klein quadric quadratic invariant $K(p) = p_{01} p_{23} - p_{02} p_{13} + p_{03} p_{12}$
 on $\Lambda^2 \mathbb{R}^4 \cong \mathbb{R}^6$. Vanishes identically on coherent rank-2
 subspaces $\mathrm{Gr}_{\mathbb{R}}(2,4)$ and is strictly nonzero on rank-4 MHD turbulence/disruptions. -/
+@[blueprint "def:nuclearfusion-pluckerkleinresidual" (title := "nuclearfusion: pluckerKleinResidual")]
 def pluckerKleinResidual (p01 p02 p03 p12 p13 p23 : ℝ) : ℝ :=
   p01 * p23 - p02 * p13 + p03 * p12
 
 /-- Plücker $2\times 2$ minor $p_{ij}(v, w) = v_i w_j - v_j w_i$ for two 4-chord FRC diagnostic modes. -/
+@[blueprint "def:nuclearfusion-pluckerminor4" (title := "nuclearfusion: pluckerMinor4")]
 def pluckerMinor4 (v w : Fin 4 → ℝ) (i j : Fin 4) : ℝ :=
   v i * w j - v j * w i
 
 /-- Direct spacetime query speedup ratio of a $\mathrm{Gr}_{\ge 0}(k,n)$ Plücker $N$-soliton evaluator
 ($O(\binom{n}{k})$ FLOPs, zero time-stepping) over an $N_x \times N_y$ grid solver with $N_t$ CFL steps. -/
+@[blueprint "def:nuclearfusion-pluckercflfreespeedup" (title := "nuclearfusion: pluckerCflFreeSpeedup")]
 def pluckerCflFreeSpeedup (nx ny nt pluckerTerms : ℝ) : ℝ :=
   (nx * ny * nt) / pluckerTerms
 
 /-- $2\times 2$ Cauchy–Binet transfer-matrix determinant for a 2-group (fast/thermal) $\to$ 2-sink
 ($^6\mathrm{Li}$ breeding / $^{10}\mathrm{B}$ shielding) blanket. -/
+@[blueprint "def:nuclearfusion-cauchybinetblanketdet" (title := "nuclearfusion: cauchyBinetBlanketDet")]
 def cauchyBinetBlanketDet (a b c d : ℝ) : ℝ :=
   a * d - b * c
 
 /-- Effective local thermal deposition $Q_{\mathrm{eff}} = Q_{\mathrm{total}} - E_\nu$ after
 subtracting escaping neutrino energy in weak stellar fusion chains ($p\text{-}p$ and CNO-I). -/
+@[blueprint "def:nuclearfusion-effectivestellarqmev" (title := "nuclearfusion: effectiveStellarQMeV")]
 def effectiveStellarQMeV (qTotal eNeutrino : ℝ) : ℝ :=
   qTotal - eNeutrino
 
@@ -652,11 +703,13 @@ theorem grassmannian_plucker_fusion_advantages
 
 /-- Spin-polarized $J^\pi = 3/2^+$ resonant reactivity multiplier $1 + \frac{1}{2} P_D P_T$
 for $\mathrm{D\text{-}T}$ and $\mathrm{D\text{-}^3He}$ ($3/2$ at full parallel polarization $P_D = P_T = 1$). -/
+@[blueprint "def:nuclearfusion-spinpolarizedreactivityboost" (title := "nuclearfusion: spinPolarizedReactivityBoost")]
 def spinPolarizedReactivityBoost (pD pT : ℝ) : ℝ :=
   1 + (1 / 2) * pD * pT
 
 /-- Muon-catalyzed fusion ($\mu\text{CF}$) $\alpha$-sticking cycle ceiling $N_{\max} = 1 / \omega_s$
 and maximum fusion energy per muon $E_{\mu} = N_{\max} Q$. -/
+@[blueprint "def:nuclearfusion-muonstickingenergyceilingmev" (title := "nuclearfusion: muonStickingEnergyCeilingMeV")]
 def muonStickingEnergyCeilingMeV (omegaStick qMeV : ℝ) : ℝ :=
   (1 / omegaStick) * qMeV
 
@@ -716,6 +769,7 @@ theorem extended_fusion_cycles_spin_polarization_and_muon_catalysis
 
 /-- Net weighted neutron energy fraction $f_{n,\mathrm{eff}}(x)$ of a composite reaction loop
 from total fusion energy $Q_{\mathrm{tot}}$ and total neutron kinetic energy $Q_n$. -/
+@[blueprint "def:nuclearfusion-loopeffectiveneutronfraction" (title := "nuclearfusion: loopEffectiveNeutronFraction")]
 def loopEffectiveNeutronFraction (qNeutron qTotal : ℝ) : ℝ :=
   qNeutron / qTotal
 
@@ -723,6 +777,7 @@ def loopEffectiveNeutronFraction (qNeutron qTotal : ℝ) : ℝ :=
 $J = \frac{q_{\mathrm{spec}} (1 - w_n f_{n,\mathrm{eff}})}{(1 + E_{G,\max} / E_{G,\mathrm{ref}}) \, Z_{\mathrm{eff},\max}}$.
 Higher specific energy per feedstock nucleon, lower neutron fraction, lower bottleneck Gamow
 barrier, and lower worst-case bremsstrahlung $Z_{\mathrm{eff}}$ all strictly increase $J$. -/
+@[blueprint "def:nuclearfusion-fusionloopcompositescore" (title := "nuclearfusion: fusionLoopCompositeScore")]
 def fusionLoopCompositeScore (qSpec fnEff eGMax eGRef zEffMax wN : ℝ) : ℝ :=
   (qSpec * (1 - wN * fnEff)) / ((1 + eGMax / eGRef) * zEffMax)
 
@@ -806,17 +861,20 @@ theorem fusion_loop_pareto_monotonicity_and_closure
 /-- Tritium breeder compatibility factor $C_{\mathrm{breeder}}(\mathrm{TBR}_{\mathrm{req}}, \mathrm{TBR}_{\mathrm{blanket}})$:
 equals $1$ when the loop's tritium demand is met by the zoned blanket ($\mathrm{TBR}_{\mathrm{req}} \le \mathrm{TBR}_{\mathrm{blanket}}$),
 and strictly penalizes tritium-deficit loops by $\mathrm{TBR}_{\mathrm{blanket}} / \mathrm{TBR}_{\mathrm{req}} < 1$. -/
+@[blueprint "def:nuclearfusion-breedercompatibilityfactor" (title := "nuclearfusion: breederCompatibilityFactor")]
 def breederCompatibilityFactor (tbrReq tbrBlanket : ℝ) : ℝ :=
   if tbrReq ≤ tbrBlanket then 1 else tbrBlanket / tbrReq
 
 /-- Breeder-compatible composite loop score combining the 4-axis Pareto base score,
 breeder compatibility factor, and an explicit nonnegative blanket-synergy bonus $w_{\mathrm{syn}} \ge 0$. -/
+@[blueprint "def:nuclearfusion-breedercompatibleloopscore" (title := "nuclearfusion: breederCompatibleLoopScore")]
 def breederCompatibleLoopScore (baseScore compatFactor synergyBonus : ℝ) : ℝ :=
   baseScore * compatFactor * (1 + synergyBonus)
 
 /-- Exothermic thermal-energy multiplication factor when a fusion neutron of kinetic energy
 $E_n$ is captured in Zone 1 $^6\mathrm{Li}(n,\alpha)\mathrm{T}$ ($Q = 4.784\text{ MeV}$):
 $M_{\mathrm{exo}} = (E_n + Q_{^6\mathrm{Li}}) / E_n$. -/
+@[blueprint "def:nuclearfusion-exothermicneutronenergymultiplier" (title := "nuclearfusion: exothermicNeutronEnergyMultiplier")]
 def exothermicNeutronEnergyMultiplier (eNeutron qLi6 : ℝ) : ℝ :=
   (eNeutron + qLi6) / eNeutron
 
@@ -874,10 +932,12 @@ theorem breeder_compatibility_and_tri_mode_redesign_identities
 Stage 1 (Direct Inductive / Halbach RF $\eta_1$) $\to$ Stage 2 (Diamond/BZO Alphavoltaics $\eta_2$
 on residual $(1-\eta_1)$) $\to$ Stage 3 ($20\text{ bar}$ $\mathrm{sCO}_2$ Brayton $\eta_{\mathrm{th}}$
 on remaining thermal heat $(1-\eta_1)(1-\eta_2)$). -/
+@[blueprint "def:nuclearfusion-cascadedthreestageefficiency" (title := "nuclearfusion: cascadedThreeStageEfficiency")]
 def cascadedThreeStageEfficiency (eta1 eta2 etaTh : ℝ) : ℝ :=
   eta1 + (1 - eta1) * eta2 + (1 - eta1) * (1 - eta2) * etaTh
 
 /-- Carnot thermodynamic efficiency ceiling $\eta_C = 1 - T_c / T_h$. -/
+@[blueprint "def:nuclearfusion-carnotthermalceiling" (title := "nuclearfusion: carnotThermalCeiling")]
 def carnotThermalCeiling (tCold tHot : ℝ) : ℝ :=
   1 - tCold / tHot
 
@@ -885,6 +945,7 @@ def carnotThermalCeiling (tCold tHot : ℝ) : ℝ :=
 OmniKinetic $\mathrm{Al}^{3+}$ supercapacitor bank behind an active bidirectional buck-boost
 converter, widening its voltage swing from $r_{\mathrm{tight}} = V_{\min}/V_{\max}$ (e.g. $0.98$)
 to $r_{\mathrm{wide}}$ (e.g. $0.70$): $(1 - r_{\mathrm{wide}}^2) / (1 - r_{\mathrm{tight}}^2)$. -/
+@[blueprint "def:nuclearfusion-splitbuscapacitancereduction" (title := "nuclearfusion: splitBusCapacitanceReduction")]
 def splitBusCapacitanceReduction (rTight rWide : ℝ) : ℝ :=
   (1 - rWide ^ 2) / (1 - rTight ^ 2)
 
@@ -939,6 +1000,7 @@ theorem cascaded_recovery_loop_and_split_bus_identities
 ($\eta_{\mathrm{cond},1} = \eta_{\mathrm{rect}}\eta_{\mathrm{buf}}\eta_{\mathrm{inv}} \in (0, 1)$
 on Stage 1 pulsed AC and $\eta_{\mathrm{cond},2} = \eta_{\mathrm{mppt}}\eta_{\mathrm{inv}} \in (0, 1)$
 on Stage 2 alphavoltaic DC, with Stage 3 $\mathrm{sCO}_2$ synchronous AC direct to grid). -/
+@[blueprint "def:nuclearfusion-gridnetcascadedefficiency" (title := "nuclearfusion: gridNetCascadedEfficiency")]
 def gridNetCascadedEfficiency (eta1 eta2 etaTh etaCond1 etaCond2 : ℝ) : ℝ :=
   eta1 * etaCond1 + (1 - eta1) * eta2 * etaCond2 + (1 - eta1) * (1 - eta2) * etaTh
 
@@ -972,6 +1034,7 @@ theorem grid_net_cascaded_efficiency_lt_gross
 /-! ## Section 13: Ten Named Literature Check Figures (`FCR-01` – `FCR-10`) -/
 
 /-- Steinhauer (2011) kinetic FLR FRC tilt-stability ratio $S^*/E$ (empirically stable for $S^*/E \le 3.5$). -/
+@[blueprint "def:nuclearfusion-frckinetictiltstabilityratio" (title := "nuclearfusion: frcKineticTiltStabilityRatio")]
 def frcKineticTiltStabilityRatio (sStar elongation : ℝ) : ℝ :=
   sStar / elongation
 
@@ -1042,33 +1105,39 @@ theorem fusion_ten_literature_check_figures_certified
 /-- 3D axisymmetric Hill's Vortex FRC poloidal magnetic flux function inside the separatrix
 ($r \le R_s$, $|z| \le L_s / 2$):
 $$\psi(r, z) = \psi_0 \frac{r^2}{R_s^2} \left(1 - \frac{r^2}{R_s^2} - \frac{4 z^2}{L_s^2}\right).$$ -/
+@[blueprint "def:nuclearfusion-frchillsvortexflux" (title := "nuclearfusion: frcHillsVortexFlux")]
 def frcHillsVortexFlux (psi0 rS lS r z : ℝ) : ℝ :=
   psi0 * (r ^ 2 / rS ^ 2) * (1 - r ^ 2 / rS ^ 2 - 4 * z ^ 2 / lS ^ 2)
 
 /-- Exact axial magnetic field $B_z(r, z) = \frac{1}{r} \frac{\partial \psi}{\partial r}$ of the
 3D Hill's Vortex FRC equilibrium:
 $$B_z(r, z) = \frac{2 \psi_0}{R_s^2} \left(1 - \frac{2 r^2}{R_s^2} - \frac{4 z^2}{L_s^2}\right).$$ -/
+@[blueprint "def:nuclearfusion-frchillsvortexbz" (title := "nuclearfusion: frcHillsVortexBz")]
 def frcHillsVortexBz (psi0 rS lS r z : ℝ) : ℝ :=
   (2 * psi0 / rS ^ 2) * (1 - 2 * r ^ 2 / rS ^ 2 - 4 * z ^ 2 / lS ^ 2)
 
 /-- Exact radial magnetic field $B_r(r, z) = -\frac{1}{r} \frac{\partial \psi}{\partial z}$ of the
 3D Hill's Vortex FRC equilibrium:
 $$B_r(r, z) = \frac{8 \psi_0 r z}{R_s^2 L_s^2}.$$ -/
+@[blueprint "def:nuclearfusion-frchillsvortexbr" (title := "nuclearfusion: frcHillsVortexBr")]
 def frcHillsVortexBr (psi0 rS lS r z : ℝ) : ℝ :=
   (8 * psi0 * r * z) / (rS ^ 2 * lS ^ 2)
 
 /-- Magnetic mirror loss-cone critical pitch-angle sine squared $\sin^2 \theta_c = 1 / R_m$
 for mirror ratio $R_m = B_{\max} / B_{\min} > 1$. -/
+@[blueprint "def:nuclearfusion-mirrorlossconesinsq" (title := "nuclearfusion: mirrorLossConeSinSq")]
 def mirrorLossConeSinSq (mirrorRatio : ℝ) : ℝ :=
   1 / mirrorRatio
 
 /-- Cylindrical fusion reactor first-wall neutron wall loading
 $\Gamma_n = f_n P_{\mathrm{fus}} / (2 \pi R_w L_w)$. -/
+@[blueprint "def:nuclearfusion-reactorneutronwallloading" (title := "nuclearfusion: reactorNeutronWallLoading")]
 def reactorNeutronWallLoading (fn pFus rWall lWall : ℝ) : ℝ :=
   (fn * pFus) / (2 * Real.pi * rWall * lWall)
 
 /-- Engineering gain $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}} (Q_{\mathrm{plasma}} + 1) - 1$
 for cascaded net grid efficiency $\eta_{\mathrm{grid}}$ and plasma gain $Q_{\mathrm{plasma}}$. -/
+@[blueprint "def:nuclearfusion-reactorengineeringgain" (title := "nuclearfusion: reactorEngineeringGain")]
 def reactorEngineeringGain (etaGrid qPlasma : ℝ) : ℝ :=
   etaGrid * (qPlasma + 1) - 1
 
@@ -1142,11 +1211,13 @@ theorem frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities
 
 /-- Sub-barrier Coulomb Gamow evanescent wavenumber $\kappa(r) = \sqrt{2\mu (V_C - E)} / \hbar$
 bridging Sharoglazova et al. (*Nature* 2025) Channel 2 osmotic speed to nuclear fusion tunneling. -/
+@[blueprint "def:nuclearfusion-gamowcoulombbarrierkappa" (title := "nuclearfusion: gamowCoulombBarrierKappa")]
 def gamowCoulombBarrierKappa (hbar mu vCoulomb eKin : ℝ) : ℝ :=
   Real.sqrt (2 * mu * (vCoulomb - eKin)) / hbar
 
 /-- ENZ ITO vs. thermal optical rise-time compression gain $\tau_{\mathrm{thermal}} / \tau_{\mathrm{ENZ}}$
 for ultrafast LWFA wakefield driver chirping (Tirole et al., *Nat. Phys.* 2023). -/
+@[blueprint "def:nuclearfusion-enzdriverrisecompression" (title := "nuclearfusion: enzDriverRiseCompression")]
 def enzDriverRiseCompression (tauThermal tauEnz : ℝ) : ℝ :=
   tauThermal / tauEnz
 

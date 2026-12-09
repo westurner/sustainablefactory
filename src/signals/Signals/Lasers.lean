@@ -19,6 +19,7 @@ nominal laser label.
 -/
 
 /-- Source families represented by the laser parameter model. -/
+@[blueprint "def:lasers-laserkind" (title := "lasers: LaserKind")]
 inductive LaserKind
   | semiconductorDiode
   | fiber
@@ -36,6 +37,7 @@ inductive LaserKind
   deriving DecidableEq, Repr
 
 /-- Emission regimes used by the parameter records. -/
+@[blueprint "def:lasers-lasermode" (title := "lasers: LaserMode")]
 inductive LaserMode
   | continuousWave
   | nanosecondPulse
@@ -45,6 +47,7 @@ inductive LaserMode
   deriving DecidableEq, Repr
 
 /-- Evidence state for a laser profile or a proposed source family. -/
+@[blueprint "def:lasers-laserevidencestatus" (title := "lasers: LaserEvidenceStatus")]
 inductive LaserEvidenceStatus
   | demonstratedProcess
   | calibrationRequired
@@ -53,6 +56,7 @@ inductive LaserEvidenceStatus
   deriving DecidableEq, Repr
 
 /-- Optical amplification mechanisms represented by the parameter model. -/
+@[blueprint "def:lasers-opticalamplificationkind" (title := "lasers: OpticalAmplificationKind")]
 inductive OpticalAmplificationKind
   | none
   | secondHarmonicResonance
@@ -62,12 +66,14 @@ inductive OpticalAmplificationKind
   deriving DecidableEq, Repr
 
 /-- Reflector architectures used to provide a calibrated optical feedback path. -/
+@[blueprint "def:lasers-braggreflectorkind" (title := "lasers: BraggReflectorKind")]
 inductive BraggReflectorKind
   | distributedBraggReflector
   | multilayerBraggMirror
   deriving DecidableEq, Repr
 
 /-- The finite source-family inventory exposed by the module. -/
+@[blueprint "def:lasers-laserkinds" (title := "lasers: laserKinds")]
 def laserKinds : List LaserKind :=
   [LaserKind.semiconductorDiode, LaserKind.fiber,
     LaserKind.carbonDioxide, LaserKind.ndYag, LaserKind.excimer,
@@ -78,6 +84,7 @@ def laserKinds : List LaserKind :=
     LaserKind.proposedProcaHolographic]
 
 /-- A conservative default evidence boundary for a source family. -/
+@[blueprint "def:lasers-laserkind-defaultevidence" (title := "lasers: LaserKind.defaultEvidence")]
 def LaserKind.defaultEvidence : LaserKind → LaserEvidenceStatus
   | LaserKind.proposedProcaHolographic => LaserEvidenceStatus.unsupportedProposal
   | LaserKind.lightSlinger => LaserEvidenceStatus.modeledOnly
@@ -87,6 +94,7 @@ def LaserKind.defaultEvidence : LaserKind → LaserEvidenceStatus
   | _ => LaserEvidenceStatus.calibrationRequired
 
 /-- Nominal telecom signal wavelength used by the integrated-carbon chat model. -/
+@[blueprint "def:lasers-telecom1550nm" (title := "lasers: telecom1550Nm")]
 noncomputable def telecom1550Nm : Length :=
   { meters := 1550 * 10 ^ (-9 : ℤ) }
 
@@ -104,6 +112,7 @@ power fields.
 -/
 
 /-- Carbon components that may be integrated with a laser or optical cavity. -/
+@[blueprint "def:lasers-carbonintegration" (title := "lasers: CarbonIntegration")]
 inductive CarbonIntegration
   | nLigWaveguide
   | carbonNanotubeWaveguide
@@ -112,6 +121,7 @@ inductive CarbonIntegration
   deriving DecidableEq, Repr
 
 /-- Soliton applications represented by the waveguide model. -/
+@[blueprint "def:lasers-solitonapplication" (title := "lasers: SolitonApplication")]
 inductive SolitonApplication
   | hollowCoreAttosecond
   | qpuBus
@@ -120,6 +130,7 @@ inductive SolitonApplication
   deriving DecidableEq, Repr
 
 /-- Platforms used by a nanophotonic parametric oscillator record. -/
+@[blueprint "def:lasers-parametricoscillatorplatform" (title := "lasers: ParametricOscillatorPlatform")]
 inductive ParametricOscillatorPlatform
   | thinFilmLithiumNiobate
   | proposedCarbonComposite
@@ -127,6 +138,7 @@ inductive ParametricOscillatorPlatform
   deriving DecidableEq, Repr
 
 /-- Spectral regions used by a soliton or its generated dispersive wave. -/
+@[blueprint "def:lasers-spectralband" (title := "lasers: SpectralBand")]
 inductive SpectralBand
   | deepUltraviolet
   | nearInfrared
@@ -136,11 +148,13 @@ inductive SpectralBand
   deriving DecidableEq, Repr
 
 /-- Photon energy represented in electron-volts. -/
+@[blueprint "def:lasers-photonenergy" (title := "lasers: PhotonEnergy")]
 structure PhotonEnergy where
   electronVolts : ℝ
   electronVolts_pos : 0 < electronVolts
 
 /-- Strong-field ionization evidence for an argon target. -/
+@[blueprint "def:lasers-argonionizationobservation" (title := "lasers: ArgonIonizationObservation")]
 structure ArgonIonizationObservation where
   pulseDuration : Duration
   pulseDuration_pos : 0 < pulseDuration.seconds
@@ -154,6 +168,7 @@ structure ArgonIonizationObservation where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Calibrated soliton mechanics for a waveguide or QPU bus. -/
+@[blueprint "def:lasers-solitonwaveguideparameters" (title := "lasers: SolitonWaveguideParameters")]
 structure SolitonWaveguideParameters where
   application : SolitonApplication
   mediumLabel : String
@@ -213,6 +228,7 @@ lemma SolitonWaveguideParameters.soliton_order_supercritical
   parameters.solitonOrderSquared_supercritical
 
 /-- Quantitative contract for a nanophotonic parametric frequency-comb source. -/
+@[blueprint "def:lasers-nanophotonicparametricoscillatorparameters" (title := "lasers: NanophotonicParametricOscillatorParameters")]
 structure NanophotonicParametricOscillatorParameters where
   platform : ParametricOscillatorPlatform
   pumpWavelength : Length
@@ -243,6 +259,7 @@ lemma NanophotonicParametricOscillatorParameters.pump_above_threshold
   parameters.threshold_le_pump
 
 /-- Optical-to-microwave control data for a superconducting-qubit transducer. -/
+@[blueprint "def:lasers-opticalsuperconductingqubitcontrolparameters" (title := "lasers: OpticalSuperconductingQubitControlParameters")]
 structure OpticalSuperconductingQubitControlParameters where
   transducerPlatform : String
   opticalCarrierFrequency : Frequency
@@ -275,6 +292,7 @@ lemma OpticalSuperconductingQubitControlParameters.conversion_efficiency_nonnega
   parameters.conversionEfficiency.nonnegative
 
 /-- Chiral microwave-interconnect data for remote entanglement. -/
+@[blueprint "def:lasers-chiralquantuminterconnectparameters" (title := "lasers: ChiralQuantumInterconnectParameters")]
 structure ChiralQuantumInterconnectParameters where
   moduleCount : ℕ
   moduleCount_pos : 0 < moduleCount
@@ -306,6 +324,7 @@ lemma ChiralQuantumInterconnectParameters.w_state_qubit_count
   parameters.wStateQubitCount_law
 
 /-- Dual-beam femtosecond-processing data for localized waveguide writing. -/
+@[blueprint "def:lasers-dualbeamfsprocessingparameters" (title := "lasers: DualBeamFsProcessingParameters")]
 structure DualBeamFsProcessingParameters where
   pulseDuration : Duration
   pulseDuration_pos : 0 < pulseDuration.seconds
@@ -334,6 +353,7 @@ structure DualBeamFsProcessingParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Field-resolved attosecond soliton and dispersive-wave parameters. -/
+@[blueprint "def:lasers-attosecondsolitonparameters" (title := "lasers: AttosecondSolitonParameters")]
 structure AttosecondSolitonParameters where
   waveguide : SolitonWaveguideParameters
   pulseDuration : Duration
@@ -350,12 +370,14 @@ structure AttosecondSolitonParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Gaseous medium used by a plasma-lens contract. -/
+@[blueprint "def:lasers-plasmalensgas" (title := "lasers: PlasmaLensGas")]
 inductive PlasmaLensGas
   | hydrogen
   | other
   deriving DecidableEq, Repr
 
 /-- Plasma-lens parameters for broadband attosecond focusing. -/
+@[blueprint "def:lasers-plasmalensparameters" (title := "lasers: PlasmaLensParameters")]
 structure PlasmaLensParameters where
   gas : PlasmaLensGas
   photonEnergy : PhotonEnergy
@@ -380,6 +402,7 @@ lemma PlasmaLensParameters.transmission_nonnegative
   parameters.transmission.nonnegative
 
 /-- Color-center families represented by nanodiamond product records. -/
+@[blueprint "def:lasers-nanodiamondcolorcenter" (title := "lasers: NanodiamondColorCenter")]
 inductive NanodiamondColorCenter
   | none
   | nitrogenVacancy
@@ -388,6 +411,7 @@ inductive NanodiamondColorCenter
   deriving DecidableEq, Repr
 
 /-- Formation routes represented by the nanodiamond product model. -/
+@[blueprint "def:lasers-nanodiamondformationmethod" (title := "lasers: NanodiamondFormationMethod")]
 inductive NanodiamondFormationMethod
   | electronBeamAdamantane
   | highPressureTemperature
@@ -396,6 +420,7 @@ inductive NanodiamondFormationMethod
   deriving DecidableEq, Repr
 
 /-- Product classes for carbon nanodiamond applications. -/
+@[blueprint "def:lasers-carbonnanodiamondproductkind" (title := "lasers: CarbonNanodiamondProductKind")]
 inductive CarbonNanodiamondProductKind
   | structuralNanodiamond
   | quantumGradeNanodiamond
@@ -403,6 +428,7 @@ inductive CarbonNanodiamondProductKind
   deriving DecidableEq, Repr
 
 /-- Shared product characterization for a carbon nanodiamond batch. -/
+@[blueprint "def:lasers-carbonnanodiamondproductparameters" (title := "lasers: CarbonNanodiamondProductParameters")]
 structure CarbonNanodiamondProductParameters where
   productKind : CarbonNanodiamondProductKind
   formationMethod : NanodiamondFormationMethod
@@ -415,6 +441,7 @@ structure CarbonNanodiamondProductParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Process-specific electron-beam nanodiamond characterization. -/
+@[blueprint "def:lasers-electronbeamnanodiamondparameters" (title := "lasers: ElectronBeamNanodiamondParameters")]
 structure ElectronBeamNanodiamondParameters extends
     CarbonNanodiamondProductParameters where
   electronBeamEnergyKeV : ℝ
@@ -432,6 +459,7 @@ structure ElectronBeamNanodiamondParameters extends
   hydrogenEvolutionObserved_hypothesis : hydrogenEvolutionObserved
 
 /-- Process-specific quantum-grade nanodiamond characterization. -/
+@[blueprint "def:lasers-quantumgradenanodiamondparameters" (title := "lasers: QuantumGradeNanodiamondParameters")]
 structure QuantumGradeNanodiamondParameters extends
     CarbonNanodiamondProductParameters where
   synthesisTemperature : Temperature
@@ -444,6 +472,7 @@ structure QuantumGradeNanodiamondParameters extends
   chargeStabilityImproved_hypothesis : chargeStabilityImproved
 
 /-- Process-specific color-center positioning characterization. -/
+@[blueprint "def:lasers-colorcenterpositioningparameters" (title := "lasers: ColorCenterPositioningParameters")]
 structure ColorCenterPositioningParameters extends
     CarbonNanodiamondProductParameters where
   hostPillarDiameter : Length
@@ -456,12 +485,14 @@ structure ColorCenterPositioningParameters extends
   singleCenterYieldImproved_hypothesis : singleCenterYieldImproved
 
 /-- A product record with the process-specific evidence boundary preserved. -/
+@[blueprint "def:lasers-carbonnanodiamondproduct" (title := "lasers: CarbonNanodiamondProduct")]
 inductive CarbonNanodiamondProduct
   | electronBeam (parameters : ElectronBeamNanodiamondParameters)
   | quantumGrade (parameters : QuantumGradeNanodiamondParameters)
   | positionedColorCenter (parameters : ColorCenterPositioningParameters)
 
 /-- Parameters for a distributed or multilayer Bragg reflector. -/
+@[blueprint "def:lasers-braggreflectorparameters" (title := "lasers: BraggReflectorParameters")]
 structure BraggReflectorParameters where
   kind : BraggReflectorKind
   centerWavelength : Length
@@ -481,6 +512,7 @@ structure BraggReflectorParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parameters for an optical-amplification stage or resonant repeater. -/
+@[blueprint "def:lasers-opticalamplificationparameters" (title := "lasers: OpticalAmplificationParameters")]
 structure OpticalAmplificationParameters where
   kind : OpticalAmplificationKind
   pumpWavelength : Length
@@ -495,6 +527,7 @@ structure OpticalAmplificationParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Process labels for pulsed shock and laser-peening work. -/
+@[blueprint "def:lasers-shockprocess" (title := "lasers: ShockProcess")]
 inductive ShockProcess
   | genericPulsedShock
   | laserCompressionShock
@@ -502,6 +535,7 @@ inductive ShockProcess
   deriving DecidableEq, Repr
 
 /-- Laser-matter interaction classes kept distinct from laser source families. -/
+@[blueprint "def:lasers-laserinteractionkind" (title := "lasers: LaserInteractionKind")]
 inductive LaserInteractionKind
   | surfacePlasmonPolariton
   | coherentSynchrotronRadiation
@@ -521,6 +555,7 @@ inductive LaserInteractionKind
   deriving DecidableEq, Repr
 
 /-- Radiation channels that may coexist in a surface-mode model. -/
+@[blueprint "def:lasers-surfaceemissionchannel" (title := "lasers: SurfaceEmissionChannel")]
 inductive SurfaceEmissionChannel
   | surfacePlasmonMode
   | coherentSynchrotron
@@ -528,6 +563,7 @@ inductive SurfaceEmissionChannel
   deriving DecidableEq, Repr
 
 /-- Coupling regime for a material mode and a cavity mode. -/
+@[blueprint "def:lasers-cavityregime" (title := "lasers: CavityRegime")]
 inductive CavityRegime
   | classicalCoupledMode
   | strongCoupling
@@ -535,6 +571,7 @@ inductive CavityRegime
   deriving DecidableEq, Repr
 
 /-- Parameters for the modeled near-critical microtube SPP/CSR mechanism. -/
+@[blueprint "def:lasers-surfaceplasmoncsrparameters" (title := "lasers: SurfacePlasmonCSRParameters")]
 structure SurfacePlasmonCSRParameters where
   driveWavelength : Length
   driveWavelength_pos : 0 < driveWavelength.meters
@@ -555,6 +592,7 @@ structure SurfacePlasmonCSRParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parameters for free-electron pumping of a surface plasmon mode. -/
+@[blueprint "def:lasers-freeelectronsppamplificationparameters" (title := "lasers: FreeElectronSPPAmplificationParameters")]
 structure FreeElectronSPPAmplificationParameters where
   driveFrequency : Frequency
   driveFrequency_pos : 0 < driveFrequency.hz
@@ -570,6 +608,7 @@ structure FreeElectronSPPAmplificationParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parameters for cavity electrodynamics and material-mode coupling. -/
+@[blueprint "def:lasers-cavityelectrodynamicsparameters" (title := "lasers: CavityElectrodynamicsParameters")]
 structure CavityElectrodynamicsParameters where
   cavityModeFrequency : Frequency
   cavityModeFrequency_pos : 0 < cavityModeFrequency.hz
@@ -589,6 +628,7 @@ structure CavityElectrodynamicsParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parameters for photon-phonon polariton confinement and propagation. -/
+@[blueprint "def:lasers-phononpolaritonparameters" (title := "lasers: PhononPolaritonParameters")]
 structure PhononPolaritonParameters where
   opticalFrequency : Frequency
   opticalFrequency_pos : 0 < opticalFrequency.hz
@@ -610,6 +650,7 @@ matter, energy, or information transport.
 -/
 
 /-- Parameters for a conditional LightSlinger waveguide profile. -/
+@[blueprint "def:lasers-lightslingerparameters" (title := "lasers: LightSlingerParameters")]
 structure LightSlingerParameters where
   antenna : DirectionalBroadbandAntenna
   carrierWavelength : Length
@@ -626,6 +667,7 @@ structure LightSlingerParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- The LightSlinger profile exposes the superluminal phase-pattern predicate. -/
+@[blueprint "def:lasers-lightslingerparameters-phasepatternsuperluminal" (title := "lasers: LightSlingerParameters.phasePatternSuperluminal")]
 def LightSlingerParameters.phasePatternSuperluminal
     (parameters : LightSlingerParameters) : Prop :=
   parameters.antenna.phasePatternSuperluminal
@@ -645,6 +687,7 @@ lemma LightSlingerParameters.informationSpeed_causal
   parameters.antenna.informationSpeed_causal
 
 /-- A typed laser-matter interaction profile. -/
+@[blueprint "def:lasers-laserinteractionprofile" (title := "lasers: LaserInteractionProfile")]
 inductive LaserInteractionProfile
   | surfacePlasmonCSR (parameters : SurfacePlasmonCSRParameters)
   | freeElectronSPPAmplification
@@ -666,6 +709,7 @@ inductive LaserInteractionProfile
       (parameters : DualBeamFsProcessingParameters)
 
 /-- The interaction class associated with a laser-matter profile. -/
+@[blueprint "def:lasers-laserinteractionprofile-kind" (title := "lasers: LaserInteractionProfile.kind")]
 def LaserInteractionProfile.kind : LaserInteractionProfile → LaserInteractionKind
   | LaserInteractionProfile.surfacePlasmonCSR _ =>
       LaserInteractionKind.coherentSynchrotronRadiation
@@ -698,11 +742,13 @@ def LaserInteractionProfile.kind : LaserInteractionProfile → LaserInteractionK
       LaserInteractionKind.dualBeamFemtosecondProcessing
 
 /-- A cavity profile is in the quantum-QED class only when explicitly labeled. -/
+@[blueprint "def:lasers-cavityelectrodynamicsparameters-iscavityqed" (title := "lasers: CavityElectrodynamicsParameters.isCavityQED")]
 def CavityElectrodynamicsParameters.isCavityQED
     (parameters : CavityElectrodynamicsParameters) : Prop :=
   parameters.regime = CavityRegime.cavityQED
 
 /-- Parameters shared by continuous-wave and pulsed laser profiles. -/
+@[blueprint "def:lasers-commonparameters" (title := "lasers: CommonParameters")]
 structure CommonParameters where
   wavelength : Length
   wavelength_pos : 0 < wavelength.meters
@@ -711,6 +757,7 @@ structure CommonParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parameters for a continuous-wave or scanned laser. -/
+@[blueprint "def:lasers-continuouswaveparameters" (title := "lasers: ContinuousWaveParameters")]
 structure ContinuousWaveParameters extends CommonParameters where
   averagePower : Power
   averagePower_nonnegative : 0 ≤ averagePower.watts
@@ -720,6 +767,7 @@ structure ContinuousWaveParameters extends CommonParameters where
   exposureDuration_pos : 0 < exposureDuration.seconds
 
 /-- Parameters for a carbon-integrated laser or optical resonator platform. -/
+@[blueprint "def:lasers-integratedcarbonparameters" (title := "lasers: IntegratedCarbonParameters")]
 structure IntegratedCarbonParameters extends CommonParameters where
   carbonComponent : CarbonIntegration
   signalWavelength : Length
@@ -735,6 +783,7 @@ structure IntegratedCarbonParameters extends CommonParameters where
   amplification : Option OpticalAmplificationParameters
 
 /-- Parameters for a pulsed laser. -/
+@[blueprint "def:lasers-pulsedparameters" (title := "lasers: PulsedParameters")]
 structure PulsedParameters extends CommonParameters where
   pulseEnergy : Energy
   pulseEnergy_nonnegative : 0 ≤ pulseEnergy.joules
@@ -751,6 +800,7 @@ structure PulsedParameters extends CommonParameters where
   peakPowerLaw : peakPower.watts * pulseDuration.seconds = pulseEnergy.joules
 
 /-- Parameters for a pulsed laser process with a measured shock state. -/
+@[blueprint "def:lasers-shockparameters" (title := "lasers: ShockParameters")]
 structure ShockParameters extends PulsedParameters where
   process : ShockProcess
   shockPressure : Pressure
@@ -760,6 +810,7 @@ structure ShockParameters extends PulsedParameters where
   pressureThresholdLaw : shockPressureThreshold.pascals ≤ shockPressure.pascals
 
 /-- The source family implied by a shock-process label. -/
+@[blueprint "def:lasers-shockparameters-kind" (title := "lasers: ShockParameters.kind")]
 def ShockParameters.kind (parameters : ShockParameters) : LaserKind :=
   match parameters.process with
   | ShockProcess.laserCompressionShock => LaserKind.laserCompressionShock
@@ -767,6 +818,7 @@ def ShockParameters.kind (parameters : ShockParameters) : LaserKind :=
   | ShockProcess.genericPulsedShock => LaserKind.shockDrive
 
 /-- A typed laser profile with source family, emission mode, and parameters. -/
+@[blueprint "def:lasers-laserprofile" (title := "lasers: LaserProfile")]
 inductive LaserProfile
   | continuousWave (kind : LaserKind) (parameters : ContinuousWaveParameters)
   | integratedCarbon (parameters : IntegratedCarbonParameters)
@@ -775,6 +827,7 @@ inductive LaserProfile
   | shock (parameters : ShockParameters)
 
 /-- The source family associated with a profile. -/
+@[blueprint "def:lasers-laserprofile-kind" (title := "lasers: LaserProfile.kind")]
 def LaserProfile.kind : LaserProfile → LaserKind
   | LaserProfile.continuousWave kind _ => kind
   | LaserProfile.integratedCarbon _ => LaserKind.integratedCarbon
@@ -783,6 +836,7 @@ def LaserProfile.kind : LaserProfile → LaserKind
   | LaserProfile.shock parameters => parameters.kind
 
 /-- The emission regime associated with a profile. -/
+@[blueprint "def:lasers-laserprofile-mode" (title := "lasers: LaserProfile.mode")]
 def LaserProfile.mode : LaserProfile → LaserMode
   | LaserProfile.continuousWave _ _ => LaserMode.continuousWave
   | LaserProfile.integratedCarbon _ => LaserMode.continuousWave
@@ -791,6 +845,7 @@ def LaserProfile.mode : LaserProfile → LaserMode
   | LaserProfile.shock _ => LaserMode.pulsedShock
 
 /-- The wavelength associated with a profile. -/
+@[blueprint "def:lasers-laserprofile-wavelength" (title := "lasers: LaserProfile.wavelength")]
 def LaserProfile.wavelength : LaserProfile → Length
   | LaserProfile.continuousWave _ parameters => parameters.wavelength
   | LaserProfile.integratedCarbon parameters => parameters.wavelength
@@ -799,12 +854,14 @@ def LaserProfile.wavelength : LaserProfile → Length
   | LaserProfile.shock parameters => parameters.wavelength
 
 /-- The signal wavelength is exposed when a profile is carbon-integrated. -/
+@[blueprint "def:lasers-laserprofile-signalwavelength" (title := "lasers: LaserProfile.signalWavelength")]
 def LaserProfile.signalWavelength : LaserProfile → Option Length
   | LaserProfile.integratedCarbon parameters => some parameters.signalWavelength
   | LaserProfile.lightSlinger parameters => some parameters.carrierWavelength
   | _ => none
 
 /-- The average optical power represented by a profile. -/
+@[blueprint "def:lasers-laserprofile-averagepower" (title := "lasers: LaserProfile.averagePower")]
 def LaserProfile.averagePower : LaserProfile → Power
   | LaserProfile.continuousWave _ parameters => parameters.averagePower
   | LaserProfile.integratedCarbon parameters => parameters.pumpPower

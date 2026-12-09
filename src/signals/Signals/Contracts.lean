@@ -10,6 +10,7 @@ namespace Signals.Contracts
 The residual and magnitude functions are parameters of the contract rather than
 global subtraction or norm operations. This keeps units and domain semantics in
 the specialized adapter while allowing common acceptance tooling. -/
+@[blueprint "def:contracts-residualcontract" (title := "contracts: ResidualContract")]
 structure ResidualContract (Measurement Prediction Residual : Type*) where
   measured : Measurement
   predicted : Prediction
@@ -31,6 +32,7 @@ lemma ResidualContract.residual_holds
   contract.residualLaw
 
 /-- The contract's residual satisfies its declared acceptance bound. -/
+@[blueprint "def:contracts-residualcontract-accepted" (title := "contracts: ResidualContract.accepted")]
 def ResidualContract.accepted
     {Measurement Prediction Residual : Type*}
     (contract : ResidualContract Measurement Prediction Residual) : Prop :=

@@ -22,11 +22,13 @@ import Mathlib.Basic.Real.Basic
 namespace Signals.QuantumCooling
 
 /-- Thermodynamic state tracking information entropy and heat transfer. -/
+@[blueprint "def:quantumcooling-quantumsystem" (title := "quantumcooling: QuantumSystem")]
 structure QuantumSystem where
   conditional_entropy : ℝ   -- S(A|B) < 0 indicates quantum entanglement with observer
   heat_transfer : ℝ         -- ΔQ (negative means cooling/heat extraction)
 
 /-- Contract implementing del Rio et al. (2011) thermodynamic extraction. -/
+@[blueprint "def:quantumcooling-negativeentropycoolingcontract" (title := "quantumcooling: NegativeEntropyCoolingContract")]
 structure NegativeEntropyCoolingContract where
   sys : QuantumSystem
   temperature : ℝ

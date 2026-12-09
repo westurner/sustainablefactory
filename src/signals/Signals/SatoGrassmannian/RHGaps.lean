@@ -23,10 +23,12 @@ open Signals.SatoGrassmannian Signals.SatoGrassmannian.KPFlow
 section DeBruijnNewman
 
 /-- A function `f : ℂ → ℂ` has only real zeros. -/
+@[blueprint "def:satograssmannian-rhgaps-allrealzeros" (title := "satograssmannian-rhgaps: AllRealZeros")]
 def AllRealZeros (f : ℂ → ℂ) : Prop :=
   ∀ z : ℂ, f z = 0 → z.im = 0
 
 /-- Abstract de Bruijn–Newman threshold `Λ = inf { t ∈ ℝ | ∀ s ≥ t, AllRealZeros (H s) }`. -/
+@[blueprint "def:satograssmannian-rhgaps-dbnconstant" (title := "satograssmannian-rhgaps: dBNConstant")]
 noncomputable def dBNConstant (H : ℝ → ℂ → ℂ) : ℝ :=
   sInf { t : ℝ | ∀ s : ℝ, t ≤ s → AllRealZeros (H s) }
 
@@ -48,6 +50,7 @@ theorem dBN_eq_zero_and_RH {H : ℝ → ℂ → ℂ}
 
 /-- Canonical local model of a real double zero under the de Bruijn–Newman backward heat flow:
 `H_t(z) = z² - 2t` satisfies `∂_t H_t = -∂_z² H_t`. -/
+@[blueprint "def:satograssmannian-rhgaps-localdoublezero" (title := "satograssmannian-rhgaps: localDoubleZero")]
 def localDoubleZero (t : ℝ) (z : ℂ) : ℂ :=
   z ^ 2 - 2 * (t : ℂ)
 
@@ -359,6 +362,7 @@ section LiAndJensenPolya
 
 /-- The Cayley transform `w(ρ) = 1 - 1/ρ` mapping the critical line `Re(ρ) = 1/2`
 onto the unit circle `|w| = 1`. -/
+@[blueprint "def:satograssmannian-rhgaps-cayley" (title := "satograssmannian-rhgaps: cayley")]
 noncomputable def cayley (ρ : ℂ) : ℂ := 1 - ρ⁻¹
 
 /-- **Theorem 3.1 (Exact Cayley Norm Identity):**
@@ -415,6 +419,7 @@ theorem norm_cayley_le_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     right; exact ⟨by linarith, hpos.le⟩
 
 /-- Individual Li summand `Re(1 - (1 - 1/ρ)^n)`. -/
+@[blueprint "def:satograssmannian-rhgaps-lisummand" (title := "satograssmannian-rhgaps: liSummand")]
 noncomputable def liSummand (ρ : ℂ) (n : ℕ) : ℝ :=
   (1 - (cayley ρ) ^ n).re
 
@@ -447,6 +452,7 @@ theorem cayley_pow_unbounded_of_re_lt_half {ρ : ℂ} (hρ : ρ ≠ 0)
   simpa only [norm_pow] using tendsto_pow_atTop_atTop_of_one_lt hgt1
 
 /-- Degree-2 Jensen polynomial `J^{2,n}(X) = γ₀ + 2 γ₁ X + γ₂ X²`. -/
+@[blueprint "def:satograssmannian-rhgaps-jensen2" (title := "satograssmannian-rhgaps: jensen2")]
 def jensen2 (γ₀ γ₁ γ₂ : ℝ) (z : ℂ) : ℂ :=
   (γ₀ : ℂ) + 2 * (γ₁ : ℂ) * z + (γ₂ : ℂ) * z ^ 2
 
@@ -533,6 +539,7 @@ section KatoRellich
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- An unbounded symmetric linear operator on a complex Hilbert space `H`. -/
+@[blueprint "def:satograssmannian-rhgaps-symmetricop" (title := "satograssmannian-rhgaps: SymmetricOp")]
 structure SymmetricOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
   dom : Submodule ℂ H
   op : dom →ₗ[ℂ] H
@@ -584,6 +591,7 @@ theorem SymmetricOp.eigenvalue_im_eq_zero (D : SymmetricOp H) {lam : ℂ} {x : D
   linarith
 
 /-- Basic Criterion of Self-Adjointness: `D ± i μ I : dom(D) → H` are surjective for all `μ ≠ 0`. -/
+@[blueprint "def:satograssmannian-rhgaps-symmetricop-isselfadjoint" (title := "satograssmannian-rhgaps: SymmetricOp.IsSelfAdjoint")]
 def SymmetricOp.IsSelfAdjoint (D : SymmetricOp H) : Prop :=
   ∀ μ : ℝ, μ ≠ 0 →
     Function.Surjective (fun x : D.dom => D.op x + ((μ : ℂ) * Complex.I) • (x : H))
@@ -622,6 +630,7 @@ lemma neumann_one_add_surjective {K : H →L[ℂ] H} (hK : ‖K‖ < 1) :
 
 /-- Sum of an archimedean symmetric operator `D` and a symmetric non-archimedean coupling `V`
 defined on `D.dom`. -/
+@[blueprint "def:satograssmannian-rhgaps-symmetricop-addcoupling" (title := "satograssmannian-rhgaps: SymmetricOp.addCoupling")]
 def SymmetricOp.addCoupling (D : SymmetricOp H) (V : D.dom →ₗ[ℂ] H)
     (hVsymm : ∀ x y : D.dom, ⟪V x, (y : H)⟫_ℂ = ⟪(x : H), V y⟫_ℂ) :
     SymmetricOp H where

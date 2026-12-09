@@ -25,6 +25,7 @@ open Signals.Propagation
 open Signals.Units
 
 /-- The dimensionless electrical loading factor in a Faraday MHD channel. -/
+@[blueprint "def:mhd-loadingfactor" (title := "mhd: loadingFactor")]
 def loadingFactor (load : BoundedFactor) : ℝ :=
   load.value * (1 - load.value)
 
@@ -51,6 +52,7 @@ lemma loadingFactor_half :
 The expression has the SI dimensions of watts per cubic metre when conductivity,
 velocity, and magnetic flux density are supplied in their corresponding units.
 The loading factor is explicit so impedance matching remains visible. -/
+@[blueprint "def:mhd-idealfaradaypowerdensity" (title := "mhd: idealFaradayPowerDensity")]
 def idealFaradayPowerDensity (conductivity : ElectricalConductivity)
     (velocity : Speed) (magneticFluxDensity : MagneticFluxDensity)
     (load : BoundedFactor) : PowerDensity :=
@@ -59,6 +61,7 @@ def idealFaradayPowerDensity (conductivity : ElectricalConductivity)
         magneticFluxDensity.tesla ^ 2 * loadingFactor load }
 
 /-- The unloaded Faraday power-density scale without the electrical load factor. -/
+@[blueprint "def:mhd-basefaradaypowerdensity" (title := "mhd: baseFaradayPowerDensity")]
 def baseFaradayPowerDensity (conductivity : ElectricalConductivity)
     (velocity : Speed) (magneticFluxDensity : MagneticFluxDensity) : PowerDensity :=
   { wattsPerCubicMeter :=
@@ -108,6 +111,7 @@ lemma idealFaradayPowerDensity_le_quarter_base
       mul_le_mul_of_nonneg_left (loadingFactor_le_quarter load) base_nonnegative
 
 /-- A finite Faraday channel with conductive plasma and explicit volume output. -/
+@[blueprint "def:mhd-faradaychannel" (title := "mhd: FaradayChannel")]
 structure FaradayChannel where
   conductivity : ElectricalConductivity
   conductivity_nonnegative : 0 ≤ conductivity.siemensPerMeter
@@ -154,6 +158,7 @@ lemma FaradayChannel.power_density_le_quarter_base (channel : FaradayChannel) :
 /-- Auxiliary operating powers that are not part of the Argon stream's motive
 kinetic power. These include pump, ionization, magnetic-field, and cooling
 requirements and must be included in a plant-level efficiency calculation. -/
+@[blueprint "def:mhd-mhdoperatingcosts" (title := "mhd: MHDOperatingCosts")]
 structure MHDOperatingCosts where
   pumpPower : Power
   pumpPower_nonnegative : 0 ≤ pumpPower.watts
@@ -165,6 +170,7 @@ structure MHDOperatingCosts where
   coolingPower_nonnegative : 0 ≤ coolingPower.watts
 
 /-- The declared auxiliary MHD operating powers. -/
+@[blueprint "def:mhd-mhdoperatingcosts-auxiliarypower" (title := "mhd: MHDOperatingCosts.auxiliaryPower")]
 def MHDOperatingCosts.auxiliaryPower (costs : MHDOperatingCosts) : Power :=
   { watts := costs.pumpPower.watts + costs.ionizationPower.watts +
       costs.fieldPower.watts + costs.coolingPower.watts }
@@ -180,6 +186,7 @@ lemma MHDOperatingCosts.auxiliary_power_nonnegative (costs : MHDOperatingCosts) 
     costs.coolingPower_nonnegative
 
 /-- A power balance separating control power, motive power, output, and losses. -/
+@[blueprint "def:mhd-mhdpoweraccounting" (title := "mhd: MHDPowerAccounting")]
 structure MHDPowerAccounting where
   controlPower : Power
   controlPower_nonnegative : 0 ≤ controlPower.watts
@@ -193,6 +200,7 @@ structure MHDPowerAccounting where
     controlPower.watts + motivePower.watts
 
 /-- The total physical input includes both control and motive power. -/
+@[blueprint "def:mhd-mhdpoweraccounting-totalinputpower" (title := "mhd: MHDPowerAccounting.totalInputPower")]
 def MHDPowerAccounting.totalInputPower (accounting : MHDPowerAccounting) : Power :=
   { watts := accounting.controlPower.watts + accounting.motivePower.watts }
 
@@ -210,6 +218,7 @@ lemma MHDPowerAccounting.output_le_total_input (accounting : MHDPowerAccounting)
 
 /-- Total plant input including auxiliary pump, ionization, field, and cooling
 power. -/
+@[blueprint "def:mhd-mhdpoweraccounting-fullinputpower" (title := "mhd: MHDPowerAccounting.fullInputPower")]
 def MHDPowerAccounting.fullInputPower
     (accounting : MHDPowerAccounting) (costs : MHDOperatingCosts) : Power :=
   { watts := accounting.totalInputPower.watts + costs.auxiliaryPower.watts }
@@ -224,6 +233,7 @@ lemma MHDPowerAccounting.output_le_full_input
     (le_add_of_nonneg_right costs.auxiliary_power_nonnegative)
 
 /-- Plant-level efficiency including all declared auxiliary operating powers. -/
+@[blueprint "def:mhd-mhdpoweraccounting-fullefficiency" (title := "mhd: MHDPowerAccounting.fullEfficiency")]
 noncomputable def MHDPowerAccounting.fullEfficiency
     (accounting : MHDPowerAccounting) (costs : MHDOperatingCosts) : ℝ :=
   accounting.electricalOutputPower.watts / (accounting.fullInputPower costs).watts
@@ -238,6 +248,7 @@ lemma MHDPowerAccounting.full_efficiency_le_one
   simpa using accounting.output_le_full_input costs
 
 /-- The ordinary conversion efficiency, defined only as a ratio of powers. -/
+@[blueprint "def:mhd-mhdpoweraccounting-efficiency" (title := "mhd: MHDPowerAccounting.efficiency")]
 noncomputable def MHDPowerAccounting.efficiency (accounting : MHDPowerAccounting) : ℝ :=
   accounting.electricalOutputPower.watts / accounting.totalInputPower.watts
 
@@ -259,6 +270,7 @@ lemma MHDPowerAccounting.efficiency_nonnegative
   exact div_nonneg accounting.electricalOutputPower_nonnegative totalInput_positive.le
 
 /-- A conductive argon stream with explicit ionization and flow data. -/
+@[blueprint "def:mhd-conductiveargonflow" (title := "mhd: ConductiveArgonFlow")]
 structure ConductiveArgonFlow where
   massFlow : MassFlowRate
   massFlow_nonnegative : 0 ≤ massFlow.kilogramsPerSecond
@@ -270,6 +282,7 @@ structure ConductiveArgonFlow where
   conductivity_positive : 0 < conductivity.siemensPerMeter
 
 /-- Ionized Argon mass flow under the supplied bulk ionization fraction. -/
+@[blueprint "def:mhd-conductiveargonflow-ionizedmassflow" (title := "mhd: ConductiveArgonFlow.ionizedMassFlow")]
 noncomputable def ConductiveArgonFlow.ionizedMassFlow
     (flow : ConductiveArgonFlow) : MassFlowRate :=
   { kilogramsPerSecond :=
@@ -286,6 +299,7 @@ lemma ConductiveArgonFlow.ionized_mass_flow_nonnegative
 
 The gyromagnetic ratio is an explicit calibration input so the model does not
 silently identify an acoustic frequency with an electron-cyclotron frequency. -/
+@[blueprint "def:mhd-electroncyclotronresonance" (title := "mhd: ElectronCyclotronResonance")]
 structure ElectronCyclotronResonance where
   driveFrequency : Frequency
   driveFrequency_pos : 0 < driveFrequency.hz
@@ -314,6 +328,7 @@ lemma ElectronCyclotronResonance.magneticFluxDensity_eq_frequency_div_ratio
 /-- An ordinary longitudinal acoustic drive coupled through a measured passive
 transfer path. The dispersion law is the classical relation `f * λ = cₛ`; no
 massive-mode or nonclassical propagation assumption is included. -/
+@[blueprint "def:mhd-longitudinalacousticdrive" (title := "mhd: LongitudinalAcousticDrive")]
 structure LongitudinalAcousticDrive where
   transfer : UltrasonicTransfer
   wavelength : Length
@@ -333,6 +348,7 @@ lemma LongitudinalAcousticDrive.wavelength_eq_soundSpeed_div_frequency
     _ = drive.transfer.wave.medium.soundSpeed := drive.dispersionLaw
 
 /-- Acoustic power deposited after the declared passive transfer factors. -/
+@[blueprint "def:mhd-longitudinalacousticdrive-depositedpower" (title := "mhd: LongitudinalAcousticDrive.depositedPower")]
 noncomputable def LongitudinalAcousticDrive.depositedPower
     (drive : LongitudinalAcousticDrive) : Power :=
   { watts := drive.transfer.receivedPower }
@@ -353,6 +369,7 @@ lemma LongitudinalAcousticDrive.deposited_power_le_source
 
 /-- Momentum-only axial thrust of an Argon exhaust stream. Pressure-thrust and
 nozzle-wall terms require separate measured inputs. -/
+@[blueprint "def:mhd-argonjetthrust" (title := "mhd: argonJetThrust")]
 noncomputable def argonJetThrust (flow : ConductiveArgonFlow) : Force :=
   { newtons := flow.massFlow.kilogramsPerSecond * flow.velocity.metersPerSecond }
 
@@ -363,6 +380,7 @@ lemma argonJetThrust_nonnegative (flow : ConductiveArgonFlow) :
   exact mul_nonneg flow.massFlow_nonnegative flow.velocity_nonnegative
 
 /-- Classical kinetic power carried by a mass flow at a given speed. -/
+@[blueprint "def:mhd-argonkineticpower" (title := "mhd: argonKineticPower")]
 noncomputable def argonKineticPower (flow : ConductiveArgonFlow) : Power :=
   { watts := (1 / 2 : ℝ) * flow.massFlow.kilogramsPerSecond *
       flow.velocity.metersPerSecond ^ 2 }
@@ -387,6 +405,7 @@ lemma argonJetThrust_mul_velocity (flow : ConductiveArgonFlow) :
 The motive input is the kinetic power supplied to the channel. Control power
 such as field excitation or a phase modulator is recorded separately and is not
 silently treated as a substitute for motive energy. -/
+@[blueprint "def:mhd-argonmhdplant" (title := "mhd: ArgonMHDPlant")]
 structure ArgonMHDPlant where
   argon : ConductiveArgonFlow
   channel : FaradayChannel
@@ -400,6 +419,7 @@ structure ArgonMHDPlant where
 /-- A classical Argon MHD operating point with an ordinary longitudinal
 acoustic drive. Acoustic source power must be included in the declared control
 budget rather than treated as an unaccounted source of motive energy. -/
+@[blueprint "def:mhd-longitudinalacousticargonoperatingpoint" (title := "mhd: LongitudinalAcousticArgonOperatingPoint")]
 structure LongitudinalAcousticArgonOperatingPoint where
   plant : ArgonMHDPlant
   drive : LongitudinalAcousticDrive
@@ -415,6 +435,7 @@ lemma LongitudinalAcousticArgonOperatingPoint.deposited_power_le_control
 /-- A finite cellulose-strip resonator coupled through a measured solid-to-Argon
 interface. The MIMO source, strip conversion, interface loss, and downstream
 acoustic link are separate power boundaries. -/
+@[blueprint "def:mhd-cellulosestripargonoperatingpoint" (title := "mhd: CelluloseStripArgonOperatingPoint")]
 structure CelluloseStripArgonOperatingPoint where
   argonPoint : LongitudinalAcousticArgonOperatingPoint
   stripDrive : FireCannonCelluloseStripDrive
@@ -434,6 +455,7 @@ structure CelluloseStripArgonOperatingPoint where
 
 /-- End-to-end acoustic source efficiency from MIMO array power to the Argon
 link boundary. -/
+@[blueprint "def:mhd-cellulosestripargonoperatingpoint-sourceefficiency" (title := "mhd: CelluloseStripArgonOperatingPoint.sourceEfficiency")]
 noncomputable def CelluloseStripArgonOperatingPoint.sourceEfficiency
     (point : CelluloseStripArgonOperatingPoint) : ℝ :=
   point.argonPoint.drive.transfer.link.sourcePower.watts /
@@ -488,6 +510,7 @@ lemma CelluloseStripArgonOperatingPoint.source_power_le_control
 /-- One calibrated candidate in a joint ECR and longitudinal-acoustic Argon
 frequency sweep. ECR source power is charged to the ionization budget, while
 the acoustic source remains inside the plant control budget. -/
+@[blueprint "def:mhd-argonfrequencysweeppoint" (title := "mhd: ArgonFrequencySweepPoint")]
 structure ArgonFrequencySweepPoint where
   ecr : ElectronCyclotronResonance
   operatingPoint : LongitudinalAcousticArgonOperatingPoint
@@ -500,17 +523,20 @@ structure ArgonFrequencySweepPoint where
 
 /-- Ionized Argon mass flow per ionization joule. This metric compares plasma
 production across frequencies without conflating it with MHD output power. -/
+@[blueprint "def:mhd-argonfrequencysweeppoint-ionizationyield" (title := "mhd: ArgonFrequencySweepPoint.ionizationYield")]
 noncomputable def ArgonFrequencySweepPoint.ionizationYield
     (point : ArgonFrequencySweepPoint) : ℝ :=
   point.operatingPoint.plant.argon.ionizedMassFlow.kilogramsPerSecond /
     point.operatingCosts.ionizationPower.watts
 
 /-- Electrical output per total input power at one measured frequency point. -/
+@[blueprint "def:mhd-argonfrequencysweeppoint-electricalyield" (title := "mhd: ArgonFrequencySweepPoint.electricalYield")]
 noncomputable def ArgonFrequencySweepPoint.electricalYield
     (point : ArgonFrequencySweepPoint) : ℝ :=
   point.operatingPoint.plant.accounting.fullEfficiency point.operatingCosts
 
 /-- Momentum thrust per total input watt at one measured frequency point. -/
+@[blueprint "def:mhd-argonfrequencysweeppoint-thrustperinputpower" (title := "mhd: ArgonFrequencySweepPoint.thrustPerInputPower")]
 noncomputable def ArgonFrequencySweepPoint.thrustPerInputPower
     (point : ArgonFrequencySweepPoint) : ℝ :=
   (argonJetThrust point.operatingPoint.plant.argon).newtons /
@@ -549,11 +575,13 @@ lemma ArgonFrequencySweepPoint.thrust_per_input_power_nonnegative
     point.fullInput_positive.le
 
 /-- A finite family of measured Argon frequency candidates. -/
+@[blueprint "def:mhd-argonfrequencysweep" (title := "mhd: ArgonFrequencySweep")]
 structure ArgonFrequencySweep (count : ℕ) where
   point : Fin count → ArgonFrequencySweepPoint
 
 /-- A candidate maximizes measured full electrical efficiency over the finite
 sweep. Equal-scoring candidates are all optimal. -/
+@[blueprint "def:mhd-argonfrequencysweep-iselectricalyieldoptimal" (title := "mhd: ArgonFrequencySweep.IsElectricalYieldOptimal")]
 def ArgonFrequencySweep.IsElectricalYieldOptimal {count : ℕ}
     (sweep : ArgonFrequencySweep count) (candidate : Fin count) : Prop :=
   ∀ index, (sweep.point index).electricalYield ≤
@@ -561,6 +589,7 @@ def ArgonFrequencySweep.IsElectricalYieldOptimal {count : ℕ}
 
 /-- A candidate maximizes ionized Argon mass flow per ionization joule over
 the finite sweep. -/
+@[blueprint "def:mhd-argonfrequencysweep-isionizationyieldoptimal" (title := "mhd: ArgonFrequencySweep.IsIonizationYieldOptimal")]
 def ArgonFrequencySweep.IsIonizationYieldOptimal {count : ℕ}
     (sweep : ArgonFrequencySweep count) (candidate : Fin count) : Prop :=
   ∀ index, (sweep.point index).ionizationYield ≤
@@ -568,6 +597,7 @@ def ArgonFrequencySweep.IsIonizationYieldOptimal {count : ℕ}
 
 /-- A candidate maximizes momentum thrust per total input watt over the finite
 sweep. This objective is distinct from electrical generation efficiency. -/
+@[blueprint "def:mhd-argonfrequencysweep-isthrustperpoweroptimal" (title := "mhd: ArgonFrequencySweep.IsThrustPerPowerOptimal")]
 def ArgonFrequencySweep.IsThrustPerPowerOptimal {count : ℕ}
     (sweep : ArgonFrequencySweep count) (candidate : Fin count) : Prop :=
   ∀ index, (sweep.point index).thrustPerInputPower ≤
@@ -587,6 +617,7 @@ lemma ArgonMHDPlant.output_le_declared_input (plant : ArgonMHDPlant) :
   exact plant.accounting.output_le_total_input
 
 /-- A closed-loop Argon MHD balance with no hidden vacuum-energy source. -/
+@[blueprint "def:mhd-closedloopargonmhd" (title := "mhd: ClosedLoopArgonMHD")]
 structure ClosedLoopArgonMHD where
   plant : ArgonMHDPlant
   controlPower : Power
@@ -623,6 +654,7 @@ lemma ClosedLoopArgonMHD.zero_export_of_zero_inputs
 
 /-- A control-only output ratio can exceed one only because motive input is
 excluded from its denominator. It is not an energy efficiency. -/
+@[blueprint "def:mhd-controlonlyratio" (title := "mhd: controlOnlyRatio")]
 noncomputable def controlOnlyRatio (outputPower controlPower : Power) : ℝ :=
   outputPower.watts / controlPower.watts
 

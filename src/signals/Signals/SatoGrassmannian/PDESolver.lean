@@ -74,10 +74,12 @@ theorem kpFlow_fixed_of_shiftPow_invariant (r : ℕ+) (W : SatoGr hardyPolarizat
 ============================================================================ -/
 
 /-- General finite exponential `τ`-function `∑_{i ∈ S} c_i exp(α_i t₁ + β_i t₂ + γ_i t₃)`. -/
+@[blueprint "def:satograssmannian-pdesolver-expsum" (title := "satograssmannian-pdesolver: expSum")]
 noncomputable def expSum {ι : Type*} (S : Finset ι) (c α β γ : ι → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   ∑ i ∈ S, c i * Complex.exp (α i * t₁ + β i * t₂ + γ i * t₃)
 
 /-- Hirota KP dispersion polynomial `(α₁ - α₂)⁴ - 4 (α₁ - α₂)(γ₁ - γ₂) + 3 (β₁ - β₂)²`. -/
+@[blueprint "def:satograssmannian-pdesolver-kpdispersion" (title := "satograssmannian-pdesolver: kpDispersion")]
 def kpDispersion (α₁ β₁ γ₁ α₂ β₂ γ₂ : ℂ) : ℂ :=
   (α₁ - α₂) ^ 4 - 4 * (α₁ - α₂) * (γ₁ - γ₂) + 3 * (β₁ - β₂) ^ 2
 
@@ -232,6 +234,7 @@ theorem hirotaKP_expSum {ι : Type*} (S : Finset ι) (c α β γ : ι → ℂ) (
 ============================================================================ -/
 
 /-- Canonical enumeration of the 6 index pairs `0 ≤ i < j ≤ 3`. -/
+@[blueprint "def:satograssmannian-pdesolver-pairidx" (title := "satograssmannian-pdesolver: pairIdx")]
 def pairIdx : Fin 6 → Fin 4 × Fin 4
   | 0 => (0, 1)
   | 1 => (0, 2)
@@ -241,10 +244,12 @@ def pairIdx : Fin 6 → Fin 4 × Fin 4
   | 5 => (2, 3)
 
 /-- Vandermonde determinant `Δ(κ) = ∏_{0 ≤ i < j ≤ 3} (κ_j - κ_i)`. -/
+@[blueprint "def:satograssmannian-pdesolver-vandermonde4" (title := "satograssmannian-pdesolver: vandermonde4")]
 def vandermonde4 (κ : C4) : ℂ :=
   (κ 1 - κ 0) * (κ 2 - κ 0) * (κ 3 - κ 0) * (κ 2 - κ 1) * (κ 3 - κ 1) * (κ 3 - κ 2)
 
 /-- General 6-Plücker exponential `τ`-function for wavenumbers `κ : Fin 4 → ℂ`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontaugeneral" (title := "satograssmannian-pdesolver: solitonTauGeneral")]
 noncomputable def solitonTauGeneral (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   let coeff : Fin 6 → ℂ := fun r => match r with
     | 0 => p01 * (κ 1 - κ 0)
@@ -259,6 +264,7 @@ noncomputable def solitonTauGeneral (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) (t
   expSum Finset.univ coeff α β γ t₁ t₂ t₃
 
 /-- Frame-based Wronskian `τ`-function `τ_{κ, v, w}(t₁, t₂, t₃)` for `(v, w)` in `Gr_ℂ(2, 4)`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontau" (title := "satograssmannian-pdesolver: solitonTau")]
 noncomputable def solitonTau (κ v w : C4) (t₁ t₂ t₃ : ℂ) : ℂ :=
   solitonTauGeneral κ
     (pluckerCoord v w 0 1) (pluckerCoord v w 0 2) (pluckerCoord v w 0 3)
@@ -487,6 +493,7 @@ theorem kdv2Soliton_y_invariant_and_smooth {k₁ k₂ c₁ c₂ : ℝ}
     ring
 
 /-- The classic 1-soliton wave `u(x, t) = 2 k² / cosh²(k x + k³ t)` of the KdV equation. -/
+@[blueprint "def:satograssmannian-pdesolver-kdvonesoliton" (title := "satograssmannian-pdesolver: kdvOneSoliton")]
 noncomputable def kdvOneSoliton (k x t : ℝ) : ℝ :=
   2 * k ^ 2 / Real.cosh (k * x + k ^ 3 * t) ^ 2
 
@@ -597,6 +604,7 @@ theorem kdv_oneSoliton_pde (k x t : ℝ) :
 ============================================================================ -/
 
 /-- Subset Vandermonde product `∏_{i < j in I} (κ j - κ i)` over any finite index set `I : Finset (Fin n)`. -/
+@[blueprint "def:satograssmannian-pdesolver-subsetvandermonde" (title := "satograssmannian-pdesolver: subsetVandermonde")]
 noncomputable def subsetVandermonde {n : ℕ} (I : Finset (Fin n)) (κ : Fin n → ℝ) : ℝ :=
   ∏ i ∈ I, ∏ j ∈ I.filter (fun j => i < j), (κ j - κ i)
 
@@ -610,6 +618,7 @@ lemma subsetVandermonde_pos {n : ℕ} (I : Finset (Fin n)) {κ : Fin n → ℝ} 
 
 /-- General `(k, n)` Kodama–Williams KP-II `N`-soliton `τ`-function on `Gr_≥0(k, n)`
 indexed over all `k`-element subsets `I` of `Fin n`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontaukn" (title := "satograssmannian-pdesolver: solitonTauKN")]
 noncomputable def solitonTauKN (k n : ℕ) (κ : Fin n → ℝ) (p : Finset (Fin n) → ℝ)
     (t₁ t₂ t₃ : ℂ) : ℂ :=
   let S := Finset.univ.powersetCard k
@@ -663,12 +672,14 @@ theorem solitonTauKN_pos_of_totallyNonneg (k n : ℕ) (κ : Fin n → ℝ) (p : 
   linarith
 
 /-- Pairwise Hirota KdV phase-shift coefficient `A_{r,s} = ((k_r - k_s) / (k_r + k_s))²`. -/
+@[blueprint "def:satograssmannian-pdesolver-kdvpairinteraction" (title := "satograssmannian-pdesolver: kdvPairInteraction")]
 noncomputable def kdvPairInteraction (k_r k_s : ℝ) : ℝ :=
   ((k_r - k_s) / (k_r + k_s)) ^ 2
 
 /-- Arbitrary `N`-soliton Hirota KdV `τ`-function in Sato KP normalization (`4 u_t - u_{xxx} - 6 u u_x = 0`):
 `τ^{(N)}(x, y, t) = ∑_{I ⊆ Fin N} (∏_{r < s ∈ I} A_{r,s}) exp(∑_{r ∈ I} (2 k_r x + 2 k_r³ t + δ_r))`
 (`y`-independent, matching `kdvOneSoliton` and `hirotaKP` identically for all `N`). -/
+@[blueprint "def:satograssmannian-pdesolver-kdvnsolitontau" (title := "satograssmannian-pdesolver: kdvNSolitonTau")]
 noncomputable def kdvNSolitonTau {N : ℕ} (k δ : Fin N → ℝ) (x y t : ℂ) : ℂ :=
   let c : Finset (Fin N) → ℂ := fun I =>
     (((∏ r ∈ I, ∏ s ∈ I.filter (fun s => r < s), kdvPairInteraction (k r) (k s)) *

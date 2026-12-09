@@ -31,10 +31,12 @@ open Signals.Superradiance
 noncomputable section
 
 /-- Static `BIO-QCI-06` Moiré amide-I cooperativity `C₀ = 4 g₀² f_β / (γ_pl γ_vib)`. -/
+@[blueprint "def:bio-superradiantbio-moireamidecooperativity" (title := "bio-superradiantbio: moireAmideCooperativity")]
 def moireAmideCooperativity (g0 f_beta gamma_pl gamma_vib : ℝ) : ℝ :=
   4 * g0 ^ 2 * f_beta / (gamma_pl * gamma_vib)
 
 /-- ENZ-enhanced `BIO-QCI-06` cooperativity `C_ENZ = Γ_ENZ · C₀`. -/
+@[blueprint "def:bio-superradiantbio-moireenzcooperativity" (title := "bio-superradiantbio: moireEnzCooperativity")]
 def moireEnzCooperativity (g0 f_beta gamma_pl gamma_vib gamma_enz : ℝ) : ℝ :=
   gamma_enz * moireAmideCooperativity g0 f_beta gamma_pl gamma_vib
 
@@ -120,6 +122,7 @@ theorem tryptophan_network_qy_monotone_and_bounded
 
 /-- Zel'dovich reflection probability `|R(m)|² = 1 - ((ω - m Ω)/ω) |T|²` for an
 OAM soliton channel of topological charge `m`. -/
+@[blueprint "def:bio-superradiantbio-zeldovichoamreflectionsq" (title := "bio-superradiantbio: zeldovichOamReflectionSq")]
 def zeldovichOamReflectionSq (ω Ω t2 : ℝ) (m : ℝ) : ℝ :=
   1 - ((ω - m * Ω) / ω) * t2
 

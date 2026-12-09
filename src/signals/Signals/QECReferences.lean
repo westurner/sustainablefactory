@@ -1,3 +1,4 @@
+import Architect
 namespace Signals.Pending
 
 /-! # Reference-only quantum error-correction registry
@@ -9,12 +10,14 @@ strings, not imports or theorem dependencies.
 -/
 
 /-- Status of the local treatment of an externally defined quantum-code family. -/
+@[blueprint "def:qecreferences-qecreferencestatus" (title := "qecreferences: QECReferenceStatus")]
 inductive QECReferenceStatus
   | referenceOnly
   | localParameterMetadata
   deriving DecidableEq, Repr
 
 /-- Provenance for a quantum-code family that is not implemented locally. -/
+@[blueprint "def:qecreferences-qeccodereference" (title := "qecreferences: QECCodeReference")]
 structure QECCodeReference where
   name : String
   zooEntryUrl : String
@@ -25,6 +28,7 @@ structure QECCodeReference where
   scopeNote : String
 
 /-- Reference-only entry for the Kitaev surface code. -/
+@[blueprint "def:qecreferences-surfacecodereference" (title := "qecreferences: surfaceCodeReference")]
 def surfaceCodeReference : QECCodeReference where
   name := "Kitaev surface code"
   zooEntryUrl := "https://errorcorrectionzoo.org/c/surface"
@@ -38,6 +42,7 @@ def surfaceCodeReference : QECCodeReference where
     "A 2D CSS stabilizer code on a cellulation; no local implementation yet."
 
 /-- Reference-only entry for Williamson-Baspin layer codes. -/
+@[blueprint "def:qecreferences-layercodereference" (title := "qecreferences: layerCodeReference")]
 def layerCodeReference : QECCodeReference where
   name := "Layer code"
   zooEntryUrl := "https://errorcorrectionzoo.org/c/layer"

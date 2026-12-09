@@ -102,6 +102,7 @@ detection. The detector exhibits:
 This structure records both parameters to model realistic detector performance. Ideal crystal
 detectors have zero forward drop and negligible threshold.
 -/
+@[blueprint "def:radiobasics-crystaldetector" (title := "radiobasics: CrystalDetector")]
 structure CrystalDetector where
   /-- Forward voltage drop of the detector junction in volts.
       This is the voltage lost across the diode when it conducts; typically 0.2-0.7 V
@@ -120,6 +121,7 @@ structure CrystalDetector where
 This represents a perfect rectifying junction with no parasitic losses.
 Real crystal detectors degrade performance toward this ideal as temperature
 and contact pressure are optimized. -/
+@[blueprint "def:radiobasics-idealcrystaldetector" (title := "radiobasics: idealCrystalDetector")]
 def idealCrystalDetector : CrystalDetector where
   forwardDrop := 0
   threshold := 0.0001
@@ -138,6 +140,7 @@ of a point-contact diode junction:
 The output voltage represents the envelope of the original RF signal,
 which is then low-pass filtered to recover the modulation (audio).
 -/
+@[blueprint "def:radiobasics-crystaldetectoroutput" (title := "radiobasics: crystalDetectorOutput")]
 noncomputable def crystalDetectorOutput (detector : CrystalDetector)
     (inputVoltage : ℝ) : ℝ :=
   if inputVoltage > detector.threshold
@@ -165,6 +168,7 @@ Overmodulation (μ > 1) causes:
 - Spectral spreading beyond theoretical sidebands
 - Reduced demodulation efficiency
 -/
+@[blueprint "def:radiobasics-amsignal" (title := "radiobasics: AMSignal")]
 structure AMSignal where
   /-- Carrier frequency in Hz.
       This is the center frequency of transmission. Standard AM broadcast band:
@@ -195,6 +199,7 @@ the envelope directly yields the original modulation m(t).
 
 For 100% modulation (μ = 1), the envelope varies from 0 (silence) to 2*A_c (peak).
 -/
+@[blueprint "def:radiobasics-amsignal-envelope" (title := "radiobasics: AMSignal.envelope")]
 noncomputable def AMSignal.envelope (signal : AMSignal) (t : ℝ) : ℝ :=
   signal.carrierAmplitude +
   signal.modulationIndex * signal.carrierAmplitude * signal.modulation t
@@ -211,6 +216,7 @@ Demodulation is typically performed by:
 2. Low-pass filtering to remove carrier frequency
 3. Optional amplification of the recovered modulation
 -/
+@[blueprint "def:radiobasics-amsignal-voltage" (title := "radiobasics: AMSignal.voltage")]
 noncomputable def AMSignal.voltage (signal : AMSignal) (t : ℝ) : ℝ :=
   signal.envelope t * Real.cos (2 * Real.pi * signal.carrierFreq * t + signal.phase)
 
@@ -224,6 +230,7 @@ carrier is not removed, so you receive both sidebands).
 Single-Sideband (SSB) modulation suppresses one sideband and the carrier,
 cutting bandwidth in half, but requiring more complex demodulation.
 -/
+@[blueprint "def:radiobasics-amsignal-lowersideband" (title := "radiobasics: AMSignal.lowerSideband")]
 noncomputable def AMSignal.lowerSideband (signal : AMSignal) (modulationFreq : ℝ) : ℝ :=
   signal.carrierFreq - modulationFreq
 
@@ -233,6 +240,7 @@ For a modulation component at frequency f_m, the upper sideband appears at
 f_USB = f_c + f_m. Together with the lower sideband, the USB ensures that
 AM creates a transmitted spectrum spanning from (f_c - f_m) to (f_c + f_m).
 -/
+@[blueprint "def:radiobasics-amsignal-uppersideband" (title := "radiobasics: AMSignal.upperSideband")]
 noncomputable def AMSignal.upperSideband (signal : AMSignal) (modulationFreq : ℝ) : ℝ :=
   signal.carrierFreq + modulationFreq
 
@@ -245,6 +253,7 @@ sidebands must be transmitted.
 Implication: AM is bandwidth-efficient (compared to other modulation schemes),
 but all the bandwidth is centered far from DC, requiring a high-frequency carrier.
 -/
+@[blueprint "def:radiobasics-amsignal-bandwidth" (title := "radiobasics: AMSignal.bandwidth")]
 noncomputable def AMSignal.bandwidth (_signal : AMSignal) (basebandbandwidth : ℝ) : ℝ :=
   2 * basebandbandwidth
 
@@ -271,6 +280,7 @@ where f_m is the modulation bandwidth.
 
 Commercial FM: f_c = 88-108 MHz, Δf = 75 kHz, f_m ≤ 15 kHz, B_FM ≈ 180 kHz/channel
 -/
+@[blueprint "def:radiobasics-fmsignal" (title := "radiobasics: FMSignal")]
 structure FMSignal where
   /-- Carrier frequency in Hz.
       For commercial FM radio: 88 to 108 MHz.
@@ -305,6 +315,7 @@ This differs from AM (where amplitude varies) by keeping frequency variation
 while maintaining constant amplitude, maximizing power efficiency while
 preserving noise immunity.
 -/
+@[blueprint "def:radiobasics-fmsignal-instantaneousfreq" (title := "radiobasics: FMSignal.instantaneousFreq")]
 noncomputable def FMSignal.instantaneousFreq (signal : FMSignal) (t : ℝ) : ℝ :=
   signal.carrierFreq + signal.frequencyDeviation * signal.modulation t
 
@@ -320,6 +331,7 @@ The integral of modulation is implicit in the frequency modulation mechanism.
 Note: Real FM demodulation (e.g., discriminator) recovers m(t) by detecting
 frequency changes, not by amplitude detection as in AM crystal radios.
 -/
+@[blueprint "def:radiobasics-fmsignal-voltage" (title := "radiobasics: FMSignal.voltage")]
 noncomputable def FMSignal.voltage (signal : FMSignal) (t : ℝ) : ℝ :=
   signal.carrierAmplitude *
   Real.cos (2 * Real.pi * signal.carrierFreq * t + signal.phase)
@@ -336,6 +348,7 @@ B = 2(75 + 15) = 180 kHz per 200 kHz channel spacing.
 
 Higher β provides better noise immunity at the cost of bandwidth.
 -/
+@[blueprint "def:radiobasics-fmsignal-modulationindex" (title := "radiobasics: FMSignal.modulationIndex")]
 noncomputable def FMSignal.modulationIndex (signal : FMSignal) (modulationFreq : ℝ) : ℝ :=
   signal.frequencyDeviation / modulationFreq
 
@@ -362,6 +375,7 @@ Example (Commercial FM Radio):
 Example (Narrowband FM, β = 0.5):
 - Δf = 5 kHz, f_m = 10 kHz → B = 2(5 + 10) = 30 kHz
 -/
+@[blueprint "def:radiobasics-fmsignal-carsonbandwidth" (title := "radiobasics: FMSignal.carsonBandwidth")]
 noncomputable def FMSignal.carsonBandwidth (signal : FMSignal) (modulationFreq : ℝ) : ℝ :=
   2 * (signal.frequencyDeviation + modulationFreq)
 
@@ -379,6 +393,7 @@ Narrowband FM is used in applications where spectrum is scarce
 
 Tradeoff: Narrowband FM has poor noise immunity compared to wideband FM.
 -/
+@[blueprint "def:radiobasics-fmsignal-narrowbandapprox" (title := "radiobasics: FMSignal.narrowbandApprox")]
 noncomputable def FMSignal.narrowbandApprox (_signal : FMSignal) (modulationFreq : ℝ) : ℝ :=
   2 * modulationFreq
 
@@ -400,6 +415,7 @@ Satellite communications use even larger β (β > 10) for enhanced noise immunit
 
 Tradeoff: Wideband FM requires wider allocated bandwidth.
 -/
+@[blueprint "def:radiobasics-fmsignal-widebandapprox" (title := "radiobasics: FMSignal.widebandApprox")]
 noncomputable def FMSignal.widebandApprox (signal : FMSignal) (_modulationFreq : ℝ) : ℝ :=
   2 * signal.frequencyDeviation
 
@@ -420,6 +436,7 @@ A practical receiver includes:
 
 This simplified model captures the essential filtering and detection aspects.
 -/
+@[blueprint "def:radiobasics-radioreceiver" (title := "radiobasics: RadioReceiver")]
 structure RadioReceiver where
   /-- Tuned receiver frequency (center frequency) in Hz.
       This is the frequency the receiver is currently listening to.
@@ -459,6 +476,7 @@ This defines a symmetric frequency range [f_tune - BW/2, f_tune + BW/2]
 around the tuned frequency. Signals outside this range experience high
 attenuation (typically >40 dB down from peak response).
 -/
+@[blueprint "def:radiobasics-radioreceiver-isinband" (title := "radiobasics: RadioReceiver.isInBand")]
 def RadioReceiver.isInBand (receiver : RadioReceiver) (signalFreq : ℝ) : Prop :=
   |signalFreq - receiver.tuneFreq| ≤ receiver.bandwidth / 2
 
@@ -488,6 +506,7 @@ Related conversions:
 - dBm = 10*log₁₀(P / 0.001) (power in decibels relative to 1 mW)
 - A 1 Volt signal = 0.02 W = +13 dBm into 50 ohms
 -/
+@[blueprint "def:radiobasics-voltagetopower" (title := "radiobasics: voltageToPower")]
 noncomputable def voltageToPower (voltage : ℝ) : ℝ :=
   (voltage * voltage) / 50
 
@@ -501,6 +520,7 @@ receiver input for sensitivity calculations.
 
 Example: -100 dBm = 10⁻¹³ W → V = √(10⁻¹³ * 50) ≈ 2.24 μV (100 pW on 50 Ω)
 -/
+@[blueprint "def:radiobasics-powertovoltage" (title := "radiobasics: powerToVoltage")]
 noncomputable def powerToVoltage (power : ℝ) : ℝ :=
   Real.sqrt (power * 50)
 
@@ -523,6 +543,7 @@ Example: L = 100 μH, C = 250 pF → f₀ ≈ 1.006 MHz (AM broadcast)
 
 Q-factor relationship: Q = ω₀L/R = 1/(ω₀RC) determines bandwidth.
 -/
+@[blueprint "def:radiobasics-lctuner" (title := "radiobasics: LCTuner")]
 structure LCTuner where
   /-- Inductance in Henry.
       Coil of wire (often ferrite-core for AM frequencies).
@@ -555,6 +576,7 @@ Derivation: At resonance, X_L = X_C
   ω₀ = 1/√(LC)
   f₀ = ω₀/(2π) = 1/(2π√(LC))
 -/
+@[blueprint "def:radiobasics-lctuner-resonantfreq" (title := "radiobasics: LCTuner.resonantFreq")]
 noncomputable def LCTuner.resonantFreq (tuner : LCTuner) : ℝ :=
   1 / (2 * Real.pi * Real.sqrt (tuner.inductance * tuner.capacitance))
 
@@ -576,6 +598,7 @@ Z = √((X_L - X_C)²) = |X_L - X_C|
 At resonance (f = f₀): X_L - X_C = 0 → Z = 0 (for ideal L, C with no R)
 With resistance: Z_min = R
 -/
+@[blueprint "def:radiobasics-lctuner-impedanceatfreq" (title := "radiobasics: LCTuner.impedanceAtFreq")]
 noncomputable def LCTuner.impedanceAtFreq (tuner : LCTuner) (frequency : ℝ) : ℝ :=
   let ω := 2 * Real.pi * frequency
   let xL := ω * tuner.inductance
@@ -606,6 +629,7 @@ The resistance R includes:
 - Load resistance (antenna, detector input impedance)
 - Circuit losses (capacitor dissipation factor)
 -/
+@[blueprint "def:radiobasics-lctuner-qualityfactor" (title := "radiobasics: LCTuner.qualityFactor")]
 noncomputable def LCTuner.qualityFactor (tuner : LCTuner) (resistance : ℝ) : ℝ :=
   let ω₀ := 2 * Real.pi * (tuner.resonantFreq)
   (ω₀ * tuner.inductance) / resistance
@@ -632,6 +656,7 @@ Example: f₀ = 1 MHz, Q = 10 → BW = 100 kHz (suitable for wideband signals)
 The inverse relationship is fundamental: narrower filters require higher Q,
 which requires lower resistance losses in the circuit.
 -/
+@[blueprint "def:radiobasics-lctuner-bandwidth" (title := "radiobasics: LCTuner.bandwidth")]
 noncomputable def LCTuner.bandwidth (tuner : LCTuner) (resistance : ℝ) : ℝ :=
   let q := LCTuner.qualityFactor tuner resistance
   tuner.resonantFreq / q
@@ -659,6 +684,7 @@ Practical narrowband constraint: signal_BW / f_c < 0.1 (10% fractional bandwidth
 This is why narrowband assumption works for AM (5 kHz BW / 1 MHz) but not for
 extremely wideband signals (100 MHz BW / 1 GHz).
 -/
+@[blueprint "def:radiobasics-isnarrowband" (title := "radiobasics: isNarrowband")]
 def isNarrowband (signalBandwidth receiverBandwidth : ℝ) : Prop :=
   signalBandwidth < receiverBandwidth / 10
 
@@ -683,6 +709,7 @@ Benefits of I/Q representation:
 This is the foundation of modern digital radio receivers and signal processing.
 See Signals.IQ for complex baseband Sample definition.
 -/
+@[blueprint "def:radiobasics-narrowbandsignal" (title := "radiobasics: NarrowbandSignal")]
 structure NarrowbandSignal where
   /-- The complex baseband representation as I/Q samples.
       Encodes amplitude and phase of the narrowband signal.

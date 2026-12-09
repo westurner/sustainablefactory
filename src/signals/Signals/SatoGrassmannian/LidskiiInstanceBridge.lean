@@ -23,6 +23,7 @@ open Signals.SatoGrassmannian.TraceClassFredholmDet
 
 /-- Complete infinite-dimensional `1 + ℐ₁(E)` Fredholm determinant bundle constructed
 from `TraceIdealNorm E`, ready to instantiate `LidskiiFredholmDetCertificate`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-infinitedimlidskiidetbundle" (title := "satograssmannian-lidskiiinstancebridge: InfiniteDimLidskiiDetBundle")]
 structure InfiniteDimLidskiiDetBundle (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E] [TraceIdealNorm E] where
   detFr : TraceClassPerturb E → ℂ
@@ -38,6 +39,7 @@ structure InfiniteDimLidskiiDetBundle (E : Type*) [NormedAddCommGroup E]
 
 /-- Canonical zero-`sorry` instantiation of `InfiniteDimLidskiiDetBundle E` from
 `TraceClassFredholmDet`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-instinfinitedimlidskiidetbundle" (title := "satograssmannian-lidskiiinstancebridge: instInfiniteDimLidskiiDetBundle")]
 noncomputable def instInfiniteDimLidskiiDetBundle (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E] [TraceIdealNorm E] :
     InfiniteDimLidskiiDetBundle E where
@@ -50,7 +52,7 @@ noncomputable def instInfiniteDimLidskiiDetBundle (E : Type*) [NormedAddCommGrou
 /-- **RH-OPEN-1 Bridge:** Any `[TraceIdealNorm P.HPlus]` containing `TraceClassIdeal P eP eM`
 canonically instantiates `DeterminantBundle.FredholmDetTheory P eP eM` with zero `sorry`s,
 closing the type-level bridge into `LidskiiFredholmDetCertificate`. -/
-@[instance_reducible]
+@[instance_reducible, blueprint "def:satograssmannian-lidskiiinstancebridge-instfredholmdettheoryoftraceidealnorm" (title := "satograssmannian-lidskiiinstancebridge: instFredholmDetTheoryOfTraceIdealNorm")]
 noncomputable def instFredholmDetTheoryOfTraceIdealNorm
     {ιP ιM : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -123,20 +125,24 @@ noncomputable def instFredholmDetTheoryOfTraceIdealNorm
 /-! ## QG-ENG-4: Discrete Bogoliubov `QES` Page-Curve Turnover Identity -/
 
 /-- No-island radiation entropy fraction `S_no_island(u) = β_rad * (1 - (1 - u)^{2/3})`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-qesnoislandentropy" (title := "satograssmannian-lidskiiinstancebridge: qesNoIslandEntropy")]
 noncomputable def qesNoIslandEntropy (betaRad u : ℝ) : ℝ :=
   betaRad * (1 - (1 - u) ^ ((2 : ℝ) / 3))
 
 /-- Island-dominated Bekenstein–Hawking / Sato mode-count entropy fraction
 `S_island(u) = (1 - u)^{2/3}`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-qesislandentropy" (title := "satograssmannian-lidskiiinstancebridge: qesIslandEntropy")]
 noncomputable def qesIslandEntropy (u : ℝ) : ℝ :=
   (1 - u) ^ ((2 : ℝ) / 3)
 
 /-- Quantum Extremal Surface (`QES`) minimal generalized entropy
 `S_gen(u) = min(S_no_island(u), S_island(u))`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-qesgeneralizedentropy" (title := "satograssmannian-lidskiiinstancebridge: qesGeneralizedEntropy")]
 noncomputable def qesGeneralizedEntropy (betaRad u : ℝ) : ℝ :=
   min (qesNoIslandEntropy betaRad u) (qesIslandEntropy u)
 
 /-- Exact Page turnover time fraction `u_Page = 1 - (β_rad / (1 + β_rad))^{3/2}`. -/
+@[blueprint "def:satograssmannian-lidskiiinstancebridge-qespagetimefraction" (title := "satograssmannian-lidskiiinstancebridge: qesPageTimeFraction")]
 noncomputable def qesPageTimeFraction (betaRad : ℝ) : ℝ :=
   1 - (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2)
 

@@ -182,6 +182,7 @@ theorem riemannSpectral_wronskian_solves_hirotaKP (f df : Fin 4 → ℝ) (t₁ t
 operator from `Signals.RiemannSpectral.finiteDiagonalOperator`) to an everywhere-defined
 `SymmetricOp (EuclideanSpace ℂ (Fin n))` in the unbounded Hilbert–Pólya framework of
 `RHGaps.katoRellich_closure`. -/
+@[blueprint "def:satograssmannian-riemannspectralbridge-finitediagonalsymmetricop" (title := "satograssmannian-riemannspectralbridge: finiteDiagonalSymmetricOp")]
 noncomputable def finiteDiagonalSymmetricOp {n : ℕ} (d : Fin n → ℝ) :
     SymmetricOp (EuclideanSpace ℂ (Fin n)) where
   dom := ⊤

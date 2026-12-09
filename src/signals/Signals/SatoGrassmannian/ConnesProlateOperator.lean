@@ -19,23 +19,28 @@ noncomputable section
 
 /-- Orthonormal Legendre multiplication-by-`u` coupling coefficient
 `α_m = (m + 1) / √((2m + 1)(2m + 3))`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-legendreshiftcoeff" (title := "satograssmannian-connesprolateoperator: legendreShiftCoeff")]
 noncomputable def legendreShiftCoeff (m : ℕ) : ℝ :=
   ((m : ℝ) + 1) / Real.sqrt ((2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 3))
 
 /-- Exact diagonal matrix element `⟨P̂_m, u² P̂_m⟩ = (2m² + 2m - 1) / ((2m - 1)(2m + 3))`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-legendreu2diag" (title := "satograssmannian-connesprolateoperator: legendreU2Diag")]
 def legendreU2Diag (m : ℕ) : ℝ :=
   (2 * (m : ℝ) ^ 2 + 2 * (m : ℝ) - 1) / ((2 * (m : ℝ) - 1) * (2 * (m : ℝ) + 3))
 
 /-- Exact off-diagonal matrix element `⟨P̂_{m+2}, u² P̂_m⟩` in the even/odd tridiagonal blocks. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-legendreu2off" (title := "satograssmannian-connesprolateoperator: legendreU2Off")]
 noncomputable def legendreU2Off (m : ℕ) : ℝ :=
   ((m : ℝ) + 1) * ((m : ℝ) + 2) /
     ((2 * (m : ℝ) + 3) * Real.sqrt ((2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 5)))
 
 /-- Diagonal entry of `P_c = -∂_u((1 - u²)∂_u) + c² u²` in the orthonormal Legendre basis. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatediagentry" (title := "satograssmannian-connesprolateoperator: prolateDiagEntry")]
 def prolateDiagEntry (c : ℝ) (m : ℕ) : ℝ :=
   (m : ℝ) * ((m : ℝ) + 1) + c ^ 2 * legendreU2Diag m
 
 /-- Off-diagonal entry `(k, k+1)` of the even-parity (`m = 2k`) tridiagonal block of `P_c`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateevenoffdiag" (title := "satograssmannian-connesprolateoperator: prolateEvenOffDiag")]
 noncomputable def prolateEvenOffDiag (c : ℝ) (k : ℕ) : ℝ :=
   c ^ 2 * legendreU2Off (2 * k)
 

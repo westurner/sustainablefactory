@@ -71,6 +71,7 @@ noncomputable def photonSphereRadius (G M c : ℝ) : ℝ :=
 electromagnetic radiation of wavelength $\lambda$ resolves the photon-sphere diameter
 $2 r_{\mathrm{ph}} = 3 r_S$ in the ray-optics regime iff $\lambda \le 2 r_{\mathrm{ph}}$
 (`_Airy-Beams-and-Communications-and-Illumination.md`, lines 785–805). -/
+@[blueprint "def:hawkingradiation-photonsphererayopticsresolved" (title := "hawkingradiation: photonSphereRayOpticsResolved")]
 def photonSphereRayOpticsResolved (wavelength G M c : ℝ) : Prop :=
   wavelength ≤ 2 * photonSphereRadius G M c
 
@@ -115,12 +116,14 @@ alias bekensteinHawkingEntropyPM := bekensteinHawkingEntropy
 /-- Dominant Schwarzschild relativistic correction order $\beta^2 = (v/c)^2$
 (gravitational redshift, transverse Doppler effect, and prograde Schwarzschild precession;
 `Superfluid-Quantum-Gravity-and-Hawking-Radiation.md`, lines 2925–2940). -/
+@[blueprint "def:hawkingradiation-schwarzschildrelativisticorder" (title := "hawkingradiation: schwarzschildRelativisticOrder")]
 def schwarzschildRelativisticOrder (beta : ℝ) : ℝ :=
   beta ^ 2
 
 /-- Subleading Kerr / Lense–Thirring spin frame-dragging correction order $\beta^3 = (v/c)^3$
 probed by high-pericenter-velocity stars such as S301 around Sgr A*
 (`Superfluid-Quantum-Gravity-and-Hawking-Radiation.md`, lines 2925–2985). -/
+@[blueprint "def:hawkingradiation-kerrspinframedraggingorder" (title := "hawkingradiation: kerrSpinFrameDraggingOrder")]
 def kerrSpinFrameDraggingOrder (beta : ℝ) : ℝ :=
   beta ^ 3
 
@@ -470,6 +473,7 @@ noncomputable def madelungInversePotentialReconstruction
 /-- S301 test-star orbital velocity amplification factor
 $\mathcal{F}_v(r_\star, \epsilon_{\mathrm{soft}}) = \frac{1}{r_\star + \epsilon_{\mathrm{soft}}}$
 (`SqgBlackHoleSim.jsx` in `Superfluid-Quantum-Gravity-and-Hawking-Radiation.md`, lines 3180–3185). -/
+@[blueprint "def:hawkingradiation-teststarvelocityfactor" (title := "hawkingradiation: testStarVelocityFactor")]
 noncomputable def testStarVelocityFactor (starDistToCenter softening : ℝ) : ℝ :=
   1 / (starDistToCenter + softening)
 
@@ -477,6 +481,7 @@ noncomputable def testStarVelocityFactor (starDistToCenter softening : ℝ) : �
 passing within distance $d < R_{\mathrm{wake}}$ of a superfluid condensate splat:
 $\sigma_{\mathrm{wake}} = (R_{\mathrm{wake}} - d)\,\mathcal{F}_v(r_\star, \epsilon_{\mathrm{soft}})\,G_{\mathrm{wake}}$
 (`SqgBlackHoleSim.jsx`, lines 3190–3198). -/
+@[blueprint "def:hawkingradiation-teststarwakestress" (title := "hawkingradiation: testStarWakeStress")]
 noncomputable def testStarWakeStress
     (wakeRadius distToStar starDistToCenter softening wakeGain : ℝ) : ℝ :=
   (wakeRadius - distToStar) * testStarVelocityFactor starDistToCenter softening * wakeGain
@@ -673,6 +678,7 @@ alias NormedTensorGaussianSplat3D.isotropicTraceSwell3D :=
 /-- Right-handed $90^\circ$ primary-tertiary ($X \leftrightarrow Z$) eigenvector column-swap matrix
 $(v_0, v_1, v_2) \mapsto (v_2, v_1, -v_0)$ with determinant $+1$, preserving right-handed
 orientation (`(*eigen_sys).vectors[2] = -temp_vec` in WGSL, `Superfluid-Quantum-Gravity-and-Hawking-Radiation.md`, lines 1260–1268). -/
+@[blueprint "def:hawkingradiation-righthandedeigenvectorswapmatrix" (title := "hawkingradiation: rightHandedEigenvectorSwapMatrix")]
 def rightHandedEigenvectorSwapMatrix : Matrix (Fin 3) (Fin 3) ℝ :=
   !![0, 0, -1;
      0, 1,  0;
@@ -681,6 +687,7 @@ def rightHandedEigenvectorSwapMatrix : Matrix (Fin 3) (Fin 3) ℝ :=
 /-- Unnegated primary-tertiary ($X \leftrightarrow Z$) column-swap matrix
 $(v_0, v_1, v_2) \mapsto (v_2, v_1, v_0)$ with determinant $-1$ (which inverts the
 splat orientation inside-out if the sign flip is omitted). -/
+@[blueprint "def:hawkingradiation-unnegatedeigenvectorswapmatrix" (title := "hawkingradiation: unnegatedEigenvectorSwapMatrix")]
 def unnegatedEigenvectorSwapMatrix : Matrix (Fin 3) (Fin 3) ℝ :=
   !![0, 0, 1;
      0, 1, 0;
@@ -688,14 +695,17 @@ def unnegatedEigenvectorSwapMatrix : Matrix (Fin 3) (Fin 3) ℝ :=
 
 /-- Vieta's trigonometric cubic root $\lambda_1 = q + 2 p \cos\phi$ for a $3 \times 3$
 symmetric tensor (`eigen_decompose_3x3` in WGSL, `Superfluid-Quantum-Gravity-and-Hawking-Radiation.md`, lines 730–755). -/
+@[blueprint "def:hawkingradiation-vietaeigenvalue1" (title := "hawkingradiation: vietaEigenvalue1")]
 noncomputable def vietaEigenvalue1 (q p φ : ℝ) : ℝ :=
   q + 2 * p * Real.cos φ
 
 /-- Vieta's trigonometric cubic root $\lambda_3 = q + 2 p \cos(\phi + 2\pi/3)$. -/
+@[blueprint "def:hawkingradiation-vietaeigenvalue3" (title := "hawkingradiation: vietaEigenvalue3")]
 noncomputable def vietaEigenvalue3 (q p φ : ℝ) : ℝ :=
   q + 2 * p * Real.cos (φ + 2 * Real.pi / 3)
 
 /-- Vieta's trace-recovered middle root $\lambda_2 = 3 q - \lambda_1 - \lambda_3$. -/
+@[blueprint "def:hawkingradiation-vietaeigenvalue2" (title := "hawkingradiation: vietaEigenvalue2")]
 noncomputable def vietaEigenvalue2 (q p φ : ℝ) : ℝ :=
   3 * q - vietaEigenvalue1 q p φ - vietaEigenvalue3 q p φ
 

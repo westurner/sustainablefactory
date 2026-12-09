@@ -43,6 +43,7 @@ noncomputable section
 
 /-- Projective family of finite-dimensional gauge-invariant configuration spaces `X i`
 with compatible refinement projections `proj` and cylindrical expectation functionals `expect`. -/
+@[blueprint "def:quantumgravity-euclideanmeasureconstruction-cylindricalmeasurefamily" (title := "quantumgravity-euclideanmeasureconstruction: CylindricalMeasureFamily")]
 structure CylindricalMeasureFamily (ι : Type*) [Preorder ι] where
   X : ι → Type*
   proj : ∀ {i j : ι}, i ≤ j → X j → X i
@@ -79,6 +80,7 @@ theorem diffeo_invariant_expectation_iter
 
 /-- 4D DeWitt supermetric conformal-mode eigenvalue `λ_conf(β) = 1 - 4 β`
 (for `G^{abcd} = ½(g^{ac}g^{bd} + g^{ad}g^{bc}) - β g^{ab} g^{cd}`; GR has `β = 1/2`). -/
+@[blueprint "def:quantumgravity-euclideanmeasureconstruction-dewittconformaleigenvalue" (title := "quantumgravity-euclideanmeasureconstruction: dewittConformalEigenvalue")]
 def dewittConformalEigenvalue (beta : ℝ) : ℝ :=
   1 - 4 * beta
 
@@ -92,6 +94,7 @@ theorem ghp_conformal_instability_at_gr :
   norm_num
 
 /-- Wick-rotated GHP conformal Gaussian weight `exp(-½ k² δΩ²)` along the contour `δΩ ↦ i δΩ`. -/
+@[blueprint "def:quantumgravity-euclideanmeasureconstruction-ghpstabilizedweight" (title := "quantumgravity-euclideanmeasureconstruction: ghpStabilizedWeight")]
 def ghpStabilizedWeight (k dOmega : ℝ) : ℝ :=
   Real.exp (-(1 / 2 : ℝ) * k ^ 2 * dOmega ^ 2)
 
@@ -109,6 +112,7 @@ theorem ghp_wick_contour_stabilizes_conformal_mode (k dOmega : ℝ) :
 
 /-- Infinite-dimensional Gaussian characteristic functional on `ℓ²(ℕ)`:
 `Z[J] = exp(-½ ∑' n, σ² n * (J n)²)` for nuclear covariance spectrum `σ² : ℕ → ℝ`. -/
+@[blueprint "def:quantumgravity-euclideanmeasureconstruction-minloscharfunc" (title := "quantumgravity-euclideanmeasureconstruction: minlosCharFunc")]
 def minlosCharFunc (sigmaSq J : ℕ → ℝ) : ℝ :=
   Real.exp (-(1 / 2 : ℝ) * ∑' n : ℕ, sigmaSq n * (J n) ^ 2)
 

@@ -26,6 +26,7 @@ open Signals.SatoGrassmannian.DeterminantBundle
 /-- Normalized Fock-space overlap `⟨W_{T₁} | W_{T₂}⟩` for two rank-2 diagonal big-cell
 Sato graph operators `T₁ = diag(σ₁, σ₁)` and `T₂ = diag(σ₂, σ₂)`, evaluated via
 `det_FR(I + T₁† T₂) / √(det_FR(I + T₁† T₁) det_FR(I + T₂† T₂))`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-satorank2overlap" (title := "satograssmannian-multipointsuperposition: satoRank2Overlap")]
 def satoRank2Overlap (σ₁ σ₂ : ℝ) : ℝ :=
   (1 + σ₁ * σ₂) ^ 2 / ((1 + σ₁ ^ 2) * (1 + σ₂ ^ 2))
 
@@ -44,11 +45,13 @@ theorem satoRank2Overlap_orthogonal_at_one : satoRank2Overlap 1 (-1) = 0 := by
 
 /-- Mode occupation `⟨n₁⟩ = ⟨n₂⟩ = ⟨n₁ n₂⟩ = σ⁴ / (1 + σ⁴)` in the normalized even cat
 superposition `|Ψ_cat⟩ ∝ |W_{T₊}⟩ + |W_{T₋}⟩ ∝ |0⟩ + σ² |12⟩`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-satocatoccupation" (title := "satograssmannian-multipointsuperposition: satoCatOccupation")]
 def satoCatOccupation (σ : ℝ) : ℝ :=
   σ ^ 4 / (1 + σ ^ 4)
 
 /-- Connected 2-mode number-number covariance `Cov(n₁, n₂) = ⟨n₁ n₂⟩ - ⟨n₁⟩⟨n₂⟩`
 in `|Ψ_cat⟩`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-satocatcovariance" (title := "satograssmannian-multipointsuperposition: satoCatCovariance")]
 def satoCatCovariance (σ : ℝ) : ℝ :=
   satoCatOccupation σ - (satoCatOccupation σ) ^ 2
 
@@ -92,15 +95,18 @@ theorem twoPoint_sato_superposition_violates_gaussian_bound
 /-! ## 2. QG-NS4: Triple-Root Inner-Extremal Aretakis Suppression -/
 
 /-- Auxiliary parameter `c_IE = r₋ r₊ / (r₋ + 3 r₊)` of the Model `17a` inner-extremal metric. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-cie" (title := "satograssmannian-multipointsuperposition: cIE")]
 def cIE (rMinus rPlus : ℝ) : ℝ :=
   rMinus * rPlus / (rMinus + 3 * rPlus)
 
 /-- Smooth non-vanishing quotient factor `q_IE(r) = (r - r₊)(r + c_IE) / (r⁵ + c_IE r₋³ r₊)`
 such that `f_IE(r) = (r - r₋)³ q_IE(r)`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-qie" (title := "satograssmannian-multipointsuperposition: qIE")]
 def qIE (rMinus rPlus r : ℝ) : ℝ :=
   (r - rPlus) * (r + cIE rMinus rPlus) / (r ^ 5 + cIE rMinus rPlus * rMinus ^ 3 * rPlus)
 
 /-- Model `17a` inner-extremal lapse `f_IE(r; r₋, r₊) = (r - r₋)³ q_IE(r)`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-fie" (title := "satograssmannian-multipointsuperposition: fIE")]
 def fIE (rMinus rPlus r : ℝ) : ℝ :=
   (r - rMinus) ^ 3 * qIE rMinus rPlus r
 
@@ -160,6 +166,7 @@ theorem fIE_third_deriv_coeff_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : 
 /-- **QG-OPEN-3 Non-Spherical (`ℓ ≥ 0`) Inner-Extremal Effective Potential:**
 Regge–Wheeler-like scalar perturbation potential
 `V_ℓ(r) = f_IE(r) * (ℓ(ℓ + 1) / r² + f'_IE(r) / r)`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-fieeffectivepotential" (title := "satograssmannian-multipointsuperposition: fIEEffectivePotential")]
 def fIEEffectivePotential (rMinus rPlus : ℝ) (ell : ℕ) (r : ℝ) : ℝ :=
   fIE rMinus rPlus r *
     (((ell : ℝ) * ((ell : ℝ) + 1)) / r ^ 2 + deriv (fIE rMinus rPlus) r / r)

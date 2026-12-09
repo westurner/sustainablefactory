@@ -22,6 +22,7 @@ papers.
 /-- A two-dimensional semi-Dirac dispersion with a linear y direction and a
 quadratic x direction. The energy scale is normalized so the coefficients have
 already absorbed the relevant unit conversions. -/
+@[blueprint "def:semidirac-semidiracdispersion" (title := "semidirac: SemiDiracDispersion")]
 structure SemiDiracDispersion where
   mass : ℝ
   mass_pos : 0 < mass
@@ -70,6 +71,7 @@ lemma SemiDiracDispersion.linear_axis_energy_squared
 /-- A pump-dependent anisotropic response, stored as a conditional linear
 response law. The pump is a nonnegative optical power and the two response
 coefficients are measured or supplied model inputs. -/
+@[blueprint "def:semidirac-semidiracopticalresponse" (title := "semidirac: SemiDiracOpticalResponse")]
 structure SemiDiracOpticalResponse where
   pumpPower : Power
   pumpPower_nonnegative : 0 ≤ pumpPower.watts
@@ -134,6 +136,7 @@ lemma SemiDiracOpticalResponse.linear_response_increases
 /-- Power allocated to an optical control chain. `fiberLaserPower` is the
 laser electrical/optical input budget, while the remaining powers are declared
 loads or losses. -/
+@[blueprint "def:semidirac-semidiracopticalpowerbudget" (title := "semidirac: SemiDiracOpticalPowerBudget")]
 structure SemiDiracOpticalPowerBudget where
   fiberLaserPower : Power
   fiberLaserPower_nonnegative : 0 ≤ fiberLaserPower.watts
@@ -176,6 +179,7 @@ lemma SemiDiracOpticalPowerBudget.outputs_le_fiber_laser
 
 /-- A calibrated absorbed-power requirement gives a necessary lower bound on
 fiber-laser power after an explicit end-to-end efficiency. -/
+@[blueprint "def:semidirac-semidiracgrapheneprocess" (title := "semidirac: SemiDiracGrapheneProcess")]
 structure SemiDiracGrapheneProcess where
   budget : SemiDiracOpticalPowerBudget
   endToEndEfficiency : BoundedFactor

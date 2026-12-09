@@ -11,6 +11,7 @@ open Signals.Units
 
 The record does not assert that a particular bio-derived formulation has these
 properties; each value is an experimental or separately justified input. -/
+@[blueprint "def:directionalbroadbandantenna-ligninvitrimerdielectric" (title := "directionalbroadbandantenna: LigninVitrimerDielectric")]
 structure LigninVitrimerDielectric where
   relativePermittivity : ℝ
   relativePermittivity_pos : 0 < relativePermittivity
@@ -21,6 +22,7 @@ structure LigninVitrimerDielectric where
   moistureSensitivity : BoundedFactor
 
 /-- A volume-distributed polarization-current source with finite support. -/
+@[blueprint "def:directionalbroadbandantenna-volumedistributedpolarizationcurrent" (title := "directionalbroadbandantenna: VolumeDistributedPolarizationCurrent")]
 structure VolumeDistributedPolarizationCurrent where
   supportVolume : Volume
   supportVolume_pos : 0 < supportVolume.cubicMeters
@@ -37,6 +39,7 @@ structure VolumeDistributedPolarizationCurrent where
 The phase-pattern speed is kept separate from group and information speeds.
 This permits a superluminal phase or spot speed as a kinematic input without
 encoding superluminal signal transmission. -/
+@[blueprint "def:directionalbroadbandantenna-directionalbroadbandantenna" (title := "directionalbroadbandantenna: DirectionalBroadbandAntenna")]
 structure DirectionalBroadbandAntenna where
   material : LigninVitrimerDielectric
   polarizationCurrent : VolumeDistributedPolarizationCurrent
@@ -68,6 +71,7 @@ structure DirectionalBroadbandAntenna where
     inputPower.watts * radiationEfficiency.value
 
 /-- A phase pattern or laser spot is superluminal relative to vacuum light speed. -/
+@[blueprint "def:directionalbroadbandantenna-directionalbroadbandantenna-phasepatternsuperluminal" (title := "directionalbroadbandantenna: DirectionalBroadbandAntenna.phasePatternSuperluminal")]
 def DirectionalBroadbandAntenna.phasePatternSuperluminal
     (antenna : DirectionalBroadbandAntenna) : Prop :=
   vacuumSpeedOfLight < antenna.phasePatternSpeed.metersPerSecond
@@ -102,12 +106,14 @@ lemma DirectionalBroadbandAntenna.radiated_power_le_input
 
 The longitudinal label describes a field component in the modeled structure;
 it does not mean that the mode is a massive Proca excitation. -/
+@[blueprint "def:directionalbroadbandantenna-resonatormode" (title := "directionalbroadbandantenna: ResonatorMode")]
 inductive ResonatorMode
   | transverse
   | longitudinal
   deriving DecidableEq, Repr
 
 /-- Application classes identified in the CW research notes. -/
+@[blueprint "def:directionalbroadbandantenna-cwapplication" (title := "directionalbroadbandantenna: CWApplication")]
 inductive CWApplication
   | oceanMetrology
   | waveguideTransport
@@ -122,6 +128,7 @@ inductive CWApplication
   deriving DecidableEq, Repr
 
 /-- Controls that a CW application may require beyond a carrier alone. -/
+@[blueprint "def:directionalbroadbandantenna-cwapplicationrequirements" (title := "directionalbroadbandantenna: CWApplicationRequirements")]
 structure CWApplicationRequirements where
   phaseReference : Bool
   activeMask : Bool
@@ -131,6 +138,7 @@ structure CWApplicationRequirements where
 
 /-- The control requirements implied by each application class in the source
 chat. These flags classify proposed architectures; they do not validate them. -/
+@[blueprint "def:directionalbroadbandantenna-cwapplication-requirements" (title := "directionalbroadbandantenna: CWApplication.requirements")]
 def CWApplication.requirements : CWApplication → CWApplicationRequirements
   | CWApplication.oceanMetrology =>
       { phaseReference := true
@@ -194,6 +202,7 @@ def CWApplication.requirements : CWApplication → CWApplicationRequirements
         massiveModeHypothesis := true }
 
 /-- An active rGO-vitrimer mask with finite programmable phase/amplitude range. -/
+@[blueprint "def:directionalbroadbandantenna-rgovitrimeractivemask" (title := "directionalbroadbandantenna: RGOVitrimerActiveMask")]
 structure RGOVitrimerActiveMask where
   elementCount : ℕ
   elementCount_positive : 0 < elementCount
@@ -205,6 +214,7 @@ structure RGOVitrimerActiveMask where
   controlPower_nonnegative : 0 ≤ controlPower.watts
 
 /-- Two or more coherent CW beams with a declared intersection region. -/
+@[blueprint "def:directionalbroadbandantenna-convergentcwbeams" (title := "directionalbroadbandantenna: ConvergentCWBeams")]
 structure ConvergentCWBeams where
   beamCount : ℕ
   beamCount_at_least_two : 2 ≤ beamCount
@@ -215,6 +225,7 @@ structure ConvergentCWBeams where
   phaseAlignment : BoundedFactor
 
 /-- A continuous-wave resonator with measured enhancement and power loss. -/
+@[blueprint "def:directionalbroadbandantenna-continuouswaveresonator" (title := "directionalbroadbandantenna: ContinuousWaveResonator")]
 structure ContinuousWaveResonator where
   mode : ResonatorMode
   resonantFrequency : Frequency
@@ -238,6 +249,7 @@ structure ContinuousWaveResonator where
     drivePower.watts
 
 /-- A resonator is continuously driven when its CW drive power is positive. -/
+@[blueprint "def:directionalbroadbandantenna-continuouswaveresonator-isdriven" (title := "directionalbroadbandantenna: ContinuousWaveResonator.isDriven")]
 def ContinuousWaveResonator.isDriven
     (resonator : ContinuousWaveResonator) : Prop :=
   0 < resonator.drivePower.watts
@@ -271,6 +283,7 @@ lemma ContinuousWaveResonator.emitted_power_le_drive
 
 This is a testable interface contract. It does not establish that the stated
 application works or that a CW resonator emits a massive longitudinal mode. -/
+@[blueprint "def:directionalbroadbandantenna-cwapplicationreadiness" (title := "directionalbroadbandantenna: CWApplicationReadiness")]
 structure CWApplicationReadiness where
   application : CWApplication
   resonator : ContinuousWaveResonator
@@ -312,6 +325,7 @@ lemma CWApplicationReadiness.convergent_beam_requirement
   readiness.convergentBeamRequirement
 
 /-- A Rydberg-EIT field observation with a calibrated quadratic Stark response. -/
+@[blueprint "def:directionalbroadbandantenna-rydbergeitreceiver" (title := "directionalbroadbandantenna: RydbergEITReceiver")]
 structure RydbergEITReceiver where
   probeFrequency : Frequency
   probeFrequency_pos : 0 < probeFrequency.hz

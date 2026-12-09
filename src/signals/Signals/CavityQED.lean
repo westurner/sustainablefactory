@@ -26,6 +26,7 @@ model or that a target fidelity is experimentally achieved.
 The two hybrid frequencies are the eigenvalues of the real symmetric
 normalized two-mode coupling matrix. Frequencies are stored in hertz and the
 coupling is stored in the same frequency convention. -/
+@[blueprint "def:cavityqed-coupledcavitymodes" (title := "cavityqed: CoupledCavityModes")]
 structure CoupledCavityModes where
   cavityFrequency : Frequency
   cavityFrequency_pos : 0 < cavityFrequency.hz
@@ -80,12 +81,14 @@ lemma CoupledCavityModes.normalized_coupling_nonnegative
     modes.cavityFrequency_pos.le
 
 /-- The ultrastrong-coupling criterion used in the cavity paper. -/
+@[blueprint "def:cavityqed-coupledcavitymodes-ultrastrong" (title := "cavityqed: CoupledCavityModes.ultrastrong")]
 def CoupledCavityModes.ultrastrong (modes : CoupledCavityModes) : Prop :=
   (1 : ℝ) / 10 < modes.normalizedCoupling
 
 /-- A gate-tunable collective-mode resonance fitted to a carrier-density law.
 The exponent is stored as a model parameter because the reported power law is a
 fit, not a universal graphene theorem. -/
+@[blueprint "def:cavityqed-carrierdensityresonance" (title := "cavityqed: CarrierDensityResonance")]
 structure CarrierDensityResonance where
   carrierDensity : ℝ
   carrierDensity_pos : 0 < carrierDensity
@@ -98,6 +101,7 @@ structure CarrierDensityResonance where
     prefactor * Real.rpow carrierDensity exponent
 
 /-- A finite spectral-weight transfer record for two hybrid branches. -/
+@[blueprint "def:cavityqed-spectralweighttransfer" (title := "cavityqed: SpectralWeightTransfer")]
 structure SpectralWeightTransfer where
   upperWeightBefore : ℝ
   upperWeightBefore_nonnegative : 0 ≤ upperWeightBefore
@@ -123,6 +127,7 @@ lemma SpectralWeightTransfer.lower_branch_gain
   linarith [transfer.conservation]
 
 /-- An ideal phase inversion on a selected state component. -/
+@[blueprint "def:cavityqed-groverphaseinversion" (title := "cavityqed: GroverPhaseInversion")]
 structure GroverPhaseInversion where
   targetBefore : ℂ
   targetAfter : ℂ
@@ -134,6 +139,7 @@ structure GroverPhaseInversion where
 /-- The two-dimensional Grover rotation model used for state preparation.
 The target and orthogonal amplitudes are the coordinates in the plane spanned
 by the initial and target states. -/
+@[blueprint "def:cavityqed-groverrotation" (title := "cavityqed: GroverRotation")]
 structure GroverRotation where
   overlap : ℝ
   overlap_nonnegative : 0 ≤ overlap
@@ -183,6 +189,7 @@ lemma GroverRotation.one_step_perfect
 /-- A Dicke-state overlap for a globally rotated product state.
 This is the finite version of the binomial overlap used to choose the Grover
 rotation angle. -/
+@[blueprint "def:cavityqed-dickestateoverlap" (title := "cavityqed: DickeStateOverlap")]
 structure DickeStateOverlap where
   qubitCount : ℕ
   excitations : ℕ
@@ -198,6 +205,7 @@ structure DickeStateOverlap where
 The cavity frequency shift is proportional to the number of atoms in the
 coupled state, and a resonant reflected photon supplies the conditional sign
 flip. -/
+@[blueprint "def:cavityqed-cavityqedphaseoracle" (title := "cavityqed: CavityQEDPhaseOracle")]
 structure CavityQEDPhaseOracle where
   atomCavityCoupling : ℝ
   atomCavityCoupling_nonnegative : 0 ≤ atomCavityCoupling
@@ -238,6 +246,7 @@ lemma CavityQEDPhaseOracle.reflected_phase_normSq
 /-- Fidelity-scaling metadata for the finite-bandwidth cavity implementation.
 The exponents record the paper's leading cooperativity scalings: unheralded
 infidelity scales as `C^(-1/2)` and heralded infidelity as `C^(-2/3)`. -/
+@[blueprint "def:cavityqed-grovercavityfidelityscaling" (title := "cavityqed: GroverCavityFidelityScaling")]
 structure GroverCavityFidelityScaling where
   cooperativity : ℝ
   cooperativity_pos : 0 < cooperativity

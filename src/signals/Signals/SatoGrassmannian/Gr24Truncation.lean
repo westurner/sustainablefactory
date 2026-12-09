@@ -21,11 +21,13 @@ abbrev Gr24 := { U : Submodule ℂ C4 // Module.finrank ℂ U = 2 }
 /-! ### Window Embedding `ι₄ : ℂ⁴ ↪ L²(S¹)` and Evaluation `π₄ : L²(S¹) ↠ ℂ⁴` -/
 
 /-- Isometric embedding of `ℂ⁴` onto `span {e₋₂, e₋₁, e₀, e₁} ≤ L²(S¹)`. -/
+@[blueprint "def:satograssmannian-gr24truncation-windowembed" (title := "satograssmannian-gr24truncation: windowEmbed")]
 noncomputable def windowEmbed : C4 →L[ℂ] HCircle :=
   ∑ j : Fin 4, (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin 4 => ℂ) j).smulRight
     (eBasis ((j : ℤ) - 2))
 
 /-- Continuous Fourier-window extraction `f ↦ (f̂(-2), f̂(-1), f̂(0), f̂(1))`. -/
+@[blueprint "def:satograssmannian-gr24truncation-windoweval" (title := "satograssmannian-gr24truncation: windowEval")]
 noncomputable def windowEval : HCircle →L[ℂ] C4 :=
   ContinuousLinearMap.pi fun j : Fin 4 => innerSL ℂ (eBasis ((j : ℤ) - 2))
 
@@ -94,6 +96,7 @@ lemma repr_projMinus_of_neg (x : HCircle) {n : ℤ} (hn : n < 0) :
 /-! ### Finite-Rank Truncated Subspace `Ψ(U) = H_{≥ 2} ⊕ ι₄(U)` -/
 
 /-- The high-frequency tail `H_{≥ 2} = { f ∈ L²(S¹) | ∀ n < 2, f̂(n) = 0 }`. -/
+@[blueprint "def:satograssmannian-gr24truncation-hardyge2" (title := "satograssmannian-gr24truncation: hardyGe2")]
 noncomputable def hardyGe2 : Submodule ℂ HCircle where
   carrier := { f : HCircle | ∀ n : ℤ, n < 2 → eBasis.repr f n = 0 }
   add_mem' ha hb n hn := by simp [ha n hn, hb n hn]
@@ -101,6 +104,7 @@ noncomputable def hardyGe2 : Submodule ℂ HCircle where
   smul_mem' c _ ha n hn := by simp [ha n hn]
 
 /-- The truncated subspace `Ψ(U) ≤ L²(S¹)` associated to `U ≤ ℂ⁴`. -/
+@[blueprint "def:satograssmannian-gr24truncation-truncsubspace" (title := "satograssmannian-gr24truncation: truncSubspace")]
 noncomputable def truncSubspace (U : Submodule ℂ C4) : Submodule ℂ HCircle where
   carrier := { f : HCircle | (∀ n : ℤ, n < -2 → eBasis.repr f n = 0) ∧ windowEval f ∈ U }
   add_mem' := fun ⟨h1a, h1b⟩ ⟨h2a, h2b⟩ =>
@@ -208,15 +212,18 @@ lemma projMinus_truncSubspace_isCompact (U : Submodule ℂ C4) :
   exact isCompactOperator_of_finiteDimensional_range _
 
 /-- Positive-frequency projection `α_U : U →ₗ[ℂ] ℂ²` sending `u ↦ (u 2, u 3)`. -/
+@[blueprint "def:satograssmannian-gr24truncation-pospair" (title := "satograssmannian-gr24truncation: posPair")]
 def posPair : C4 →ₗ[ℂ] (Fin 2 → ℂ) where
   toFun u i := u ⟨i.1 + 2, by omega⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+@[blueprint "def:satograssmannian-gr24truncation-alphamap" (title := "satograssmannian-gr24truncation: alphaMap")]
 def alphaMap (U : Submodule ℂ C4) : U →ₗ[ℂ] (Fin 2 → ℂ) :=
   posPair.comp U.subtype
 
 /-- `ker(p₊|_{Ψ(U)}) ≃ₗ[ℂ] ker(α_U)`. -/
+@[blueprint "def:satograssmannian-gr24truncation-kerprojplusequiv" (title := "satograssmannian-gr24truncation: kerProjPlusEquiv")]
 noncomputable def kerProjPlusEquiv (U : Submodule ℂ C4) :
     LinearMap.ker (projPlus hardyPolarization (truncSubspace U)).toLinearMap ≃ₗ[ℂ]
       LinearMap.ker (alphaMap U) where
@@ -280,6 +287,7 @@ noncomputable def kerProjPlusEquiv (U : Submodule ℂ C4) :
   map_smul' := fun _ _ => by ext i; simp [map_smul]
 
 /-- `ℂ² ⧸ range(α_U) ≃ₗ[ℂ] H₊ ⧸ range(p₊|_{Ψ(U)})`. -/
+@[blueprint "def:satograssmannian-gr24truncation-cokerprojplusequiv" (title := "satograssmannian-gr24truncation: cokerProjPlusEquiv")]
 noncomputable def cokerProjPlusEquiv (U : Submodule ℂ C4) :
     ((Fin 2 → ℂ) ⧸ LinearMap.range (alphaMap U)) ≃ₗ[ℂ]
       (hardyPolarization.HPlus ⧸ LinearMap.range (projPlus hardyPolarization (truncSubspace U)).toLinearMap) := by
@@ -376,6 +384,7 @@ noncomputable def cokerProjPlusEquiv (U : Submodule ℂ C4) :
 
 /-- **Theorem 1 (Finite-Rank Truncation Embedding):** Every 2-plane `U ∈ Gr_ℂ(2, 4)`
 embeds into `Gr_res(L²(S¹))` with virtual dimension `0`. -/
+@[blueprint "def:satograssmannian-gr24truncation-truncembed" (title := "satograssmannian-gr24truncation: truncEmbed")]
 noncomputable def truncEmbed (U : Gr24) : SatoGr hardyPolarization :=
   ⟨truncSubspace U.1, by
     have hClosed := truncSubspace_isClosed U.1
@@ -424,6 +433,7 @@ theorem virtualDim_truncEmbed (U : Gr24) :
 /-! ### Plücker Coordinates & Klein Quadric `𝒬₄ ⊂ ℙ⁵` -/
 
 /-- Plücker coordinate `p_{ij}(v, w) = v_i w_j - v_j w_i` (2×2 minor of the frame `[v; w]`). -/
+@[blueprint "def:satograssmannian-gr24truncation-pluckercoord" (title := "satograssmannian-gr24truncation: pluckerCoord")]
 def pluckerCoord (v w : C4) (i j : Fin 4) : ℂ :=
   v i * w j - v j * w i
 

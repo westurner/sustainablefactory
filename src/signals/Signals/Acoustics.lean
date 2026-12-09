@@ -12,6 +12,7 @@ open Signals.Propagation
 open Signals.Contracts
 
 /-- Homogeneous acoustic-medium parameters in normalized SI-style units. -/
+@[blueprint "def:acoustics-medium" (title := "acoustics: Medium")]
 structure Medium where
   density : ℝ
   density_pos : 0 < density
@@ -21,6 +22,7 @@ structure Medium where
   attenuation_nonnegative : 0 ≤ attenuationPerLength
 
 /-- Plane-wave acoustic impedance derived from density and sound speed. -/
+@[blueprint "def:acoustics-medium-impedance" (title := "acoustics: Medium.impedance")]
 def Medium.impedance (medium : Medium) : ℝ :=
   medium.density * medium.soundSpeed
 
@@ -32,6 +34,7 @@ lemma Medium.impedance_pos (medium : Medium) :
   exact mul_pos medium.density_pos medium.soundSpeed_pos
 
 /-- A finite-frequency acoustic wave used for transfer experiments. -/
+@[blueprint "def:acoustics-wave" (title := "acoustics: Wave")]
 structure Wave where
   frequencyHz : ℝ
   frequency_positive : 0 < frequencyHz
@@ -40,6 +43,7 @@ structure Wave where
   medium : Medium
 
 /-- Plane-wave acoustic intensity from RMS pressure and acoustic impedance. -/
+@[blueprint "def:acoustics-wave-intensity" (title := "acoustics: Wave.intensity")]
 noncomputable def Wave.intensity (wave : Wave) : ℝ :=
   wave.pressureAmplitude ^ 2 / wave.medium.impedance
 
@@ -55,6 +59,7 @@ lemma Wave.intensity_nonnegative (wave : Wave) :
 The electromagnetic or mechanical source is represented by the existing
 passive `LinkBudget`; transmitter and receiver conversion efficiencies are
 additional measured factors. -/
+@[blueprint "def:acoustics-ultrasonictransfer" (title := "acoustics: UltrasonicTransfer")]
 structure UltrasonicTransfer where
   wave : Wave
   ultrasonicFrequency : 20000 < wave.frequencyHz
@@ -66,6 +71,7 @@ structure UltrasonicTransfer where
   sourcePowerLaw : link.sourcePower.watts = wave.intensity * apertureArea
 
 /-- Incident acoustic power through the modeled transducer aperture. -/
+@[blueprint "def:acoustics-ultrasonictransfer-incidentpower" (title := "acoustics: UltrasonicTransfer.incidentPower")]
 noncomputable def UltrasonicTransfer.incidentPower
     (transfer : UltrasonicTransfer) : ℝ :=
   transfer.wave.intensity * transfer.apertureArea
@@ -79,6 +85,7 @@ lemma UltrasonicTransfer.incidentPower_nonnegative
   exact mul_nonneg transfer.wave.intensity_nonnegative transfer.apertureArea_pos.le
 
 /-- Power delivered to the receiver after acoustic transduction. -/
+@[blueprint "def:acoustics-ultrasonictransfer-receivedpower" (title := "acoustics: UltrasonicTransfer.receivedPower")]
 noncomputable def UltrasonicTransfer.receivedPower
     (transfer : UltrasonicTransfer) : ℝ :=
   transfer.link.receivedPower * transfer.transmitterEfficiency.value *
@@ -141,6 +148,7 @@ lemma UltrasonicTransfer.receivedPower_le_incidentPower
 The state convention is pressure and particle velocity. The entries are
 measured or supplied by a calibrated acoustic solver; this record does not
 derive them from an assumed DDF constitutive law. -/
+@[blueprint "def:acoustics-acoustictransfermatrix" (title := "acoustics: AcousticTransferMatrix")]
 structure AcousticTransferMatrix where
   a : ℂ
   b : ℂ
@@ -148,10 +156,12 @@ structure AcousticTransferMatrix where
   d : ℂ
 
 /-- Identity transfer matrix for a zero-length acoustic path. -/
+@[blueprint "def:acoustics-acoustictransfermatrix-identity" (title := "acoustics: AcousticTransferMatrix.identity")]
 def AcousticTransferMatrix.identity : AcousticTransferMatrix :=
   { a := 1, b := 0, c := 0, d := 1 }
 
 /-- Cascade two acoustic two-port matrices in physical path order. -/
+@[blueprint "def:acoustics-acoustictransfermatrix-cascade" (title := "acoustics: AcousticTransferMatrix.cascade")]
 def AcousticTransferMatrix.cascade
     (left right : AcousticTransferMatrix) : AcousticTransferMatrix :=
   { a := left.a * right.a + left.b * right.c
@@ -161,6 +171,7 @@ def AcousticTransferMatrix.cascade
 
 /-- The pressure/velocity transmission denominator for real source and load
 impedances. -/
+@[blueprint "def:acoustics-acoustictransfermatrix-transmissiondenominator" (title := "acoustics: AcousticTransferMatrix.transmissionDenominator")]
 def AcousticTransferMatrix.transmissionDenominator
     (matrix : AcousticTransferMatrix) (sourceImpedance loadImpedance : ℝ) : ℂ :=
   matrix.a * (loadImpedance : ℂ) + matrix.b +
@@ -171,12 +182,14 @@ def AcousticTransferMatrix.transmissionDenominator
 
 This standard transfer-matrix relation preserves phase and layer ordering,
 unlike an averaged-permittivity or scalar mixture estimate. -/
+@[blueprint "def:acoustics-acoustictransfermatrix-powertransmission" (title := "acoustics: AcousticTransferMatrix.powerTransmission")]
 noncomputable def AcousticTransferMatrix.powerTransmission
     (matrix : AcousticTransferMatrix) (sourceImpedance loadImpedance : ℝ) : ℝ :=
   (4 * sourceImpedance * loadImpedance) /
     Complex.normSq (matrix.transmissionDenominator sourceImpedance loadImpedance)
 
 /-- A material layer with explicit acoustics and its supplied two-port fit. -/
+@[blueprint "def:acoustics-acousticpathlayer" (title := "acoustics: AcousticPathLayer")]
 structure AcousticPathLayer where
   materialReference : String
   materialReference_nonempty : materialReference ≠ ""
@@ -192,6 +205,7 @@ structure AcousticPathLayer where
 
 /-- A boundary between acoustic layers, with power partition and a supplied
 phase-aware two-port fit. -/
+@[blueprint "def:acoustics-acousticpathinterface" (title := "acoustics: AcousticPathInterface")]
 structure AcousticPathInterface where
   interfaceReference : String
   interfaceReference_nonempty : interfaceReference ≠ ""
@@ -208,6 +222,7 @@ structure AcousticPathInterface where
 For `N` layers, a valid path supplies `N + 1` interfaces. The fallback cases
 make this helper total; `LayeredAcousticPath.interface_count` selects the
 physical case. -/
+@[blueprint "def:acoustics-acoustictransfermatrix-orderedcascade" (title := "acoustics: AcousticTransferMatrix.orderedCascade")]
 def AcousticTransferMatrix.orderedCascade
     : List AcousticPathLayer → List AcousticPathInterface → AcousticTransferMatrix
   | [], [last] => last.transferMatrix
@@ -222,6 +237,7 @@ termination_by layers _ => layers.length
 Each layer retains its own material properties, thickness, and transfer fit;
 each interface retains reflection/absorption/transmission and phase-aware fit.
 The path-level transfer is the ordered cascade, not an arithmetic average. -/
+@[blueprint "def:acoustics-layeredacousticpath" (title := "acoustics: LayeredAcousticPath")]
 structure LayeredAcousticPath where
   frequency : Signals.Units.Frequency
   frequency_positive : 0 < frequency.hz
@@ -254,15 +270,18 @@ structure LayeredAcousticPath where
 
 /-- Static material identity and thickness, excluding state-conditioned acoustic
 properties and transfer fits. -/
+@[blueprint "def:acoustics-acousticpathlayer-stackdescriptor" (title := "acoustics: AcousticPathLayer.stackDescriptor")]
 def AcousticPathLayer.stackDescriptor (layer : AcousticPathLayer) : String × ℝ :=
   (layer.materialReference, layer.thickness.meters)
 
 /-- Static interface identity, excluding its state-conditioned response fit. -/
+@[blueprint "def:acoustics-acousticpathinterface-stackdescriptor" (title := "acoustics: AcousticPathInterface.stackDescriptor")]
 def AcousticPathInterface.stackDescriptor (interface : AcousticPathInterface) : String :=
   interface.interfaceReference
 
 /-- Check the fixed physical stack and port impedances while allowing acoustic
 properties and measured transfer matrices to vary with material state. -/
+@[blueprint "def:acoustics-layeredacousticpath-samestackgeometry" (title := "acoustics: LayeredAcousticPath.sameStackGeometry")]
 def LayeredAcousticPath.sameStackGeometry
     (left right : LayeredAcousticPath) : Prop :=
   left.layers.map AcousticPathLayer.stackDescriptor =
@@ -273,11 +292,13 @@ def LayeredAcousticPath.sameStackGeometry
     left.loadImpedance = right.loadImpedance
 
 /-- Total physical thickness of an ordered acoustic path. -/
+@[blueprint "def:acoustics-layeredacousticpath-totalthickness" (title := "acoustics: LayeredAcousticPath.totalThickness")]
 def LayeredAcousticPath.totalThickness (path : LayeredAcousticPath) : ℝ :=
   path.layers.foldl (fun total layer => total + layer.thickness.meters) 0
 
 /-- End-to-end ultrasonic power transfer with explicit transmitter, path, and
 receiver energy partitions. -/
+@[blueprint "def:acoustics-layeredultrasonictransfer" (title := "acoustics: LayeredUltrasonicTransfer")]
 structure LayeredUltrasonicTransfer where
   path : LayeredAcousticPath
   electricalInputPower : Signals.Units.Power
@@ -354,6 +375,7 @@ lemma LayeredUltrasonicTransfer.deliveredPower_le_totalInput
     transfer.distributedLossPower_nonnegative, transfer.receiverLossPower_nonnegative]
 
 /-- An observed acoustic-transfer result with a stated model residual. -/
+@[blueprint "def:acoustics-transfermeasurement" (title := "acoustics: TransferMeasurement")]
 structure TransferMeasurement where
   predictedPower : ℝ
   observedPower : ℝ
@@ -363,6 +385,7 @@ structure TransferMeasurement where
   residualLaw : residual = observedPower - predictedPower
 
 /-- A measurement is consistent with its transfer model within tolerance. -/
+@[blueprint "def:acoustics-transfermeasurement-consistent" (title := "acoustics: TransferMeasurement.consistent")]
 def TransferMeasurement.consistent (measurement : TransferMeasurement) : Prop :=
   |measurement.residual| ≤ measurement.tolerance
 
@@ -373,6 +396,7 @@ lemma TransferMeasurement.consistent_iff (measurement : TransferMeasurement) :
   rfl
 
 /-- Adapt an acoustic residual to the shared measurement contract. -/
+@[blueprint "def:acoustics-transfermeasurement-toresidualcontract" (title := "acoustics: TransferMeasurement.toResidualContract")]
 def TransferMeasurement.toResidualContract (measurement : TransferMeasurement)
   (consistent : measurement.consistent) :
     ResidualContract ℝ ℝ ℝ :=

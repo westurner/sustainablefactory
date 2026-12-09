@@ -77,6 +77,7 @@ lemma CellQuadrature.weight_sum {Coordinate : Type*} [MeasurableSpace Coordinate
   simpa [weight, integral_const] using equality.symm
 
 /-- The actual finite weighted sum using one supplied sample per indexed measurable cell. -/
+@[blueprint "def:quadrature-cellquadrature-amplitude" (title := "quadrature: CellQuadrature.amplitude")]
 noncomputable def CellQuadrature.amplitude {Coordinate : Type*} [MeasurableSpace Coordinate]
     {measure : Measure Coordinate} {cellCount : ℕ} (quadrature : CellQuadrature measure cellCount)
     (density : Coordinate → ℂ) : ℂ :=
@@ -195,6 +196,7 @@ lemma mesh_refinement_error_tendsto_zero {Coordinate : Type*} [MeasurableSpace C
   simpa using scaled
 
 /-- Translate measured planar cell weights into the finite aperture API with fixed field normalization. -/
+@[blueprint "def:quadrature-cellquadrature-toaperture" (title := "quadrature: CellQuadrature.toAperture")]
 noncomputable def CellQuadrature.toAperture {measure : Measure (ℝ × ℝ)} {cellCount : ℕ}
     (quadrature : CellQuadrature measure cellCount) (field : Signals.Huygens.FixedPlanarField) :
     Signals.Huygens.Aperture cellCount :=

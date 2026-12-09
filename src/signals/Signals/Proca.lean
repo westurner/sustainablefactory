@@ -7,11 +7,13 @@ import Signals.Maxwell
 namespace Signals.Proca
 
 /-- A homogeneous medium parameter used by the normalized field model. -/
+@[blueprint "def:proca-medium" (title := "proca: Medium")]
 structure Medium where
   refractiveIndex : ℝ
   refractiveIndex_pos : 0 < refractiveIndex
 
 /-- A scalar reflection boundary condition with an explicit amplitude bound. -/
+@[blueprint "def:proca-boundarycondition" (title := "proca: BoundaryCondition")]
 structure BoundaryCondition where
   reflectionMagnitude : ℝ
   reflectionMagnitude_nonneg : 0 ≤ reflectionMagnitude
@@ -21,6 +23,7 @@ structure BoundaryCondition where
 
 The mass and coupling are model parameters in normalized units. This structure
 does not assert that the model describes an optical field in ordinary air. -/
+@[blueprint "def:proca-model" (title := "proca: Model")]
 structure Model where
   mass : ℝ
   mass_pos : 0 < mass
@@ -29,6 +32,7 @@ structure Model where
   boundary : BoundaryCondition
 
 /-- A normalized four-current with an explicit continuity residual. -/
+@[blueprint "def:proca-fourcurrent" (title := "proca: FourCurrent")]
 structure FourCurrent where
   chargeDensity : ℝ
   currentX : ℝ
@@ -37,6 +41,7 @@ structure FourCurrent where
   continuityResidual : ℝ
 
 /- View a Proca four-current through the shared Maxwell source boundary. -/
+@[blueprint "def:proca-fourcurrent-tosource" (title := "proca: FourCurrent.toSource")]
 def FourCurrent.toSource (source : FourCurrent) : Maxwell.Source :=
   { chargeDensity := source.chargeDensity
     current := fun axis =>
@@ -50,6 +55,7 @@ def FourCurrent.toSource (source : FourCurrent) : Maxwell.Source :=
 
 The parameters are normalized real values. Conductivity and loss tangent are
 nonnegative so attenuation cannot be silently represented as gain. -/
+@[blueprint "def:proca-constitutiverelation" (title := "proca: ConstitutiveRelation")]
 structure ConstitutiveRelation where
   relativePermittivity : ℝ
   relativePermittivity_pos : 0 < relativePermittivity
@@ -61,6 +67,7 @@ structure ConstitutiveRelation where
   lossTangent_nonneg : 0 ≤ lossTangent
 
 /-- Coupling data between a Proca field and ordinary matter. -/
+@[blueprint "def:proca-mattercoupling" (title := "proca: MatterCoupling")]
 structure MatterCoupling where
   strength : ℝ
   strength_nonneg : 0 ≤ strength
@@ -71,6 +78,7 @@ structure MatterCoupling where
 
 Taking the divergence of the sourced field equation gives the displayed
 relation between source nonconservation and field four-divergence. -/
+@[blueprint "def:proca-drivenfield" (title := "proca: DrivenField")]
 structure DrivenField (model : Model) where
   fourDivergence : ℝ
   coupling : MatterCoupling
@@ -96,6 +104,7 @@ lemma DrivenField.source_balance {model : Model} (field : DrivenField model) :
   field.fieldEquation
 
 /-- A four-component vector in the `(time, x, y, z)` ordering. -/
+@[blueprint "def:proca-fourvector" (title := "proca: FourVector")]
 structure FourVector where
   time : ℝ
   x : ℝ
@@ -103,6 +112,7 @@ structure FourVector where
   z : ℝ
 
 /-- The Minkowski bilinear form with signature `(+,-,-,-)`. -/
+@[blueprint "def:proca-minkowskidot" (title := "proca: minkowskiDot")]
 def minkowskiDot (left right : FourVector) : ℝ :=
   left.time * right.time - left.x * right.x - left.y * right.y - left.z * right.z
 
@@ -110,6 +120,7 @@ def minkowskiDot (left right : FourVector) : ℝ :=
 
 The transverse and longitudinal wave numbers are explicit so that propagation
 and boundary assumptions are not hidden inside a single opaque formula. -/
+@[blueprint "def:proca-mode" (title := "proca: Mode")]
 structure Mode (model : Model) where
   frequency : ℝ
   frequency_pos : 0 < frequency
@@ -119,6 +130,7 @@ structure Mode (model : Model) where
     longitudinalWaveNumber ^ 2
 
 /-- The mode four-momentum for a wave travelling in the positive z direction. -/
+@[blueprint "def:proca-mode-momentum" (title := "proca: Mode.momentum")]
 def Mode.momentum {model : Model} (mode : Mode model) : FourVector :=
   { time := mode.frequency
     x := 0
@@ -126,6 +138,7 @@ def Mode.momentum {model : Model} (mode : Mode model) : FourVector :=
     z := mode.longitudinalWaveNumber }
 
 /-- The longitudinal polarization used by the normalized Proca mode model. -/
+@[blueprint "def:proca-mode-longitudinalpolarization" (title := "proca: Mode.longitudinalPolarization")]
 noncomputable def Mode.longitudinalPolarization {model : Model} (mode : Mode model) : FourVector :=
   { time := mode.longitudinalWaveNumber / model.mass
     x := 0
@@ -149,6 +162,7 @@ lemma Mode.momentum_dot_longitudinalPolarization_eq_zero {model : Model}
   ring
 
 /-- A round-trip boundary measurement whose phase is assumed to be unwrapped. -/
+@[blueprint "def:proca-phaseheightmeasurement" (title := "proca: PhaseHeightMeasurement")]
 structure PhaseHeightMeasurement where
   waveNumber : ℝ
   waveNumber_ne_zero : waveNumber ≠ 0
@@ -166,6 +180,7 @@ lemma PhaseHeightMeasurement.height_eq_heightFromPhase
   field_simp [measurement.waveNumber_ne_zero]
 
 /-- The I/Q sample form of a phase-height measurement. -/
+@[blueprint "def:proca-phaseheightmeasurement-sample" (title := "proca: PhaseHeightMeasurement.sample")]
 noncomputable def PhaseHeightMeasurement.sample (measurement : PhaseHeightMeasurement)
     (magnitude : ℝ) : IQ.Sample :=
   { inPhase := magnitude * Real.cos measurement.unwrappedPhase

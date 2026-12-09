@@ -74,29 +74,36 @@ theorem incompressible_dual_schubert_energy_enstrophy_split
 /-! ### Section 2: Exact 2D Taylor–Green Decaying Vortex -/
 
 /-- Exponential viscous decay factor `e^{-2 ν k² t}` of the 2D Taylor–Green vortex. -/
+@[blueprint "def:navierstokes-incompressible-tgdecay" (title := "navierstokes-incompressible: tgDecay")]
 noncomputable def tgDecay (ν k t : ℝ) : ℝ := Real.exp (-2 * ν * k ^ 2 * t)
 
 /-- 2D Taylor–Green `x`-velocity `u(x, y, t) = U₀ cos(k x) sin(k y) e^{-2 ν k² t}`. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenu" (title := "navierstokes-incompressible: taylorGreenU")]
 noncomputable def taylorGreenU (U₀ ν k x y t : ℝ) : ℝ :=
   U₀ * Real.cos (k * x) * Real.sin (k * y) * tgDecay ν k t
 
 /-- 2D Taylor–Green `y`-velocity `v(x, y, t) = -U₀ sin(k x) cos(k y) e^{-2 ν k² t}`. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenv" (title := "navierstokes-incompressible: taylorGreenV")]
 noncomputable def taylorGreenV (U₀ ν k x y t : ℝ) : ℝ :=
   -U₀ * Real.sin (k * x) * Real.cos (k * y) * tgDecay ν k t
 
 /-- 2D Taylor–Green pressure `P(x, y, t) = -(ρ₀ U₀² / 4)(cos(2 k x) + cos(2 k y)) e^{-4 ν k² t}`. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenp" (title := "navierstokes-incompressible: taylorGreenP")]
 noncomputable def taylorGreenP (ρ₀ U₀ ν k x y t : ℝ) : ℝ :=
   -(ρ₀ * U₀ ^ 2 / 4) * (Real.cos (2 * k * x) + Real.cos (2 * k * y)) * (tgDecay ν k t) ^ 2
 
 /-- 2D Taylor–Green vorticity `ω_z = ∂_x v - ∂_y u = -2 k U₀ cos(k x) cos(k y) e^{-2 ν k² t}`. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenvorticity" (title := "navierstokes-incompressible: taylorGreenVorticity")]
 noncomputable def taylorGreenVorticity (U₀ ν k x y t : ℝ) : ℝ :=
   -2 * k * U₀ * Real.cos (k * x) * Real.cos (k * y) * tgDecay ν k t
 
 /-- Domain-averaged kinetic energy `E(t) = (1/4) U₀² e^{-4 ν k² t}` of the 2D Taylor–Green vortex. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenenergy" (title := "navierstokes-incompressible: taylorGreenEnergy")]
 noncomputable def taylorGreenEnergy (U₀ ν k t : ℝ) : ℝ :=
   (U₀ ^ 2 / 4) * (tgDecay ν k t) ^ 2
 
 /-- Domain-averaged enstrophy `𝒵(t) = (1/2) k² U₀² e^{-4 ν k² t}` of the 2D Taylor–Green vortex. -/
+@[blueprint "def:navierstokes-incompressible-taylorgreenenstrophy" (title := "navierstokes-incompressible: taylorGreenEnstrophy")]
 noncomputable def taylorGreenEnstrophy (U₀ ν k t : ℝ) : ℝ :=
   (k ^ 2 * U₀ ^ 2 / 2) * (tgDecay ν k t) ^ 2
 
@@ -274,6 +281,7 @@ theorem taylorGreen2D_solves_incompressible_ns
 /-! ### Section 3: Exact 2D Lamb–Oseen Viscous Vortex -/
 
 /-- 2D Lamb–Oseen Gaussian vorticity core `ω(x, y, t) = (Γ / (4 π ν t)) exp(-(x² + y²) / (4 ν t))`. -/
+@[blueprint "def:navierstokes-incompressible-lamboseenvorticity" (title := "navierstokes-incompressible: lambOseenVorticity")]
 noncomputable def lambOseenVorticity (Γ ν x y t : ℝ) : ℝ :=
   (Γ / (4 * Real.pi * ν * t)) * Real.exp (-(x ^ 2 + y ^ 2) / (4 * ν * t))
 
@@ -368,6 +376,7 @@ theorem lambOseen2D_vorticity_heat_pde
 
 /-- 2D Lamb–Oseen azimuthal velocity `u_θ(r, t) = (Γ / (2 π r)) (1 - exp(-r² / (4 ν t)))`,
 which smoothly removes the `1 / r` inviscid point-vortex singularity at `r → 0`. -/
+@[blueprint "def:navierstokes-incompressible-lamboseenazimuthalvelocity" (title := "navierstokes-incompressible: lambOseenAzimuthalVelocity")]
 noncomputable def lambOseenAzimuthalVelocity (Γ ν r t : ℝ) : ℝ :=
   (Γ / (2 * Real.pi * r)) * (1 - Real.exp (-(r ^ 2) / (4 * ν * t)))
 
@@ -436,6 +445,7 @@ theorem isf_spin_tension_vs_classical_incompressible_ns
 /-! ### Section 4: Plane Poiseuille Viscous Shear Flow -/
 
 /-- Parabolic plane Poiseuille velocity `u(y) = (G / (2 μ)) (h² - y²)` under pressure drop `G`. -/
+@[blueprint "def:navierstokes-incompressible-poiseuilleu" (title := "navierstokes-incompressible: poiseuilleU")]
 noncomputable def poiseuilleU (G μ h y : ℝ) : ℝ :=
   (G / (2 * μ)) * (h ^ 2 - y ^ 2)
 
@@ -464,18 +474,23 @@ theorem poiseuille_solves_incompressible_ns {μ : ℝ} (hμ : μ ≠ 0) (G h y :
 /-! ### Section 5: Exact 3D Beltrami / ABC Rotational Vortex Flow -/
 
 /-- Decaying 3D Beltrami / ABC velocity field (`u`, `v`, `w`) with viscous factor `e^{-ν k² t}`. -/
+@[blueprint "def:navierstokes-incompressible-abcdecay" (title := "navierstokes-incompressible: abcDecay")]
 noncomputable def abcDecay (ν k t : ℝ) : ℝ := Real.exp (-ν * k ^ 2 * t)
 
+@[blueprint "def:navierstokes-incompressible-abcu" (title := "navierstokes-incompressible: abcU")]
 noncomputable def abcU (A C ν k y z t : ℝ) : ℝ :=
   (A * Real.sin (k * z) + C * Real.cos (k * y)) * abcDecay ν k t
 
+@[blueprint "def:navierstokes-incompressible-abcv" (title := "navierstokes-incompressible: abcV")]
 noncomputable def abcV (A B ν k x z t : ℝ) : ℝ :=
   (B * Real.sin (k * x) + A * Real.cos (k * z)) * abcDecay ν k t
 
+@[blueprint "def:navierstokes-incompressible-abcw" (title := "navierstokes-incompressible: abcW")]
 noncomputable def abcW (B C ν k x y t : ℝ) : ℝ :=
   (C * Real.sin (k * y) + B * Real.cos (k * x)) * abcDecay ν k t
 
 /-- Bernoulli pressure `P = -(ρ₀/2)(u² + v² + w²)` for the decaying 3D ABC Beltrami flow. -/
+@[blueprint "def:navierstokes-incompressible-abcp" (title := "navierstokes-incompressible: abcP")]
 noncomputable def abcP (ρ₀ A B C ν k x y z t : ℝ) : ℝ :=
   -(ρ₀ / 2) * (abcU A C ν k y z t ^ 2 + abcV A B ν k x z t ^ 2 + abcW B C ν k x y t ^ 2)
 

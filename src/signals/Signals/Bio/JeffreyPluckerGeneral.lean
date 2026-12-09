@@ -24,20 +24,24 @@ open Matrix BigOperators
 abbrev Frame (k n : ℕ) := Matrix (Fin k) (Fin n) ℂ
 
 /-- The `k × k` submatrix of `W` selected by an ordered `k`-tuple of column indices `σ`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-submatrixcols" (title := "bio-jeffreypluckergeneral: submatrixCols")]
 def submatrixCols {k n : ℕ} (W : Frame k n) (σ : Fin k → Fin n) : Matrix (Fin k) (Fin k) ℂ :=
   fun r c => W r (σ c)
 
 /-- Generalized Plücker minor `Δ_σ(W) = det(W[:, σ])`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-pluckerk" (title := "bio-jeffreypluckergeneral: pluckerK")]
 def pluckerK {k n : ℕ} (W : Frame k n) (σ : Fin k → Fin n) : ℂ :=
   (submatrixCols W σ).det
 
 /-- Multi-channel Lüders–Jeffrey diagonal column weights `w : Fin n → ℂ`
 (supports single-target, multi-gene, or general POVM channel updates). -/
+@[blueprint "def:bio-jeffreypluckergeneral-jeffreyscalecols" (title := "bio-jeffreypluckergeneral: jeffreyScaleCols")]
 def jeffreyScaleCols {k n : ℕ} (W : Frame k n) (w : Fin n → ℂ) : Frame k n :=
   fun r j => W r j * w j
 
 /-- Full Lüders–Jeffrey subspace conditioning update on `Gr_ℂ(k, n)`:
 `W' = G * (W * diag(w))`, incorporating left `k × k` Gram–Schmidt orthonormalization `G`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-ludersjeffreyupdatek" (title := "bio-jeffreypluckergeneral: ludersJeffreyUpdateK")]
 def ludersJeffreyUpdateK {k n : ℕ} (G : Matrix (Fin k) (Fin k) ℂ)
     (W : Frame k n) (w : Fin n → ℂ) : Frame k n :=
   G * jeffreyScaleCols W w
@@ -73,6 +77,7 @@ theorem pluckerK_ludersJeffrey_covariant {k n : ℕ} (G : Matrix (Fin k) (Fin k)
 
 /-- Helper: prepend two column indices `(x, y)` to an `m`-tuple `J : Fin m → Fin n`
 to form an `(m + 2)`-tuple in `Fin (m + 2) → Fin n`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-prependtwo" (title := "bio-jeffreypluckergeneral: prependTwo")]
 def prependTwo {m n : ℕ} (J : Fin m → Fin n) (x y : Fin n) : Fin (m + 2) → Fin n :=
   Fin.cases x (Fin.cases y J)
 
@@ -86,6 +91,7 @@ lemma prod_weights_prependTwo {m n : ℕ} (w : Fin n → ℂ) (J : Fin m → Fin
 
 /-- The three-term Grassmann–Plücker polynomial on `Gr_ℂ(m + 2, n)` anchored at core `J`:
 `Δ_{J,a,b} Δ_{J,c,d} - Δ_{J,a,c} Δ_{J,b,d} + Δ_{J,a,d} Δ_{J,b,c}`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-threetermpluckerpoly" (title := "bio-jeffreypluckergeneral: threeTermPluckerPoly")]
 def threeTermPluckerPoly {m n : ℕ} (W : Frame (m + 2) n)
     (J : Fin m → Fin n) (a b c d : Fin n) : ℂ :=
   pluckerK W (prependTwo J a b) * pluckerK W (prependTwo J c d) -
@@ -131,6 +137,7 @@ theorem ludersJeffrey_preserves_threeTermPlucker {m n : ℕ}
 
 /-- Specialization to single-target CRISPRi / Bayesian conditioning on channel `target`
 with target scale `α` and orthogonal complement scale `β`. -/
+@[blueprint "def:bio-jeffreypluckergeneral-singletargetweights" (title := "bio-jeffreypluckergeneral: singleTargetWeights")]
 def singleTargetWeights (n : ℕ) (target : Fin n) (α β : ℂ) (j : Fin n) : ℂ :=
   if j = target then α else β
 

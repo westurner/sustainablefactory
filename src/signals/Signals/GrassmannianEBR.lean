@@ -12,6 +12,7 @@ noncomputable section
 They describe consequences of explicit inputs, not measured physical behavior. -/
 
 /-- Six real Pluecker coordinates on the real slice of `Gr(2, 4)`. -/
+@[blueprint "def:grassmannianebr-pluckercoordinatesgr24" (title := "grassmannianebr: PluckerCoordinatesGr24")]
 structure PluckerCoordinatesGr24 where
   p12 : ℝ
   p13 : ℝ
@@ -21,10 +22,12 @@ structure PluckerCoordinatesGr24 where
   p34 : ℝ
 
 /-- The Klein-quadric residual in the chosen coordinate convention. -/
+@[blueprint "def:grassmannianebr-pluckerquadraticresidual" (title := "grassmannianebr: pluckerQuadraticResidual")]
 def pluckerQuadraticResidual (point : PluckerCoordinatesGr24) : ℝ :=
   point.p12 * point.p34 - point.p13 * point.p24 + point.p14 * point.p23
 
 /-- A point and tangent direction defining an affine line in three dimensions. -/
+@[blueprint "def:grassmannianebr-yarnlineframe" (title := "grassmannianebr: YarnLineFrame")]
 structure YarnLineFrame where
   positionX : ℝ
   positionY : ℝ
@@ -34,6 +37,7 @@ structure YarnLineFrame where
   tangentZ : ℝ
 
 /-- Lift the line spanned by `(1, position)` and `(0, tangent)` to Pluecker coordinates. -/
+@[blueprint "def:grassmannianebr-yarnlineplucker" (title := "grassmannianebr: yarnLinePlucker")]
 def yarnLinePlucker (frame : YarnLineFrame) : PluckerCoordinatesGr24 :=
   { p12 := frame.tangentX
     p13 := frame.tangentY
@@ -50,6 +54,7 @@ theorem yarnLinePlucker_satisfiesKlein (frame : YarnLineFrame) :
   ring
 
 /-- Reflect a line frame through the plane `z = 0`. -/
+@[blueprint "def:grassmannianebr-reflectyarnline" (title := "grassmannianebr: reflectYarnLine")]
 def reflectYarnLine (frame : YarnLineFrame) : YarnLineFrame :=
   { frame with positionZ := -frame.positionZ, tangentZ := -frame.tangentZ }
 
@@ -68,6 +73,7 @@ theorem yarnLinePlucker_reflection_signs (frame : YarnLineFrame) :
     ring
 
 /-- Algebraic Hodge-star involution on two-form coordinates with the stated signs. -/
+@[blueprint "def:grassmannianebr-hodgestargr24" (title := "grassmannianebr: hodgeStarGr24")]
 def hodgeStarGr24 (point : PluckerCoordinatesGr24) : PluckerCoordinatesGr24 :=
   { p12 := point.p34
     p13 := -point.p24
@@ -92,6 +98,7 @@ theorem pluckerQuadraticResidual_hodgeStar (point : PluckerCoordinatesGr24) :
   ring
 
 /-- Abstract Schubert coordinates for the six partitions contained in `(2, 2)`. -/
+@[blueprint "def:grassmannianebr-schubertclassgr24" (title := "grassmannianebr: SchubertClassGr24")]
 structure SchubertClassGr24 where
   unit : ℤ
   divisor : ℤ
@@ -102,6 +109,7 @@ structure SchubertClassGr24 where
   deriving DecidableEq, Repr
 
 /-- The integral Schubert product for `Gr(2, 4)`, using the Pieri multiplication table. -/
+@[blueprint "def:grassmannianebr-schubertproductgr24" (title := "grassmannianebr: schubertProductGr24")]
 def schubertProductGr24 (left right : SchubertClassGr24) : SchubertClassGr24 where
   unit := left.unit * right.unit
   divisor := left.unit * right.divisor + left.divisor * right.unit
@@ -113,12 +121,15 @@ def schubertProductGr24 (left right : SchubertClassGr24) : SchubertClassGr24 whe
     left.columnTwo * right.columnTwo + left.hook * right.divisor + left.point * right.unit
 
 /-- The divisor class `sigma_1`. -/
+@[blueprint "def:grassmannianebr-sigmaonegr24" (title := "grassmannianebr: sigmaOneGr24")]
 def sigmaOneGr24 : SchubertClassGr24 := ⟨0, 1, 0, 0, 0, 0⟩
 
 /-- The row class `sigma_2`. -/
+@[blueprint "def:grassmannianebr-sigmatwogr24" (title := "grassmannianebr: sigmaTwoGr24")]
 def sigmaTwoGr24 : SchubertClassGr24 := ⟨0, 0, 1, 0, 0, 0⟩
 
 /-- The column class `sigma_(1,1)`. -/
+@[blueprint "def:grassmannianebr-sigmaoneonegr24" (title := "grassmannianebr: sigmaOneOneGr24")]
 def sigmaOneOneGr24 : SchubertClassGr24 := ⟨0, 0, 0, 1, 0, 0⟩
 
 /-- The Schubert multiplication identities used by the finite intersection check figure. -/
@@ -132,10 +143,12 @@ theorem schubertGr24_intersectionIdentities :
   norm_num [schubertProductGr24, sigmaOneGr24, sigmaTwoGr24, sigmaOneOneGr24]
 
 /-- Number of representatives in the even-square `D4` orbit-count model. -/
+@[blueprint "def:grassmannianebr-p4morbitcount" (title := "grassmannianebr: p4mOrbitCount")]
 def p4mOrbitCount (halfWidth : ℕ) : ℕ :=
   halfWidth + halfWidth * (halfWidth - 1) / 2
 
 /-- Multiplicity-weighted site count in the even-square `D4` orbit-count model. -/
+@[blueprint "def:grassmannianebr-p4morbitmultiplicitysum" (title := "grassmannianebr: p4mOrbitMultiplicitySum")]
 def p4mOrbitMultiplicitySum (halfWidth : ℕ) : ℕ :=
   4 * halfWidth + 8 * (halfWidth * (halfWidth - 1) / 2)
 
@@ -147,6 +160,7 @@ theorem p4mOrbitCount_checkFigures :
   norm_num [p4mOrbitCount, p4mOrbitMultiplicitySum]
 
 /-- Product of a planar point-group order and a layer-reflection order. -/
+@[blueprint "def:grassmannianebr-layergrouporder" (title := "grassmannianebr: layerGroupOrder")]
 def layerGroupOrder (planarOrder layerOrder : ℕ) : ℕ := planarOrder * layerOrder
 
 /-- The supplied `p6m` and layer-reflection factors multiply to 24. -/
@@ -155,12 +169,14 @@ theorem layerGroupOrder_checkFigure : layerGroupOrder 12 2 = 24 := by
   norm_num [layerGroupOrder]
 
 /-- Hooke-style scalar energy for supplied trace, shear, and link residuals. -/
+@[blueprint "def:grassmannianebr-knittedhookeenergy" (title := "grassmannianebr: knittedHookeEnergy")]
 def knittedHookeEnergy
     (bulkModulus shearModulus linkStiffness traceStrain shearNormSq linkResidual : ℝ) : ℝ :=
   (1 / 2) * bulkModulus * traceStrain ^ 2 + shearModulus * shearNormSq +
     (1 / 2) * linkStiffness * linkResidual ^ 2
 
 /-- Energy difference for the explicitly parameterized shear damping and link reset. -/
+@[blueprint "def:grassmannianebr-deborahstickslipenergydrop" (title := "grassmannianebr: deborahStickSlipEnergyDrop")]
 def deborahStickSlipEnergyDrop
     (bulkModulus shearModulus linkStiffness traceStrain shearNormSq linkResidual damping : ℝ) : ℝ :=
   knittedHookeEnergy bulkModulus shearModulus linkStiffness traceStrain shearNormSq linkResidual -
@@ -198,6 +214,7 @@ theorem deborahStickSlipEnergyDrop_pos
   linarith
 
 /-- McWeeny scalar polynomial used as a finite algebraic sharpening map. -/
+@[blueprint "def:grassmannianebr-mcweenyscalarsharpen" (title := "grassmannianebr: mcweenyScalarSharpen")]
 def mcweenyScalarSharpen (value : ℝ) : ℝ := 3 * value ^ 2 - 2 * value ^ 3
 
 /-- The McWeeny polynomial fixes binary values and has the stated exact displacement factorization. -/
@@ -242,6 +259,7 @@ theorem mcweenyScalarSharpen_gt_of_gt_half
   linarith [displacement.2.2]
 
 /-- Two reference determinants with an explicit overlap and coupling parameter. -/
+@[blueprint "def:grassmannianebr-tworeferenceenergymodel" (title := "grassmannianebr: TwoReferenceEnergyModel")]
 structure TwoReferenceEnergyModel where
   brokenSymmetryEnergy : ℝ
   overlap : ℝ
@@ -250,6 +268,7 @@ structure TwoReferenceEnergyModel where
   coupling_pos : 0 < coupling
 
 /-- Conditional two-state secular energy implied by the supplied overlap/coupling model. -/
+@[blueprint "def:grassmannianebr-tworeferenceenergymodel-mixedenergy" (title := "grassmannianebr: TwoReferenceEnergyModel.mixedEnergy")]
 def TwoReferenceEnergyModel.mixedEnergy (model : TwoReferenceEnergyModel) : ℝ :=
   model.brokenSymmetryEnergy - model.coupling / (1 + model.overlap)
 
@@ -263,11 +282,13 @@ theorem TwoReferenceEnergyModel.mixedEnergy_lt
   exact sub_lt_self _ correction_pos
 
 /-- Coordinates centered on the Riemann critical line; this is only a symmetry model. -/
+@[blueprint "def:grassmannianebr-criticalstripcoordinates" (title := "grassmannianebr: CriticalStripCoordinates")]
 structure CriticalStripCoordinates where
   sigmaDeviation : ℝ
   ordinate : ℝ
 
 /-- Reflection across the line `sigmaDeviation = 0`. -/
+@[blueprint "def:grassmannianebr-criticallinereflection" (title := "grassmannianebr: criticalLineReflection")]
 def criticalLineReflection (point : CriticalStripCoordinates) : CriticalStripCoordinates :=
   { sigmaDeviation := -point.sigmaDeviation, ordinate := point.ordinate }
 
@@ -287,6 +308,7 @@ theorem criticalLineReflection_fixed_iff (point : CriticalStripCoordinates) :
       simp [criticalLineReflection, on_axis]
 
 /-- Even polynomial energy used to encode reflection symmetry, with no zero-location conclusion. -/
+@[blueprint "def:grassmannianebr-criticalstripevenenergy" (title := "grassmannianebr: criticalStripEvenEnergy")]
 def criticalStripEvenEnergy
     (base curvature quartic sigmaDeviation : ℝ) : ℝ :=
   base + (curvature / 2) * sigmaDeviation ^ 2 + (quartic / 4) * sigmaDeviation ^ 4
@@ -301,12 +323,14 @@ theorem criticalStripEvenEnergy_reflection
   ring
 
 /-- Scalar Cauchy-Riemann-inspired polynomial used in the chat's strip model. -/
+@[blueprint "def:grassmannianebr-criticalstrippolynomialenergy" (title := "grassmannianebr: criticalStripPolynomialEnergy")]
 def criticalStripPolynomialEnergy
     (zValue zPrime zDoublePrime sigmaDeviation : ℝ) : ℝ :=
   (zValue - (1 / 2) * zDoublePrime * sigmaDeviation ^ 2) ^ 2 +
     (zPrime * sigmaDeviation) ^ 2
 
 /-- The quadratic coefficient of the scalar strip polynomial. -/
+@[blueprint "def:grassmannianebr-jensenpolyadiscriminant" (title := "grassmannianebr: jensenPolyaDiscriminant")]
 def jensenPolyaDiscriminant (zValue zPrime zDoublePrime : ℝ) : ℝ :=
   zPrime ^ 2 - zValue * zDoublePrime
 
@@ -338,6 +362,7 @@ theorem criticalStripPolynomialEnergy_gt_on_axis
   linarith
 
 /-- Conditional recurrent-step model for a slow-rate and a faster-rate trajectory. -/
+@[blueprint "def:grassmannianebr-twophasehaltingrates" (title := "grassmannianebr: TwoPhaseHaltingRates")]
 structure TwoPhaseHaltingRates where
   logGradientRatio : ℝ
   slowRate : ℝ
@@ -346,10 +371,12 @@ structure TwoPhaseHaltingRates where
   phaseOneSteps : ℝ
 
 /-- Baseline steps under the supplied slow relaxation rate. -/
+@[blueprint "def:grassmannianebr-twophasehaltingrates-baselinesteps" (title := "grassmannianebr: TwoPhaseHaltingRates.baselineSteps")]
 def TwoPhaseHaltingRates.baselineSteps (model : TwoPhaseHaltingRates) : ℝ :=
   model.logGradientRatio / model.slowRate + model.baselineBarrierSteps
 
 /-- Two-phase steps under the supplied fast rate and phase-one cost. -/
+@[blueprint "def:grassmannianebr-twophasehaltingrates-twophasesteps" (title := "grassmannianebr: TwoPhaseHaltingRates.twoPhaseSteps")]
 def TwoPhaseHaltingRates.twoPhaseSteps (model : TwoPhaseHaltingRates) : ℝ :=
   model.phaseOneSteps + model.logGradientRatio / model.fastRate
 
@@ -370,12 +397,14 @@ theorem TwoPhaseHaltingRates.twoPhaseSteps_lt
   linarith
 
 /-- Scalar wave-number inputs for an effective dispersion interval on the real slice. -/
+@[blueprint "def:grassmannianebr-gr24dispersionparameters" (title := "grassmannianebr: Gr24DispersionParameters")]
 structure Gr24DispersionParameters where
   omegaOverC : ℝ
   kParallel : ℝ
   kzReal : ℝ
 
 /-- Effective dispersion interval `(omega/c)^2 - kParallel^2 - kzReal^2`. -/
+@[blueprint "def:grassmannianebr-gr24dispersioninterval" (title := "grassmannianebr: gr24DispersionInterval")]
 def gr24DispersionInterval (mode : Gr24DispersionParameters) : ℝ :=
   mode.omegaOverC ^ 2 - mode.kParallel ^ 2 - mode.kzReal ^ 2
 
@@ -423,6 +452,7 @@ theorem gr24DispersionInterval_pos_of_mass
 /-! ### WS-1: Dimensioned Four-Vector, Hermitian Pauli Spinor Map, and Lorentz Boost Invariance -/
 
 /-- SI-dimensioned wavevector `(f / c, kx, ky, kz)` in cycles per metre (`m⁻¹`). -/
+@[blueprint "def:grassmannianebr-dimensionedwavevector" (title := "grassmannianebr: DimensionedWavevector")]
 structure DimensionedWavevector where
   frequency : Signals.Units.Frequency
   speedOfLight : Signals.Units.Speed
@@ -433,6 +463,7 @@ structure DimensionedWavevector where
   kz : ℝ
 
 /-- Convert a dimensioned wavevector into a `Signals.Proca.FourVector` with signature `(+,-,-,-)`. -/
+@[blueprint "def:grassmannianebr-dimensionedwavevector-tofourvector" (title := "grassmannianebr: DimensionedWavevector.toFourVector")]
 def DimensionedWavevector.toFourVector (w : DimensionedWavevector) : Signals.Proca.FourVector :=
   { time := w.frequency.hz / w.speedOfLight.metersPerSecond
     x := w.kx
@@ -441,6 +472,7 @@ def DimensionedWavevector.toFourVector (w : DimensionedWavevector) : Signals.Pro
 
 /-- Determinant of the Hermitian `2 × 2` Pauli spinor matrix
 `K(k) = [[k0 + kz, kx - i ky], [kx + i ky, k0 - kz]]`. -/
+@[blueprint "def:grassmannianebr-paulispinordet" (title := "grassmannianebr: pauliSpinorDet")]
 def pauliSpinorDet (k : Signals.Proca.FourVector) : ℝ :=
   (k.time + k.z) * (k.time - k.z) - (k.x ^ 2 + k.y ^ 2)
 
@@ -452,6 +484,7 @@ theorem pauliSpinorDet_eq_minkowskiDot (k : Signals.Proca.FourVector) :
   ring
 
 /-- A Lorentz boost along the `z`-axis parameterized by `(cosh η, sinh η)` with `c² - s² = 1`. -/
+@[blueprint "def:grassmannianebr-lorentzboostz" (title := "grassmannianebr: lorentzBoostZ")]
 def lorentzBoostZ (coshEta sinhEta : ℝ) (k : Signals.Proca.FourVector) :
     Signals.Proca.FourVector :=
   { time := coshEta * k.time + sinhEta * k.z
@@ -504,6 +537,7 @@ theorem procaMode_pauliSpinorDet_eq_mass_sq
 
 /-- Determinant of a regularized `2 × 2` symmetric Gram matrix
 `G_ε = [[a + ε, c], [c, b + ε]]` where `a = ‖u‖²`, `b = ‖v‖²`, `c = ⟨u, v⟩`. -/
+@[blueprint "def:grassmannianebr-gramdet2reg" (title := "grassmannianebr: gramDet2Reg")]
 def gramDet2Reg (a b c eps : ℝ) : ℝ :=
   (a + eps) * (b + eps) - c ^ 2
 
@@ -546,6 +580,7 @@ theorem gram2Reg_inverse_identities
 
 /-- Homogeneous VRC pair-excitation amplitude `V / (Δε² + V²)` avoiding the perturbative
 `1 / Δε` pole at HOMO–LUMO degeneracy `Δε = 0`. -/
+@[blueprint "def:grassmannianebr-vrcpairexcitationsmooth" (title := "grassmannianebr: vrcPairExcitationSmooth")]
 def vrcPairExcitationSmooth (deltaEps coupling : ℝ) : ℝ :=
   coupling / (deltaEps ^ 2 + coupling ^ 2)
 
@@ -560,6 +595,7 @@ theorem vrcPairExcitationSmooth_at_degeneracy (coupling : ℝ) (hc : coupling �
 
 /-- Quantum Natural Gradient step using the QFIM `F = 4 g_FS` equals `1 / 4` of the
 Fubini–Study Riemannian gradient step. -/
+@[blueprint "def:grassmannianebr-qngstepfromqfim" (title := "grassmannianebr: qngStepFromQfim")]
 def qngStepFromQfim (grad fubiniStudy : ℝ) : ℝ :=
   grad / (4 * fubiniStudy)
 
@@ -571,11 +607,13 @@ theorem qngStepFromQfim_eq_quarter_fubiniStudy (grad fubiniStudy : ℝ) (hg : fu
 
 /-- Symmetric Ritz eigenvalue `(E_BS + h) / (1 + s)` of the `2 × 2` symmetric NOCI
 generalized eigenproblem `H c = E S c` with `H_00 = H_11 = E_BS`, `H_01 = h`, `S_01 = s`. -/
+@[blueprint "def:grassmannianebr-nocisymmetricenergy" (title := "grassmannianebr: nociSymmetricEnergy")]
 def nociSymmetricEnergy (eBS coupling overlap : ℝ) : ℝ :=
   (eBS + coupling) / (1 + overlap)
 
 /-- Antisymmetric Ritz eigenvalue `(E_BS - h) / (1 - s)` of the `2 × 2` symmetric NOCI
 generalized eigenproblem `H c = E S c`. -/
+@[blueprint "def:grassmannianebr-nociantisymmetricenergy" (title := "grassmannianebr: nociAntisymmetricEnergy")]
 def nociAntisymmetricEnergy (eBS coupling overlap : ℝ) : ℝ :=
   (eBS - coupling) / (1 - overlap)
 
@@ -611,6 +649,7 @@ or the Riemann Hypothesis.
 
 /-- Discriminant `λ² - 4q` of one adjacency-eigenvalue quadratic factor `1 - λ u + q u²`
 in the Bass–Ihara determinant of a finite `(q + 1)`-regular graph. -/
+@[blueprint "def:grassmannianebr-iharaquadraticdiscriminant" (title := "grassmannianebr: iharaQuadraticDiscriminant")]
 def iharaQuadraticDiscriminant (lambda q : ℝ) : ℝ :=
   lambda ^ 2 - 4 * q
 

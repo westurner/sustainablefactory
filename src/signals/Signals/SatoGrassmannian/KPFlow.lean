@@ -106,6 +106,7 @@ theorem isClosed_isCompactOperator :
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- The restricted operator algebra `𝒜_res(H) = { A : H →L[ℂ] H | [J, A] compact }`. -/
+@[blueprint "def:satograssmannian-kpflow-resalg" (title := "satograssmannian-kpflow: resAlg")]
 noncomputable def resAlg (P : PolarizedHilbertSpace ℂ H) : Subalgebra ℂ (H →L[ℂ] H) where
   carrier := { A | IsCompactOperator
     (((polarizationJ P).comp A - A.comp (polarizationJ P) : H →L[ℂ] H) : H → H) }
@@ -179,6 +180,7 @@ lemma clm_exp_add_of_commute {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ
   exact NormedSpace.exp_add_of_commute h
 
 /-- Exponential map `exp : (H →L[ℂ] H) → (H ≃L[ℂ] H)`. -/
+@[blueprint "def:satograssmannian-kpflow-expcle" (title := "satograssmannian-kpflow: expCLE")]
 noncomputable def expCLE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     (A : E →L[ℂ] E) : E ≃L[ℂ] E where
   toFun := (NormedSpace.exp A : E →L[ℂ] E)
@@ -202,6 +204,7 @@ lemma coe_expCLE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Complet
   ext x; rfl
 
 /-- Exponential map `𝒜_res(H) → GL_res(H)`. -/
+@[blueprint "def:satograssmannian-kpflow-expglres" (title := "satograssmannian-kpflow: expGLRes")]
 noncomputable def expGLRes (P : PolarizedHilbertSpace ℂ H) (A : H →L[ℂ] H) (hA : A ∈ resAlg P) :
     GLRes P :=
   ⟨expCLE A, by
@@ -250,6 +253,7 @@ lemma summable_kpTerms (t : KPTime) :
     _ = ‖(t n : ℂ)‖ := mul_one _
 
 /-- The KP generator `ξ(t) = ∑_{n ≥ 1} t_n S^n ∈ 𝒜_res(L²(S¹))`. -/
+@[blueprint "def:satograssmannian-kpflow-kpgenerator" (title := "satograssmannian-kpflow: kpGenerator")]
 noncomputable def kpGenerator (t : KPTime) : HCircle →L[ℂ] HCircle :=
   ∑' n : ℕ+, (t n : ℂ) • shiftOp ^ (n : ℕ)
 
@@ -342,6 +346,7 @@ lemma kpGenerator_mem_resAlg (t : KPTime) :
     Subalgebra.smul_mem _ (Subalgebra.pow_mem _ hS (n : ℕ)) _
 
 /-- **Definition (KP Hierarchy Flow):** `g(t) = exp(∑_{n ≥ 1} t_n z^n) ∈ GL_res(L²(S¹))`. -/
+@[blueprint "def:satograssmannian-kpflow-kpflow" (title := "satograssmannian-kpflow: kpFlow")]
 noncomputable def kpFlow (t : KPTime) : GLRes hardyPolarization :=
   expGLRes hardyPolarization (kpGenerator t) (kpGenerator_mem_resAlg t)
 
@@ -494,6 +499,7 @@ theorem hasDerivAt_kpFlow_single (n : ℕ+) (s : ℂ) :
 /-! ### Section 4: Bridge Theorem — Equivariance of `Gr_ℂ(2, 4) ↪ Gr_res(L²(S¹))` under KP Flow -/
 
 /-- The 4×4 nilpotent shift matrix `N` on `ℂ⁴` (`N(u₀, u₁, u₂, u₃) = (0, u₀, u₁, u₂)`). -/
+@[blueprint "def:satograssmannian-kpflow-nilpshift4" (title := "satograssmannian-kpflow: nilpShift4")]
 noncomputable def nilpShift4 : C4 →L[ℂ] C4 :=
   LinearMap.toContinuousLinearMap
     { toFun := fun u i => match i with
@@ -510,16 +516,19 @@ lemma nilpShift4_pow_four : nilpShift4 ^ 4 = 0 := by
   fin_cases i <;> simp [pow_succ, mul_apply_eq_comp, nilpShift4]
 
 /-- The finite-dimensional KP matrix generator `t₁ N + t₂ N² + t₃ N³` on `ℂ⁴`. -/
+@[blueprint "def:satograssmannian-kpflow-kpgen4" (title := "satograssmannian-kpflow: kpGen4")]
 noncomputable def kpGen4 (t : KPTime) : C4 →L[ℂ] C4 :=
   t ⟨1, by norm_num⟩ • nilpShift4 +
   t ⟨2, by norm_num⟩ • nilpShift4 ^ 2 +
   t ⟨3, by norm_num⟩ • nilpShift4 ^ 3
 
 /-- The finite-dimensional KP matrix flow `exp(t₁ N + t₂ N² + t₃ N³) ∈ GL(ℂ⁴)`. -/
+@[blueprint "def:satograssmannian-kpflow-kpmatrix4" (title := "satograssmannian-kpflow: kpMatrix4")]
 noncomputable def kpMatrix4 (t : KPTime) : C4 ≃L[ℂ] C4 :=
   expCLE (kpGen4 t)
 
 /-- The closed subspace `V_≥-2 = { f ∈ L²(S¹) | ∀ n < -2, f̂(n) = 0 } = V₄ ⊕ H_{≥ 2}`. -/
+@[blueprint "def:satograssmannian-kpflow-hardygeneg2" (title := "satograssmannian-kpflow: hardyGeNeg2")]
 noncomputable def hardyGeNeg2 : Submodule ℂ HCircle where
   carrier := { f : HCircle | ∀ n : ℤ, n < -2 → eBasis.repr f n = 0 }
   add_mem' ha hb n hn := by simp [ha n hn, hb n hn]

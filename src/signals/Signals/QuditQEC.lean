@@ -19,6 +19,7 @@ implemented an OAM qudit or that a 100-dimensional code has been constructed.
 
 /-- Addition of finite cyclic qudit labels, with the modulus positivity made
 explicit for the `Fin` result. -/
+@[blueprint "def:quditqec-cyclicshift" (title := "quditqec: cyclicShift")]
 def cyclicShift {dimension : ℕ} (dimension_pos : 0 < dimension)
     (offset label : Fin dimension) : Fin dimension :=
   ⟨(offset.val + label.val) % dimension, Nat.mod_lt _ dimension_pos⟩
@@ -34,6 +35,7 @@ lemma cyclicShift_zero {dimension : ℕ} (dimension_pos : 0 < dimension)
 /-- The binary symplectic phase pairing generalized to a finite cyclic qudit
 module. It is a ring expression over `ZMod dimension`; no field assumption is
 made, so composite dimensions such as 100 remain admissible. -/
+@[blueprint "def:quditqec-quditsymplecticphase" (title := "quditqec: quditSymplecticPhase")]
 def quditSymplecticPhase (dimension : ℕ)
     (x z x' z' : ZMod dimension) : ZMod dimension :=
   x * z' - z * x'
@@ -48,6 +50,7 @@ lemma quditSymplecticPhase_antisymmetric (dimension : ℕ)
   ring
 
 /-- GKP qudit geometry extracted from the displacement-operator construction. -/
+@[blueprint "def:quditqec-gkpquditmodel" (title := "quditqec: GKPQuditModel")]
 structure GKPQuditModel (dimension : ℕ) where
   dimension_at_least_two : 2 ≤ dimension
   logicalPauliSpacing : ℝ
@@ -120,6 +123,7 @@ lemma QuditQECGainObservation.reported_gain_gt_one
   observation.reportedGainAboveBreakEven
 
 /-- Centered integer labels for a 100-state OAM register. -/
+@[blueprint "def:quditqec-centeredoammode" (title := "quditqec: centeredOAMMode")]
 def centeredOAMMode (mode : Fin 100) : ℤ :=
   (mode.val : ℤ) - 50
 
@@ -137,6 +141,7 @@ lemma centeredOAMMode_injective :
 The state is a finite OAM register. `gkpModel` records which higher-dimensional
 GKP ideas are being compared; it is not an assertion that OAM modes realize the
 oscillator displacement operators. -/
+@[blueprint "def:quditqec-oam100quditqecdesign" (title := "quditqec: OAM100QuditQECDesign")]
 structure OAM100QuditQECDesign where
   state : Qudit 100
   modeLabel : Fin 100 → ℤ

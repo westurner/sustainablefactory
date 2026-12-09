@@ -7,6 +7,7 @@ import Signals.Units
 namespace Signals.Propagation
 
 /-- A calibrated dimensionless factor constrained to the interval `[0, 1]`. -/
+@[blueprint "def:propagation-boundedfactor" (title := "propagation: BoundedFactor")]
 structure BoundedFactor where
   value : ℝ
   nonnegative : 0 ≤ value
@@ -22,6 +23,7 @@ lemma mul_le_one {left right : ℝ} (left_le_one : left ≤ 1) (right_nonnegativ
     _ = 1 := by ring
 
 /-- Whether a link is coupled in the far field or near field. -/
+@[blueprint "def:propagation-couplingregime" (title := "propagation: CouplingRegime")]
 inductive CouplingRegime
   | farField
   | nearField
@@ -32,6 +34,7 @@ inductive CouplingRegime
 Near-field operation is represented separately from far-field operation. The
 reactive fraction records energy stored locally rather than silently treating
 near-field coupling as lossless propagation. -/
+@[blueprint "def:propagation-couplingfactors" (title := "propagation: CouplingFactors")]
 structure CouplingFactors where
   regime : CouplingRegime
   antennaEfficiency : BoundedFactor
@@ -43,6 +46,7 @@ structure CouplingFactors where
   energyPartition : reactiveFraction.value + radiativeCoupling.value ≤ 1
 
 /-- The product of antenna, impedance, aperture, alignment, and radiation factors. -/
+@[blueprint "def:propagation-couplingfactors-total" (title := "propagation: CouplingFactors.total")]
 def CouplingFactors.total (factors : CouplingFactors) : ℝ :=
   factors.antennaEfficiency.value * factors.impedanceMatch.value *
     factors.apertureCoupling.value * factors.alignment.value *
@@ -86,6 +90,7 @@ lemma CouplingFactors.reactive_plus_radiative_le_one (factors : CouplingFactors)
 
 /-- Bulk constitutive loss represented by a nonnegative attenuation coefficient
 and a separately calibrated transmission factor. -/
+@[blueprint "def:propagation-mediumloss" (title := "propagation: MediumLoss")]
 structure MediumLoss where
   attenuationPerLength : ℝ
   attenuation_nonneg : 0 ≤ attenuationPerLength
@@ -95,6 +100,7 @@ structure MediumLoss where
 
 The conservation equation is data supplied by the interface model; it does not
 assume that a material boundary is reflection-free. -/
+@[blueprint "def:propagation-interfaceresponse" (title := "propagation: InterfaceResponse")]
 structure InterfaceResponse where
   reflectionPower : ℝ
   transmissionPower : ℝ
@@ -111,6 +117,7 @@ lemma InterfaceResponse.transmission_le_one (response : InterfaceResponse) :
     response.absorption_nonnegative]
 
 /-- Propagation strategies discussed in the source communications design. -/
+@[blueprint "def:propagation-propagationmode" (title := "propagation: PropagationMode")]
 inductive PropagationMode
   | lithosphericChord
   | surfaceAiryArc
@@ -119,6 +126,7 @@ inductive PropagationMode
   deriving DecidableEq, Repr
 
 /-- A link budget with explicit near/far-field coupling and propagation losses. -/
+@[blueprint "def:propagation-linkbudget" (title := "propagation: LinkBudget")]
 structure LinkBudget where
   mode : PropagationMode
   sourcePower : Signals.Units.Power
@@ -130,6 +138,7 @@ structure LinkBudget where
   interface : InterfaceResponse
 
 /-- Power attenuation from the modeled bulk attenuation coefficient. -/
+@[blueprint "def:propagation-linkbudget-attenuationfactor" (title := "propagation: LinkBudget.attenuationFactor")]
 noncomputable def LinkBudget.attenuationFactor (link : LinkBudget) : ℝ :=
   Real.exp (-2 * link.medium.attenuationPerLength * link.distance.meters)
 
@@ -145,6 +154,7 @@ lemma LinkBudget.attenuationFactor_le_one (link : LinkBudget) :
   nlinarith [link.medium.attenuation_nonneg, link.distance_nonnegative]
 
 /-- The multiplicative transfer factor for a link budget. -/
+@[blueprint "def:propagation-linkbudget-transferfactor" (title := "propagation: LinkBudget.transferFactor")]
 noncomputable def LinkBudget.transferFactor (link : LinkBudget) : ℝ :=
   link.coupling.total * link.interface.transmissionPower *
     link.medium.bulkTransmission.value * link.attenuationFactor
@@ -177,6 +187,7 @@ lemma LinkBudget.transferFactor_le_one (link : LinkBudget) :
     link.attenuationFactor_le_one
 
 /-- Received power after antenna, interface, material, and attenuation losses. -/
+@[blueprint "def:propagation-linkbudget-receivedpower" (title := "propagation: LinkBudget.receivedPower")]
 noncomputable def LinkBudget.receivedPower (link : LinkBudget) : ℝ :=
   link.sourcePower.watts * link.transferFactor
 

@@ -32,6 +32,7 @@ open Signals.QuantumGravity.ContinuumOSReflection
 noncomputable section
 
 /-- Connected 4-point Ursell cumulant `U₄ = ⟨φ⁴⟩ - 3 ⟨φ²⟩²` for a symmetric measure. -/
+@[blueprint "def:quantumgravity-nongaussianosmeasure-ursellfourpointcumulant" (title := "quantumgravity-nongaussianosmeasure: ursellFourPointCumulant")]
 def ursellFourPointCumulant (m2 m4 : ℝ) : ℝ :=
   m4 - 3 * m2 ^ 2
 
@@ -56,10 +57,12 @@ theorem interacting_os_measure_preserves_reflection_positivity
   exact div_nonneg (mul_nonneg (hw α hα) (Real.exp_nonneg _)) (le_of_lt hZ)
 
 /-- Partition function `Z(λ) = 1 + 2 exp(-λ)` of the symmetric 3-point interacting measure on `{-1, 0, +1}`. -/
+@[blueprint "def:quantumgravity-nongaussianosmeasure-threepointz" (title := "quantumgravity-nongaussianosmeasure: threePointZ")]
 def threePointZ (lam : ℝ) : ℝ :=
   1 + 2 * Real.exp (-lam)
 
 /-- Second and fourth moments `m₂(λ) = m₄(λ) = 2 exp(-λ) / (1 + 2 exp(-λ))` on `{-1, 0, +1}`. -/
+@[blueprint "def:quantumgravity-nongaussianosmeasure-threepointmoment" (title := "quantumgravity-nongaussianosmeasure: threePointMoment")]
 def threePointMoment (lam : ℝ) : ℝ :=
   2 * Real.exp (-lam) / threePointZ lam
 

@@ -31,15 +31,18 @@ namespace Signals.QuantumGravity.WetterichFRG
 noncomputable section
 
 /-- Litim optimal cutoff regulator `R_k(z) = max(k² - z, 0)` for Laplacian eigenvalue `z ≥ 0`. -/
+@[blueprint "def:quantumgravity-wetterichfrg-litimregulator" (title := "quantumgravity-wetterichfrg: litimRegulator")]
 def litimRegulator (k z : ℝ) : ℝ :=
   max (k ^ 2 - z) 0
 
 /-- RG-time derivative `∂_t R_k(z) = k ∂_k R_k(z) = 2 k²` for `z < k²` and `0` for `z ≥ k²`. -/
+@[blueprint "def:quantumgravity-wetterichfrg-litimregulatordt" (title := "quantumgravity-wetterichfrg: litimRegulatorDt")]
 def litimRegulatorDt (k z : ℝ) : ℝ :=
   if z < k ^ 2 then 2 * k ^ 2 else 0
 
 /-- Single-mode Wetterich flow contribution `(1/2) * grading * ∂_t R_k(z) / (z + w + R_k(z))`
 where `grading = +1` for bosonic metric modes and `-2` for Faddeev–Popov ghost modes. -/
+@[blueprint "def:quantumgravity-wetterichfrg-wetterichmodecontribution" (title := "quantumgravity-wetterichfrg: wetterichModeContribution")]
 def wetterichModeContribution (grading k z w : ℝ) : ℝ :=
   (1 / 2 : ℝ) * grading * litimRegulatorDt k z / (z + w + litimRegulator k z)
 
@@ -92,7 +95,9 @@ theorem wetterich_bosonic_mode_exact_and_pos
   exact ⟨rfl, div_pos (sq_pos_of_pos hk) hden⟩
 
 /-- 4D Litim threshold integrals `Φ₂¹(w) = 1 / (2 (1 + w))` and `Φ̃₂¹(w) = 1 / (6 (1 + w))`. -/
+@[blueprint "def:quantumgravity-wetterichfrg-litimthresholdphi21" (title := "quantumgravity-wetterichfrg: litimThresholdPhi21")]
 def litimThresholdPhi21 (w : ℝ) : ℝ := 1 / (2 * (1 + w))
+@[blueprint "def:quantumgravity-wetterichfrg-litimthresholdphitilde21" (title := "quantumgravity-wetterichfrg: litimThresholdPhiTilde21")]
 def litimThresholdPhiTilde21 (w : ℝ) : ℝ := 1 / (6 * (1 + w))
 
 /-- Exact 4D Litim threshold integral ratio `Φ₂¹(w) = 3 Φ̃₂¹(w)`. -/

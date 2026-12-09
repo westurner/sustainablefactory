@@ -23,11 +23,13 @@ open Matrix
 abbrev Frame24 := Matrix (Fin 2) (Fin 4) ℂ
 
 /-- The 2×2 Plücker minor `Δ_{a,b}(W) = W_{0,a} W_{1,b} - W_{0,b} W_{1,a}`. -/
+@[blueprint "def:bio-jeffreykleinquadric-plucker" (title := "bio-jeffreykleinquadric: plucker")]
 def plucker (W : Frame24) (a b : Fin 4) : ℂ :=
   W 0 a * W 1 b - W 0 b * W 1 a
 
 /-- The Klein quadric `Q_4` Plücker relation on `Gr_ℂ(2, 4)`:
 `Δ_{0,1} Δ_{2,3} - Δ_{0,2} Δ_{1,3} + Δ_{0,3} Δ_{1,2} = 0`. -/
+@[blueprint "def:bio-jeffreykleinquadric-kleinquadricpoly" (title := "bio-jeffreykleinquadric: kleinQuadricPoly")]
 def kleinQuadricPoly (W : Frame24) : ℂ :=
   plucker W 0 1 * plucker W 2 3 -
   plucker W 0 2 * plucker W 1 3 +
@@ -41,15 +43,18 @@ theorem klein_quadric_identity (W : Frame24) : kleinQuadricPoly W = 0 := by
 
 /-- Column-scaling diagonal weights for a Lüders–Jeffrey update on channel `target`
 with target scale `α` and orthogonal complement scale `β`. -/
+@[blueprint "def:bio-jeffreykleinquadric-jeffreyweights" (title := "bio-jeffreykleinquadric: jeffreyWeights")]
 def jeffreyWeights (target : Fin 4) (α β : ℂ) (j : Fin 4) : ℂ :=
   if j = target then α else β
 
 /-- Unnormalized Lüders–Jeffrey frame update: scales target column by `α` and others by `β`. -/
+@[blueprint "def:bio-jeffreykleinquadric-jeffreyscaleframe" (title := "bio-jeffreykleinquadric: jeffreyScaleFrame")]
 def jeffreyScaleFrame (W : Frame24) (target : Fin 4) (α β : ℂ) : Frame24 :=
   fun i j => W i j * jeffreyWeights target α β j
 
 /-- Full Lüders–Jeffrey subspace conditioning update `W' = G * (W * diag(w))`,
 incorporating left Gram–Schmidt row re-orthonormalization `G ∈ Mat_{2×2}(ℂ)`. -/
+@[blueprint "def:bio-jeffreykleinquadric-ludersjeffreyupdate" (title := "bio-jeffreykleinquadric: ludersJeffreyUpdate")]
 def ludersJeffreyUpdate (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24)
     (target : Fin 4) (α β : ℂ) : Frame24 :=
   G * jeffreyScaleFrame W target α β
@@ -124,6 +129,7 @@ theorem jeffreyWeights_prod_eq_alpha_beta_cubed (target : Fin 4) (α β : ℂ) :
 /-- Lower-triangular 2×2 Modified Gram–Schmidt left multiplier
 `G = [[1/n₀, 0], [-μ/(n₀ n₁), 1/n₁]]` has non-zero determinant `1/(n₀ n₁) ≠ 0`
 whenever both positive-norm pivots `n₀, n₁ ≠ 0`. -/
+@[blueprint "def:bio-jeffreykleinquadric-gramschmidt2x2" (title := "bio-jeffreykleinquadric: gramSchmidt2x2")]
 noncomputable def gramSchmidt2x2 (n₀ n₁ μ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![n₀⁻¹, 0; -μ * (n₀ * n₁)⁻¹, n₁⁻¹]
 

@@ -57,14 +57,17 @@ Formalizes the thermodynamic, electromagnetic, and materials-window core connect
 /-! ## Section 1: Carbothermic & Hydrogen Plasma Reduction (HPR) Thermodynamics -/
 
 /-- Ellingham Gibbs free energy $\Delta G(T) = \Delta H - T \Delta S$. -/
+@[blueprint "def:magneticsandmetals-ellinghamdeltag" (title := "magneticsandmetals: ellinghamDeltaG")]
 def ellinghamDeltaG (deltaH deltaS tempK : ℝ) : ℝ :=
   deltaH - tempK * deltaS
 
 /-- Thermodynamic reduction crossover temperature $T_{\mathrm{eq}} = \Delta H / \Delta S$. -/
+@[blueprint "def:magneticsandmetals-ellinghamcrossovertempk" (title := "magneticsandmetals: ellinghamCrossoverTempK")]
 def ellinghamCrossoverTempK (deltaH deltaS : ℝ) : ℝ :=
   deltaH / deltaS
 
 /-- Practical hydrogen gas multiplier $1 / \eta_{\mathrm{HUE}}$ above stoichiometric minimum. -/
+@[blueprint "def:magneticsandmetals-hprgasmultiplier" (title := "magneticsandmetals: hprGasMultiplier")]
 def hprGasMultiplier (hue : ℝ) : ℝ :=
   1 / hue
 
@@ -109,6 +112,7 @@ theorem ellingham_spontaneity_and_hpr_bounds
 /-! ## Section 2: Induction Heating Skin Depth Monotonicity -/
 
 /-- Electromagnetic induction skin depth squared $\delta^2 = \rho / (\pi f \mu_0 \mu_r)$. -/
+@[blueprint "def:magneticsandmetals-inductionskindepthsq" (title := "magneticsandmetals: inductionSkinDepthSq")]
 def inductionSkinDepthSq (rho freq mu0 mur : ℝ) : ℝ :=
   rho / (Real.pi * freq * mu0 * mur)
 
@@ -138,6 +142,7 @@ theorem induction_skin_depth_sq_decreasing_in_freq
 /-- Safe vitrimer-softening nanoparticle-rotation window for $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$:
 $T_v < T_{\mathrm{write}} < T_{\mathrm{decomp}} < T_C$. Avoids irreversible decomposition while
 allowing physical alignment of pre-magnetized single-domain nanoparticles inside softened D-Vitrimer. -/
+@[blueprint "def:magneticsandmetals-fe16n2safevitrimerwritewindow" (title := "magneticsandmetals: fe16n2SafeVitrimerWriteWindow")]
 def fe16n2SafeVitrimerWriteWindow (tVitrimer tWrite tDecomp tCurie : ℝ) : Prop :=
   tVitrimer < tWrite ∧ tWrite < tDecomp ∧ tDecomp < tCurie
 
@@ -164,10 +169,12 @@ theorem fe16n2_vitrimer_window_vs_curie_decomposition (tNaive : ℝ) (hNaive : 5
 
 /-- Ideal Halbach dipole ($p=1$) interior magnetic flux density $B_{\mathrm{in}} = B_r \ln(R_{\mathrm{out}} / R_{\mathrm{in}})$
 (Halbach 1980, *Nucl. Instrum. Methods* 169:1–10). -/
+@[blueprint "def:magneticsandmetals-halbachdipolefield" (title := "magneticsandmetals: halbachDipoleField")]
 def halbachDipoleField (br rIn rOut : ℝ) : ℝ :=
   br * Real.log (rOut / rIn)
 
 /-- Ideal Halbach quadrupole ($p=2$) interior field scale $B_{\mathrm{quad}} = 2 B_r (1 - R_{\mathrm{in}} / R_{\mathrm{out}})$. -/
+@[blueprint "def:magneticsandmetals-halbachquadrupolefield" (title := "magneticsandmetals: halbachQuadrupoleField")]
 def halbachQuadrupoleField (br rIn rOut : ℝ) : ℝ :=
   2 * br * (1 - rIn / rOut)
 
@@ -214,11 +221,13 @@ theorem halbach_dipole_and_quadrupole_identities
 /-! ## Section 5: Sendust Steinmetz Core Loss & Fusion Power-Electronics Efficiency -/
 
 /-- Steinmetz volumetric magnetic core loss $P_v = k f^\alpha B^\beta$ (Steinmetz 1892). -/
+@[blueprint "def:magneticsandmetals-steinmetzcoreloss" (title := "magneticsandmetals: steinmetzCoreLoss")]
 def steinmetzCoreLoss (k f alpha b beta : ℝ) : ℝ :=
   k * f ^ alpha * b ^ beta
 
 /-- Passive end-to-end fusion power-electronics efficiency
 (Sendust transformer $\times$ LIG/Boron rectifier $\times$ Radial I-1 PWM inverter). -/
+@[blueprint "def:magneticsandmetals-fusionpowerelectronicsefficiency" (title := "magneticsandmetals: fusionPowerElectronicsEfficiency")]
 def fusionPowerElectronicsEfficiency (etaXfmr etaRect etaInv : ℝ) : ℝ :=
   etaXfmr * etaRect * etaInv
 
@@ -260,11 +269,13 @@ theorem sendust_steinmetz_and_power_electronics_bounds
 \frac{\Delta H}{\Delta S - n_{\mathrm{CO}} R \ln(P_{\mathrm{CO}} / P_0)}$.
 Under dynamic vacuum ($0 < P_{\mathrm{CO}} < P_0$), $\ln(P_{\mathrm{CO}}/P_0) < 0$, so the
 denominator strictly increases and the required reduction temperature strictly drops! -/
+@[blueprint "def:magneticsandmetals-vacuumellinghamcrossovertempk" (title := "magneticsandmetals: vacuumEllinghamCrossoverTempK")]
 def vacuumEllinghamCrossoverTempK (deltaH deltaS nCO rGas pCO p0 : ℝ) : ℝ :=
   deltaH / (deltaS - nCO * rGas * Real.log (pCO / p0))
 
 /-- Fixed-carbon adjusted biochar mass ratio $r_{\mathrm{biochar}} = r_{\mathrm{stoich}} / f_{\mathrm{FC}}$
 for pyrolyzed lignin with fixed-carbon mass fraction $f_{\mathrm{FC}} \in (0, 1)$. -/
+@[blueprint "def:magneticsandmetals-biocharchargemassratio" (title := "magneticsandmetals: biocharChargeMassRatio")]
 def biocharChargeMassRatio (rStoich fFixedCarbon : ℝ) : ℝ :=
   rStoich / fFixedCarbon
 
@@ -382,15 +393,18 @@ theorem magnetics_metals_dft_gddf_tem_qci_gxc_integration
 /-- Determinant of a 3D axially symmetric Normed Tensor Gaussian Splat covariance
 $\Sigma = R \operatorname{diag}(\sigma_\parallel^2, \sigma_\perp^2, \sigma_\perp^2) R^\top$:
 $\det \Sigma = \sigma_\parallel^2 \sigma_\perp^4$. -/
+@[blueprint "def:magneticsandmetals-splat3dcovdet" (title := "magneticsandmetals: splat3DCovDet")]
 def splat3DCovDet (sigPar sigPerp : ℝ) : ℝ :=
   sigPar ^ 2 * sigPerp ^ 4
 
 /-- Gaussian-softened squared distance $r_{\mathrm{eff}}^2 = r^2 + \sigma_\perp^2$ preventing
 $1/r^3$ dipole singularities during close $N$-body encounters of free magnets. -/
+@[blueprint "def:magneticsandmetals-softeneddipoledistsq" (title := "magneticsandmetals: softenedDipoleDistSq")]
 def softenedDipoleDistSq (rSq sigPerp : ℝ) : ℝ :=
   rSq + sigPerp ^ 2
 
 /-- Cylindrical reactor-wall placement residual $x^2 + y^2 - R_{\mathrm{cyl}}^2$. -/
+@[blueprint "def:magneticsandmetals-cylinderconstraintresidual" (title := "magneticsandmetals: cylinderConstraintResidual")]
 def cylinderConstraintResidual (x y rCyl : ℝ) : ℝ :=
   x ^ 2 + y ^ 2 - rCyl ^ 2
 
@@ -498,10 +512,12 @@ theorem magnetics_grc_maxwell_twistor_and_photoelectric_integration
 
 /-- Dual-beam $405\text{ nm}/532\text{ nm}$ coaxial OAM doughnut STED-like compressed squared linewidth
 $w_{\mathrm{eff}}^2 = w_0^2 / (1 + \zeta_{532})$. -/
+@[blueprint "def:magneticsandmetals-stedcompressedlinewidthsq" (title := "magneticsandmetals: stedCompressedLinewidthSq")]
 def stedCompressedLinewidthSq (w0Sq zeta : ℝ) : ℝ :=
   w0Sq / (1 + zeta)
 
 /-- Parallel holographic SLM programming time $T_{\mathrm{par}} = T_{\mathrm{serial}} / M_{\mathrm{par}}$. -/
+@[blueprint "def:magneticsandmetals-slmparallelprogramtime" (title := "magneticsandmetals: slmParallelProgramTime")]
 def slmParallelProgramTime (tSerial mPar : ℝ) : ℝ :=
   tSerial / mPar
 
@@ -543,6 +559,7 @@ theorem laser_processing_holographic_enz_sted_and_thermal_jump_optimization
 
 /-- Power-law electrical percolation conductivity $\sigma_{\mathrm{eff}}(p) = \sigma_0 (p - p_c)^t$
 for carbon-loaded vitrimer/oxide induction-welding susceptors above percolation threshold $p > p_c$. -/
+@[blueprint "def:magneticsandmetals-percolationsusceptorconductivity" (title := "magneticsandmetals: percolationSusceptorConductivity")]
 def percolationSusceptorConductivity (sigma0 p pc tExp : ℝ) : ℝ :=
   sigma0 * (p - pc) ^ tExp
 
@@ -570,16 +587,19 @@ theorem induction_welding_percolation_monotonicity
 
 /-- Variance $\sigma^2(t) = \sigma_0^2 + 2 \alpha_{\mathrm{th}} t$ of a 3D Normed Thermal Tensor
 Gaussian Splat evolving under parabolic Fourier heat diffusion. -/
+@[blueprint "def:magneticsandmetals-fourierthermalsplatvariance" (title := "magneticsandmetals: fourierThermalSplatVariance")]
 def fourierThermalSplatVariance (sigma0Sq alphaTh t : ℝ) : ℝ :=
   sigma0Sq + 2 * alphaTh * t
 
 /-- Squared hyperbolic Cattaneo–Vernotte / `G-DDF-TEM` second-sound thermal wave speed
 $c_{\mathrm{th}}^2 = \alpha_{\mathrm{th}} / \tau_0$. -/
+@[blueprint "def:magneticsandmetals-cattaneothermalwavespeedsq" (title := "magneticsandmetals: cattaneoThermalWaveSpeedSq")]
 def cattaneoThermalWaveSpeedSq (alphaTh tau0 : ℝ) : ℝ :=
   alphaTh / tau0
 
 /-- Kapitza / `G-TBC` interfacial temperature jump $\Delta T_{\mathrm{seam}} = q / G_{\mathrm{TBC}}$
 across a two-body weld seam. -/
+@[blueprint "def:magneticsandmetals-weldseamkapitzatempdrop" (title := "magneticsandmetals: weldSeamKapitzaTempDrop")]
 def weldSeamKapitzaTempDrop (qFlux gTbc : ℝ) : ℝ :=
   qFlux / gTbc
 

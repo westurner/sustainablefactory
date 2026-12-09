@@ -5,18 +5,21 @@ import Mathlib.Basic.Complex.Basic
 namespace Signals.IQ
 
 /-- The sideband sign used by a receiver's carrier mixer. -/
+@[blueprint "def:iq-carriersideband" (title := "iq: CarrierSideband")]
 inductive CarrierSideband
   | positive
   | negative
   deriving DecidableEq, Repr
 
 /-- The orientation of the quadrature channel relative to the in-phase channel. -/
+@[blueprint "def:iq-quadratureorientation" (title := "iq: QuadratureOrientation")]
 inductive QuadratureOrientation
   | standard
   | reversed
   deriving DecidableEq, Repr
 
 /-- A receiver convention for carrier, quadrature, and principal-phase choices. -/
+@[blueprint "def:iq-convention" (title := "iq: Convention")]
 structure Convention where
   carrier : CarrierSideband
   quadrature : QuadratureOrientation
@@ -25,6 +28,7 @@ structure Convention where
   phaseRange : phaseLower < phaseUpper
 
 /-- The standard positive-carrier, positive-quadrature convention. -/
+@[blueprint "def:iq-standardconvention" (title := "iq: standardConvention")]
 noncomputable def standardConvention : Convention where
   carrier := CarrierSideband.positive
   quadrature := QuadratureOrientation.standard
@@ -33,11 +37,13 @@ noncomputable def standardConvention : Convention where
   phaseRange := by linarith [Real.pi_pos]
 
 /-- One pair of in-phase and quadrature samples from a coherent receiver. -/
+@[blueprint "def:iq-sample" (title := "iq: Sample")]
 structure Sample where
   inPhase : ℝ
   quadrature : ℝ
 
 /-- Apply the selected quadrature orientation to a sample. -/
+@[blueprint "def:iq-convention-orient" (title := "iq: Convention.orient")]
 def Convention.orient (convention : Convention) (sample : Sample) : Sample :=
   match convention.quadrature with
   | QuadratureOrientation.standard => sample
@@ -45,14 +51,17 @@ def Convention.orient (convention : Convention) (sample : Sample) : Sample :=
       { inPhase := sample.inPhase, quadrature := -sample.quadrature }
 
 /-- Embed an I/Q sample in the complex baseband plane. -/
+@[blueprint "def:iq-sample-ascomplex" (title := "iq: Sample.asComplex")]
 def Sample.asComplex (sample : Sample) : ℂ :=
   ⟨sample.inPhase, sample.quadrature⟩
 
 /-- The envelope magnitude of an I/Q sample. -/
+@[blueprint "def:iq-sample-magnitude" (title := "iq: Sample.magnitude")]
 noncomputable def Sample.magnitude (sample : Sample) : ℝ :=
   Real.sqrt (Complex.normSq sample.asComplex)
 
 /-- The principal phase represented by an I/Q sample. -/
+@[blueprint "def:iq-sample-phase" (title := "iq: Sample.phase")]
 noncomputable def Sample.phase (sample : Sample) : ℝ :=
   Complex.arg sample.asComplex
 
@@ -106,10 +115,12 @@ lemma Sample.phase_mem_principal_range (sample : Sample) :
   exact Complex.arg_mem_Ioc sample.asComplex
 
 /-- The phase-to-height conversion for a round-trip wave-number model. -/
+@[blueprint "def:iq-heightfromphase" (title := "iq: heightFromPhase")]
 noncomputable def heightFromPhase (waveNumber phase : ℝ) : ℝ :=
   phase / (2 * waveNumber)
 
 /-- Convert an I/Q phase to height under the round-trip model. -/
+@[blueprint "def:iq-heightfromsample" (title := "iq: heightFromSample")]
 noncomputable def heightFromSample (waveNumber : ℝ) (sample : Sample) : ℝ :=
   heightFromPhase waveNumber sample.phase
 

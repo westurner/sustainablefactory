@@ -30,37 +30,47 @@ Formalizes the core analytical invariants for:
    - Honest wall-plug reactor efficiency bound $\eta_{\mathrm{laser}} \eta_{\mathrm{wake}} \eta_{\mathrm{grid}} < 1$. -/
 
 /-- Tajima–Dawson cold non-relativistic wave-breaking electric field $E_0 = m_e c \omega_p / e$. -/
+@[blueprint "def:wakefieldreactor-tajimadawsonfield" (title := "wakefieldreactor: tajimaDawsonField")]
 def tajimaDawsonField (mE cLight omegaP qE : ℝ) : ℝ :=
   mE * cLight * omegaP / qE
 
 /-- Lu (2007) matched blowout bubble radius squared $R_b^2 = 4 a_0 / k_p^2$. -/
+@[blueprint "def:wakefieldreactor-lublowoutradiussq" (title := "wakefieldreactor: luBlowoutRadiusSq")]
 def luBlowoutRadiusSq (a0 kp : ℝ) : ℝ :=
   4 * a0 / (kp ^ 2)
 
 /-- Esarey (2009) linear dephasing length $L_d = \frac{2}{3} (\omega_0 / \omega_p)^2 \lambda_p$. -/
+@[blueprint "def:wakefieldreactor-esareydephasinglength" (title := "wakefieldreactor: esareyDephasingLength")]
 def esareyDephasingLength (omega0 omegaP lambdaP : ℝ) : ℝ :=
   (2 / 3) * (omega0 / omegaP) ^ 2 * lambdaP
 
 /-- Honest end-to-end wakefield wall-plug efficiency $\eta_{\mathrm{wp}} = \eta_{\mathrm{laser}} \eta_{\mathrm{wake}} \eta_{\mathrm{grid}}$. -/
+@[blueprint "def:wakefieldreactor-wakefieldwallplugefficiency" (title := "wakefieldreactor: wakefieldWallPlugEfficiency")]
 def wakefieldWallPlugEfficiency (etaLaser etaWake etaGrid : ℝ) : ℝ :=
   etaLaser * etaWake * etaGrid
 
 /-- 3D vector dot product on explicit coordinates. -/
+@[blueprint "def:wakefieldreactor-dot3" (title := "wakefieldreactor: dot3")]
 def dot3 (ax ay az bx0 by0 bz0 : ℝ) : ℝ :=
   ax * bx0 + ay * by0 + az * bz0
 
 /-- Plücker moment $\mathbf{m} = \mathbf{p} \times \mathbf{d}$ of a 3D ray/trajectory. -/
+@[blueprint "def:wakefieldreactor-pluckermomentx" (title := "wakefieldreactor: pluckerMomentX")]
 def pluckerMomentX (py pz dy dz : ℝ) : ℝ := py * dz - pz * dy
+@[blueprint "def:wakefieldreactor-pluckermomenty" (title := "wakefieldreactor: pluckerMomentY")]
 def pluckerMomentY (px pz dx dz : ℝ) : ℝ := pz * dx - px * dz
+@[blueprint "def:wakefieldreactor-pluckermomentz" (title := "wakefieldreactor: pluckerMomentZ")]
 def pluckerMomentZ (px py dx dy : ℝ) : ℝ := px * dy - py * dx
 
 /-- Plücker reciprocal side-operator $\operatorname{side}(L_1, L_2) = \mathbf{d}_1\cdot\mathbf{m}_2 + \mathbf{d}_2\cdot\mathbf{m}_1$.
 Vanishes iff two 3D lines/trajectories intersect or are parallel! -/
+@[blueprint "def:wakefieldreactor-pluckersideoperator" (title := "wakefieldreactor: pluckerSideOperator")]
 def pluckerSideOperator (d1x d1y d1z m1x m1y m1z d2x d2y d2z m2x m2y m2z : ℝ) : ℝ :=
   dot3 d1x d1y d1z m2x m2y m2z + dot3 d2x d2y d2z m1x m1y m1z
 
 /-- Analytic 3D Normed Tensor Gaussian Splat overlap factor $\exp(-d_M^2 / 2) / N_{\Sigma}$
 where $d_M^2 \ge 0$ is the Mahalanobis squared distance and $N_{\Sigma} > 0$ is the normalization volume. -/
+@[blueprint "def:wakefieldreactor-splat3doverlapintegral" (title := "wakefieldreactor: splat3DOverlapIntegral")]
 def splat3DOverlapIntegral (mahalanobisSq normVol : ℝ) : ℝ :=
   Real.exp (-(mahalanobisSq / 2)) / normVol
 
@@ -127,26 +137,31 @@ theorem wakefield_reactor_and_plucker_splat_collision_identities
 
 /-- Effective ionic charge $Z_{\mathrm{eff}}(x_B) = (1 + 25 x_B) / (1 + 5 x_B)$ for a
 $p\text{-}^{11}\mathrm{B}$ plasma with boron-to-proton density ratio $x_B = n_B / n_p$. -/
+@[blueprint "def:wakefieldreactor-pb11protonrichzeff" (title := "wakefieldreactor: pb11ProtonRichZEff")]
 def pb11ProtonRichZEff (xB : ℝ) : ℝ :=
   (1 + 25 * xB) / (1 + 5 * xB)
 
 /-- Normalized squared electron density $(n_e / n_p)^2 = (1 + 5 x_B)^2$ in $p\text{-}^{11}\mathrm{B}$. -/
+@[blueprint "def:wakefieldreactor-pb11electrondensityratiosq" (title := "wakefieldreactor: pb11ElectronDensityRatioSq")]
 def pb11ElectronDensityRatioSq (xB : ℝ) : ℝ :=
   (1 + 5 * xB) ^ 2
 
 /-- $\alpha$-channeling effective gain amplification $Q_{\mathrm{eff}} = Q_{\mathrm{base}} / (1 - f_{\mathrm{ch}})$
 when fraction $f_{\mathrm{ch}} \in (0, 1)$ of born $\alpha$ energy is channeled back into resonant protons. -/
+@[blueprint "def:wakefieldreactor-alphachannelingeffectivegain" (title := "wakefieldreactor: alphaChannelingEffectiveGain")]
 def alphaChannelingEffectiveGain (qBase fChannel : ℝ) : ℝ :=
   qBase / (1 - fChannel)
 
 /-- Minimum plasma fusion gain $Q_{\mathrm{plasma}}$ required for net electrical breakeven ($Q_E = 1$)
 given driver wall-plug efficiency $\eta_{\mathrm{driver}}$ and grid-net recovery efficiency $\eta_{\mathrm{rec}}$:
 $Q_{\mathrm{req}} = 1 / (\eta_{\mathrm{driver}} \eta_{\mathrm{rec}}) - 1$. -/
+@[blueprint "def:wakefieldreactor-requiredplasmaqforbreakeven" (title := "wakefieldreactor: requiredPlasmaQForBreakeven")]
 def requiredPlasmaQForBreakeven (etaDriver etaRec : ℝ) : ℝ :=
   1 / (etaDriver * etaRec) - 1
 
 /-- Rider-limit Coulomb electron-drag scaling $\propto T_e^{-3/2}$: warmer electrons ($20\text{–}80\text{ keV}$)
 strictly reduce beam slowing-down drag relative to cold electrons. -/
+@[blueprint "def:wakefieldreactor-ridercoulombdragscale" (title := "wakefieldreactor: riderCoulombDragScale")]
 def riderCoulombDragScale (tElectron : ℝ) : ℝ :=
   tElectron ^ (-(3 / 2 : ℝ))
 
@@ -194,11 +209,13 @@ theorem nonthermal_pb11_efficiency_levers_and_rider_guardrails
 
 /-- Breit–Wigner nuclear resonance cross section $\sigma(E) = \sigma_{\mathrm{peak}} \frac{(\Gamma/2)^2}{(E - E_R)^2 + (\Gamma/2)^2}$
 for $p\text{-}^{11}\mathrm{B}$ beam-target fusion ($E_R = 620\text{ keV}, \Gamma = 300\text{ keV}, \sigma_{\mathrm{peak}} = 1.2\text{ b}$). -/
+@[blueprint "def:wakefieldreactor-breitwignercrosssection" (title := "wakefieldreactor: breitWignerCrossSection")]
 def breitWignerCrossSection (sigmaPeak gammaWidth eRes eCm : ℝ) : ℝ :=
   sigmaPeak * ((gammaWidth / 2) ^ 2 / ((eCm - eRes) ^ 2 + (gammaWidth / 2) ^ 2))
 
 /-- Squared transverse betatron oscillation frequency $\omega_\beta^2 = \omega_p^2 / (2 \gamma)$
 inside a wakefield blowout ion channel (Esarey et al. 2009). -/
+@[blueprint "def:wakefieldreactor-betatronfreqsq" (title := "wakefieldreactor: betatronFreqSq")]
 def betatronFreqSq (omegaP gammaLorentz : ℝ) : ℝ :=
   omegaP ^ 2 / (2 * gammaLorentz)
 
@@ -236,25 +253,30 @@ theorem breit_wigner_resonance_and_betatron_identities
 /-! ## Section 4: Triple-Schubert Sector Cap ($m \le 3$), $N > 3$ Rank Lifting, & `G-SHP-OSID` Complexity vs. RK4 -/
 
 /-- Pairwise cross-sector coupling count $m(m-1)/2$ for $m$ coupled Schubert sectors. -/
+@[blueprint "def:wakefieldreactor-crosssectorpaircount" (title := "wakefieldreactor: crossSectorPairCount")]
 def crossSectorPairCount (m : ℕ) : ℕ :=
   m * (m - 1) / 2
 
 /-- Total RHS force evaluations for `nSteps` of classical 4-stage RK4 (`4 * nSteps`). -/
+@[blueprint "def:wakefieldreactor-rk4totalevaluations" (title := "wakefieldreactor: rk4TotalEvaluations")]
 def rk4TotalEvaluations (nSteps : ℕ) : ℕ :=
   4 * nSteps
 
 /-- Total RHS force evaluations for `nSteps` of 1-eval/step symplectic Störmer–Verlet / Boris (`nSteps`). -/
+@[blueprint "def:wakefieldreactor-symplecticverlettotalevaluations" (title := "wakefieldreactor: symplecticVerletTotalEvaluations")]
 def symplecticVerletTotalEvaluations (nSteps : ℕ) : ℕ :=
   nSteps
 
 /-- Cold-fluid 1D relativistic wakefield Hamiltonian
 $H(\phi, \phi') = \frac{1}{2}(\phi')^2 + \frac{1}{2}\left((1 + \phi) + \frac{1 + a_0^2 / 2}{1 + \phi}\right)$,
 conserved by symplectic Störmer–Verlet at $4\times$ fewer evaluations per step than RK4. -/
+@[blueprint "def:wakefieldreactor-wakefieldcoldfluidhamiltonian" (title := "wakefieldreactor: wakefieldColdFluidHamiltonian")]
 def wakefieldColdFluidHamiltonian (phi dphi a0 : ℝ) : ℝ :=
   (1 / 2) * dphi ^ 2 + (1 / 2) * ((1 + phi) + (1 + a0 ^ 2 / 2) / (1 + phi))
 
 /-- Explicit-integrator stability time step $\Delta t = c_{\mathrm{stab}} / \lambda_{\max}$
 for maximum decay/oscillation eigenvalue $\lambda_{\max} > 0$. -/
+@[blueprint "def:wakefieldreactor-explicitstabilitystep" (title := "wakefieldreactor: explicitStabilityStep")]
 def explicitStabilityStep (cStab lambdaMax : ℝ) : ℝ :=
   cStab / lambdaMax
 

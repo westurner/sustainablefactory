@@ -20,6 +20,7 @@ from the existence of a finite graph.
 -/
 
 /-- Internal vertex colors for the prescribed strand-turning convention. -/
+@[blueprint "def:plabic-nodecolor" (title := "plabic: NodeColor")]
 inductive NodeColor where
   | black
   | white
@@ -35,6 +36,7 @@ structure DecoratedPermutation (boundaryCount : ℕ) where
   fixedColor : ∀ index, perm index = index → NodeColor
 
 /-- Identity boundary routing with every fixed point decorated white. -/
+@[blueprint "def:plabic-decoratedpermutation-identitywhite" (title := "plabic: DecoratedPermutation.identityWhite")]
 def DecoratedPermutation.identityWhite (boundaryCount : ℕ) :
     DecoratedPermutation boundaryCount :=
   { perm := Equiv.refl _
@@ -66,6 +68,7 @@ structure RotationSystem (boundaryCount internalCount : ℕ) where
     vertex = boundaryNeighbor index
 
 /-- A directed edge carries its adjacency proof throughout routing. -/
+@[blueprint "def:plabic-directededge" (title := "plabic: DirectedEdge")]
 structure DirectedEdge {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) where
   src : Vertex boundaryCount internalCount
@@ -73,6 +76,7 @@ structure DirectedEdge {boundaryCount internalCount : ℕ}
   adjacent : system.graph.Adj src dst
 
 /-- Directed edges are equivalent to a vertex paired with one of its outgoing neighbors. -/
+@[blueprint "def:plabic-directededge-outgoingequiv" (title := "plabic: DirectedEdge.outgoingEquiv")]
 def DirectedEdge.outgoingEquiv {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) :
     DirectedEdge system ≃ Σ vertex, system.graph.neighborSet vertex where
@@ -97,6 +101,7 @@ instance {boundaryCount internalCount : ℕ} (system : RotationSystem boundaryCo
   rfl
 
 /-- Reverse each directed edge; graph symmetry makes this an involutive permutation. -/
+@[blueprint "def:plabic-directededge-reverse" (title := "plabic: DirectedEdge.reverse")]
 def DirectedEdge.reverse {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) : Equiv.Perm (DirectedEdge system) where
   toFun edge := ⟨edge.dst, edge.src, edge.adjacent.symm⟩
@@ -105,6 +110,7 @@ def DirectedEdge.reverse {boundaryCount internalCount : ℕ}
   right_inv _ := rfl
 
 /-- Neighbor turns use the chosen color internally and the unique boundary edge externally. -/
+@[blueprint "def:plabic-rotationsystem-turnrotation" (title := "plabic: RotationSystem.turnRotation")]
 def RotationSystem.turnRotation {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) (vertex : Vertex boundaryCount internalCount) :
     Equiv.Perm (system.graph.neighborSet vertex) :=
@@ -152,6 +158,7 @@ lemma RotationSystem.dartTurn_period {boundaryCount internalCount : ℕ}
     (Function.minimalPeriod_le_card (f := turn) (x := edge))
 
 /-- The unique outgoing edge at a boundary vertex initializes its strand. -/
+@[blueprint "def:plabic-rotationsystem-start" (title := "plabic: RotationSystem.start")]
 def RotationSystem.start {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) (index : Fin boundaryCount) :
     DirectedEdge system :=
@@ -160,6 +167,7 @@ def RotationSystem.start {boundaryCount internalCount : ℕ}
     adjacent := system.boundaryAdjacent index }
 
 /-- One routing step: black takes the next neighbor, white the previous, and boundary stops. -/
+@[blueprint "def:plabic-rotationsystem-step" (title := "plabic: RotationSystem.step")]
 def RotationSystem.step {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) (edge : DirectedEdge system) :
     DirectedEdge system :=
@@ -208,6 +216,7 @@ lemma RotationSystem.dartTurn_boundary {boundaryCount internalCount : ℕ}
       · exact system.boundaryUnique index source adjacent.symm
 
 /-- Evaluate a strand for a bounded number of steps, retaining a valid directed edge. -/
+@[blueprint "def:plabic-rotationsystem-route" (title := "plabic: RotationSystem.route")]
 def RotationSystem.route {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) : ℕ → DirectedEdge system →
       DirectedEdge system
@@ -403,6 +412,7 @@ lemma RotationSystem.boundary_firstExit_exists {boundaryCount internalCount : �
             (system.firstExit_none_earlier _ _ result previous (by omega) index sources)
 
 /-- Extract the guaranteed first exit from the computed dart-count search, not a supplied match. -/
+@[blueprint "def:plabic-rotationsystem-boundaryexitdata" (title := "plabic: RotationSystem.boundaryExitData")]
 noncomputable def RotationSystem.boundaryExitData {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) (index : Fin boundaryCount) :
     ℕ × Fin boundaryCount :=
@@ -544,6 +554,7 @@ lemma RotationSystem.firstExit_unique {boundaryCount internalCount : ℕ}
 The permutation and finite step counts are supplied and checked against the
 route evaluator, not derived from unproved termination or planarity premises.
 -/
+@[blueprint "def:plabic-boundaryrouting" (title := "plabic: BoundaryRouting")]
 structure BoundaryRouting {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount) where
   perm : Equiv.Perm (Fin boundaryCount)
@@ -552,6 +563,7 @@ structure BoundaryRouting {boundaryCount internalCount : ℕ}
   fixedColor : ∀ index, perm index = index → NodeColor
 
 /-- Extract a decorated permutation only from checked boundary routing data. -/
+@[blueprint "def:plabic-boundaryrouting-decorated" (title := "plabic: BoundaryRouting.decorated")]
 def BoundaryRouting.decorated {boundaryCount internalCount : ℕ}
     {system : RotationSystem boundaryCount internalCount} (routing : BoundaryRouting system) :
     DecoratedPermutation boundaryCount :=
@@ -573,6 +585,7 @@ lemma BoundaryRouting.perm_bijective {boundaryCount internalCount : ℕ}
   routing.perm.bijective
 
 /-- Populate the compatibility certificate from derived exits; fixed-point decorations remain explicit. -/
+@[blueprint "def:plabic-rotationsystem-derivedrouting" (title := "plabic: RotationSystem.derivedRouting")]
 noncomputable def RotationSystem.derivedRouting {boundaryCount internalCount : ℕ}
     (system : RotationSystem boundaryCount internalCount)
     (fixedColor : ∀ index, system.boundaryPerm index = index → NodeColor) : BoundaryRouting system :=
@@ -689,6 +702,7 @@ noncomputable def WeightedAcyclicNetwork.boundaryMeasurement {vertexCount height
   fun source sink => network.transfer (sources source) (sinks sink)
 
 /-- A single weighted directed edge with source zero and sink one. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-oneedgepath" (title := "plabic: WeightedAcyclicNetwork.oneEdgePath")]
 def WeightedAcyclicNetwork.oneEdgePath (weight : ℝ≥0) : WeightedAcyclicNetwork 2 1 :=
   { level := fun vertex => vertex
     weight := ![![0, weight], ![0, 0]]
@@ -697,6 +711,7 @@ def WeightedAcyclicNetwork.oneEdgePath (weight : ℝ≥0) : WeightedAcyclicNetwo
       fin_cases first <;> fin_cases second <;> norm_num at * }
 
 /-- A subdivided directed edge with an intermediate vertex and two independently supplied weights. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-twoedgepath" (title := "plabic: WeightedAcyclicNetwork.twoEdgePath")]
 def WeightedAcyclicNetwork.twoEdgePath (firstWeight secondWeight : ℝ≥0) :
     WeightedAcyclicNetwork 3 2 :=
   { level := fun vertex => vertex
@@ -739,6 +754,7 @@ lemma WeightedAcyclicNetwork.subdivision_boundary (weight factor : ℝ≥0) (non
     _ = weight := by rw [mul_inv_cancel₀ nonzero, mul_one]
 
 /-- One source feeding two sinks with independent nonnegative edge weights. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-fork" (title := "plabic: WeightedAcyclicNetwork.fork")]
 def WeightedAcyclicNetwork.fork (firstWeight secondWeight : ℝ≥0) : WeightedAcyclicNetwork 3 1 :=
   { level := fun vertex => if vertex = 0 then 0 else 1
     weight := ![![0, firstWeight, secondWeight], ![0, 0, 0], ![0, 0, 0]]
@@ -761,6 +777,7 @@ lemma WeightedAcyclicNetwork.fork_boundary (firstWeight secondWeight : ℝ≥0) 
     simp [fork]
 
 /-- Two sources at level zero feed two sinks at level one with independent edge weights. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-twochannel" (title := "plabic: WeightedAcyclicNetwork.twoChannel")]
 def WeightedAcyclicNetwork.twoChannel (firstFirst firstSecond secondFirst secondSecond : ℝ≥0) :
     WeightedAcyclicNetwork 4 1 :=
   { level := fun vertex => if vertex.val < 2 then 0 else 1
@@ -786,6 +803,7 @@ lemma WeightedAcyclicNetwork.twoChannel_boundary
     simp [twoChannel]
 
 /-- Two sources feed two sinks through one shared intermediate vertex. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-singlehub" (title := "plabic: WeightedAcyclicNetwork.singleHub")]
 def WeightedAcyclicNetwork.singleHub (firstIn secondIn firstOut secondOut : ℝ≥0) :
     WeightedAcyclicNetwork 5 2 :=
   { level := fun vertex => if vertex.val < 2 then 0 else if vertex.val = 2 then 1 else 2
@@ -813,6 +831,7 @@ lemma WeightedAcyclicNetwork.singleHub_boundary
 
 /-- One source at level zero feeds two parallel intermediate vertices at level one,
 which both feed one sink at level two. -/
+@[blueprint "def:plabic-weightedacyclicnetwork-diamond" (title := "plabic: WeightedAcyclicNetwork.diamond")]
 def WeightedAcyclicNetwork.diamond (firstIn secondIn firstOut secondOut : ℝ≥0) :
     WeightedAcyclicNetwork 4 2 :=
   { level := fun vertex => if vertex = 0 then 0 else if vertex.val < 3 then 1 else 2

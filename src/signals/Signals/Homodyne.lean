@@ -13,37 +13,44 @@ open Signals.Propagation
 open Signals.Units
 
 /-- A classical local oscillator with a selectable phase reference. -/
+@[blueprint "def:homodyne-localoscillator" (title := "homodyne: LocalOscillator")]
 structure LocalOscillator where
   amplitude : ℝ
   amplitude_nonnegative : 0 ≤ amplitude
   phase : ℝ
 
 /-- Convert the local oscillator amplitude and phase to an I/Q reference. -/
+@[blueprint "def:homodyne-localoscillator-assample" (title := "homodyne: LocalOscillator.asSample")]
 noncomputable def LocalOscillator.asSample (oscillator : LocalOscillator) : Sample :=
   { inPhase := oscillator.amplitude * Real.cos oscillator.phase
     quadrature := oscillator.amplitude * Real.sin oscillator.phase }
 
 /-- The normalized plus output of an ideal 50:50 beam splitter. -/
+@[blueprint "def:homodyne-beamsplitterplus" (title := "homodyne: beamSplitterPlus")]
 noncomputable def beamSplitterPlus (signal reference : Sample) : Sample :=
   { inPhase := (signal.inPhase + reference.inPhase) / Real.sqrt 2
     quadrature := (signal.quadrature + reference.quadrature) / Real.sqrt 2 }
 
 /-- The normalized minus output of an ideal 50:50 beam splitter. -/
+@[blueprint "def:homodyne-beamsplitterminus" (title := "homodyne: beamSplitterMinus")]
 noncomputable def beamSplitterMinus (signal reference : Sample) : Sample :=
   { inPhase := (signal.inPhase - reference.inPhase) / Real.sqrt 2
     quadrature := (signal.quadrature - reference.quadrature) / Real.sqrt 2 }
 
 /-- The squared I/Q envelope used as the finite classical detector signal. -/
+@[blueprint "def:homodyne-sampleenergy" (title := "homodyne: sampleEnergy")]
 noncomputable def sampleEnergy (sample : Sample) : ℝ :=
   Complex.normSq sample.asComplex
 
 /-- The differential signal produced by the two balanced detector outputs. -/
+@[blueprint "def:homodyne-differentialphotocurrent" (title := "homodyne: differentialPhotocurrent")]
 noncomputable def differentialPhotocurrent (signal : Sample)
     (oscillator : LocalOscillator) : ℝ :=
   sampleEnergy (beamSplitterPlus signal oscillator.asSample) -
     sampleEnergy (beamSplitterMinus signal oscillator.asSample)
 
 /-- A complete finite classical balanced-homodyne observation. -/
+@[blueprint "def:homodyne-balancedhomodyne" (title := "homodyne: BalancedHomodyne")]
 structure BalancedHomodyne where
   signal : Sample
   localOscillator : LocalOscillator
@@ -89,6 +96,7 @@ lemma differentialPhotocurrent_eq_interference (signal : Sample)
   ring
 
 /-- The finite quadrature selected by a local-oscillator phase. -/
+@[blueprint "def:homodyne-rotatedquadrature" (title := "homodyne: rotatedQuadrature")]
 noncomputable def rotatedQuadrature (signal : Sample) (phase : ℝ) : ℝ :=
   signal.inPhase * Real.cos phase + signal.quadrature * Real.sin phase
 
@@ -111,6 +119,7 @@ lemma BalancedHomodyne.differential_holds (measurement : BalancedHomodyne) :
   measurement.differentialLaw
 
 /-- Calibrated common-mode rejection data for a balanced detector. -/
+@[blueprint "def:homodyne-commonmoderejection" (title := "homodyne: CommonModeRejection")]
 structure CommonModeRejection where
   decibels : ℝ
   decibels_nonnegative : 0 ≤ decibels
@@ -118,6 +127,7 @@ structure CommonModeRejection where
   leakageFactorLaw : leakageFactor.value = 10 ^ (-decibels / 10)
 
 /-- A finite detector channel response with efficiency, bandwidth, and dark current. -/
+@[blueprint "def:homodyne-detectorchannel" (title := "homodyne: DetectorChannel")]
 structure DetectorChannel where
   efficiency : BoundedFactor
   responsivity : Responsivity
@@ -128,6 +138,7 @@ structure DetectorChannel where
   bandwidth_pos : 0 < bandwidth.hz
 
 /-- A detector observation with an explicit optical-power-to-current law. -/
+@[blueprint "def:homodyne-detectorobservation" (title := "homodyne: DetectorObservation")]
 structure DetectorObservation where
   detector : DetectorChannel
   incidentPower : Power
@@ -139,6 +150,7 @@ structure DetectorObservation where
           incidentPower.watts + detector.darkCurrent.amperes
 
 /-- Shot, electronic, and local-oscillator intensity-noise data. -/
+@[blueprint "def:homodyne-detectornoiseprofile" (title := "homodyne: DetectorNoiseProfile")]
 structure DetectorNoiseProfile where
   shotNoise : CurrentNoisePowerDensity
   shotNoise_nonnegative : 0 ≤ shotNoise.amperesSquaredPerHertz
@@ -149,6 +161,7 @@ structure DetectorNoiseProfile where
   commonModeRejection : CommonModeRejection
 
 /-- Common-mode noise leakage after a calibrated rejection factor. -/
+@[blueprint "def:homodyne-commonmoderejection-leakednoise" (title := "homodyne: CommonModeRejection.leakedNoise")]
 def CommonModeRejection.leakedNoise
     (rejection : CommonModeRejection) (noise : CurrentNoisePowerDensity) : ℝ :=
   rejection.leakageFactor.value * noise.amperesSquaredPerHertz
@@ -176,6 +189,7 @@ lemma CommonModeRejection.leakedNoise_le
     _ = noise.amperesSquaredPerHertz := by ring
 
 /-- The two calibrated current channels of a balanced detector. -/
+@[blueprint "def:homodyne-balanceddetectorobservation" (title := "homodyne: BalancedDetectorObservation")]
 structure BalancedDetectorObservation where
   plus : DetectorObservation
   minus : DetectorObservation
@@ -199,6 +213,7 @@ lemma BalancedDetectorObservation.differential_zero_of_equal
   ring
 
 /-- Raw-current calibration with a measured residual and explicit tolerance. -/
+@[blueprint "def:homodyne-calibratedphotocurrent" (title := "homodyne: CalibratedPhotocurrent")]
 structure CalibratedPhotocurrent where
   rawCurrent : Current
   calibration : CalibrationRecord
@@ -211,6 +226,7 @@ structure CalibratedPhotocurrent where
   residualLaw : residual = calibratedCurrent.amperes - calibration.calibrated
 
 /-- A calibrated photocurrent is accepted when its residual is in tolerance. -/
+@[blueprint "def:homodyne-calibratedphotocurrent-consistent" (title := "homodyne: CalibratedPhotocurrent.consistent")]
 def CalibratedPhotocurrent.consistent (measurement : CalibratedPhotocurrent) : Prop :=
   |measurement.residual| ≤ measurement.tolerance
 
@@ -227,10 +243,12 @@ lemma CalibratedPhotocurrent.consistent_iff (measurement : CalibratedPhotocurren
   rfl
 
 /-- Bin a measured quadrature against an explicit finite threshold. -/
+@[blueprint "def:homodyne-signbin" (title := "homodyne: signBin")]
 noncomputable def signBin (threshold outcome : ℝ) : Bool :=
   if threshold ≤ outcome then true else false
 
 /-- A quadrature outcome with its threshold classification recorded. -/
+@[blueprint "def:homodyne-binnedquadrature" (title := "homodyne: BinnedQuadrature")]
 structure BinnedQuadrature where
   outcome : ℝ
   threshold : ℝ
@@ -238,6 +256,7 @@ structure BinnedQuadrature where
   binLaw : bin = signBin threshold outcome
 
 /-- A finite pair of homodyne quadrature traces and their summary statistics. -/
+@[blueprint "def:homodyne-dualhomodynetrace" (title := "homodyne: DualHomodyneTrace")]
 structure DualHomodyneTrace (sampleCount : ℕ) where
   sampleCount_pos : 0 < sampleCount
   receiverA : BalancedHomodyne
@@ -329,6 +348,7 @@ lemma DualHomodyneTrace.residual_within_tolerance {sampleCount : ℕ}
   trace.residualWithinTolerance
 
 /-- A finite spatial homodyne sensor grid with a shared local oscillator. -/
+@[blueprint "def:homodyne-homodynegrid" (title := "homodyne: HomodyneGrid")]
 structure HomodyneGrid (width height : ℕ) where
   width_pos : 0 < width
   height_pos : 0 < height
@@ -357,6 +377,7 @@ lemma HomodyneGrid.phase_map_holds {width height : ℕ}
   grid.phaseMapLaw column row
 
 /-- A typed sample format for downstream homodyne runtime consumers. -/
+@[blueprint "def:homodyne-homodynetracesample" (title := "homodyne: HomodyneTraceSample")]
 structure HomodyneTraceSample where
   timestamp : Duration
   localOscillatorPhase : ℝ
@@ -391,6 +412,7 @@ lemma HomodyneTraceSample.calibrated_differential_holds
   sample.calibratedDifferentialLaw
 
 /-- A dispersive readout composed with balanced detection and current calibration. -/
+@[blueprint "def:homodyne-dispersivehomodynereadout" (title := "homodyne: DispersiveHomodyneReadout")]
 structure DispersiveHomodyneReadout (state : Type u) where
   readout : DispersiveReadout state
   opticalMeasurement : BalancedHomodyne

@@ -22,6 +22,7 @@ open Complex
 /-- Minimal interface to an external Lean-verified RH proof (e.g., Alpöge's 76k-line
 compact Lean 4 proof), keeping `Signals.SatoGrassmannian` decoupled from upstream
 Lake package churn. -/
+@[blueprint "def:satograssmannian-alpogerhbridge-alpogerhwitness" (title := "satograssmannian-alpogerhbridge: AlpogeRHWitness")]
 structure AlpogeRHWitness (NonTrivialZetaZero : ℂ → Prop) where
   critical_line : ∀ ρ : ℂ, NonTrivialZetaZero ρ → ρ.re = 1 / 2
   nonzero : ∀ ρ : ℂ, NonTrivialZetaZero ρ → ρ ≠ 0

@@ -28,6 +28,7 @@ open Signals.SatoGrassmannian.DeterminantBundle
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 /-- Helper `I + F` matching `FiniteRankMonoid E`'s convention `A - I = F`. -/
+@[blueprint "def:satograssmannian-traceclassfredholmdet-idadd" (title := "satograssmannian-traceclassfredholmdet: idAdd")]
 def idAdd (F : E →L[ℂ] E) : E →L[ℂ] E :=
   ContinuousLinearMap.id ℂ E + F
 
@@ -77,7 +78,7 @@ class TraceIdealNorm (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E
       ‖finiteRankDet ⟨idAdd F, idAdd_mem_finiteRankMonoid hF⟩‖ ≤ Real.exp (traceNorm F)
 
 /-- Bundled trace-class perturbation `A ∈ ℐ₁(E)` representing `I + A`. -/
-@[ext]
+@[ext, blueprint "def:satograssmannian-traceclassfredholmdet-traceclassperturb" (title := "satograssmannian-traceclassfredholmdet: TraceClassPerturb")]
 structure TraceClassPerturb (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] [TraceIdealNorm E] where
   op : E →L[ℂ] E
@@ -88,9 +89,11 @@ namespace TraceClassPerturb
 variable [TraceIdealNorm E]
 
 /-- Trace norm `‖A‖₁`. -/
+@[blueprint "def:satograssmannian-traceclassfredholmdet-tnorm" (title := "satograssmannian-traceclassfredholmdet: tnorm")]
 noncomputable def tnorm (A : TraceClassPerturb E) : ℝ := TraceIdealNorm.traceNorm A.op
 
 /-- Perturbation product corresponding to `(I + A)(I + B) = I + (A + B + A ∘ B)`. -/
+@[blueprint "def:satograssmannian-traceclassfredholmdet-mulp" (title := "satograssmannian-traceclassfredholmdet: mulP")]
 def mulP (A B : TraceClassPerturb E) : TraceClassPerturb E :=
   ⟨A.op + B.op + A.op.comp B.op,
     TraceIdealNorm.isTraceClass_add
@@ -98,6 +101,7 @@ def mulP (A B : TraceClassPerturb E) : TraceClassPerturb E :=
       (TraceIdealNorm.isTraceClass_comp_left A.op B.isTraceClass)⟩
 
 /-- Conjugation `q ∘ A ∘ q⁻¹` corresponding to `q (I + A) q⁻¹ = I + q A q⁻¹`. -/
+@[blueprint "def:satograssmannian-traceclassfredholmdet-conjp" (title := "satograssmannian-traceclassfredholmdet: conjP")]
 def conjP (q : E ≃L[ℂ] E) (A : TraceClassPerturb E) : TraceClassPerturb E :=
   ⟨((q : E →L[ℂ] E).comp A.op).comp (q.symm : E →L[ℂ] E),
     TraceIdealNorm.isTraceClass_comp_right _
@@ -448,6 +452,7 @@ private lemma approxSeq_det_cauchy (A : TraceClassPerturb E) :
 
 /-- **Canonical Trace-Class Fredholm Determinant** `det_Fr(I + A)` for `A ∈ ℐ₁(E)`,
 defined as the limit of `finiteRankDet(I + F_n)` along any `‖·‖₁`-approximating sequence. -/
+@[blueprint "def:satograssmannian-traceclassfredholmdet-fredholmdet" (title := "satograssmannian-traceclassfredholmdet: fredholmDet")]
 noncomputable def fredholmDet (A : TraceClassPerturb E) : ℂ :=
   limUnder atTop (fun n =>
     finiteRankDet ⟨idAdd (approxSeq A n).1, idAdd_mem_finiteRankMonoid (approxSeq A n).2.1⟩)

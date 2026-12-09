@@ -23,10 +23,12 @@ noncomputable abbrev eBasis : HilbertBasis ℤ ℂ HCircle :=
 /-! ### Hardy Polarization `HCircle = H₊ ⊕ H₋` -/
 
 /-- The Hardy space `H₊ = closure span { eₙ | n ≥ 0 }`. -/
+@[blueprint "def:satograssmannian-circlel2-hardyplus" (title := "satograssmannian-circlel2: hardyPlus")]
 noncomputable def hardyPlus : Submodule ℂ HCircle :=
   (Submodule.span ℂ (Set.range (fun n : ℕ => eBasis (n : ℤ)))).topologicalClosure
 
 /-- The negative-frequency space `H₋ = H₊ᗮ`. -/
+@[blueprint "def:satograssmannian-circlel2-hardyminus" (title := "satograssmannian-circlel2: hardyMinus")]
 noncomputable def hardyMinus : Submodule ℂ HCircle :=
   hardyPlusᗮ
 
@@ -45,6 +47,7 @@ instance instCompleteSpaceHardyMinus : CompleteSpace hardyMinus :=
   hardyMinus_isClosed.completeSpace_coe
 
 /-- **Instantiation:** `L²(S¹, ℂ)` as a `PolarizedHilbertSpace`. -/
+@[blueprint "def:satograssmannian-circlel2-hardypolarization" (title := "satograssmannian-circlel2: hardyPolarization")]
 noncomputable def hardyPolarization : PolarizedHilbertSpace ℂ HCircle where
   HPlus := hardyPlus
   HMinus := hardyMinus
@@ -156,6 +159,7 @@ lemma repr_projPlus_of_nonneg (x : HCircle) {n : ℤ} (hn : 0 ≤ n) :
 /-! ### Unitary Shift Operator `M_z : L²(S¹) ≃ₗᵢ L²(S¹)` (`eₙ ↦ e_{n+1}`) -/
 
 /-- Bilateral right shift on `ℓ²(ℤ, ℂ)`: `(lpShift a) n = a (n - 1)`. -/
+@[blueprint "def:satograssmannian-circlel2-lpshift" (title := "satograssmannian-circlel2: lpShift")]
 noncomputable def lpShift : lp (fun _ : ℤ => ℂ) 2 ≃ₗᵢ[ℂ] lp (fun _ : ℤ => ℂ) 2 where
   toLinearEquiv :=
     { toFun := fun a =>
@@ -179,6 +183,7 @@ noncomputable def lpShift : lp (fun _ : ℤ => ℂ) 2 ≃ₗᵢ[ℂ] lp (fun _ :
     exact (Equiv.subRight (1 : ℤ)).tsum_eq (fun n => ‖a n‖ ^ (2 : ENNReal).toReal)
 
 /-- Multiplication by `z = e^{2πiθ}` on `L²(S¹, ℂ)`, conjugated from `lpShift` via `eBasis.repr`. -/
+@[blueprint "def:satograssmannian-circlel2-shiftl2" (title := "satograssmannian-circlel2: shiftL2")]
 noncomputable def shiftL2 : HCircle ≃ₗᵢ[ℂ] HCircle :=
   eBasis.repr.trans (lpShift.trans eBasis.repr.symm)
 
@@ -237,6 +242,7 @@ theorem blockMP_shift_eq_zero :
   exact congrArg Subtype.val h0
 
 /-- The constant mode `e₀ = 1 ∈ H₊`. -/
+@[blueprint "def:satograssmannian-circlel2-e0" (title := "satograssmannian-circlel2: e0")]
 noncomputable def e0 : hardyPolarization.HPlus :=
   ⟨eBasis 0, mem_hardyPlus_basis 0⟩
 
@@ -266,6 +272,7 @@ theorem blockPM_shift_eq_rankOne (f : hardyPolarization.HMinus) :
       simp [hzero, lp.single_apply, h0]
 
 /-- **Theorem (Shift Membership):** Multiplication by `z` belongs to `GL_res(L²(S¹))`. -/
+@[blueprint "def:satograssmannian-circlel2-shiftglres" (title := "satograssmannian-circlel2: shiftGLRes")]
 noncomputable def shiftGLRes : GLRes hardyPolarization :=
   ⟨shiftCLE,
     by

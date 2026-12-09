@@ -25,6 +25,7 @@ private noncomputable def toProdCLE : HCircle2 ≃L[ℂ] (HCircle × HCircle) :=
   WithLp.prodContinuousLinearEquiv 2 ℂ HCircle HCircle
 
 /-- Positive Hardy subspace `H₊⁽²⁾ = H₊ × H₊ ≤ H⁽²⁾`. -/
+@[blueprint "def:satograssmannian-akns-hardyplus2" (title := "satograssmannian-akns: hardyPlus2")]
 noncomputable def hardyPlus2 : Submodule ℂ HCircle2 where
   carrier := { v | v.ofLp.1 ∈ hardyPlus ∧ v.ofLp.2 ∈ hardyPlus }
   add_mem' ha hb := ⟨hardyPlus.add_mem ha.1 hb.1, hardyPlus.add_mem ha.2 hb.2⟩
@@ -32,6 +33,7 @@ noncomputable def hardyPlus2 : Submodule ℂ HCircle2 where
   smul_mem' c _ ha := ⟨hardyPlus.smul_mem c ha.1, hardyPlus.smul_mem c ha.2⟩
 
 /-- Negative frequency subspace `H₋⁽²⁾ = (H₊⁽²⁾)ᗮ = H₋ × H₋`. -/
+@[blueprint "def:satograssmannian-akns-hardyminus2" (title := "satograssmannian-akns: hardyMinus2")]
 noncomputable def hardyMinus2 : Submodule ℂ HCircle2 := hardyPlus2ᗮ
 
 @[blueprint "lem:sato-akns-mem-hardyminus2-iff" (title := "sato-akns: mem_hardyMinus2_iff")]
@@ -48,6 +50,7 @@ lemma mem_hardyMinus2_iff (v : HCircle2) :
     rw [WithLp.prod_inner_apply, h1 u.ofLp.1 hu.1, h2 u.ofLp.2 hu.2, add_zero]
 
 /-- **Theorem 2.1 (2-Component Polarized Hilbert Space):** `L²(S¹, ℂ²) = H₊⁽²⁾ ⊕ H₋⁽²⁾`. -/
+@[blueprint "def:satograssmannian-akns-aknspolarization" (title := "satograssmannian-akns: aknsPolarization")]
 noncomputable def aknsPolarization : PolarizedHilbertSpace ℂ HCircle2 where
   HPlus := hardyPlus2
   HMinus := hardyMinus2
@@ -64,6 +67,7 @@ noncomputable def aknsPolarization : PolarizedHilbertSpace ℂ HCircle2 where
   ortho_eq := rfl
 
 /-- Pauli-`σ₃` diagonal loop flow `diag(kpFlow t, kpFlow (-t))` on `L²(S¹, ℂ²)`. -/
+@[blueprint "def:satograssmannian-akns-aknsflowcle" (title := "satograssmannian-akns: aknsFlowCLE")]
 noncomputable def aknsFlowCLE (t : KPTime) : HCircle2 ≃L[ℂ] HCircle2 where
   toLinearEquiv :=
     { toFun := fun v => WithLp.toLp 2 ((kpFlow t).1 v.ofLp.1, (kpFlow (-t)).1 v.ofLp.2)
@@ -104,6 +108,7 @@ noncomputable def aknsFlowCLE (t : KPTime) : HCircle2 ≃L[ℂ] HCircle2 where
 /-- **Theorem 2.2 (AKNS Loop Group Membership & Virtual Dimension Conservation):**
 The Pauli-`σ₃` loop flow `g_AKNS(t) = exp(∑ t_n z^n σ₃)` preserves `H₊⁽²⁾`, lies in
 `GL_res(L²(S¹, ℂ²))`, and has Fredholm index `0`. -/
+@[blueprint "def:satograssmannian-akns-aknsflowglres" (title := "satograssmannian-akns: aknsFlowGLRes")]
 noncomputable def aknsFlowGLRes (t : KPTime) : GLRes aknsPolarization :=
   ⟨aknsFlowCLE t, by
     let π₁ : aknsPolarization.HMinus →L[ℂ] hardyPolarization.HMinus :=
@@ -213,10 +218,12 @@ theorem glResIndex_aknsFlow (t : KPTime) :
 /-! ### Section 2: 2×2 AKNS Zero-Curvature Equation `∂_t U - ∂_x V + [U, V] = 0` -/
 
 /-- Spectral Lax matrix `U(λ) = [[-iλ, q], [r, iλ]]`. -/
+@[blueprint "def:satograssmannian-akns-aknsu" (title := "satograssmannian-akns: aknsU")]
 def aknsU (q r lam : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![-Complex.I * lam, q; r, Complex.I * lam]
 
 /-- Time-evolution Lax matrix `V(λ) = [[-2iλ² - iqr, 2λq + i q_x], [2λr - i r_x, 2iλ² + iqr]]`. -/
+@[blueprint "def:satograssmannian-akns-aknsv" (title := "satograssmannian-akns: aknsV")]
 def aknsV (q q_x r r_x lam : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![-2 * Complex.I * lam ^ 2 - Complex.I * q * r, 2 * lam * q + Complex.I * q_x;
      2 * lam * r - Complex.I * r_x, 2 * Complex.I * lam ^ 2 + Complex.I * q * r]
@@ -262,10 +269,12 @@ theorem akns_zero_curvature_iff (q q_x q_xx q_t r r_x r_xx r_t : ℂ) :
 /-! ### Section 3: Exact Focusing Bright Soliton & Defocusing (1D GPE) Dark Soliton -/
 
 /-- Focusing 1D cubic NLS bright soliton `q(x, t) = A sech(A x) exp(i A² t)`. -/
+@[blueprint "def:satograssmannian-akns-brightsoliton" (title := "satograssmannian-akns: brightSoliton")]
 noncomputable def brightSoliton (A x t : ℝ) : ℂ :=
   ((A / Real.cosh (A * x) : ℝ) : ℂ) * Complex.exp (Complex.I * ((A ^ 2 * t : ℝ) : ℂ))
 
 /-- Defocusing 1D cubic NLS / 1D GPE dark soliton `q(x, t) = A tanh(A x) exp(-2 i A² t)`. -/
+@[blueprint "def:satograssmannian-akns-darksoliton" (title := "satograssmannian-akns: darkSoliton")]
 noncomputable def darkSoliton (A x t : ℝ) : ℂ :=
   ((A * Real.tanh (A * x) : ℝ) : ℂ) * Complex.exp (-2 * Complex.I * ((A ^ 2 * t : ℝ) : ℂ))
 

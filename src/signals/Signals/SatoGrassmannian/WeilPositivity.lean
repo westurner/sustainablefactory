@@ -32,14 +32,17 @@ open Signals.SatoGrassmannian.RHGaps Signals.SatoGrassmannian.RemainingGaps
 /-! ### Section 1: Test-Function Involution, Convolution & Mellin–Fourier Transform -/
 
 /-- Weil involution `f̃(x) = conj(f(-x))` on `ℝ → ℂ`. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilinvol" (title := "satograssmannian-weilpositivity: weilInvol")]
 def weilInvol (f : ℝ → ℂ) (x : ℝ) : ℂ :=
   starRingEnd ℂ (f (-x))
 
 /-- Additive convolution `(f * g)(x) = ∫ y, f(y) g(x - y) dy`. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilconv" (title := "satograssmannian-weilpositivity: weilConv")]
 noncomputable def weilConv (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∫ y : ℝ, f y * g (x - y)
 
 /-- Spectral Mellin–Fourier transform `M_h(z) = ∫ h(x) exp(i z x) dx` (`s = 1/2 + i z`). -/
+@[blueprint "def:satograssmannian-weilpositivity-mellintransform" (title := "satograssmannian-weilpositivity: mellinTransform")]
 noncomputable def mellinTransform (h : ℝ → ℂ) (z : ℂ) : ℂ :=
   ∫ x : ℝ, h x * Complex.exp (Complex.I * z * (x : ℂ))
 
@@ -135,6 +138,7 @@ theorem mellinTransform_weilConv_invol_real {f : ℝ → ℂ} (γ : ℝ)
 
 /-- Spectral Weil quadratic form on a finite zero set `Z ⊂ ℂ` with multiplicities `m`:
 `Q_W(F) = ∑_{z ∈ Z} m(z) F(z) conj(F(conj z))`. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilquadform" (title := "satograssmannian-weilpositivity: weilQuadForm")]
 def weilQuadForm (Z : Finset ℂ) (m : ℂ → ℕ) (F : ℂ → ℂ) : ℂ :=
   ∑ z ∈ Z, (m z : ℂ) * (F z * starRingEnd ℂ (F (starRingEnd ℂ z)))
 
@@ -230,17 +234,20 @@ theorem weilPositivity_iff_allRealZeros {Z : Finset ℂ} {m : ℂ → ℕ}
 
 /-- Prime-power distribution (finite cutoff up to primes in `P` and powers `1 ≤ k ≤ M`):
 `W_prime(h) = ∑_{p ∈ P} ∑_{1 ≤ k ≤ M} (log p / p^(k/2)) * (h(k log p) + h(-k log p))`. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilprimedist" (title := "satograssmannian-weilpositivity: weilPrimeDist")]
 noncomputable def weilPrimeDist (P : Finset Nat.Primes) (M : ℕ) (h : ℝ → ℂ) : ℂ :=
   ∑ p ∈ P, ∑ k ∈ Finset.Icc 1 M,
     ((Real.log (p : ℕ) / ((p : ℕ) : ℝ) ^ ((k : ℝ) / 2) : ℝ) : ℂ) *
       (h ((k : ℝ) * Real.log (p : ℕ)) + h (-((k : ℝ) * Real.log (p : ℕ))))
 
 /-- Pole distribution `W_pole(h) = M_h(i/2) + M_h(-i/2)` corresponding to `s = 0, 1`. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilpoledist" (title := "satograssmannian-weilpositivity: weilPoleDist")]
 noncomputable def weilPoleDist (h : ℝ → ℂ) : ℂ :=
   mellinTransform h (Complex.I / 2) + mellinTransform h (-(Complex.I / 2))
 
 /-- Abstract Weil Explicit Formula pairing:
 `∑_{z ∈ Z} m(z) M_h(z) = W_pole(h) + W_arch(h) - W_prime(h)` on an admissible class of test functions. -/
+@[blueprint "def:satograssmannian-weilpositivity-weilexplicitpairing" (title := "satograssmannian-weilpositivity: WeilExplicitPairing")]
 structure WeilExplicitPairing where
   zeros : Finset ℂ
   mult : ℂ → ℕ

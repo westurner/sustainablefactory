@@ -16,6 +16,7 @@ noncomputable section
 /-! ### Section 1: Zakharov–Shabat Zero-Curvature Equivalence with KP-II -/
 
 /-- Local jet data of `u`, `w`, and a test wave function `ψ` at a point `(x, y, t)`. -/
+@[blueprint "def:satograssmannian-laxpair-kpjet" (title := "satograssmannian-laxpair: KPJet")]
 structure KPJet where
   u : ℂ
   u_x : ℂ
@@ -41,17 +42,20 @@ structure KPJet where
   ψ_xxxxx : ℂ
 
 /-- Action of `B₂ = ∂_x² + u` and `B₃ = ∂_x³ + (3/2) u ∂_x + w` on the jet. -/
+@[blueprint "def:satograssmannian-laxpair-b2-of-b3" (title := "satograssmannian-laxpair: B2_of_B3")]
 def B2_of_B3 (J : KPJet) : ℂ :=
   J.ψ_xxxxx + (5 / 2 : ℂ) * J.u * J.ψ_xxx + (3 * J.u_x + J.w) * J.ψ_xx +
   ((3 / 2 : ℂ) * J.u_xx + 2 * J.w_x + (3 / 2 : ℂ) * J.u ^ 2) * J.ψ_x +
   (J.w_xx + J.u * J.w) * J.ψ
 
+@[blueprint "def:satograssmannian-laxpair-b3-of-b2" (title := "satograssmannian-laxpair: B3_of_B2")]
 def B3_of_B2 (J : KPJet) : ℂ :=
   J.ψ_xxxxx + (5 / 2 : ℂ) * J.u * J.ψ_xxx + (3 * J.u_x + J.w) * J.ψ_xx +
   (3 * J.u_xx + (3 / 2 : ℂ) * J.u ^ 2) * J.ψ_x +
   (J.u_xxx + (3 / 2 : ℂ) * J.u * J.u_x + J.u * J.w) * J.ψ
 
 /-- The Zakharov–Shabat operator commutator `[∂_y - B₂, ∂_t - B₃](ψ) = (B_{2,t} - B_{3,y} + [B₂, B₃])(ψ)`. -/
+@[blueprint "def:satograssmannian-laxpair-zakharovshabatcomm" (title := "satograssmannian-laxpair: zakharovShabatComm")]
 def zakharovShabatComm (J : KPJet) : ℂ :=
   (J.u_t * J.ψ) - ((3 / 2 : ℂ) * J.u_y * J.ψ_x + J.w_y * J.ψ) + (B2_of_B3 J - B3_of_B2 J)
 
@@ -104,12 +108,14 @@ theorem kpII_of_zakharovShabat
 
 /-- Unnormalized 1-soliton Baker–Akhiezer wave function
 `ψ_BA(x, y, t; z) = (z - k tanh(k x + k³ t)) exp(z x + z² y + z³ t)`. -/
+@[blueprint "def:satograssmannian-laxpair-bakerakhiezer1soliton" (title := "satograssmannian-laxpair: bakerAkhiezer1Soliton")]
 def bakerAkhiezer1Soliton (k z : ℂ) (x y t : ℝ) : ℂ :=
   (z - k * (Real.tanh (k.re * x + k.re ^ 3 * t) : ℂ)) *
     Complex.exp (z * (x : ℂ) + z ^ 2 * (y : ℂ) + z ^ 3 * (t : ℂ))
 
 /-- Real-wavenumber specialization `k ∈ ℝ`, `z ∈ ℂ` paired with `u(x, t) = 2 k² sech²(k x + k³ t)`
 and `w(x, t) = (3/4) u_x = -3 k³ sech²(θ) tanh(θ)`. -/
+@[blueprint "def:satograssmannian-laxpair-bawave" (title := "satograssmannian-laxpair: baWave")]
 def baWave (k : ℝ) (z : ℂ) (x y t : ℝ) : ℂ :=
   (z - (k : ℂ) * (Real.tanh (k * x + k ^ 3 * t) : ℂ)) *
     Complex.exp (z * (x : ℂ) + z ^ 2 * (y : ℂ) + z ^ 3 * (t : ℂ))

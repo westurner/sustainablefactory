@@ -107,17 +107,20 @@ lemma ddfThermalGr24Matrix_sink_normSq (delta theta : ℝ)
 /-- Observational transfer weight between $X$ and $Y$ in a confounded causal diamond:
 sums the direct causal path $d = w_{X \to Y}$ and the backdoor confounding trek $b = w_{U \to X} w_{U \to Y}$,
 matching `WeightedAcyclicNetwork.diamond_transfer`. -/
+@[blueprint "def:quantumcausalinference-causalobservationaltransfer" (title := "quantumcausalinference: causalObservationalTransfer")]
 def causalObservationalTransfer (directCausal backdoorTrek : ℝ) : ℝ :=
   directCausal + backdoorTrek
 
 /-- Pearl's interventional transfer weight under $\operatorname{do}(X := x)$:
 incoming edges into $X$ ($U \to X$) are severed by graph surgery ($b \mapsto 0$),
 isolating the direct causal effect $d = w_{X \to Y}$. -/
+@[blueprint "def:quantumcausalinference-causalinterventionaldotransfer" (title := "quantumcausalinference: causalInterventionalDoTransfer")]
 def causalInterventionalDoTransfer (directCausal _backdoorTrek : ℝ) : ℝ :=
   directCausal
 
 /-- Spurious confounding bias between observational association and $\operatorname{do}(X := x)$
 causal intervention: $C_{\mathrm{obs}} - C_{\mathrm{do}} = b$. -/
+@[blueprint "def:quantumcausalinference-causalconfoundingbias" (title := "quantumcausalinference: causalConfoundingBias")]
 def causalConfoundingBias (directCausal backdoorTrek : ℝ) : ℝ :=
   causalObservationalTransfer directCausal backdoorTrek -
     causalInterventionalDoTransfer directCausal backdoorTrek
@@ -125,6 +128,7 @@ def causalConfoundingBias (directCausal backdoorTrek : ℝ) : ℝ :=
 /-- Relativistic / DDF acoustic lightcone causal interval determinant on $\mathrm{Gr}_{\mathbb{C}}(2,4)$:
 for normalized signal speed $\beta = v / c$, returns $1 - \beta^2$, which equals the product of the
 squared complex Plücker channel amplitudes of `ddfThermalGr24Matrix β θ`. -/
+@[blueprint "def:quantumcausalinference-causallightconeinterval" (title := "quantumcausalinference: causalLightconeInterval")]
 def causalLightconeInterval (beta : ℝ) : ℝ :=
   1 - beta ^ 2
 
@@ -133,16 +137,19 @@ def causalLightconeInterval (beta : ℝ) : ℝ :=
 /-- Step 1 (Abduction) of Pearl / Giarmatzi–Costa (`arXiv:2302.11783`) counterfactual semantics
 for a structural causal mechanism $Y = \alpha X + U_E$: given factual observation $(x_{\mathrm{obs}}, y_{\mathrm{obs}})$,
 recovers the abduced exogenous background variable $u_E = y_{\mathrm{obs}} - \alpha x_{\mathrm{obs}}$. -/
+@[blueprint "def:quantumcausalinference-abducedexogenousstate" (title := "quantumcausalinference: abducedExogenousState")]
 def abducedExogenousState (alpha x_obs y_obs : ℝ) : ℝ :=
   y_obs - alpha * x_obs
 
 /-- Steps 2 & 3 (Action & Prediction) of counterfactual semantics:
 evaluates $Y_{x_{\mathrm{cf}}}(u_E) = \alpha x_{\mathrm{cf}} + u_E$ after substituting the abduced
 exogenous state $u_E = y_{\mathrm{obs}} - \alpha x_{\mathrm{obs}}$ and performing $\operatorname{do}(X := x_{\mathrm{cf}})$. -/
+@[blueprint "def:quantumcausalinference-counterfactualstructuraloutcome" (title := "quantumcausalinference: counterfactualStructuralOutcome")]
 def counterfactualStructuralOutcome (alpha x_obs y_obs x_cf : ℝ) : ℝ :=
   alpha * x_cf + abducedExogenousState alpha x_obs y_obs
 
 /-- Counterfactual interventional shift $\Delta Y_{\mathrm{cf}} = Y_{x_{\mathrm{cf}}} - Y_{x_{\mathrm{obs}}} = \alpha (x_{\mathrm{cf}} - x_{\mathrm{obs}})$. -/
+@[blueprint "def:quantumcausalinference-counterfactualinterventionaldifference" (title := "quantumcausalinference: counterfactualInterventionalDifference")]
 def counterfactualInterventionalDifference (alpha x_obs y_obs x_cf : ℝ) : ℝ :=
   counterfactualStructuralOutcome alpha x_obs y_obs x_cf -
     counterfactualStructuralOutcome alpha x_obs y_obs x_obs
@@ -151,12 +158,14 @@ def counterfactualInterventionalDifference (alpha x_obs y_obs x_cf : ℝ) : ℝ 
 for a Quantum Switch superposing causal orders $A \prec B$ ($U_B U_A$) and $B \prec A$ ($U_A U_B$),
 where $E_+ = \frac{1}{4}\|\{U_A, U_B\}\psi\|^2$ is the symmetric (anticommutator) branch weight and
 $E_- = \frac{1}{4}\|[U_A, U_B]\psi\|^2$ is the antisymmetric (commutator) branch weight. -/
+@[blueprint "def:quantumcausalinference-quantumswitchcausalasymmetry" (title := "quantumcausalinference: quantumSwitchCausalAsymmetry")]
 def quantumSwitchCausalAsymmetry (e_sym e_anti : ℝ) : ℝ :=
   (e_sym - e_anti) / (e_sym + e_anti)
 
 /-- Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k, d_{\mathrm{in}} d_{\mathrm{out}})$ real manifold
 dimension $2 k (d_{\mathrm{in}} d_{\mathrm{out}} - k)$ parameterizing rank-$k$ Choi–Jamiołkowski
 quantum causal process subspaces. -/
+@[blueprint "def:quantumcausalinference-quantumchoigrassmannianrealdim" (title := "quantumcausalinference: quantumChoiGrassmannianRealDim")]
 def quantumChoiGrassmannianRealDim (k d_in d_out : ℕ) : ℕ :=
   2 * k * (d_in * d_out - k)
 
@@ -164,28 +173,33 @@ def quantumChoiGrassmannianRealDim (k d_in d_out : ℕ) : ℕ :=
 
 /-- Landau quartic free-energy density $F(\eta, a, b, h) = \frac{1}{2} a \eta^2 + \frac{1}{4} b \eta^4 - h \eta$
 for order parameter $\eta$ (`Holtzman & Raz 2022`, `DOI: 10.1038/s42005-022-01063-2`). -/
+@[blueprint "def:quantumcausalinference-landaufreeenergy" (title := "quantumcausalinference: landauFreeEnergy")]
 def landauFreeEnergy (eta a b h : ℝ) : ℝ :=
   (1 / 2 : ℝ) * a * eta ^ 2 + (1 / 4 : ℝ) * b * eta ^ 4 - h * eta
 
 /-- Two-eigenmode Markovian / Liouvillian relaxation distance from thermal equilibrium:
 $D(a_2, a_3, w_2, w_3) = a_2 w_2 + a_3 w_3$, where $w_k = e^{-\lambda_k t}$ ($0 < \lambda_2 < \lambda_3 \implies 0 < w_3 < w_2 \le 1$)
 are the slow and fast mode decay factors and $a_2, a_3 \ge 0$ are the mode overlap amplitudes. -/
+@[blueprint "def:quantumcausalinference-mpembatwomodedistance" (title := "quantumcausalinference: mpembaTwoModeDistance")]
 def mpembaTwoModeDistance (a2 a3 w2 w3 : ℝ) : ℝ :=
   a2 * w2 + a3 * w3
 
 /-- Strong Mpemba crossing time $t_{\mathrm{cross}} = \frac{\ln(a_{3,\mathrm{hot}} / a_{2,\mathrm{cold}})}{\lambda_3 - \lambda_2}$
 when the hot state has zero slow-mode overlap ($a_{2,\mathrm{hot}} = 0$, i.e. projected onto the
 Grassmannian orthogonal complement of $v_2$) and the cold state lies purely along the slow mode ($a_{3,\mathrm{cold}} = 0$). -/
+@[blueprint "def:quantumcausalinference-strongmpembacrossingtime" (title := "quantumcausalinference: strongMpembaCrossingTime")]
 def strongMpembaCrossingTime (a3_hot a2_cold lambda2 lambda3 : ℝ) : ℝ :=
   Real.log (a3_hot / a2_cold) / (lambda3 - lambda2)
 
 /-- Quantum Resource Theory (QRT) non-equilibrium free-energy difference
 $\Delta F(\rho \| \gamma_\beta) = k_B T \ln 2 \cdot D_{\mathrm{KL}}(\rho \| \gamma_\beta)$ (`Summer et al. 2026`, `DOI: 10.1103/rbt4-psfd`). -/
+@[blueprint "def:quantumcausalinference-qrtnonequilibriumfreeenergy" (title := "quantumcausalinference: qrtNonEquilibriumFreeEnergy")]
 def qrtNonEquilibriumFreeEnergy (kBT_ln2 relativeEntropyBits : ℝ) : ℝ :=
   kBT_ln2 * relativeEntropyBits
 
 /-- Resource-theoretic Mpemba / entropy-siphon majorization shortcut gap
 $\Delta D_{\mathrm{QRT}} = D_{\mathrm{alone}} - D_{\mathrm{siphon}}$. -/
+@[blueprint "def:quantumcausalinference-qrtmajorizationshortcutgap" (title := "quantumcausalinference: qrtMajorizationShortcutGap")]
 def qrtMajorizationShortcutGap (d_alone d_siphon : ℝ) : ℝ :=
   d_alone - d_siphon
 
@@ -196,6 +210,7 @@ the system entropy change $\Delta S_{\mathrm{sys}}$ (in bits, e.g. $-1$ for 1-bi
 supplied external work $W_{\mathrm{supplied}}$ (in joules), and available quantum/classical
 side-information resource $I_{\mathrm{side}}$ (in bits: $0$ for uncorrelated, $1$ for classical
 correlation, $2$ for maximal Bell entanglement where $S(A\mid O) = \Delta S_{\mathrm{sys}} + 1 = -1$). -/
+@[blueprint "def:quantumcausalinference-constructortask" (title := "quantumcausalinference: ConstructorTask")]
 structure ConstructorTask where
   deltaSystemEntropyBits : ℝ
   workSuppliedJoules : ℝ
@@ -204,17 +219,20 @@ structure ConstructorTask where
 /-- Net thermodynamic free-energy surplus (in joules) of a `ConstructorTask` at thermal scale
 `kBT_ln2 = k_B * T * ln 2`:
 $\Sigma_{\mathrm{task}} = W_{\mathrm{supplied}} + k_B T \ln 2 \cdot (\Delta S_{\mathrm{sys}} + I_{\mathrm{side}})$. -/
+@[blueprint "def:quantumcausalinference-constructortask-thermodynamicsurplus" (title := "quantumcausalinference: ConstructorTask.thermodynamicSurplus")]
 def ConstructorTask.thermodynamicSurplus (task : ConstructorTask) (kBT_ln2 : ℝ) : ℝ :=
   task.workSuppliedJoules +
     kBT_ln2 * (task.deltaSystemEntropyBits + task.sideInfoResourceBits)
 
 /-- A `ConstructorTask` is thermodynamically **possible** ($\mathcal{T}^{\checkmark}$) in the presence
 of a cyclic constructor and its side-information resource iff its thermodynamic surplus is nonnegative. -/
+@[blueprint "def:quantumcausalinference-constructortask-ispossible" (title := "quantumcausalinference: ConstructorTask.isPossible")]
 def ConstructorTask.isPossible (task : ConstructorTask) (kBT_ln2 : ℝ) : Prop :=
   0 ≤ task.thermodynamicSurplus kBT_ln2
 
 /-- Serial/parallel composition of two Constructor Theory tasks adds their entropy changes,
 supplied work budgets, and independent side-information resources. -/
+@[blueprint "def:quantumcausalinference-constructortask-compose" (title := "quantumcausalinference: ConstructorTask.compose")]
 def ConstructorTask.compose (t1 t2 : ConstructorTask) : ConstructorTask where
   deltaSystemEntropyBits := t1.deltaSystemEntropyBits + t2.deltaSystemEntropyBits
   workSuppliedJoules := t1.workSuppliedJoules + t2.workSuppliedJoules
@@ -227,17 +245,20 @@ of Bell entanglement fidelity $F \in [0, 1]$:
 - $F = 0 \implies S(A \mid O) = +1$ (unentangled mixed state, standard Landauer heating),
 - $F = 1/2 \implies S(A \mid O) = 0$ (classical correlation threshold, zero-heat reversible reset),
 - $F = 1 \implies S(A \mid O) = -1$ (maximal Bell entanglement, single-shot heat extraction). -/
+@[blueprint "def:quantumcausalinference-conditionalentropylinearbits" (title := "quantumcausalinference: conditionalEntropyLinearBits")]
 def conditionalEntropyLinearBits (fidelity : ℝ) : ℝ :=
   1 - 2 * fidelity
 
 /-- Conditional Landauer heat dissipated into the bath per 1-bit reset (`del Rio et al. 2011`,
 *Nature* 474, 61–63): $Q_{\mathrm{erasure}}(F) = k_B T \ln 2 \cdot (1 - 2 F)$.
 Negative values ($F > 1/2$) represent heat absorbed from the lattice during single-shot entangled erasure. -/
+@[blueprint "def:quantumcausalinference-delrioconditionallandauerheat" (title := "quantumcausalinference: delRioConditionalLandauerHeat")]
 def delRioConditionalLandauerHeat (kBT_ln2 fidelity : ℝ) : ℝ :=
   kBT_ln2 * conditionalEntropyLinearBits fidelity
 
 /-- Interventional counterfactual heat difference $\mathcal{Q}^* = Q(\operatorname{do}(F = f_{\mathrm{active}})) - Q(\operatorname{do}(F = f_{\mathrm{control}}))$
 defined in `_Mpemba Effect_ Landau vs. Quantum .md` (lines 440–452). -/
+@[blueprint "def:quantumcausalinference-entropysiphoncounterfactualgain" (title := "quantumcausalinference: entropySiphonCounterfactualGain")]
 def entropySiphonCounterfactualGain (kBT_ln2 f_active f_control : ℝ) : ℝ :=
   delRioConditionalLandauerHeat kBT_ln2 f_active -
     delRioConditionalLandauerHeat kBT_ln2 f_control
@@ -245,12 +266,14 @@ def entropySiphonCounterfactualGain (kBT_ln2 f_active f_control : ℝ) : ℝ :=
 /-- Closed-loop net heat across single-shot entangled erasure of $A$ plus subsequent Landauer
 reset of the observer memory $O$ ($Q_{\mathrm{reset}}(F) = 2 F \cdot k_B T \ln 2 + Q_{\mathrm{overhead}}$):
 proves that cyclic operation obeys the Second Law ($Q_{\mathrm{closed}} = k_B T \ln 2 + Q_{\mathrm{overhead}} \ge k_B T \ln 2$). -/
+@[blueprint "def:quantumcausalinference-closedlooperasureandmemoryresetheat" (title := "quantumcausalinference: closedLoopErasureAndMemoryResetHeat")]
 def closedLoopErasureAndMemoryResetHeat (kBT_ln2 fidelity q_overhead : ℝ) : ℝ :=
   delRioConditionalLandauerHeat kBT_ln2 fidelity + (2 * fidelity * kBT_ln2 + q_overhead)
 
 /-- Total siphon power (in watts) from the chat's `lignolux_entropy_siphon_sim.py`
 (`data/chats/_Quantum Processor and Soliton Discussions  .md`, lines 4480–4512):
 $P_{\mathrm{siphon}} = k_B T \ln 2 \cdot (1 - 2 F) \cdot N_{\mathrm{ancillas}} \cdot f_{\mathrm{QEC}}$. -/
+@[blueprint "def:quantumcausalinference-lignoluxtapesiphonpowerwatts" (title := "quantumcausalinference: lignoluxTapeSiphonPowerWatts")]
 def lignoluxTapeSiphonPowerWatts (kBT_ln2 fidelity n_ancillas f_qec : ℝ) : ℝ :=
   delRioConditionalLandauerHeat kBT_ln2 fidelity * n_ancillas * f_qec
 
@@ -580,14 +603,17 @@ def confoundedDagTransfer12 (_w01 _w02 w12 : ℝ) : ℝ :=
 
 /-- $(0,0)$ entry $s^2$ of the rank-1 orthogonal complement projector $P_{\perp v_2} \in \mathrm{Gr}_{\mathbb{R}}(1, 2)$
 annihilating the slow Liouvillian eigenmode $v_{\mathrm{slow}} = (c, s)^{\mathsf{T}}$. -/
+@[blueprint "def:quantumcausalinference-mpembaprojector00" (title := "quantumcausalinference: mpembaProjector00")]
 def mpembaProjector00 (_c s : ℝ) : ℝ :=
   s ^ 2
 
 /-- Off-diagonal $(0,1)$ and $(1,0)$ entry $-c s$ of the Strong Mpemba projector $P_{\perp v_2} \in \mathrm{Gr}_{\mathbb{R}}(1, 2)$. -/
+@[blueprint "def:quantumcausalinference-mpembaprojector01" (title := "quantumcausalinference: mpembaProjector01")]
 def mpembaProjector01 (c s : ℝ) : ℝ :=
   -c * s
 
 /-- $(1,1)$ entry $c^2$ of the Strong Mpemba projector $P_{\perp v_2} \in \mathrm{Gr}_{\mathbb{R}}(1, 2)$. -/
+@[blueprint "def:quantumcausalinference-mpembaprojector11" (title := "quantumcausalinference: mpembaProjector11")]
 def mpembaProjector11 (c _s : ℝ) : ℝ :=
   c ^ 2
 
@@ -621,16 +647,19 @@ def quantumSwitchAntiBranchWeight (zAB zBA : ℂ) : ℝ :=
 
 /-- Maximum success probability $p_{\mathrm{OCB}}^{\mathrm{causal}} = 3/4 = 0.75$ for any causally
 separable process in the Oreshkov–Costa–Brukner (2012) / Branciard et al. (2015) causal game. -/
+@[blueprint "def:quantumcausalinference-ocbcausalseparablebound" (title := "quantumcausalinference: ocbCausalSeparableBound")]
 def ocbCausalSeparableBound : ℝ :=
   3 / 4
 
 /-- Quantum indefinite-causal-order success probability $p_{\mathrm{OCB}}^{\mathrm{quantum}} = \frac{2 + \sqrt{2}}{4} \approx 0.85355$
 in the Oreshkov–Costa–Brukner (2012) causal game. -/
+@[blueprint "def:quantumcausalinference-ocbquantumindefinitebound" (title := "quantumcausalinference: ocbQuantumIndefiniteBound")]
 def ocbQuantumIndefiniteBound : ℝ :=
   (2 + Real.sqrt 2) / 4
 
 /-- Degenerate triplet eigenvalue $\lambda_{\mathrm{triplet}}(F) = \frac{1 - F}{3}$ of a 2-qubit
 isotropic Werner state $\rho_W(F) = F|\Phi^+\rangle\langle\Phi^+| + \frac{1-F}{3}(I_4 - |\Phi^+\rangle\langle\Phi^+|)$. -/
+@[blueprint "def:quantumcausalinference-wernertripleteigenvalue" (title := "quantumcausalinference: wernerTripletEigenvalue")]
 def wernerTripletEigenvalue (fidelity : ℝ) : ℝ :=
   (1 - fidelity) / 3
 
@@ -2061,6 +2090,7 @@ instead of rational plabic charts whenever Complex Grassmannians are appropriate
 /-- Selects whether Grassmannian causal inference parameterizes $\mathrm{Gr}(2,4)$ subspaces via
 a standard Postnikov rational plabic face-weight chart (`.plabicRationalChart`) or via a pole-free
 homogeneous Vector-Relation Configuration (`.complexHomogeneousVRC`, $V K^\top = 0$). -/
+@[blueprint "def:quantumcausalinference-grassmanniancausalbackend" (title := "quantumcausalinference: GrassmannianCausalBackend")]
 inductive GrassmannianCausalBackend where
   | plabicRationalChart
   | complexHomogeneousVRC
@@ -2118,6 +2148,7 @@ def qciGr24PluckerMinor
 
 /-- Uncrossed causal Plücker channel $w_A^{\mathbb{C}} = p_{01} p_{23}$ under the chosen
 `GrassmannianCausalBackend`. -/
+@[blueprint "def:quantumcausalinference-qcigr24uncrossedchannela" (title := "quantumcausalinference: qciGr24UncrossedChannelA")]
 def qciGr24UncrossedChannelA
     (backend : GrassmannianCausalBackend) (mutated : Bool)
     (x1 x2 xX : ℂ) (doSeverBackdoor : Bool) : ℂ :=
@@ -2126,6 +2157,7 @@ def qciGr24UncrossedChannelA
 
 /-- Uncrossed backdoor/interfering Plücker channel $w_B^{\mathbb{C}} = p_{03} p_{12}$ under the chosen
 `GrassmannianCausalBackend`. -/
+@[blueprint "def:quantumcausalinference-qcigr24uncrossedchannelb" (title := "quantumcausalinference: qciGr24UncrossedChannelB")]
 def qciGr24UncrossedChannelB
     (backend : GrassmannianCausalBackend) (mutated : Bool)
     (x1 x2 xX : ℂ) (doSeverBackdoor : Bool) : ℂ :=
@@ -2482,6 +2514,7 @@ in $K$ parallel optical passes. -/
 def ncmSequentialMbrLatencySteps (m_candidates k_levels : ℕ) : ℕ :=
   m_candidates * k_levels
 
+@[blueprint "def:quantumcausalinference-ncmoamparallelmbrlatencysteps" (title := "quantumcausalinference: ncmOamParallelMbrLatencySteps")]
 def ncmOamParallelMbrLatencySteps (k_levels : ℕ) : ℕ :=
   k_levels
 
@@ -2767,46 +2800,56 @@ def osidPlucker2x3NormSq (a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
     plucker2DCoord a1 a2 b1 b2 ^ 2
 
 /-- Parameter count $N = n$ of an $n \times n$ Circulant matrix family (`Boullé et al. 2026`). -/
+@[blueprint "def:quantumcausalinference-osidcirculantparamcount" (title := "quantumcausalinference: osidCirculantParamCount")]
 def osidCirculantParamCount (n : ℕ) : ℕ := n
 
 /-- Parameter count $N = 2n - 1$ of an $n \times n$ Hankel matrix family (`Boullé et al. 2026`). -/
+@[blueprint "def:quantumcausalinference-osidhankelparamcount" (title := "quantumcausalinference: osidHankelParamCount")]
 def osidHankelParamCount (n : ℕ) : ℕ := 2 * n - 1
 
 /-- Linear equation count $q_R \cdot n$ produced by $q_R$ right matrix-vector probes in $\mathbb{R}^n$. -/
+@[blueprint "def:quantumcausalinference-osidmultiprobeequationcount" (title := "quantumcausalinference: osidMultiProbeEquationCount")]
 def osidMultiProbeEquationCount (q_probes n : ℕ) : ℕ := q_probes * n
 
 /-- $2 \times 2$ Circulant matrix one-shot recovery determinant for probe $(f_0, f_1)$:
 $\det \begin{pmatrix} f_0 & f_1 \\ f_1 & f_0 \end{pmatrix} = f_0^2 - f_1^2$. -/
+@[blueprint "def:quantumcausalinference-osidcirculant2x2probedet" (title := "quantumcausalinference: osidCirculant2x2ProbeDet")]
 def osidCirculant2x2ProbeDet (f0 f1 : ℝ) : ℝ :=
   f0 ^ 2 - f1 ^ 2
 
 /-- $2 \times 2$ Hankel two-probe $3 \times 3$ recovery determinant for probes $(f_0, f_1)$ and
 $(g_0, g_1)$: $\det \begin{pmatrix} f_0 & f_1 & 0 \\ 0 & f_0 & f_1 \\ g_0 & g_1 & 0 \end{pmatrix} = -f_1 \operatorname{plucker2DCoord}(f_0, f_1, g_0, g_1)$. -/
+@[blueprint "def:quantumcausalinference-osidhankel2x2twoprobedet" (title := "quantumcausalinference: osidHankel2x2TwoProbeDet")]
 def osidHankel2x2TwoProbeDet (f0 f1 g0 g1 : ℝ) : ℝ :=
   -f1 * plucker2DCoord f0 f1 g0 g1
 
 /-- Observational one-shot regression slope in the presence of backdoor confounder $b_{\mathrm{conf}}$
 (`osidObservationalSlope c_true b_conf = c_true + b_conf`). -/
+@[blueprint "def:quantumcausalinference-osidobservationalslope" (title := "quantumcausalinference: osidObservationalSlope")]
 def osidObservationalSlope (c_true b_conf : ℝ) : ℝ :=
   causalObservationalTransfer c_true b_conf
 
 /-- Pearl $\operatorname{do}(f := f_{\mathrm{probe}})$ interventional one-shot slope
 (`osidDoInterventionalSlope c_true b_conf = c_true`). -/
+@[blueprint "def:quantumcausalinference-osiddointerventionalslope" (title := "quantumcausalinference: osidDoInterventionalSlope")]
 def osidDoInterventionalSlope (c_true b_conf : ℝ) : ℝ :=
   causalInterventionalDoTransfer c_true b_conf
 
 /-- Quantum Fisher Information Metric diagonal `QFIM = 4 g_FS` governing one-shot
 parameter estimation conditioning (`Braunstein & Caves 1994`; `Signals.DFT.qfimDiag`). -/
+@[blueprint "def:quantumcausalinference-osidqfimfromfubinistudy" (title := "quantumcausalinference: osidQfimFromFubiniStudy")]
 def osidQfimFromFubiniStudy (g_fs : ℝ) : ℝ :=
   4 * g_fs
 
 /-- Quantum Cramér–Rao variance lower bound for $M$ probes at Fubini–Study metric $g_{\mathrm{FS}}$:
 $\mathrm{Var}(\hat{c}) \ge (4 M g_{\mathrm{FS}})^{-1}$. -/
+@[blueprint "def:quantumcausalinference-osidqcrbvariancelowerbound" (title := "quantumcausalinference: osidQcrbVarianceLowerBound")]
 noncomputable def osidQcrbVarianceLowerBound (n_shots g_fs : ℝ) : ℝ :=
   (n_shots * osidQfimFromFubiniStudy g_fs)⁻¹
 
 /-- Total closed-loop Landauer heat across $M$ identification shots
 (`closedLoopErasureAndMemoryResetHeat` scaled by `n_shots`). -/
+@[blueprint "def:quantumcausalinference-osidmultishotclosedloopheat" (title := "quantumcausalinference: osidMultiShotClosedLoopHeat")]
 def osidMultiShotClosedLoopHeat (n_shots kBT_ln2 fidelity q_overhead : ℝ) : ℝ :=
   n_shots * closedLoopErasureAndMemoryResetHeat kBT_ln2 fidelity q_overhead
 
@@ -2959,11 +3002,13 @@ theorem qci_osid_cauchy_binet_hankel_do_qfim_and_landauer_identities
 
 /-- Second-order forced Duffing normalized coefficient `c_norm = -θ_j / θ_{u''}`
 (`NBoulle/wias/examples/02_duffing.ipynb`: `u'' + δ u' + α u + β u^3 = γ cos(ω t)`). -/
+@[blueprint "def:quantumcausalinference-osidduffingnormalizedcoeff" (title := "quantumcausalinference: osidDuffingNormalizedCoeff")]
 noncomputable def osidDuffingNormalizedCoeff (theta_j theta_udd : ℝ) : ℝ :=
   -theta_j / theta_udd
 
 /-- 2D elliptic second-order operator symbol `L_{a,b}(k*m, k*n) = -π^2 * (a (k m)^2 + b (k n)^2)`
 on `Ω = (0,1)^2` (`Boullé et al. 2026`, `arXiv:2611.30470v1` Proposition 36). -/
+@[blueprint "def:quantumcausalinference-osidellipticmodekernelresidual" (title := "quantumcausalinference: osidEllipticModeKernelResidual")]
 def osidEllipticModeKernelResidual (a b : ℝ) (k m n : ℕ) : ℝ :=
   a * ((k * m : ℕ) : ℝ) ^ 2 + b * ((k * n : ℕ) : ℝ) ^ 2
 
@@ -2971,36 +3016,44 @@ def osidEllipticModeKernelResidual (a b : ℝ) (k m n : ℕ) : ℝ :=
 single-eigenstate local Hamiltonian fluctuation `⟨O^2⟩_v - ⟨O⟩_v^2 = |α_⊥|^2` and
 exact $2 \times 2$ correlation-matrix form `w^T M(v) w`:
 when `|v⟩` is an eigenstate (`α_⊥ = 0`), `M(v)` has a zero eigenvalue (`λ_1 = 0`). -/
+@[blueprint "def:quantumcausalinference-osidqiranardcorrquadform2" (title := "quantumcausalinference: osidQiRanardCorrQuadForm2")]
 def osidQiRanardCorrQuadForm2 (m00 m01 m11 w0 w1 : ℝ) : ℝ :=
   m00 * w0 ^ 2 + 2 * m01 * w0 * w1 + m11 * w1 ^ 2
 
 /-- Qi & Ranard (2019, Eq. (3.7)) Davis–Kahan reconstruction angular error bound:
 `sin(2θ) / 2 ≤ ε ‖ΔM(v)‖ / λ_2`. -/
+@[blueprint "def:quantumcausalinference-osidqiranarddaviskahanbound" (title := "quantumcausalinference: osidQiRanardDavisKahanBound")]
 noncomputable def osidQiRanardDavisKahanBound (eps delta_m_norm lambda2 : ℝ) : ℝ :=
   eps * delta_m_norm / lambda2
 
 /-- Zhao, Yang, & Chiribella (2020, *PRL* 124, 190503, `arXiv:1912.02449v4` Eq. (5)–(6)):
 Quantum Switch Fisher information `F_A = N^4` and super-Heisenberg Cramér–Rao
 RMSE `ΔA_switch = 1 / (√ν N^2)` vs. fixed-order Heisenberg limit `1 / (N √(8 ν E))`. -/
+@[blueprint "def:quantumcausalinference-osidzhaoswitchfisher" (title := "quantumcausalinference: osidZhaoSwitchFisher")]
 def osidZhaoSwitchFisher (n_boxes : ℝ) : ℝ :=
   n_boxes ^ 4
 
+@[blueprint "def:quantumcausalinference-osidzhaoswitchrmsesq" (title := "quantumcausalinference: osidZhaoSwitchRmseSq")]
 noncomputable def osidZhaoSwitchRmseSq (nu_reps n_boxes : ℝ) : ℝ :=
   (nu_reps * osidZhaoSwitchFisher n_boxes)⁻¹
 
 /-- Zhao, Yang, & Chiribella (2020, Eq. (7)) heterodyne-readout Quantum Switch
 variance `ΔA'_switch^2 = ΔA_switch^2 * ((x̄^2 + p̄^2) / (x̄^2 + p̄^2 + 1/N^2))`. -/
+@[blueprint "def:quantumcausalinference-osidzhaoswitchheterodynermsesq" (title := "quantumcausalinference: osidZhaoSwitchHeterodyneRmseSq")]
 noncomputable def osidZhaoSwitchHeterodyneRmseSq (nu_reps n_boxes zp_sq : ℝ) : ℝ :=
   osidZhaoSwitchRmseSq nu_reps n_boxes * (zp_sq / (zp_sq + (n_boxes ^ 2)⁻¹))
 
+@[blueprint "def:quantumcausalinference-osidzhaofixedorderrmsesq" (title := "quantumcausalinference: osidZhaoFixedOrderRmseSq")]
 noncomputable def osidZhaoFixedOrderRmseSq (z_min nu_reps energy n_boxes : ℝ) : ℝ :=
   z_min ^ 2 / (8 * nu_reps * energy * n_boxes ^ 2)
 
 /-- Qi & Ranard (2019, Section 2.1): 1D periodic `k = 2`-local spin-chain
 Hamiltonian parameter dimension `12 * n` vs. real Hilbert dimension `2^(n + 1)`. -/
+@[blueprint "def:quantumcausalinference-osidqiranardspinchainparamdim" (title := "quantumcausalinference: osidQiRanardSpinChainParamDim")]
 def osidQiRanardSpinChainParamDim (n_qubits : ℕ) : ℕ :=
   12 * n_qubits
 
+@[blueprint "def:quantumcausalinference-osidqiranardhilbertrealdim" (title := "quantumcausalinference: osidQiRanardHilbertRealDim")]
 def osidQiRanardHilbertRealDim (n_qubits : ℕ) : ℕ :=
   2 ^ (n_qubits + 1)
 
@@ -3024,6 +3077,7 @@ lemma osidQiRanard_spin_chain_dim_lt_hilbert (n : ℕ) (hn : 10 ≤ n) :
 /-- Goswami et al. (2018, *PRL* 121, 090503, `arXiv:1803.04302v2`):
 Causal witness z-score `(bound - ⟨S⟩_exp) / σ_S` quantifying standard deviations beyond
 the definite-causal-order bound (`⟨S⟩_exp = -0.171 ± 0.009` vs. `0` and `-0.038`). -/
+@[blueprint "def:quantumcausalinference-osidgoswamiwitnesssigmamargin" (title := "quantumcausalinference: osidGoswamiWitnessSigmaMargin")]
 noncomputable def osidGoswamiWitnessSigmaMargin (bound s_exp sigma_s : ℝ) : ℝ :=
   (bound - s_exp) / sigma_s
 
@@ -3146,21 +3200,25 @@ theorem qci_osid_literature_benchmarks_duffing_elliptic_qi_ranard_and_switch_ide
 /-! ### Section 16.2: Tequila & `signals` / `grassmann` Backend Integration — Advantages & Disadvantages Bounds -/
 
 /-- Tequila dense statevector memory footprint `16 * 2^n` bytes (for `Complex64` entries). -/
+@[blueprint "def:quantumcausalinference-osidtequilastatevectorbytes" (title := "quantumcausalinference: osidTequilaStatevectorBytes")]
 def osidTequilaStatevectorBytes (n_qubits : ℕ) : ℕ :=
   16 * 2 ^ n_qubits
 
 /-- Tequila dense Kraus density-matrix memory footprint `16 * 4^n` bytes. -/
+@[blueprint "def:quantumcausalinference-osidtequiladensitymatrixbytes" (title := "quantumcausalinference: osidTequilaDensityMatrixBytes")]
 def osidTequilaDensityMatrixBytes (n_qubits : ℕ) : ℕ :=
   16 * 4 ^ n_qubits
 
 /-- Tequila 128-bit sparse Plücker `HCB-SPA` memory footprint `16 * 2^n_occ` bytes
 (independent of total orbital count `n_orb ≤ 126`). -/
+@[blueprint "def:quantumcausalinference-osidtequilasparsepluckerbytes" (title := "quantumcausalinference: osidTequilaSparsePluckerBytes")]
 def osidTequilaSparsePluckerBytes (n_occ : ℕ) : ℕ :=
   16 * 2 ^ n_occ
 
 /-- Born-rule shot-noise amplification under Qi–Ranard Davis–Kahan recovery:
 if `S` shots produce per-entry fluctuation `sigma_1 / √S` over `N` local observables,
 the angular error bound scales as `(sigma_1 * N) / (√S * λ_2)`. -/
+@[blueprint "def:quantumcausalinference-osidtequilashotnoisedaviskahanbound" (title := "quantumcausalinference: osidTequilaShotNoiseDavisKahanBound")]
 noncomputable def osidTequilaShotNoiseDavisKahanBound
     (sigma_1 dim_basis lambda2 n_shots : ℝ) : ℝ :=
   sigma_1 * dim_basis / (Real.sqrt n_shots * lambda2)
@@ -3168,12 +3226,14 @@ noncomputable def osidTequilaShotNoiseDavisKahanBound
 /-- Required shot count `S_req = (sigma_1 * N / (λ_2 * θ_target))^2` to achieve angular
 error `≤ θ_target`: quadratic $O(λ_2^{-2} θ_{\mathrm{target}}^{-2})$ sampling cost
 (a primary disadvantage of shot-sampled circuits vs. deterministic weak quadrature). -/
+@[blueprint "def:quantumcausalinference-osidtequilashotcountrequired" (title := "quantumcausalinference: osidTequilaShotCountRequired")]
 noncomputable def osidTequilaShotCountRequired
     (sigma_1 dim_basis lambda2 theta_target : ℝ) : ℝ :=
   (sigma_1 * dim_basis / (lambda2 * theta_target)) ^ 2
 
 /-- McWeeny cubic purification polynomial `3 * p^2 - 2 * p^3` governing pure vs. mixed
 state eigenvalues inside `BackendCircuitSignals.do_simulate_density(..., mcweeny_passes=...)`. -/
+@[blueprint "def:quantumcausalinference-osidtequilamcweenypoly" (title := "quantumcausalinference: osidTequilaMcWeenyPoly")]
 def osidTequilaMcWeenyPoly (p : ℝ) : ℝ :=
   3 * p ^ 2 - 2 * p ^ 3
 
@@ -3287,6 +3347,7 @@ theorem qci_osid_tequila_backend_advantages_and_disadvantages_identities
 /-- Weak-form KP-II PDE linear combination normalized by `4 u_xt`:
 `4 * (u_xt + c_xxxx * u_xxxx + c_u2xx * u2_xx + c_yy * u_yy)` equals
 `4 * u_xt - u_xxxx - 3 * u2_xx - 3 * u_yy` at `(c_xxxx, c_u2xx, c_yy) = (-1/4, -3/4, -3/4)`. -/
+@[blueprint "def:quantumcausalinference-osidsatokp2weakoperatorcombination" (title := "quantumcausalinference: osidSatoKp2WeakOperatorCombination")]
 def osidSatoKp2WeakOperatorCombination
     (u_xt u_xxxx u2_xx u_yy c_xxxx c_u2xx c_yy : ℝ) : ℝ :=
   u_xt + c_xxxx * u_xxxx + c_u2xx * u2_xx + c_yy * u_yy
@@ -3295,11 +3356,13 @@ def osidSatoKp2WeakOperatorCombination
 any multiple `α (u_t - c u_x) = 0` introduces a 1-parameter Galilean kernel direction
 alongside the KdV equation `4 u_t - u_xxx - 6 u u_x = 0`, dropping rank on `{u_t, u_x, u_xxx, u u_x}`
 to `2 < 4` (`F_deg`). -/
+@[blueprint "def:quantumcausalinference-osidsatokdv1solitongalileankernel" (title := "quantumcausalinference: osidSatoKdv1SolitonGalileanKernel")]
 def osidSatoKdv1SolitonGalileanKernel (alpha c_wave u_x : ℝ) : ℝ :=
   alpha * (c_wave * u_x) - (alpha * c_wave) * u_x
 
 /-- Combined forward + dual-Schubert 6-channel Quantum Fisher Information Metric
 (`Signals.SatoGrassmannian.SchubertQFIM`: `F_Q = 4 g_FS_fwd + 4 g_FS_dual`). -/
+@[blueprint "def:quantumcausalinference-osidsatodualschuberttotalqfim" (title := "quantumcausalinference: osidSatoDualSchubertTotalQfim")]
 def osidSatoDualSchubertTotalQfim (g_fs_fwd g_fs_dual : ℝ) : ℝ :=
   osidQfimFromFubiniStudy g_fs_fwd + osidQfimFromFubiniStudy g_fs_dual
 

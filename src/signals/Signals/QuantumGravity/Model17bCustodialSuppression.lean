@@ -55,6 +55,7 @@ theorem model17b_susy_custodial_satisfies_gw170817
 /-! ## 2. Mechanism 2: Emergent Lorentz RG Running vs. Weak QED Failure -/
 
 /-- RG-suppressed radiative percolation after `nEfolds` of running with anomalous dimension `γ`. -/
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-rgsuppressedpercolation" (title := "quantumgravity-model17bcustodialsuppression: rgSuppressedPercolation")]
 noncomputable def rgSuppressedPercolation (γ nEfolds : ℝ) : ℝ :=
   collinsPercolationShift * Real.exp (-(γ * nEfolds))
 
@@ -112,6 +113,7 @@ theorem model17b_weak_qed_rg_violates_gw170817
 /-! ## 3. Mechanism 3: Universal Acoustic-Metric Coupling (Zero Tree-Level Birefringence) -/
 
 /-- Relative species-speed birefringence `|c_i - c_j| / c₀` between two matter/gauge sectors. -/
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-speciesbirefringence" (title := "quantumgravity-model17bcustodialsuppression: speciesBirefringence")]
 noncomputable def speciesBirefringence (c0 ci cj : ℝ) : ℝ :=
   |ci - cj| / c0
 

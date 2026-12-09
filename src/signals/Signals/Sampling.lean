@@ -8,42 +8,51 @@ namespace Signals.Sampling
 open Signals.IQ
 
 /-- A sampling rate whose value is strictly positive. -/
+@[blueprint "def:sampling-samplingrate" (title := "sampling: SamplingRate")]
 structure SamplingRate where
   hz : ℝ
   positive : 0 < hz
 
 /-- A nonnegative one-sided bandwidth. -/
+@[blueprint "def:sampling-bandwidth" (title := "sampling: Bandwidth")]
 structure Bandwidth where
   hz : ℝ
   nonnegative : 0 ≤ hz
 
 /-- The strict Nyquist condition for a bandwidth and sampling rate. -/
+@[blueprint "def:sampling-nyquistcondition" (title := "sampling: NyquistCondition")]
 def NyquistCondition (bandwidth : Bandwidth) (rate : SamplingRate) : Prop :=
   2 * bandwidth.hz < rate.hz
 
 /-- A frequency lies in a symmetric band around the carrier. -/
+@[blueprint "def:sampling-inband" (title := "sampling: InBand")]
 def InBand (bandwidth : Bandwidth) (frequency : ℝ) : Prop :=
   |frequency| ≤ bandwidth.hz
 
 /-- The phase of a complex I/Q tone at one sample index. -/
+@[blueprint "def:sampling-sampleangle" (title := "sampling: sampleAngle")]
 noncomputable def sampleAngle (frequency rate phase : ℝ) (index : ℕ) : ℝ :=
   2 * Real.pi * frequency * (index : ℝ) / rate + phase
 
 /-- A real-amplitude complex tone written as an I/Q sample. -/
+@[blueprint "def:sampling-tonesample" (title := "sampling: toneSample")]
 noncomputable def toneSample (amplitude frequency rate phase : ℝ) (index : ℕ) : Sample :=
   { inPhase := amplitude * Real.cos (sampleAngle frequency rate phase index)
     quadrature := amplitude * Real.sin (sampleAngle frequency rate phase index) }
 
 /-- A finite sequence of receiver samples. -/
+@[blueprint "def:sampling-sampledsignal" (title := "sampling: SampledSignal")]
 structure SampledSignal (sampleCount : ℕ) where
   values : Fin sampleCount → Sample
 
 /-- Sample a tone at the indices of a finite receiver buffer. -/
+@[blueprint "def:sampling-sampletone" (title := "sampling: sampleTone")]
 noncomputable def sampleTone (sampleCount : ℕ) (amplitude frequency rate phase : ℝ) :
     SampledSignal sampleCount where
   values := fun index => toneSample amplitude frequency rate phase index.val
 
 /-- The finite reconstruction operator returns the recorded samples exactly. -/
+@[blueprint "def:sampling-reconstruct" (title := "sampling: reconstruct")]
 def reconstruct (signal : SampledSignal sampleCount) : Fin sampleCount → Sample :=
   signal.values
 
@@ -54,6 +63,7 @@ lemma reconstruct_exact (signal : SampledSignal sampleCount) (index : Fin sample
   rfl
 
 /-- Frequencies separated by an integer multiple of the sampling rate. -/
+@[blueprint "def:sampling-aliasedfrequency" (title := "sampling: aliasedFrequency")]
 def aliasedFrequency (frequency : ℝ) (rate : SamplingRate) (aliasIndex : ℤ) : ℝ :=
   frequency + (aliasIndex : ℝ) * rate.hz
 

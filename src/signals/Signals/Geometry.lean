@@ -16,11 +16,13 @@ interpretation is constructed here.
 namespace Signals.Geometry
 
 /-- A two-component complex Weyl spinor as algebraic data. -/
+@[blueprint "def:geometry-weylspinor" (title := "geometry: WeylSpinor")]
 structure WeylSpinor where
   first : ℂ
   second : ℂ
 
 /-- The antisymmetric spinor contraction. -/
+@[blueprint "def:geometry-anglebracket" (title := "geometry: angleBracket")]
 def angleBracket (left right : WeylSpinor) : ℂ :=
   left.first * right.second - left.second * right.first
 
@@ -62,6 +64,7 @@ structure OrderedColumns (k n : ℕ) where
   strictlyIncreasing : StrictMono index
 
 /-- A single column is an ordered selection without a vacuous rank assertion. -/
+@[blueprint "def:geometry-orderedcolumns-single" (title := "geometry: OrderedColumns.single")]
 def OrderedColumns.single {n : ℕ} (column : Fin n) : OrderedColumns 1 n :=
   { index := fun _ => column
     strictlyIncreasing := by
@@ -71,6 +74,7 @@ def OrderedColumns.single {n : ℕ} (column : Fin n) : OrderedColumns 1 n :=
       exact False.elim ((lt_irrefl first) before) }
 
 /-- Select two distinct columns in the supplied increasing order. -/
+@[blueprint "def:geometry-orderedcolumns-pair" (title := "geometry: OrderedColumns.pair")]
 def OrderedColumns.pair {n : ℕ} (first second : Fin n) (ordered : first < second) :
     OrderedColumns 2 n :=
   { index := ![first, second]
@@ -79,6 +83,7 @@ def OrderedColumns.pair {n : ℕ} (first second : Fin n) (ordered : first < seco
       fin_cases left <;> fin_cases right <;> simp_all }
 
 /-- Select three distinct columns in the supplied strictly increasing order. -/
+@[blueprint "def:geometry-orderedcolumns-triple" (title := "geometry: OrderedColumns.triple")]
 def OrderedColumns.triple {n : ℕ} (first second third : Fin n)
     (ordered01 : first < second) (ordered12 : second < third) :
     OrderedColumns 3 n :=
@@ -106,6 +111,7 @@ def selectedMinor {k n : ℕ}
   (matrix.submatrix id columns.index).det
 
 /-- The Pluecker coordinate of an ordered column selection. -/
+@[blueprint "def:geometry-grassmannianmatrix-pluckercoordinate" (title := "geometry: GrassmannianMatrix.pluckerCoordinate")]
 def GrassmannianMatrix.pluckerCoordinate
     {k n : ℕ} (grassmannian : GrassmannianMatrix k n)
     (columns : OrderedColumns k n) : ℝ :=
@@ -129,6 +135,7 @@ lemma selectedMinor_basisChange {k n : ℕ} (basis : Matrix (Fin k) (Fin k) ℝ)
   rfl
 
 /-- Change the row representative without quotienting by the basis action. -/
+@[blueprint "def:geometry-grassmannianmatrix-changebasis" (title := "geometry: GrassmannianMatrix.changeBasis")]
 def GrassmannianMatrix.changeBasis {k n : ℕ} (grassmannian : GrassmannianMatrix k n)
     (basis : Matrix (Fin k) (Fin k) ℝ) : GrassmannianMatrix k n :=
   ⟨basis * grassmannian.mat⟩
@@ -152,6 +159,7 @@ lemma GrassmannianMatrix.pluckerRatio_basisChange {k n : ℕ}
   exact mul_div_mul_left _ _ nonsingular
 
 /-- Every ordered maximal minor is strictly positive. -/
+@[blueprint "def:geometry-grassmannianmatrix-haspositiveorderedminors" (title := "geometry: GrassmannianMatrix.hasPositiveOrderedMinors")]
 def GrassmannianMatrix.hasPositiveOrderedMinors
     {k n : ℕ} (grassmannian : GrassmannianMatrix k n) : Prop :=
   ∀ columns : OrderedColumns k n,
@@ -180,6 +188,7 @@ lemma PositiveGrassmannian.pluckerCoordinate_pos
   grassmannian.strictly_positive columns
 
 /-- The linear projection selecting the ordered columns of a row vector. -/
+@[blueprint "def:geometry-orderedcolumns-projection" (title := "geometry: OrderedColumns.projection")]
 def OrderedColumns.projection {k n : ℕ} (columns : OrderedColumns k n) :
     (Fin n → ℝ) →ₗ[ℝ] (Fin k → ℝ) where
   toFun row := row ∘ columns.index
@@ -187,6 +196,7 @@ def OrderedColumns.projection {k n : ℕ} (columns : OrderedColumns k n) :
   map_smul' _ _ := rfl
 
 /-- The selected determinant as an alternating map on the matrix rows. -/
+@[blueprint "def:geometry-pluckeralternating" (title := "geometry: pluckerAlternating")]
 def pluckerAlternating {k n : ℕ} (columns : OrderedColumns k n) :
     AlternatingMap ℝ (Fin n → ℝ) ℝ (Fin k) :=
   Matrix.detRowAlternating.compLinearMap columns.projection
@@ -212,6 +222,7 @@ lemma selectedMinor_eq_zero_of_rows_eq {k n : ℕ}
   (pluckerAlternating columns).map_eq_zero_of_eq matrix equal distinct
 
 /-- All ordered maximal minors are nonnegative, including boundary zeros. -/
+@[blueprint "def:geometry-grassmannianmatrix-hasnonnegativeorderedminors" (title := "geometry: GrassmannianMatrix.hasNonnegativeOrderedMinors")]
 def GrassmannianMatrix.hasNonnegativeOrderedMinors {k n : ℕ}
     (grassmannian : GrassmannianMatrix k n) : Prop :=
   ∀ columns : OrderedColumns k n, 0 ≤ grassmannian.pluckerCoordinate columns
@@ -245,6 +256,7 @@ def PositiveGrassmannian.toNonnegative {k n : ℕ}
     nonzero_minor := ⟨columns, ne_of_gt (grassmannian.strictly_positive columns)⟩ }
 
 /-- Orientation-preserving basis changes preserve positive representatives. -/
+@[blueprint "def:geometry-positivegrassmannian-changebasis" (title := "geometry: PositiveGrassmannian.changeBasis")]
 def PositiveGrassmannian.changeBasis {k n : ℕ} (grassmannian : PositiveGrassmannian k n)
     (basis : Matrix (Fin k) (Fin k) ℝ) (orientation : 0 < basis.det) : PositiveGrassmannian k n :=
   { toGrassmannianMatrix := grassmannian.toGrassmannianMatrix.changeBasis basis
@@ -254,6 +266,7 @@ def PositiveGrassmannian.changeBasis {k n : ℕ} (grassmannian : PositiveGrassma
       exact mul_pos orientation (grassmannian.strictly_positive columns) }
 
 /-- Orientation-preserving changes also preserve boundary zeros and a full-rank witness. -/
+@[blueprint "def:geometry-nonnegativegrassmannian-changebasis" (title := "geometry: NonnegativeGrassmannian.changeBasis")]
 def NonnegativeGrassmannian.changeBasis {k n : ℕ} (grassmannian : NonnegativeGrassmannian k n)
     (basis : Matrix (Fin k) (Fin k) ℝ) (orientation : 0 < basis.det) : NonnegativeGrassmannian k n :=
   { toGrassmannianMatrix := grassmannian.toGrassmannianMatrix.changeBasis basis
@@ -304,6 +317,7 @@ def PositiveGrassmannian.intervalCell (coordinate : ℝ) (lower : 0 < coordinate
 open scoped NNReal
 
 /-- The actual fork boundary row, converted from nonnegative weights to a real representative. -/
+@[blueprint "def:geometry-forkrepresentative" (title := "geometry: forkRepresentative")]
 noncomputable def forkRepresentative (firstWeight secondWeight : ℝ≥0) : GrassmannianMatrix 1 2 :=
   { mat := fun row column =>
       ((Signals.Plabic.WeightedAcyclicNetwork.fork firstWeight secondWeight).boundaryMeasurement
@@ -370,6 +384,7 @@ noncomputable def forkNonnegative (firstWeight secondWeight : ℝ≥0)
         exact_mod_cast secondActive }
 
 /-- The actual two-channel boundary matrix with nonnegative entries converted to real scalars. -/
+@[blueprint "def:geometry-twochannelrepresentative" (title := "geometry: twoChannelRepresentative")]
 noncomputable def twoChannelRepresentative
     (firstFirst firstSecond secondFirst secondSecond : ℝ≥0) : GrassmannianMatrix 2 2 :=
   { mat := fun row column =>
@@ -408,6 +423,7 @@ lemma twoChannelRepresentative_det_pos_iff
   rw [twoChannelRepresentative_det, sub_pos]
 
 /-- The actual shared-hub boundary matrix converted from nonnegative weights to real entries. -/
+@[blueprint "def:geometry-singlehubrepresentative" (title := "geometry: singleHubRepresentative")]
 noncomputable def singleHubRepresentative (firstIn secondIn firstOut secondOut : ℝ≥0) :
     GrassmannianMatrix 2 2 :=
   { mat := fun row column =>
@@ -585,6 +601,7 @@ lemma twoStep_selectedMinor_pairs {middleCount sinkCount : ℕ}
   exact twoStep_minorPairs_sum incoming (outgoing.submatrix id columns.index)
 
 /-- The unrestricted two-row representative computed by the finite two-step product. -/
+@[blueprint "def:geometry-twosteprepresentative" (title := "geometry: twoStepRepresentative")]
 def twoStepRepresentative {middleCount sinkCount : ℕ}
     (incoming : Matrix (Fin 2) (Fin middleCount) ℝ)
     (outgoing : Matrix (Fin middleCount) (Fin sinkCount) ℝ) : GrassmannianMatrix 2 sinkCount :=
@@ -680,6 +697,7 @@ structure FourMomentum where
   mass_shell : energy ^ 2 - px ^ 2 - py ^ 2 - pz ^ 2 = mass ^ 2
 
 /-- The momentum bispinor in a fixed Pauli-matrix convention. -/
+@[blueprint "def:geometry-fourmomentum-bispinor" (title := "geometry: FourMomentum.bispinor")]
 def FourMomentum.bispinor (momentum : FourMomentum) :
     Matrix (Fin 2) (Fin 2) ℂ :=
   fun row column =>
@@ -694,10 +712,12 @@ def FourMomentum.bispinor (momentum : FourMomentum) :
       ((momentum.energy - momentum.pz : ℝ) : ℂ)
 
 /-- The two-component coordinate function used in a spinor outer product. -/
+@[blueprint "def:geometry-weylspinor-component" (title := "geometry: WeylSpinor.component")]
 def WeylSpinor.component (spinor : WeylSpinor) (index : Fin 2) : ℂ :=
   if index = 0 then spinor.first else spinor.second
 
 /-- Construct a Weyl spinor from its two complex components. -/
+@[blueprint "def:geometry-weylspinor-ofcomponents" (title := "geometry: WeylSpinor.ofComponents")]
 def WeylSpinor.ofComponents (components : Fin 2 → ℂ) : WeylSpinor :=
   ⟨components 0, components 1⟩
 
@@ -808,6 +828,7 @@ lemma Twistor.translate_incident_iff (twistor : Twistor) (position offset : Spac
   · exact twistor.translate_incident position offset
 
 /-- A finite sum of two rank-one spinor products. -/
+@[blueprint "def:geometry-massivespinorproduct" (title := "geometry: massiveSpinorProduct")]
 def massiveSpinorProduct
     (left right : Fin 2 → WeylSpinor) : Matrix (Fin 2) (Fin 2) ℂ :=
   fun row column =>
@@ -834,6 +855,7 @@ lemma FourMomentum.mass_shell_holds (momentum : FourMomentum) :
 abbrev Matrix2x4 := Matrix (Fin 2) (Fin 4) ℝ
 
 /-- The determinant of the two columns selected by `left` and `right`. -/
+@[blueprint "def:geometry-minor" (title := "geometry: minor")]
 def minor (matrix : Matrix2x4) (left right : Fin 4) : ℝ :=
   matrix 0 left * matrix 1 right - matrix 0 right * matrix 1 left
 
@@ -1399,12 +1421,14 @@ lemma orbitalBivector_translate (position offset momentum : FourVector) :
   ring
 
 /-- Momentum and an antisymmetric angular-momentum tensor as algebraic data. -/
+@[blueprint "def:geometry-angularmomentumstate" (title := "geometry: AngularMomentumState")]
 structure AngularMomentumState where
   momentum : FourVector
   angularMomentum : Matrix (Fin 4) (Fin 4) ℝ
   antisymmetric : ∀ row column, angularMomentum row column = -angularMomentum column row
 
 /-- Coordinate translation adds `offset wedge momentum` while preserving momentum. -/
+@[blueprint "def:geometry-angularmomentumstate-translate" (title := "geometry: AngularMomentumState.translate")]
 def AngularMomentumState.translate (state : AngularMomentumState) (offset : FourVector) :
     AngularMomentumState :=
   { momentum := state.momentum

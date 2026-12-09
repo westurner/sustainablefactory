@@ -16,6 +16,7 @@ namespace Signals.SatoGrassmannian.AdelicRenormalization
 open Complex BigOperators
 
 /-- Order-3 Weierstrass–Carleman primary factor `E₃(z) = (1 + z) exp(-z + ½ z²)`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-weierstrasse3" (title := "satograssmannian-adelicrenormalization: weierstrassE3")]
 noncomputable def weierstrassE3 (z : ℂ) : ℂ :=
   ((1 : ℂ) + z) * Complex.exp (-z + (1 / 2 : ℂ) * z ^ 2)
 

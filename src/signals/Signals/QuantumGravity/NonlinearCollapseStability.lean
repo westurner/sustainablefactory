@@ -27,6 +27,7 @@ namespace Signals.QuantumGravity.NonlinearCollapseStability
 noncomputable section
 
 /-- Backreacted internal Misner–Sharp mass `m_int(v) = m₀ exp(κ₋ v) + E_back(v)`. -/
+@[blueprint "def:quantumgravity-nonlinearcollapsestability-backreactedinternalmass" (title := "quantumgravity-nonlinearcollapsestability: backreactedInternalMass")]
 def backreactedInternalMass (m0 kappaMinus : ℝ) (eBack : ℝ → ℝ) (v : ℝ) : ℝ :=
   m0 * Real.exp (kappaMinus * v) + eBack v
 
@@ -75,6 +76,7 @@ theorem triple_root_backreacted_mass_globally_bounded
   exact ⟨by linarith [hNonneg v hv], by linarith [hBound v hv]⟩
 
 /-- Exterior Bondi mass `M_Bondi(v) = M₀ - E_rad(v)` after radiating quadrupole GW energy `E_rad(v)`. -/
+@[blueprint "def:quantumgravity-nonlinearcollapsestability-bondiexteriormass" (title := "quantumgravity-nonlinearcollapsestability: bondiExteriorMass")]
 def bondiExteriorMass (M0 : ℝ) (eRad : ℝ → ℝ) (v : ℝ) : ℝ :=
   M0 - eRad v
 

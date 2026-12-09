@@ -414,6 +414,7 @@ theorem detFr_rankOne_nilpotent_eq_one {P : PolarizedHilbertSpace ℂ H}
 
 /-- Block lower-triangular perturbation of `I` supported on `span {e₀, e₁} → H₊`:
 `L(a, b, c, d, b₀, b₁) x = x + ⟨e₀, x⟩ ((a-1)e₀ + c e₁ + b₀) + ⟨e₁, x⟩ (b e₀ + (d-1)e₁ + b₁)`. -/
+@[blueprint "def:satograssmannian-segalwilsongr24-blocklower2" (title := "satograssmannian-segalwilsongr24: blockLower2")]
 noncomputable def blockLower2 {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis ℕ ℂ P.HPlus)
     (a b c d : ℂ) (b₀ b₁ : P.HPlus) : P.HPlus →L[ℂ] P.HPlus :=
   ContinuousLinearMap.id ℂ P.HPlus +
@@ -681,6 +682,7 @@ end BlockLowerTriangularDet
 section CircleSegalWilsonReduction
 
 /-- Orthonormal basis `{ e_{-(n+1)} | n ∈ ℕ }` of `H₋ ≤ L²(S¹)`. -/
+@[blueprint "def:satograssmannian-segalwilsongr24-hardyminusbasis" (title := "satograssmannian-segalwilsongr24: hardyMinusBasis")]
 noncomputable def hardyMinusBasis : HilbertBasis ℕ ℂ hardyPolarization.HMinus := by
   let v : ℕ → hardyPolarization.HMinus := fun n =>
     ⟨eBasis (-(n : ℤ) - 1), by
@@ -773,6 +775,7 @@ lemma kpFlow3_mem_gl2 (t₁ t₂ t₃ : ℂ) :
   exact exp_mem_gl2ResAlg hardyPolarization hardyPlusBasis hardyMinusBasis hgen_mem
 
 /-- The 3-time KP flow `g(t₁, t₂, t₃) = exp(t₁ S + t₂ S² + t₃ S³)` lies in `GL_(2)⁰(L²(S¹))`. -/
+@[blueprint "def:satograssmannian-segalwilsongr24-kpflow3gl2" (title := "satograssmannian-segalwilsongr24: kpFlow3GL2")]
 noncomputable def kpFlow3GL2 (t₁ t₂ t₃ : ℂ) :
     GL2Res0 hardyPolarization hardyPlusBasis hardyMinusBasis :=
   ⟨⟨(kpFlow (kpTime3 t₁ t₂ t₃)).1, kpFlow3_mem_gl2 t₁ t₂ t₃⟩,
@@ -780,6 +783,7 @@ noncomputable def kpFlow3GL2 (t₁ t₂ t₃ : ℂ) :
 
 /-- Big-cell graph operator `T_U : H₊ →L[ℂ] H₋` for a frame `(v, w)` with `p₂₃ ≠ 0`:
 `T_U(e₀) = (p₀₃/p₂₃) e₋₂ + (p₁₃/p₂₃) e₋₁`, `T_U(e₁) = -(p₀₂/p₂₃) e₋₂ - (p₁₂/p₂₃) e₋₁`. -/
+@[blueprint "def:satograssmannian-segalwilsongr24-gr24graphop" (title := "satograssmannian-segalwilsongr24: gr24GraphOp")]
 noncomputable def gr24GraphOp (v w : C4) :
     hardyPolarization.HPlus →L[ℂ] hardyPolarization.HMinus :=
   let p23 := pluckerCoord v w 2 3
@@ -966,6 +970,7 @@ private lemma segalWilson_gr24_det_poly
   linear_combination (-72 * t₁ ^ 4 - 864 * t₂ ^ 2 + 864 * t₁ * t₃) * hQ
 
 /-- Invertible upper-left block `g(t)₊₊ : H₊ ≃L[ℂ] H₊` for the 3-time KP flow. -/
+@[blueprint "def:satograssmannian-segalwilsongr24-kpflow3plusequiv" (title := "satograssmannian-segalwilsongr24: kpFlow3PlusEquiv")]
 noncomputable def kpFlow3PlusEquiv (t₁ t₂ t₃ : ℂ) :
     hardyPolarization.HPlus ≃L[ℂ] hardyPolarization.HPlus :=
   let t := kpTime3 t₁ t₂ t₃

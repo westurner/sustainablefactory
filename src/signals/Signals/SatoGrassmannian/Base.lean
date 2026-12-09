@@ -25,12 +25,14 @@ variable {E F G : Type*}
 
 /-- A bounded linear operator is Fredholm if its kernel and cokernel are
 finite-dimensional and its range is closed. -/
+@[blueprint "def:satograssmannian-base-isfredholm" (title := "satograssmannian-base: IsFredholm")]
 structure IsFredholm (T : E →L[𝕜] F) : Prop where
   finDimKer : FiniteDimensional 𝕜 (LinearMap.ker T.toLinearMap)
   finDimCoker : FiniteDimensional 𝕜 (F ⧸ LinearMap.range T.toLinearMap)
   closedRange : IsClosed (LinearMap.range T.toLinearMap : Set F)
 
 /-- The Fredholm index `dim(ker T) - dim(coker T) ∈ ℤ`. -/
+@[blueprint "def:satograssmannian-base-fredholmindex" (title := "satograssmannian-base: fredholmIndex")]
 noncomputable def fredholmIndex (T : E →L[𝕜] F) : ℤ :=
   (Module.finrank 𝕜 (LinearMap.ker T.toLinearMap) : ℤ) -
     (Module.finrank 𝕜 (F ⧸ LinearMap.range T.toLinearMap) : ℤ)
@@ -351,6 +353,7 @@ end FredholmTheory
 /-! ## Section 3: Polarized Hilbert Space & Restricted General Linear Group `GL_res(H)` -/
 
 /-- A complex Hilbert space equipped with an orthogonal polarization `H = H₊ ⊕ H₋`. -/
+@[blueprint "def:satograssmannian-base-polarizedhilbertspace" (title := "satograssmannian-base: PolarizedHilbertSpace")]
 structure PolarizedHilbertSpace (𝕜 : Type*) [RCLike 𝕜] (H : Type u)
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] where
   HPlus : Submodule 𝕜 H
@@ -370,23 +373,29 @@ variable {𝕜 : Type*} [RCLike 𝕜] {H : Type u}
 noncomputable def PPlus (P : PolarizedHilbertSpace 𝕜 H) : H →L[𝕜] H :=
   P.HPlus.subtypeL.comp P.HPlus.orthogonalProjectionOnto
 
+@[blueprint "def:satograssmannian-base-pminus" (title := "satograssmannian-base: PMinus")]
 noncomputable def PMinus (P : PolarizedHilbertSpace 𝕜 H) : H →L[𝕜] H :=
   P.HMinus.subtypeL.comp P.HMinus.orthogonalProjectionOnto
 
 /-- The polarization involution `J = P₊ - P₋`. -/
+@[blueprint "def:satograssmannian-base-polarizationj" (title := "satograssmannian-base: polarizationJ")]
 noncomputable def polarizationJ (P : PolarizedHilbertSpace 𝕜 H) : H →L[𝕜] H :=
   PPlus P - PMinus P
 
 /-- The 2×2 block components of `A : H →L[𝕜] H` relative to `H = H₊ ⊕ H₋`. -/
+@[blueprint "def:satograssmannian-base-blockpp" (title := "satograssmannian-base: blockPP")]
 noncomputable def blockPP (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) : P.HPlus →L[𝕜] P.HPlus :=
   P.HPlus.orthogonalProjectionOnto.comp (A.comp P.HPlus.subtypeL)
 
+@[blueprint "def:satograssmannian-base-blockpm" (title := "satograssmannian-base: blockPM")]
 noncomputable def blockPM (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) : P.HMinus →L[𝕜] P.HPlus :=
   P.HPlus.orthogonalProjectionOnto.comp (A.comp P.HMinus.subtypeL)
 
+@[blueprint "def:satograssmannian-base-blockmp" (title := "satograssmannian-base: blockMP")]
 noncomputable def blockMP (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) : P.HPlus →L[𝕜] P.HMinus :=
   P.HMinus.orthogonalProjectionOnto.comp (A.comp P.HPlus.subtypeL)
 
+@[blueprint "def:satograssmannian-base-blockmm" (title := "satograssmannian-base: blockMM")]
 noncomputable def blockMM (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) : P.HMinus →L[𝕜] P.HMinus :=
   P.HMinus.orthogonalProjectionOnto.comp (A.comp P.HMinus.subtypeL)
 
@@ -514,6 +523,7 @@ theorem isCompact_commutator_J_iff (P : PolarizedHilbertSpace 𝕜 H) (A : H →
     exact (h1.sub h2).smul (2 : 𝕜)
 
 /-- **Theorem 4:** The restricted general linear group `GL_res(H)` as a subgroup of `GL(H)`. -/
+@[blueprint "def:satograssmannian-base-glres" (title := "satograssmannian-base: GLRes")]
 noncomputable def GLRes (P : PolarizedHilbertSpace 𝕜 H) : Subgroup (H ≃L[𝕜] H) where
   carrier := { g |
     IsCompactOperator ((blockPM P (g : H →L[𝕜] H) : P.HMinus →L[𝕜] P.HPlus) : P.HMinus → P.HPlus) ∧
@@ -601,6 +611,7 @@ theorem blockPP_isFredholm [CompactFredholmTheory.{u} 𝕜]
     exact (g.2.1.comp_clm (blockMP P (g.1.symm : H →L[𝕜] H))).neg
 
 /-- The Fredholm index invariant `g ↦ ind(g₊₊) ∈ ℤ` on `GL_res(H)`. -/
+@[blueprint "def:satograssmannian-base-glresindex" (title := "satograssmannian-base: glResIndex")]
 noncomputable def glResIndex (P : PolarizedHilbertSpace 𝕜 H) (g : GLRes P) : ℤ :=
   fredholmIndex (blockPP P (g.1 : H →L[𝕜] H))
 
@@ -633,19 +644,23 @@ noncomputable def projPlus (P : PolarizedHilbertSpace 𝕜 H) (W : Submodule �
     W →L[𝕜] P.HPlus :=
   P.HPlus.orthogonalProjectionOnto.comp W.subtypeL
 
+@[blueprint "def:satograssmannian-base-projminus" (title := "satograssmannian-base: projMinus")]
 noncomputable def projMinus (P : PolarizedHilbertSpace 𝕜 H) (W : Submodule 𝕜 H) :
     W →L[𝕜] P.HMinus :=
   P.HMinus.orthogonalProjectionOnto.comp W.subtypeL
 
 /-- Membership predicate for the Sato (restricted) Grassmannian `Gr_res(H)`. -/
+@[blueprint "def:satograssmannian-base-memsatograssmannian" (title := "satograssmannian-base: MemSatoGrassmannian")]
 def MemSatoGrassmannian (P : PolarizedHilbertSpace 𝕜 H) (W : Submodule 𝕜 H) : Prop :=
   IsClosed (W : Set H) ∧ IsFredholm (projPlus P W) ∧ IsCompactOperator (projMinus P W)
 
 /-- The Sato Grassmannian `Gr_res(H)` as a subtype of closed subspaces of `H`. -/
+@[blueprint "def:satograssmannian-base-satogr" (title := "satograssmannian-base: SatoGr")]
 def SatoGr (P : PolarizedHilbertSpace 𝕜 H) :=
   { W : Submodule 𝕜 H // MemSatoGrassmannian P W }
 
 /-- The virtual dimension (Fredholm index of `p₊`) of a point `W ∈ Gr_res(H)`. -/
+@[blueprint "def:satograssmannian-base-virtualdim" (title := "satograssmannian-base: virtualDim")]
 noncomputable def virtualDim {P : PolarizedHilbertSpace 𝕜 H} (W : SatoGr P) : ℤ :=
   fredholmIndex (projPlus P W.1)
 
@@ -672,6 +687,7 @@ theorem basepoint_mem (P : PolarizedHilbertSpace 𝕜 H) :
     exact isCompactOperator_zero
 
 /-- The canonical basepoint `H₊` packaged as an element of `SatoGr P`. -/
+@[blueprint "def:satograssmannian-base-basepoint" (title := "satograssmannian-base: basepoint")]
 def basepoint (P : PolarizedHilbertSpace 𝕜 H) : SatoGr P :=
   ⟨P.HPlus, basepoint_mem P⟩
 
@@ -684,11 +700,13 @@ theorem virtualDim_basepoint (P : PolarizedHilbertSpace 𝕜 H) :
   exact fredholmIndex_of_equiv (ContinuousLinearEquiv.refl 𝕜 P.HPlus)
 
 /-- The graph map `Φ_T : H₊ →L[𝕜] H` sending `x ↦ x + T x`. -/
+@[blueprint "def:satograssmannian-base-graphmap" (title := "satograssmannian-base: graphMap")]
 noncomputable def graphMap (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) :
     P.HPlus →L[𝕜] H :=
   P.HPlus.subtypeL + P.HMinus.subtypeL.comp T
 
 /-- The graph subspace `Γ(T) = { x + T x | x ∈ H₊ } ≤ H`. -/
+@[blueprint "def:satograssmannian-base-graphsubspace" (title := "satograssmannian-base: graphSubspace")]
 noncomputable def graphSubspace (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) :
     Submodule 𝕜 H :=
   LinearMap.range (graphMap P T).toLinearMap
@@ -708,6 +726,7 @@ lemma projMinus_graphMap (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[�
     Submodule.orthogonalProjectionOnto_mem_subspace_eq_self (T x), zero_add]
 
 /-- On the graph subspace `Γ(T)`, `p₊ : Γ(T) ≃L[𝕜] H₊` is a topological isomorphism. -/
+@[blueprint "def:satograssmannian-base-graphprojplusequiv" (title := "satograssmannian-base: graphProjPlusEquiv")]
 noncomputable def graphProjPlusEquiv (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) :
     graphSubspace P T ≃L[𝕜] P.HPlus where
   toLinearEquiv :=
@@ -759,6 +778,7 @@ theorem graphSubspace_mem_bigCell (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlu
 end GroupAction
 
 /-- The topological isomorphism `W ≃L[𝕜] g(W)` obtained by restricting `g : H ≃L[𝕜] H`. -/
+@[blueprint "def:satograssmannian-base-restrictequiv" (title := "satograssmannian-base: restrictEquiv")]
 noncomputable def restrictEquiv {𝕜 : Type*} [RCLike 𝕜] {H : Type u}
     [NormedAddCommGroup H] [NormedSpace 𝕜 H]
     (g : H ≃L[𝕜] H) (W : Submodule 𝕜 H) :

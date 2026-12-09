@@ -17,6 +17,7 @@ See also `Signals.Lasers`
 -/
 
 /-- Modeled SASER source families. -/
+@[blueprint "def:saser-saserkind" (title := "saser: SaserKind")]
 inductive SaserKind
   | polaritonVortexRing
   | phononCavity
@@ -24,6 +25,7 @@ inductive SaserKind
   deriving DecidableEq, Repr
 
 /-- Evidence boundary for a SASER model. -/
+@[blueprint "def:saser-saserstatus" (title := "saser: SaserStatus")]
 inductive SaserStatus
   | modeledOnly
   | calibrationRequired
@@ -31,11 +33,13 @@ inductive SaserStatus
   deriving DecidableEq, Repr
 
 /-- Planck action used by the normalized vortex-ring impulse model. -/
+@[blueprint "def:saser-planckaction" (title := "saser: PlanckAction")]
 structure PlanckAction where
   jouleSeconds : ℝ
   jouleSeconds_nonnegative : 0 ≤ jouleSeconds
 
 /-- Parameters for the modeled vortex-ring SASER relation. -/
+@[blueprint "def:saser-vortexringparameters" (title := "saser: VortexRingParameters")]
 structure VortexRingParameters where
   numberDensity : ℝ
   numberDensity_nonnegative : 0 ≤ numberDensity
@@ -46,12 +50,14 @@ structure VortexRingParameters where
   emissionRate_nonnegative : 0 ≤ emissionRate.hz
 
 /-- Momentum assigned to one emitted vortex ring in the normalized model. -/
+@[blueprint "def:saser-vortexringparameters-ringimpulse" (title := "saser: VortexRingParameters.ringImpulse")]
 noncomputable def VortexRingParameters.ringImpulse
     (parameters : VortexRingParameters) : ℝ :=
   Real.pi * parameters.numberDensity * parameters.planckAction.jouleSeconds *
     parameters.ringRadius.meters ^ 2
 
 /-- Thrust assigned to a steady vortex-ring emission rate. -/
+@[blueprint "def:saser-vortexringparameters-thrust" (title := "saser: VortexRingParameters.thrust")]
 noncomputable def VortexRingParameters.thrust
     (parameters : VortexRingParameters) : ℝ :=
   parameters.emissionRate.hz * parameters.ringImpulse
@@ -81,6 +87,7 @@ lemma VortexRingParameters.thrust_nonnegative
     parameters.ringImpulse_nonnegative
 
 /-- A complete, evidence-labeled SASER profile. -/
+@[blueprint "def:saser-profile" (title := "saser: Profile")]
 structure Profile where
   kind : SaserKind
   status : SaserStatus

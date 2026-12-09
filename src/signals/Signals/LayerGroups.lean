@@ -20,6 +20,7 @@ symmetry orders with electronic transport or QAHE claims.
 
 /-- Exact `2 × 2` integer in-plane matrix plus out-of-plane sign `rz ∈ {-1, 1}`
 and half-integer in-plane translation `(tu, tv)` modulo 2 (representing `tu/2, tv/2 mod 1`). -/
+@[blueprint "def:layergroups-layerop" (title := "layergroups: LayerOp")]
 structure LayerOp where
   a00 : ℤ
   a01 : ℤ
@@ -31,10 +32,12 @@ structure LayerOp where
   deriving DecidableEq, Repr
 
 /-- Identity operation `(I_2, +1, (0, 0))`. -/
+@[blueprint "def:layergroups-layerop-id" (title := "layergroups: LayerOp.id")]
 def LayerOp.id : LayerOp :=
   { a00 := 1, a01 := 0, a10 := 0, a11 := 1, rz := 1, tu := 0, tv := 0 }
 
 /-- Exact composition `(R₁, t₁) ∘ (R₂, t₂) = (R₁ R₂, R₁ t₂ + t₁ mod 2)` in the 2D lattice quotient. -/
+@[blueprint "def:layergroups-layerop-comp" (title := "layergroups: LayerOp.comp")]
 def LayerOp.comp (g h : LayerOp) : LayerOp :=
   { a00 := g.a00 * h.a00 + g.a01 * h.a10
     a01 := g.a00 * h.a01 + g.a01 * h.a11
@@ -45,10 +48,12 @@ def LayerOp.comp (g h : LayerOp) : LayerOp :=
     tv := (g.a10 : ZMod 2) * h.tu + (g.a11 : ZMod 2) * h.tv + g.tv }
 
 /-- In-plane matrix determinant `a00 * a11 - a01 * a10`. -/
+@[blueprint "def:layergroups-layerop-det2" (title := "layergroups: LayerOp.det2")]
 def LayerOp.det2 (g : LayerOp) : ℤ :=
   g.a00 * g.a11 - g.a01 * g.a10
 
 /-- Full 3D point-group determinant `det2 * rz`. -/
+@[blueprint "def:layergroups-layerop-det3" (title := "layergroups: LayerOp.det3")]
 def LayerOp.det3 (g : LayerOp) : ℤ :=
   g.det2 * g.rz
 
@@ -84,17 +89,29 @@ theorem LayerOp.det3_comp (g h : LayerOp) :
   ring
 
 /-- Canonical generators used across the 80 International Tables Vol. E layer groups. -/
+@[blueprint "def:layergroups-opc2z" (title := "layergroups: opC2z")]
 def opC2z : LayerOp := ⟨-1, 0, 0, -1, 1, 0, 0⟩
+@[blueprint "def:layergroups-opmz" (title := "layergroups: opMz")]
 def opMz : LayerOp := ⟨1, 0, 0, 1, -1, 0, 0⟩
+@[blueprint "def:layergroups-opaz" (title := "layergroups: opAz")]
 def opAz : LayerOp := ⟨1, 0, 0, 1, -1, 1, 0⟩
+@[blueprint "def:layergroups-opc2x" (title := "layergroups: opC2x")]
 def opC2x : LayerOp := ⟨1, 0, 0, -1, -1, 0, 0⟩
+@[blueprint "def:layergroups-opc2y" (title := "layergroups: opC2y")]
 def opC2y : LayerOp := ⟨-1, 0, 0, 1, -1, 0, 0⟩
+@[blueprint "def:layergroups-opmx" (title := "layergroups: opMx")]
 def opMx : LayerOp := ⟨-1, 0, 0, 1, 1, 0, 0⟩
+@[blueprint "def:layergroups-opmy" (title := "layergroups: opMy")]
 def opMy : LayerOp := ⟨1, 0, 0, -1, 1, 0, 0⟩
+@[blueprint "def:layergroups-opc4z" (title := "layergroups: opC4z")]
 def opC4z : LayerOp := ⟨0, -1, 1, 0, 1, 0, 0⟩
+@[blueprint "def:layergroups-opc6zhex" (title := "layergroups: opC6zHex")]
 def opC6zHex : LayerOp := ⟨1, -1, 1, 0, 1, 0, 0⟩
+@[blueprint "def:layergroups-opc3zhex" (title := "layergroups: opC3zHex")]
 def opC3zHex : LayerOp := ⟨0, -1, 1, -1, 1, 0, 0⟩
+@[blueprint "def:layergroups-opm110hex" (title := "layergroups: opM110Hex")]
 def opM110Hex : LayerOp := ⟨0, 1, 1, 0, 1, 0, 0⟩
+@[blueprint "def:layergroups-opm1m10hex" (title := "layergroups: opM1m10Hex")]
 def opM1m10Hex : LayerOp := ⟨0, -1, -1, 0, 1, 0, 0⟩
 
 /-- Exact algebraic order check figures for representative International Tables Vol. E generators:

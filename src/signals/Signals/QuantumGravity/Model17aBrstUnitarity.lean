@@ -36,6 +36,7 @@ open scoped InnerProductSpace
 
 /-- Symmetric nilpotent BRST charge on a complex inner-product state space `V`
 (modeling Kugo–Ojima BRST cohomology `ker Q / im Q`). -/
+@[blueprint "def:quantumgravity-model17abrstunitarity-brstcharge" (title := "quantumgravity-model17abrstunitarity: BrstCharge")]
 structure BrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] where
   Q : V →ₗ[ℂ] V
   nilpotent : ∀ v : V, Q (Q v) = 0
@@ -75,6 +76,7 @@ theorem brst_physical_inner_gauge_invariant
 On a state space with indefinite metric operator `η` (modeling Minkowski/ghost-pair
 indefinite inner product `⟪u, η v⟫_ℂ`), a nilpotent `η`-symmetric BRST charge `Q`
 supports **nonzero** null BRST-exact states `Q χ ≠ 0` with `⟪Q χ, η (Q χ)⟫_ℂ = 0`. -/
+@[blueprint "def:quantumgravity-model17abrstunitarity-kreinbrstcharge" (title := "quantumgravity-model17abrstunitarity: KreinBrstCharge")]
 structure KreinBrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] where
   Q : V →ₗ[ℂ] V
   η : V →ₗ[ℂ] V

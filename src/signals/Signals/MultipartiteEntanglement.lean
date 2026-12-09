@@ -33,15 +33,18 @@ thermometry, and closed-loop hardware reset accounting remain isolated in
 `Signals.Pending.MultipartiteEntropySiphoningPendingBoundary`. -/
 
 /-- Coffman–Kundu–Wootters (2000) residual 3-tangle $\tau_3 = \tau_{A|BC} - \mathcal{C}_{AB}^2 - \mathcal{C}_{AC}^2$. -/
+@[blueprint "def:multipartiteentanglement-ckwthreetangle" (title := "multipartiteentanglement: ckwThreeTangle")]
 def ckwThreeTangle (tauA_BC cAB_sq cAC_sq : ℝ) : ℝ :=
   tauA_BC - cAB_sq - cAC_sq
 
 /-- Multipartite $\mathrm{ER}=\mathrm{EPR}$ shared wormhole throat area $A_{\mathrm{ER}} = 4 \ell_P^2 S_{\max} \tau$. -/
+@[blueprint "def:multipartiteentanglement-multipartitewormholethroatarea" (title := "multipartiteentanglement: multipartiteWormholeThroatArea")]
 def multipartiteWormholeThroatArea (lPSq sMax tangle : ℝ) : ℝ :=
   4 * lPSq * sMax * tangle
 
 /-- Closed-loop total thermodynamic heat for conditional Landauer erasure followed by
 observer-memory reset: $Q_{\mathrm{closed}} = Q_{\mathrm{local}}(F) + Q_{\mathrm{reset}}$. -/
+@[blueprint "def:multipartiteentanglement-closedloopentropysiphoningheat" (title := "multipartiteentanglement: closedLoopEntropySiphoningHeat")]
 def closedLoopEntropySiphoningHeat (kBT_ln2 fidelity qReset : ℝ) : ℝ :=
   delRioConditionalLandauerHeat kBT_ln2 fidelity + qReset
 
@@ -185,20 +188,26 @@ theorem gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities
 /-! ## Section 3: Peer-Reviewed Literature Check Figures (`MPE-08` – `MPE-10`) -/
 
 /-- Mermin (1990, *PRL* 65:1838) 3-qubit classical LHV bound ($2$) vs. GHZ value ($4$). -/
+@[blueprint "def:multipartiteentanglement-mermin3localbound" (title := "multipartiteentanglement: mermin3LocalBound")]
 def mermin3LocalBound : ℝ := 2
+@[blueprint "def:multipartiteentanglement-mermin3ghzvalue" (title := "multipartiteentanglement: mermin3GhzValue")]
 def mermin3GhzValue : ℝ := 4
 
 /-- Svetlichny (1987, *PRD* 35:3066) 3-qubit biseparable bound ($4$) vs. GHZ value ($4\sqrt{2}$). -/
+@[blueprint "def:multipartiteentanglement-svetlichny3biseparablebound" (title := "multipartiteentanglement: svetlichny3BiseparableBound")]
 def svetlichny3BiseparableBound : ℝ := 4
+@[blueprint "def:multipartiteentanglement-svetlichny3ghzvalue" (title := "multipartiteentanglement: svetlichny3GhzValue")]
 def svetlichny3GhzValue : ℝ := 4 * Real.sqrt 2
 
 /-- Maldacena–Shenker–Stanford (2016, *JHEP* 08:106) quantum chaos Lyapunov bound $2\pi / \beta$. -/
+@[blueprint "def:multipartiteentanglement-msschaoslyapunovbound" (title := "multipartiteentanglement: mssChaosLyapunovBound")]
 def mssChaosLyapunovBound (beta : ℝ) : ℝ :=
   2 * Real.pi / beta
 
 /-- Net local conditional erasure heat including realistic parasitic dispersive probe absorption
 or photon-loss heating $Q_{\mathrm{parasitic}} \ge 0$:
 $Q_{\mathrm{net,local}} = k_B T \ln 2 \cdot (1 - 2F) + Q_{\mathrm{parasitic}}$. -/
+@[blueprint "def:multipartiteentanglement-netlocalerasureheatwithparasitic" (title := "multipartiteentanglement: netLocalErasureHeatWithParasitic")]
 def netLocalErasureHeatWithParasitic (kBT_ln2 fidelity qParasitic : ℝ) : ℝ :=
   delRioConditionalLandauerHeat kBT_ln2 fidelity + qParasitic
 

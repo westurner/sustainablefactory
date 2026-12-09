@@ -16,6 +16,7 @@ an optical evaluation operation.
 -/
 
 /-- Coefficient of dt on the oriented interval (0,1). -/
+@[blueprint "def:canonicalforms-intervalcoefficient" (title := "canonicalforms: intervalCoefficient")]
 noncomputable def intervalCoefficient (coordinate : ℝ) : ℝ :=
   1 / (coordinate * (1 - coordinate))
 
@@ -120,6 +121,7 @@ lemma intervalCoefficient_continuousAt (coordinate : ℝ) (left : coordinate ≠
 abbrev Plane := Fin 2 → ℝ
 
 /-- Coefficient of dx wedge dy on x>0, y>0, x+y<1. -/
+@[blueprint "def:canonicalforms-trianglecoefficient" (title := "canonicalforms: triangleCoefficient")]
 noncomputable def triangleCoefficient (point : Plane) : ℝ :=
   1 / (point 0 * point 1 * (1 - point 0 - point 1))
 
@@ -239,6 +241,7 @@ lemma triangle_residue_diagonal (coordinate : ℝ) (lower : 0 < coordinate) (upp
     simpa using triangle_diagonal_regularization coordinate normal distinct)
 
 /-- The unit square coefficient, whose only affine poles are its four boundary lines. -/
+@[blueprint "def:canonicalforms-squarecoefficient" (title := "canonicalforms: squareCoefficient")]
 noncomputable def squareCoefficient (point : Plane) : ℝ :=
   1 / (point 0 * point 1 * (1 - point 0) * (1 - point 1))
 
@@ -251,10 +254,12 @@ noncomputable def squareForm (point : Plane) : AlternatingMap ℝ Plane ℝ (Fin
   squareCoefficient point • Matrix.detRowAlternating
 
 /-- Affine pullback coefficient for the lower triangle, with unit positive Jacobian. -/
+@[blueprint "def:canonicalforms-lowertrianglecoefficient" (title := "canonicalforms: lowerTriangleCoefficient")]
 noncomputable def lowerTriangleCoefficient (point : Plane) : ℝ :=
   triangleCoefficient ![point 0 - point 1, point 1]
 
 /-- Affine pullback coefficient for the upper triangle, with unit positive Jacobian. -/
+@[blueprint "def:canonicalforms-uppertrianglecoefficient" (title := "canonicalforms: upperTriangleCoefficient")]
 noncomputable def upperTriangleCoefficient (point : Plane) : ℝ :=
   triangleCoefficient ![point 0, point 1 - point 0]
 

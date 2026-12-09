@@ -51,6 +51,7 @@ variable {ιP ιM : Type*} {H : Type*}
 
 /-- Isochronous arrival time `T_arr = π / (2 * ω)` for a quantum tautochrone
 potential of angular frequency `ω > 0`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-tautochronearrivaltime" (title := "satograssmannian-metaplectictautochrone: tautochroneArrivalTime")]
 noncomputable def tautochroneArrivalTime (ω : ℝ) : ℝ :=
   Real.pi / (2 * ω)
 
@@ -69,6 +70,7 @@ theorem tautochrone_focal_phase_eq_neg_I {ω : ℝ} (hω : ω ≠ 0) :
 
 /-- A finite-rank tautochrone confining generator `K ∈ gl_(2)(H)` whose
 commutator with the polarization `J` is Hilbert–Schmidt. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-tautochronegenerator" (title := "satograssmannian-metaplectictautochrone: TautochroneGenerator")]
 structure TautochroneGenerator (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) where
   op : H →L[ℂ] H
@@ -78,6 +80,7 @@ structure TautochroneGenerator (P : PolarizedHilbertSpace ℂ H)
 
 /-- The metaplectic tautochrone propagator `U_taut(t) = exp (-i t K)` stays
 inside the restricted loop algebra `gl_(2)(H)` for all evolution times `t`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-tautochronegenerator-propagator" (title := "satograssmannian-metaplectictautochrone: TautochroneGenerator.propagator")]
 noncomputable def TautochroneGenerator.propagator
     {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
@@ -114,11 +117,13 @@ section QuarticCompensation
 /-- First-order perturbed transverse frequency
 `ω_eff(E) = ω * (1 + (3/2) * α₄ * m_x*² * E + (3 * lam4 / (m_x*² * ω⁴)) * E)`
 combining band non-parabolicity `α₄ p_x⁴` and potential trim `lam4 x⁴`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-semidiracperturbedfreq" (title := "satograssmannian-metaplectictautochrone: semiDiracPerturbedFreq")]
 noncomputable def semiDiracPerturbedFreq (ω m_x α₄ lam4 E : ℝ) : ℝ :=
   ω * (1 + ((3 / 2) * α₄ * m_x ^ 2 + (3 * lam4) / (m_x ^ 2 * ω ^ 4)) * E)
 
 /-- Exact quartic anharmonic trim coefficient `lam4 = -(1/2) * α₄ * m_x*⁴ * ω⁴`
 imprinted by the 532 nm LCS strain profile. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-quartictrimcoeff" (title := "satograssmannian-metaplectictautochrone: quarticTrimCoeff")]
 noncomputable def quarticTrimCoeff (ω m_x α₄ : ℝ) : ℝ :=
   -(1 / 2) * α₄ * m_x ^ 4 * ω ^ 4
 
@@ -154,12 +159,14 @@ section Co2CarbonateZ6Xpm
 
 /-- XPM π-phase interaction length `L_CPHASE(lam, n₂, I) = lam / (2 * n₂ * I)`,
 matching `Signals.SolitonBus.co2CarbonateChi3CphaseLength`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-cphaselength" (title := "satograssmannian-metaplectictautochrone: cphaseLength")]
 noncomputable def cphaseLength (lam n₂ I_ctrl : ℝ) : ℝ :=
   lam / (2 * n₂ * I_ctrl)
 
 /-- Optical control intensity/power `I_ctrl(lam, n₂, L, q) = (q * lam) / (6 * n₂ * L)`
 required to induce a ℤ₆ parafermion phase shift `Δφ_q = q * π / 3` across
 Stage 3 waveguide length `L`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-z6xpmcontrolpower" (title := "satograssmannian-metaplectictautochrone: z6XpmControlPower")]
 noncomputable def z6XpmControlPower (lam n₂ L q : ℝ) : ℝ :=
   (q * lam) / (6 * n₂ * L)
 
@@ -226,11 +233,13 @@ section CdgmJitterBound
 /-- Second-order residual arrival-time jitter after first-order quartic
 anharmonic compensation:
 `δT_res(ω, m_x, α₄, ΔE) = (9 * π / (8 * ω)) * (α₄ * m_x² * ΔE)²`. -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-secondorderquarticresidualjitter" (title := "satograssmannian-metaplectictautochrone: secondOrderQuarticResidualJitter")]
 noncomputable def secondOrderQuarticResidualJitter (ω m_x α₄ ΔE : ℝ) : ℝ :=
   (9 * Real.pi / (8 * ω)) * (α₄ * m_x ^ 2 * ΔE) ^ 2
 
 /-- Caroli–de Gennes–Matricon (`CdGM`) vortex mini-gap coherence time
 `τ_CdGM = ħ / ω₀` (≈ 32.91 ps for `ω₀ = 20 μeV` in etch-free RTG). -/
+@[blueprint "def:satograssmannian-metaplectictautochrone-cdgmcoherencetime" (title := "satograssmannian-metaplectictautochrone: cdgmCoherenceTime")]
 noncomputable def cdgmCoherenceTime (hbar ω₀ : ℝ) : ℝ :=
   hbar / ω₀
 

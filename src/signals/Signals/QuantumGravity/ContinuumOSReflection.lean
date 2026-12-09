@@ -32,6 +32,7 @@ noncomputable section
 
 /-- Osterwalder–Schrader Euclidean reflection-positive quadratic form
 `⟨Θ F, F⟩_OS = ∑ α ∈ s, w α * ‖F α‖²`. -/
+@[blueprint "def:quantumgravity-continuumosreflection-osreflectionnormsq" (title := "quantumgravity-continuumosreflection: osReflectionNormSq")]
 def osReflectionNormSq {ι : Type*} (s : Finset ι) (w : ι → ℝ) (F : ι → ℂ) : ℝ :=
   ∑ α ∈ s, w α * Complex.normSq (F α)
 
@@ -68,6 +69,7 @@ theorem os_null_space_closed_under_add {ι : Type*} (s : Finset ι) (w : ι → 
   linarith
 
 /-- Euclidean Schwinger two-point correlator `G(τ) = ∑ α ∈ s, w α * exp(-E α * τ)`. -/
+@[blueprint "def:quantumgravity-continuumosreflection-oseuclideancorrelator" (title := "quantumgravity-continuumosreflection: osEuclideanCorrelator")]
 def osEuclideanCorrelator {ι : Type*} (s : Finset ι) (w E : ι → ℝ) (τ : ℝ) : ℝ :=
   ∑ α ∈ s, w α * Real.exp (-(E α * τ))
 

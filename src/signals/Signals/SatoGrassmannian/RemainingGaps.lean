@@ -26,6 +26,7 @@ section CarlemanDet2
 
 /-- Scalar Taylor coefficients `c_k = (-1)^(k+1) * (k + 1) / (k + 2)!` of
 `((1 + z) exp(-z) - 1) / z² = ∑_{k=0}^∞ c_k z^k`. -/
+@[blueprint "def:satograssmannian-remaininggaps-carlemancoeff" (title := "satograssmannian-remaininggaps: carlemanCoeff")]
 noncomputable def carlemanCoeff (k : ℕ) : ℂ :=
   ((-1 : ℂ) ^ (k + 1) * ((k + 1 : ℕ) : ℂ)) / ((k + 2).factorial : ℂ)
 
@@ -54,10 +55,12 @@ section BanachAlgebraCarleman
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- The Carleman regularized operator remainder `R₂(K) = (1 + K) exp(-K) - 1`. -/
+@[blueprint "def:satograssmannian-remaininggaps-carlemanremainder" (title := "satograssmannian-remaininggaps: carlemanRemainder")]
 noncomputable def carlemanRemainder (K : A) : A :=
   (1 + K) * NormedSpace.exp (-K) - 1
 
 /-- Analytic tail `S(K) = ∑_{k=0}^∞ c_k K^k` satisfying `R₂(K) = K² S(K) = S(K) K²`. -/
+@[blueprint "def:satograssmannian-remaininggaps-carlemantail" (title := "satograssmannian-remaininggaps: carlemanTail")]
 noncomputable def carlemanTail (K : A) : A :=
   ∑' k : ℕ, carlemanCoeff k • K ^ k
 
@@ -186,10 +189,12 @@ variable {ι : Type*} {H : Type*}
 
 /-- An operator `T : H →L[ℂ] H` is Hilbert–Schmidt relative to an orthonormal basis `e`
 if `∑_i ‖T(e_i)‖² < ∞`. -/
+@[blueprint "def:satograssmannian-remaininggaps-ishilbertschmidt" (title := "satograssmannian-remaininggaps: IsHilbertSchmidt")]
 def IsHilbertSchmidt (e : HilbertBasis ι ℂ H) (T : H →L[ℂ] H) : Prop :=
   Summable (fun i : ι => ‖T (e i)‖ ^ 2)
 
 /-- Schatten trace-class ideal `ℐ₁ = ℐ₂ · ℐ₂`: products of two Hilbert–Schmidt operators. -/
+@[blueprint "def:satograssmannian-remaininggaps-istraceclass" (title := "satograssmannian-remaininggaps: IsTraceClass")]
 def IsTraceClass (e : HilbertBasis ι ℂ H) (T : H →L[ℂ] H) : Prop :=
   ∃ A B : H →L[ℂ] H, IsHilbertSchmidt e A ∧ IsHilbertSchmidt e B ∧ T = A * B
 
@@ -486,6 +491,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-- Abstract Hilbert–Pólya / Connes spectral realization hypothesis:
 every zero `z ∈ ℂ` of `Ξ(z) = ξ(1/2 + i z)` is an eigenvalue of the symmetric operator `D`. -/
+@[blueprint "def:satograssmannian-remaininggaps-spectralrealization" (title := "satograssmannian-remaininggaps: SpectralRealization")]
 def SpectralRealization (D : SymmetricOp H) (Ξ : ℂ → ℂ) : Prop :=
   ∀ z : ℂ, Ξ z = 0 → ∃ x : D.dom, (x : H) ≠ 0 ∧ D.op x = z • (x : H)
 

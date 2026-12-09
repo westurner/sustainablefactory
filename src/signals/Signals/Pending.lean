@@ -70,26 +70,31 @@ experimental validation of the associated proposal.
 -/
 
 /-- Conventional low-frequency and very-low-frequency radio bands. -/
+@[blueprint "def:pending-radioband" (title := "pending: RadioBand")]
 inductive RadioBand
   | lf
   | vlf
   deriving DecidableEq, Repr
 
 /-- Lower edge in hertz of a conventional radio band. -/
+@[blueprint "def:pending-radioband-lowerhz" (title := "pending: RadioBand.lowerHz")]
 def RadioBand.lowerHz : RadioBand → ℝ
   | RadioBand.lf => 30000
   | RadioBand.vlf => 3000
 
 /-- Upper edge in hertz of a conventional radio band. -/
+@[blueprint "def:pending-radioband-upperhz" (title := "pending: RadioBand.upperHz")]
 def RadioBand.upperHz : RadioBand → ℝ
   | RadioBand.lf => 300000
   | RadioBand.vlf => 30000
 
 /-- A frequency is inside a selected LF/VLF half-open band. -/
+@[blueprint "def:pending-radioband-inrange" (title := "pending: RadioBand.inRange")]
 def RadioBand.inRange (band : RadioBand) (frequencyHz : ℝ) : Prop :=
   band.lowerHz ≤ frequencyHz ∧ frequencyHz < band.upperHz
 
 /-- A radio test vector with an explicit band-membership proof. -/
+@[blueprint "def:pending-radiotestvector" (title := "pending: RadioTestVector")]
 structure RadioTestVector where
   band : RadioBand
   frequencyHz : ℝ
@@ -97,6 +102,7 @@ structure RadioTestVector where
   inBand : band.inRange frequencyHz
 
 /-- Broad body classes for through-body propagation test vectors. -/
+@[blueprint "def:pending-bodykind" (title := "pending: BodyKind")]
 inductive BodyKind
   | earth
   | planet
@@ -105,24 +111,29 @@ inductive BodyKind
   deriving DecidableEq, Repr
 
 /-- A named planetary or small-body propagation target. -/
+@[blueprint "def:pending-bodytarget" (title := "pending: BodyTarget")]
 structure BodyTarget where
   kind : BodyKind
   name : String
   deriving DecidableEq, Repr
 
 /-- The Earth as a through-body test target. -/
+@[blueprint "def:pending-bodytarget-earth" (title := "pending: BodyTarget.earth")]
 def BodyTarget.earth : BodyTarget :=
   { kind := BodyKind.earth, name := "Earth" }
 
 /-- A named planet as a through-body test target. -/
+@[blueprint "def:pending-bodytarget-planet" (title := "pending: BodyTarget.planet")]
 def BodyTarget.planet (name : String) : BodyTarget :=
   { kind := BodyKind.planet, name := name }
 
 /-- A named asteroid as a through-body test target. -/
+@[blueprint "def:pending-bodytarget-asteroid" (title := "pending: BodyTarget.asteroid")]
 def BodyTarget.asteroid (name : String) : BodyTarget :=
   { kind := BodyKind.asteroid, name := name }
 
 /-- An arbitrary named body as a through-body test target. -/
+@[blueprint "def:pending-bodytarget-named" (title := "pending: BodyTarget.named")]
 def BodyTarget.named (name : String) : BodyTarget :=
   { kind := BodyKind.named, name := name }
 
@@ -130,6 +141,7 @@ def BodyTarget.named (name : String) : BodyTarget :=
 
 The abundance is represented as a molar fraction, not as a mass fraction or an
 energy source. Captured molar flow remains an explicit process measurement. -/
+@[blueprint "def:pending-atmosphericargonsource" (title := "pending: AtmosphericArgonSource")]
 structure AtmosphericArgonSource where
   body : BodyTarget
   argonMoleFraction : BoundedFactor
@@ -142,12 +154,14 @@ structure AtmosphericArgonSource where
     argonMoleFraction.value * ambientMolarFlow.molesPerSecond
 
 /-- Approximate atmospheric Argon molar fraction supplied for Earth-air studies. -/
+@[blueprint "def:pending-earthargonmolefraction" (title := "pending: earthArgonMoleFraction")]
 def earthArgonMoleFraction : BoundedFactor :=
   { value := 0.009
     nonnegative := by norm_num
     le_one := by norm_num }
 
 /-- Approximate atmospheric Argon molar fraction supplied for Mars-atmosphere studies. -/
+@[blueprint "def:pending-marsargonmolefraction" (title := "pending: marsArgonMoleFraction")]
 def marsArgonMoleFraction : BoundedFactor :=
   { value := 0.019
     nonnegative := by norm_num
@@ -169,6 +183,7 @@ They are pointwise normalized records rather than PDE solvers.
 -/
 
 /-- The equation role represented by a pointwise GPE record. -/
+@[blueprint "def:pending-gpevariant" (title := "pending: GPEVariant")]
 inductive GPEVariant
   | inverse
   | inhomogeneous
@@ -176,6 +191,7 @@ inductive GPEVariant
   deriving DecidableEq, Repr
 
 /-- The nonlinear, interactive GPE point used by the existing SQG record. -/
+@[blueprint "def:pending-interactivegpepoint" (title := "pending: InteractiveGPEPoint")]
 structure InteractiveGPEPoint where
   hbar : ℝ
   hbar_pos : 0 < hbar
@@ -196,6 +212,7 @@ structure InteractiveGPEPoint where
 abbrev IGPEPoint := InteractiveGPEPoint
 
 /-- The interactive record's formulation tag. -/
+@[blueprint "def:pending-interactivegpepoint-formulation" (title := "pending: InteractiveGPEPoint.formulation")]
 def InteractiveGPEPoint.formulation (_point : InteractiveGPEPoint) : GPEVariant :=
   GPEVariant.interactive
 
@@ -207,6 +224,7 @@ lemma InteractiveGPEPoint.balance_holds (point : InteractiveGPEPoint) :
   point.balance
 
 /-- An inverse GPE point reconstructs the potential from a nonzero wavefunction. -/
+@[blueprint "def:pending-inversegpepoint" (title := "pending: InverseGPEPoint")]
 structure InverseGPEPoint where
   hbar : ℝ
   hbar_pos : 0 < hbar
@@ -226,6 +244,7 @@ structure InverseGPEPoint where
       ((coupling * density : ℝ) : ℂ)
 
 /-- The inverse record's formulation tag. -/
+@[blueprint "def:pending-inversegpepoint-formulation" (title := "pending: InverseGPEPoint.formulation")]
 def InverseGPEPoint.formulation (_point : InverseGPEPoint) : GPEVariant :=
   GPEVariant.inverse
 
@@ -273,6 +292,7 @@ lemma InverseGPEPoint.potential_eq_interactive_of_shared_state
   rw [h_eq, Complex.ofReal_im]
 
 /-- An inhomogeneous GPE point includes an explicit external source term. -/
+@[blueprint "def:pending-inhomogeneousgpepoint" (title := "pending: InhomogeneousGPEPoint")]
 structure InhomogeneousGPEPoint where
   hbar : ℝ
   hbar_pos : 0 < hbar
@@ -291,6 +311,7 @@ structure InhomogeneousGPEPoint where
       (potential + coupling * density) * wavefunction + source
 
 /-- The inhomogeneous record's formulation tag. -/
+@[blueprint "def:pending-inhomogeneousgpepoint-formulation" (title := "pending: InhomogeneousGPEPoint.formulation")]
 def InhomogeneousGPEPoint.formulation
     (_point : InhomogeneousGPEPoint) : GPEVariant :=
   GPEVariant.inhomogeneous
@@ -309,6 +330,7 @@ The signal state and parity are required to survive a dispersive probe readout.
 This records the claimed non-demolition behavior; it does not prove that a
 physical Kerr interaction has no unmodeled loss or backaction.
 -/
+@[blueprint "def:pending-quantumnondemolitionparity" (title := "pending: QuantumNonDemolitionParity")]
 structure QuantumNonDemolitionParity (dimension : ℕ) where
   readout : DispersiveReadout (Qudit dimension)
   detectorLoss : BoundedFactor
@@ -384,6 +406,7 @@ lemma QuantumNonDemolitionParity.absorption_within_bound
   measurement.absorptionWithinBound
 
 /-- Pending assumptions for quantum quadrature commutation and uncertainty. -/
+@[blueprint "def:pending-quantumquadratureassumption" (title := "pending: QuantumQuadratureAssumption")]
 structure QuantumQuadratureAssumption where
   hbar : ℝ
   hbar_pos : 0 < hbar
@@ -413,6 +436,7 @@ lemma QuantumQuadratureAssumption.uncertainty_holds
   assumption.uncertaintyBoundLaw
 
 /-- A Pending two-mode squeezed-vacuum variance model. -/
+@[blueprint "def:pending-twomodesqueezedvacuum" (title := "pending: TwoModeSqueezedVacuum")]
 structure TwoModeSqueezedVacuum where
   squeezingParameter : ℝ
   squeezingParameter_nonnegative : 0 ≤ squeezingParameter
@@ -436,6 +460,7 @@ lemma TwoModeSqueezedVacuum.p_sum_variance_holds
   state.pSumVarianceLaw
 
 /-- Finite CV Bell-state measurement bookkeeping for two quadrature modes. -/
+@[blueprint "def:pending-cvbellstatemeasurement" (title := "pending: CVBellStateMeasurement")]
 structure CVBellStateMeasurement where
   inputX : ℝ
   resourceX : ℝ
@@ -461,6 +486,7 @@ lemma CVBellStateMeasurement.measured_p_holds
   measurement.measuredPLaw
 
 /-- Continuous classical feed-forward bookkeeping for CV teleportation. -/
+@[blueprint "def:pending-cvfeedforward" (title := "pending: CVFeedForward")]
 structure CVFeedForward where
   gain : ℝ
   measuredX : ℝ
@@ -481,6 +507,7 @@ lemma CVFeedForward.displacement_p_holds (feedForward : CVFeedForward) :
   feedForward.displacementPLaw
 
 /-- Pending CV teleportation plumbing with explicit loss and finite-squeezing noise. -/
+@[blueprint "def:pending-cvteleportationbookkeeping" (title := "pending: CVTeleportationBookkeeping")]
 structure CVTeleportationBookkeeping where
   bellMeasurement : CVBellStateMeasurement
   feedForward : CVFeedForward
@@ -492,6 +519,7 @@ structure CVTeleportationBookkeeping where
       feedForward.measuredP = bellMeasurement.measuredP
 
 /-- Pending nonlinear signal/probe phase coupling data for a Kerr interaction. -/
+@[blueprint "def:pending-kerrinteraction" (title := "pending: KerrInteraction")]
 structure KerrInteraction (state : Type u) where
   signalBefore : state
   signalAfter : state
@@ -528,6 +556,7 @@ data. -/
 The threshold and mode fields preserve the Faraday--Goldstone mechanism as
 data: a pump above threshold drives an amplitude mode that couples to a phase
 mode, with a measured spatiotemporal pattern and residual. -/
+@[blueprint "def:pending-faradaygoldstoneobservation" (title := "pending: FaradayGoldstoneObservation")]
 structure FaradayGoldstoneObservation where
   materialLabel : String
   artifactReference : String
@@ -564,6 +593,7 @@ structure FaradayGoldstoneObservation where
   calibrationReady_hypothesis : calibrationReady
 
 /-- The finite Faraday--Goldstone record is ready for a bounded comparison. -/
+@[blueprint "def:pending-faradaygoldstoneobservation-comparisonready" (title := "pending: FaradayGoldstoneObservation.comparisonReady")]
 def FaradayGoldstoneObservation.comparisonReady
     (observation : FaradayGoldstoneObservation) : Prop :=
   observation.materialLabel ≠ "" ∧
@@ -591,6 +621,7 @@ lemma FaradayGoldstoneObservation.above_threshold_holds
 `modelOnly` is explicit because the cited work is a theoretical model of a
 time-varying Kerr medium. Spatial and temporal translation breaking, soft and
 massive mode labels, and pattern residuals remain supplied model outputs. -/
+@[blueprint "def:pending-photonictimecrystalpatternmodel" (title := "pending: PhotonicTimeCrystalPatternModel")]
 structure PhotonicTimeCrystalPatternModel where
   artifactReference : String
   spatialDimension : ℕ
@@ -632,6 +663,7 @@ lemma PhotonicTimeCrystalPatternModel.spatial_dimension_two
 
 /-- A modeled pattern transition requires explicit symmetry-breaking and mode
 bookkeeping; it is not a claim that a photonic time crystal was fabricated. -/
+@[blueprint "def:pending-photonictimecrystalpatternmodel-transitionready" (title := "pending: PhotonicTimeCrystalPatternModel.transitionReady")]
 def PhotonicTimeCrystalPatternModel.transitionReady
     (model : PhotonicTimeCrystalPatternModel) : Prop :=
   model.artifactReference ≠ "" ∧
@@ -644,6 +676,7 @@ def PhotonicTimeCrystalPatternModel.transitionReady
     model.modelOnly
 
 /-- Pending hardware-readiness observations for an integrated homodyne detector. -/
+@[blueprint "def:pending-homodynehardwarereadiness" (title := "pending: HomodyneHardwareReadiness")]
 structure HomodyneHardwareReadiness where
   insertionLoss : ℝ
   insertionLoss_nonnegative : 0 ≤ insertionLoss
@@ -668,6 +701,7 @@ material performance to a verified property.
 -/
 
 /-- Manufacturing routes proposed for an LVP precursor or membrane. -/
+@[blueprint "def:pending-lvpprocessroute" (title := "pending: LVPProcessRoute")]
 inductive LVPProcessRoute
   | laboratory
   | slotDie
@@ -676,6 +710,7 @@ inductive LVPProcessRoute
   deriving DecidableEq, Repr
 
 /-- A finite IOF/EMMO process bridge for LVP deposition and crystallization. -/
+@[blueprint "def:pending-lvpprocess" (title := "pending: LVPProcess")]
 structure LVPProcess where
   route : LVPProcessRoute
   webSpeed : Speed
@@ -707,6 +742,7 @@ lemma LVPProcess.cure_sufficient (process : LVPProcess) :
   process.cureSufficient
 
 /-- A proposed Lignin-Vitrimer Perovskite composition and deposition process. -/
+@[blueprint "def:pending-ligninvitrimerperovskite" (title := "pending: LigninVitrimerPerovskite")]
 structure LigninVitrimerPerovskite where
   perovskiteComposition : String
   ligninFraction : BoundedFactor
@@ -730,6 +766,7 @@ lemma LigninVitrimerPerovskite.composition_holds
   material.compositionLaw
 
 /-- Photovoltaic output and stability observations for an LVP solar membrane. -/
+@[blueprint "def:pending-lvpphotovoltaicobservation" (title := "pending: LVPPhotovoltaicObservation")]
 structure LVPPhotovoltaicObservation where
   material : LigninVitrimerPerovskite
   activeArea : Area
@@ -782,6 +819,7 @@ lemma LVPPhotovoltaicObservation.comparison_within_tolerance
   observation.comparisonWithinTolerance
 
 /-- A validation stage for an LVP imaging device. -/
+@[blueprint "def:pending-lvpimagingvalidationlevel" (title := "pending: LVPImagingValidationLevel")]
 inductive LVPImagingValidationLevel
   | material
   | benchtop
@@ -791,6 +829,7 @@ inductive LVPImagingValidationLevel
   deriving DecidableEq, Repr
 
 /-- Finite direct-conversion X-ray imaging observations for an LVP panel. -/
+@[blueprint "def:pending-lvpdirectconversionimaging" (title := "pending: LVPDirectConversionImaging")]
 structure LVPDirectConversionImaging (width height : ℕ) where
   material : LigninVitrimerPerovskite
   validationLevel : LVPImagingValidationLevel
@@ -851,6 +890,7 @@ not assert that a phase gradient can homogenize a real atmospheric flow.
 -/
 
 /-- A gas component with particle mass, partial density, and temperature data. -/
+@[blueprint "def:pending-atmosphericspecies" (title := "pending: AtmosphericSpecies")]
 structure AtmosphericSpecies where
   name : String
   particleMass : ℝ
@@ -861,6 +901,7 @@ structure AtmosphericSpecies where
   temperature_pos : 0 < temperature
 
 /-- A finite tensor Gaussian splat for one atmospheric species. -/
+@[blueprint "def:pending-tensorgaussiansplat" (title := "pending: TensorGaussianSplat")]
 structure TensorGaussianSplat where
   species : AtmosphericSpecies
   meanVelocity : Vector3
@@ -877,10 +918,12 @@ structure TensorGaussianSplat where
   covarianceDiagonalLaw : ∀ axis, covariance axis axis = thermalVariance
 
 /-- A finite mixture of species-dependent atmospheric splats. -/
+@[blueprint "def:pending-atmosphericmixture" (title := "pending: AtmosphericMixture")]
 structure AtmosphericMixture (componentCount : ℕ) where
   component : Fin componentCount → TensorGaussianSplat
 
 /-- The summed partial density represented by a finite mixture. -/
+@[blueprint "def:pending-atmosphericmixture-totalpartialdensity" (title := "pending: AtmosphericMixture.totalPartialDensity")]
 def AtmosphericMixture.totalPartialDensity
     {componentCount : ℕ} (mixture : AtmosphericMixture componentCount) : ℝ :=
   ∑ index, (mixture.component index).species.partialDensity
@@ -894,6 +937,7 @@ lemma AtmosphericMixture.totalPartialDensity_nonnegative
     (mixture.component index).species.partialDensity_nonnegative
 
 /-- A normalized finite approximation to the source-chat gate-overlap integral. -/
+@[blueprint "def:pending-atmosphericscavenging" (title := "pending: AtmosphericScavenging")]
 structure AtmosphericScavenging (componentCount : ℕ) where
   mixture : AtmosphericMixture componentCount
   gateWidth : ℝ
@@ -915,6 +959,7 @@ lemma AtmosphericScavenging.normalizedThroughput_nonnegative
       (model.acceptance_nonnegative index)
 
 /-- An idealized phase-slip output with explicit homogenization assumptions. -/
+@[blueprint "def:pending-phasesliphomogenization" (title := "pending: PhaseSlipHomogenization")]
 structure PhaseSlipHomogenization (componentCount : ℕ) where
   input : AtmosphericMixture componentCount
   targetVelocity : Vector3
@@ -938,6 +983,7 @@ lemma PhaseSlipHomogenization.zero_output_covariance
   model.covarianceCollapse index
 
 /-- A tiled square panel with explicit stable dimensions. -/
+@[blueprint "def:pending-squarepanel" (title := "pending: SquarePanel")]
 structure SquarePanel where
   width : ℝ
   width_pos : 0 < width
@@ -953,6 +999,7 @@ structure SquarePanel where
 This is a risk proxy for discontinuity at the physical aperture. It is not a
 proof that the surrounding fluid is turbulent or laminar.
 -/
+@[blueprint "def:pending-squarepanelplume" (title := "pending: SquarePanelPlume")]
 structure SquarePanelPlume where
   panel : SquarePanel
   unshapedEdgeShear : ℝ
@@ -965,6 +1012,7 @@ structure SquarePanelPlume where
     unshapedEdgeShear * (1 - apodization)
 
 /-- The residual edge-shear proxy after square-panel apodization. -/
+@[blueprint "def:pending-squarepanelplume-edgeshearindicator" (title := "pending: SquarePanelPlume.edgeShearIndicator")]
 def SquarePanelPlume.edgeShearIndicator (plume : SquarePanelPlume) : ℝ :=
   plume.residualEdgeShear
 
@@ -981,6 +1029,7 @@ lemma SquarePanelPlume.edgeShearIndicator_bounds (plume : SquarePanelPlume) :
       (by linarith [plume.apodization_nonnegative])
 
 /-- A calibrated conversion from normalized gate throughput to mass flow. -/
+@[blueprint "def:pending-dimensionedscavengingflow" (title := "pending: DimensionedScavengingFlow")]
 structure DimensionedScavengingFlow (componentCount : ℕ) where
   normalizedModel : AtmosphericScavenging componentCount
   flowScale : MassFlowRate
@@ -1003,6 +1052,7 @@ The scalar momentum direction is a chosen control-volume axis. All quantities
 are supplied in the unit wrappers from `Signals.Units`; the balance fields are
 model assumptions to be checked against a physical experiment.
 -/
+@[blueprint "def:pending-classicalcontrolvolume" (title := "pending: ClassicalControlVolume")]
 structure ClassicalControlVolume where
   inletMassFlow : MassFlowRate
   inletMassFlow_nonnegative : 0 ≤ inletMassFlow.kilogramsPerSecond
@@ -1060,6 +1110,7 @@ lemma ClassicalControlVolume.useful_output_le_input
   linarith [volume.energyBalance, volume.lossPower_nonnegative]
 
 /-- Pressure, heat flux, and vector velocity at a control-volume boundary. -/
+@[blueprint "def:pending-flowboundarycondition" (title := "pending: FlowBoundaryCondition")]
 structure FlowBoundaryCondition where
   pressure : Pressure
   pressure_nonnegative : 0 ≤ pressure.pascals
@@ -1068,6 +1119,7 @@ structure FlowBoundaryCondition where
   velocity : Fin 3 → Speed
 
 /-- Measured-versus-predicted boundary data with explicit residual tolerances. -/
+@[blueprint "def:pending-flowboundaryobservation" (title := "pending: FlowBoundaryObservation")]
 structure FlowBoundaryObservation where
   measured : FlowBoundaryCondition
   predicted : FlowBoundaryCondition
@@ -1115,6 +1167,7 @@ lemma FlowBoundaryObservation.velocity_within_tolerance
 The metric correction, effective constitutive parameters, and dilatant pressure
 are model inputs. They do not assert that the physical vacuum has these
 properties. -/
+@[blueprint "def:pending-sqgmedium" (title := "pending: SQGMedium")]
 structure SQGMedium where
   baseline : MaterialParameters
   metricCorrection : ℝ
@@ -1133,6 +1186,7 @@ structure SQGMedium where
 
 The additional `sqgCurrent` is the only new source in Ampere-Maxwell's law.
 Any physical interpretation of it must be justified or measured separately. -/
+@[blueprint "def:pending-sqgmaxwellsystem" (title := "pending: SQGMaxwellSystem")]
 structure SQGMaxwellSystem (calculus : VectorCalculus) where
   medium : SQGMedium
   vacuumState : IGPEPoint
@@ -1178,6 +1232,7 @@ lemma SQGMaxwellSystem.total_charge_continuity
   linarith
 
 /-- Disable the pending SQG current to recover the verified Maxwell system. -/
+@[blueprint "def:pending-sqgmaxwellsystem-tomaxwellsystem" (title := "pending: SQGMaxwellSystem.toMaxwellSystem")]
 def SQGMaxwellSystem.toMaxwellSystem
     {calculus : VectorCalculus} (system : SQGMaxwellSystem calculus)
     (sqgCurrent_zero : system.sqgCurrent = 0) : Maxwell.System calculus :=
@@ -1202,6 +1257,7 @@ lemma SQGMaxwellSystem.toMaxwellSystem_ampere
   simpa [sqgCurrent_zero] using system.ampere
 
 /-- A finite effective acoustic metric record for an iQFT analogue model. -/
+@[blueprint "def:pending-effectiveacousticmetric" (title := "pending: EffectiveAcousticMetric")]
 structure EffectiveAcousticMetric where
   density : ℝ
   density_nonnegative : 0 ≤ density
@@ -1212,6 +1268,7 @@ structure EffectiveAcousticMetric where
   gTT_law : gTT = density * (flowSpeed ^ 2 - soundSpeed ^ 2)
 
 /-- The pending metric model's ergoregion predicate. -/
+@[blueprint "def:pending-effectiveacousticmetric-ergoregion" (title := "pending: EffectiveAcousticMetric.ergoregion")]
 def EffectiveAcousticMetric.ergoregion (metric : EffectiveAcousticMetric) : Prop :=
   0 < metric.gTT
 
@@ -1221,6 +1278,7 @@ lemma EffectiveAcousticMetric.ergoregion_iff (metric : EffectiveAcousticMetric) 
   rfl
 
 /-- A phase slip with an explicit integer winding number. -/
+@[blueprint "def:pending-phaseslip" (title := "pending: PhaseSlip")]
 structure PhaseSlip where
   winding : ℤ
   phaseJump : ℝ
@@ -1243,6 +1301,7 @@ of the full canonical differential form.
 -/
 
 /-- A finite matrix map from Grassmannian data to an image matrix. -/
+@[blueprint "def:pending-amplituhedronmap" (title := "pending: AmplituhedronMap")]
 structure AmplituhedronMap (k n m : ℕ) where
   source : GrassmannianMatrix k n
   externalData : Matrix (Fin n) (Fin m) ℝ
@@ -1256,6 +1315,7 @@ lemma AmplituhedronMap.image_eq
   map.imageLaw
 
 /-- A local chart with explicit positive-domain and non-boundary assumptions. -/
+@[blueprint "def:pending-logarithmicchart" (title := "pending: LogarithmicChart")]
 structure LogarithmicChart (k n m : ℕ) where
   map : AmplituhedronMap k n m
   source_positive : map.source.hasPositiveOrderedMinors
@@ -1267,6 +1327,7 @@ structure LogarithmicChart (k n m : ℕ) where
   residue : ℝ
 
 /-- The finite reciprocal weight associated with a non-boundary chart. -/
+@[blueprint "def:pending-logarithmicchart-weight" (title := "pending: LogarithmicChart.weight")]
 noncomputable def LogarithmicChart.weight
     {k n m : ℕ} (chart : LogarithmicChart k n m) : ℝ :=
   chart.residue / chart.boundaryCoordinate
@@ -1279,6 +1340,7 @@ lemma LogarithmicChart.weight_mul_boundary
   field_simp [chart.boundaryCoordinate_nonzero]
 
 /-- A measured amplitude identified with the finite chart weight by hypothesis. -/
+@[blueprint "def:pending-amplituhedronscatteringhypothesis" (title := "pending: AmplituhedronScatteringHypothesis")]
 structure AmplituhedronScatteringHypothesis (k n m : ℕ) where
   chart : LogarithmicChart k n m
   measuredAmplitude : ℝ
@@ -1296,6 +1358,7 @@ The complex functions and their matches to classical aperture amplitudes are
 supplied hypotheses. They are not constructed canonical forms, contour
 integrals, residues, or a derivation of diffraction from positive geometry.
 -/
+@[blueprint "def:pending-grassmanniandoubleslithypothesis" (title := "pending: GrassmannianDoubleSlitHypothesis")]
 structure GrassmannianDoubleSlitHypothesis (firstCount secondCount k n m : ℕ) where
   slits : Signals.Huygens.DoubleSlit firstCount secondCount
   geometry : AmplituhedronMap k n m
@@ -1338,6 +1401,7 @@ lemma GrassmannianDoubleSlitHypothesis.intensity_eq
   exact Signals.Huygens.intensity_superposition _ _
 
 /-- A finite Amplituhedron-inspired phase profile used by pending models. -/
+@[blueprint "def:pending-amplituhedronprofile" (title := "pending: AmplituhedronProfile")]
 structure AmplituhedronProfile where
   dimension : ℕ
   dimension_positive : 0 < dimension
@@ -1346,6 +1410,7 @@ structure AmplituhedronProfile where
   phaseWeight_le_one : phaseWeight ≤ 1
 
 /-- A pending structured-wave operational state. -/
+@[blueprint "def:pending-fracturestate" (title := "pending: FractureState")]
 inductive FractureState
   | generated
   | guided
@@ -1354,6 +1419,7 @@ inductive FractureState
   deriving DecidableEq, Repr
 
 /-- A Proca wave carrying a pending finite phase profile. -/
+@[blueprint "def:pending-fracturewave" (title := "pending: FractureWave")]
 structure FractureWave where
   model : Proca.Model
   field : Proca.DrivenField model
@@ -1365,6 +1431,7 @@ structure FractureWave where
   amplitude_nonnegative : 0 ≤ amplitude
 
 /-- The phase-weighted amplitude of a pending fracture state. -/
+@[blueprint "def:pending-fracturewave-effectiveamplitude" (title := "pending: FractureWave.effectiveAmplitude")]
 def FractureWave.effectiveAmplitude (wave : FractureWave) : ℝ :=
   wave.amplitude * wave.profile.phaseWeight
 
@@ -1386,14 +1453,17 @@ physical Hawking decoder or a quantum Fourier-transform implementation.
 -/
 
 /-- A prepared finite modulation trace, representing the known input `X(t)`. -/
+@[blueprint "def:pending-preparedmodulation" (title := "pending: PreparedModulation")]
 structure PreparedModulation (sampleCount : ℕ) where
   value : Fin sampleCount → ℝ
 
 /-- A finite spatial-temporal homodyne tensor, representing observed `Y(x,y,t)`. -/
+@[blueprint "def:pending-observedhomodynetensor" (title := "pending: ObservedHomodyneTensor")]
 structure ObservedHomodyneTensor (width height sampleCount : ℕ) where
   value : Fin width → Fin height → Fin sampleCount → ℝ
 
 /-- A complex time trace selected from an observed homodyne tensor. -/
+@[blueprint "def:pending-observedhomodynetensor-trace" (title := "pending: ObservedHomodyneTensor.trace")]
 def ObservedHomodyneTensor.trace
     {width height sampleCount : ℕ} (tensor : ObservedHomodyneTensor width height sampleCount)
     (x : Fin width) (y : Fin height) : Fin sampleCount → ℂ :=
@@ -1426,6 +1496,7 @@ structure ObservedQuadratureHomodyneTensor (width height sampleCount : ℕ) wher
   quadrature : Fin width → Fin height → Fin sampleCount → ℝ
 
 /-- Full complex quadrature time trace `X(x,y,t) + i P(x,y,t)` at a spatial pixel `(x, y)`. -/
+@[blueprint "def:pending-observedquadraturehomodynetensor-complextrace" (title := "pending: ObservedQuadratureHomodyneTensor.complexTrace")]
 def ObservedQuadratureHomodyneTensor.complexTrace
     {width height sampleCount : ℕ}
     (tensor : ObservedQuadratureHomodyneTensor width height sampleCount)
@@ -1461,11 +1532,13 @@ lemma homodyne_pi_div_two_phase_sweep_recovers_quadrature
   rfl
 
 /-- The explicit normalization factor for a finite inverse-QFT kernel. -/
+@[blueprint "def:pending-inverseqftnormalization" (title := "pending: inverseQFTNormalization")]
 noncomputable def inverseQFTNormalization (dimension : ℕ) : ℝ :=
   1 / Real.sqrt (dimension : ℝ)
 
 /-- A finite inverse quantum Fourier transform kernel used as Pending
 decoding bookkeeping. -/
+@[blueprint "def:pending-finiteinverseqft" (title := "pending: finiteInverseQFT")]
 noncomputable def finiteInverseQFT (dimension : ℕ) (input : Fin dimension → ℂ)
     (outputIndex : Fin dimension) : ℂ :=
   ((inverseQFTNormalization dimension : ℝ) : ℂ) *
@@ -1547,6 +1620,7 @@ lemma finiteInverseQFT_two_involution (input : Fin 2 → ℂ) (k : Fin 2) :
     ring
 
 /-- A finite inverse-QFT record with an explicit transform law. -/
+@[blueprint "def:pending-finiteiqft" (title := "pending: FiniteIQFT")]
 structure FiniteIQFT (dimension : ℕ) where
   dimension_positive : 0 < dimension
   input : Fin dimension → ℂ
@@ -1564,6 +1638,7 @@ lemma FiniteIQFT.output_holds {dimension : ℕ} (transform : FiniteIQFT dimensio
   transform.outputLaw outputIndex
 
 /-- An alternating-least-squares rank constrained to the planned 2--10 range. -/
+@[blueprint "def:pending-alsrank" (title := "pending: ALSRank")]
 structure ALSRank where
   rank : ℕ
   lowerBound : 2 ≤ rank
@@ -1574,6 +1649,7 @@ lemma ALSRank.in_range (rank : ALSRank) : 2 ≤ rank.rank ∧ rank.rank ≤ 10 :
   ⟨rank.lowerBound, rank.upperBound⟩
 
 /-- The finite CP reconstruction generated by three factor matrices. -/
+@[blueprint "def:pending-cpreconstruction" (title := "pending: cpReconstruction")]
 noncomputable def cpReconstruction
     (width height sampleCount rank : ℕ)
     (factorX : Matrix (Fin width) (Fin rank) ℝ)
@@ -1584,6 +1660,7 @@ noncomputable def cpReconstruction
     factorX x component * factorY y component * factorT time component
 
 /-- The finite Euclidean residual between an observed tensor and its reconstruction. -/
+@[blueprint "def:pending-tensorresidualmagnitude" (title := "pending: tensorResidualMagnitude")]
 noncomputable def tensorResidualMagnitude
     (width height sampleCount : ℕ)
     (observed reconstructed : Fin width → Fin height → Fin sampleCount → ℝ) : ℝ :=
@@ -1592,6 +1669,7 @@ noncomputable def tensorResidualMagnitude
 
 /-- A finite CP/ALS reconstruction record with factor, residual, and iteration
 metadata. It records an ALS result supplied by an external numerical process. -/
+@[blueprint "def:pending-alsdecomposition" (title := "pending: ALSDecomposition")]
 structure ALSDecomposition (width height sampleCount : ℕ) where
   rank : ALSRank
   observed : Fin width → Fin height → Fin sampleCount → ℝ
@@ -1627,11 +1705,13 @@ lemma ALSDecomposition.residual_magnitude_holds
   decomposition.residualMagnitudeLaw
 
 /-- The finite Euclidean residual between prepared and recovered traces. -/
+@[blueprint "def:pending-traceresidualmagnitude" (title := "pending: traceResidualMagnitude")]
 noncomputable def traceResidualMagnitude
     (sampleCount : ℕ) (prepared recovered : Fin sampleCount → ℝ) : ℝ :=
   Real.sqrt (∑ time : Fin sampleCount, (prepared time - recovered time) ^ 2)
 
 /-- A known-input comparison records recovered samples and its residual bound. -/
+@[blueprint "def:pending-knowninputcomparison" (title := "pending: KnownInputComparison")]
 structure KnownInputComparison (sampleCount : ℕ) where
   prepared : Fin sampleCount → ℝ
   recovered : Fin sampleCount → ℝ
@@ -1652,6 +1732,7 @@ lemma KnownInputComparison.residual_magnitude_holds
 
 /-- Pending decoding of a Hawking-like emission through iGPE, iQFT,
 Amplituhedron, and finite-rank ALS stages. -/
+@[blueprint "def:pending-hawkingradiationdecoding" (title := "pending: HawkingRadiationDecoding")]
 structure HawkingRadiationDecoding (width height sampleCount : ℕ) where
   emission : FractureWave
   interactiveGPE : InteractiveGPEPoint
@@ -1711,6 +1792,7 @@ lemma HawkingRadiationDecoding.als_projection_holds
 
 /-- A decoder is ready for a bounded numerical comparison when every supplied
 residual is accepted and the ALS solve stayed within its iteration limit. -/
+@[blueprint "def:pending-hawkingradiationdecoding-comparisonready" (title := "pending: HawkingRadiationDecoding.comparisonReady")]
 def HawkingRadiationDecoding.comparisonReady
     {width height sampleCount : ℕ}
     (decoding : HawkingRadiationDecoding width height sampleCount) : Prop :=
@@ -1788,6 +1870,7 @@ lemma HawkingRadiationDecoding.als_observed_slice_eq_weighted_recovered
 /-- Four-quadrant modeling classification across the `Without DDF` vs. `With DDF`
 and `Without Splats` vs. `With Splats` axes for Hawking-radiation and analog-horizon
 studies. -/
+@[blueprint "def:pending-hawkingdecoderegime" (title := "pending: HawkingDecodeRegime")]
 inductive HawkingDecodeRegime
   | withoutDDF_withoutSplats
   | withoutDDF_withSplats
@@ -1914,6 +1997,7 @@ lemma HawkingGrassmannianSynthesisContract.madelung_and_pointwise_igpe_potential
   ring
 
 /-- Physical constituents that may be mixed within one propagation layer. -/
+@[blueprint "def:pending-mediumconstituent" (title := "pending: MediumConstituent")]
 inductive MediumConstituent
   | atmosphere
   | cloud
@@ -1929,6 +2013,7 @@ inductive MediumConstituent
   deriving DecidableEq, Repr
 
 /-- Constitutive response regimes are labels, not mixture constituents. -/
+@[blueprint "def:pending-mediumresponseregime" (title := "pending: MediumResponseRegime")]
 inductive MediumResponseRegime
   | ordinary
   | epsilonNearZero
@@ -1936,6 +2021,7 @@ inductive MediumResponseRegime
   deriving DecidableEq, Repr
 
 /-- Geometry or environment for a propagation path. -/
+@[blueprint "def:pending-propagationregime" (title := "pending: PropagationRegime")]
 inductive PropagationRegime
   | freeSpace
   | ionosphericPath
@@ -1946,6 +2032,7 @@ inductive PropagationRegime
   deriving DecidableEq, Repr
 
 /-- Basis used for dimensionless constituent shares. -/
+@[blueprint "def:pending-compositionbasis" (title := "pending: CompositionBasis")]
 inductive CompositionBasis
   | volume
   | mass
@@ -1956,6 +2043,7 @@ inductive CompositionBasis
 
 Shares are stored as fractions in `[0, 1]`; for example, 25% is `0.25`.
 Choose one basis for the whole composition. -/
+@[blueprint "def:pending-mediumcomposition" (title := "pending: MediumComposition")]
 structure MediumComposition where
   basis : CompositionBasis
   constituents : Finset MediumConstituent
@@ -1965,6 +2053,7 @@ structure MediumComposition where
 
 /-- One ordered propagation layer, with its composition, response regimes,
 thickness, and bulk-loss inputs kept separate. -/
+@[blueprint "def:pending-propagationlayer" (title := "pending: PropagationLayer")]
 structure PropagationLayer where
   composition : MediumComposition
   responseRegimes : Finset MediumResponseRegime
@@ -1977,6 +2066,7 @@ structure PropagationLayer where
 The interface list has one entry before the first layer, between each adjacent
 pair, and after the final layer. No effective permittivity or aggregate
 attenuation is inferred by averaging the layer inputs. -/
+@[blueprint "def:pending-layeredpropagationpath" (title := "pending: LayeredPropagationPath")]
 structure LayeredPropagationPath where
   geometry : PropagationRegime
   frequency : Frequency
@@ -1987,10 +2077,12 @@ structure LayeredPropagationPath where
   interface_count : interfaces.length = layers.length + 1
 
 /-- Sum of the declared physical layer thicknesses along the path. -/
+@[blueprint "def:pending-layeredpropagationpath-totalthickness" (title := "pending: LayeredPropagationPath.totalThickness")]
 def LayeredPropagationPath.totalThickness (path : LayeredPropagationPath) : ℝ :=
   path.layers.foldl (fun total layer => total + layer.thickness.meters) 0
 
 /-- An LF/VLF test vector explicitly assigned to a named through-body path. -/
+@[blueprint "def:pending-throughbodyradiotestvector" (title := "pending: ThroughBodyRadioTestVector")]
 structure ThroughBodyRadioTestVector where
   target : BodyTarget
   geometry : PropagationRegime
@@ -2004,6 +2096,7 @@ lemma ThroughBodyRadioTestVector.geometry_eq_target
   vector.geometryLaw
 
 /-- A pending Proca channel associates a supplied mode with an ordered path. -/
+@[blueprint "def:pending-procachannel" (title := "pending: ProcaChannel")]
 structure ProcaChannel where
   path : LayeredPropagationPath
   model : Proca.Model
@@ -2017,6 +2110,7 @@ structure ProcaChannel where
   longitudinalModeAssumed : longitudinalCoupling * mode.longitudinalWaveNumber ≠ 0
 
 /-- Physical interpretation assigned to a measured field pattern. -/
+@[blueprint "def:pending-procamodeinterpretation" (title := "pending: ProcaModeInterpretation")]
 inductive ProcaModeInterpretation
   | massiveLongitudinal
   | materialLongitudinalEz
@@ -2024,12 +2118,14 @@ inductive ProcaModeInterpretation
   deriving DecidableEq, Repr
 
 /-- Coordinate representation used to analyze a field; it is not a mode type. -/
+@[blueprint "def:pending-procastaterepresentation" (title := "pending: ProcaStateRepresentation")]
 inductive ProcaStateRepresentation
   | spacetimeVector
   | twistorCoordinates
   deriving DecidableEq, Repr
 
 /-- Provenance class for propagation-trial inputs. -/
+@[blueprint "def:pending-procaevidencestatus" (title := "pending: ProcaEvidenceStatus")]
 inductive ProcaEvidenceStatus
   | proposal
   | simulation
@@ -2042,6 +2138,7 @@ The shared link budget accounts for bulk, interface, and coupling losses. The
 mode label, field fractions, dispersion residuals, and control residuals are
 trial inputs: a nonzero `Ez` fraction or a twistor coordinate representation
 does not establish a massive Proca mode. -/
+@[blueprint "def:pending-procapropagationtrial" (title := "pending: ProcaPropagationTrial")]
 structure ProcaPropagationTrial where
   path : LayeredPropagationPath
   frequency : Frequency
@@ -2070,6 +2167,7 @@ structure ProcaPropagationTrial where
 
 The predicate is only as good as its supplied calibration and residual data; it
 does not certify that an experiment was performed correctly. -/
+@[blueprint "def:pending-procapropagationtrial-procamodequalified" (title := "pending: ProcaPropagationTrial.procaModeQualified")]
 def ProcaPropagationTrial.procaModeQualified (trial : ProcaPropagationTrial) : Prop :=
   trial.evidenceStatus = ProcaEvidenceStatus.calibratedMeasurement ∧
   trial.interpretation = ProcaModeInterpretation.massiveLongitudinal ∧
@@ -2084,6 +2182,7 @@ lemma ProcaPropagationTrial.receivedPower_le_sourcePower
   trial.link.receivedPower_le_sourcePower
 
 /-- The role assigned to a Pending Proca field at an MHD interface. -/
+@[blueprint "def:pending-procamhdfieldrole" (title := "pending: ProcaMHDFieldRole")]
 inductive ProcaMHDFieldRole
   | control
   | coupling
@@ -2094,6 +2193,7 @@ inductive ProcaMHDFieldRole
 The coupled motive power is supplied model data with an explicit gain and
 residual. This record does not assert that a Proca field exists, accelerates
 Argon, or supplies energy from vacuum geometry. -/
+@[blueprint "def:pending-procacontrolfield" (title := "pending: ProcaControlField")]
 structure ProcaControlField where
   channel : ProcaChannel
   role : ProcaMHDFieldRole
@@ -2136,6 +2236,7 @@ lemma ProcaControlField.coupling_within_tolerance
 The optical control power and motive flow power are kept separate. A reported
 ratio against control power alone is not the plant efficiency and does not
 demonstrate energy extraction from vacuum geometry. -/
+@[blueprint "def:pending-procamhdhypothesis" (title := "pending: ProcaMHDHypothesis")]
 structure ProcaMHDHypothesis where
   channel : ProcaChannel
   plant : ArgonMHDPlant
@@ -2200,6 +2301,7 @@ lemma ProcaMHDHypothesis.actual_full_efficiency_le_one
     fullInput_positive
 
 /-- A Pending Proca phase-contrast imaging hypothesis using an LVP detector. -/
+@[blueprint "def:pending-lvpprocaimaginghypothesis" (title := "pending: LVPProcaImagingHypothesis")]
 structure LVPProcaImagingHypothesis (width height : ℕ) where
   material : LigninVitrimerPerovskite
   channel : ProcaChannel
@@ -2240,6 +2342,7 @@ The frequency match and longitudinal coupling are hypotheses about an interface
 experiment; this record does not establish that a dielectric track generates or
 transmits a massive longitudinal mode.
 -/
+@[blueprint "def:pending-lightslingerprocacoupling" (title := "pending: LightSlingerProcaCoupling")]
 structure LightSlingerProcaCoupling where
   antenna : Signals.Antennas.DirectionalBroadbandAntenna
   channel : ProcaChannel
@@ -2267,6 +2370,7 @@ conditions in this model. They do not prove that the dielectric track converts
 ordinary radiation into a massive mode; that conversion remains the explicit
 coupling hypothesis below.
 -/
+@[blueprint "def:pending-cwprocaemissionhypothesis" (title := "pending: CWProcaEmissionHypothesis")]
 structure CWProcaEmissionHypothesis where
   application : CWApplication
   massiveModeRequired : application.requirements.massiveModeHypothesis = true
@@ -2317,6 +2421,7 @@ lemma CWProcaEmissionHypothesis.emitted_power_eq
 An anomalous residual may motivate a fracture-state hypothesis only after the
 ordinary acoustic model and its uncertainty are specified. This record does
 not identify an unexplained residual with fracture. -/
+@[blueprint "def:pending-acousticfractureevidence" (title := "pending: AcousticFractureEvidence")]
 structure AcousticFractureEvidence where
   transfer : Acoustics.UltrasonicTransfer
   measurement : Acoustics.TransferMeasurement
@@ -2325,6 +2430,7 @@ structure AcousticFractureEvidence where
 
 /-- The candidate satisfies the explicit residual criterion for further fracture
 hypothesis testing. -/
+@[blueprint "def:pending-acousticfractureevidence-supportsfracturehypothesis" (title := "pending: AcousticFractureEvidence.supportsFractureHypothesis")]
 def AcousticFractureEvidence.supportsFractureHypothesis
     (evidence : AcousticFractureEvidence) : Prop :=
   ¬evidence.measurement.consistent
@@ -2341,6 +2447,7 @@ lemma AcousticFractureEvidence.supportsFractureHypothesis_iff
 The ordinary acoustic transfer remains explicit. The fracture/cavitation term is
 an additional measured mechanism candidate, not an assumed Proca channel or a
 claim that energy can pass harmlessly through tissue. -/
+@[blueprint "def:pending-fracturemediatedultrasonictransfer" (title := "pending: FractureMediatedUltrasonicTransfer")]
 structure FractureMediatedUltrasonicTransfer where
   transfer : Acoustics.UltrasonicTransfer
   fractureMechanismLabel : String
@@ -2374,6 +2481,7 @@ structure FractureMediatedUltrasonicTransfer where
 
 /-- The proposed fracture-mediated transfer has enough controls for a bounded
 classical mechanism comparison. -/
+@[blueprint "def:pending-fracturemediatedultrasonictransfer-comparisonready" (title := "pending: FractureMediatedUltrasonicTransfer.comparisonReady")]
 def FractureMediatedUltrasonicTransfer.comparisonReady
     (transfer : FractureMediatedUltrasonicTransfer) : Prop :=
   transfer.fractureMechanismLabel ≠ "" ∧
@@ -2393,6 +2501,7 @@ squeezing or a Bohm-potential interpretation without calibrated covariance and
 shot-noise controls. -/
 
 /-- A finite acoustic-crackle diagnostic with higher-order spectral metadata. -/
+@[blueprint "def:pending-acousticcrackleobservation" (title := "pending: AcousticCrackleObservation")]
 structure AcousticCrackleObservation where
   sourceLabel : String
   artifactReference : String
@@ -2424,6 +2533,7 @@ structure AcousticCrackleObservation where
   replicationCount_min : 2 ≤ replicationCount
 
 /-- A crackle record is ready for a bounded nonlinear-fracture comparison. -/
+@[blueprint "def:pending-acousticcrackleobservation-comparisonready" (title := "pending: AcousticCrackleObservation.comparisonReady")]
 def AcousticCrackleObservation.comparisonReady
     (observation : AcousticCrackleObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -2438,6 +2548,7 @@ def AcousticCrackleObservation.comparisonReady
 /-- A finite phase-slip core observation keeps order-parameter amplitude and
 phase winding together. The density-zero condition is an observed or simulated
 core boundary, not a theorem that every large phase jump creates a slip. -/
+@[blueprint "def:pending-phaseslipcoreobservation" (title := "pending: PhaseSlipCoreObservation")]
 structure PhaseSlipCoreObservation where
   sourceLabel : String
   artifactReference : String
@@ -2463,6 +2574,7 @@ structure PhaseSlipCoreObservation where
     |controlCoreDensity| ≤ controlCoreDensityTolerance
 
 /-- The observed phase-slip core is a candidate topological-defect record. -/
+@[blueprint "def:pending-phaseslipcoreobservation-supportscandidate" (title := "pending: PhaseSlipCoreObservation.supportsCandidate")]
 def PhaseSlipCoreObservation.supportsCandidate
     (observation : PhaseSlipCoreObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -2484,6 +2596,7 @@ swirl quantities separate so one of them can be calibrated independently
 before populating `DDFFractureCommunicationEvidence`. -/
 
 /-- Finite classical Magnus-effect control for an oriented inflow convention. -/
+@[blueprint "def:pending-magnuseffectcontrol" (title := "pending: MagnusEffectControl")]
 structure MagnusEffectControl where
   mediumDensity : MassDensity
   mediumDensity_nonnegative : 0 ≤ mediumDensity.kilogramsPerCubicMeter
@@ -2519,6 +2632,7 @@ lemma MagnusEffectControl.lift_residual_holds
   control.liftResidualLaw
 
 /-- The bounded Magnus control is consistent with its supplied tolerance. -/
+@[blueprint "def:pending-magnuseffectcontrol-consistent" (title := "pending: MagnusEffectControl.consistent")]
 def MagnusEffectControl.consistent (control : MagnusEffectControl) : Prop :=
   |control.liftResidual| ≤ control.liftTolerance
 
@@ -2526,6 +2640,7 @@ def MagnusEffectControl.consistent (control : MagnusEffectControl) : Prop :=
 
 These fields are candidates for an independent defect observable; nonzero
 values do not identify DDF without controls and replication. -/
+@[blueprint "def:pending-ddfvortexobservable" (title := "pending: DDFVortexObservable")]
 structure DDFVortexObservable where
   circulation : ℝ
   circulationUncertainty : ℝ
@@ -2542,21 +2657,25 @@ structure DDFVortexObservable where
   observableLabel : String
 
 /-- Circulation is independently detectable when it exceeds its uncertainty. -/
+@[blueprint "def:pending-ddfvortexobservable-circulation-detectable" (title := "pending: DDFVortexObservable.circulation_detectable")]
 def DDFVortexObservable.circulation_detectable
     (observable : DDFVortexObservable) : Prop :=
   observable.circulationUncertainty < |observable.circulation|
 
 /-- A calibrated pressure deficit is a candidate observable, not a DDF proof. -/
+@[blueprint "def:pending-ddfvortexobservable-pressure-deficit-detectable" (title := "pending: DDFVortexObservable.pressure_deficit_detectable")]
 def DDFVortexObservable.pressure_deficit_detectable
     (observable : DDFVortexObservable) : Prop :=
   0 < observable.bernoulliPressureDeficit.pascals
 
 /-- A nonzero transverse mode is a candidate observable, not a DDF proof. -/
+@[blueprint "def:pending-ddfvortexobservable-transverse-mode-detectable" (title := "pending: DDFVortexObservable.transverse_mode_detectable")]
 def DDFVortexObservable.transverse_mode_detectable
     (observable : DDFVortexObservable) : Prop :=
   0 < observable.transverseModeAmplitude
 
 /-- Independent calibration plus one observable supports a candidate defect slot. -/
+@[blueprint "def:pending-ddfvortexobservable-supportsindependentdefectslot" (title := "pending: DDFVortexObservable.supportsIndependentDefectSlot")]
 def DDFVortexObservable.supportsIndependentDefectSlot
     (observable : DDFVortexObservable) : Prop :=
   observable.observableLabel ≠ "" ∧
@@ -2574,6 +2693,7 @@ prove Hawking radiation, a DDF medium, a Pop III origin, or a new gravitational
 wave propagation law. -/
 
 /-- A finite shear-thickening viscosity law used as supplied model data. -/
+@[blueprint "def:pending-dilatantviscosity" (title := "pending: dilatantViscosity")]
 def dilatantViscosity
     (baselineViscosity shearCoefficient waveNumber : ℝ) : ℝ :=
   baselineViscosity * (1 + shearCoefficient * waveNumber ^ 2)
@@ -2600,6 +2720,7 @@ lemma dilatantViscosity_ge_baseline
     (mul_nonneg shearCoefficient_nonnegative (sq_nonneg waveNumber))]
 
 /-- A finite damping-rate law for a dilatant wave packet. -/
+@[blueprint "def:pending-dilatantdampingrate" (title := "pending: dilatantDampingRate")]
 def dilatantDampingRate
     (baselineViscosity shearCoefficient waveNumber : ℝ) : ℝ :=
   baselineViscosity * waveNumber ^ 2 *
@@ -2620,6 +2741,7 @@ lemma dilatantDampingRate_nonnegative
 /-- A finite Schur-complement conditioning of a 3D spatial slice by one time
 coordinate. The matrix data are supplied numerical inputs, not a positivity or
 PDE theorem. -/
+@[blueprint "def:pending-schurconditionedtwistorslice" (title := "pending: schurConditionedTwistorSlice")]
 noncomputable def schurConditionedTwistorSlice
     (spatialCovariance : Matrix (Fin 3) (Fin 3) ℝ)
     (spatialTemporalCovariance : Matrix (Fin 3) (Fin 1) ℝ)
@@ -2630,6 +2752,7 @@ noncomputable def schurConditionedTwistorSlice
     temporalSpatialCovariance
 
 /-- A finite viscosity-scaled Schur-complement slice. -/
+@[blueprint "def:pending-viscosityconditionedtwistorslice" (title := "pending: viscosityConditionedTwistorSlice")]
 noncomputable def viscosityConditionedTwistorSlice
     (spatialCovariance : Matrix (Fin 3) (Fin 3) ℝ)
     (spatialTemporalCovariance : Matrix (Fin 3) (Fin 1) ℝ)
@@ -2640,6 +2763,7 @@ noncomputable def viscosityConditionedTwistorSlice
     (viscosityScale • inverseTemporalCovariance) * temporalSpatialCovariance
 
 /-- A finite DDF-inspired temporal-slice conditioning record. -/
+@[blueprint "def:pending-ddftwistorsliceconditioning" (title := "pending: DDFTwistorSliceConditioning")]
 structure DDFTwistorSliceConditioning where
   baselineViscosity : ℝ
   baselineViscosity_nonnegative : 0 ≤ baselineViscosity
@@ -2682,10 +2806,12 @@ lemma DDFTwistorSliceConditioning.stiffened_slice_holds
   conditioning.stiffenedSliceLaw
 
 /-- A rational finite profile for a GPE-like vortex density. -/
+@[blueprint "def:pending-gpevortexdensity" (title := "pending: gpeVortexDensity")]
 noncomputable def gpeVortexDensity (bulkDensity healingLength radius : ℝ) : ℝ :=
   bulkDensity * (radius ^ 2 / (radius ^ 2 + healingLength ^ 2))
 
 /-- The radial density-gradient magnitude used as a supplied scattering proxy. -/
+@[blueprint "def:pending-gpevortexscatteringpotential" (title := "pending: gpeVortexScatteringPotential")]
 noncomputable def gpeVortexScatteringPotential
     (bulkDensity healingLength radius : ℝ) : ℝ :=
   (2 * bulkDensity * healingLength ^ 2 * radius) /
@@ -2708,6 +2834,7 @@ lemma gpeVortexScatteringPotential_pos
   positivity
 
 /-- Mechanism labels for a finite observed wave tail. -/
+@[blueprint "def:pending-wavetailmechanism" (title := "pending: WaveTailMechanism")]
 inductive WaveTailMechanism
   | curvatureBackscatter
   | ddfVortexScattering
@@ -2715,6 +2842,7 @@ inductive WaveTailMechanism
   deriving DecidableEq, Repr
 
 /-- A finite wave-tail/fracture observation with classical and DDF control slots. -/
+@[blueprint "def:pending-ddfwavetailobservation" (title := "pending: DDFWaveTailObservation")]
 structure DDFWaveTailObservation where
   sourceLabel : String
   artifactReference : String
@@ -2748,6 +2876,7 @@ structure DDFWaveTailObservation where
   energyClosed_hypothesis : energyClosed
 
 /-- A wave-tail record has enough controls for a conditional DDF candidate. -/
+@[blueprint "def:pending-ddfwavetailobservation-supportsddfcandidate" (title := "pending: DDFWaveTailObservation.supportsDDFCandidate")]
 def DDFWaveTailObservation.supportsDDFCandidate
     (observation : DDFWaveTailObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -2763,6 +2892,7 @@ def DDFWaveTailObservation.supportsDDFCandidate
 
 /-- Spin-inference labels retain the review's limitation without inventing a
 quantitative spin posterior. -/
+@[blueprint "def:pending-spinconstraintstatus" (title := "pending: SpinConstraintStatus")]
 inductive SpinConstraintStatus
   | modest
   | informative
@@ -2770,6 +2900,7 @@ inductive SpinConstraintStatus
   deriving DecidableEq, Repr
 
 /-- A finite Pop III-remnant inference record from an XG detector simulation. -/
+@[blueprint "def:pending-popiiigwremnantinference" (title := "pending: PopIIIGWRemnantInference")]
 structure PopIIIGWRemnantInference where
   sourceLabel : String
   artifactReference : String
@@ -2795,11 +2926,13 @@ structure PopIIIGWRemnantInference where
   simulationOnly_hypothesis : simulationOnly
 
 /-- A remnant inference is in the high-redshift regime used by the review. -/
+@[blueprint "def:pending-popiiigwremnantinference-highredshift" (title := "pending: PopIIIGWRemnantInference.highRedshift")]
 def PopIIIGWRemnantInference.highRedshift
     (inference : PopIIIGWRemnantInference) : Prop :=
   15 ≤ inference.trueRedshift
 
 /-- A finite inference has provenance and calibrated posterior bookkeeping. -/
+@[blueprint "def:pending-popiiigwremnantinference-characterizationready" (title := "pending: PopIIIGWRemnantInference.characterizationReady")]
 def PopIIIGWRemnantInference.characterizationReady
     (inference : PopIIIGWRemnantInference) : Prop :=
   inference.sourceLabel ≠ "" ∧
@@ -2810,6 +2943,7 @@ def PopIIIGWRemnantInference.characterizationReady
     inference.simulationOnly
 
 /-- A paired 5 Hz/10 Hz cutoff comparison for the reviewed XG simulation. -/
+@[blueprint "def:pending-popiiigwcutoffcomparison" (title := "pending: PopIIIGWCutoffComparison")]
 structure PopIIIGWCutoffComparison where
   fiveHz : PopIIIGWRemnantInference
   tenHz : PopIIIGWRemnantInference
@@ -2830,6 +2964,7 @@ lemma PopIIIGWCutoffComparison.five_hz_bound_improves
   comparison.fiveHz_bound_improves
 
 /-- The comparison is ready as a simulation result, not as a Pop III discovery. -/
+@[blueprint "def:pending-popiiigwcutoffcomparison-characterizationready" (title := "pending: PopIIIGWCutoffComparison.characterizationReady")]
 def PopIIIGWCutoffComparison.characterizationReady
     (comparison : PopIIIGWCutoffComparison) : Prop :=
   comparison.fiveHz.characterizationReady ∧
@@ -2846,6 +2981,7 @@ rGO-vitrimer mask is an activated metamaterial, that Gerchberg-Saxton found a
 global optimum, or that a successful reconstruction is Proca evidence. -/
 
 /-- The four preregistered mask states used for a holography ablation. -/
+@[blueprint "def:pending-holographymaskstate" (title := "pending: HolographyMaskState")]
 inductive HolographyMaskState
   | noMask
   | passiveMask
@@ -2854,6 +2990,7 @@ inductive HolographyMaskState
   deriving DecidableEq, Repr
 
 /-- Measured transfer data for one holography mask state. -/
+@[blueprint "def:pending-holographymasktransfer" (title := "pending: HolographyMaskTransfer")]
 structure HolographyMaskTransfer where
   state : HolographyMaskState
   amplitudeTransmission : ℝ
@@ -2871,6 +3008,7 @@ structure HolographyMaskTransfer where
   calibrationReference : String
 
 /-- A finite target-field result from a multi-beam holography reconstruction. -/
+@[blueprint "def:pending-multibeamholographyresult" (title := "pending: MultiBeamHolographyResult")]
 structure MultiBeamHolographyResult where
   beamCount : ℕ
   beamCount_min : 4 ≤ beamCount
@@ -2896,6 +3034,7 @@ structure MultiBeamHolographyResult where
   heldOutPattern_hypothesis : heldOutPattern
 
 /-- A multi-beam target result is numerically acceptable below all tolerances. -/
+@[blueprint "def:pending-multibeamholographyresult-withintolerances" (title := "pending: MultiBeamHolographyResult.withinTolerances")]
 def MultiBeamHolographyResult.withinTolerances
     (result : MultiBeamHolographyResult)
     (fieldTolerance uniformityTolerance sideLobeTolerance crosstalkTolerance
@@ -2912,6 +3051,7 @@ def MultiBeamHolographyResult.withinTolerances
     result.calibrationResidual ≤ calibrationTolerance
 
 /-- An independently sensed range for one beam used in trilateration. -/
+@[blueprint "def:pending-trilaterationrange" (title := "pending: TrilaterationRange")]
 structure TrilaterationRange where
   beamIndex : ℕ
   rangeMeters : ℝ
@@ -2921,6 +3061,7 @@ structure TrilaterationRange where
   sensorLabel : String
 
 /-- A four-or-more-beam independent trilateration result. -/
+@[blueprint "def:pending-multibeamtrilateration" (title := "pending: MultiBeamTrilateration")]
 structure MultiBeamTrilateration where
   beamCount : ℕ
   beamCount_min : 4 ≤ beamCount
@@ -2946,6 +3087,7 @@ lemma MultiBeamTrilateration.range_count_holds
 
 /-- A trilateration result is independently sensed when it has a label and
 nonnegative finite error bookkeeping. -/
+@[blueprint "def:pending-multibeamtrilateration-independentlysensed" (title := "pending: MultiBeamTrilateration.independentlySensed")]
 def MultiBeamTrilateration.independentlySensed
     (result : MultiBeamTrilateration) : Prop :=
   result.independentSensorLabel ≠ "" ∧
@@ -2959,6 +3101,7 @@ The apparatus may use a q-plate, spatial light modulator, geometric-phase
 optic, or equivalent polarization/phase element. OAM charge and a longitudinal
 near-field component are measured optical quantities here; neither one asserts
 Proca propagation or a massive photon. -/
+@[blueprint "def:pending-helicalbeamapparatus" (title := "pending: HelicalBeamApparatus")]
 structure HelicalBeamApparatus where
   beamCount : ℕ
   beamCount_min : 1 ≤ beamCount
@@ -2994,11 +3137,13 @@ structure HelicalBeamApparatus where
   apparatusLabel : String
 
 /-- The helical apparatus has enough independent beams for spatial convergence. -/
+@[blueprint "def:pending-helicalbeamapparatus-ismultibeam" (title := "pending: HelicalBeamApparatus.isMultiBeam")]
 def HelicalBeamApparatus.isMultiBeam
     (apparatus : HelicalBeamApparatus) : Prop :=
   4 ≤ apparatus.beamCount
 
 /-- A classical helical apparatus is ready for a bounded precision experiment. -/
+@[blueprint "def:pending-helicalbeamapparatus-calibrated" (title := "pending: HelicalBeamApparatus.calibrated")]
 def HelicalBeamApparatus.calibrated
     (apparatus : HelicalBeamApparatus) : Prop :=
   apparatus.apparatusLabel ≠ "" ∧
@@ -3024,6 +3169,7 @@ fixed-power process outcome. These observables do not establish a Proca mode,
 zero diffraction, or faster-than-light information transfer. -/
 
 /-- The application outcome being evaluated for one longitudinal-beam run. -/
+@[blueprint "def:pending-longitudinalbeamapplication" (title := "pending: LongitudinalBeamApplication")]
 inductive LongitudinalBeamApplication
   | imaging
   | nanolithography
@@ -3032,6 +3178,7 @@ inductive LongitudinalBeamApplication
   deriving DecidableEq, Repr
 
 /-- A finite longitudinal-beam application evidence record. -/
+@[blueprint "def:pending-longitudinalbeamapplicationevidence" (title := "pending: LongitudinalBeamApplicationEvidence")]
 structure LongitudinalBeamApplicationEvidence where
   application : LongitudinalBeamApplication
   sourceLabel : String
@@ -3110,6 +3257,7 @@ lemma LongitudinalBeamApplicationEvidence.ratio_pos
   exact div_pos longitudinal_pos transverse_pos
 
 /-- A calibrated classical result is ready for application comparison. -/
+@[blueprint "def:pending-longitudinalbeamapplicationevidence-comparisonready" (title := "pending: LongitudinalBeamApplicationEvidence.comparisonReady")]
 def LongitudinalBeamApplicationEvidence.comparisonReady
     (evidence : LongitudinalBeamApplicationEvidence) : Prop :=
   evidence.sourceLabel ≠ "" ∧
@@ -3145,6 +3293,7 @@ superluminal or unsupported longitudinal interpretation is explicitly outside
 this contract. -/
 
 /-- Propagation labels for the DDF communication evidence boundary. -/
+@[blueprint "def:pending-ddfcommunicationmode" (title := "pending: DDFCommunicationMode")]
 inductive DDFCommunicationMode
   | classicalControl
   | transversePhonon
@@ -3156,6 +3305,7 @@ inductive DDFCommunicationMode
 
 The fields are supplied observations, calibration results, and control
 premises. The accessor predicate is not a physical DDF theorem. -/
+@[blueprint "def:pending-ddffracturecommunicationevidence" (title := "pending: DDFFractureCommunicationEvidence")]
 structure DDFFractureCommunicationEvidence where
   sourceLabel : String
   defectObservableLabel : String
@@ -3188,11 +3338,13 @@ structure DDFFractureCommunicationEvidence where
   energyClosed_hypothesis : energyClosed
 
 /-- The independent defect observable is separated from the communication residual. -/
+@[blueprint "def:pending-ddffracturecommunicationevidence-defectobservable-detectable" (title := "pending: DDFFractureCommunicationEvidence.defectObservable_detectable")]
 def DDFFractureCommunicationEvidence.defectObservable_detectable
     (evidence : DDFFractureCommunicationEvidence) : Prop :=
   evidence.defectUncertainty < |evidence.defectObservable|
 
 /-- A conditional DDF candidate requires every preregistered boundary premise. -/
+@[blueprint "def:pending-ddffracturecommunicationevidence-supportsddfhypothesis" (title := "pending: DDFFractureCommunicationEvidence.supportsDDFHypothesis")]
 def DDFFractureCommunicationEvidence.supportsDDFHypothesis
     (evidence : DDFFractureCommunicationEvidence) : Prop :=
   evidence.sourceLabel ≠ "" ∧
@@ -3227,6 +3379,7 @@ fracture diagnoses. -/
 The labels identify the supplied measure, function space, trace operator, and
 test-function convention. The residual fields keep a prescribed jump and flux
 source distinct from an unexplained anomaly. -/
+@[blueprint "def:pending-weaktracejumpcontract" (title := "pending: WeakTraceJumpContract")]
 structure WeakTraceJumpContract where
   measureLabel : String
   functionSpaceLabel : String
@@ -3288,6 +3441,7 @@ The covariance is variable data with only symmetry and diagonal nonnegativity;
 no determinant is treated as an incompressibility proof. Compressibility,
 healing length, numerical resolution, and FTLE metadata remain supplied inputs
 for a later numerical adapter. -/
+@[blueprint "def:pending-madelunggpsplat" (title := "pending: MadelungGPSplat")]
 structure MadelungGPSplat where
   massDensity : ℝ
   massDensity_pos : 0 < massDensity
@@ -3311,6 +3465,7 @@ structure MadelungGPSplat where
 /-- Finite Euler--Korteweg/Madelung residual bookkeeping at one calibrated
 sample. The residuals are supplied numerical diagnostics, not a PDE theorem or
 a proof of SQG dynamics. -/
+@[blueprint "def:pending-eulerkortewegresidualobservation" (title := "pending: EulerKortewegResidualObservation")]
 structure EulerKortewegResidualObservation where
   sourceLabel : String
   artifactReference : String
@@ -3356,6 +3511,7 @@ lemma EulerKortewegResidualObservation.bohm_coefficient_holds
 
 /-- A finite Euler--Korteweg diagnostic is ready when density remains above the
 floor and all residuals are within calibration tolerances. -/
+@[blueprint "def:pending-eulerkortewegresidualobservation-comparisonready" (title := "pending: EulerKortewegResidualObservation.comparisonReady")]
 def EulerKortewegResidualObservation.comparisonReady
     (observation : EulerKortewegResidualObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -3372,6 +3528,7 @@ def EulerKortewegResidualObservation.comparisonReady
 The shot-noise reference, measured variance, detector calibration, and mode
 matching are explicit. A sub-reference variance is an observation; it is not
 automatically a quantum squeezing proof. -/
+@[blueprint "def:pending-homodynequadraturevarianceobservation" (title := "pending: HomodyneQuadratureVarianceObservation")]
 structure HomodyneQuadratureVarianceObservation where
   sourceLabel : String
   artifactReference : String
@@ -3399,6 +3556,7 @@ structure HomodyneQuadratureVarianceObservation where
   modeMatched_hypothesis : modeMatched
 
 /-- A calibrated variance is below shot noise by more than its tolerance. -/
+@[blueprint "def:pending-homodynequadraturevarianceobservation-supportssubshotnoisecandidate" (title := "pending: HomodyneQuadratureVarianceObservation.supportsSubShotNoiseCandidate")]
 def HomodyneQuadratureVarianceObservation.supportsSubShotNoiseCandidate
     (observation : HomodyneQuadratureVarianceObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -3420,6 +3578,7 @@ constraints: they are compared with metric/radiative-transfer models and do not
 directly measure an event horizon or a Schwarzschild radius. -/
 
 /-- Phase conventions for the Madelung map. -/
+@[blueprint "def:pending-madelungphaseconvention" (title := "pending: MadelungPhaseConvention")]
 inductive MadelungPhaseConvention
   | actionPhase
   | dimensionlessPhase
@@ -3431,6 +3590,7 @@ inductive MadelungPhaseConvention
 `u = grad S / m`; `dimensionlessPhase` means the phase variable already has no
 `hbar` denominator. Keeping this convention explicit avoids a silent scale
 error in the velocity reconstruction. -/
+@[blueprint "def:pending-madelungeulerkortewegbridge" (title := "pending: MadelungEulerKortewegBridge")]
 structure MadelungEulerKortewegBridge where
   phaseConvention : MadelungPhaseConvention
   hbar : ℝ
@@ -3493,6 +3653,7 @@ lemma MadelungEulerKortewegBridge.quantum_pressure_coefficient_holds
   bridge.quantumPressureCoefficientLaw
 
 /-- A finite regime label for the DDF constitutive bridge. -/
+@[blueprint "def:pending-ddfflowregime" (title := "pending: DDFFlowRegime")]
 inductive DDFFlowRegime
   | compressible
   | lowMachEffectiveIncompressible
@@ -3502,6 +3663,7 @@ inductive DDFFlowRegime
 /-- A regime-explicit bridge from compressible Navier--Stokes bookkeeping to
 DDF constitutive data. The low-Mach branch is an approximation predicate, not
 an assertion that the substrate is globally incompressible. -/
+@[blueprint "def:pending-nsddfbridge" (title := "pending: NSDDFBridge")]
 structure NSDDFBridge where
   substrate : DDFSubstrate
   regime : DDFFlowRegime
@@ -3566,6 +3728,7 @@ lemma NSDDFBridge.mach_number_holds (bridge : NSDDFBridge) :
   bridge.machLaw
 
 /-- The low-Mach effective-incompressible branch is explicitly approximate. -/
+@[blueprint "def:pending-nsddfbridge-lowmacheffectiveincompressible" (title := "pending: NSDDFBridge.lowMachEffectiveIncompressible")]
 def NSDDFBridge.lowMachEffectiveIncompressible
     (bridge : NSDDFBridge) : Prop :=
   0 ≤ bridge.machNumber ∧
@@ -3575,6 +3738,7 @@ def NSDDFBridge.lowMachEffectiveIncompressible
 
 /-- A DDF bridge is calibrated when its regime-specific residual bookkeeping is
 closed; no branch is a theorem about the physical vacuum. -/
+@[blueprint "def:pending-nsddfbridge-comparisonready" (title := "pending: NSDDFBridge.comparisonReady")]
 def NSDDFBridge.comparisonReady (bridge : NSDDFBridge) : Prop :=
   bridge.sourceLabel ≠ "" ∧
     bridge.artifactReference ≠ "" ∧
@@ -3597,6 +3761,7 @@ measured. It is not identified with brittle fracture, cavitation, or an energy
 source. -/
 
 /-- Provenance status for a layered ultrasonic power-transfer run. -/
+@[blueprint "def:pending-uptevidencestatus" (title := "pending: UPTEvidenceStatus")]
 inductive UPTEvidenceStatus
   | proposal
   | simulation
@@ -3608,6 +3773,7 @@ inductive UPTEvidenceStatus
 Both runs carry complete layered acoustic power ledgers. A resolved difference
 is only a candidate DDF-associated effect after calibration, matched controls,
 and replication; construction does not prove that DDF caused the difference. -/
+@[blueprint "def:pending-ddfultrasonictransfercomparison" (title := "pending: DDFUltrasonicTransferComparison")]
 structure DDFUltrasonicTransferComparison where
   baselineDDFState : NSDDFBridge
   shearJammedDDFState : NSDDFBridge
@@ -3661,6 +3827,7 @@ structure DDFUltrasonicTransferComparison where
 
 /-- The DDF-UPT comparison is ready only for a calibrated, replicated,
 energy-closed pair of matched runs with a resolved transfer difference. -/
+@[blueprint "def:pending-ddfultrasonictransfercomparison-comparisonready" (title := "pending: DDFUltrasonicTransferComparison.comparisonReady")]
 def DDFUltrasonicTransferComparison.comparisonReady
     (comparison : DDFUltrasonicTransferComparison) : Prop :=
   comparison.artifactReference ≠ "" ∧
@@ -3709,6 +3876,7 @@ lemma DDFUltrasonicTransferComparison.not_ready_without_calibrated_measurement
   exact notMeasured ready.2.1
 
 /-- Observable layers for an EHT compact-object image. -/
+@[blueprint "def:pending-ehtobservablelayer" (title := "pending: EHTObservableLayer")]
 inductive EHTObservableLayer
   | complexVisibilities
   | emissionRing
@@ -3716,6 +3884,7 @@ inductive EHTObservableLayer
   deriving DecidableEq, Repr
 
 /-- Metric/reference classes used when interpreting an EHT ring or shadow. -/
+@[blueprint "def:pending-ehtmetricreference" (title := "pending: EHTMetricReference")]
 inductive EHTMetricReference
   | schwarzschildReference
   | kerrReference
@@ -3727,6 +3896,7 @@ inductive EHTMetricReference
 /-- EHT ring/shadow bookkeeping that keeps image observables separate from
 inferred geometric scales. The ring is not treated as a direct Schwarzschild
 radius measurement. -/
+@[blueprint "def:pending-ehtshadowringobservation" (title := "pending: EHTShadowRingObservation")]
 structure EHTShadowRingObservation where
   sourceLabel : String
   artifactReference : String
@@ -3771,6 +3941,7 @@ lemma EHTShadowRingObservation.schwarzschild_radius_holds
 
 /-- A calibrated EHT observation is ready for metric-model comparison without
 claiming direct horizon or Schwarzschild-radius imaging. -/
+@[blueprint "def:pending-ehtshadowringobservation-comparisonready" (title := "pending: EHTShadowRingObservation.comparisonReady")]
 def EHTShadowRingObservation.comparisonReady
     (observation : EHTShadowRingObservation) : Prop :=
   observation.sourceLabel ≠ "" ∧
@@ -3795,6 +3966,7 @@ lemma MadelungGPSplat.diagonal_covariance_nonnegative
   splat.covariance_diagonal_nonnegative axis
 
 /-- A finite indexed collection of Madelung/GP diagnostic splats. -/
+@[blueprint "def:pending-madelunggpgrid" (title := "pending: MadelungGPGrid")]
 structure MadelungGPGrid (sampleCount : ℕ) where
   splat : Fin sampleCount → MadelungGPSplat
   sampleCount_positive : 0 < sampleCount
@@ -3806,6 +3978,7 @@ lemma MadelungGPGrid.sample_count_pos
   grid.sampleCount_positive
 
 /-- A pending communications contract joins a fracture wave to a measured link. -/
+@[blueprint "def:pending-fracturecommunication" (title := "pending: FractureCommunication")]
 structure FractureCommunication where
   wave : FractureWave
   channel : ProcaChannel
@@ -3822,6 +3995,7 @@ lemma FractureCommunication.detectable_condition
   communication.detectable
 
 /-- A finite WKB/Gamow barrier model with an effective metric factor. -/
+@[blueprint "def:pending-wkbbarrier" (title := "pending: WKBBarrier")]
 structure WKBBarrier where
   properDistanceFactor : ℝ
   properDistanceFactor_nonnegative : 0 ≤ properDistanceFactor
@@ -3852,6 +4026,7 @@ lemma WKBBarrier.probability_bounds (barrier : WKBBarrier) :
 
 Negative divergence is a supplied repulsive-profile hypothesis; it is not
 identified with a force or a vacuum-pressure change by this definition alone. -/
+@[blueprint "def:pending-antiamplituhedronprofile" (title := "pending: AntiAmplituhedronProfile")]
 structure AntiAmplituhedronProfile where
   phaseGradient : ℝ
   phaseGradient_nonnegative : 0 ≤ phaseGradient
@@ -3870,6 +4045,7 @@ lemma AntiAmplituhedronProfile.pressureExpansion_nonnegative
   exact mul_nonneg (neg_nonneg.mpr profile.divergent.le) profile.profileWeight_nonnegative
 
 /-- A pending SQG vacuum-expansion record with negative effective coupling. -/
+@[blueprint "def:pending-sqgvacuumexpansion" (title := "pending: SQGVacuumExpansion")]
 structure SQGVacuumExpansion where
   baselineCoupling : ℝ
   effectiveCoupling : ℝ
@@ -3889,6 +4065,7 @@ lemma SQGVacuumExpansion.pressure_nonnegative (expansion : SQGVacuumExpansion) :
     expansion.expansionProfile.pressureExpansion_nonnegative
 
 /-- A pending anti-fire model with an explicit reduction hypothesis. -/
+@[blueprint "def:pending-antifiresuppression" (title := "pending: AntiFireSuppression")]
 structure AntiFireSuppression where
   baselineRate : ℝ
   baselineRate_nonnegative : 0 ≤ baselineRate
@@ -3904,6 +4081,7 @@ lemma AntiFireSuppression.effectiveRate_le_baseline
   model.suppression
 
 /-- Mechanical members that can be driven into a subsurface fire zone. -/
+@[blueprint "def:pending-grounddrivenmember" (title := "pending: GroundDrivenMember")]
 inductive GroundDrivenMember
   | piston
   | cylinder
@@ -3915,6 +4093,7 @@ inductive GroundDrivenMember
 The thermal and piezoelectric fields are harvested source-power measurements or
 assumptions. They do not establish that a landfill fire is extinguished or that
 the device is self-powered until the corresponding field values are measured. -/
+@[blueprint "def:pending-grounddrivenantifiredevice" (title := "pending: GroundDrivenAntiFireDevice")]
 structure GroundDrivenAntiFireDevice where
   member : GroundDrivenMember
   suppression : AntiFireSuppression
@@ -3976,6 +4155,7 @@ lemma GroundDrivenAntiFireDevice.emitterPower_le_availableInputPower
   device.inputPowerLaw
 
 /-- A fusion reaction model with explicit probability and energy accounting. -/
+@[blueprint "def:pending-fusionreaction" (title := "pending: FusionReaction")]
 structure FusionReaction where
   reactionProbability : ℝ
   probability_nonnegative : 0 ≤ reactionProbability
@@ -3992,6 +4172,7 @@ structure FusionReaction where
     energyPerReaction * reactionRate * reactionProbability
 
 /-- A deterministic-fusion claim makes unit reaction probability explicit. -/
+@[blueprint "def:pending-deterministicfusionclaim" (title := "pending: DeterministicFusionClaim")]
 structure DeterministicFusionClaim where
   reaction : FusionReaction
   probabilityOne : reaction.reactionProbability = 1
@@ -4005,6 +4186,7 @@ lemma DeterministicFusionClaim.outputLaw
   ring
 
 /-- An energy ledger with control, fuel, and explicitly declared spacetime input. -/
+@[blueprint "def:pending-energyledger" (title := "pending: EnergyLedger")]
 structure EnergyLedger where
   controlPower : ℝ
   controlPower_nonnegative : 0 ≤ controlPower
@@ -4025,6 +4207,7 @@ lemma EnergyLedger.output_le_declared_input (ledger : EnergyLedger) :
 
 /-- An over-unity claim relative to control and fuel requires positive declared
 spacetime input in the pending ledger. -/
+@[blueprint "def:pending-spacetimeextractionclaim" (title := "pending: SpacetimeExtractionClaim")]
 structure SpacetimeExtractionClaim where
   ledger : EnergyLedger
   overControlAndFuel : ledger.outputPower > ledger.controlPower + ledger.fuelPower
@@ -4045,6 +4228,7 @@ data. It does not assert that spacetime power exists, that a DCE process is
 vacuum-powered, or that a control-only ratio is an efficiency. -/
 
 /-- How a measured output is interpreted after the complete ledger is closed. -/
+@[blueprint "def:pending-energyextractioninterpretation" (title := "pending: EnergyExtractionInterpretation")]
 inductive EnergyExtractionInterpretation
   | classicalConversion
   | activelyPumped
@@ -4057,6 +4241,7 @@ inductive EnergyExtractionInterpretation
 `storedEnergyChange` is positive when the device's internal stored energy
 increases during the observation window. It must be included rather than
 silently counted as output. -/
+@[blueprint "def:pending-energyextractionevidence" (title := "pending: EnergyExtractionEvidence")]
 structure EnergyExtractionEvidence where
   sourceLabel : String
   artifactReference : String
@@ -4100,6 +4285,7 @@ structure EnergyExtractionEvidence where
 
 /-- The complete measured input power includes control, motive, pump, and
 auxiliary channels. -/
+@[blueprint "def:pending-energyextractionevidence-totalinputpower" (title := "pending: EnergyExtractionEvidence.totalInputPower")]
 def EnergyExtractionEvidence.totalInputPower
     (evidence : EnergyExtractionEvidence) : Power :=
   { watts := evidence.controlInputPower.watts +
@@ -4122,6 +4308,7 @@ lemma EnergyExtractionEvidence.exported_power_balance
 and independently calibrated ledger with residual outside the declared bound.
 This is a test predicate over observations, not a theorem that an extra source
 exists. -/
+@[blueprint "def:pending-energyextractionevidence-supportsadditionalsource" (title := "pending: EnergyExtractionEvidence.supportsAdditionalSource")]
 def EnergyExtractionEvidence.supportsAdditionalSource
     (evidence : EnergyExtractionEvidence) : Prop :=
   evidence.sourceLabel ≠ "" ∧
@@ -4148,6 +4335,7 @@ lemma EnergyExtractionEvidence.not_supported_within_tolerance
 Flat light is hypothesized as a state with infinite effective mass, modeled
 by setting the group velocity dispersion toward zero. This record does not physically
 establish the existence of a perfectly non-diffracting topological fluid. -/
+@[blueprint "def:pending-flatlightlithography" (title := "pending: FlatLightLithography")]
 structure FlatLightLithography where
   maskVoltage : ℝ
   maskVoltage_nonnegative : 0 ≤ maskVoltage
@@ -4170,6 +4358,7 @@ lemma FlatLightLithography.zero_diffraction
 
 This record hypothesizes that the cleavage rate is driven by the longitudinal
 divergence (phase-slip) rather than ordinary UV/EUV photon absorption. -/
+@[blueprint "def:pending-phaseslipcleavage" (title := "pending: PhaseSlipCleavage")]
 structure PhaseSlipCleavage where
   photoresistBindingEnergy : ℝ
   photoresistBindingEnergy_positive : 0 < photoresistBindingEnergy
@@ -4195,6 +4384,7 @@ is a materials result; a bounded PSF broadening result is a propagation
 measurement. Neither result establishes a fundamental photon mass. -/
 
 /-- A finite N-LIG process/material characterization observation. -/
+@[blueprint "def:pending-nligprocessobservation" (title := "pending: NLIGProcessObservation")]
 structure NLIGProcessObservation where
   batchLabel : String
   precursorLabel : String
@@ -4225,6 +4415,7 @@ structure NLIGProcessObservation where
   artifactReference : String
 
 /-- The N-LIG observation has enough provenance to enter a process comparison. -/
+@[blueprint "def:pending-nligprocessobservation-ingestionready" (title := "pending: NLIGProcessObservation.ingestionReady")]
 def NLIGProcessObservation.ingestionReady
     (observation : NLIGProcessObservation) : Prop :=
   observation.batchLabel ≠ "" ∧
@@ -4244,6 +4435,7 @@ athermal Proca transformation, superconductivity, or atomically precise doping.
 -/
 
 /-- Finite carbon states used for CW lignin-vitrimer processing. -/
+@[blueprint "def:pending-vitrimercarbonstate" (title := "pending: VitrimerCarbonState")]
 inductive VitrimerCarbonState
   | amorphousLignin
   | grapheneSp2
@@ -4251,6 +4443,7 @@ inductive VitrimerCarbonState
   deriving DecidableEq, Repr
 
 /-- Optional nitrogen precursor/product labels for N-LIG characterization. -/
+@[blueprint "def:pending-vitrimernitrogenstate" (title := "pending: VitrimerNitrogenState")]
 inductive VitrimerNitrogenState
   | undoped
   | aminePrecursor
@@ -4259,6 +4452,7 @@ inductive VitrimerNitrogenState
   deriving DecidableEq, Repr
 
 /-- A finite CW vitrimer lithography observation. -/
+@[blueprint "def:pending-vitrimerlithographyobservation" (title := "pending: VitrimerLithographyObservation")]
 structure VitrimerLithographyObservation where
   nodeLabel : String
   precursorLabel : String
@@ -4323,6 +4517,7 @@ structure VitrimerLithographyObservation where
   independentBatchCount_min : 2 ≤ independentBatchCount
 
 /-- A CW vitrimer observation is ready for a classical material comparison. -/
+@[blueprint "def:pending-vitrimerlithographyobservation-comparisonready" (title := "pending: VitrimerLithographyObservation.comparisonReady")]
 def VitrimerLithographyObservation.comparisonReady
     (observation : VitrimerLithographyObservation) : Prop :=
   observation.nodeLabel ≠ "" ∧
@@ -4343,6 +4538,7 @@ def VitrimerLithographyObservation.comparisonReady
 
 /-- A state transition is recorded as graphene formation only when the output
 state says so; the predicate does not infer chemistry from fluence alone. -/
+@[blueprint "def:pending-vitrimerlithographyobservation-grapheneformationobserved" (title := "pending: VitrimerLithographyObservation.grapheneFormationObserved")]
 def VitrimerLithographyObservation.grapheneFormationObserved
     (observation : VitrimerLithographyObservation) : Prop :=
   observation.carbonStateBefore = VitrimerCarbonState.amorphousLignin ∧
@@ -4366,6 +4562,7 @@ lemma VitrimerLithographyObservation.cw_graphene_induction
 
 /-- Nitrogen incorporation is a labeled materials observation, not a resonant
 mass-selection theorem. -/
+@[blueprint "def:pending-vitrimerlithographyobservation-nitrogenincorporationobserved" (title := "pending: VitrimerLithographyObservation.nitrogenIncorporationObserved")]
 def VitrimerLithographyObservation.nitrogenIncorporationObserved
     (observation : VitrimerLithographyObservation) : Prop :=
   observation.nitrogenStateBefore = VitrimerNitrogenState.aminePrecursor ∧
@@ -4373,6 +4570,7 @@ def VitrimerLithographyObservation.nitrogenIncorporationObserved
       observation.nitrogenStateAfter = VitrimerNitrogenState.graphiticNitrogen)
 
 /-- A finite aperture-matched Flat-Light propagation observation. -/
+@[blueprint "def:pending-flatlightpropagationobservation" (title := "pending: FlatLightPropagationObservation")]
 structure FlatLightPropagationObservation where
   modeLabel : String
   controlLabel : String
@@ -4407,12 +4605,14 @@ structure FlatLightPropagationObservation where
   artifactReference : String
 
 /-- A propagation observation is bounded by its declared broadening uncertainty. -/
+@[blueprint "def:pending-flatlightpropagationobservation-withinbroadeningbound" (title := "pending: FlatLightPropagationObservation.withinBroadeningBound")]
 def FlatLightPropagationObservation.withinBroadeningBound
     (observation : FlatLightPropagationObservation) : Prop :=
   |observation.broadening.meters| ≤ observation.broadeningUncertainty.meters
 
 /-- A zero-broadening candidate requires controls and replication; it remains a
 finite measurement predicate rather than a theorem of nondiffraction. -/
+@[blueprint "def:pending-flatlightpropagationobservation-supportsboundedflatlightclaim" (title := "pending: FlatLightPropagationObservation.supportsBoundedFlatLightClaim")]
 def FlatLightPropagationObservation.supportsBoundedFlatLightClaim
     (observation : FlatLightPropagationObservation) : Prop :=
   observation.modeLabel ≠ "" ∧
@@ -4431,12 +4631,14 @@ can be compared with a classical baseline. They are evidence contracts rather
 than evidence claims: every numerical law remains supplied model data. -/
 
 /-- A closed scalar interval used to report a calibrated uncertainty range. -/
+@[blueprint "def:pending-uncertaintyinterval" (title := "pending: UncertaintyInterval")]
 structure UncertaintyInterval where
   lower : ℝ
   upper : ℝ
   lower_le_upper : lower ≤ upper
 
 /-- Membership in a supplied closed uncertainty interval. -/
+@[blueprint "def:pending-uncertaintyinterval-contains" (title := "pending: UncertaintyInterval.contains")]
 def UncertaintyInterval.contains
     (interval : UncertaintyInterval) (value : ℝ) : Prop :=
   interval.lower ≤ value ∧ value ≤ interval.upper
@@ -4449,6 +4651,7 @@ lemma UncertaintyInterval.endpoints_ordered
 
 /-- An observation with raw data, an affine instrument calibration, and an
     explicit interval containing its calibrated value. -/
+@[blueprint "def:pending-calibratedobservation" (title := "pending: CalibratedObservation")]
 structure CalibratedObservation where
   rawValue : ℝ
   calibration : CalibrationRecord
@@ -4471,6 +4674,7 @@ lemma CalibratedObservation.calibrated_value_holds
   observation.calibratedValueLaw
 
 /-- Domains whose calibration metadata can be attached to an evidence run. -/
+@[blueprint "def:pending-measurementmethod" (title := "pending: MeasurementMethod")]
 inductive MeasurementMethod
   | inspection (method : InspectionMethod)
   | flowBoundary
@@ -4479,6 +4683,7 @@ inductive MeasurementMethod
   deriving DecidableEq, Repr
 
 /-- A method-specific calibration and environmental metadata record. -/
+@[blueprint "def:pending-methodcalibration" (title := "pending: MethodCalibration")]
 structure MethodCalibration where
   method : MeasurementMethod
   unitLabel : String
@@ -4496,6 +4701,7 @@ structure MethodCalibration where
 The summary law is an arithmetic mean of the retained calibrated trial values;
 the nonempty premise prevents the evidence record from describing an empty
 trial run. -/
+@[blueprint "def:pending-repeatedobservation" (title := "pending: RepeatedObservation")]
 structure RepeatedObservation where
   methodCalibration : MethodCalibration
   trials : List CalibratedObservation
@@ -4528,6 +4734,7 @@ lemma RepeatedObservation.summary_holds
 The optional control slots are deliberately separate: positive and negative
 controls test different failure modes, while held-out and synthetic checks
 test generalization and pipeline correctness. -/
+@[blueprint "def:pending-controlledmeasurement" (title := "pending: ControlledMeasurement")]
 structure ControlledMeasurement where
   baseline : ℝ
   baselineName : String
@@ -4542,12 +4749,14 @@ structure ControlledMeasurement where
   syntheticCheck : Option RepeatedObservation
 
 /-- A controlled measurement agrees with its baseline within tolerance. -/
+@[blueprint "def:pending-controlledmeasurement-consistent" (title := "pending: ControlledMeasurement.consistent")]
 def ControlledMeasurement.consistent
     (measurement : ControlledMeasurement) : Prop :=
   |measurement.residual| ≤ measurement.tolerance
 
 /-- An out-of-tolerance controlled result is an anomaly candidate, not a
 diagnosis of its proposed mechanism. -/
+@[blueprint "def:pending-controlledmeasurement-anomalycandidate" (title := "pending: ControlledMeasurement.anomalyCandidate")]
 def ControlledMeasurement.anomalyCandidate
     (measurement : ControlledMeasurement) : Prop :=
   ¬measurement.consistent
@@ -4580,6 +4789,7 @@ lemma ControlledMeasurement.consistent_or_anomaly
 
 /-- A flow-boundary adapter linking scalar controlled measurements to the
     pressure, heat-flux, and velocity residuals of a boundary observation. -/
+@[blueprint "def:pending-flowboundaryevidence" (title := "pending: FlowBoundaryEvidence")]
 structure FlowBoundaryEvidence where
   boundary : FlowBoundaryObservation
   pressure : ControlledMeasurement
@@ -4643,6 +4853,7 @@ The control volume supplies classical mass-flow, momentum, and heat baselines;
 acoustic output remains an explicit baseline because it is not part of the
 scalar control-volume energy fields. This record compares supplied data and
 does not execute a CFD solver or establish a plume-performance claim. -/
+@[blueprint "def:pending-compressibleflowcomparison" (title := "pending: CompressibleFlowComparison")]
 structure CompressibleFlowComparison where
   boundary : FlowBoundaryEvidence
   controlVolume : ClassicalControlVolume
@@ -4670,6 +4881,7 @@ structure CompressibleFlowComparison where
     acousticPower.baseline = acousticBaseline.watts
 
 /-- All four declared compressible-flow outputs agree with their tolerances. -/
+@[blueprint "def:pending-compressibleflowcomparison-outputsconsistent" (title := "pending: CompressibleFlowComparison.outputsConsistent")]
 def CompressibleFlowComparison.outputsConsistent
     (comparison : CompressibleFlowComparison) : Prop :=
   comparison.massFlow.consistent ∧
@@ -4686,12 +4898,14 @@ lemma CompressibleFlowComparison.outputs_consistent_iff
   rfl
 
 /-- Provenance tags for finite measured or simulated flow data. -/
+@[blueprint "def:pending-flowdataorigin" (title := "pending: FlowDataOrigin")]
 inductive FlowDataOrigin
   | measured
   | simulated
   deriving DecidableEq, Repr
 
 /-- Required provenance fields for an external flow artifact. -/
+@[blueprint "def:pending-flowdatasetmetadata" (title := "pending: FlowDatasetMetadata")]
 structure FlowDatasetMetadata where
   artifactReference : String
   artifactChecksum : String
@@ -4707,6 +4921,7 @@ structure FlowDatasetMetadata where
             calibrationReference ≠ "" ∧ executionContext ≠ ""
 
 /-- The metadata record contains all required ingestion fields. -/
+@[blueprint "def:pending-flowdatasetmetadata-complete" (title := "pending: FlowDatasetMetadata.complete")]
 def FlowDatasetMetadata.complete (metadata : FlowDatasetMetadata) : Prop :=
   metadata.artifactReference ≠ "" ∧
     metadata.artifactChecksum ≠ "" ∧
@@ -4734,6 +4949,7 @@ lemma FlowDatasetMetadata.complete_holds (metadata : FlowDatasetMetadata) :
 The raw boundary observations are retained and linked to each comparison, but
 the record does not parse external files, solve fluid equations, or establish
 that a simulated case matches a physical plume. -/
+@[blueprint "def:pending-compressibleflowdataset" (title := "pending: CompressibleFlowDataset")]
 structure CompressibleFlowDataset (sampleCount : ℕ) where
   origin : FlowDataOrigin
   caseName : String
@@ -4746,6 +4962,7 @@ structure CompressibleFlowDataset (sampleCount : ℕ) where
 
 /-- A dataset is ready for an ingestion adapter when its index and provenance
 metadata are present. This is a bookkeeping gate, not a data-quality claim. -/
+@[blueprint "def:pending-compressibleflowdataset-ingestionready" (title := "pending: CompressibleFlowDataset.ingestionReady")]
 def CompressibleFlowDataset.ingestionReady
     {sampleCount : ℕ} (dataset : CompressibleFlowDataset sampleCount) : Prop :=
   0 < sampleCount ∧ dataset.metadata.complete
@@ -9282,6 +9499,7 @@ theorem DDFFractureCommunicationEvidence.er_epr_wormhole_bohm_blowup_and_sharogl
 
 /-- Dimensioned QFIM–Bures action dissipation energy in joules:
 `ΔW_Bures = ℏ · L_QFIM² / (4 · τ_step)` (`J·s / s = J`, `L_QFIM` dimensionless). -/
+@[blueprint "def:pending-qfimburesactionenergyjoules" (title := "pending: qfimBuresActionEnergyJoules")]
 noncomputable def qfimBuresActionEnergyJoules
     (hbarJoulesSec qfimLengthRad stepDurationSec : ℝ) : Signals.Units.Energy :=
   ⟨hbarJoulesSec * qfimLengthRad ^ 2 / (4 * stepDurationSec)⟩
@@ -9297,6 +9515,7 @@ lemma qfimBuresActionEnergyJoules_nonneg
 single-shot conditional erasure (`del Rio et al., 2011`), observer-memory reset,
 dimensioned QFIM–Bures dissipation, controller/preparation work, and an
 unentangled `do(F = 0)` control. -/
+@[blueprint "def:pending-inferencethermodynamiccyclecontract" (title := "pending: InferenceThermodynamicCycleContract")]
 structure InferenceThermodynamicCycleContract where
   temperature : Signals.Units.Temperature
   temperature_pos : 0 < temperature.kelvin
@@ -9329,6 +9548,7 @@ structure InferenceThermodynamicCycleContract where
 
 /-- Total closed-cycle energy dissipation in joules across erasure, memory reset,
 QFIM–Bures action dissipation, and controller/preparation work. -/
+@[blueprint "def:pending-inferencethermodynamiccyclecontract-totalclosedcycleheatjoules" (title := "pending: InferenceThermodynamicCycleContract.totalClosedCycleHeatJoules")]
 noncomputable def InferenceThermodynamicCycleContract.totalClosedCycleHeatJoules
     (c : InferenceThermodynamicCycleContract) : ℝ :=
   c.singleShotErasureHeat.joules + c.memoryResetHeat.joules +
@@ -9379,6 +9599,7 @@ theorem InferenceThermodynamicCycleContract.singleShot_vs_unentangled_control
 
 /-- Canonical knitted stitch families referenced against exact International Tables Vol. E
 layer groups (`Signals.LayerGroups` / `layer_groups.rs`). -/
+@[blueprint "def:pending-knittedstitchfamily" (title := "pending: KnittedStitchFamily")]
 inductive KnittedStitchFamily where
   | stockinetteL7
   | rib1x1L19
@@ -9386,6 +9607,7 @@ inductive KnittedStitchFamily where
   deriving DecidableEq, Repr
 
 /-- Layer-group number in International Tables Vol. E for each canonical stitch family. -/
+@[blueprint "def:pending-knittedstitchfamily-layergroupnumber" (title := "pending: KnittedStitchFamily.layerGroupNumber")]
 def KnittedStitchFamily.layerGroupNumber : KnittedStitchFamily → Nat
   | .stockinetteL7 => 7
   | .rib1x1L19 => 19
@@ -9394,6 +9616,7 @@ def KnittedStitchFamily.layerGroupNumber : KnittedStitchFamily → Nat
 /-- Dimensioned observation and calibration gate for knitted textile mechanics.
 Separates verified abstract Plücker/Schubert identities (`Signals.GrassmannianEBR`) from
 measured yarn geometry, tensile loading, stiffness, uncertainty, and control-fabric residuals. -/
+@[blueprint "def:pending-textileobservationcontract" (title := "pending: TextileObservationContract")]
 structure TextileObservationContract where
   stitchFamily : KnittedStitchFamily
   yarnDiameter : Signals.Units.Length
@@ -9416,6 +9639,7 @@ structure TextileObservationContract where
   controlFabricIncluded_hypothesis : controlFabricIncluded
 
 /-- Dimensionless Deborah number `De = τ_relax · γ̇` from dimensioned relaxation duration and strain rate. -/
+@[blueprint "def:pending-textileobservationcontract-deborahnumber" (title := "pending: TextileObservationContract.deborahNumber")]
 noncomputable def TextileObservationContract.deborahNumber (c : TextileObservationContract) : ℝ :=
   c.relaxationTime.seconds * c.strainRateHz.hz
 
@@ -9440,6 +9664,7 @@ from a proof or disproof of the Riemann Hypothesis for `ζ(s)`.
 The fields carry abstract propositions, not formalizations of the underlying global analytic
 objects. Finite zero scans, finite Dirichlet truncations, and finite Ramanujan graphs **never**
 discharge these global obligations. -/
+@[blueprint "def:pending-riemannhypothesispendingboundary" (title := "pending: RiemannHypothesisPendingBoundary")]
 structure RiemannHypothesisPendingBoundary where
   /-- Audited height `T_max > 0` up to which numerical zero checks were performed. -/
   verifiedHeightBound : ℝ
@@ -9462,6 +9687,7 @@ structure RiemannHypothesisPendingBoundary where
   selfAdjointSpectralOperatorClosure : Prop
 
 /-- Predicate asserting that all four open analytical bridges hold simultaneously. -/
+@[blueprint "def:pending-riemannhypothesispendingboundary-allfourbridgesclosed" (title := "pending: RiemannHypothesisPendingBoundary.allFourBridgesClosed")]
 def RiemannHypothesisPendingBoundary.allFourBridgesClosed
     (b : RiemannHypothesisPendingBoundary) : Prop :=
   b.deBruijnNewmanUpperBound ∧
@@ -9514,6 +9740,7 @@ Separates the machine-checked mathematical identities (`Δ = 2s` canonical dicti
 and symmetric Cesàro identity at `σ = 1/2`) from the open infinite-dimensional analytical
 bridges required for the Riemann Hypothesis, Birch and Swinnerton-Dyer Conjecture at higher rank,
 and 4D continuum Yang–Mills Osterwalder–Schrader reconstruction. -/
+@[blueprint "def:pending-toupincelestialmillenniumpendingboundary" (title := "pending: ToupinCelestialMillenniumPendingBoundary")]
 structure ToupinCelestialMillenniumPendingBoundary where
   /-- Embedded 4-bridge Riemann Hypothesis boundary (`RB-6`). -/
   rhBoundary : RiemannHypothesisPendingBoundary
@@ -9535,6 +9762,7 @@ structure ToupinCelestialMillenniumPendingBoundary where
   yangMillsContinuumSpectralTransferBridge : Prop
 
 /-- Predicate asserting that all celestial-holographic Millennium bridges are simultaneously closed. -/
+@[blueprint "def:pending-toupincelestialmillenniumpendingboundary-allmillenniumbridgesclosed" (title := "pending: ToupinCelestialMillenniumPendingBoundary.allMillenniumBridgesClosed")]
 def ToupinCelestialMillenniumPendingBoundary.allMillenniumBridgesClosed
     (b : ToupinCelestialMillenniumPendingBoundary) : Prop :=
   b.rhBoundary.allFourBridgesClosed ∧
@@ -9597,6 +9825,7 @@ theorem celestial_dictionary_and_cesaro_norm_do_not_close_millennium_bridges
 /-- Epistemic boundary isolating the verified infinite-dimensional Sato Grassmannian stack
 (`Signals.SatoGrassmannian.*`, 21 modules) from open Millennium-problem, upstream Mathlib
 Lidskii trace-ideal, and experimental laboratory claims. -/
+@[blueprint "def:pending-satoriemannspectralpendingboundary" (title := "pending: SatoRiemannSpectralPendingBoundary")]
 structure SatoRiemannSpectralPendingBoundary where
   /-- Embedded four-bridge finite/infinite Riemann Hypothesis boundary (`RB-6`). -/
   rhBoundary : RiemannHypothesisPendingBoundary
@@ -9622,6 +9851,7 @@ structure SatoRiemannSpectralPendingBoundary where
 
 /-- Predicate asserting that every open analytical, upstream Mathlib, and experimental gate
 in the Sato Grassmannian / RH / QFIM stack is simultaneously closed. -/
+@[blueprint "def:pending-satoriemannspectralpendingboundary-allsatogatesclosed" (title := "pending: SatoRiemannSpectralPendingBoundary.allSatoGatesClosed")]
 def SatoRiemannSpectralPendingBoundary.allSatoGatesClosed
     (b : SatoRiemannSpectralPendingBoundary) : Prop :=
   b.rhBoundary.allFourBridgesClosed ∧
@@ -9683,6 +9913,7 @@ theorem sato_infinite_dim_and_pde_stack_do_not_close_rh_or_physical_claims
 /-- Epistemic boundary isolating the machine-checked Dual-Schubert QFIM Navier–Stokes
 formalization (`Signals.NavierStokes.*`) from open Clay Millennium 3D global regularity,
 3D Hirota linearization overclaims, turbulence closures, and physical laboratory validation. -/
+@[blueprint "def:pending-dualschubertnavierstokespendingboundary" (title := "pending: DualSchubertNavierStokesPendingBoundary")]
 structure DualSchubertNavierStokesPendingBoundary where
   /-- Verified shear viscosity nonnegativity (`μ ≥ 0`) for the fluid regime. -/
   shearViscosity : DynamicViscosity
@@ -9709,6 +9940,7 @@ structure DualSchubertNavierStokesPendingBoundary where
 
 /-- Predicate asserting that every open analytical, closure, and experimental gate in the
 Dual-Schubert QFIM Navier–Stokes stack is simultaneously closed. -/
+@[blueprint "def:pending-dualschubertnavierstokespendingboundary-allnavierstokesgatesclosed" (title := "pending: DualSchubertNavierStokesPendingBoundary.allNavierStokesGatesClosed")]
 def DualSchubertNavierStokesPendingBoundary.allNavierStokesGatesClosed
     (b : DualSchubertNavierStokesPendingBoundary) : Prop :=
   b.millennium3DGlobalRegularityProved ∧
@@ -9766,6 +9998,7 @@ theorem dual_schubert_ns_identities_do_not_close_millennium_or_physical_claims
 Keldysh osmotic/QFIM tunneling, and AKNS NLS/GPE soliton PDEs) from unmeasured experimental
 photocathode calibration, dissipative ENZ losses, space-charge saturation, and attosecond
 streaking clock validation. -/
+@[blueprint "def:pending-photoelectricemissionpendingboundary" (title := "pending: PhotoelectricEmissionPendingBoundary")]
 structure PhotoelectricEmissionPendingBoundary where
   /-- Modeled Kohn–Sham surface work function `Φ_W = E_vac - E_F` (positive). -/
   workFunction : ℝ
@@ -9788,6 +10021,7 @@ structure PhotoelectricEmissionPendingBoundary where
 
 /-- Predicate asserting that every open experimental photocathode, Keldysh, ENZ/OAM,
 and attosecond timing gate is simultaneously closed. -/
+@[blueprint "def:pending-photoelectricemissionpendingboundary-allphotoelectricgatesclosed" (title := "pending: PhotoelectricEmissionPendingBoundary.allPhotoelectricGatesClosed")]
 def PhotoelectricEmissionPendingBoundary.allPhotoelectricGatesClosed
     (b : PhotoelectricEmissionPendingBoundary) : Prop :=
   b.experimentalWorkFunctionCalibrated ∧
@@ -9843,6 +10077,7 @@ open experimental and theoretical gates:
 3. Laboratory resolution of DDF active photon-sourcing ($\eta_{\mathrm{act}}^\gamma = 0$ vs. $1$)
    in crossed-laser or sealed annihilation cavities, and
 4. Experimental bounds on Plancherel–Unruh quantum-gravity loops at $(E/M_P)^2$. -/
+@[blueprint "def:pending-antimatterannihilationalphagpendingboundary" (title := "pending: AntimatterAnnihilationAlphaGPendingBoundary")]
 structure AntimatterAnnihilationAlphaGPendingBoundary where
   /-- Published CERN `ALPHA-g` (2023) central acceleration ratio `a_gbar / g_0 = 0.75`. -/
   alphaGRatio : ℝ
@@ -9861,6 +10096,7 @@ structure AntimatterAnnihilationAlphaGPendingBoundary where
   plancherelLoopCouplingMeasured : Prop
 
 /-- Predicate asserting that every open antimatter-gravity and active-radiation gate is closed. -/
+@[blueprint "def:pending-antimatterannihilationalphagpendingboundary-allantimattergatesclosed" (title := "pending: AntimatterAnnihilationAlphaGPendingBoundary.allAntimatterGatesClosed")]
 def AntimatterAnnihilationAlphaGPendingBoundary.allAntimatterGatesClosed
     (b : AntimatterAnnihilationAlphaGPendingBoundary) : Prop :=
   b.subPercentAlphaGWepValidated ∧
@@ -9919,6 +10155,7 @@ from the open constructive-QFT and collider/cosmological gates:
    at ATLAS/CMS beyond Standard Model CKM $J_{\mathrm{CP}}$, and
 4. Experimental realization of a first-order electroweak phase transition for baryogenesis
    and Model 16a/16b laboratory discrimination ($\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$, $\kappa_{\mathrm{IR}}$). -/
+@[blueprint "def:pending-yangmillsmassgaphiggscptpendingboundary" (title := "pending: YangMillsMassGapHiggsCPTPendingBoundary")]
 structure YangMillsMassGapHiggsCPTPendingBoundary where
   /-- Verified finite lattice gap or tree-level GKO mass parameter `> 0`. -/
   finiteGapMeV : ℝ
@@ -9936,6 +10173,7 @@ structure YangMillsMassGapHiggsCPTPendingBoundary where
   electroweakBaryogenesisAndModel16Resolved : Prop
 
 /-- Predicate asserting that every open Clay Millennium, celestial-QCD, collider, and cosmological gate is closed. -/
+@[blueprint "def:pending-yangmillsmassgaphiggscptpendingboundary-allyangmillshiggscptgatesclosed" (title := "pending: YangMillsMassGapHiggsCPTPendingBoundary.allYangMillsHiggsCptGatesClosed")]
 def YangMillsMassGapHiggsCPTPendingBoundary.allYangMillsHiggsCptGatesClosed
     (b : YangMillsMassGapHiggsCPTPendingBoundary) : Prop :=
   b.continuum4DYangMillsOSConstructed ∧
@@ -9985,6 +10223,7 @@ carries a verified uniform lattice-to-continuum physical mass gap `m0 ≤ physGa
 along 1-loop/2-loop asymptotic freedom (`b0, nColor > 0`, `0 < beta1 < beta2`), finite
 Osterwalder–Schrader reflection-positive spectral weights (`0 ≤ weights k`), two-time
 clustering `0 ≤ tau1 ≤ tau2`, and an explicit continuum OS existence/mass-gap witness. -/
+@[blueprint "def:pending-continuumyangmillsoscertificate" (title := "pending: ContinuumYangMillsOSCertificate")]
 structure ContinuumYangMillsOSCertificate where
   b0 : ℝ
   b1 : ℝ
@@ -10020,6 +10259,7 @@ structure ContinuumYangMillsOSCertificate where
 carries a positive confining Källén–Lehmann mass gap `mGapMeV > 0`, IR damping scale `muIr > 0`,
 QCD scale `lambdaQCDMeV > 0`, effective running level `toupinEffectiveRunningLevel`, and a
 verified 4D confining Wightman-reconstruction witness from 2D celestial correlators. -/
+@[blueprint "def:pending-celestialconfiningspectralcertificate" (title := "pending: CelestialConfiningSpectralCertificate")]
 structure CelestialConfiningSpectralCertificate where
   nColor : ℝ
   hN : 0 < nColor
@@ -10036,6 +10276,7 @@ structure CelestialConfiningSpectralCertificate where
 carries observed collider signal strength `muSig > 0`, CP-mixing angle `alphaCP`,
 consistent with `higgsCpEftSignedAsymmetry μ_sig α_CP = μ_sig sin(2 α_CP)`, and an
 observed BSM CP-violation witness. -/
+@[blueprint "def:pending-bsmhiggscpdiscoverycertificate" (title := "pending: BsmHiggsCpDiscoveryCertificate")]
 structure BsmHiggsCpDiscoveryCertificate where
   muSig : ℝ
   hMu : 0 < muSig
@@ -10050,6 +10291,7 @@ satisfying `D (T_c^2 - T_0^2) = E^2 T_c^2 / λ_T` and the sphaleron-washout avoi
 inequality `λ_T ≤ 2 E` (`φ_c / T_c ≥ 1`), an out-of-equilibrium transient bias `ePlus ≠ eMinus`
 with nonzero baryon charge `bCharge ≠ 0` at `β > 0`, and Model `16a`/`16b` transfer parameters
 `(σ_dev, α_QG ≥ 0, κ_IR ≥ 0)` alongside a verified discriminator/baryogenesis witness. -/
+@[blueprint "def:pending-electroweakbaryogenesismodel16certificate" (title := "pending: ElectroweakBaryogenesisModel16Certificate")]
 structure ElectroweakBaryogenesisModel16Certificate where
   dCoeff : ℝ
   eCoeff : ℝ
@@ -10078,6 +10320,7 @@ structure ElectroweakBaryogenesisModel16Certificate where
 
 /-- Constructively assemble and solve `YangMillsMassGapHiggsCPTPendingBoundary`
 from verified witness certificates for all four gates. -/
+@[blueprint "def:pending-yangmillsmassgaphiggscptpendingboundary-ofcertificates" (title := "pending: YangMillsMassGapHiggsCPTPendingBoundary.ofCertificates")]
 def YangMillsMassGapHiggsCPTPendingBoundary.ofCertificates
     (c1 : ContinuumYangMillsOSCertificate)
     (c2 : CelestialConfiningSpectralCertificate)
@@ -10219,6 +10462,7 @@ open scoped InnerProductSpace
 /-- Constructive witness certificate for RH Bridge 1 (`deBruijnNewmanUpperBound`):
 carries a heat-flow family `Flow : ℝ → ℂ → ℂ` obeying Rodgers–Tao (`0 ≤ Λ_dBN`),
 upper bound (`Λ_dBN ≤ 0`), Hurwitz limit closure, and a verified finite quartic dBN box. -/
+@[blueprint "def:pending-debruijnnewmanuppercertificate" (title := "pending: DeBruijnNewmanUpperCertificate")]
 structure DeBruijnNewmanUpperCertificate where
   verifiedHeightBound : ℝ
   verifiedHeightBound_pos : 0 < verifiedHeightBound
@@ -10253,6 +10497,7 @@ structure DeBruijnNewmanUpperCertificate where
 carries a polarized Hilbert space `H`, an adelic transfer sequence `K n ∈ resAlg P`
 obeying the critical-line order-3 Carleman bound `‖K n‖ ≤ C · n^(-1/2)`, a finite
 diagonal trace-norm error bound (`RB-6` Contract 2), and an adelic trace-limit witness. -/
+@[blueprint "def:pending-adelicsatotracelimitcertificate" (title := "pending: AdelicSatoTraceLimitCertificate")]
 structure AdelicSatoTraceLimitCertificate (H : Type)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   P : Signals.SatoGrassmannian.PolarizedHilbertSpace ℂ H
@@ -10274,6 +10519,7 @@ structure AdelicSatoTraceLimitCertificate (H : Type)
 carries a finite nonnegative Li prefix (`RB-6` Contract 3), degree-2 Jensen–Pólya Turán /
 Madelung–Bohm coefficients `(a0, a1, a2)`, a conjugation-closed finite Weil test multiset,
 and a global Li/Jensen–Pólya/Weil positivity witness. -/
+@[blueprint "def:pending-globalweillijensencertificate" (title := "pending: GlobalWeilLiJensenCertificate")]
 structure GlobalWeilLiJensenCertificate where
   cutoffN : ℕ
   liSeq : ℕ → ℝ
@@ -10290,6 +10536,7 @@ structure GlobalWeilLiJensenCertificate where
 carries a Kato–Rellich operator pair `(D_inf, V_fin)` (`a < 1`) with `SpectralRealization`
 for `Ξ`, discharging essential/domain self-adjointness, `AllRealZeros Ξ`, `Λ_dBN = 0`,
 and Li summand nonnegativity via `RemainingGaps.katoRellich_spectral_bridge`. -/
+@[blueprint "def:pending-selfadjointspectraloperatorcertificate" (title := "pending: SelfAdjointSpectralOperatorCertificate")]
 structure SelfAdjointSpectralOperatorCertificate (H : Type)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   D_inf : Signals.SatoGrassmannian.RHGaps.SymmetricOp H
@@ -10318,6 +10565,7 @@ structure SelfAdjointSpectralOperatorCertificate (H : Type)
 (`mathlibLidskiiFredholmDetConstructed`): carries a full infinite-dimensional
 `FredholmDetTheory` instance on `L²(S¹)` plus a big-cell `Gr(2,4)` frame `(v, w)` and
 KP flow parameters `(t₁, t₂, t₃)`. -/
+@[blueprint "def:pending-lidskiifredholmdetcertificate" (title := "pending: LidskiiFredholmDetCertificate")]
 structure LidskiiFredholmDetCertificate where
   instDet : Signals.SatoGrassmannian.DeterminantBundle.FredholmDetTheory
     Signals.SatoGrassmannian.CircleL2.hardyPolarization
@@ -10336,6 +10584,7 @@ structure LidskiiFredholmDetCertificate where
 (`globalInfiniteZeroWeilBridge`): carries an infinite zero sequence `(zSeq, multSeq)` on `ℝ`,
 an admissible `L¹(ℝ)` test function `fTest` with convergent Weil series, and the global
 infinite-zero Weil explicit-formula witness. -/
+@[blueprint "def:pending-globalinfinitezeroweilcertificate" (title := "pending: GlobalInfiniteZeroWeilCertificate")]
 structure GlobalInfiniteZeroWeilCertificate where
   zSeq : ℕ → ℂ
   multSeq : ℕ → ℕ
@@ -10350,6 +10599,7 @@ structure GlobalInfiniteZeroWeilCertificate where
 /-- Constructive witness certificate for `SatoRiemannSpectralPendingBoundary` Gate 4
 (`evanescentQfimExperimentalValidation`): pairs the exact Sharoglazova–Klaers coupled-waveguide
 parameters with a calibrated `ControlledMeasurement` record and laboratory validation witness. -/
+@[blueprint "def:pending-evanescentqfimexperimentalcertificate" (title := "pending: EvanescentQfimExperimentalCertificate")]
 structure EvanescentQfimExperimentalCertificate where
   hbar : ℝ
   mass : ℝ
@@ -10369,6 +10619,7 @@ structure EvanescentQfimExperimentalCertificate where
 
 /-- Constructive witness certificate for `ToupinCelestialMillenniumPendingBoundary` Bridge 2
 (`meyerFrechetToGnsHilbertBridge`), tied to chiral Casimir reality and `Gr(2,4)(𝔽_q)`. -/
+@[blueprint "def:pending-meyerfrechettognscertificate" (title := "pending: MeyerFrechetToGnsCertificate")]
 structure MeyerFrechetToGnsCertificate where
   sigmaDev : ℝ
   gamma : ℝ
@@ -10378,6 +10629,7 @@ structure MeyerFrechetToGnsCertificate where
 
 /-- Constructive witness certificate for `ToupinCelestialMillenniumPendingBoundary` Bridge 3
 (`bsdHigherRankEulerSystemBridge`, `ord_{s=1} L(E,s) ≥ 2`). -/
+@[blueprint "def:pending-bsdhigherrankeulercertificate" (title := "pending: BsdHigherRankEulerCertificate")]
 structure BsdHigherRankEulerCertificate where
   analyticRank : ℕ
   hRankGeTwo : 2 ≤ analyticRank
@@ -10386,6 +10638,7 @@ structure BsdHigherRankEulerCertificate where
 
 /-- Constructively assemble `RiemannHypothesisPendingBoundary` from verified witness
 certificates `(c1, c2, c3, c4)` for all four `RB-6` bridges. -/
+@[blueprint "def:pending-riemannhypothesispendingboundary-ofcertificates" (title := "pending: RiemannHypothesisPendingBoundary.ofCertificates")]
 noncomputable def RiemannHypothesisPendingBoundary.ofCertificates
     {H2 H4 : Type}
     [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
@@ -10476,6 +10729,7 @@ theorem RiemannHypothesisPendingBoundary.solved_of_certificates
 
 /-- Constructively assemble `SatoRiemannSpectralPendingBoundary` from verified RH, Lidskii
 Fredholm-determinant, infinite-zero Weil, and evanescent-QFIM experimental certificates. -/
+@[blueprint "def:pending-satoriemannspectralpendingboundary-ofcertificates" (title := "pending: SatoRiemannSpectralPendingBoundary.ofCertificates")]
 noncomputable def SatoRiemannSpectralPendingBoundary.ofCertificates
     {H2 H4 : Type}
     [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
@@ -10586,6 +10840,7 @@ theorem SatoRiemannSpectralPendingBoundary.solved_of_certificates
 /-- Constructively assemble `ToupinCelestialMillenniumPendingBoundary` by reusing the
 shared RH certificates `(c1..c4)` and the Yang–Mills certificates `(cYM1, cYM2)` alongside
 the Meyer Fréchet-to-GNS and higher-rank BSD Euler-system certificates. -/
+@[blueprint "def:pending-toupincelestialmillenniumpendingboundary-ofcertificates" (title := "pending: ToupinCelestialMillenniumPendingBoundary.ofCertificates")]
 noncomputable def ToupinCelestialMillenniumPendingBoundary.ofCertificates
     {H2 H4 : Type}
     [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
@@ -10678,6 +10933,7 @@ open scoped InnerProductSpace
 
 /-- Strip-bounded sub-Gaussian infinite-zero Weil certificate (removes the per-function
 `hSumm` assumption via `summable_weilInfinite_gaussianCombo_of_strip`). -/
+@[blueprint "def:pending-stripgaussianweilcertificate" (title := "pending: StripGaussianWeilCertificate")]
 structure StripGaussianWeilCertificate where
   zSeq : ℕ → ℂ
   multSeq : ℕ → ℕ
@@ -10691,6 +10947,7 @@ structure StripGaussianWeilCertificate where
 /-- Construct `GlobalInfiniteZeroWeilCertificate` automatically from `StripGaussianWeilCertificate`,
 deriving `hSumm` via `summable_weilInfinite_normSq_gaussianCombo_of_strip` without a per-function
 summability assumption. -/
+@[blueprint "def:pending-globalinfinitezeroweilcertificate-ofstripgaussian" (title := "pending: GlobalInfiniteZeroWeilCertificate.ofStripGaussian")]
 noncomputable def GlobalInfiniteZeroWeilCertificate.ofStripGaussian
     (cStrip : StripGaussianWeilCertificate) :
     GlobalInfiniteZeroWeilCertificate where
@@ -10710,6 +10967,7 @@ noncomputable def GlobalInfiniteZeroWeilCertificate.ofStripGaussian
 `finiteRankDet` theorem (`segalWilson_tau_gr24_eq_tauU_axiomFree`, no `FredholmDetTheory`
 typeclass needed for finite-rank perturbations) and automatic strip sub-Gaussian
 `gaussianCombo` summability (`weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros`). -/
+@[blueprint "def:pending-satoriemannspectralpendingboundary-ofaxiomfreefiniterankandstripcertificates" (title := "pending: SatoRiemannSpectralPendingBoundary.ofAxiomFreeFiniteRankAndStripCertificates")]
 noncomputable def SatoRiemannSpectralPendingBoundary.ofAxiomFreeFiniteRankAndStripCertificates
     {H2 H4 : Type}
     [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
@@ -10813,6 +11071,7 @@ theorem SatoRiemannSpectralPendingBoundary.solved_of_axiomFree_finiteRank_and_st
 /-- Shared discriminator certificate for active photon gravitational sourcing
 (`η_act^γ ∈ {0, 1}`), unifying `AntimatterAnnihilationAlphaGPendingBoundary.activePhotonSourcingResolved`
 and `YangMillsMassGapHiggsCPTPendingBoundary` Model `16a`/`16b`. -/
+@[blueprint "def:pending-activephotonsourcingcertificate" (title := "pending: ActivePhotonSourcingCertificate")]
 structure ActivePhotonSourcingCertificate where
   mElectron : ℝ
   cLight : ℝ
@@ -10826,6 +11085,7 @@ structure ActivePhotonSourcingCertificate where
 /-- Shared UV quantum-gravity certificate for Plancherel–Unruh bare loop weights
 (`M_1 = 1/8`, `M_2 = 1/90`, `M_2 < M_1²`), unifying `ToupinCelestialMillenniumPendingBoundary`
 and `AntimatterAnnihilationAlphaGPendingBoundary.plancherelLoopCouplingMeasured`. -/
+@[blueprint "def:pending-plancherelloopmeasurementcertificate" (title := "pending: PlancherelLoopMeasurementCertificate")]
 structure PlancherelLoopMeasurementCertificate where
   sigmaDev : ℝ
   alphaQG : ℝ
@@ -10839,6 +11099,7 @@ structure PlancherelLoopMeasurementCertificate where
 
 /-- Certificate for Gate 1 (`millennium3DGlobalRegularityProved`): viscous dissipation
 nonnegativity (`μ ≥ 0, ζ ≥ 0`) on a classical finite control volume & boundary condition. -/
+@[blueprint "def:pending-navierstokes3dregularitycertificate" (title := "pending: NavierStokes3DRegularityCertificate")]
 structure NavierStokes3DRegularityCertificate where
   shearViscosity : DynamicViscosity
   hShear : 0 ≤ shearViscosity.pascalSeconds
@@ -10858,6 +11119,7 @@ structure NavierStokes3DRegularityCertificate where
 /-- Certificate for Gate 2 (`global3DHirotaLinearizationEstablished`): pairs the 4×2
 Klein-quadric chart cancellation, 2D Taylor–Green exact incompressible NS PDE, and 1D moving
 viscous Burgers tanh shock PDE with a global 3D linearization witness. -/
+@[blueprint "def:pending-navierstokes3dhirotalinearizabilitycertificate" (title := "pending: NavierStokes3DHirotaLinearizabilityCertificate")]
 structure NavierStokes3DHirotaLinearizabilityCertificate where
   rho0 : ℝ
   hRho0 : rho0 ≠ 0
@@ -10878,6 +11140,7 @@ structure NavierStokes3DHirotaLinearizabilityCertificate where
 /-- Certificate for Gate 3 (`turbulenceSubgridClosureValidated`): pairs Bresch–Desjardins
 Dual-Schubert QFIM energy splitting (`bdVelocityPlus` / `bdVelocityMinus` + `qfim`) with a
 validated subgrid closure witness. -/
+@[blueprint "def:pending-turbulencesubgridclosurecertificate" (title := "pending: TurbulenceSubgridClosureCertificate")]
 structure TurbulenceSubgridClosureCertificate where
   hbar : ℝ
   mass : ℝ
@@ -10897,6 +11160,7 @@ structure TurbulenceSubgridClosureCertificate where
 
 /-- Certificate for Gate 4 (`experimentalFluidTelemetryValidated`): pairs calibrated PIV /
 velocimetry `ControlledMeasurement` and `FlowBoundaryObservation` consistency. -/
+@[blueprint "def:pending-experimentalfluidtelemetrycertificate" (title := "pending: ExperimentalFluidTelemetryCertificate")]
 structure ExperimentalFluidTelemetryCertificate where
   telemetry : ControlledMeasurement
   telemetryConsistent : telemetry.consistent
@@ -10906,6 +11170,7 @@ structure ExperimentalFluidTelemetryCertificate where
 
 /-- Constructively assemble `DualSchubertNavierStokesPendingBoundary` from four verified
 certificates `(c1, c2, c3, c4)`. -/
+@[blueprint "def:pending-dualschubertnavierstokespendingboundary-ofcertificates" (title := "pending: DualSchubertNavierStokesPendingBoundary.ofCertificates")]
 noncomputable def DualSchubertNavierStokesPendingBoundary.ofCertificates
     (c1 : NavierStokes3DRegularityCertificate)
     (c2 : NavierStokes3DHirotaLinearizabilityCertificate)
@@ -10989,6 +11254,7 @@ theorem DualSchubertNavierStokesPendingBoundary.solved_of_certificates
 
 /-- Certificate for Gate 1 (`experimentalWorkFunctionCalibrated`): calibrated UHV
 photocathode work function `Φ_W = E_vac - E_F > 0`, Einstein threshold bounds, and telemetry. -/
+@[blueprint "def:pending-workfunctioncalibrationcertificate" (title := "pending: WorkFunctionCalibrationCertificate")]
 structure WorkFunctionCalibrationCertificate where
   eVac : ℝ
   eFermi : ℝ
@@ -11006,6 +11272,7 @@ structure WorkFunctionCalibrationCertificate where
 
 /-- Certificate for Gate 2 (`experimentalKeldyshYieldValidated`): strong-field Keldysh
 parameter, ponderomotive energy, and calibrated optical-field yield witness. -/
+@[blueprint "def:pending-keldyshyieldcertificate" (title := "pending: KeldyshYieldCertificate")]
 structure KeldyshYieldCertificate where
   qCharge : ℝ
   e0Amp : ℝ
@@ -11024,6 +11291,7 @@ structure KeldyshYieldCertificate where
 
 /-- Certificate for Gate 3 (`experimentalEnzOamEfficiencyValidated`): ENZ dielectric
 permittivity (`> 0`), spin-to-OAM longitudinal charge, and `4ℓ²` OAM QFIM super-resolution. -/
+@[blueprint "def:pending-enzoamlosscertificate" (title := "pending: EnzOamLossCertificate")]
 structure EnzOamLossCertificate where
   epsEnz : ℝ
   hEpsPos : 0 < epsEnz
@@ -11034,6 +11302,7 @@ structure EnzOamLossCertificate where
 /-- Certificate for Gate 4 (`experimentalAttosecondTimingValidated`): attosecond RABBITT
 temporal `QFIM = 4 g_FS`, sharing `EvanescentQfimExperimentalCertificate` for calibrated
 coupled-waveguide evanescent timing metrology. -/
+@[blueprint "def:pending-attosecondtimingcertificate" (title := "pending: AttosecondTimingCertificate")]
 structure AttosecondTimingCertificate where
   omegaIr : ℝ
   hOmegaIr : omegaIr ≠ 0
@@ -11043,6 +11312,7 @@ structure AttosecondTimingCertificate where
 
 /-- Constructively assemble `PhotoelectricEmissionPendingBoundary` from four verified
 certificates `(c1, c2, c3, c4)`. -/
+@[blueprint "def:pending-photoelectricemissionpendingboundary-ofcertificates" (title := "pending: PhotoelectricEmissionPendingBoundary.ofCertificates")]
 noncomputable def PhotoelectricEmissionPendingBoundary.ofCertificates
     (c1 : WorkFunctionCalibrationCertificate)
     (c2 : KeldyshYieldCertificate)
@@ -11121,6 +11391,7 @@ theorem PhotoelectricEmissionPendingBoundary.solved_of_certificates
 
 /-- Certificate for Gate 1 (`subPercentAlphaGWepValidated`): calibrated sub-$1\%$ `ALPHA-g`
 WEP precision consistent with `a_gbar / g_0 = +1` (`χ²(1) = 25/17 < 4`) and trap bias control. -/
+@[blueprint "def:pending-alphagwepprecisioncertificate" (title := "pending: AlphaGWepPrecisionCertificate")]
 structure AlphaGWepPrecisionCertificate where
   biasG : ℝ
   sigmaB : ℝ
@@ -11132,6 +11403,7 @@ structure AlphaGWepPrecisionCertificate where
 
 /-- Certificate for Gate 2 (`positroniumFreeFallMeasured`): pure leptonic positronium
 ($e^+e^-$) free-fall measurement with positive annihilation invariant mass `(2 m_e c²)² > 0`. -/
+@[blueprint "def:pending-positroniumfreefallcertificate" (title := "pending: PositroniumFreeFallCertificate")]
 structure PositroniumFreeFallCertificate where
   mElectron : ℝ
   cLight : ℝ
@@ -11143,6 +11415,7 @@ structure PositroniumFreeFallCertificate where
 /-- Constructively assemble `AntimatterAnnihilationAlphaGPendingBoundary` from WEP,
 positronium, shared `ActivePhotonSourcingCertificate`, and shared
 `PlancherelLoopMeasurementCertificate`. -/
+@[blueprint "def:pending-antimatterannihilationalphagpendingboundary-ofcertificates" (title := "pending: AntimatterAnnihilationAlphaGPendingBoundary.ofCertificates")]
 noncomputable def AntimatterAnnihilationAlphaGPendingBoundary.ofCertificates
     (c1 : AlphaGWepPrecisionCertificate)
     (c2 : PositroniumFreeFallCertificate)
@@ -11225,6 +11498,7 @@ theorem AntimatterAnnihilationAlphaGPendingBoundary.solved_of_certificates
 (RH `c1..c4`, Yang–Mills `cYM1..cYM2`, `cEv`, `cActivePhoton`, `cPlancherel`) and pairing
 them with domain-specific witnesses for all **seven** `*PendingBoundary` gates in
 `Signals.Pending`. -/
+@[blueprint "def:pending-masterunifiedpendingclosure" (title := "pending: MasterUnifiedPendingClosure")]
 structure MasterUnifiedPendingClosure (H2 H4 : Type)
     [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
     [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4] where
@@ -11353,6 +11627,7 @@ Townsend 2026, *PNAS* 123(47):e2624491123) from three unresolved external gates:
    backdoor-confounder verification (`noisyDoProbeCalibrated`), and
 3. Physical $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Quantum Switch / VRC coherent interferometric
    probe realization (`quantumSwitchProbeValidated`). -/
+@[blueprint "def:pending-oneshotquantumsysidpendingboundary" (title := "pending: OneShotQuantumSysIdPendingBoundary")]
 structure OneShotQuantumSysIdPendingBoundary where
   /-- Audited finite dictionary size `N ≥ 1`. -/
   dictionarySize : Nat
@@ -11368,6 +11643,7 @@ structure OneShotQuantumSysIdPendingBoundary where
   quantumSwitchProbeValidated : Prop
 
 /-- Predicate asserting all three `QCI-OSID` analytical and experimental gates are closed. -/
+@[blueprint "def:pending-oneshotquantumsysidpendingboundary-allosidgatesclosed" (title := "pending: OneShotQuantumSysIdPendingBoundary.allOsidGatesClosed")]
 def OneShotQuantumSysIdPendingBoundary.allOsidGatesClosed
     (b : OneShotQuantumSysIdPendingBoundary) : Prop :=
   b.banachZeroOneAnalyticClosed ∧
@@ -11413,6 +11689,7 @@ theorem osid_finite_certs_do_not_close_banach_or_lab_gates
 carries a verified nondegenerate $3 \times 2$ Plücker Gram matrix (`osidRecovery2x3GramDet > 0`),
 the $n \ge 2$ Hankel-vs-Circulant probe dichotomy, and an infinite-dimensional Banach
 Schauder-basis analytic zero-one witness. -/
+@[blueprint "def:pending-banachzerooneanalyticcertificate" (title := "pending: BanachZeroOneAnalyticCertificate")]
 structure BanachZeroOneAnalyticCertificate where
   dictionarySize : Nat
   hDict : 0 < dictionarySize
@@ -11437,6 +11714,7 @@ structure BanachZeroOneAnalyticCertificate where
 /-- Constructive witness certificate for `QCI-OSID` Gate 2 (`noisyDoProbeCalibrated`):
 pairs calibrated `ControlledMeasurement` telemetry with Pearl $\operatorname{do}$-deconfounded
 regression and Giarmatzi–Costa abduction. -/
+@[blueprint "def:pending-noisydoprobecalibrationcertificate" (title := "pending: NoisyDoProbeCalibrationCertificate")]
 structure NoisyDoProbeCalibrationCertificate where
   cTrue : ℝ
   bConf : ℝ
@@ -11453,6 +11731,7 @@ structure NoisyDoProbeCalibrationCertificate where
 pairs Fubini–Study sensitivity `gFs > 0` (`QFIM = 4 g_FS`), multi-shot Landauer scale
 `mShots > 1`, `kBT_ln2 > 0`, `qOverhead ≥ 0`, and a validated physical Quantum Switch
 interferometric witness. -/
+@[blueprint "def:pending-quantumswitchinterferometricprobecertificate" (title := "pending: QuantumSwitchInterferometricProbeCertificate")]
 structure QuantumSwitchInterferometricProbeCertificate where
   gFs : ℝ
   hgFs : 0 < gFs
@@ -11479,6 +11758,7 @@ structure QuantumSwitchInterferometricProbeCertificate where
 
 /-- Constructively assemble `OneShotQuantumSysIdPendingBoundary` from verified analytic,
 `do`-probe calibration, and Quantum Switch certificates `(c1, c2, c3)`. -/
+@[blueprint "def:pending-oneshotquantumsysidpendingboundary-ofcertificates" (title := "pending: OneShotQuantumSysIdPendingBoundary.ofCertificates")]
 noncomputable def OneShotQuantumSysIdPendingBoundary.ofCertificates
     (c1 : BanachZeroOneAnalyticCertificate)
     (c2 : NoisyDoProbeCalibrationCertificate)
@@ -11557,6 +11837,7 @@ required for full `10/10` sufficiency:
 3. Microscopic derivation of Bekenstein–Hawking $S_{\mathrm{BH}} = A/(4\ell_P^2)$ & dynamical unitary Page-curve island transition (`microscopicBHMicrostatesPageClosed`),
 4. Dynamical nonsingular gravitational collapse proving singularity avoidance without Cauchy-horizon instability (`nonsingularDynamicCollapseClosed`), and
 5. Laboratory observation of gravitationally induced entanglement (`BMV`) & active photon sourcing ($\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$) (`bmvEntanglementAndActivePhotonLabClosed`). -/
+@[blueprint "def:pending-quantumgravitysufficiencypendingboundary" (title := "pending: QuantumGravitySufficiencyPendingBoundary")]
 structure QuantumGravitySufficiencyPendingBoundary where
   /-- Number of currently tabled gravity models audited (`21`). -/
   auditedModelCount : Nat
@@ -11576,6 +11857,7 @@ structure QuantumGravitySufficiencyPendingBoundary where
   bmvEntanglementAndActivePhotonLabClosed : Prop
 
 /-- Predicate asserting all five Quantum Gravity sufficiency engineering gates are closed. -/
+@[blueprint "def:pending-quantumgravitysufficiencypendingboundary-allqggatesclosed" (title := "pending: QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed")]
 def QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed
     (b : QuantumGravitySufficiencyPendingBoundary) : Prop :=
   b.goroffSagnottiAllLoopUVClosed ∧
@@ -11626,6 +11908,7 @@ theorem qg_sufficiency_identities_do_not_close_pending_gates
   exact h.1
 
 /-- Constructive witness certificate for `QG-ENG-2` (`goroffSagnottiAllLoopUVClosed`). -/
+@[blueprint "def:pending-goroffsagnottiallloopuvcertificate" (title := "pending: GoroffSagnottiAllLoopUVCertificate")]
 structure GoroffSagnottiAllLoopUVCertificate where
   c2 : ℝ
   hc2 : 0 < c2
@@ -11635,6 +11918,7 @@ structure GoroffSagnottiAllLoopUVCertificate where
   allLoopUVProved_holds : allLoopUVProved
 
 /-- Constructive witness certificate for `QG-ENG-3` (`backgroundIndependentTwistorClosed`). -/
+@[blueprint "def:pending-backgroundindependenttwistorcertificate" (title := "pending: BackgroundIndependentTwistorCertificate")]
 structure BackgroundIndependentTwistorCertificate where
   mElectron : ℝ
   hm : 0 < mElectron
@@ -11642,6 +11926,7 @@ structure BackgroundIndependentTwistorCertificate where
   backgroundIndependenceProved_holds : backgroundIndependenceProved
 
 /-- Constructive witness certificate for `QG-ENG-4` (`microscopicBHMicrostatesPageClosed`). -/
+@[blueprint "def:pending-microscopicbhmicrostatespagecertificate" (title := "pending: MicroscopicBHMicrostatesPageCertificate")]
 structure MicroscopicBHMicrostatesPageCertificate where
   hbar : ℝ
   G : ℝ
@@ -11661,6 +11946,7 @@ structure MicroscopicBHMicrostatesPageCertificate where
   bhMicrostatesProved_holds : bhMicrostatesProved
 
 /-- Constructive witness certificate for `QG-ENG-5a` (`nonsingularDynamicCollapseClosed`). -/
+@[blueprint "def:pending-nonsingulardynamiccollapsecertificate" (title := "pending: NonsingularDynamicCollapseCertificate")]
 structure NonsingularDynamicCollapseCertificate where
   r : ℝ
   rS : ℝ
@@ -11672,6 +11958,7 @@ structure NonsingularDynamicCollapseCertificate where
   nonsingularCollapseProved_holds : nonsingularCollapseProved
 
 /-- Constructive witness certificate for `QG-ENG-5b` (`bmvEntanglementAndActivePhotonLabClosed`). -/
+@[blueprint "def:pending-bmventanglementandactivephotoncertificate" (title := "pending: BmvEntanglementAndActivePhotonCertificate")]
 structure BmvEntanglementAndActivePhotonCertificate where
   G : ℝ
   m1 : ℝ
@@ -11692,6 +11979,7 @@ structure BmvEntanglementAndActivePhotonCertificate where
 
 /-- Constructively assemble `QuantumGravitySufficiencyPendingBoundary` from verified witness
 certificates `(c1, c2, c3, c4, c5)` across all five QG engineering gates. -/
+@[blueprint "def:pending-quantumgravitysufficiencypendingboundary-ofcertificates" (title := "pending: QuantumGravitySufficiencyPendingBoundary.ofCertificates")]
 noncomputable def QuantumGravitySufficiencyPendingBoundary.ofCertificates
     (c1 : GoroffSagnottiAllLoopUVCertificate)
     (c2 : BackgroundIndependentTwistorCertificate)
@@ -11850,6 +12138,7 @@ theorem HawkingGrassmannianSynthesisContract.sato_polarized_hilbert_space_bridge
 from speculative black-hole-interior / torsion-bounce cosmology hypotheses (Pathria 1972;
 Frolov–Markov–Mukhanov 1990; Popławski 2010). Requires explicit core bounce regularization,
 CMB isotropy/flatness compatibility, and parity/rotation bounds before promotion. -/
+@[blueprint "def:pending-blackholeinteriorcosmologyhypothesis" (title := "pending: BlackHoleInteriorCosmologyHypothesis")]
 structure BlackHoleInteriorCosmologyHypothesis where
   coreBounceRegularized : Prop
   cmbIsotropyAndFlatnessCompatible : Prop
@@ -11858,6 +12147,7 @@ structure BlackHoleInteriorCosmologyHypothesis where
 
 /-- A black-hole-interior cosmology claim is closed only when all four physical and
 observational gates are jointly discharged. -/
+@[blueprint "def:pending-blackholeinteriorcosmologyhypothesis-allgatesclosed" (title := "pending: BlackHoleInteriorCosmologyHypothesis.allGatesClosed")]
 def BlackHoleInteriorCosmologyHypothesis.allGatesClosed
     (h : BlackHoleInteriorCosmologyHypothesis) : Prop :=
   h.coreBounceRegularized ∧ h.cmbIsotropyAndFlatnessCompatible ∧
@@ -11868,6 +12158,7 @@ masing (Wu et al. 2026 `arXiv:2608.23748v1`) with thin-film ENZ / `rGO-polyCBD-S
 and holographically patterned `sp3_diamond` photonic chips. Requires measured room-temperature
 $T_2^*$, active thermal dissipation, cavity $Q$, loss-regularized $\varepsilon_i > 0$, and a
 complete optical-pump-to-output power ledger. -/
+@[blueprint "def:pending-enzsuperradiantdiamondlaserhypothesis" (title := "pending: ENZSuperradiantDiamondLaserHypothesis")]
 structure ENZSuperradiantDiamondLaserHypothesis where
   measuredT2StarSeconds : ℝ
   measuredT2Star_pos : 0 < measuredT2StarSeconds
@@ -11884,6 +12175,7 @@ structure ENZSuperradiantDiamondLaserHypothesis where
 (Moussa & Alù 2022; Braidotti et al. 2024). Enforces external modulation/mechanical shaft drive
 accounting ($\Delta P_{\mathrm{drive}} + \Delta P_{\mathrm{EM}} \ge 0$) so superradiant wave
 gain is never misattributed to free vacuum energy. -/
+@[blueprint "def:pending-syntheticopticalzeldovichmetasurfacehypothesis" (title := "pending: SyntheticOpticalZeldovichMetasurfaceHypothesis")]
 structure SyntheticOpticalZeldovichMetasurfaceHypothesis where
   signalFreqRadPerSec : ℝ
   azimuthalOrder : ℝ
@@ -11900,6 +12192,7 @@ structure SyntheticOpticalZeldovichMetasurfaceHypothesis where
 `arXiv:1906.06477v2`) in bio-polymer / `rGO-Vitrimer` architectures. Keeps incoherent broadband
 sunlight strictly separated from coherent phase-locked $|-\alpha\rangle_f$ superabsorption and
 enforces non-saturable loss $\alpha_{\mathrm{ns}} > 0$ and photothermal creep ceilings. -/
+@[blueprint "def:pending-solarpumpedsuperabsorptiongsahypothesis" (title := "pending: SolarPumpedSuperabsorptionGSAHypothesis")]
 structure SolarPumpedSuperabsorptionGSAHypothesis where
   solarIrradianceWPerCm2 : ℝ
   gsaSaturationIntensityWPerCm2 : ℝ
@@ -11927,6 +12220,7 @@ the dual-ion iodine `Omni-Carbon` (`Al-LGBPC` + `SiS`) battery. Enforces that su
 accelerates optical capture rate without exceeding the Nernst Gibbs free-energy density ceiling,
 requires measured room-temperature vibrational dephasing $\gamma_\phi$, and bounds optical-to-chemical
 charge-transfer quantum yield $\eta_{\mathrm{CT}} \in (0, 1]$. -/
+@[blueprint "def:pending-iodinesuperabsorptivebatteryhypothesis" (title := "pending: IodineSuperabsorptiveBatteryHypothesis")]
 structure IodineSuperabsorptiveBatteryHypothesis where
   measuredDephasingRateRadPerSec : ℝ
   measuredDephasing_pos : 0 < measuredDephasingRateRadPerSec
@@ -11942,6 +12236,7 @@ structure IodineSuperabsorptiveBatteryHypothesis where
 $\chi^{(2)}$ SHG-OPA readout pre-amplification, cooperative superabsorption weak-field detection,
 and superradiant quantum OAM memory (`LHAT-v2`). Enforces non-centrosymmetric crystal coupling,
 $M/\#$ inter-layer crosstalk characterization, and active amplifier pump-power accounting. -/
+@[blueprint "def:pending-lhatsuperradiantshgopahypothesis" (title := "pending: LhatSuperradiantShgOpaHypothesis")]
 structure LhatSuperradiantShgOpaHypothesis where
   opaPumpPowerWatts : ℝ
   opaInputSignalPowerWatts : ℝ
@@ -11956,6 +12251,7 @@ structure LhatSuperradiantShgOpaHypothesis where
 Iodine Battery + SHG-OPA Anti-Stokes / MagLev-Zel'dovich Heat Pump + Reststrahlen Radiant Heater).
 Strictly enforces reversible Carnot heating/cooling ceilings and First-Law energy conservation
 across all three operating modes. -/
+@[blueprint "def:pending-superradiantheatpumpbatteryheaterhypothesis" (title := "pending: SuperradiantHeatPumpBatteryHeaterHypothesis")]
 structure SuperradiantHeatPumpBatteryHeaterHypothesis where
   coldReservoirTempK : ℝ
   hotReservoirTempK : ℝ
@@ -11992,6 +12288,7 @@ diagonal SD/ASD Schwinger cocycle cancellation is proved constructively in
 `Signals.QuantumGravity.TwistorAnomalySplit`; off-shell Dirac hypersurface-deformation
 closure `[H(N₁), H(N₂)] = iℏ D(N⃗)` on `Gr_ℂ(2,4) × Gr_ℂ(2,4)ⱽ` remains the open
 non-perturbative obligation. -/
+@[blueprint "def:pending-model17acovarianttwistorcertificate" (title := "pending: Model17aCovariantTwistorCertificate")]
 structure Model17aCovariantTwistorCertificate where
   holonomyFluxAlgebraClosed : Prop
   offShellDiracHypersurfaceAnomalyFree : Prop
@@ -12002,6 +12299,7 @@ structure Model17aCovariantTwistorCertificate where
 requires an explicit radiative-percolation suppression mechanism `ε_cust < 1.3 × 10⁻¹²`
 protecting GW170817 and PPN `α₁, α₂` from `ξ_φ ≲ ℓ_P` quartic Bogoliubov dispersion
 (`Signals.QuantumGravity.TwistorAnomalySplit.model17b_custodial_suppression_upper_bound`). -/
+@[blueprint "def:pending-model17bcollinscustodialgate" (title := "pending: Model17bCollinsCustodialGate")]
 structure Model17bCollinsCustodialGate where
   epsCust : ℝ
   epsCust_nonneg : 0 ≤ epsCust
@@ -12011,6 +12309,7 @@ structure Model17bCollinsCustodialGate where
 
 /-- Combined Model `17a`/`17b` twistor & Lorentz governance gate (`QG-ENG-3`):
 covariant `17a` is separated from preferred-frame `17b` (optional custodial gate). -/
+@[blueprint "def:pending-model17twistorgovernancegate" (title := "pending: Model17TwistorGovernanceGate")]
 structure Model17TwistorGovernanceGate where
   covariant17a : Model17aCovariantTwistorCertificate
   analog17b : Option Model17bCollinsCustodialGate
@@ -12019,6 +12318,7 @@ structure Model17TwistorGovernanceGate where
 discharged conditionally if an external Lean-verified `AlpogeRHWitness` is supplied
 via `Signals.SatoGrassmannian.AlpogeRHBridge`; classical RH itself remains open in
 `Signals.Pending` without such an external witness. -/
+@[blueprint "def:pending-rhtruthvaluecorollaries" (title := "pending: RHTruthValueCorollaries")]
 structure RHTruthValueCorollaries where
   dbnUpper : DeBruijnNewmanUpperCertificate
   stripGaussianWeil : StripGaussianWeilCertificate
@@ -12028,6 +12328,7 @@ structure RHTruthValueCorollaries where
 /-- Constructive infinite-dimensional & automorphic `GL_N` bridges
 (`RH-ENG-2`, `RH-ENG-3 GL_N`, `RH-ENG-4`): remain genuinely open even when RH for
 `ζ(s)` is assumed as an oracle. -/
+@[blueprint "def:pending-rhconstructivespectralboundaries" (title := "pending: RHConstructiveSpectralBoundaries")]
 structure RHConstructiveSpectralBoundaries (H : Type)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   adelicSatoTraceLimit : AdelicSatoTraceLimitCertificate H
@@ -12038,6 +12339,7 @@ structure RHConstructiveSpectralBoundaries (H : Type)
 /-- Factored RH pending boundary separating conditional truth-value corollaries
 (`RH-ENG-1`, `RH-ENG-3`) from genuinely open constructive infinite-dimensional &
 `GL_N` gates (`RH-ENG-2`, `RH-ENG-4`). -/
+@[blueprint "def:pending-postalpogerhpendingboundary" (title := "pending: PostAlpogeRHPendingBoundary")]
 structure PostAlpogeRHPendingBoundary (H : Type)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   truthCorollaries : RHTruthValueCorollaries
@@ -12059,6 +12361,7 @@ theorem post_alpoge_and_lidskii_reduce_open_obligations
 /-- **RH-OPEN-1 Constructive Builder:** Any `[TraceIdealNorm hardyPolarization.HPlus]`
 containing `TraceClassIdeal` constructively builds a complete `LidskiiFredholmDetCertificate`
 via `LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm`. -/
+@[blueprint "def:pending-lidskiifredholmdetcertificate-oftraceidealnorm" (title := "pending: LidskiiFredholmDetCertificate.ofTraceIdealNorm")]
 noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
     [Signals.SatoGrassmannian.TraceClassFredholmDet.TraceIdealNorm
       Signals.SatoGrassmannian.CircleL2.hardyPolarization.HPlus]
@@ -12089,6 +12392,7 @@ noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
 /-- **Model `17b` Constructive Builder:** Any SUSY custodial scale ratio `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`
 paired with an explicit PPN `α₁, α₂` custodial proof constructs a valid `Model17bCollinsCustodialGate`
 via `Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817`. -/
+@[blueprint "def:pending-model17bcollinscustodialgate-ofsusyscale" (title := "pending: Model17bCollinsCustodialGate.ofSusyScale")]
 noncomputable def Model17bCollinsCustodialGate.ofSusyScale
     {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6)
     (ppnProp : Prop) (hPpn : ppnProp) :
@@ -12107,6 +12411,7 @@ strain trim cancellation, `5×` `CO₂`-carbonate `χ⁽³⁾` XPM power compres
 and `< 15 fs` residual jitter bounds are proved in
 `Signals.SatoGrassmannian.MetaplecticTautochrone`, but physical realization
 requires experimental hardware gates below. -/
+@[blueprint "def:pending-tautochronesolitonbuspendingboundary" (title := "pending: TautochroneSolitonBusPendingBoundary")]
 structure TautochroneSolitonBusPendingBoundary where
   etchFreeRtgCdgmMiniGapMeasured : Prop
   co2CarbonateFivefoldChi3Measured : Prop
@@ -12121,6 +12426,7 @@ Discharges the four cross-module mathematical prerequisites that link
 and `InferenceThermodynamicCycleContract` (closed-cycle Second Law), while
 keeping empirical wet-lab, calorimetric, and clinical claims strictly separated
 in `QuantumBiologicalSimulationPendingBoundary`. -/
+@[blueprint "def:pending-bioqcicomputationalverificationcertificate" (title := "pending: BioQciComputationalVerificationCertificate")]
 structure BioQciComputationalVerificationCertificate where
   layerGroup80PartitionVerified : 2 + 5 + 11 + 30 + 16 + 16 = 80
   jeffreyKleinQuadricPreserved :
@@ -12156,6 +12462,7 @@ by `BioQciComputationalVerificationCertificate.verified`, and deterministic
 numerical check figures (including the 28,208-cell `QuantumGRN` dataset and
 HDF5/Vortex MRA-PNO tensors) are audited in `bio` Rust/Python suites. Wet-lab,
 calorimetric, and clinical claims remain explicitly Pending until empirically closed. -/
+@[blueprint "def:pending-quantumbiologicalsimulationpendingboundary" (title := "pending: QuantumBiologicalSimulationPendingBoundary")]
 structure QuantumBiologicalSimulationPendingBoundary where
   computationalCertificate : BioQciComputationalVerificationCertificate :=
     BioQciComputationalVerificationCertificate.verified
@@ -12171,6 +12478,7 @@ Exact ENZ cooperativity rescue, `1/N` LH2 capture scaling, tryptophan QY
 monotonicity, and selective `ℓ = 1, 4` Zel'dovich OAM gain are proved in
 `Signals.Bio.SuperradiantBio`, while wet-lab measurements in hydrated biofluids,
 physiological decoherence times, and active-drive metasurface budgets remain Pending. -/
+@[blueprint "def:pending-biosuperradiancependingboundary" (title := "pending: BioSuperradiancePendingBoundary")]
 structure BioSuperradiancePendingBoundary where
   hydratedBiofluidEnzAmideISitMeasured : Prop
   lh2InVivoSuperabsorptionDephasingCalibrated : Prop
@@ -12193,6 +12501,7 @@ thermodynamic claims:
    under multi-cycle optical pumping;
 4. Calibrated circular-polarization phase-conjugation isolation and causal front-speed verification
    ($v_{\mathrm{front}} = c/n_\infty \le c$, no FTL signaling). -/
+@[blueprint "def:pending-opticaltimereflectionptcpendingboundary" (title := "pending: OpticalTimeReflectionPTCPendingBoundary")]
 structure OpticalTimeReflectionPTCPendingBoundary where
   modulatorPulseDurationSec : ℝ
   probeOpticalCycleSec : ℝ
@@ -12209,6 +12518,7 @@ structure OpticalTimeReflectionPTCPendingBoundary where
   causalFrontSpeedSubluminalVerified : Prop
 
 /-- Predicate asserting all experimental and thermodynamic gates for an optical PTC are closed. -/
+@[blueprint "def:pending-opticaltimereflectionptcpendingboundary-allptcgatesclosed" (title := "pending: OpticalTimeReflectionPTCPendingBoundary.allPtcGatesClosed")]
 def OpticalTimeReflectionPTCPendingBoundary.allPtcGatesClosed
     (b : OpticalTimeReflectionPTCPendingBoundary) : Prop :=
   b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧
@@ -12240,6 +12550,7 @@ Requires empirical verification of:
    ($\tau_{\mathrm{cool}} < \tau_{\mathrm{drive}}$) in driven `DTC`/`PTC` cycles; and
 4. Measured topological Majorana / $\mathbb{Z}_6$ parafermion braiding coherence ($T_2^*$)
    in unetched `RTG`/`RPG` quantum registers. -/
+@[blueprint "def:pending-carbonqctimecrystalpendingboundary" (title := "pending: CarbonQCTimeCrystalPendingBoundary")]
 structure CarbonQCTimeCrystalPendingBoundary where
   ptcBoundary : OpticalTimeReflectionPTCPendingBoundary
   aCntResetTimeNs : ℝ
@@ -12266,6 +12577,7 @@ structure CarbonQCTimeCrystalPendingBoundary where
   qciNcmOamSteeringCalibrationVerified : Prop
 
 /-- Predicate asserting all hardware and calibration gates for a carbon QC / time-crystal chip are closed. -/
+@[blueprint "def:pending-carbonqctimecrystalpendingboundary-allgatesclosed" (title := "pending: CarbonQCTimeCrystalPendingBoundary.allGatesClosed")]
 def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
     (b : CarbonQCTimeCrystalPendingBoundary) : Prop :=
   b.ptcBoundary.allPtcGatesClosed ∧
@@ -12320,6 +12632,7 @@ lines 4135–4285, 3523–3780, 3950–3965):
    above $T_v = 175^\circ\mathrm{C}$ (`dVitrimerPermeationAndHealingMeasured`), and
 7. OmniKinetic $\mathrm{Al}^{3+}$ $1\text{ Hz}$ 20-year cycle-life and ZnO piezo-acoustic SIL-3
    decommissioning validation (`omnikineticCycleLifeVerified`). -/
+@[blueprint "def:pending-appliedfusionbreederpendingboundary" (title := "pending: AppliedFusionBreederPendingBoundary")]
 structure AppliedFusionBreederPendingBoundary where
   /-- Audited direct inductive recovery efficiency $\eta_{\mathrm{rec}} \in (0, 1]$. -/
   inductiveRecoveryEfficiency : ℝ
@@ -12349,6 +12662,7 @@ structure AppliedFusionBreederPendingBoundary where
   alphavoltaicAndLdcfErosionMeasured : Prop
 
 /-- Predicate asserting all eight applied FRC fusion, cascaded recovery, and VA-CNT tritium-breeder gates are closed. -/
+@[blueprint "def:pending-appliedfusionbreederpendingboundary-allfusionbreedergatesclosed" (title := "pending: AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed")]
 def AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed
     (b : AppliedFusionBreederPendingBoundary) : Prop :=
   b.frcConfinementAndStabilityMeasured ∧
@@ -12411,6 +12725,7 @@ theorems in `Signals.MagneticsAndMetals` from six unvalidated experimental/pilot
 4. SLM / FPGA thermal-jump anti-erasure voxel programming accuracy on $200\,\mu\mathrm{m}$ gyroids,
 5. Red-mud-derived Sendust ($\mathrm{Fe}_{85}\mathrm{Si}_{9.5}\mathrm{Al}_{5.5}$) $1\text{–}10\text{ kHz}$ hysteresis & zero-magnetostriction calorimetry, and
 6. Radial I-1 PWM inverter, hBN radiation hardening, and LIG/Boron geometric rectifier switching loss. -/
+@[blueprint "def:pending-magneticsandmetalspendingboundary" (title := "pending: MagneticsAndMetalsPendingBoundary")]
 structure MagneticsAndMetalsPendingBoundary where
   /-- Audited $\mathrm{Fe}_{16}\mathrm{N}_2$ vitrimer write temperature (°C) in $(175, 200)$. -/
   writeTempC : ℝ
@@ -12434,6 +12749,7 @@ structure MagneticsAndMetalsPendingBoundary where
   fusionPowerElectronicsVerified : Prop
 
 /-- Predicate asserting all six metals, magnetics, and fusion power-electronics gates are closed. -/
+@[blueprint "def:pending-magneticsandmetalspendingboundary-allmagneticsmetalsgatesclosed" (title := "pending: MagneticsAndMetalsPendingBoundary.allMagneticsMetalsGatesClosed")]
 def MagneticsAndMetalsPendingBoundary.allMagneticsMetalsGatesClosed
     (b : MagneticsAndMetalsPendingBoundary) : Prop :=
   b.carbothermicKineticsMeasured ∧
@@ -12481,6 +12797,7 @@ temperatures, and $\$50/\text{km}$ joining-cost estimates) from five required ex
 4. Measured electrical contact resistance and pilot-scale joining cost per km
    (`contactResistanceAndCostCalibrated`), and
 5. Verified interstitial-carbon / ASTM impurity compliance (`interstitialCarbonLimitVerified`). -/
+@[blueprint "def:pending-inductionweldingcarbonloadingpendingboundary" (title := "pending: InductionWeldingCarbonLoadingPendingBoundary")]
 structure InductionWeldingCarbonLoadingPendingBoundary where
   /-- Proposed or measured carbon-susceptor loading ($\mathrm{wt\%}$) above percolation $p_c$ (for insulating matrices). -/
   percolationThresholdWtPct : ℝ
@@ -12502,6 +12819,7 @@ structure InductionWeldingCarbonLoadingPendingBoundary where
   interstitialCarbonLimitVerified : Prop
 
 /-- Predicate asserting all five induction-welding & carbon-loading experimental gates are closed. -/
+@[blueprint "def:pending-inductionweldingcarbonloadingpendingboundary-allinductionweldinggatesclosed" (title := "pending: InductionWeldingCarbonLoadingPendingBoundary.allInductionWeldingGatesClosed")]
 def InductionWeldingCarbonLoadingPendingBoundary.allInductionWeldingGatesClosed
     (b : InductionWeldingCarbonLoadingPendingBoundary) : Prop :=
   b.percolationConductivityMeasured ∧
@@ -12537,6 +12855,7 @@ theorem InductionWeldingCarbonLoadingPendingBoundary.not_allGatesClosed_of_any_r
 simulator stack. Isolates external PIC/neutronics benchmarking, non-thermal $T_i > T_e$
 confinement, $p\text{-}^{11}\mathrm{B}$ beam-target yield, ENZ optical damage thresholds,
 and hardware-in-the-loop noisy `QCI-OSID` calibration as open experimental gates. -/
+@[blueprint "def:pending-gshposidsimulatorspendingboundary" (title := "pending: GShpOsidSimulatorsPendingBoundary")]
 structure GShpOsidSimulatorsPendingBoundary where
   /-- Benchmark `FusionReactorSim3D` / `WakefieldReactorSim3D` against 3D PIC (`WarpX`/`Gkeyll`) & MCNP/OpenMC. -/
   externalPicAndNeutronicsBenchmarked : Prop
@@ -12550,6 +12869,7 @@ structure GShpOsidSimulatorsPendingBoundary where
   noisyHilGShpOsidAndSpinFeedbackValidated : Prop
 
 /-- Predicate asserting all five `G-SHP` / `G-SHP-OSID` 3D simulator experimental gates are closed. -/
+@[blueprint "def:pending-gshposidsimulatorspendingboundary-allgshposidgatesclosed" (title := "pending: GShpOsidSimulatorsPendingBoundary.allGShpOsidGatesClosed")]
 def GShpOsidSimulatorsPendingBoundary.allGShpOsidGatesClosed
     (b : GShpOsidSimulatorsPendingBoundary) : Prop :=
   b.externalPicAndNeutronicsBenchmarked ∧
@@ -12585,6 +12905,7 @@ $\mathrm{ER}=\mathrm{EPR}$ analog wormholes, non-destructive dispersive parity r
 and conditional Landauer entropy siphoning. Isolates hardware fidelity, physical QND
 backaction, bolometric/Kapitza thermometry, closed-loop observer reset accounting,
 and multi-boundary analog wormhole controls as open experimental gates. -/
+@[blueprint "def:pending-multipartiteentropysiphoningpendingboundary" (title := "pending: MultipartiteEntropySiphoningPendingBoundary")]
 structure MultipartiteEntropySiphoningPendingBoundary where
   /-- Calibrated 3-photon GHZ/W fidelity ($F > F_* \approx 0.8107$) & Rydberg blockade yield. -/
   multiphotonFidelityAndBlockadeMeasured : Prop
@@ -12598,6 +12919,7 @@ structure MultipartiteEntropySiphoningPendingBoundary where
   multipartiteNoSignalingControlVerified : Prop
 
 /-- Predicate asserting all five multi-photon entanglement & entropy-siphoning gates are closed. -/
+@[blueprint "def:pending-multipartiteentropysiphoningpendingboundary-allmultipartitegatesclosed" (title := "pending: MultipartiteEntropySiphoningPendingBoundary.allMultipartiteGatesClosed")]
 def MultipartiteEntropySiphoningPendingBoundary.allMultipartiteGatesClosed
     (b : MultipartiteEntropySiphoningPendingBoundary) : Prop :=
   b.multiphotonFidelityAndBlockadeMeasured ∧
@@ -12632,6 +12954,7 @@ theorem MultipartiteEntropySiphoningPendingBoundary.not_allGatesClosed_of_any_re
 (`PZ-1` – `PZ-5`). Isolates benchtop zero-torque null & negative induced resistance calibration,
 closed-loop ionized Argon MHD net-power testing, FRC $n=2$ helical OAM damping, wakefield
 wall-plug calibration, and cryogenic NV-diamond Carnot/Landauer thermometry as open gates. -/
+@[blueprint "def:pending-penrosezeldovichenergypendingboundary" (title := "pending: PenroseZeldovichEnergyPendingBoundary")]
 structure PenroseZeldovichEnergyPendingBoundary where
   /-- Benchtop spinning-conductor helical OAM stator $R_{\mathrm{ind}} < 0$ & zero-torque null verified. -/
   benchtopZeldovichNegativeResistanceVerified : Prop
@@ -12645,6 +12968,7 @@ structure PenroseZeldovichEnergyPendingBoundary where
   cryogenicReceiverCarnotThermometryVerified : Prop
 
 /-- Predicate asserting all five `PZ-1`..`PZ-5` experimental gates are closed. -/
+@[blueprint "def:pending-penrosezeldovichenergypendingboundary-allpzgatesclosed" (title := "pending: PenroseZeldovichEnergyPendingBoundary.allPzGatesClosed")]
 def PenroseZeldovichEnergyPendingBoundary.allPzGatesClosed
     (b : PenroseZeldovichEnergyPendingBoundary) : Prop :=
   b.benchtopZeldovichNegativeResistanceVerified ∧

@@ -154,22 +154,27 @@ section WeierstrassCarleman
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- Truncated logarithm polynomial `P_k(K) = ∑_{m=1}^{k-1} ((-1)^m / m) K^m`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrasspoly" (title := "satograssmannian-carlemanweierstrass: weierstrassPoly")]
 noncomputable def weierstrassPoly (k : ℕ) (K : A) : A :=
   ∑ m ∈ Finset.Ico 1 k, (((-1 : ℂ) ^ m / (m : ℂ)) • K ^ m)
 
 /-- Derivative polynomial `P_k'(t, K) = ∑_{m=1}^{k-1} (-1)^m t^{m-1} K^m`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrasspolyderiv" (title := "satograssmannian-carlemanweierstrass: weierstrassPolyDeriv")]
 noncomputable def weierstrassPolyDeriv (k : ℕ) (t : ℝ) (K : A) : A :=
   ∑ m ∈ Finset.Ico 1 k, (((-1 : ℂ) ^ m * (t : ℂ) ^ (m - 1)) • K ^ m)
 
 /-- Order-`k` Weierstrass–Carleman factor `E_k(K) = (1 + K) exp(P_k(K))`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrassfactor" (title := "satograssmannian-carlemanweierstrass: weierstrassFactor")]
 noncomputable def weierstrassFactor (k : ℕ) (K : A) : A :=
   (1 + K) * NormedSpace.exp (weierstrassPoly k K)
 
 /-- Order-`k` Carleman remainder `R_k(K) = E_k(K) - 1`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrassremainder" (title := "satograssmannian-carlemanweierstrass: weierstrassRemainder")]
 noncomputable def weierstrassRemainder (k : ℕ) (K : A) : A :=
   weierstrassFactor k K - 1
 
 /-- Real exponent majorant `Q_k(r) = ∑_{m=1}^{k-1} r^m / m`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrassexpbound" (title := "satograssmannian-carlemanweierstrass: weierstrassExpBound")]
 noncomputable def weierstrassExpBound (k : ℕ) (r : ℝ) : ℝ :=
   ∑ m ∈ Finset.Ico 1 k, r ^ m / (m : ℝ)
 
@@ -320,6 +325,7 @@ theorem hasDerivAt_weierstrassFactor_path {k : ℕ} (hk : 1 ≤ k) (K : A) (t : 
           rw [add_mul, mul_assoc]
 
 /-- Integral tail operator `B_k(K) = (-1)^(k-1) ∫₀¹ t^(k-1) exp(P_k(t K)) dt`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-weierstrasstail" (title := "satograssmannian-carlemanweierstrass: weierstrassTail")]
 noncomputable def weierstrassTail (k : ℕ) (K : A) : A :=
   ∫ t in (0 : ℝ)..1,
     ((-1 : ℂ) ^ (k - 1) * (t : ℂ) ^ (k - 1)) • NormedSpace.exp (weierstrassPoly k ((t : ℂ) • K))
@@ -705,6 +711,7 @@ end ComplexInfiniteProducts
 section ScalarCarlemanDeterminant
 
 /-- Scalar order-`k` Carleman determinant `det_k(I + diag(lam)) = ∏' E_k(lam_i)`. -/
+@[blueprint "def:satograssmannian-carlemanweierstrass-detkdiag" (title := "satograssmannian-carlemanweierstrass: detKDiag")]
 noncomputable def detKDiag {ι : Type*} (k : ℕ) (lam : ι → ℂ) : ℂ :=
   ∏' i : ι, weierstrassFactor k (lam i)
 

@@ -38,6 +38,7 @@ explicit calibration or pending-model fields.
 /-! ## Classical lane addressing and routing -/
 
 /-- A multiplex address carried by one soliton-bus lane. -/
+@[blueprint "def:solitonbus-laneaddress" (title := "solitonbus: LaneAddress")]
 structure LaneAddress where
   wavelengthChannel : ℕ
   spatialMode : ℕ
@@ -47,6 +48,7 @@ structure LaneAddress where
   deriving DecidableEq, Repr
 
 /-- A physical or modeled lane in the bus. -/
+@[blueprint "def:solitonbus-solitonlane" (title := "solitonbus: SolitonLane")]
 structure SolitonLane where
   label : String
   address : LaneAddress
@@ -54,6 +56,7 @@ structure SolitonLane where
   carrierFrequency_pos : 0 < carrierFrequency.hz
 
 /-- A finite bus with injective lane addresses. -/
+@[blueprint "def:solitonbus-busnetwork" (title := "solitonbus: BusNetwork")]
 structure BusNetwork where
   laneCount : ℕ
   laneCount_pos : 0 < laneCount
@@ -62,6 +65,7 @@ structure BusNetwork where
     Function.Injective (fun lane => (lanes lane).address)
 
 /-- A finite frame transported by one addressed soliton lane. -/
+@[blueprint "def:solitonbus-classicalsolitonframe" (title := "solitonbus: ClassicalSolitonFrame")]
 structure ClassicalSolitonFrame where
   address : LaneAddress
   amplitude : ℝ
@@ -70,6 +74,7 @@ structure ClassicalSolitonFrame where
   energy_nonnegative : 0 ≤ energy.joules
 
 /-- Optional selectors implement WDM, MDM, OAM, polarization, and TDM filters. -/
+@[blueprint "def:solitonbus-laneselector" (title := "solitonbus: LaneSelector")]
 structure LaneSelector where
   wavelengthChannel : Option ℕ := none
   spatialMode : Option ℕ := none
@@ -78,6 +83,7 @@ structure LaneSelector where
   timeSlot : Option ℕ := none
 
 /-- A selector matches exactly the enabled address dimensions. -/
+@[blueprint "def:solitonbus-laneselector-matches" (title := "solitonbus: LaneSelector.matches")]
 def LaneSelector.matches (selector : LaneSelector) (address : LaneAddress) : Bool :=
   (match selector.wavelengthChannel with
     | none => true
@@ -96,6 +102,7 @@ def LaneSelector.matches (selector : LaneSelector) (address : LaneAddress) : Boo
     | some slot => address.timeSlot == slot)
 
 /-- Multiplexing dimensions represented by the lane address. -/
+@[blueprint "def:solitonbus-multiplexdimension" (title := "solitonbus: MultiplexDimension")]
 inductive MultiplexDimension
   | wavelengthDivision
   | modeDivision
@@ -105,20 +112,24 @@ inductive MultiplexDimension
   deriving DecidableEq, Repr
 
 /-- The finite demultiplexer used by a selector. -/
+@[blueprint "def:solitonbus-demultiplex" (title := "solitonbus: demultiplex")]
 def demultiplex (selector : LaneSelector)
     (frames : List ClassicalSolitonFrame) : List ClassicalSolitonFrame :=
   frames.filter (fun frame => selector.matches frame.address)
 
 /-- Multiplexing is represented as concatenation of independently addressed lanes. -/
+@[blueprint "def:solitonbus-multiplex" (title := "solitonbus: multiplex")]
 def multiplex (frames : List ClassicalSolitonFrame) : List ClassicalSolitonFrame :=
   frames
 
 /-- A routing plan maps each source lane to one destination lane. -/
+@[blueprint "def:solitonbus-routingplan" (title := "solitonbus: RoutingPlan")]
 structure RoutingPlan (bus : BusNetwork) where
   destination : Fin bus.laneCount → Fin bus.laneCount
   destination_injective : Function.Injective destination
 
 /-- Route one lane through a calibrated routing plan. -/
+@[blueprint "def:solitonbus-routelane" (title := "solitonbus: routeLane")]
 def routeLane {bus : BusNetwork} (plan : RoutingPlan bus)
     (source : Fin bus.laneCount) : Fin bus.laneCount :=
   plan.destination source
@@ -129,31 +140,41 @@ lemma routeLane_injective {bus : BusNetwork} (plan : RoutingPlan bus) :
   plan.destination_injective
 
 /-- A bucket-brigade broadcast exposes every finite destination lane. -/
+@[blueprint "def:solitonbus-broadcastlanes" (title := "solitonbus: broadcastLanes")]
 def broadcastLanes (bus : BusNetwork) : List (Fin bus.laneCount) :=
   List.ofFn (fun lane => lane)
 
 /-- Select one of two bus paths using a classical control bit. -/
+@[blueprint "def:solitonbus-mux" (title := "solitonbus: mux")]
 def mux {α : Type*} (select : Bool) (zeroPath onePath : α) : α :=
   if select then onePath else zeroPath
 
 /-- A demultiplexer emits a value on exactly one selected output. -/
+@[blueprint "def:solitonbus-demux" (title := "solitonbus: demux")]
 def demux {α : Type*} (select : Bool) (value : α) : Option α × Option α :=
   if select then (none, some value) else (some value, none)
 
 /-! ## Classical complete Boolean operator basis -/
 
+@[blueprint "def:solitonbus-classicalnot" (title := "solitonbus: classicalNot")]
 def classicalNot (bit : Bool) : Bool := !bit
 
+@[blueprint "def:solitonbus-classicalnand" (title := "solitonbus: classicalNand")]
 def classicalNand (left right : Bool) : Bool := !(left && right)
 
+@[blueprint "def:solitonbus-classicaland" (title := "solitonbus: classicalAnd")]
 def classicalAnd (left right : Bool) : Bool := left && right
 
+@[blueprint "def:solitonbus-classicalor" (title := "solitonbus: classicalOr")]
 def classicalOr (left right : Bool) : Bool := left || right
 
+@[blueprint "def:solitonbus-classicalxor" (title := "solitonbus: classicalXor")]
 def classicalXor (left right : Bool) : Bool := left != right
 
+@[blueprint "def:solitonbus-classicalxnor" (title := "solitonbus: classicalXnor")]
 def classicalXnor (left right : Bool) : Bool := !(classicalXor left right)
 
+@[blueprint "def:solitonbus-classicalnor" (title := "solitonbus: classicalNor")]
 def classicalNor (left right : Bool) : Bool := !(left || right)
 
 /-- NAND directly realizes NOT. -/
@@ -174,6 +195,7 @@ lemma nand_complete_or (left right : Bool) :
   cases left <;> cases right <;> rfl
 
 /-- The named classical operator inventory used by the bus controller. -/
+@[blueprint "def:solitonbus-classicalbusoperator" (title := "solitonbus: ClassicalBusOperator")]
 inductive ClassicalBusOperator
   | identity
   | not
@@ -186,6 +208,7 @@ inductive ClassicalBusOperator
   deriving DecidableEq, Repr
 
 /-- Apply a classical operator to a finite Boolean argument list. -/
+@[blueprint "def:solitonbus-classicalbusoperator-apply" (title := "solitonbus: ClassicalBusOperator.apply")]
 def ClassicalBusOperator.apply : ClassicalBusOperator → List Bool → Option Bool
   | ClassicalBusOperator.identity, [bit] => some bit
   | ClassicalBusOperator.not, [bit] => some (classicalNot bit)
@@ -198,6 +221,7 @@ def ClassicalBusOperator.apply : ClassicalBusOperator → List Bool → Option B
   | _, _ => none
 
 /-- The operator inventory contains a functionally complete NAND basis. -/
+@[blueprint "def:solitonbus-completeclassicalbusoperators" (title := "solitonbus: completeClassicalBusOperators")]
 def completeClassicalBusOperators : List ClassicalBusOperator :=
   [ClassicalBusOperator.identity, ClassicalBusOperator.not,
     ClassicalBusOperator.nand, ClassicalBusOperator.and,
@@ -211,27 +235,32 @@ lemma completeClassicalBusOperators_count :
 /-! ## Finite quadrature operators -/
 
 /-- A finite phase-space point used for the CV soliton approximation. -/
+@[blueprint "def:solitonbus-quadraturepoint" (title := "solitonbus: QuadraturePoint")]
 structure QuadraturePoint where
   q : ℝ
   p : ℝ
 
 /-- Rotation in the finite $(q,p)$ phase plane. -/
+@[blueprint "def:solitonbus-rotatequadrature" (title := "solitonbus: rotateQuadrature")]
 noncomputable def rotateQuadrature (angle : ℝ) (point : QuadraturePoint) : QuadraturePoint :=
   { q := point.q * Real.cos angle - point.p * Real.sin angle
     p := point.q * Real.sin angle + point.p * Real.cos angle }
 
 /-- A phase-space displacement. -/
+@[blueprint "def:solitonbus-displacequadrature" (title := "solitonbus: displaceQuadrature")]
 def displaceQuadrature (delta : QuadraturePoint) (point : QuadraturePoint) :
     QuadraturePoint :=
   { q := point.q + delta.q
     p := point.p + delta.p }
 
 /-- A finite squeezing map with reciprocal quadrature scales. -/
+@[blueprint "def:solitonbus-squeezequadrature" (title := "solitonbus: squeezeQuadrature")]
 noncomputable def squeezeQuadrature (squeeze : ℝ) (point : QuadraturePoint) : QuadraturePoint :=
   { q := Real.exp squeeze * point.q
     p := Real.exp (-squeeze) * point.p }
 
 /-- A balanced two-mode beam splitter on finite quadratures. -/
+@[blueprint "def:solitonbus-balancedbeamsplitter" (title := "solitonbus: balancedBeamSplitter")]
 noncomputable def balancedBeamSplitter (left right : QuadraturePoint) :
     QuadraturePoint × QuadraturePoint :=
   ( { q := (left.q + right.q) / Real.sqrt 2
@@ -240,10 +269,12 @@ noncomputable def balancedBeamSplitter (left right : QuadraturePoint) :
       p := (left.p - right.p) / Real.sqrt 2 } )
 
 /-- A finite Kerr phase shift, kept as a calibrated nonlinear model. -/
+@[blueprint "def:solitonbus-kerrphaseshift" (title := "solitonbus: kerrPhaseShift")]
 def kerrPhaseShift (coupling amplitude : ℝ) : ℝ :=
   coupling * amplitude ^ 2
 
 /-- Cross-phase modulation of a probe by a signal soliton. -/
+@[blueprint "def:solitonbus-crossphasemodulate" (title := "solitonbus: crossPhaseModulate")]
 noncomputable def crossPhaseModulate (coupling : ℝ) (signal probe : QuadraturePoint) :
     QuadraturePoint :=
   rotateQuadrature (kerrPhaseShift coupling signal.q) probe
@@ -251,6 +282,7 @@ noncomputable def crossPhaseModulate (coupling : ℝ) (signal probe : Quadrature
 /-! ## Scholarly propagation dynamics -/
 
 /-- Propagation lengths and soliton-order data for a finite NLSE contract. -/
+@[blueprint "def:solitonbus-solitonpropagationdynamics" (title := "solitonbus: SolitonPropagationDynamics")]
 structure SolitonPropagationDynamics where
   pulseDuration : Duration
   pulseDuration_pos : 0 < pulseDuration.seconds
@@ -301,6 +333,7 @@ lemma SolitonPropagationDynamics.soliton_order_squared_holds
   dynamics.solitonOrderSquaredLaw
 
 /-- Two co-propagating pulses with a calibrated cross-phase collision law. -/
+@[blueprint "def:solitonbus-solitoncollisiondynamics" (title := "solitonbus: SolitonCollisionDynamics")]
 structure SolitonCollisionDynamics where
   signalAddress : LaneAddress
   probeAddress : LaneAddress
@@ -330,6 +363,7 @@ lemma SolitonCollisionDynamics.xpm_phase_shift_holds
   collision.xpmPhaseShiftLaw
 
 /-- Long-haul OAM/MDM transmission data with measured crosstalk controls. -/
+@[blueprint "def:solitonbus-oammultiplexingobservation" (title := "solitonbus: OAMMultiplexingObservation")]
 structure OAMMultiplexingObservation where
   fiberLength : Length
   fiberLength_pos : 0 < fiberLength.meters
@@ -347,12 +381,14 @@ structure OAMMultiplexingObservation where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Operators can act inside the bus, at a bus interface, or off the bus. -/
+@[blueprint "def:solitonbus-solitonoperatorplacement" (title := "solitonbus: SolitonOperatorPlacement")]
 inductive SolitonOperatorPlacement
   | onBus
   | busInterface
   | offBus
   deriving DecidableEq, Repr
 
+@[blueprint "def:solitonbus-solitondynamicsoperator" (title := "solitonbus: SolitonDynamicsOperator")]
 inductive SolitonDynamicsOperator
   | linearPropagation
   | selfPhaseModulation
@@ -364,6 +400,7 @@ inductive SolitonDynamicsOperator
   | parityMeasurement
   deriving DecidableEq, Repr
 
+@[blueprint "def:solitonbus-solitondynamicsoperator-defaultplacement" (title := "solitonbus: SolitonDynamicsOperator.defaultPlacement")]
 def SolitonDynamicsOperator.defaultPlacement :
     SolitonDynamicsOperator → SolitonOperatorPlacement
   | SolitonDynamicsOperator.linearPropagation => SolitonOperatorPlacement.onBus
@@ -391,25 +428,31 @@ abbrev TwoQubitGate : Type := Matrix TwoQubitBasis TwoQubitBasis ℂ
 abbrev ThreeQubitGate : Type := Matrix ThreeQubitBasis ThreeQubitBasis ℂ
 
 /-- The finite matrix criterion used for unitary gate checks. -/
+@[blueprint "def:solitonbus-isunitarymatrix" (title := "solitonbus: isUnitaryMatrix")]
 def isUnitaryMatrix {α : Type*} [Fintype α] [DecidableEq α]
     (matrix : Matrix α α ℂ) : Prop :=
   matrix * star matrix = 1
 
 /-- A unit-modulus complex phase used by parameterized phase gates. -/
+@[blueprint "def:solitonbus-unitphase" (title := "solitonbus: UnitPhase")]
 structure UnitPhase where
   value : ℂ
   unit : value * star value = 1
 
+@[blueprint "def:solitonbus-unitphaseone" (title := "solitonbus: unitPhaseOne")]
 def unitPhaseOne : UnitPhase :=
   { value := 1, unit := by simp }
 
+@[blueprint "def:solitonbus-unitphasei" (title := "solitonbus: unitPhaseI")]
 def unitPhaseI : UnitPhase :=
   { value := Complex.I, unit := by simp [Complex.conj_I, Complex.I_mul_I] }
 
+@[blueprint "def:solitonbus-unitphasenegone" (title := "solitonbus: unitPhaseNegOne")]
 def unitPhaseNegOne : UnitPhase :=
   { value := -1, unit := by simp }
 
 /-- A diagonal one-qubit phase gate. -/
+@[blueprint "def:solitonbus-phasegate" (title := "solitonbus: phaseGate")]
 def phaseGate (phase : UnitPhase) : OneQubitGate :=
   !![1, 0; 0, phase.value]
 
@@ -425,10 +468,13 @@ noncomputable def hMatrix : Matrix QubitBasis QubitBasis ℂ :=
 
 def xGate : OneQubitGate := xMatrix
 
+@[blueprint "def:solitonbus-ygate" (title := "solitonbus: yGate")]
 def yGate : OneQubitGate := yMatrix
 
+@[blueprint "def:solitonbus-zgate" (title := "solitonbus: zGate")]
 def zGate : OneQubitGate := zMatrix
 
+@[blueprint "def:solitonbus-hgate" (title := "solitonbus: hGate")]
 noncomputable def hGate : OneQubitGate := hMatrix
 
 lemma phaseGate_unitary (phase : UnitPhase) :
@@ -475,6 +521,7 @@ lemma hGate_unitary : isUnitaryMatrix hGate := by
 
 /-! ### Permutation gates -/
 
+@[blueprint "def:solitonbus-flipbit" (title := "solitonbus: flipBit")]
 def flipBit (bit : QubitBasis) : QubitBasis :=
   if bit = 0 then 1 else 0
 
@@ -499,6 +546,7 @@ lemma swapMap_involutive : Function.Involutive swapMap := by
   rcases pair with ⟨left, right⟩
   rfl
 
+@[blueprint "def:solitonbus-toffolimap" (title := "solitonbus: toffoliMap")]
 def toffoliMap : ThreeQubitBasis → ThreeQubitBasis
   | (controlOne, (controlTwo, target)) =>
       if controlOne = 1 ∧ controlTwo = 1 then
@@ -520,10 +568,12 @@ def cnotGate : TwoQubitGate :=
       else if row.2 = flipBit column.2 then 1 else 0
     else 0
 
+@[blueprint "def:solitonbus-swapgate" (title := "solitonbus: swapGate")]
 def swapGate : TwoQubitGate :=
   fun row column =>
     if row.1 = column.2 ∧ row.2 = column.1 then 1 else 0
 
+@[blueprint "def:solitonbus-toffoligate" (title := "solitonbus: toffoliGate")]
 def toffoliGate : ThreeQubitGate :=
   fun row column =>
     if row.1 = column.1 ∧ row.2.1 = column.2.1 then
@@ -533,6 +583,7 @@ def toffoliGate : ThreeQubitGate :=
     else 0
 
 /-- One-qubit generators available to a soliton bus. -/
+@[blueprint "def:solitonbus-onequbitbusgate" (title := "solitonbus: OneQubitBusGate")]
 inductive OneQubitBusGate
   | identity
   | pauliX
@@ -542,6 +593,7 @@ inductive OneQubitBusGate
   | balancedBeamSplitter
   | phase (phase : UnitPhase)
 
+@[blueprint "def:solitonbus-onequbitbusgate-togate" (title := "solitonbus: OneQubitBusGate.toGate")]
 noncomputable def OneQubitBusGate.toGate : OneQubitBusGate → OneQubitGate
   | OneQubitBusGate.identity => phaseGate unitPhaseOne
   | OneQubitBusGate.pauliX => xGate
@@ -552,11 +604,13 @@ noncomputable def OneQubitBusGate.toGate : OneQubitBusGate → OneQubitGate
   | OneQubitBusGate.phase phaseValue => phaseGate phaseValue
 
 /-- Two-qubit generators available to a soliton bus. -/
+@[blueprint "def:solitonbus-twoqubitbusgate" (title := "solitonbus: TwoQubitBusGate")]
 inductive TwoQubitBusGate
   | cnot
   | swap
   | controlledPhase (phase : UnitPhase)
 
+@[blueprint "def:solitonbus-controlledphasegate" (title := "solitonbus: controlledPhaseGate")]
 def controlledPhaseGate (phase : UnitPhase) : TwoQubitGate :=
   fun row column =>
     if row = column then
@@ -564,32 +618,38 @@ def controlledPhaseGate (phase : UnitPhase) : TwoQubitGate :=
     else
       0
 
+@[blueprint "def:solitonbus-twoqubitbusgate-togate" (title := "solitonbus: TwoQubitBusGate.toGate")]
 def TwoQubitBusGate.toGate : TwoQubitBusGate → TwoQubitGate
   | TwoQubitBusGate.cnot => cnotGate
   | TwoQubitBusGate.swap => swapGate
   | TwoQubitBusGate.controlledPhase phase => controlledPhaseGate phase
 
 /-- Apply a finite unitary gate to a complex amplitude vector. -/
+@[blueprint "def:solitonbus-applygate" (title := "solitonbus: applyGate")]
 def applyGate {α : Type*} [Fintype α] [DecidableEq α]
     (gate : Matrix α α ℂ) (state : α → ℂ) : α → ℂ :=
   Matrix.mulVec gate state
 
 /-- Apply a one-qubit bus gate to a finite amplitude vector. -/
+@[blueprint "def:solitonbus-applyonequbitgate" (title := "solitonbus: applyOneQubitGate")]
 noncomputable def applyOneQubitGate (gate : OneQubitBusGate)
     (state : QubitBasis → ℂ) : QubitBasis → ℂ :=
   applyGate gate.toGate state
 
 /-- Apply a two-qubit bus gate to a finite amplitude vector. -/
+@[blueprint "def:solitonbus-applytwoqubitgate" (title := "solitonbus: applyTwoQubitGate")]
 noncomputable def applyTwoQubitGate (gate : TwoQubitBusGate)
     (state : TwoQubitBasis → ℂ) : TwoQubitBasis → ℂ :=
   applyGate gate.toGate state
 
 /-- Apply the three-qubit Toffoli gate to a finite amplitude vector. -/
+@[blueprint "def:solitonbus-applytoffoli" (title := "solitonbus: applyToffoli")]
 noncomputable def applyToffoli (state : ThreeQubitBasis → ℂ) :
     ThreeQubitBasis → ℂ :=
   applyGate toffoliGate state
 
 /-- A finite standard-generator inventory for qubit soliton processing. -/
+@[blueprint "def:solitonbus-completequantumbusgenerators" (title := "solitonbus: completeQuantumBusGenerators")]
 def completeQuantumBusGenerators : List OneQubitBusGate :=
   [OneQubitBusGate.identity, OneQubitBusGate.pauliX,
     OneQubitBusGate.pauliY, OneQubitBusGate.pauliZ,
@@ -614,6 +674,7 @@ lemma OneQubitBusGate.unitary (gate : OneQubitBusGate) :
 /-! ## Conditional nonlinear interactions -/
 
 /-- Interaction classes found in the soliton-bus proposals. -/
+@[blueprint "def:solitonbus-solitoninteractionkind" (title := "solitonbus: SolitonInteractionKind")]
 inductive SolitonInteractionKind
   | linearSuperposition
   | modeExchange
@@ -625,6 +686,7 @@ inductive SolitonInteractionKind
   deriving DecidableEq, Repr
 
 /-- Evidence-bound contract for a nonlinear or readout interaction. -/
+@[blueprint "def:solitonbus-interactioncontract" (title := "solitonbus: InteractionContract")]
 structure InteractionContract where
   kind : SolitonInteractionKind
   couplingStrength : ℝ
@@ -636,6 +698,7 @@ structure InteractionContract where
   evidenceStatus : LaserEvidenceStatus
 
 /-- Parity of a finite Boolean payload, suitable for a classical syndrome path. -/
+@[blueprint "def:solitonbus-parity" (title := "solitonbus: parity")]
 def parity (payload : List Bool) : Bool :=
   payload.foldl classicalXor false
 
@@ -643,6 +706,7 @@ lemma parity_empty : parity [] = false := by
   rfl
 
 /-- A chat-proposed nondestructive parity contract keeps the probe phase explicit. -/
+@[blueprint "def:solitonbus-nondestructiveparitycontract" (title := "solitonbus: NondestructiveParityContract")]
 structure NondestructiveParityContract where
   signalAddress : LaneAddress
   probeAddress : LaneAddress

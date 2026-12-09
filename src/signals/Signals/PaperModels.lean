@@ -18,6 +18,7 @@ or proposed experiment has been realized.
 
 This records the form `omega^2 = k^2 + m^2` used by the Proca metamaterial
 papers after normalization of the speed of light. -/
+@[blueprint "def:papermodels-procadispersion" (title := "papermodels: ProcaDispersion")]
 structure ProcaDispersion where
   mass : ℝ
   mass_nonnegative : 0 ≤ mass
@@ -45,6 +46,7 @@ metamaterial model.
 
 The longitudinal law depends on the wave number and therefore records the
 paper's spatial-dispersion boundary. -/
+@[blueprint "def:papermodels-procamaterialresponse" (title := "papermodels: ProcaMaterialResponse")]
 structure ProcaMaterialResponse where
   mode : ProcaDispersion
   transverseDielectric : ℝ
@@ -87,6 +89,7 @@ lemma ProcaMaterialResponse.longitudinal_zero_on_dispersion
 
 /-- A finite planar Proca/Chern--Simons response from the nonlinear (2+1)-D
 model. The Chern--Simons response is retained as complex-valued model data. -/
+@[blueprint "def:papermodels-planarprocacsresponse" (title := "papermodels: PlanarProcaCSResponse")]
 structure PlanarProcaCSResponse where
   procaMass : ℝ
   procaMass_nonnegative : 0 ≤ procaMass
@@ -135,6 +138,7 @@ lemma PlanarProcaCSResponse.chern_simons_holds
 
 `masslessFrequency` stands for the empty-cavity mode scale, while
 `massiveFrequency` records the paper's square-root resonance correction. -/
+@[blueprint "def:papermodels-massivecavitymode" (title := "papermodels: MassiveCavityMode")]
 structure MassiveCavityMode where
   masslessFrequency : ℝ
   masslessFrequency_pos : 0 < masslessFrequency
@@ -195,6 +199,7 @@ lemma MassiveCavityMode.radiation_pressure_ratio_gt_one
 
 /-- A finite Proca dipole pattern with complementary transverse and longitudinal
 angular contributions. `scale` contains the source and dispersion prefactor. -/
+@[blueprint "def:papermodels-procadipolepattern" (title := "papermodels: ProcaDipolePattern")]
 structure ProcaDipolePattern where
   scale : ℝ
   scale_nonnegative : 0 ≤ scale
@@ -216,6 +221,7 @@ lemma ProcaDipolePattern.total_isotropic (pattern : ProcaDipolePattern) :
 
 /-- A finite quantum-source directivity sample based on local detection rate over
 an explicitly supplied positive angular average. -/
+@[blueprint "def:papermodels-quantumsourcedirectivity" (title := "papermodels: QuantumSourceDirectivity")]
 structure QuantumSourceDirectivity where
   localDetectionRate : ℝ
   localDetectionRate_nonnegative : 0 ≤ localDetectionRate
@@ -246,6 +252,7 @@ lemma QuantumSourceDirectivity.isotropic_directivity
 /-- A finite scalar witness for the paper's nonlocalizability decay estimate.
 The commutator magnitude is modeled as a positive coefficient divided by the
 fourth power of separation. -/
+@[blueprint "def:papermodels-nonlocalitydecay" (title := "papermodels: NonlocalityDecay")]
 structure NonlocalityDecay where
   separation : ℝ
   separation_pos : 0 < separation

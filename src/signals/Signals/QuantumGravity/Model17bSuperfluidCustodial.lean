@@ -29,9 +29,11 @@ noncomputable section
 
 /-- Upper and lower acoustic squared-speed eigenvalues `c_±²` of the coupled two-component
 superfluid dispersion matrix `[[c₁², g], [g, c₂²]]`. -/
+@[blueprint "def:quantumgravity-model17bsuperfluidcustodial-superfluideigenspeedsqplus" (title := "quantumgravity-model17bsuperfluidcustodial: superfluidEigenSpeedSqPlus")]
 def superfluidEigenSpeedSqPlus (c1Sq c2Sq g : ℝ) : ℝ :=
   (c1Sq + c2Sq) / 2 + Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2)
 
+@[blueprint "def:quantumgravity-model17bsuperfluidcustodial-superfluideigenspeedsqminus" (title := "quantumgravity-model17bsuperfluidcustodial: superfluidEigenSpeedSqMinus")]
 def superfluidEigenSpeedSqMinus (c1Sq c2Sq g : ℝ) : ℝ :=
   (c1Sq + c2Sq) / 2 - Real.sqrt (((c1Sq - c2Sq) / 2) ^ 2 + g ^ 2)
 
@@ -97,6 +99,7 @@ theorem general_two_component_splitting_ge_both (c1Sq c2Sq g : ℝ) :
 
 /-- Quartic Bogoliubov-type dispersion polynomial with possible linear (`η₁`) and
 quadratic (`η₂`) Lorentz-invariance-violating terms. -/
+@[blueprint "def:quantumgravity-model17bsuperfluidcustodial-livdispersionsq" (title := "quantumgravity-model17bsuperfluidcustodial: livDispersionSq")]
 def livDispersionSq (c0 kUV eta1 eta2 k : ℝ) : ℝ :=
   c0 ^ 2 * k ^ 2 + eta1 * (k ^ 3 / kUV) + eta2 * (k ^ 4 / kUV ^ 2)
 

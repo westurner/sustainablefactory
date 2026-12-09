@@ -17,6 +17,7 @@ not treat the repository prose as independent benchmark verification.
 /-- A finite majority decision for a measured bitstring.
 
 A tie is represented by `none`; no tie-breaking convention is silently added. -/
+@[blueprint "def:protocolz8-majoritydecision" (title := "protocolz8: majorityDecision")]
 def majorityDecision (nodeCount hammingWeight : ℕ) : Option Bool :=
   if 2 * hammingWeight < nodeCount then
     some false
@@ -58,6 +59,7 @@ lemma majorityDecision_ten_one
   omega
 
 /-- A finite star council with one anchor and explicitly counted spokes. -/
+@[blueprint "def:protocolz8-starconsensuscouncil" (title := "protocolz8: StarConsensusCouncil")]
 structure StarConsensusCouncil where
   nodeCount : ℕ
   nodeCount_at_least_two : 2 ≤ nodeCount
@@ -87,6 +89,7 @@ lemma StarConsensusCouncil.node_count_holds
 
 `logicalSuccesses` counts accepted logical outcomes after the declared
 post-processing rule. It is not a physical proof of fault tolerance. -/
+@[blueprint "def:protocolz8-consensusobservation" (title := "protocolz8: ConsensusObservation")]
 structure ConsensusObservation where
   shots : ℕ
   shots_positive : 0 < shots
@@ -113,6 +116,7 @@ lemma ConsensusObservation.fidelity_nonnegative
   observation.logicalFidelity_nonnegative
 
 /-- A finite measurement report with a majority-decoded logical bit. -/
+@[blueprint "def:protocolz8-majoritydecodedobservation" (title := "protocolz8: MajorityDecodedObservation")]
 structure MajorityDecodedObservation where
   council : StarConsensusCouncil
   measuredHammingWeight : ℕ
@@ -134,6 +138,7 @@ lemma MajorityDecodedObservation.decoded_bit_holds
 
 /-- One self-reported logical-fidelity run from the Protocol Z.8 heartbeat
 experiment. -/
+@[blueprint "def:protocolz8-heartbeatrun" (title := "protocolz8: HeartbeatRun")]
 structure HeartbeatRun where
   runId : ℕ
   logicalFidelity : ℝ
@@ -145,6 +150,7 @@ structure HeartbeatRun where
 
 The average is arithmetic bookkeeping over the five supplied percentages. It
 does not verify the hardware jobs or the reported decoder. -/
+@[blueprint "def:protocolz8-heartbeatexperiment" (title := "protocolz8: HeartbeatExperiment")]
 structure HeartbeatExperiment where
   backend : String
   date : String
@@ -187,6 +193,7 @@ lemma HeartbeatExperiment.reported_average_fidelity_holds
   experiment.reportedAverageFidelityLaw
 
 /-- Evidence status for a reported consensus benchmark. -/
+@[blueprint "def:protocolz8-consensusevidencestatus" (title := "protocolz8: ConsensusEvidenceStatus")]
 inductive ConsensusEvidenceStatus
   | modelOnly
   | simulation
@@ -199,6 +206,7 @@ inductive ConsensusEvidenceStatus
 The source claim is stored as provenance-bearing data. `completeRawCounts` and
 `reproduction` make the missing evidence boundary visible instead of allowing
 the claimed percentage to act as a theorem. -/
+@[blueprint "def:protocolz8-protocolz8reportedbenchmark" (title := "protocolz8: ProtocolZ8ReportedBenchmark")]
 structure ProtocolZ8ReportedBenchmark where
   backend : String
   heartbeat : HeartbeatExperiment
@@ -238,6 +246,7 @@ lemma ProtocolZ8ReportedBenchmark.reported_fidelity
 
 /-- A reported benchmark is not independently verified merely because it has a
 numeric fidelity field. -/
+@[blueprint "def:protocolz8-protocolz8reportedbenchmark-independentlyverified" (title := "protocolz8: ProtocolZ8ReportedBenchmark.independentlyVerified")]
 def ProtocolZ8ReportedBenchmark.independentlyVerified
     (report : ProtocolZ8ReportedBenchmark) : Prop :=
   report.evidenceStatus = ConsensusEvidenceStatus.independentlyReproduced ∧

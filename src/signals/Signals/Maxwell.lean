@@ -15,6 +15,7 @@ abbrev Vector3 := Fin 3 → ℝ
 
 The two identities record the differential facts needed below. A concrete
 calculus implementation must provide them; they are not global axioms. -/
+@[blueprint "def:maxwell-vectorcalculus" (title := "maxwell: VectorCalculus")]
 structure VectorCalculus where
   divergence : Vector3 → ℝ
   curl : Vector3 → Vector3
@@ -27,6 +28,7 @@ structure VectorCalculus where
     divergence (vectorTimeDerivative vector) = scalarTimeDerivative (divergence vector)
 
 /-- Positive permittivity and permeability for an isotropic material model. -/
+@[blueprint "def:maxwell-materialparameters" (title := "maxwell: MaterialParameters")]
 structure MaterialParameters where
   permittivity : ℝ
   permittivity_pos : 0 < permittivity
@@ -34,6 +36,7 @@ structure MaterialParameters where
   permeability_pos : 0 < permeability
 
 /- A source view shared by classical field models. -/
+@[blueprint "def:maxwell-source" (title := "maxwell: Source")]
 structure Source where
   chargeDensity : ℝ
   current : Vector3
@@ -43,6 +46,7 @@ structure Source where
 
 The fields use the standard $(E,D,B,H)$ convention and the source terms are
 charge density `rho` and current density `current`. -/
+@[blueprint "def:maxwell-system" (title := "maxwell: System")]
 structure System (calculus : VectorCalculus) where
   electricField : Vector3
   displacementField : Vector3
@@ -57,6 +61,7 @@ structure System (calculus : VectorCalculus) where
     current + calculus.vectorTimeDerivative displacementField
 
 /- The source view of a Maxwell system's scalar and vector source fields. -/
+@[blueprint "def:maxwell-system-source" (title := "maxwell: System.source")]
 def System.source {calculus : VectorCalculus} (system : System calculus) : Source :=
   { chargeDensity := system.rho
     current := system.current
@@ -110,6 +115,7 @@ lemma System.source_continuity_residual {calculus : VectorCalculus}
   exact system.charge_continuity
 
 /-- A source-free macroscopic Maxwell system has zero current and charge density. -/
+@[blueprint "def:maxwell-sourcefreesystem" (title := "maxwell: SourceFreeSystem")]
 structure SourceFreeSystem (calculus : VectorCalculus) extends System calculus where
   rho_zero : rho = 0
   current_zero : current = 0
@@ -119,6 +125,7 @@ structure SourceFreeSystem (calculus : VectorCalculus) extends System calculus w
 This is the compact pre-tensor vector-calculus form often used for Maxwell's
 original field equations: no metric tensor, coordinate frame, or Euler-angle
 orientation is part of the representation. -/
+@[blueprint "def:maxwell-originalvacuumsystem" (title := "maxwell: OriginalVacuumSystem")]
 structure OriginalVacuumSystem (calculus : VectorCalculus) where
   parameters : MaterialParameters
   electricField : Vector3

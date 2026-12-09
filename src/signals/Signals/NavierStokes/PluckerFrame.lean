@@ -40,12 +40,14 @@ auditing and repairing two algebraic defects identified in
 abbrev Stiefel4x2 := Matrix (Fin 4) (Fin 2) ℂ
 
 /-- Plücker `2 × 2` minor `p_{ij}(Z) = z_{i,0} z_{j,1} - z_{i,1} z_{j,0}`. -/
+@[blueprint "def:navierstokes-pluckerframe-pluckerminor" (title := "navierstokes-pluckerframe: pluckerMinor")]
 def pluckerMinor (Z : Stiefel4x2) (i j : Fin 4) : ℂ :=
   Z i 0 * Z j 1 - Z i 1 * Z j 0
 
 /-- Explicit `4 × 2` 1-jet Stiefel frame repairing Chat Defect #1 (lines 57–71):
 upper `2 × 2` block stores primal/dual spinor components `(ψ₁, ψ̃₁; ψ₂, ψ̃₂)` and lower
 `2 × 2` block stores their covariant spatial derivatives `(D₁ ψ₁, D₁ ψ̃₁; D₂ ψ₂, D₂ ψ̃₂)`. -/
+@[blueprint "def:navierstokes-pluckerframe-jetframe" (title := "navierstokes-pluckerframe: jetFrame")]
 def jetFrame (ψ₁ ψ₂ ψ₁t ψ₂t dψ₁ dψ₂ dψ₁t dψ₂t : ℂ) : Stiefel4x2 :=
   !![ψ₁, ψ₁t;
      ψ₂, ψ₂t;
@@ -111,6 +113,7 @@ theorem schubert_chart_transition_omega0_to_omega02 (Z : Stiefel4x2)
 
 /-- Embed a normalized 2-component Clebsch spinor
 `ψ̂(θ, φ₁, φ₂) = (cos(θ/2) e^{i φ₁}, sin(θ/2) e^{i φ₂})` into `Plucker6`. -/
+@[blueprint "def:navierstokes-pluckerframe-clebschspinor" (title := "navierstokes-pluckerframe: clebschSpinor")]
 noncomputable def clebschSpinor (θ φ₁ φ₂ : ℝ) : Plucker6 :=
   WithLp.toLp 2 (fun i : Fin 6 =>
     if i = 0 then ((Real.cos (θ / 2) : ℝ) : ℂ) * Complex.exp ((φ₁ : ℂ) * Complex.I)
@@ -118,6 +121,7 @@ noncomputable def clebschSpinor (θ φ₁ φ₂ : ℝ) : Plucker6 :=
     else 0)
 
 /-- Directional derivative `∂_μ ψ̂` of the 2-component Clebsch spinor along `(dθ, dφ₁, dφ₂)`. -/
+@[blueprint "def:navierstokes-pluckerframe-clebschspinorderiv" (title := "navierstokes-pluckerframe: clebschSpinorDeriv")]
 noncomputable def clebschSpinorDeriv (θ φ₁ φ₂ dθ dφ₁ dφ₂ : ℝ) : Plucker6 :=
   WithLp.toLp 2 (fun i : Fin 6 =>
     if i = 0 then
@@ -129,11 +133,13 @@ noncomputable def clebschSpinorDeriv (θ φ₁ φ₂ dθ dφ₁ dφ₂ : ℝ) : 
     else 0)
 
 /-- Clebsch Berry connection `A_μ = Im ⟪ψ̂, ∂_μ ψ̂⟫ = cos²(θ/2) dφ₁ + sin²(θ/2) dφ₂`. -/
+@[blueprint "def:navierstokes-pluckerframe-clebschberryconnection" (title := "navierstokes-pluckerframe: clebschBerryConnection")]
 noncomputable def clebschBerryConnection (θ dφ₁ dφ₂ : ℝ) : ℝ :=
   Real.cos (θ / 2) ^ 2 * dφ₁ + Real.sin (θ / 2) ^ 2 * dφ₂
 
 /-- Clebsch continuous vorticity component `ω_z = ∂_x v_y - ∂_y v_x` derived from the
 Berry curvature `Ω_{xy} = ∂_x A_y - ∂_y A_x = (1/2) sin θ (∂_x θ ∂_y(φ₂ - φ₁) - ∂_y θ ∂_x(φ₂ - φ₁))`. -/
+@[blueprint "def:navierstokes-pluckerframe-clebschberryvorticityz" (title := "navierstokes-pluckerframe: clebschBerryVorticityZ")]
 noncomputable def clebschBerryVorticityZ (ℏ m θ dθ_x dθ_y dφ_diff_x dφ_diff_y : ℝ) : ℝ :=
   (ℏ / (2 * m)) * Real.sin θ * (dθ_x * dφ_diff_y - dθ_y * dφ_diff_x)
 
@@ -266,6 +272,7 @@ theorem clebsch_berry_vorticity_nonzero {ℏ m : ℝ} (hℏ : 0 < ℏ) (hm : 0 <
 /-- Grassmannian Riccati tangent-space projection `P_Z(H Z) = H Z - Z (Z† H Z)` for an
 orthonormal `4 × 2` Stiefel frame `Z` (`Z† Z = I₂`), matching the gauge-fixing connection
 `Z Λ(Z)` in `data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md` (lines 102–104). -/
+@[blueprint "def:navierstokes-pluckerframe-riccatitangentproj" (title := "navierstokes-pluckerframe: riccatiTangentProj")]
 def riccatiTangentProj (H : Matrix (Fin 4) (Fin 4) ℂ) (Z : Stiefel4x2) : Stiefel4x2 :=
   H * Z - Z * (Zᴴ * H * Z)
 
@@ -298,6 +305,7 @@ theorem riccati_grassmann_projection_orthogonal
 
 /-- Fourier-mode representation (`-∇² ↦ k²`) of the chat's proposed off-diagonal viscous
 operator (lines 99–101): `[[E, +i ℏ ν k²], [-i ℏ ν k², E]]`. -/
+@[blueprint "def:navierstokes-pluckerframe-chatoffdiagviscousmatrix" (title := "navierstokes-pluckerframe: chatOffdiagViscousMatrix")]
 def chatOffdiagViscousMatrix (E ℏ ν k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(E : ℂ), ((ℏ * ν * k ^ 2 : ℝ) : ℂ) * Complex.I;
      -(((ℏ * ν * k ^ 2 : ℝ) : ℂ) * Complex.I), (E : ℂ)]
@@ -305,6 +313,7 @@ def chatOffdiagViscousMatrix (E ℏ ν k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
 /-- Corrected Bateman / Keldysh doubled viscous operator in Fourier space:
 `diag(E - i ℏ ν k², E + i ℏ ν k²)`, corresponding to `+i ℏ ν ∇²` on the primal channel
 and `-i ℏ ν ∇²` on the dual channel. -/
+@[blueprint "def:navierstokes-pluckerframe-batemandoubledviscousmatrix" (title := "navierstokes-pluckerframe: batemanDoubledViscousMatrix")]
 def batemanDoubledViscousMatrix (E ℏ ν k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(E : ℂ) - ((ℏ * ν * k ^ 2 : ℝ) : ℂ) * Complex.I, 0;
      0, (E : ℂ) + ((ℏ * ν * k ^ 2 : ℝ) : ℂ) * Complex.I]
@@ -322,6 +331,7 @@ theorem chat_offdiag_viscous_matrix_is_hermitian (E ℏ ν k : ℝ) :
 
 /-- Total norm rate `d/dt (‖ψ‖² + ‖ψ̃‖²) = 2 Re(conj(ψ) ψ_t + conj(ψ̃) ψ̃_t)` for a
 general `2 × 2` Hamiltonian `i ℏ ∂_t Φ = H Φ` (scaled by `ℏ > 0`). -/
+@[blueprint "def:navierstokes-pluckerframe-twochannelnormratescaled" (title := "navierstokes-pluckerframe: twoChannelNormRateScaled")]
 def twoChannelNormRateScaled (H : Matrix (Fin 2) (Fin 2) ℂ) (ψ ψt : ℂ) : ℝ :=
   let rhs0 := (-Complex.I) * (H 0 0 * ψ + H 0 1 * ψt)
   let rhs1 := (-Complex.I) * (H 1 0 * ψ + H 1 1 * ψt)

@@ -24,12 +24,14 @@ variable {ιP ιM : Type*} {H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- Big-cell predicate on `GL_(2)⁰(H)`: the upper-left block `g₊₊ : H₊ →L H₊` is bijective. -/
+@[blueprint "def:satograssmannian-bigcellcocycle-inbigcell" (title := "satograssmannian-bigcellcocycle: InBigCell")]
 def InBigCell {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (g : GL2Res0 P eP eM) : Prop :=
   Function.Bijective (blockPP P (g.1.1 : H →L[ℂ] H))
 
 /-- Invertible upper-left block `g₊₊ : H₊ ≃L[ℂ] H₊` via the Banach Open Mapping Theorem. -/
+@[blueprint "def:satograssmannian-bigcellcocycle-blockppequiv" (title := "satograssmannian-bigcellcocycle: blockPPEquiv")]
 noncomputable def blockPPEquiv {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (g : GL2Res0 P eP eM) (hg : InBigCell g) : P.HPlus ≃L[ℂ] P.HPlus :=
@@ -37,6 +39,7 @@ noncomputable def blockPPEquiv {P : PolarizedHilbertSpace ℂ H}
     (LinearMap.ker_eq_bot.mpr hg.1) (LinearMap.range_eq_top.mpr hg.2)
 
 /-- Canonical big-cell section `s(g) = ⟦(g, g₊₊)⟧ ∈ GL̂_(2)⁰(H)`. -/
+@[blueprint "def:satograssmannian-bigcellcocycle-bigcellsection" (title := "satograssmannian-bigcellcocycle: bigCellSection")]
 noncomputable def bigCellSection {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM]
@@ -56,6 +59,7 @@ theorem centralProj_bigCellSection {P : PolarizedHilbertSpace ℂ H}
     centralProj P eP eM (bigCellSection g hg) = g := rfl
 
 /-- The defect operator `g₊₊ h₊₊ (gh)₊₊⁻¹ ∈ 𝒯(H₊)` for `g, h, gh` in the big cell. -/
+@[blueprint "def:satograssmannian-bigcellcocycle-bigcelldefect" (title := "satograssmannian-bigcellcocycle: bigCellDefect")]
 noncomputable def bigCellDefect {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (g h : GL2Res0 P eP eM) (hg : InBigCell g) (hh : InBigCell h) (hgh : InBigCell (g * h)) :
@@ -88,6 +92,7 @@ noncomputable def bigCellDefect {P : PolarizedHilbertSpace ℂ H}
       (TraceClassIdeal.comp_right (TraceClassIdeal.of_hs_cross g.1.2.1 h.1.2.2) _)⟩
 
 /-- Explicit group-level 2-cocycle `c(g, h) = det_Fr(g₊₊ h₊₊ (gh)₊₊⁻¹) ∈ ℂˣ` on the big cell. -/
+@[blueprint "def:satograssmannian-bigcellcocycle-bigcellcocycle" (title := "satograssmannian-bigcellcocycle: bigCellCocycle")]
 noncomputable def bigCellCocycle {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM]

@@ -47,11 +47,13 @@ def rgoPolyCbdEffectiveIndex (f epsM epsD : ℝ) : ℝ :=
 /-- Thermal recovery margin $\tau_{\mathrm{drive}} - \tau_{\mathrm{reset}}$ (in ns) comparing
 the Floquet drive period against the `rGO-Vitrimer` / `A-CNT` phonon-via thermal diffusion
 reset time (`rgoThermalDiffusionResetTimeNs`): positive margin prevents cumulative Floquet heating. -/
+@[blueprint "def:carbonmaterialsqctc-carbonfloquetthermalmargin" (title := "carbonmaterialsqctc: carbonFloquetThermalMargin")]
 def carbonFloquetThermalMargin (tau_drive_ns tau_reset_ns : ℝ) : ℝ :=
   tau_drive_ns - tau_reset_ns
 
 /-- Critical `532 nm` LCS uniaxial strain $\varepsilon_{xx}^*(\Delta_0, \beta_{\mathrm{strain}}) = \Delta_0 / \beta_{\mathrm{strain}}$
 that locks `semiDiracStrainMergingGap` identically to zero ($\Delta_m = 0$). -/
+@[blueprint "def:carbonmaterialsqctc-lcssemidiraccriticalstrain" (title := "carbonmaterialsqctc: lcsSemiDiracCriticalStrain")]
 def lcsSemiDiracCriticalStrain (delta0 beta_strain : ℝ) : ℝ :=
   delta0 / beta_strain
 

@@ -10,10 +10,12 @@ namespace Signals.SatoGrassmannian.SchubertQFIM
 abbrev Plucker6 := EuclideanSpace ℂ (Fin 6)
 
 /-- Projective Fubini–Study metric `g_FS(p, v) = ‖v‖² - ‖⟪p, v⟫‖²` on unit vectors `‖p‖ = 1`. -/
+@[blueprint "def:satograssmannian-schubertqfim-fubinistudy" (title := "satograssmannian-schubertqfim: fubiniStudy")]
 noncomputable def fubiniStudy (p v : Plucker6) : ℝ :=
   ‖v‖ ^ 2 - ‖⟪p, v⟫_ℂ‖ ^ 2
 
 /-- Quantum Fisher Information Metric `F(p, v) = 4 g_FS(p, v)`. -/
+@[blueprint "def:satograssmannian-schubertqfim-qfim" (title := "satograssmannian-schubertqfim: qfim")]
 noncomputable def qfim (p v : Plucker6) : ℝ :=
   4 * fubiniStudy p v
 

@@ -17,6 +17,7 @@ open Signals.Units
 The ideal Airy solution is not finite-energy. This record therefore models the
 truncated packet used by an experiment and keeps its range and aperture limits
 visible. -/
+@[blueprint "def:applications-airypacket" (title := "applications: AiryPacket")]
 structure AiryPacket where
   truncation : ℝ
   truncation_positive : 0 < truncation
@@ -29,6 +30,7 @@ structure AiryPacket where
   curvature : ℝ
 
 /-- A guided mode with explicit core/cladding contrast and modal overlap. -/
+@[blueprint "def:applications-waveguidespec" (title := "applications: WaveguideSpec")]
 structure WaveguideSpec where
   corePermittivity : ℝ
   corePermittivity_pos : 0 < corePermittivity
@@ -43,6 +45,7 @@ structure WaveguideSpec where
   interactionLength_pos : 0 < interactionLength.meters
 
 /-- The normalized guided-mode transfer factor. -/
+@[blueprint "def:applications-waveguidespec-transferfactor" (title := "applications: WaveguideSpec.transferFactor")]
 noncomputable def WaveguideSpec.transferFactor (waveguide : WaveguideSpec) : ℝ :=
   waveguide.modeOverlap.value * waveguide.confinement.value *
     Real.exp (-waveguide.propagationLoss * waveguide.interactionLength.meters)
@@ -72,6 +75,7 @@ The response fields correspond to the missing quantities in the source chat:
 nonlinear coefficient, mechanical susceptibility, phase matching, modal overlap,
 propagation loss, and boundary response. Their values must be supplied by a
 material measurement or a separately justified model. -/
+@[blueprint "def:applications-nonlinearconversion" (title := "applications: NonlinearConversion")]
 structure NonlinearConversion where
   nonlinearCoefficient : ℝ
   nonlinearCoefficient_nonnegative : 0 ≤ nonlinearCoefficient
@@ -86,6 +90,7 @@ structure NonlinearConversion where
   boundary : InterfaceResponse
 
 /-- A normalized conversion response including loss and interface transmission. -/
+@[blueprint "def:applications-nonlinearconversion-response" (title := "applications: NonlinearConversion.response")]
 noncomputable def NonlinearConversion.response (conversion : NonlinearConversion) : ℝ :=
   conversion.nonlinearCoefficient * conversion.mechanicalSusceptibility *
     conversion.phaseMatching.value * conversion.modeOverlap.value *
@@ -109,6 +114,7 @@ lemma NonlinearConversion.response_nonnegative (conversion : NonlinearConversion
     conversion.boundary.transmission_nonnegative
 
 /-- A frequency sweep has a positive center and finite nonnegative half-width. -/
+@[blueprint "def:applications-frequencysweep" (title := "applications: FrequencySweep")]
 structure FrequencySweep where
   center : Frequency
   center_positive : 0 < center.hz
@@ -116,12 +122,14 @@ structure FrequencySweep where
   halfWidth_nonnegative : 0 ≤ halfWidthHz
 
 /-- Two swept beams whose central frequencies add to the generated central frequency. -/
+@[blueprint "def:applications-firecannonpump" (title := "applications: FireCannonPump")]
 structure FireCannonPump where
   beamA : FrequencySweep
   beamB : FrequencySweep
   conversion : NonlinearConversion
 
 /-- A MIMO array specification for coherent multi-beam pumping. -/
+@[blueprint "def:applications-mimoarray" (title := "applications: MimoArray")]
 structure MimoArray where
   elementCount : ℕ
   elementCount_positive : 0 < elementCount
@@ -130,6 +138,7 @@ structure MimoArray where
   arrayEfficiency : BoundedFactor
 
 /-- The idealized upper bound on radiated MIMO source power. -/
+@[blueprint "def:applications-mimoarray-sourcepower" (title := "applications: MimoArray.sourcePower")]
 def MimoArray.sourcePower (array : MimoArray) : ℝ :=
   array.elementCount * array.elementPower.watts * array.arrayEfficiency.value
 
@@ -143,6 +152,7 @@ lemma MimoArray.sourcePower_le_element_budget (array : MimoArray) :
       (mul_nonneg (Nat.cast_nonneg array.elementCount) array.elementPower_nonnegative))
 
 /-- A fire-cannon pump with a MIMO source and a measured conversion contract. -/
+@[blueprint "def:applications-mimofirecannonpump" (title := "applications: MimoFireCannonPump")]
 structure MimoFireCannonPump extends FireCannonPump where
   array : MimoArray
   beamPowerBudget : ℝ
@@ -152,6 +162,7 @@ structure MimoFireCannonPump extends FireCannonPump where
 /-- A finite cellulose/N-LIG strip used as an ordinary longitudinal-acoustic
 Bragg resonator. Material parameters and conversion efficiency are supplied by
 measurement; the record does not assert a nonclassical propagating mode. -/
+@[blueprint "def:applications-cellulosestripresonator" (title := "applications: CelluloseStripResonator")]
 structure CelluloseStripResonator where
   unitCellPeriod : Length
   unitCellPeriod_pos : 0 < unitCellPeriod.meters
@@ -215,6 +226,7 @@ lemma CelluloseStripResonator.acoustic_output_nonnegative
 
 /-- Twice the strip's Bragg fundamental, used as the proposed sum-frequency
 drive target. -/
+@[blueprint "def:applications-cellulosestripresonator-secondharmonicfrequency" (title := "applications: CelluloseStripResonator.secondHarmonicFrequency")]
 def CelluloseStripResonator.secondHarmonicFrequency
     (resonator : CelluloseStripResonator) : Frequency :=
   { hz := 2 * resonator.fundamentalFrequency.hz }
@@ -223,6 +235,7 @@ def CelluloseStripResonator.secondHarmonicFrequency
 
 The two carrier centers match the strip fundamental and their sum matches the
 second harmonic. This is frequency and passive-power bookkeeping only. -/
+@[blueprint "def:applications-firecannoncellulosestripdrive" (title := "applications: FireCannonCelluloseStripDrive")]
 structure FireCannonCelluloseStripDrive where
   pump : MimoFireCannonPump
   resonator : CelluloseStripResonator
@@ -245,6 +258,7 @@ lemma FireCannonCelluloseStripDrive.acoustic_output_le_array_source
     (le_trans drive.stripDriveWithinBeamBudget drive.pump.beamPowerBound)
 
 /-- The central sum-frequency of the two fire-cannon beams. -/
+@[blueprint "def:applications-firecannonpump-sumfrequency" (title := "applications: FireCannonPump.sumFrequency")]
 def FireCannonPump.sumFrequency (pump : FireCannonPump) : Frequency :=
   { hz := pump.beamA.center.hz + pump.beamB.center.hz }
 
@@ -259,6 +273,7 @@ lemma FireCannonPump.two_400GHz_sum (pump : FireCannonPump)
 
 /-- The frequency half-width of a sum-frequency sweep is bounded by the sum
 of the input half-widths. -/
+@[blueprint "def:applications-firecannonpump-sumhalfwidth" (title := "applications: FireCannonPump.sumHalfWidth")]
 def FireCannonPump.sumHalfWidth (pump : FireCannonPump) : ℝ :=
   pump.beamA.halfWidthHz + pump.beamB.halfWidthHz
 
@@ -270,11 +285,13 @@ lemma FireCannonPump.sumHalfWidth_nonnegative (pump : FireCannonPump) :
   exact add_nonneg pump.beamA.halfWidth_nonnegative pump.beamB.halfWidth_nonnegative
 
 /-- A receiver-side power-transfer application with explicit extraction efficiency. -/
+@[blueprint "def:applications-powertransfer" (title := "applications: PowerTransfer")]
 structure PowerTransfer where
   link : LinkBudget
   receiverEfficiency : BoundedFactor
 
 /-- Usable power after link losses and receiver extraction. -/
+@[blueprint "def:applications-powertransfer-usablepower" (title := "applications: PowerTransfer.usablePower")]
 noncomputable def PowerTransfer.usablePower (transfer : PowerTransfer) : ℝ :=
   transfer.link.receivedPower * transfer.receiverEfficiency.value
 
@@ -295,6 +312,7 @@ lemma PowerTransfer.usablePower_le_receivedPower (transfer : PowerTransfer) :
 The power balance is an explicit conservation assumption. It replaces the
 unsupported vacuum-energy claim with a model that can later be calibrated to a
 measured drive. -/
+@[blueprint "def:applications-plasmadrive" (title := "applications: PlasmaDrive")]
 structure PlasmaDrive where
   controlPower : ℝ
   controlPower_nonnegative : 0 ≤ controlPower

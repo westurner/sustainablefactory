@@ -16,6 +16,7 @@ cannot be substituted for a pulsed-process fluence or a shock pressure.
 -/
 
 /-- The beam or source regime used by a laser-processing task. -/
+@[blueprint "def:laserprocesses-laserbeamkind" (title := "laserprocesses: LaserBeamKind")]
 inductive LaserBeamKind
   | continuousWave
   | nanosecondPulse
@@ -26,6 +27,7 @@ inductive LaserBeamKind
   deriving DecidableEq, Repr
 
 /-- The status of a task relative to the evidence currently available. -/
+@[blueprint "def:laserprocesses-lasertaskstatus" (title := "laserprocesses: LaserTaskStatus")]
 inductive LaserTaskStatus
   | demonstratedProcess
   | demonstratedAnalog
@@ -34,6 +36,7 @@ inductive LaserTaskStatus
   deriving DecidableEq, Repr
 
 /-- A finite task label covering the requested process families. -/
+@[blueprint "def:laserprocesses-lasertask" (title := "laserprocesses: LaserTask")]
 inductive LaserTask
   | ablation
   | laserCompressionShock
@@ -45,6 +48,7 @@ inductive LaserTask
 
 /-- A CW/scanned laser task, where average optical power and scan geometry are
 separate from the material threshold. -/
+@[blueprint "def:laserprocesses-continuouswavelasertask" (title := "laserprocesses: ContinuousWaveLaserTask")]
 structure ContinuousWaveLaserTask where
   task : LaserTask
   beamKind : LaserBeamKind
@@ -96,6 +100,7 @@ lemma ContinuousWaveLaserTask.average_power_le_maximum
 
 /-- A pulsed laser task, where pulse energy, pulse duration, repetition rate,
 spot area, fluence, and peak power are distinct calibrated quantities. -/
+@[blueprint "def:laserprocesses-pulsedlasertask" (title := "laserprocesses: PulsedLaserTask")]
 structure PulsedLaserTask where
   task : LaserTask
   beamKind : LaserBeamKind
@@ -145,6 +150,7 @@ lemma PulsedLaserTask.peak_power_le_maximum
 
 /-- A pulsed task has the expected average power when the pulse train is
 specified by its repetition rate. -/
+@[blueprint "def:laserprocesses-pulsedlaseraveragepower" (title := "laserprocesses: PulsedLaserAveragePower")]
 structure PulsedLaserAveragePower where
   task : PulsedLaserTask
   averagePower : Power
@@ -172,6 +178,7 @@ lemma PulsedLaserAveragePower.average_power_le_maximum
 
 /-- A laser shock task records the pressure threshold separately from laser
 energy and fluence. The pressure is a measured or modeled shock-state input. -/
+@[blueprint "def:laserprocesses-lasershocktask" (title := "laserprocesses: LaserShockTask")]
 structure LaserShockTask where
   pulsedTask : PulsedLaserTask
   shockPressure : Pressure
@@ -191,6 +198,7 @@ lemma LaserShockTask.pressure_threshold_met
 
 /-- A volumetric holographic claim is represented as an evidence boundary, not
 as a conversion theorem from beam interference to graphene or diamond. -/
+@[blueprint "def:laserprocesses-holographiclasertaskboundary" (title := "laserprocesses: HolographicLaserTaskBoundary")]
 structure HolographicLaserTaskBoundary where
   task : LaserTask
   beamKind : LaserBeamKind

@@ -24,6 +24,7 @@ namespace Signals.SatoGrassmannian.WeilGaussianL1
 open Signals.SatoGrassmannian.WeilPositivity
 
 /-- Shifted Gaussian test atom `g_a(x) = exp(-(x - a)² / 2)` on `ℝ`. -/
+@[blueprint "def:satograssmannian-weilgaussianl1-shiftedgaussian" (title := "satograssmannian-weilgaussianl1: shiftedGaussian")]
 noncomputable def shiftedGaussian (a : ℝ) (x : ℝ) : ℂ :=
   Complex.exp (-(1 / 2 : ℂ) * ((x : ℂ) - (a : ℂ)) ^ 2)
 
@@ -83,6 +84,7 @@ theorem mellinTransform_shiftedGaussian (a : ℝ) (z : ℂ) :
   rw [hG, show (4 : ℂ) * (1 / 2 : ℂ) = 2 by norm_num]
 
 /-- Finite shifted-Gaussian test function `f_{δ, P}(x) = ∑_{j ≤ deg P} P_j · g_{jδ}(x)`. -/
+@[blueprint "def:satograssmannian-weilgaussianl1-gaussiancombo" (title := "satograssmannian-weilgaussianl1: gaussianCombo")]
 noncomputable def gaussianCombo (δ : ℝ) (P : Polynomial ℂ) (x : ℝ) : ℂ :=
   ∑ j ∈ Finset.range (P.natDegree + 1), P.coeff j * shiftedGaussian ((j : ℝ) * δ) x
 
@@ -173,11 +175,13 @@ lemma exists_delta_exp_injOn (Z : Finset ℂ) :
 
 /-- Admissible `L¹(ℝ)` test function class: functions `f : ℝ → ℂ` for which `x ↦ f(x) exp(i z x)`
 is integrable at every spectral point `z ∈ Z`. -/
+@[blueprint "def:satograssmannian-weilgaussianl1-admissiblel1" (title := "satograssmannian-weilgaussianl1: AdmissibleL1")]
 def AdmissibleL1 (Z : Finset ℂ) (f : ℝ → ℂ) : Prop :=
   ∀ z ∈ Z, Integrable (fun x : ℝ => f x * Complex.exp (Complex.I * z * (x : ℂ))) volume
 
 /-- Globally admissible `L¹(ℝ)` test function class: `x ↦ f(x) exp(i z x)` is integrable
 for every complex spectral point `z ∈ ℂ` (satisfied by every finite `gaussianCombo`). -/
+@[blueprint "def:satograssmannian-weilgaussianl1-admissiblel1all" (title := "satograssmannian-weilgaussianl1: AdmissibleL1All")]
 def AdmissibleL1All (f : ℝ → ℂ) : Prop :=
   ∀ z : ℂ, Integrable (fun x : ℝ => f x * Complex.exp (Complex.I * z * (x : ℂ))) volume
 
@@ -231,6 +235,7 @@ theorem norm_mellinTransform_shiftedGaussian_strip (a : ℝ) {B : ℝ}
   linarith
 
 /-- Uniform strip constant for `gaussianCombo δ P` on `|z.im| ≤ B`. -/
+@[blueprint "def:satograssmannian-weilgaussianl1-gaussiancombostripconst" (title := "satograssmannian-weilgaussianl1: gaussianComboStripConst")]
 noncomputable def gaussianComboStripConst (δ : ℝ) (P : Polynomial ℂ) (B : ℝ) : ℝ :=
   ∑ j ∈ Finset.range (P.natDegree + 1),
     ‖P.coeff j‖ * Real.sqrt (2 * Real.pi) * Real.exp (B ^ 2 / 2 + |(j : ℝ) * δ| * B)
@@ -467,6 +472,7 @@ theorem weilPositivity_L1_iff_allRealZeros {Z : Finset ℂ} {m : ℂ → ℕ}
     nlinarith [Real.pi_pos]
 
 /-- Infinite-series Weil quadratic form over a countably infinite zero sequence `(z, m)`. -/
+@[blueprint "def:satograssmannian-weilgaussianl1-weilinfinitesum" (title := "satograssmannian-weilgaussianl1: weilInfiniteSum")]
 noncomputable def weilInfiniteSum (z : ℕ → ℂ) (m : ℕ → ℕ) (f : ℝ → ℂ) : ℂ :=
   ∑' n : ℕ, (m n : ℂ) * mellinTransform (weilConv f (weilInvol f)) (z n)
 

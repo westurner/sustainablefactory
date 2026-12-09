@@ -61,22 +61,26 @@ def twoPhotonInvariantMassSq (E_gamma : ℝ) : ℝ :=
 
 /-- Positronium charge-conjugation photon multiplicity $C = (-1)^{L+S}$:
 $2$ photons for para-positronium ($^1S_0, C = +1$) and $3$ photons for ortho-positronium ($^3S_1, C = -1$). -/
+@[blueprint "def:antimattergravity-positroniumphotonmultiplicity" (title := "antimattergravity: positroniumPhotonMultiplicity")]
 def positroniumPhotonMultiplicity (spinSinglet : Bool) : ℕ :=
   if spinSinglet then 2 else 3
 
 /-- Mandelstam sum for Compton scattering $e^- \gamma \to e^- \gamma$ and its crossing-channel
 partner $e^- e^+ \to 2\gamma$: $s + t + u = 2 m_e^2 c^4$. -/
+@[blueprint "def:antimattergravity-comptonannihilationmandelstamsum" (title := "antimattergravity: comptonAnnihilationMandelstamSum")]
 def comptonAnnihilationMandelstamSum (s_mand t_mand u_mand : ℝ) : ℝ :=
   s_mand + t_mand + u_mand
 
 /-! ## Section 2: Active Gravitational Mass Conservation Across $e^- e^+ \to 2\gamma$ -/
 
 /-- Total active gravitational mass of an $e^- e^+$ pair before annihilation (CPT-symmetric positive mass $2 m_e$). -/
+@[blueprint "def:antimattergravity-activegravitationalmassbefore" (title := "antimattergravity: activeGravitationalMassBefore")]
 def activeGravitationalMassBefore (m_e : ℝ) : ℝ :=
   2 * m_e
 
 /-- Effective active gravitational mass of the two annihilation photons ($2 m_e \eta_{\mathrm{act}}^\gamma$),
 parameterized by the active photon-sourcing coupling $\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$. -/
+@[blueprint "def:antimattergravity-activegravitationalmassafter" (title := "antimattergravity: activeGravitationalMassAfter")]
 def activeGravitationalMassAfter (m_e eta_act_gamma : ℝ) : ℝ :=
   2 * m_e * eta_act_gamma
 
@@ -94,15 +98,19 @@ def annihilationActiveMassDeficit (m_e eta_act_gamma : ℝ) : ℝ :=
 
 /-- Published CERN `ALPHA-g` (Anderson et al., *Nature* 621, 716–722, 2023) measured antihydrogen
 gravitational acceleration ratio $a_{\bar{g}}/g_0 = 0.75$. -/
+@[blueprint "def:antimattergravity-alphagmeasuredratio" (title := "antimattergravity: alphaGMeasuredRatio")]
 def alphaGMeasuredRatio : ℝ := 3 / 4
 
 /-- Published CERN `ALPHA-g` (2023) combined statistical + systematic uncertainty $\sigma_{\mathrm{stat+syst}} = 0.13\,g_0$. -/
+@[blueprint "def:antimattergravity-alphagstatsystsigma" (title := "antimattergravity: alphaGStatSystSigma")]
 def alphaGStatSystSigma : ℝ := 13 / 100
 
 /-- Published CERN `ALPHA-g` (2023) simulation uncertainty $\sigma_{\mathrm{sim}} = 0.16\,g_0$. -/
+@[blueprint "def:antimattergravity-alphagsimsigma" (title := "antimattergravity: alphaGSimSigma")]
 def alphaGSimSigma : ℝ := 16 / 100
 
 /-- Total quadrature variance $\sigma_{\mathrm{tot}}^2 = 0.13^2 + 0.16^2 = 17/400 = 0.0425$. -/
+@[blueprint "def:antimattergravity-alphagtotalsigmasq" (title := "antimattergravity: alphaGTotalSigmaSq")]
 def alphaGTotalSigmaSq : ℝ :=
   alphaGStatSystSigma ^ 2 + alphaGSimSigma ^ 2
 
@@ -116,56 +124,68 @@ noncomputable def alphaGChiSq (a_pred : ℝ) : ℝ :=
 
 /-- Einstein General Relativity ($\gamma_{\mathrm{PPN}} = 1, \beta_{\mathrm{PPN}} = 1$) antihydrogen
 acceleration ratio $a_{\bar{g}}/g_0 = 1$. -/
+@[blueprint "def:antimattergravity-einsteingrantihydrogenaccelratio" (title := "antimattergravity: einsteinGRAntihydrogenAccelRatio")]
 def einsteinGRAntihydrogenAccelRatio : ℝ := 1
 
 /-- Witten (2004) conformal twistor string antihydrogen acceleration ratio with scale factor
 $\beta_{\mathrm{scale}}$ and biharmonic Rindler slope $\gamma_{\mathrm{conf}}$. -/
+@[blueprint "def:antimattergravity-wittenconformalantihydrogenaccelratio" (title := "antimattergravity: wittenConformalAntihydrogenAccelRatio")]
 noncomputable def wittenConformalAntihydrogenAccelRatio
     (beta_scale gamma_conf c_sq g0 : ℝ) : ℝ :=
   beta_scale - gamma_conf * c_sq / (2 * g0)
 
 /-- Cachazo–Skinner (2012) infinity-twistor projected antihydrogen acceleration ratio ($\pi_I \in [0, 1]$).
 At $\pi_I = 1$, projects out $\gamma_{\mathrm{conf}}$ identically to yield $+1$. -/
+@[blueprint "def:antimattergravity-cachazoskinnerantihydrogenaccelratio" (title := "antimattergravity: cachazoSkinnerAntihydrogenAccelRatio")]
 noncomputable def cachazoSkinnerAntihydrogenAccelRatio
     (pi_proj gamma_conf c_sq g0 : ℝ) : ℝ :=
   pi_proj + (1 - pi_proj) * wittenConformalAntihydrogenAccelRatio 1 gamma_conf c_sq g0
 
 /-- QED Scattering Gravity (`BCJ` double copy / Partanen–Tulkki 2025 $\mathrm{U}(1)^4$) antihydrogen
 acceleration ratio $a_{\bar{g}}/g_0 = 1$. -/
+@[blueprint "def:antimattergravity-qedscatteringantihydrogenaccelratio" (title := "antimattergravity: qedScatteringAntihydrogenAccelRatio")]
 def qedScatteringAntihydrogenAccelRatio : ℝ := 1
 
 /-- Special-relativistic spin-1 vector gravity antihydrogen acceleration ratio, parameterized by
 charge-conjugation coupling polarity `cpt_charge_sign` (`+1` universal positive; `-1` odd-$C$ baryon/lepton). -/
+@[blueprint "def:antimattergravity-spinonevectorantihydrogenaccelratio" (title := "antimattergravity: spinOneVectorAntihydrogenAccelRatio")]
 def spinOneVectorAntihydrogenAccelRatio (cpt_charge_sign : ℝ) : ℝ :=
   cpt_charge_sign
 
 /-- Dilatant Dark Fluid (`DDF`) antihydrogen acceleration ratio parameterized by sink polarity
 (`+1` positive-inertia $\phi$-sink; `-1` falsified anti-sink hypothesis). -/
+@[blueprint "def:antimattergravity-ddfantihydrogenaccelratio" (title := "antimattergravity: ddfAntihydrogenAccelRatio")]
 def ddfAntihydrogenAccelRatio (sink_polarity : ℝ) : ℝ :=
   sink_polarity
 
 /-- Turner Model 12 (flat-space $\mathrm{Gr}_{\mathbb{C}}(2,4)$ `BCJ` + 1-loop PM QFT, no DDF) ratio. -/
+@[blueprint "def:antimattergravity-turnermodel12antihydrogenaccelratio" (title := "antimattergravity: turnerModel12AntihydrogenAccelRatio")]
 def turnerModel12AntihydrogenAccelRatio : ℝ := 1
 
 /-- Turner Model 13 (unified $\mathrm{Gr}_{\mathbb{C}}(2,4)$ + DDF + 3D splat) ratio. -/
+@[blueprint "def:antimattergravity-turnermodel13antihydrogenaccelratio" (title := "antimattergravity: turnerModel13AntihydrogenAccelRatio")]
 def turnerModel13AntihydrogenAccelRatio (sink_polarity : ℝ) : ℝ :=
   sink_polarity
 
 /-- Turner Model 14a ($\mathcal{Q}_4$ Kähler + Dual-`iGPE`, no DDF) ratio with Josephson asymmetry $\delta_{\mathrm{Jos}}^{\bar{\mathrm{H}}}$. -/
+@[blueprint "def:antimattergravity-turnermodel14aantihydrogenaccelratio" (title := "antimattergravity: turnerModel14aAntihydrogenAccelRatio")]
 def turnerModel14aAntihydrogenAccelRatio (delta_jos_bar : ℝ) : ℝ :=
   1 + delta_jos_bar
 
 /-- Turner Model 14b ($\mathcal{Q}_4$ Kähler + Dual-`iGPE` + DDF) ratio with sink polarity and $\delta_{\mathrm{Jos}}^{\bar{\mathrm{H}}}$. -/
+@[blueprint "def:antimattergravity-turnermodel14bantihydrogenaccelratio" (title := "antimattergravity: turnerModel14bAntihydrogenAccelRatio")]
 def turnerModel14bAntihydrogenAccelRatio (sink_polarity delta_jos_bar : ℝ) : ℝ :=
   sink_polarity + delta_jos_bar
 
 /-- Integrated Turner Model 15a (Celestial $O_\Delta^{\pm 2}$ + $\mathcal{Q}_4$ Kähler + Plancherel–Unruh loops, no DDF) ratio. -/
+@[blueprint "def:antimattergravity-turnermodel15aantihydrogenaccelratio" (title := "antimattergravity: turnerModel15aAntihydrogenAccelRatio")]
 noncomputable def turnerModel15aAntihydrogenAccelRatio
     (sigma_dev alpha_qg delta_jos_bar : ℝ) : ℝ :=
   celestialSpinTwoShadowNormFactor sigma_dev *
     celestialPlancherelLoopCorrectionFactor alpha_qg + delta_jos_bar
 
 /-- Integrated Turner Model 15b (Celestial $O_\Delta^{\pm 2}$ + $\mathcal{Q}_4$ Kähler + Plancherel–Unruh loops + DDF) ratio. -/
+@[blueprint "def:antimattergravity-turnermodel15bantihydrogenaccelratio" (title := "antimattergravity: turnerModel15bAntihydrogenAccelRatio")]
 noncomputable def turnerModel15bAntihydrogenAccelRatio
     (sink_polarity sigma_dev alpha_qg delta_jos_bar : ℝ) : ℝ :=
   sink_polarity * celestialSpinTwoShadowNormFactor sigma_dev *
@@ -174,6 +194,7 @@ noncomputable def turnerModel15bAntihydrogenAccelRatio
 /-- Phenomenological `ALPHA-g` vertical trap downward-escape fraction
 $P_{\mathrm{down}}(b; a_{\mathrm{pred}}, \sigma_b) = \bigl(1 + \exp(-(b + a_{\mathrm{pred}})/\sigma_b)\bigr)^{-1}$
 as a function of dimensionless bias acceleration $b$ (in units of $g_0$). -/
+@[blueprint "def:antimattergravity-alphagtrapdownwardfraction" (title := "antimattergravity: alphaGTrapDownwardFraction")]
 noncomputable def alphaGTrapDownwardFraction (bias_g a_pred sigma_b : ℝ) : ℝ :=
   1 / (1 + Real.exp (- (bias_g + a_pred) / sigma_b))
 

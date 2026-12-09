@@ -13,6 +13,7 @@ open Signals.SatoGrassmannian.Gr24Truncation Signals.SatoGrassmannian.HirotaKP
 
 /-- The KP potential `u = 2 ∂₁² log τ = 2 (τ τ₁₁ - τ₁²) / τ²` defined via Mathlib's
 analytic `deriv` and `iteratedDeriv`. -/
+@[blueprint "def:satograssmannian-kp2nonlinear-kpu" (title := "satograssmannian-kp2nonlinear: kpU")]
 noncomputable def kpU (τ : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (τ t₁ t₂ t₃ * iteratedDeriv 2 (fun x => τ x t₂ t₃) t₁ -
     deriv (fun x => τ x t₂ t₃) t₁ ^ 2) / τ t₁ t₂ t₃ ^ 2
@@ -48,15 +49,18 @@ private abbrev τ₃ (t₁ : ℂ) : ℂ := d3Tau p01 p02 t₁
 private abbrev τ₁₃ : ℂ := d13Tau p01
 
 /-- Explicit rational expressions for `u`, `u₁`, `u₁₁`, `u₂`, `u₂₂`, `u₃`, and `w₁₃, w₂₂`. -/
+@[blueprint "def:satograssmannian-kp2nonlinear-uf" (title := "satograssmannian-kp2nonlinear: uF")]
 def uF (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁₁ p01 p02 p03 p12 t₁ -
     τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2) / τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2
 
+@[blueprint "def:satograssmannian-kp2nonlinear-u1f" (title := "satograssmannian-kp2nonlinear: u1F")]
 def u1F (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2 * τ₁₁₁ p01 p02 t₁ -
     3 * τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₁₁ p01 p02 p03 p12 t₁ +
     2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 3) / τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 3
 
+@[blueprint "def:satograssmannian-kp2nonlinear-u11f" (title := "satograssmannian-kp2nonlinear: u11F")]
 def u11F (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 3 * τ₁₁₁₁ p01 -
     4 * τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₁₁₁ p01 p02 t₁ -
@@ -64,11 +68,13 @@ def u11F (t₁ t₂ t₃ : ℂ) : ℂ :=
     12 * τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2 * τ₁₁ p01 p02 p03 p12 t₁ -
     6 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 4) / τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 4
 
+@[blueprint "def:satograssmannian-kp2nonlinear-u2f" (title := "satograssmannian-kp2nonlinear: u2F")]
 def u2F (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (-τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁₁ p01 p02 p03 p12 t₁ * τ₂ p01 p03 p12 t₂ +
     2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2 * τ₂ p01 p03 p12 t₂) /
     τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 3
 
+@[blueprint "def:satograssmannian-kp2nonlinear-u22f" (title := "satograssmannian-kp2nonlinear: u22F")]
 def u22F (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (-τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2 * τ₁₁ p01 p02 p03 p12 t₁ * τ₂₂ p01 +
     2 * τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2 * τ₂₂ p01 +
@@ -76,20 +82,24 @@ def u22F (t₁ t₂ t₃ : ℂ) : ℂ :=
     6 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2 * τ₂ p01 p03 p12 t₂ ^ 2) /
     τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 4
 
+@[blueprint "def:satograssmannian-kp2nonlinear-u3f" (title := "satograssmannian-kp2nonlinear: u3F")]
 def u3F (t₁ t₂ t₃ : ℂ) : ℂ :=
   2 * (-τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁₁ p01 p02 p03 p12 t₁ * τ₃ p01 p02 t₁ -
     2 * τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₁₃ p01 +
     2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ ^ 2 * τ₃ p01 p02 t₁) /
     τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 3
 
+@[blueprint "def:satograssmannian-kp2nonlinear-w13f" (title := "satograssmannian-kp2nonlinear: w13F")]
 def w13F (t₁ t₂ t₃ : ℂ) : ℂ :=
   (τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁₃ p01 -
     τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₃ p01 p02 t₁) / τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2
 
+@[blueprint "def:satograssmannian-kp2nonlinear-w22f" (title := "satograssmannian-kp2nonlinear: w22F")]
 def w22F (t₁ t₂ t₃ : ℂ) : ℂ :=
   (τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₂₂ p01 - τ₂ p01 p03 p12 t₂ ^ 2) /
     τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 2
 
+@[blueprint "def:satograssmannian-kp2nonlinear-w22d1f" (title := "satograssmannian-kp2nonlinear: w22d1F")]
 def w22d1F (t₁ t₂ t₃ : ℂ) : ℂ :=
   (-τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₂₂ p01 +
     2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₂ p01 p03 p12 t₂ ^ 2) /

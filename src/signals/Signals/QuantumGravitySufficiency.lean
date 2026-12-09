@@ -59,6 +59,7 @@ def donoghueOneLoopCoeff : ℝ :=
   41 / (10 * Real.pi)
 
 /-- Bare 1-loop Plancherel–Unruh Mellin coefficient $M_1 = 1/8$ used in Turner Models 15–16. -/
+@[blueprint "def:quantumgravitysufficiency-plancherelbarem1" (title := "quantumgravitysufficiency: plancherelBareM1")]
 def plancherelBareM1 : ℝ :=
   1 / 8
 
@@ -72,18 +73,22 @@ def goroffSagnottiTwoLoopCoeff : ℝ :=
 
 /-- Superficial degree of UV divergence $\mathcal{D}_{\mathrm{div}}(L) = 2 + 2L$ for an
 $L$-loop pure-graviton diagram in $D = 4$ spacetime dimensions. -/
+@[blueprint "def:quantumgravitysufficiency-gravitonsuperficialdivergence4d" (title := "quantumgravitysufficiency: gravitonSuperficialDivergence4D")]
 def gravitonSuperficialDivergence4D (loopOrder : ℕ) : ℕ :=
   2 + 2 * loopOrder
 
 /-- Squared Planck length $\ell_P^2 = \hbar G / c^3$. -/
+@[blueprint "def:quantumgravitysufficiency-plancklengthsq" (title := "quantumgravitysufficiency: planckLengthSq")]
 def planckLengthSq (hbar G c : ℝ) : ℝ :=
   hbar * G / c ^ 3
 
 /-- Squared Planck mass $M_P^2 = \hbar c / G$. -/
+@[blueprint "def:quantumgravitysufficiency-planckmasssq" (title := "quantumgravitysufficiency: planckMassSq")]
 def planckMassSq (hbar c G : ℝ) : ℝ :=
   hbar * c / G
 
 /-- Schwarzschild event horizon area $A = 16 \pi (G M / c^2)^2$. -/
+@[blueprint "def:quantumgravitysufficiency-schwarzschildarea" (title := "quantumgravitysufficiency: schwarzschildArea")]
 def schwarzschildArea (G M c : ℝ) : ℝ :=
   16 * Real.pi * (G * M / c ^ 2) ^ 2
 
@@ -96,24 +101,29 @@ def bekensteinHawkingEntropy (area lP_sq : ℝ) : ℝ :=
 
 /-- Mass derivative $\frac{d(S_{\mathrm{BH}}/k_B)}{dM} = \frac{8 \pi G M}{\hbar c}$ of a
 Schwarzschild black hole's Bekenstein–Hawking entropy. -/
+@[blueprint "def:quantumgravitysufficiency-bekensteinhawkingentropymassderiv" (title := "quantumgravitysufficiency: bekensteinHawkingEntropyMassDeriv")]
 def bekensteinHawkingEntropyMassDeriv (G M hbar c : ℝ) : ℝ :=
   8 * Real.pi * G * M / (hbar * c)
 
 /-- Hawking temperature $T_H = \frac{\hbar c^3}{8 \pi G M k_B}$. -/
+@[blueprint "def:quantumgravitysufficiency-hawkingtemperature" (title := "quantumgravitysufficiency: hawkingTemperature")]
 def hawkingTemperature (hbar c G M kB : ℝ) : ℝ :=
   hbar * c ^ 3 / (8 * Real.pi * G * M * kB)
 
 /-- Discrete Plücker horizon area quantum $\Delta A_{\mathrm{Pl}} = 4 \ell_P^2 \ln d_{\mathrm{Pl}}$
 carrying $d_{\mathrm{Pl}}$ degenerate microstates per cell. -/
+@[blueprint "def:quantumgravitysufficiency-pluckerhorizonareaquantum" (title := "quantumgravitysufficiency: pluckerHorizonAreaQuantum")]
 def pluckerHorizonAreaQuantum (lP_sq d_pl : ℝ) : ℝ :=
   4 * lP_sq * Real.log d_pl
 
 /-- Microscopic horizon entropy $S_{\mathrm{micro}} / k_B = N_p \ln d_{\mathrm{Pl}}$ of $N_p$
 independent Plücker spin-2 horizon cells. -/
+@[blueprint "def:quantumgravitysufficiency-pluckerhorizonmicrostateentropy" (title := "quantumgravitysufficiency: pluckerHorizonMicrostateEntropy")]
 def pluckerHorizonMicrostateEntropy (nCells d_pl : ℝ) : ℝ :=
   nCells * Real.log d_pl
 
 /-- Unitary Page-curve radiation entanglement entropy $S_{\mathrm{rad}}(t) = \min(S_{\mathrm{th}}(t), S_{\mathrm{BH}}(t))$. -/
+@[blueprint "def:quantumgravitysufficiency-unitarypagecurveentropy" (title := "quantumgravitysufficiency: unitaryPageCurveEntropy")]
 def unitaryPageCurveEntropy (sThermal sBH : ℝ) : ℝ :=
   min sThermal sBH
 
@@ -122,6 +132,7 @@ def unitaryPageCurveEntropy (sThermal sBH : ℝ) : ℝ :=
 entropy ratio $\beta_{\mathrm{rad}} > 0$ ($\beta_{\mathrm{rad}} \approx 1.4847$ for massless
 photons/gravitons gives $0.538$; idealized reversible $\beta_{\mathrm{rad}} = 1$ gives
 $1 - 2^{-3/2} \approx 0.6464$). -/
+@[blueprint "def:quantumgravitysufficiency-schwarzschildpagefraction" (title := "quantumgravitysufficiency: schwarzschildPageFraction")]
 def schwarzschildPageFraction (beta_rad : ℝ) : ℝ :=
   1 - (beta_rad / (1 + beta_rad)) ^ ((3 : ℝ) / 2)
 
@@ -135,6 +146,7 @@ def haywardCoreLapse (r r_s l_core : ℝ) : ℝ :=
 
 /-- Finite de Sitter origin Kretschmann scalar $K(0) = 24 / \ell_{\mathrm{core}}^4$ of the
 Hayward nonsingular core metric. -/
+@[blueprint "def:quantumgravitysufficiency-haywardcorekretschmannatorigin" (title := "quantumgravitysufficiency: haywardCoreKretschmannAtOrigin")]
 def haywardCoreKretschmannAtOrigin (l_core : ℝ) : ℝ :=
   24 / l_core ^ 4
 
@@ -147,6 +159,7 @@ def bmvEntanglementPhase (G m1 m2 tau hbar d : ℝ) : ℝ :=
   G * m1 * m2 * tau / (hbar * d)
 
 /-- Two-qubit BMV entanglement concurrence $\mathcal{C}_{\mathrm{BMV}}(\phi) = |\sin(\phi / 2)|$. -/
+@[blueprint "def:quantumgravitysufficiency-bmvconcurrence" (title := "quantumgravitysufficiency: bmvConcurrence")]
 def bmvConcurrence (phi : ℝ) : ℝ :=
   |Real.sin (phi / 2)|
 
@@ -155,6 +168,7 @@ def bmvConcurrence (phi : ℝ) : ℝ :=
 /-- Denominator $8 - \alpha_{\mathrm{QG}}$ of Turner Models `15`/`16`'s geometric resummation
 envelope `celestialPlancherelAllLoopGeometricEnvelope`, which hits a Landau-like pole at
 $\alpha_{\mathrm{QG}} = 8$. -/
+@[blueprint "def:quantumgravitysufficiency-model15geometricenvelopedenom" (title := "quantumgravitysufficiency: model15GeometricEnvelopeDenom")]
 def model15GeometricEnvelopeDenom (alpha_qg : ℝ) : ℝ :=
   8 - alpha_qg
 
@@ -171,6 +185,7 @@ def turnerModel17UvTransferFactor (alpha_qg c2 : ℝ) : ℝ :=
 
 /-- Full candidate **Turner Model `17` Gravitational Transfer Factor**, combining the positive
 Cayley shadow norm, pole-free Donoghue-matched UV factor, and IR screening factor. -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17transferfactor" (title := "quantumgravitysufficiency: turnerModel17TransferFactor")]
 def turnerModel17TransferFactor (sigma_dev alpha_qg c2 kappa_ir : ℝ) : ℝ :=
   celestialSpinTwoCayleyShadowFactor sigma_dev *
     turnerModel17UvTransferFactor alpha_qg c2 *
@@ -179,12 +194,14 @@ def turnerModel17TransferFactor (sigma_dev alpha_qg c2 kappa_ir : ℝ) : ℝ :=
 /-- Candidate **Turner Model `17b` Covariant Radiation-Backreaction Active Photon Coupling**
 $\eta_{\mathrm{act}}^\gamma(\beta_{\mathrm{br}}) = \beta_{\mathrm{br}} \in [0, 1]$, restoring
 active gravitational mass conservation across $e^- e^+ \to 2\gamma$ when $\beta_{\mathrm{br}} = 1$. -/
+@[blueprint "def:quantumgravitysufficiency-model17bbackreactedetaact" (title := "quantumgravitysufficiency: model17bBackreactedEtaAct")]
 def model17bBackreactedEtaAct (beta_br : ℝ) : ℝ :=
   beta_br
 
 /-! ## Section 3: Ten-Criterion Quantum Gravity Sufficiency Scorecard (`QG-1`–`QG-10`) -/
 
 /-- Structured 10-criterion Quantum Gravity sufficiency assessment record for any gravity model. -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile" (title := "quantumgravitysufficiency: QGSufficiencyProfile")]
 structure QGSufficiencyProfile where
   modelName : String
   /-- `QG-1`: Classical GR / PPN ($\gamma=1, \beta=1$, Mercury $42.98''$, lensing $1.75''$, 2.5PN GW). -/
@@ -210,10 +227,12 @@ structure QGSufficiencyProfile where
   deriving DecidableEq, Repr
 
 /-- Helper mapping `Bool` to `0` or `1`. -/
+@[blueprint "def:quantumgravitysufficiency-boolscore" (title := "quantumgravitysufficiency: boolScore")]
 def boolScore (b : Bool) : ℕ :=
   if b then 1 else 0
 
 /-- Total number of Quantum Gravity sufficiency criteria satisfied (out of `10`). -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-score" (title := "quantumgravitysufficiency: QGSufficiencyProfile.score")]
 def QGSufficiencyProfile.score (p : QGSufficiencyProfile) : ℕ :=
   boolScore p.qg1_classicalPPN +
     boolScore p.qg2_equivalenceActiveMass +
@@ -227,6 +246,7 @@ def QGSufficiencyProfile.score (p : QGSufficiencyProfile) : ℕ :=
     boolScore p.qg10_fockMatterBMV
 
 /-- A model is sufficient as a complete theory of Quantum Gravity iff all 10 criteria hold. -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-issufficient" (title := "quantumgravitysufficiency: QGSufficiencyProfile.isSufficient")]
 def QGSufficiencyProfile.isSufficient (p : QGSufficiencyProfile) : Bool :=
   p.qg1_classicalPPN &&
     p.qg2_equivalenceActiveMass &&
@@ -239,71 +259,93 @@ def QGSufficiencyProfile.isSufficient (p : QGSufficiencyProfile) : Bool :=
     p.qg9_singularityResolution &&
     p.qg10_fockMatterBMV
 
+@[blueprint "def:quantumgravitysufficiency-newtonianprofile" (title := "quantumgravitysufficiency: newtonianProfile")]
 def newtonianProfile : QGSufficiencyProfile :=
   ⟨"Newtonian 1/r Gravity", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-nordstromscalarprofile" (title := "quantumgravitysufficiency: nordstromScalarProfile")]
 def nordstromScalarProfile : QGSufficiencyProfile :=
   ⟨"Nordstrom (1913) Scalar Gravity", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-einsteingrclassicalprofile" (title := "quantumgravitysufficiency: einsteinGRClassicalProfile")]
 def einsteinGRClassicalProfile : QGSufficiencyProfile :=
   ⟨"Einstein GR (Classical 1915)", true, true, true, false, false, true, true, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-einsteingrdonoghueeftprofile" (title := "quantumgravitysufficiency: einsteinGRDonoghueEftProfile")]
 def einsteinGRDonoghueEftProfile : QGSufficiencyProfile :=
   ⟨"Einstein GR + Donoghue Low-Energy QG EFT", true, true, true, true, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-spin1evencprofile" (title := "quantumgravitysufficiency: spin1EvenCProfile")]
 def spin1EvenCProfile : QGSufficiencyProfile :=
   ⟨"Spin-1 Vector Gravity (Even-C)", false, false, false, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-spin1oddcprofile" (title := "quantumgravitysufficiency: spin1OddCProfile")]
 def spin1OddCProfile : QGSufficiencyProfile :=
   ⟨"Spin-1 Vector Gravity (Odd-C Graviphoton)", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-wittenscalefreeprofile" (title := "quantumgravitysufficiency: wittenScaleFreeProfile")]
 def wittenScaleFreeProfile : QGSufficiencyProfile :=
   ⟨"Witten (2004) Twistor String (Scale-Free)", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-wittenrindlerprofile" (title := "quantumgravitysufficiency: wittenRindlerProfile")]
 def wittenRindlerProfile : QGSufficiencyProfile :=
   ⟨"Witten (2004) Twistor String (Biharmonic Rindler)", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-cachazoskinnerprofile" (title := "quantumgravitysufficiency: cachazoSkinnerProfile")]
 def cachazoSkinnerProfile : QGSufficiencyProfile :=
   ⟨"Cachazo-Skinner (2012) & CHY", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-qedbcjpartanentulkkiprofile" (title := "quantumgravitysufficiency: qedBcjPartanenTulkkiProfile")]
 def qedBcjPartanenTulkkiProfile : QGSufficiencyProfile :=
   ⟨"QED Scattering (BCJ / Partanen-Tulkki U(1)^4)", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-ddfpositivesinkprofile" (title := "quantumgravitysufficiency: ddfPositiveSinkProfile")]
 def ddfPositiveSinkProfile : QGSufficiencyProfile :=
   ⟨"Fedi DDF (2026) Positive-Inertia Sink", true, false, true, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-ddfantisinkprofile" (title := "quantumgravitysufficiency: ddfAntiSinkProfile")]
 def ddfAntiSinkProfile : QGSufficiencyProfile :=
   ⟨"DDF Speculative Anti-Sink (Falsified >8sigma)", false, false, false, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner3and6profile" (title := "quantumgravitysufficiency: turner3And6Profile")]
 def turner3And6Profile : QGSufficiencyProfile :=
   ⟨"Turner Models 3 & 6 (Gr_C(2,4)/Q_4 Coherent)", true, true, true, false, false, false, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner12profile" (title := "quantumgravitysufficiency: turner12Profile")]
 def turner12Profile : QGSufficiencyProfile :=
   ⟨"Turner Model 12 (BCJ + 3D Splat, No DDF)", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner13profile" (title := "quantumgravitysufficiency: turner13Profile")]
 def turner13Profile : QGSufficiencyProfile :=
   ⟨"Turner Model 13 (Gr_C(2,4) + DDF + 3D Splat)", true, false, true, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner14aprofile" (title := "quantumgravitysufficiency: turner14aProfile")]
 def turner14aProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 14a (Q_4 Kahler + Dual-iGPE, No DDF)", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner14bprofile" (title := "quantumgravitysufficiency: turner14bProfile")]
 def turner14bProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 14b (Q_4 Kahler + Dual-iGPE + DDF)", true, false, true, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner15aprofile" (title := "quantumgravitysufficiency: turner15aProfile")]
 def turner15aProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 15a (Celestial + Plancherel, No DDF)", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner15bprofile" (title := "quantumgravitysufficiency: turner15bProfile")]
 def turner15bProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 15b (Celestial + Plancherel + DDF)", true, false, true, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner16amasslessbmsprofile" (title := "quantumgravitysufficiency: turner16aMasslessBmsProfile")]
 def turner16aMasslessBmsProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 16a (IR-Reg. Celestial, Massless Graviton Limit, No DDF)", true, true, true, false, false, true, false, false, false, true⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner16bddfprofile" (title := "quantumgravitysufficiency: turner16bDdfProfile")]
 def turner16bDdfProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 16b (UV-Core Celestial + DDF)", true, false, true, false, false, true, false, false, false, false⟩
 
 /-- Target conditional sufficiency profile for candidate **Turner Model `17a`/`17b`** ONLY after
 discharging all five open gates in `Signals.Pending.QuantumGravitySufficiencyPendingBoundary`. -/
+@[blueprint "def:quantumgravitysufficiency-turner17targetconditionalprofile" (title := "quantumgravitysufficiency: turner17TargetConditionalProfile")]
 def turner17TargetConditionalProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 17a/17b (Conditional Target Upon Closing All 5 Pending Gates)",
     true, true, true, true, true, true, true, true, true, true⟩
@@ -311,6 +353,7 @@ def turner17TargetConditionalProfile : QGSufficiencyProfile :=
 /-- Exhaustive list of all 21 currently referenced and tabled gravity models audited from
 `grassmannian-antimatter-annihilation-alpha-g-models-paper.md` and
 `grassmannian-celestial-ir-regularization-turner-models-16ab-paper.md`. -/
+@[blueprint "def:quantumgravitysufficiency-allcurrenttabledmodels" (title := "quantumgravitysufficiency: allCurrentTabledModels")]
 def allCurrentTabledModels : List QGSufficiencyProfile :=
   [ newtonianProfile
   , nordstromScalarProfile
@@ -642,6 +685,7 @@ def satoBogoliubovModeProb (sigma : ℝ) : ℝ :=
 
 /-- Binary von Neumann entanglement entropy $h_2(p) = -p\ln p - (1-p)\ln(1-p)$ (in nats)
 carried by a single Bogoliubov pair across the Hardy polarization cut $H_+ \oplus H_-$. -/
+@[blueprint "def:quantumgravitysufficiency-binaryvonneumannentropy" (title := "quantumgravitysufficiency: binaryVonNeumannEntropy")]
 def binaryVonNeumannEntropy (p : ℝ) : ℝ :=
   -(p * Real.log p + (1 - p) * Real.log (1 - p))
 
@@ -657,6 +701,7 @@ def satoFiniteRankEntropyCeiling (rank : ℕ) : ℝ :=
 /-- Required Hilbert–Schmidt Bogoliubov mode count $N_{\mathrm{modes}} = \frac{S_{\mathrm{BH}}/k_B}{\ln d_{\mathrm{Pl}}}$
 for a horizon Fock state in $\mathcal{F}(H_+ \oplus H_-)$ with per-cell degeneracy $d_{\mathrm{Pl}} > 1$
 to saturate the Bekenstein–Hawking entropy $S_{\mathrm{BH}}/k_B$. -/
+@[blueprint "def:quantumgravitysufficiency-satohorizonmodesforentropy" (title := "quantumgravitysufficiency: satoHorizonModesForEntropy")]
 def satoHorizonModesForEntropy (sBH_nats d_pl : ℝ) : ℝ :=
   sBH_nats / Real.log d_pl
 
@@ -813,12 +858,14 @@ theorem sato_polarized_hilbert_space_hawking_bridge
 
 /-- Candidate **Turner Model `17a` (No DDF, massless graviton $m_g = 0$, $\eta_{\mathrm{act}}^\gamma = 1$)**
 1PN perihelion precession. -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17aprecessionrad" (title := "quantumgravitysufficiency: turnerModel17aPrecessionRad")]
 def turnerModel17aPrecessionRad
     (deltaVarpiGR sigma_dev alpha_qg c2 kappa_ir delta_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaVarpiGR + delta_jos
 
 /-- Candidate **Turner Model `17b` (DDF + covariant backreaction $\beta_{\mathrm{br}}$, $\kappa_{\mathrm{IR}} = \xi_\phi / a$)**
 1PN perihelion precession on `RiverExterior`. -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17bprecessionrad" (title := "quantumgravitysufficiency: turnerModel17bPrecessionRad")]
 def turnerModel17bPrecessionRad
     {sub : DDFSubstrate} (re : RiverExterior sub) (orb : PlanetaryOrbit)
     (sigma_dev alpha_qg c2 xi_phi delta_jos : ℝ) : ℝ :=
@@ -828,22 +875,26 @@ def turnerModel17bPrecessionRad
 
 /-- Candidate **Turner Model `17a`** 2.5PN gravitational-wave luminosity with strictly massless
 gravitons ($m_g = 0$, no artificial low-frequency step cutoff, preserving LIGO GWTC-3 bounds). -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17agwluminosity" (title := "quantumgravitysufficiency: turnerModel17aGWLuminosity")]
 def turnerModel17aGWLuminosity
     (p_gw_gr sigma_dev alpha_qg c2 kappa_ir delta_p_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * p_gw_gr + delta_p_jos
 
 /-- Candidate **Turner Model `17a`** 1PN solar light deflection. -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17alightdeflection" (title := "quantumgravitysufficiency: turnerModel17aLightDeflection")]
 def turnerModel17aLightDeflection
     (deltaThetaGR sigma_dev alpha_qg c2 kappa_ir delta_theta_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaThetaGR + delta_theta_jos
 
 /-- Relative 1-loop Donoghue quantum gravitational potential correction
 $\frac{\Delta V_{\mathrm{1\text{-}loop}}}{V_N} = \frac{41}{10\pi}\frac{\ell_P^2}{r^2}$. -/
+@[blueprint "def:quantumgravitysufficiency-donoghuequantumpotentialcorrection" (title := "quantumgravitysufficiency: donoghueQuantumPotentialCorrection")]
 def donoghueQuantumPotentialCorrection (hbar G c r : ℝ) : ℝ :=
   donoghueOneLoopCoeff * (planckLengthSq hbar G c / r ^ 2)
 
 /-- Relative classical 1PN post-Newtonian potential correction
 $\frac{\Delta V_{\mathrm{1PN}}}{V_N} = \frac{3 G m_{\mathrm{tot}}}{r c^2}$. -/
+@[blueprint "def:quantumgravitysufficiency-classical1pnpotentialcorrection" (title := "quantumgravitysufficiency: classical1PNPotentialCorrection")]
 def classical1PNPotentialCorrection (G m_tot c r : ℝ) : ℝ :=
   3 * G * m_tot / (r * c ^ 2)
 
@@ -851,6 +902,7 @@ def classical1PNPotentialCorrection (G m_tot c r : ℝ) : ℝ :=
 where candidate Model `17`'s UV-softened transfer factor $\mathcal{F}_{17}(\alpha; c_2)$ attains
 its unique stationary maximum $\frac{1 + \sqrt{1 + c_1^2 / c_2}}{2}$ on $(0, \infty)$
 ($c_1 = \frac{41}{10\pi}$). -/
+@[blueprint "def:quantumgravitysufficiency-turnermodel17peakalpha" (title := "quantumgravitysufficiency: turnerModel17PeakAlpha")]
 def turnerModel17PeakAlpha (c2 : ℝ) : ℝ :=
   (Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) - 1) / donoghueOneLoopCoeff
 
@@ -863,10 +915,12 @@ def reuterAnomalousDimension (B1 B2 g : ℝ) : ℝ :=
   B1 * g / (1 - B2 * g)
 
 /-- Dimensionless Newton-coupling RG beta function $\beta_g(g) = (2 - \eta_N(g)) g$. -/
+@[blueprint "def:quantumgravitysufficiency-reuterbetafunction" (title := "quantumgravitysufficiency: reuterBetaFunction")]
 def reuterBetaFunction (B1 B2 g : ℝ) : ℝ :=
   (2 - reuterAnomalousDimension B1 B2 g) * g
 
 /-- Non-Gaussian Weinberg–Reuter UV fixed point $g_* = \frac{2}{B_1 + 2 B_2}$ where $\eta_N(g_*) = 2$. -/
+@[blueprint "def:quantumgravitysufficiency-reuternongaussianfixedpoint" (title := "quantumgravitysufficiency: reuterNonGaussianFixedPoint")]
 def reuterNonGaussianFixedPoint (B1 B2 : ℝ) : ℝ :=
   2 / (B1 + 2 * B2)
 
@@ -1064,16 +1118,19 @@ def ashtekarAreaEigenvalue (j gamma_bi lP_sq : ℝ) : ℝ :=
 \frac{\ln d_{\mathrm{Pl}}}{2\pi\sqrt{j(j+1)}}$ matching $A_{\mathrm{LQG}}(j)$ identically to the
 Plücker horizon cell quantum $\Delta A_{\mathrm{Pl}} = 4\ell_P^2\ln d_{\mathrm{Pl}}$
 (reproducing Meissner's $\frac{\ln 2}{\pi\sqrt{3}}$ at $j = 1/2, d_{\mathrm{Pl}} = 2$). -/
+@[blueprint "def:quantumgravitysufficiency-barberoimmirzipluckermatch" (title := "quantumgravitysufficiency: barberoImmirziPluckerMatch")]
 def barberoImmirziPluckerMatch (j d_pl : ℝ) : ℝ :=
   Real.log d_pl / (2 * Real.pi * Real.sqrt (j * (j + 1)))
 
 /-- Thermal Sato Grassmannian Bogoliubov singular value $\sigma(\beta, \omega) = e^{-\beta\omega/2}$
 for inverse Hawking temperature $\beta = \hbar/(k_B T_H)$ and positive mode frequency $\omega$. -/
+@[blueprint "def:quantumgravitysufficiency-satothermalbogoliubovsigma" (title := "quantumgravitysufficiency: satoThermalBogoliubovSigma")]
 def satoThermalBogoliubovSigma (beta_inv_T omega : ℝ) : ℝ :=
   Real.exp (-(beta_inv_T * omega) / 2)
 
 /-- Exact Fermi–Dirac Hawking thermal occupation $n_{\mathrm{FD}}(\beta, \omega) =
 \frac{1}{e^{\beta\omega} + 1}$. -/
+@[blueprint "def:quantumgravitysufficiency-fermidirachawkingoccupation" (title := "quantumgravitysufficiency: fermiDiracHawkingOccupation")]
 def fermiDiracHawkingOccupation (beta_inv_T omega : ℝ) : ℝ :=
   1 / (Real.exp (beta_inv_T * omega) + 1)
 
@@ -1258,12 +1315,14 @@ def haywardExtremalRadius (l_core : ℝ) : ℝ :=
 /-- Degenerate extremal horizon radius $r_{\mathrm{ext}} = \sqrt{3}\,\ell_{\mathrm{core}}$ where
 $f_{\mathrm{core}}(r_{\mathrm{ext}}) = 0$ and $f_{\mathrm{core}}'(r_{\mathrm{ext}}) = 0$ (zero
 Hawking temperature and zero inner Cauchy-horizon surface gravity $\kappa_- = 0$). -/
+@[blueprint "def:quantumgravitysufficiency-haywardextremalhorizon" (title := "quantumgravitysufficiency: haywardExtremalHorizon")]
 def haywardExtremalHorizon (l_core : ℝ) : ℝ :=
   Real.sqrt 3 * l_core
 
 /-- Net 4-branch BMV gravitationally induced entanglement phase
 $\Delta\phi_{\mathrm{net}} = \phi_{01} + \phi_{10} - \phi_{00} - \phi_{11}$ across the four
 interferometer arm-pair combinations $(L_1/R_1) \times (L_2/R_2)$ (Bose et al. 2017; Marletto & Vedral 2017). -/
+@[blueprint "def:quantumgravitysufficiency-bmvnetentanglementphase" (title := "quantumgravitysufficiency: bmvNetEntanglementPhase")]
 def bmvNetEntanglementPhase (phi00 phi01 phi10 phi11 : ℝ) : ℝ :=
   phi01 + phi10 - phi00 - phi11
 
@@ -1278,6 +1337,7 @@ def bmvReducedPurity (delta_phi : ℝ) : ℝ :=
 /-- Decoherence-adjusted BMV entanglement witness $\mathcal{W}_{\mathrm{BMV}}(V_{\mathrm{dec}}, \Delta\phi) =
 \frac{1 - V_{\mathrm{dec}}\sin(\Delta\phi/2)}{2}$; values strictly below $1/2$ certify non-classical
 (non-LOCC) gravitational mediation. -/
+@[blueprint "def:quantumgravitysufficiency-bmventanglementwitness" (title := "quantumgravitysufficiency: bmvEntanglementWitness")]
 def bmvEntanglementWitness (v_dec delta_phi : ℝ) : ℝ :=
   (1 - v_dec * Real.sin (delta_phi / 2)) / 2
 
@@ -1426,6 +1486,7 @@ theorem qg_eng5_hayward_extremal_and_bmv_witness_identities
 /-- Naive 1-channel scalar Bohmian nodal cushion $\mathcal{B}_{\mathrm{scalar}}(\mathcal{N}_{\mathrm{im}}, \rho_0) =
 \mathcal{N}_{\mathrm{im}} / \rho_0^2$, which suffers an unphysical $1/\rho_0^2 \to +\infty$ nodal
 singularity as $\rho_0 \to 0^+$. -/
+@[blueprint "def:quantumgravitysufficiency-naivescalarbohmnodalcushion" (title := "quantumgravitysufficiency: naiveScalarBohmNodalCushion")]
 def naiveScalarBohmNodalCushion (im_sq rho0 : ℝ) : ℝ :=
   im_sq / rho0 ^ 2
 
@@ -1531,6 +1592,7 @@ theorem qg_eng5_bohmian_nodal_singularity_free_core_audit
 /-- Positive core-regularity parameter $c_{\mathrm{IE}}(r_-, r_+) = \frac{r_- r_+}{r_- + 3 r_+}$
 that cancels the linear $O(r)$ term at the origin in the Inner-Extremal Model `17` lapse,
 guaranteeing $f_{\mathrm{IE}}'(0) = 0$ and a finite Kretschmann scalar $K(0) < \infty$. -/
+@[blueprint "def:quantumgravitysufficiency-innerextremalcoreparam" (title := "quantumgravitysufficiency: innerExtremalCoreParam")]
 def innerExtremalCoreParam (r_minus r_plus : ℝ) : ℝ :=
   r_minus * r_plus / (r_minus + 3 * r_plus)
 
@@ -1551,6 +1613,7 @@ def innerExtremalCoreLapse (r r_minus r_plus : ℝ) : ℝ :=
 
 /-- Outer-horizon derivative $f_{\mathrm{IE}}'(r_+) = \frac{(r_+ - r_-)^3 (r_+ + c_{\mathrm{IE}})}{r_+^5 + c_{\mathrm{IE}} r_-^3 r_+} > 0$
 determining the positive Hawking surface gravity $\kappa_+ = \frac{1}{2} f_{\mathrm{IE}}'(r_+)$. -/
+@[blueprint "def:quantumgravitysufficiency-innerextremalouterderiv" (title := "quantumgravitysufficiency: innerExtremalOuterDeriv")]
 def innerExtremalOuterDeriv (r_minus r_plus : ℝ) : ℝ :=
   let c_ie := innerExtremalCoreParam r_minus r_plus
   ((r_plus - r_minus) ^ 3 * (r_plus + c_ie)) / (r_plus ^ 5 + c_ie * r_minus ^ 3 * r_plus)
@@ -1559,11 +1622,13 @@ def innerExtremalOuterDeriv (r_minus r_plus : ℝ) : ℝ :=
 $\rho_{\mathrm{eff}}(r_S, \ell_{\mathrm{core}}, r) = \frac{3 r_S^2 \ell_{\mathrm{core}}^2}{8\pi(r^3 + r_S \ell_{\mathrm{core}}^2)^2}$
 obtained from the Einstein tensor $G^t{}_t = -8\pi \rho_{\mathrm{eff}}$ of the time-dependent
 Vaidya–Hayward metric $ds^2 = -f(v, r)\,dv^2 + 2\,dv\,dr + r^2 d\Omega^2$. -/
+@[blueprint "def:quantumgravitysufficiency-vaidyahaywardeffectiveenergydensity" (title := "quantumgravitysufficiency: vaidyaHaywardEffectiveEnergyDensity")]
 def vaidyaHaywardEffectiveEnergyDensity (r_s l_core r : ℝ) : ℝ :=
   3 * r_s ^ 2 * l_core ^ 2 / (8 * Real.pi * (r ^ 3 + r_s * l_core ^ 2) ^ 2)
 
 /-- Poisson–Israel internal-mass evolution $m_{\mathrm{PI}}(m_0, \kappa_-, v) = m_0 e^{\kappa_- v}$
 solving $\frac{dm_{\mathrm{PI}}}{dv} = \kappa_-\,m_{\mathrm{PI}}$ along the inner Cauchy horizon. -/
+@[blueprint "def:quantumgravitysufficiency-poissonisraelinternalmass" (title := "quantumgravitysufficiency: poissonIsraelInternalMass")]
 def poissonIsraelInternalMass (m0 kappa_minus v : ℝ) : ℝ :=
   m0 * Real.exp (kappa_minus * v)
 
@@ -1579,6 +1644,7 @@ def gr24GravitonBranchPotential (G m1 m2 hbar c d_ab : ℝ) : ℝ :=
 
 /-- Operator-valued unitary `BMV` branch phase $\phi_{ab} = -\langle a,b|\hat{V}_{\mathrm{grav}}|a,b\rangle\tau/\hbar$
 induced by quantized $\mathrm{Gr}_{\mathbb{C}}(2,4)$ graviton exchange over interaction time $\tau$. -/
+@[blueprint "def:quantumgravitysufficiency-gr24operatorbmvbranchphase" (title := "quantumgravitysufficiency: gr24OperatorBmvBranchPhase")]
 def gr24OperatorBmvBranchPhase (G m1 m2 hbar c tau d_ab : ℝ) : ℝ :=
   -(gr24GravitonBranchPotential G m1 m2 hbar c d_ab) * tau / hbar
 
@@ -1780,27 +1846,32 @@ theorem qg_eng5_inner_extremal_collapse_and_operator_bmv_identities
 dimensionless spin parameter $a_* = c J / (G M^2) \in [0, 1]$. For every spinning astrophysical
 black hole ($0 < a_* \le 1$), $r_+ < r_S$, showing static spherical Schwarzschild $r_S$ does not
 occur in nature. -/
+@[blueprint "def:quantumgravitysufficiency-kerrouterhorizonradius" (title := "quantumgravitysufficiency: kerrOuterHorizonRadius")]
 def kerrOuterHorizonRadius (r_s a_star : ℝ) : ℝ :=
   (r_s / 2) * (1 + Real.sqrt (1 - a_star ^ 2))
 
 /-- Kottler (Schwarzschild–de Sitter) lapse $f_{\mathrm{SdS}}(r; r_S, \Lambda) = 1 - \frac{r_S}{r} - \frac{\Lambda}{3} r^2$.
 With positive cosmological constant $\Lambda > 0$, the exterior is never asymptotically flat. -/
+@[blueprint "def:quantumgravitysufficiency-kottlerdesitterlapse" (title := "quantumgravitysufficiency: kottlerDeSitterLapse")]
 def kottlerDeSitterLapse (r r_s lambda_cc : ℝ) : ℝ :=
   1 - r_s / r - (lambda_cc / 3) * r ^ 2
 
 /-- Critical shadow impact parameter $b_c(r_S) = \frac{3\sqrt{3}}{2} r_S$ observed by the
 Event Horizon Telescope (EHT) at the photon-ring lensing boundary, strictly larger than both
 the photon sphere $r_{\mathrm{ph}} = \frac{3}{2} r_S$ and the unobservable coordinate horizon $r_S$. -/
+@[blueprint "def:quantumgravitysufficiency-ehtshadowcriticalimpactparam" (title := "quantumgravitysufficiency: ehtShadowCriticalImpactParam")]
 def ehtShadowCriticalImpactParam (r_s : ℝ) : ℝ :=
   (3 * Real.sqrt 3 / 2) * r_s
 
 /-- Exact Hayward trapping-horizon mass parameter $r_S(r_+; \ell) = \frac{r_+^3}{r_+^2 - \ell^2}$
 solving $f_{\mathrm{core}}(r_+) = 0$ for $r_+ > \sqrt{3}\,\ell$. -/
+@[blueprint "def:quantumgravitysufficiency-haywardhorizonmassparam" (title := "quantumgravitysufficiency: haywardHorizonMassParam")]
 def haywardHorizonMassParam (r_p l_core : ℝ) : ℝ :=
   r_p ^ 3 / (r_p ^ 2 - l_core ^ 2)
 
 /-- Exact Hayward outer trapping-horizon surface gravity
 $\kappa_+(r_+; \ell) = \frac{r_+^2 - 3\ell^2}{2 r_+^3} > 0$ for $r_+ > \sqrt{3}\,\ell$. -/
+@[blueprint "def:quantumgravitysufficiency-haywardhorizonsurfacegravity" (title := "quantumgravitysufficiency: haywardHorizonSurfaceGravity")]
 def haywardHorizonSurfaceGravity (r_p l_core : ℝ) : ℝ :=
   (r_p ^ 2 - 3 * l_core ^ 2) / (2 * r_p ^ 3)
 
@@ -1822,12 +1893,14 @@ def haywardFirstLawEntropy (r_p l_core lP_sq c0 : ℝ) : ℝ :=
 /-- Exact Weinberg–Reuter Asymptotic-Safety RG-improved black-hole entropy (Bonanno & Reuter 2000):
 replacing $G_0 \mapsto G_{\mathrm{eff}}(r_+) = \frac{G_0}{1 + \tilde{\omega}\ell_P^2 / r_+^2}$ in
 the first law yields $S_{\mathrm{RG}}(r_+) = \frac{\pi r_+^2}{\ell_P^2} + \pi\tilde{\omega}\ln\frac{r_+^2}{\ell_P^2} + C_0$. -/
+@[blueprint "def:quantumgravitysufficiency-reuterrgimprovedentropy" (title := "quantumgravitysufficiency: reuterRgImprovedEntropy")]
 def reuterRgImprovedEntropy (r_p lP_sq omega_tilde c0 : ℝ) : ℝ :=
   Real.pi * r_p ^ 2 / lP_sq + Real.pi * omega_tilde * Real.log (r_p ^ 2 / lP_sq) + c0
 
 /-- Wald Noether-charge entropy with Gauss–Bonnet topological Euler-characteristic shift
 $S_{\mathrm{Wald}}(A, \ell_P^2, \alpha_{\mathrm{GB}}, \chi) = \frac{A}{4\ell_P^2} + \frac{4\pi\alpha_{\mathrm{GB}}}{\ell_P^2}\chi$
 (Wald 1993), illustrating an $r_S$-independent higher-curvature topological entropy term. -/
+@[blueprint "def:quantumgravitysufficiency-waldgaussbonnetentropy" (title := "quantumgravitysufficiency: waldGaussBonnetEntropy")]
 def waldGaussBonnetEntropy (area lP_sq alpha_gb chi_euler : ℝ) : ℝ :=
   area / (4 * lP_sq) + (4 * Real.pi * alpha_gb / lP_sq) * chi_euler
 
@@ -1983,6 +2056,7 @@ theorem schwarzschild_non_exactness_and_bh_entropy_alternatives_identities
 - `schwarzschildAnchoredClassicalGR` (`Group B`: `QGC-B01`–`QGC-B03`, legacy `QG-7`–`QG-9`): criteria formulated around classical GR diffeomorphism geometry, static Schwarzschild $A_S/(4\ell_P^2)$, and $r=0$ Schwarzschild singularity resolution;
 - `nonSchwarzschildRationalAlternative` (`Group C`: `QGC-C01`–`QGC-C05`, legacy `QG-NS1`–`QG-NS5`): non-Schwarzschild criteria for Kerr/de Sitter exteriors, quasi-local/Wald/RG first-law entropy, $r_S$-free multipartite Hilbert unitarity, inner-horizon/nodal regularity, and falsifiable strong-field discriminators;
 - `continuumNonPerturbativeMeasure` (`Group D`: `QGC-D01`–`QGC-D04`): continuum 4D non-perturbative Euclidean measure boundedness, OS reflection positivity / GNS reconstruction, continuum-limit $U_4^{\mathrm{cont}} \ne 0$ non-triviality, and continuum 4D quantum $[H(N_1), H(N_2)]$ closure. -/
+@[blueprint "def:quantumgravitysufficiency-qgcriteriagroup" (title := "quantumgravitysufficiency: QGCriteriaGroup")]
 inductive QGCriteriaGroup
   | coreEmpiricalEftQuantum
   | schwarzschildAnchoredClassicalGR
@@ -1992,23 +2066,35 @@ inductive QGCriteriaGroup
 
 /-- Canonical `Group A` (`QGC-A01`–`QGC-A07`) & `Group B` (`QGC-B01`–`QGC-B03`) accessors
 preserving exact 1-to-1 compatibility with legacy `qg1`..`qg10` fields. -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga01" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA01")]
 def QGSufficiencyProfile.qgA01 (p : QGSufficiencyProfile) : Bool := p.qg1_classicalPPN
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga02" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA02")]
 def QGSufficiencyProfile.qgA02 (p : QGSufficiencyProfile) : Bool := p.qg2_equivalenceActiveMass
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga03" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA03")]
 def QGSufficiencyProfile.qgA03 (p : QGSufficiencyProfile) : Bool := p.qg3_unitarySpin2Soft
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga04" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA04")]
 def QGSufficiencyProfile.qgA04 (p : QGSufficiencyProfile) : Bool := p.qg4_donoghueOneLoopEFT
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga05" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA05")]
 def QGSufficiencyProfile.qgA05 (p : QGSufficiencyProfile) : Bool := p.qg5_uvCompleteAllLoop
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga06" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA06")]
 def QGSufficiencyProfile.qgA06 (p : QGSufficiencyProfile) : Bool := p.qg6_irSoftBMSFiniteness
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qga07" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgA07")]
 def QGSufficiencyProfile.qgA07 (p : QGSufficiencyProfile) : Bool := p.qg10_fockMatterBMV
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qgb01" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgB01")]
 def QGSufficiencyProfile.qgB01 (p : QGSufficiencyProfile) : Bool := p.qg7_backgroundIndependent
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qgb02" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgB02")]
 def QGSufficiencyProfile.qgB02 (p : QGSufficiencyProfile) : Bool := p.qg8_bhEntropyPageCurve
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-qgb03" (title := "quantumgravitysufficiency: QGSufficiencyProfile.qgB03")]
 def QGSufficiencyProfile.qgB03 (p : QGSufficiencyProfile) : Bool := p.qg9_singularityResolution
 
 /-- Score out of 7 on `Group A` (`QGC-A01`–`QGC-A07`). -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-groupascore" (title := "quantumgravitysufficiency: QGSufficiencyProfile.groupAScore")]
 def QGSufficiencyProfile.groupAScore (p : QGSufficiencyProfile) : ℕ :=
   boolScore p.qgA01 + boolScore p.qgA02 + boolScore p.qgA03 + boolScore p.qgA04 +
     boolScore p.qgA05 + boolScore p.qgA06 + boolScore p.qgA07
 
 /-- Score out of 3 on legacy `Group B` (`QGC-B01`–`QGC-B03`). -/
+@[blueprint "def:quantumgravitysufficiency-qgsufficiencyprofile-groupbscore" (title := "quantumgravitysufficiency: QGSufficiencyProfile.groupBScore")]
 def QGSufficiencyProfile.groupBScore (p : QGSufficiencyProfile) : ℕ :=
   boolScore p.qgB01 + boolScore p.qgB02 + boolScore p.qgB03
 
@@ -2021,6 +2107,7 @@ theorem QGSufficiencyProfile.score_eq_groupA_add_groupB (p : QGSufficiencyProfil
 /-- Non-Schwarzschild Rational Alternative criteria profile (`Group C`: `QGC-C01`–`QGC-C05`,
 legacy `QG-NS1`–`QG-NS5`) replacing static Schwarzschild-anchored assumptions (`Group B`:
 `QGC-B01`–`QGC-B03`) with physically observed, coordinate-independent, horizon-agnostic requirements. -/
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile")]
 structure NonSchwarzschildQGModelProfile where
   modelName : String
   /-- `QGC-C01` (legacy `QG-NS1`): Local PPN + spinning Kerr multipoles + accelerating $\Lambda > 0$ Kottler–de Sitter embedding matching EHT $b_c \approx 2.598\,r_S$ & LVK spin-2 polarizations. -/
@@ -2036,18 +2123,24 @@ structure NonSchwarzschildQGModelProfile where
   deriving DecidableEq, Repr
 
 /-- Canonical `Group C` (`QGC-C01`–`QGC-C05`) accessors preserving legacy `qgNS1`..`qgNS5` fields. -/
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-qgc01" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.qgC01")]
 def NonSchwarzschildQGModelProfile.qgC01 (p : NonSchwarzschildQGModelProfile) : Bool :=
   p.qgNS1_kottlerKerrDynamicExterior
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-qgc02" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.qgC02")]
 def NonSchwarzschildQGModelProfile.qgC02 (p : NonSchwarzschildQGModelProfile) : Bool :=
   p.qgNS2_quasiLocalFirstLawBeyondBH
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-qgc03" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.qgC03")]
 def NonSchwarzschildQGModelProfile.qgC03 (p : NonSchwarzschildQGModelProfile) : Bool :=
   p.qgNS3_rSFreeHilbertMultipartiteUnitarity
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-qgc04" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.qgC04")]
 def NonSchwarzschildQGModelProfile.qgC04 (p : NonSchwarzschildQGModelProfile) : Bool :=
   p.qgNS4_innerHorizonStabilityZeroBohmNodes
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-qgc05" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.qgC05")]
 def NonSchwarzschildQGModelProfile.qgC05 (p : NonSchwarzschildQGModelProfile) : Bool :=
   p.qgNS5_falsifiableStrongFieldDiscriminators
 
 /-- Continuum 4D Non-Perturbative Measure & Constraint-Algebra profile (`Group D`: `QGC-D01`–`QGC-D04`). -/
+@[blueprint "def:quantumgravitysufficiency-continuummeasureqgprofile" (title := "quantumgravitysufficiency: ContinuumMeasureQGProfile")]
 structure ContinuumMeasureQGProfile where
   modelName : String
   /-- `QGC-D01`: Euclidean action / measure boundedness (GHP conformal stabilization / Wetterich FRG). -/
@@ -2061,6 +2154,7 @@ structure ContinuumMeasureQGProfile where
   deriving DecidableEq, Repr
 
 /-- Score out of 4 on `Group D` (`QGC-D01`–`QGC-D04`). -/
+@[blueprint "def:quantumgravitysufficiency-continuummeasureqgprofile-score" (title := "quantumgravitysufficiency: ContinuumMeasureQGProfile.score")]
 def ContinuumMeasureQGProfile.score (p : ContinuumMeasureQGProfile) : ℕ :=
   boolScore p.qgD01_euclideanMeasureBoundedness +
     boolScore p.qgD02_osReflectionPositivityGns +
@@ -2071,6 +2165,7 @@ def ContinuumMeasureQGProfile.score (p : ContinuumMeasureQGProfile) : ℕ :=
 discharges all four `Group D` continuum non-perturbative measure/constraint gates yet (`0/4`
 unconditionally; model-level bridges live in `WetterichFRG`, `ContinuumOSReflection`,
 `EuclideanMeasureConstruction`, `NonGaussianOSMeasure`, and `ContinuumDiracClosure`). -/
+@[blueprint "def:quantumgravitysufficiency-classicalehgroupdprofile" (title := "quantumgravitysufficiency: classicalEHGroupDProfile")]
 def classicalEHGroupDProfile : ContinuumMeasureQGProfile :=
   { modelName := "Classical Einstein-Hilbert GR"
     qgD01_euclideanMeasureBoundedness := false
@@ -2078,6 +2173,7 @@ def classicalEHGroupDProfile : ContinuumMeasureQGProfile :=
     qgD03_continuumNonTrivialU4 := false
     qgD04_continuumQuantumDiracClosure := false }
 
+@[blueprint "def:quantumgravitysufficiency-model17agroupdprofile" (title := "quantumgravitysufficiency: model17aGroupDProfile")]
 def model17aGroupDProfile : ContinuumMeasureQGProfile :=
   { modelName := "Turner Model 17a (Current Prototype — Continuum Gates Pending)"
     qgD01_euclideanMeasureBoundedness := false
@@ -2086,6 +2182,7 @@ def model17aGroupDProfile : ContinuumMeasureQGProfile :=
     qgD04_continuumQuantumDiracClosure := false }
 
 /-- Score out of 5 on the Non-Schwarzschild Rational Alternative criteria (`Group C`). -/
+@[blueprint "def:quantumgravitysufficiency-nonschwarzschildqgmodelprofile-score" (title := "quantumgravitysufficiency: NonSchwarzschildQGModelProfile.score")]
 def NonSchwarzschildQGModelProfile.score (p : NonSchwarzschildQGModelProfile) : Nat :=
   (if p.qgNS1_kottlerKerrDynamicExterior then 1 else 0) +
   (if p.qgNS2_quasiLocalFirstLawBeyondBH then 1 else 0) +
@@ -2094,6 +2191,7 @@ def NonSchwarzschildQGModelProfile.score (p : NonSchwarzschildQGModelProfile) : 
   (if p.qgNS5_falsifiableStrongFieldDiscriminators then 1 else 0)
 
 /-- Classical static Schwarzschild GR fails `QG-NS1` (non-spinning, $\Lambda=0$), `QG-NS3` (no microscopic Hilbert space), and `QG-NS4` ($r=0$ singularity), scoring `1/5` on Group C (only `QG-NS2` via Einstein–Hilbert Wald limit). -/
+@[blueprint "def:quantumgravitysufficiency-classicalschwarzschildnsprofile" (title := "quantumgravitysufficiency: classicalSchwarzschildNSProfile")]
 def classicalSchwarzschildNSProfile : NonSchwarzschildQGModelProfile :=
   { modelName := "Classical Static Schwarzschild GR"
     qgNS1_kottlerKerrDynamicExterior := false
@@ -2103,6 +2201,7 @@ def classicalSchwarzschildNSProfile : NonSchwarzschildQGModelProfile :=
     qgNS5_falsifiableStrongFieldDiscriminators := false }
 
 /-- Candidate Turner Model `17a` (current prototype state): satisfies `QG-NS1` (Kottler/Kerr/EHT/LVK exterior), `QG-NS2` (Hayward/RG/Wald first-law), and `QG-NS5` (falsifiable discriminators) cleanly (`3/5` currently discharged); `QG-NS3` (full non-Gaussian multipartite scrambling) and `QG-NS4` (full 3+1D non-spherical collapse stability) remain explicitly Pending. -/
+@[blueprint "def:quantumgravitysufficiency-model17aprototypensprofile" (title := "quantumgravitysufficiency: model17aPrototypeNSProfile")]
 def model17aPrototypeNSProfile : NonSchwarzschildQGModelProfile :=
   { modelName := "Candidate Turner Model 17a (Current Prototype)"
     qgNS1_kottlerKerrDynamicExterior := true
@@ -2113,6 +2212,7 @@ def model17aPrototypeNSProfile : NonSchwarzschildQGModelProfile :=
 
 /-- Canonical polarization-aligned bipartition entanglement ceiling $S_{\max}^{\mathrm{pol}}(r) = r\ln 2$
 for a rank-$r$ Sato graph operator $T : H_+ \to H_-$ across $H_+ \mid H_-$. -/
+@[blueprint "def:quantumgravitysufficiency-satopolarizationcutceiling" (title := "quantumgravitysufficiency: satoPolarizationCutCeiling")]
 def satoPolarizationCutCeiling (r : ℕ) : ℝ :=
   (r : ℝ) * Real.log 2
 
@@ -2128,6 +2228,7 @@ def satoCrossPolarizationCutCeiling (r : ℕ) : ℝ :=
 /-- Tight Watanabe multi-information upper bound $2 r\bigl(1 + \ln\frac{m}{2r}\bigr)$
 bounding the single-mode $m$-party total correlation $I(A_1 : \dots : A_m) = \sum_{j=1}^m S(A_j)$
 when $2r$ active fermionic modes are delocalized across $m > 2r$ spatial modes. -/
+@[blueprint "def:quantumgravitysufficiency-satowatanabemultiinfoupperbound" (title := "quantumgravitysufficiency: satoWatanabeMultiInfoUpperBound")]
 def satoWatanabeMultiInfoUpperBound (r m : ℕ) : ℝ :=
   2 * (r : ℝ) * (1 + Real.log ((m : ℝ) / (2 * (r : ℝ))))
 
@@ -2136,8 +2237,11 @@ Sato graph state ($\sigma = 1, p = 1/2$) symmetrically delocalized ($p_a = p_b =
 $(H_{+,L}, H_{+,R}, H_{-,L}, H_{-,R})$:
 $\lambda_+ = \frac{3 + 2\sqrt{2}}{8}$, $\lambda_0 = \frac{1}{8}$ (multiplicity $2$),
 $\lambda_- = \frac{3 - 2\sqrt{2}}{8}$. -/
+@[blueprint "def:quantumgravitysufficiency-satofourpartycrosscutlamplus" (title := "quantumgravitysufficiency: satoFourPartyCrossCutLamPlus")]
 def satoFourPartyCrossCutLamPlus : ℝ := (3 + 2 * Real.sqrt 2) / 8
+@[blueprint "def:quantumgravitysufficiency-satofourpartycrosscutlammid" (title := "quantumgravitysufficiency: satoFourPartyCrossCutLamMid")]
 def satoFourPartyCrossCutLamMid : ℝ := 1 / 8
+@[blueprint "def:quantumgravitysufficiency-satofourpartycrosscutlamminus" (title := "quantumgravitysufficiency: satoFourPartyCrossCutLamMinus")]
 def satoFourPartyCrossCutLamMinus : ℝ := (3 - 2 * Real.sqrt 2) / 8
 
 /-- Elementary binary-entropy upper bound $h_2(x) \le x(1 - \ln x)$ for all $x \in (0, 1)$,
@@ -2250,6 +2354,7 @@ theorem sato_multipartite_entanglement_and_non_schwarzschild_criteria_identities
 /-- Quartic Corley–Jacobson / Bogoliubov modified dispersion squared frequency
 $\omega^2(k) = c_0^2 k^2 (1 + \sigma (k / k_{\mathrm{UV}})^2)$ for $\sigma = +1$ (superluminal BEC / DDF)
 or $\sigma = -1$ (subluminal shallow water / lattice). -/
+@[blueprint "def:quantumgravitysufficiency-modifieddispersionomegasq" (title := "quantumgravitysufficiency: modifiedDispersionOmegaSq")]
 def modifiedDispersionOmegaSq (c0 k k_uv sigma : ℝ) : ℝ :=
   c0 ^ 2 * k ^ 2 * (1 + sigma * (k / k_uv) ^ 2)
 
@@ -2265,10 +2370,12 @@ def modifiedDispersionGroupVelSq (c0 k k_uv sigma : ℝ) : ℝ :=
 
 /-- LHAASO `GRB 221009A` (Cao et al. 2024, PRL 133, 071501) 95% CL lower bound on linear ($n=1$,
 dimension-5) LIV scale in Planck units: $E_{\mathrm{QG},1} / E_P > 10$. -/
+@[blueprint "def:quantumgravitysufficiency-lhaasolinearlivlowerboundep" (title := "quantumgravitysufficiency: lhaasoLinearLivLowerBoundEp")]
 def lhaasoLinearLivLowerBoundEp : ℝ := 10
 
 /-- LHAASO `GRB 221009A` (Cao et al. 2024, PRL 133, 071501) 95% CL lower bound on quadratic ($n=2$,
 dimension-6, CPT-even quartic $k^4$) LIV scale in Planck units: $E_{\mathrm{QG},2} / E_P > 6 \times 10^{-8}$. -/
+@[blueprint "def:quantumgravitysufficiency-lhaasoquadraticlivlowerboundep" (title := "quantumgravitysufficiency: lhaasoQuadraticLivLowerBoundEp")]
 def lhaasoQuadraticLivLowerBoundEp : ℝ := 6 / 100000000
 
 /-- **Master Theorem for `QG-7` Lorentz Invariance & Superluminal vs. Subluminal Analog-Horizon Dispersion**:
@@ -2370,23 +2477,27 @@ def slowRollSpectralIndex (eps eta : ℝ) : ℝ :=
 /-- Effective locally inferred Hubble rate $H_{\mathrm{loc}}(H_0, \delta_{\mathrm{aniso}}) = H_0 (1 + \delta_{\mathrm{aniso}})$
 incorporating triaxial Laniakea peculiar-velocity backreaction ($\delta_{\mathrm{aniso}} \approx 0.02\text{--}0.03$,
 $\Delta H_0 \approx 0.6\text{--}1.4\text{ km/s/Mpc}$; `Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, lines 35–47). -/
+@[blueprint "def:quantumgravitysufficiency-laniakeaanisotropichubble" (title := "quantumgravitysufficiency: laniakeaAnisotropicHubble")]
 def laniakeaAnisotropicHubble (H0 delta_aniso : ℝ) : ℝ :=
   H0 * (1 + delta_aniso)
 
 /-- Pure classical Schwarzschild lapse $f_{\mathrm{Schw}}(r, r_S) = 1 - r_S / r$.
 Inside the horizon ($0 < r < r_S$), $f_{\mathrm{Schw}} < 0$, flipping $(t, r)$ signature into a
 vacuum anisotropic **Kantowski–Sachs** collapsing cylinder rather than isotropic de Sitter space. -/
+@[blueprint "def:quantumgravitysufficiency-schwarzschildmetriclapse" (title := "quantumgravitysufficiency: schwarzschildMetricLapse")]
 def schwarzschildMetricLapse (r r_s : ℝ) : ℝ :=
   1 - r_s / r
 
 /-- Local de Sitter core lapse $f_{\mathrm{dS}}(r, \ell) = 1 - r^2 / \ell^2$ approximated by
 regular UV cores (Hayward, Inner-Extremal Model `17a`, Mazur–Mottola gravastar) at $r \ll \ell$. -/
+@[blueprint "def:quantumgravitysufficiency-localdesittercorelapse" (title := "quantumgravitysufficiency: localDeSitterCoreLapse")]
 def localDeSitterCoreLapse (r l_core : ℝ) : ℝ :=
   1 - r ^ 2 / l_core ^ 2
 
 /-- Superfluid healing-length-regulated horizon entanglement entropy
 $S_{\mathrm{SF}}(A, \xi, c_{\mathrm{sf}}) = c_{\mathrm{sf}} \frac{A}{\xi^2}$
 with non-universal microscopic prefactor $c_{\mathrm{sf}} > 0$ (`Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, lines 49–62). -/
+@[blueprint "def:quantumgravitysufficiency-superfluidhorizonentanglemententropy" (title := "quantumgravitysufficiency: superfluidHorizonEntanglementEntropy")]
 def superfluidHorizonEntanglementEntropy (area xi c_sf : ℝ) : ℝ :=
   c_sf * area / xi ^ 2
 

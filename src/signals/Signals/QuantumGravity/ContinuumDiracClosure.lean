@@ -28,6 +28,7 @@ noncomputable section
 
 /-- Continuum smeared Dirac hypersurface-deformation shift field
 `S(N₁, N₂)(x) = q⁻¹(x) (N₁(x) N₂'(x) - N₂(x) N₁'(x))`. -/
+@[blueprint "def:quantumgravity-continuumdiracclosure-continuumdiracshift" (title := "quantumgravity-continuumdiracclosure: continuumDiracShift")]
 def continuumDiracShift (qInv N₁ N₂ : ℝ → ℝ) (x : ℝ) : ℝ :=
   qInv x * (N₁ x * deriv N₂ x - N₂ x * deriv N₁ x)
 

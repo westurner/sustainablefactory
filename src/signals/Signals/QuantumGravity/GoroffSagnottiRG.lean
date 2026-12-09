@@ -15,26 +15,33 @@ namespace Signals.QuantumGravity.GoroffSagnottiRG
 noncomputable section
 
 /-- Goroff–Sagnotti 2-loop pure-gravity coefficient `209 / 2880`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-cgs" (title := "quantumgravity-goroffsagnottirg: cGS")]
 noncomputable def cGS : ℝ := 209 / 2880
 
 /-- 2-loop prefactor `c_GS / (16 π²)² ≈ 2.910143 × 10⁻⁶`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-cgsloop" (title := "quantumgravity-goroffsagnottirg: cGSLoop")]
 noncomputable def cGSLoop : ℝ := cGS / (16 * Real.pi ^ 2) ^ 2
 
 /-- Weinberg–Reuter 1-loop anomalous dimension `η_N(g) = B₁ g / (1 - B₂ g)`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-etan" (title := "quantumgravity-goroffsagnottirg: etaN")]
 def etaN (B1 B2 g : ℝ) : ℝ := B1 * g / (1 - B2 * g)
 
 /-- Newton-coupling beta function `β_g(g) = (2 - η_N(g)) g`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-betag" (title := "quantumgravity-goroffsagnottirg: betaG")]
 def betaG (B1 B2 g : ℝ) : ℝ := (2 - etaN B1 B2 g) * g
 
 /-- Coupled Goroff–Sagnotti `C³` beta function
 `β_C3(g, g_C3) = (4 + γ_C3(g)) g_C3 - cGSLoop * g³`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-betac3" (title := "quantumgravity-goroffsagnottirg: betaC3")]
 noncomputable def betaC3 (gammaC3 : ℝ → ℝ) (g gC3 : ℝ) : ℝ :=
   (4 + gammaC3 g) * gC3 - cGSLoop * g ^ 3
 
 /-- Non-Gaussian Newton UV fixed point `g_* = 2 / (B₁ + 2 B₂)`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-gstar" (title := "quantumgravity-goroffsagnottirg: gStar")]
 def gStar (B1 B2 : ℝ) : ℝ := 2 / (B1 + 2 * B2)
 
 /-- Coupled Goroff–Sagnotti UV fixed point `g_C3* = cGSLoop * g_*³ / (4 + γ_C3(g_*))`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-gc3star" (title := "quantumgravity-goroffsagnottirg: gC3Star")]
 noncomputable def gC3Star (B1 B2 : ℝ) (gammaC3 : ℝ → ℝ) : ℝ :=
   cGSLoop * (gStar B1 B2) ^ 3 / (4 + gammaC3 (gStar B1 B2))
 
@@ -98,16 +105,19 @@ theorem betaC3_slope_positive
 
 /-- 3-coupling anomalous dimension with cosmological-constant threshold `(1 - 2λ)⁻¹`:
 `η_N(g, λ) = B₁ g / (1 - 2λ - B₂ g)`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-etan3" (title := "quantumgravity-goroffsagnottirg: etaN3")]
 def etaN3 (B1 B2 g lam : ℝ) : ℝ :=
   B1 * g / (1 - 2 * lam - B2 * g)
 
 /-- 3-coupling Newton beta function `β_g(g, λ) = (2 - η_N(g, λ)) g`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-betag3" (title := "quantumgravity-goroffsagnottirg: betaG3")]
 def betaG3 (B1 B2 g lam : ℝ) : ℝ :=
   (2 - etaN3 B1 B2 g lam) * g
 
 /-- 3-coupling cosmological-constant beta function
 `β_λ(g, λ) = -(2 - η_N(g, λ)) λ + c_λ g / (1 - 2λ)` (at `η_N = 2`, fixed point solves
 `λ_* (1 - 2λ_*)` or shifts cleanly when `c_λ = 0`, here generalized with explicit `λ_* < 1/2`). -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-gstar3" (title := "quantumgravity-goroffsagnottirg: gStar3")]
 def gStar3 (B1 B2 lamStar : ℝ) : ℝ :=
   2 * (1 - 2 * lamStar) / (B1 + 2 * B2)
 

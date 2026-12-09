@@ -17,11 +17,15 @@ noncomputable section
 /-! ### Section 1: Elementary Schur Polynomials & Explicit Evaluation of `kpMatrix4` -/
 
 /-- Canonical indices `1, 2, 3 ∈ ℕ+` for the first three KP times. -/
+@[blueprint "def:satograssmannian-hirotakp-idx1" (title := "satograssmannian-hirotakp: idx1")]
 def idx1 : ℕ+ := ⟨1, by norm_num⟩
+@[blueprint "def:satograssmannian-hirotakp-idx2" (title := "satograssmannian-hirotakp: idx2")]
 def idx2 : ℕ+ := ⟨2, by norm_num⟩
+@[blueprint "def:satograssmannian-hirotakp-idx3" (title := "satograssmannian-hirotakp: idx3")]
 def idx3 : ℕ+ := ⟨3, by norm_num⟩
 
 /-- Embed `(t₁, t₂, t₃) ∈ ℂ³` into `KPTime = ℓ¹(ℕ₊, ℂ)`. -/
+@[blueprint "def:satograssmannian-hirotakp-kptime3" (title := "satograssmannian-hirotakp: kpTime3")]
 def kpTime3 (t₁ t₂ t₃ : ℂ) : KPTime :=
   lp.single 1 idx1 t₁ + lp.single 1 idx2 t₂ + lp.single 1 idx3 t₃
 
@@ -44,8 +48,11 @@ lemma kpTime3_idx3 (t₁ t₂ t₃ : ℂ) : kpTime3 t₁ t₂ t₃ idx3 = t₃ :
   simp [kpTime3, lp.single_apply, h31, h32]
 
 /-- Elementary Schur polynomials `p₁, p₂, p₃` defined by `exp(t₁ z + t₂ z² + t₃ z³) = ∑ pₙ zⁿ`. -/
+@[blueprint "def:satograssmannian-hirotakp-elemschur1" (title := "satograssmannian-hirotakp: elemSchur1")]
 def elemSchur1 (t₁ _t₂ _t₃ : ℂ) : ℂ := t₁
+@[blueprint "def:satograssmannian-hirotakp-elemschur2" (title := "satograssmannian-hirotakp: elemSchur2")]
 def elemSchur2 (t₁ t₂ _t₃ : ℂ) : ℂ := t₂ + (1 / 2 : ℂ) * t₁ ^ 2
+@[blueprint "def:satograssmannian-hirotakp-elemschur3" (title := "satograssmannian-hirotakp: elemSchur3")]
 def elemSchur3 (t₁ t₂ t₃ : ℂ) : ℂ := t₃ + t₁ * t₂ + (1 / 6 : ℂ) * t₁ ^ 3
 
 @[blueprint "lem:satograssmannian-hirotakp-kpgen4-apply-val" (title := "satograssmannian-hirotakp: kpGen4_apply_val")]
@@ -144,11 +151,17 @@ theorem kpMatrix4_apply_eq (t : KPTime) (u : C4) :
 
 /-! ### Section 2: Schur Polynomials `s_λ` (`λ ⊆ (2,2)`) & Sato `τ`-Function `τ_U` -/
 
+@[blueprint "def:satograssmannian-hirotakp-schurempty" (title := "satograssmannian-hirotakp: schurEmpty")]
 def schurEmpty (_t₁ _t₂ _t₃ : ℂ) : ℂ := 1
+@[blueprint "def:satograssmannian-hirotakp-schur1" (title := "satograssmannian-hirotakp: schur1")]
 def schur1 (t₁ _t₂ _t₃ : ℂ) : ℂ := t₁
+@[blueprint "def:satograssmannian-hirotakp-schur2" (title := "satograssmannian-hirotakp: schur2")]
 def schur2 (t₁ t₂ _t₃ : ℂ) : ℂ := t₂ + (1 / 2 : ℂ) * t₁ ^ 2
+@[blueprint "def:satograssmannian-hirotakp-schur11" (title := "satograssmannian-hirotakp: schur11")]
 def schur11 (t₁ t₂ _t₃ : ℂ) : ℂ := (1 / 2 : ℂ) * t₁ ^ 2 - t₂
+@[blueprint "def:satograssmannian-hirotakp-schur21" (title := "satograssmannian-hirotakp: schur21")]
 def schur21 (t₁ _t₂ t₃ : ℂ) : ℂ := (1 / 3 : ℂ) * t₁ ^ 3 - t₃
+@[blueprint "def:satograssmannian-hirotakp-schur22" (title := "satograssmannian-hirotakp: schur22")]
 def schur22 (t₁ t₂ t₃ : ℂ) : ℂ := (1 / 12 : ℂ) * t₁ ^ 4 + t₂ ^ 2 - t₁ * t₃
 
 /-- Verification of the Jacobi–Trudi determinantal identities for all partitions `λ ⊆ (2,2)`. -/
@@ -161,6 +174,7 @@ theorem schur_jacobiTrudi (t₁ t₂ t₃ : ℂ) :
   refine ⟨by ring, by ring, by ring⟩
 
 /-- General Schur-polynomial linear combination parameterized by 6 projective coordinates. -/
+@[blueprint "def:satograssmannian-hirotakp-schurtau" (title := "satograssmannian-hirotakp: schurTau")]
 def schurTau (p01 p02 p03 p12 p13 p23 : ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   p23 * schurEmpty t₁ t₂ t₃ +
   p13 * schur1 t₁ t₂ t₃ +
@@ -171,6 +185,7 @@ def schurTau (p01 p02 p03 p12 p13 p23 : ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
 
 /-- The Sato `τ`-function of a 2-plane frame `(v, w)` under the KP flow:
 `τ_U(t₁, t₂, t₃) = pluckerCoord (kpMatrix4 t v) (kpMatrix4 t w) 2 3`. -/
+@[blueprint "def:satograssmannian-hirotakp-tauu" (title := "satograssmannian-hirotakp: tauU")]
 noncomputable def tauU (v w : C4) (t₁ t₂ t₃ : ℂ) : ℂ :=
   pluckerCoord (kpMatrix4 (kpTime3 t₁ t₂ t₃) v) (kpMatrix4 (kpTime3 t₁ t₂ t₃) w) 2 3
 
@@ -213,19 +228,23 @@ theorem tauU_zero_ne_zero_iff_bigCell (U : Gr24) (v w : C4)
 /-! ### Section 3: Analytic Hirota Bilinear Derivatives & Leibniz Expansions -/
 
 /-- Analytic Hirota bilinear derivative `D₁ᵏ (f · g)(t) = (d/dy)ᵏ|_{y=0} f(t₁+y, t₂, t₃) g(t₁-y, t₂, t₃)`. -/
+@[blueprint "def:satograssmannian-hirotakp-hirotad1" (title := "satograssmannian-hirotakp: hirotaD1")]
 noncomputable def hirotaD1 (k : ℕ) (f g : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   iteratedDeriv k (fun y => f (t₁ + y) t₂ t₃ * g (t₁ - y) t₂ t₃) 0
 
 /-- Analytic Hirota bilinear derivative `D₂ᵏ (f · g)(t) = (d/dy)ᵏ|_{y=0} f(t₁, t₂+y, t₃) g(t₁, t₂-y, t₃)`. -/
+@[blueprint "def:satograssmannian-hirotakp-hirotad2" (title := "satograssmannian-hirotakp: hirotaD2")]
 noncomputable def hirotaD2 (k : ℕ) (f g : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   iteratedDeriv k (fun y => f t₁ (t₂ + y) t₃ * g t₁ (t₂ - y) t₃) 0
 
 /-- Analytic mixed Hirota bilinear derivative `D₁ D₃ (f · g)`. -/
+@[blueprint "def:satograssmannian-hirotakp-hirotad1d3" (title := "satograssmannian-hirotakp: hirotaD1D3")]
 noncomputable def hirotaD1D3 (f g : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   deriv (fun y₁ => deriv (fun y₃ =>
     f (t₁ + y₁) t₂ (t₃ + y₃) * g (t₁ - y₁) t₂ (t₃ - y₃)) 0) 0
 
 /-- The Hirota bilinear KP operator `(D₁⁴ - 4 D₁ D₃ + 3 D₂²) (f · f)`. -/
+@[blueprint "def:satograssmannian-hirotakp-hirotakp" (title := "satograssmannian-hirotakp: hirotaKP")]
 noncomputable def hirotaKP (f : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   hirotaD1 4 f f t₁ t₂ t₃ - 4 * hirotaD1D3 f f t₁ t₂ t₃ + 3 * hirotaD2 2 f f t₁ t₂ t₃
 
@@ -346,23 +365,31 @@ section SchurDerivatives
 
 variable (p01 p02 p03 p12 p13 p23 : ℂ)
 
+@[blueprint "def:satograssmannian-hirotakp-d1tau" (title := "satograssmannian-hirotakp: d1Tau")]
 def d1Tau (t₁ _t₂ t₃ : ℂ) : ℂ :=
   p13 + p03 * t₁ + p12 * t₁ + p02 * t₁ ^ 2 + p01 * ((1 / 3 : ℂ) * t₁ ^ 3 - t₃)
 
+@[blueprint "def:satograssmannian-hirotakp-d11tau" (title := "satograssmannian-hirotakp: d11Tau")]
 def d11Tau (t₁ : ℂ) : ℂ :=
   p03 + p12 + 2 * p02 * t₁ + p01 * t₁ ^ 2
 
+@[blueprint "def:satograssmannian-hirotakp-d111tau" (title := "satograssmannian-hirotakp: d111Tau")]
 def d111Tau (t₁ : ℂ) : ℂ :=
   2 * p02 + 2 * p01 * t₁
 
+@[blueprint "def:satograssmannian-hirotakp-d1111tau" (title := "satograssmannian-hirotakp: d1111Tau")]
 def d1111Tau : ℂ := 2 * p01
 
+@[blueprint "def:satograssmannian-hirotakp-d2tau" (title := "satograssmannian-hirotakp: d2Tau")]
 def d2Tau (t₂ : ℂ) : ℂ := p03 - p12 + 2 * p01 * t₂
 
+@[blueprint "def:satograssmannian-hirotakp-d22tau" (title := "satograssmannian-hirotakp: d22Tau")]
 def d22Tau : ℂ := 2 * p01
 
+@[blueprint "def:satograssmannian-hirotakp-d3tau" (title := "satograssmannian-hirotakp: d3Tau")]
 def d3Tau (t₁ : ℂ) : ℂ := -p02 - p01 * t₁
 
+@[blueprint "def:satograssmannian-hirotakp-d13tau" (title := "satograssmannian-hirotakp: d13Tau")]
 def d13Tau : ℂ := -p01
 
 @[blueprint "lem:satograssmannian-hirotakp-hasderivat-schurtau-t1" (title := "satograssmannian-hirotakp: hasDerivAt_schurTau_t1")]
