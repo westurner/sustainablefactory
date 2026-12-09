@@ -56,4 +56,13 @@ def verify_symbolic_wakefield_and_plucker_collisions() -> dict[str, bool]:
             < (1 / (sp.Rational(4, 10) * sp.Rational(35, 100)) - 1)
             and sp.diff(s1 ** sp.Rational(-3, 2), s1).is_negative is True
         ),
+        "breit_wigner_and_betatron_wkf07_08_sym_ok": (
+            sp.simplify(
+                sp.Rational(12, 10)
+                * (150**2 / ((x - 620) ** 2 + 150**2)).subs(x, 620)
+                - sp.Rational(12, 10)
+            )
+            == 0
+            and sp.diff(s1**2 / (2 * s2), s2).is_negative is True
+        ),
     }

@@ -8,7 +8,7 @@
 //!
 //! Mirrors `Signals.MagneticsAndMetals` Section 12 (`welding_3d_heat_fourier_cattaneo_gtbc_and_splat_identities`).
 
-use crate::magnetics_and_metals::{MagnetBody3D, ReactorCylinderMagnetField};
+use crate::magnetics_and_metals::ReactorCylinderMagnetField;
 use std::f64::consts::PI;
 
 /// Embedded WebGL2 (`#version 300 es`) vertex shader for 3D welding thermal tensor splats.
@@ -513,6 +513,7 @@ impl CoupledThermoMagneticReactorSim {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::magnetics_and_metals::MagnetBody3D;
 
     #[test]
     fn test_3d_welding_induction_vs_traditional_arc_haz_and_cattaneo() {

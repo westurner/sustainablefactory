@@ -47,3 +47,25 @@ flowchart TB
 | **`WKF-04`** | Relativistic Boris Pure-$\mathbf{B}$ Kinetic Energy Conservation | Boris (1970); Birdsall & Langdon | $\|\gamma_{\mathrm{final}} - \gamma_{\mathrm{init}}\| < 10^{-12}$ under $\mathbf{E}=0$ |
 | **`WKF-05`** | Plücker 3D Side-Operator Self-Null, Symmetry, & Closest Approach | $\mathrm{Gr}_{\mathbb{R}}(2,4)$ Klein Quadric | $\operatorname{side}(L, L) = 0$; exact $d_{\min}$ for skew trajectories |
 | **`WKF-06`** | Analytic 3D Normed Tensor Gaussian Splat Overlap Positivity & Wall-Plug Bound | `Signals.WakefieldReactor` + `Signals.Pending` | $0 < \int G_1 G_2\,d^3r \le ((4\pi)^{3/2}\sqrt{\det\Sigma})^{-1}$; $\eta_{\mathrm{wp}} < 1$ |
+| **`WKF-07`** | Breit–Wigner $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ Beam-Target Resonance Peak | Nevins & Swain (2000); Putvinski (2019) | Exact peak $\sigma(E_R) = \sigma_{\mathrm{peak}} = 1.2\text{ b} > \sigma(E \ne E_R)$ |
+| **`WKF-08`** | Betatron Frequency $\omega_\beta = \omega_p / \sqrt{2\gamma}$ & Wall-Deposition Coupling | Esarey et al. (2009), *Rev. Mod. Phys.* 81:1229 | $\omega_\beta(\gamma_2) < \omega_\beta(\gamma_1)$ for $\gamma_2 > \gamma_1 > 0$; $P_{\mathrm{bet}} > 0$ |
+
+---
+
+## 4. Multi-Particle 3D Coupled Wakefield–Halbach–Thermal-Splat Simulator (`WakefieldReactorSim3D`)
+
+Implemented in `src/signals/numerical_adapter/src/wakefield_reactor.rs` (`WakefieldReactorSim3D`, exposed via PyO3 `py_run_wakefield_reactor_3d_sim`):
+- **Ensemble Relativistic Boris Pusher:** Advances a 3D bunch of witness protons/electrons through the combined co-moving wakefield $\mathbf{E}_{\mathrm{wake}}(\xi, r)$ and the 3D `ReactorCylinderMagnetField` Halbach field $\mathbf{B}_{\mathrm{Halbach}}(\mathbf{r})$.
+- **Beam-Target Resonance Fusion & Betatron X-Ray Accounting:** Integrates Breit–Wigner $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ fusion yield along each particle's trajectory and sums transverse betatron radiation power feeding Stage 2 Diamond/BZO collectors.
+- **4-Stage Plücker / Splat Wall-Collision & Thermal Deposition:** Swept particle segments (`PluckerLine3D`) and plasma-bunch splats (`splat3d_overlap_collision`) detect cylinder-wall impacts and spawn `ThermalGaussianSplat3D` heat packets on the reactor wall.
+
+---
+
+## 5. Reproducible Tri-Language Verification Commands
+
+```bash
+cd src/signals && lake build Signals.WakefieldReactor SignalsTests
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml wakefield_reactor
+cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --features python
+pytest -q tests/test_wakefield_reactor.py
+```

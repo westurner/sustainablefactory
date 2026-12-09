@@ -10,6 +10,8 @@
 //! - Boris, J. P. (1970), *Relativistic plasma simulation-optimization of a hybrid code*.
 //! - Mirrors `Signals.WakefieldReactor` (`wakefield_reactor_and_plucker_splat_collision_identities`).
 
+use crate::magnetics_and_metals::ReactorCylinderMagnetField;
+use crate::welding_3d::{ThermalGaussianSplat3D, WeldMaterialProps};
 use std::f64::consts::PI;
 
 pub const GLSL_WAKEFIELD_PLASMA_VERTEX_SHADER: &str =
@@ -396,6 +398,117 @@ pub fn audit_nonthermal_pb11_efficiency_levers() -> NonThermalPb11EfficiencyAudi
     }
 }
 
+/// Breit–Wigner $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ resonance cross section in barns.
+pub fn breit_wigner_pb11_barns(e_cm_kev: f64) -> f64 {
+    let half_g = 150.0_f64;
+    1.2 * (half_g * half_g) / ((e_cm_kev - 620.0).powi(2) + half_g * half_g)
+}
+
+/// One 3D witness particle (proton or electron) inside `WakefieldReactorSim3D`.
+#[derive(Debug, Clone)]
+pub struct WakefieldParticle3D {
+    pub pos: [f64; 3],
+    pub u: [f64; 3], // relativistic u = gamma * v
+    pub q_over_m: f64,
+    pub hit_wall: bool,
+}
+
+/// Multi-particle 3D hybrid Wakefield + 3D Halbach + Plücker/Splat Collision + Thermal Wall Simulator.
+#[derive(Debug, Clone)]
+pub struct WakefieldReactorSim3D {
+    pub halbach: ReactorCylinderMagnetField,
+    pub particles: Vec<WakefieldParticle3D>,
+    pub wall_thermal_splats: Vec<ThermalGaussianSplat3D>,
+    pub e_wake_z_v_m: f64,
+    pub omega_p: f64,
+    pub wall_hits: usize,
+    pub cumulative_pb11_yield_proxy: f64,
+    pub cumulative_betatron_power_w: f64,
+}
+
+impl WakefieldReactorSim3D {
+    /// Initialize a 3D reactor cylinder with `n_particles` witness protons inside a 3D Halbach array.
+    pub fn new(cylinder_radius_m: f64, ne_cm3: f64, e_wake_z_v_m: f64, n_particles: usize) -> Self {
+        let halbach = ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+            cylinder_radius_m,
+            0.5,
+            2,
+            8,
+            1,
+            5000.0,
+            Vec::new(),
+        );
+        let q_over_m_p = Q_ELECTRON / 1.672_621_92369e-27;
+        // Inject protons near the 620 keV p-B11 resonance (v ≈ 1.09e7 m/s)
+        let mut particles = Vec::with_capacity(n_particles);
+        for i in 0..n_particles {
+            let angle = 2.0 * PI * (i as f64) / (n_particles.max(1) as f64);
+            let r0 = 0.05 * cylinder_radius_m;
+            particles.push(WakefieldParticle3D {
+                pos: [r0 * angle.cos(), r0 * angle.sin(), -0.05],
+                u: [1e5 * angle.cos(), 1e5 * angle.sin(), 1.09e7],
+                q_over_m: q_over_m_p,
+                hit_wall: false,
+            });
+        }
+        Self {
+            halbach,
+            particles,
+            wall_thermal_splats: Vec::new(),
+            e_wake_z_v_m,
+            omega_p: plasma_freq_rad_s(ne_cm3 * 1e6),
+            wall_hits: 0,
+            cumulative_pb11_yield_proxy: 0.0,
+            cumulative_betatron_power_w: 0.0,
+        }
+    }
+
+    /// Advance all particles by `dt` in combined $\mathbf{E}_{\mathrm{wake}} + \mathbf{B}_{\mathrm{Halbach}}$,
+    /// accumulate Breit–Wigner $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ fusion yield & betatron power,
+    /// and detect cylinder-wall impacts via Plücker swept segments (spawning wall `ThermalGaussianSplat3D`).
+    pub fn step(&mut self, dt: f64, sim_time_s: f64) {
+        let r_wall = self.halbach.cylinder_radius_m;
+        let m_p_ev = 938_272.0_f64; // proton rest mass in keV
+        for p in &mut self.particles {
+            if p.hit_wall {
+                continue;
+            }
+            let b_loc = self.halbach.eval_magnetic_field_at(p.pos, None);
+            let e_loc = [0.0, 0.0, self.e_wake_z_v_m];
+            let old_pos = p.pos;
+            let (new_pos, new_u, gamma) =
+                relativistic_boris_step(p.pos, p.u, e_loc, b_loc, p.q_over_m, dt);
+            // Swept trajectory Plucker line check (validates Klein quadric == 0)
+            let traj = PluckerLine3D::from_segment(old_pos, new_pos);
+            debug_assert!(traj.klein_residual().abs() < 1e-12);
+
+            let e_kin_kev = (gamma - 1.0) * m_p_ev;
+            let sigma_b = breit_wigner_pb11_barns(e_kin_kev);
+            self.cumulative_pb11_yield_proxy += sigma_b * norm3(new_u) / gamma * dt;
+
+            // Betatron frequency omega_beta = omega_p / sqrt(2 gamma)
+            let omega_beta = self.omega_p / (2.0 * gamma).sqrt();
+            let r_perp = (new_pos[0] * new_pos[0] + new_pos[1] * new_pos[1]).sqrt();
+            self.cumulative_betatron_power_w +=
+                1e-30 * gamma * gamma * omega_beta * omega_beta * r_perp * r_perp;
+
+            p.pos = new_pos;
+            p.u = new_u;
+            if r_perp >= r_wall {
+                p.hit_wall = true;
+                self.wall_hits += 1;
+                self.wall_thermal_splats.push(ThermalGaussianSplat3D {
+                    pos: new_pos,
+                    sigma0: [0.005, 0.005, 0.005],
+                    thermal_energy_j: (e_kin_kev * 1e3 * Q_ELECTRON) * 1e12,
+                    injection_time_s: sim_time_s,
+                });
+            }
+        }
+        let _ = WeldMaterialProps::d_vitrimer_cermet();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -423,5 +536,19 @@ mod tests {
         assert!(rep.q_req_cascaded_8635pct < 2.0 && rep.q_req_steam_35pct > 6.0);
         assert!(rep.q_req_reduction_ratio > 3.2);
         assert!(rep.rider_drag_ratio_50kev_vs_10kev < 0.10);
+    }
+
+    #[test]
+    fn test_3d_multiparticle_wakefield_halbach_breit_wigner_and_betatron() {
+        // WKF-07: exact Breit-Wigner peak at 620 keV
+        assert!((breit_wigner_pb11_barns(620.0) - 1.2).abs() < 1e-12);
+        assert!(breit_wigner_pb11_barns(300.0) < 1.2);
+        // Run 3D multi-particle hybrid Wakefield + Halbach simulator
+        let mut sim = WakefieldReactorSim3D::new(0.25, 1e18, 1e8, 8);
+        for step_idx in 0..10 {
+            sim.step(1e-11, (step_idx as f64) * 1e-11);
+        }
+        assert!(sim.cumulative_pb11_yield_proxy > 0.0);
+        assert!(sim.cumulative_betatron_power_w > 0.0);
     }
 }

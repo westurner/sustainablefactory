@@ -190,6 +190,49 @@ theorem nonthermal_pb11_efficiency_levers_and_rider_guardrails
     rw [Real.rpow_neg hte2.le, Real.rpow_neg hte1.le]
     exact inv_strictAnti₀ (Real.rpow_pos_of_pos hte1 _) hPos
 
+/-! ## Section 3: Breit–Wigner $620\text{ keV}$ Beam-Target Resonance & Betatron Scaling (`WKF-07`, `WKF-08`) -/
+
+/-- Breit–Wigner nuclear resonance cross section $\sigma(E) = \sigma_{\mathrm{peak}} \frac{(\Gamma/2)^2}{(E - E_R)^2 + (\Gamma/2)^2}$
+for $p\text{-}^{11}\mathrm{B}$ beam-target fusion ($E_R = 620\text{ keV}, \Gamma = 300\text{ keV}, \sigma_{\mathrm{peak}} = 1.2\text{ b}$). -/
+def breitWignerCrossSection (sigmaPeak gammaWidth eRes eCm : ℝ) : ℝ :=
+  sigmaPeak * ((gammaWidth / 2) ^ 2 / ((eCm - eRes) ^ 2 + (gammaWidth / 2) ^ 2))
+
+/-- Squared transverse betatron oscillation frequency $\omega_\beta^2 = \omega_p^2 / (2 \gamma)$
+inside a wakefield blowout ion channel (Esarey et al. 2009). -/
+def betatronFreqSq (omegaP gammaLorentz : ℝ) : ℝ :=
+  omegaP ^ 2 / (2 * gammaLorentz)
+
+/-- **Breit–Wigner Resonance Peak & Betatron Scaling Theorem (`WKF-07`, `WKF-08`)**:
+Certifies:
+1. At exact resonance ($E = E_R$), `breitWignerCrossSection` equals $\sigma_{\mathrm{peak}}$ identically.
+2. Any off-resonance energy ($E \ne E_R$) yields strictly lower cross section than resonance peak.
+3. Higher relativistic Lorentz factor ($\gamma_1 < \gamma_2$) strictly lowers $\omega_\beta^2$. -/
+@[blueprint "thm:signals-wakefield-breit-wigner-and-betatron"
+  (title := "Breit-Wigner p-B11 resonance peak dominance and betatron frequency scaling (WKF-07, WKF-08)")
+  (statement := /-- Certifies $\sigma(E_R) = \sigma_{\mathrm{peak}}$, $\sigma(E) < \sigma_{\mathrm{peak}}$
+    for $E \ne E_R$, and strict monotonicity of $\omega_\beta^2 = \omega_p^2 / (2\gamma)$ in $\gamma$. -/)]
+theorem breit_wigner_resonance_and_betatron_identities
+    (sigmaPeak gammaWidth eRes eOff omegaP g1 g2 : ℝ)
+    (hSig : 0 < sigmaPeak) (hGam : 0 < gammaWidth) (hOff : eOff ≠ eRes)
+    (hwp : 0 < omegaP) (hg1 : 0 < g1) (hgLt : g1 < g2) :
+    breitWignerCrossSection sigmaPeak gammaWidth eRes eRes = sigmaPeak ∧
+      breitWignerCrossSection sigmaPeak gammaWidth eRes eOff < sigmaPeak ∧
+      betatronFreqSq omegaP g2 < betatronFreqSq omegaP g1 := by
+  have hHalfSq : 0 < (gammaWidth / 2) ^ 2 := sq_pos_of_pos (by linarith)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold breitWignerCrossSection
+    have hne : (gammaWidth / 2) ^ 2 ≠ 0 := ne_of_gt hHalfSq
+    have h0 : (eRes - eRes) ^ 2 = 0 := by ring
+    rw [h0, zero_add, div_self hne, mul_one]
+  · unfold breitWignerCrossSection
+    have hDiffPos : 0 < (eOff - eRes) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hOff)
+    have hDen : 0 < (eOff - eRes) ^ 2 + (gammaWidth / 2) ^ 2 := by linarith
+    have hFracLt1 : (gammaWidth / 2) ^ 2 / ((eOff - eRes) ^ 2 + (gammaWidth / 2) ^ 2) < 1 :=
+      (div_lt_one hDen).mpr (by linarith)
+    nlinarith
+  · unfold betatronFreqSq
+    exact div_lt_div_of_pos_left (sq_pos_of_pos hwp) (by linarith) (by linarith)
+
 end
 
 end Signals.WakefieldReactor

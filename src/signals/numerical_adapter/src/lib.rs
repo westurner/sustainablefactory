@@ -3155,6 +3155,34 @@ fn py_audit_nonthermal_pb11_efficiency<'py>(py: Python<'py>) -> PyResult<Bound<'
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_run_wakefield_reactor_3d_sim<'py>(
+    py: Python<'py>,
+    cylinder_radius_m: f64,
+    ne_cm3: f64,
+    e_wake_z_v_m: f64,
+    n_particles: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let mut sim = wakefield_reactor::WakefieldReactorSim3D::new(
+        cylinder_radius_m,
+        ne_cm3,
+        e_wake_z_v_m,
+        n_particles,
+    );
+    for s in 0..steps {
+        sim.step(1e-11, (s as f64) * 1e-11);
+    }
+    let d = PyDict::new(py);
+    d.set_item("n_particles", sim.particles.len())?;
+    d.set_item("wall_hits", sim.wall_hits)?;
+    d.set_item("wall_thermal_splats", sim.wall_thermal_splats.len())?;
+    d.set_item("cumulative_pb11_yield_proxy", sim.cumulative_pb11_yield_proxy)?;
+    d.set_item("cumulative_betatron_power_w", sim.cumulative_betatron_power_w)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3313,6 +3341,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(py_simulate_wakefield_reactor, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nonthermal_pb11_efficiency, m)?)?;
+    m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
