@@ -1036,6 +1036,107 @@ theorem fusion_ten_literature_check_figures_certified
   · unfold frcAverageBeta; norm_num
   · unfold frcKineticTiltStabilityRatio; norm_num
 
+/-! ## Section 14: 3D Fusion Reactor Equilibrium (Hill's Vortex FRC, Mirror Loss Cone, & First-Wall Loading, `FCR-11` – `FCR-12`) -/
+
+/-- 3D axisymmetric Hill's Vortex FRC poloidal magnetic flux function inside the separatrix
+($r \le R_s$, $|z| \le L_s / 2$):
+$$\psi(r, z) = \psi_0 \frac{r^2}{R_s^2} \left(1 - \frac{r^2}{R_s^2} - \frac{4 z^2}{L_s^2}\right).$$ -/
+def frcHillsVortexFlux (psi0 rS lS r z : ℝ) : ℝ :=
+  psi0 * (r ^ 2 / rS ^ 2) * (1 - r ^ 2 / rS ^ 2 - 4 * z ^ 2 / lS ^ 2)
+
+/-- Exact axial magnetic field $B_z(r, z) = \frac{1}{r} \frac{\partial \psi}{\partial r}$ of the
+3D Hill's Vortex FRC equilibrium:
+$$B_z(r, z) = \frac{2 \psi_0}{R_s^2} \left(1 - \frac{2 r^2}{R_s^2} - \frac{4 z^2}{L_s^2}\right).$$ -/
+def frcHillsVortexBz (psi0 rS lS r z : ℝ) : ℝ :=
+  (2 * psi0 / rS ^ 2) * (1 - 2 * r ^ 2 / rS ^ 2 - 4 * z ^ 2 / lS ^ 2)
+
+/-- Exact radial magnetic field $B_r(r, z) = -\frac{1}{r} \frac{\partial \psi}{\partial z}$ of the
+3D Hill's Vortex FRC equilibrium:
+$$B_r(r, z) = \frac{8 \psi_0 r z}{R_s^2 L_s^2}.$$ -/
+def frcHillsVortexBr (psi0 rS lS r z : ℝ) : ℝ :=
+  (8 * psi0 * r * z) / (rS ^ 2 * lS ^ 2)
+
+/-- Magnetic mirror loss-cone critical pitch-angle sine squared $\sin^2 \theta_c = 1 / R_m$
+for mirror ratio $R_m = B_{\max} / B_{\min} > 1$. -/
+def mirrorLossConeSinSq (mirrorRatio : ℝ) : ℝ :=
+  1 / mirrorRatio
+
+/-- Cylindrical fusion reactor first-wall neutron wall loading
+$\Gamma_n = f_n P_{\mathrm{fus}} / (2 \pi R_w L_w)$. -/
+def reactorNeutronWallLoading (fn pFus rWall lWall : ℝ) : ℝ :=
+  (fn * pFus) / (2 * Real.pi * rWall * lWall)
+
+/-- Engineering gain $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}} (Q_{\mathrm{plasma}} + 1) - 1$
+for cascaded net grid efficiency $\eta_{\mathrm{grid}}$ and plasma gain $Q_{\mathrm{plasma}}$. -/
+def reactorEngineeringGain (etaGrid qPlasma : ℝ) : ℝ :=
+  etaGrid * (qPlasma + 1) - 1
+
+/-- **3D Fusion Reactor Equilibrium & First-Wall Loading Theorem (`FCR-11` – `FCR-12`)**:
+Certifies:
+1. **Hill's Vortex FRC Exact Field Reversal (`FCR-11`)**: On the midplane ($z = 0$), the axial
+   field at the separatrix ($r = R_s$) is the exact negative of the on-axis field ($r = 0$):
+   $B_z(R_s, 0) = -B_z(0, 0)$.
+2. **FRC O-Point Field Null & Peak Flux (`FCR-11`)**: At the magnetic O-point
+   $(r = R_s / \sqrt{2}, z = 0)$, both field components vanish identically
+   ($B_z = 0$ and $B_r = 0$) and the poloidal flux attains $\psi_0 / 4$.
+3. **Magnetic Mirror Loss-Cone Monotonicity**: Increasing the mirror ratio ($1 < R_{m,1} < R_{m,2}$)
+   strictly shrinks the loss cone ($\sin^2 \theta_{c,2} < \sin^2 \theta_{c,1} < 1$).
+4. **First-Wall Neutron Loading (`FCR-12`)**: Strictly aneutronic cycles ($f_n = 0$) have identically
+   zero neutron wall loading ($\Gamma_n = 0$), and enlarging chamber radius ($R_{w,1} < R_{w,2}$)
+   strictly lowers $\Gamma_n$ for $f_n P_{\mathrm{fus}} > 0$.
+5. **Engineering Break-Even (`Q_eng > 0`)**: Net electricity generation occurs iff
+   $\eta_{\mathrm{grid}} (Q_{\mathrm{plasma}} + 1) > 1$. -/
+@[blueprint "thm:signals-nuclear-3d-reactor-equilibrium-and-wall-loading"
+  (title := "3D Hill's Vortex FRC field reversal, O-point null, mirror loss cone, and first-wall neutron loading (FCR-11, FCR-12)")
+  (statement := /-- Certifies $B_z(R_s,0) = -B_z(0,0)$, O-point $(B_z,B_r)=(0,0)$ with
+    $\psi = \psi_0/4$, mirror loss-cone monotonicity, zero aneutronic wall loading,
+    radius scaling of $\Gamma_n$, and engineering break-even condition. -/)]
+theorem frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities
+    (psi0 rS lS rm1 rm2 fn pFus rw1 rw2 lWall etaGrid qPlasma : ℝ)
+    (hrS : 0 < rS) (hlS : 0 < lS)
+    (hrm1 : 1 < rm1) (hrm12 : rm1 < rm2)
+    (hfn : 0 < fn) (hpFus : 0 < pFus) (hrw1 : 0 < rw1) (hrw12 : rw1 < rw2) (hlW : 0 < lWall) :
+    frcHillsVortexBz psi0 rS lS rS 0 = -frcHillsVortexBz psi0 rS lS 0 0 ∧
+    frcHillsVortexBz psi0 rS lS (rS / Real.sqrt 2) 0 = 0 ∧
+    frcHillsVortexBr psi0 rS lS (rS / Real.sqrt 2) 0 = 0 ∧
+    frcHillsVortexFlux psi0 rS lS (rS / Real.sqrt 2) 0 = psi0 / 4 ∧
+    (mirrorLossConeSinSq rm2 < mirrorLossConeSinSq rm1 ∧ mirrorLossConeSinSq rm1 < 1) ∧
+    reactorNeutronWallLoading 0 pFus rw1 lWall = 0 ∧
+    reactorNeutronWallLoading fn pFus rw2 lWall < reactorNeutronWallLoading fn pFus rw1 lWall ∧
+    (0 < reactorEngineeringGain etaGrid qPlasma ↔ 1 < etaGrid * (qPlasma + 1)) := by
+  have hrS_ne : rS ≠ 0 := ne_of_gt hrS
+  have hlS_ne : lS ≠ 0 := ne_of_gt hlS
+  have hsq2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  refine ⟨?_, ?_, ?_, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · unfold frcHillsVortexBz
+    field_simp [hrS_ne, hlS_ne]
+    ring
+  · unfold frcHillsVortexBz
+    rw [div_pow, hsq2]
+    field_simp [hrS_ne]
+    ring
+  · unfold frcHillsVortexBr
+    ring
+  · unfold frcHillsVortexFlux
+    rw [div_pow, hsq2]
+    field_simp [hrS_ne]
+    ring
+  · unfold mirrorLossConeSinSq
+    exact one_div_lt_one_div_of_lt (by linarith) hrm12
+  · unfold mirrorLossConeSinSq
+    exact (div_lt_one (by linarith)).mpr hrm1
+  · unfold reactorNeutronWallLoading
+    simp
+  · unfold reactorNeutronWallLoading
+    have hNum : 0 < fn * pFus := mul_pos hfn hpFus
+    have hDen1 : 0 < 2 * Real.pi * rw1 * lWall := by positivity
+    have hDenLt : 2 * Real.pi * rw1 * lWall < 2 * Real.pi * rw2 * lWall := by
+      have h2piL : 0 < 2 * Real.pi * lWall := by positivity
+      nlinarith
+    exact div_lt_div_of_pos_left hNum hDen1 hDenLt
+  · unfold reactorEngineeringGain
+    constructor <;> intro h <;> linarith
+
 end
 
 end Signals.NuclearFusion

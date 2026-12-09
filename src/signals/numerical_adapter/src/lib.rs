@@ -13,6 +13,7 @@ pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
 pub mod double_slit;
 pub mod ebr_benchmark;
+pub mod fusion_reactor_3d;
 pub mod layer_groups;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
@@ -3183,6 +3184,66 @@ fn py_run_wakefield_reactor_3d_sim<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_run_fusion_reactor_3d_sim<'py>(
+    py: Python<'py>,
+    topology: &str,
+    fuel_mode: &str,
+    r_wall_m: f64,
+    l_wall_m: f64,
+    b0_t: f64,
+    n_ions: usize,
+    n_neutrons: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let topo = match topology.to_ascii_lowercase().as_str() {
+        "frc" | "frc-cylinder" => fusion_reactor_3d::FusionReactorTopology::FrcCylinder,
+        "tokamak" | "tokamak-torus" => fusion_reactor_3d::FusionReactorTopology::TokamakTorus,
+        "mirror" | "magnetic-mirror" => fusion_reactor_3d::FusionReactorTopology::MagneticMirror,
+        _ => {
+            return Err(PyValueError::new_err(format!(
+                "unknown topology '{topology}': expected frc, tokamak, or mirror"
+            )));
+        }
+    };
+    let fuel = match fuel_mode.to_ascii_lowercase().as_str() {
+        "dt" | "d-t" => fusion_reactor_3d::FusionFuelMode::DT,
+        "dhe3" | "d-he3" => fusion_reactor_3d::FusionFuelMode::DHe3,
+        "pb11" | "p-b11" => fusion_reactor_3d::FusionFuelMode::PB11,
+        "catd" | "cat-d" => fusion_reactor_3d::FusionFuelMode::CatD,
+        _ => {
+            return Err(PyValueError::new_err(format!(
+                "unknown fuel_mode '{fuel_mode}': expected D-T, D-He3, p-B11, or Cat-D"
+            )));
+        }
+    };
+    let mut sim = fusion_reactor_3d::FusionReactorSim3D::new(
+        topo, fuel, r_wall_m, l_wall_m, b0_t, n_ions, n_neutrons,
+    );
+    for s in 0..steps {
+        sim.step(1.0e-9, (s as f64) * 1.0e-9);
+    }
+    let rep = sim.report();
+    let d = PyDict::new(py);
+    d.set_item("topology", rep.topology)?;
+    d.set_item("fuel_mode", rep.fuel_mode)?;
+    d.set_item("steps_completed", rep.steps_completed)?;
+    d.set_item("confined_particles", rep.confined_particles)?;
+    d.set_item("wall_hits", rep.wall_hits)?;
+    d.set_item("plasmoid_overlap_integral", rep.plasmoid_overlap_integral)?;
+    d.set_item("fusion_power_mw", rep.fusion_power_mw)?;
+    d.set_item("neutron_wall_loading_mw_m2", rep.neutron_wall_loading_mw_m2)?;
+    d.set_item("net_electric_mw", rep.net_electric_mw)?;
+    d.set_item("q_engineering", rep.q_engineering)?;
+    d.set_item("zone1_tritium_bred_count", rep.zone1_tritium_bred_count)?;
+    d.set_item("zone2_b10_shielded_count", rep.zone2_b10_shielded_count)?;
+    d.set_item("wall_thermal_splat_count", rep.wall_thermal_splat_count)?;
+    d.set_item("hills_vortex_field_reversal_err", rep.hills_vortex_field_reversal_err)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3342,6 +3403,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_simulate_wakefield_reactor, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nonthermal_pb11_efficiency, m)?)?;
     m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
+    m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

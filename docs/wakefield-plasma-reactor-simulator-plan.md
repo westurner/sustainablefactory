@@ -59,13 +59,24 @@ Implemented in `src/signals/numerical_adapter/src/wakefield_reactor.rs` (`Wakefi
 - **Beam-Target Resonance Fusion & Betatron X-Ray Accounting:** Integrates Breit–Wigner $620\text{ keV}$ $p\text{-}^{11}\mathrm{B}$ fusion yield along each particle's trajectory and sums transverse betatron radiation power feeding Stage 2 Diamond/BZO collectors.
 - **4-Stage Plücker / Splat Wall-Collision & Thermal Deposition:** Swept particle segments (`PluckerLine3D`) and plasma-bunch splats (`splat3d_overlap_collision`) detect cylinder-wall impacts and spawn `ThermalGaussianSplat3D` heat packets on the reactor wall.
 
+### 4.1 Unified 3D Magnetic-Confinement Fusion Reactor Simulator (`FusionReactorSim3D`)
+
+Implemented across Lean 4 (`src/signals/Signals/NuclearFusion.lean` Section 14, `FCR-11` – `FCR-12`), Rust/WASM/PyO3 + WebGL2 shaders (`src/signals/numerical_adapter/src/fusion_reactor_3d.rs`, `src/signals/numerical_adapter/src/shaders/fusion_reactor_3d.{vert,frag}.glsl`, `py_run_fusion_reactor_3d_sim` in `lib.rs`), and Python/SymPy (`sustainablefactory/fusion_reactor_3d.py`):
+- **Three 3D Topologies (`FusionReactorTopology`):**
+  1. `FrcCylinder` — 3D Hill's Vortex FRC equilibrium ($\psi(r,z) = \psi_0 (r^2/R_s^2)(1 - r^2/R_s^2 - 4z^2/L_s^2)$) with exact field reversal $B_z(R_s,0) = -B_z(0,0)$ and O-point null at $r = R_s/\sqrt{2}$ (`FCR-11`), superposed with external 3D Halbach bias magnets (`ReactorCylinderMagnetField`) and colliding `PlasmaSplat3D` clouds.
+  2. `TokamakTorus` — 3D toroidal field $B_\phi(R) = B_0 R_0 / R$ + poloidal safety factor $q(r)$.
+  3. `MagneticMirror` — Divergence-free 3D axisymmetric tandem mirror with adiabatic loss-cone $\sin^2\theta_c = 1/R_m$.
+- **Four Fuel Cycles (`FusionFuelMode`):** `D-T` & `D-He3` (Bosch–Hale 1992), `p-B11` (Breit–Wigner $620\text{ keV}$ non-thermal resonance), and `Cat-D`, with first-wall neutron wall loading $\Gamma_n = f_n P_{\mathrm{fus}} / (2\pi R_w L_w)$ (`FCR-12`) and $86.35\%$ 4-stage cascaded net electric accounting.
+- **3D Plücker Neutron Ray-Tracing & Three-Zone Breeder + `#usda 1.0` Export:** Tracks $14.1\text{ MeV}$ / $2.45\text{ MeV}$ neutrons via `PluckerLine3D` across First Wall (`ThermalGaussianSplat3D`) $\to$ Zone 1 ($^6\mathrm{Li}$–$^{11}\mathrm{B}$–VA-CNT tritium breeder) $\to$ Zone 2 ($^{10}\mathrm{B}$ shield), and exports the 3D reactor geometry as `#usda 1.0`.
+
 ---
 
 ## 5. Reproducible Tri-Language Verification Commands
 
 ```bash
-cd src/signals && lake build Signals.WakefieldReactor SignalsTests
+cd src/signals && lake build Signals.WakefieldReactor Signals.NuclearFusion SignalsTests
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml wakefield_reactor
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml fusion_reactor_3d
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --features python
-pytest -q tests/test_wakefield_reactor.py
+pytest -q tests/test_wakefield_reactor.py tests/test_fusion_reactor_3d.py
 ```
