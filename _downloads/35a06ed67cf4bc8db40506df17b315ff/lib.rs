@@ -13,11 +13,14 @@ pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
 pub mod double_slit;
 pub mod ebr_benchmark;
+pub mod fusion_reactor_3d;
 pub mod layer_groups;
 pub mod madelung_lagrangian;
+pub mod magnetics_and_metals;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod navier_stokes;
+pub mod nuclear_fusion;
 pub mod orbital_splat;
 pub mod photoelectric;
 pub mod polariton_spp;
@@ -33,6 +36,8 @@ pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
 pub mod time_crystals;
+pub mod wakefield_reactor;
+pub mod welding_3d;
 pub mod yang_mills_higgs_cpt;
 
 #[cfg(feature = "python")]
@@ -2704,6 +2709,73 @@ fn py_simulate_rgo_polycbd_ptc_and_rtg_dtc<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (m_num=30.0, r_sq_opa=0.6931471805599453, r_sq_abs=1.0, amp_a=0.75, amp_b=0.75, alpha_c=0.5, v_c=2.0, alpha_f=-0.25, v_f=4.0))]
+fn py_simulate_lhat_v2_and_qci_ncm_mbr<'py>(
+    py: Python<'py>,
+    m_num: f64,
+    r_sq_opa: f64,
+    r_sq_abs: f64,
+    amp_a: f64,
+    amp_b: f64,
+    alpha_c: f64,
+    v_c: f64,
+    alpha_f: f64,
+    v_f: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let sim = carbon_qc_tc::simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr(
+        m_num, r_sq_opa, r_sq_abs, amp_a, amp_b, alpha_c, v_c, alpha_f, v_f,
+    );
+    let d = PyDict::new(py);
+    d.set_item("lhat_v2_raw_tb", sim.lhat_v2_raw_tb)?;
+    d.set_item("lhat_v2_usable_tb", sim.lhat_v2_usable_tb)?;
+    d.set_item(
+        "unamplified_60layer_efficiency",
+        sim.unamplified_60layer_efficiency,
+    )?;
+    d.set_item(
+        "shg_opa_recovered_efficiency",
+        sim.shg_opa_recovered_efficiency,
+    )?;
+    d.set_item(
+        "squeezed_capture_time_ratio",
+        sim.squeezed_capture_time_ratio,
+    )?;
+    d.set_item("vrc_destructive_min_prob", sim.vrc_destructive_min_prob)?;
+    d.set_item("vrc_constructive_max_prob", sim.vrc_constructive_max_prob)?;
+    d.set_item("vrc_pi_avg_prob_err", sim.vrc_pi_avg_prob_err)?;
+    d.set_item("steered_two_scale_residual", sim.steered_two_scale_residual)?;
+    d.set_item("xsum_mbr_speedup", sim.xsum_mbr_speedup)?;
+    d.set_item("wmt14_mbr_speedup", sim.wmt14_mbr_speedup)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (w1=1.0, w2=1.0, theta1=std::f64::consts::FRAC_PI_3, r1=4.0, theta2=0.0, r2=5.0))]
+fn py_audit_fresnel_kirchhoff_huygens_steiner<'py>(
+    py: Python<'py>,
+    w1: f64,
+    w2: f64,
+    theta1: f64,
+    r1: f64,
+    theta2: f64,
+    r2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let k1 = double_slit::fresnel_kirchhoff_obliquity(theta1);
+    let k2 = double_slit::fresnel_kirchhoff_obliquity(theta2);
+    let (d_fk, v_fk) =
+        double_slit::fresnel_kirchhoff_huygens_steiner_correction(w1, w2, theta1, r1, theta2, r2);
+    let d = PyDict::new(py);
+    d.set_item("k1", k1)?;
+    d.set_item("k2", k2)?;
+    d.set_item("d_bary_fk", d_fk)?;
+    d.set_item("visibility_fk", v_fk)?;
+    d.set_item("pythagorean_err", (d_fk * d_fk + v_fk * v_fk - 1.0).abs())?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (x, psi_re_batch, psi_im_batch, v_bg, c_s, n_grid=160, eps=2e-2))]
 fn py_boffetta_osborne_zs_extract(
     py: Python<'_>,
@@ -2736,6 +2808,507 @@ fn py_boffetta_osborne_zs_extract(
             .collect()
     });
     Ok(results)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_nuclear_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_nuclear_fusion();
+    let plk = nuclear_fusion::audit_plucker_advantage_and_lawson();
+    let d = PyDict::new(py);
+    d.set_item("higgs_vev_gev", rep.higgs_vev_gev)?;
+    d.set_item("weak_amp_diff", rep.weak_amp_diff)?;
+    d.set_item("dt_neutron_energy_mev", rep.dt_neutron_energy_mev)?;
+    d.set_item("frc_avg_beta_xs05", rep.frc_avg_beta_xs05)?;
+    d.set_item("fe16n2_bias_energy_savings_15t", rep.fe16n2_bias_energy_savings_15t)?;
+    d.set_item("unzoned_tbr", rep.unzoned_tbr)?;
+    d.set_item("zoned_tbr", rep.zoned_tbr)?;
+    d.set_item("dt_reactivity_15kev_m3_s", plk.dt_reactivity_15kev_m3_s)?;
+    d.set_item("dhe3_reactivity_60kev_m3_s", plk.dhe3_reactivity_60kev_m3_s)?;
+    d.set_item("dt_lawson_triple_15kev_kev_s_m3", plk.dt_lawson_triple_15kev_kev_s_m3)?;
+    d.set_item("coherent_klein_residual", plk.coherent_klein_residual)?;
+    d.set_item("sl2_gauge_invariance_err", plk.sl2_gauge_invariance_err)?;
+    d.set_item("disrupted_rank4_klein_residual", plk.disrupted_rank4_klein_residual)?;
+    d.set_item("cfl_free_plucker_speedup_64x64x1000", plk.cfl_free_plucker_speedup_64x64x1000)?;
+    d.set_item("cauchy_binet_unzoned_det", plk.cauchy_binet_unzoned_det)?;
+    d.set_item("cauchy_binet_zoned_det", plk.cauchy_binet_zoned_det)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_extended_fusion_levers<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_extended_fusion_levers();
+    let d = PyDict::new(py);
+    d.set_item("num_extended_cycles", rep.num_extended_cycles)?;
+    d.set_item("cat_d_net_q_mev", rep.cat_d_net_q_mev)?;
+    d.set_item("p_li6_catalytic_net_q_mev", rep.p_li6_catalytic_net_q_mev)?;
+    d.set_item("spin_polarized_dt_lawson_15kev", rep.spin_polarized_dt_lawson_15kev)?;
+    d.set_item("unpolarized_dt_lawson_15kev", rep.unpolarized_dt_lawson_15kev)?;
+    d.set_item("muon_cf_energy_per_muon_mev", rep.muon_cf_energy_per_muon_mev)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_discover_and_score_fusion_loops<'py>(
+    py: Python<'py>,
+    max_total_steps: u32,
+    profile_name: &str,
+) -> PyResult<Bound<'py, PyList>> {
+    let profile = match profile_name {
+        "aneutronic" => nuclear_fusion::PROFILE_ANEUTRONIC_STRICT,
+        "low_barrier" => nuclear_fusion::PROFILE_NEAR_TERM_LOW_BARRIER,
+        _ => nuclear_fusion::PROFILE_FRC_DIRECT_RECOVERY,
+    };
+    let loops = nuclear_fusion::discover_and_score_fusion_loops(max_total_steps, profile);
+    let list = PyList::empty(py);
+    for lp in loops {
+        let d = PyDict::new(py);
+        let rc: Vec<(String, u32)> = lp
+            .reaction_counts
+            .into_iter()
+            .map(|(n, c)| (n.to_string(), c))
+            .collect();
+        d.set_item("reaction_counts", rc)?;
+        d.set_item("total_steps", lp.total_steps)?;
+        d.set_item("q_net_mev", lp.q_net_mev)?;
+        d.set_item("q_specific_mev_per_nucleon", lp.q_specific_mev_per_nucleon)?;
+        d.set_item("fn_effective", lp.fn_effective)?;
+        d.set_item("e_g_max_kev", lp.e_g_max_kev)?;
+        d.set_item("z_eff_max", lp.z_eff_max)?;
+        d.set_item("is_exact_catalytic", lp.is_exact_catalytic)?;
+        d.set_item("score", lp.score)?;
+        d.set_item("tbr_required", lp.tbr_required)?;
+        d.set_item("breeder_compatibility", lp.breeder_compatibility)?;
+        d.set_item("recommended_breeder_mode", lp.recommended_breeder_mode)?;
+        d.set_item("breeder_compatible_score", lp.breeder_compatible_score)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_cascaded_recovery_loop<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_cascaded_recovery_loop();
+    let d = PyDict::new(py);
+    d.set_item("core_charged_power_mw", rep.core_charged_power_mw)?;
+    d.set_item("stage1_inductive_mw", rep.stage1_inductive_mw)?;
+    d.set_item("stage2_alphavoltaic_mw", rep.stage2_alphavoltaic_mw)?;
+    d.set_item("stage3_sco2_brayton_mw", rep.stage3_sco2_brayton_mw)?;
+    d.set_item("rejected_waste_heat_mw", rep.rejected_waste_heat_mw)?;
+    d.set_item("total_cascaded_efficiency", rep.total_cascaded_efficiency)?;
+    d.set_item("sco2_carnot_ceiling", rep.sco2_carnot_ceiling)?;
+    d.set_item("sco2_mass_flow_kg_s", rep.sco2_mass_flow_kg_s)?;
+    d.set_item("tight_ripple_capacitance_f", rep.tight_ripple_capacitance_f)?;
+    d.set_item("tight_ripple_bank_mass_kg", rep.tight_ripple_bank_mass_kg)?;
+    d.set_item("wide_swing_capacitance_f", rep.wide_swing_capacitance_f)?;
+    d.set_item("wide_swing_bank_mass_kg", rep.wide_swing_bank_mass_kg)?;
+    d.set_item(
+        "split_bus_mass_reduction_factor",
+        rep.split_bus_mass_reduction_factor,
+    )?;
+    d.set_item("grid_net_power_mw", rep.grid_net_power_mw)?;
+    d.set_item("grid_net_efficiency", rep.grid_net_efficiency)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_evaluate_fusion_literature_check_figures<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    let cfs = nuclear_fusion::evaluate_ten_literature_check_figures();
+    let list = PyList::empty(py);
+    for cf in cfs {
+        let d = PyDict::new(py);
+        d.set_item("id", cf.id)?;
+        d.set_item("name", cf.name)?;
+        d.set_item("reference", cf.reference)?;
+        d.set_item("computed_value", cf.computed_value)?;
+        d.set_item("target_description", cf.target_description)?;
+        d.set_item("passed", cf.passed)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_magnetics_and_metals<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_and_metals();
+    let d = PyDict::new(py);
+    d.set_item("fe2o3_carbothermic_crossover_k", rep.fe2o3_carbothermic_crossover_k)?;
+    d.set_item("fe2o3_delta_g_800c_kj", rep.fe2o3_delta_g_800c_kj)?;
+    d.set_item("hpr_h2_kg_per_t_fe", rep.hpr_h2_kg_per_t_fe)?;
+    d.set_item("skin_depth_10khz_mm", rep.skin_depth_10khz_mm)?;
+    d.set_item("skin_depth_100khz_mm", rep.skin_depth_100khz_mm)?;
+    d.set_item("fe16n2_window_valid", rep.fe16n2_window_valid)?;
+    d.set_item("halbach_dipole_r2_t", rep.halbach_dipole_r2_t)?;
+    d.set_item("halbach_dipole_r3_t", rep.halbach_dipole_r3_t)?;
+    d.set_item("halbach_quad_r2_t", rep.halbach_quad_r2_t)?;
+    d.set_item("sendust_to_sisteel_loss_ratio", rep.sendust_to_sisteel_loss_ratio)?;
+    d.set_item("power_electronics_chain_eff", rep.power_electronics_chain_eff)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_magnetics_dft_gddf_tem_qci_gxc<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_dft_gddf_tem_qci_gxc();
+    let d = PyDict::new(py);
+    d.set_item("qci_gxc_restored_barrier_kj", rep.qci_gxc_restored_barrier_kj)?;
+    d.set_item("gtbc_tic_interlayer_ratio", rep.gtbc_tic_interlayer_ratio)?;
+    d.set_item("halbach_nernst_field_v_m", rep.halbach_nernst_field_v_m)?;
+    d.set_item("jt_quench_temp_drop_k", rep.jt_quench_temp_drop_k)?;
+    d.set_item("onsager_peltier_v", rep.onsager_peltier_v)?;
+    d.set_item("active_interface_flux_w_m2", rep.active_interface_flux_w_m2)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_simulate_reactor_cylinder_magnets_3d<'py>(
+    py: Python<'py>,
+    radius_m: f64,
+    length_m: f64,
+    n_rings: usize,
+    n_azim: usize,
+    p_order: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let free = vec![magnetics_and_metals::MagnetBody3D {
+        id: 0,
+        pos: [0.15 * radius_m, 0.05 * radius_m, 0.0],
+        vel: [0.0, 0.0, 0.0],
+        moment: [0.0, 100.0, 0.0],
+        mass: 0.5,
+        fixed_to_cylinder: false,
+        sigma_par: 0.10,
+        sigma_perp: 0.05,
+    }];
+    let mut field = magnetics_and_metals::ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+        radius_m, length_m, n_rings, n_azim, p_order, 5000.0, free,
+    );
+    for _ in 0..steps {
+        field.step_nbody(0.01, 0.02, 0.5);
+    }
+    let b_center = field.eval_magnetic_field_at([0.0, 0.0, 0.0], None);
+    let free_after = field.bodies.last().unwrap();
+    let d = PyDict::new(py);
+    d.set_item("total_bodies", field.bodies.len())?;
+    d.set_item("center_b_tesla", b_center)?;
+    d.set_item("free_pos", free_after.pos)?;
+    d.set_item("free_moment", free_after.moment)?;
+    d.set_item(
+        "splat_density_at_free",
+        field.eval_normed_tensor_splat_density(free_after.pos),
+    )?;
+    d.set_item("usda_scene", field.export_usda_scene())?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_magnetics_maxwell_twistor_photoelectric<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = magnetics_and_metals::audit_magnetics_maxwell_twistor_and_photoelectric();
+    let d = PyDict::new(py);
+    d.set_item("halbach_lorentz_lagrange_inv", rep.halbach_lorentz_lagrange_inv)?;
+    d.set_item("stress_energy_trace_4d", rep.stress_energy_trace_4d)?;
+    d.set_item("slm_longitudinal_ez_v_m", rep.slm_longitudinal_ez_v_m)?;
+    d.set_item("schottky_lowering_ev", rep.schottky_lowering_ev)?;
+    d.set_item("keldysh_sq_vitrimer_heating", rep.keldysh_sq_vitrimer_heating)?;
+    d.set_item("keldysh_sq_nlig_ablation", rep.keldysh_sq_nlig_ablation)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_simulate_welding_3d<'py>(
+    py: Python<'py>,
+    method: &str,
+    model: &str,
+    material: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let m = match method {
+        "stick" => welding_3d::WeldingMethod::TraditionalStickArc,
+        "mig" => welding_3d::WeldingMethod::TraditionalMig,
+        "vitrimer" => welding_3d::WeldingMethod::FusionInductionVitrimer,
+        "al_sc" => welding_3d::WeldingMethod::FusionInductionAlScSplice,
+        _ => welding_3d::WeldingMethod::FusionInductionFuseRingSteel,
+    };
+    let hm = match model {
+        "fourier" => welding_3d::WeldHeatModel::ParabolicFourier,
+        _ => welding_3d::WeldHeatModel::HyperbolicCattaneoGddfTem,
+    };
+    let mat = match material {
+        "vitrimer" => welding_3d::WeldMaterialProps::d_vitrimer_cermet(),
+        "al_sc" => welding_3d::WeldMaterialProps::al_sc_conductor(),
+        _ => welding_3d::WeldMaterialProps::hadfield_steel(),
+    };
+    let rep = welding_3d::simulate_3d_welding_joint(m, hm, mat, 300.0);
+    let d = PyDict::new(py);
+    d.set_item("peak_seam_temp_k", rep.peak_seam_temp_k)?;
+    d.set_item("weld_fusion_achieved", rep.weld_fusion_achieved)?;
+    d.set_item("haz_half_width_mm", rep.haz_half_width_mm)?;
+    d.set_item("seam_kapitza_drop_k", rep.seam_kapitza_drop_k)?;
+    d.set_item("cattaneo_wave_speed_m_s", rep.cattaneo_wave_speed_m_s)?;
+    d.set_item("grid_peak_temp_k", rep.grid_peak_temp_k)?;
+    d.set_item("total_splat_energy_j", rep.total_splat_energy_j)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_simulate_coupled_thermo_magnetic_reactor<'py>(
+    py: Python<'py>,
+    splat_delta_t_k: f64,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let free = vec![magnetics_and_metals::MagnetBody3D {
+        id: 0,
+        pos: [0.1, 0.0, 0.0],
+        vel: [0.0, 0.0, 0.0],
+        moment: [0.0, 100.0, 0.0],
+        mass: 0.5,
+        fixed_to_cylinder: false,
+        sigma_par: 0.08,
+        sigma_perp: 0.04,
+    }];
+    let field = magnetics_and_metals::ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+        1.0, 0.8, 2, 8, 1, 5000.0, free,
+    );
+    let target_pos = field.bodies[0].pos;
+    let mat = welding_3d::WeldMaterialProps::d_vitrimer_cermet();
+    let rho_cv = mat.density_kg_m3 * mat.specific_heat_j_kg_k;
+    let sig0 = 0.015_f64;
+    let norm_vol = (2.0 * std::f64::consts::PI).powf(1.5) * sig0.powi(3);
+    let mut sim = welding_3d::CoupledThermoMagneticReactorSim::new(
+        field,
+        vec![welding_3d::ThermalGaussianSplat3D {
+            pos: target_pos,
+            sigma0: [sig0, sig0, sig0],
+            thermal_energy_j: splat_delta_t_k * rho_cv * norm_vol,
+            injection_time_s: 0.0,
+        }],
+        mat,
+        welding_3d::WeldHeatModel::HyperbolicCattaneoGddfTem,
+        300.0,
+        [0.0, 0.0, 3.0],
+    );
+    let mut rep = sim.step_coupled(0.01, 0.01, 5.0);
+    for _ in 1..steps.max(1) {
+        rep = sim.step_coupled(0.01, 0.01, 5.0);
+    }
+    let d = PyDict::new(py);
+    d.set_item("sim_time_s", rep.sim_time_s)?;
+    d.set_item("max_magnet_temp_k", rep.max_magnet_temp_k)?;
+    d.set_item("vitrimer_unlocked_count", rep.vitrimer_unlocked_count)?;
+    d.set_item("decomposed_magnet_count", rep.decomposed_magnet_count)?;
+    d.set_item("center_b_tesla", rep.center_b_tesla)?;
+    d.set_item("total_magnetic_moment_sum", rep.total_magnetic_moment_sum)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_simulate_wakefield_reactor<'py>(
+    py: Python<'py>,
+    ne_cm3: f64,
+    a0: f64,
+    lambda_laser_um: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = wakefield_reactor::simulate_wakefield_reactor_audit(ne_cm3, a0, lambda_laser_um);
+    let d = PyDict::new(py);
+    d.set_item("tajima_dawson_e0_gv_m", rep.tajima_dawson_e0_gv_m)?;
+    d.set_item("lu_blowout_radius_um", rep.lu_blowout_radius_um)?;
+    d.set_item("esarey_dephasing_length_mm", rep.esarey_dephasing_length_mm)?;
+    d.set_item("rk4_peak_wake_e_over_e0", rep.rk4_peak_wake_e_over_e0)?;
+    d.set_item("boris_pure_b_gamma_drift", rep.boris_pure_b_gamma_drift)?;
+    d.set_item("plucker_self_side", rep.plucker_self_side)?;
+    d.set_item("plucker_skew_closest_approach_m", rep.plucker_skew_closest_approach_m)?;
+    d.set_item("splat_overlap_integral", rep.splat_overlap_integral)?;
+    d.set_item("splat_collision_detected", rep.splat_collision_detected)?;
+    d.set_item("wall_plug_efficiency", rep.wall_plug_efficiency)?;
+    d.set_item("all_six_wkf_passed", rep.all_six_wkf_passed)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_nonthermal_pb11_efficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = wakefield_reactor::audit_nonthermal_pb11_efficiency_levers();
+    let d = PyDict::new(py);
+    d.set_item("z_eff_equimolar", rep.z_eff_equimolar)?;
+    d.set_item("z_eff_proton_rich_020", rep.z_eff_proton_rich_020)?;
+    d.set_item("ne_sq_reduction_factor", rep.ne_sq_reduction_factor)?;
+    d.set_item("alpha_channeling_gain_30pct", rep.alpha_channeling_gain_30pct)?;
+    d.set_item("q_req_steam_35pct", rep.q_req_steam_35pct)?;
+    d.set_item("q_req_cascaded_8635pct", rep.q_req_cascaded_8635pct)?;
+    d.set_item("q_req_reduction_ratio", rep.q_req_reduction_ratio)?;
+    d.set_item("rider_drag_ratio_50kev_vs_10kev", rep.rider_drag_ratio_50kev_vs_10kev)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_run_wakefield_reactor_3d_sim<'py>(
+    py: Python<'py>,
+    cylinder_radius_m: f64,
+    ne_cm3: f64,
+    e_wake_z_v_m: f64,
+    n_particles: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let mut sim = wakefield_reactor::WakefieldReactorSim3D::new(
+        cylinder_radius_m,
+        ne_cm3,
+        e_wake_z_v_m,
+        n_particles,
+    );
+    for s in 0..steps {
+        sim.step(1e-11, (s as f64) * 1e-11);
+    }
+    let d = PyDict::new(py);
+    d.set_item("n_particles", sim.particles.len())?;
+    d.set_item("wall_hits", sim.wall_hits)?;
+    d.set_item("wall_thermal_splats", sim.wall_thermal_splats.len())?;
+    d.set_item("cumulative_pb11_yield_proxy", sim.cumulative_pb11_yield_proxy)?;
+    d.set_item("cumulative_betatron_power_w", sim.cumulative_betatron_power_w)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_run_fusion_reactor_3d_sim<'py>(
+    py: Python<'py>,
+    topology: &str,
+    fuel_mode: &str,
+    r_wall_m: f64,
+    l_wall_m: f64,
+    b0_t: f64,
+    n_ions: usize,
+    n_neutrons: usize,
+    steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let topo = match topology.to_ascii_lowercase().as_str() {
+        "frc" | "frc-cylinder" => fusion_reactor_3d::FusionReactorTopology::FrcCylinder,
+        "tokamak" | "tokamak-torus" => fusion_reactor_3d::FusionReactorTopology::TokamakTorus,
+        "mirror" | "magnetic-mirror" => fusion_reactor_3d::FusionReactorTopology::MagneticMirror,
+        _ => {
+            return Err(PyValueError::new_err(format!(
+                "unknown topology '{topology}': expected frc, tokamak, or mirror"
+            )));
+        }
+    };
+    let fuel = match fuel_mode.to_ascii_lowercase().as_str() {
+        "dt" | "d-t" => fusion_reactor_3d::FusionFuelMode::DT,
+        "dhe3" | "d-he3" => fusion_reactor_3d::FusionFuelMode::DHe3,
+        "pb11" | "p-b11" => fusion_reactor_3d::FusionFuelMode::PB11,
+        "catd" | "cat-d" => fusion_reactor_3d::FusionFuelMode::CatD,
+        _ => {
+            return Err(PyValueError::new_err(format!(
+                "unknown fuel_mode '{fuel_mode}': expected D-T, D-He3, p-B11, or Cat-D"
+            )));
+        }
+    };
+    let mut sim = fusion_reactor_3d::FusionReactorSim3D::new(
+        topo, fuel, r_wall_m, l_wall_m, b0_t, n_ions, n_neutrons,
+    );
+    for s in 0..steps {
+        sim.step(1.0e-9, (s as f64) * 1.0e-9);
+    }
+    let rep = sim.report();
+    let d = PyDict::new(py);
+    d.set_item("topology", rep.topology)?;
+    d.set_item("fuel_mode", rep.fuel_mode)?;
+    d.set_item("steps_completed", rep.steps_completed)?;
+    d.set_item("confined_particles", rep.confined_particles)?;
+    d.set_item("wall_hits", rep.wall_hits)?;
+    d.set_item("plasmoid_overlap_integral", rep.plasmoid_overlap_integral)?;
+    d.set_item("fusion_power_mw", rep.fusion_power_mw)?;
+    d.set_item("neutron_wall_loading_mw_m2", rep.neutron_wall_loading_mw_m2)?;
+    d.set_item("net_electric_mw", rep.net_electric_mw)?;
+    d.set_item("q_engineering", rep.q_engineering)?;
+    d.set_item("zone1_tritium_bred_count", rep.zone1_tritium_bred_count)?;
+    d.set_item("zone2_b10_shielded_count", rep.zone2_b10_shielded_count)?;
+    d.set_item("wall_thermal_splat_count", rep.wall_thermal_splat_count)?;
+    d.set_item("hills_vortex_field_reversal_err", rep.hills_vortex_field_reversal_err)?;
+    d.set_item("gamow_subbarrier_osmotic_speed_m_s", rep.gamow_subbarrier_osmotic_speed_m_s)?;
+    d.set_item("spin_polarized_plucker_compression", rep.spin_polarized_plucker_compression)?;
+    d.set_item("kahler_regularized_trough_vel_m_s", rep.kahler_regularized_trough_vel_m_s)?;
+    d.set_item("usda_scene", rep.usda_scene)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_quantum_trajectories_fusion_wakefield<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let a = fusion_reactor_3d::audit_quantum_trajectories_fusion_wakefield();
+    let d = PyDict::new(py);
+    d.set_item("qtf01_gamow_osmotic_speed_m_s", a.qtf01_gamow_osmotic_speed_m_s)?;
+    d.set_item("qtf01_mirror_speed_identity_err", a.qtf01_mirror_speed_identity_err)?;
+    d.set_item("qtf02_homodyne_equator_kick_at_pi_2", a.qtf02_homodyne_equator_kick_at_pi_2)?;
+    d.set_item("qtf02_homodyne_meridian_drift_z", a.qtf02_homodyne_meridian_drift_z)?;
+    d.set_item("qtf02_plucker_compression_4_2", a.qtf02_plucker_compression_4_2)?;
+    d.set_item("qtf03_kahler_reg_vel_bounded", a.qtf03_kahler_reg_vel_bounded)?;
+    d.set_item("qtf03_three_channel_speed_sq", a.qtf03_three_channel_speed_sq)?;
+    d.set_item("qtf04_enz_rise_compression", a.qtf04_enz_rise_compression)?;
+    d.set_item("all_four_qtf_passed", a.all_four_qtf_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_triple_schubert_and_g_shp_osid<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = wakefield_reactor::audit_triple_schubert_and_g_shp_osid();
+    let d = PyDict::new(py);
+    d.set_item("fusion_9ch_closure_err", r.fusion_9ch_closure_err)?;
+    d.set_item("wakefield_9ch_closure_err", r.wakefield_9ch_closure_err)?;
+    d.set_item("n4_kdv_kp2_residual", r.n4_kdv_kp2_residual)?;
+    d.set_item("n5_kdv_kp2_residual", r.n5_kdv_kp2_residual)?;
+    d.set_item("gr36_web_kp2_residual", r.gr36_web_kp2_residual)?;
+    d.set_item("verlet_peak_e", r.verlet_peak_e)?;
+    d.set_item("verlet_hamiltonian_drift", r.verlet_hamiltonian_drift)?;
+    d.set_item("rk4_over_verlet_eval_ratio", r.rk4_over_verlet_eval_ratio)?;
+    d.set_item("verlet_longtime_h_drift_same_budget", r.verlet_longtime_h_drift_same_budget)?;
+    d.set_item("rk4_longtime_h_drift_same_budget", r.rk4_longtime_h_drift_same_budget)?;
+    d.set_item("qci_osid_kp2_recovery_err", r.qci_osid_kp2_recovery_err)?;
+    d.set_item("qci_osid_nonlinear_kp2_recovery_err", r.qci_osid_nonlinear_kp2_recovery_err)?;
+    d.set_item("lehmer_mpemba_step_gain", r.lehmer_mpemba_step_gain)?;
+    d.set_item("all_checks_passed", r.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
+    let d = PyDict::new(py);
+    d.set_item("gr24_collision_peak_u", rep.gr24_collision_peak_u)?;
+    d.set_item("gr24_kp2_residual", rep.gr24_kp2_residual)?;
+    d.set_item("gr24_klein_residual", rep.gr24_klein_residual)?;
+    d.set_item("kdv3_train_u", rep.kdv3_train_u)?;
+    d.set_item("kdv3_kp2_residual", rep.kdv3_kp2_residual)?;
+    d.set_item("gr25_web_kp2_residual", rep.gr25_web_kp2_residual)?;
+    d.set_item("akns_bright_nls_residual", rep.akns_bright_nls_residual)?;
+    d.set_item("akns_dark_gpe_residual", rep.akns_dark_gpe_residual)?;
+    d.set_item("qfim_total_six_channel", rep.qfim_total_six_channel)?;
+    d.set_item("qfim_identity_residual", rep.qfim_identity_residual)?;
+    d.set_item("qcrb_variance_floor_100shots", rep.qcrb_variance_floor_100shots)?;
+    d.set_item(
+        "pb11_nonthermal_brem_suppression",
+        rep.pb11_nonthermal_brem_suppression,
+    )?;
+    Ok(d)
 }
 
 #[cfg(feature = "python")]
@@ -2856,6 +3429,30 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_yang_mills_higgs_cpt, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nuclear_fusion, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_extended_fusion_levers, m)?)?;
+    m.add_function(wrap_pyfunction!(py_discover_and_score_fusion_loops, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_cascaded_recovery_loop, m)?)?;
+    m.add_function(wrap_pyfunction!(py_evaluate_fusion_literature_check_figures, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_magnetics_and_metals, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_magnetics_dft_gddf_tem_qci_gxc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_reactor_cylinder_magnets_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_magnetics_maxwell_twistor_photoelectric,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_welding_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_coupled_thermo_magnetic_reactor,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_simulate_wakefield_reactor, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nonthermal_pb11_efficiency, m)?)?;
+    m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
+    m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_qci_one_shot_sysid_literature_benchmarks,
@@ -2956,6 +3553,14 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_carbon_qc_tc, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_simulate_rgo_polycbd_ptc_and_rtg_dtc,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_simulate_lhat_v2_and_qci_ncm_mbr,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_fresnel_kirchhoff_huygens_steiner,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_boffetta_osborne_zs_extract, m)?)?;

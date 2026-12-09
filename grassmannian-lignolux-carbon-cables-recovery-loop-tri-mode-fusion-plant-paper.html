@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, Lignolux 602 Split-Bus Recovery Loops, and Integrated Tri-Mode \(^6\mathrm{Li}\)–\(^{10}\mathrm{B}\)–\(^{11}\mathrm{B}\)–VA-CNT Fusion Plant Architecture &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Research &amp; Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, &amp; Fusion Plant Electrical Components" href="metals-magnets-laser-domains-halbach-fusion-electronics-plan.html" />
+    <link rel="prev" title="Hybrid \(^6\mathrm{Li}\)–\(^{10}\mathrm{B}\)–\(^{11}\mathrm{B}\)–VA-CNT Solid-State Tritium Breeder, Betavoltaic &amp; OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture" href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-uawpkaylElTB3CX+HycWCeUh/WlV9loYCNkcucvenZb4lSqTXg6RhVK7i1v4DS1B"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-7kv9rbsYNPe66a565R1C0iTc7aHDk0NcJpW4iwTFtdb8aKFsh/Qtdd3Gem+81nBj"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Split-Bus Recovery Loops, and Integrated Tri-Mode <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Fusion Plant Architecture</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc-lignolux-602-recovery">1. Integrated Facility Architecture: From Red-Mud “Redux” to Tri-Mode FRC &amp; <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Recovery</a></li>
+<li><a class="reference internal" href="#products-processes-cabling-designs-audited-from-carbon-cables-method-vs-application-md">2. Products, Processes, &amp; Cabling Designs Audited from <code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md</span></code></a></li>
+<li><a class="reference internal" href="#cross-paper-integration-cabling-tri-mode-blanket-4-stage-split-bus-recovery">3. Cross-Paper Integration: Cabling, Tri-Mode Blanket, &amp; 4-Stage Split-Bus Recovery</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html" title="Hybrid \(^6\mathrm{Li}\)–\(^{10}\mathrm{B}\)–\(^{11}\mathrm{B}\)–VA-CNT Solid-State Tritium Breeder, Betavoltaic &amp; OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture" accesskey="P">previous </a></li>
+              <li><a href="metals-magnets-laser-domains-halbach-fusion-electronics-plan.html" title="Research &amp; Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, &amp; Fusion Plant Electrical Components" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Split-Bus Recovery Loops, and Integrated Tri-Mode <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Fusion Plant Architecture</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc-lignolux-602-recovery">1. Integrated Facility Architecture: From Red-Mud “Redux” to Tri-Mode FRC &amp; <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Recovery</a></li>
+<li><a class="reference internal" href="#products-processes-cabling-designs-audited-from-carbon-cables-method-vs-application-md">2. Products, Processes, &amp; Cabling Designs Audited from <code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md</span></code></a></li>
+<li><a class="reference internal" href="#cross-paper-integration-cabling-tri-mode-blanket-4-stage-split-bus-recovery">3. Cross-Paper Integration: Cabling, Tri-Mode Blanket, &amp; 4-Stage Split-Bus Recovery</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html"
+                          title="previous chapter">Hybrid <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Solid-State Tritium Breeder, Betavoltaic &amp; OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="metals-magnets-laser-domains-halbach-fusion-electronics-plan.html"
+                          title="next chapter">Research &amp; Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, &amp; Fusion Plant Electrical Components</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper">
+<span id="lignolux-carbon-cables-reduced-activation-fusion-conductors-lignolux-602-split-bus-recovery-loops-and-integrated-tri-mode-6-mathrm-li-10-mathrm-b-11-mathrm-b-va-cnt-fusion-plant-architecture"></span><span id="lignolux-carbon-cables-reduced-activation-fusion-conductors-lignolux-602-split-bus-recovery-loops-and-integrated-tri-mode-va-cnt-fusion-plant-architecture"></span><h1>Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Split-Bus Recovery Loops, and Integrated Tri-Mode <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Fusion Plant Architecture<a class="headerlink" href="#grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Applied Physics (<code class="docutils literal notranslate"><span class="pre">physics.app-ph</span></code>); Plasma Physics (<code class="docutils literal notranslate"><span class="pre">physics.plasm-ph</span></code>); Materials Science (<code class="docutils literal notranslate"><span class="pre">cond-mat.mtrl-sci</span></code>); Logic &amp; Formal Verification (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Status &amp; Scope Declaration:</strong></p>
+<ul>
+<li><p><strong>Verified Mathematical &amp; Computational Core (<code class="docutils literal notranslate"><span class="pre">Signals.NuclearFusion</span></code>, Rust/PyO3, SymPy, 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>):</strong> Backed by zero-<code class="docutils literal notranslate"><span class="pre">sorry</span></code> Lean 4 proofs in <a class="reference download internal" download="" href="_downloads/e063011ace25db9aaa6156d62b4bbc39/NuclearFusion.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/NuclearFusion.lean</span></code></a> (<code class="docutils literal notranslate"><span class="pre">3,869</span></code> Lake jobs), <code class="docutils literal notranslate"><span class="pre">11/11</span></code> Rust unit tests in <a class="reference download internal" download="" href="_downloads/b1fefbfddd18850b9e6aeba65b75d5bc/nuclear_fusion.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/nuclear_fusion.rs</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">12/12</span></code> symbolic SymPy proofs + <code class="docutils literal notranslate"><span class="pre">FCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">FCR-10</span></code> in <a class="reference download internal" download="" href="_downloads/c4b7287e33221b30f4a9e602810515ba/nuclear_fusion.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/nuclear_fusion.py</span></code></a> / <a class="reference download internal" download="" href="_downloads/731279ca199e7d3fec2aaa17e54a3a21/test_nuclear_fusion.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_nuclear_fusion.py</span></code></a>.</p></li>
+<li><p><strong>Open Hardware, Materials, &amp; Neutronics Boundary (<code class="docutils literal notranslate"><span class="pre">Signals.Pending.AppliedFusionBreederPendingBoundary</span></code>):</strong> All uncalibrated material-process claims (V/Cr FJH cermet activation, radial vertical-graphene <span class="math notranslate nohighlight">\(k_\perp\)</span>, <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> TiC radiation-induced conductivity, bast-fiber ESR/<span class="math notranslate nohighlight">\(10^8\)</span>-cycle life, Diamond/BZO alphavoltaic radiation damage, and 3D OpenMC/MCNP TBR) remain strictly isolated in the 8-gate falsifiable boundary in <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a>.</p></li>
+</ul>
+</li>
+<li><p><strong>Primary Chat &amp; Series Provenance:</strong></p>
+<ul>
+<li><p><a class="reference download internal" download="" href="_downloads/04dbfa6828e73b04379030b0fe3ca06a/Carbon%20Cables_%20Method%20vs.%20Application%20.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md</span></code></a> (lines 190–614, 805–1145, 1675–2024, 5395–5444, 5955–6015: Claims <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">001</span></code>–<code class="docutils literal notranslate"><span class="pre">028</span></code> / <code class="docutils literal notranslate"><span class="pre">101</span></code>–<code class="docutils literal notranslate"><span class="pre">605</span></code>, Zebra-Ribbon Litz conductors, V/Cr reduced-activation cermet, vascular cooling, <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Inductive Recovery Loop, and <code class="docutils literal notranslate"><span class="pre">504/603</span></code> Factory-as-a-Battery DC link) <span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id694" title="Wesley Turner and Google Gemini. Carbon cables: method vs. application. AI chat log, 2026. Source: data/chats/Carbon Cables_ Method vs. Application .md, lines 190–614, 805–1145, 1675–2024, 5395–5444, and 5955–6015.">Turner and Gemini, 2026</a>]</span>.</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/2ec7f638a63bc937595449eb33ed8ea2/Lignolux%20Enhances%20Fusion%20Production%20Design%20.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Lignolux</span> <span class="pre">Enhances</span> <span class="pre">Fusion</span> <span class="pre">Production</span> <span class="pre">Design</span> <span class="pre">.md</span></code></a> (lines 3523–3965, 4135–4285) <span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id692" title="Wesley Turner and Google Gemini. Lignolux enhances fusion production design. AI chat log, 2026. Source: data/chats/Lignolux Enhances Fusion Production Design .md, lines 3523–3965 and 4135–4285.">Turner and Gemini, 2026</a>]</span> and <a class="reference download internal" download="" href="_downloads/3511df1bbf412e3510579cf20c9d47aa/Argon-Plasma-Wave-Energy.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Argon-Plasma-Wave-Energy.md</span></code></a> (lines 1111–1340) <span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id693" title="Wesley Turner and Google Gemini. Argon plasma wave energy. AI chat log, 2026. Source: data/chats/Argon-Plasma-Wave-Energy.md, lines 1111–1340.">Turner and Gemini, 2026</a>]</span>.</p></li>
+<li><p><strong>Companion Documents in This Four-Paper Series:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="standard-model-applied-frc-fusion-breeder-research-plan.html"><span class="std std-doc">Research Plan</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-standard-model-nuclear-fusion-mechanics-paper.html"><span class="std std-doc">Paper 1: Standard Model Foundations, Ten + Extended Fusion Fuel Cycles, &amp; <code class="docutils literal notranslate"><span class="pre">FCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">FCR-10</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-frc-plasma-fusion-scattering-qci-paper.html"><span class="std std-doc">Paper 2: Applied FRC Fusion, Sato KP-II Solitons, Plücker Advantages, &amp; 4-Stage Cascaded Recovery</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html"><span class="std std-doc">Paper 3: Redesigned Three-Zone Tri-Mode <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Breeder &amp; 18-Loop EFM Table</span></a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Commercial Field-Reversed Configuration (FRC) fusion power plants face an interconnected electrical, materials, and supply-chain bottleneck: high-<span class="math notranslate nohighlight">\(dB/dt\)</span> pulsed compression coils suffer <span class="math notranslate nohighlight">\(&gt;10\text{ kHz}\)</span> skin-effect losses, <span class="math notranslate nohighlight">\(14.1\text{ MeV}\)</span> neutron radioactivation, and extreme copper tonnage requirements, while pulsed grid delivery requires low-mass energy buffering and closed-loop tritium/thermal management. We synthesize the complete <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">001</span></code>–<code class="docutils literal notranslate"><span class="pre">028</span></code> / <code class="docutils literal notranslate"><span class="pre">101</span></code>–<code class="docutils literal notranslate"><span class="pre">605</span></code> carbon-cabling, reduced-activation conductor, and <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> inductive recovery-loop portfolio from <span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id694" title="Wesley Turner and Google Gemini. Carbon cables: method vs. application. AI chat log, 2026. Source: data/chats/Carbon Cables_ Method vs. Application .md, lines 190–614, 805–1145, 1675–2024, 5395–5444, and 5955–6015.">Turner and Gemini, 2026</a>]</span> directly into our verified four-paper fusion architecture—connecting the Red-Mud “Redux” HPR/FJH refinery, <strong>Zebra-Ribbon Litz-effect conductors</strong> (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">006</span></code>), <strong>Vanadium/Chromium reduced-activation cermet skins</strong> (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">021</span></code>), <strong>radial vertical-graphene &amp; vascular hollow-core cooling</strong> (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">008</span></code>, <code class="docutils literal notranslate"><span class="pre">017/301</span></code>), <strong><span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span> Neutron Phage &amp; <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> polymer-free TiC armor</strong> (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">020</span></code>, <code class="docutils literal notranslate"><span class="pre">022/023</span></code>), and <strong>bast-fiber structural supercapacitors</strong> (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">024</span></code>–<code class="docutils literal notranslate"><span class="pre">026</span></code>, <code class="docutils literal notranslate"><span class="pre">501</span></code>–<code class="docutils literal notranslate"><span class="pre">503</span></code>) with our <strong>Three-Zone Tri-Mode <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>–<span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>–<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span>–VA-CNT Breeder</strong> (<a class="reference internal" href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html"><span class="std std-doc">Paper 3</span></a>) and our <strong>4-Stage Split-Bus Cascaded Recovery Loop</strong> (<span class="math notranslate nohighlight">\(93.565\%\)</span> gross / <span class="math notranslate nohighlight">\(86.35\%\)</span> grid-net AC and <span class="math notranslate nohighlight">\(12.88\times\)</span> lighter <span class="math notranslate nohighlight">\(1.003\text{ F} / 697\text{ kg}\)</span> wide-swing OmniKinetic buffering in <a class="reference internal" href="grassmannian-frc-plasma-fusion-scattering-qci-paper.html"><span class="std std-doc">Paper 2</span></a>).</p>
+</section>
+<hr class="docutils" />
+<section id="integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc-lignolux-602-recovery">
+<span id="1-integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc--lignolux-602-recovery"></span><h2>1. Integrated Facility Architecture: From Red-Mud “Redux” to Tri-Mode FRC &amp; <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Recovery<a class="headerlink" href="#integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc-lignolux-602-recovery" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    RM[&quot;Red-Mud 'Redux' Refinery (Lignolux 001-005, 601)&lt;br/&gt;HPR + Flash Joule Heating (FJH)&lt;br/&gt;-&gt; Al-Sc Core | V/Cr &amp; Fe16N2 | TiC Ceramic&quot;] --&gt; CAB[&quot;Pulsed FRC Cabling Stack&lt;br/&gt;• Zebra-Ribbon Litz (006): eliminates &gt;10 kHz skin effect&lt;br/&gt;• Mode A D-T: V/Cr Low-Activation Skin (021) + TiC &gt;400C (022)&lt;br/&gt;• Mode B/C: Radial Vertical Graphene (008) + Vascular sCO2 (017)&quot;]
+    CAB --&gt; FRC[&quot;High-Beta FRC Core (Paper 2)&lt;br/&gt;&lt;beta&gt; = 1 - x_s^2/2 = 0.875 | Sato KP-II Webs&lt;br/&gt;18 EFM Loops (Paper 1 &amp; 3)&quot;]
+    FRC --&gt;|&quot;14.1 / 2.45 MeV n&lt;br/&gt;or Bremsstrahlung&quot;| BKT[&quot;Three-Zone Tri-Mode VA-CNT Blanket (Paper 3)&lt;br/&gt;• Zone 0: Swappable (n,2n) / 11B Moderator / X-ray Armor&lt;br/&gt;• Zone 1: 90% 6Li + 11B + VA-CNT (TBR=1.150, 2.95x Mode B gain)&lt;br/&gt;• Zone 2: 10B 'Neutron Phage' (020) + D-Vitrimer (det M &gt; 0)&quot;]
+    FRC --&gt;|&quot;Pulsed AC (258.4 MW)&lt;br/&gt;+ Residual Ions (45.6 MW)&quot;| REC[&quot;Lignolux 602 4-Stage Split-Bus Recovery (Paper 2 Sec. 2.3)&lt;br/&gt;• Stage 1: Halbach/Cermet-Z AC -&gt; IGBT Rectifier&lt;br/&gt;• Stage 2: Diamond/BZO Alphavoltaics (10.03 MW DC)&lt;br/&gt;• Stage 3: 20 bar sCO2 Brayton (16.01 MW AC, &lt;60.75% Carnot)&lt;br/&gt;• Grid-Net: 262.51 MW (86.35%) | Gross: 284.44 MW (93.565%)&quot;]
+    REC &lt;--&gt;|&quot;30% Swing Buck-Boost&lt;br/&gt;12.88x Mass Reduction&quot;| BATT[&quot;Bast-Fiber Structural Supercapacitors (024-026, 501-503)&lt;br/&gt;1.003 F / 697 kg OmniKinetic Al3+ Bank&lt;br/&gt;Shared 504/603 Facility DC Link (FJH + FRC)&quot;]
+    BKT --&gt;|&quot;20 bar sCO2 + Betavoltaic / 3He&quot;| REC
+    </pre></section>
+<hr class="docutils" />
+<section id="products-processes-cabling-designs-audited-from-carbon-cables-method-vs-application-md">
+<span id="2-products-processes--cabling-designs-audited-from-carbon-cables_-method-vs-application-md"></span><h2>2. Products, Processes, &amp; Cabling Designs Audited from <code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md</span></code><a class="headerlink" href="#products-processes-cabling-designs-audited-from-carbon-cables-method-vs-application-md" title="Link to this heading">¶</a></h2>
+<p>Every product and process claim from <span class="bibtex-citation" id="id5">[<a class="reference internal" href="references.html#id694" title="Wesley Turner and Google Gemini. Carbon cables: method vs. application. AI chat log, 2026. Source: data/chats/Carbon Cables_ Method vs. Application .md, lines 190–614, 805–1145, 1675–2024, 5395–5444, and 5955–6015.">Turner and Gemini, 2026</a>]</span> is classified independently with exact line provenance and explicit missing controls:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Product / Process / Claim ID</p></th>
+<th class="head"><p>Source Citation (Line Ref)</p></th>
+<th class="head"><p>Core Engineering Mechanism &amp; Fusion Advantage</p></th>
+<th class="head"><p>Evidence Status</p></th>
+<th class="head"><p>Missing Control / Next Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Zebra-Ribbon Laminated Litz Conductor (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">006</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:548-614,</span> <span class="pre">807-836,</span> <span class="pre">934,</span> <span class="pre">1044,</span> <span class="pre">5409</span></code></p></td>
+<td><p>Flat Al-Sc core + flash-induced graphene/CNT cermet skin separated by lignin-vitrimer interlayers creates a printed “Litz wire” effect, eliminating high-frequency skin-effect dead zones during sub-millisecond pulsed FRC discharges.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scholarly</span> <span class="pre">theory</span></code> (ribbon skin-depth geometry) + <code class="docutils literal notranslate"><span class="pre">proposal</span></code> (materials)</p></td>
+<td><p>High-<span class="math notranslate nohighlight">\(dI/dt\)</span> (<span class="math notranslate nohighlight">\(&gt;10\text{ kHz}\)</span>) AC resistance calorimetry &amp; winding bend-fatigue test</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Reduced-Activation Cermet Skin (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">021</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:5433</span></code></p></td>
+<td><p>Replaces Fe nanoparticles in the flash-cermet skin with <strong>Vanadium (V) or Chromium (Cr)</strong> nodules derived from red mud, suppressing long-lived <span class="math notranslate nohighlight">\(14.1\text{ MeV}\)</span> neutron radioactivation in Mode A (D–T) fusion vaults.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scholarly</span> <span class="pre">theory</span></code> (V/Cr low-activation nuclear physics) + <code class="docutils literal notranslate"><span class="pre">proposal</span></code> (FJH synthesis)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FISPACT-II</span></code> <span class="math notranslate nohighlight">\(14.1\text{ MeV}\)</span> activation &amp; hands-on dose-rate decay curve</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Radial Vertical-Graphene / BNNT Jacket (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">008</span></code>) &amp; Vascular Hollow-Core Ribbon (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">017/018/301</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:1079-1145,</span> <span class="pre">5413,</span> <span class="pre">5430-5431,</span> <span class="pre">5968</span></code></p></td>
+<td><p>Magnetically aligned radial graphene/BNNT pulls Joule heat radially out of insulated ribbons without shorting turns; extruded hollow-core Al-Sc/Ag vascular channels circulate internal <span class="math notranslate nohighlight">\(\mathrm{sCO}_2\)</span> or cryogens directly inside the conductor.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code></p></td>
+<td><p>Radial thermal conductivity <span class="math notranslate nohighlight">\(k_\perp\)</span> vs. dielectric breakdown (<span class="math notranslate nohighlight">\(&gt;10\text{ kV}\)</span>) &amp; pressure-drop test</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>“Neutron Phage” <span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span> Insulation (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">020</span></code>) &amp; Polymer-Free <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> TiC “Fusion-Magma” Armor (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">022/023</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:5432,</span> <span class="pre">5434-5435</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span>-doped outer insulation aligns strictly with our Zone 2 thermal-neutron shield (protecting coils outside Zone 1 without poisoning <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span> TBR); polymer-free carbothermic TiC + alumino-silicate shells withstand <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> first-wall/busbar heat and provide EMI armor.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(14.1\text{ MeV}\)</span> radiation-induced conductivity (RIC) &amp; <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> thermal-shock cycling</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>HTS-Composite Fusion Tape (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">016/403</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:1973,</span> <span class="pre">5429,</span> <span class="pre">5969</span></code></p></td>
+<td><p>Al-Sc structural substrate + FJH TiC diffusion barrier + YBCO layer derived from red-mud precursors for steady-state background/guide-field coils.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code></p></td>
+<td><p>Critical current <span class="math notranslate nohighlight">\(J_c(B, T)\)</span> &amp; strain tolerance under Lorentz hoop stress</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Red-Mud “Redux” HPR + FJH Multi-Stream Refinery (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">001-005,</span> <span class="pre">011,</span> <span class="pre">028/601</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:1675-2024,</span> <span class="pre">5395-5403,</span> <span class="pre">5421,</span> <span class="pre">5444,</span> <span class="pre">5993</span></code></p></td>
+<td><p>Single bauxite-residue (red mud) plasma-reduction + Flash Joule Heating stream yields Al-Sc alloy, Fe/V/Cr nodules, <span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span> magnets, TiC ceramic, and REE-scavenged alloys in-line; eliminates copper mining bottleneck.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code></p></td>
+<td><p>Mass/energy balance (kWh/kg) and trace-impurity assay for Sc/V/Cr/Fe separation</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Bast-Fiber Structural Supercapacitors (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">012,</span> <span class="pre">024-026,</span> <span class="pre">501-503</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:5423,</span> <span class="pre">5436-5440,</span> <span class="pre">5960-5975</span></code></p></td>
+<td><p>Pyrolyzed bast-fiber + hydrothermal carbon nanospheres + vitrimer solid-state electrolyte (“The Brick”) provide load-bearing millisecond pulse buffering for both FJH manufacturing and <span class="math notranslate nohighlight">\(1\text{–}10\text{ Hz}\)</span> FRC coil discharges.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code></p></td>
+<td><p>Specific energy (Wh/kg), ESR at <span class="math notranslate nohighlight">\(10\text{ kV}\)</span>, and <span class="math notranslate nohighlight">\(10^8\)</span>-cycle degradation curve</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> Inductive Recovery Loop &amp; <code class="docutils literal notranslate"><span class="pre">504/603</span></code> Factory-as-a-Battery DC Link</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:5444,</span> <span class="pre">5995-6000</span></code></p></td>
+<td><p>Facility-level inductive energy recovery circuit + shared thermal/DC structural-supercapacitor link tying pulsed plasma loads, FJH furnaces, and grid inverters together.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">proposal</span></code> (defensive publication target)</p></td>
+<td><p>Full-circuit SPICE/switching loss budget integrated with our <span class="math notranslate nohighlight">\(86.35\%\)</span> grid-net / <span class="math notranslate nohighlight">\(12.88\times\)</span> split-bus model</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Laser Shockwave Compaction (LSC) vs. Extruded A-CNT Trade-Off</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:212-336</span></code></p></td>
+<td><p>Explicitly rules out planar LSC on cylindrical wires (2D anvil/confinement mismatch &amp; CNT unzipping brittleness); confines LSC to static flat graphene ribbons and selects laminated ribbon/vascular extrusion for dynamic coil windings.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scholarly</span> <span class="pre">theory</span></code> (negative constraint)</p></td>
+<td><p>Mechanical tensile vs. conductivity coupon benchmark</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="cross-paper-integration-cabling-tri-mode-blanket-4-stage-split-bus-recovery">
+<span id="3-cross-paper-integration-cabling-tri-mode-blanket--4-stage-split-bus-recovery"></span><h2>3. Cross-Paper Integration: Cabling, Tri-Mode Blanket, &amp; 4-Stage Split-Bus Recovery<a class="headerlink" href="#cross-paper-integration-cabling-tri-mode-blanket-4-stage-split-bus-recovery" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Mode-Matched Low-Activation Cabling for the 18 Discovered EFM Fuel Loops (<a class="reference internal" href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html"><span class="std std-doc">Paper 3</span></a>, <a class="reference internal" href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html#vacnt-breeder-18-loops-table"><span class="std std-ref">2.2 Complete Table: Automatically Discovered 18 Elementary Closed Loops with Breeder-Compatibility Scores</span></a>):</strong></p>
+<ul class="simple">
+<li><p><strong>Mode A (<code class="docutils literal notranslate"><span class="pre">D-T</span> <span class="pre">+</span> <span class="pre">6Li(n,a)T</span></code>, <code class="docutils literal notranslate"><span class="pre">T-T</span> <span class="pre">+</span> <span class="pre">2*6Li(n,a)T</span></code>):</strong> Pair <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">021</span></code> (V/Cr reduced-activation cermet skin) + <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">022</span></code> (polymer-free <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> TiC insulation) + Zone 0 <span class="math notranslate nohighlight">\((n,2n)\)</span> multiplier + Zone 1 <span class="math notranslate nohighlight">\(90\%\)</span> <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span>/VA-CNT cartridge (<span class="math notranslate nohighlight">\(\mathrm{TBR} = 1.150\)</span>, <span class="math notranslate nohighlight">\(I_T = 0.092\text{ g}\)</span>) + Zone 2 <span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span> “Neutron Phage” (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">020</span></code>) outer shield (preserving Cauchy–Binet <span class="math notranslate nohighlight">\(\det M &gt; 0\)</span> selectivity).</p></li>
+<li><p><strong>Mode B (<code class="docutils literal notranslate"><span class="pre">Semi-Cat-D</span></code>: <code class="docutils literal notranslate"><span class="pre">D-He3</span> <span class="pre">+</span> <span class="pre">D-D(n)</span></code>, Rank 4, <span class="math notranslate nohighlight">\(f_n = 0.113\)</span>):</strong> Pair <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">006</span></code> Zebra-Ribbon Litz coils + <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">008</span></code>/<code class="docutils literal notranslate"><span class="pre">017</span></code> radial &amp; vascular <span class="math notranslate nohighlight">\(\mathrm{sCO}_2\)</span> cooling with Zone 1 <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span> capture of <span class="math notranslate nohighlight">\(2.45\text{ MeV}\)</span> neutrons (<strong><span class="math notranslate nohighlight">\(2.95\times\)</span> exothermic thermal gain</strong> + external <span class="math notranslate nohighlight">\(26.0\text{ mW/g}\)</span> betavoltaic / <span class="math notranslate nohighlight">\(^3\mathrm{He}\)</span> decay-bank).</p></li>
+<li><p><strong>Mode C (<code class="docutils literal notranslate"><span class="pre">D-He3</span> <span class="pre">+</span> <span class="pre">p-Li6</span></code> #1 strictly aneutronic <span class="math notranslate nohighlight">\(f_n = 0\)</span>, <code class="docutils literal notranslate"><span class="pre">p-B11</span></code>, <code class="docutils literal notranslate"><span class="pre">He3-He3</span> <span class="pre">+</span> <span class="pre">2*p-Li6</span></code>):</strong> Eliminate active tritium sweep lines; deploy <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">016/403</span></code> HTS guide-field tape + Zone 0 <span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span> X-ray armor + passive bulk-CNT/CNS <span class="math notranslate nohighlight">\(^4\mathrm{He}\)</span> shield.</p></li>
+</ul>
+</li>
+<li><p><strong>Unifying <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">602</span></code> with Our 4-Stage Split-Bus Recovery Loop (<a class="reference internal" href="grassmannian-frc-plasma-fusion-scattering-qci-paper.html"><span class="std std-doc">Paper 2</span></a>, <a class="reference internal" href="grassmannian-frc-plasma-fusion-scattering-qci-paper.html#frc-cascaded-recovery-loop"><span class="std std-ref">2.3 Optimized Four-Stage Split-Bus Cascaded Recovery Loop &amp; 12.88\times Supercapacitor Mass Reduction</span></a>):</strong></p>
+<ul class="simple">
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">501</span></code>–<code class="docutils literal notranslate"><span class="pre">503</span></code> structural bast-fiber supercapacitors as the physical form factor of the <strong><span class="math notranslate nohighlight">\(1.003\text{ F} / 697\text{ kg}\)</span> wide-swing (<span class="math notranslate nohighlight">\(30\%\)</span>) OmniKinetic buffer</strong> behind a bidirectional SiC/CNT-FET buck-boost converter cuts pulse-smoothing capacitance and mass by <strong><span class="math notranslate nohighlight">\(12.88\times\)</span></strong> over a direct <span class="math notranslate nohighlight">\(2\%\)</span>-ripple bank (<span class="math notranslate nohighlight">\(12.92\text{ F} / 8{,}972\text{ kg}\)</span>), while delivering <strong><span class="math notranslate nohighlight">\(262.51\text{ MW}\)</span> (<span class="math notranslate nohighlight">\(86.35\%\)</span> grid-net AC)</strong> from a <span class="math notranslate nohighlight">\(304\text{ MW}\)</span> charged-particle core (<span class="math notranslate nohighlight">\(93.565\%\)</span> gross stage extraction, zero double-counting, Carnot-compliant <span class="math notranslate nohighlight">\(45\% &lt; 60.75\%\)</span> <span class="math notranslate nohighlight">\(\mathrm{sCO}_2\)</span> Brayton).</p></li>
+</ul>
+</li>
+<li><p><strong>Literature Check-Figure Compliance &amp; Open Epistemic Gates (<a class="reference internal" href="grassmannian-standard-model-nuclear-fusion-mechanics-paper.html"><span class="std std-doc">Paper 1</span></a>, <a class="reference internal" href="grassmannian-standard-model-nuclear-fusion-mechanics-paper.html#fusion-literature-check-figures-table"><span class="std std-ref">6. Named Literature Check-Figure Table (FCR-01 – FCR-10) &amp; Verification Commands</span></a>):</strong></p>
+<ul class="simple">
+<li><p>All ten named literature criteria (<code class="docutils literal notranslate"><span class="pre">FCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">FCR-10</span></code>) are machine-checked in <code class="docutils literal notranslate"><span class="pre">Signals.NuclearFusion.fusion_ten_literature_check_figures_certified</span></code>, <code class="docutils literal notranslate"><span class="pre">nuclear_fusion.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">11/11</span></code> tests), and <code class="docutils literal notranslate"><span class="pre">sustainablefactory/nuclear_fusion.py</span></code> (<code class="docutils literal notranslate"><span class="pre">4/4</span></code> pytest suites, <code class="docutils literal notranslate"><span class="pre">12/12</span></code> SymPy proofs), while all eight hardware/materials/neutronics validation gates remain explicitly isolated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending.AppliedFusionBreederPendingBoundary</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html" title="Hybrid \(^6\mathrm{Li}\)–\(^{10}\mathrm{B}\)–\(^{11}\mathrm{B}\)–VA-CNT Solid-State Tritium Breeder, Betavoltaic &amp; OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture" >previous</a></li>
+        <li><a href="metals-magnets-laser-domains-halbach-fusion-electronics-plan.html" title="Research &amp; Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, &amp; Fusion Plant Electrical Components" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

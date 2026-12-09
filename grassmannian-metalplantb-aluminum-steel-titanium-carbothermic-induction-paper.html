@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and MCR-01–MCR-08 Check-Figure Validation &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Optimized Holographic &amp; Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials" href="holographic-vectorial-laser-processing-magnetics-metals-plan.html" />
+    <link rel="prev" title="Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy" href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-uawpkaylElTB3CX+HycWCeUh/WlV9loYCNkcucvenZb4lSqTXg6RhVK7i1v4DS1B"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-7kv9rbsYNPe66a565R1C0iTc7aHDk0NcJpW4iwTFtdb8aKFsh/Qtdd3Gem+81nBj"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and <code class="docutils literal notranslate"><span class="pre">MCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">MCR-08</span></code> Check-Figure Validation</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#carbon-susceptor-induction-pre-heating-three-metal-staged-architecture">1. Carbon-Susceptor Induction Pre-Heating &amp; Three-Metal Staged Architecture</a></li>
+<li><a class="reference internal" href="#physics-of-vacuum-le-chatelier-shifting-carbon-susceptor-coupling">2. Physics of Vacuum Le Chatelier Shifting &amp; Carbon-Susceptor Coupling</a></li>
+<li><a class="reference internal" href="#metalplantb-mcr-check-figures-table">3. Named Check-Figure Validation Table (<code class="docutils literal notranslate"><span class="pre">MCR-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MCR-08</span></code>) &amp; Verification Commands</a><ul>
+<li><a class="reference internal" href="#reproducible-verification-commands">3.1 Reproducible Verification Commands</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#induction-welding-material-specific-carbon-loading-schedule">4. Induction Welding &amp; Material-Specific Carbon-Loading Schedule</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html" title="Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy" accesskey="P">previous </a></li>
+              <li><a href="holographic-vectorial-laser-processing-magnetics-metals-plan.html" title="Optimized Holographic &amp; Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and <code class="docutils literal notranslate"><span class="pre">MCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">MCR-08</span></code> Check-Figure Validation</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#carbon-susceptor-induction-pre-heating-three-metal-staged-architecture">1. Carbon-Susceptor Induction Pre-Heating &amp; Three-Metal Staged Architecture</a></li>
+<li><a class="reference internal" href="#physics-of-vacuum-le-chatelier-shifting-carbon-susceptor-coupling">2. Physics of Vacuum Le Chatelier Shifting &amp; Carbon-Susceptor Coupling</a></li>
+<li><a class="reference internal" href="#metalplantb-mcr-check-figures-table">3. Named Check-Figure Validation Table (<code class="docutils literal notranslate"><span class="pre">MCR-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MCR-08</span></code>) &amp; Verification Commands</a><ul>
+<li><a class="reference internal" href="#reproducible-verification-commands">3.1 Reproducible Verification Commands</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#induction-welding-material-specific-carbon-loading-schedule">4. Induction Welding &amp; Material-Specific Carbon-Loading Schedule</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html"
+                          title="previous chapter">Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="holographic-vectorial-laser-processing-magnetics-metals-plan.html"
+                          title="next chapter">Optimized Holographic &amp; Vectorial-Polarization Laser Processing Plan for <code class="docutils literal notranslate"><span class="pre">MagneticsAndMetals</span></code> Materials</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper">
+<span id="metalplantb-carbothermic-reduction-of-aluminum-steel-and-titanium-with-pyrolyzed-lignin-carbon-susceptor-induction-pre-heating-formal-verification-and-mcr-01mcr-08-check-figure-validation"></span><h1>MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and <code class="docutils literal notranslate"><span class="pre">MCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">MCR-08</span></code> Check-Figure Validation<a class="headerlink" href="#grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Materials Science (<code class="docutils literal notranslate"><span class="pre">cond-mat.mtrl-sci</span></code>); Applied Physics (<code class="docutils literal notranslate"><span class="pre">physics.app-ph</span></code>); Logic &amp; Formal Verification (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Status &amp; Scope Declaration:</strong></p>
+<ul>
+<li><p><strong>Verified Thermodynamic &amp; Electromagnetic Core (<code class="docutils literal notranslate"><span class="pre">Signals.MagneticsAndMetals</span></code>, Rust, SymPy):</strong> Machine-checked with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code> in <a class="reference download internal" download="" href="_downloads/975032a4a5b9b02a507bc655bf153914/MagneticsAndMetals.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/MagneticsAndMetals.lean</span></code></a> (<code class="docutils literal notranslate"><span class="pre">metalplantb_al_steel_ti_carbothermic_mcr_identities</span></code>), cross-checked in <a class="reference download internal" download="" href="_downloads/a5197818bd848c04edbaf352de107239/magnetics_and_metals.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/magnetics_and_metals.rs</span></code></a> (<code class="docutils literal notranslate"><span class="pre">evaluate_metalplantb_mcr_check_figures</span></code>) and <a class="reference download internal" download="" href="_downloads/f38a53e27a1cc0ad37d7fdbb2a9b183f/magnetics_and_metals.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/magnetics_and_metals.py</span></code></a> / <a class="reference download internal" download="" href="_downloads/3badee35d230c5792eb29ec076c14146/test_magnetics_and_metals.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_magnetics_and_metals.py</span></code></a>.</p></li>
+<li><p><strong>Open Pilot &amp; Kinetics Boundary (<code class="docutils literal notranslate"><span class="pre">Signals.Pending.MagneticsAndMetalsPendingBoundary</span></code>):</strong> Pilot residence times, <span class="math notranslate nohighlight">\(\mathrm{Al}_4\mathrm{C}_3\)</span> suppression kinetics in vacuum alumina reduction, Kroll/FFC-Cambridge downstream purification of metallic Ti from <span class="math notranslate nohighlight">\(\mathrm{TiC}_x\mathrm{O}_y\)</span>, and Hadfield Mn-steel HAZ weldability remain isolated in <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a>.</p></li>
+</ul>
+</li>
+<li><p><strong>Primary Chat Provenance:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/chats/_Aluminum</span> <span class="pre">Production_</span> <span class="pre">Electrolytic</span> <span class="pre">vs.</span> <span class="pre">Plasma</span>&#160; <span class="pre">.md</span></code> (lines 13–160: Hall–Héroult <span class="math notranslate nohighlight">\(960^\circ\mathrm{C}\)</span> / <span class="math notranslate nohighlight">\(13\text{–}15\text{ kWh/kg Al}\)</span> vs. plasma/vacuum reduction &amp; cold-plasma iron reduction),</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/d1e4b183395290686198b2cc1fcd6fad/_Lignin-Biochar-for-TiO2-Carbothermic-Reduction.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/_Lignin-Biochar-for-TiO2-Carbothermic-Reduction.md</span></code></a> &amp; <a class="reference download internal" download="" href="_downloads/f3de76116665331ce1c8749ba73f8c62/pyrolyzed-lignin-for-carbothermic-reduction-of-tio2-powder.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/pyrolyzed-lignin-for-carbothermic-reduction-of-tio2-powder.md</span></code></a> (lines 13–62: <span class="math notranslate nohighlight">\(\mathrm{TiO}_2 \to \text{Magnéli} \to \mathrm{TiC}_x\mathrm{O}_y \to \mathrm{TiC}\)</span>, fixed-carbon stoichiometry, organosolv vs. Kraft ash),</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/abcfc99a8cdb13a7c158c82feec28f5c/_Metallurgical-Concepts-Reduction%2C-Steel%2C-Railroads.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/_Metallurgical-Concepts-Reduction,-Steel,-Railroads.md</span></code></a> (lines 17–90: MetalPlantB bio-reductants, Hadfield <span class="math notranslate nohighlight">\(11\text{–}14\%\text{ Mn}\)</span> steel, localized induction annealing),</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/chats/_Carbothermic</span> <span class="pre">Reduction_</span> <span class="pre">2026</span> <span class="pre">Developments</span>&#160; <span class="pre">.md</span></code> (lines 35–205: vacuum carbothermic alumina, <span class="math notranslate nohighlight">\(10\text{ t}\)</span> bauxite mass balance, <span class="math notranslate nohighlight">\(1.1\text{–}1.25\times\)</span> carbon excess, cold-plasma carbon stripping <span class="math notranslate nohighlight">\(&lt;200^\circ\mathrm{C}\)</span>),</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/04dbfa6828e73b04379030b0fe3ca06a/Carbon%20Cables_%20Method%20vs.%20Application%20.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md</span></code></a> (line 2762: inline induction pre-heater before FJH).</p></li>
+</ul>
+</li>
+<li><p><strong>Companion Documents:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="metals-magnets-laser-domains-halbach-fusion-electronics-plan.html"><span class="std std-doc">Research Plan</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper.html"><span class="std std-doc">Paper A: Red-Mud Metals &amp; Magnet Precursor Processes</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html"><span class="std std-doc">Paper B: Laser-Programmed Magnetic Domains, Halbach Arrays, &amp; Fusion Electronics</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Conventional smelting separates iron, titanium, and aluminum into energy-intensive, fossil-coke-driven silos: blast furnaces (<span class="math notranslate nohighlight">\(&gt;1500^\circ\mathrm{C}\)</span>), the Kroll titanium process, and Hall–Héroult alumina electrolysis (<span class="math notranslate nohighlight">\(13\text{–}15\text{ kWh/kg Al}\)</span> at <span class="math notranslate nohighlight">\(960^\circ\mathrm{C}\)</span>). In the <strong>MetalPlantB</strong> architecture, a single bauxite-residue (Red Mud) stream is co-blended with <strong>pyrolyzed lignin hard-carbon biochar</strong> that serves a dual physical role: <strong>(1) electromagnetic induction susceptor</strong> (lowering electrical resistivity so a <span class="math notranslate nohighlight">\(100\text{ kHz}\)</span> induction coil couples volumetrically with <span class="math notranslate nohighlight">\(\delta \approx 35.6\text{ mm}\)</span> into otherwise insulating oxides), and <strong>(2) chemical carbothermic reductant</strong>. We prove in Lean 4, Rust, and SymPy that the strict Ellingham crossover ladder <span class="math notranslate nohighlight">\(T_{\mathrm{eq}}(\mathrm{Fe}_2\mathrm{O}_3) = 908\text{ K} &lt; T_{\mathrm{eq}}(\mathrm{TiO}_2 \to \mathrm{TiC}) = 1560\text{ K} &lt; T_{\mathrm{eq}}(\mathrm{Al}_2\mathrm{O}_3) = 2318\text{ K}\)</span>—combined with dynamic vacuum CO evacuation (<span class="math notranslate nohighlight">\(P_{\mathrm{CO}} = 10^{-3}\text{ atm}\)</span> lowering alumina’s threshold by <span class="math notranslate nohighlight">\(&gt;530\text{ K}\)</span> to <span class="math notranslate nohighlight">\(1787\text{ K}\)</span>)—enables selective temperature-staged extraction of Steel/<span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span>, <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span> ceramic armor, and Aluminum, validated against eight named check figures (<code class="docutils literal notranslate"><span class="pre">MCR-01</span></code>–<code class="docutils literal notranslate"><span class="pre">MCR-08</span></code>).</p>
+</section>
+<hr class="docutils" />
+<section id="carbon-susceptor-induction-pre-heating-three-metal-staged-architecture">
+<span id="1-carbon-susceptor-induction-pre-heating--three-metal-staged-architecture"></span><h2>1. Carbon-Susceptor Induction Pre-Heating &amp; Three-Metal Staged Architecture<a class="headerlink" href="#carbon-susceptor-induction-pre-heating-three-metal-staged-architecture" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    FEED[&quot;Bauxite Residue (Red Mud)&lt;br/&gt;Fe2O3 + TiO2 + Al2O3&lt;br/&gt;+ Organosolv Pyrolyzed Lignin&lt;br/&gt;(Dual Susceptor &amp; Reductant)&quot;] --&gt; IND[&quot;100 kHz Induction Pre-Heater&lt;br/&gt;• Carbon lowers rho -&gt; delta ~ 35.6 mm&lt;br/&gt;• Volumetric heating of insulating oxides&quot;]
+    IND --&gt;|&quot;Stage 1: 800-1100 C&lt;br/&gt;(T_eq = 635 C)&quot;| FE[&quot;Iron / Steel &amp; Fe16N2 Stream&lt;br/&gt;• Hadfield Mn-Steel (11-14% Mn)&lt;br/&gt;• Cold-plasma C-strip (&lt;200 C) -&gt; Fe16N2&quot;]
+    IND --&gt;|&quot;Stage 2: 1300-1500 C&lt;br/&gt;(T_eq = 1287 C, Ar/Vac)&quot;| TI[&quot;Titanium Carbide Stream&lt;br/&gt;• TiO2 + 3C -&gt; TiC + 2CO&lt;br/&gt;• 0.602 kg biochar / kg TiO2 (75% FC)&lt;br/&gt;• Lignolux 022/023 &gt;400 C TiC Armor&quot;]
+    IND --&gt;|&quot;Stage 3: 1550-1850 C&lt;br/&gt;(Vacuum P_CO=1e-3 atm)&quot;| AL[&quot;Vacuum Carbothermic Al &amp; Slag&lt;br/&gt;• T_eq drops 2318 K -&gt; 1787 K&lt;br/&gt;• Bypasses 13-15 kWh/kg Hall-Heroult&lt;br/&gt;• Residual 3t/10t -&gt; Lignocrete Blocks&quot;]
+    </pre></section>
+<hr class="docutils" />
+<section id="physics-of-vacuum-le-chatelier-shifting-carbon-susceptor-coupling">
+<span id="2-physics-of-vacuum-le-chatelier-shifting--carbon-susceptor-coupling"></span><h2>2. Physics of Vacuum Le Chatelier Shifting &amp; Carbon-Susceptor Coupling<a class="headerlink" href="#physics-of-vacuum-le-chatelier-shifting-carbon-susceptor-coupling" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Vacuum Ellingham Reduction Shift (<code class="docutils literal notranslate"><span class="pre">MCR-02</span></code>):</strong>
+In <code class="docutils literal notranslate"><span class="pre">Signals.MagneticsAndMetals.metalplantb_al_steel_ti_carbothermic_mcr_identities</span></code>, we prove that for any carbothermic reduction releasing <span class="math notranslate nohighlight">\(n_{\mathrm{CO}}\)</span> moles of <span class="math notranslate nohighlight">\(\mathrm{CO}\)</span> gas, lowering partial pressure <span class="math notranslate nohighlight">\(0 &lt; P_{\mathrm{CO}} &lt; P_0\)</span> strictly reduces the thermodynamic crossover temperature:</p>
+<div class="math notranslate nohighlight">
+\[   T_{\mathrm{eq}}(P_{\mathrm{CO}}) = \frac{\Delta H}{\Delta S - n_{\mathrm{CO}} R \ln(P_{\mathrm{CO}} / P_0)} &lt; \frac{\Delta H}{\Delta S} = T_{\mathrm{eq}}(P_0)\]</div>
+<p>For alumina (<span class="math notranslate nohighlight">\(\mathrm{Al}_2\mathrm{O}_3 + 3\mathrm{C} \to 2\mathrm{Al} + 3\mathrm{CO}\)</span>, <span class="math notranslate nohighlight">\(\Delta H = 1344.2\text{ kJ/mol}\)</span>, <span class="math notranslate nohighlight">\(\Delta S = 0.580\text{ kJ/(mol}\cdot\text{K)}\)</span>), evacuating <span class="math notranslate nohighlight">\(P_{\mathrm{CO}}\)</span> from <span class="math notranslate nohighlight">\(1\text{ atm}\)</span> to <span class="math notranslate nohighlight">\(10^{-3}\text{ atm}\)</span> drops <span class="math notranslate nohighlight">\(T_{\mathrm{eq}}\)</span> from <span class="math notranslate nohighlight">\(2317.6\text{ K}\)</span> (<span class="math notranslate nohighlight">\(2044^\circ\mathrm{C}\)</span>) down to <strong><span class="math notranslate nohighlight">\(1786.9\text{ K}\)</span> (<span class="math notranslate nohighlight">\(1514^\circ\mathrm{C}\)</span>)</strong>—a <span class="math notranslate nohighlight">\(530.7\text{ K}\)</span> reduction.</p>
+</li>
+<li><p><strong>Dual-Role Carbon-Susceptor Induction Pre-Heating (<code class="docutils literal notranslate"><span class="pre">MCR-03</span></code>):</strong>
+Because raw <span class="math notranslate nohighlight">\(\mathrm{Fe}_2\mathrm{O}_3\)</span>, <span class="math notranslate nohighlight">\(\mathrm{TiO}_2\)</span>, and <span class="math notranslate nohighlight">\(\mathrm{Al}_2\mathrm{O}_3\)</span> are insulating (<span class="math notranslate nohighlight">\(\delta &gt; 10\text{ m}\)</span> at <span class="math notranslate nohighlight">\(100\text{ kHz}\)</span>), blending organosolv pyrolyzed lignin biochar (<span class="math notranslate nohighlight">\(\rho_C \approx 5\times 10^{-4}\,\Omega\cdot\text{m}\)</span>) reduces the skin depth to <strong><span class="math notranslate nohighlight">\(\delta = 35.6\text{ mm}\)</span> at <span class="math notranslate nohighlight">\(100\text{ kHz}\)</span></strong>, matching pilot crucible radii for direct volumetric pre-heating before Flash Joule Heating (FJH) or plasma finishing.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\mathrm{TiO}_2 \to \mathrm{TiC}\)</span> vs. Metallic Ti Boundary (<code class="docutils literal notranslate"><span class="pre">MCR-06</span></code>):</strong>
+Per <code class="docutils literal notranslate"><span class="pre">_Lignin-Biochar-for-TiO2-Carbothermic-Reduction.md</span></code> (lines 20–54), carbothermic reduction of <span class="math notranslate nohighlight">\(\mathrm{TiO}_2\)</span> progresses through Magnéli sub-oxides (<span class="math notranslate nohighlight">\(\mathrm{Ti}_n\mathrm{O}_{2n-1}\)</span>) to <span class="math notranslate nohighlight">\(\mathrm{TiC}_x\mathrm{O}_y\)</span> and <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span> (<span class="math notranslate nohighlight">\(\mathrm{TiO}_2 + 3\mathrm{C} \to \mathrm{TiC} + 2\mathrm{CO}\)</span>, requiring <span class="math notranslate nohighlight">\(0.4512\text{ kg C / kg }\mathrm{TiO}_2\)</span>, or <span class="math notranslate nohighlight">\(0.6016\text{ kg biochar / kg }\mathrm{TiO}_2\)</span> at <span class="math notranslate nohighlight">\(75\%\)</span> fixed carbon). Pure metallic <span class="math notranslate nohighlight">\(\mathrm{Ti}\)</span> cannot be obtained by carbothermic reduction alone due to <span class="math notranslate nohighlight">\(\mathrm{Ti\text{-}O\text{-}C}\)</span> solid-solution stability and requires downstream Kroll chlorination or FFC-Cambridge molten-salt electrolysis; however, <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span> is directly valuable as our <code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">022/023</span></code> <span class="math notranslate nohighlight">\(&gt;400^\circ\mathrm{C}\)</span> fusion insulation, EMI armor, and <strong><span class="math notranslate nohighlight">\(1.48\times\)</span> <code class="docutils literal notranslate"><span class="pre">G-TBC</span></code> thermal-conductance bridge</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.DFT.gtbcCuTiCDiamondRatio</span></code>, integrated in Section 4 of <a class="reference internal" href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html"><span class="std std-doc">Paper B</span></a> alongside <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> SIE barrier restoration and <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> hyperbolic thermo-electro-magnetics).</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="metalplantb-mcr-check-figures-table">
+<span id="named-check-figure-validation-table-mcr-01-mcr-08-verification-commands"></span><span id="3-named-check-figure-validation-table-mcr-01--mcr-08--verification-commands"></span><h2>3. Named Check-Figure Validation Table (<code class="docutils literal notranslate"><span class="pre">MCR-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MCR-08</span></code>) &amp; Verification Commands<a class="headerlink" href="#metalplantb-mcr-check-figures-table" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check ID</p></th>
+<th class="head"><p>Named Criterion</p></th>
+<th class="head"><p>Source / Reference</p></th>
+<th class="head"><p>Computed Value</p></th>
+<th class="head"><p>Target / Bound</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-01</span></code></strong></p></td>
+<td><p>Selective 3-Metal Ellingham Ladder (<span class="math notranslate nohighlight">\(\mathrm{Fe} &lt; \mathrm{TiC} &lt; \mathrm{Al}\)</span>)</p></td>
+<td><p>NIST-JANAF; MetalPlantB Bauxite Temps</p></td>
+<td><p><span class="math notranslate nohighlight">\(908.0 &lt; 1559.8 &lt; 2317.6\text{ K}\)</span></p></td>
+<td><p>Strict ordering, <span class="math notranslate nohighlight">\(T_{\mathrm{Fe}} \approx 908\text{ K}\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-02</span></code></strong></p></td>
+<td><p>Vacuum <span class="math notranslate nohighlight">\(\mathrm{Al}_2\mathrm{O}_3\)</span> Carbothermic Shift (<span class="math notranslate nohighlight">\(P_{\mathrm{CO}} = 10^{-3}\text{ atm}\)</span>)</p></td>
+<td><p>Le Chatelier; <code class="docutils literal notranslate"><span class="pre">_Carbothermic</span> <span class="pre">Reduction_</span> <span class="pre">2026:35</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(1786.9\text{ K}\)</span> (<span class="math notranslate nohighlight">\(-530.7\text{ K}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(1700 &lt; T_{\mathrm{vac}} &lt; T_{1\mathrm{atm}} - 400\text{ K}\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-03</span></code></strong></p></td>
+<td><p>Lignin Carbon-Susceptor Induction Skin Depth (<span class="math notranslate nohighlight">\(100\text{ kHz}\)</span>)</p></td>
+<td><p>Electromagnetic induction; <code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables:2762</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(35.59\text{ mm}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(20\text{ mm} &lt; \delta &lt; 50\text{ mm}\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-04</span></code></strong></p></td>
+<td><p>Hall–Héroult Thermodynamic Floor vs. Industrial <span class="math notranslate nohighlight">\(13\text{–}15\text{ kWh/kg}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_Aluminum</span> <span class="pre">Production_:73</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(6.34 / 14 = 45.3\%\)</span> eff.</p></td>
+<td><p><span class="math notranslate nohighlight">\(6.34 &lt; 13\text{ kWh/kg}\)</span> (<span class="math notranslate nohighlight">\(&lt; 50\%\)</span> eff.)</p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-05</span></code></strong></p></td>
+<td><p>MetalPlantB <span class="math notranslate nohighlight">\(800^\circ\mathrm{C}\)</span> Fe Spontaneity &amp; Hadfield Mn-Steel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_Metallurgical-Concepts:29</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta G(800^\circ\mathrm{C}) = -89.6\text{ kJ/mol}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta G &lt; -80\text{ kJ/mol}\)</span>; <span class="math notranslate nohighlight">\(11\text{–}14\%\text{ Mn}\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-06</span></code></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{TiO}_2 + 3\mathrm{C} \to \mathrm{TiC} + 2\mathrm{CO}\)</span> Fixed-Carbon Ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_Lignin-Biochar-for-TiO2:47-49</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.4512 \to 0.6016\text{ kg/kg}\)</span> (<span class="math notranslate nohighlight">\(75\%\)</span> FC)</p></td>
+<td><p><span class="math notranslate nohighlight">\(r_{\mathrm{biochar}} &gt; r_{\mathrm{stoich}} = 0.4512\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-07</span></code></strong></p></td>
+<td><p>Cold-Plasma C-Stripping Below <span class="math notranslate nohighlight">\(200^\circ\mathrm{C}\)</span> <span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span> Ceiling</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_Carbothermic</span> <span class="pre">Reduction_</span> <span class="pre">2026:167-182</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(185^\circ\mathrm{C}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(T_{\mathrm{plasma,gas}} &lt; 200^\circ\mathrm{C}\)</span></p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MCR-08</span></code></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(10\text{ t}\)</span> Bauxite Carbon Excess (<span class="math notranslate nohighlight">\(1.15\times\)</span>) &amp; <span class="math notranslate nohighlight">\(3\text{ t}\)</span> Lignocrete</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_Carbothermic</span> <span class="pre">Reduction_</span> <span class="pre">2026:125-150</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(518.65\text{ kg C}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(500 &lt; m_C &lt; 570\text{ kg}\)</span> (<span class="math notranslate nohighlight">\(1.1\text{–}1.25\times\)</span>)</p></td>
+<td><p><strong>PASS</strong></p></td>
+</tr>
+</tbody>
+</table>
+<section id="reproducible-verification-commands">
+<span id="31-reproducible-verification-commands"></span><h3>3.1 Reproducible Verification Commands<a class="headerlink" href="#reproducible-verification-commands" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 formal proofs (zero sorry, 3,870 Lake jobs)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.MagneticsAndMetals<span class="w"> </span>SignalsTests<span class="w"> </span>SignalsPendingTests
+
+<span class="c1"># 2. Rust unit tests (3 tests including MCR-01..MCR-08) &amp; PyO3 feature check</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>magnetics_and_metals
+cargo<span class="w"> </span>check<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>--features<span class="w"> </span>python
+
+<span class="c1"># 3. Python / SymPy (6 symbolic proofs) &amp; MCR-01..MCR-08 pytest suite</span>
+pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_magnetics_and_metals.py
+
+<span class="c1"># 4. Sphinx HTML build &amp; diff hygiene</span>
+make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>html<span class="w"> </span>&gt;<span class="w"> </span>.tmp/docs-html.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span><span class="w"> </span>.tmp/docs-html.log
+git<span class="w"> </span>diff<span class="w"> </span>--check
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="induction-welding-material-specific-carbon-loading-schedule">
+<span id="4-induction-welding--material-specific-carbon-loading-schedule"></span><h2>4. Induction Welding &amp; Material-Specific Carbon-Loading Schedule<a class="headerlink" href="#induction-welding-material-specific-carbon-loading-schedule" title="Link to this heading">¶</a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.MagneticsAndMetals.induction_welding_percolation_monotonicity</span></code> (Section 11), we formalize the 3D electrical percolation law <span class="math notranslate nohighlight">\(\sigma_{\mathrm{eff}}(p) = \sigma_0 (p - p_c)^t\)</span> (<span class="math notranslate nohighlight">\(p &gt; p_c\)</span>, <span class="math notranslate nohighlight">\(t \approx 2.0\)</span>) governing induction-welding susceptors in insulating matrices, paired with our chat audits (<code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables_</span> <span class="pre">Method</span> <span class="pre">vs.</span> <span class="pre">Application</span> <span class="pre">.md:2523-3040,</span> <span class="pre">4210,</span> <span class="pre">5111</span></code>; <code class="docutils literal notranslate"><span class="pre">_Induction</span> <span class="pre">Welding,</span> <span class="pre">Rail,</span> <span class="pre">Rolllercoasters</span> <span class="pre">.md:73-110</span></code>; <code class="docutils literal notranslate"><span class="pre">_Metallurgical-Concepts-Reduction,-Steel,-Railroads.md:29-36</span></code>; <code class="docutils literal notranslate"><span class="pre">Rare</span> <span class="pre">Earth-Free</span> <span class="pre">Permanent</span> <span class="pre">Magnet</span> <span class="pre">Alternatives</span> <span class="pre">.md:141-173</span></code>). Critically, <strong>optimal carbon loading is sharply material-dependent</strong>: insulating vitrimers and oxides require carbon <em>above percolation</em> to couple to the induction field, whereas metallic cores and <span class="math notranslate nohighlight">\(\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2\)</span> must strictly <strong>exclude</strong> bulk interstitial carbon to avoid brittle carbides (<span class="math notranslate nohighlight">\(\mathrm{Al}_4\mathrm{C}_3\)</span>, <span class="math notranslate nohighlight">\(\mathrm{M}_3\mathrm{C}\)</span>, <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span>) or <span class="math notranslate nohighlight">\(\alpha''\)</span> phase destabilization:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Material / Component</p></th>
+<th class="head"><p>Induction Welding / Joining Method</p></th>
+<th class="head"><p>Optimal Carbon Loading (<code class="docutils literal notranslate"><span class="pre">wt%</span></code>)</p></th>
+<th class="head"><p>Induction Frequency &amp; Target Temp</p></th>
+<th class="head"><p>Metallurgical Guardrail &amp; Cost/Performance Benefit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>D-Vitrimer Lignolux &amp; Cermet-Z Jacket (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">013/015/027</span></code>)</strong></p></td>
+<td><p>Direct susceptor induction seam welding &amp; in-situ crack reflow</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(2\text{–}5\text{ wt\%}\)</span> CNT/rGO</strong> (or <strong><span class="math notranslate nohighlight">\(12\text{–}18\text{ wt\%}\)</span> lignin CNS</strong>) above <span class="math notranslate nohighlight">\(p_c \approx 0.5\text{–}1\text{ wt\%}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(100\text{–}300\text{ kHz}\)</span>; <span class="math notranslate nohighlight">\(T \approx 185\text{–}195^\circ\mathrm{C}\)</span> (<span class="math notranslate nohighlight">\(&gt; T_v = 175^\circ\mathrm{C}\)</span>)</p></td>
+<td><p>Cuts cable joining cost from <span class="math notranslate nohighlight">\(\$2{,}000/\text{km}\)</span> (crimps) to <strong><span class="math notranslate nohighlight">\(\$50/\text{km}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">Carbon</span> <span class="pre">Cables:2722</span></code>); stays <span class="math notranslate nohighlight">\(&lt;200^\circ\mathrm{C}\)</span> near <span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Al-Sc Core / Zebra-Ribbon Busbars (<code class="docutils literal notranslate"><span class="pre">Lignolux</span> <span class="pre">013–015,</span> <span class="pre">604/605</span></code>)</strong></p></td>
+<td><p>Core induction fusion splice &amp; superplastic forming (<code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">A/B</span></code>)</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(0\text{ wt\%}\)</span> in Al-Sc core</strong>; <strong><span class="math notranslate nohighlight">\(1\text{–}3\text{ wt\%}\)</span></strong> turbostratic graphene strictly in outer cermet skin</p></td>
+<td><p><span class="math notranslate nohighlight">\(10\text{–}50\text{ kHz}\)</span>; <span class="math notranslate nohighlight">\(450^\circ\mathrm{C}\)</span> (forming) / <span class="math notranslate nohighlight">\(660^\circ\mathrm{C}\)</span> (core splice)</p></td>
+<td><p>Zero bulk carbon prevents hydro-reactive <span class="math notranslate nohighlight">\(\mathrm{Al}_4\mathrm{C}_3\)</span> formation; eliminates mechanical lug contact resistance.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Structural Rail &amp; Hadfield Mn-Steel</strong></p></td>
+<td><p><strong>FuseRing</strong> induction-kinetic solid-state welding + localized induction anneal</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(0.60\text{–}0.82\text{ wt\% C}\)</span></strong> (pearlitic rail); <strong><span class="math notranslate nohighlight">\(1.0\text{–}1.4\text{ wt\% C}\)</span></strong> + <span class="math notranslate nohighlight">\(11\text{–}14\text{ wt\% Mn}\)</span> (Hadfield)</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\text{–}10\text{ kHz}\)</span>; <span class="math notranslate nohighlight">\(1050^\circ\mathrm{C}\)</span> + rapid water quench (Hadfield)</p></td>
+<td><p>Replaces diesel flash-butt &amp; thermite welding; rapid post-weld quench prevents brittle HAZ <span class="math notranslate nohighlight">\(\mathrm{M}_3\mathrm{C}\)</span> carbides.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><span class="math notranslate nohighlight">\(\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2\)</span> &amp; <span class="math notranslate nohighlight">\(\mathrm{MnBi}\)</span> Magnets</strong></p></td>
+<td><p>Vitrimer-binder induction lock (<span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span>) / <strong>FuseRing</strong> solid-state diffusion (<span class="math notranslate nohighlight">\(\mathrm{MnBi}\)</span>)</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(0\text{ wt\%}\)</span> interstitial C</strong> in ferrite core (cold <span class="math notranslate nohighlight">\(\mathrm{H}_2\)</span> plasma stripped); <strong><span class="math notranslate nohighlight">\(1\text{–}3\text{ wt\%}\)</span></strong> external graphene shell</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\text{ kHz}\)</span> (<span class="math notranslate nohighlight">\(&lt;190^\circ\mathrm{C}\)</span> for <span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span>); FuseRing <span class="math notranslate nohighlight">\(&lt;300^\circ\mathrm{C}\)</span> (<span class="math notranslate nohighlight">\(\mathrm{MnBi}\)</span>)</p></td>
+<td><p>Prevents interstitial-C destabilization of bct <span class="math notranslate nohighlight">\(\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2\)</span>; adhesive-free rotor ring assembly for <span class="math notranslate nohighlight">\(\mathrm{MnBi}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><span class="math notranslate nohighlight">\(\mathrm{TiO}_2 \to \mathrm{TiC}\)</span> Carbothermic Feedstock vs. Metallic Ti Welding</strong></p></td>
+<td><p>Carbon-susceptor induction pre-heat + FJH (<span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span>) vs. inert induction brazing (Ti metal)</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(31.1\text{ wt\%}\)</span> fixed C</strong> (<span class="math notranslate nohighlight">\(37.6\text{ wt\%}\)</span> biochar at <span class="math notranslate nohighlight">\(75\%\)</span> FC) for <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span>; <strong><span class="math notranslate nohighlight">\(&lt;0.08\text{ wt\% C}\)</span></strong> for metallic Ti welds</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\text{ kHz}\)</span> (<span class="math notranslate nohighlight">\(\delta \approx 35.6\text{ mm}\)</span>); <span class="math notranslate nohighlight">\(1300\text{–}1550^\circ\mathrm{C}\)</span> (<span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span>)</p></td>
+<td><p>Exact stoichiometric <span class="math notranslate nohighlight">\(3\mathrm{C}:\mathrm{TiO}_2\)</span> drives clean <span class="math notranslate nohighlight">\(\mathrm{TiC}\)</span>; ASTM Grade 2 <span class="math notranslate nohighlight">\(&lt;0.08\text{ wt\% C}\)</span> prevents Ti weld embrittlement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><span class="math notranslate nohighlight">\(\mathrm{Al}_2\mathrm{O}_3\)</span> Vacuum Carbothermic Charge</strong></p></td>
+<td><p>Dual-role carbon-susceptor induction pre-heating before vacuum reduction</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(26.1\text{ wt\%}\)</span> fixed C</strong> stoichiometric (<strong><span class="math notranslate nohighlight">\(28\text{–}31\text{ wt\%}\)</span></strong> at <span class="math notranslate nohighlight">\(1.1\text{–}1.25\times\)</span> excess)</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\text{ kHz}\)</span> (<span class="math notranslate nohighlight">\(\delta \approx 35.6\text{ mm}\)</span>); <span class="math notranslate nohighlight">\(1514\text{–}1850^\circ\mathrm{C}\)</span> (<span class="math notranslate nohighlight">\(P_{\mathrm{CO}}=10^{-3}\text{ atm}\)</span>)</p></td>
+<td><p>Converts insulating <span class="math notranslate nohighlight">\(\mathrm{Al}_2\mathrm{O}_3\)</span> into a volumetrically coupled induction charge (<code class="docutils literal notranslate"><span class="pre">MCR-02</span></code>, <code class="docutils literal notranslate"><span class="pre">MCR-03</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Epistemic Status &amp; Validation Note:</em> <strong>None of the numerical targets in the table above (carbon-loading <span class="math notranslate nohighlight">\(\mathrm{wt\%}\)</span> ranges, percolation thresholds <span class="math notranslate nohighlight">\(p_c\)</span>, induction frequencies, weld temperatures, or the <span class="math notranslate nohighlight">\(\$50/\text{km}\)</span> vs. <span class="math notranslate nohighlight">\(\$2{,}000/\text{km}\)</span> joining-cost estimate) have been experimentally validated yet.</strong> They represent theoretical stoichiometric bounds and chat-derived design proposals (<code class="docutils literal notranslate"><span class="pre">proposal</span></code> / <code class="docutils literal notranslate"><span class="pre">calibration-required</span></code>) whose empirical validation—measured percolation conductivity <span class="math notranslate nohighlight">\(\sigma_{\mathrm{eff}}(p)\)</span>, weld-joint tensile/fatigue strength, HAZ carbide/phase XRD (<span class="math notranslate nohighlight">\(\mathrm{M}_3\mathrm{C}\)</span>, <span class="math notranslate nohighlight">\(\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2\)</span>, <span class="math notranslate nohighlight">\(\mathrm{Al}_4\mathrm{C}_3\)</span> exclusion), contact resistance, and pilot cost accounting—is explicitly isolated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending.InductionWeldingCarbonLoadingPendingBoundary</span></code> (<a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a>).</p>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html" title="Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy" >previous</a></li>
+        <li><a href="holographic-vectorial-laser-processing-magnetics-metals-plan.html" title="Optimized Holographic &amp; Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

@@ -170,6 +170,15 @@ def verify_symbolic_carbon_qc_tc_identities() -> dict[str, bool]:
         sp.Rational(128 * 128 * 128 * 64, (16 + 32 + 64 + 128) * 2 * 10)
         == sp.Rational(2097152, 75)
     )
+    results["lhat_v2_capacity_1440tb"] = (
+        sp.Rational(6, 25) * 2 * 5 * 10 * 60 == 1440 and 1440 > 18
+    )
+    lam_s, len_s, dn_s = sp.symbols("lam_s len_s dn_s", positive=True)
+    k_ord = sp.Symbol("k_ord", integer=True, nonnegative=True)
+    dt_k = lam_s / (len_s * dn_s * 2**k_ord)
+    dt_k1 = lam_s / (len_s * dn_s * 2 ** (k_ord + 1))
+    results["qft_rk_temp_halving_law"] = sp.simplify(dt_k1 / dt_k - sp.Rational(1, 2)) == 0
+    results["ncm_corruption_deconfounds_backdoor"] = (1 - sp.Integer(1)) * sp.Symbol("b_conf") == 0
 
     return results
 
@@ -179,6 +188,9 @@ def run_pyo3_and_mpmath_carbon_qc_tc_audit() -> dict[str, object]:
     mp.mp.dps = 45
     audit = sna.py_audit_carbon_qc_tc()
     sim = sna.py_simulate_rgo_polycbd_ptc_and_rtg_dtc(0.005, 0.020, 2.0, 1.0, 10.0)
+    lhat_sim = sna.py_simulate_lhat_v2_and_qci_ncm_mbr(
+        30.0, 0.5 * float(mp.log(4)), 1.0, 0.75, 0.75, 0.5, 2.0, -0.25, 4.0
+    )
 
     eps_d_mp = mp.mpf("2.82")
     abs_m_mp = mp.mpf("110")
@@ -231,10 +243,20 @@ def run_pyo3_and_mpmath_carbon_qc_tc_audit() -> dict[str, object]:
     assert sim["dtc_even_recovery_w"] > 0.9
     assert sim["dtc_bloch_norm_max_err"] < 1e-14
     assert abs(sim["thermal_margin_ns"] - 6.0) < 1e-14
+    assert abs(lhat_sim["lhat_v2_raw_tb"] - 1440.0) < 1e-12
+    assert abs(lhat_sim["lhat_v2_usable_tb"] - 960.0) < 1e-12
+    assert abs(lhat_sim["unamplified_60layer_efficiency"] - 0.25) < 1e-14
+    assert abs(lhat_sim["shg_opa_recovered_efficiency"] - 1.0) < 1e-14
+    assert abs(lhat_sim["squeezed_capture_time_ratio"] - float(1 / mp.cosh(1))) < 1e-14
+    assert abs(lhat_sim["vrc_destructive_min_prob"]) < 1e-14
+    assert abs(lhat_sim["vrc_pi_avg_prob_err"]) < 1e-14
+    assert abs(lhat_sim["steered_two_scale_residual"]) < 1e-14
+    assert abs(lhat_sim["xsum_mbr_speedup"] - 16.0) < 1e-15
 
     return {
         "audit": audit,
         "sim": sim,
+        "lhat_sim": lhat_sim,
         "mpmath_rel_errs": checks,
     }
 

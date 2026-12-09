@@ -7948,7 +7948,31 @@ example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
 example (b : Signals.Pending.CarbonQCTimeCrystalPendingBoundary) :
     0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
       |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+      b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
       b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
   Signals.Pending.carbon_qc_time_crystal_pending_bounds b
+
+example (b : Signals.Pending.AppliedFusionBreederPendingBoundary) :
+    0 < b.inductiveRecoveryEfficiency ∧
+      b.inductiveRecoveryEfficiency ≤ 1 ∧
+      1 < b.measuredOrSimulatedTBR ∧
+      b.fe16n2OperatingTempC < 200 :=
+  Signals.Pending.applied_fusion_breeder_pending_bounds b
+
+example (b : Signals.Pending.AppliedFusionBreederPendingBoundary)
+    (h : ¬ b.neutronicsTbrValidated) :
+    ¬ b.allFusionBreederGatesClosed :=
+  b.not_allFusionBreederGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr (Or.inl h))))
+
+example (b : Signals.Pending.MagneticsAndMetalsPendingBoundary)
+    (h : ¬ b.fe16n2PhaseAndRemanenceMeasured) :
+    ¬ b.allMagneticsMetalsGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inl h)))
+
+example (b : Signals.Pending.InductionWeldingCarbonLoadingPendingBoundary)
+    (h : ¬ b.percolationConductivityMeasured) :
+    ¬ b.allInductionWeldingGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
 
 end SignalsPendingTests

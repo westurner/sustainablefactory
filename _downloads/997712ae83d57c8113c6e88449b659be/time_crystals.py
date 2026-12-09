@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -169,6 +170,7 @@ def run_pyo3_and_mpmath_time_crystals_audit() -> dict[str, object]:
     """Cross-verify Rust/PyO3 time-crystal and FDTD/Floquet solvers against 45-digit `mpmath`."""
     mp.mp.dps = 45
     audit = sna.py_audit_time_crystals()
+    fk = sna.py_audit_fresnel_kirchhoff_huygens_steiner(1.0, 1.0, math.pi / 3.0, 4.0, 0.0, 5.0)
     fdtd_fast = sna.py_simulate_segal_2026_time_reflection_fdtd(1.70, 1.05, 0.15, 1200)
     fdtd_slow = sna.py_simulate_segal_2026_time_reflection_fdtd(1.70, 1.05, 2.00, 1200)
     pol = sna.py_simulate_circular_polarization_time_vs_space(1.70, 1.05)
@@ -185,6 +187,10 @@ def run_pyo3_and_mpmath_time_crystals_audit() -> dict[str, object]:
     u_ratio_mp = (n1_mp**2 + n2_mp**2) / (2 * n1_mp * n2_mp)
     omega1_mp = 2 * mp.pi / cycle_mp
     decay_mp = mp.exp(-omega1_mp * 40) / mp.exp(-omega1_mp * 8)
+    k1_fk_mp = (1 + mp.cos(mp.pi / 3)) / 2
+    a1_fk_mp = (k1_fk_mp / 4) ** 2
+    a2_fk_mp = (mp.mpf(1) / 5) ** 2
+    d_fk_mp = (a1_fk_mp - a2_fk_mp) / (a1_fk_mp + a2_fk_mp)
 
     checks = {
         "probe_cycle_rel_err": abs(audit["segal_probe_cycle_fs"] - float(cycle_mp))
@@ -205,10 +211,13 @@ def run_pyo3_and_mpmath_time_crystals_audit() -> dict[str, object]:
             audit["ptc_quarter_wave_half_trace"] - float(-u_ratio_mp)
         )
         / float(u_ratio_mp),
+        "fk_barycentric_shift_rel_err": abs(fk["d_bary_fk"] - float(d_fk_mp))
+        / abs(float(d_fk_mp)),
     }
     for key, err in checks.items():
         assert err < 1e-13, f"45-digit mpmath vs Rust mismatch on {key}: {err}"
 
+    assert fk["pythagorean_err"] < 1e-15
     assert audit["segal_su11_symplectic_err"] < 1e-14
     assert abs(audit["vrc_band_edge_qfim_0_0"] - 2.0) < 1e-14
     assert abs(audit["euler_gimbal_lock_det_pi_div_2"]) < 1e-15
@@ -227,6 +236,7 @@ def run_pyo3_and_mpmath_time_crystals_audit() -> dict[str, object]:
 
     return {
         "audit": audit,
+        "fresnel_kirchhoff": fk,
         "fdtd_fast": fdtd_fast,
         "fdtd_slow": fdtd_slow,
         "polarization": pol,

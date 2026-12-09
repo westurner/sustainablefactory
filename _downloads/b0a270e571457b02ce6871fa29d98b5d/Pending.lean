@@ -12252,6 +12252,18 @@ structure CarbonQCTimeCrystalPendingBoundary where
   etchFreeDitAndSemiDiracMobilityMeasured : Prop
   floquetDtcCoherenceTimeT2Measured : Prop
   topologicalBraidingFidelityVerified : Prop
+  -- Theorem 4 hardware gates: 2DHG / P-CQD / Ox-s-CNT, LHAT-v2 SHG-OPA / Super-HPBH, & QCI-NCM
+  nanodiamond2dhgGateLeakageMeasured : Prop
+  biodegradablePcqdOxScntQuantumYieldMeasured : Prop
+  lhatV2ShgOpaQuantumNoiseFigureMeasured : Prop
+  lhatV2ModeCrosstalk : ℝ
+  lhatV2ModeCrosstalkLimit : ℝ
+  lhatV2CrosstalkWithinLimit : lhatV2ModeCrosstalk ≤ lhatV2ModeCrosstalkLimit
+  superHpbhCarnotCop : ℝ
+  superHpbhMeasuredCop : ℝ
+  superHpbhCarnotBounded : superHpbhMeasuredCop ≤ superHpbhCarnotCop
+  iodineDarkShelfQuantumYieldMeasured : Prop
+  qciNcmOamSteeringCalibrationVerified : Prop
 
 /-- Predicate asserting all hardware and calibration gates for a carbon QC / time-crystal chip are closed. -/
 def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
@@ -12262,16 +12274,298 @@ def CarbonQCTimeCrystalPendingBoundary.allGatesClosed
     b.intrabandRgoLossTanDeltaMeasured ∧
     b.etchFreeDitAndSemiDiracMobilityMeasured ∧
     b.floquetDtcCoherenceTimeT2Measured ∧
-    b.topologicalBraidingFidelityVerified
+    b.topologicalBraidingFidelityVerified ∧
+    b.nanodiamond2dhgGateLeakageMeasured ∧
+    b.biodegradablePcqdOxScntQuantumYieldMeasured ∧
+    b.lhatV2ShgOpaQuantumNoiseFigureMeasured ∧
+    b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+    b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
+    b.iodineDarkShelfQuantumYieldMeasured ∧
+    b.qciNcmOamSteeringCalibrationVerified
 
-/-- Certifies that any carbon `rGO-polyCBD` + `RTG`/`RPG` + `LCS` quantum/time-crystal hardware
-record respects positive Floquet thermal recovery margin, bounded `LCS` strain deviation,
-and sub-cycle pump-energy conservation. -/
+/-- Certifies that any carbon `rGO-polyCBD` + `RTG`/`RPG` + `LCS` + `2DHG`/`LHAT-v2`/`QCI-NCM`
+quantum/time-crystal hardware record respects positive Floquet thermal recovery margin, bounded
+`LCS` strain deviation, `LHAT-v2` crosstalk limits, Carnot-bounded `Super-HPBH` COP, and
+sub-cycle pump-energy conservation. -/
 theorem carbon_qc_time_crystal_pending_bounds
     (b : CarbonQCTimeCrystalPendingBoundary) :
     0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
       |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+      b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop ∧
       b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
-  ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.ptcBoundary.parametricEnergyLedger⟩
+  ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.lhatV2CrosstalkWithinLimit,
+    b.superHpbhCarnotBounded, b.ptcBoundary.parametricEnergyLedger⟩
+
+/-! ### Applied FRC Fusion & Hybrid $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT Tritium Breeder Pending Boundary -/
+
+/-- Epistemic boundary isolating the verified conservation, Gamow/bremsstrahlung, FRC high-$\beta$,
+neutron-moderation, and causal $\operatorname{do}(n_{^{10}\mathrm{B}})$ zoning theorems in
+`Signals.NuclearFusion` from seven unvalidated experimental, neutronics, and materials gates
+for applied FRC fusion and the Lignolux $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT
+tritium breeder / battery loop (`data/chats/Lignolux Enhances Fusion Production Design .md`,
+lines 4135–4285, 3523–3780, 3950–3965):
+1. Experimental FRC energy confinement time $\tau_E$ and tilt/rotational MHD stability at fusion
+   temperatures (`frcConfinementAndStabilityMeasured`),
+2. Measured round-trip direct inductive recovery efficiency $\eta_{\mathrm{rec}} \le 1$ (preventing
+   uncalibrated $>99\%$ claims from being treated as verified) (`inductiveRecoveryCalibrated`),
+3. Pulsed Cermet-Z / Sendust / $\mathrm{Fe}_{16}\mathrm{N}_2$ coil hoop-stress, skin-effect AC loss,
+   and $T < 200^\circ\mathrm{C}$ thermal margin under $1\text{ Hz}$ sub-millisecond discharges
+   (`pulsedCoilThermalAndHoopVerified`),
+4. 3D Monte Carlo neutronics (OpenMC / MCNP) tritium breeding ratio $\mathrm{TBR} > 1.05$ with
+   realistic structural-wall parasitic capture (`neutronicsTbrValidated`),
+5. $14.1\text{ MeV}$ fast-neutron displacement-per-atom (dpa) swelling, axial thermal conductivity
+   degradation, and tritium desorption kinetics in VA-CNT forests (`vacntRadiationLifetimeMeasured`),
+6. D-Vitrimer Lignolux tritium permeation reduction factor (PRF) and radiation-hardened self-healing
+   above $T_v = 175^\circ\mathrm{C}$ (`dVitrimerPermeationAndHealingMeasured`), and
+7. OmniKinetic $\mathrm{Al}^{3+}$ $1\text{ Hz}$ 20-year cycle-life and ZnO piezo-acoustic SIL-3
+   decommissioning validation (`omnikineticCycleLifeVerified`). -/
+structure AppliedFusionBreederPendingBoundary where
+  /-- Audited direct inductive recovery efficiency $\eta_{\mathrm{rec}} \in (0, 1]$. -/
+  inductiveRecoveryEfficiency : ℝ
+  inductiveRecovery_pos : 0 < inductiveRecoveryEfficiency
+  inductiveRecovery_le_one : inductiveRecoveryEfficiency ≤ 1
+  /-- Audited 3D neutronics tritium breeding ratio (must exceed unity for self-sufficiency). -/
+  measuredOrSimulatedTBR : ℝ
+  tbr_gt_one : 1 < measuredOrSimulatedTBR
+  /-- Audited $\mathrm{Fe}_{16}\mathrm{N}_2$ bias-insert operating temperature (°C) below $200^\circ\mathrm{C}$ decomposition. -/
+  fe16n2OperatingTempC : ℝ
+  fe16n2TempBelowDecomposition : fe16n2OperatingTempC < 200
+  /-- Open experimental FRC confinement & stability gate. -/
+  frcConfinementAndStabilityMeasured : Prop
+  /-- Open calibrated inductive recovery gate. -/
+  inductiveRecoveryCalibrated : Prop
+  /-- Open Cermet-Z / Sendust pulsed-coil hoop-stress & AC-loss gate. -/
+  pulsedCoilThermalAndHoopVerified : Prop
+  /-- Open 3D OpenMC/MCNP neutronics TBR gate. -/
+  neutronicsTbrValidated : Prop
+  /-- Open VA-CNT $14.1\text{ MeV}$ dpa swelling & tritium desorption gate. -/
+  vacntRadiationLifetimeMeasured : Prop
+  /-- Open D-Vitrimer tritium permeation barrier & thermal healing gate. -/
+  dVitrimerPermeationAndHealingMeasured : Prop
+  /-- Open OmniKinetic $\mathrm{Al}^{3+}$ cycle-life & ZnO SIL-3 gate. -/
+  omnikineticCycleLifeVerified : Prop
+  /-- Open Diamond/BZO alphavoltaic radiation-damage lifetime & D-LDCF helium-blistering gate. -/
+  alphavoltaicAndLdcfErosionMeasured : Prop
+
+/-- Predicate asserting all eight applied FRC fusion, cascaded recovery, and VA-CNT tritium-breeder gates are closed. -/
+def AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed
+    (b : AppliedFusionBreederPendingBoundary) : Prop :=
+  b.frcConfinementAndStabilityMeasured ∧
+    b.inductiveRecoveryCalibrated ∧
+    b.pulsedCoilThermalAndHoopVerified ∧
+    b.neutronicsTbrValidated ∧
+    b.vacntRadiationLifetimeMeasured ∧
+    b.dVitrimerPermeationAndHealingMeasured ∧
+    b.omnikineticCycleLifeVerified ∧
+    b.alphavoltaicAndLdcfErosionMeasured
+
+/-- Certifies that any applied FRC fusion and VA-CNT breeder record preserves passive inductive
+recovery ($\eta_{\mathrm{rec}} \le 1$), net tritium self-sufficiency ($\mathrm{TBR} > 1$),
+and $\mathrm{Fe}_{16}\mathrm{N}_2$ thermal safety margin ($T < 200^\circ\mathrm{C}$). -/
+theorem applied_fusion_breeder_pending_bounds
+    (b : AppliedFusionBreederPendingBoundary) :
+    0 < b.inductiveRecoveryEfficiency ∧
+      b.inductiveRecoveryEfficiency ≤ 1 ∧
+      1 < b.measuredOrSimulatedTBR ∧
+      b.fe16n2OperatingTempC < 200 :=
+  ⟨b.inductiveRecovery_pos, b.inductiveRecovery_le_one, b.tbr_gt_one,
+    b.fe16n2TempBelowDecomposition⟩
+
+/-- Falsifiability of `AppliedFusionBreederPendingBoundary`: refuting any single one of the
+eight experimental, neutronics, or materials gates rules out `allFusionBreederGatesClosed`. -/
+theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_any_refuted
+    (b : AppliedFusionBreederPendingBoundary)
+    (h_refuted : ¬ b.frcConfinementAndStabilityMeasured ∨
+      ¬ b.inductiveRecoveryCalibrated ∨
+      ¬ b.pulsedCoilThermalAndHoopVerified ∨
+      ¬ b.neutronicsTbrValidated ∨
+      ¬ b.vacntRadiationLifetimeMeasured ∨
+      ¬ b.dVitrimerPermeationAndHealingMeasured ∨
+      ¬ b.omnikineticCycleLifeVerified ∨
+      ¬ b.alphavoltaicAndLdcfErosionMeasured) :
+    ¬ b.allFusionBreederGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
+  rcases h_refuted with hr | hr | hr | hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+  · exact hr h6
+  · exact hr h7
+  · exact hr h8
+
+/-! ### Metals Reduction, Rare-Earth-Free Magnets, Laser-Programmed Domains, & Fusion Power Electronics Pending Boundary -/
+
+/-- Epistemic boundary isolating the verified Ellingham, HPR, induction skin-depth,
+vitrimer-softening $\mathrm{Fe}_{16}\mathrm{N}_2$ window, Halbach cylinder, and Steinmetz/electronics
+theorems in `Signals.MagneticsAndMetals` from six unvalidated experimental/pilot gates:
+1. MetalPlantB $800\text{–}1450^\circ\mathrm{C}$ induction carbothermic kinetics & nanostructure retention,
+2. HPSR ($40\text{–}60\%$ HUE) vs. cold-plasma ($150\text{–}500\text{ \AA}$) pilot mass/energy balance,
+3. Bulk $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ phase purity & vitrimer-rotation ($185^\circ\mathrm{C}$) remanence ($B_r, BH_{\max}$),
+4. SLM / FPGA thermal-jump anti-erasure voxel programming accuracy on $200\,\mu\mathrm{m}$ gyroids,
+5. Red-mud-derived Sendust ($\mathrm{Fe}_{85}\mathrm{Si}_{9.5}\mathrm{Al}_{5.5}$) $1\text{–}10\text{ kHz}$ hysteresis & zero-magnetostriction calorimetry, and
+6. Radial I-1 PWM inverter, hBN radiation hardening, and LIG/Boron geometric rectifier switching loss. -/
+structure MagneticsAndMetalsPendingBoundary where
+  /-- Audited $\mathrm{Fe}_{16}\mathrm{N}_2$ vitrimer write temperature (°C) in $(175, 200)$. -/
+  writeTempC : ℝ
+  writeTempAboveTv : 175 < writeTempC
+  writeTempBelowDecomp : writeTempC < 200
+  /-- Audited 3-stage power-electronics efficiency in $(0, 1)$. -/
+  electronicsEfficiency : ℝ
+  electronicsEff_pos : 0 < electronicsEfficiency
+  electronicsEff_lt_one : electronicsEfficiency < 1
+  /-- Open pilot carbothermic reduction kinetics gate. -/
+  carbothermicKineticsMeasured : Prop
+  /-- Open HPSR / cold-plasma HUE mass-energy gate. -/
+  hprPilotBalanceMeasured : Prop
+  /-- Open bulk $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$ phase-purity & vitrimer alignment gate. -/
+  fe16n2PhaseAndRemanenceMeasured : Prop
+  /-- Open SLM / FPGA voxel anti-erasure programming gate. -/
+  slmVoxelAntiErasureVerified : Prop
+  /-- Open Sendust high-frequency core-loss & magnetostriction gate. -/
+  sendustCoreLossCalibrated : Prop
+  /-- Open Radial I-1 / LIG-Boron radiation-hard switching gate. -/
+  fusionPowerElectronicsVerified : Prop
+
+/-- Predicate asserting all six metals, magnetics, and fusion power-electronics gates are closed. -/
+def MagneticsAndMetalsPendingBoundary.allMagneticsMetalsGatesClosed
+    (b : MagneticsAndMetalsPendingBoundary) : Prop :=
+  b.carbothermicKineticsMeasured ∧
+    b.hprPilotBalanceMeasured ∧
+    b.fe16n2PhaseAndRemanenceMeasured ∧
+    b.slmVoxelAntiErasureVerified ∧
+    b.sendustCoreLossCalibrated ∧
+    b.fusionPowerElectronicsVerified
+
+/-- Falsifiability of `MagneticsAndMetalsPendingBoundary`. -/
+theorem MagneticsAndMetalsPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : MagneticsAndMetalsPendingBoundary)
+    (h_refuted : ¬ b.carbothermicKineticsMeasured ∨
+      ¬ b.hprPilotBalanceMeasured ∨
+      ¬ b.fe16n2PhaseAndRemanenceMeasured ∨
+      ¬ b.slmVoxelAntiErasureVerified ∨
+      ¬ b.sendustCoreLossCalibrated ∨
+      ¬ b.fusionPowerElectronicsVerified) :
+    ¬ b.allMagneticsMetalsGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6⟩
+  rcases h_refuted with hr | hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+  · exact hr h6
+
+/-! ### Induction Welding & Material-Specific Carbon-Loading Pending Boundary -/
+
+/-- Epistemic boundary isolating the unvalidated induction-welding carbon-loading schedule in
+Section 4 of `docs/grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md`
+(carbon-loading $\mathrm{wt\%}$ targets, percolation thresholds, induction frequencies, weld
+temperatures, and $\$50/\text{km}$ joining-cost estimates) from five required experimental gates:
+1. Measured 3D percolation conductivity $\sigma_{\mathrm{eff}}(p)$ and induction coupling calorimetry
+   (`percolationConductivityMeasured`),
+2. Measured weld-joint tensile, shear, and cyclic fatigue performance (`jointMechanicalFatigueMeasured`),
+3. Post-weld HAZ XRD/microscopy confirming absence of brittle $\mathrm{M}_3\mathrm{C}$ carbides,
+   $\mathrm{Al}_4\mathrm{C}_3$, or decomposed $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$
+   (`hazPhaseAndCarbideExclusionVerified`),
+4. Measured electrical contact resistance and pilot-scale joining cost per km
+   (`contactResistanceAndCostCalibrated`), and
+5. Verified interstitial-carbon / ASTM impurity compliance (`interstitialCarbonLimitVerified`). -/
+structure InductionWeldingCarbonLoadingPendingBoundary where
+  /-- Proposed or measured carbon-susceptor loading ($\mathrm{wt\%}$) above percolation $p_c$ (for insulating matrices). -/
+  percolationThresholdWtPct : ℝ
+  carbonLoadingWtPct : ℝ
+  loadingAbovePercolation : percolationThresholdWtPct < carbonLoadingWtPct
+  /-- Proposed or measured weld temperature (°C) strictly below substrate decomposition/damage limit. -/
+  weldTempC : ℝ
+  maxSafeSubstrateTempC : ℝ
+  weldTempWithinSafeCeiling : weldTempC < maxSafeSubstrateTempC
+  /-- Open experimental percolation conductivity & induction coupling gate. -/
+  percolationConductivityMeasured : Prop
+  /-- Open weld-joint tensile & fatigue mechanical testing gate. -/
+  jointMechanicalFatigueMeasured : Prop
+  /-- Open HAZ XRD phase & brittle-carbide exclusion gate. -/
+  hazPhaseAndCarbideExclusionVerified : Prop
+  /-- Open electrical contact resistance & $/km pilot cost calibration gate. -/
+  contactResistanceAndCostCalibrated : Prop
+  /-- Open interstitial-carbon / ASTM impurity compliance gate. -/
+  interstitialCarbonLimitVerified : Prop
+
+/-- Predicate asserting all five induction-welding & carbon-loading experimental gates are closed. -/
+def InductionWeldingCarbonLoadingPendingBoundary.allInductionWeldingGatesClosed
+    (b : InductionWeldingCarbonLoadingPendingBoundary) : Prop :=
+  b.percolationConductivityMeasured ∧
+    b.jointMechanicalFatigueMeasured ∧
+    b.hazPhaseAndCarbideExclusionVerified ∧
+    b.contactResistanceAndCostCalibrated ∧
+    b.interstitialCarbonLimitVerified
+
+/-- Falsifiability of `InductionWeldingCarbonLoadingPendingBoundary`: refuting any single
+experimental gate rules out `allInductionWeldingGatesClosed`. -/
+theorem InductionWeldingCarbonLoadingPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : InductionWeldingCarbonLoadingPendingBoundary)
+    (h_refuted : ¬ b.percolationConductivityMeasured ∨
+      ¬ b.jointMechanicalFatigueMeasured ∨
+      ¬ b.hazPhaseAndCarbideExclusionVerified ∨
+      ¬ b.contactResistanceAndCostCalibrated ∨
+      ¬ b.interstitialCarbonLimitVerified) :
+    ¬ b.allInductionWeldingGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
+/-- Explicit epistemic boundary for the 3D Fusion (`FusionReactorSim3D`), 3D Wakefield
+(`WakefieldReactorSim3D`), Quantum Trajectories (`QTF-01`–`QTF-04`), and `G-SHP` / `G-SHP-OSID`
+simulator stack. Isolates external PIC/neutronics benchmarking, non-thermal $T_i > T_e$
+confinement, $p\text{-}^{11}\mathrm{B}$ beam-target yield, ENZ optical damage thresholds,
+and hardware-in-the-loop noisy `QCI-OSID` calibration as open experimental gates. -/
+structure GShpOsidSimulatorsPendingBoundary where
+  /-- Benchmark `FusionReactorSim3D` / `WakefieldReactorSim3D` against 3D PIC (`WarpX`/`Gkeyll`) & MCNP/OpenMC. -/
+  externalPicAndNeutronicsBenchmarked : Prop
+  /-- Experimental verification of sustained non-thermal $T_i > T_e$ confinement & $\alpha$-channeling. -/
+  nonThermalConfinementAndAlphaChannelingMeasured : Prop
+  /-- Calibrated $p\text{-}^{11}\mathrm{B}$ beam-target fusion yield & betatron X-ray spectrum on hardware. -/
+  pb11BeamTargetAndBetatronMeasured : Prop
+  /-- Physical $4.4\text{ fs}$ ENZ ITO laser damage threshold & multi-pulse wakefield driver durability verified. -/
+  enzOpticalDriverDamageThresholdMeasured : Prop
+  /-- Hardware-in-the-loop noisy `G-SHP-OSID` real-time recovery & spin-polarized homodyne feedback validated. -/
+  noisyHilGShpOsidAndSpinFeedbackValidated : Prop
+
+/-- Predicate asserting all five `G-SHP` / `G-SHP-OSID` 3D simulator experimental gates are closed. -/
+def GShpOsidSimulatorsPendingBoundary.allGShpOsidGatesClosed
+    (b : GShpOsidSimulatorsPendingBoundary) : Prop :=
+  b.externalPicAndNeutronicsBenchmarked ∧
+    b.nonThermalConfinementAndAlphaChannelingMeasured ∧
+    b.pb11BeamTargetAndBetatronMeasured ∧
+    b.enzOpticalDriverDamageThresholdMeasured ∧
+    b.noisyHilGShpOsidAndSpinFeedbackValidated
+
+/-- Falsifiability of `GShpOsidSimulatorsPendingBoundary`: refuting any single gate
+rules out `allGShpOsidGatesClosed`. -/
+theorem GShpOsidSimulatorsPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : GShpOsidSimulatorsPendingBoundary)
+    (h_refuted : ¬ b.externalPicAndNeutronicsBenchmarked ∨
+      ¬ b.nonThermalConfinementAndAlphaChannelingMeasured ∨
+      ¬ b.pb11BeamTargetAndBetatronMeasured ∨
+      ¬ b.enzOpticalDriverDamageThresholdMeasured ∨
+      ¬ b.noisyHilGShpOsidAndSpinFeedbackValidated) :
+    ¬ b.allGShpOsidGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
 
 end Signals.Pending

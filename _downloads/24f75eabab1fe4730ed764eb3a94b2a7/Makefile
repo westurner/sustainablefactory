@@ -631,8 +631,8 @@ carbon_qc_tc_lean:
 	@echo "carbon_qc_tc_lean  #  Build Lean 4 CarbonMaterialsQCTC and coupled targets"
 	cd src/signals && PATH="$(HOME)/.elan/bin:$$PATH" lake build \
 		Signals.CarbonMaterialsQCTC Signals.TimeCrystals Signals.Nanolithography \
-		Signals.SolitonBus Signals.DFT Signals.EMT Signals.Pending \
-		SignalsTests SignalsPendingTests
+		Signals.SolitonBus Signals.Superradiance Signals.QuantumCausalInference \
+		Signals.DFT Signals.EMT Signals.Pending SignalsTests SignalsPendingTests
 
 .PHONY: carbon_qc_tc_rust
 carbon_qc_tc_rust:
@@ -641,7 +641,11 @@ carbon_qc_tc_rust:
 	PATH="$(HOME)/.cargo/bin:$$PATH" cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib time_crystals
 
 .PHONY: carbon_qc_tc_pyo3
-carbon_qc_tc_pyo3: time_crystals_pyo3
+carbon_qc_tc_pyo3:
+	@echo "carbon_qc_tc_pyo3  #  Rebuild signals_numerical_adapter PyO3 extension in active venv"
+	cd src/signals/numerical_adapter && VIRTUAL_ENV="$(abspath $(dir $(PYTHON))/..)" \
+		PATH="$(HOME)/.cargo/bin:$(abspath $(dir $(PYTHON))):$$PATH" \
+		TMPDIR="$(abspath .tmp)" maturin develop --release --features extension-module
 
 .PHONY: carbon_qc_tc_pytest
 carbon_qc_tc_pytest:

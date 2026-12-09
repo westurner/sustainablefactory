@@ -24,6 +24,7 @@ def test_symbolic_time_crystals_and_fresnel_kirchhoff_identities():
 def test_pyo3_and_mpmath_time_crystals_audit():
     out = run_pyo3_and_mpmath_time_crystals_audit()
     audit = out["audit"]
+    fk = out["fresnel_kirchhoff"]
     fdtd_fast = out["fdtd_fast"]
     fdtd_slow = out["fdtd_slow"]
     pol = out["polarization"]
@@ -40,6 +41,9 @@ def test_pyo3_and_mpmath_time_crystals_audit():
     assert audit["ptc_quarter_wave_half_trace"] < -1.0
     assert abs(audit["vrc_band_edge_qfim_0_0"] - 2.0) < 1e-14
     assert abs(audit["euler_gimbal_lock_det_pi_div_2"]) < 1e-15
+    assert abs(fk["k1"] - 0.75) < 1e-15
+    assert abs(fk["k2"] - 1.0) < 1e-15
+    assert fk["pythagorean_err"] < 1e-15
 
     assert fdtd_fast["momentum_conservation_rel_err"] < 1e-2
     assert fdtd_fast["tr_to_forward_energy_ratio"] > 5.0 * fdtd_slow["tr_to_forward_energy_ratio"]

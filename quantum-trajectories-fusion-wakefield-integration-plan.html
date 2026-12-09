@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" />
+    <link rel="prev" title="Research &amp; Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine" href="wakefield-plasma-reactor-simulator-plan.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-uawpkaylElTB3CX+HycWCeUh/WlV9loYCNkcucvenZb4lSqTXg6RhVK7i1v4DS1B"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-7kv9rbsYNPe66a565R1C0iTc7aHDk0NcJpW4iwTFtdb8aKFsh/Qtdd3Gem+81nBj"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators</a><ul>
+<li><a class="reference internal" href="#four-pillar-integration-architecture-qtf-01-qtf-04">1. Four-Pillar Integration Architecture (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)</a></li>
+<li><a class="reference internal" href="#named-integration-check-figures-qtf-01-qtf-04">2. Named Integration Check Figures (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">3. Reproducible Verification Commands</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="wakefield-plasma-reactor-simulator-plan.html" title="Research &amp; Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/quantum-trajectories-fusion-wakefield-integration-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators</a><ul>
+<li><a class="reference internal" href="#four-pillar-integration-architecture-qtf-01-qtf-04">1. Four-Pillar Integration Architecture (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)</a></li>
+<li><a class="reference internal" href="#named-integration-check-figures-qtf-01-qtf-04">2. Named Integration Check Figures (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">3. Reproducible Verification Commands</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="wakefield-plasma-reactor-simulator-plan.html"
+                          title="previous chapter">Research &amp; Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"
+                          title="next chapter">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/quantum-trajectories-fusion-wakefield-integration-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="quantum-trajectories-fusion-wakefield-integration-plan">
+<span id="integration-plan-grassmannian-quantum-trajectories-with-3d-fusion-and-wakefield-plasma-reactor-simulators"></span><h1>Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators<a class="headerlink" href="#quantum-trajectories-fusion-wakefield-integration-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Source Paper:</strong> <a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories in Complex Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Three-Channel Plücker–Madelung–QFIM, Dual-Schubert <code class="docutils literal notranslate"><span class="pre">iGPE</span></code>, and DDF Mechanics</span></a></p></li>
+<li><p><strong>Target Software Artifacts:</strong></p>
+<ul>
+<li><p><strong>Lean 4:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/NuclearFusion.lean</span></code> (Section 15, importing <code class="docutils literal notranslate"><span class="pre">Signals.QuantumTrajectories</span></code>)</p></li>
+<li><p><strong>Rust / PyO3 / WASM:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/fusion_reactor_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/wakefield_reactor.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">py_audit_quantum_trajectories_fusion_wakefield</span></code>)</p></li>
+<li><p><strong>Python / SymPy:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/fusion_reactor_3d.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">tests/test_fusion_reactor_3d.py</span></code></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="four-pillar-integration-architecture-qtf-01-qtf-04">
+<span id="1-four-pillar-integration-architecture-qtf-01--qtf-04"></span><h2>1. Four-Pillar Integration Architecture (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)<a class="headerlink" href="#four-pillar-integration-architecture-qtf-01-qtf-04" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    QT[&quot;Signals.QuantumTrajectories&lt;br/&gt;3-Channel Plucker-Madelung-QFIM (F_mu_nu = 4 g^FS_mu_nu)&lt;br/&gt;v_tot^2 = v_phase^2 + v_osm^2 + v_FS^2&quot;]
+
+    P1[&quot;QTF-01: Channel 2 Evanescent Osmotic Gamow Tunneling&lt;br/&gt;Sharoglazova et al. (Nature 2025) &lt;-&gt; NuclearFusion&lt;br/&gt;v_osm = hbar * kappa / mu = sqrt(2 (V_C - E) / mu) &gt; 0&lt;br/&gt;Replaces singular v_Bohm = 0 under Coulomb barrier&quot;]
+    P2[&quot;QTF-02: Channel 3 Spin-Polarized Fuel Homodyne QTT&lt;br/&gt;Murch (2013) &amp; Roch (2014) &lt;-&gt; FCR-09 (3/2 D-T Boost)&lt;br/&gt;phi_LO = pi/2 meridian lock -&gt; p_D p_T -&gt; 1&lt;br/&gt;42.67x Plucker compression over Lindblad N^2&quot;]
+    P3[&quot;QTF-03: Channel 1 Kahler-Regularized Weak-Value Velocity&lt;br/&gt;Foo et al. (Nat. Commun. 2022) &lt;-&gt; Wakefield Blowout Bubble&lt;br/&gt;V_reg = j_num / (1 + ||W||_HS^2 + |det W|^2)&lt;br/&gt;Eliminates rho_e -&gt; 0 superluminal poles in plasma troughs&quot;]
+    P4[&quot;QTF-04: ENZ 4.4 fs Time-Slit Chirping &amp; Kahler Blockade&lt;br/&gt;Tirole (2023) &amp; Drori (2023) &lt;-&gt; LWFA Driver &amp; Nonlinear Plasma&lt;br/&gt;Delta f = 1/S (25x faster than 110 fs thermal); phi_sat^(3) = -2 pi&quot;]
+
+    QT --&gt; P1 --&gt; FUS[&quot;FusionReactorSim3D&lt;br/&gt;(FRC / Tokamak / Mirror)&quot;]
+    QT --&gt; P2 --&gt; FUS
+    QT --&gt; P3 --&gt; WKF[&quot;WakefieldReactorSim3D&lt;br/&gt;(LWFA / PWFA + Halbach)&quot;]
+    QT --&gt; P4 --&gt; WKF
+    </pre></section>
+<hr class="docutils" />
+<section id="named-integration-check-figures-qtf-01-qtf-04">
+<span id="2-named-integration-check-figures-qtf-01--qtf-04"></span><h2>2. Named Integration Check Figures (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)<a class="headerlink" href="#named-integration-check-figures-qtf-01-qtf-04" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check ID</p></th>
+<th class="head"><p>Integration Pillar</p></th>
+<th class="head"><p>Source Benchmark</p></th>
+<th class="head"><p>Machine-Checked Law / Invariant</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QTF-01</span></code></strong></p></td>
+<td><p>Sub-Barrier Coulomb Gamow Osmotic Speed</p></td>
+<td><p>Sharoglazova et al. (<em>Nature</em> 2025)</p></td>
+<td><p><span class="math notranslate nohighlight">\(v_{\mathrm{osm}}^2 = \frac{2(V_C - E)}{\mu} &gt; 0\)</span> for <span class="math notranslate nohighlight">\(V_C &gt; E\)</span> (strictly replaces <span class="math notranslate nohighlight">\(v_{\mathrm{Bohm}} = 0\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QTF-02</span></code></strong></p></td>
+<td><p>Spin-Polarized Fuel Homodyne Meridian Lock</p></td>
+<td><p>Murch (2013); Roch (2014); Kulsrud (1982)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\phi_{\mathrm{LO}} = \pi/2 \implies \mu_z = g_m (1 - z^2) &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\omega_\phi = 0\)</span>, boost <span class="math notranslate nohighlight">\(1 + \frac{1}{2}p_D p_T \le 3/2\)</span>, Plücker ratio <span class="math notranslate nohighlight">\(256/6 = 128/3\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QTF-03</span></code></strong></p></td>
+<td><p>Kähler-Regularized Weak Velocity in Blowout Troughs</p></td>
+<td><p>Foo et al. (<em>Nat. Commun.</em> 2022)</p></td>
+<td><p><span class="math notranslate nohighlight">\(|V_{\mathrm{reg}}| = \frac{|j_{\mathrm{num}}|}{1 + |W|_{\mathrm{HS}}^2 + |\det W|^2} \le |j_{\mathrm{num}}|\)</span> (no <span class="math notranslate nohighlight">\(\rho \to 0\)</span> pole)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QTF-04</span></code></strong></p></td>
+<td><p>ENZ Optical Driver Gating &amp; Nonlinear Phase Saturation</p></td>
+<td><p>Tirole (<em>Nat. Phys.</em> 2023); Drori (<em>Science</em> 2023)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\tau_{\mathrm{thermal}} / \tau_{\mathrm{ENZ}} = 110 / 4.4 = 25\times\)</span>; <span class="math notranslate nohighlight">\(\phi_{\mathrm{sat}}^{(3)} = 2\phi_0^{(2)}\)</span> vs. pairwise <span class="math notranslate nohighlight">\(3\phi_0^{(2)}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="reproducible-verification-commands">
+<span id="3-reproducible-verification-commands"></span><h2>3. Reproducible Verification Commands<a class="headerlink" href="#reproducible-verification-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.NuclearFusion<span class="w"> </span>Signals.QuantumTrajectories
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>fusion_reactor_3d
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>wakefield_reactor
+cargo<span class="w"> </span>check<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>--features<span class="w"> </span>python
+pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_fusion_reactor_3d.py<span class="w"> </span>tests/test_wakefield_reactor.py
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="wakefield-plasma-reactor-simulator-plan.html" title="Research &amp; Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Plücker / Twistor / Normed Tensor Gaussian Splat Collision Engine" >previous</a></li>
+        <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

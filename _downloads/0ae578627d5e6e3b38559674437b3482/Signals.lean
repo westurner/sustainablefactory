@@ -22,11 +22,13 @@ import Signals.IQ
 import Signals.Lasers
 import Signals.LayerGroups
 import Signals.MHD
+import Signals.MagneticsAndMetals
 import Signals.Maxwell
 import Signals.MultiArrayImaging
 import Signals.Nanolithography
 import Signals.NavierStokes
 import Signals.NonDestructive
+import Signals.NuclearFusion
 import Signals.OAM
 import Signals.Photoelectric
 import Signals.Physlib
@@ -62,4 +64,5 @@ import Signals.SolitonBus
 import Signals.Superradiance
 import Signals.TimeCrystals
 import Signals.Units
+import Signals.WakefieldReactor
 import Signals.YangMillsHiggsCPT

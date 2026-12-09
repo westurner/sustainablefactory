@@ -38,6 +38,7 @@
       "grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper",
       "grassmannian-enz-hyperbolic-metamaterials-paper",
       "grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper",
+      "grassmannian-frc-plasma-fusion-scattering-qci-paper",
       "grassmannian-gebr-chat-porting-plan",
       "grassmannian-gebr-layer-groups-dpp-noci-arc-paper",
       "grassmannian-gravity-from-qed-scattering-paper",
@@ -48,10 +49,15 @@
       "grassmannian-interfacial-electrical-properties-paper",
       "grassmannian-interfacial-heat-transport-paper",
       "grassmannian-kohn-sham-dft-complex-plabic-vrc-paper",
+      "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
       "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper",
+      "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
+      "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
       "grassmannian-madelung-lagrangian-ddf-jamming-paper",
       "grassmannian-madness-tequila-quantum-chemistry-plabic-vrc-paper",
       "grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper",
+      "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
+      "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
       "grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper",
       "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
       "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
@@ -71,6 +77,7 @@
       "grassmannian-quantum-tautochrone-soliton-bus-paper",
       "grassmannian-quantum-tautochrone-soliton-bus-section",
       "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper",
+      "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper",
       "grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper",
       "grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper",
       "grassmannian-rhombohedral-graphene-superconductivity-qc-paper",
@@ -84,6 +91,7 @@
       "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
       "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "grassmannian-splat-mechanics-paper",
+      "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
       "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
       "grassmannian-superradiance-zeldovich-cw-lasers-paper",
       "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
@@ -97,12 +105,14 @@
       "grassmannian-vectorial-longitudinal-polarization-paper",
       "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
       "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",
+      "holographic-vectorial-laser-processing-magnetics-metals-plan",
       "huygens-grassmannian-amplituhedron-plan",
       "interfacial-electrical-properties-plan",
       "interfacial-heat-transport-plan",
       "lean-blueprint-rust-port-plan",
       "longitudinal-wave-polycbd-upt-dff-evidence",
       "maxwell-electromagnetism-twistors-unification-plan",
+      "metals-magnets-laser-domains-halbach-fusion-electronics-plan",
       "paper",
       "paper-model-review",
       "papers",
@@ -110,6 +120,7 @@
       "quantum-causal-one-shot-system-identification-plan",
       "quantum-gravity-sufficiency-turner-engineering-plan",
       "quantum-tautochrone-soliton-bus-and-biological-simulation-plan",
+      "quantum-trajectories-fusion-wakefield-integration-plan",
       "readme",
       "references",
       "research_brief_carbothermic_ultrasonic",
@@ -122,6 +133,7 @@
       "software-plans",
       "soliton-bus",
       "sphinx-meilisearch-architecture",
+      "standard-model-applied-frc-fusion-breeder-research-plan",
       "superradiance-zeldovich-cosmology-cw-lasers-plan",
       "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
       "tools",
@@ -129,6 +141,7 @@
       "tuning-materials-with-light-plan",
       "unified-pending-closure-roadmap-plan",
       "visualization",
+      "wakefield-plasma-reactor-simulator-plan",
       "water",
       "wiki",
       "workflow-performance-plan",
@@ -212775,6 +212788,38 @@
           },
           {
             "ids": [
+              "appendix-j-3d-reactor-cylinder-halbach-magnet-fields-free-fixed-n-body-magnets-turner-models-17a-17b",
+              "appendix-j-3d-reactor-cylinder-halbach-magnet-fields-freefixed--body-magnets--turner-models-17a17b"
+            ],
+            "level": 3,
+            "title": "Appendix J: 3D Reactor-Cylinder Halbach Magnet Fields, Free/Fixed N-Body Magnets, & Turner Models 17a/17b"
+          },
+          {
+            "ids": [
+              "appendix-k-3d-traditional-fusion-induction-welding-thermal-splats-thermalgaussiansplat3d-coupled-thermo-magnetic-simulation",
+              "appendix-k-3d-traditional--fusion-induction-welding-thermal-splats-thermalgaussiansplat3d--coupled-thermo-magnetic-simulation"
+            ],
+            "level": 3,
+            "title": "Appendix K: 3D Traditional & Fusion Induction Welding Thermal Splats (ThermalGaussianSplat3D) & Coupled Thermo-Magnetic Simulation"
+          },
+          {
+            "ids": [
+              "appendix-l-3d-fusion-reactor-colliding-frc-plasmoids-plasmasplat3d-first-wall-thermal-deposition-fusionreactorsim3d",
+              "appendix-l-3d-fusion-reactor-colliding-frc-plasmoids-plasmasplat3d--first-wall-thermal-deposition-fusionreactorsim3d"
+            ],
+            "level": 3,
+            "title": "Appendix L: 3D Fusion Reactor Colliding FRC Plasmoids (PlasmaSplat3D) & First-Wall Thermal Deposition (FusionReactorSim3D)"
+          },
+          {
+            "ids": [
+              "appendix-m-fast-4-stage-3d-plucker-splat-collision-engine-g-shp-g-shp-osid-wakefield-plasma-reactor-wakefieldreactorsim3d",
+              "appendix-m-fast-4-stage-3d-pl\u00fcckersplat-collision-engine--g-shp--g-shp-osid-wakefield-plasma-reactor-wakefieldreactorsim3d"
+            ],
+            "level": 3,
+            "title": "Appendix M: Fast 4-Stage 3D Pl\u00fccker/Splat Collision Engine & G-SHP / G-SHP-OSID Wakefield Plasma Reactor (WakefieldReactorSim3D)"
+          },
+          {
+            "ids": [
               "scholarly-references"
             ],
             "level": 3,
@@ -214765,6 +214810,130 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-frc-plasma-fusion-scattering-qci-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-frc-plasma-fusion-scattering-qci-paper",
+              "field-reversed-configuration-frc-applied-fusion-high-beta-equilibrium-pulsed-cermetsendust-electromagnets-neutron-scattering-trajectories-direct-inductive-recovery-and-quantum-causal-plasma-control",
+              "field-reversed-configuration-frc-applied-fusion-high--equilibrium-pulsed-cermetsendust-electromagnets-neutron-scattering-trajectories-direct-inductive-recovery-and-quantum-causal-plasma-control"
+            ],
+            "level": 1,
+            "title": "Field-Reversed Configuration (FRC) Applied Fusion: High-\\beta Equilibrium, Pulsed Cermet\u2013Sendust Electromagnets, Neutron Scattering Trajectories, Direct Inductive Recovery, and Quantum Causal Plasma Control"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "high-beta-frc-equilibrium-3d-adiabatic-compression",
+              "1-high--frc-equilibrium--3d-adiabatic-compression"
+            ],
+            "level": 2,
+            "title": "1. High-\\beta FRC Equilibrium & 3D Adiabatic Compression"
+          },
+          {
+            "ids": [
+              "direct-inductive-energy-recovery-pulsed-cermetsendust-mathrm-fe-16-mathrm-n-2-electromagnets",
+              "2-direct-inductive-energy-recovery--pulsed-cermetsendust-electromagnets"
+            ],
+            "level": 2,
+            "title": "2. Direct Inductive Energy Recovery & Pulsed Cermet\u2013Sendust\u2013\\mathrm{Fe}_{16}\\mathrm{N}_2 Electromagnets"
+          },
+          {
+            "ids": [
+              "direct-inductive-recovery-ledger",
+              "21-direct-inductive-recovery-ledger"
+            ],
+            "level": 3,
+            "title": "2.1 Direct Inductive Recovery Ledger"
+          },
+          {
+            "ids": [
+              "passive-mathrm-fe-16-mathrm-n-2-bias-field-savings-lignolux-coil-stack",
+              "22-passive--bias-field-savings--lignolux-coil-stack"
+            ],
+            "level": 3,
+            "title": "2.2 Passive \\mathrm{Fe}_{16}\\mathrm{N}_2 Bias-Field Savings & Lignolux Coil Stack"
+          },
+          {
+            "ids": [
+              "frc-cascaded-recovery-loop",
+              "optimized-four-stage-split-bus-cascaded-recovery-loop-12-88-times-supercapacitor-mass-reduction",
+              "23-optimized-four-stage-split-bus-cascaded-recovery-loop---supercapacitor-mass-reduction"
+            ],
+            "level": 3,
+            "title": "2.3 Optimized Four-Stage Split-Bus Cascaded Recovery Loop & 12.88\\times Supercapacitor Mass Reduction"
+          },
+          {
+            "ids": [
+              "neutron-elastic-scattering-trajectories-moderation-kinematics",
+              "3-neutron-elastic-scattering-trajectories--moderation-kinematics"
+            ],
+            "level": 2,
+            "title": "3. Neutron Elastic Scattering Trajectories & Moderation Kinematics"
+          },
+          {
+            "ids": [
+              "quantum-causal-inference-operatorname-do-calculus-for-pulsed-frc-control",
+              "4-quantum-causal-inference--calculus-for-pulsed-frc-control"
+            ],
+            "level": 2,
+            "title": "4. Quantum Causal Inference (\\operatorname{do}-Calculus) for Pulsed FRC Control"
+          },
+          {
+            "ids": [
+              "modeling-colliding-frc-fusion-plasmas-with-the-sato-grassmannian-n-soliton-kp-ii-kdv-akns-solver",
+              "5-modeling-colliding-frc-fusion-plasmas-with-the-sato-grassmannian--soliton-kp-ii--kdv--akns-solver"
+            ],
+            "level": 2,
+            "title": "5. Modeling Colliding FRC Fusion Plasmas with the Sato Grassmannian N-Soliton KP-II / KdV / AKNS Solver"
+          },
+          {
+            "ids": [
+              "advantage-matrix-src-signals-modules-external-solvers-for-neutronic-vs-aneutronic-fusion",
+              "6-advantage-matrix-srcsignals-modules--external-solvers-for-neutronic-vs-aneutronic-fusion"
+            ],
+            "level": 2,
+            "title": "6. Advantage Matrix: src/signals Modules & External Solvers for Neutronic vs. Aneutronic Fusion"
+          },
+          {
+            "ids": [
+              "provable-grassmannian-plucker-advantages-for-fusion-plasma-diagnostics",
+              "7-provable-grassmannian-pl\u00fccker-advantages-for-fusion-plasma--diagnostics"
+            ],
+            "level": 2,
+            "title": "7. Provable Grassmannian Pl\u00fccker Advantages for Fusion Plasma & Diagnostics"
+          },
+          {
+            "ids": [
+              "channel-vs-6-channel-dual-schubert-qfim-across-our-3d-simulators",
+              "8-3-channel-vs-6-channel-dual-schubert-qfim-across-our-3d-simulators"
+            ],
+            "level": 2,
+            "title": "8. 3-Channel vs. 6-Channel Dual-Schubert QFIM Across Our 3D Simulators"
+          },
+          {
+            "ids": [
+              "channel-by-channel-role-matrix-across-each-3d-simulator",
+              "81-channel-by-channel-role-matrix-across-each-3d-simulator"
+            ],
+            "level": 3,
+            "title": "8.1 Channel-by-Channel Role Matrix Across Each 3D Simulator"
+          }
+        ]
+      },
+      "source": "grassmannian-frc-plasma-fusion-scattering-qci-paper.md",
+      "title": "Field-Reversed Configuration (FRC) Applied Fusion: High-\\beta Equilibrium, Pulsed Cermet\u2013Sendust Electromagnets, Neutron Scattering Trajectories, Direct Inductive Recovery, and Quantum Causal Plasma Control",
+      "url": "grassmannian-frc-plasma-fusion-scattering-qci-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-gebr-chat-porting-plan",
       "doctree": {
         "headings": [
@@ -216243,6 +216412,80 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
+              "vitrimer-assisted-laser-programmed-magnetic-domains-halbach-multipole-arrays-sendust-transformers-and-fusion-plant-power-electronics-in-lean-4-rust-and-sympy"
+            ],
+            "level": 1,
+            "title": "Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "resolving-the-alpha-text-mathrm-fe-16-mathrm-n-2-curie-decomposition-bug-the-vitrimer-softening-alignment-window",
+              "1-resolving-the--curie-decomposition-bug-the-vitrimer-softening-alignment-window"
+            ],
+            "level": 2,
+            "title": "1. Resolving the \\alpha''\\text{-}\\mathrm{Fe}_{16}\\mathrm{N}_2 Curie-Decomposition Bug: The Vitrimer-Softening Alignment Window"
+          },
+          {
+            "ids": [
+              "ideal-halbach-dipole-quadrupole-cylinder-fields",
+              "2-ideal-halbach-dipole--quadrupole-cylinder-fields"
+            ],
+            "level": 2,
+            "title": "2. Ideal Halbach Dipole & Quadrupole Cylinder Fields"
+          },
+          {
+            "ids": [
+              "sendust-transformers-lig-boron-rectifiers-radial-i-1-fusion-power-electronics",
+              "3-sendust-transformers-ligboron-rectifiers--radial-i-1-fusion-power-electronics"
+            ],
+            "level": 2,
+            "title": "3. Sendust Transformers, LIG/Boron Rectifiers, & Radial I-1 Fusion Power Electronics"
+          },
+          {
+            "ids": [
+              "signals-dft-integration-g-ddf-tem-lordshulman-alternative-g-tbc-qci-gxc",
+              "4-signalsdft-integration-g-ddf-tem-lordshulman-alternative-g-tbc--qci-gxc"
+            ],
+            "level": 2,
+            "title": "4. Signals.DFT Integration: G-DDF-TEM (Lord\u2013Shulman Alternative), G-TBC, & QCI-GXC"
+          },
+          {
+            "ids": [
+              "d-reactor-cylinder-free-fixed-magnet-n-body-simulation-normed-3d-tensor-gaussian-splats-kp-ii-igpe-turner-models-17a-17b",
+              "5-3d-reactor-cylinder-free--fixed-magnet--body-simulation-normed-3d-tensor-gaussian-splats-kp-ii--igpe--turner-models-17a--17b"
+            ],
+            "level": 2,
+            "title": "5. 3D Reactor-Cylinder Free & Fixed Magnet N-Body Simulation, Normed 3D Tensor Gaussian Splats, KP-II / iGPE, & Turner Models 17a / 17b"
+          },
+          {
+            "ids": [
+              "mathrm-gr-mathbb-c-2-4-maxwelltwistor-electromagnetism-signals-photoelectric-integration",
+              "6--maxwelltwistor-electromagnetism--signalsphotoelectric-integration"
+            ],
+            "level": 2,
+            "title": "6. \\mathrm{Gr}_{\\mathbb{C}}(2,4) Maxwell\u2013Twistor Electromagnetism & Signals.Photoelectric Integration"
+          }
+        ]
+      },
+      "source": "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.md",
+      "title": "Vitrimer-Assisted Laser-Programmed Magnetic Domains, Halbach Multipole Arrays, Sendust Transformers, and Fusion Plant Power Electronics in Lean 4, Rust, and SymPy",
+      "url": "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper",
       "doctree": {
         "headings": [
@@ -216322,6 +216565,157 @@
       "source": "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md",
       "title": "Lignolux Holographic Archival Tape (LHAT, 12\\text{ }\\mu\\text{m} \\times 10\\text{ km}, 720\\text{ TB} Raw / 480\\text{ TB} Usable vs. 18\\text{ TB} LTO-9): 3{,}000\\times OAM-Bragg-Polarization Volumetric Multiplexing, Zero-Iteration Log-Polar 64\\times 64 FFT Tracking, 182\\text{ fs} VACNT Kapitza Quench, and 635\\text{ nm} QFT-RK Selective Rewritability in Lean 4, Rust/WASM, Python, and KiCAD v8",
       "url": "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
+              "hybrid-6-mathrm-li-10-mathrm-b-11-mathrm-b-va-cnt-solid-state-tritium-breeder-betavoltaic-omnikinetic-energy-buffer-and-closed-loop-processing-architecture",
+              "hybrid-va-cnt-solid-state-tritium-breeder-betavoltaic--omnikinetic-energy-buffer-and-closed-loop-processing-architecture"
+            ],
+            "level": 1,
+            "title": "Hybrid ^6\\mathrm{Li}\u2013^{10}\\mathrm{B}\u2013^{11}\\mathrm{B}\u2013VA-CNT Solid-State Tritium Breeder, Betavoltaic & OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "isotopic-nuclear-channels-quantum-causal-operatorname-do-n-10-mathrm-b-zoning-audit",
+              "1-isotopic-nuclear-channels--quantum-causal--zoning-audit"
+            ],
+            "level": 2,
+            "title": "1. Isotopic Nuclear Channels & Quantum Causal \\operatorname{do}(n_{^{10}\\mathrm{B}}) Zoning Audit"
+          },
+          {
+            "ids": [
+              "proof-of-10-mathrm-b-parasitic-poisoning-two-zone-resolution",
+              "11-proof-of--parasitic-poisoning--two-zone-resolution"
+            ],
+            "level": 3,
+            "title": "1.1 Proof of ^{10}\\mathrm{B} Parasitic Poisoning & Two-Zone Resolution"
+          },
+          {
+            "ids": [
+              "redesigned-three-zone-modular-tri-mode-va-cnt-breeder-betavoltaic-omnikinetic-battery-processing-loop",
+              "2-redesigned-three-zone-modular-tri-mode-va-cnt-breeder-betavoltaic--omnikinetic-battery--processing-loop"
+            ],
+            "level": 2,
+            "title": "2. Redesigned Three-Zone Modular \u201cTri-Mode\u201d VA-CNT Breeder, Betavoltaic / OmniKinetic Battery, & Processing Loop"
+          },
+          {
+            "ids": [
+              "tri-mode-modular-configuration-matrix-breeder-compatibility-scoring",
+              "21-tri-mode-modular-configuration-matrix--breeder-compatibility-scoring"
+            ],
+            "level": 3,
+            "title": "2.1 Tri-Mode Modular Configuration Matrix & Breeder-Compatibility Scoring"
+          },
+          {
+            "ids": [
+              "vacnt-breeder-18-loops-table",
+              "complete-table-automatically-discovered-18-elementary-closed-loops-with-breeder-compatibility-scores",
+              "22-complete-table-automatically-discovered-18-elementary-closed-loops-with-breeder-compatibility-scores"
+            ],
+            "level": 3,
+            "title": "2.2 Complete Table: Automatically Discovered 18 Elementary Closed Loops with Breeder-Compatibility Scores"
+          },
+          {
+            "ids": [
+              "va-cnt-micro-capillary-inventory-reduction-doubling-time",
+              "23-va-cnt-micro-capillary-inventory-reduction--doubling-time"
+            ],
+            "level": 3,
+            "title": "2.3 VA-CNT Micro-Capillary Inventory Reduction & Doubling Time"
+          },
+          {
+            "ids": [
+              "dual-breeder-battery-architecture-betavoltaic-telemetry-omnikinetic-mathrm-al-3-buffer",
+              "24-dual-breeder--battery-architecture-betavoltaic-telemetry--omnikinetic--buffer"
+            ],
+            "level": 3,
+            "title": "2.4 Dual \u201cBreeder / Battery\u201d Architecture: Betavoltaic Telemetry & OmniKinetic \\mathrm{Al}^{3+} Buffer"
+          },
+          {
+            "ids": [
+              "d-vitrimer-permeation-containment-sonic-icp-end-of-life-loop",
+              "25-d-vitrimer-permeation-containment--sonic--icp-end-of-life-loop"
+            ],
+            "level": 3,
+            "title": "2.5 D-Vitrimer Permeation Containment & Sonic / ICP End-of-Life Loop"
+          },
+          {
+            "ids": [
+              "simplified-passive-variant-bulk-cnt-cns-4-mathrm-he-accumulate-and-vent-breeder",
+              "3-simplified-passive-variant-bulk-cntcns--accumulate-and-vent-breeder"
+            ],
+            "level": 2,
+            "title": "3. Simplified Passive Variant: Bulk CNT/CNS ^4\\mathrm{He} \u201cAccumulate-and-Vent\u201d Breeder"
+          }
+        ]
+      },
+      "source": "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.md",
+      "title": "Hybrid ^6\\mathrm{Li}\u2013^{10}\\mathrm{B}\u2013^{11}\\mathrm{B}\u2013VA-CNT Solid-State Tritium Breeder, Betavoltaic & OmniKinetic Energy Buffer, and Closed-Loop Processing Architecture",
+      "url": "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
+              "lignolux-carbon-cables-reduced-activation-fusion-conductors-lignolux-602-split-bus-recovery-loops-and-integrated-tri-mode-6-mathrm-li-10-mathrm-b-11-mathrm-b-va-cnt-fusion-plant-architecture",
+              "lignolux-carbon-cables-reduced-activation-fusion-conductors-lignolux-602-split-bus-recovery-loops-and-integrated-tri-mode-va-cnt-fusion-plant-architecture"
+            ],
+            "level": 1,
+            "title": "Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, Lignolux 602 Split-Bus Recovery Loops, and Integrated Tri-Mode ^6\\mathrm{Li}\u2013^{10}\\mathrm{B}\u2013^{11}\\mathrm{B}\u2013VA-CNT Fusion Plant Architecture"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc-lignolux-602-recovery",
+              "1-integrated-facility-architecture-from-red-mud-redux-to-tri-mode-frc--lignolux-602-recovery"
+            ],
+            "level": 2,
+            "title": "1. Integrated Facility Architecture: From Red-Mud \u201cRedux\u201d to Tri-Mode FRC & Lignolux 602 Recovery"
+          },
+          {
+            "ids": [
+              "products-processes-cabling-designs-audited-from-carbon-cables-method-vs-application-md",
+              "2-products-processes--cabling-designs-audited-from-carbon-cables_-method-vs-application-md"
+            ],
+            "level": 2,
+            "title": "2. Products, Processes, & Cabling Designs Audited from Carbon Cables_ Method vs. Application .md"
+          },
+          {
+            "ids": [
+              "cross-paper-integration-cabling-tri-mode-blanket-4-stage-split-bus-recovery",
+              "3-cross-paper-integration-cabling-tri-mode-blanket--4-stage-split-bus-recovery"
+            ],
+            "level": 2,
+            "title": "3. Cross-Paper Integration: Cabling, Tri-Mode Blanket, & 4-Stage Split-Bus Recovery"
+          }
+        ]
+      },
+      "source": "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper.md",
+      "title": "Lignolux Carbon Cables, Reduced-Activation Fusion Conductors, Lignolux 602 Split-Bus Recovery Loops, and Integrated Tri-Mode ^6\\mathrm{Li}\u2013^{10}\\mathrm{B}\u2013^{11}\\mathrm{B}\u2013VA-CNT Fusion Plant Architecture",
+      "url": "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper.html"
     },
     {
       "children": [],
@@ -217038,6 +217432,196 @@
       "source": "grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md",
       "title": "Maxwell Electromagnetic Theory Across Pre-Tensor Quaternions, Modern Vectors (and Gimbal Lock), Relativistic Tensors, and Penrose Twistors: Longitudinal E_z Waves, OAM Tubular Solitons, DFT/VRC vs. SQG/DDF Media, Polaritons/Plasmons on \\mathrm{SU}(4) Lower Grassmannians, \\mathrm{ER}=\\mathrm{EPR} Methods M_1\\text{\u2013}M_3, TRUE Soft Photons, QFIM = 4\\,g^{\\mathrm{FS}}, and Multi-Model Gravity/Electron Synthesis in Lean 4 and Rust",
       "url": "grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
+              "metalplantb-carbothermic-reduction-of-aluminum-steel-and-titanium-with-pyrolyzed-lignin-carbon-susceptor-induction-pre-heating-formal-verification-and-mcr-01mcr-08-check-figure-validation"
+            ],
+            "level": 1,
+            "title": "MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and MCR-01\u2013MCR-08 Check-Figure Validation"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "carbon-susceptor-induction-pre-heating-three-metal-staged-architecture",
+              "1-carbon-susceptor-induction-pre-heating--three-metal-staged-architecture"
+            ],
+            "level": 2,
+            "title": "1. Carbon-Susceptor Induction Pre-Heating & Three-Metal Staged Architecture"
+          },
+          {
+            "ids": [
+              "physics-of-vacuum-le-chatelier-shifting-carbon-susceptor-coupling",
+              "2-physics-of-vacuum-le-chatelier-shifting--carbon-susceptor-coupling"
+            ],
+            "level": 2,
+            "title": "2. Physics of Vacuum Le Chatelier Shifting & Carbon-Susceptor Coupling"
+          },
+          {
+            "ids": [
+              "metalplantb-mcr-check-figures-table",
+              "named-check-figure-validation-table-mcr-01-mcr-08-verification-commands",
+              "3-named-check-figure-validation-table-mcr-01--mcr-08--verification-commands"
+            ],
+            "level": 2,
+            "title": "3. Named Check-Figure Validation Table (MCR-01 \u2013 MCR-08) & Verification Commands"
+          },
+          {
+            "ids": [
+              "reproducible-verification-commands",
+              "31-reproducible-verification-commands"
+            ],
+            "level": 3,
+            "title": "3.1 Reproducible Verification Commands"
+          },
+          {
+            "ids": [
+              "induction-welding-material-specific-carbon-loading-schedule",
+              "4-induction-welding--material-specific-carbon-loading-schedule"
+            ],
+            "level": 2,
+            "title": "4. Induction Welding & Material-Specific Carbon-Loading Schedule"
+          }
+        ]
+      },
+      "source": "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md",
+      "title": "MetalPlantB Carbothermic Reduction of Aluminum, Steel, and Titanium with Pyrolyzed Lignin Carbon-Susceptor Induction Pre-Heating: Formal Verification and MCR-01\u2013MCR-08 Check-Figure Validation",
+      "url": "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
+              "and-3m-channel-schubertqfim-decompositions-grassmannian-rank-lifting-for-n-3-modes-and-the-g-shp-g-shp-osid-pipelines-sub-rk4-complexity-for-3d-fusion-wakefield-and-thermo-magnetic-simulators",
+              "3--6--9--12--and--channel-schubertqfim-decompositions-grassmannian-rank-lifting-for--modes-and-the-g-shp--g-shp-osid-pipelines-sub-rk4-complexity-for-3d-fusion-wakefield-and-thermo-magnetic-simulators"
+            ],
+            "level": 1,
+            "title": "3-, 6-, 9-, 12-, and 3m-Channel Schubert\u2013QFIM Decompositions, Grassmannian Rank Lifting for N > 3 Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "mathematical-foundation-3-6-and-9-channel-orthogonal-pluckermadelungqfim-decompositions",
+              "1-mathematical-foundation-3--6--and-9-channel-orthogonal-pl\u00fcckermadelungqfim-decompositions"
+            ],
+            "level": 2,
+            "title": "1. Mathematical Foundation: 3-, 6-, and 9-Channel Orthogonal Pl\u00fccker\u2013Madelung\u2013QFIM Decompositions"
+          },
+          {
+            "ids": [
+              "when-dual-schubert-6-channel-is-already-optimal",
+              "2-when-dual-schubert-6-channel-is-already-optimal"
+            ],
+            "level": 2,
+            "title": "2. When Dual-Schubert (6-Channel) Is Already Optimal"
+          },
+          {
+            "ids": [
+              "channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators",
+              "3-3-channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators"
+            ],
+            "level": 2,
+            "title": "3. 3-Channel, 6-Channel, and 9-Channel (Triple-Schubert) QFIM: What Each Channel Does Across Our 3D Simulators"
+          },
+          {
+            "ids": [
+              "channel-count-grassmannian-rank-selection-matrix-3-6-9-12-and-3m-n-mode-regimes",
+              "4-channel-count--grassmannian-rank-selection-matrix-3-6-9-12-and----mode-regimes"
+            ],
+            "level": 2,
+            "title": "4. Channel-Count & Grassmannian Rank Selection Matrix (3, 6, 9, 12, and 3m / N-Mode Regimes)"
+          },
+          {
+            "ids": [
+              "g-shp-and-g-shp-osid-complexity-reduction-compared-to-classical-rk4",
+              "5-g-shp-and-g-shp-osid-complexity-reduction-compared-to-classical-rk4"
+            ],
+            "level": 2,
+            "title": "5. G-SHP and G-SHP-OSID: Complexity Reduction Compared to Classical RK4"
+          },
+          {
+            "ids": [
+              "asymptotic-per-step-complexity-difference-vs-classical-4-stage-rk4",
+              "51-asymptotic--per-step-complexity-difference-vs-classical-4-stage-rk4"
+            ],
+            "level": 3,
+            "title": "5.1 Asymptotic & Per-Step Complexity Difference vs. Classical 4-Stage RK4"
+          },
+          {
+            "ids": [
+              "epistemic-boundary-open-experimental-gates-gshposidsimulatorspendingboundary",
+              "6-epistemic-boundary--open-experimental-gates-gshposidsimulatorspendingboundary"
+            ],
+            "level": 2,
+            "title": "6. Epistemic Boundary & Open Experimental Gates (GShpOsidSimulatorsPendingBoundary)"
+          },
+          {
+            "ids": [
+              "reproducible-verification-commands",
+              "7-reproducible-verification-commands"
+            ],
+            "level": 2,
+            "title": "7. Reproducible Verification Commands"
+          },
+          {
+            "ids": [
+              "lean-4-formal-proofs-zero-sorry-zero-warnings",
+              "71-lean-4-formal-proofs-zero-sorry-zero-warnings"
+            ],
+            "level": 3,
+            "title": "7.1 Lean 4 Formal Proofs (Zero sorry, Zero Warnings)"
+          },
+          {
+            "ids": [
+              "rust-unit-tests-pyo3-python-bindings-check",
+              "72-rust-unit-tests--pyo3-python-bindings-check"
+            ],
+            "level": 3,
+            "title": "7.2 Rust Unit Tests & PyO3 Python-Bindings Check"
+          },
+          {
+            "ids": [
+              "python-sympy-symbolic-verification-suite",
+              "73-python--sympy-symbolic-verification-suite"
+            ],
+            "level": 3,
+            "title": "7.3 Python / SymPy Symbolic Verification Suite"
+          },
+          {
+            "ids": [
+              "documentation-math-hygiene-diff-check",
+              "74-documentation-math-hygiene--diff-check"
+            ],
+            "level": 3,
+            "title": "7.4 Documentation Math Hygiene & Diff Check"
+          }
+        ]
+      },
+      "source": "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md",
+      "title": "3-, 6-, 9-, 12-, and 3m-Channel Schubert\u2013QFIM Decompositions, Grassmannian Rank Lifting for N > 3 Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators",
+      "url": "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"
     },
     {
       "children": [],
@@ -219972,6 +220556,56 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper",
+              "red-mud-carbothermic-reduction-hydrogen-plasma-deoxidation-induction-heating-and-rare-earth-free-permanent-magnet-precursor-processes-in-lean-4-rust-and-sympy"
+            ],
+            "level": 1,
+            "title": "Red-Mud Carbothermic Reduction, Hydrogen Plasma Deoxidation, Induction Heating, and Rare-Earth-Free Permanent Magnet Precursor Processes in Lean 4, Rust, and SymPy"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "carbothermic-ellingham-thermodynamics-hydrogen-plasma-reduction-hpr",
+              "1-carbothermic-ellingham-thermodynamics--hydrogen-plasma-reduction-hpr"
+            ],
+            "level": 2,
+            "title": "1. Carbothermic Ellingham Thermodynamics & Hydrogen Plasma Reduction (HPR)"
+          },
+          {
+            "ids": [
+              "dual-frequency-induction-heating-skin-depth-selectivity",
+              "2-dual-frequency-induction-heating--skin-depth-selectivity"
+            ],
+            "level": 2,
+            "title": "2. Dual-Frequency Induction Heating & Skin-Depth Selectivity"
+          },
+          {
+            "ids": [
+              "rare-earth-free-permanent-soft-magnet-precursor-matrix",
+              "3-rare-earth-free-permanent--soft-magnet-precursor-matrix"
+            ],
+            "level": 2,
+            "title": "3. Rare-Earth-Free Permanent & Soft Magnet Precursor Matrix"
+          }
+        ]
+      },
+      "source": "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper.md",
+      "title": "Red-Mud Carbothermic Reduction, Hydrogen Plasma Deoxidation, Induction Heating, and Rare-Earth-Free Permanent Magnet Precursor Processes in Lean 4, Rust, and SymPy",
+      "url": "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper",
       "doctree": {
         "headings": [
@@ -220121,11 +220755,19 @@
           },
           {
             "ids": [
-              "validation-reproducibility-commands",
-              "63-validation--reproducibility-commands"
+              "epistemic-boundary-experimental-gates-carbonqctimecrystalpendingboundary",
+              "63-epistemic-boundary--experimental-gates-carbonqctimecrystalpendingboundary"
             ],
             "level": 3,
-            "title": "6.3 Validation & Reproducibility Commands"
+            "title": "6.3 Epistemic Boundary & Experimental Gates (CarbonQCTimeCrystalPendingBoundary)"
+          },
+          {
+            "ids": [
+              "validation-reproducibility-commands",
+              "64-validation--reproducibility-commands"
+            ],
+            "level": 3,
+            "title": "6.4 Validation & Reproducibility Commands"
           },
           {
             "ids": [
@@ -221913,6 +222555,122 @@
       "source": "grassmannian-splat-mechanics-paper.md",
       "title": "Normed Tensor Gaussian Splat Mechanics for Complex Gr_{\\mathbb{C}}(2,4) Twistors: Advantages, Limitations, WebGL2/WASM Practicality, and Unification Across Double-Slit, QISM, DDF, and Planetary Gravity in Lean 4",
       "url": "grassmannian-splat-mechanics-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
+              "standard-model-foundations-grassmannian-scattering-trajectories-quantum-causal-inference-and-applied-nuclear-fusion-physics-across-ten-fuel-cycles",
+              "standard-model-foundations-grassmannian-scattering--trajectories-quantum-causal-inference-and-applied-nuclear-fusion-physics-across-ten-fuel-cycles"
+            ],
+            "level": 1,
+            "title": "Standard Model Foundations, Grassmannian Scattering & Trajectories, Quantum Causal Inference, and Applied Nuclear Fusion Physics Across Ten Fuel Cycles"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "standard-model-review-gauge-structure-higgs-ssb-nuclear-binding",
+              "1-standard-model-review-gauge-structure-higgs-ssb--nuclear-binding"
+            ],
+            "level": 2,
+            "title": "1. Standard Model Review: Gauge Structure, Higgs SSB, & Nuclear Binding"
+          },
+          {
+            "ids": [
+              "bridging-standard-model-nuclear-fusion-to-our-src-signals-mechanics",
+              "2-bridging-standard-model-nuclear-fusion-to-our-srcsignals-mechanics"
+            ],
+            "level": 2,
+            "title": "2. Bridging Standard Model Nuclear Fusion to Our src/signals Mechanics"
+          },
+          {
+            "ids": [
+              "exact-conservation-kinematics-audit-of-ten-nuclear-fusion-fuel-cycles",
+              "3-exact-conservation-kinematics--audit-of-ten-nuclear-fusion-fuel-cycles"
+            ],
+            "level": 2,
+            "title": "3. Exact Conservation, Kinematics, & Audit of Ten Nuclear Fusion Fuel Cycles"
+          },
+          {
+            "ids": [
+              "verified-comparative-table-of-all-ten-fuel-cycles",
+              "31-verified-comparative-table-of-all-ten-fuel-cycles"
+            ],
+            "level": 3,
+            "title": "3.1 Verified Comparative Table of All Ten Fuel Cycles"
+          },
+          {
+            "ids": [
+              "bremsstrahlung-radiation-barrier-boschhale-reactivities-neutrino-q-mathrm-eff-lawson-triple-product",
+              "4-bremsstrahlung-radiation-barrier-boschhale-reactivities-neutrino---lawson-triple-product"
+            ],
+            "level": 2,
+            "title": "4. Bremsstrahlung Radiation Barrier, Bosch\u2013Hale Reactivities, Neutrino Q_{\\mathrm{eff}}, & Lawson Triple Product"
+          },
+          {
+            "ids": [
+              "non-thermal-p-text-11-mathrm-b-efficiency-levers-rider-limit-guardrails",
+              "41-non-thermal--efficiency-levers--rider-limit-guardrails"
+            ],
+            "level": 3,
+            "title": "4.1 Non-Thermal p\\text{-}^{11}\\mathrm{B} Efficiency Levers & Rider-Limit Guardrails"
+          },
+          {
+            "ids": [
+              "extended-fuel-cycle-discovery-standard-model-spin-muon-levers",
+              "5-extended-fuel-cycle-discovery--standard-model-spin--muon-levers"
+            ],
+            "level": 2,
+            "title": "5. Extended Fuel-Cycle Discovery & Standard Model Spin / Muon Levers"
+          },
+          {
+            "ids": [
+              "standard-model-spin-polarization-muon-catalysis-levers",
+              "51-standard-model-spin-polarization--muon-catalysis-levers"
+            ],
+            "level": 3,
+            "title": "5.1 Standard Model Spin-Polarization & Muon-Catalysis Levers"
+          },
+          {
+            "ids": [
+              "automatic-efm-reaction-loop-discovery-breeder-compatibility-ranking",
+              "52-automatic-efm-reaction-loop-discovery--breeder-compatibility-ranking"
+            ],
+            "level": 3,
+            "title": "5.2 Automatic EFM Reaction-Loop Discovery & Breeder-Compatibility Ranking"
+          },
+          {
+            "ids": [
+              "fusion-literature-check-figures-table",
+              "named-literature-check-figure-table-fcr-01-fcr-10-verification-commands",
+              "6-named-literature-check-figure-table-fcr-01--fcr-10--verification-commands"
+            ],
+            "level": 2,
+            "title": "6. Named Literature Check-Figure Table (FCR-01 \u2013 FCR-10) & Verification Commands"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification-commands",
+              "61-reproducible-tri-language-verification-commands"
+            ],
+            "level": 3,
+            "title": "6.1 Reproducible Tri-Language Verification Commands"
+          }
+        ]
+      },
+      "source": "grassmannian-standard-model-nuclear-fusion-mechanics-paper.md",
+      "title": "Standard Model Foundations, Grassmannian Scattering & Trajectories, Quantum Causal Inference, and Applied Nuclear Fusion Physics Across Ten Fuel Cycles",
+      "url": "grassmannian-standard-model-nuclear-fusion-mechanics-paper.html"
     },
     {
       "children": [],
@@ -223715,6 +224473,14 @@
           },
           {
             "ids": [
+              "extended-frontier-papers-plans-docs-toc-yml-lines-135174",
+              "31-extended-frontier-papers--plans-docs_tocyml-lines-135174"
+            ],
+            "level": 3,
+            "title": "3.1 Extended Frontier Papers & Plans (docs/_toc.yml, Lines 135\u2013174)"
+          },
+          {
+            "ids": [
               "prioritized-next-steps-for-research",
               "4-prioritized-next-steps-for-research"
             ],
@@ -224084,6 +224850,58 @@
       "source": "gravity-from-qed-scattering-with-amplituhedron-geometry.md",
       "title": "gravity-from-qed-scattering-with-amplituhedron-geometry",
       "url": "gravity-from-qed-scattering-with-amplituhedron-geometry.html"
+    },
+    {
+      "children": [],
+      "docname": "holographic-vectorial-laser-processing-magnetics-metals-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "holographic-vectorial-laser-processing-magnetics-metals-plan",
+              "optimized-holographic-vectorial-polarization-laser-processing-plan-for-magneticsandmetals-materials",
+              "optimized-holographic--vectorial-polarization-laser-processing-plan-for-magneticsandmetals-materials"
+            ],
+            "level": 1,
+            "title": "Optimized Holographic & Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials"
+          },
+          {
+            "ids": [
+              "which-holographic-vectorial-laser-methods-are-advantageous-and-where",
+              "1-which-holographic--vectorial-laser-methods-are-advantageous-and-where"
+            ],
+            "level": 2,
+            "title": "1. Which Holographic & Vectorial Laser Methods Are Advantageous (and Where)?"
+          },
+          {
+            "ids": [
+              "material-by-material-optimized-laser-processing-matrix",
+              "2-material-by-material-optimized-laser-processing-matrix"
+            ],
+            "level": 2,
+            "title": "2. Material-by-Material Optimized Laser Processing Matrix"
+          },
+          {
+            "ids": [
+              "formal-optimization-criteria-lpo-01-lpo-04",
+              "3-formal-optimization-criteria-lpo-01--lpo-04"
+            ],
+            "level": 2,
+            "title": "3. Formal Optimization Criteria (LPO-01 \u2013 LPO-04)"
+          },
+          {
+            "ids": [
+              "open-experimental-validation-gates",
+              "4-open-experimental-validation-gates"
+            ],
+            "level": 2,
+            "title": "4. Open Experimental Validation Gates"
+          }
+        ]
+      },
+      "source": "holographic-vectorial-laser-processing-magnetics-metals-plan.md",
+      "title": "Optimized Holographic & Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials",
+      "url": "holographic-vectorial-laser-processing-magnetics-metals-plan.html"
     },
     {
       "children": [],
@@ -224562,6 +225380,7 @@
         "grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper",
         "grassmannian-enz-hyperbolic-metamaterials-paper",
         "grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper",
+        "grassmannian-frc-plasma-fusion-scattering-qci-paper",
         "grassmannian-gebr-chat-porting-plan",
         "grassmannian-gebr-layer-groups-dpp-noci-arc-paper",
         "grassmannian-gravity-from-qed-scattering-paper",
@@ -224572,10 +225391,15 @@
         "grassmannian-interfacial-electrical-properties-paper",
         "grassmannian-interfacial-heat-transport-paper",
         "grassmannian-kohn-sham-dft-complex-plabic-vrc-paper",
+        "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
         "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper",
+        "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
+        "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
         "grassmannian-madelung-lagrangian-ddf-jamming-paper",
         "grassmannian-madness-tequila-quantum-chemistry-plabic-vrc-paper",
         "grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper",
+        "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
+        "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
         "grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper",
         "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
         "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
@@ -224595,6 +225419,7 @@
         "grassmannian-quantum-tautochrone-soliton-bus-paper",
         "grassmannian-quantum-tautochrone-soliton-bus-section",
         "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper",
+        "grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper",
         "grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper",
         "grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper",
         "grassmannian-rhombohedral-graphene-superconductivity-qc-paper",
@@ -224608,6 +225433,7 @@
         "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
         "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
         "grassmannian-splat-mechanics-paper",
+        "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
         "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
         "grassmannian-superradiance-zeldovich-cw-lasers-paper",
         "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
@@ -224621,12 +225447,14 @@
         "grassmannian-vectorial-longitudinal-polarization-paper",
         "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
         "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",
+        "holographic-vectorial-laser-processing-magnetics-metals-plan",
         "huygens-grassmannian-amplituhedron-plan",
         "interfacial-electrical-properties-plan",
         "interfacial-heat-transport-plan",
         "lean-blueprint-rust-port-plan",
         "longitudinal-wave-polycbd-upt-dff-evidence",
         "maxwell-electromagnetism-twistors-unification-plan",
+        "metals-magnets-laser-domains-halbach-fusion-electronics-plan",
         "paper",
         "paper-model-review",
         "papers",
@@ -224634,6 +225462,7 @@
         "quantum-causal-one-shot-system-identification-plan",
         "quantum-gravity-sufficiency-turner-engineering-plan",
         "quantum-tautochrone-soliton-bus-and-biological-simulation-plan",
+        "quantum-trajectories-fusion-wakefield-integration-plan",
         "readme",
         "references",
         "research_brief_carbothermic_ultrasonic",
@@ -224646,6 +225475,7 @@
         "software-plans",
         "soliton-bus",
         "sphinx-meilisearch-architecture",
+        "standard-model-applied-frc-fusion-breeder-research-plan",
         "superradiance-zeldovich-cosmology-cw-lasers-plan",
         "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
         "tools",
@@ -224653,6 +225483,7 @@
         "tuning-materials-with-light-plan",
         "unified-pending-closure-roadmap-plan",
         "visualization",
+        "wakefield-plasma-reactor-simulator-plan",
         "water",
         "wiki",
         "workflow-performance-plan",
@@ -225058,6 +225889,42 @@
       "source": "maxwell-electromagnetism-twistors-unification-plan.md",
       "title": "Written Plan: Maxwell Electromagnetic Theory, Twistors, Longitudinal E_z & OAM Tubular Solitons, and Multi-Model Gravity/Electron Unification in Lean 4 and Rust",
       "url": "maxwell-electromagnetism-twistors-unification-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "metals-magnets-laser-domains-halbach-fusion-electronics-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "metals-magnets-laser-domains-halbach-fusion-electronics-plan",
+              "research-formalization-plan-red-mud-metals-reduction-induction-heating-rare-earth-free-magnets-laser-programmed-domains-halbach-arrays-fusion-plant-electrical-components",
+              "research--formalization-plan-red-mud-metals-reduction-induction-heating-rare-earth-free-magnets-laser-programmed-domains-halbach-arrays--fusion-plant-electrical-components"
+            ],
+            "level": 1,
+            "title": "Research & Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, & Fusion Plant Electrical Components"
+          },
+          {
+            "ids": [
+              "two-stage-architecture-chat-discovery",
+              "1-two-stage-architecture--chat-discovery"
+            ],
+            "level": 2,
+            "title": "1. Two-Stage Architecture & Chat Discovery"
+          },
+          {
+            "ids": [
+              "chat-corpus-discovery-evidence-triage-table",
+              "2-chat-corpus-discovery--evidence-triage-table"
+            ],
+            "level": 2,
+            "title": "2. Chat Corpus Discovery & Evidence Triage Table"
+          }
+        ]
+      },
+      "source": "metals-magnets-laser-domains-halbach-fusion-electronics-plan.md",
+      "title": "Research & Formalization Plan: Red-Mud Metals Reduction, Induction Heating, Rare-Earth-Free Magnets, Laser-Programmed Domains, Halbach Arrays, & Fusion Plant Electrical Components",
+      "url": "metals-magnets-laser-domains-halbach-fusion-electronics-plan.html"
     },
     {
       "children": [],
@@ -226352,6 +227219,49 @@
       "source": "quantum-tautochrone-soliton-bus-and-biological-simulation-plan.md",
       "title": "Written Plan: Quantum Tautochrone Soliton Bus Integration & Quantum Biological Simulation",
       "url": "quantum-tautochrone-soliton-bus-and-biological-simulation-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "quantum-trajectories-fusion-wakefield-integration-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "quantum-trajectories-fusion-wakefield-integration-plan",
+              "integration-plan-grassmannian-quantum-trajectories-with-3d-fusion-and-wakefield-plasma-reactor-simulators"
+            ],
+            "level": 1,
+            "title": "Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators"
+          },
+          {
+            "ids": [
+              "four-pillar-integration-architecture-qtf-01-qtf-04",
+              "1-four-pillar-integration-architecture-qtf-01--qtf-04"
+            ],
+            "level": 2,
+            "title": "1. Four-Pillar Integration Architecture (QTF-01 \u2013 QTF-04)"
+          },
+          {
+            "ids": [
+              "named-integration-check-figures-qtf-01-qtf-04",
+              "2-named-integration-check-figures-qtf-01--qtf-04"
+            ],
+            "level": 2,
+            "title": "2. Named Integration Check Figures (QTF-01 \u2013 QTF-04)"
+          },
+          {
+            "ids": [
+              "reproducible-verification-commands",
+              "3-reproducible-verification-commands"
+            ],
+            "level": 2,
+            "title": "3. Reproducible Verification Commands"
+          }
+        ]
+      },
+      "source": "quantum-trajectories-fusion-wakefield-integration-plan.md",
+      "title": "Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators",
+      "url": "quantum-trajectories-fusion-wakefield-integration-plan.html"
     },
     {
       "children": [],
@@ -227802,6 +228712,106 @@
     },
     {
       "children": [],
+      "docname": "standard-model-applied-frc-fusion-breeder-research-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "standard-model-applied-frc-fusion-breeder-research-plan",
+              "research-plan-standard-model-foundations-ten-nuclear-fusion-fuel-cycles-applied-frc-plasma-mechanics-and-the-hybrid-6-mathrm-li-10-mathrm-b-11-mathrm-b-va-cnt-tritium-breeder-processing-loop",
+              "research-plan-standard-model-foundations-ten-nuclear-fusion-fuel-cycles-applied-frc-plasma-mechanics-and-the-hybrid-------va-cnt-tritium-breeder--processing-loop"
+            ],
+            "level": 1,
+            "title": "Research Plan: Standard Model Foundations, Ten Nuclear Fusion Fuel Cycles, Applied FRC Plasma Mechanics, and the Hybrid ^6\\mathrm{Li} / ^{10}\\mathrm{B} / ^{11}\\mathrm{B} / VA-CNT Tritium Breeder & Processing Loop"
+          },
+          {
+            "ids": [
+              "research-objective-scope",
+              "1-research-objective--scope"
+            ],
+            "level": 2,
+            "title": "1. Research Objective & Scope"
+          },
+          {
+            "ids": [
+              "work-breakdown-architecture",
+              "2-work-breakdown--architecture"
+            ],
+            "level": 2,
+            "title": "2. Work Breakdown & Architecture"
+          },
+          {
+            "ids": [
+              "evidence-triage-epistemic-boundaries",
+              "3-evidence-triage--epistemic-boundaries"
+            ],
+            "level": 2,
+            "title": "3. Evidence Triage & Epistemic Boundaries"
+          },
+          {
+            "ids": [
+              "verification-validation-matrix",
+              "4-verification--validation-matrix"
+            ],
+            "level": 2,
+            "title": "4. Verification & Validation Matrix"
+          },
+          {
+            "ids": [
+              "modeling-neutronic-aneutronic-fusion-plasma-with-the-sato-grassmannian-n-soliton-kp-ii-solver-and-the-full-src-signals-ecosystem",
+              "5-modeling-neutronic--aneutronic-fusion-plasma-with-the-sato-grassmannian--soliton-kp-ii-solver-and-the-full-srcsignals-ecosystem"
+            ],
+            "level": 2,
+            "title": "5. Modeling Neutronic & Aneutronic Fusion Plasma with the Sato Grassmannian N-Soliton KP-II Solver and the Full src/signals Ecosystem"
+          },
+          {
+            "ids": [
+              "mapping-fusion-plasma-dynamics-onto-the-sato-grassmannian-kp-ii-kdv-akns-solver",
+              "51-mapping-fusion-plasma-dynamics-onto-the-sato-grassmannian-kp-ii--kdv--akns-solver"
+            ],
+            "level": 3,
+            "title": "5.1 Mapping Fusion Plasma Dynamics onto the Sato Grassmannian KP-II / KdV / AKNS Solver"
+          },
+          {
+            "ids": [
+              "advantage-matrix-what-else-in-src-signals-benefits-neutronic-aneutronic-fusion-plasma",
+              "52-advantage-matrix-what-else-in-srcsignals-benefits-neutronic--aneutronic-fusion-plasma"
+            ],
+            "level": 3,
+            "title": "5.2 Advantage Matrix: What Else in src/signals Benefits Neutronic & Aneutronic Fusion Plasma"
+          },
+          {
+            "ids": [
+              "what-else-beyond-src-signals-is-required-for-full-reactor-fidelity",
+              "53-what-else-beyond-srcsignals-is-required-for-full-reactor-fidelity"
+            ],
+            "level": 3,
+            "title": "5.3 What Else Beyond src/signals Is Required for Full Reactor Fidelity"
+          },
+          {
+            "ids": [
+              "implementation-roadmap-kp-fus-1-kp-fus-5",
+              "54-implementation-roadmap-kp-fus-1--kp-fus-5"
+            ],
+            "level": 3,
+            "title": "5.4 Implementation Roadmap (KP-FUS-1 \u2013 KP-FUS-5)"
+          },
+          {
+            "ids": [
+              "carbon-cables-reduced-activation-conductors-integrated-plant-synthesis-moved-to-paper-4",
+              "6-carbon-cables-reduced-activation-conductors--integrated-plant-synthesis-moved-to-paper-4"
+            ],
+            "level": 2,
+            "title": "6. Carbon Cables, Reduced-Activation Conductors, & Integrated Plant Synthesis (Moved to Paper 4)"
+          }
+        ]
+      },
+      "source": "standard-model-applied-frc-fusion-breeder-research-plan.md",
+      "title": "Research Plan: Standard Model Foundations, Ten Nuclear Fusion Fuel Cycles, Applied FRC Plasma Mechanics, and the Hybrid ^6\\mathrm{Li} / ^{10}\\mathrm{B} / ^{11}\\mathrm{B} / VA-CNT Tritium Breeder & Processing Loop",
+      "url": "standard-model-applied-frc-fusion-breeder-research-plan.html"
+    },
+    {
+      "children": [],
       "docname": "superradiance-zeldovich-cosmology-cw-lasers-plan",
       "doctree": {
         "headings": [
@@ -228383,6 +229393,82 @@
       "source": "visualization.md",
       "title": "Data Visualization",
       "url": "visualization.html"
+    },
+    {
+      "children": [],
+      "docname": "wakefield-plasma-reactor-simulator-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "wakefield-plasma-reactor-simulator-plan",
+              "research-implementation-plan-relativistic-wakefield-plasma-reactor-simulator-and-fast-3d-plucker-twistor-normed-tensor-gaussian-splat-collision-engine",
+              "research--implementation-plan-relativistic-wakefield-plasma-reactor-simulator-and-fast-3d-pl\u00fccker--twistor--normed-tensor-gaussian-splat-collision-engine"
+            ],
+            "level": 1,
+            "title": "Research & Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Pl\u00fccker / Twistor / Normed Tensor Gaussian Splat Collision Engine"
+          },
+          {
+            "ids": [
+              "wakefield-plasma-reactor-simulator-architecture",
+              "1-wakefield-plasma-reactor-simulator-architecture"
+            ],
+            "level": 2,
+            "title": "1. Wakefield Plasma Reactor Simulator Architecture"
+          },
+          {
+            "ids": [
+              "fast-3d-object-collisions-plucker-coordinates-twistors-normed-tensor-gaussian-splats",
+              "2-fast-3d-object-collisions-pl\u00fccker-coordinates-twistors--normed-tensor-gaussian-splats"
+            ],
+            "level": 2,
+            "title": "2. Fast 3D Object Collisions: Pl\u00fccker Coordinates, Twistors, & Normed Tensor Gaussian Splats"
+          },
+          {
+            "ids": [
+              "named-wakefield-collision-check-figures-wkf-01-wkf-06",
+              "3-named-wakefield--collision-check-figures-wkf-01--wkf-06"
+            ],
+            "level": 2,
+            "title": "3. Named Wakefield & Collision Check Figures (WKF-01 \u2013 WKF-06)"
+          },
+          {
+            "ids": [
+              "multi-particle-3d-coupled-wakefieldhalbachthermal-splat-simulator-wakefieldreactorsim3d",
+              "4-multi-particle-3d-coupled-wakefieldhalbachthermal-splat-simulator-wakefieldreactorsim3d"
+            ],
+            "level": 2,
+            "title": "4. Multi-Particle 3D Coupled Wakefield\u2013Halbach\u2013Thermal-Splat Simulator (WakefieldReactorSim3D)"
+          },
+          {
+            "ids": [
+              "unified-3d-magnetic-confinement-fusion-reactor-simulator-fusionreactorsim3d",
+              "41-unified-3d-magnetic-confinement-fusion-reactor-simulator-fusionreactorsim3d"
+            ],
+            "level": 3,
+            "title": "4.1 Unified 3D Magnetic-Confinement Fusion Reactor Simulator (FusionReactorSim3D)"
+          },
+          {
+            "ids": [
+              "triple-schubert-9-channel-qfim-n-3-grassmannian-rank-lifting-g-shp-g-shp-osid-pipeline-vs-rk4",
+              "42-triple-schubert-9-channel-qfim--grassmannian-rank-lifting--g-shp--g-shp-osid-pipeline-vs-rk4"
+            ],
+            "level": 3,
+            "title": "4.2 Triple-Schubert 9-Channel QFIM, N > 3 Grassmannian Rank Lifting, & G-SHP / G-SHP-OSID Pipeline (vs. RK4)"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification-commands",
+              "5-reproducible-tri-language-verification-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Tri-Language Verification Commands"
+          }
+        ]
+      },
+      "source": "wakefield-plasma-reactor-simulator-plan.md",
+      "title": "Research & Implementation Plan: Relativistic Wakefield Plasma Reactor Simulator and Fast 3D Pl\u00fccker / Twistor / Normed Tensor Gaussian Splat Collision Engine",
+      "url": "wakefield-plasma-reactor-simulator-plan.html"
     },
     {
       "children": [],

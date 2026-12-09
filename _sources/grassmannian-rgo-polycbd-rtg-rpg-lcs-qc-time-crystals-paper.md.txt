@@ -258,36 +258,57 @@ example (sigma_xy e_x e_y : ℝ) :
 
 -- 4. Holographic Nanodiamond/polyCBD, LHAT-v2 SHG-OPA, & QCI-NCM Pressed-LHAT
 example (m_num m_depth s_in wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
-    (hm_dep : m_depth ≠ 0) :
+    (b_conf l_real a_scale theta lambda_nm length_nm dn_dT : ℝ)
+    (hm_dep : m_depth ≠ 0) (ha : a_scale ≠ 0) (k_order : ℕ) :
     Signals.SolitonBus.petEndogenousOxygenShockThresholdGPa <
         Signals.SolitonBus.hydrocarbonUnassistedShockThresholdGPa ∧
-      Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 ∧
+      Signals.SolitonBus.lhatCartridgeCapacityTb (6 / 25) 2 5 10 60 = 1440 ∧
       Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
           (Real.log 4 / 2) m_num (2 * m_depth) s_in =
         Signals.Superradiance.lhatBraggDiffractionEfficiency m_num m_depth * s_in ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 ∧
       Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
         wA_re wA_im (-wA_re) (-wA_im) = 0 ∧
+      Signals.QuantumCausalInference.ncmCorruptionDeconfoundedBias 1 b_conf = 0 ∧
+      Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT (k_order + 1) =
+        (1 / 2) * Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT k_order ∧
       Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 8 <
         Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps 16 8 := by
   have h := nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
     m_num m_depth s_in 4 (1 / 2) 10 1 1 20 1 (2 / 25)
-    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f
+    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f b_conf l_real a_scale theta lambda_nm length_nm dn_dT
     hm_dep (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨h.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+    (by norm_num) (by norm_num) (by norm_num) ha k_order
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
--- 5. Pending Experimental Hardware Gate
+-- 5. Pending Experimental Hardware Gate (with Theorem 4 crosstalk & Carnot bounds)
 example (b : CarbonQCTimeCrystalPendingBoundary) :
     0 < b.floquetDrivePeriodNs - b.aCntResetTimeNs ∧
-      |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance :=
+      |b.lcsStrainDeviation| ≤ b.lcsStrainTolerance ∧
+      b.lhatV2ModeCrosstalk ≤ b.lhatV2ModeCrosstalkLimit ∧
+      b.superHpbhMeasuredCop ≤ b.superHpbhCarnotCop :=
   let h := carbon_qc_time_crystal_pending_bounds b
-  ⟨h.1, h.2.1⟩
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
 end CarbonQCTCVerification
 ```
 
-### 6.3 Validation & Reproducibility Commands
+### 6.3 Epistemic Boundary & Experimental Gates (`CarbonQCTimeCrystalPendingBoundary`)
+
+All material, optical, and thermodynamic models in Sections 1–5 are strictly separated from unmeasured laboratory device claims via [`Signals.Pending.CarbonQCTimeCrystalPendingBoundary`](../src/signals/Signals/Pending.lean):
+
+| Subsystem | What Is Formally & Numerically Proven | Experimental Gate Remaining in `Pending.lean` §44 |
+| :--- | :--- | :--- |
+| **`rGO-polyCBD` & `RTG`/`RPG` / `LCS`** | EMT $f_{\mathrm{ENZ}}$ zero-crossing, $\mathrm{SU}(1,1)$ & $\mathrm{SL}(2,\mathbb{R})$ $k$-gaps, Semi-Dirac merging, $L_K$ Floquet `DTC` | Measured intraband $\tan\delta$ at operating $\lambda$, `LCS` $\delta\varepsilon_{xx}$ uniformity, $T_2^*$ & topological braiding fidelity |
+| **Nanodiamond `2DHG`, `P-CQD`, & `Ox-s-CNT`** | $15 < 25\text{ GPa}$ `PET` threshold, $-\$0.337/\text{kg C}$ net $\mathrm{CO}_2$ balance, Fresnel & Purcell identities | Measured `2DHG` gate leakage, `P-CQD` / `Ox-s-CNT` external quantum yield & biodegradation aging curves |
+| **`LHAT-v2` `SHG-OPA` & `Super-HPBH`** | $4\times$ Bragg recovery at $G_+(\frac{1}{2}\ln 4)$, Carnot-bounded $\mathrm{COP}_{\mathrm{HP}} = 3.0525 < 5.55$ | Measured `60`-layer crosstalk ($\le \text{limit}$), `SHG-OPA` noise figure, iodine dark-shelf quantum yield |
+| **`QCI-NCM` Pressed-`LHAT`** | Exact $x_X = -1$ exclusion, $27{,}962.03\times$ FLOP law, `OAM`-parallel `MBR` step count | Measured `OAM` mode crosstalk & active `N-LIG`/`B-LIG` phase-calibration stability |
+
+### 6.4 Validation & Reproducibility Commands
 
 All Lean 4, Rust/WASM/PyO3, SymPy/45-digit `mpmath`, MyST math-hygiene, and Sphinx HTML checks are factored into [sustainablefactory/carbon_qc_tc.py](../sustainablefactory/carbon_qc_tc.py) and [tests/test_carbon_qc_tc.py](../tests/test_carbon_qc_tc.py), invoked from the [Makefile](../Makefile):
 

@@ -10632,25 +10632,222 @@ example (sigma_xy e_x e_y : ℝ) :
   exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
 example (m_num m_depth s_in wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
-    (hm_dep : m_depth ≠ 0) :
+    (b_conf l_real a_scale theta lambda_nm length_nm dn_dT : ℝ)
+    (hm_dep : m_depth ≠ 0) (ha : a_scale ≠ 0) (k_order : ℕ) :
     Signals.SolitonBus.petEndogenousOxygenShockThresholdGPa <
         Signals.SolitonBus.hydrocarbonUnassistedShockThresholdGPa ∧
-      Signals.SolitonBus.phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 ∧
+      Signals.SolitonBus.lhatCartridgeCapacityTb (6 / 25) 2 5 10 60 = 1440 ∧
       Signals.Superradiance.lhatShgOpaCompensatedReadoutSignal
           (Real.log 4 / 2) m_num (2 * m_depth) s_in =
         Signals.Superradiance.lhatBraggDiffractionEfficiency m_num m_depth * s_in ∧
+      Signals.Superradiance.practicalHeatPumpCop (11 / 20) 273 333 <
+        Signals.Superradiance.carnotHeatingCop 273 333 ∧
       Signals.QuantumCausalInference.qciNcmCoherentPairwiseCodeProb
         wA_re wA_im (-wA_re) (-wA_im) = 0 ∧
+      Signals.QuantumCausalInference.ncmCorruptionDeconfoundedBias 1 b_conf = 0 ∧
+      Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT (k_order + 1) =
+        (1 / 2) * Signals.SolitonBus.qftRkRequiredTempDelta lambda_nm length_nm dn_dT k_order ∧
       Signals.QuantumCausalInference.ncmOamParallelMbrLatencySteps 8 <
         Signals.QuantumCausalInference.ncmSequentialMbrLatencySteps 16 8 := by
   have h := Signals.CarbonMaterialsQCTC.nanodiamond_polycbd_lhat_v2_and_qci_ncm_carbon_qc_tc_identities
     m_num m_depth s_in 4 (1 / 2) 10 1 1 20 1 (2 / 25)
-    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f
+    wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f b_conf l_real a_scale theta lambda_nm length_nm dn_dT
     hm_dep (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨h.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+    (by norm_num) (by norm_num) (by norm_num) ha k_order
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 end CarbonMaterialsQCTCTests
+
+section NuclearFusionTests
+
+example :
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclD, Signals.NuclearFusion.nuclT]
+      [Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclNeutron] ∧
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclP, Signals.NuclearFusion.nuclB11]
+      [Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclHe4] ∧
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclLi6, Signals.NuclearFusion.nuclNeutron]
+      [Signals.NuclearFusion.nuclT, Signals.NuclearFusion.nuclHe4] := by
+  have h := Signals.NuclearFusion.ten_fusion_cycles_and_breeder_conservation
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+example :
+    Signals.NuclearFusion.frcAverageBeta (1 / 2) = 7 / 8 ∧
+    Signals.NuclearFusion.neutronAlpha 12 = 121 / 169 ∧
+    Signals.NuclearFusion.li6ThermalCaptureFraction 1 940 1 3835 1 (1 / 200) <
+      Signals.NuclearFusion.li6ThermalCaptureFraction 1 940 0 3835 1 (1 / 200) := by
+  refine ⟨by norm_num [Signals.NuclearFusion.frcAverageBeta],
+    by norm_num [Signals.NuclearFusion.neutronAlpha], ?_⟩
+  have h := Signals.NuclearFusion.neutron_moderation_and_causal_b10_zoning
+    12 1 940 0 1 3835 1 (1 / 200)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact h.2.2.2.2.2
+
+example :
+    Signals.NuclearFusion.kp2PlasmaDispersionFreq 2 0 <
+      Signals.NuclearFusion.kp2PlasmaDispersionFreq 2 1 ∧
+    Signals.NuclearFusion.nonThermalBremsstrahlungSuppression 100 300 < 1 := by
+  refine ⟨by norm_num [Signals.NuclearFusion.kp2PlasmaDispersionFreq], ?_⟩
+  unfold Signals.NuclearFusion.nonThermalBremsstrahlungSuppression
+  have h : Real.sqrt ((100 : ℝ) / 300) < Real.sqrt 1 :=
+    Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  simpa using h
+
+example (v w : Fin 4 → ℝ) :
+    Signals.NuclearFusion.pluckerKleinResidual
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 1)
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 2)
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 3)
+        (Signals.NuclearFusion.pluckerMinor4 v w 1 2)
+        (Signals.NuclearFusion.pluckerMinor4 v w 1 3)
+        (Signals.NuclearFusion.pluckerMinor4 v w 2 3) = 0 ∧
+      1 < Signals.NuclearFusion.pluckerCflFreeSpeedup 64 64 1000 6 ∧
+      0 < Signals.NuclearFusion.cauchyBinetBlanketDet 1 0 0 1 := by
+  have h := Signals.NuclearFusion.grassmannian_plucker_fusion_advantages
+    v w 0 1 1 0 0 1 (1 / 10) 64 64 1000 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
+
+example :
+    Signals.NuclearFusion.spinPolarizedReactivityBoost 1 1 = 3 / 2 ∧
+      Signals.NuclearFusion.muonStickingEnergyCeilingMeV (1 / 200) (17589 / 1000) < 5000 := by
+  have h := Signals.NuclearFusion.extended_fusion_cycles_spin_polarization_and_muon_catalysis
+    1 1 (by norm_num) (le_refl _) (by norm_num) (le_refl _)
+  exact ⟨h.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example :
+    Signals.NuclearFusion.fusionLoopCompositeScore 1 0 1000 1000 1 (1 / 2) <
+      Signals.NuclearFusion.fusionLoopCompositeScore 2 0 1000 1000 1 (1 / 2) := by
+  have h := Signals.NuclearFusion.fusion_loop_pareto_monotonicity_and_closure
+    1 2 0 (1 / 2) 1000 2000 1000 1 2 (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact h.1
+
+example :
+    Signals.NuclearFusion.breederCompatibilityFactor (115 / 100) (115 / 100) = 1 ∧
+      (295 / 100 : ℝ) < Signals.NuclearFusion.exothermicNeutronEnergyMultiplier (245 / 100) (4784 / 1000) := by
+  have h := Signals.NuclearFusion.breeder_compatibility_and_tri_mode_redesign_identities
+    1 (1 / 5) (115 / 100) (3 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.2⟩
+
+example :
+    Signals.NuclearFusion.cascadedThreeStageEfficiency (85 / 100) (22 / 100) (45 / 100) < 1 ∧
+      (12 : ℝ) < Signals.NuclearFusion.splitBusCapacitanceReduction (98 / 100) (70 / 100) := by
+  have h := Signals.NuclearFusion.cascaded_recovery_loop_and_split_bus_identities
+    (85 / 100) (22 / 100) (45 / 100)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2⟩
+
+example :
+    Signals.NuclearFusion.frcKineticTiltStabilityRatio 2 5 ≤ 7 / 2 ∧
+      Signals.NuclearFusion.gridNetCascadedEfficiency (85 / 100) (22 / 100) (45 / 100) (916 / 1000) (955 / 1000) <
+        Signals.NuclearFusion.cascadedThreeStageEfficiency (85 / 100) (22 / 100) (45 / 100) := by
+  have h := Signals.NuclearFusion.fusion_ten_literature_check_figures_certified
+    (652 / 1000) (24622 / 100) 1 (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.2.2.2.1.2, h.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end NuclearFusionTests
+
+section MagneticsAndMetalsTests
+
+example :
+    Signals.MagneticsAndMetals.fe16n2SafeVitrimerWriteWindow 175 185 200 540 ∧
+      ¬ Signals.MagneticsAndMetals.fe16n2SafeVitrimerWriteWindow 175 540 200 540 :=
+  Signals.MagneticsAndMetals.fe16n2_vitrimer_window_vs_curie_decomposition 540 (le_refl _)
+
+example :
+    0 < Signals.MagneticsAndMetals.halbachDipoleField (24 / 10) 1 2 ∧
+      0 < Signals.MagneticsAndMetals.halbachQuadrupoleField (24 / 10) 1 2 := by
+  have h := Signals.MagneticsAndMetals.halbach_dipole_and_quadrupole_identities
+    (24 / 10) 1 2 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by
+      have he : Real.exp 1 < 2.72 := by
+        have h1 := Real.exp_one_lt_d9
+        linarith
+      linarith)
+  exact ⟨h.1, h.2.1⟩
+
+example :
+    Signals.MagneticsAndMetals.ellinghamCrossoverTempK (4927 / 10) (5426 / 10000) <
+        Signals.MagneticsAndMetals.ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) ∧
+      Signals.MagneticsAndMetals.ellinghamCrossoverTempK (5389 / 10) (3455 / 10000) <
+        Signals.MagneticsAndMetals.ellinghamCrossoverTempK (13442 / 10) (58 / 100) := by
+  have h := Signals.MagneticsAndMetals.metalplantb_al_steel_ti_carbothermic_mcr_identities
+    1344 (58 / 100) 3 (8314 / 1000000) (1 / 1000) 1 (1 / 2000) 1000 100000 1 1 (45 / 100) (75 / 100)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1⟩
+
+example :
+    Signals.DFT.aldBarrierWithSIERestoration 150 25 25 = 150 ∧
+      (1 : ℝ) < Signals.DFT.gtbcCuTiCDiamondRatio ∧
+      0 < Signals.DFT.nernstTransverseElectricField 1
+        (Signals.MagneticsAndMetals.halbachDipoleField (24 / 10) 1 2) 100 := by
+  have h := Signals.MagneticsAndMetals.magnetics_metals_dft_gddf_tem_qci_gxc_integration
+    150 25 (24 / 10) 1 2 1 100 1 1 1 300 100 10 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+example (z : ℂ) :
+    0 < Signals.MagneticsAndMetals.splat3DCovDet (1 / 5) (1 / 10) ∧
+      Signals.MagneticsAndMetals.cylinderConstraintResidual (2 * Real.cos 1) (2 * Real.sin 1) 2 = 0 ∧
+      Signals.QuantumGravity.Model17aCovariantClosure.nonlocalExpFormFactor 1 z ≠ 0 := by
+  have h := Signals.MagneticsAndMetals.reactor_cylinder_3d_splat_nbody_and_turner17ab_bridge
+    (1 / 5) (1 / 10) 0 2 1 1 1 z (by norm_num) (by norm_num) (le_refl _)
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1⟩
+
+example :
+    Signals.DFT.maxwellStressEnergyTraceInDim 4 10 = 0 ∧
+      Signals.Photoelectric.schottkyEffectiveWorkFunction 4 1 1 1 < 4 := by
+  have h := Signals.MagneticsAndMetals.magnetics_grc_maxwell_twistor_and_photoelectric_integration
+    (24 / 10) 1 2 1 10 1 1 1 1 1 4 1 1 1 1 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.2.2.1⟩
+
+example :
+    Signals.MagneticsAndMetals.fourierThermalSplatVariance 1 1 1 <
+      Signals.MagneticsAndMetals.fourierThermalSplatVariance 2 1 5 ∧
+      0 < Signals.MagneticsAndMetals.cattaneoThermalWaveSpeedSq 1 (1 / 1000) := by
+  have h := Signals.MagneticsAndMetals.welding_3d_heat_fourier_cattaneo_gtbc_and_splat_identities
+    1 2 1 1 5 (1 / 1000) 100 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1⟩
+
+end MagneticsAndMetalsTests
+
+section WakefieldReactorTests
+
+example (vx vy vz bx0 by0 bz0 px py pz dx dy dz : ℝ) :
+    Signals.WakefieldReactor.dot3 vx vy vz (vy * bz0 - vz * by0) (vz * bx0 - vx * bz0) (vx * by0 - vy * bx0) = 0 ∧
+      Signals.WakefieldReactor.dot3 dx dy dz
+        (Signals.WakefieldReactor.pluckerMomentX py pz dy dz)
+        (Signals.WakefieldReactor.pluckerMomentY px pz dx dz)
+        (Signals.WakefieldReactor.pluckerMomentZ px py dx dy) = 0 := by
+  have h := Signals.WakefieldReactor.wakefield_reactor_and_plucker_splat_collision_identities
+    1 1 10 1 1 4 1 1 vx vy vz bx0 by0 bz0 px py pz dx dy dz 1 0 0 0 0 0 0 1 (1 / 2) (1 / 2) (1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (le_refl _) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+example :
+    Signals.WakefieldReactor.pb11ProtonRichZEff (1 / 5) = 3 ∧
+      Signals.WakefieldReactor.requiredPlasmaQForBreakeven (40 / 100) (8635 / 10000) <
+        Signals.WakefieldReactor.requiredPlasmaQForBreakeven (40 / 100) (35 / 100) := by
+  have h := Signals.WakefieldReactor.nonthermal_pb11_efficiency_levers_and_rider_guardrails
+    1 (1 / 4) 10 50 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.2.1⟩
+
+end WakefieldReactorTests
 
 end SignalsTests

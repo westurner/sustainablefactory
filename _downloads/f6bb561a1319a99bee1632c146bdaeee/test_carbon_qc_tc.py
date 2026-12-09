@@ -16,7 +16,7 @@ from sustainablefactory.carbon_qc_tc import (
 
 def test_symbolic_carbon_qc_tc_identities():
     results = verify_symbolic_carbon_qc_tc_identities()
-    assert len(results) == 25
+    assert len(results) == 28
     for name, passed in results.items():
         assert passed is True, f"Symbolic carbon_qc_tc identity failed: {name}"
 
@@ -25,6 +25,7 @@ def test_pyo3_and_mpmath_carbon_qc_tc_audit():
     out = run_pyo3_and_mpmath_carbon_qc_tc_audit()
     audit = out["audit"]
     sim = out["sim"]
+    lhat_sim = out["lhat_sim"]
 
     assert "segal_2026" in CARBON_QC_TC_CITATIONS
     assert "zhou_2021" in CARBON_QC_TC_CITATIONS
@@ -63,6 +64,10 @@ def test_pyo3_and_mpmath_carbon_qc_tc_audit():
     assert sim["dtc_even_recovery_w"] > 0.9
     assert sim["dtc_bloch_norm_max_err"] < 1e-14
     assert abs(sim["thermal_margin_ns"] - 6.0) < 1e-14
+    assert abs(lhat_sim["lhat_v2_raw_tb"] - 1440.0) < 1e-12
+    assert abs(lhat_sim["shg_opa_recovered_efficiency"] - 1.0) < 1e-14
+    assert abs(lhat_sim["vrc_destructive_min_prob"]) < 1e-14
+    assert abs(lhat_sim["xsum_mbr_speedup"] - 16.0) < 1e-15
 
 
 def test_carbon_qc_tc_validation_command_plan():

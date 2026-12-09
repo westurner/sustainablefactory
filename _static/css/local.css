@@ -266,6 +266,7 @@ footer {
 #content-wrapper {
     background: white;
     border: 1px solid #e7e7e7;
+    border-left-width: 0px;
     margin-top: -1px;
 }
 
@@ -535,8 +536,11 @@ table.responsive {
 @media (prefers-color-scheme: dark) {
 
     html #sidebar-wrapper {
-        background: #1b2026;
-        border-color: #343d46;
+        /* background: #1b2026; *
+        /* border-color: #343d46; */
+        /* border-color: rgb(52, 61, 70); */
+        background: rgb(27, 32, 38);
+        border-color: rgb(30, 36, 43);
     }
 
     html #content-wrapper {
@@ -651,7 +655,9 @@ table.responsive {
     }
 
     html div.body h1 {
-        border-bottom-color: #46515b;
+        /* border-bottom-color: #46515b; */
+        /* border-bottom: 3px solid rgb(28, 28, 28) !important; */
+        border-bottom: 3px solid rgb(20, 20, 19) !important;
     }
 
     html div.body a {
@@ -660,7 +666,8 @@ table.responsive {
 
     html:not([data-show-visited-links="false"]) div.body a:visited {
         /* color: #c2a4e */
-        color: rgb(170, 110, 226);
+        /* color: rgb(170, 110, 226); */
+        color: rgb(138, 77, 194);
     }
 
     html div.body a:hover,
@@ -695,7 +702,9 @@ table.responsive {
 
     html span.pre {
         /* color: #91caff; */
-        color: rgb(145, 202, 255);
+        /* color: rgb(145, 202, 255); */
+        /* color: rgb(145, 202, 255); */
+        color: rgb(177, 230, 223);
     }
 
     a.internal span.pre {
@@ -887,8 +896,6 @@ table.responsive {
     }
 
 
-
-
     /* html #content-wrapper {
         /* background: rgb(30, 36, 43); 
         /* border: undefined; 
@@ -957,7 +964,8 @@ table.responsive {
 
 
     html a.internal span.pre {
-        color: rgb(117, 165, 159);
+        /* color: rgb(117, 165, 159); */
+        color: rgb(145, 202, 255);
     }
     html div.sidebar ul ul li:hover, html div.sidebar ul ul li.current:hover {
         /* padding-left: undefined; */
@@ -967,13 +975,108 @@ table.responsive {
     html a:focus, a:hover {
         color: rgb(136, 185, 179);
     }
+
+
+
+    html .navbar, html .navbar-default, html .navbar-default .navbar-collapse, html .navbar-default .navbar-form {
+        /* background-color: rgb(22, 18, 20); */
+        background-color: rgb(20, 20, 19);
+        border-color: rgb(57, 67, 77);
+    }
+
+    html .theme-sidebar-layout > #content-wrapper {
+        border-right: 0px;
+        border-top: 0px;
+        box-shadow: rgb(16, 16, 32) -4px  -4px  12px,
+                    rgb(16, 16, 32)  4px  20px 120px,
+                    rgb(16, 16, 0)   8px 220px 120px,
+                    rgb(32, 32, 0) -12px -12px  40px;
+
+        /* TODO:darker mode */
+    }
+
+    html .theme-oled .theme-sidebar-layout > #content-wrapper {
+        box-shadow: none;
+    }
+
+ 
+
+    html[data-show-visited-links="false"] body a:visited {
+        color: rgb(117, 165, 159) !important;
+
+        /* TODO: set this to a css var; same as a:color */
+    }
+
+    html div.body a[href$="-paper.html"]::after {
+        color: #18379d;
+        background-color: #595f68;
+    }
+    html div.body a[href$="-plan.html"]::after {
+        color: #18379d;
+        background-color: #595f68;
+    }
+
+
+   /* </end> of @media(prefers-color-scheme: dark) */
 }
 
-html[data-show-visited-links="false"] body a:visited {
-    color: rgb(117, 165, 159) !important;
+
+.theme-sidebar-layout > #sidebar-wrapper.theme-sidebar-collapsed, .theme-sidebar-layout > [data-theme-sidebar-position].theme-sidebar-collapsed {
+    background: none;
 }
 
 
+.theme-settings-panel {
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+
+
+
+
+
+
+div.body a[href$="-plan.html"] {
+  /* font-size: 1.2em; */
+}
+
+div.body a[href$="-paper.html"] {
+  /* font-size: 1.5em; */
+  /* font-size: 1.2em; */
+  font-style: italic;
+}
+
+div.body a[href$="-paper.html"]::after {
+  content: "paper";
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.15em 0.5em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1;
+  color: #062895;
+  background-color: #7d8795;
+  border-radius: 9999px;
+  vertical-align: middle;
+}
+
+
+
+div.body a[href$="-plan.html"]::after {
+  content: "plan";
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.15em 0.5em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1;
+  color: #062895;
+  background-color: #a2a8b0;
+  border-radius: 9999px;
+  vertical-align: middle;
+}
 li.youarehere {
     list-style-type: none;
     /* list-style-type: "➡ " */

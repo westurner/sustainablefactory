@@ -23,6 +23,7 @@ description: "An arXiv-ready MyST Markdown formal verification and nanophotonics
   - [Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Fubini–Study Gross–Pitaevskii Equation, Dual-Schubert `iGPE`, and Homogeneous Plücker Madelung Hydrodynamics on the Klein Quadric $\mathcal{Q}_4$](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md)
   - [DDF Fracture-Based Communication vs. $\mathrm{ER}=\mathrm{EPR}$ Entanglement and Wormholes on $\mathrm{Gr}_{\mathbb{C}}(2,4)$](grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md)
   - [Huygens–Steiner Barycentric Coherence, Complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker Channels, and Multi-Model Double-Slit & OAM Relative Predictive Error](grassmannian-huygens-double-slit-oam-paper.md)
+  - [Carbon-Based Materials for Quantum Computing and Time Crystals: `rGO-polyCBD`, `RTG`/`RPG`, `LCS`, Semi-Dirac Etch-Free Qudits, `G-DDF-TEM`, Nanodiamonds, `LHAT-v2`, & `QCI-NCM`](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md)
 
 ---
 

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators" href="quantum-trajectories-fusion-wakefield-integration-plan.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-DN/YnWdlAzNPQfarqmBNr+bsjt5NAYWhJMstA50XGCJ5Zbnwgs6ZqcVmO9FcC8BZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-MYq1Y5oHI68g0g1fdOvlRbtRcdkouhXLOjkQXSbwLy6LIDL/YRjrm1O16KjhhfmQ"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#mathematical-foundation-3-6-and-9-channel-orthogonal-pluckermadelungqfim-decompositions">1. Mathematical Foundation: 3-, 6-, and 9-Channel Orthogonal Plücker–Madelung–QFIM Decompositions</a></li>
+<li><a class="reference internal" href="#when-dual-schubert-6-channel-is-already-optimal">2. When Dual-Schubert (6-Channel) Is Already Optimal</a></li>
+<li><a class="reference internal" href="#channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators">3. 3-Channel, 6-Channel, and 9-Channel (Triple-Schubert) QFIM: What Each Channel Does Across Our 3D Simulators</a></li>
+<li><a class="reference internal" href="#channel-count-grassmannian-rank-selection-matrix-3-6-9-12-and-3m-n-mode-regimes">4. Channel-Count &amp; Grassmannian Rank Selection Matrix (3, 6, 9, 12, and <span class="math notranslate nohighlight">\(3m\)</span> / <span class="math notranslate nohighlight">\(N\)</span>-Mode Regimes)</a></li>
+<li><a class="reference internal" href="#the-beat-rk4-hybrid-simulation-pipeline">5. The Beat-RK4 Hybrid Simulation Pipeline</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">6. Reproducible Verification Commands</a><ul>
+<li><a class="reference internal" href="#lean-4-formal-proofs-zero-sorry-zero-warnings">6.1 Lean 4 Formal Proofs (Zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, Zero Warnings)</a></li>
+<li><a class="reference internal" href="#rust-unit-tests-pyo3-python-bindings-check">6.2 Rust Unit Tests &amp; PyO3 Python-Bindings Check</a></li>
+<li><a class="reference internal" href="#python-sympy-symbolic-verification-suite">6.3 Python / SymPy Symbolic Verification Suite</a></li>
+<li><a class="reference internal" href="#documentation-math-hygiene-diff-check">6.4 Documentation Math Hygiene &amp; Diff Check</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="quantum-trajectories-fusion-wakefield-integration-plan.html" title="Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators" accesskey="P">previous </a></li>
+              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#mathematical-foundation-3-6-and-9-channel-orthogonal-pluckermadelungqfim-decompositions">1. Mathematical Foundation: 3-, 6-, and 9-Channel Orthogonal Plücker–Madelung–QFIM Decompositions</a></li>
+<li><a class="reference internal" href="#when-dual-schubert-6-channel-is-already-optimal">2. When Dual-Schubert (6-Channel) Is Already Optimal</a></li>
+<li><a class="reference internal" href="#channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators">3. 3-Channel, 6-Channel, and 9-Channel (Triple-Schubert) QFIM: What Each Channel Does Across Our 3D Simulators</a></li>
+<li><a class="reference internal" href="#channel-count-grassmannian-rank-selection-matrix-3-6-9-12-and-3m-n-mode-regimes">4. Channel-Count &amp; Grassmannian Rank Selection Matrix (3, 6, 9, 12, and <span class="math notranslate nohighlight">\(3m\)</span> / <span class="math notranslate nohighlight">\(N\)</span>-Mode Regimes)</a></li>
+<li><a class="reference internal" href="#the-beat-rk4-hybrid-simulation-pipeline">5. The Beat-RK4 Hybrid Simulation Pipeline</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">6. Reproducible Verification Commands</a><ul>
+<li><a class="reference internal" href="#lean-4-formal-proofs-zero-sorry-zero-warnings">6.1 Lean 4 Formal Proofs (Zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, Zero Warnings)</a></li>
+<li><a class="reference internal" href="#rust-unit-tests-pyo3-python-bindings-check">6.2 Rust Unit Tests &amp; PyO3 Python-Bindings Check</a></li>
+<li><a class="reference internal" href="#python-sympy-symbolic-verification-suite">6.3 Python / SymPy Symbolic Verification Suite</a></li>
+<li><a class="reference internal" href="#documentation-math-hygiene-diff-check">6.4 Documentation Math Hygiene &amp; Diff Check</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="quantum-trajectories-fusion-wakefield-integration-plan.html"
+                          title="previous chapter">Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="references.html"
+                          title="next chapter">References</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper">
+<span id="and-3m-channel-schubertqfim-decompositions-grassmannian-rank-lifting-for-n-3-modes-and-the-beat-rk4-hybrid-pipeline-for-3d-fusion-wakefield-and-thermo-magnetic-simulators"></span><span id="3--6--9--12--and--channel-schubertqfim-decompositions-grassmannian-rank-lifting-for--modes-and-the-beat-rk4-hybrid-pipeline-for-3d-fusion-wakefield-and-thermo-magnetic-simulators"></span><h1>3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the Beat-RK4 Hybrid Pipeline for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators<a class="headerlink" href="#grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Formal Verification &amp; Simulation Artifacts:</strong></p>
+<ul>
+<li><p><strong>Lean 4:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">three_channel_plucker_madelung_qfim</span></code>, <code class="docutils literal notranslate"><span class="pre">dual_schubert_six_channel_decomposition</span></code>, <code class="docutils literal notranslate"><span class="pre">triple_schubert_nine_channel_decomposition</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/NuclearFusion.lean</span></code> (Sections 14–15: <code class="docutils literal notranslate"><span class="pre">FCR-11</span></code>, <code class="docutils literal notranslate"><span class="pre">FCR-12</span></code>, <code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/WakefieldReactor.lean</span></code> (Sections 1–4: <code class="docutils literal notranslate"><span class="pre">WKF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">WKF-08</span></code>, <code class="docutils literal notranslate"><span class="pre">triple_schubert_rank_lift_and_beat_rk4_identities</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumTrajectories.lean</span></code></p></li>
+<li><p><strong>Rust / WASM / PyO3 &amp; WebGL2 Shaders:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/fusion_reactor_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/wakefield_reactor.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/shaders/{fusion_reactor_3d,wakefield_plasma,welding_thermal_splat}.{vert,frag}.glsl</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></p></li>
+<li><p><strong>Python / SymPy:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/fusion_reactor_3d.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sustainablefactory/wakefield_reactor.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_fusion_reactor_3d.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_wakefield_reactor.py</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers &amp; Plans:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories in Complex Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Three-Channel Plücker–Madelung–QFIM, Dual-Schubert <code class="docutils literal notranslate"><span class="pre">iGPE</span></code>, and DDF Mechanics</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.html"><span class="std std-doc">Formalizing the Infinite-Dimensional Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_p(H)\)</span>, Plabic <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(2,4)\)</span> KP-II / KdV / AKNS Soliton PDE Solvers, Baker–Akhiezer Lax Pairs, and 6-Channel Dual-Schubert QFIM</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-causal-one-shot-system-identification-paper.html"><span class="std std-doc">Quantum-Causal Grassmannian One-Shot System Identification (<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-frc-plasma-fusion-scattering-qci-paper.html"><span class="std std-doc">Applied Field-Reversed Configuration (FRC) Fusion Plasma, Coherent Scattering, Sato KP-II Solitons, and Quantum Causal Inference</span></a></p></li>
+<li><p><a class="reference internal" href="wakefield-plasma-reactor-simulator-plan.html"><span class="std std-doc">Research &amp; Implementation Plan: Relativistic Wakefield &amp; 3D Fusion Reactor Simulators</span></a></p></li>
+<li><p><a class="reference internal" href="quantum-trajectories-fusion-wakefield-integration-plan.html"><span class="std std-doc">Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Reactors</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Real-time 3D simulation of coupled plasma, electromagnetic, nuclear, and thermal systems—spanning Field-Reversed Configuration (<code class="docutils literal notranslate"><span class="pre">FRC</span></code>), Tokamak, and Magnetic Mirror fusion reactors (<code class="docutils literal notranslate"><span class="pre">FusionReactorSim3D</span></code>), relativistic laser/plasma wakefield accelerators (<code class="docutils literal notranslate"><span class="pre">WakefieldReactorSim3D</span></code>), and coupled induction-welding / reactor-cylinder magnet fields (<code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code>)—exposes two architectural questions:</p>
+<ol class="arabic simple">
+<li><p><strong>Channel &amp; Manifold Selection:</strong> When is the 3-channel Plücker–Madelung–QFIM decomposition sufficient, when is the <strong>6-channel Dual-Schubert QFIM</strong> (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee\)</span>) already optimal, when do <strong>9-channel Triple-Schubert</strong> or <strong>12-channel / Flag-Bundle</strong> (<span class="math notranslate nohighlight">\(\mathcal{F}\ell(k_1, \dots, k_m; n)\)</span>) decompositions provide a strict advantage, and when should <span class="math notranslate nohighlight">\(N &gt; 3\)</span> interacting modes instead be lifted into a higher-rank Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n)\)</span> (<code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>)?</p></li>
+<li><p><strong>Beating Classical RK4 Complexity:</strong> How can our verified <code class="docutils literal notranslate"><span class="pre">src/signals</span></code> mechanics—Sato Grassmannian Hirota <span class="math notranslate nohighlight">\(\tau\)</span>-functions, <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> one-shot weak-form identification, analytic 3D Normed Tensor Gaussian Splats, 1-evaluation/step symplectic Störmer–Verlet &amp; relativistic Boris pushers, 6-multiply Plücker collisions, Lehmer–Mpemba slow-mode projection, and time-linear <code class="docutils literal notranslate"><span class="pre">G-GKBA</span></code>—strictly beat 4-stage Runge–Kutta (<code class="docutils literal notranslate"><span class="pre">RK4</span></code>) in both asymptotic complexity and long-time structure preservation?</p></li>
+</ol>
+<p>We establish machine-checked Lean 4 theorems (<code class="docutils literal notranslate"><span class="pre">3,754</span></code> Lake jobs, zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>), Rust/PyO3 benchmarks (<code class="docutils literal notranslate"><span class="pre">0</span></code> compiler warnings), and SymPy symbolic proofs (<code class="docutils literal notranslate"><span class="pre">18/18</span></code> checks across <code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d</span></code> and <code class="docutils literal notranslate"><span class="pre">wakefield_reactor</span></code>) answering both questions with exact selection matrices and reproducible verification commands.</p>
+</section>
+<hr class="docutils" />
+<section id="mathematical-foundation-3-6-and-9-channel-orthogonal-pluckermadelungqfim-decompositions">
+<span id="1-mathematical-foundation-3--6--and-9-channel-orthogonal-plückermadelungqfim-decompositions"></span><h2>1. Mathematical Foundation: 3-, 6-, and 9-Channel Orthogonal Plücker–Madelung–QFIM Decompositions<a class="headerlink" href="#mathematical-foundation-3-6-and-9-channel-orthogonal-pluckermadelungqfim-decompositions" title="Link to this heading">¶</a></h2>
+<p>For any smooth Plücker spinor <span class="math notranslate nohighlight">\(\Psi = \sqrt{\rho}\,\hat{p} \in \mathbb{C}^6 \supset \mathcal{Q}_4 \cong \mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> with <span class="math notranslate nohighlight">\(\rho &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\|\hat{p}\| = 1\)</span>, and unit-norm tangency <span class="math notranslate nohighlight">\(\operatorname{Re}\langle\hat{p}, d\hat{p}\rangle = 0\)</span>, the exact <strong>3-Channel Plücker–Madelung–QFIM</strong> identity (<code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim</span></code>) splits the kinetic norm orthogonally into three nonnegative terms:</p>
+<div class="math notranslate nohighlight">
+\[\|d\Psi\|^2 = \underbrace{\rho\,(\operatorname{Im}\langle\hat{p}, d\hat{p}\rangle)^2}_{\text{Ch. 1: Phase / Weak-Value Flow}} + \underbrace{\frac{(d\rho)^2}{4\rho}}_{\text{Ch. 2: Density-Fisher / Osmotic}} + \underbrace{\rho\,\frac{F(\hat{p}, d\hat{p})}{4}}_{\text{Ch. 3: Projective QFIM } (F = 4 g^{\mathrm{FS}})}.\]</div>
+<p>Extending to <span class="math notranslate nohighlight">\(m\)</span> independent Plücker sectors <span class="math notranslate nohighlight">\(\{\Psi_a = \sqrt{\rho_a}\,\hat{p}_a\}_{a=1}^m\)</span> yields <span class="math notranslate nohighlight">\(3m\)</span> orthogonal kinetic channels:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{a=1}^m \|d\Psi_a\|^2 = \sum_{a=1}^m \rho_a\,(\operatorname{Im}\langle\hat{p}_a, d\hat{p}_a\rangle)^2 + \sum_{a=1}^m \frac{(d\rho_a)^2}{4\rho_a} + \sum_{a=1}^m \rho_a\,\frac{F(\hat{p}_a, d\hat{p}_a)}{4},\]</div>
+<p>proved for <span class="math notranslate nohighlight">\(m = 2\)</span> in <code class="docutils literal notranslate"><span class="pre">dual_schubert_six_channel_decomposition</span></code> (6 channels) and for <span class="math notranslate nohighlight">\(m = 3\)</span> in <code class="docutils literal notranslate"><span class="pre">triple_schubert_nine_channel_decomposition</span></code> (9 channels, <code class="docutils literal notranslate"><span class="pre">DualSchubertQFIM.lean</span></code>), and audited numerically to <code class="docutils literal notranslate"><span class="pre">0.0</span></code> closure error in <code class="docutils literal notranslate"><span class="pre">evaluate_triple_schubert_9channel_qfim</span></code> (<code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>).</p>
+</section>
+<hr class="docutils" />
+<section id="when-dual-schubert-6-channel-is-already-optimal">
+<span id="2-when-dual-schubert-6-channel-is-already-optimal"></span><h2>2. When Dual-Schubert (6-Channel) Is Already Optimal<a class="headerlink" href="#when-dual-schubert-6-channel-is-already-optimal" title="Link to this heading">¶</a></h2>
+<p>Before adding extra sectors, it is critical to recognize the exact geometric boundary where <strong>6-channel Dual-Schubert QFIM is already optimal</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Hodge Duality Is an Involution:</strong> On <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span>, the dual Schubert cell <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee\)</span> satisfies <span class="math notranslate nohighlight">\((\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee)^\vee \cong \mathrm{Gr}_{\mathbb{C}}(2,4)\)</span>. Any physical system governed by a single conjugate or bipartite pairing—such as forward vs. backward evanescent tunneling (<span class="math notranslate nohighlight">\(j_+ + j_- = 0\)</span> with <span class="math notranslate nohighlight">\(v_{\mathrm{osm}} &gt; 0\)</span>, Sharoglazova et al. 2025), two colliding left/right FRC plasmoids, two-temperature ions + electrons (<span class="math notranslate nohighlight">\(T_i &gt; T_e\)</span>), or coupled electromagnetic + thermal fields—is <strong>completely spanned</strong> by 6 channels.</p></li>
+<li><p><strong>Quadratic Cross-Sector Coupling Penalty for <span class="math notranslate nohighlight">\(m \ge 4\)</span>:</strong> Adding <span class="math notranslate nohighlight">\(m\)</span> distinct sectors introduces <span class="math notranslate nohighlight">\(\binom{m}{2} = \frac{m(m-1)}{2}\)</span> pairwise cross-sector coupling terms. As proved in <code class="docutils literal notranslate"><span class="pre">Signals.WakefieldReactor.triple_schubert_rank_lift_and_beat_rk4_identities</span></code>:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\forall m \ge 4, \quad \frac{m(m-1)}{2} &gt; 3.\]</div>
+<p>Thus:</p>
+<ul class="simple">
+<li><p><strong><span class="math notranslate nohighlight">\(m = 2\)</span> (6 channels)</strong> is optimal for every bipartite/conjugate problem (<code class="docutils literal notranslate"><span class="pre">1</span></code> cross-coupling pair).</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(m = 3\)</span> (9 channels, Triple-Schubert)</strong> is justified <strong>only</strong> when there are <strong>three genuinely distinct, non-dual physical sectors</strong> (<code class="docutils literal notranslate"><span class="pre">3</span></code> cross-coupling pairs), such as <code class="docutils literal notranslate"><span class="pre">[fuel_ions,</span> <span class="pre">electrons,</span> <span class="pre">alpha_ash]</span></code> in a burning fusion plasma, <code class="docutils literal notranslate"><span class="pre">[laser_driver,</span> <span class="pre">plasma_sheath,</span> <span class="pre">witness_bunch]</span></code> in a wakefield accelerator, or irreducible 3-body quantum vortex correlations (<span class="math notranslate nohighlight">\(g_c^{(3)} = -2.5 &lt; 0\)</span>, Drori et al. 2023).</p></li>
+<li><p><strong>For <span class="math notranslate nohighlight">\(N &gt; 3\)</span> interacting modes</strong>, it is strictly more efficient to <strong>keep <span class="math notranslate nohighlight">\(m \le 3\)</span> and lift the Grassmannian rank</strong> to <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n)\)</span> (e.g., <code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code> for <span class="math notranslate nohighlight">\(N=4, 5\)</span> KdV solitons and <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span> 20-term Plabic webs, achieving KP-II residual <span class="math notranslate nohighlight">\(&lt; 1.5 \times 10^{-14}\)</span> with zero cross-sector explosion) or use a <strong>nested Flag Bundle</strong> <span class="math notranslate nohighlight">\(\mathcal{F}\ell(k_1, \dots, k_m; n)\)</span> for strictly hierarchical timescales.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators">
+<span id="3-3-channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators"></span><h2>3. 3-Channel, 6-Channel, and 9-Channel (Triple-Schubert) QFIM: What Each Channel Does Across Our 3D Simulators<a class="headerlink" href="#channel-6-channel-and-9-channel-triple-schubert-qfim-what-each-channel-does-across-our-3d-simulators" title="Link to this heading">¶</a></h2>
+<p>The table below maps all <strong>9 channels</strong>—Sector 1 (Primal: Ch. <span class="math notranslate nohighlight">\(1_1, 2_1, 3_1\)</span>), Sector 2 (Dual: Ch. <span class="math notranslate nohighlight">\(1_2, 2_2, 3_2\)</span>), and Sector 3 (Tertiary Non-Dual: Ch. <span class="math notranslate nohighlight">\(1_3, 2_3, 3_3\)</span>)—across our three 3D simulators:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Channel</p></th>
+<th class="head"><p>Mathematical Term</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">FusionReactorSim3D</span></code> (FRC / Tokamak / Mirror)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">WakefieldReactorSim3D</span></code> (LWFA / PWFA + Halbach)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code> &amp; 3D Welding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(1_1\)</span> (Sector 1 Phase Flow)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_1 (\operatorname{Im}\langle\hat{p}_1,\partial_\mu\hat{p}_1\rangle)^2\)</span></p></td>
+<td><p><strong>Fuel ions:</strong> propagating Boris-pushed D/T/<span class="math notranslate nohighlight">\(p\)</span>/<span class="math notranslate nohighlight">\(^{11}\mathrm{B}\)</span> orbits &amp; left-moving colliding FRC plasmoid (<code class="docutils literal notranslate"><span class="pre">PlasmaSplat3D</span></code>)</p></td>
+<td><p><strong>Witness bunch:</strong> co-moving relativistic proton/electron flow regularized via <code class="docutils literal notranslate"><span class="pre">kahlerRegularizedWeakVelocity</span></code> (<code class="docutils literal notranslate"><span class="pre">QTF-03</span></code>)</p></td>
+<td><p><strong>EM / Induction field:</strong> eddy-current Poynting energy flux &amp; free-magnet translational momentum</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(2_1\)</span> (Sector 1 Osmotic / Fisher)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\((\partial_\mu\rho_1)^2 / (4\rho_1)\)</span></p></td>
+<td><p><strong>Fuel ions:</strong> sub-barrier Coulomb Gamow osmotic tunneling speed <span class="math notranslate nohighlight">\(v_{\mathrm{osm}} = \sqrt{2(V_C - E)/\mu}\)</span> (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code>, Sharoglazova 2025) &amp; FRC separatrix gradient</p></td>
+<td><p><strong>Witness bunch:</strong> radial bunch-envelope compression &amp; steep micro-bunching density gradient</p></td>
+<td><p><strong>EM / Induction field:</strong> electromagnetic skin-depth attenuation <span class="math notranslate nohighlight">\(\delta(\omega)\)</span> &amp; eddy-current penetration front</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(3_1\)</span> (Sector 1 Projective QFIM)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_1 F_{\mu\mu}^{(1)} / 4 = \rho_1 g_{\mu\mu}^{\mathrm{FS},(1)}\)</span></p></td>
+<td><p><strong>Fuel ions:</strong> spin-polarized D–T Bloch meridian lock (<code class="docutils literal notranslate"><span class="pre">QTF-02</span></code>, <span class="math notranslate nohighlight">\(3/2\)</span> <code class="docutils literal notranslate"><span class="pre">FCR-09</span></code> boost, <span class="math notranslate nohighlight">\(42.67\times\)</span> Plücker compression) &amp; 4-chord homodyne QCRB</p></td>
+<td><p><strong>Witness bunch:</strong> transverse betatron oscillation clock (<span class="math notranslate nohighlight">\(\omega_\beta = \omega_p / \sqrt{2\gamma}\)</span>, <code class="docutils literal notranslate"><span class="pre">WKF-08</span></code>)</p></td>
+<td><p><strong>EM / Induction field:</strong> laser-programmed magnetic domain orientation (<span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span> / <span class="math notranslate nohighlight">\(\mathrm{MnBi}\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(1_2\)</span> (Sector 2 Dual Counter-Flow)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_2 (\operatorname{Im}\langle\hat{p}_2,\partial_\mu\hat{p}_2\rangle)^2\)</span></p></td>
+<td><p><strong>Electrons (<span class="math notranslate nohighlight">\(T_e &lt; T_i\)</span>):</strong> electron return current + counter-propagating right-moving FRC plasmoid during merge</p></td>
+<td><p><strong>Plasma sheath:</strong> counter-streaming background electron return current forming the blowout cavity</p></td>
+<td><p><strong>Thermal splats:</strong> Fourier / Lord–Shulman hyperbolic heat-flux wave (<code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>) &amp; back-EMF recoil</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(2_2\)</span> (Sector 2 Dual Osmotic / Fisher)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\((\partial_\mu\rho_2)^2 / (4\rho_2)\)</span></p></td>
+<td><p><strong>Electrons (<span class="math notranslate nohighlight">\(T_e &lt; T_i\)</span>):</strong> reflected chiral tunneling subensemble (<span class="math notranslate nohighlight">\(j_+ + j_- = 0\)</span>) &amp; bremsstrahlung sheath gradient</p></td>
+<td><p><strong>Plasma sheath:</strong> blowout-bubble electron sheath ramp (<span class="math notranslate nohighlight">\(\nabla\rho_e\)</span>) &amp; plasma-wall Debye transition</p></td>
+<td><p><strong>Thermal splats:</strong> steep weld-zone thermal gradient (<span class="math notranslate nohighlight">\(\nabla T\)</span> in <code class="docutils literal notranslate"><span class="pre">ThermalGaussianSplat3D</span></code>) &amp; <code class="docutils literal notranslate"><span class="pre">G-TBC</span></code> Kapitza jump</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(3_2\)</span> (Sector 2 Dual Projective QFIM)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_2 F_{\mu\mu}^{(2)} / 4 = \rho_2 g_{\mu\mu}^{\mathrm{FS},(2)}\)</span></p></td>
+<td><p><strong>Electrons (<span class="math notranslate nohighlight">\(T_e &lt; T_i\)</span>):</strong> remote two-qubit / two-ion entanglement concurrence (<span class="math notranslate nohighlight">\(\mathcal{C}_{\mathrm{EPR}}^2 = 4|p_{23}|^2\)</span>) &amp; Klein-quadric MHD disruption sensor</p></td>
+<td><p><strong>Plasma sheath:</strong> sheath-wave phase-slip coherence &amp; wakefield wave-breaking sensitivity (<span class="math notranslate nohighlight">\(E_0\)</span>, <code class="docutils literal notranslate"><span class="pre">WKF-01</span></code>)</p></td>
+<td><p><strong>Thermal splats:</strong> coupled demagnetization-risk sensitivity (<span class="math notranslate nohighlight">\(\partial M / \partial T\)</span> near <span class="math notranslate nohighlight">\(200^\circ\mathrm{C}\)</span> <span class="math notranslate nohighlight">\(\mathrm{Fe}_{16}\mathrm{N}_2\)</span> ceiling)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(1_3\)</span> (Sector 3 Tertiary Phase Flow)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_3 (\operatorname{Im}\langle\hat{p}_3,\partial_\mu\hat{p}_3\rangle)^2\)</span></p></td>
+<td><p><strong>Fusion <span class="math notranslate nohighlight">\(\alpha\)</span>-ash / neutrons:</strong> <span class="math notranslate nohighlight">\(3.52\text{ MeV}\)</span> <span class="math notranslate nohighlight">\(\alpha\)</span> gyro-orbits &amp; ballistic <code class="docutils literal notranslate"><span class="pre">PluckerLine3D</span></code> <span class="math notranslate nohighlight">\(14.1\text{ MeV}\)</span> neutron rays</p></td>
+<td><p><strong>Laser / beam driver:</strong> pump-depleting AKNS NLS laser envelope propagating at group velocity <span class="math notranslate nohighlight">\(v_g &lt; c\)</span> (<code class="docutils literal notranslate"><span class="pre">WKF-03</span></code>)</p></td>
+<td><p><strong>Structural / vitrimer solid:</strong> acoustic shock / stress wave &amp; molten weld-pool Marangoni convection</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(2_3\)</span> (Sector 3 Tertiary Osmotic / Fisher)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\((\partial_\mu\rho_3)^2 / (4\rho_3)\)</span></p></td>
+<td><p><strong>Fusion <span class="math notranslate nohighlight">\(\alpha\)</span>-ash / neutrons:</strong> Three-Zone <span class="math notranslate nohighlight">\(^6\mathrm{Li}\)</span> / <span class="math notranslate nohighlight">\(^{10}\mathrm{B}\)</span> neutron attenuation gradient &amp; <span class="math notranslate nohighlight">\(\alpha\)</span> slowing-down profile</p></td>
+<td><p><strong>Laser / beam driver:</strong> ENZ <span class="math notranslate nohighlight">\(4.4\text{ fs}\)</span> ultrafast optical driver rise-time envelope (<code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>, <span class="math notranslate nohighlight">\(25\times\)</span> compression vs. <span class="math notranslate nohighlight">\(110\text{ fs}\)</span>)</p></td>
+<td><p><strong>Structural / vitrimer solid:</strong> carbon-susceptor percolation density transition &amp; vitrimer crosslink-density gradient</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ch. <span class="math notranslate nohighlight">\(3_3\)</span> (Sector 3 Tertiary Projective QFIM)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_3 F_{\mu\mu}^{(3)} / 4 = \rho_3 g_{\mu\mu}^{\mathrm{FS},(3)}\)</span></p></td>
+<td><p><strong>Fusion <span class="math notranslate nohighlight">\(\alpha\)</span>-ash / neutrons:</strong> <span class="math notranslate nohighlight">\(\alpha\)</span>-channeling wave-particle phase lock (<span class="math notranslate nohighlight">\(1/(1-f_{\mathrm{ch}})\)</span> gain) &amp; Zone 1 vs. Zone 2 Cauchy–Binet selectivity</p></td>
+<td><p><strong>Laser / beam driver:</strong> Rydberg-EIT / Kähler nonlinear phase blockade saturation (<span class="math notranslate nohighlight">\(\phi_{\mathrm{sat}}^{(3)} = -2\pi\)</span>) &amp; betatron X-ray polarization</p></td>
+<td><p><strong>Structural / vitrimer solid:</strong> vitrimer associative bond-exchange state (<span class="math notranslate nohighlight">\(175\text{–}200^\circ\mathrm{C}\)</span> alignment window) &amp; ZnO acoustic phase fingerprint</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="channel-count-grassmannian-rank-selection-matrix-3-6-9-12-and-3m-n-mode-regimes">
+<span id="4-channel-count--grassmannian-rank-selection-matrix-3-6-9-12-and----mode-regimes"></span><h2>4. Channel-Count &amp; Grassmannian Rank Selection Matrix (3, 6, 9, 12, and <span class="math notranslate nohighlight">\(3m\)</span> / <span class="math notranslate nohighlight">\(N\)</span>-Mode Regimes)<a class="headerlink" href="#channel-count-grassmannian-rank-selection-matrix-3-6-9-12-and-3m-n-mode-regimes" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Channel Count</p></th>
+<th class="head"><p>Sector Architecture</p></th>
+<th class="head"><p>Recommended Manifold / Rank</p></th>
+<th class="head"><p>Pairwise Sector Couplings <span class="math notranslate nohighlight">\(\binom{m}{2}\)</span></p></th>
+<th class="head"><p>When It Is Appropriate</p></th>
+<th class="head"><p>Concrete Example in <code class="docutils literal notranslate"><span class="pre">src/signals</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>3 Channels</strong> (<span class="math notranslate nohighlight">\(m = 1\)</span>)</p></td>
+<td><p>Single-sector Plücker–Madelung–QFIM</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(1, 2) \cong \mathbb{CP}^1\)</span> (qubit) or <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2, 4) \cong \mathcal{Q}_4\)</span> (single field/species)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p>Unidirectional single-species beam, isolated qubit homodyne diffusion, or single-mode thermal splat</p></td>
+<td><p>Single-qubit Murch (2013) Bloch diffusion; single-species <code class="docutils literal notranslate"><span class="pre">WakefieldParticle3D</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>6 Channels</strong> (<span class="math notranslate nohighlight">\(m = 2\)</span>)</p></td>
+<td><p><strong>Dual-Schubert QFIM</strong> (Primal + Hodge-Dual)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2, 4) \times \mathrm{Gr}_{\mathbb{C}}(2, 4)^\vee\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span> (<strong>Optimal bipartite</strong>)</p></td>
+<td><p>Any conjugate / counter-propagating 2-sector system: colliding FRC pair, 2-fluid (<span class="math notranslate nohighlight">\(T_i &gt; T_e\)</span>), bidirectional tunneling (<span class="math notranslate nohighlight">\(j_+ + j_- = 0\)</span>), EM + thermal coupling</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dual_schubert_six_channel_decomposition</span></code>; <code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code>; Sharoglazova (2025) bidirectional barrier</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>9 Channels</strong> (<span class="math notranslate nohighlight">\(m = 3\)</span>)</p></td>
+<td><p><strong>Triple-Schubert QFIM</strong> (3 distinct non-dual sectors)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2, 4)^3\)</span> or <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3, 6)\)</span> (for irreducible 3-body correlations)</p></td>
+<td><p><span class="math notranslate nohighlight">\(3\)</span> (<strong>Sweet-spot ceiling</strong>)</p></td>
+<td><p>Exactly 3 genuinely distinct physical sectors: <code class="docutils literal notranslate"><span class="pre">[ions,</span> <span class="pre">electrons,</span> <span class="pre">alpha_ash]</span></code>, <code class="docutils literal notranslate"><span class="pre">[driver,</span> <span class="pre">sheath,</span> <span class="pre">witness]</span></code>, <code class="docutils literal notranslate"><span class="pre">[EM,</span> <span class="pre">thermal,</span> <span class="pre">vitrimer_solid]</span></code>, or 3-photon vortices</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">triple_schubert_nine_channel_decomposition</span></code>; <code class="docutils literal notranslate"><span class="pre">evaluate_triple_schubert_9channel_qfim</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0</span></code> closure error)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>12 Channels</strong> (<span class="math notranslate nohighlight">\(m = 4\)</span>)</p></td>
+<td><p><strong>4-Level Nested Flag Bundle</strong> (avoid flat <span class="math notranslate nohighlight">\(m=4\)</span> coupling!)</p></td>
+<td><p>Partial Flag Bundle <span class="math notranslate nohighlight">\(\mathcal{F}\ell(1, 2, 3, 4; n)\)</span> (hierarchical, <strong>not</strong> all-to-all <span class="math notranslate nohighlight">\(\binom{4}{2}=6\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(6\)</span> flat <span class="math notranslate nohighlight">\(\to\)</span> <strong><span class="math notranslate nohighlight">\(3\)</span> adjacent flag links</strong></p></td>
+<td><p>Multi-scale temporal/spatial cascades (e.g., kinetic <span class="math notranslate nohighlight">\(\subset\)</span> MHD <span class="math notranslate nohighlight">\(\subset\)</span> breeder neutronics <span class="math notranslate nohighlight">\(\subset\)</span> grid power electronics) or 4-stage <code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code> concepts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qci_ncm_flag_bundle_cfg_level_weights_and_vrc_jeffrey_bridge_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">QuantumCausalInference.lean</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><span class="math notranslate nohighlight">\(3m\)</span> / <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes</strong> (<span class="math notranslate nohighlight">\(N = 4, 5, \dots, n\)</span>)</p></td>
+<td><p><strong>Keep <span class="math notranslate nohighlight">\(m \le 3\)</span> sectors &amp; lift Grassmannian rank</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(k, n)\)</span> / <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k, n)\)</span> via <code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code> (e.g. <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(2,5)\)</span>, <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span>, KdV <span class="math notranslate nohighlight">\(N=4, 5\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 3\)</span> sectors (avoids <span class="math notranslate nohighlight">\(O(N^2)\)</span> explosion)</p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span>-soliton plasma trains, multi-mode turbulence webs, multi-electron quantum chemistry (<code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>), and high-rank interferometry</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver::from_kdv_n_soliton_rust</span></code> (<span class="math notranslate nohighlight">\(N=4, 5\)</span>: residual <span class="math notranslate nohighlight">\(&lt; 1.5\times 10^{-14}\)</span>); <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span> 20-term web (<code class="docutils literal notranslate"><span class="pre">1.42e-14</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="the-beat-rk4-hybrid-simulation-pipeline">
+<span id="5-the-beat-rk4-hybrid-simulation-pipeline"></span><h2>5. The Beat-RK4 Hybrid Simulation Pipeline<a class="headerlink" href="#the-beat-rk4-hybrid-simulation-pipeline" title="Link to this heading">¶</a></h2>
+<p>Classical 4-stage Runge–Kutta (<code class="docutils literal notranslate"><span class="pre">RK4</span></code>) requires <strong>4 RHS evaluations per time step</strong> (<span class="math notranslate nohighlight">\(O(N_{\mathrm{dof}} N_t)\)</span>), suffers from severe <strong>CFL / dispersive stiffness</strong> (<span class="math notranslate nohighlight">\(\Delta t \propto \Delta x^3\)</span> for KP-II/KdV; <span class="math notranslate nohighlight">\(\Delta t \ll \omega_p^{-1}, \omega_c^{-1}\)</span> for magnetized plasmas), and exhibits <strong>secular energy drift</strong> over long integrations. Our Beat-RK4 hybrid pipeline replaces RK4 at every layer where exact geometric or causal structure exists:</p>
+<pre  class="mermaid">
+        flowchart LR
+    BULK[&quot;1. Integrable Bulk &amp; Thermal Diffusion&lt;br/&gt;Sato PlabicGrKNSolver: O(C(n,k)) direct (x,y,t) query&lt;br/&gt;+ Analytic 3D Gaussian Splats (Sigma(t) = Sigma_0 + 2 alpha t I)&lt;br/&gt;-&gt; ZERO time-stepping (6.83e5x - 1.31e6x speedup)&quot;] --&gt; OSID[&quot;2. Operator ID &amp; Stiffness Removal&lt;br/&gt;QCI-OSID: 1 Gaussian probe + weak test-fn QR&lt;br/&gt;(err = 9.13e-10, M x less compute &amp; Landauer heat)&lt;br/&gt;+ Lehmer-Mpemba slow-mode projection (100x larger dt)&quot;]
+    OSID --&gt; SYMP[&quot;3. Non-Integrable Residual Dynamics&lt;br/&gt;1-eval/step Symplectic Stormer-Verlet (wakefield, 4x fewer evals)&lt;br/&gt;+ 1-eval/step Relativistic Boris (3D ions, drift &lt; 1e-12)&lt;br/&gt;+ 6-multiply PluckerLine3D collisions &amp; G-GKBA O(N_t)&quot;]
+    </pre><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pipeline Component</p></th>
+<th class="head"><p>Verified Implementation</p></th>
+<th class="head"><p>Complexity / Gain vs. RK4</p></th>
+<th class="head"><p>Measured Audit Metric</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Sato <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(k,n)\)</span> Direct Query</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code> (<code class="docutils literal notranslate"><span class="pre">sato_grassmannian.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(\binom{n}{k})\)</span> direct vs. <span class="math notranslate nohighlight">\(O(N_x N_y N_t)\)</span> RK4 (<span class="math notranslate nohighlight">\(&gt; 6.83 \times 10^5\times\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(N=4\)</span> KdV: <code class="docutils literal notranslate"><span class="pre">1.42e-14</span></code>; <span class="math notranslate nohighlight">\(N=5\)</span> KdV: <code class="docutils literal notranslate"><span class="pre">3.55e-15</span></code>; <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span>: <code class="docutils literal notranslate"><span class="pre">1.42e-14</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Symplectic Störmer–Verlet Wakefield</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solve_1d_relativistic_wakefield_symplectic_verlet</span></code> (<code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>)</p></td>
+<td><p><strong>1 eval/step = <span class="math notranslate nohighlight">\(4.0\times\)</span> fewer RHS evals</strong> than RK4 + Hamiltonian conservation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rk4_over_verlet_eval_ratio</span> <span class="pre">=</span> <span class="pre">4.0</span></code>; Hamiltonian drift <code class="docutils literal notranslate"><span class="pre">3.53e-5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Relativistic Boris + Plücker 3D</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">relativistic_boris_step</span></code> + <code class="docutils literal notranslate"><span class="pre">PluckerLine3D::side</span></code> (<code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code>)</p></td>
+<td><p><strong>1 field eval/step (<span class="math notranslate nohighlight">\(4\times\)</span> cheaper)</strong> + 6-multiply branchless collisions</p></td>
+<td><p>Pure-<span class="math notranslate nohighlight">\(\mathbf{B}\)</span> Lorentz drift <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-12</span></code> (<code class="docutils literal notranslate"><span class="pre">WKF-04</span></code>); Klein residual <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> 1-Shot Weak-Form ID</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audit_triple_schubert_and_beat_rk4_hybrid</span></code> (<code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>)</p></td>
+<td><p><strong>1 probe</strong> + weak integration vs. <span class="math notranslate nohighlight">\(M\)</span>-trajectory RK4 parameter sweeps</p></td>
+<td><p><span class="math notranslate nohighlight">\(k_p^2\)</span> recovery error <code class="docutils literal notranslate"><span class="pre">9.13e-10</span></code> from a single half-period probe</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Lehmer–Mpemba Slow-Mode Projection</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Signals.WakefieldReactor.explicitStabilityStep</span></code></p></td>
+<td><p>Strips stiff <span class="math notranslate nohighlight">\(\lambda_{\mathrm{fast}}\)</span>, multiplying stable <span class="math notranslate nohighlight">\(\Delta t\)</span> by <span class="math notranslate nohighlight">\(\lambda_{\mathrm{fast}}/\lambda_{\mathrm{slow}}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100.0×</span></code> larger stable <span class="math notranslate nohighlight">\(\Delta t\)</span> (<span class="math notranslate nohighlight">\(\lambda_{\mathrm{fast}}=50\)</span> vs. <span class="math notranslate nohighlight">\(\lambda_{\mathrm{slow}}=0.5\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Analytic 3D Normed Tensor Splats</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThermalGaussianSplat3D</span></code>, <code class="docutils literal notranslate"><span class="pre">splat3d_overlap_collision</span></code> (<code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(K)\)</span> closed-form Green’s function vs. <span class="math notranslate nohighlight">\(O(N_x N_y N_z N_t)\)</span> 3D grid RK4</p></td>
+<td><p>Exact analytic overlap &amp; thermal diffusion (<span class="math notranslate nohighlight">\(&gt; 6{,}400\times\)</span> volumetric speedup)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="reproducible-verification-commands">
+<span id="6-reproducible-verification-commands"></span><h2>6. Reproducible Verification Commands<a class="headerlink" href="#reproducible-verification-commands" title="Link to this heading">¶</a></h2>
+<p>Every theorem, numerical residual, PyO3 binding, and symbolic proof reported in this paper can be independently verified from the repository root with the following commands:</p>
+<section id="lean-4-formal-proofs-zero-sorry-zero-warnings">
+<span id="61-lean-4-formal-proofs-zero-sorry-zero-warnings"></span><h3>6.1 Lean 4 Formal Proofs (Zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, Zero Warnings)<a class="headerlink" href="#lean-4-formal-proofs-zero-sorry-zero-warnings" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Signals.SatoGrassmannian.DualSchubertQFIM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Signals.QuantumTrajectories<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Signals.NuclearFusion<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Signals.WakefieldReactor
+</pre></div>
+</div>
+<p>Key machine-checked theorems verified by this build:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.DualSchubertQFIM.dual_schubert_six_channel_decomposition</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.DualSchubertQFIM.triple_schubert_nine_channel_decomposition</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.NuclearFusion.frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">FCR-11</span></code>, <code class="docutils literal notranslate"><span class="pre">FCR-12</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.NuclearFusion.quantum_trajectories_fusion_wakefield_integration_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">QTF-01</span></code> – <code class="docutils literal notranslate"><span class="pre">QTF-04</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.WakefieldReactor.breit_wigner_resonance_and_betatron_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">WKF-07</span></code>, <code class="docutils literal notranslate"><span class="pre">WKF-08</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.WakefieldReactor.triple_schubert_rank_lift_and_beat_rk4_identities</span></code></p></li>
+</ul>
+</section>
+<section id="rust-unit-tests-pyo3-python-bindings-check">
+<span id="62-rust-unit-tests--pyo3-python-bindings-check"></span><h3>6.2 Rust Unit Tests &amp; PyO3 Python-Bindings Check<a class="headerlink" href="#rust-unit-tests-pyo3-python-bindings-check" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>fusion_reactor_3d
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>wakefield_reactor
+cargo<span class="w"> </span>check<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>--features<span class="w"> </span>python
+</pre></div>
+</div>
+</section>
+<section id="python-sympy-symbolic-verification-suite">
+<span id="63-python--sympy-symbolic-verification-suite"></span><h3>6.3 Python / SymPy Symbolic Verification Suite<a class="headerlink" href="#python-sympy-symbolic-verification-suite" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_fusion_reactor_3d.py<span class="w"> </span>tests/test_wakefield_reactor.py
+</pre></div>
+</div>
+</section>
+<section id="documentation-math-hygiene-diff-check">
+<span id="64-documentation-math-hygiene--diff-check"></span><h3>6.4 Documentation Math Hygiene &amp; Diff Check<a class="headerlink" href="#documentation-math-hygiene-diff-check" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>.tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">1777</span><span class="w"> </span>.tmp
+python3<span class="w"> </span>tools/fix_markdown_table_math_pipes.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--file<span class="w"> </span>docs/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--report<span class="w"> </span>.tmp/multi-schubert-pipes.json
+python3<span class="w"> </span>tools/fix_markdown_display_math_spacing.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--file<span class="w"> </span>docs/grassmannian-multi-channel-schubert-qfim-rank-lift-beat-rk4-simulators-paper.md<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--report<span class="w"> </span>.tmp/multi-schubert-spacing.json
+git<span class="w"> </span>diff<span class="w"> </span>--check
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="quantum-trajectories-fusion-wakefield-integration-plan.html" title="Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Plasma Reactor Simulators" >previous</a></li>
+        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>
