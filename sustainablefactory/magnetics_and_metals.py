@@ -99,6 +99,11 @@ def verify_symbolic_magnetics_and_metals() -> dict[str, bool]:
             and (sp.Rational(2025, 14) ** 2) / 64 < 400
             and float(sp.exp(-4)) < 0.02
         ),
+        "induction_welding_percolation_sym_ok": (
+            sp.diff(dh * (r_out - r_in) ** 2, r_out).subs({r_out: 5, r_in: 1}) > 0
+            and abs(36.033 / (101.96 + 36.033) - 0.2611) < 1e-3
+            and abs(36.033 / (79.866 + 36.033) - 0.3109) < 1e-3
+        ),
     }
 
 

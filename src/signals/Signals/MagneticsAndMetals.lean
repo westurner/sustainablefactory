@@ -539,6 +539,33 @@ theorem laser_processing_holographic_enz_sted_and_thermal_jump_optimization
       (le_div_iff₀ hDen).mpr (by linarith)
     linarith
 
+/-! ## Section 11: Induction Welding & Carbon-Susceptor Percolation Threshold -/
+
+/-- Power-law electrical percolation conductivity $\sigma_{\mathrm{eff}}(p) = \sigma_0 (p - p_c)^t$
+for carbon-loaded vitrimer/oxide induction-welding susceptors above percolation threshold $p > p_c$. -/
+def percolationSusceptorConductivity (sigma0 p pc tExp : ℝ) : ℝ :=
+  sigma0 * (p - pc) ^ tExp
+
+/-- **Carbon-Susceptor Percolation Monotonicity Theorem**:
+Above the percolation threshold ($p_c < p_1 < p_2$) with $\sigma_0 > 0$ and critical exponent
+$t > 0$ (3D universal $t \approx 2.0$), increasing carbon loading strictly increases electrical
+conductivity (strictly tightening induction skin depth $\delta$ for localized weld heating). -/
+@[blueprint "thm:signals-metals-induction-welding-percolation"
+  (title := "Carbon-susceptor percolation conductivity strictly increases above threshold p_c")
+  (statement := /-- For $\sigma_0 > 0$, $t > 0$, and $p_c < p_1 < p_2$,
+    $0 < \sigma_{\mathrm{eff}}(p_1) < \sigma_{\mathrm{eff}}(p_2)$. -/)]
+theorem induction_welding_percolation_monotonicity
+    (sigma0 p1 p2 pc tExp : ℝ)
+    (hSig : 0 < sigma0) (ht : 0 < tExp) (hp1 : pc < p1) (hpLt : p1 < p2) :
+    0 < percolationSusceptorConductivity sigma0 p1 pc tExp ∧
+      percolationSusceptorConductivity sigma0 p1 pc tExp <
+        percolationSusceptorConductivity sigma0 p2 pc tExp := by
+  have hd1 : 0 < p1 - pc := by linarith
+  have hdLt : p1 - pc < p2 - pc := by linarith
+  unfold percolationSusceptorConductivity
+  refine ⟨mul_pos hSig (Real.rpow_pos_of_pos hd1 tExp), ?_⟩
+  exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow hd1.le hdLt ht) hSig
+
 end
 
 end Signals.MagneticsAndMetals

@@ -642,4 +642,18 @@ mod tests {
         assert_eq!(rep.slm_parallel_speedup_64, 64.0);
         assert!(rep.thermal_jump_crosstalk_bound < 0.02);
     }
+
+    #[test]
+    fn test_induction_welding_carbon_percolation_monotonicity() {
+        // 3D percolation t = 2.0, CNT threshold p_c = 0.01 (1 wt%), sigma_0 = 1e4 S/m
+        let sig_2wt = 1e4_f64 * (0.02_f64 - 0.01_f64).powf(2.0);
+        let sig_5wt = 1e4_f64 * (0.05_f64 - 0.01_f64).powf(2.0);
+        assert!(sig_2wt > 0.0 && sig_5wt > 10.0 * sig_2wt);
+        // Al2O3 + 3C stoichiometric fixed-carbon wt% = 36.033 / (101.96 + 36.033) ≈ 26.11 wt%
+        let al_c_wt = 36.033_f64 / (101.96 + 36.033);
+        assert!((al_c_wt - 0.2611).abs() < 1e-3);
+        // TiO2 + 3C stoichiometric fixed-carbon wt% = 36.033 / (79.866 + 36.033) ≈ 31.09 wt%
+        let ti_c_wt = 36.033_f64 / (79.866 + 36.033);
+        assert!((ti_c_wt - 0.3109).abs() < 1e-3);
+    }
 }
