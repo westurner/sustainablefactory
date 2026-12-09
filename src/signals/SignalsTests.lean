@@ -10661,4 +10661,59 @@ example (m_num m_depth s_in wA_re wA_im z_c z_f alpha_c v_c alpha_f v_f : ℝ)
 
 end CarbonMaterialsQCTCTests
 
+section NuclearFusionTests
+
+example :
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclD, Signals.NuclearFusion.nuclT]
+      [Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclNeutron] ∧
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclP, Signals.NuclearFusion.nuclB11]
+      [Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclHe4, Signals.NuclearFusion.nuclHe4] ∧
+    Signals.NuclearFusion.reactionConservesAZ
+      [Signals.NuclearFusion.nuclLi6, Signals.NuclearFusion.nuclNeutron]
+      [Signals.NuclearFusion.nuclT, Signals.NuclearFusion.nuclHe4] := by
+  have h := Signals.NuclearFusion.ten_fusion_cycles_and_breeder_conservation
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+example :
+    Signals.NuclearFusion.frcAverageBeta (1 / 2) = 7 / 8 ∧
+    Signals.NuclearFusion.neutronAlpha 12 = 121 / 169 ∧
+    Signals.NuclearFusion.li6ThermalCaptureFraction 1 940 1 3835 1 (1 / 200) <
+      Signals.NuclearFusion.li6ThermalCaptureFraction 1 940 0 3835 1 (1 / 200) := by
+  refine ⟨by norm_num [Signals.NuclearFusion.frcAverageBeta],
+    by norm_num [Signals.NuclearFusion.neutronAlpha], ?_⟩
+  have h := Signals.NuclearFusion.neutron_moderation_and_causal_b10_zoning
+    12 1 940 0 1 3835 1 (1 / 200)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact h.2.2.2.2.2
+
+example :
+    Signals.NuclearFusion.kp2PlasmaDispersionFreq 2 0 <
+      Signals.NuclearFusion.kp2PlasmaDispersionFreq 2 1 ∧
+    Signals.NuclearFusion.nonThermalBremsstrahlungSuppression 100 300 < 1 := by
+  refine ⟨by norm_num [Signals.NuclearFusion.kp2PlasmaDispersionFreq], ?_⟩
+  unfold Signals.NuclearFusion.nonThermalBremsstrahlungSuppression
+  have h : Real.sqrt ((100 : ℝ) / 300) < Real.sqrt 1 :=
+    Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  simpa using h
+
+example (v w : Fin 4 → ℝ) :
+    Signals.NuclearFusion.pluckerKleinResidual
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 1)
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 2)
+        (Signals.NuclearFusion.pluckerMinor4 v w 0 3)
+        (Signals.NuclearFusion.pluckerMinor4 v w 1 2)
+        (Signals.NuclearFusion.pluckerMinor4 v w 1 3)
+        (Signals.NuclearFusion.pluckerMinor4 v w 2 3) = 0 ∧
+      1 < Signals.NuclearFusion.pluckerCflFreeSpeedup 64 64 1000 6 ∧
+      0 < Signals.NuclearFusion.cauchyBinetBlanketDet 1 0 0 1 := by
+  have h := Signals.NuclearFusion.grassmannian_plucker_fusion_advantages
+    v w 0 1 1 0 0 1 (1 / 10) 64 64 1000 1 1 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
+
+end NuclearFusionTests
+
 end SignalsTests

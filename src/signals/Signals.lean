@@ -27,6 +27,7 @@ import Signals.MultiArrayImaging
 import Signals.Nanolithography
 import Signals.NavierStokes
 import Signals.NonDestructive
+import Signals.NuclearFusion
 import Signals.OAM
 import Signals.Photoelectric
 import Signals.Physlib

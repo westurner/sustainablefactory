@@ -12297,4 +12297,99 @@ theorem carbon_qc_time_crystal_pending_bounds
   ⟨b.thermalMarginPositive, b.lcsStrainWithinTolerance, b.lhatV2CrosstalkWithinLimit,
     b.superHpbhCarnotBounded, b.ptcBoundary.parametricEnergyLedger⟩
 
+/-! ### Applied FRC Fusion & Hybrid $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT Tritium Breeder Pending Boundary -/
+
+/-- Epistemic boundary isolating the verified conservation, Gamow/bremsstrahlung, FRC high-$\beta$,
+neutron-moderation, and causal $\operatorname{do}(n_{^{10}\mathrm{B}})$ zoning theorems in
+`Signals.NuclearFusion` from seven unvalidated experimental, neutronics, and materials gates
+for applied FRC fusion and the Lignolux $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT
+tritium breeder / battery loop (`data/chats/Lignolux Enhances Fusion Production Design .md`,
+lines 4135–4285, 3523–3780, 3950–3965):
+1. Experimental FRC energy confinement time $\tau_E$ and tilt/rotational MHD stability at fusion
+   temperatures (`frcConfinementAndStabilityMeasured`),
+2. Measured round-trip direct inductive recovery efficiency $\eta_{\mathrm{rec}} \le 1$ (preventing
+   uncalibrated $>99\%$ claims from being treated as verified) (`inductiveRecoveryCalibrated`),
+3. Pulsed Cermet-Z / Sendust / $\mathrm{Fe}_{16}\mathrm{N}_2$ coil hoop-stress, skin-effect AC loss,
+   and $T < 200^\circ\mathrm{C}$ thermal margin under $1\text{ Hz}$ sub-millisecond discharges
+   (`pulsedCoilThermalAndHoopVerified`),
+4. 3D Monte Carlo neutronics (OpenMC / MCNP) tritium breeding ratio $\mathrm{TBR} > 1.05$ with
+   realistic structural-wall parasitic capture (`neutronicsTbrValidated`),
+5. $14.1\text{ MeV}$ fast-neutron displacement-per-atom (dpa) swelling, axial thermal conductivity
+   degradation, and tritium desorption kinetics in VA-CNT forests (`vacntRadiationLifetimeMeasured`),
+6. D-Vitrimer Lignolux tritium permeation reduction factor (PRF) and radiation-hardened self-healing
+   above $T_v = 175^\circ\mathrm{C}$ (`dVitrimerPermeationAndHealingMeasured`), and
+7. OmniKinetic $\mathrm{Al}^{3+}$ $1\text{ Hz}$ 20-year cycle-life and ZnO piezo-acoustic SIL-3
+   decommissioning validation (`omnikineticCycleLifeVerified`). -/
+structure AppliedFusionBreederPendingBoundary where
+  /-- Audited direct inductive recovery efficiency $\eta_{\mathrm{rec}} \in (0, 1]$. -/
+  inductiveRecoveryEfficiency : ℝ
+  inductiveRecovery_pos : 0 < inductiveRecoveryEfficiency
+  inductiveRecovery_le_one : inductiveRecoveryEfficiency ≤ 1
+  /-- Audited 3D neutronics tritium breeding ratio (must exceed unity for self-sufficiency). -/
+  measuredOrSimulatedTBR : ℝ
+  tbr_gt_one : 1 < measuredOrSimulatedTBR
+  /-- Audited $\mathrm{Fe}_{16}\mathrm{N}_2$ bias-insert operating temperature (°C) below $200^\circ\mathrm{C}$ decomposition. -/
+  fe16n2OperatingTempC : ℝ
+  fe16n2TempBelowDecomposition : fe16n2OperatingTempC < 200
+  /-- Open experimental FRC confinement & stability gate. -/
+  frcConfinementAndStabilityMeasured : Prop
+  /-- Open calibrated inductive recovery gate. -/
+  inductiveRecoveryCalibrated : Prop
+  /-- Open Cermet-Z / Sendust pulsed-coil hoop-stress & AC-loss gate. -/
+  pulsedCoilThermalAndHoopVerified : Prop
+  /-- Open 3D OpenMC/MCNP neutronics TBR gate. -/
+  neutronicsTbrValidated : Prop
+  /-- Open VA-CNT $14.1\text{ MeV}$ dpa swelling & tritium desorption gate. -/
+  vacntRadiationLifetimeMeasured : Prop
+  /-- Open D-Vitrimer tritium permeation barrier & thermal healing gate. -/
+  dVitrimerPermeationAndHealingMeasured : Prop
+  /-- Open OmniKinetic $\mathrm{Al}^{3+}$ cycle-life & ZnO SIL-3 gate. -/
+  omnikineticCycleLifeVerified : Prop
+
+/-- Predicate asserting all seven applied FRC fusion and VA-CNT tritium-breeder gates are closed. -/
+def AppliedFusionBreederPendingBoundary.allFusionBreederGatesClosed
+    (b : AppliedFusionBreederPendingBoundary) : Prop :=
+  b.frcConfinementAndStabilityMeasured ∧
+    b.inductiveRecoveryCalibrated ∧
+    b.pulsedCoilThermalAndHoopVerified ∧
+    b.neutronicsTbrValidated ∧
+    b.vacntRadiationLifetimeMeasured ∧
+    b.dVitrimerPermeationAndHealingMeasured ∧
+    b.omnikineticCycleLifeVerified
+
+/-- Certifies that any applied FRC fusion and VA-CNT breeder record preserves passive inductive
+recovery ($\eta_{\mathrm{rec}} \le 1$), net tritium self-sufficiency ($\mathrm{TBR} > 1$),
+and $\mathrm{Fe}_{16}\mathrm{N}_2$ thermal safety margin ($T < 200^\circ\mathrm{C}$). -/
+theorem applied_fusion_breeder_pending_bounds
+    (b : AppliedFusionBreederPendingBoundary) :
+    0 < b.inductiveRecoveryEfficiency ∧
+      b.inductiveRecoveryEfficiency ≤ 1 ∧
+      1 < b.measuredOrSimulatedTBR ∧
+      b.fe16n2OperatingTempC < 200 :=
+  ⟨b.inductiveRecovery_pos, b.inductiveRecovery_le_one, b.tbr_gt_one,
+    b.fe16n2TempBelowDecomposition⟩
+
+/-- Falsifiability of `AppliedFusionBreederPendingBoundary`: refuting any single one of the
+seven experimental, neutronics, or materials gates rules out `allFusionBreederGatesClosed`. -/
+theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_any_refuted
+    (b : AppliedFusionBreederPendingBoundary)
+    (h_refuted : ¬ b.frcConfinementAndStabilityMeasured ∨
+      ¬ b.inductiveRecoveryCalibrated ∨
+      ¬ b.pulsedCoilThermalAndHoopVerified ∨
+      ¬ b.neutronicsTbrValidated ∨
+      ¬ b.vacntRadiationLifetimeMeasured ∨
+      ¬ b.dVitrimerPermeationAndHealingMeasured ∨
+      ¬ b.omnikineticCycleLifeVerified) :
+    ¬ b.allFusionBreederGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5, h6, h7⟩
+  rcases h_refuted with hr | hr | hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+  · exact hr h6
+  · exact hr h7
+
 end Signals.Pending

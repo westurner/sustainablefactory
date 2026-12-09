@@ -7953,4 +7953,16 @@ example (b : Signals.Pending.CarbonQCTimeCrystalPendingBoundary) :
       b.ptcBoundary.emAmplifiedEnergyJoules ≤ b.ptcBoundary.modulatorPumpEnergyJoules :=
   Signals.Pending.carbon_qc_time_crystal_pending_bounds b
 
+example (b : Signals.Pending.AppliedFusionBreederPendingBoundary) :
+    0 < b.inductiveRecoveryEfficiency ∧
+      b.inductiveRecoveryEfficiency ≤ 1 ∧
+      1 < b.measuredOrSimulatedTBR ∧
+      b.fe16n2OperatingTempC < 200 :=
+  Signals.Pending.applied_fusion_breeder_pending_bounds b
+
+example (b : Signals.Pending.AppliedFusionBreederPendingBoundary)
+    (h : ¬ b.neutronicsTbrValidated) :
+    ¬ b.allFusionBreederGatesClosed :=
+  b.not_allFusionBreederGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr (Or.inl h))))
+
 end SignalsPendingTests

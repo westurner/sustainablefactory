@@ -1,0 +1,232 @@
+r"""
+Symbolic (SymPy) and high-precision (`mpmath`) verification suite for:
+- Standard Model Higgs-to-Fermi weak-nuclear bridge (`Signals.YangMillsHiggsCPT` -> `Signals.NuclearFusion`),
+- Exact baryon/charge conservation, two-body kinematics, Gamow tunneling peak derivation,
+  and bremsstrahlung $Z_{\mathrm{eff}}$ penalty across all 10 nuclear fusion fuel cycles
+  (`D-T`, `D-He3`, `He3-He3`, `He3-Li6`, `p-B11`, `p-Li6`, `p-Li7`, `D-Li6`, `p-p`, `CNO-I`),
+- Applied Field-Reversed Configuration (FRC) Barnes–Seyler–Anderson $\langle\beta\rangle = 1 - x_s^2/2$,
+  3D adiabatic compression, $\mathrm{Fe}_{16}\mathrm{N}_2$ bias-field energy reduction, and direct
+  inductive energy recovery,
+- Neutron elastic scattering moderation ($\alpha(A)$, $\xi(A)$, collision count to $0.025\text{ eV}$),
+- Quantum Causal $\operatorname{do}(n_{^{10}\mathrm{B}})$ poisoning derivative and spatial zoning
+  for the hybrid $^6\mathrm{Li}$–$^{10}\mathrm{B}$–$^{11}\mathrm{B}$–VA-CNT tritium breeder,
+  betavoltaic / OmniKinetic $\mathrm{Al}^{3+}$ energy buffer, and closed-loop processing cycle.
+"""
+
+from typing import Any
+
+import mpmath as mp
+import sympy as sp
+
+GAMOW_CONST_KEV = 986.10
+
+
+def verify_symbolic_nuclear_fusion_identities() -> dict[str, bool]:
+    """Verify exact symbolic identities with SymPy matching `Signals.NuclearFusion`."""
+    # 1. Standard Model Higgs SSB m_W = g_2 v / 2 -> G_F / sqrt(2) = g_2^2 / (8 m_W^2) = 1 / (2 v^2)
+    g2, vev, m1, m2, q_val = sp.symbols("g2 vev m1 m2 q_val", positive=True)
+    m_w = sp.Rational(1, 2) * g2 * vev
+    weak_amp = g2**2 / (8 * m_w**2)
+    e1 = (m2 / (m1 + m2)) * q_val
+    e2 = (m1 / (m1 + m2)) * q_val
+    sm_kinematics_ok = (
+        sp.simplify(weak_amp - 1 / (2 * vev**2)) == 0
+        and sp.simplify(e1 + e2 - q_val) == 0
+        and sp.simplify(m1 * e1 - m2 * e2) == 0
+    )
+
+    # 2. Exact calculus derivation of Gamow peak energy E_0 = (E_G * T^2 / 4)^(1/3)
+    e_var, e_g, temp = sp.symbols("e_var e_g temp", positive=True)
+    gamow_exponent = -(e_var / temp) - sp.sqrt(e_g / e_var)
+    d_gamow = sp.diff(gamow_exponent, e_var)
+    e0_expr = (e_g * temp**2 / 4) ** sp.Rational(1, 3)
+    d_at_e0 = sp.simplify(d_gamow.subs(e_var, e0_expr))
+    d2_at_e0 = sp.simplify(sp.diff(d_gamow, e_var).subs(e_var, e0_expr))
+    gamow_peak_ok = d_at_e0 == 0 and d2_at_e0.is_negative is True
+
+    # 3. Equimolar Z_eff bremsstrahlung penalty for D-T, D-He3, p-B11
+    n0 = sp.symbols("n0", positive=True)
+    z_eff = lambda z1, z2: sp.simplify((n0 * z1**2 + n0 * z2**2) / (n0 * z1 + n0 * z2))
+    zeff_ok = (
+        z_eff(1, 1) == 1
+        and z_eff(1, 2) == sp.Rational(5, 3)
+        and z_eff(1, 5) == sp.Rational(13, 3)
+    )
+
+    # 4. FRC Barnes-Seyler-Anderson average beta, adiabatic pressure closure, & direct recovery gain
+    xs, b_rat, b_bias, b_tot = sp.symbols("xs b_rat b_bias b_tot", positive=True)
+    avg_beta = 1 - xs**2 / 2
+    n_rat = b_rat ** sp.Rational(6, 5)
+    t_rat = b_rat ** sp.Rational(4, 5)
+    e_mag, e_fus, eta_rec, eta_th, f_ch = sp.symbols(
+        "e_mag e_fus eta_rec eta_th f_ch", positive=True
+    )
+    e_net = eta_rec * (e_mag + f_ch * e_fus) + eta_th * (1 - f_ch) * e_fus - e_mag
+    d_enet_d_etarec = sp.diff(e_net, eta_rec)
+    frc_ok = (
+        sp.simplify(avg_beta.subs(xs, sp.Rational(1, 2)) - sp.Rational(7, 8)) == 0
+        and sp.simplify(n_rat * t_rat - b_rat**2) == 0
+        and sp.simplify(d_enet_d_etarec - (e_mag + f_ch * e_fus)) == 0
+    )
+
+    # 5. Neutron elastic scattering alpha(A) = ((A-1)/(A+1))^2 and Quantum Causal do(n_B10) derivative
+    a_mass = sp.symbols("a_mass", positive=True)
+    alpha_a = ((a_mass - 1) / (a_mass + 1)) ** 2
+    n_li6, sig_li6, n_b10, sig_b10, n_b11, sig_b11 = sp.symbols(
+        "n_li6 sig_li6 n_b10 sig_b10 n_b11 sig_b11", positive=True
+    )
+    p_li6 = (n_li6 * sig_li6) / (n_li6 * sig_li6 + n_b10 * sig_b10 + n_b11 * sig_b11)
+    dp_dnb10 = sp.simplify(sp.diff(p_li6, n_b10))
+    neutron_causal_ok = (
+        alpha_a.subs(a_mass, 1) == 0
+        and alpha_a.subs(a_mass, 2) == sp.Rational(1, 9)
+        and alpha_a.subs(a_mass, 12) == sp.Rational(121, 169)
+        and dp_dnb10.is_negative is True
+    )
+
+    # 6. VA-CNT inventory, tritium doubling time, and OmniKinetic + Brayton energy ledger
+    i_start, m_burn, tbr_s, e_in, eta_rt, eta_br = sp.symbols(
+        "i_start m_burn tbr_s e_in eta_rt eta_br", positive=True
+    )
+    t_double = i_start / (m_burn * (tbr_s - 1))
+    e_rec_total = eta_rt * e_in + eta_br * (1 - eta_rt) * e_in
+    # When eta_rt <= 1 and eta_br <= 1, excess = e_in - e_rec_total = e_in * (1 - eta_rt) * (1 - eta_br)
+    breeder_loop_ok = (
+        sp.simplify(sp.diff(t_double, tbr_s) + i_start / (m_burn * (tbr_s - 1) ** 2)) == 0
+        and sp.simplify((e_in - e_rec_total) - e_in * (1 - eta_rt) * (1 - eta_br)) == 0
+    )
+
+    # 7. Exact Sato Grassmannian KP-II PDE verification on 1-soliton tau = 1 + exp(theta)
+    #    where theta = (k2 - k1)*x + (k2^2 - k1^2)*y + (k2^3 - k1^3)*t
+    #    and KP-II PDE: d_x(4 u_t - u_xxx - 6 u u_x) - 3 u_yy = 0 for u = 2 d_xx log(tau)
+    x_s, y_s, t_s, k1_s, k2_s = sp.symbols("x_s y_s t_s k1_s k2_s", real=True)
+    theta_kp = (k2_s - k1_s) * x_s + (k2_s**2 - k1_s**2) * y_s + (k2_s**3 - k1_s**3) * t_s
+    tau_1sol = 1 + sp.exp(theta_kp)
+    u_1sol = 2 * sp.diff(sp.log(tau_1sol), x_s, 2)
+    kp2_res_1sol = sp.simplify(
+        sp.diff(
+            4 * sp.diff(u_1sol, t_s)
+            - sp.diff(u_1sol, x_s, 3)
+            - 6 * u_1sol * sp.diff(u_1sol, x_s),
+            x_s,
+        )
+        - 3 * sp.diff(u_1sol, y_s, 2)
+    )
+    # QFIM Cramér-Rao shot scaling and non-thermal T_i > T_e bremsstrahlung suppression
+    m_shots, g_fs, t_e, t_i = sp.symbols("m_shots g_fs t_e t_i", positive=True)
+    qcrb = lambda m: 1 / (m * 4 * g_fs)
+    kp2_qfim_nonthermal_ok = (
+        kp2_res_1sol == 0
+        and sp.simplify(qcrb(2 * m_shots) - sp.Rational(1, 2) * qcrb(m_shots)) == 0
+        and sp.simplify(sp.sqrt(t_e / t_i).subs({t_e: 100, t_i: 300}) - 1 / sp.sqrt(3)) == 0
+    )
+
+    # 8. Grassmannian Plucker fusion advantages: Klein-quadric null, SL(2) gauge invariance,
+    #    and Cauchy-Binet 2x2 blanket selectivity
+    v0, v1, v2, v3, w0, w1, w2, w3 = sp.symbols("v0 v1 v2 v3 w0 w1 w2 w3", real=True)
+    a_m, b_m, c_m, d_m, lam_u, a_z, c_u = sp.symbols("a_m b_m c_m d_m lam_u a_z c_u", real=True)
+    p01, p02, p03 = v0 * w1 - v1 * w0, v0 * w2 - v2 * w0, v0 * w3 - v3 * w0
+    p12, p13, p23 = v1 * w2 - v2 * w1, v1 * w3 - v3 * w1, v2 * w3 - v3 * w2
+    klein_null = sp.expand(p01 * p23 - p02 * p13 + p03 * p12)
+    vp0, vp1 = a_m * v0 + b_m * w0, a_m * v1 + b_m * w1
+    wp0, wp1 = c_m * v0 + d_m * w0, c_m * v1 + d_m * w1
+    sl2_factor = sp.simplify((vp0 * wp1 - vp1 * wp0) - (a_m * d_m - b_m * c_m) * p01)
+    cb_unzoned_det = sp.expand(a_z * (lam_u * c_u) - (lam_u * a_z) * c_u)
+    plucker_advantages_ok = klein_null == 0 and sl2_factor == 0 and cb_unzoned_det == 0
+
+    return {
+        "sm_higgs_fermi_and_kinematics_sym_ok": sm_kinematics_ok,
+        "gamow_peak_calculus_sym_ok": gamow_peak_ok,
+        "bremsstrahlung_zeff_sym_ok": zeff_ok,
+        "frc_equilibrium_adiabatic_recovery_sym_ok": frc_ok,
+        "neutron_alpha_and_do_b10_causal_sym_ok": neutron_causal_ok,
+        "vacnt_breeder_and_omnikinetic_ledger_sym_ok": breeder_loop_ok,
+        "sato_kp2_pde_qfim_and_nonthermal_sym_ok": kp2_qfim_nonthermal_ok,
+        "grassmannian_plucker_fusion_advantages_sym_ok": plucker_advantages_ok,
+    }
+
+
+def audit_nuclear_fusion_high_precision(dps: int = 45) -> dict[str, Any]:
+    """Run 45-digit `mpmath` audit of all 10 fusion cycles, FRC scaling, and VA-CNT breeder zoning."""
+    mp.mp.dps = dps
+    sym_res = verify_symbolic_nuclear_fusion_identities()
+
+    # 1. Standard Model Higgs VEV -> G_F
+    vev = mp.mpf("246.22")
+    g2 = mp.mpf("0.652")
+    m_w = mp.mpf("0.5") * g2 * vev
+    gf_over_sqrt2 = 1 / (2 * vev**2)
+    weak_amp = g2**2 / (8 * m_w**2)
+    gf_gev_m2 = mp.sqrt(2) * gf_over_sqrt2
+
+    # 2. All 10 fusion fuel cycles
+    cycles_spec = [
+        ("D-T", 1, 1, "2.0141", "3.0160", "17.589", "0.800"),
+        ("D-He3", 1, 2, "2.0141", "3.0160", "18.353", "0.000"),
+        ("He3-He3", 2, 2, "3.0160", "3.0160", "12.860", "0.000"),
+        ("He3-Li6", 2, 3, "3.0160", "6.0151", "16.878", "0.000"),
+        ("p-B11", 1, 5, "1.0078", "11.0093", "8.682", "0.000"),
+        ("p-Li6", 1, 3, "1.0078", "6.0151", "4.019", "0.000"),
+        ("p-Li7", 1, 3, "1.0078", "7.0160", "17.347", "0.000"),
+        ("D-Li6", 1, 3, "2.0141", "6.0151", "22.372", "0.000"),
+        ("p-p", 1, 1, "1.0078", "1.0078", "26.731", "0.000"),
+        ("CNO-I", 1, 7, "1.0078", "14.0031", "26.731", "0.000"),
+    ]
+    c_gamow = mp.mpf("986.10")
+    t_20 = mp.mpf("20.0")
+    cycles_out = []
+    for name, z1, z2, a1_s, a2_s, q_s, fn_s in cycles_spec:
+        a1, a2 = mp.mpf(a1_s), mp.mpf(a2_s)
+        mu = (a1 * a2) / (a1 + a2)
+        e_g = c_gamow * (z1 * z2) ** 2 * mu
+        e_0 = (e_g * t_20**2 / 4) ** (mp.mpf(1) / 3)
+        z_eff = mp.mpf(z1**2 + z2**2) / mp.mpf(z1 + z2)
+        cycles_out.append(
+            {
+                "name": name,
+                "q_mev": float(q_s),
+                "primary_neutron_fraction": float(fn_s),
+                "gamow_energy_kev": float(e_g),
+                "gamow_peak_20kev": float(e_0),
+                "z_eff_equimolar": float(z_eff),
+            }
+        )
+
+    # 3. Neutron moderation in Carbon-12 (VA-CNT) and Deuterium (D-Vitrimer)
+    e_th = mp.mpf("2.5e-8")
+    ln_14 = mp.log(mp.mpf("14.1") / e_th)
+    alpha_c12 = mp.mpf(121) / mp.mpf(169)
+    xi_c12 = 1 + (alpha_c12 / (1 - alpha_c12)) * mp.log(alpha_c12)
+    collisions_c12_14mev = ln_14 / xi_c12
+
+    alpha_d = mp.mpf(1) / mp.mpf(9)
+    xi_d = 1 + (alpha_d / (1 - alpha_d)) * mp.log(alpha_d)
+    collisions_d_14mev = ln_14 / xi_d
+
+    # 4. Causal do(n_B10) audit: unzoned vs zoned 6Li/10B/11B blanket
+    sig_li6, sig_b10, sig_b11 = mp.mpf("940.0"), mp.mpf("3835.0"), mp.mpf("0.0055")
+    p_li6_unzoned = sig_li6 / (sig_li6 + sig_b10 + sig_b11)
+    p_li6_zoned = sig_li6 / (sig_li6 + sig_b11)
+    tbr_unzoned = mp.mpf("1.25") * mp.mpf("0.88") * p_li6_unzoned + mp.mpf("0.05")
+    tbr_zoned = mp.mpf("1.25") * mp.mpf("0.88") * p_li6_zoned + mp.mpf("0.05")
+
+    # 5. Fe16N2 bias savings (2.4 T on 15 T) & OmniKinetic + Brayton efficiency
+    bias_savings_15t = 1 - ((mp.mpf("15.0") - mp.mpf("2.4")) / mp.mpf("15.0")) ** 2
+    omnikinetic_eff = mp.mpf("0.945") + mp.mpf("0.40") * (1 - mp.mpf("0.945"))
+
+    return {
+        **sym_res,
+        "weak_amp_diff": float(abs(weak_amp - gf_over_sqrt2)),
+        "gf_gev_m2": float(gf_gev_m2),
+        "cycles": cycles_out,
+        "c12_xi": float(xi_c12),
+        "c12_collisions_14_1_mev": float(collisions_c12_14mev),
+        "d_xi": float(xi_d),
+        "d_collisions_14_1_mev": float(collisions_d_14mev),
+        "p_li6_unzoned": float(p_li6_unzoned),
+        "p_li6_zoned": float(p_li6_zoned),
+        "tbr_unzoned": float(tbr_unzoned),
+        "tbr_zoned": float(tbr_zoned),
+        "fe16n2_bias_savings_15t": float(bias_savings_15t),
+        "omnikinetic_combined_efficiency": float(omnikinetic_eff),
+    }

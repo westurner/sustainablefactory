@@ -18,6 +18,7 @@ pub mod madelung_lagrangian;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod navier_stokes;
+pub mod nuclear_fusion;
 pub mod orbital_splat;
 pub mod photoelectric;
 pub mod polariton_spp;
@@ -2806,6 +2807,54 @@ fn py_boffetta_osborne_zs_extract(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_nuclear_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_nuclear_fusion();
+    let plk = nuclear_fusion::audit_plucker_advantage_and_lawson();
+    let d = PyDict::new(py);
+    d.set_item("higgs_vev_gev", rep.higgs_vev_gev)?;
+    d.set_item("weak_amp_diff", rep.weak_amp_diff)?;
+    d.set_item("dt_neutron_energy_mev", rep.dt_neutron_energy_mev)?;
+    d.set_item("frc_avg_beta_xs05", rep.frc_avg_beta_xs05)?;
+    d.set_item("fe16n2_bias_energy_savings_15t", rep.fe16n2_bias_energy_savings_15t)?;
+    d.set_item("unzoned_tbr", rep.unzoned_tbr)?;
+    d.set_item("zoned_tbr", rep.zoned_tbr)?;
+    d.set_item("dt_reactivity_15kev_m3_s", plk.dt_reactivity_15kev_m3_s)?;
+    d.set_item("dhe3_reactivity_60kev_m3_s", plk.dhe3_reactivity_60kev_m3_s)?;
+    d.set_item("dt_lawson_triple_15kev_kev_s_m3", plk.dt_lawson_triple_15kev_kev_s_m3)?;
+    d.set_item("coherent_klein_residual", plk.coherent_klein_residual)?;
+    d.set_item("sl2_gauge_invariance_err", plk.sl2_gauge_invariance_err)?;
+    d.set_item("disrupted_rank4_klein_residual", plk.disrupted_rank4_klein_residual)?;
+    d.set_item("cfl_free_plucker_speedup_64x64x1000", plk.cfl_free_plucker_speedup_64x64x1000)?;
+    d.set_item("cauchy_binet_unzoned_det", plk.cauchy_binet_unzoned_det)?;
+    d.set_item("cauchy_binet_zoned_det", plk.cauchy_binet_zoned_det)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
+    let d = PyDict::new(py);
+    d.set_item("gr24_collision_peak_u", rep.gr24_collision_peak_u)?;
+    d.set_item("gr24_kp2_residual", rep.gr24_kp2_residual)?;
+    d.set_item("gr24_klein_residual", rep.gr24_klein_residual)?;
+    d.set_item("kdv3_train_u", rep.kdv3_train_u)?;
+    d.set_item("kdv3_kp2_residual", rep.kdv3_kp2_residual)?;
+    d.set_item("gr25_web_kp2_residual", rep.gr25_web_kp2_residual)?;
+    d.set_item("akns_bright_nls_residual", rep.akns_bright_nls_residual)?;
+    d.set_item("akns_dark_gpe_residual", rep.akns_dark_gpe_residual)?;
+    d.set_item("qfim_total_six_channel", rep.qfim_total_six_channel)?;
+    d.set_item("qfim_identity_residual", rep.qfim_identity_residual)?;
+    d.set_item("qcrb_variance_floor_100shots", rep.qcrb_variance_floor_100shots)?;
+    d.set_item(
+        "pb11_nonthermal_brem_suppression",
+        rep.pb11_nonthermal_brem_suppression,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -2923,6 +2972,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_audit_yang_mills_higgs_cpt, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nuclear_fusion, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_qci_one_shot_sysid_literature_benchmarks,
