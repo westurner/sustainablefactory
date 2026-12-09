@@ -12523,4 +12523,49 @@ theorem InductionWeldingCarbonLoadingPendingBoundary.not_allGatesClosed_of_any_r
   · exact hr h4
   · exact hr h5
 
+/-- Explicit epistemic boundary for the 3D Fusion (`FusionReactorSim3D`), 3D Wakefield
+(`WakefieldReactorSim3D`), Quantum Trajectories (`QTF-01`–`QTF-04`), and `G-SHP` / `G-SHP-OSID`
+simulator stack. Isolates external PIC/neutronics benchmarking, non-thermal $T_i > T_e$
+confinement, $p\text{-}^{11}\mathrm{B}$ beam-target yield, ENZ optical damage thresholds,
+and hardware-in-the-loop noisy `QCI-OSID` calibration as open experimental gates. -/
+structure GShpOsidSimulatorsPendingBoundary where
+  /-- Benchmark `FusionReactorSim3D` / `WakefieldReactorSim3D` against 3D PIC (`WarpX`/`Gkeyll`) & MCNP/OpenMC. -/
+  externalPicAndNeutronicsBenchmarked : Prop
+  /-- Experimental verification of sustained non-thermal $T_i > T_e$ confinement & $\alpha$-channeling. -/
+  nonThermalConfinementAndAlphaChannelingMeasured : Prop
+  /-- Calibrated $p\text{-}^{11}\mathrm{B}$ beam-target fusion yield & betatron X-ray spectrum on hardware. -/
+  pb11BeamTargetAndBetatronMeasured : Prop
+  /-- Physical $4.4\text{ fs}$ ENZ ITO laser damage threshold & multi-pulse wakefield driver durability verified. -/
+  enzOpticalDriverDamageThresholdMeasured : Prop
+  /-- Hardware-in-the-loop noisy `G-SHP-OSID` real-time recovery & spin-polarized homodyne feedback validated. -/
+  noisyHilGShpOsidAndSpinFeedbackValidated : Prop
+
+/-- Predicate asserting all five `G-SHP` / `G-SHP-OSID` 3D simulator experimental gates are closed. -/
+def GShpOsidSimulatorsPendingBoundary.allGShpOsidGatesClosed
+    (b : GShpOsidSimulatorsPendingBoundary) : Prop :=
+  b.externalPicAndNeutronicsBenchmarked ∧
+    b.nonThermalConfinementAndAlphaChannelingMeasured ∧
+    b.pb11BeamTargetAndBetatronMeasured ∧
+    b.enzOpticalDriverDamageThresholdMeasured ∧
+    b.noisyHilGShpOsidAndSpinFeedbackValidated
+
+/-- Falsifiability of `GShpOsidSimulatorsPendingBoundary`: refuting any single gate
+rules out `allGShpOsidGatesClosed`. -/
+theorem GShpOsidSimulatorsPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : GShpOsidSimulatorsPendingBoundary)
+    (h_refuted : ¬ b.externalPicAndNeutronicsBenchmarked ∨
+      ¬ b.nonThermalConfinementAndAlphaChannelingMeasured ∨
+      ¬ b.pb11BeamTargetAndBetatronMeasured ∨
+      ¬ b.enzOpticalDriverDamageThresholdMeasured ∨
+      ¬ b.noisyHilGShpOsidAndSpinFeedbackValidated) :
+    ¬ b.allGShpOsidGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
 end Signals.Pending

@@ -127,6 +127,27 @@ theorem triple_schubert_nine_channel_decomposition
       three_channel_plucker_madelung_qfim hρ₃ hp₃ ht₃]
   ring
 
+/-- **Theorem 4.2c (Universal $m$-Sector / $3m$-Channel Plücker–Madelung–QFIM Decomposition):**
+For any finite number of sectors `m : ℕ` (covering 3, 6, 9, 12, and arbitrary $3m$-channel
+Grassmannian / Flag-Bundle decompositions), summing the kinetic norms of `m` unit-tangent
+Plücker spinors splits orthogonally into `m` Phase + `m` Fisher/Osmotic + `m` Projective QFIM channels. -/
+theorem multi_sector_three_m_channel_qfim_decomposition {m : ℕ}
+    (ρ dρ : Fin m → ℝ) (hρ : ∀ a, 0 < ρ a)
+    (p dp : Fin m → Plucker6)
+    (hp : ∀ a, ‖p a‖ = 1) (ht : ∀ a, (⟪p a, dp a⟫_ℂ).re = 0) :
+    (∑ a : Fin m,
+        ‖(((dρ a / (2 * Real.sqrt (ρ a)) : ℝ) : ℂ) • p a) +
+          ((Real.sqrt (ρ a) : ℂ) • dp a)‖ ^ 2) =
+      (∑ a : Fin m, ρ a * (⟪p a, dp a⟫_ℂ).im ^ 2) +
+      (∑ a : Fin m, dρ a ^ 2 / (4 * ρ a)) +
+      (∑ a : Fin m, ρ a * (qfim (p a) (dp a) / 4)) := by
+  have hterm : ∀ a : Fin m,
+      ‖(((dρ a / (2 * Real.sqrt (ρ a)) : ℝ) : ℂ) • p a) +
+        ((Real.sqrt (ρ a) : ℂ) • dp a)‖ ^ 2 =
+      ρ a * (⟪p a, dp a⟫_ℂ).im ^ 2 + dρ a ^ 2 / (4 * ρ a) + ρ a * (qfim (p a) (dp a) / 4) :=
+    fun a => three_channel_plucker_madelung_qfim (hρ a) (hp a) (ht a)
+  simp_rw [hterm, Finset.sum_add_distrib]
+
 /-- **Theorem 4.3 (Exact Sharoglazova–Klaers Evanescent Speed Law from Three-Channel QFIM):**
 For the coupled-waveguide stationary evanescent state `Ψ(x) = e^{-κ̄ x} (cosh(δκ x), sinh(δκ x))`
 embedded into `Plucker6` (`κ_± = √(2m(|E_kin| ∓ ℏ J₀)) / ℏ`, `κ̄ = (κ₋ + κ₊)/2`, `δκ = (κ₋ - κ₊)/2`):

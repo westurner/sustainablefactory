@@ -8,7 +8,7 @@ description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2, and Python/
 
 - **Author:** Wes Turner
 - **Formal Verification & Simulation Artifacts:**
-  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_g_shp_osid_identities`), `src/signals/Signals/QuantumTrajectories.lean`
+  - **Lean 4:** `src/signals/Signals/SatoGrassmannian/DualSchubertQFIM.lean` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`, `triple_schubert_nine_channel_decomposition`, `multi_sector_three_m_channel_qfim_decomposition`), `src/signals/Signals/NuclearFusion.lean` (Sections 14–15: `FCR-11`, `FCR-12`, `QTF-01` – `QTF-04`), `src/signals/Signals/WakefieldReactor.lean` (Sections 1–4: `WKF-01` – `WKF-08`, `triple_schubert_rank_lift_and_g_shp_osid_identities`), `src/signals/Signals/Pending.lean` (`GShpOsidSimulatorsPendingBoundary`), `src/signals/Signals/QuantumTrajectories.lean`
   - **Rust / WASM / PyO3 & WebGL2 Shaders:** `src/signals/numerical_adapter/src/fusion_reactor_3d.rs`, `src/signals/numerical_adapter/src/wakefield_reactor.rs`, `src/signals/numerical_adapter/src/welding_3d.rs`, `src/signals/numerical_adapter/src/shaders/{fusion_reactor_3d,wakefield_plasma,welding_thermal_splat}.{vert,frag}.glsl`, `src/signals/numerical_adapter/src/lib.rs`
   - **Python / SymPy:** `sustainablefactory/fusion_reactor_3d.py`, `sustainablefactory/wakefield_reactor.py`, `tests/test_fusion_reactor_3d.py`, `tests/test_wakefield_reactor.py`
 - **Companion Papers & Plans:**
@@ -46,7 +46,7 @@ $$
 \sum_{a=1}^m \|d\Psi_a\|^2 = \sum_{a=1}^m \rho_a\,(\operatorname{Im}\langle\hat{p}_a, d\hat{p}_a\rangle)^2 + \sum_{a=1}^m \frac{(d\rho_a)^2}{4\rho_a} + \sum_{a=1}^m \rho_a\,\frac{F(\hat{p}_a, d\hat{p}_a)}{4},
 $$
 
-proved for $m = 2$ in `dual_schubert_six_channel_decomposition` (6 channels) and for $m = 3$ in `triple_schubert_nine_channel_decomposition` (9 channels, `DualSchubertQFIM.lean`), and audited numerically to `0.0` closure error in `evaluate_triple_schubert_9channel_qfim` (`wakefield_reactor.rs`).
+proved for $m = 2$ in `dual_schubert_six_channel_decomposition` (6 channels), for $m = 3$ in `triple_schubert_nine_channel_decomposition` (9 channels), and for arbitrary $m \in \mathbb{N}$ in `multi_sector_three_m_channel_qfim_decomposition` (`DualSchubertQFIM.lean`), and audited numerically to `0.0` closure error in `evaluate_triple_schubert_9channel_qfim` (`wakefield_reactor.rs`).
 
 ---
 
@@ -109,8 +109,10 @@ We distinguish two nested architectures:
 Classical 4-stage Runge–Kutta (`RK4`) requires **$4$ right-hand-side force evaluations per time step**, scaling as $O(4\,N_{\mathrm{dof}}\,N_t)$ per trajectory (and $O(4\,M\,N_{\mathrm{dof}}\,N_t)$ across an $M$-run parameter sweep), suffers from severe **CFL / dispersive stiffness** ($\Delta t \propto \Delta x^3$ for KP-II/KdV; $\Delta t \ll \omega_p^{-1}, \omega_c^{-1}$ for magnetized plasmas), and accumulates **secular energy drift** over long runs. By contrast:
 - **Bulk integrable waves (`G-SHP` Sato $\mathrm{Gr}_{\ge 0}(k,n)$):** drops $O(4\,N_x N_y N_t)$ grid RK4 to **$O(\binom{n}{k})$ direct $(x,y,t)$ evaluation** (zero time-stepping, zero CFL limit; $6.83 \times 10^5\times$ speedup for $64^2 \times 1000$ vs. $6$ Plücker terms).
 - **3D thermal / plasmoid bulk (`G-SHP` Analytic Splats):** drops $O(4\,N_x N_y N_z N_t)$ volumetric RK4 to **$O(K)$ closed-form Green's-function evaluation** ($> 6{,}400\times$ to $1.31 \times 10^6\times$ speedup).
-- **Non-integrable residual particles (`G-SHP` Symplectic Verlet / Boris):** drops $4\,N_t$ RHS evaluations to **$1\,N_t$ ($4.0\times$ fewer evaluations per step)** with **zero secular energy drift** (`WKF-04` $< 10^{-12}$, Hamiltonian drift $3.53 \times 10^{-5}$).
-- **Inverse / control sweeps (`G-SHP-OSID`):** drops $M$-trajectory RK4 sweeps to **1 Gaussian probe + 1 weak-form QR** ($O(r_0 N^2)$, saving $M\times$ compute and $M\times$ Landauer heat), while Lehmer–Mpemba slow-mode projection cuts step count $N_t$ by $\lambda_{\mathrm{fast}} / \lambda_{\mathrm{slow}}$ (`100×`).
+- **Non-integrable residual particles (`G-SHP` Symplectic Verlet / Boris):** drops $4\,N_t$ RHS evaluations to **$1\,N_t$ ($4.0\times$ fewer evaluations per step)** with **zero secular energy drift** (`WKF-04` $< 10^{-12}$, Hamiltonian drift $3.53 \times 10^{-5}$). In our head-to-head equal-compute-budget benchmark (`4,000` RHS evaluations over $\xi \in [0, 400]$: $4{,}000$ Verlet steps at $h = 0.10$ vs. $1{,}000$ RK4 steps at $h = 0.40$ on the nonlinear cold-fluid wakefield), Symplectic Störmer–Verlet achieves **strictly lower long-time Hamiltonian drift** than RK4 (`verlet_longtime_h_drift_same_budget < rk4_longtime_h_drift_same_budget`).
+- **Inverse / control sweeps (`G-SHP-OSID`):** drops $M$-trajectory RK4 sweeps to **1 Gaussian probe + 1 weak-form QR** ($O(r_0 N^2)$, saving $M\times$ compute and $M\times$ Landauer heat) — recovering $k_p^2$ to `9.13e-10` on the linear probe and `< 1e-4` directly on the **nonlinear** relativistic Verlet wakefield trajectory — while Lehmer–Mpemba slow-mode projection cuts step count $N_t$ by $\lambda_{\mathrm{fast}} / \lambda_{\mathrm{slow}}$ (`100×`).
+
+**Honest Accuracy-Order Trade-Off vs. RK4:** Standard Störmer–Verlet is 2nd-order ($O(\Delta t^2)$) in short-time phase accuracy whereas RK4 is 4th-order ($O(\Delta t^4)$). Therefore, for **short-horizon, non-Hamiltonian, dissipative ODEs** where energy conservation is irrelevant, RK4 (or Dormand–Prince RK45) can achieve higher local phase accuracy per step. `G-SHP` wins whenever (a) bulk dynamics admit exact Sato/splat representation ($O(1)$ in time), (b) long-time Hamiltonian / phase-space volume conservation matters (`verlet_longtime_h_drift_same_budget < rk4_longtime_h_drift_same_budget`), or (c) high-order phase accuracy *and* symplecticity are both needed (lifting Störmer–Verlet to 4th-order Yoshida symplectic splitting).
 
 ```{mermaid}
 flowchart LR
@@ -123,36 +125,51 @@ flowchart LR
 | **Sato $\mathrm{Gr}_{\ge 0}(k,n)$ Direct Query (`G-SHP`)** | `PlabicGrKNSolver` (`sato_grassmannian.rs`, `wakefield_reactor.rs`) | $O(\binom{n}{k})$ direct vs. $O(4\,N_x N_y N_t)$ RK4 ($> 6.83 \times 10^5\times$) | $N=4$ KdV: `1.42e-14`; $N=5$ KdV: `3.55e-15`; $\mathrm{Gr}_{>0}(3,6)$: `1.42e-14` |
 | **Symplectic Störmer–Verlet Wakefield (`G-SHP`)** | `solve_1d_relativistic_wakefield_symplectic_verlet` (`wakefield_reactor.rs`) | **1 eval/step = $4.0\times$ fewer RHS evals** than RK4 + Hamiltonian conservation | `rk4_over_verlet_eval_ratio = 4.0`; Hamiltonian drift `3.53e-5` |
 | **Relativistic Boris + Plücker 3D (`G-SHP`)** | `relativistic_boris_step` + `PluckerLine3D::side` (`wakefield_reactor.rs`, `fusion_reactor_3d.rs`) | **1 field eval/step ($4\times$ cheaper)** + 6-multiply branchless collisions | Pure-$\mathbf{B}$ Lorentz drift `< 1e-12` (`WKF-04`); Klein residual `0.0` |
-| **`QCI-OSID` 1-Shot Weak-Form ID (`G-SHP-OSID`)** | `audit_triple_schubert_and_g_shp_osid` (`wakefield_reactor.rs`) | **1 probe** ($O(r_0 N^2)$ QR) vs. $M$-trajectory RK4 parameter sweeps | $k_p^2$ recovery error `9.13e-10` from a single half-period probe |
+| **`QCI-OSID` 1-Shot Weak-Form ID (`G-SHP-OSID`)** | `audit_triple_schubert_and_g_shp_osid` (`wakefield_reactor.rs`) | **1 probe** ($O(r_0 N^2)$ QR) vs. $M$-trajectory RK4 parameter sweeps | Linear $k_p^2$ error `9.13e-10`; nonlinear Verlet $k_p^2$ error `< 1e-4` |
 | **Lehmer–Mpemba Slow-Mode Projection (`G-SHP-OSID`)** | `Signals.WakefieldReactor.explicitStabilityStep` | Strips stiff $\lambda_{\mathrm{fast}}$, multiplying stable $\Delta t$ by $\lambda_{\mathrm{fast}}/\lambda_{\mathrm{slow}}$ | `100.0×` larger stable $\Delta t$ ($\lambda_{\mathrm{fast}}=50$ vs. $\lambda_{\mathrm{slow}}=0.5$) |
 | **Analytic 3D Normed Tensor Splats (`G-SHP`)** | `ThermalGaussianSplat3D`, `splat3d_overlap_collision` (`welding_3d.rs`, `wakefield_reactor.rs`) | $O(K)$ closed-form Green's function vs. $O(4\,N_x N_y N_z N_t)$ 3D grid RK4 | Exact analytic overlap & thermal diffusion ($> 6{,}400\times$ volumetric speedup) |
 
 ---
 
-## 6. Reproducible Verification Commands
+## 6. Epistemic Boundary & Open Experimental Gates (`GShpOsidSimulatorsPendingBoundary`)
+
+Machine-checked Lean 4 theorems, SymPy identities, and Rust/PyO3 unit tests verify internal algebraic consistency, conservation laws, and numerical convergence of the supplied models; they do **not** experimentally validate plasma confinement, nuclear yield, or optical hardware durability. All physical deployment claims remain explicitly isolated behind `Signals.Pending.GShpOsidSimulatorsPendingBoundary` (with machine-checked falsifiability theorem `not_allGatesClosed_of_any_refuted`), which requires five open experimental/external-solver gates:
+
+1. `externalPicAndNeutronicsBenchmarked`: cross-validation of `FusionReactorSim3D` and `WakefieldReactorSim3D` against full 3D PIC (`WarpX` / `Gkeyll`) and 3D Monte Carlo neutronics (`OpenMC` / `MCNP`).
+2. `nonThermalConfinementAndAlphaChannelingMeasured`: laboratory verification of sustained $T_i > T_e$ separation and $\alpha$-channeling efficiency $f_{\mathrm{ch}}$ under Rider-limit electron drag.
+3. `pb11BeamTargetAndBetatronMeasured`: calibrated $p\text{-}^{11}\mathrm{B}$ beam-target yield and betatron X-ray spectrum measurements.
+4. `enzOpticalDriverDamageThresholdMeasured`: multi-pulse laser-induced damage threshold verification for $4.4\text{ fs}$ ENZ ITO optical gating.
+5. `noisyHilGShpOsidAndSpinFeedbackValidated`: hardware-in-the-loop noisy `G-SHP-OSID` recovery and continuous spin-polarized homodyne feedback validation.
+
+---
+
+## 7. Reproducible Verification Commands
 
 Every theorem, numerical residual, PyO3 binding, and symbolic proof reported in this paper can be independently verified from the repository root with the following commands:
 
-### 6.1 Lean 4 Formal Proofs (Zero `sorry`, Zero Warnings)
+### 7.1 Lean 4 Formal Proofs (Zero `sorry`, Zero Warnings)
 
 ```bash
 cd src/signals && lake build \
   Signals.SatoGrassmannian.DualSchubertQFIM \
   Signals.QuantumTrajectories \
   Signals.NuclearFusion \
-  Signals.WakefieldReactor
+  Signals.WakefieldReactor \
+  Signals.Pending
 ```
 
 Key machine-checked theorems verified by this build:
 - `Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim`
 - `Signals.SatoGrassmannian.DualSchubertQFIM.dual_schubert_six_channel_decomposition`
 - `Signals.SatoGrassmannian.DualSchubertQFIM.triple_schubert_nine_channel_decomposition`
+- `Signals.SatoGrassmannian.DualSchubertQFIM.multi_sector_three_m_channel_qfim_decomposition`
 - `Signals.NuclearFusion.frc_3d_hills_vortex_field_reversal_and_reactor_wall_identities` (`FCR-11`, `FCR-12`)
 - `Signals.NuclearFusion.quantum_trajectories_fusion_wakefield_integration_identities` (`QTF-01` – `QTF-04`)
 - `Signals.WakefieldReactor.breit_wigner_resonance_and_betatron_identities` (`WKF-07`, `WKF-08`)
 - `Signals.WakefieldReactor.triple_schubert_rank_lift_and_g_shp_osid_identities`
+- `Signals.Pending.GShpOsidSimulatorsPendingBoundary.not_allGatesClosed_of_any_refuted`
 
-### 6.2 Rust Unit Tests & PyO3 Python-Bindings Check
+### 7.2 Rust Unit Tests & PyO3 Python-Bindings Check
 
 ```bash
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml fusion_reactor_3d
@@ -160,13 +177,13 @@ cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml wakefield_re
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --features python
 ```
 
-### 6.3 Python / SymPy Symbolic Verification Suite
+### 7.3 Python / SymPy Symbolic Verification Suite
 
 ```bash
 pytest -q tests/test_fusion_reactor_3d.py tests/test_wakefield_reactor.py
 ```
 
-### 6.4 Documentation Math Hygiene & Diff Check
+### 7.4 Documentation Math Hygiene & Diff Check
 
 ```bash
 mkdir -p .tmp && chmod 1777 .tmp

@@ -643,7 +643,10 @@ pub struct TripleSchubertAndGShpOsidReport {
     pub verlet_peak_e: f64,
     pub verlet_hamiltonian_drift: f64,
     pub rk4_over_verlet_eval_ratio: f64,
+    pub verlet_longtime_h_drift_same_budget: f64,
+    pub rk4_longtime_h_drift_same_budget: f64,
     pub qci_osid_kp2_recovery_err: f64,
+    pub qci_osid_nonlinear_kp2_recovery_err: f64,
     pub lehmer_mpemba_step_gain: f64,
     pub all_checks_passed: bool,
 }
@@ -691,9 +694,51 @@ pub fn audit_triple_schubert_and_g_shp_osid() -> TripleSchubertAndGShpOsidReport
     let rk4_evals = 4 * n_steps;
     let eval_ratio = (rk4_evals as f64) / (verlet_evals as f64);
 
-    // 4. QCI-OSID 1-shot weak-form recovery of k_p^2 = 1.0 from a single probe (no multi-run RK4 sweep)
-    // Weak identity: integral(psi'' * phi) = -k_p^2 * integral(psi * (phi)) for linear wakefield phi'' + k_p^2 phi = 0
-    // Test on exact harmonic probe phi(xi) = sin(k_p * xi) with smooth compact test psi(xi) = sin^2(pi xi / L)
+    // 3b. Head-to-head EQUAL-COMPUTE-BUDGET (4,000 RHS evals) long-time Hamiltonian drift:
+    // Nonlinear free relativistic cold-fluid oscillation: phi'' = (1/(2(1+phi)^2) - 1/2), phi(0)=0.6, xi in [0, 400]
+    let nl_accel = |p: f64, kp2: f64| -> f64 {
+        let one_p = (1.0 + p).max(0.05);
+        kp2 * (1.0 / (2.0 * one_p * one_p) - 0.5)
+    };
+    let h0_free = wakefield_cold_fluid_hamiltonian(0.6, 0.0, 0.0);
+    // Symplectic Verlet: 4,000 steps @ h = 0.10 (4,000 RHS evals)
+    let mut pv = 0.6_f64;
+    let mut dv = 0.0_f64;
+    let mut av = nl_accel(pv, 1.0);
+    let mut verlet_longtime_h_drift_same_budget = 0.0_f64;
+    let hv = 0.10_f64;
+    for _ in 0..4000 {
+        let dv_half = dv + 0.5 * hv * av;
+        pv += hv * dv_half;
+        let av_next = nl_accel(pv, 1.0);
+        dv = dv_half + 0.5 * hv * av_next;
+        av = av_next;
+        let h_now = wakefield_cold_fluid_hamiltonian(pv, dv, 0.0);
+        verlet_longtime_h_drift_same_budget =
+            verlet_longtime_h_drift_same_budget.max((h_now - h0_free).abs());
+    }
+    // Classical 4-stage RK4: 1,000 steps @ h = 0.40 (exact same 4,000 RHS evals!)
+    let mut pr = 0.6_f64;
+    let mut dr = 0.0_f64;
+    let mut rk4_longtime_h_drift_same_budget = 0.0_f64;
+    let hr = 0.40_f64;
+    for _ in 0..1000 {
+        let k1p = dr;
+        let k1d = nl_accel(pr, 1.0);
+        let k2p = dr + 0.5 * hr * k1d;
+        let k2d = nl_accel(pr + 0.5 * hr * k1p, 1.0);
+        let k3p = dr + 0.5 * hr * k2d;
+        let k3d = nl_accel(pr + 0.5 * hr * k2p, 1.0);
+        let k4p = dr + hr * k3d;
+        let k4d = nl_accel(pr + hr * k3p, 1.0);
+        pr += (hr / 6.0) * (k1p + 2.0 * k2p + 2.0 * k3p + k4p);
+        dr += (hr / 6.0) * (k1d + 2.0 * k2d + 2.0 * k3d + k4d);
+        let h_now = wakefield_cold_fluid_hamiltonian(pr, dr, 0.0);
+        rk4_longtime_h_drift_same_budget =
+            rk4_longtime_h_drift_same_budget.max((h_now - h0_free).abs());
+    }
+
+    // 4. QCI-OSID 1-shot weak-form recovery of k_p^2 = 1.44 (linear harmonic AND nonlinear Verlet trajectory!)
     let kp_true_sq = 1.44_f64; // k_p = 1.2
     let kp_true = kp_true_sq.sqrt();
     let l_dom = PI / kp_true; // half-period: phi = sin(k_p * xi) > 0, non-orthogonal to sin^2(pi xi / L)
@@ -720,6 +765,42 @@ pub fn audit_triple_schubert_and_g_shp_osid() -> TripleSchubertAndGShpOsidReport
     let kp2_recovered = num / den;
     let qci_osid_kp2_recovery_err = (kp2_recovered - kp_true_sq).abs();
 
+    // 4b. Nonlinear QCI-OSID 1-shot recovery directly from a single nonlinear symplectic Verlet trajectory:
+    // Weak identity: integral(psi'' * phi) = k_p^2 * integral(psi * (1/(2(1+phi)^2) - 1/2))
+    let l_nl = 4.0_f64;
+    let n_nl = 800usize;
+    let dxi_nl = l_nl / (n_nl as f64);
+    let mut p_nl = 0.5_f64;
+    let mut d_nl = 0.0_f64;
+    let mut a_nl = nl_accel(p_nl, kp_true_sq);
+    let mut nl_num = 0.0_f64;
+    let mut nl_den = 0.0_f64;
+    let w_nl = PI / l_nl;
+    for j in 0..=n_nl {
+        let xi = (j as f64) * dxi_nl;
+        let simp_w = if j == 0 || j == n_nl {
+            1.0
+        } else if j % 2 == 1 {
+            4.0
+        } else {
+            2.0
+        };
+        let psi = (w_nl * xi).sin().powi(2);
+        let psi_dd = 2.0 * w_nl * w_nl * (2.0 * w_nl * xi).cos();
+        let rhs_basis = 1.0 / (2.0 * (1.0 + p_nl) * (1.0 + p_nl)) - 0.5;
+        nl_num += simp_w * (psi_dd * p_nl) * (dxi_nl / 3.0);
+        nl_den += simp_w * (psi * rhs_basis) * (dxi_nl / 3.0);
+        if j < n_nl {
+            let d_half = d_nl + 0.5 * dxi_nl * a_nl;
+            p_nl += dxi_nl * d_half;
+            let a_next = nl_accel(p_nl, kp_true_sq);
+            d_nl = d_half + 0.5 * dxi_nl * a_next;
+            a_nl = a_next;
+        }
+    }
+    let kp2_nl_recovered = nl_num / nl_den;
+    let qci_osid_nonlinear_kp2_recovery_err = (kp2_nl_recovered - kp_true_sq).abs();
+
     // 5. Lehmer-Mpemba slow-mode stiffness gain (eliminating fast mode lambda_fast = 50 vs lambda_slow = 0.5)
     let lehmer_mpemba_step_gain: f64 = 50.0 / 0.5; // 100x larger stable dt
 
@@ -731,7 +812,9 @@ pub fn audit_triple_schubert_and_g_shp_osid() -> TripleSchubertAndGShpOsidReport
         && verlet_peak_e > 0.2
         && verlet_h_drift < 1e-3
         && (eval_ratio - 4.0).abs() < 1e-12
+        && verlet_longtime_h_drift_same_budget < rk4_longtime_h_drift_same_budget
         && qci_osid_kp2_recovery_err < 1e-8
+        && qci_osid_nonlinear_kp2_recovery_err < 1e-4
         && (lehmer_mpemba_step_gain - 100.0).abs() < 1e-12;
 
     TripleSchubertAndGShpOsidReport {
@@ -743,7 +826,10 @@ pub fn audit_triple_schubert_and_g_shp_osid() -> TripleSchubertAndGShpOsidReport
         verlet_peak_e,
         verlet_hamiltonian_drift: verlet_h_drift,
         rk4_over_verlet_eval_ratio: eval_ratio,
+        verlet_longtime_h_drift_same_budget,
+        rk4_longtime_h_drift_same_budget,
         qci_osid_kp2_recovery_err,
+        qci_osid_nonlinear_kp2_recovery_err,
         lehmer_mpemba_step_gain,
         all_checks_passed: all_ok,
     }
@@ -803,6 +889,8 @@ mod tests {
         assert!(rep.gr36_web_kp2_residual < 1e-11);
         assert!((rep.rk4_over_verlet_eval_ratio - 4.0).abs() < 1e-12);
         assert!(rep.verlet_hamiltonian_drift < 1e-3);
+        assert!(rep.verlet_longtime_h_drift_same_budget < rep.rk4_longtime_h_drift_same_budget);
         assert!(rep.qci_osid_kp2_recovery_err < 1e-8);
+        assert!(rep.qci_osid_nonlinear_kp2_recovery_err < 1e-4);
     }
 }

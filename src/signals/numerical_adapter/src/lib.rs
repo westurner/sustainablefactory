@@ -3279,7 +3279,10 @@ fn py_audit_triple_schubert_and_g_shp_osid<'py>(
     d.set_item("verlet_peak_e", r.verlet_peak_e)?;
     d.set_item("verlet_hamiltonian_drift", r.verlet_hamiltonian_drift)?;
     d.set_item("rk4_over_verlet_eval_ratio", r.rk4_over_verlet_eval_ratio)?;
+    d.set_item("verlet_longtime_h_drift_same_budget", r.verlet_longtime_h_drift_same_budget)?;
+    d.set_item("rk4_longtime_h_drift_same_budget", r.rk4_longtime_h_drift_same_budget)?;
     d.set_item("qci_osid_kp2_recovery_err", r.qci_osid_kp2_recovery_err)?;
+    d.set_item("qci_osid_nonlinear_kp2_recovery_err", r.qci_osid_nonlinear_kp2_recovery_err)?;
     d.set_item("lehmer_mpemba_step_gain", r.lehmer_mpemba_step_gain)?;
     d.set_item("all_checks_passed", r.all_checks_passed)?;
     Ok(d)
