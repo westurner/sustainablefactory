@@ -65,4 +65,17 @@ def verify_symbolic_wakefield_and_plucker_collisions() -> dict[str, bool]:
             == 0
             and sp.diff(s1**2 / (2 * s2), s2).is_negative is True
         ),
+        "triple_schubert_9ch_and_beat_rk4_hamiltonian_sym_ok": (
+            # Cold-fluid wakefield Hamiltonian dH/dxi == 0 along phi'' = (1+a0^2/2)/(2(1+phi)^2) - 1/2
+            sp.simplify(
+                sp.diff(
+                    sp.Rational(1, 2) * s1**2
+                    + sp.Rational(1, 2) * ((1 + s2) + (1 + sp.Rational(1, 2) * s1**0) / (1 + s2)),
+                    s2,
+                )
+                + ((1 + sp.Rational(1, 2)) / (2 * (1 + s2) ** 2) - sp.Rational(1, 2))
+            )
+            == 0
+            and all(m * (m - 1) // 2 > 3 for m in (4, 5, 6))
+        ),
     }

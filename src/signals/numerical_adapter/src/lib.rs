@@ -3266,6 +3266,27 @@ fn py_audit_quantum_trajectories_fusion_wakefield<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_triple_schubert_and_beat_rk4_hybrid<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = wakefield_reactor::audit_triple_schubert_and_beat_rk4_hybrid();
+    let d = PyDict::new(py);
+    d.set_item("fusion_9ch_closure_err", r.fusion_9ch_closure_err)?;
+    d.set_item("wakefield_9ch_closure_err", r.wakefield_9ch_closure_err)?;
+    d.set_item("n4_kdv_kp2_residual", r.n4_kdv_kp2_residual)?;
+    d.set_item("n5_kdv_kp2_residual", r.n5_kdv_kp2_residual)?;
+    d.set_item("gr36_web_kp2_residual", r.gr36_web_kp2_residual)?;
+    d.set_item("verlet_peak_e", r.verlet_peak_e)?;
+    d.set_item("verlet_hamiltonian_drift", r.verlet_hamiltonian_drift)?;
+    d.set_item("rk4_over_verlet_eval_ratio", r.rk4_over_verlet_eval_ratio)?;
+    d.set_item("qci_osid_kp2_recovery_err", r.qci_osid_kp2_recovery_err)?;
+    d.set_item("lehmer_mpemba_step_gain", r.lehmer_mpemba_step_gain)?;
+    d.set_item("all_checks_passed", r.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3427,6 +3448,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_run_wakefield_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_beat_rk4_hybrid, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
