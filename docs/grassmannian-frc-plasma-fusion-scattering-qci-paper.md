@@ -174,3 +174,34 @@ In `Signals.NuclearFusion.grassmannian_plucker_fusion_advantages`, `audit_plucke
    Projecting 4-chord homodyne interferometry onto $\mathrm{Gr}_{\mathbb{R}}(2,4)$ via Plücker minors $p_{ij} = v_i w_j - v_j w_i$ is **strictly invariant under $\mathrm{SL}(2)$ eigenmode mixing** (`sl2_gauge_invariance_err < 1e-14`) and satisfies the Klein quadric $K(p) = p_{01} p_{23} - p_{02} p_{13} + p_{03} p_{12} = 0$ identically (`< 1e-15`) for every coherent rank-2 FRC equilibrium. Any incoherent rank-4 MHD disruption ($n=2$ rotational instability or tilt turbulence) produces a strictly nonzero residual $|K(p)| > 0$, providing a single-shot geometric disruption trigger.
 3. **Cauchy–Binet $2\times 2$ Plücker Blanket Selectivity:**
    For the 2-sink ($^6\mathrm{Li}$ breeding vs. $^{10}\mathrm{B}$ shielding) blanket transfer matrix, homogenous mixing collapses the $2\times 2$ Plücker minor to $\det M = 0$ (zero independent controllability), whereas two-zone spatial separation restores full rank-2 orthogonal selectivity ($\det M = a d > 0$), directly proving the necessity of the redesigned Three-Zone Tri-Mode architecture in [Paper 3](grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.md) (where Mode B captures `Semi-Cat-D` $2.45\text{ MeV}$ neutrons in Zone 1 $^6\mathrm{Li}$ for a **$2.95\times$ exothermic thermal multiplier** and $\mathrm{T} \to ^3\mathrm{He}$ FRC fuel replenishment).
+
+---
+
+## 8. 3-Channel vs. 6-Channel Dual-Schubert QFIM Across Our 3D Simulators
+
+Both the **3-Channel Plücker–Madelung–QFIM** identity (`Signals.SatoGrassmannian.DualSchubertQFIM.three_channel_plucker_madelung_qfim`) and its **6-Channel Dual-Schubert** extension (`dual_schubert_six_channel_decomposition` on $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$) are exact orthogonal decompositions of the Plücker kinetic norm:
+
+$$
+\|\partial_\mu \Psi\|^2 = \underbrace{\rho\,(\operatorname{Im}\langle\hat{p}, \partial_\mu \hat{p}\rangle)^2}_{\text{Ch. 1: Phase / Weak-Value Flow}} + \underbrace{\frac{(\partial_\mu \rho)^2}{4\rho}}_{\text{Ch. 2: Density-Fisher / Osmotic}} + \underbrace{\rho\,\frac{F_{\mu\mu}}{4}}_{\text{Ch. 3: Projective QFIM } (F = 4 g^{\mathrm{FS}})},
+$$
+
+$$
+\|\partial_\mu \Psi_+\|^2 + \|\partial_\mu \Psi_-\|^2 = (\text{Ch. }1_+ + \text{Ch. }1_-) + (\text{Ch. }2_+ + \text{Ch. }2_-) + (\text{Ch. }3_+ + \text{Ch. }3_-).
+$$
+
+**When 3-channel vs. 6-channel applies:**
+- **3-Channel ($\mathrm{Gr}_{\mathbb{C}}(2,4)$)** governs a **single-sector** state (one particle species, one beam, or one field) where kinetic energy splits cleanly into (1) propagating phase flow, (2) evanescent/density-gradient osmotic motion, and (3) internal projective state rotation (Bloch/spin/waveguide clock).
+- **6-Channel Dual-Schubert ($\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$)** governs **coupled two-sector or counter-propagating** dynamics—such as colliding left/right FRC plasmoids, two-temperature non-thermal ions + electrons ($T_i > T_e$), laser driver + witness beam in wakefield acceleration, or coupled magnetic + thermal splat fields—preserving exact bidirectional conservation ($j_+ + j_- = 0$ at stationary barriers while both sectors retain finite $v_{\mathrm{osm}} > 0$).
+
+### 8.1 Channel-by-Channel Role Matrix Across Each 3D Simulator
+
+| Channel | Mathematical Term | `FusionReactorSim3D` (FRC / Tokamak / Mirror) | `WakefieldReactorSim3D` (LWFA / PWFA + Halbach) | `CoupledThermoMagneticReactorSim` & 3D Welding |
+|---|---|---|---|---|
+| **Ch. $1_+$ (Primal Phase Flow)** | $\rho_+ (\operatorname{Im}\langle\hat{p}_+,\partial_\mu\hat{p}_+\rangle)^2$ | Propagating ion / $3.52\text{ MeV}$ $\alpha$ Boris-pushed orbits & left-moving colliding FRC plasmoid (`PlasmaSplat3D`) | Co-moving relativistic witness proton/electron flow regularized via `kahlerRegularizedWeakVelocity` (`QTF-03`) | Eddy-current / induction Poynting energy flux & free-magnet translational momentum |
+| **Ch. $2_+$ (Primal Osmotic / Fisher)** | $(\partial_\mu\rho_+)^2 / (4\rho_+)$ | Sub-barrier Coulomb Gamow osmotic tunneling speed $v_{\mathrm{osm}} = \sqrt{2(V_C - E)/\mu}$ (`QTF-01`, Sharoglazova 2025) & FRC separatrix density gradient | Blowout-bubble sheath density ramp ($\nabla\rho_e$) & radial ponderomotive focusing force | Steep weld-zone thermal gradient ($\nabla T$ in `ThermalGaussianSplat3D`) & skin-depth attenuation $\delta$ |
+| **Ch. $3_+$ (Primal Projective QFIM)** | $\rho_+ F_{\mu\mu}^+ / 4 = \rho_+ g_{\mu\mu}^{\mathrm{FS},+}$ | Spin-polarized D–T fuel Bloch meridian lock (`QTF-02`, $3/2$ `FCR-09` boost, $42.67\times$ Plücker compression) & 4-chord homodyne Cramér–Rao bound | Transverse betatron oscillation clock ($\omega_\beta = \omega_p / \sqrt{2\gamma}$, `WKF-08`) & Kähler phase saturation | Laser-programmed magnetic domain orientation ($\mathrm{Fe}_{16}\mathrm{N}_2$ / $\mathrm{MnBi}$) & vitrimer bond-exchange state |
+| **Ch. $1_-$ (Dual Counter-Flow)** | $\rho_- (\operatorname{Im}\langle\hat{p}_-,\partial_\mu\hat{p}_-\rangle)^2$ | Counter-propagating right-moving FRC plasmoid during supersonic merge + electron return current ($T_e < T_i$) | Counter-streaming background plasma electron return current + pump-depleting laser driver envelope | Back-EMF / inductive recoil current in Halbach stator coils & reflected thermal wave (`G-DDF-TEM` Lord–Shulman) |
+| **Ch. $2_-$ (Dual Osmotic / Fisher)** | $(\partial_\mu\rho_-)^2 / (4\rho_-)$ | Reflected/backward chiral tunneling subensemble ($j_+ + j_- = 0$) & Three-Zone $^6\mathrm{Li}$/$^{10}\mathrm{B}$ neutron attenuation gradient | Evanescent plasma-wall sheath & ENZ $4.4\text{ fs}$ optical driver rise-time envelope (`QTF-04`, $25\times$ compression) | Interfacial Kapitza / `G-TBC` thermal boundary jump across `Cu/TiC/diamond` & carbon-loaded weld seams |
+| **Ch. $3_-$ (Dual Projective QFIM)** | $\rho_- F_{\mu\mu}^- / 4 = \rho_- g_{\mu\mu}^{\mathrm{FS},-}$ | Remote two-ion / cavity spin-entanglement concurrence ($\mathcal{C}_{\mathrm{EPR}}^2 = 4\|p_{23}\|^2$) & Klein-quadric MHD disruption sensor | Dual-beam / Rydberg-EIT nonlinear Kerr blockade saturation ($\phi_{\mathrm{sat}}^{(3)} = -2\pi$) & betatron X-ray polarization | Coupled demagnetization-risk sensitivity ($\partial M / \partial T$ near $200^\circ\mathrm{C}$ $\mathrm{Fe}_{16}\mathrm{N}_2$ ceiling) |
+
+For the full machine-checked proofs and reproducible tri-language audits of these channels, see `Signals.SatoGrassmannian.DualSchubertQFIM`, `Signals.QuantumTrajectories`, `Signals.NuclearFusion` (Sections 14–15), and the [Quantum Trajectories $\leftrightarrow$ Fusion/Wakefield Integration Plan](quantum-trajectories-fusion-wakefield-integration-plan.md).
