@@ -7,6 +7,6 @@ from sustainablefactory.multipartite_entanglement import (
 
 def test_multipartite_entanglement_and_entropy_siphoning_sympy():
     res = verify_multipartite_entanglement_and_entropy_siphoning()
-    assert len(res) == 7
+    assert len(res) == 9
     for name, ok in res.items():
         assert ok, f"Failed check: {name}"

@@ -3308,7 +3308,12 @@ fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
     d.set_item("local_erasure_heat_j_at_300k_f1", r.local_erasure_heat_j_at_300k_f1)?;
     d.set_item("closed_loop_heat_j_at_300k_f1", r.closed_loop_heat_j_at_300k_f1)?;
     d.set_item("local_cooling_power_uw_1thz_260q", r.local_cooling_power_uw_1thz_260q)?;
-    d.set_item("all_five_mpe_passed", r.all_five_mpe_passed)?;
+    d.set_item("gjw_unkeyed_m3_contrast", r.gjw_unkeyed_m3_contrast)?;
+    d.set_item("gjw_m1_m3_contrast", r.gjw_m1_m3_contrast)?;
+    d.set_item("gjw_m2_m3_contrast", r.gjw_m2_m3_contrast)?;
+    d.set_item("gjw_m1_m2_m3_overdrive_contrast", r.gjw_m1_m2_m3_overdrive_contrast)?;
+    d.set_item("gjw_throat_load_isolated", r.gjw_throat_load_isolated)?;
+    d.set_item("all_seven_mpe_passed", r.all_seven_mpe_passed)?;
     Ok(d)
 }
 

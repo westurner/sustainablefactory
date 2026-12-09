@@ -111,6 +111,77 @@ theorem multipartite_entanglement_wormhole_nondestructive_entropy_siphoning_iden
   · unfold closedLoopEntropySiphoningHeat delRioConditionalLandauerHeat conditionalEntropyLinearBits
     nlinarith
 
+/-! ## Section 2: Gao–Jafferis–Wall (`GJW`) Double-Trace Keying (`M1` / `M2` / `M3`) & Entropy-Siphoning Duality (`MPE-06`, `MPE-07`) -/
+
+/-- **GJW Double-Trace Keying (`M1` / `M2` / `M3`) & Entropy-Siphoning Duality Theorem (`MPE-06`, `MPE-07`)**:
+Directly bridges `Signals.DFT` Section 25.2 (`erEprTransceiverDifferentialContrast`,
+`triModalDualKeyedErEprRxProbability`, `triModalWormholeThroatLoad`, `wormholeNetNullDefocusingFlux`)
+into `Signals.MultipartiteEntanglement`:
+1. **`MPE-06` (`M1` / `M2` / `M3` GJW Keying & Throat Isolation)**:
+   - Unkeyed `M3` alone ($g_{\mathrm{GJW}} = 0$, $x_{\mathrm{around}} = x_{\mathrm{frac}} = 0$)
+     has identically zero signaling contrast (`0`);
+   - Single-keyed `M1 + M3` ($x_{\mathrm{around}} = 1, x_{\mathrm{frac}} = 0$) and
+     `M2 + M3` ($x_{\mathrm{around}} = 0, x_{\mathrm{frac}} = 1$) each achieve exact unit
+     Cayley-saturated contrast (`1`);
+   - Un-normalized dual overdrive `M1 + M2 + M3` ($x_{\mathrm{around}} = x_{\mathrm{frac}} = 1$)
+     gives contrast `4 / 5 < 1` (motivating AGC normalization);
+   - High classical key power on exterior paths `M1` & `M2` adds **zero** Raychaudhuri throat
+     load (`triModalWormholeThroatLoad 1000 1000 4 = 4`, keeping net null defocusing flux $\le 0$).
+2. **`MPE-07` (GJW Keying $\leftrightarrow$ Conditional Landauer Causal-Channel Duality)**:
+   - When the classical causal key is absent ($F_{\mathrm{eff}} = 0$, unkeyed `M3` / blind erasure),
+     local erasure dumps $+k_B T \ln 2 > 0$ (no cooling) and standalone contrast is `0`;
+   - When the `M1`/`M2` causal key delivers dispersive parity readout at $F = 1$, local cooling
+     reaches $-k_B T \ln 2 < 0$ while the remote observer bath $O$ absorbs $Q_{\mathrm{reset}} \ge 2 k_B T \ln 2$,
+     preserving $Q_{\mathrm{closed}} \ge +k_B T \ln 2$. -/
+@[blueprint "thm:signals-multipartite-gjw-keying-m1-m2-m3-duality"
+  (title := "GJW double-trace keying across M1/M2/M3 and causal duality with conditional Landauer entropy siphoning (MPE-06, MPE-07)")
+  (statement := /-- Certifies zero unkeyed M3 contrast, exact unit M1+M3 and M2+M3 contrast,
+    4/5 un-normalized M1+M2+M3 overdrive, zero exterior Raychaudhuri throat load, and
+    thermodynamic duality between unkeyed/keyed GJW bridges and blind/conditional Landauer erasure. -/)]
+theorem gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities
+    (e_around e_fracture e_wormhole kBT_ln2 qReset : ℝ)
+    (hReset : 2 * kBT_ln2 ≤ qReset) :
+    (Signals.DFT.erEprTransceiverDifferentialContrast 0 = 0 ∧
+      Signals.DFT.triModalDualKeyedErEprRxProbability 0 0 1 -
+        Signals.DFT.triModalDualKeyedErEprRxProbability 0 0 (-1) = 0 ∧
+      Signals.DFT.triModalDualKeyedErEprRxProbability 1 0 1 -
+        Signals.DFT.triModalDualKeyedErEprRxProbability 1 0 (-1) = 1 ∧
+      Signals.DFT.triModalDualKeyedErEprRxProbability 0 1 1 -
+        Signals.DFT.triModalDualKeyedErEprRxProbability 0 1 (-1) = 1 ∧
+      Signals.DFT.triModalDualKeyedErEprRxProbability 1 1 1 -
+        Signals.DFT.triModalDualKeyedErEprRxProbability 1 1 (-1) = 4 / 5 ∧
+      Signals.DFT.triModalWormholeThroatLoad e_around e_fracture e_wormhole = e_wormhole ∧
+      Signals.DFT.wormholeNetNullDefocusingFlux
+        (Signals.DFT.triModalWormholeThroatLoad 1000 1000 4) 10 ≤ 0) ∧
+    (delRioConditionalLandauerHeat kBT_ln2 0 = kBT_ln2 ∧
+      delRioConditionalLandauerHeat kBT_ln2 1 = -kBT_ln2 ∧
+      kBT_ln2 ≤ closedLoopEntropySiphoningHeat kBT_ln2 1 qReset) := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+  · unfold Signals.DFT.erEprTransceiverDifferentialContrast Signals.DFT.erEprTransceiverRxProbability
+    norm_num
+  · unfold Signals.DFT.triModalDualKeyedErEprRxProbability
+      Signals.DFT.hybridSaturatedFractureKeyedErEprRxProbability
+    norm_num
+  · unfold Signals.DFT.triModalDualKeyedErEprRxProbability
+      Signals.DFT.hybridSaturatedFractureKeyedErEprRxProbability
+    norm_num
+  · unfold Signals.DFT.triModalDualKeyedErEprRxProbability
+      Signals.DFT.hybridSaturatedFractureKeyedErEprRxProbability
+    norm_num
+  · unfold Signals.DFT.triModalDualKeyedErEprRxProbability
+      Signals.DFT.hybridSaturatedFractureKeyedErEprRxProbability
+    norm_num
+  · unfold Signals.DFT.triModalWormholeThroatLoad
+    ring
+  · unfold Signals.DFT.triModalWormholeThroatLoad Signals.DFT.wormholeNetNullDefocusingFlux
+    norm_num
+  · unfold delRioConditionalLandauerHeat conditionalEntropyLinearBits
+    ring
+  · unfold delRioConditionalLandauerHeat conditionalEntropyLinearBits
+    ring
+  · unfold closedLoopEntropySiphoningHeat delRioConditionalLandauerHeat conditionalEntropyLinearBits
+    nlinarith
+
 end
 
 end Signals.MultipartiteEntanglement

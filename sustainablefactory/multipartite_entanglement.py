@@ -50,6 +50,20 @@ def verify_multipartite_entanglement_and_entropy_siphoning() -> dict[str, bool]:
         and abs(s_cond(p_star)) < mp.mpf("1e-35")
     )
 
+    # 7. MPE-06 & MPE-07: GJW Cayley-saturated M1/M2/M3 keying & blind vs keyed Landauer duality
+    xa, xf = sp.symbols("x_around x_frac", real=True)
+    cayley_contrast = (2 * (xa + xf)) / (1 + (xa + xf) ** 2)
+    mpe06_gjw_ok = (
+        cayley_contrast.subs({xa: 0, xf: 0}) == 0
+        and cayley_contrast.subs({xa: 1, xf: 0}) == 1
+        and cayley_contrast.subs({xa: 0, xf: 1}) == 1
+        and cayley_contrast.subs({xa: 1, xf: 1}) == sp.Rational(4, 5)
+    )
+    mpe07_duality_ok = (
+        sp.simplify(q_local.subs(fid, 0) - kbt_ln2) == 0
+        and sp.simplify(q_local.subs(fid, 1) + kbt_ln2) == 0
+    )
+
     return {
         "mpe01_ckw_ghz_and_w_exact": tau_ghz == 1 and tau_w == 0,
         "mpe02_3photon_blockade_beats_kerr": blockade_beats_kerr,
@@ -58,4 +72,6 @@ def verify_multipartite_entanglement_and_entropy_siphoning() -> dict[str, bool]:
         "mpe05_local_cooling_at_f1": local_cooling_at_f1_ok,
         "mpe05_closed_loop_second_law": second_law_closed_ok,
         "mpe05_werner_45digit_threshold": werner_mpmath_ok,
+        "mpe06_gjw_m1_m2_m3_cayley_contrast": mpe06_gjw_ok,
+        "mpe07_gjw_landauer_causal_duality": mpe07_duality_ok,
     }

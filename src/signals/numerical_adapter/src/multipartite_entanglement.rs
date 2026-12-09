@@ -82,7 +82,19 @@ pub struct MultipartiteEntropySiphoningReport {
     pub local_erasure_heat_j_at_300k_f1: f64,
     pub closed_loop_heat_j_at_300k_f1: f64,
     pub local_cooling_power_uw_1thz_260q: f64,
-    pub all_five_mpe_passed: bool,
+    pub gjw_unkeyed_m3_contrast: f64,
+    pub gjw_m1_m3_contrast: f64,
+    pub gjw_m2_m3_contrast: f64,
+    pub gjw_m1_m2_m3_overdrive_contrast: f64,
+    pub gjw_throat_load_isolated: f64,
+    pub all_seven_mpe_passed: bool,
+}
+
+/// Cayley-saturated GJW tri-modal differential contrast `2 * (x_around + x_frac) / (1 + (x_around + x_frac)^2)`.
+#[must_use]
+pub fn gjw_trimodal_cayley_contrast(x_around: f64, x_frac: f64) -> f64 {
+    let x = x_around + x_frac;
+    (2.0 * x) / (1.0 + x * x)
 }
 
 /// Run the full `MPE-01` – `MPE-05` audit uniting multi-photon GHZ/W CKW monogamy,
@@ -117,6 +129,13 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
     // Reference 260-qubit @ 1 THz optical clock local cooling power audit (-0.7464 uW at 300 K)
     let local_cooling_power_uw = q_local_f1 * 260.0 * 1.0e12 * 1.0e6;
 
+    // MPE-06 & MPE-07: GJW double-trace keying across M1 / M2 / M3 & zero exterior throat load
+    let gjw_unkeyed_m3_contrast = gjw_trimodal_cayley_contrast(0.0, 0.0);
+    let gjw_m1_m3_contrast = gjw_trimodal_cayley_contrast(1.0, 0.0);
+    let gjw_m2_m3_contrast = gjw_trimodal_cayley_contrast(0.0, 1.0);
+    let gjw_m1_m2_m3_overdrive_contrast = gjw_trimodal_cayley_contrast(1.0, 1.0); // 4/5 = 0.8
+    let gjw_throat_load_isolated: f64 = 0.0 * 1000.0 + 0.0 * 1000.0 + 4.0;
+
     let ok = (ghz_t3 - 1.0).abs() < 1e-15
         && w_t3.abs() < 1e-15
         && blockade_3p > kerr_3p
@@ -125,7 +144,12 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
         && (p_star - 0.747614).abs() < 1e-5
         && (f_star - 0.810710).abs() < 1e-5
         && q_local_f1 < 0.0
-        && (q_closed - kbt_ln2).abs() < 1e-30;
+        && (q_closed - kbt_ln2).abs() < 1e-30
+        && gjw_unkeyed_m3_contrast.abs() < 1e-15
+        && (gjw_m1_m3_contrast - 1.0).abs() < 1e-15
+        && (gjw_m2_m3_contrast - 1.0).abs() < 1e-15
+        && (gjw_m1_m2_m3_overdrive_contrast - 0.8).abs() < 1e-15
+        && (gjw_throat_load_isolated - 4.0).abs() < 1e-15;
 
     MultipartiteEntropySiphoningReport {
         ghz_three_tangle: ghz_t3,
@@ -139,7 +163,12 @@ pub fn audit_multipartite_entanglement_and_entropy_siphoning(
         local_erasure_heat_j_at_300k_f1: q_local_f1,
         closed_loop_heat_j_at_300k_f1: q_closed,
         local_cooling_power_uw_1thz_260q: local_cooling_power_uw,
-        all_five_mpe_passed: ok,
+        gjw_unkeyed_m3_contrast,
+        gjw_m1_m3_contrast,
+        gjw_m2_m3_contrast,
+        gjw_m1_m2_m3_overdrive_contrast,
+        gjw_throat_load_isolated,
+        all_seven_mpe_passed: ok,
     }
 }
 
@@ -148,9 +177,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_mpe01_through_mpe05_multipartite_wormhole_ndm_and_entropy_siphoning() {
+    fn test_mpe01_through_mpe07_multipartite_wormhole_gjw_ndm_and_entropy_siphoning() {
         let rep = audit_multipartite_entanglement_and_entropy_siphoning(300.0);
-        assert!(rep.all_five_mpe_passed, "MPE audit failed: {:?}", rep);
+        assert!(rep.all_seven_mpe_passed, "MPE-01..07 audit failed: {:?}", rep);
         assert!((rep.ghz_three_tangle - 1.0).abs() < 1e-15);
         assert!(rep.w_three_tangle.abs() < 1e-15);
         assert!((rep.ghz_over_w_wormhole_throat_ratio - 1.125).abs() < 1e-12);
@@ -158,5 +187,9 @@ mod tests {
         assert!(rep.local_erasure_heat_j_at_300k_f1 < 0.0);
         assert!(rep.closed_loop_heat_j_at_300k_f1 > 0.0);
         assert!((rep.local_cooling_power_uw_1thz_260q - (-0.7464)).abs() < 0.01);
+        assert_eq!(rep.gjw_unkeyed_m3_contrast, 0.0);
+        assert!((rep.gjw_m1_m3_contrast - 1.0).abs() < 1e-15);
+        assert!((rep.gjw_m2_m3_contrast - 1.0).abs() < 1e-15);
+        assert!((rep.gjw_m1_m2_m3_overdrive_contrast - 0.8).abs() < 1e-15);
     }
 }

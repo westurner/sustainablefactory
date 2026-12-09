@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## 2. Five Verified Check Figures (`MPE-01` – `MPE-05`)
+## 2. Seven Verified Check Figures (`MPE-01` – `MPE-07`)
 
 | Check ID | Physical Law / Invariant | Lean 4 / Rust / SymPy Verification | Exact Value / Bound |
 |---|---|---|---|
@@ -56,6 +56,8 @@ flowchart LR
 | **`MPE-03`** | Multipartite $\mathrm{ER}=\mathrm{EPR}$ Shared Throat Ordering | `multipartiteWormholeThroatArea` | $A_W < A_{\mathrm{GHZ}}$ ($A_{\mathrm{GHZ}} / A_W = 9/8 = 1.125$) |
 | **`MPE-04`** | Non-Destructive Dispersive Syndrome Readout | `Signals.NonDestructive.DispersiveReadout` | $E_{\mathrm{abs,sig}} = E_{\mathrm{abs,probe}} = 0$; $\Delta\phi_p = g\,O_{\mathrm{sig}}$ |
 | **`MPE-05`** | Local Entropy Siphoning vs. Closed-Loop Second Law | `delRioConditionalLandauerHeat`, `closedLoopEntropySiphoningHeat` | $p_* \approx 0.747614 \implies F_* \approx 0.810710$; $Q_{\mathrm{local}}(1) = -k_B T \ln 2$; $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
+| **`MPE-06`** | GJW Double-Trace Keying across `M1` / `M2` / `M3` & Throat Isolation | `gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities` | Unkeyed `M3` $= 0$; `M1+M3` $= 1$; `M2+M3` $= 1$; un-normalized `M1+M2+M3` $= 4/5$; `triModalWormholeThroatLoad 1000 1000 4 = 4` |
+| **`MPE-07`** | GJW Keying $\leftrightarrow$ Conditional Landauer Causal Duality | `gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities` | Unkeyed / blind ($F=0$): contrast $0$, $Q_{\mathrm{local}} = +k_B T \ln 2$; `M1`/`M2`-keyed ($F=1$): contrast $1$, $Q_{\mathrm{local}} = -k_B T \ln 2$, $Q_{\mathrm{closed}} \ge +k_B T \ln 2$ |
 
 ---
 
@@ -89,6 +91,14 @@ Multi-photon vortices (`MPE-02`) share an exact geometric and analytic backbone 
 | **3-Photon Rydberg Vortex Lines + Central Vortex Ring ($\mathrm{Gr}_{\mathbb{C}}(3,6)$)** | [Quantum Trajectories Paper](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md) | `Signals.QuantumTrajectories`, `RydbergBlockadePhase` (`tequila_simulator.rs`) | Reproduces $\phi_{\mathrm{sat}}^{(3)} = -2\pi$, $E_3 = 3 E_2$, $g_{c,\min}^{(3)} = -2.5 < 0$, and multi-mode vortex-core floor $g^{(2)} = 6/25 = 0.24 > 0$. |
 | **2D Nonlinear Multi-Mode Vortex Pairs & Nonlocal Tubular OAM Soliton Stability** | [Navier–Stokes Paper](grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.md), [Maxwell Twistors Paper](grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md) | `IncompressibleDualSchubertSolver2D`, `clebsch_berry_vorticity_nonzero`, `nonlocalStabilizedAzimuthalMiGain` | Clebsch spinor Berry curvature yields continuous multi-mode vortex pairs; nonlocal stabilization cures local-Kerr azimuthal modulational instability of tubular OAM vortices (`-798/101 < 0`). |
 | **Supersolid Vortices in Rhombohedral & Moiré Graphene ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$)** | [Rhombohedral Graphene Paper](grassmannian-rhombohedral-graphene-superconductivity-qc-paper.md) | `Signals.DFT` Sec. 18 (`G-MGS`) | Couples supersolid vortex lattices with $C = \pm 5$ QAHE, Jain FQAH, and $\mathbb{Z}_6$ parafermion topological QC. |
+
+### 3.2 GJW Double-Trace Keying (`M1` / `M2` / `M3`) and Its Thermodynamic Duality with Conditional Landauer Entropy Siphoning
+
+In [grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md](grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md) (`Signals.DFT` Section 25.2), Gao–Jafferis–Wall (`GJW`) double-trace keying ($e^{i g_{\mathrm{GJW}} \mathcal{O}_L \mathcal{O}_R}$) connects three physical channels: **`M1`** (exterior photons around the wormhole), **`M2`** (photons/phonons guided through a DDF fracture corridor around the wormhole), and **`M3`** (Semi-Dirac fermions / soft photons traversing the $\mathrm{ER}=\mathrm{EPR}$ throat). As proved in `Signals.MultipartiteEntanglement.gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities` (`MPE-06`, `MPE-07`):
+
+1. **Structural Identity Between Unkeyed `M3` and Blind Landauer Erasure:** Without a classical causal key ($g_{\mathrm{GJW}} = 0$, $x_{\mathrm{around}} = x_{\mathrm{frac}} = 0$), `M3` has **identically zero standalone signaling contrast** (`0`), just as blind erasure without observer-memory conditioning ($F = 0$) dumps $+k_B T \ln 2$ with zero local cooling.
+2. **`M1`/`M2` Causal Keys Unlock Both Quantum Transfer & Local Entropy Siphoning Without Throat Overload:** Delivering the non-destructive dispersive parity syndrome ($\Delta\phi_p = g\,O_{\mathrm{sig}}$, `MPE-04`) over `M1` (`M1 + M3`) or `M2` (`M2 + M3`) unlocks exact unit Cayley-saturated contrast (`1`) while keeping high classical key power completely outside the fragile wormhole throat (`triModalWormholeThroatLoad 1000 1000 4 = 4`, `wormholeNetNullDefocusingFlux ≤ 0`). Thermodynamically, that same exterior `M1`/`M2` classical side-channel carries the observer conditioning needed for $Q_{\mathrm{local}}(1) = -k_B T \ln 2 < 0$ at target $A$, while exporting the mandatory Second-Law reset heat $Q_{\mathrm{reset}} \ge 2 k_B T \ln 2$ to the remote observer bath $O$ ($Q_{\mathrm{closed}} \ge +k_B T \ln 2$).
+3. **Dual-Diversity `M1 + M2 + M3` Overdrive & AGC:** Naively summing two simultaneously healthy unit keys (`x_around = 1, x_frac = 1`) overshoots the Cayley peak to contrast `4 / 5`, which is why AGC-normalized `M1 + M2 + M3` (`triModalAgcDualKeyedErEprRxProbability`) is required to hold exact unit contrast while reducing single-channel outage probability to $p_1 p_2 < \min(p_1, p_2)$.
 
 ---
 
