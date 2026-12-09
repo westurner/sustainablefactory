@@ -31,6 +31,7 @@ import Signals.NavierStokes
 import Signals.NonDestructive
 import Signals.NuclearFusion
 import Signals.OAM
+import Signals.PenroseZeldovichQ
 import Signals.Photoelectric
 import Signals.Physlib
 import Signals.Plabic

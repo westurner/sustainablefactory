@@ -9,9 +9,9 @@ description: "Evidence-triaged MyST Markdown paper and 5-phase engineering plan 
 - **Author:** Wes Turner
 - **Audited Chat Provenance:** `data/chats/IQ-Sampling-for-Signal-Phase.md` (lines 10837, 10871–10873, 10912–10997, 11077–11085, 11291, 11959–12006, 14871)
 - **Backing Formal & Numerical Stack:**
-  - **Lean 4:** `Signals.Superradiance` (Penrose / Christodoulou / Zel'dovich–Misner / Braidotti negative induced resistance), `Signals.MultipartiteEntanglement` (`MPE-01`–`MPE-10`), `Signals.NonDestructive` (`DispersiveReadout`, `PhaseFingerprint`), `Signals.MHD`, `Signals.NuclearFusion` (`FCR-01`–`FCR-12`), `Signals.WakefieldReactor` (`WKF-01`–`WKF-08`, `G-SHP-OSID`), `Signals.Pending` (`ProcaMHDHypothesis`, `AppliedFusionBreederPendingBoundary`, `GShpOsidSimulatorsPendingBoundary`, `MultipartiteEntropySiphoningPendingBoundary`)
-  - **Rust / PyO3:** `superradiance.rs`, `multipartite_entanglement.rs`, `fusion_reactor_3d.rs`, `wakefield_reactor.rs`, `nuclear_fusion.rs`, `magnetics_and_metals.rs`
-  - **Python / SymPy:** `sustainablefactory/superradiance.py`, `sustainablefactory/multipartite_entanglement.py`, `sustainablefactory/fusion_reactor_3d.py`, `sustainablefactory/wakefield_reactor.py`
+  - **Lean 4:** `Signals.PenroseZeldovichQ` (`statorUnloadedQ`, `zeldovichInducedResistance`, `statorEffectiveQ`, `statorLoadedQ`, `designEngineeringQ`, `penrose_zeldovich_q_factor_model_identities`), `Signals.Superradiance`, `Signals.MultipartiteEntanglement` (`MPE-01`–`MPE-10`), `Signals.NonDestructive`, `Signals.MHD`, `Signals.NuclearFusion` (`FCR-01`–`FCR-12`), `Signals.WakefieldReactor` (`WKF-01`–`WKF-08`, `G-SHP-OSID`), `Signals.Pending`
+  - **Rust / PyO3:** `penrose_zeldovich_q.rs` (`compute_pz_design_q_factors`, `py_compute_pz_design_q_factors`), `superradiance.rs`, `multipartite_entanglement.rs`, `fusion_reactor_3d.rs`, `wakefield_reactor.rs`, `nuclear_fusion.rs`, `magnetics_and_metals.rs`
+  - **Python / SymPy:** `sustainablefactory/penrose_zeldovich_q.py`, `tests/test_penrose_zeldovich_q.py`, `sustainablefactory/superradiance.py`, `sustainablefactory/multipartite_entanglement.py`, `sustainablefactory/fusion_reactor_3d.py`, `sustainablefactory/wakefield_reactor.py`
 - **Companion Monographs:**
   - [Superradiance, Superabsorption, the Penrose Process, Zel'dovich Amplification, & CW Photonic Applications](grassmannian-superradiance-zeldovich-cw-lasers-paper.md)
   - [Multi-Photon & Multipartite Entanglement on $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Multipartite $\mathrm{ER}=\mathrm{EPR}$ Wormholes, Non-Destructive Dispersive Readout, & Closed-Loop Conditional Landauer Entropy Siphoning](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)
@@ -69,15 +69,45 @@ flowchart TB
 | **`PZ-4` (Wakefield Vortex & ENZ Driver)** | `WakefieldReactorSim3D` + $4.4\text{ fs}$ ENZ optical gating (`QTF-04`) | Extract helical betatron/OAM vortex energy from rotating wakefield plasma channels into Stage 2/Stage 1 collectors | Laser/beam driver wall-plug power (`WKF-06`: $\eta_{\mathrm{wp}} < 1$) | **`PZ-04`:** Honest wall-plug ledger $\eta_{\mathrm{wp}} = \eta_{\mathrm{laser}}\eta_{\mathrm{wake}}\eta_{\mathrm{grid}} < 1$; no over-unity claims |
 | **`PZ-5` (Multipartite Readout & Thermal Control)** | `Signals.NonDestructive` + `Signals.MultipartiteEntanglement` (`MPE-01`–`MPE-10`) | Deploy zero-absorption dispersive phase-lock for $\omega < m\Omega(t)$ + closed-loop conditional Landauer cooling on OAM receiver front-end | Remote observer-bath reset power ($Q_{\mathrm{closed}} \ge +k_B T \ln 2$) | **`PZ-05`:** Mermin/Svetlichny entanglement witness (`MPE-08`), $Q_{\mathrm{parasitic}} < k_B T \ln 2 (2F - 1)$ (`MPE-10`), & 5 gates in `MultipartiteEntropySiphoningPendingBoundary` |
 
+### 3.1 Unified Resonator ($Q_0, Q_{\mathrm{eff}}, Q_L$) & Engineering ($Q_{\mathrm{plasma}}, Q_{\mathrm{eng}}$) $Q$-Factor Model & Design Table
+
+To eliminate any ambiguity between **electromagnetic resonator quality factor** ($Q_0, Q_{\mathrm{eff}}, Q_L$) and **thermodynamic energy gain** ($Q_{\mathrm{plasma}}, Q_{\mathrm{eng}}$), `Signals.PenroseZeldovichQ` (`penrose_zeldovich_q_factor_model_identities`), `penrose_zeldovich_q.rs` (`compute_pz_design_q_factors`, PyO3 `py_compute_pz_design_q_factors`), and `sustainablefactory/penrose_zeldovich_q.py` model both coupled metrics explicitly:
+
+$$
+Q_0 = \frac{\omega L}{R_{\mathrm{loss}}}, \qquad
+R_{\mathrm{ind}} = R_0 \frac{\omega - m\Omega}{\omega}, \qquad
+Q_{\mathrm{eff}} = \frac{\omega L}{R_{\mathrm{loss}} + R_{\mathrm{ind}}} = \frac{Q_0}{1 + R_{\mathrm{ind}}/R_{\mathrm{loss}}}, \qquad
+Q_L = \frac{\omega L}{R_{\mathrm{loss}} + R_{\mathrm{load}}},
+$$
+
+$$
+\Omega_{\mathrm{crit}} = \frac{\omega}{m}\left(1 + \frac{R_{\mathrm{loss}}}{R_0}\right), \qquad
+Q_{\mathrm{eng}} = \eta_{\mathrm{grid}}\,(Q_{\mathrm{plasma}} + 1) - 1.
+$$
+
+- **Sub-threshold Zel'dovich regime** ($-1 < R_{\mathrm{ind}}/R_{\mathrm{loss}} < 0$, e.g. `PZ-1`, `PZ-5`): negative induced resistance strictly amplifies the resonator quality factor ($Q_{\mathrm{eff}} > Q_0$).
+- **Superradiant extraction regime** ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. `PZ-2`, `PZ-3a`, `PZ-3b`, `PZ-4`): rotational energy flows brushlessly into the external load $R_{\mathrm{load}}$ at loaded quality factor $Q_L < Q_0$.
+- **First-Law boundary on $Q_{\mathrm{eng}}$:** Every non-nuclear converter (`PZ-1`, `PZ-2`, `PZ-5`, $Q_{\mathrm{plasma}} = 0$) strictly obeys $Q_{\mathrm{eng}} = \eta_{\mathrm{grid}} - 1 < 0$ (no vacuum energy); net electric gain ($Q_{\mathrm{eng}} > 0$) occurs **only** when nuclear fusion burn ($Q_{\mathrm{plasma}} > 0$) supplies exothermic energy (`PZ-3a`, `PZ-3b`, `PZ-4`).
+
+| Design ID | Architecture | Unloaded $Q_0$ | $R_{\mathrm{ind}} / R_{\mathrm{loss}}$ | $Q_{\mathrm{eff}}$ (Boost) or $Q_L$ (Loaded) | Operating Regime | $Q_{\mathrm{plasma}}$ | Effective $\eta_{\mathrm{grid}}$ | Engineering Gain $Q_{\mathrm{eng}}$ |
+|---|---|---|---|---|---|---|---|---|
+| **`PZ-1`** | Benchtop Spinning Conductor + Helical OAM Coil (`50 Hz`, `m=2`) | $125.66$ | $-0.480$ | $Q_{\mathrm{eff}} = 241.66$ ($1.92\times$) | Sub-threshold $Q$-boost (passive) | $0.0$ | $80.00\%$ | **$-0.2000$** ($< 0$, motor-driven) |
+| **`PZ-2`** | Closed-Loop Ionized Helical Argon MHD + 3D Halbach (`5 kHz`) | $418.88$ | $-1.667$ | $Q_L = 157.08$ | Superradiant MHD extraction | $0.0$ | $65.00\%$ | **$-0.3500$** ($< 0$, thermal-driven) |
+| **`PZ-3a`** | 3D FRC Fusion (`D-T`) + Helical OAM $n=2$ Damper (`50 kHz`) | $3{,}926.99$ | $-2.000$ | $Q_L = 1{,}122.00$ | Superradiant $n=2$ damping + Stage-1 power | $10.0$ | $86.35\%$ | **$+8.4985$** (net electric) |
+| **`PZ-3b`** | 3D FRC Fusion (Non-Thermal `p-B11`) + Helical OAM (`80 kHz`) | $6{,}031.86$ | $-2.450$ | $Q_L = 1{,}723.39$ | Superradiant extraction + 86.35% split-bus | $2.5$ | $86.35\%$ | **$+2.0223$** (net electric) |
+| **`PZ-4`** | 3D Wakefield Vortex (`p-B11`) + $4.4\text{ fs}$ ENZ Driver (`1 MHz`) | $3{,}926.99$ | $-1.125$ | $Q_L = 1{,}570.80$ | Superradiant vortex + honest $\eta_{\mathrm{drv}}=0.40$ | $2.5$ | $34.54\%$ | **$+0.2089$** (net electric) |
+| **`PZ-5`** | NV-Diamond $9.36\text{ GHz}$ Superradiant OAM Receiver (`Wu 2026`) | $40{,}000.01$ | $-0.060$ | $Q_{\mathrm{eff}} = 42{,}534.46$ ($1.06\times$) | Sub-threshold dispersive phase-lock sensor | $0.0$ | $50.00\%$ | **$-0.5000$** ($< 0$, sensor receiver) |
+
 ---
 
 ## 4. Named Check Figures & Reproducible Verification Commands
 
-All underlying conservation laws, Penrose/Zel'dovich bounds, multipartite entanglement criteria, and 3D reactor models are already machine-checked across our repository:
+All underlying conservation laws, $Q$-factor bounds, Penrose/Zel'dovich thresholds, multipartite entanglement criteria, and 3D reactor models are machine-checked across our repository:
 
 ```bash
-# 1. Lean 4 proofs (Penrose/Zel'dovich, MPE-01..MPE-10, 3D FRC/Wakefield, MHD, Pending boundaries)
+# 1. Lean 4 proofs (Q-factor model, Penrose/Zel'dovich, MPE-01..MPE-10, 3D FRC/Wakefield, MHD, Pending)
 cd src/signals && lake build \
+  Signals.PenroseZeldovichQ \
   Signals.Superradiance \
   Signals.MultipartiteEntanglement \
   Signals.MHD \
@@ -86,6 +116,7 @@ cd src/signals && lake build \
   Signals.Pending
 
 # 2. Rust unit tests & PyO3 bindings check
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml penrose_zeldovich_q
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml superradiance
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml multipartite_entanglement
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml fusion_reactor_3d
@@ -93,7 +124,7 @@ cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml wakefield_re
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --features python
 
 # 3. Python / SymPy + 45-digit mpmath verification
-pytest -q tests/test_superradiance.py tests/test_multipartite_entanglement.py tests/test_fusion_reactor_3d.py tests/test_wakefield_reactor.py
+pytest -q tests/test_penrose_zeldovich_q.py tests/test_superradiance.py tests/test_multipartite_entanglement.py tests/test_fusion_reactor_3d.py tests/test_wakefield_reactor.py
 ```
 
 ---

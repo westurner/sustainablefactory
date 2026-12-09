@@ -23,6 +23,7 @@ pub mod multipartite_entanglement;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
+pub mod penrose_zeldovich_q;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
@@ -3323,6 +3324,27 @@ fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_compute_pz_design_q_factors<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    let rows = penrose_zeldovich_q::compute_pz_design_q_factors();
+    let list = PyList::empty(py);
+    for r in rows {
+        let d = PyDict::new(py);
+        d.set_item("design_id", r.design_id)?;
+        d.set_item("design_name", r.design_name)?;
+        d.set_item("q0_unloaded", r.q0_unloaded)?;
+        d.set_item("rind_over_rloss", r.rind_over_rloss)?;
+        d.set_item("q_eff_or_loaded", r.q_eff_or_loaded)?;
+        d.set_item("superradiant_active", r.superradiant_active)?;
+        d.set_item("q_plasma", r.q_plasma)?;
+        d.set_item("eta_grid", r.eta_grid)?;
+        d.set_item("q_engineering", r.q_engineering)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3486,6 +3508,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_multipartite_entanglement_and_entropy_siphoning, m)?)?;
+    m.add_function(wrap_pyfunction!(py_compute_pz_design_q_factors, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
