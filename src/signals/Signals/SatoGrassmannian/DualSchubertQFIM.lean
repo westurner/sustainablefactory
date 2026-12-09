@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
@@ -16,10 +17,17 @@ noncomputable def fubiniStudy (p v : Plucker6) : ℝ :=
 noncomputable def qfim (p v : Plucker6) : ℝ :=
   4 * fubiniStudy p v
 
+/-- Exact identity $F(p, v) = 4\,g_{\mathrm{FS}}(p, v)$ on $\mathbb{C}^6$. -/
+@[blueprint "thm:signals-sato-qfim-eq-four-fubini-study"
+  (title := "QFIM equals four times the Fubini-Study Kähler metric on Plücker space")
+  (statement := /-- Certifies $F(p, v) = 4\,g_{\mathrm{FS}}(p, v)$ identically on $\mathbb{C}^6$. -/)]
 theorem qfim_eq_four_fubiniStudy (p v : Plucker6) :
     qfim p v = 4 * fubiniStudy p v := rfl
 
 /-- Non-negativity of `g_FS` and `QFIM` on unit Plücker vectors via Cauchy–Schwarz. -/
+@[blueprint "thm:signals-sato-fubini-study-nonneg"
+  (title := "Non-negativity of the Fubini-Study metric on unit Plücker spinors")
+  (statement := /-- Certifies $0 \le g_{\mathrm{FS}}(p, v)$ for every unit Plücker vector $\|p\| = 1$. -/)]
 theorem fubiniStudy_nonneg {p : Plucker6} (hp : ‖p‖ = 1) (v : Plucker6) :
     0 ≤ fubiniStudy p v := by
   unfold fubiniStudy
@@ -31,6 +39,9 @@ theorem fubiniStudy_nonneg {p : Plucker6} (hp : ‖p‖ = 1) (v : Plucker6) :
 For `Ψ = √ρ · p̂` (`ρ > 0`, `‖p̂‖ = 1`) with derivative `dΨ = (dρ / (2√ρ)) p̂ + √ρ dp̂`
 and unit-norm tangent condition `Re ⟪p̂, dp̂⟫ = 0`:
 `‖dΨ‖² = ρ (Im ⟪p̂, dp̂⟫)² + (dρ)² / (4 ρ) + ρ · (QFIM(p̂, dp̂) / 4)`. -/
+@[blueprint "thm:signals-sato-three-channel-plucker-madelung-qfim"
+  (title := "Three-Channel Plücker-Madelung-QFIM kinetic decomposition")
+  (statement := /-- Orthogonally splits $\|d\Psi\|^2 = \rho(\operatorname{Im}\langle\hat{p},d\hat{p}\rangle)^2 + (d\rho)^2/(4\rho) + \rho\,F(\hat{p},d\hat{p})/4$. -/)]
 theorem three_channel_plucker_madelung_qfim
     {ρ dρ : ℝ} (hρ : 0 < ρ) {p dp : Plucker6}
     (hp : ‖p‖ = 1) (htang : (⟪p, dp⟫_ℂ).re = 0) :
@@ -89,6 +100,9 @@ theorem three_channel_plucker_madelung_qfim
 /-- **Theorem 4.2 (Dual-Schubert `Gr_ℂ(2, 4) × Gr_ℂ(2, 4)∨` Six-Channel Identity):**
 Summing primal (`Ψ₊`) and dual (`Ψ₋`) Plücker spinors splits total kinetic energy
 orthogonally into primal + dual hydrodynamic, Fisher, and QFIM channels. -/
+@[blueprint "thm:signals-sato-dual-schubert-six-channel"
+  (title := "Six-Channel Dual-Schubert QFIM decomposition on Gr_C(2,4) x Gr_C(2,4)^v")
+  (statement := /-- Splits $\|d\Psi_1\|^2 + \|d\Psi_2\|^2$ orthogonally into 2 Phase + 2 Fisher/Osmotic + 2 QFIM channels. -/)]
 theorem dual_schubert_six_channel_decomposition
     {ρ₁ dρ₁ ρ₂ dρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂)
     {p₁ dp₁ p₂ dp₂ : Plucker6}
@@ -109,6 +123,9 @@ theorem dual_schubert_six_channel_decomposition
 Summing three non-dual Plücker spinors `(Ψ₁, Ψ₂, Ψ₃)` (e.g., fuel ions + electrons + fusion `α`-ash
 in `FusionReactorSim3D`, or laser driver + plasma sheath + witness bunch in `WakefieldReactorSim3D`)
 splits total kinetic energy orthogonally into 3 Phase + 3 Fisher/Osmotic + 3 Projective QFIM channels. -/
+@[blueprint "thm:signals-sato-triple-schubert-nine-channel"
+  (title := "Nine-Channel Triple-Schubert QFIM decomposition for three non-dual sectors")
+  (statement := /-- Splits $\|d\Psi_1\|^2 + \|d\Psi_2\|^2 + \|d\Psi_3\|^2$ orthogonally into 3 Phase + 3 Fisher/Osmotic + 3 QFIM channels. -/)]
 theorem triple_schubert_nine_channel_decomposition
     {ρ₁ dρ₁ ρ₂ dρ₂ ρ₃ dρ₃ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂) (hρ₃ : 0 < ρ₃)
     {p₁ dp₁ p₂ dp₂ p₃ dp₃ : Plucker6}
@@ -131,6 +148,9 @@ theorem triple_schubert_nine_channel_decomposition
 For any finite number of sectors `m : ℕ` (covering 3, 6, 9, 12, and arbitrary $3m$-channel
 Grassmannian / Flag-Bundle decompositions), summing the kinetic norms of `m` unit-tangent
 Plücker spinors splits orthogonally into `m` Phase + `m` Fisher/Osmotic + `m` Projective QFIM channels. -/
+@[blueprint "thm:signals-sato-multi-sector-three-m-channel"
+  (title := "Universal m-sector (3m-channel) Plücker-Madelung-QFIM decomposition")
+  (statement := /-- For arbitrary $m \in \mathbb{N}$, splits $\sum_{a=1}^m \|d\Psi_a\|^2$ orthogonally into $m$ Phase + $m$ Fisher/Osmotic + $m$ QFIM channels. -/)]
 theorem multi_sector_three_m_channel_qfim_decomposition {m : ℕ}
     (ρ dρ : Fin m → ℝ) (hρ : ∀ a, 0 < ρ a)
     (p dp : Fin m → Plucker6)
@@ -156,6 +176,9 @@ embedded into `Plucker6` (`κ_± = √(2m(|E_kin| ∓ ℏ J₀)) / ℏ`, `κ̄ =
 3. Channel 3 (projective QFIM speed²) equals `(ℏ/m)² (δκ)² / cosh²(2 δκ x) > 0` (`F_{xx}(0) = 4 δκ²`).
 4. Total effective speed² obeys `v_eff²(x) = (2/m)(|E_kin| - ℏ J₀ tanh(2 δκ x))`,
    yielding `v_eff²(0) = 2 |E_kin| / m` identically at injection `x = 0`. -/
+@[blueprint "thm:signals-sato-sharoglazova-klaers-evanescent-speed"
+  (title := "Exact Sharoglazova-Klaers coupled-waveguide evanescent speed law from Three-Channel QFIM")
+  (statement := /-- Certifies $v_{\mathrm{Bohm}}^2 = 0$, $g_{\mathrm{FS}}(x) = \delta\kappa^2 / \cosh^2(2\delta\kappa x)$, and exact evanescent speed $v_{\mathrm{eff}}^2(x) = \frac{2}{m}(|E_{\mathrm{kin}}| - \hbar J_0\tanh(2\delta\kappa x))$. -/)]
 theorem sharoglazova_klaers_evanescent_speed_law
     {ℏ m E_abs J₀ κ_plus κ_minus : ℝ} (hℏ : 0 < ℏ) (hm : 0 < m)
     (hkp : κ_plus ^ 2 = 2 * m * (E_abs - ℏ * J₀) / ℏ ^ 2)

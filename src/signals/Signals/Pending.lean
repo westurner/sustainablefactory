@@ -12374,6 +12374,9 @@ theorem applied_fusion_breeder_pending_bounds
 
 /-- Falsifiability of `AppliedFusionBreederPendingBoundary`: refuting any single one of the
 eight experimental, neutronics, or materials gates rules out `allFusionBreederGatesClosed`. -/
+@[blueprint "thm:pending-applied-fusion-breeder-falsifiable"
+  (title := "Falsifiability of AppliedFusionBreederPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{AppliedFusionBreederPendingBoundary} rules out closure. -/)]
 theorem AppliedFusionBreederPendingBoundary.not_allFusionBreederGatesClosed_of_any_refuted
     (b : AppliedFusionBreederPendingBoundary)
     (h_refuted : ¬ b.frcConfinementAndStabilityMeasured ∨
@@ -12441,6 +12444,9 @@ def MagneticsAndMetalsPendingBoundary.allMagneticsMetalsGatesClosed
     b.fusionPowerElectronicsVerified
 
 /-- Falsifiability of `MagneticsAndMetalsPendingBoundary`. -/
+@[blueprint "thm:pending-magnetics-and-metals-falsifiable"
+  (title := "Falsifiability of MagneticsAndMetalsPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{MagneticsAndMetalsPendingBoundary} rules out closure. -/)]
 theorem MagneticsAndMetalsPendingBoundary.not_allGatesClosed_of_any_refuted
     (b : MagneticsAndMetalsPendingBoundary)
     (h_refuted : ¬ b.carbothermicKineticsMeasured ∨
@@ -12506,6 +12512,9 @@ def InductionWeldingCarbonLoadingPendingBoundary.allInductionWeldingGatesClosed
 
 /-- Falsifiability of `InductionWeldingCarbonLoadingPendingBoundary`: refuting any single
 experimental gate rules out `allInductionWeldingGatesClosed`. -/
+@[blueprint "thm:pending-induction-welding-carbon-loading-falsifiable"
+  (title := "Falsifiability of InductionWeldingCarbonLoadingPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{InductionWeldingCarbonLoadingPendingBoundary} rules out closure. -/)]
 theorem InductionWeldingCarbonLoadingPendingBoundary.not_allGatesClosed_of_any_refuted
     (b : InductionWeldingCarbonLoadingPendingBoundary)
     (h_refuted : ¬ b.percolationConductivityMeasured ∨
@@ -12551,6 +12560,9 @@ def GShpOsidSimulatorsPendingBoundary.allGShpOsidGatesClosed
 
 /-- Falsifiability of `GShpOsidSimulatorsPendingBoundary`: refuting any single gate
 rules out `allGShpOsidGatesClosed`. -/
+@[blueprint "thm:pending-g-shp-osid-simulators-falsifiable"
+  (title := "Falsifiability of GShpOsidSimulatorsPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{GShpOsidSimulatorsPendingBoundary} rules out closure. -/)]
 theorem GShpOsidSimulatorsPendingBoundary.not_allGatesClosed_of_any_refuted
     (b : GShpOsidSimulatorsPendingBoundary)
     (h_refuted : ¬ b.externalPicAndNeutronicsBenchmarked ∨
@@ -12596,6 +12608,9 @@ def MultipartiteEntropySiphoningPendingBoundary.allMultipartiteGatesClosed
 
 /-- Falsifiability of `MultipartiteEntropySiphoningPendingBoundary`: refuting any single gate
 rules out `allMultipartiteGatesClosed`. -/
+@[blueprint "thm:pending-multipartite-entropy-siphoning-falsifiable"
+  (title := "Falsifiability of MultipartiteEntropySiphoningPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{MultipartiteEntropySiphoningPendingBoundary} rules out closure. -/)]
 theorem MultipartiteEntropySiphoningPendingBoundary.not_allGatesClosed_of_any_refuted
     (b : MultipartiteEntropySiphoningPendingBoundary)
     (h_refuted : ¬ b.multiphotonFidelityAndBlockadeMeasured ∨
@@ -12640,6 +12655,9 @@ def PenroseZeldovichEnergyPendingBoundary.allPzGatesClosed
 
 /-- Falsifiability of `PenroseZeldovichEnergyPendingBoundary`: refuting any single gate
 rules out `allPzGatesClosed`. -/
+@[blueprint "thm:pending-penrose-zeldovich-energy-falsifiable"
+  (title := "Falsifiability of PenroseZeldovichEnergyPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{PenroseZeldovichEnergyPendingBoundary} rules out closure. -/)]
 theorem PenroseZeldovichEnergyPendingBoundary.not_allGatesClosed_of_any_refuted
     (b : PenroseZeldovichEnergyPendingBoundary)
     (h_refuted : ¬ b.benchtopZeldovichNegativeResistanceVerified ∨
