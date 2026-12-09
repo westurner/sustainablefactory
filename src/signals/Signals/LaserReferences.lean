@@ -1,3 +1,4 @@
+import Architect
 import Signals.LaserProcesses
 
 namespace Signals.Pending
@@ -734,6 +735,7 @@ def supplementalLaserMatterReferences : List LaserScholarlyReference :=
     laserReferenceAlmanakly2025ChiralInterconnect,
     laserReferenceLapointe2017DualBeamProcessing ]
 
+@[blueprint "lem:laserreferences-supplementallasermatterreferences-count" (title := "laserreferences: supplementalLaserMatterReferences_count")]
 lemma supplementalLaserMatterReferences_count :
   supplementalLaserMatterReferences.length = 19 := by
   rfl
@@ -755,6 +757,7 @@ def attachedLaserScholarlyReferences : List LaserScholarlyReference :=
     laserReferenceMikki2021 ]
 
 /-- Duplicate BibTeX records are intentionally merged into one work record. -/
+@[blueprint "lem:laserreferences-attachedlaserscholarlyreferences-count" (title := "laserreferences: attachedLaserScholarlyReferences_count")]
 lemma attachedLaserScholarlyReferences_count :
     attachedLaserScholarlyReferences.length = 13 := by
   rfl
@@ -762,6 +765,7 @@ lemma attachedLaserScholarlyReferences_count :
 /-- Four attached works have verified local PDF artifacts in `data/papers`; the
 remaining works retain a DOI/repository source but were access-limited during
 the acquisition pass. -/
+@[blueprint "lem:laserreferences-attachedlaserscholarlyreferences-local-pdf-count" (title := "laserreferences: attachedLaserScholarlyReferences_local_pdf_count")]
 lemma attachedLaserScholarlyReferences_local_pdf_count :
     (attachedLaserScholarlyReferences.filter (fun reference =>
       reference.localArtifactStatus = LaserReferenceArtifactStatus.localPdf)).length = 4 := by
@@ -769,6 +773,7 @@ lemma attachedLaserScholarlyReferences_local_pdf_count :
 
 /-- No attached source demonstrates both a Proca field and CW holographic
 carbon synthesis in polymer or lignin. -/
+@[blueprint "lem:laserreferences-attachedlaserscholarlyreferences-claim-boundary" (title := "laserreferences: attachedLaserScholarlyReferences_claim_boundary")]
 lemma attachedLaserScholarlyReferences_claim_boundary :
     ∀ reference ∈ attachedLaserScholarlyReferences,
       reference.cwHolographicCarbonSynthesisStatus ≠
@@ -780,6 +785,7 @@ lemma attachedLaserScholarlyReferences_claim_boundary :
 
 /-- No attached source demonstrates a Proca field or CW holographic carbon
 synthesis in polymer or lignin. -/
+@[blueprint "lem:laserreferences-attachedlaserscholarlyreferences-no-proca-or-cw-holography" (title := "laserreferences: attachedLaserScholarlyReferences_no_Proca_or_CW_holography")]
 lemma attachedLaserScholarlyReferences_no_Proca_or_CW_holography :
     ∀ reference ∈ attachedLaserScholarlyReferences,
       reference.procaFieldStatus ≠ LaserReferenceClaimStatus.demonstrated ∧

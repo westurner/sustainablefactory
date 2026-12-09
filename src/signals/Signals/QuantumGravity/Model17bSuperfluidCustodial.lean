@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
@@ -36,6 +37,7 @@ def superfluidEigenSpeedSqMinus (c1Sq c2Sq g : ℝ) : ℝ :=
 
 /-- **Exact `ℤ₂`-Symmetric Eigen-Speed Splitting:**
 When `c₁² = c₂² = c₀²`, the branch splitting equals `2 |g|` identically. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-z2-symmetric-coupling-splitting-exact" (title := "quantumgravity-model17bsuperfluidcustodial: z2_symmetric_coupling_splitting_exact")]
 theorem z2_symmetric_coupling_splitting_exact (c0Sq g : ℝ) :
     superfluidEigenSpeedSqPlus c0Sq c0Sq g - superfluidEigenSpeedSqMinus c0Sq c0Sq g =
       2 * |g| := by
@@ -46,6 +48,7 @@ theorem z2_symmetric_coupling_splitting_exact (c0Sq g : ℝ) :
 
 /-- **Exact `ℤ₂` + Zero-Mixing Light-Cone Locking:**
 When `c₁² = c₂² = c₀²` and `g = 0`, both acoustic branches lock to `c₀²` identically. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-z2-two-component-eigen-speeds-locked" (title := "quantumgravity-model17bsuperfluidcustodial: z2_two_component_eigen_speeds_locked")]
 theorem z2_two_component_eigen_speeds_locked (c0Sq : ℝ) :
     superfluidEigenSpeedSqPlus c0Sq c0Sq 0 = c0Sq ∧
       superfluidEigenSpeedSqMinus c0Sq c0Sq 0 = c0Sq := by
@@ -57,6 +60,7 @@ theorem z2_two_component_eigen_speeds_locked (c0Sq : ℝ) :
 /-- **Microphysical Coupling Tolerance (`Model 17b`):**
 Bounding the relative squared-speed splitting `(c_+² - c_-²) / c₀² ≤ 6 × 10⁻¹⁵`
 forces `|g| / c₀² ≤ 3 × 10⁻¹⁵`. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-z2-coupling-tolerance-of-gw170817" (title := "quantumgravity-model17bsuperfluidcustodial: z2_coupling_tolerance_of_gw170817")]
 theorem z2_coupling_tolerance_of_gw170817 {c0Sq g : ℝ} (_hc0 : 0 < c0Sq)
     (hBound : (superfluidEigenSpeedSqPlus c0Sq c0Sq g -
       superfluidEigenSpeedSqMinus c0Sq c0Sq g) / c0Sq ≤ 6e-15) :
@@ -69,6 +73,7 @@ theorem z2_coupling_tolerance_of_gw170817 {c0Sq g : ℝ} (_hc0 : 0 < c0Sq)
 For arbitrary `c₁², c₂², g`, the eigen-speed splitting `c_+² - c_-²` is bounded below
 simultaneously by both `|c₁² - c₂²|` and `2 |g|`; detuning and velocity mixing can
 never cancel each other. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-general-two-component-splitting-ge-both" (title := "quantumgravity-model17bsuperfluidcustodial: general_two_component_splitting_ge_both")]
 theorem general_two_component_splitting_ge_both (c1Sq c2Sq g : ℝ) :
     |c1Sq - c2Sq| ≤ superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g ∧
       2 * |g| ≤ superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g := by
@@ -97,6 +102,7 @@ def livDispersionSq (c0 kUV eta1 eta2 k : ℝ) : ℝ :=
 
 /-- **Spatial Parity Kills Linear LIV (`η₁ = 0`):**
 If `ω²(-k) = ω²(k)` for all `k` with `k_UV ≠ 0`, then `η₁ = 0` identically. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-parity-invariance-kills-linear-liv" (title := "quantumgravity-model17bsuperfluidcustodial: parity_invariance_kills_linear_liv")]
 theorem parity_invariance_kills_linear_liv {c0 kUV eta1 eta2 : ℝ} (hk : kUV ≠ 0)
     (hParity : ∀ k : ℝ, livDispersionSq c0 kUV eta1 eta2 (-k) =
       livDispersionSq c0 kUV eta1 eta2 k) :

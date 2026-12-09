@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -48,6 +49,7 @@ variable {ι₁ ι₂ : Type*} {E F : Type u}
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
 /-- Every bounded operator with finite-dimensional range is Hilbert–Schmidt. -/
+@[blueprint "the:satograssmannian-determinantbundle-ishs-of-finitedimensional-range" (title := "satograssmannian-determinantbundle: isHS_of_finiteDimensional_range")]
 theorem isHS_of_finiteDimensional_range (eE : HilbertBasis ι₁ ℂ E) (T : E →L[ℂ] F)
     [FiniteDimensional ℂ (LinearMap.range T.toLinearMap)] :
     IsHS eE T := by
@@ -87,6 +89,7 @@ theorem isHS_of_finiteDimensional_range (eE : HilbertBasis ι₁ ℂ E) (T : E �
 omit [CompleteSpace E] in
 /-- **Theorem 1.1 (`ℐ₂ ⊆ 𝒦`):** Every Hilbert–Schmidt operator is compact, proved by
 operator-norm approximation with finite-rank partial sums via AM–GM. -/
+@[blueprint "the:satograssmannian-determinantbundle-ishs-iscompactoperator" (title := "satograssmannian-determinantbundle: IsHS.isCompactOperator")]
 theorem IsHS.isCompactOperator {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F}
     (hT : IsHS eE T) :
     IsCompactOperator (T : E → F) := by
@@ -207,6 +210,7 @@ theorem IsHS.isCompactOperator {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] 
 /-- **Theorem 1.2 (Finite-Rank Invertible Perturbation of Index-0 Fredholm Operators):**
 Every index-0 Fredholm operator `T : E →L[ℂ] F` between complex Hilbert spaces differs from
 a topological linear isomorphism `e : E ≃L[ℂ] F` by a finite-rank bounded operator. -/
+@[blueprint "the:satograssmannian-determinantbundle-exists-equiv-sub-finiterank-of-index-zero" (title := "satograssmannian-determinantbundle: exists_equiv_sub_finiteRank_of_index_zero")]
 theorem exists_equiv_sub_finiteRank_of_index_zero {T : E →L[ℂ] F}
     (hFred : IsFredholm T) (hIdx : fredholmIndex T = 0) :
     ∃ e : E ≃L[ℂ] F, FiniteDimensional ℂ (LinearMap.range (T - (e : E →L[ℂ] F)).toLinearMap) := by
@@ -307,6 +311,7 @@ noncomputable def TraceClassIdeal (P : PolarizedHilbertSpace ℂ H)
       IsHS (polarizedBasis P eP eM) A ∧ IsHS eP B ∧ T = A.comp B }
 
 /-- Left-ideal closure of `TraceClassIdeal`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-comp-left" (title := "satograssmannian-determinantbundle: TraceClassIdeal.comp_left")]
 theorem TraceClassIdeal.comp_left {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (L : P.HPlus →L[ℂ] P.HPlus) {T : P.HPlus →L[ℂ] P.HPlus} (hT : T ∈ TraceClassIdeal P eP eM) :
@@ -322,6 +327,7 @@ theorem TraceClassIdeal.comp_left {P : PolarizedHilbertSpace ℂ H}
     rw [ContinuousLinearMap.comp_smul]; exact Submodule.smul_mem _ c hX
 
 /-- Right-ideal closure of `TraceClassIdeal`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-comp-right" (title := "satograssmannian-determinantbundle: TraceClassIdeal.comp_right")]
 theorem TraceClassIdeal.comp_right {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {T : P.HPlus →L[ℂ] P.HPlus} (hT : T ∈ TraceClassIdeal P eP eM) (R : P.HPlus →L[ℂ] P.HPlus) :
@@ -339,6 +345,7 @@ theorem TraceClassIdeal.comp_right {P : PolarizedHilbertSpace ℂ H}
 
 /-- Every product `X ∘ Y` of cross-polarization Hilbert–Schmidt blocks (`H₋ → H₊` and `H₊ → H₋`)
 belongs to `TraceClassIdeal`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-of-hs-cross" (title := "satograssmannian-determinantbundle: TraceClassIdeal.of_hs_cross")]
 theorem TraceClassIdeal.of_hs_cross {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {X : P.HMinus →L[ℂ] P.HPlus} {Y : P.HPlus →L[ℂ] P.HMinus}
@@ -368,6 +375,7 @@ theorem TraceClassIdeal.of_hs_cross {P : PolarizedHilbertSpace ℂ H}
   exact Submodule.subset_span ⟨A, B, hA, hB, hEq⟩
 
 /-- Every product `X ∘ Y` of Hilbert–Schmidt endomorphisms of `H₊` belongs to `TraceClassIdeal`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-of-hs-end" (title := "satograssmannian-determinantbundle: TraceClassIdeal.of_hs_end")]
 theorem TraceClassIdeal.of_hs_end {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {X Y : P.HPlus →L[ℂ] P.HPlus} (hX : IsHS eP X) (hY : IsHS eP Y) :
@@ -396,6 +404,7 @@ theorem TraceClassIdeal.of_hs_end {P : PolarizedHilbertSpace ℂ H}
   exact Submodule.subset_span ⟨A, B, hA, hB, hEq⟩
 
 /-- Every finite-rank operator on `H₊` belongs to `TraceClassIdeal`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-of-finitedimensional-range" (title := "satograssmannian-determinantbundle: TraceClassIdeal.of_finiteDimensional_range")]
 theorem TraceClassIdeal.of_finiteDimensional_range {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (T : P.HPlus →L[ℂ] P.HPlus) [FiniteDimensional ℂ (LinearMap.range T.toLinearMap)] :
@@ -418,6 +427,7 @@ theorem TraceClassIdeal.of_finiteDimensional_range {P : PolarizedHilbertSpace �
     (isHS_of_finiteDimensional_range eP T)
 
 /-- Every trace-class operator on `H₊` is compact (`ℐ₁ ⊆ 𝒦`). -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassideal-iscompactoperator" (title := "satograssmannian-determinantbundle: TraceClassIdeal.isCompactOperator")]
 theorem TraceClassIdeal.isCompactOperator {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {T : P.HPlus →L[ℂ] P.HPlus} (hT : T ∈ TraceClassIdeal P eP eM) :
@@ -469,6 +479,7 @@ noncomputable def TraceClassGroup (P : PolarizedHilbertSpace ℂ H)
     exact Submodule.neg_mem _ (TraceClassIdeal.comp_left _ ht)
 
 /-- Conjugation by any `q ∈ GL(H₊)` preserves both `1 + ℐ₁` and `𝒯(H₊)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-traceclassmonoid-conj" (title := "satograssmannian-determinantbundle: traceClassMonoid_conj")]
 theorem traceClassMonoid_conj (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     (q : P.HPlus ≃L[ℂ] P.HPlus) {A : P.HPlus →L[ℂ] P.HPlus} (hA : A ∈ TraceClassMonoid P eP eM) :
@@ -483,6 +494,7 @@ theorem traceClassMonoid_conj (P : PolarizedHilbertSpace ℂ H)
   rw [hsplit]
   exact TraceClassIdeal.comp_right (TraceClassIdeal.comp_left _ hA) _
 
+@[blueprint "the:satograssmannian-determinantbundle-traceclassgroup-conj" (title := "satograssmannian-determinantbundle: traceClassGroup_conj")]
 theorem traceClassGroup_conj (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     (q : P.HPlus ≃L[ℂ] P.HPlus) {t : P.HPlus ≃L[ℂ] P.HPlus} (ht : t ∈ TraceClassGroup P eP eM) :
@@ -494,6 +506,7 @@ noncomputable def rankOneScale (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (i₀ : ιP) (c : ℂ) : P.HPlus →L[ℂ] P.HPlus :=
   ContinuousLinearMap.id ℂ P.HPlus + (c - 1) • (innerSL ℂ (eP i₀)).smulRight (eP i₀)
 
+@[blueprint "lem:satograssmannian-determinantbundle-rankonescale-mem-monoid" (title := "satograssmannian-determinantbundle: rankOneScale_mem_monoid")]
 lemma rankOneScale_mem_monoid (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) (i₀ : ιP) (c : ℂ) :
     rankOneScale P eP i₀ c ∈ TraceClassMonoid P eP eM := by
@@ -513,6 +526,7 @@ lemma rankOneScale_mem_monoid (P : PolarizedHilbertSpace ℂ H)
     FiniteDimensional.of_injective (Submodule.inclusion hle) (Submodule.inclusion_injective hle)
   exact TraceClassIdeal.of_finiteDimensional_range F
 
+@[blueprint "lem:satograssmannian-determinantbundle-rankonescale-mul" (title := "satograssmannian-determinantbundle: rankOneScale_mul")]
 lemma rankOneScale_mul (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (i₀ : ιP) (c₁ c₂ : ℂ) :
     rankOneScale P eP i₀ c₁ * rankOneScale P eP i₀ c₂ = rankOneScale P eP i₀ (c₁ * c₂) := by
@@ -526,6 +540,7 @@ lemma rankOneScale_mul (P : PolarizedHilbertSpace ℂ H)
   rw [add_assoc, ← add_smul]
   congr 2; ring
 
+@[blueprint "lem:satograssmannian-determinantbundle-rankonescale-one" (title := "satograssmannian-determinantbundle: rankOneScale_one")]
 lemma rankOneScale_one (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (i₀ : ιP) :
     rankOneScale P eP i₀ 1 = ContinuousLinearMap.id ℂ P.HPlus := by
@@ -577,6 +592,7 @@ noncomputable def detFrUnits (P : PolarizedHilbertSpace ℂ H)
     exact (FredholmDetTheory.detFr (P := P) (eP := eP) (eM := eM)).map_mul
       ⟨(t₁.1 : P.HPlus →L[ℂ] P.HPlus), t₁.2⟩ ⟨(t₂.1 : P.HPlus →L[ℂ] P.HPlus), t₂.2⟩
 
+@[blueprint "lem:satograssmannian-determinantbundle-detfrunits-conj" (title := "satograssmannian-determinantbundle: detFrUnits_conj")]
 lemma detFrUnits_conj (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] (q : P.HPlus ≃L[ℂ] P.HPlus) (t : TraceClassGroup P eP eM) :
@@ -585,6 +601,7 @@ lemma detFrUnits_conj (P : PolarizedHilbertSpace ℂ H)
   apply Units.ext
   exact FredholmDetTheory.detFr_conj q ⟨(t.1 : P.HPlus →L[ℂ] P.HPlus), t.2⟩
 
+@[blueprint "lem:satograssmannian-determinantbundle-detfrunits-rankone" (title := "satograssmannian-determinantbundle: detFrUnits_rankOne")]
 lemma detFrUnits_rankOne (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] (i₀ : ιP) (c : ℂˣ) :
@@ -711,6 +728,7 @@ noncomputable def PreCentralExt (P : PolarizedHilbertSpace ℂ H)
     have ht2 := TraceClassIdeal.of_hs_cross hginv.1 g.2.2
     exact Submodule.sub_mem _ ht1 ht2
 
+@[blueprint "lem:satograssmannian-determinantbundle-mem-traceclassgroup-of-fst-eq-one" (title := "satograssmannian-determinantbundle: mem_traceClassGroup_of_fst_eq_one")]
 lemma mem_traceClassGroup_of_fst_eq_one {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {p : PreCentralExt P eP eM} (h1 : p.1.1 = 1) :
@@ -816,6 +834,7 @@ noncomputable def centralIncl (P : PolarizedHilbertSpace ℂ H)
         detFrUnits_rankOne, inv_mul_cancel] }
 
 /-- Any `t ∈ 𝒯(H₊)` represents `centralIncl (detFrUnits t)` in `GL̂_(2)⁰(H)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-centralincl-detfrunits" (title := "satograssmannian-determinantbundle: centralIncl_detFrUnits")]
 theorem centralIncl_detFrUnits (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] [Nonempty ιP] (t : TraceClassGroup P eP eM) :
@@ -833,6 +852,7 @@ theorem centralIncl_detFrUnits (P : PolarizedHilbertSpace ℂ H)
   rw [heq, map_mul, map_inv, detFrUnits_rankOne, inv_mul_cancel]
 
 /-- **Theorem 3.1 (Injectivity of `ι : ℂˣ ↪ GL̂_(2)⁰(H)`):** -/
+@[blueprint "the:satograssmannian-determinantbundle-centralincl-injective" (title := "satograssmannian-determinantbundle: centralIncl_injective")]
 theorem centralIncl_injective (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] [Nonempty ιP] :
@@ -851,6 +871,7 @@ theorem centralIncl_injective (P : PolarizedHilbertSpace ℂ H)
   simpa using congrArg Inv.inv hd
 
 /-- **Theorem 3.2 (Centrality):** `ι(ℂˣ) ≤ Z(GL̂_(2)⁰(H))`. -/
+@[blueprint "the:satograssmannian-determinantbundle-centralincl-mem-center" (title := "satograssmannian-determinantbundle: centralIncl_mem_center")]
 theorem centralIncl_mem_center (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] [Nonempty ιP] (c : ℂˣ) :
@@ -878,6 +899,7 @@ theorem centralIncl_mem_center (P : PolarizedHilbertSpace ℂ H)
   rw [heq, map_mul, map_inv, detFrUnits_conj P eP eM p.1.2⁻¹ t, inv_mul_cancel]
 
 /-- **Theorem 3.3 (Exactness):** `range(ι) = ker(π)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-exact-central-extension" (title := "satograssmannian-determinantbundle: exact_central_extension")]
 theorem exact_central_extension (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] [Nonempty ιP] :
@@ -900,6 +922,7 @@ theorem exact_central_extension (P : PolarizedHilbertSpace ℂ H)
     exact Prod.ext h1.symm rfl
 
 /-- **Theorem 3.4 (Surjectivity of `π : GL̂_(2)⁰(H) ↠ GL_(2)⁰(H)`):** -/
+@[blueprint "the:satograssmannian-determinantbundle-centralproj-surjective" (title := "satograssmannian-determinantbundle: centralProj_surjective")]
 theorem centralProj_surjective (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] :
@@ -953,6 +976,7 @@ instance Gr2Sato0.completeSpace {P : PolarizedHilbertSpace ℂ H}
     (W : Gr2Sato0 P eP eM) : CompleteSpace W.1 :=
   W.2.1.completeSpace_coe
 
+@[blueprint "lem:satograssmannian-determinantbundle-gr2sato0-adjoint-projminus-ishs" (title := "satograssmannian-determinantbundle: Gr2Sato0.adjoint_projMinus_isHS")]
 lemma Gr2Sato0.adjoint_projMinus_isHS {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (W : Gr2Sato0 P eP eM) :
@@ -962,6 +986,7 @@ lemma Gr2Sato0.adjoint_projMinus_isHS {P : PolarizedHilbertSpace ℂ H}
 
 /-- `IsHS` right-composition helper for maps into a closed subspace `W ≤ H`,
 routing through the fixed ambient basis `polarizedBasis P eP eM`. -/
+@[blueprint "lem:satograssmannian-determinantbundle-ishs-comp-right-sub" (title := "satograssmannian-determinantbundle: IsHS.comp_right_sub")]
 lemma IsHS.comp_right_sub {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {W : Submodule ℂ H} {T : P.HMinus →L[ℂ] W}
@@ -971,6 +996,7 @@ lemma IsHS.comp_right_sub {P : PolarizedHilbertSpace ℂ H}
   exact h1.comp_right (eF := polarizedBasis P eP eM) B
 
 /-- Every point `W ∈ Gr_(2)⁰(H)` lies in the compact Sato Grassmannian `Gr_res(H)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-gr2sato0-memsatograssmannian" (title := "satograssmannian-determinantbundle: Gr2Sato0.memSatoGrassmannian")]
 theorem Gr2Sato0.memSatoGrassmannian {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (W : Gr2Sato0 P eP eM) :
@@ -1064,6 +1090,7 @@ abbrev AdmissibleFrame (P : PolarizedHilbertSpace ℂ H)
 
 /-- **Theorem 4.1 (Existence of Admissible Frames):** Every `W ∈ Gr_(2)⁰(H)` admits
 an admissible frame `w : H₊ ≃L[ℂ] W`. -/
+@[blueprint "the:satograssmannian-determinantbundle-nonempty-admissibleframe" (title := "satograssmannian-determinantbundle: nonempty_admissibleFrame")]
 theorem nonempty_admissibleFrame (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     (W : Gr2Sato0 P eP eM) :
@@ -1122,6 +1149,7 @@ noncomputable def frameTransition {P : PolarizedHilbertSpace ℂ H}
       (Submodule.sub_mem _ (Submodule.sub_mem _ w₂.2 w₁.2)
         (TraceClassIdeal.comp_right hAQ _))⟩
 
+@[blueprint "lem:satograssmannian-determinantbundle-frametransition-refl" (title := "satograssmannian-determinantbundle: frameTransition_refl")]
 lemma frameTransition_refl {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {W : Gr2Sato0 P eP eM} (w : AdmissibleFrame P eP eM W) :
@@ -1130,6 +1158,7 @@ lemma frameTransition_refl {P : PolarizedHilbertSpace ℂ H}
   change w.1.symm (w.1 x) = x
   exact w.1.symm_apply_apply x
 
+@[blueprint "lem:satograssmannian-determinantbundle-frametransition-mul" (title := "satograssmannian-determinantbundle: frameTransition_mul")]
 lemma frameTransition_mul {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {W : Gr2Sato0 P eP eM} (w₁ w₂ w₃ : AdmissibleFrame P eP eM W) :
@@ -1138,6 +1167,7 @@ lemma frameTransition_mul {P : PolarizedHilbertSpace ℂ H}
   change w₁.1.symm (w₂.1 (w₂.1.symm (w₃.1 x))) = w₁.1.symm (w₃.1 x)
   rw [w₂.1.apply_symm_apply]
 
+@[blueprint "lem:satograssmannian-determinantbundle-frametransition-symm" (title := "satograssmannian-determinantbundle: frameTransition_symm")]
 lemma frameTransition_symm {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     {W : Gr2Sato0 P eP eM} (w₁ w₂ : AdmissibleFrame P eP eM W) :
@@ -1177,6 +1207,7 @@ variable {P : PolarizedHilbertSpace ℂ H}
 noncomputable instance : Zero (DetStar P eP eM W) :=
   ⟨Quotient.mk (detStarSetoid P eP eM W) (Classical.choice (nonempty_admissibleFrame P eP eM W), 0)⟩
 
+@[blueprint "lem:satograssmannian-determinantbundle-detstar-zero-eq" (title := "satograssmannian-determinantbundle: detStar_zero_eq")]
 lemma detStar_zero_eq (w : AdmissibleFrame P eP eM W) :
     (0 : DetStar P eP eM W) = Quotient.mk (detStarSetoid P eP eM W) (w, 0) :=
   Quotient.sound (by change (0 : ℂ) = _ * 0; simp)
@@ -1263,6 +1294,7 @@ noncomputable def canonicalSection (P : PolarizedHilbertSpace ℂ H)
     (w, FredholmDetTheory.detFr ⟨(projPlus P W.1).comp (w.1 : P.HPlus →L[ℂ] W.1), w.2⟩)
 
 /-- Frame-independence of the canonical Pressley–Segal section `σ(W)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-canonicalsection-eq" (title := "satograssmannian-determinantbundle: canonicalSection_eq")]
 theorem canonicalSection_eq (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] {W : Gr2Sato0 P eP eM}
@@ -1285,6 +1317,7 @@ theorem canonicalSection_eq (P : PolarizedHilbertSpace ℂ H)
 
 /-- **Theorem 4.4 (Big-Cell Non-Vanishing of `σ(W)`):**
 `σ(W) ≠ 0` if and only if `W` lies in the Sato big cell (`ker p₊ = ⊥`). -/
+@[blueprint "the:satograssmannian-determinantbundle-canonicalsection-ne-zero-iff-bigcell" (title := "satograssmannian-determinantbundle: canonicalSection_ne_zero_iff_bigCell")]
 theorem canonicalSection_ne_zero_iff_bigCell (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] (W : Gr2Sato0 P eP eM) :
@@ -1351,6 +1384,7 @@ abbrev DetStarTotal (P : PolarizedHilbertSpace ℂ H)
     [FredholmDetTheory P eP eM] :=
   Σ W : Gr2Sato0 P eP eM, DetStar P eP eM W
 
+@[blueprint "lem:satograssmannian-determinantbundle-detstartotal-eq" (title := "satograssmannian-determinantbundle: detStarTotal_eq")]
 lemma detStarTotal_eq {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM]
@@ -1513,6 +1547,7 @@ noncomputable instance instMulActionCentralExt (P : PolarizedHilbertSpace ℂ H)
       (fun _ => rfl) rfl
 
 /-- Bundle projection equivariance: `(γ • x).1 = (centralProj γ) • x.1`. -/
+@[blueprint "the:satograssmannian-determinantbundle-centralext-smul-base" (title := "satograssmannian-determinantbundle: centralExt_smul_base")]
 theorem centralExt_smul_base (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] (γ : GL2CentralExt P eP eM) (x : DetStarTotal P eP eM) :
@@ -1522,6 +1557,7 @@ theorem centralExt_smul_base (P : PolarizedHilbertSpace ℂ H)
 /-- **Theorem 4.6 (Weight-`+1` Central Scalar Action):**
 Every central scalar `ι(c)` (`c ∈ ℂˣ`) fixes each fiber `Det*(W)` and acts on it by
 multiplication by `c`. -/
+@[blueprint "the:satograssmannian-determinantbundle-centralincl-smul-detstar" (title := "satograssmannian-determinantbundle: centralIncl_smul_detStar")]
 theorem centralIncl_smul_detStar (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM] [Nonempty ιP]
@@ -1593,6 +1629,7 @@ have invertible `g₊₊ = q` (as holds for the entire KP flow `Γ₊`), with ca
 `g̃ = [(g, q)] ∈ GL̂_(2)⁰(H)`. Then `1 + g₊₋ T g₊₊⁻¹ ∈ 1 + ℐ₁(H₊)` and the canonical
 Pressley–Segal section obeys
 `σ(g • Γ(T)) = det_Fr(1 + g₊₋ T g₊₊⁻¹) · (g̃ • σ(Γ(T)))`. -/
+@[blueprint "the:satograssmannian-determinantbundle-segalwilson-tau-bigcell" (title := "satograssmannian-determinantbundle: segalWilson_tau_bigCell")]
 theorem segalWilson_tau_bigCell (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     [FredholmDetTheory P eP eM]
@@ -1812,6 +1849,7 @@ def FiniteRankMonoid (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E
     have _ : FiniteDimensional ℂ (LinearMap.range FB.toLinearMap) := hB
     exact Submodule.finiteDimensional_of_le hle
 
+@[blueprint "lem:satograssmannian-determinantbundle-finiterankmonoid-le-traceclassmonoid" (title := "satograssmannian-determinantbundle: finiteRankMonoid_le_traceClassMonoid")]
 lemma finiteRankMonoid_le_traceClassMonoid {ιP ιM : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H)
@@ -1823,6 +1861,7 @@ lemma finiteRankMonoid_le_traceClassMonoid {ιP ιM : Type*} {H : Type*}
   exact TraceClassIdeal.of_finiteDimensional_range (A - ContinuousLinearMap.id ℂ P.HPlus)
 
 omit [CompleteSpace E] in
+@[blueprint "lem:satograssmannian-determinantbundle-finiterankmonoid-conj" (title := "satograssmannian-determinantbundle: finiteRankMonoid_conj")]
 lemma finiteRankMonoid_conj (q : E ≃L[ℂ] E) {A : E →L[ℂ] E} (hA : A ∈ FiniteRankMonoid E) :
     (q : E →L[ℂ] E) * A * (q.symm : E →L[ℂ] E) ∈ FiniteRankMonoid E := by
   let FA := A - ContinuousLinearMap.id ℂ E
@@ -1999,6 +2038,7 @@ private lemma det_restrict_eq_of_le (F : E →L[ℂ] E) (S₁ S₂ : FiniteRankI
 
 omit [CompleteSpace E] in
 /-- Independence of `LinearMap.det (restrictIdAdd F S)` on the invariant subspace `S`. -/
+@[blueprint "the:satograssmannian-determinantbundle-det-restrict-eq" (title := "satograssmannian-determinantbundle: det_restrict_eq")]
 theorem det_restrict_eq (F : E →L[ℂ] E) (S₁ S₂ : FiniteRankInvSubspace F) :
     LinearMap.det (restrictIdAdd F S₁) = LinearMap.det (restrictIdAdd F S₂) :=
   (det_restrict_eq_of_le F S₁ (S₁.sup S₂) le_sup_left).trans
@@ -2012,6 +2052,7 @@ noncomputable def finiteRankDetVal (A : FiniteRankMonoid E) : ℂ :=
     (restrictIdAdd (A.1 - ContinuousLinearMap.id ℂ E)
       (canonicalInvSubspace (A.1 - ContinuousLinearMap.id ℂ E) A.2))
 
+@[blueprint "lem:satograssmannian-determinantbundle-finiterankdetval-eq-of-subspace" (title := "satograssmannian-determinantbundle: finiteRankDetVal_eq_of_subspace")]
 lemma finiteRankDetVal_eq_of_subspace (A : FiniteRankMonoid E)
     (S : FiniteRankInvSubspace (A.1 - ContinuousLinearMap.id ℂ E)) :
     finiteRankDetVal A = LinearMap.det (restrictIdAdd (A.1 - ContinuousLinearMap.id ℂ E) S) :=
@@ -2082,6 +2123,7 @@ noncomputable def finiteRankDet : FiniteRankMonoid E →* ℂ where
     rw [hComp, LinearMap.det_comp]
 
 /-- Conjugation invariance `finiteRankDet (q * A * q⁻¹) = finiteRankDet A` for every `q ∈ GL(E)`. -/
+@[blueprint "the:satograssmannian-determinantbundle-finiterankdet-conj" (title := "satograssmannian-determinantbundle: finiteRankDet_conj")]
 theorem finiteRankDet_conj (q : E ≃L[ℂ] E) (A : FiniteRankMonoid E) :
     finiteRankDet ⟨(q : E →L[ℂ] E) * A.1 * (q.symm : E →L[ℂ] E),
       finiteRankMonoid_conj q A.2⟩ = finiteRankDet A := by
@@ -2139,6 +2181,7 @@ theorem finiteRankDet_conj (q : E ≃L[ℂ] E) (A : FiniteRankMonoid E) :
     finiteRankDetVal_eq_of_subspace A SW, hConj, LinearMap.det_conj]
 
 /-- Membership of `rankOneScale P eP i₀ c` in `FiniteRankMonoid P.HPlus`. -/
+@[blueprint "lem:satograssmannian-determinantbundle-rankonescale-mem-finiterankmonoid" (title := "satograssmannian-determinantbundle: rankOneScale_mem_finiteRankMonoid")]
 lemma rankOneScale_mem_finiteRankMonoid {ιP : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H)
@@ -2160,6 +2203,7 @@ lemma rankOneScale_mem_finiteRankMonoid {ιP : Type*} {H : Type*}
 
 /-- Rank-1 scaling determinant `finiteRankDet (rankOneScale P eP i₀ c) = c` on any
 (possibly infinite-dimensional) complex Hilbert space. -/
+@[blueprint "the:satograssmannian-determinantbundle-finiterankdet-rankonescale" (title := "satograssmannian-determinantbundle: finiteRankDet_rankOneScale")]
 theorem finiteRankDet_rankOneScale {ιP : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H)
@@ -2223,6 +2267,7 @@ theorem finiteRankDet_rankOneScale {ιP : Type*} {H : Type*}
 
 /-- Invertibility equivalence `finiteRankDet A ≠ 0 ↔ Function.Bijective A.1` on any
 (possibly infinite-dimensional) complex Hilbert space. -/
+@[blueprint "the:satograssmannian-determinantbundle-finiterankdet-ne-zero-iff" (title := "satograssmannian-determinantbundle: finiteRankDet_ne_zero_iff")]
 theorem finiteRankDet_ne_zero_iff (A : FiniteRankMonoid E) :
     finiteRankDet A ≠ 0 ↔ Function.Bijective A.1 := by
   classical
@@ -2296,12 +2341,14 @@ theorem finiteRankDet_ne_zero_iff (A : FiniteRankMonoid E) :
       obtain ⟨⟨x, v⟩, hxv⟩ := hBijProd.2 (y, (0 : S.Vᗮ))
       exact ⟨x, congrArg Prod.fst hxv⟩
 
+@[blueprint "lem:satograssmannian-determinantbundle-finiterankdet-congr" (title := "satograssmannian-determinantbundle: finiteRankDet_congr")]
 lemma finiteRankDet_congr {A B : FiniteRankMonoid E} (h : A.1 = B.1) :
     finiteRankDet A = finiteRankDet B :=
   congrArg finiteRankDet (Subtype.ext h)
 
 /-- When `P.HPlus` is finite-dimensional, the coordinate-free infinite-dimensional
 `finiteRankDet` agrees identically with `instFredholmDetTheoryOfFiniteDimensional.detFr`. -/
+@[blueprint "the:satograssmannian-determinantbundle-finiterankdet-eq-detfr-of-finitedimensional" (title := "satograssmannian-determinantbundle: finiteRankDet_eq_detFr_of_finiteDimensional")]
 theorem finiteRankDet_eq_detFr_of_finiteDimensional {ιP ιM : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H)
@@ -2346,6 +2393,7 @@ noncomputable def rankOneScaleProd {ιP : Type*} {H : Type*}
         rankOneScaleProd P eP ps
 
 /-- Multiplicativity of `finiteRankDet` over arbitrary ordered finite products of `rankOneScale`. -/
+@[blueprint "the:satograssmannian-determinantbundle-finiterankdet-rankonescaleprod" (title := "satograssmannian-determinantbundle: finiteRankDet_rankOneScaleProd")]
 theorem finiteRankDet_rankOneScaleProd {ιP : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H) (eP : HilbertBasis ιP ℂ P.HPlus) :

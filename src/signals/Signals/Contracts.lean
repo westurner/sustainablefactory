@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 
 namespace Signals.Contracts
@@ -22,6 +23,7 @@ structure ResidualContract (Measurement Prediction Residual : Type*) where
   withinTolerance : magnitude residual ≤ tolerance
 
 /-- The residual is computed by the contract's supplied residual function. -/
+@[blueprint "lem:contracts-residualcontract-residual-holds" (title := "contracts: ResidualContract.residual_holds")]
 lemma ResidualContract.residual_holds
     {Measurement Prediction Residual : Type*}
     (contract : ResidualContract Measurement Prediction Residual) :
@@ -35,6 +37,7 @@ def ResidualContract.accepted
   contract.magnitude contract.residual ≤ contract.tolerance
 
 /-- Acceptance is exactly the supplied residual bound. -/
+@[blueprint "lem:contracts-residualcontract-accepted-iff" (title := "contracts: ResidualContract.accepted_iff")]
 lemma ResidualContract.accepted_iff
     {Measurement Prediction Residual : Type*}
     (contract : ResidualContract Measurement Prediction Residual) :

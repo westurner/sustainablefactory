@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Tactic
 import Signals.Superradiance
 
@@ -40,6 +41,7 @@ def moireEnzCooperativity (g0 f_beta gamma_pl gamma_vib gamma_enz : ℝ) : ℝ :
 /-- Theorem (`SRB-1.1`): Any ENZ intensity enhancement `Γ_ENZ ≥ 1` monotonically
 boosts `BIO-QCI-06` cooperativity, and when `Γ_ENZ > 1` with positive parameters,
 strictly lowers the minimum detectable `β`-sheet fraction required to reach `C = 1`. -/
+@[blueprint "the:bio-superradiantbio-enz-moire-cooperativity-boost-ge" (title := "bio-superradiantbio: enz_moire_cooperativity_boost_ge")]
 theorem enz_moire_cooperativity_boost_ge
     {g0 f_beta gamma_pl gamma_vib gamma_enz : ℝ}
     (hg0 : 0 < g0) (hfb : 0 < f_beta) (hpl : 0 < gamma_pl) (hvib : 0 < gamma_vib)
@@ -67,6 +69,7 @@ theorem enz_moire_cooperativity_boost_ge
 Reusing `Signals.Superradiance.superabsorptionCompleteTime`, an `N`-chromophore
 coherent ring captures `n₀` photons `N` times faster than a single chromophore:
 `N · t₀(N) = t₀(1)` and `t₀(N) < t₀(1)` for `N > 1`. -/
+@[blueprint "the:bio-superradiantbio-lh2-superabsorption-capture-time-scaling" (title := "bio-superradiantbio: lh2_superabsorption_capture_time_scaling")]
 theorem lh2_superabsorption_capture_time_scaling
     {n0 rho_eg N g : ℝ}
     (hn0 : 0 < n0) (hrho : 0 < rho_eg) (hN : 1 < N) (hg : 0 < g) :
@@ -94,6 +97,7 @@ Reusing `Signals.Superradiance.superradiantRadiativeQuantumEfficiency`, cooperat
 delocalization over `N_coh > 1` tryptophan residues strictly increases radiative
 quantum yield over a monomer (`N_coh = 1`) while staying strictly below `1` when
 non-radiative decay `γ_nr > 0`. -/
+@[blueprint "the:bio-superradiantbio-tryptophan-network-qy-monotone-and-bounded" (title := "bio-superradiantbio: tryptophan_network_qy_monotone_and_bounded")]
 theorem tryptophan_network_qy_monotone_and_bounded
     {n_coh gamma_r gamma_nr : ℝ}
     (hN : 1 < n_coh) (hr : 0 < gamma_r) (hnr : 0 < gamma_nr) :
@@ -123,6 +127,7 @@ def zeldovichOamReflectionSq (ω Ω t2 : ℝ) (m : ℝ) : ℝ :=
 For the `TSB` Laguerre–Gauss superposition `(ℓ₁ = 1, ℓ₂ = 4)`, tuning a synthetic
 rotating metasurface to `ω / 4 < Ω < ω` selectively amplifies `ℓ₂ = 4`
 (`|R₄|² > 1`) while attenuating `ℓ₁ = 1` (`|R₁|² < 1`). -/
+@[blueprint "the:bio-superradiantbio-zeldovich-oam-soliton-bus-selective-gain" (title := "bio-superradiantbio: zeldovich_oam_soliton_bus_selective_gain")]
 theorem zeldovich_oam_soliton_bus_selective_gain
     {ω Ω t2 : ℝ}
     (hω : 0 < ω) (ht2 : 0 < t2) (hlo : ω / 4 < Ω) (hhi : Ω < ω) :

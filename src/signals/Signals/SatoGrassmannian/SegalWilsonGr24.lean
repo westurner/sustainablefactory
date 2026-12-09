@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Signals.SatoGrassmannian.CircleL2
@@ -40,6 +41,7 @@ variable {ιP ιM : Type*} {H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 omit [CompleteSpace H] in
+@[blueprint "lem:satograssmannian-segalwilsongr24-tsum-norm-sq-comp-left" (title := "satograssmannian-segalwilsongr24: tsum_norm_sq_comp_left")]
 lemma tsum_norm_sq_comp_left {ι : Type*} (e : HilbertBasis ι ℂ H) (A T : H →L[ℂ] H)
     (hT : IsHS e T) :
     ∑' i : ι, ‖(A.comp T) (e i)‖ ^ 2 ≤ ‖A‖ ^ 2 * ∑' i : ι, ‖T (e i)‖ ^ 2 := by
@@ -49,6 +51,7 @@ lemma tsum_norm_sq_comp_left {ι : Type*} (e : HilbertBasis ι ℂ H) (A T : H �
         pow_le_pow_left₀ (norm_nonneg _) (A.le_opNorm _) 2
     _ = ‖A‖ ^ 2 * ‖T (e i)‖ ^ 2 := mul_pow _ _ 2
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-tsum-norm-sq-adjoint" (title := "satograssmannian-segalwilsongr24: tsum_norm_sq_adjoint")]
 lemma tsum_norm_sq_adjoint {ι : Type*} (e : HilbertBasis ι ℂ H) (T : H →L[ℂ] H) (hT : IsHS e T) :
     ∑' i : ι, ‖ContinuousLinearMap.adjoint T (e i)‖ ^ 2 = ∑' i : ι, ‖T (e i)‖ ^ 2 := by
   let g : ι → ι → ℝ := fun i j => ‖⟪e j, T (e i)⟫_ℂ‖ ^ 2
@@ -75,6 +78,7 @@ lemma tsum_norm_sq_adjoint {ι : Type*} (e : HilbertBasis ι ℂ H) (T : H →L[
       rw [ContinuousLinearMap.adjoint_inner_right, ← inner_conj_symm (T (e i)) (e j), RCLike.norm_conj])
     (fun i => (hasSum_norm_inner_sq e (T (e i))).summable)).symm
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-tsum-norm-sq-comp-right" (title := "satograssmannian-segalwilsongr24: tsum_norm_sq_comp_right")]
 lemma tsum_norm_sq_comp_right {ι : Type*} (e : HilbertBasis ι ℂ H) (T B : H →L[ℂ] H)
     (hT : IsHS e T) :
     ∑' i : ι, ‖(T.comp B) (e i)‖ ^ 2 ≤ ‖B‖ ^ 2 * ∑' i : ι, ‖T (e i)‖ ^ 2 := by
@@ -88,6 +92,7 @@ lemma tsum_norm_sq_comp_right {ι : Type*} (e : HilbertBasis ι ℂ H) (T B : H 
 
 omit [CompleteSpace H] in
 /-- Derivation formula for powers: `[J, A^k] = ∑_{r < k} A^r [J, A] A^{k-1-r}`. -/
+@[blueprint "lem:satograssmannian-segalwilsongr24-comm-pow-eq-sum" (title := "satograssmannian-segalwilsongr24: comm_pow_eq_sum")]
 lemma comm_pow_eq_sum (J A : H →L[ℂ] H) (k : ℕ) :
     J * A ^ k - A ^ k * J =
       ∑ r ∈ Finset.range k, A ^ r * (J * A - A * J) * A ^ (k - 1 - r) := by
@@ -109,6 +114,7 @@ lemma comm_pow_eq_sum (J A : H →L[ℂ] H) (k : ℕ) :
 /-- **Theorem 2.1 (Exponential Closure of `gl_(2)(H)`):**
 For every `A ∈ gl_(2)(H)`, `exp(A) ∈ gl_(2)(H)` with explicit HS bound
 `‖[J, exp A]‖₂² ≤ exp(2 max(1, ‖A‖)) ‖[J, A]‖₂²`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-exp-mem-gl2resalg" (title := "satograssmannian-segalwilsongr24: exp_mem_gl2ResAlg")]
 theorem exp_mem_gl2ResAlg (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     {A : H →L[ℂ] H} (hA : A ∈ gl2ResAlg P eP eM) :
@@ -319,6 +325,7 @@ variable {ιM : Type*} {H : Type*}
 /-- **Lemma 2.1 (Unipotent Shear Determinant = 1):**
 For any `j : ℕ` and vector `v ⊥ e_j`, `det_Fr(I + ⟨e_j, ·⟩ v) = 1`, derived solely
 from the 4 axioms of `FredholmDetTheory`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-detfr-rankone-nilpotent-eq-one" (title := "satograssmannian-segalwilsongr24: detFr_rankOne_nilpotent_eq_one")]
 theorem detFr_rankOne_nilpotent_eq_one {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ℕ ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM] (j : ℕ) (v : P.HPlus) (hv : ⟪eP j, v⟫_ℂ = 0) :
@@ -413,6 +420,7 @@ noncomputable def blockLower2 {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBas
     (innerSL ℂ (eP 0)).smulRight ((a - 1) • eP 0 + c • eP 1 + b₀) +
     (innerSL ℂ (eP 1)).smulRight (b • eP 0 + (d - 1) • eP 1 + b₁)
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-blocklower2-mem-monoid" (title := "satograssmannian-segalwilsongr24: blockLower2_mem_monoid")]
 lemma blockLower2_mem_monoid {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ℕ ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     (a b c d : ℂ) (b₀ b₁ : P.HPlus) :
@@ -435,6 +443,7 @@ lemma blockLower2_mem_monoid {P : PolarizedHilbertSpace ℂ H}
     FiniteDimensional.of_injective (Submodule.inclusion hle) (Submodule.inclusion_injective hle)
   exact TraceClassIdeal.of_finiteDimensional_range F
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-blocklower2-mul-zero" (title := "satograssmannian-segalwilsongr24: blockLower2_mul_zero")]
 lemma blockLower2_mul_zero {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis ℕ ℂ P.HPlus)
     (a₁ b₁ c₁ d₁ a₂ b₂ c₂ d₂ : ℂ) :
     blockLower2 eP a₁ b₁ c₁ d₁ 0 0 * blockLower2 eP a₂ b₂ c₂ d₂ 0 0 =
@@ -455,6 +464,7 @@ lemma blockLower2_mul_zero {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis 
 /-- **Theorem 2.2 (Exact 2×2 Block Reduction of `det_Fr`):**
 For any `a, b, c, d ∈ ℂ` and `b₀, b₁ ⊥ {e₀, e₁}`,
 `det_Fr(blockLower2 eP a b c d b₀ b₁) = a * d - b * c`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-detfr-blocklowertriangular-two" (title := "satograssmannian-segalwilsongr24: detFr_blockLowerTriangular_two")]
 theorem detFr_blockLowerTriangular_two {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ℕ ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM]
@@ -729,6 +739,7 @@ noncomputable def hardyMinusBasis : HilbertBasis ℕ ℂ hardyPolarization.HMinu
   exact HilbertBasis.mk hortho hdense
 
 /-- Membership of the 3-time KP flow in `GL_(2)(L²(S¹))` (opaque `lemma` for fast kernel checking). -/
+@[blueprint "lem:satograssmannian-segalwilsongr24-kpflow3-mem-gl2" (title := "satograssmannian-segalwilsongr24: kpFlow3_mem_gl2")]
 lemma kpFlow3_mem_gl2 (t₁ t₂ t₃ : ℂ) :
     (kpFlow (kpTime3 t₁ t₂ t₃)).1 ∈ GL2Res hardyPolarization hardyPlusBasis hardyMinusBasis := by
   have hS_mem : shiftOp ∈ gl2ResAlg hardyPolarization hardyPlusBasis hardyMinusBasis := by
@@ -780,6 +791,7 @@ noncomputable def gr24GraphOp (v w : C4) :
     (-pluckerCoord v w 1 2 / p23) • hardyMinusBasis 0
   (innerSL ℂ (hardyPlusBasis 0)).smulRight u0 + (innerSL ℂ (hardyPlusBasis 1)).smulRight u1
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-gr24graphop-ishs" (title := "satograssmannian-segalwilsongr24: gr24GraphOp_isHS")]
 lemma gr24GraphOp_isHS (v w : C4) : IsHS hardyPlusBasis (gr24GraphOp v w) := by
   let p23 := pluckerCoord v w 2 3
   let u0 := (pluckerCoord v w 0 3 / p23) • hardyMinusBasis 1 +
@@ -798,6 +810,7 @@ lemma gr24GraphOp_isHS (v w : C4) : IsHS hardyPlusBasis (gr24GraphOp v w) := by
     FiniteDimensional.of_injective (Submodule.inclusion hle) (Submodule.inclusion_injective hle)
   exact isHS_of_finiteDimensional_range hardyPlusBasis (gr24GraphOp v w)
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-repr-graphmap-gr24" (title := "satograssmannian-segalwilsongr24: repr_graphMap_gr24")]
 lemma repr_graphMap_gr24 (v w : C4) (x : hardyPolarization.HPlus) (n : ℤ) :
     eBasis.repr (graphMap hardyPolarization (gr24GraphOp v w) x) n =
       eBasis.repr x.1 n +
@@ -837,6 +850,7 @@ lemma repr_graphMap_gr24 (v w : C4) (x : hardyPolarization.HPlus) (n : ℤ) :
 
 /-- **Theorem 2.3 (Exact Graph Realization of `Ψ(U)` on the Big Cell):**
 When `p₂₃(v, w) ≠ 0`, `graphSubspace (gr24GraphOp v w) = truncSubspace (span {v, w})`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-graphsubspace-gr24graphop-eq" (title := "satograssmannian-segalwilsongr24: graphSubspace_gr24GraphOp_eq")]
 theorem graphSubspace_gr24GraphOp_eq (v w : C4) (hp23 : pluckerCoord v w 2 3 ≠ 0) :
     graphSubspace hardyPolarization (gr24GraphOp v w) =
       truncSubspace (Submodule.span ℂ ({v, w} : Set C4)) := by
@@ -990,6 +1004,7 @@ private lemma kpFlow3_blockPM_isHS (t₁ t₂ t₃ : ℂ) :
   (kpFlow3_mem_gl2 t₁ t₂ t₃).1
 
 /-- Trace-class monoid membership of `1 + g(t)₊₋ T_U g(t)₊₊⁻¹` for the big-cell `Gr_ℂ(2, 4)` operator. -/
+@[blueprint "lem:satograssmannian-segalwilsongr24-segalwilson-gr24-op-mem" (title := "satograssmannian-segalwilsongr24: segalWilson_gr24_op_mem")]
 lemma segalWilson_gr24_op_mem (v w : C4) (t₁ t₂ t₃ : ℂ) :
     ContinuousLinearMap.id ℂ hardyPolarization.HPlus +
       ((blockPM hardyPolarization ((kpFlow (kpTime3 t₁ t₂ t₃)).1 : HCircle →L[ℂ] HCircle)).comp
@@ -1163,6 +1178,7 @@ private lemma segalWilson_gr24_op_eq_blockLower2
 On the big cell (`p₂₃ ≠ 0`), the infinite-dimensional Segal–Wilson Fredholm determinant
 `det_Fr(1 + g(t)₊₋ T_U g(t)₊₊⁻¹)` from `segalWilson_tau_bigCell` reduces identically to
 `tauU v w t₁ t₂ t₃ / pluckerCoord v w 2 3`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-segalwilson-tau-gr24-eq-tauu" (title := "satograssmannian-segalwilsongr24: segalWilson_tau_gr24_eq_tauU")]
 theorem segalWilson_tau_gr24_eq_tauU
     [FredholmDetTheory hardyPolarization hardyPlusBasis hardyMinusBasis]
     (v w : C4) (hp23 : pluckerCoord v w 2 3 ≠ 0) (t₁ t₂ t₃ : ℂ) :
@@ -1191,6 +1207,7 @@ private lemma finiteRankMonoid_id_add {E : Type*}
   rw [add_sub_cancel_left]
   exact hK
 
+@[blueprint "lem:satograssmannian-segalwilsongr24-blocklower2-mem-finiterankmonoid" (title := "satograssmannian-segalwilsongr24: blockLower2_mem_finiteRankMonoid")]
 lemma blockLower2_mem_finiteRankMonoid {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis ℕ ℂ P.HPlus)
@@ -1214,6 +1231,7 @@ lemma blockLower2_mem_finiteRankMonoid {H : Type*}
   exact Submodule.finiteDimensional_of_le hle
 
 /-- **Axiom-Free Unipotent Shear Determinant = 1** using `finiteRankDet`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-finiterankdet-rankone-nilpotent-eq-one" (title := "satograssmannian-segalwilsongr24: finiteRankDet_rankOne_nilpotent_eq_one")]
 theorem finiteRankDet_rankOne_nilpotent_eq_one {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis ℕ ℂ P.HPlus)
@@ -1322,6 +1340,7 @@ theorem finiteRankDet_rankOne_nilpotent_eq_one {H : Type*}
   exact mul_left_cancel₀ hNe (by simpa [mul_one] using hDetSq.symm)
 
 /-- **Axiom-Free Exact 2×2 Block Reduction** using `finiteRankDet`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-finiterankdet-blocklowertriangular-two" (title := "satograssmannian-segalwilsongr24: finiteRankDet_blockLowerTriangular_two")]
 theorem finiteRankDet_blockLowerTriangular_two {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {P : PolarizedHilbertSpace ℂ H} (eP : HilbertBasis ℕ ℂ P.HPlus)
@@ -1531,6 +1550,7 @@ theorem finiteRankDet_blockLowerTriangular_two {H : Type*}
       _ = Δ := one_mul Δ
 
 /-- Finite-rank monoid membership of `1 + g(t)₊₋ T_U g(t)₊₊⁻¹` without `[FredholmDetTheory]`. -/
+@[blueprint "lem:satograssmannian-segalwilsongr24-segalwilson-gr24-op-mem-finiterank" (title := "satograssmannian-segalwilsongr24: segalWilson_gr24_op_mem_finiteRank")]
 lemma segalWilson_gr24_op_mem_finiteRank (v w : C4) (t₁ t₂ t₃ : ℂ) :
     ContinuousLinearMap.id ℂ hardyPolarization.HPlus +
       ((blockPM hardyPolarization ((kpFlow (kpTime3 t₁ t₂ t₃)).1 : HCircle →L[ℂ] HCircle)).comp
@@ -1564,6 +1584,7 @@ lemma segalWilson_gr24_op_mem_finiteRank (v w : C4) (t₁ t₂ t₃ : ℂ) :
 /-- **Axiom-Free Segal–Wilson `finiteRankDet` = `tauU v w t₁ t₂ t₃ / p₂₃`:**
 Removes the `[FredholmDetTheory hardyPolarization hardyPlusBasis hardyMinusBasis]` assumption
 from `segalWilson_tau_gr24_eq_tauU` on infinite-dimensional `L²(S¹)` via `finiteRankDet`. -/
+@[blueprint "the:satograssmannian-segalwilsongr24-segalwilson-tau-gr24-eq-tauu-axiomfree" (title := "satograssmannian-segalwilsongr24: segalWilson_tau_gr24_eq_tauU_axiomFree")]
 theorem segalWilson_tau_gr24_eq_tauU_axiomFree
     (v w : C4) (hp23 : pluckerCoord v w 2 3 ≠ 0) (t₁ t₂ t₃ : ℂ) :
     finiteRankDet ⟨_, segalWilson_gr24_op_mem_finiteRank v w t₁ t₂ t₃⟩ =

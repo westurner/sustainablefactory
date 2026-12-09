@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
@@ -63,21 +64,25 @@ def System.source {calculus : VectorCalculus} (system : System calculus) : Sourc
       calculus.scalarTimeDerivative system.rho + calculus.divergence system.current }
 
 /-- Gauss's electric equation is available directly from the system record. -/
+@[blueprint "lem:maxwell-system-gauss-electric" (title := "maxwell: System.gauss_electric")]
 lemma System.gauss_electric {calculus : VectorCalculus} (system : System calculus) :
     calculus.divergence system.displacementField = system.rho :=
   system.gaussElectric
 
 /-- Gauss's magnetic equation excludes magnetic monopole density in this model. -/
+@[blueprint "lem:maxwell-system-gauss-magnetic" (title := "maxwell: System.gauss_magnetic")]
 lemma System.gauss_magnetic {calculus : VectorCalculus} (system : System calculus) :
     calculus.divergence system.magneticField = 0 :=
   system.gaussMagnetic
 
 /-- Faraday's induction equation in three-vector notation. -/
+@[blueprint "lem:maxwell-system-faraday-law" (title := "maxwell: System.faraday_law")]
 lemma System.faraday_law {calculus : VectorCalculus} (system : System calculus) :
     calculus.curl system.electricField = -calculus.vectorTimeDerivative system.magneticField :=
   system.faraday
 
 /-- Ampere-Maxwell's equation in three-vector notation. -/
+@[blueprint "lem:maxwell-system-ampere-maxwell-law" (title := "maxwell: System.ampere_maxwell_law")]
 lemma System.ampere_maxwell_law {calculus : VectorCalculus} (system : System calculus) :
     calculus.curl system.magneticIntensity =
       system.current + calculus.vectorTimeDerivative system.displacementField :=
@@ -88,6 +93,7 @@ lemma System.ampere_maxwell_law {calculus : VectorCalculus} (system : System cal
 This theorem uses only the supplied `divergence_curl` and
 `divergence_timeDerivative` identities, so it separates the vector-calculus
 content from the electromagnetic field equations. -/
+@[blueprint "lem:maxwell-system-charge-continuity" (title := "maxwell: System.charge_continuity")]
 lemma System.charge_continuity {calculus : VectorCalculus} (system : System calculus) :
     calculus.scalarTimeDerivative system.rho + calculus.divergence system.current = 0 := by
   have divergence_ampere := congrArg calculus.divergence system.ampere
@@ -97,6 +103,7 @@ lemma System.charge_continuity {calculus : VectorCalculus} (system : System calc
   linarith
 
 /- The Maxwell source view has zero continuity residual. -/
+@[blueprint "lem:maxwell-system-source-continuity-residual" (title := "maxwell: System.source_continuity_residual")]
 lemma System.source_continuity_residual {calculus : VectorCalculus}
     (system : System calculus) :
     system.source.continuityResidual = 0 := by
@@ -128,6 +135,7 @@ structure OriginalVacuumSystem (calculus : VectorCalculus) where
         calculus.vectorTimeDerivative electricField
 
 /-- The electric Gauss law for the original isotropic-vacuum form. -/
+@[blueprint "lem:maxwell-originalvacuumsystem-gauss-electric" (title := "maxwell: OriginalVacuumSystem.gauss_electric")]
 lemma OriginalVacuumSystem.gauss_electric {calculus : VectorCalculus}
     (system : OriginalVacuumSystem calculus) :
     calculus.divergence system.electricField =
@@ -135,6 +143,7 @@ lemma OriginalVacuumSystem.gauss_electric {calculus : VectorCalculus}
   system.gaussElectric
 
 /-- The magnetic Gauss law for the original isotropic-vacuum form. -/
+@[blueprint "lem:maxwell-originalvacuumsystem-gauss-magnetic" (title := "maxwell: OriginalVacuumSystem.gauss_magnetic")]
 lemma OriginalVacuumSystem.gauss_magnetic {calculus : VectorCalculus}
     (system : OriginalVacuumSystem calculus) :
     calculus.divergence system.magneticField = 0 :=
@@ -142,6 +151,7 @@ lemma OriginalVacuumSystem.gauss_magnetic {calculus : VectorCalculus}
 
 /-- The displacement-current term uses the product of vacuum permeability and
 permittivity in this normalized vector form. -/
+@[blueprint "lem:maxwell-originalvacuumsystem-ampere-maxwell-law" (title := "maxwell: OriginalVacuumSystem.ampere_maxwell_law")]
 lemma OriginalVacuumSystem.ampere_maxwell_law {calculus : VectorCalculus}
     (system : OriginalVacuumSystem calculus) :
     calculus.curl system.magneticField =

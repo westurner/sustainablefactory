@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -29,6 +30,7 @@ structure AlpogeRHWitness (NonTrivialZetaZero : ℂ → Prop) where
 
 /-- For any `ρ ∈ ℂ` on the critical line `Re(ρ) = 1/2`, `ρ - 1 = -conj ρ`,
 hence `‖ρ - 1‖ = ‖ρ‖` and the Cayley–Li image `1 - 1/ρ` lies on the unit circle. -/
+@[blueprint "the:satograssmannian-alpogerhbridge-norm-litransform-eq-one-of-re-eq-half" (title := "satograssmannian-alpogerhbridge: norm_liTransform_eq_one_of_re_eq_half")]
 theorem norm_liTransform_eq_one_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) (hne : ρ ≠ 0) :
     ‖(1 : ℂ) - ρ⁻¹‖ = 1 := by
   have hsub : (1 : ℂ) - ρ⁻¹ = (ρ - 1) / ρ := by
@@ -42,6 +44,7 @@ theorem norm_liTransform_eq_one_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) (
 
 /-- **Global Li Summand Positivity (`RH-ENG-3`):** Every critical-line zero `ρ`
 contributes a nonnegative real part `Re(1 - (1 - 1/ρ)ⁿ) ≥ 0` to `λ_n` for all `n ≥ 1`. -/
+@[blueprint "the:satograssmannian-alpogerhbridge-li-summand-re-nonneg-of-re-eq-half" (title := "satograssmannian-alpogerhbridge: li_summand_re_nonneg_of_re_eq_half")]
 theorem li_summand_re_nonneg_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) (hne : ρ ≠ 0) (n : ℕ) :
     0 ≤ ((1 : ℂ) - ((1 : ℂ) - ρ⁻¹) ^ n).re := by
   have hunit : ‖((1 : ℂ) - ρ⁻¹) ^ n‖ = 1 := by
@@ -53,6 +56,7 @@ theorem li_summand_re_nonneg_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) (hne
   simp only [Complex.sub_re, Complex.one_re]
   linarith
 
+@[blueprint "the:satograssmannian-alpogerhbridge-global-li-summand-nonneg-of-alpoge" (title := "satograssmannian-alpogerhbridge: global_li_summand_nonneg_of_alpoge")]
 theorem global_li_summand_nonneg_of_alpoge
     {NonTrivialZetaZero : ℂ → Prop} (W : AlpogeRHWitness NonTrivialZetaZero)
     {ρ : ℂ} (hρ : NonTrivialZetaZero ρ) (n : ℕ) :
@@ -66,6 +70,7 @@ with bounded multiplicities `m n ≤ M` satisfies the weak polynomial growth bou
 `c² * n ≤ (z n).re²` (`c > 0`, much weaker than Riemann–von Mangoldt `γ_n ~ 2π n / log n`),
 then `∑ n, (m n : ℝ) * exp(-(z n).re²)` converges automatically, discharging the
 strip-summability premise of `WeilGaussianL1.summable_weilInfinite_gaussianCombo_of_strip`. -/
+@[blueprint "the:satograssmannian-alpogerhbridge-summable-strip-subgaussian-of-sqrt-growth" (title := "satograssmannian-alpogerhbridge: summable_strip_subgaussian_of_sqrt_growth")]
 theorem summable_strip_subgaussian_of_sqrt_growth
     (z : ℕ → ℂ) (m : ℕ → ℕ) (M : ℕ) (c : ℝ)
     (hc : 0 < c)
@@ -91,6 +96,7 @@ theorem summable_strip_subgaussian_of_sqrt_growth
 /-- Spectral-coordinate conversion `ρ = 1/2 + i γ ↦ z = -i (ρ - 1/2) = γ`:
 if `Re(ρ) = 1/2`, then `Im(z) = 0` (all zeros lie on `ℝ`), discharging the
 `AllRealZeros` hypothesis of `WeilGaussianL1.weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros`. -/
+@[blueprint "the:satograssmannian-alpogerhbridge-spectralcoord-im-eq-zero-of-re-eq-half" (title := "satograssmannian-alpogerhbridge: spectralCoord_im_eq_zero_of_re_eq_half")]
 theorem spectralCoord_im_eq_zero_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) :
     ((-Complex.I) * (ρ - (1 / 2 : ℂ))).im = 0 := by
   simp [hre]
@@ -100,6 +106,7 @@ theorem spectralCoord_im_eq_zero_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) 
 /-- Abstract Pólya heat-flow preservation contract: if `H_0` has only real zeros,
 then every forward heat-flow deformation `H_t` (`t ≥ 0`) has only real zeros,
 yielding `Λ_dBN ≤ 0`. -/
+@[blueprint "the:satograssmannian-alpogerhbridge-dbn-upper-le-zero-of-rh-and-polya" (title := "satograssmannian-alpogerhbridge: dbn_upper_le_zero_of_rh_and_polya")]
 theorem dbn_upper_le_zero_of_rh_and_polya
     {NonTrivialZetaZero : ℂ → Prop}
     (W : AlpogeRHWitness NonTrivialZetaZero)

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -28,6 +29,7 @@ section CarlemanDet2
 noncomputable def carlemanCoeff (k : ℕ) : ℂ :=
   ((-1 : ℂ) ^ (k + 1) * ((k + 1 : ℕ) : ℂ)) / ((k + 2).factorial : ℂ)
 
+@[blueprint "lem:satograssmannian-remaininggaps-norm-carlemancoeff-le" (title := "satograssmannian-remaininggaps: norm_carlemanCoeff_le")]
 lemma norm_carlemanCoeff_le (k : ℕ) :
     ‖carlemanCoeff k‖ ≤ (1 / 2 : ℝ) * ((k.factorial : ℝ)⁻¹) := by
   unfold carlemanCoeff
@@ -59,6 +61,7 @@ noncomputable def carlemanRemainder (K : A) : A :=
 noncomputable def carlemanTail (K : A) : A :=
   ∑' k : ℕ, carlemanCoeff k • K ^ k
 
+@[blueprint "lem:satograssmannian-remaininggaps-summable-carlemantail-terms" (title := "satograssmannian-remaininggaps: summable_carlemanTail_terms")]
 lemma summable_carlemanTail_terms (K : A) :
     Summable (fun k : ℕ => carlemanCoeff k • K ^ k) := by
   have hExp : Summable (fun k : ℕ => (1 / 2 : ℝ) * (‖K‖ ^ k / (k.factorial : ℝ))) :=
@@ -72,6 +75,7 @@ lemma summable_carlemanTail_terms (K : A) :
         mul_le_mul (norm_carlemanCoeff_le (k + 1)) hpow (norm_nonneg _) (by positivity)
     _ = (1 / 2 : ℝ) * (‖K‖ ^ (k + 1) / ((k + 1).factorial : ℝ)) := by ring
 
+@[blueprint "lem:satograssmannian-remaininggaps-summable-carlemanremainder-terms" (title := "satograssmannian-remaininggaps: summable_carlemanRemainder_terms")]
 lemma summable_carlemanRemainder_terms (K : A) :
     Summable (fun k : ℕ => carlemanCoeff k • K ^ (k + 2)) := by
   have hExp : Summable (fun k : ℕ => (1 / 2 : ℝ) * ‖K‖ ^ 2 * (‖K‖ ^ k / (k.factorial : ℝ))) :=
@@ -87,6 +91,7 @@ lemma summable_carlemanRemainder_terms (K : A) :
 
 /-- **Theorem 1.1 (Exact Counterterm Cancellation Series):**
 `(1 + K) exp(-K) - 1 = ∑_{k=0}^∞ c_k K^(k+2)` — the linear `O(K)` term cancels identically. -/
+@[blueprint "the:satograssmannian-remaininggaps-hassum-carlemanremainder" (title := "satograssmannian-remaininggaps: hasSum_carlemanRemainder")]
 theorem hasSum_carlemanRemainder (K : A) :
     HasSum (fun k : ℕ => carlemanCoeff k • K ^ (k + 2)) (carlemanRemainder K) := by
   have hExp : HasSum (fun n : ℕ => (n.factorial : ℂ)⁻¹ • (-K) ^ n) (NormedSpace.exp (-K)) :=
@@ -128,6 +133,7 @@ theorem hasSum_carlemanRemainder (K : A) :
 
 /-- **Theorem 1.2 (Factorization `R₂(K) = S(K) * K * K`):**
 Every Carleman remainder factors through `K²` with bounded commuting tail `S(K)`. -/
+@[blueprint "the:satograssmannian-remaininggaps-carlemanremainder-eq-tail-mul-sq" (title := "satograssmannian-remaininggaps: carlemanRemainder_eq_tail_mul_sq")]
 theorem carlemanRemainder_eq_tail_mul_sq (K : A) :
     carlemanRemainder K = (carlemanTail K * K) * K := by
   have hTail : HasSum (fun k : ℕ => carlemanCoeff k • K ^ k) (carlemanTail K) :=
@@ -145,6 +151,7 @@ theorem carlemanRemainder_eq_tail_mul_sq (K : A) :
 /-- **Theorem 1.3 (Universal Quadratic Carleman Bound):**
 In any complex Banach algebra (both `ℂ` and `H →L[ℂ] H`),
 `‖(1 + K) exp(-K) - 1‖ ≤ (1 / 2) * ‖K‖² * exp(‖K‖)`. -/
+@[blueprint "the:satograssmannian-remaininggaps-norm-carlemanremainder-le" (title := "satograssmannian-remaininggaps: norm_carlemanRemainder_le")]
 theorem norm_carlemanRemainder_le (K : A) :
     ‖carlemanRemainder K‖ ≤ (1 / 2 : ℝ) * ‖K‖ ^ 2 * Real.exp ‖K‖ := by
   have hEq : carlemanRemainder K = ∑' k : ℕ, carlemanCoeff k • K ^ (k + 2) :=
@@ -188,6 +195,7 @@ def IsTraceClass (e : HilbertBasis ι ℂ H) (T : H →L[ℂ] H) : Prop :=
 
 omit [CompleteSpace H] in
 /-- Left ideal closure of Hilbert–Schmidt operators under bounded composition. -/
+@[blueprint "the:satograssmannian-remaininggaps-ishilbertschmidt-mul-left" (title := "satograssmannian-remaininggaps: IsHilbertSchmidt.mul_left")]
 theorem IsHilbertSchmidt.mul_left {e : HilbertBasis ι ℂ H} {T : H →L[ℂ] H}
     (hT : IsHilbertSchmidt e T) (A : H →L[ℂ] H) :
     IsHilbertSchmidt e (A * T) := by
@@ -201,6 +209,7 @@ theorem IsHilbertSchmidt.mul_left {e : HilbertBasis ι ℂ H} {T : H →L[ℂ] H
 /-- **Theorem 1.4 (Carleman Trace-Class Lifting):**
 For any Hilbert–Schmidt operator `K ∈ ℐ₂`, the Carleman remainder
 `(1 + K) exp(-K) - 1` lies in the trace-class ideal `ℐ₁`. -/
+@[blueprint "the:satograssmannian-remaininggaps-carlemanremainder-istraceclass" (title := "satograssmannian-remaininggaps: carlemanRemainder_isTraceClass")]
 theorem carlemanRemainder_isTraceClass {e : HilbertBasis ι ℂ H} {K : H →L[ℂ] H}
     (hK : IsHilbertSchmidt e K) :
     IsTraceClass e (carlemanRemainder K) :=
@@ -211,6 +220,7 @@ theorem carlemanRemainder_isTraceClass {e : HilbertBasis ι ℂ H} {K : H →L[�
 Whereas raw prime transfers diverge in trace norm for `1/2 < σ ≤ 1` (`not_summable_primes_inv`),
 their Carleman regularized remainders `(1 + K_p) exp(-K_p) - 1` converge unconditionally
 in operator norm inside the restricted Sato algebra `𝒜_res(H)` for every `σ > 1/2`. -/
+@[blueprint "the:satograssmannian-remaininggaps-adeliccarleman-summable-mem-resalg" (title := "satograssmannian-remaininggaps: adelicCarleman_summable_mem_resAlg")]
 theorem adelicCarleman_summable_mem_resAlg
     (P : PolarizedHilbertSpace ℂ H) (K : ℕ → (H →L[ℂ] H))
     {C σ : ℝ} (hC : 0 ≤ C) (hσ : (1 / 2 : ℝ) < σ)
@@ -274,6 +284,7 @@ section ArchimedeanDilation
 /-- **Theorem 2.1 (Log-Coordinate Unitary Conjugation):**
 Under the isometry `(U f)(u) = e^(u/2) f(e^u)` mapping `L²([e⁻ᴸ, eᴸ], dx)` to `L²([-L, L], du)`,
 the Berry–Keating / Connes dilation operator `-i (x d/dx + 1/2)` conjugates exactly to `-i d/du`. -/
+@[blueprint "the:satograssmannian-remaininggaps-dilation-log-conjugation" (title := "satograssmannian-remaininggaps: dilation_log_conjugation")]
 theorem dilation_log_conjugation {f : ℝ → ℂ} {f' : ℂ} (u : ℝ)
     (hf : HasDerivAt f f' (Real.exp u)) :
     HasDerivAt (fun t : ℝ => (Real.exp (t / 2) : ℂ) * f (Real.exp t))
@@ -296,6 +307,7 @@ theorem dilation_log_conjugation {f : ℝ → ℂ} {f' : ℂ} (u : ℝ)
 
 /-- **Theorem 2.2 (Green's Boundary Identity for `P_L = -i d/du` on `[-L, L]`):**
 `∫_{-L}^L conj(-i φ') ψ - ∫_{-L}^L conj(φ) (-i ψ') = i (conj(φ(L)) ψ(L) - conj(φ(-L)) ψ(-L))`. -/
+@[blueprint "the:satograssmannian-remaininggaps-greens-boundary-identity" (title := "satograssmannian-remaininggaps: greens_boundary_identity")]
 theorem greens_boundary_identity {L : ℝ} {φ φ' ψ ψ' : ℝ → ℂ}
     (hφ : ∀ u ∈ Set.uIcc (-L) L, HasDerivAt φ (φ' u) u)
     (hψ : ∀ u ∈ Set.uIcc (-L) L, HasDerivAt ψ (ψ' u) u)
@@ -324,6 +336,7 @@ theorem greens_boundary_identity {L : ℝ} {φ φ' ψ ψ' : ℝ → ℂ}
 /-- **Theorem 2.3 (Exact `U(1)` Classification of Self-Adjoint Boundary Conditions):**
 The boundary form `conj(φ(L)) ψ(L) - conj(φ(-L)) ψ(-L)` vanishes for all `φ, ψ` obeying
 `f(L) = α f(-L)` if and only if `‖α‖ = 1` (`α ∈ U(1)`). -/
+@[blueprint "the:satograssmannian-remaininggaps-boundary-symmetric-iff-unit-circle" (title := "satograssmannian-remaininggaps: boundary_symmetric_iff_unit_circle")]
 theorem boundary_symmetric_iff_unit_circle (α : ℂ) :
     (∀ a b : ℂ, starRingEnd ℂ (α * a) * (α * b) - starRingEnd ℂ a * b = 0) ↔ ‖α‖ = 1 := by
   constructor
@@ -348,6 +361,7 @@ theorem boundary_symmetric_iff_unit_circle (α : ℂ) :
       _ = 0 := by ring
 
 /-- Uniqueness of the first-order complex ODE `ψ'(u) = c · ψ(u)` on `ℝ`. -/
+@[blueprint "lem:satograssmannian-remaininggaps-ode-exp-unique" (title := "satograssmannian-remaininggaps: ode_exp_unique")]
 lemma ode_exp_unique {ψ : ℝ → ℂ} {c : ℂ}
     (hψ : ∀ u : ℝ, HasDerivAt ψ (c * ψ u) u) (u : ℝ) :
     ψ u = ψ 0 * Complex.exp (c * (u : ℂ)) := by
@@ -376,6 +390,7 @@ lemma ode_exp_unique {ψ : ℝ → ℂ} {c : ℂ}
 
 /-- **Theorem 2.4 (Deficiency Index `n₊ = 1`):**
 Every smooth solution to `-i ψ' = +i ψ` on `[-L, L]` lies in the 1-dimensional span of `e^(-u)`. -/
+@[blueprint "the:satograssmannian-remaininggaps-deficiency-plus-unique" (title := "satograssmannian-remaininggaps: deficiency_plus_unique")]
 theorem deficiency_plus_unique {ψ : ℝ → ℂ}
     (hψ : ∀ u : ℝ, HasDerivAt ψ (-(ψ u)) u) (u : ℝ) :
     ψ u = ψ 0 * Complex.exp (-(u : ℂ)) := by
@@ -384,6 +399,7 @@ theorem deficiency_plus_unique {ψ : ℝ → ℂ}
 
 /-- **Theorem 2.5 (Deficiency Index `n₋ = 1`):**
 Every smooth solution to `-i ψ' = -i ψ` on `[-L, L]` lies in the 1-dimensional span of `e^(+u)`. -/
+@[blueprint "the:satograssmannian-remaininggaps-deficiency-minus-unique" (title := "satograssmannian-remaininggaps: deficiency_minus_unique")]
 theorem deficiency_minus_unique {ψ : ℝ → ℂ}
     (hψ : ∀ u : ℝ, HasDerivAt ψ (ψ u) u) (u : ℝ) :
     ψ u = ψ 0 * Complex.exp (u : ℂ) := by
@@ -393,6 +409,7 @@ theorem deficiency_minus_unique {ψ : ℝ → ℂ}
 /-- **Theorem 2.6 (Exact Discrete Real Spectrum of the `U(1)` Extension `P_{L,θ}`):**
 For cutoff `L = log Λ > 0` and phase `θ ∈ ℝ`, `lam ∈ ℂ` admits a nonzero eigenfunction
 `-i ψ' = lam ψ` obeying `ψ(L) = e^(iθ) ψ(-L)` iff `lam = (2πk + θ) / (2L) ∈ ℝ` for some `k ∈ ℤ`. -/
+@[blueprint "the:satograssmannian-remaininggaps-eigenvalue-spectrum-iff" (title := "satograssmannian-remaininggaps: eigenvalue_spectrum_iff")]
 theorem eigenvalue_spectrum_iff {L θ : ℝ} (hL : 0 < L) (lam : ℂ) :
     (∃ ψ : ℝ → ℂ, ψ ≠ 0 ∧
       (∀ u : ℝ, HasDerivAt ψ (Complex.I * lam * ψ u) u) ∧
@@ -475,6 +492,7 @@ def SpectralRealization (D : SymmetricOp H) (Ξ : ℂ → ℂ) : Prop :=
 omit [CompleteSpace H] in
 /-- **Theorem 3.1 (All-Real-Zeros Consequence):**
 A symmetric spectral realization forces every zero of `Ξ` to be real. -/
+@[blueprint "the:satograssmannian-remaininggaps-allrealzeros-of-spectral-realization" (title := "satograssmannian-remaininggaps: allRealZeros_of_spectral_realization")]
 theorem allRealZeros_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → ℂ}
     (hSpec : SpectralRealization D Ξ) :
     AllRealZeros Ξ := by
@@ -485,6 +503,7 @@ theorem allRealZeros_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → �
 omit [CompleteSpace H] in
 /-- **Theorem 3.2 (Critical-Line Consequence — RH):**
 Every zero `ρ` of `ξ(ρ) := Ξ(-i (ρ - 1/2))` lies on `Re(ρ) = 1/2`. -/
+@[blueprint "the:satograssmannian-remaininggaps-re-eq-half-of-spectral-realization" (title := "satograssmannian-remaininggaps: re_eq_half_of_spectral_realization")]
 theorem re_eq_half_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → ℂ}
     (hSpec : SpectralRealization D Ξ) {ρ : ℂ}
     (hzero : Ξ (-Complex.I * (ρ - (1 / 2 : ℂ))) = 0) :
@@ -499,6 +518,7 @@ theorem re_eq_half_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → ℂ
 omit [CompleteSpace H] in
 /-- **Theorem 3.3 (Global Li Positivity Consequence):**
 Every finite Li sum over nonzero zeros of `ξ` is non-negative for all `n ≥ 1`. -/
+@[blueprint "the:satograssmannian-remaininggaps-lisum-nonneg-of-spectral-realization" (title := "satograssmannian-remaininggaps: liSum_nonneg_of_spectral_realization")]
 theorem liSum_nonneg_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → ℂ}
     (hSpec : SpectralRealization D Ξ) (S : Finset ℂ)
     (hZeros : ∀ ρ ∈ S, ρ ≠ 0 ∧ Ξ (-Complex.I * (ρ - (1 / 2 : ℂ))) = 0) (n : ℕ) :
@@ -512,6 +532,7 @@ omit [CompleteSpace H] in
 /-- **Theorem 3.4 (de Bruijn–Newman Upper Bound `Λ ≤ 0` & Sandwich `Λ = 0`):**
 Given a heat-flow family `H_t` with `H_0 = Ξ` that preserves real-rootedness forward in `t`
 (Pólya–de Bruijn) and obeys Rodgers–Tao (`0 ≤ Λ`), a spectral realization pins `Λ = 0`. -/
+@[blueprint "the:satograssmannian-remaininggaps-dbn-eq-zero-of-spectral-realization" (title := "satograssmannian-remaininggaps: dBN_eq_zero_of_spectral_realization")]
 theorem dBN_eq_zero_of_spectral_realization {D : SymmetricOp H} {Ξ : ℂ → ℂ}
     {Flow : ℝ → ℂ → ℂ}
     (hSpec : SpectralRealization D Ξ)
@@ -535,6 +556,7 @@ realization of `Ξ`, deducing simultaneously:
 2. `AllRealZeros Ξ` (RH),
 3. `dBNConstant Flow = 0`, and
 4. Non-negativity of all finite Li sums for every `n`. -/
+@[blueprint "the:satograssmannian-remaininggaps-katorellich-spectral-bridge" (title := "satograssmannian-remaininggaps: katoRellich_spectral_bridge")]
 theorem katoRellich_spectral_bridge
     (D_inf : SymmetricOp H) (hD_inf : D_inf.IsSelfAdjoint)
     (V_fin : D_inf.dom →ₗ[ℂ] H)

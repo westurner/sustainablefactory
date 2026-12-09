@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Basic.Real.Basic
@@ -24,6 +25,7 @@ def Medium.impedance (medium : Medium) : ℝ :=
   medium.density * medium.soundSpeed
 
 /-- Acoustic impedance is positive for a positive-density medium. -/
+@[blueprint "lem:acoustics-medium-impedance-pos" (title := "acoustics: Medium.impedance_pos")]
 lemma Medium.impedance_pos (medium : Medium) :
     0 < medium.impedance := by
   unfold Medium.impedance
@@ -42,6 +44,7 @@ noncomputable def Wave.intensity (wave : Wave) : ℝ :=
   wave.pressureAmplitude ^ 2 / wave.medium.impedance
 
 /-- Acoustic intensity is nonnegative. -/
+@[blueprint "lem:acoustics-wave-intensity-nonnegative" (title := "acoustics: Wave.intensity_nonnegative")]
 lemma Wave.intensity_nonnegative (wave : Wave) :
     0 ≤ wave.intensity := by
   unfold Wave.intensity
@@ -68,6 +71,7 @@ noncomputable def UltrasonicTransfer.incidentPower
   transfer.wave.intensity * transfer.apertureArea
 
 /-- Incident acoustic power is nonnegative. -/
+@[blueprint "lem:acoustics-ultrasonictransfer-incidentpower-nonnegative" (title := "acoustics: UltrasonicTransfer.incidentPower_nonnegative")]
 lemma UltrasonicTransfer.incidentPower_nonnegative
     (transfer : UltrasonicTransfer) :
     0 ≤ transfer.incidentPower := by
@@ -81,6 +85,7 @@ noncomputable def UltrasonicTransfer.receivedPower
     transfer.receiverEfficiency.value
 
 /-- Acoustic transfer power is nonnegative. -/
+@[blueprint "lem:acoustics-ultrasonictransfer-receivedpower-nonnegative" (title := "acoustics: UltrasonicTransfer.receivedPower_nonnegative")]
 lemma UltrasonicTransfer.receivedPower_nonnegative
     (transfer : UltrasonicTransfer) :
     0 ≤ transfer.receivedPower := by
@@ -91,6 +96,7 @@ lemma UltrasonicTransfer.receivedPower_nonnegative
     transfer.receiverEfficiency.nonnegative
 
 /-- Passive acoustic transduction cannot deliver more than link-received power. -/
+@[blueprint "lem:acoustics-ultrasonictransfer-receivedpower-le-linkpower" (title := "acoustics: UltrasonicTransfer.receivedPower_le_linkPower")]
 lemma UltrasonicTransfer.receivedPower_le_linkPower
     (transfer : UltrasonicTransfer) :
     transfer.receivedPower ≤ transfer.link.receivedPower := by
@@ -114,6 +120,7 @@ lemma UltrasonicTransfer.receivedPower_le_linkPower
     _ = transfer.link.receivedPower := by ring
 
 /-- Passive acoustic transfer cannot deliver more power than its source. -/
+@[blueprint "lem:acoustics-ultrasonictransfer-receivedpower-le-sourcepower" (title := "acoustics: UltrasonicTransfer.receivedPower_le_sourcePower")]
 lemma UltrasonicTransfer.receivedPower_le_sourcePower
     (transfer : UltrasonicTransfer) :
   transfer.receivedPower ≤ transfer.link.sourcePower.watts := by
@@ -121,6 +128,7 @@ lemma UltrasonicTransfer.receivedPower_le_sourcePower
     transfer.link.receivedPower_le_sourcePower
 
 /-- Passive acoustic transfer cannot deliver more power than incident power. -/
+@[blueprint "lem:acoustics-ultrasonictransfer-receivedpower-le-incidentpower" (title := "acoustics: UltrasonicTransfer.receivedPower_le_incidentPower")]
 lemma UltrasonicTransfer.receivedPower_le_incidentPower
     (transfer : UltrasonicTransfer) :
     transfer.receivedPower ≤ transfer.incidentPower := by
@@ -310,6 +318,7 @@ structure LayeredUltrasonicTransfer where
     deliveredElectricalPower.watts + receiverLossPower.watts
 
 /-- The layered UPT ledger closes across conversion, path, and receiver losses. -/
+@[blueprint "lem:acoustics-layeredultrasonictransfer-energy-balance" (title := "acoustics: LayeredUltrasonicTransfer.energy_balance")]
 lemma LayeredUltrasonicTransfer.energy_balance
     (transfer : LayeredUltrasonicTransfer) :
     transfer.electricalInputPower.watts + transfer.auxiliaryPathInputPower.watts =
@@ -334,6 +343,7 @@ lemma LayeredUltrasonicTransfer.energy_balance
             transfer.distributedLossPower.watts + transfer.receiverLossPower.watts := by ring
 
 /-- Delivered UPT power cannot exceed the electrical and auxiliary path inputs. -/
+@[blueprint "lem:acoustics-layeredultrasonictransfer-deliveredpower-le-totalinput" (title := "acoustics: LayeredUltrasonicTransfer.deliveredPower_le_totalInput")]
 lemma LayeredUltrasonicTransfer.deliveredPower_le_totalInput
     (transfer : LayeredUltrasonicTransfer) :
     transfer.deliveredElectricalPower.watts ≤
@@ -357,6 +367,7 @@ def TransferMeasurement.consistent (measurement : TransferMeasurement) : Prop :=
   |measurement.residual| ≤ measurement.tolerance
 
 /-- The consistency predicate unfolds to the stated residual bound. -/
+@[blueprint "lem:acoustics-transfermeasurement-consistent-iff" (title := "acoustics: TransferMeasurement.consistent_iff")]
 lemma TransferMeasurement.consistent_iff (measurement : TransferMeasurement) :
     measurement.consistent ↔ |measurement.residual| ≤ measurement.tolerance := by
   rfl

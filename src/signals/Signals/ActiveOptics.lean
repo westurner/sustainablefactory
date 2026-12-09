@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.Propagation
@@ -48,6 +49,7 @@ structure ActiveOpticalAmplifier where
 
 /-- An active amplifier cannot output more signal power than signal plus pump
 power under its explicit balance law. -/
+@[blueprint "lem:activeoptics-activeopticalamplifier-output-le-input-and-pump" (title := "activeoptics: ActiveOpticalAmplifier.output_le_input_and_pump")]
 lemma ActiveOpticalAmplifier.output_le_input_and_pump
     (amplifier : ActiveOpticalAmplifier) :
     amplifier.signalOutputPower.watts ≤
@@ -55,6 +57,7 @@ lemma ActiveOpticalAmplifier.output_le_input_and_pump
   linarith [amplifier.powerBalance, amplifier.dissipatedPower_nonnegative]
 
 /-- Positive signal input and output above input imply linear gain above one. -/
+@[blueprint "lem:activeoptics-activeopticalamplifier-gain-gt-one" (title := "activeoptics: ActiveOpticalAmplifier.gain_gt_one")]
 lemma ActiveOpticalAmplifier.gain_gt_one
     (amplifier : ActiveOpticalAmplifier)
     (signalInput_pos : 0 < amplifier.signalInputPower.watts)
@@ -78,6 +81,7 @@ structure LowPowerIntegratedOPA where
 
 /-- The experimentally reported input-power limit is represented as a positive
 bound supplied by the OPA observation. -/
+@[blueprint "lem:activeoptics-lowpowerintegratedopa-input-power-below-limit" (title := "activeoptics: LowPowerIntegratedOPA.input_power_below_limit")]
 lemma LowPowerIntegratedOPA.input_power_below_limit
     (observation : LowPowerIntegratedOPA) :
     observation.amplifier.pumpPower.watts < observation.inputPowerLimitWatts :=
@@ -109,6 +113,7 @@ structure SPPFreeElectronAmplifier where
 
 /-- Free-electron pumping supplies the active amplifier's output and loss
 budget; output cannot exceed signal plus electron-pump input. -/
+@[blueprint "lem:activeoptics-sppfreeelectronamplifier-output-le-total-input" (title := "activeoptics: SPPFreeElectronAmplifier.output_le_total_input")]
 lemma SPPFreeElectronAmplifier.output_le_total_input
     (amplifier : SPPFreeElectronAmplifier) :
     amplifier.outputPower.watts ≤
@@ -116,6 +121,7 @@ lemma SPPFreeElectronAmplifier.output_le_total_input
   linarith [amplifier.powerBalance, amplifier.lossPower_nonnegative]
 
 /-- A twofold redshift is exposed as the supplied frequency relation. -/
+@[blueprint "lem:activeoptics-sppfreeelectronamplifier-twofold-redshift" (title := "activeoptics: SPPFreeElectronAmplifier.twofold_redshift")]
 lemma SPPFreeElectronAmplifier.twofold_redshift
     (amplifier : SPPFreeElectronAmplifier) :
     amplifier.finalFrequency.hz = amplifier.initialFrequency.hz / 2 :=
@@ -142,12 +148,14 @@ structure CylindricalSPPMode where
     electronDensity / criticalDensity
 
 /-- The cylindrical SPP mode exposes its phase-matching condition. -/
+@[blueprint "lem:activeoptics-cylindricalsppmode-phase-matching-holds" (title := "activeoptics: CylindricalSPPMode.phase_matching_holds")]
 lemma CylindricalSPPMode.phase_matching_holds
     (mode : CylindricalSPPMode) :
     mode.laserWaveNumber = mode.sppWaveNumber :=
   mode.phaseMatching
 
 /-- The cylindrical SPP mode exposes its azimuthal selection rule. -/
+@[blueprint "lem:activeoptics-cylindricalsppmode-azimuthal-matching-holds" (title := "activeoptics: CylindricalSPPMode.azimuthal_matching_holds")]
 lemma CylindricalSPPMode.azimuthal_matching_holds
     (mode : CylindricalSPPMode) :
     mode.laserAzimuthalIndex = mode.sppAzimuthalIndex :=
@@ -172,6 +180,7 @@ structure CoherentRadiationScaling where
 
 /-- Coherent radiation is no weaker than the incoherent sum when at least one
 phase-aligned electron contributes. -/
+@[blueprint "lem:activeoptics-coherentradiationscaling-incoherent-le-coherent" (title := "activeoptics: CoherentRadiationScaling.incoherent_le_coherent")]
 lemma CoherentRadiationScaling.incoherent_le_coherent
     (scaling : CoherentRadiationScaling) :
     scaling.incoherentIntensity ≤ scaling.coherentIntensity := by
@@ -200,6 +209,7 @@ structure CherenkovAngleModel where
     1 - rotationFrequency / modulationFrequency
 
 /-- The angle model exposes its supplied cosine relation. -/
+@[blueprint "lem:activeoptics-cherenkovanglemodel-angle-cosine-holds" (title := "activeoptics: CherenkovAngleModel.angle_cosine_holds")]
 lemma CherenkovAngleModel.angle_cosine_holds
     (model : CherenkovAngleModel) :
     model.angleCosine =

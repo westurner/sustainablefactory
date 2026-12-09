@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Data.Nat.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
@@ -70,34 +71,40 @@ structure LayerCodeLift where
     energyBarrierCoefficient * energyBarrierSystemSize ^ energyBarrierExponent
 
 /-- The Layer-code lift preserves the supplied logical-qubit count. -/
+@[blueprint "lem:layercodes-layercodelift-logical-qubits-holds" (title := "layercodes: LayerCodeLift.logical_qubits_holds")]
 lemma LayerCodeLift.logical_qubits_holds (lift : LayerCodeLift) :
     lift.outputLogicalQubits = lift.input.logicalQubits :=
   lift.logicalQubitsLaw
 
 /-- The Layer-code output is three-dimensional in the supplied construction
 metadata. -/
+@[blueprint "lem:layercodes-layercodelift-three-dimensional" (title := "layercodes: LayerCodeLift.three_dimensional")]
 lemma LayerCodeLift.three_dimensional (lift : LayerCodeLift) :
     lift.topologicalDimension = 3 :=
   lift.topologicalDimensionLaw
 
 /-- Layer junctions are one-dimensional in the supplied construction metadata. -/
+@[blueprint "lem:layercodes-layercodelift-one-dimensional-junction" (title := "layercodes: LayerCodeLift.one_dimensional_junction")]
 lemma LayerCodeLift.one_dimensional_junction (lift : LayerCodeLift) :
     lift.junctionDimension = 1 :=
   lift.junctionDimensionLaw
 
 /-- The maximum stabilizer-check weight is bounded by six. -/
+@[blueprint "lem:layercodes-layercodelift-stabilizer-weight-le-six" (title := "layercodes: LayerCodeLift.stabilizer_weight_le_six")]
 lemma LayerCodeLift.stabilizer_weight_le_six (lift : LayerCodeLift) :
     lift.maximumStabilizerWeight ≤ 6 :=
   lift.stabilizerWeightBound
 
 /-- The output stabilizer checks satisfy the supplied finite commutation
 residual law. -/
+@[blueprint "lem:layercodes-layercodelift-output-commutation-holds" (title := "layercodes: LayerCodeLift.output_commutation_holds")]
 lemma LayerCodeLift.output_commutation_holds (lift : LayerCodeLift) :
     lift.outputCommutationResidual = 0 :=
   lift.outputCommutationLaw
 
 /-- The polynomial energy-barrier model is nonnegative under its explicit
 coefficient and system-size assumptions. -/
+@[blueprint "lem:layercodes-layercodelift-energy-barrier-nonnegative-holds" (title := "layercodes: LayerCodeLift.energy_barrier_nonnegative_holds")]
 lemma LayerCodeLift.energy_barrier_nonnegative_holds
     (lift : LayerCodeLift) :
     0 ≤ lift.energyBarrier := by
@@ -106,6 +113,7 @@ lemma LayerCodeLift.energy_barrier_nonnegative_holds
     (pow_nonneg lift.energyBarrierSystemSize_pos.le _)
 
 /-- The input CSS commutation residual is zero under its supplied law. -/
+@[blueprint "lem:layercodes-cssstabilizercode-commutation-holds" (title := "layercodes: CSSStabilizerCode.commutation_holds")]
 lemma CSSStabilizerCode.commutation_holds
     (code : CSSStabilizerCode) :
     code.cssCommutationResidual = 0 :=

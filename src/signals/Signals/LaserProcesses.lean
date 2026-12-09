@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.Units
@@ -68,6 +69,7 @@ structure ContinuousWaveLaserTask where
     endToEndEfficiency * averagePower.watts
 
 /-- The CW task's calibrated threshold is met by its declared average power. -/
+@[blueprint "lem:laserprocesses-continuouswavelasertask-threshold-met" (title := "laserprocesses: ContinuousWaveLaserTask.threshold_met")]
 lemma ContinuousWaveLaserTask.threshold_met
     (task : ContinuousWaveLaserTask) :
     task.absorbedPowerThreshold.watts ≤
@@ -76,6 +78,7 @@ lemma ContinuousWaveLaserTask.threshold_met
 
 /-- Under positive efficiency, a CW task requires at least threshold divided by
 end-to-end efficiency in average incident optical power. -/
+@[blueprint "lem:laserprocesses-continuouswavelasertask-average-power-lower-bound" (title := "laserprocesses: ContinuousWaveLaserTask.average_power_lower_bound")]
 lemma ContinuousWaveLaserTask.average_power_lower_bound
     (task : ContinuousWaveLaserTask)
     (efficiency_pos : 0 < task.endToEndEfficiency) :
@@ -85,6 +88,7 @@ lemma ContinuousWaveLaserTask.average_power_lower_bound
   simpa [mul_comm] using task.absorbedPowerLaw
 
 /-- A CW task stays below its calibrated maximum average optical power. -/
+@[blueprint "lem:laserprocesses-continuouswavelasertask-average-power-le-maximum" (title := "laserprocesses: ContinuousWaveLaserTask.average_power_le_maximum")]
 lemma ContinuousWaveLaserTask.average_power_le_maximum
     (task : ContinuousWaveLaserTask) :
     task.averagePower.watts ≤ task.maximumAveragePower.watts :=
@@ -118,6 +122,7 @@ structure PulsedLaserTask where
   peakPowerLaw : peakPower.watts * pulseDuration.seconds = pulseEnergy.joules
 
 /-- Pulse fluence is pulse energy divided by illuminated area. -/
+@[blueprint "lem:laserprocesses-pulsedlasertask-fluence-holds" (title := "laserprocesses: PulsedLaserTask.fluence_holds")]
 lemma PulsedLaserTask.fluence_holds
     (task : PulsedLaserTask) :
     task.fluence.joulesPerSquareMeter * task.spotArea.squareMeters =
@@ -125,12 +130,14 @@ lemma PulsedLaserTask.fluence_holds
   task.fluenceLaw
 
 /-- Peak power is pulse energy divided by pulse duration. -/
+@[blueprint "lem:laserprocesses-pulsedlasertask-peak-power-holds" (title := "laserprocesses: PulsedLaserTask.peak_power_holds")]
 lemma PulsedLaserTask.peak_power_holds
     (task : PulsedLaserTask) :
     task.peakPower.watts * task.pulseDuration.seconds = task.pulseEnergy.joules :=
   task.peakPowerLaw
 
 /-- A pulsed task stays below its calibrated maximum peak power. -/
+@[blueprint "lem:laserprocesses-pulsedlasertask-peak-power-le-maximum" (title := "laserprocesses: PulsedLaserTask.peak_power_le_maximum")]
 lemma PulsedLaserTask.peak_power_le_maximum
     (task : PulsedLaserTask) :
     task.peakPower.watts ≤ task.maximumPeakPower.watts :=
@@ -149,6 +156,7 @@ structure PulsedLaserAveragePower where
     task.pulseEnergy.joules * task.repetitionRate.hz
 
 /-- The pulse-train average power follows energy times repetition rate. -/
+@[blueprint "lem:laserprocesses-pulsedlaseraveragepower-average-power-holds" (title := "laserprocesses: PulsedLaserAveragePower.average_power_holds")]
 lemma PulsedLaserAveragePower.average_power_holds
     (power : PulsedLaserAveragePower) :
     power.averagePower.watts =
@@ -156,6 +164,7 @@ lemma PulsedLaserAveragePower.average_power_holds
   power.averagePowerLaw
 
 /-- A pulse train stays below its calibrated maximum average optical power. -/
+@[blueprint "lem:laserprocesses-pulsedlaseraveragepower-average-power-le-maximum" (title := "laserprocesses: PulsedLaserAveragePower.average_power_le_maximum")]
 lemma PulsedLaserAveragePower.average_power_le_maximum
     (power : PulsedLaserAveragePower) :
     power.averagePower.watts ≤ power.maximumAveragePower.watts :=
@@ -174,6 +183,7 @@ structure LaserShockTask where
   shockConfinementCalibrated : Bool
 
 /-- A shock task meets its supplied pressure threshold. -/
+@[blueprint "lem:laserprocesses-lasershocktask-pressure-threshold-met" (title := "laserprocesses: LaserShockTask.pressure_threshold_met")]
 lemma LaserShockTask.pressure_threshold_met
     (task : LaserShockTask) :
     task.shockPressureThreshold.pascals ≤ task.shockPressure.pascals :=
@@ -198,6 +208,7 @@ structure HolographicLaserTaskBoundary where
   independentStructuralVerification : Bool
 
 /-- The unsupported holographic task remains explicitly classified as such. -/
+@[blueprint "lem:laserprocesses-holographiclasertaskboundary-is-unsupported-proposal" (title := "laserprocesses: HolographicLaserTaskBoundary.is_unsupported_proposal")]
 lemma HolographicLaserTaskBoundary.is_unsupported_proposal
     (task : HolographicLaserTaskBoundary)
     (status_law : task.status = LaserTaskStatus.unsupportedProposal) :
@@ -206,6 +217,7 @@ lemma HolographicLaserTaskBoundary.is_unsupported_proposal
 
 /-- An unsupported holographic source remains below its explicit declared
 maximum source-power budget. -/
+@[blueprint "lem:laserprocesses-holographiclasertaskboundary-source-power-le-maximum" (title := "laserprocesses: HolographicLaserTaskBoundary.source_power_le_maximum")]
 lemma HolographicLaserTaskBoundary.source_power_le_maximum
     (task : HolographicLaserTaskBoundary) :
     task.sourcePower.watts ≤ task.maximumSourcePower.watts :=

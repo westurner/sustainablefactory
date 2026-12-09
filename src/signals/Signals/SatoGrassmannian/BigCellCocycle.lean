@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Normed.Operator.Banach
 import Signals.SatoGrassmannian.DeterminantBundle
 
@@ -48,6 +49,7 @@ noncomputable def bigCellSection {P : PolarizedHilbertSpace ℂ H}
       apply ContinuousLinearMap.ext; intro x; exact (blockPPEquiv g hg).apply_symm_apply x
     rw [hid, sub_self]; exact Submodule.zero_mem _⟩
 
+@[blueprint "the:satograssmannian-bigcellcocycle-centralproj-bigcellsection" (title := "satograssmannian-bigcellcocycle: centralProj_bigCellSection")]
 theorem centralProj_bigCellSection {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM] (g : GL2Res0 P eP eM) (hg : InBigCell g) :
@@ -93,6 +95,7 @@ noncomputable def bigCellCocycle {P : PolarizedHilbertSpace ℂ H}
   detFrUnits P eP eM (bigCellDefect g h hg hh hgh)
 
 /-- **Theorem 1.1 (Projective Section Law):** `s(g) * s(h) = ι(c(g, h)) * s(gh)`. -/
+@[blueprint "the:satograssmannian-bigcellcocycle-bigcellsection-mul" (title := "satograssmannian-bigcellcocycle: bigCellSection_mul")]
 theorem bigCellSection_mul {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM] [Nonempty ιP]
@@ -114,6 +117,7 @@ theorem bigCellSection_mul {P : PolarizedHilbertSpace ℂ H}
 
 /-- **Theorem 1.2 (Group 2-Cocycle Identity on the Big Cell):**
 `c(g, h) * c(gh, k) = c(g, hk) * c(h, k)` whenever `g, h, k, gh, hk, ghk` lie in the big cell. -/
+@[blueprint "the:satograssmannian-bigcellcocycle-bigcellcocycle-iscocycle" (title := "satograssmannian-bigcellcocycle: bigCellCocycle_isCocycle")]
 theorem bigCellCocycle_isCocycle {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM] [Nonempty ιP]
@@ -146,6 +150,7 @@ theorem bigCellCocycle_isCocycle {P : PolarizedHilbertSpace ℂ H}
 
 /-- **Corollary 1.3 (Canonical Splitting on Upper-Triangular / KP Flow Subgroups):**
 Whenever `h₋₊ = 0` (as for all `kpFlow t ∈ Γ₊`), `c(g, h) = 1` and `s(g) s(h) = s(gh)`. -/
+@[blueprint "the:satograssmannian-bigcellcocycle-bigcellcocycle-eq-one-of-blockmp-zero" (title := "satograssmannian-bigcellcocycle: bigCellCocycle_eq_one_of_blockMP_zero")]
 theorem bigCellCocycle_eq_one_of_blockMP_zero {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM]
@@ -167,6 +172,7 @@ theorem bigCellCocycle_eq_one_of_blockMP_zero {P : PolarizedHilbertSpace ℂ H}
 
 /-- **Corollary 1.4 (Group Commutator Ratio):** For commuting big-cell elements `g h = h g`,
 `s(g) s(h) s(g)⁻¹ s(h)⁻¹ = ι(c(g, h) c(h, g)⁻¹)`. -/
+@[blueprint "the:satograssmannian-bigcellcocycle-bigcell-commutator-eq" (title := "satograssmannian-bigcellcocycle: bigCell_commutator_eq")]
 theorem bigCell_commutator_eq {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
     [FredholmDetTheory P eP eM] [Nonempty ιP]

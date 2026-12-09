@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Basic.Complex.Basic
 
@@ -66,17 +67,20 @@ noncomputable def Sample.phase (sample : Sample) : ℝ :=
   rfl
 
 /-- The squared envelope is the sum of the squared I and Q components. -/
+@[blueprint "lem:iq-sample-normsq-eq" (title := "iq: Sample.normSq_eq")]
 lemma Sample.normSq_eq (sample : Sample) :
     Complex.normSq sample.asComplex =
       sample.inPhase * sample.inPhase + sample.quadrature * sample.quadrature := by
   exact Complex.normSq_mk _ _
 
 /-- The squared envelope of an I/Q sample is nonnegative. -/
+@[blueprint "lem:iq-sample-normsq-nonneg" (title := "iq: Sample.normSq_nonneg")]
 lemma Sample.normSq_nonneg (sample : Sample) :
     0 ≤ Complex.normSq sample.asComplex := by
   exact Complex.normSq_nonneg _
 
 /-- An I/Q sample has zero envelope exactly when both channels are zero. -/
+@[blueprint "lem:iq-sample-zero-magnitude-iff" (title := "iq: Sample.zero_magnitude_iff")]
 lemma Sample.zero_magnitude_iff (sample : Sample) :
     sample.magnitude = 0 ↔ sample.inPhase = 0 ∧ sample.quadrature = 0 := by
   constructor
@@ -87,6 +91,7 @@ lemma Sample.zero_magnitude_iff (sample : Sample) :
     simp [Sample.magnitude, Sample.normSq_eq, hI, hQ]
 
 /-- Reversing the quadrature sign preserves the I/Q envelope. -/
+@[blueprint "lem:iq-convention-orient-magnitude" (title := "iq: Convention.orient_magnitude")]
 lemma Convention.orient_magnitude (convention : Convention) (sample : Sample) :
     (convention.orient sample).magnitude = sample.magnitude := by
   cases convention with
@@ -95,6 +100,7 @@ lemma Convention.orient_magnitude (convention : Convention) (sample : Sample) :
         simp [Convention.orient, Sample.magnitude, Sample.normSq_eq]
 
 /-- The complex principal phase uses the half-open interval `(-pi, pi]`. -/
+@[blueprint "lem:iq-sample-phase-mem-principal-range" (title := "iq: Sample.phase_mem_principal_range")]
 lemma Sample.phase_mem_principal_range (sample : Sample) :
     sample.phase ∈ Set.Ioc (-Real.pi) Real.pi := by
   exact Complex.arg_mem_Ioc sample.asComplex
@@ -108,6 +114,7 @@ noncomputable def heightFromSample (waveNumber : ℝ) (sample : Sample) : ℝ :=
   heightFromPhase waveNumber sample.phase
 
 /-- The height conversion is the inverse of the round-trip phase relation. -/
+@[blueprint "lem:iq-heightfromsample-phase" (title := "iq: heightFromSample_phase")]
 lemma heightFromSample_phase (waveNumber : ℝ) (sample : Sample)
     (waveNumber_ne_zero : waveNumber ≠ 0) :
     2 * waveNumber * heightFromSample waveNumber sample = sample.phase := by
@@ -120,6 +127,7 @@ lemma heightFromSample_phase (waveNumber : ℝ) (sample : Sample)
    implementation uses the classical real arcsine function. -/
 
 /-- The I/Q envelope equals the complex norm of the baseband sample. -/
+@[blueprint "lem:iq-sample-magnitude-eq-norm" (title := "iq: Sample.magnitude_eq_norm")]
 lemma Sample.magnitude_eq_norm (sample : Sample) :
     sample.magnitude = ‖sample.asComplex‖ := by
   rw [Sample.magnitude, Complex.normSq_eq_norm_sq, Real.sqrt_sq_eq_abs,
@@ -129,12 +137,14 @@ lemma Sample.magnitude_eq_norm (sample : Sample) :
    coherent detection; they avoid treating `arg` as a new physical axiom. -/
 
 /-- The in-phase sample is the envelope times the cosine of its phase. -/
+@[blueprint "lem:iq-sample-magnitude-mul-cos-phase" (title := "iq: Sample.magnitude_mul_cos_phase")]
 lemma Sample.magnitude_mul_cos_phase (sample : Sample) :
     sample.magnitude * Real.cos sample.phase = sample.inPhase := by
   rw [Sample.magnitude_eq_norm, Sample.phase]
   exact Complex.norm_mul_cos_arg _
 
 /-- The quadrature sample is the envelope times the sine of its phase. -/
+@[blueprint "lem:iq-sample-magnitude-mul-sin-phase" (title := "iq: Sample.magnitude_mul_sin_phase")]
 lemma Sample.magnitude_mul_sin_phase (sample : Sample) :
     sample.magnitude * Real.sin sample.phase = sample.quadrature := by
   rw [Sample.magnitude_eq_norm, Sample.phase]

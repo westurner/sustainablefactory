@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -55,6 +56,7 @@ noncomputable def tautochroneArrivalTime (ω : ℝ) : ℝ :=
 
 /-- Quarter-period focal phase factor `exp (-i * ω * T_arr) = -i`, independent
 of soliton amplitude `κ` or launch offset `x₀`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-tautochrone-focal-phase-eq-neg-i" (title := "satograssmannian-metaplectictautochrone: tautochrone_focal_phase_eq_neg_I")]
 theorem tautochrone_focal_phase_eq_neg_I {ω : ℝ} (hω : ω ≠ 0) :
     Complex.exp (-Complex.I * (ω : ℂ) * (tautochroneArrivalTime ω : ℂ)) = -Complex.I := by
   unfold tautochroneArrivalTime
@@ -82,6 +84,7 @@ noncomputable def TautochroneGenerator.propagator
     (G : TautochroneGenerator P eP eM) (t : ℝ) : H →L[ℂ] H :=
   NormedSpace.exp ((-Complex.I * (t : ℂ)) • G.op)
 
+@[blueprint "the:satograssmannian-metaplectictautochrone-tautochronegenerator-propagator-mem-gl2" (title := "satograssmannian-metaplectictautochrone: TautochroneGenerator.propagator_mem_gl2")]
 theorem TautochroneGenerator.propagator_mem_gl2
     {P : PolarizedHilbertSpace ℂ H}
     {eP : HilbertBasis ιP ℂ P.HPlus} {eM : HilbertBasis ιM ℂ P.HMinus}
@@ -94,6 +97,7 @@ theorem TautochroneGenerator.propagator_mem_gl2
 Conjugating a finite-rank Grassmannian operator `A : FiniteRankMonoid E` by
 an invertible metaplectic focal operator `U : E ≃L[ℂ] E` preserves the
 axiom-free `finiteRankDet` on arbitrary infinite-dimensional `E`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-finiterankdet-tautochrone-conj-eq" (title := "satograssmannian-metaplectictautochrone: finiteRankDet_tautochrone_conj_eq")]
 theorem finiteRankDet_tautochrone_conj_eq
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     (U : E ≃L[ℂ] E) (A : FiniteRankMonoid E) :
@@ -121,6 +125,7 @@ noncomputable def quarticTrimCoeff (ω m_x α₄ : ℝ) : ℝ :=
 /-- **Theorem (Exact First-Order Semi-Dirac Tautochrone Isochronicity):**
 When `lam4 = quarticTrimCoeff ω m_x α₄`, the effective frequency `semiDiracPerturbedFreq`
 is independent of soliton energy `E`, locking arrival time to `π / (2 * ω)`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-semidiracperturbedfreq-eq-base-of-quartictrim" (title := "satograssmannian-metaplectictautochrone: semiDiracPerturbedFreq_eq_base_of_quarticTrim")]
 theorem semiDiracPerturbedFreq_eq_base_of_quarticTrim
     {ω m_x α₄ : ℝ} (hω : ω ≠ 0) (hm : m_x ≠ 0) (E : ℝ) :
     semiDiracPerturbedFreq ω m_x α₄ (quarticTrimCoeff ω m_x α₄) E = ω := by
@@ -133,6 +138,7 @@ theorem semiDiracPerturbedFreq_eq_base_of_quarticTrim
     ring
   rw [hcancel, zero_mul, add_zero, mul_one]
 
+@[blueprint "the:satograssmannian-metaplectictautochrone-semidirac-tautochrone-arrival-time-invariant" (title := "satograssmannian-metaplectictautochrone: semiDirac_tautochrone_arrival_time_invariant")]
 theorem semiDirac_tautochrone_arrival_time_invariant
     {ω m_x α₄ : ℝ} (hω : ω ≠ 0) (hm : m_x ≠ 0) (E₁ E₂ : ℝ) :
     tautochroneArrivalTime (semiDiracPerturbedFreq ω m_x α₄ (quarticTrimCoeff ω m_x α₄) E₁) =
@@ -161,6 +167,7 @@ noncomputable def z6XpmControlPower (lam n₂ L q : ℝ) : ℝ :=
 Operating the tautochrone focal waist at `z6XpmControlPower lam n₂ L q` makes the
 Stage 3 length `L` equal to `(q / 3) * cphaseLength lam n₂ I_ctrl`, yielding the
 exact ℤ₆ phase shift `q * π / 3`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-z6-phase-length-matches-cphaselength" (title := "satograssmannian-metaplectictautochrone: z6_phase_length_matches_cphaseLength")]
 theorem z6_phase_length_matches_cphaseLength
     {lam n₂ L q : ℝ} (hlam : lam ≠ 0) (hn₂ : n₂ ≠ 0) (hL : L ≠ 0) (hq : q ≠ 0) :
     (q / 3) * cphaseLength lam n₂ (z6XpmControlPower lam n₂ L q) = L := by
@@ -172,6 +179,7 @@ theorem z6_phase_length_matches_cphaseLength
 Boosting Kerr nonlinearity `n₂ ↦ 5 * n₂` via Direct-Air-Captured CO₂ carbonate
 bridges reduces the required ℤ₆ optical control power to exactly `1/5` of the
 undoped baseline (80% power reduction). -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-z6xpmcontrolpower-co2-carbonate-fivefold" (title := "satograssmannian-metaplectictautochrone: z6XpmControlPower_co2_carbonate_fivefold")]
 theorem z6XpmControlPower_co2_carbonate_fivefold
     {lam n₂ L q : ℝ} (hn₂ : n₂ ≠ 0) (hL : L ≠ 0) :
     z6XpmControlPower lam (5 * n₂) L q = (1 / 5) * z6XpmControlPower lam n₂ L q := by
@@ -180,6 +188,7 @@ theorem z6XpmControlPower_co2_carbonate_fivefold
 
 /-- Strict power-reduction inequality for any positive wavelength, Kerr index,
 Stage 3 length, and non-trivial ℤ₆ charge `q > 0`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-z6xpmcontrolpower-co2-carbonate-lt" (title := "satograssmannian-metaplectictautochrone: z6XpmControlPower_co2_carbonate_lt")]
 theorem z6XpmControlPower_co2_carbonate_lt
     {lam n₂ L q : ℝ} (hlam : 0 < lam) (hn₂ : 0 < n₂) (hL : 0 < L) (hq : 0 < q) :
     z6XpmControlPower lam (5 * n₂) L q < z6XpmControlPower lam n₂ L q := by
@@ -191,6 +200,7 @@ theorem z6XpmControlPower_co2_carbonate_lt
 
 /-- Definitional equality bridging `MetaplecticTautochrone.cphaseLength` directly
 to `Signals.SolitonBus.co2CarbonateChi3CphaseLength`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-cphaselength-eq-co2carbonatechi3cphaselength" (title := "satograssmannian-metaplectictautochrone: cphaseLength_eq_co2CarbonateChi3CphaseLength")]
 theorem cphaseLength_eq_co2CarbonateChi3CphaseLength (lam n₂ I_ctrl : ℝ) :
     cphaseLength lam n₂ I_ctrl =
       Signals.SolitonBus.co2CarbonateChi3CphaseLength lam n₂ I_ctrl := by
@@ -199,6 +209,7 @@ theorem cphaseLength_eq_co2CarbonateChi3CphaseLength (lam n₂ I_ctrl : ℝ) :
 
 /-- Direct Stage 3 bridge: operating at `z6XpmControlPower lam (5 * n₂) L q` in
 the CO₂-carbonate core matches `(q / 3)` of `co2CarbonateChi3CphaseLength`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-z6-phase-length-matches-solitonbus-co2carbonate" (title := "satograssmannian-metaplectictautochrone: z6_phase_length_matches_solitonBus_co2Carbonate")]
 theorem z6_phase_length_matches_solitonBus_co2Carbonate
     {lam n₂ L q : ℝ} (hlam : lam ≠ 0) (hn₂ : n₂ ≠ 0) (hL : L ≠ 0) (hq : q ≠ 0) :
     (q / 3) * Signals.SolitonBus.co2CarbonateChi3CphaseLength lam (5 * n₂)
@@ -223,6 +234,7 @@ noncomputable def secondOrderQuarticResidualJitter (ω m_x α₄ ΔE : ℝ) : �
 noncomputable def cdgmCoherenceTime (hbar ω₀ : ℝ) : ℝ :=
   hbar / ω₀
 
+@[blueprint "the:satograssmannian-metaplectictautochrone-secondorderquarticresidualjitter-nonneg" (title := "satograssmannian-metaplectictautochrone: secondOrderQuarticResidualJitter_nonneg")]
 theorem secondOrderQuarticResidualJitter_nonneg
     {ω m_x α₄ ΔE : ℝ} (hω : 0 < ω) :
     0 ≤ secondOrderQuarticResidualJitter ω m_x α₄ ΔE := by
@@ -234,6 +246,7 @@ theorem secondOrderQuarticResidualJitter_nonneg
 Whenever the squared dimensionless quartic perturbation satisfies
 `(α₄ * m_x² * ΔE)² < (8 * ω * ħ) / (9 * π * ω₀)`, the second-order residual
 arrival-time jitter stays strictly below the CdGM coherence time `ħ / ω₀`. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-secondorderquarticresidualjitter-lt-cdgmcoherencetime" (title := "satograssmannian-metaplectictautochrone: secondOrderQuarticResidualJitter_lt_cdgmCoherenceTime")]
 theorem secondOrderQuarticResidualJitter_lt_cdgmCoherenceTime
     {ω m_x α₄ ΔE hbar ω₀ : ℝ}
     (hω : 0 < ω) (hω₀ : 0 < ω₀)
@@ -255,6 +268,7 @@ in `n₀ = 1.5` vitrimer) and dimensionless quartic non-parabolicity
 `|α₄ * m_x² * ΔE| ≤ 0.1`, the residual jitter is strictly below `15 fs` and
 preserves a `> 2000×` safety margin beneath the `32.9 ps` (`ω₀ = 20 μeV`)
 CdGM vortex mini-gap coherence time. -/
+@[blueprint "the:satograssmannian-metaplectictautochrone-stage3-semidirac-residual-jitter-lt-cdgm-minigap" (title := "satograssmannian-metaplectictautochrone: stage3_semiDirac_residual_jitter_lt_cdgm_minigap")]
 theorem stage3_semiDirac_residual_jitter_lt_cdgm_minigap
     {ω m_x α₄ ΔE : ℝ}
     (hω : (3.6e12 : ℝ) ≤ ω)

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
@@ -19,6 +20,7 @@ noncomputable def weierstrassE3 (z : ℂ) : ℂ :=
   ((1 : ℂ) + z) * Complex.exp (-z + (1 / 2 : ℂ) * z ^ 2)
 
 /-- Single-factor identity `1 + z = E₃(z) * exp(z - ½ z²)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-one-add-eq-weierstrasse3-mul-exp" (title := "satograssmannian-adelicrenormalization: one_add_eq_weierstrassE3_mul_exp")]
 theorem one_add_eq_weierstrassE3_mul_exp (z : ℂ) :
     (1 : ℂ) + z = weierstrassE3 z * Complex.exp (z - (1 / 2 : ℂ) * z ^ 2) := by
   unfold weierstrassE3
@@ -28,6 +30,7 @@ theorem one_add_eq_weierstrassE3_mul_exp (z : ℂ) :
 
 /-- Non-vanishing of `E₃(z)` on the open unit disk `‖z‖ < 1` (covering all prime
 perturbations `z_p = -p^{-s}` on the critical line `Re(s) = 1/2` for `p ≥ 2`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse3-ne-zero-of-norm-lt-one" (title := "satograssmannian-adelicrenormalization: weierstrassE3_ne_zero_of_norm_lt_one")]
 theorem weierstrassE3_ne_zero_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
     weierstrassE3 z ≠ 0 := by
   unfold weierstrassE3
@@ -40,6 +43,7 @@ theorem weierstrassE3_ne_zero_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
 /-- **Finite-Cutoff `det₃` Counterterm Factorization (`RH-ENG-2`):**
 For any finite prime cutoff `S : Finset ℕ`,
 `∏_{p ∈ S} (1 - p^{-s}) = (∏_{p ∈ S} E₃(-p^{-s})) * exp(-∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-euler-prod-eq-det3-mul-counterterm" (title := "satograssmannian-adelicrenormalization: finset_euler_prod_eq_det3_mul_counterterm")]
 theorem finset_euler_prod_eq_det3_mul_counterterm
     (S : Finset ℕ) (s : ℂ) :
     (∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))) =
@@ -61,6 +65,7 @@ theorem finset_euler_prod_eq_det3_mul_counterterm
 `‖∏_{p ∈ S} (1 - p^{-s})‖ = ‖∏_{p ∈ S} E₃(-p^{-s})‖ * exp(-Re ∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`.
 Since `∏ E₃(-p^{-s}) → det₃(½ + it) ≠ 0`, any zero of `ζ(½ + it)` requires the
 cosine counterterm `Re ∑ (p^{-s} + ½ p^{-2s})` to diverge to `+∞`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-euler-prod-eq-norm-det3-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_finset_euler_prod_eq_norm_det3_mul_exp")]
 theorem norm_finset_euler_prod_eq_norm_det3_mul_exp
     (S : Finset ℕ) (s : ℂ) :
     ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
@@ -71,6 +76,7 @@ theorem norm_finset_euler_prod_eq_norm_det3_mul_exp
 /-- **RH-OPEN-3 Scale-Extension Counterterm Defect:** Extending a prime cutoff `S₁` by a
 disjoint prime shell `S₂` multiplies both the convergent `det₃` product and the divergent
 counterterm factor multiplicatively. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-euler-prod-union-disjoint-det3-defect" (title := "satograssmannian-adelicrenormalization: finset_euler_prod_union_disjoint_det3_defect")]
 theorem finset_euler_prod_union_disjoint_det3_defect
     {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
     (∏ p ∈ S₁ ∪ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))) =

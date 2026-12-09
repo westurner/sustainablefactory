@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -33,6 +34,7 @@ def kleinQuadricPoly (W : Frame24) : ℂ :=
   plucker W 0 3 * plucker W 1 2
 
 /-- Every 2×4 frame satisfies the Klein quadric Plücker identity identically. -/
+@[blueprint "the:bio-jeffreykleinquadric-klein-quadric-identity" (title := "bio-jeffreykleinquadric: klein_quadric_identity")]
 theorem klein_quadric_identity (W : Frame24) : kleinQuadricPoly W = 0 := by
   unfold kleinQuadricPoly plucker
   ring
@@ -53,6 +55,7 @@ def ludersJeffreyUpdate (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24)
   G * jeffreyScaleFrame W target α β
 
 /-- Helper lemma: Plücker minor under right column scaling. -/
+@[blueprint "lem:bio-jeffreykleinquadric-plucker-jeffreyscale" (title := "bio-jeffreykleinquadric: plucker_jeffreyScale")]
 lemma plucker_jeffreyScale (W : Frame24) (target : Fin 4) (α β : ℂ) (a b : Fin 4) :
     plucker (jeffreyScaleFrame W target α β) a b =
       jeffreyWeights target α β a * jeffreyWeights target α β b * plucker W a b := by
@@ -60,6 +63,7 @@ lemma plucker_jeffreyScale (W : Frame24) (target : Fin 4) (α β : ℂ) (a b : F
   ring
 
 /-- Helper lemma: Plücker minor under left 2×2 frame transformation `G` (e.g., Gram–Schmidt). -/
+@[blueprint "lem:bio-jeffreykleinquadric-plucker-left-mul" (title := "bio-jeffreykleinquadric: plucker_left_mul")]
 lemma plucker_left_mul (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24) (a b : Fin 4) :
     plucker (G * W) a b = (G 0 0 * G 1 1 - G 0 1 * G 1 0) * plucker W a b := by
   unfold plucker
@@ -68,6 +72,7 @@ lemma plucker_left_mul (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24) (a b : Fin
 
 /-- Exact Plücker covariance under Lüders–Jeffrey conditioning + Gram–Schmidt:
 `Δ_{a,b}(W') = det(G) · w_a · w_b · Δ_{a,b}(W)`. -/
+@[blueprint "the:bio-jeffreykleinquadric-plucker-ludersjeffrey-covariant" (title := "bio-jeffreykleinquadric: plucker_ludersJeffrey_covariant")]
 theorem plucker_ludersJeffrey_covariant
     (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24)
     (target : Fin 4) (α β : ℂ) (a b : Fin 4) :
@@ -81,6 +86,7 @@ theorem plucker_ludersJeffrey_covariant
 
 /-- Homogeneous scaling of the Klein quadric polynomial under Lüders–Jeffrey updates:
 `Q_4(W') = det(G)^2 · (w_0 w_1 w_2 w_3) · Q_4(W)`. -/
+@[blueprint "the:bio-jeffreykleinquadric-kleinquadric-ludersjeffrey-homogeneous" (title := "bio-jeffreykleinquadric: kleinQuadric_ludersJeffrey_homogeneous")]
 theorem kleinQuadric_ludersJeffrey_homogeneous
     (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24)
     (target : Fin 4) (α β : ℂ) :
@@ -100,6 +106,7 @@ theorem kleinQuadric_ludersJeffrey_homogeneous
 
 /-- Main Theorem: Lüders–Jeffrey subspace conditioning (with arbitrary Gram–Schmidt
 re-orthonormalization `G`) preserves the Klein quadric Plücker relation on `Gr_ℂ(2, 4)`. -/
+@[blueprint "the:bio-jeffreykleinquadric-ludersjeffrey-preserves-kleinquadric" (title := "bio-jeffreykleinquadric: ludersJeffrey_preserves_kleinQuadric")]
 theorem ludersJeffrey_preserves_kleinQuadric
     (G : Matrix (Fin 2) (Fin 2) ℂ) (W : Frame24)
     (target : Fin 4) (α β : ℂ)
@@ -108,6 +115,7 @@ theorem ludersJeffrey_preserves_kleinQuadric
   rw [kleinQuadric_ludersJeffrey_homogeneous, h_klein, mul_zero]
 
 /-- Specialization: product of channel weights `w_0 w_1 w_2 w_3 = α β^3` for any `target ∈ Fin 4`. -/
+@[blueprint "the:bio-jeffreykleinquadric-jeffreyweights-prod-eq-alpha-beta-cubed" (title := "bio-jeffreykleinquadric: jeffreyWeights_prod_eq_alpha_beta_cubed")]
 theorem jeffreyWeights_prod_eq_alpha_beta_cubed (target : Fin 4) (α β : ℂ) :
     jeffreyWeights target α β 0 * jeffreyWeights target α β 1 *
     jeffreyWeights target α β 2 * jeffreyWeights target α β 3 = α * β ^ 3 := by
@@ -119,6 +127,7 @@ whenever both positive-norm pivots `n₀, n₁ ≠ 0`. -/
 noncomputable def gramSchmidt2x2 (n₀ n₁ μ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![n₀⁻¹, 0; -μ * (n₀ * n₁)⁻¹, n₁⁻¹]
 
+@[blueprint "the:bio-jeffreykleinquadric-gramschmidt2x2-det-ne-zero" (title := "bio-jeffreykleinquadric: gramSchmidt2x2_det_ne_zero")]
 theorem gramSchmidt2x2_det_ne_zero {n₀ n₁ μ : ℂ} (hn₀ : n₀ ≠ 0) (hn₁ : n₁ ≠ 0) :
     gramSchmidt2x2 n₀ n₁ μ 0 0 * gramSchmidt2x2 n₀ n₁ μ 1 1 -
       gramSchmidt2x2 n₀ n₁ μ 0 1 * gramSchmidt2x2 n₀ n₁ μ 1 0 ≠ 0 := by

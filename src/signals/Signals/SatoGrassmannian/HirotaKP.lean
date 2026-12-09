@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -24,16 +25,19 @@ def idx3 : ℕ+ := ⟨3, by norm_num⟩
 def kpTime3 (t₁ t₂ t₃ : ℂ) : KPTime :=
   lp.single 1 idx1 t₁ + lp.single 1 idx2 t₂ + lp.single 1 idx3 t₃
 
+@[blueprint "lem:satograssmannian-hirotakp-kptime3-idx1" (title := "satograssmannian-hirotakp: kpTime3_idx1")]
 lemma kpTime3_idx1 (t₁ t₂ t₃ : ℂ) : kpTime3 t₁ t₂ t₃ idx1 = t₁ := by
   have h12 : idx1 ≠ idx2 := by decide
   have h13 : idx1 ≠ idx3 := by decide
   simp [kpTime3, lp.single_apply, h12, h13]
 
+@[blueprint "lem:satograssmannian-hirotakp-kptime3-idx2" (title := "satograssmannian-hirotakp: kpTime3_idx2")]
 lemma kpTime3_idx2 (t₁ t₂ t₃ : ℂ) : kpTime3 t₁ t₂ t₃ idx2 = t₂ := by
   have h21 : idx2 ≠ idx1 := by decide
   have h23 : idx2 ≠ idx3 := by decide
   simp [kpTime3, lp.single_apply, h21, h23]
 
+@[blueprint "lem:satograssmannian-hirotakp-kptime3-idx3" (title := "satograssmannian-hirotakp: kpTime3_idx3")]
 lemma kpTime3_idx3 (t₁ t₂ t₃ : ℂ) : kpTime3 t₁ t₂ t₃ idx3 = t₃ := by
   have h31 : idx3 ≠ idx1 := by decide
   have h32 : idx3 ≠ idx2 := by decide
@@ -44,6 +48,7 @@ def elemSchur1 (t₁ _t₂ _t₃ : ℂ) : ℂ := t₁
 def elemSchur2 (t₁ t₂ _t₃ : ℂ) : ℂ := t₂ + (1 / 2 : ℂ) * t₁ ^ 2
 def elemSchur3 (t₁ t₂ t₃ : ℂ) : ℂ := t₃ + t₁ * t₂ + (1 / 6 : ℂ) * t₁ ^ 3
 
+@[blueprint "lem:satograssmannian-hirotakp-kpgen4-apply-val" (title := "satograssmannian-hirotakp: kpGen4_apply_val")]
 lemma kpGen4_apply_val (t : KPTime) (u : C4) :
     kpGen4 t u 0 = 0 ∧
     kpGen4 t u 1 = t idx1 * u 0 ∧
@@ -52,6 +57,7 @@ lemma kpGen4_apply_val (t : KPTime) (u : C4) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     simp [kpGen4, idx1, idx2, idx3, pow_succ, mul_apply_eq_comp, nilpShift4]
 
+@[blueprint "lem:satograssmannian-hirotakp-kpgen4-pow-two-apply" (title := "satograssmannian-hirotakp: kpGen4_pow_two_apply")]
 lemma kpGen4_pow_two_apply (t : KPTime) (u : C4) :
     (kpGen4 t ^ 2) u 0 = 0 ∧
     (kpGen4 t ^ 2) u 1 = 0 ∧
@@ -64,6 +70,7 @@ lemma kpGen4_pow_two_apply (t : KPTime) (u : C4) :
   · rw [h2.2.2.1, h1.2.1, h1.1]; ring
   · rw [h2.2.2.2, h1.2.2.1, h1.2.1, h1.1]; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-kpgen4-pow-three-apply" (title := "satograssmannian-hirotakp: kpGen4_pow_three_apply")]
 lemma kpGen4_pow_three_apply (t : KPTime) (u : C4) :
     (kpGen4 t ^ 3) u 0 = 0 ∧
     (kpGen4 t ^ 3) u 1 = 0 ∧
@@ -77,6 +84,7 @@ lemma kpGen4_pow_three_apply (t : KPTime) (u : C4) :
   · rw [h3.2.2.1, h2.2.1, h2.1]; ring
   · rw [h3.2.2.2, h2.2.2.1, h2.2.1, h2.1]; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-kpgen4-pow-four" (title := "satograssmannian-hirotakp: kpGen4_pow_four")]
 lemma kpGen4_pow_four (t : KPTime) : kpGen4 t ^ 4 = 0 := by
   ext u i
   have h3 := kpGen4_pow_three_apply t u
@@ -89,12 +97,14 @@ lemma kpGen4_pow_four (t : KPTime) : kpGen4 t ^ 4 = 0 := by
   · change (kpGen4 t) ((kpGen4 t ^ 3) u) 2 = 0; rw [h4.2.2.1, h3.2.1, h3.1]; simp
   · change (kpGen4 t) ((kpGen4 t ^ 3) u) 3 = 0; rw [h4.2.2.2, h3.2.2.1, h3.2.1, h3.1]; simp
 
+@[blueprint "lem:satograssmannian-hirotakp-kpgen4-pow-eq-zero-of-ge-four" (title := "satograssmannian-hirotakp: kpGen4_pow_eq_zero_of_ge_four")]
 lemma kpGen4_pow_eq_zero_of_ge_four (t : KPTime) {k : ℕ} (hk : 4 ≤ k) :
     kpGen4 t ^ k = 0 := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hk
   rw [pow_add, kpGen4_pow_four, zero_mul]
 
 /-- Exact finite-sum expansion of `kpMatrix4 t = exp(kpGen4 t)` using nilpotency `A⁴ = 0`. -/
+@[blueprint "the:satograssmannian-hirotakp-kpmatrix4-eq-finitesum" (title := "satograssmannian-hirotakp: kpMatrix4_eq_finiteSum")]
 theorem kpMatrix4_eq_finiteSum (t : KPTime) :
     (kpMatrix4 t : C4 →L[ℂ] C4) =
       1 + kpGen4 t + (2 : ℂ)⁻¹ • kpGen4 t ^ 2 + (6 : ℂ)⁻¹ • kpGen4 t ^ 3 := by
@@ -109,6 +119,7 @@ theorem kpMatrix4_eq_finiteSum (t : KPTime) :
     rw [kpGen4_pow_eq_zero_of_ge_four t hge, smul_zero]
 
 /-- Explicit coordinate formula for `kpMatrix4 t u` in terms of `elemSchur1, elemSchur2, elemSchur3`. -/
+@[blueprint "the:satograssmannian-hirotakp-kpmatrix4-apply-eq" (title := "satograssmannian-hirotakp: kpMatrix4_apply_eq")]
 theorem kpMatrix4_apply_eq (t : KPTime) (u : C4) :
     let t₁ := t idx1; let t₂ := t idx2; let t₃ := t idx3
     kpMatrix4 t u 0 = u 0 ∧
@@ -141,6 +152,7 @@ def schur21 (t₁ _t₂ t₃ : ℂ) : ℂ := (1 / 3 : ℂ) * t₁ ^ 3 - t₃
 def schur22 (t₁ t₂ t₃ : ℂ) : ℂ := (1 / 12 : ℂ) * t₁ ^ 4 + t₂ ^ 2 - t₁ * t₃
 
 /-- Verification of the Jacobi–Trudi determinantal identities for all partitions `λ ⊆ (2,2)`. -/
+@[blueprint "the:satograssmannian-hirotakp-schur-jacobitrudi" (title := "satograssmannian-hirotakp: schur_jacobiTrudi")]
 theorem schur_jacobiTrudi (t₁ t₂ t₃ : ℂ) :
     schur11 t₁ t₂ t₃ = elemSchur1 t₁ t₂ t₃ ^ 2 - elemSchur2 t₁ t₂ t₃ ∧
     schur21 t₁ t₂ t₃ = elemSchur1 t₁ t₂ t₃ * elemSchur2 t₁ t₂ t₃ - elemSchur3 t₁ t₂ t₃ ∧
@@ -165,6 +177,7 @@ noncomputable def tauU (v w : C4) (t₁ t₂ t₃ : ℂ) : ℂ :=
 /-- **Theorem 1 (Schur Expansion of `τ_U`):**
 For any full KP time `t ∈ ℓ¹(ℕ₊, ℂ)`, `pluckerCoord (kpMatrix4 t v) (kpMatrix4 t w) 2 3`
 equals the Schur-polynomial expansion `schurTau` with the frame's Plücker coordinates. -/
+@[blueprint "the:satograssmannian-hirotakp-pluckercoord-kpmatrix4-eq-schurtau" (title := "satograssmannian-hirotakp: pluckerCoord_kpMatrix4_eq_schurTau")]
 theorem pluckerCoord_kpMatrix4_eq_schurTau (v w : C4) (t : KPTime) :
     pluckerCoord (kpMatrix4 t v) (kpMatrix4 t w) 2 3 =
       schurTau (pluckerCoord v w 0 1) (pluckerCoord v w 0 2) (pluckerCoord v w 0 3)
@@ -177,6 +190,7 @@ theorem pluckerCoord_kpMatrix4_eq_schurTau (v w : C4) (t : KPTime) :
   unfold elemSchur1 elemSchur2 elemSchur3
   ring
 
+@[blueprint "the:satograssmannian-hirotakp-tauu-eq-schurtau" (title := "satograssmannian-hirotakp: tauU_eq_schurTau")]
 theorem tauU_eq_schurTau (v w : C4) (t₁ t₂ t₃ : ℂ) :
     tauU v w t₁ t₂ t₃ =
       schurTau (pluckerCoord v w 0 1) (pluckerCoord v w 0 2) (pluckerCoord v w 0 3)
@@ -187,6 +201,7 @@ theorem tauU_eq_schurTau (v w : C4) (t₁ t₂ t₃ : ℂ) :
 
 /-- **Corollary (Big-Cell Nonvanishing):** `τ_U(0, 0, 0) ≠ 0` iff `Ψ(U)` lies in the
 Sato big cell (`ker p₊ = ⊥`). -/
+@[blueprint "the:satograssmannian-hirotakp-tauu-zero-ne-zero-iff-bigcell" (title := "satograssmannian-hirotakp: tauU_zero_ne_zero_iff_bigCell")]
 theorem tauU_zero_ne_zero_iff_bigCell (U : Gr24) (v w : C4)
     (hspan : U.1 = Submodule.span ℂ ({v, w} : Set C4))
     (hli : LinearIndependent ℂ ![v, w]) :
@@ -215,6 +230,7 @@ noncomputable def hirotaKP (f : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : �
   hirotaD1 4 f f t₁ t₂ t₃ - 4 * hirotaD1D3 f f t₁ t₂ t₃ + 3 * hirotaD2 2 f f t₁ t₂ t₃
 
 /-- Core differentiation helper for shifted products `u ↦ a(x + u) * b(x - u)`. -/
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-shift-mul" (title := "satograssmannian-hirotakp: hasDerivAt_shift_mul")]
 lemma hasDerivAt_shift_mul {a a' b b' : ℂ → ℂ} {x y : ℂ}
     (ha : HasDerivAt a (a' (x + y)) (x + y))
     (hb : HasDerivAt b (b' (x - y)) (x - y)) :
@@ -228,6 +244,7 @@ lemma hasDerivAt_shift_mul {a a' b b' : ℂ → ℂ} {x y : ℂ}
   ring
 
 /-- General Leibniz formula: `D₂² (f · f) = 2 f f₂₂ - 2 f₂²`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotad2-two-eq" (title := "satograssmannian-hirotakp: hirotaD2_two_eq")]
 theorem hirotaD2_two_eq {f : ℂ → ℂ → ℂ → ℂ} {g₁ g₂ : ℂ → ℂ} {t₁ t₂ t₃ : ℂ}
     (h1 : ∀ y, HasDerivAt (fun u => f t₁ u t₃) (g₁ y) y)
     (h2 : ∀ y, HasDerivAt g₁ (g₂ y) y) :
@@ -249,6 +266,7 @@ theorem hirotaD2_two_eq {f : ℂ → ℂ → ℂ → ℂ} {g₁ g₂ : ℂ → �
   exact hd2.deriv
 
 /-- General Leibniz formula: `D₁⁴ (f · f) = 2 f f₁₁₁₁ - 8 f₁ f₁₁₁ + 6 f₁₁²`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotad1-four-eq" (title := "satograssmannian-hirotakp: hirotaD1_four_eq")]
 theorem hirotaD1_four_eq {f : ℂ → ℂ → ℂ → ℂ} {g₁ g₂ g₃ g₄ : ℂ → ℂ} {t₁ t₂ t₃ : ℂ}
     (h1 : ∀ x, HasDerivAt (fun u => f u t₂ t₃) (g₁ x) x)
     (h2 : ∀ x, HasDerivAt g₁ (g₂ x) x)
@@ -293,6 +311,7 @@ theorem hirotaD1_four_eq {f : ℂ → ℂ → ℂ → ℂ} {g₁ g₂ g₃ g₄ 
   exact hd4.deriv
 
 /-- General Leibniz formula: `D₁ D₃ (f · f) = 2 f f₁₃ - 2 f₁ f₃`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotad1d3-eq" (title := "satograssmannian-hirotakp: hirotaD1D3_eq")]
 theorem hirotaD1D3_eq {f : ℂ → ℂ → ℂ → ℂ} {f₁ : ℂ → ℂ} {f₃ : ℂ → ℂ → ℂ} {f₁₃ : ℂ → ℂ}
     {t₁ t₂ t₃ : ℂ}
     (h3 : ∀ x z, HasDerivAt (fun u => f x t₂ u) (f₃ x z) z)
@@ -346,6 +365,7 @@ def d3Tau (t₁ : ℂ) : ℂ := -p02 - p01 * t₁
 
 def d13Tau : ℂ := -p01
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-schurtau-t1" (title := "satograssmannian-hirotakp: hasDerivAt_schurTau_t1")]
 lemma hasDerivAt_schurTau_t1 (t₁ t₂ t₃ : ℂ) :
     HasDerivAt (fun x => schurTau p01 p02 p03 p12 p13 p23 x t₂ t₃)
       (d1Tau p01 p02 p03 p12 p13 t₁ t₂ t₃) t₁ := by
@@ -361,6 +381,7 @@ lemma hasDerivAt_schurTau_t1 (t₁ t₂ t₃ : ℂ) :
   · funext x; simp only [Pi.add_apply, Pi.sub_apply, id_eq]
   · norm_num; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-d1tau" (title := "satograssmannian-hirotakp: hasDerivAt_d1Tau")]
 lemma hasDerivAt_d1Tau (t₁ t₂ t₃ : ℂ) :
     HasDerivAt (fun x => d1Tau p01 p02 p03 p12 p13 x t₂ t₃)
       (d11Tau p01 p02 p03 p12 t₁) t₁ := by
@@ -374,6 +395,7 @@ lemma hasDerivAt_d1Tau (t₁ t₂ t₃ : ℂ) :
   · funext x; simp only [Pi.add_apply, Pi.sub_apply, id_eq]
   · norm_num; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-d11tau" (title := "satograssmannian-hirotakp: hasDerivAt_d11Tau")]
 lemma hasDerivAt_d11Tau (t₁ : ℂ) :
     HasDerivAt (d11Tau p01 p02 p03 p12) (d111Tau p01 p02 t₁) t₁ := by
   unfold d11Tau d111Tau
@@ -383,6 +405,7 @@ lemma hasDerivAt_d11Tau (t₁ : ℂ) :
   · funext x; simp only [Pi.add_apply, id_eq]
   · norm_num; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-d111tau" (title := "satograssmannian-hirotakp: hasDerivAt_d111Tau")]
 lemma hasDerivAt_d111Tau (t₁ : ℂ) :
     HasDerivAt (d111Tau p01 p02) (d1111Tau p01) t₁ := by
   unfold d111Tau d1111Tau
@@ -391,6 +414,7 @@ lemma hasDerivAt_d111Tau (t₁ : ℂ) :
   · funext x; simp only [Pi.add_apply, id_eq]
   · ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-schurtau-t2" (title := "satograssmannian-hirotakp: hasDerivAt_schurTau_t2")]
 lemma hasDerivAt_schurTau_t2 (t₁ t₂ t₃ : ℂ) :
     HasDerivAt (fun y => schurTau p01 p02 p03 p12 p13 p23 t₁ y t₃)
       (d2Tau p01 p03 p12 t₂) t₂ := by
@@ -406,6 +430,7 @@ lemma hasDerivAt_schurTau_t2 (t₁ t₂ t₃ : ℂ) :
   · funext y; simp only [Pi.add_apply, Pi.sub_apply, id_eq]
   · norm_num; ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-d2tau" (title := "satograssmannian-hirotakp: hasDerivAt_d2Tau")]
 lemma hasDerivAt_d2Tau (t₂ : ℂ) :
     HasDerivAt (d2Tau p01 p03 p12) (d22Tau p01) t₂ := by
   unfold d2Tau d22Tau
@@ -414,6 +439,7 @@ lemma hasDerivAt_d2Tau (t₂ : ℂ) :
   · funext y; simp only [Pi.add_apply, id_eq]
   · ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-schurtau-t3" (title := "satograssmannian-hirotakp: hasDerivAt_schurTau_t3")]
 lemma hasDerivAt_schurTau_t3 (t₁ t₂ t₃ : ℂ) :
     HasDerivAt (fun z => schurTau p01 p02 p03 p12 p13 p23 t₁ t₂ z)
       (d3Tau p01 p02 t₁) t₃ := by
@@ -429,6 +455,7 @@ lemma hasDerivAt_schurTau_t3 (t₁ t₂ t₃ : ℂ) :
   · funext z; simp only [Pi.add_apply, Pi.sub_apply, id_eq]
   · ring
 
+@[blueprint "lem:satograssmannian-hirotakp-hasderivat-d3tau" (title := "satograssmannian-hirotakp: hasDerivAt_d3Tau")]
 lemma hasDerivAt_d3Tau (t₁ : ℂ) :
     HasDerivAt (d3Tau p01 p02) (d13Tau p01) t₁ := by
   unfold d3Tau d13Tau
@@ -440,6 +467,7 @@ lemma hasDerivAt_d3Tau (t₁ : ℂ) :
 /-- **Theorem 2 (Master Klein-Quadric Factorization of the Hirota KP Equation):**
 For arbitrary Plücker coordinates `(p₀₁, p₀₂, p₀₃, p₁₂, p₁₃, p₂₃) ∈ ℂ⁶`,
 `(D₁⁴ - 4 D₁ D₃ + 3 D₂²)(τ · τ)(t₁, t₂, t₃) = 24 * (p₀₁ p₂₃ - p₀₂ p₁₃ + p₀₃ p₁₂)`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotakp-schurtau-eq" (title := "satograssmannian-hirotakp: hirotaKP_schurTau_eq")]
 theorem hirotaKP_schurTau_eq (t₁ t₂ t₃ : ℂ) :
     hirotaKP (schurTau p01 p02 p03 p12 p13 p23) t₁ t₂ t₃ =
       24 * (p01 * p23 - p02 * p13 + p03 * p12) := by
@@ -478,6 +506,7 @@ theorem hirotaKP_schurTau_eq (t₁ t₂ t₃ : ℂ) :
 
 /-- **Theorem 3 (Exact Equivalence with the Klein Quadric `𝒬₄`):**
 `schurTau` solves the Hirota bilinear KP PDE iff its coordinates lie on `𝒬₄`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotakp-schurtau-eq-zero-iff" (title := "satograssmannian-hirotakp: hirotaKP_schurTau_eq_zero_iff")]
 theorem hirotaKP_schurTau_eq_zero_iff :
     (∀ t₁ t₂ t₃ : ℂ, hirotaKP (schurTau p01 p02 p03 p12 p13 p23) t₁ t₂ t₃ = 0) ↔
       p01 * p23 - p02 * p13 + p03 * p12 = 0 := by
@@ -494,6 +523,7 @@ end SchurDerivatives
 /-- **Theorem 4 (Main Result — Sato `τ_U` Solves the Hirota Bilinear KP Equation):**
 For every 2-plane frame `(v, w)` in `ℂ⁴`, `τ_U(t₁, t₂, t₃) = pluckerCoord (kpMatrix4 t v) (kpMatrix4 t w) 2 3`
 satisfies `(D₁⁴ - 4 D₁ D₃ + 3 D₂²)(τ_U · τ_U) = 0` as a direct consequence of `kleinQuadric_relation`. -/
+@[blueprint "the:satograssmannian-hirotakp-hirotakp-tauu-eq-zero" (title := "satograssmannian-hirotakp: hirotaKP_tauU_eq_zero")]
 theorem hirotaKP_tauU_eq_zero (v w : C4) (t₁ t₂ t₃ : ℂ) :
     hirotaKP (tauU v w) t₁ t₂ t₃ = 0 := by
   have hfun : tauU v w =

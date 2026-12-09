@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
@@ -37,17 +38,20 @@ def gStar (B1 B2 : ℝ) : ℝ := 2 / (B1 + 2 * B2)
 noncomputable def gC3Star (B1 B2 : ℝ) (gammaC3 : ℝ → ℝ) : ℝ :=
   cGSLoop * (gStar B1 B2) ^ 3 / (4 + gammaC3 (gStar B1 B2))
 
+@[blueprint "the:quantumgravity-goroffsagnottirg-cgsloop-pos" (title := "quantumgravity-goroffsagnottirg: cGSLoop_pos")]
 theorem cGSLoop_pos : 0 < cGSLoop := by
   unfold cGSLoop cGS
   have hpi : 0 < Real.pi := Real.pi_pos
   positivity
 
+@[blueprint "the:quantumgravity-goroffsagnottirg-gstar-pos" (title := "quantumgravity-goroffsagnottirg: gStar_pos")]
 theorem gStar_pos {B1 B2 : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2) :
     0 < gStar B1 B2 := by
   unfold gStar
   have hden : 0 < B1 + 2 * B2 := by linarith
   positivity
 
+@[blueprint "the:quantumgravity-goroffsagnottirg-etan-at-gstar" (title := "quantumgravity-goroffsagnottirg: etaN_at_gStar")]
 theorem etaN_at_gStar {B1 B2 : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2) :
     etaN B1 B2 (gStar B1 B2) = 2 := by
   unfold etaN gStar
@@ -61,6 +65,7 @@ theorem etaN_at_gStar {B1 B2 : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2) :
 /-- Exact coupled UV fixed point `(g_*, g_C3*)`: both beta functions vanish identically,
 `g_C3* > 0`, and the `C³` stability eigenvalue `4 + γ_C3(g_*) > 0` makes `g_C3`
 UV-irrelevant (predictive along the UV-safe trajectory). -/
+@[blueprint "the:quantumgravity-goroffsagnottirg-goroff-sagnotti-2coupling-uv-fixed-point" (title := "quantumgravity-goroffsagnottirg: goroff_sagnotti_2coupling_uv_fixed_point")]
 theorem goroff_sagnotti_2coupling_uv_fixed_point
     {B1 B2 : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2)
     (gammaC3 : ℝ → ℝ) (hIrrel : 0 < 4 + gammaC3 (gStar B1 B2)) :
@@ -81,6 +86,7 @@ theorem goroff_sagnotti_2coupling_uv_fixed_point
 
 /-- Any positive shift `δ > 0` below the UV fixed point keeps `β_C3 < 0` in the UV direction,
 confirming infrared attraction toward the predictive `g_C3*` trajectory. -/
+@[blueprint "the:quantumgravity-goroffsagnottirg-betac3-slope-positive" (title := "quantumgravity-goroffsagnottirg: betaC3_slope_positive")]
 theorem betaC3_slope_positive
     (gammaC3 : ℝ → ℝ) (g g1 g2 : ℝ)
     (hIrrel : 0 < 4 + gammaC3 g) (h12 : g1 < g2) :
@@ -109,6 +115,7 @@ def gStar3 (B1 B2 lamStar : ℝ) : ℝ :=
 For any sub-threshold cosmological constant `lamStar < 1/2` (`1 - 2 lamStar > 0`) and
 `B₁ > 0, B₂ ≥ 0`, `gStar3 B1 B2 lamStar > 0` satisfies `η_N(g_*, λ_*) = 2`,
 `β_g(g_*, λ_*) = 0`, and `β_C3(g_*, g_C3*) = 0` with `g_C3* > 0`. -/
+@[blueprint "the:quantumgravity-goroffsagnottirg-three-coupling-uv-fixed-point-exists" (title := "quantumgravity-goroffsagnottirg: three_coupling_uv_fixed_point_exists")]
 theorem three_coupling_uv_fixed_point_exists
     {B1 B2 lamStar : ℝ} (hB1 : 0 < B1) (hB2 : 0 ≤ B2) (hLam : lamStar < 1 / 2)
     (gammaC3 : ℝ → ℝ) (hIrrel : 0 < 4 + gammaC3 (gStar3 B1 B2 lamStar)) :

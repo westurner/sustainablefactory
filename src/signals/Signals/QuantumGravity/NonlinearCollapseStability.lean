@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
@@ -32,6 +33,7 @@ def backreactedInternalMass (m0 kappaMinus : ℝ) (eBack : ℝ → ℝ) (v : ℝ
 /-- **Unbounded Mass Inflation for Standard Cauchy Horizons (`κ₋ > 0`):**
 For any `m₀ > 0, κ₋ > 0`, and nonnegative backreaction `eBack v ≥ 0`, the internal
 mass `backreactedInternalMass m0 kappaMinus eBack v` exceeds every finite ceiling `M`. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-standard-cauchy-horizon-mass-inflation-unbounded" (title := "quantumgravity-nonlinearcollapsestability: standard_cauchy_horizon_mass_inflation_unbounded")]
 theorem standard_cauchy_horizon_mass_inflation_unbounded
     {m0 kappaMinus : ℝ} (hm0 : 0 < m0) (hk : 0 < kappaMinus)
     (eBack : ℝ → ℝ) (heBack : ∀ v ≥ 0, 0 ≤ eBack v) (M : ℝ) :
@@ -60,6 +62,7 @@ theorem standard_cauchy_horizon_mass_inflation_unbounded
 When `κ₋ = 0` and cumulative nonlinear quadrupole backreaction satisfies
 `0 ≤ eBack v ≤ E_max` for all `v ≥ 0`, the internal mass satisfies
 `m0 ≤ backreactedInternalMass m0 0 eBack v ≤ m0 + E_max` for all `v ≥ 0`. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-triple-root-backreacted-mass-globally-bounded" (title := "quantumgravity-nonlinearcollapsestability: triple_root_backreacted_mass_globally_bounded")]
 theorem triple_root_backreacted_mass_globally_bounded
     (m0 Emax : ℝ) (eBack : ℝ → ℝ)
     (hNonneg : ∀ v ≥ 0, 0 ≤ eBack v)
@@ -78,6 +81,7 @@ def bondiExteriorMass (M0 : ℝ) (eRad : ℝ → ℝ) (v : ℝ) : ℝ :=
 /-- **Quadrupole Bondi Mass Monotonicity & Remnant Floor:**
 If radiated quadrupole GW energy `eRad` is monotone non-decreasing and bounded by
 `M₀ - M_rem`, then `M_Bondi` is non-increasing and stays `≥ M_rem`. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-bondi-quadrupole-mass-monotone-and-remnant-bounded" (title := "quantumgravity-nonlinearcollapsestability: bondi_quadrupole_mass_monotone_and_remnant_bounded")]
 theorem bondi_quadrupole_mass_monotone_and_remnant_bounded
     (M0 Mrem : ℝ) (eRad : ℝ → ℝ)
     (hMono : Monotone eRad)

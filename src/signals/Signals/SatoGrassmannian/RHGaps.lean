@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.Basic
@@ -32,6 +33,7 @@ noncomputable def dBNConstant (H : ℝ → ℂ → ℂ) : ℝ :=
 /-- **Rodgers–Tao + Upper-Bound Sandwich:** Combining `Λ ≤ 0` with `0 ≤ Λ` pins `Λ = 0`,
 and implies `H 0` has only real zeros whenever the real-rootedness set is closed below
 (Hurwitz's theorem on locally uniform limits of holomorphic functions). -/
+@[blueprint "the:satograssmannian-rhgaps-dbn-eq-zero-and-rh" (title := "satograssmannian-rhgaps: dBN_eq_zero_and_RH")]
 theorem dBN_eq_zero_and_RH {H : ℝ → ℂ → ℂ}
     (hRT : 0 ≤ dBNConstant H) (hUpper : dBNConstant H ≤ 0)
     (hHurwitz : ∀ t : ℝ, (∀ s : ℝ, t < s → AllRealZeros (H s)) → AllRealZeros (H t))
@@ -50,6 +52,7 @@ def localDoubleZero (t : ℝ) (z : ℂ) : ℂ :=
   z ^ 2 - 2 * (t : ℂ)
 
 /-- **Theorem 1.1 (Backward Heat Equation):** `∂_t (z² - 2t) = -∂_z² (z² - 2t)`. -/
+@[blueprint "the:satograssmannian-rhgaps-localdoublezero-backward-heat-pde" (title := "satograssmannian-rhgaps: localDoubleZero_backward_heat_pde")]
 theorem localDoubleZero_backward_heat_pde (t : ℝ) (z : ℂ) :
     deriv (fun s : ℝ => localDoubleZero s z) t =
       -deriv (fun w : ℂ => deriv (fun u : ℂ => localDoubleZero t u) w) z := by
@@ -77,6 +80,7 @@ theorem localDoubleZero_backward_heat_pde (t : ℝ) (z : ℂ) :
 /-- **Theorem 1.2 (Forward Real-Rootedness vs. Backward Complex Splitting):**
 `z² - 2t` has only real zeros iff `t ≥ 0`; for any `t < 0`, the double zero splits off
 the real axis into `z = ± i √(-2t)`. -/
+@[blueprint "the:satograssmannian-rhgaps-localdoublezero-allrealzeros-iff" (title := "satograssmannian-rhgaps: localDoubleZero_allRealZeros_iff")]
 theorem localDoubleZero_allRealZeros_iff (t : ℝ) :
     AllRealZeros (localDoubleZero t) ↔ 0 ≤ t := by
   constructor
@@ -131,6 +135,7 @@ section AdelicTraceNorm
 Any family of local prime transfers `K_p ∈ 𝒜_res(H)` obeying the Euler bound
 `‖K_p‖ ≤ C · p^(-σ)` with `σ > 1` converges unconditionally in operator norm
 to an element of the restricted Banach algebra `𝒜_res(H)`. -/
+@[blueprint "the:satograssmannian-rhgaps-adelictransfer-summable-mem-resalg" (title := "satograssmannian-rhgaps: adelicTransfer_summable_mem_resAlg")]
 theorem adelicTransfer_summable_mem_resAlg {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H) (K : ℕ → (H →L[ℂ] H))
@@ -155,6 +160,7 @@ theorem adelicTransfer_summable_mem_resAlg {H : Type*}
 /-- **Theorem 2.2 (Erdős Elementary Proof — Critical-Line Hilbert–Schmidt Barrier `∑ 1/p = ∞`):**
 The sum of reciprocals of primes diverges, so unrenormalized local prime transfers with
 `‖K_p(1/2)‖₂² ≳ p⁻¹` cannot converge in Hilbert–Schmidt norm on `Re(s) = 1/2`. -/
+@[blueprint "the:satograssmannian-rhgaps-not-summable-primes-inv" (title := "satograssmannian-rhgaps: not_summable_primes_inv")]
 theorem not_summable_primes_inv :
     ¬ Summable (fun p : Nat.Primes => ((p : ℕ) : ℝ)⁻¹) := by
   classical
@@ -333,6 +339,7 @@ theorem not_summable_primes_inv :
 /-- **Corollary 2.3 (Critical-Line Trace-Norm Barrier `∑ p^(-1/2) = ∞`):**
 Raw local prime transfers with trace norm `‖K_p(1/2)‖₁ ≳ p^(-1/2)` cannot converge
 absolutely in trace norm `ℐ₁` as `p_max → ∞`. -/
+@[blueprint "the:satograssmannian-rhgaps-not-summable-primes-inv-sqrt" (title := "satograssmannian-rhgaps: not_summable_primes_inv_sqrt")]
 theorem not_summable_primes_inv_sqrt :
     ¬ Summable (fun p : Nat.Primes => ((p : ℕ) : ℝ) ^ (-(1 / 2 : ℝ))) := by
   intro hs
@@ -356,6 +363,7 @@ noncomputable def cayley (ρ : ℂ) : ℂ := 1 - ρ⁻¹
 
 /-- **Theorem 3.1 (Exact Cayley Norm Identity):**
 `‖1 - 1/ρ‖² - 1 = (1 - 2 Re(ρ)) / ‖ρ‖²`. -/
+@[blueprint "the:satograssmannian-rhgaps-norm-sq-cayley-sub-one" (title := "satograssmannian-rhgaps: norm_sq_cayley_sub_one")]
 theorem norm_sq_cayley_sub_one {ρ : ℂ} (hρ : ρ ≠ 0) :
     ‖cayley ρ‖ ^ 2 - 1 = (1 - 2 * ρ.re) / ‖ρ‖ ^ 2 := by
   have hnorm_pos : ‖ρ‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hρ)
@@ -373,6 +381,7 @@ theorem norm_sq_cayley_sub_one {ρ : ℂ} (hρ : ρ ≠ 0) :
   ring
 
 /-- `‖1 - 1/ρ‖ = 1 ↔ Re(ρ) = 1/2`. -/
+@[blueprint "the:satograssmannian-rhgaps-norm-cayley-eq-one-iff" (title := "satograssmannian-rhgaps: norm_cayley_eq_one_iff")]
 theorem norm_cayley_eq_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     ‖cayley ρ‖ = 1 ↔ ρ.re = 1 / 2 := by
   have hpos : 0 < ‖ρ‖ ^ 2 := pow_pos (norm_pos_iff.mpr hρ) 2
@@ -389,6 +398,7 @@ theorem norm_cayley_eq_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     left; linarith
 
 /-- `‖1 - 1/ρ‖ ≤ 1 ↔ 1/2 ≤ Re(ρ)`. -/
+@[blueprint "the:satograssmannian-rhgaps-norm-cayley-le-one-iff" (title := "satograssmannian-rhgaps: norm_cayley_le_one_iff")]
 theorem norm_cayley_le_one_iff {ρ : ℂ} (hρ : ρ ≠ 0) :
     ‖cayley ρ‖ ≤ 1 ↔ (1 / 2 : ℝ) ≤ ρ.re := by
   have hpos : 0 < ‖ρ‖ ^ 2 := pow_pos (norm_pos_iff.mpr hρ) 2
@@ -410,6 +420,7 @@ noncomputable def liSummand (ρ : ℂ) (n : ℕ) : ℝ :=
 
 /-- **Theorem 3.2 (Li Positivity on the Critical Line / Right Half-Strip):**
 If `Re(ρ) ≥ 1/2`, then every Li summand `Re(1 - (1 - 1/ρ)^n) ≥ 0` for all `n`. -/
+@[blueprint "the:satograssmannian-rhgaps-lisummand-nonneg-of-re-ge-half" (title := "satograssmannian-rhgaps: liSummand_nonneg_of_re_ge_half")]
 theorem liSummand_nonneg_of_re_ge_half {ρ : ℂ} (hρ : ρ ≠ 0)
     (hre : (1 / 2 : ℝ) ≤ ρ.re) (n : ℕ) :
     0 ≤ liSummand ρ n := by
@@ -424,6 +435,7 @@ theorem liSummand_nonneg_of_re_ge_half {ρ : ℂ} (hρ : ρ ≠ 0)
 
 /-- **Theorem 3.3 (Off-Line Exponential Blowup Gap):**
 Any zero with `Re(ρ) < 1/2` satisfies `‖(1 - 1/ρ)^n‖ → ∞` exponentially. -/
+@[blueprint "the:satograssmannian-rhgaps-cayley-pow-unbounded-of-re-lt-half" (title := "satograssmannian-rhgaps: cayley_pow_unbounded_of_re_lt_half")]
 theorem cayley_pow_unbounded_of_re_lt_half {ρ : ℂ} (hρ : ρ ≠ 0)
     (hre : ρ.re < 1 / 2) :
     Filter.Tendsto (fun n : ℕ => ‖(cayley ρ) ^ n‖) Filter.atTop Filter.atTop := by
@@ -440,6 +452,7 @@ def jensen2 (γ₀ γ₁ γ₂ : ℝ) (z : ℂ) : ℂ :=
 
 /-- **Theorem 3.4 (Degree-2 Jensen–Pólya Hyperbolicity ↔ Turán Inequality):**
 For `γ₂ > 0`, `J^{2,n}` has only real zeros iff `γ₁² - γ₀ γ₂ ≥ 0`. -/
+@[blueprint "the:satograssmannian-rhgaps-jensen2-allrealzeros-iff-turan" (title := "satograssmannian-rhgaps: jensen2_allRealZeros_iff_turan")]
 theorem jensen2_allRealZeros_iff_turan {γ₀ γ₁ γ₂ : ℝ} (h2 : 0 < γ₂) :
     AllRealZeros (jensen2 γ₀ γ₁ γ₂) ↔ 0 ≤ γ₁ ^ 2 - γ₀ * γ₂ := by
   constructor
@@ -529,6 +542,7 @@ omit [CompleteSpace H] in
 /-- **Theorem 4.1 (Pythagorean Identity / Resolvent Lower Bound):**
 For any symmetric operator `D`, `μ ∈ ℝ`, and `x ∈ dom(D)`:
 `‖D x + (i μ) x‖² = ‖D x‖² + μ² ‖x‖²`. -/
+@[blueprint "the:satograssmannian-rhgaps-symmetricop-norm-sq-add-smul-i" (title := "satograssmannian-rhgaps: SymmetricOp.norm_sq_add_smul_I")]
 theorem SymmetricOp.norm_sq_add_smul_I (D : SymmetricOp H) (μ : ℝ) (x : D.dom) :
     ‖D.op x + ((μ : ℂ) * Complex.I) • (x : H)‖ ^ 2 =
       ‖D.op x‖ ^ 2 + μ ^ 2 * ‖(x : H)‖ ^ 2 := by
@@ -557,6 +571,7 @@ theorem SymmetricOp.norm_sq_add_smul_I (D : SymmetricOp H) (μ : ℝ) (x : D.dom
 
 omit [CompleteSpace H] in
 /-- **Theorem 4.2 (Real Spectrum Theorem):** Every eigenvalue of a symmetric operator is real. -/
+@[blueprint "the:satograssmannian-rhgaps-symmetricop-eigenvalue-im-eq-zero" (title := "satograssmannian-rhgaps: SymmetricOp.eigenvalue_im_eq_zero")]
 theorem SymmetricOp.eigenvalue_im_eq_zero (D : SymmetricOp H) {lam : ℂ} {x : D.dom}
     (hx : (x : H) ≠ 0) (heig : D.op x = lam • (x : H)) :
     lam.im = 0 := by
@@ -575,6 +590,7 @@ def SymmetricOp.IsSelfAdjoint (D : SymmetricOp H) : Prop :=
 
 /-- Self-contained Neumann series invertibility in `H →L[ℂ] H`: if `‖K‖ < 1`,
 then `1 + K` is surjective onto `H`. -/
+@[blueprint "lem:satograssmannian-rhgaps-neumann-one-add-surjective" (title := "satograssmannian-rhgaps: neumann_one_add_surjective")]
 lemma neumann_one_add_surjective {K : H →L[ℂ] H} (hK : ‖K‖ < 1) :
     Function.Surjective ((1 : H →L[ℂ] H) + K) := by
   have hGeom : Summable (fun n : ℕ => ‖K‖ ^ n) :=
@@ -619,6 +635,7 @@ def SymmetricOp.addCoupling (D : SymmetricOp H) (V : D.dom →ₗ[ℂ] H)
 If `D` is self-adjoint and `V` is symmetric on `D.dom` with relative bound `a < 1`
 (`‖V x‖ ≤ a ‖D x‖ + b ‖x‖`), then `D + V` is symmetric and `(D + V) + i μ I` is
 bijective onto `H` for every `|μ| > b / (1 - a)`. -/
+@[blueprint "the:satograssmannian-rhgaps-katorellich-closure" (title := "satograssmannian-rhgaps: katoRellich_closure")]
 theorem katoRellich_closure (D : SymmetricOp H) (hD : D.IsSelfAdjoint)
     (V : D.dom →ₗ[ℂ] H)
     (hVsymm : ∀ x y : D.dom, ⟪V x, (y : H)⟫_ℂ = ⟪(x : H), V y⟫_ℂ)

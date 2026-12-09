@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Nat.Choose.Basic
@@ -53,6 +54,7 @@ structure CoupledCavityModes where
     couplingFrequency.hz / cavityFrequency.hz
 
 /-- The hybrid-mode splitting is twice the coupling at exact resonance. -/
+@[blueprint "lem:cavityqed-coupledcavitymodes-resonant-splitting" (title := "cavityqed: CoupledCavityModes.resonant_splitting")]
 lemma CoupledCavityModes.resonant_splitting
     (modes : CoupledCavityModes)
     (resonance : modes.cavityFrequency.hz = modes.matterFrequency.hz) :
@@ -69,6 +71,7 @@ lemma CoupledCavityModes.resonant_splitting
   ring
 
 /-- The normalized cavity coupling is nonnegative. -/
+@[blueprint "lem:cavityqed-coupledcavitymodes-normalized-coupling-nonnegative" (title := "cavityqed: CoupledCavityModes.normalized_coupling_nonnegative")]
 lemma CoupledCavityModes.normalized_coupling_nonnegative
     (modes : CoupledCavityModes) :
     0 ≤ modes.normalizedCoupling := by
@@ -111,6 +114,7 @@ structure SpectralWeightTransfer where
   transferLaw : transferAmount = upperWeightBefore - upperWeightAfter
 
 /-- Spectral weight transfer is equal and opposite between the two branches. -/
+@[blueprint "lem:cavityqed-spectralweighttransfer-lower-branch-gain" (title := "cavityqed: SpectralWeightTransfer.lower_branch_gain")]
 lemma SpectralWeightTransfer.lower_branch_gain
     (transfer : SpectralWeightTransfer) :
     transfer.lowerWeightAfter - transfer.lowerWeightBefore =
@@ -147,12 +151,14 @@ structure GroverRotation where
   fidelityLaw : fidelity = targetAmplitude ^ 2
 
 /-- The ideal Grover output has nonnegative fidelity. -/
+@[blueprint "lem:cavityqed-groverrotation-fidelity-nonnegative" (title := "cavityqed: GroverRotation.fidelity_nonnegative")]
 lemma GroverRotation.fidelity_nonnegative (rotation : GroverRotation) :
     0 ≤ rotation.fidelity := by
   rw [rotation.fidelityLaw]
   exact sq_nonneg _
 
 /-- One Grover iteration reaches the target when the overlap angle is pi/3. -/
+@[blueprint "lem:cavityqed-groverrotation-one-step-perfect" (title := "cavityqed: GroverRotation.one_step_perfect")]
 lemma GroverRotation.one_step_perfect
     (rotation : GroverRotation)
     (one_step : rotation.iterationCount = 1)
@@ -213,6 +219,7 @@ structure CavityQEDPhaseOracle where
     if selectedExcitation = targetExcitation then -1 else 1
 
 /-- The dispersive cavity shift exposes the atom-number dependence. -/
+@[blueprint "lem:cavityqed-cavityqedphaseoracle-shifted-frequency-holds" (title := "cavityqed: CavityQEDPhaseOracle.shifted_frequency_holds")]
 lemma CavityQEDPhaseOracle.shifted_frequency_holds
     (oracle : CavityQEDPhaseOracle) :
     oracle.shiftedCavityFrequency.hz =
@@ -221,6 +228,7 @@ lemma CavityQEDPhaseOracle.shifted_frequency_holds
   oracle.shiftedFrequencyLaw
 
 /-- The ideal phase oracle has unit-magnitude reflected phase. -/
+@[blueprint "lem:cavityqed-cavityqedphaseoracle-reflected-phase-normsq" (title := "cavityqed: CavityQEDPhaseOracle.reflected_phase_normSq")]
 lemma CavityQEDPhaseOracle.reflected_phase_normSq
     (oracle : CavityQEDPhaseOracle) :
     Complex.normSq oracle.reflectedPhase = 1 := by
@@ -247,12 +255,14 @@ structure GroverCavityFidelityScaling where
   heraldingSuccessProbability_le_one : heraldingSuccessProbability ≤ 1
 
 /-- The unheralded leading cooperativity exponent is one half. -/
+@[blueprint "lem:cavityqed-grovercavityfidelityscaling-unheralded-exponent" (title := "cavityqed: GroverCavityFidelityScaling.unheralded_exponent")]
 lemma GroverCavityFidelityScaling.unheralded_exponent
     (scaling : GroverCavityFidelityScaling) :
     scaling.unheraldedExponent = 1 / 2 :=
   scaling.unheraldedExponentLaw
 
 /-- The heralded leading cooperativity exponent is two thirds. -/
+@[blueprint "lem:cavityqed-grovercavityfidelityscaling-heralded-exponent" (title := "cavityqed: GroverCavityFidelityScaling.heralded_exponent")]
 lemma GroverCavityFidelityScaling.heralded_exponent
     (scaling : GroverCavityFidelityScaling) :
     scaling.heraldedExponent = 2 / 3 :=

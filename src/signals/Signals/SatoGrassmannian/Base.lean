@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Normed.Operator.Banach
@@ -35,6 +36,7 @@ noncomputable def fredholmIndex (T : E →L[𝕜] F) : ℤ :=
     (Module.finrank 𝕜 (F ⧸ LinearMap.range T.toLinearMap) : ℤ)
 
 /-- Every topological linear isomorphism is Fredholm. -/
+@[blueprint "the:satograssmannian-base-isfredholm-of-equiv" (title := "satograssmannian-base: isFredholm_of_equiv")]
 theorem isFredholm_of_equiv (e : E ≃L[𝕜] F) : IsFredholm (e : E →L[𝕜] F) where
   finDimKer := by
     change FiniteDimensional 𝕜 (LinearMap.ker (e : E ≃ₗ[𝕜] F).toLinearMap)
@@ -52,6 +54,7 @@ theorem isFredholm_of_equiv (e : E ≃L[𝕜] F) : IsFredholm (e : E →L[𝕜] 
     exact isClosed_univ
 
 /-- Every topological linear isomorphism has Fredholm index `0`. -/
+@[blueprint "the:satograssmannian-base-fredholmindex-of-equiv" (title := "satograssmannian-base: fredholmIndex_of_equiv")]
 theorem fredholmIndex_of_equiv (e : E ≃L[𝕜] F) : fredholmIndex (e : E →L[𝕜] F) = 0 := by
   unfold fredholmIndex
   change (Module.finrank 𝕜 (LinearMap.ker (e : E ≃ₗ[𝕜] F).toLinearMap) : ℤ) -
@@ -63,6 +66,7 @@ theorem fredholmIndex_of_equiv (e : E ≃L[𝕜] F) : fredholmIndex (e : E →L[
   simp
 
 /-- If both kernel and range of a linear map are finite-dimensional, so is its domain. -/
+@[blueprint "lem:satograssmannian-base-finitedimensional-of-ker-range" (title := "satograssmannian-base: finiteDimensional_of_ker_range")]
 lemma finiteDimensional_of_ker_range {V W : Type*} [AddCommGroup V] [Module 𝕜 V]
     [AddCommGroup W] [Module 𝕜 W] (f : V →ₗ[𝕜] W)
     [FiniteDimensional 𝕜 (LinearMap.ker f)]
@@ -74,6 +78,7 @@ lemma finiteDimensional_of_ker_range {V W : Type*} [AddCommGroup V] [Module 𝕜
 
 /-- **Kato's Closed-Range Lemma:** Any bounded linear operator between Banach spaces
 with finite-dimensional cokernel automatically has closed range. -/
+@[blueprint "the:satograssmannian-base-closedrange-of-finitedimensional-coker" (title := "satograssmannian-base: closedRange_of_finiteDimensional_coker")]
 theorem closedRange_of_finiteDimensional_coker [CompleteSpace E] [CompleteSpace F]
     (A : E →L[𝕜] F) [FiniteDimensional 𝕜 (F ⧸ LinearMap.range A.toLinearMap)] :
     IsClosed (LinearMap.range A.toLinearMap : Set F) := by
@@ -134,6 +139,7 @@ theorem closedRange_of_finiteDimensional_coker [CompleteSpace E] [CompleteSpace 
 /-- **Purely Algebraic Index Additivity (6-Term Exact Sequence):**
 Proves finite-dimensionality of `ker (S ∘ T)` and `coker (S ∘ T)` together with
 `ind(S ∘ T) = ind(S) + ind(T)` using only linear algebra. -/
+@[blueprint "the:satograssmannian-base-fredholm-comp-algebraic" (title := "satograssmannian-base: fredholm_comp_algebraic")]
 theorem fredholm_comp_algebraic (S : F →L[𝕜] G) (T : E →L[𝕜] F)
     [hKT : FiniteDimensional 𝕜 (LinearMap.ker T.toLinearMap)]
     [hKS : FiniteDimensional 𝕜 (LinearMap.ker S.toLinearMap)]
@@ -265,6 +271,7 @@ theorem fredholm_comp_algebraic (S : F →L[𝕜] G) (T : E →L[𝕜] F)
 
 /-- **Theorem 1 (Fredholm Composition):** The composition of two Fredholm operators
 between Banach spaces is Fredholm. -/
+@[blueprint "the:satograssmannian-base-isfredholm-comp" (title := "satograssmannian-base: IsFredholm.comp")]
 theorem IsFredholm.comp [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
     {S : F →L[𝕜] G} {T : E →L[𝕜] F} (hS : IsFredholm S) (hT : IsFredholm T) :
     IsFredholm (S.comp T) := by
@@ -277,6 +284,7 @@ theorem IsFredholm.comp [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
   exact ⟨hK, hC, closedRange_of_finiteDimensional_coker (S.comp T)⟩
 
 /-- **Theorem 2 (Fredholm Index Additivity):** `ind(S ∘ T) = ind(S) + ind(T)`. -/
+@[blueprint "the:satograssmannian-base-fredholmindex-comp" (title := "satograssmannian-base: fredholmIndex_comp")]
 theorem fredholmIndex_comp {S : F →L[𝕜] G} {T : E →L[𝕜] F}
     (hS : IsFredholm S) (hT : IsFredholm T) :
     fredholmIndex (S.comp T) = fredholmIndex S + fredholmIndex T := by
@@ -300,6 +308,7 @@ class CompactFredholmTheory.{v} (𝕜 : Type*) [RCLike 𝕜] : Prop where
 
 /-- **Theorem 3 (Atkinson's Parametrix Sufficiency — Derived):**
 If `T` is invertible modulo compact operators, then `T` is Fredholm. -/
+@[blueprint "the:satograssmannian-base-isfredholm-of-parametrix" (title := "satograssmannian-base: isFredholm_of_parametrix")]
 theorem isFredholm_of_parametrix [CompactFredholmTheory.{u} 𝕜]
     {E F : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
@@ -381,15 +390,18 @@ noncomputable def blockMP (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H
 noncomputable def blockMM (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) : P.HMinus →L[𝕜] P.HMinus :=
   P.HMinus.orthogonalProjectionOnto.comp (A.comp P.HMinus.subtypeL)
 
+@[blueprint "lem:satograssmannian-base-pplus-add-pminus" (title := "satograssmannian-base: pPlus_add_pMinus")]
 lemma pPlus_add_pMinus (P : PolarizedHilbertSpace 𝕜 H) (x : H) :
     PPlus P x + PMinus P x = x := by
   simp [PPlus, PMinus, P.ortho_eq]
 
+@[blueprint "lem:satograssmannian-base-orthoproj-plus-of-mem-minus" (title := "satograssmannian-base: orthoProj_plus_of_mem_minus")]
 lemma orthoProj_plus_of_mem_minus (P : PolarizedHilbertSpace 𝕜 H) (y : P.HMinus) :
     P.HPlus.orthogonalProjectionOnto (y : H) = 0 := by
   have hy : (y : H) ∈ P.HPlusᗮ := P.ortho_eq ▸ y.2
   exact Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hy
 
+@[blueprint "lem:satograssmannian-base-orthoproj-minus-of-mem-plus" (title := "satograssmannian-base: orthoProj_minus_of_mem_plus")]
 lemma orthoProj_minus_of_mem_plus (P : PolarizedHilbertSpace 𝕜 H) (x : P.HPlus) :
     P.HMinus.orthogonalProjectionOnto (x : H) = 0 := by
   have hx : (x : H) ∈ P.HMinusᗮ := by
@@ -398,6 +410,7 @@ lemma orthoProj_minus_of_mem_plus (P : PolarizedHilbertSpace 𝕜 H) (x : P.HPlu
   exact Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hx
 
 /-- Block multiplication law `(A ∘ B)₊₊ = A₊₊ B₊₊ + A₊₋ B₋₊`. -/
+@[blueprint "the:satograssmannian-base-blockpp-comp" (title := "satograssmannian-base: blockPP_comp")]
 theorem blockPP_comp (P : PolarizedHilbertSpace 𝕜 H) (A B : H →L[𝕜] H) :
     blockPP P (A.comp B) =
       (blockPP P A).comp (blockPP P B) + (blockPM P A).comp (blockMP P B) := by
@@ -411,12 +424,14 @@ theorem blockPP_comp (P : PolarizedHilbertSpace 𝕜 H) (A B : H →L[𝕜] H) :
   conv_lhs => rw [hBx, map_add, map_add]
   rfl
 
+@[blueprint "lem:satograssmannian-base-blockpp-id" (title := "satograssmannian-base: blockPP_id")]
 lemma blockPP_id (P : PolarizedHilbertSpace 𝕜 H) :
     blockPP P (ContinuousLinearMap.id 𝕜 H) = ContinuousLinearMap.id 𝕜 P.HPlus := by
   ext x
   simp [blockPP]
 
 /-- Exact block formula for the commutator `[J, A] = J A - A J`. -/
+@[blueprint "the:satograssmannian-base-commutator-j-eq" (title := "satograssmannian-base: commutator_J_eq")]
 theorem commutator_J_eq (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) :
     (polarizationJ P).comp A - A.comp (polarizationJ P) =
       (2 : 𝕜) • (P.HPlus.subtypeL.comp ((blockPM P A).comp P.HMinus.orthogonalProjectionOnto) -
@@ -456,6 +471,7 @@ theorem commutator_J_eq (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) 
   abel
 
 /-- `g ∈ GL_res(H)` iff its commutator with `J` is compact. -/
+@[blueprint "the:satograssmannian-base-iscompact-commutator-j-iff" (title := "satograssmannian-base: isCompact_commutator_J_iff")]
 theorem isCompact_commutator_J_iff (P : PolarizedHilbertSpace 𝕜 H) (A : H →L[𝕜] H) :
     IsCompactOperator (((polarizationJ P).comp A - A.comp (polarizationJ P) : H →L[𝕜] H) : H → H) ↔
     IsCompactOperator ((blockPM P A : P.HMinus →L[𝕜] P.HPlus) : P.HMinus → P.HPlus) ∧
@@ -554,6 +570,7 @@ noncomputable def GLRes (P : PolarizedHilbertSpace 𝕜 H) : Subgroup (H ≃L[�
     exact ((hg.comp_clm (g.symm : H →L[𝕜] H)).clm_comp (g.symm : H →L[𝕜] H)).neg
 
 /-- For every `g ∈ GL_res(H)`, its upper-left block `g₊₊ : H₊ → H₊` is Fredholm. -/
+@[blueprint "the:satograssmannian-base-blockpp-isfredholm" (title := "satograssmannian-base: blockPP_isFredholm")]
 theorem blockPP_isFredholm [CompactFredholmTheory.{u} 𝕜]
     (P : PolarizedHilbertSpace 𝕜 H) (g : GLRes P) :
     IsFredholm (blockPP P (g.1 : H →L[𝕜] H)) := by
@@ -588,6 +605,7 @@ noncomputable def glResIndex (P : PolarizedHilbertSpace 𝕜 H) (g : GLRes P) : 
   fredholmIndex (blockPP P (g.1 : H →L[𝕜] H))
 
 /-- **Theorem 5 (Index Homomorphism):** `ind((gh)₊₊) = ind(g₊₊) + ind(h₊₊)`. -/
+@[blueprint "the:satograssmannian-base-glresindex-mul" (title := "satograssmannian-base: glResIndex_mul")]
 theorem glResIndex_mul [CompactFredholmTheory.{u} 𝕜]
     (P : PolarizedHilbertSpace 𝕜 H) (g h : GLRes P) :
     glResIndex P (g * h) = glResIndex P g + glResIndex P h := by
@@ -631,17 +649,20 @@ def SatoGr (P : PolarizedHilbertSpace 𝕜 H) :=
 noncomputable def virtualDim {P : PolarizedHilbertSpace 𝕜 H} (W : SatoGr P) : ℤ :=
   fredholmIndex (projPlus P W.1)
 
+@[blueprint "the:satograssmannian-base-projplus-hplus-eq-id" (title := "satograssmannian-base: projPlus_HPlus_eq_id")]
 theorem projPlus_HPlus_eq_id (P : PolarizedHilbertSpace 𝕜 H) :
     projPlus P P.HPlus = ContinuousLinearMap.id 𝕜 P.HPlus := by
   ext x
   simp [projPlus]
 
+@[blueprint "the:satograssmannian-base-projminus-hplus-eq-zero" (title := "satograssmannian-base: projMinus_HPlus_eq_zero")]
 theorem projMinus_HPlus_eq_zero (P : PolarizedHilbertSpace 𝕜 H) :
     projMinus P P.HPlus = 0 := by
   ext x
   exact congrArg Subtype.val (orthoProj_minus_of_mem_plus P x)
 
 /-- **Canonical Basepoint:** `H₊` belongs to `Gr_res(H)`. -/
+@[blueprint "the:satograssmannian-base-basepoint-mem" (title := "satograssmannian-base: basepoint_mem")]
 theorem basepoint_mem (P : PolarizedHilbertSpace 𝕜 H) :
     MemSatoGrassmannian P P.HPlus := by
   refine ⟨(completeSpace_coe_iff_isComplete.mp P.complete_HPlus).isClosed, ?_, ?_⟩
@@ -655,6 +676,7 @@ def basepoint (P : PolarizedHilbertSpace 𝕜 H) : SatoGr P :=
   ⟨P.HPlus, basepoint_mem P⟩
 
 /-- The virtual dimension of the canonical basepoint `H₊` is `0`. -/
+@[blueprint "the:satograssmannian-base-virtualdim-basepoint" (title := "satograssmannian-base: virtualDim_basepoint")]
 theorem virtualDim_basepoint (P : PolarizedHilbertSpace 𝕜 H) :
     virtualDim (basepoint P) = 0 := by
   unfold virtualDim basepoint
@@ -671,12 +693,14 @@ noncomputable def graphSubspace (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus 
     Submodule 𝕜 H :=
   LinearMap.range (graphMap P T).toLinearMap
 
+@[blueprint "lem:satograssmannian-base-projplus-graphmap" (title := "satograssmannian-base: projPlus_graphMap")]
 lemma projPlus_graphMap (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) (x : P.HPlus) :
     P.HPlus.orthogonalProjectionOnto (graphMap P T x) = x := by
   change P.HPlus.orthogonalProjectionOnto ((x : H) + ((T x : P.HMinus) : H)) = x
   rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self x,
     orthoProj_plus_of_mem_minus P (T x), add_zero]
 
+@[blueprint "lem:satograssmannian-base-projminus-graphmap" (title := "satograssmannian-base: projMinus_graphMap")]
 lemma projMinus_graphMap (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) (x : P.HPlus) :
     P.HMinus.orthogonalProjectionOnto (graphMap P T x) = T x := by
   change P.HMinus.orthogonalProjectionOnto ((x : H) + ((T x : P.HMinus) : H)) = T x
@@ -699,6 +723,7 @@ noncomputable def graphProjPlusEquiv (P : PolarizedHilbertSpace 𝕜 H) (T : P.H
   continuous_toFun := (projPlus P (graphSubspace P T)).continuous
   continuous_invFun := (graphMap P T).continuous.subtype_mk _
 
+@[blueprint "lem:satograssmannian-base-graphsubspace-isclosed" (title := "satograssmannian-base: graphSubspace_isClosed")]
 lemma graphSubspace_isClosed (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus) :
     IsClosed (graphSubspace P T : Set H) := by
   have heq : (graphSubspace P T : Set H) =
@@ -715,6 +740,7 @@ lemma graphSubspace_isClosed (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →
 
 /-- **Big Cell Chart:** For any compact operator `T : H₊ →L[𝕜] H₋`,
 the graph subspace `Γ(T)` lies in `Gr_res(H)` and has virtual dimension `0`. -/
+@[blueprint "the:satograssmannian-base-graphsubspace-mem-bigcell" (title := "satograssmannian-base: graphSubspace_mem_bigCell")]
 theorem graphSubspace_mem_bigCell (P : PolarizedHilbertSpace 𝕜 H) (T : P.HPlus →L[𝕜] P.HMinus)
     (hT : IsCompactOperator (T : P.HPlus → P.HMinus)) :
     ∃ (W : SatoGr P), W.1 = graphSubspace P T ∧ virtualDim W = 0 := by
@@ -756,6 +782,7 @@ section GroupActionCont
 variable {𝕜 : Type*} [RCLike 𝕜] {H : Type u}
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
+@[blueprint "lem:satograssmannian-base-projplus-restrictequiv" (title := "satograssmannian-base: projPlus_restrictEquiv")]
 lemma projPlus_restrictEquiv (P : PolarizedHilbertSpace 𝕜 H) (g : H ≃L[𝕜] H)
     (W : Submodule 𝕜 H) :
     (projPlus P (W.map (g : H →L[𝕜] H).toLinearMap)).comp (restrictEquiv g W : W →L[𝕜] _) =
@@ -771,6 +798,7 @@ lemma projPlus_restrictEquiv (P : PolarizedHilbertSpace 𝕜 H) (g : H ≃L[𝕜
   conv_lhs => rw [hx, map_add, map_add]
   rfl
 
+@[blueprint "lem:satograssmannian-base-projminus-restrictequiv" (title := "satograssmannian-base: projMinus_restrictEquiv")]
 lemma projMinus_restrictEquiv (P : PolarizedHilbertSpace 𝕜 H) (g : H ≃L[𝕜] H)
     (W : Submodule 𝕜 H) :
     (projMinus P (W.map (g : H →L[𝕜] H).toLinearMap)).comp (restrictEquiv g W : W →L[𝕜] _) =
@@ -788,6 +816,7 @@ lemma projMinus_restrictEquiv (P : PolarizedHilbertSpace 𝕜 H) (g : H ≃L[�
 
 /-- **Theorem 6 (Action Closure & Virtual Dimension Shift):**
 `GL_res(H)` preserves `Gr_res(H)` and shifts virtual dimension by `ind(g₊₊)`. -/
+@[blueprint "the:satograssmannian-base-glres-smul-mem-and-vdim" (title := "satograssmannian-base: glRes_smul_mem_and_vdim")]
 theorem glRes_smul_mem_and_vdim [CompactFredholmTheory.{u} 𝕜]
     (P : PolarizedHilbertSpace 𝕜 H) (g : GLRes P) (W : SatoGr P) :
     MemSatoGrassmannian P (W.1.map (g.1 : H →L[𝕜] H).toLinearMap) ∧
@@ -856,6 +885,7 @@ noncomputable instance instMulActionGLRes [CompactFredholmTheory.{u} 𝕜]
 
 /-- **Corollary (Virtual Dimension Equivariance):**
 `vdim(g • W) = ind(g₊₊) + vdim(W)`. -/
+@[blueprint "the:satograssmannian-base-virtualdim-smul" (title := "satograssmannian-base: virtualDim_smul")]
 theorem virtualDim_smul [CompactFredholmTheory.{u} 𝕜]
     (P : PolarizedHilbertSpace 𝕜 H) (g : GLRes P) (W : SatoGr P) :
     virtualDim (g • W) = glResIndex P g + virtualDim W :=

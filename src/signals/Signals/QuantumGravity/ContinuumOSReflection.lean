@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic
@@ -37,6 +38,7 @@ def osReflectionNormSq {ι : Type*} (s : Finset ι) (w : ι → ℝ) (F : ι →
 /-- **Osterwalder–Schrader Reflection Positivity (`⟨Θ F, F⟩ ≥ 0`):**
 Whenever all reflection-kernel weights are nonnegative (`w α ≥ 0`), the OS quadratic form
 is globally nonnegative. -/
+@[blueprint "the:quantumgravity-continuumosreflection-os-reflection-positivity-nonneg" (title := "quantumgravity-continuumosreflection: os_reflection_positivity_nonneg")]
 theorem os_reflection_positivity_nonneg {ι : Type*} (s : Finset ι) (w : ι → ℝ) (F : ι → ℂ)
     (hw : ∀ α ∈ s, 0 ≤ w α) :
     0 ≤ osReflectionNormSq s w F :=
@@ -46,6 +48,7 @@ theorem os_reflection_positivity_nonneg {ι : Type*} (s : Finset ι) (w : ι →
 For nonnegative reflection weights `w α ≥ 0`, the OS null space
 `𝒩 = {F | ⟨Θ F, F⟩_OS = 0}` is closed under addition (`osReflectionNormSq s w (F + G) = 0`),
 justifying the GNS quotient Hilbert-space construction. -/
+@[blueprint "the:quantumgravity-continuumosreflection-os-null-space-closed-under-add" (title := "quantumgravity-continuumosreflection: os_null_space_closed_under_add")]
 theorem os_null_space_closed_under_add {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (F G : ι → ℂ) (hw : ∀ α ∈ s, 0 ≤ w α)
     (hF : osReflectionNormSq s w F = 0) (hG : osReflectionNormSq s w G = 0) :
@@ -71,6 +74,7 @@ def osEuclideanCorrelator {ι : Type*} (s : Finset ι) (w E : ι → ℝ) (τ : 
 /-- **OS Transfer-Matrix Spectral Positivity & Monotonicity:**
 For `w α ≥ 0` and physical energies `E α ≥ 0`, the Euclidean correlator is nonnegative and
 monotonically non-increasing for all `0 ≤ τ₁ ≤ τ₂`. -/
+@[blueprint "the:quantumgravity-continuumosreflection-os-euclidean-correlator-monotone-and-nonneg" (title := "quantumgravity-continuumosreflection: os_euclidean_correlator_monotone_and_nonneg")]
 theorem os_euclidean_correlator_monotone_and_nonneg
     {ι : Type*} (s : Finset ι) (w E : ι → ℝ)
     (hw : ∀ α ∈ s, 0 ≤ w α) (hE : ∀ α ∈ s, 0 ≤ E α)
@@ -86,6 +90,7 @@ theorem os_euclidean_correlator_monotone_and_nonneg
 /-- **Continuum-Limit Existence from `O(a²)` Lattice/CDT Discretization Bounds:**
 If lattice spacings `a n → 0` and `|O n - O m| ≤ C * (a n ^ 2 + a m ^ 2)` (`C ≥ 0`),
 then `O` is a Cauchy sequence and converges to a unique continuum limit `O_cont ∈ ℝ`. -/
+@[blueprint "the:quantumgravity-continuumosreflection-continuum-limit-exists-of-quadratic-discretization-bound" (title := "quantumgravity-continuumosreflection: continuum_limit_exists_of_quadratic_discretization_bound")]
 theorem continuum_limit_exists_of_quadratic_discretization_bound
     (O a : ℕ → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (ha0 : Tendsto a atTop (𝓝 0))

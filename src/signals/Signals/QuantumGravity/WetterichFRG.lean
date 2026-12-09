@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
@@ -43,10 +44,12 @@ def wetterichModeContribution (grading k z w : ℝ) : ℝ :=
   (1 / 2 : ℝ) * grading * litimRegulatorDt k z / (z + w + litimRegulator k z)
 
 /-- Litim regulator is everywhere nonnegative. -/
+@[blueprint "the:quantumgravity-wetterichfrg-litimregulator-nonneg" (title := "quantumgravity-wetterichfrg: litimRegulator_nonneg")]
 theorem litimRegulator_nonneg (k z : ℝ) : 0 ≤ litimRegulator k z :=
   le_max_right _ _
 
 /-- **Uniform IR Mass Gap (`0 ≤ z ≤ k²`):** `z + R_k(z) = k²` identically. -/
+@[blueprint "the:quantumgravity-wetterichfrg-litimregulator-ir-gap" (title := "quantumgravity-wetterichfrg: litimRegulator_ir_gap")]
 theorem litimRegulator_ir_gap {k z : ℝ} (hz : z ≤ k ^ 2) :
     z + litimRegulator k z = k ^ 2 := by
   unfold litimRegulator
@@ -54,6 +57,7 @@ theorem litimRegulator_ir_gap {k z : ℝ} (hz : z ≤ k ^ 2) :
   ring
 
 /-- **Exact UV Support Cutoff (`z ≥ k²`):** `R_k(z) = 0` and `z + R_k(z) = z`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-litimregulator-uv-vanish" (title := "quantumgravity-wetterichfrg: litimRegulator_uv_vanish")]
 theorem litimRegulator_uv_vanish {k z : ℝ} (hz : k ^ 2 ≤ z) :
     litimRegulator k z = 0 ∧ z + litimRegulator k z = z := by
   unfold litimRegulator
@@ -62,6 +66,7 @@ theorem litimRegulator_uv_vanish {k z : ℝ} (hz : k ^ 2 ≤ z) :
 
 /-- **Exact UV Decoupling of the Wetterich Flow:**
 Every UV mode `z ≥ k²` contributes identically zero to `∂_t Γ_k`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-wetterichmodecontribution-vanishes-above-cutoff" (title := "quantumgravity-wetterichfrg: wetterichModeContribution_vanishes_above_cutoff")]
 theorem wetterichModeContribution_vanishes_above_cutoff
     (grading k z w : ℝ) (hz : k ^ 2 ≤ z) :
     wetterichModeContribution grading k z w = 0 := by
@@ -72,6 +77,7 @@ theorem wetterichModeContribution_vanishes_above_cutoff
 /-- **Pole-Free Sub-Cutoff Bosonic Wetterich Mode Positivity:**
 For `k > 0`, `z < k²`, and `k² + w > 0`, the bosonic (`grading = +1`) Wetterich mode
 contribution equals `k² / (k² + w) > 0` identically (independent of `z`!). -/
+@[blueprint "the:quantumgravity-wetterichfrg-wetterich-bosonic-mode-exact-and-pos" (title := "quantumgravity-wetterichfrg: wetterich_bosonic_mode_exact_and_pos")]
 theorem wetterich_bosonic_mode_exact_and_pos
     {k z w : ℝ} (hk : 0 < k) (hz : z < k ^ 2) (hden : 0 < k ^ 2 + w) :
     wetterichModeContribution 1 k z w = k ^ 2 / (k ^ 2 + w) ∧
@@ -90,6 +96,7 @@ def litimThresholdPhi21 (w : ℝ) : ℝ := 1 / (2 * (1 + w))
 def litimThresholdPhiTilde21 (w : ℝ) : ℝ := 1 / (6 * (1 + w))
 
 /-- Exact 4D Litim threshold integral ratio `Φ₂¹(w) = 3 Φ̃₂¹(w)`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-litimthresholdphi21-eq-three-mul-tilde" (title := "quantumgravity-wetterichfrg: litimThresholdPhi21_eq_three_mul_tilde")]
 theorem litimThresholdPhi21_eq_three_mul_tilde (w : ℝ) :
     litimThresholdPhi21 w = 3 * litimThresholdPhiTilde21 w := by
   unfold litimThresholdPhi21 litimThresholdPhiTilde21
@@ -100,6 +107,7 @@ theorem litimThresholdPhi21_eq_three_mul_tilde (w : ℝ) :
 
 /-- **Asymptotic-Safety UV Contraction Along Relevant Directions (`θ > 0`):**
 For `0 < k₀ < k`, `θ > 0`, and `δ ≠ 0`, `|(k / k₀)^{-θ} * δ| < |δ|`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-asymptotic-safety-relevant-contraction" (title := "quantumgravity-wetterichfrg: asymptotic_safety_relevant_contraction")]
 theorem asymptotic_safety_relevant_contraction
     {k0 k θ δ : ℝ} (hk0 : 0 < k0) (hkk : k0 < k) (hθ : 0 < θ) (hδ : δ ≠ 0) :
     |(k / k0) ^ (-θ) * δ| < |δ| := by

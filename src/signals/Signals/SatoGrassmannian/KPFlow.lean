@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
@@ -27,6 +28,7 @@ variable {E F : Type u}
 
 omit [CompleteSpace F] in
 /-- Every compact bounded operator maps the unit closed ball to a totally bounded set. -/
+@[blueprint "lem:satograssmannian-kpflow-iscompactoperator-totallybounded-image-closedball" (title := "satograssmannian-kpflow: isCompactOperator_totallyBounded_image_closedBall")]
 lemma isCompactOperator_totallyBounded_image_closedBall {T : E →L[𝕜] F}
     (hT : IsCompactOperator (T : E → F)) :
     TotallyBounded ((T : E → F) '' Metric.closedBall 0 1) := by
@@ -70,6 +72,7 @@ lemma isCompactOperator_totallyBounded_image_closedBall {T : E →L[𝕜] F}
 
 /-- **Norm-Closedness of Compact Operators:** The ideal of compact operators `E →L[𝕜] F`
 into a Banach space `F` is closed in the operator norm topology. -/
+@[blueprint "the:satograssmannian-kpflow-isclosed-iscompactoperator" (title := "satograssmannian-kpflow: isClosed_isCompactOperator")]
 theorem isClosed_isCompactOperator :
     IsClosed { K : E →L[𝕜] F | IsCompactOperator (K : E → F) } := by
   rw [← closure_subset_iff_isClosed]
@@ -139,6 +142,7 @@ noncomputable def resAlg (P : PolarizedHilbertSpace ℂ H) : Subalgebra ℂ (H �
     rw [heq]; exact isCompactOperator_zero
 
 /-- `𝒜_res(H)` is norm-closed in `H →L[ℂ] H`. -/
+@[blueprint "the:satograssmannian-kpflow-isclosed-resalg" (title := "satograssmannian-kpflow: isClosed_resAlg")]
 theorem isClosed_resAlg (P : PolarizedHilbertSpace ℂ H) :
     IsClosed (resAlg P : Set (H →L[ℂ] H)) := by
   let commJ : (H →L[ℂ] H) → (H →L[ℂ] H) :=
@@ -148,6 +152,7 @@ theorem isClosed_resAlg (P : PolarizedHilbertSpace ℂ H) :
   exact isClosed_isCompactOperator.preimage hcont
 
 /-- Exact `HasSum` for the complex Banach-algebra exponential series `∑ (k!)⁻¹ • X^k = exp X`. -/
+@[blueprint "lem:satograssmannian-kpflow-hassum-exp-terms" (title := "satograssmannian-kpflow: hasSum_exp_terms")]
 lemma hasSum_exp_terms {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] (X : A) :
     HasSum (fun k : ℕ => (k.factorial : ℂ)⁻¹ • X ^ k) (NormedSpace.exp X) := by
   have h := (NormedSpace.expSeries_summable (𝕂 := ℂ) X).hasSum
@@ -157,6 +162,7 @@ lemma hasSum_exp_terms {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [Complet
   rwa [heq] at h
 
 /-- The Banach-algebra exponential preserves `𝒜_res(H)`. -/
+@[blueprint "the:satograssmannian-kpflow-exp-mem-resalg" (title := "satograssmannian-kpflow: exp_mem_resAlg")]
 theorem exp_mem_resAlg (P : PolarizedHilbertSpace ℂ H) {A : H →L[ℂ] H} (hA : A ∈ resAlg P) :
     NormedSpace.exp A ∈ resAlg P := by
   refine (isClosed_resAlg P).mem_of_tendsto (hasSum_exp_terms A) ?_
@@ -165,6 +171,7 @@ theorem exp_mem_resAlg (P : PolarizedHilbertSpace ℂ H) {A : H →L[ℂ] H} (hA
     Subalgebra.smul_mem (resAlg P) (Subalgebra.pow_mem (resAlg P) hA k) _
 
 /-- Exponential law for commuting bounded operators on a complex Banach space. -/
+@[blueprint "lem:satograssmannian-kpflow-clm-exp-add-of-commute" (title := "satograssmannian-kpflow: clm_exp_add_of_commute")]
 lemma clm_exp_add_of_commute {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {A B : E →L[ℂ] E} (h : Commute A B) :
     NormedSpace.exp (A + B) = NormedSpace.exp A * NormedSpace.exp B := by
@@ -189,7 +196,7 @@ noncomputable def expCLE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] 
   continuous_toFun := (NormedSpace.exp A : E →L[ℂ] E).continuous
   continuous_invFun := (NormedSpace.exp (-A) : E →L[ℂ] E).continuous
 
-@[simp]
+@[simp, blueprint "lem:satograssmannian-kpflow-coe-expcle" (title := "satograssmannian-kpflow: coe_expCLE")]
 lemma coe_expCLE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     (A : E →L[ℂ] E) : (expCLE A : E →L[ℂ] E) = NormedSpace.exp A := by
   ext x; rfl
@@ -214,10 +221,12 @@ noncomputable abbrev KPTime := lp (fun _ : ℕ+ => ℂ) 1
 noncomputable abbrev shiftOp : HCircle →L[ℂ] HCircle :=
   (shiftCLE : HCircle →L[ℂ] HCircle)
 
+@[blueprint "lem:satograssmannian-kpflow-opnorm-shiftop-le" (title := "satograssmannian-kpflow: opNorm_shiftOp_le")]
 lemma opNorm_shiftOp_le : ‖shiftOp‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound shiftOp zero_le_one fun f => by
     simp [shiftOp, shiftCLE]
 
+@[blueprint "lem:satograssmannian-kpflow-opnorm-shiftop-pow-le" (title := "satograssmannian-kpflow: opNorm_shiftOp_pow_le")]
 lemma opNorm_shiftOp_pow_le (n : ℕ) : ‖shiftOp ^ n‖ ≤ 1 := by
   induction n with
   | zero =>
@@ -228,6 +237,7 @@ lemma opNorm_shiftOp_pow_le (n : ℕ) : ‖shiftOp ^ n‖ ≤ 1 := by
       _ ≤ 1 * 1 := mul_le_mul ih opNorm_shiftOp_le (norm_nonneg _) zero_le_one
       _ = 1 := one_mul 1
 
+@[blueprint "lem:satograssmannian-kpflow-summable-kpterms" (title := "satograssmannian-kpflow: summable_kpTerms")]
 lemma summable_kpTerms (t : KPTime) :
     Summable (fun n : ℕ+ => (t n : ℂ) • shiftOp ^ (n : ℕ)) := by
   have ht : Summable (fun n : ℕ+ => ‖(t n : ℂ)‖) := by
@@ -243,6 +253,7 @@ lemma summable_kpTerms (t : KPTime) :
 noncomputable def kpGenerator (t : KPTime) : HCircle →L[ℂ] HCircle :=
   ∑' n : ℕ+, (t n : ℂ) • shiftOp ^ (n : ℕ)
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-zero" (title := "satograssmannian-kpflow: kpGenerator_zero")]
 lemma kpGenerator_zero : kpGenerator 0 = 0 := by
   unfold kpGenerator
   have h0 : (fun n : ℕ+ => ((0 : KPTime) n : ℂ) • shiftOp ^ (n : ℕ)) = fun _ => 0 := by
@@ -251,6 +262,7 @@ lemma kpGenerator_zero : kpGenerator 0 = 0 := by
     exact zero_smul ℂ (shiftOp ^ (n : ℕ))
   rw [h0, tsum_zero]
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-add" (title := "satograssmannian-kpflow: kpGenerator_add")]
 lemma kpGenerator_add (t₁ t₂ : KPTime) :
     kpGenerator (t₁ + t₂) = kpGenerator t₁ + kpGenerator t₂ := by
   unfold kpGenerator
@@ -261,6 +273,7 @@ lemma kpGenerator_add (t₁ t₂ : KPTime) :
     exact add_smul (t₁ n : ℂ) (t₂ n : ℂ) (shiftOp ^ (n : ℕ))
   rw [hfun, (summable_kpTerms t₁).tsum_add (summable_kpTerms t₂)]
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-neg" (title := "satograssmannian-kpflow: kpGenerator_neg")]
 lemma kpGenerator_neg (t : KPTime) : kpGenerator (-t) = -kpGenerator t := by
   unfold kpGenerator
   have hfun : (fun n : ℕ+ => ((-t) n : ℂ) • shiftOp ^ (n : ℕ)) =
@@ -270,6 +283,7 @@ lemma kpGenerator_neg (t : KPTime) : kpGenerator (-t) = -kpGenerator t := by
     exact neg_smul (t n : ℂ) (shiftOp ^ (n : ℕ))
   rw [hfun, tsum_neg]
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-single" (title := "satograssmannian-kpflow: kpGenerator_single")]
 lemma kpGenerator_single (n : ℕ+) (s : ℂ) :
     kpGenerator (lp.single 1 n s) = s • shiftOp ^ (n : ℕ) := by
   unfold kpGenerator
@@ -280,6 +294,7 @@ lemma kpGenerator_single (n : ℕ+) (s : ℂ) :
     rw [lp.single_apply_ne _ _ _ hm]
     exact zero_smul ℂ (shiftOp ^ (m : ℕ))
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-commute" (title := "satograssmannian-kpflow: kpGenerator_commute")]
 lemma kpGenerator_commute (t₁ t₂ : KPTime) :
     Commute (kpGenerator t₁) (kpGenerator t₂) := by
   let compL := ContinuousLinearMap.compL ℂ HCircle HCircle HCircle
@@ -316,6 +331,7 @@ lemma kpGenerator_commute (t₁ t₂ : KPTime) :
   rw [heq] at hL
   exact hL.unique hR
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-mem-resalg" (title := "satograssmannian-kpflow: kpGenerator_mem_resAlg")]
 lemma kpGenerator_mem_resAlg (t : KPTime) :
     kpGenerator t ∈ resAlg hardyPolarization := by
   have hS : shiftOp ∈ resAlg hardyPolarization :=
@@ -329,19 +345,21 @@ lemma kpGenerator_mem_resAlg (t : KPTime) :
 noncomputable def kpFlow (t : KPTime) : GLRes hardyPolarization :=
   expGLRes hardyPolarization (kpGenerator t) (kpGenerator_mem_resAlg t)
 
-@[simp]
+@[simp, blueprint "lem:satograssmannian-kpflow-coe-kpflow" (title := "satograssmannian-kpflow: coe_kpFlow")]
 lemma coe_kpFlow (t : KPTime) :
     ((kpFlow t).1 : HCircle →L[ℂ] HCircle) = NormedSpace.exp (kpGenerator t) := by
   ext f; rfl
 
 /-- **Theorem 7 (Abelian Group Law / Zero-Curvature Commutation):**
 `g(0) = 1`, `g(t₁ + t₂) = g(t₁) g(t₂)`, and `g(t₁) g(t₂) = g(t₂) g(t₁)`. -/
+@[blueprint "the:satograssmannian-kpflow-kpflow-zero" (title := "satograssmannian-kpflow: kpFlow_zero")]
 theorem kpFlow_zero : kpFlow 0 = 1 := by
   apply Subtype.ext
   exact ContinuousLinearEquiv.ext (funext fun f => by
     change (NormedSpace.exp (kpGenerator 0) : HCircle →L[ℂ] HCircle) f = f
     rw [kpGenerator_zero, NormedSpace.exp_zero]; rfl)
 
+@[blueprint "the:satograssmannian-kpflow-kpflow-add" (title := "satograssmannian-kpflow: kpFlow_add")]
 theorem kpFlow_add (t₁ t₂ : KPTime) : kpFlow (t₁ + t₂) = kpFlow t₁ * kpFlow t₂ := by
   apply Subtype.ext
   exact ContinuousLinearEquiv.ext (funext fun f => by
@@ -350,15 +368,18 @@ theorem kpFlow_add (t₁ t₂ : KPTime) : kpFlow (t₁ + t₂) = kpFlow t₁ * k
         (NormedSpace.exp (kpGenerator t₂) : HCircle →L[ℂ] HCircle)) f
     rw [kpGenerator_add, clm_exp_add_of_commute (kpGenerator_commute t₁ t₂)])
 
+@[blueprint "the:satograssmannian-kpflow-kpflow-neg" (title := "satograssmannian-kpflow: kpFlow_neg")]
 theorem kpFlow_neg (t : KPTime) : kpFlow (-t) = (kpFlow t)⁻¹ := by
   apply eq_inv_of_mul_eq_one_left
   rw [← kpFlow_add, neg_add_cancel, kpFlow_zero]
 
+@[blueprint "the:satograssmannian-kpflow-kpflow-comm" (title := "satograssmannian-kpflow: kpFlow_comm")]
 theorem kpFlow_comm (t₁ t₂ : KPTime) : kpFlow t₁ * kpFlow t₂ = kpFlow t₂ * kpFlow t₁ := by
   rw [← kpFlow_add, add_comm, kpFlow_add]
 
 /-! ### Section 3: Invariance of `H₊`, Virtual Dimension Conservation & Sato PDE -/
 
+@[blueprint "lem:satograssmannian-kpflow-shiftop-pow-mem-hardyplus" (title := "satograssmannian-kpflow: shiftOp_pow_mem_hardyPlus")]
 lemma shiftOp_pow_mem_hardyPlus (n : ℕ) {f : HCircle} (hf : f ∈ hardyPlus) :
     (shiftOp ^ n) f ∈ hardyPlus := by
   induction n with
@@ -367,6 +388,7 @@ lemma shiftOp_pow_mem_hardyPlus (n : ℕ) {f : HCircle} (hf : f ∈ hardyPlus) :
     rw [pow_succ', mul_apply_eq_comp]
     exact shiftL2_mem_hardyPlus ih
 
+@[blueprint "lem:satograssmannian-kpflow-kpgenerator-mem-hardyplus" (title := "satograssmannian-kpflow: kpGenerator_mem_hardyPlus")]
 lemma kpGenerator_mem_hardyPlus (t : KPTime) {f : HCircle} (hf : f ∈ hardyPlus) :
     kpGenerator t f ∈ hardyPlus := by
   have heval : HasSum (fun n : ℕ+ => (t n • shiftOp ^ (n : ℕ)) f) (kpGenerator t f) :=
@@ -377,6 +399,7 @@ lemma kpGenerator_mem_hardyPlus (t : KPTime) {f : HCircle} (hf : f ∈ hardyPlus
   exact Submodule.sum_mem _ fun n _ =>
     hardyPlus.smul_mem _ (shiftOp_pow_mem_hardyPlus (n : ℕ) hf)
 
+@[blueprint "lem:satograssmannian-kpflow-kpflow-mem-hardyplus" (title := "satograssmannian-kpflow: kpFlow_mem_hardyPlus")]
 lemma kpFlow_mem_hardyPlus (t : KPTime) {f : HCircle} (hf : f ∈ hardyPlus) :
     (kpFlow t).1 f ∈ hardyPlus := by
   have hpow : ∀ k : ℕ, (kpGenerator t ^ k) f ∈ hardyPlus := by
@@ -396,6 +419,7 @@ lemma kpFlow_mem_hardyPlus (t : KPTime) {f : HCircle} (hf : f ∈ hardyPlus) :
 
 /-- **Theorem 8 (Zero Index & Virtual Dimension Conservation):**
 `ind(g(t)_{++}) = 0` and `vdim(g(t) • W) = vdim(W)` for all `t ∈ ℓ¹(ℕ₊, ℂ)` and `W ∈ Gr_res`. -/
+@[blueprint "the:satograssmannian-kpflow-glresindex-kpflow" (title := "satograssmannian-kpflow: glResIndex_kpFlow")]
 theorem glResIndex_kpFlow (t : KPTime) :
     glResIndex hardyPolarization (kpFlow t) = 0 := by
   let ePlus : hardyPolarization.HPlus ≃L[ℂ] hardyPolarization.HPlus :=
@@ -426,11 +450,13 @@ theorem glResIndex_kpFlow (t : KPTime) :
   rw [hblock]
   exact fredholmIndex_of_equiv ePlus
 
+@[blueprint "the:satograssmannian-kpflow-virtualdim-kpflow-smul" (title := "satograssmannian-kpflow: virtualDim_kpFlow_smul")]
 theorem virtualDim_kpFlow_smul (t : KPTime) (W : SatoGr hardyPolarization) :
     virtualDim (kpFlow t • W) = virtualDim W := by
   rw [virtualDim_smul, glResIndex_kpFlow, zero_add]
 
 /-- The vacuum basepoint `H₊` is fixed by the entire positive KP flow `Γ₊`. -/
+@[blueprint "the:satograssmannian-kpflow-kpflow-smul-basepoint" (title := "satograssmannian-kpflow: kpFlow_smul_basepoint")]
 theorem kpFlow_smul_basepoint (t : KPTime) :
     kpFlow t • basepoint hardyPolarization = basepoint hardyPolarization := by
   apply Subtype.ext
@@ -447,6 +473,7 @@ theorem kpFlow_smul_basepoint (t : KPTime) :
 
 /-- **Theorem 9 (Infinitesimal Sato Evolution Equation):**
 Along the `n`-th KP time coordinate `t_n`, `d/ds exp(s z^n) = z^n exp(s z^n)`. -/
+@[blueprint "the:satograssmannian-kpflow-hasderivat-kpflow-single" (title := "satograssmannian-kpflow: hasDerivAt_kpFlow_single")]
 theorem hasDerivAt_kpFlow_single (n : ℕ+) (s : ℂ) :
     HasDerivAt (fun r : ℂ => ((kpFlow (lp.single 1 n r)).1 : HCircle →L[ℂ] HCircle))
       (shiftOp ^ (n : ℕ) * ((kpFlow (lp.single 1 n s)).1 : HCircle →L[ℂ] HCircle)) s := by
@@ -477,6 +504,7 @@ noncomputable def nilpShift4 : C4 →L[ℂ] C4 :=
       map_add' := fun u v => by ext i; fin_cases i <;> simp
       map_smul' := fun c u => by ext i; fin_cases i <;> simp }
 
+@[blueprint "lem:satograssmannian-kpflow-nilpshift4-pow-four" (title := "satograssmannian-kpflow: nilpShift4_pow_four")]
 lemma nilpShift4_pow_four : nilpShift4 ^ 4 = 0 := by
   ext u i
   fin_cases i <;> simp [pow_succ, mul_apply_eq_comp, nilpShift4]
@@ -498,6 +526,7 @@ noncomputable def hardyGeNeg2 : Submodule ℂ HCircle where
   zero_mem' _ _ := by simp
   smul_mem' c _ ha n hn := by simp [ha n hn]
 
+@[blueprint "lem:satograssmannian-kpflow-hardygeneg2-isclosed" (title := "satograssmannian-kpflow: hardyGeNeg2_isClosed")]
 lemma hardyGeNeg2_isClosed : IsClosed (hardyGeNeg2 : Set HCircle) := by
   have heq : (hardyGeNeg2 : Set HCircle) =
       ⋂ n : ℤ, ⋂ _ : n < -2, (innerSL ℂ (eBasis n)) ⁻¹' {0} := by
@@ -506,11 +535,13 @@ lemma hardyGeNeg2_isClosed : IsClosed (hardyGeNeg2 : Set HCircle) := by
   exact isClosed_iInter fun n => isClosed_iInter fun _ =>
     isClosed_singleton.preimage (innerSL ℂ (eBasis n)).continuous
 
+@[blueprint "lem:satograssmannian-kpflow-shiftop-mem-hardygeneg2" (title := "satograssmannian-kpflow: shiftOp_mem_hardyGeNeg2")]
 lemma shiftOp_mem_hardyGeNeg2 {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     shiftOp f ∈ hardyGeNeg2 := fun n hn => by
   rw [show shiftOp f = shiftL2 f from rfl, repr_shiftL2]
   exact hf (n - 1) (by omega)
 
+@[blueprint "lem:satograssmannian-kpflow-shiftop-pow-mem-hardygeneg2" (title := "satograssmannian-kpflow: shiftOp_pow_mem_hardyGeNeg2")]
 lemma shiftOp_pow_mem_hardyGeNeg2 (n : ℕ) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     (shiftOp ^ n) f ∈ hardyGeNeg2 := by
   induction n with
@@ -519,6 +550,7 @@ lemma shiftOp_pow_mem_hardyGeNeg2 (n : ℕ) {f : HCircle} (hf : f ∈ hardyGeNeg
     rw [pow_succ', mul_apply_eq_comp]
     exact shiftOp_mem_hardyGeNeg2 ih
 
+@[blueprint "lem:satograssmannian-kpflow-windoweval-shiftop" (title := "satograssmannian-kpflow: windowEval_shiftOp")]
 lemma windowEval_shiftOp {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     windowEval (shiftOp f) = nilpShift4 (windowEval f) := by
   ext i
@@ -529,6 +561,7 @@ lemma windowEval_shiftOp {f : HCircle} (hf : f ∈ hardyGeNeg2) :
   · simp [windowEval_apply, shiftOp, shiftCLE, repr_shiftL2, nilpShift4]
   · simp [windowEval_apply, shiftOp, shiftCLE, repr_shiftL2, nilpShift4]
 
+@[blueprint "lem:satograssmannian-kpflow-windoweval-shiftop-pow" (title := "satograssmannian-kpflow: windowEval_shiftOp_pow")]
 lemma windowEval_shiftOp_pow (k : ℕ) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     windowEval ((shiftOp ^ k) f) = (nilpShift4 ^ k) (windowEval f) := by
   induction k with
@@ -537,6 +570,7 @@ lemma windowEval_shiftOp_pow (k : ℕ) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp,
       windowEval_shiftOp (shiftOp_pow_mem_hardyGeNeg2 k hf), ih]
 
+@[blueprint "lem:satograssmannian-kpflow-kpflow-mem-hardygeneg2" (title := "satograssmannian-kpflow: kpFlow_mem_hardyGeNeg2")]
 lemma kpFlow_mem_hardyGeNeg2 (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     (kpFlow t).1 f ∈ hardyGeNeg2 := by
   have hgen : ∀ {g : HCircle}, g ∈ hardyGeNeg2 → kpGenerator t g ∈ hardyGeNeg2 := by
@@ -560,6 +594,7 @@ lemma kpFlow_mem_hardyGeNeg2 (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2)
   filter_upwards with s
   exact Submodule.sum_mem _ fun k _ => hardyGeNeg2.smul_mem _ (hpow k)
 
+@[blueprint "lem:satograssmannian-kpflow-windoweval-kpgenerator" (title := "satograssmannian-kpflow: windowEval_kpGenerator")]
 lemma windowEval_kpGenerator (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     windowEval (kpGenerator t f) = kpGen4 t (windowEval f) := by
   have h1 : HasSum (fun n : ℕ+ => windowEval ((t n • shiftOp ^ (n : ℕ)) f))
@@ -599,6 +634,7 @@ lemma windowEval_kpGenerator (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2)
   simp only [n1, n2, n3, kpGen4, add_apply, smul_apply]
   abel
 
+@[blueprint "lem:satograssmannian-kpflow-windoweval-kpflow" (title := "satograssmannian-kpflow: windowEval_kpFlow")]
 lemma windowEval_kpFlow (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
     windowEval ((kpFlow t).1 f) = kpMatrix4 t (windowEval f) := by
   have hpow : ∀ k : ℕ, windowEval ((kpGenerator t ^ k) f) = (kpGen4 t ^ k) (windowEval f) ∧
@@ -638,6 +674,7 @@ lemma windowEval_kpFlow (t : KPTime) {f : HCircle} (hf : f ∈ hardyGeNeg2) :
 /-- **Theorem 10 (Truncation Equivariance of the KP Flow):**
 The infinite-dimensional KP flow `g(t) = exp(∑ t_n z^n)` restricts to `Gr_ℂ(2, 4)`
 as the nilpotent Jordan-block flow `exp(t₁ N + t₂ N² + t₃ N³)`. -/
+@[blueprint "the:satograssmannian-kpflow-kpflow-smul-truncembed" (title := "satograssmannian-kpflow: kpFlow_smul_truncEmbed")]
 theorem kpFlow_smul_truncEmbed (t : KPTime) (U : Gr24) :
     kpFlow t • truncEmbed U =
       truncEmbed ⟨U.1.map (kpMatrix4 t : C4 →L[ℂ] C4).toLinearMap, by

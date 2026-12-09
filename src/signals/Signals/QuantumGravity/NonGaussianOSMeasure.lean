@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 import Signals.QuantumGravity.ContinuumOSReflection
@@ -37,6 +38,7 @@ def ursellFourPointCumulant (m2 m4 : ℝ) : ℝ :=
 /-- **Gaussian Wick Baseline (`U₄ = 0`):** Any centered Gaussian measure satisfies
 Wick's 4-point factorization `m₄ = 3 m₂²`, forcing the connected 4-point Ursell cumulant
 to vanish identically (`U₄ = 0`, zero connected 4-point scattering). -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-gaussian-wick-ursell-zero" (title := "quantumgravity-nongaussianosmeasure: gaussian_wick_ursell_zero")]
 theorem gaussian_wick_ursell_zero (m2 : ℝ) :
     ursellFourPointCumulant m2 (3 * m2 ^ 2) = 0 := by
   unfold ursellFourPointCumulant
@@ -45,6 +47,7 @@ theorem gaussian_wick_ursell_zero (m2 : ℝ) :
 /-- **Interacting Boltzmann Reweighting Preserves OS Reflection Positivity:**
 If the base weights `w α ≥ 0` and partition function `Z > 0`, then the interacting weights
 `w_λ(α) = w(α) * exp(-λ * V(α)) / Z` remain nonnegative and preserve `⟨Θ F, F⟩_OS ≥ 0`. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-interacting-os-measure-preserves-reflection-positivity" (title := "quantumgravity-nongaussianosmeasure: interacting_os_measure_preserves_reflection_positivity")]
 theorem interacting_os_measure_preserves_reflection_positivity
     {ι : Type*} (s : Finset ι) (w V : ι → ℝ) (lam Z : ℝ) (F : ι → ℂ)
     (hw : ∀ α ∈ s, 0 ≤ w α) (hZ : 0 < Z) :
@@ -60,12 +63,14 @@ def threePointZ (lam : ℝ) : ℝ :=
 def threePointMoment (lam : ℝ) : ℝ :=
   2 * Real.exp (-lam) / threePointZ lam
 
+@[blueprint "the:quantumgravity-nongaussianosmeasure-threepointz-pos" (title := "quantumgravity-nongaussianosmeasure: threePointZ_pos")]
 theorem threePointZ_pos (lam : ℝ) : 0 < threePointZ lam := by
   unfold threePointZ
   linarith [Real.exp_pos (-lam)]
 
 /-- **Exact Connected 4-Point Ursell Cumulant Formula (`U₄`):**
 `U₄(λ) = 2 exp(-λ) (1 - 4 exp(-λ)) / (1 + 2 exp(-λ))²`. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-threepointinteracting-u4-formula" (title := "quantumgravity-nongaussianosmeasure: threePointInteracting_u4_formula")]
 theorem threePointInteracting_u4_formula (lam : ℝ) :
     ursellFourPointCumulant (threePointMoment lam) (threePointMoment lam) =
       2 * Real.exp (-lam) * (1 - 4 * Real.exp (-lam)) / (threePointZ lam) ^ 2 := by
@@ -77,6 +82,7 @@ theorem threePointInteracting_u4_formula (lam : ℝ) :
 /-- **Strict Lebowitz Non-Gaussianity (`U₄ < 0`, hence `U₄ ≠ 0`):**
 Whenever `1 < 4 exp(-λ)` (strong/moderate quartic coupling), the connected 4-point Ursell
 cumulant is strictly negative (`U₄(λ) < 0`), proving genuine non-Gaussian interaction. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-threepointinteracting-lebowitz-neg" (title := "quantumgravity-nongaussianosmeasure: threePointInteracting_lebowitz_neg")]
 theorem threePointInteracting_lebowitz_neg {lam : ℝ} (hCoupling : 1 < 4 * Real.exp (-lam)) :
     ursellFourPointCumulant (threePointMoment lam) (threePointMoment lam) < 0 ∧
       ursellFourPointCumulant (threePointMoment lam) (threePointMoment lam) ≠ 0 := by
@@ -90,6 +96,7 @@ theorem threePointInteracting_lebowitz_neg {lam : ℝ} (hCoupling : 1 < 4 * Real
   exact ⟨hlt, ne_of_lt hlt⟩
 
 /-- Concrete numerical witness at `λ = 0`: `U₄(0) = -2/3 < 0`. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-threepointinteracting-u4-at-zero" (title := "quantumgravity-nongaussianosmeasure: threePointInteracting_u4_at_zero")]
 theorem threePointInteracting_u4_at_zero :
     ursellFourPointCumulant (threePointMoment 0) (threePointMoment 0) = -(2 / 3 : ℝ) := by
   rw [threePointInteracting_u4_formula]

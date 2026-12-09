@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
@@ -39,6 +40,7 @@ noncomputable def prolateEvenOffDiag (c : ℝ) (k : ℕ) : ℝ :=
   c ^ 2 * legendreU2Off (2 * k)
 
 /-- Exact identity `α_m² + α_{m-1}² = ⟨P̂_m, u² P̂_m⟩` for all `m ≥ 1`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreshiftcoeff-sq-add-prev" (title := "satograssmannian-connesprolateoperator: legendreShiftCoeff_sq_add_prev")]
 theorem legendreShiftCoeff_sq_add_prev (m : ℕ) (hm : 1 ≤ m) :
     (legendreShiftCoeff m) ^ 2 + (legendreShiftCoeff (m - 1)) ^ 2 = legendreU2Diag m := by
   unfold legendreShiftCoeff legendreU2Diag
@@ -64,6 +66,7 @@ theorem legendreShiftCoeff_sq_add_prev (m : ℕ) (hm : 1 ≤ m) :
 
 /-- Every Legendre `u²` diagonal expectation value `⟨P̂_m, u² P̂_m⟩` is strictly positive
 (including `m = 0`, where `(-1)/(-3) = 1/3 > 0`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreu2diag-pos" (title := "satograssmannian-connesprolateoperator: legendreU2Diag_pos")]
 theorem legendreU2Diag_pos (m : ℕ) : 0 < legendreU2Diag m := by
   unfold legendreU2Diag
   cases m with
@@ -77,6 +80,7 @@ theorem legendreU2Diag_pos (m : ℕ) : 0 < legendreU2Diag m := by
 
 /-- For every nonzero cutoff parameter `c = 2π λ² ≠ 0`, every diagonal entry of the
 Legendre-discretized Connes–Consani–Moscovici prolate operator is strictly positive. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatediagentry-pos" (title := "satograssmannian-connesprolateoperator: prolateDiagEntry_pos")]
 theorem prolateDiagEntry_pos {c : ℝ} (hc : c ≠ 0) (m : ℕ) :
     0 < prolateDiagEntry c m := by
   unfold prolateDiagEntry
@@ -86,6 +90,7 @@ theorem prolateDiagEntry_pos {c : ℝ} (hc : c ≠ 0) (m : ℕ) :
 
 /-- **RH-OPEN-3:** Every off-diagonal coupling `b_k = c² ⟨P̂_{2k+2}, u² P̂_{2k}⟩` of the
 even-parity Connes prolate tridiagonal matrix is strictly positive for `c ≠ 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenoffdiag-pos" (title := "satograssmannian-connesprolateoperator: prolateEvenOffDiag_pos")]
 theorem prolateEvenOffDiag_pos {c : ℝ} (hc : c ≠ 0) (k : ℕ) :
     0 < prolateEvenOffDiag c k := by
   unfold prolateEvenOffDiag legendreU2Off

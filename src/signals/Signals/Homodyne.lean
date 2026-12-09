@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.IQ
@@ -58,6 +59,7 @@ structure BalancedHomodyne where
   differentialLaw : differentialPhotocurrent = plusDetector - minusDetector
 
 /-- The ideal beam splitter conserves the finite I/Q energy. -/
+@[blueprint "lem:homodyne-beamsplitter-energy-conserved" (title := "homodyne: beamSplitter_energy_conserved")]
 lemma beamSplitter_energy_conserved (signal reference : Sample) :
     sampleEnergy (beamSplitterPlus signal reference) +
         sampleEnergy (beamSplitterMinus signal reference) =
@@ -71,6 +73,7 @@ lemma beamSplitter_energy_conserved (signal reference : Sample) :
   ring
 
 /-- The detector difference is the interference term of signal and reference. -/
+@[blueprint "lem:homodyne-differentialphotocurrent-eq-interference" (title := "homodyne: differentialPhotocurrent_eq_interference")]
 lemma differentialPhotocurrent_eq_interference (signal : Sample)
     (oscillator : LocalOscillator) :
     differentialPhotocurrent signal oscillator =
@@ -91,6 +94,7 @@ noncomputable def rotatedQuadrature (signal : Sample) (phase : ℝ) : ℝ :=
 
 /-- The balanced detector difference is twice the reference amplitude times the
 selected finite quadrature. -/
+@[blueprint "lem:homodyne-differentialphotocurrent-eq-rotatedquadrature" (title := "homodyne: differentialPhotocurrent_eq_rotatedQuadrature")]
 lemma differentialPhotocurrent_eq_rotatedQuadrature (signal : Sample)
     (oscillator : LocalOscillator) :
     differentialPhotocurrent signal oscillator =
@@ -100,6 +104,7 @@ lemma differentialPhotocurrent_eq_rotatedQuadrature (signal : Sample)
   ring
 
 /-- A balanced homodyne record exposes its differential-current law. -/
+@[blueprint "lem:homodyne-balancedhomodyne-differential-holds" (title := "homodyne: BalancedHomodyne.differential_holds")]
 lemma BalancedHomodyne.differential_holds (measurement : BalancedHomodyne) :
     measurement.differentialPhotocurrent =
       measurement.plusDetector - measurement.minusDetector :=
@@ -149,6 +154,7 @@ def CommonModeRejection.leakedNoise
   rejection.leakageFactor.value * noise.amperesSquaredPerHertz
 
 /-- A bounded rejection factor preserves nonnegative noise density. -/
+@[blueprint "lem:homodyne-commonmoderejection-leakednoise-nonnegative" (title := "homodyne: CommonModeRejection.leakedNoise_nonnegative")]
 lemma CommonModeRejection.leakedNoise_nonnegative
     (rejection : CommonModeRejection) (noise : CurrentNoisePowerDensity)
     (noise_nonnegative : 0 ≤ noise.amperesSquaredPerHertz) :
@@ -157,6 +163,7 @@ lemma CommonModeRejection.leakedNoise_nonnegative
   exact mul_nonneg rejection.leakageFactor.nonnegative noise_nonnegative
 
 /-- Common-mode noise leakage cannot exceed the supplied noise density. -/
+@[blueprint "lem:homodyne-commonmoderejection-leakednoise-le" (title := "homodyne: CommonModeRejection.leakedNoise_le")]
 lemma CommonModeRejection.leakedNoise_le
     (rejection : CommonModeRejection) (noise : CurrentNoisePowerDensity)
     (noise_nonnegative : 0 ≤ noise.amperesSquaredPerHertz) :
@@ -182,6 +189,7 @@ structure BalancedDetectorObservation where
       plus.outputCurrent.amperes - minus.outputCurrent.amperes
 
 /-- Equal detector currents cancel in the balanced differential channel. -/
+@[blueprint "lem:homodyne-balanceddetectorobservation-differential-zero-of-equal" (title := "homodyne: BalancedDetectorObservation.differential_zero_of_equal")]
 lemma BalancedDetectorObservation.differential_zero_of_equal
     (measurement : BalancedDetectorObservation)
     (equal_currents : measurement.plus.outputCurrent.amperes =
@@ -207,11 +215,13 @@ def CalibratedPhotocurrent.consistent (measurement : CalibratedPhotocurrent) : P
   |measurement.residual| ≤ measurement.tolerance
 
 /-- The calibrated photocurrent exposes its raw-data preservation invariant. -/
+@[blueprint "lem:homodyne-calibratedphotocurrent-raw-preserved" (title := "homodyne: CalibratedPhotocurrent.raw_preserved")]
 lemma CalibratedPhotocurrent.raw_preserved (measurement : CalibratedPhotocurrent) :
     measurement.calibration.rawAfter = measurement.calibration.rawBefore :=
   measurement.calibration.rawPreserved
 
 /-- The calibrated photocurrent exposes its residual tolerance condition. -/
+@[blueprint "lem:homodyne-calibratedphotocurrent-consistent-iff" (title := "homodyne: CalibratedPhotocurrent.consistent_iff")]
 lemma CalibratedPhotocurrent.consistent_iff (measurement : CalibratedPhotocurrent) :
     measurement.consistent ↔ |measurement.residual| ≤ measurement.tolerance := by
   rfl
@@ -269,6 +279,7 @@ structure DualHomodyneTrace (sampleCount : ℕ) where
   binsBLaw : ∀ index, binsB index = signBin thresholdB (outcomesB index)
 
 /-- The first finite trace mean follows its supplied sample average. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-mean-a-holds" (title := "homodyne: DualHomodyneTrace.mean_a_holds")]
 lemma DualHomodyneTrace.mean_a_holds {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     trace.meanA =
@@ -277,6 +288,7 @@ lemma DualHomodyneTrace.mean_a_holds {sampleCount : ℕ}
   trace.meanALaw
 
 /-- The second finite trace mean follows its supplied sample average. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-mean-b-holds" (title := "homodyne: DualHomodyneTrace.mean_b_holds")]
 lemma DualHomodyneTrace.mean_b_holds {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     trace.meanB =
@@ -285,6 +297,7 @@ lemma DualHomodyneTrace.mean_b_holds {sampleCount : ℕ}
   trace.meanBLaw
 
 /-- The finite covariance follows its supplied centered-product average. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-covariance-holds" (title := "homodyne: DualHomodyneTrace.covariance_holds")]
 lemma DualHomodyneTrace.covariance_holds {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     trace.covariance =
@@ -295,18 +308,21 @@ lemma DualHomodyneTrace.covariance_holds {sampleCount : ℕ}
   trace.covarianceLaw
 
 /-- The normalized finite correlation follows its supplied scale. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-normalized-correlation-holds" (title := "homodyne: DualHomodyneTrace.normalized_correlation_holds")]
 lemma DualHomodyneTrace.normalized_correlation_holds {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     trace.normalizedCorrelation = trace.covariance / trace.correlationScale :=
   trace.normalizedCorrelationLaw
 
 /-- The finite dual trace records a bounded count of missing samples. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-missing-samples-bounded" (title := "homodyne: DualHomodyneTrace.missing_samples_bounded")]
 lemma DualHomodyneTrace.missing_samples_bounded {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     trace.missingSamples ≤ sampleCount :=
   trace.missingSamples_le_count
 
 /-- The finite dual trace exposes its residual acceptance condition. -/
+@[blueprint "lem:homodyne-dualhomodynetrace-residual-within-tolerance" (title := "homodyne: DualHomodyneTrace.residual_within_tolerance")]
 lemma DualHomodyneTrace.residual_within_tolerance {sampleCount : ℕ}
     (trace : DualHomodyneTrace sampleCount) :
     |trace.residual| ≤ trace.residualTolerance :=
@@ -326,6 +342,7 @@ structure HomodyneGrid (width height : ℕ) where
   phaseMapLaw : ∀ column row, phaseMap column row = (signal column row).phase
 
 /-- A grid pixel follows the shared-LO differential photocurrent law. -/
+@[blueprint "lem:homodyne-homodynegrid-pixel-photocurrent-holds" (title := "homodyne: HomodyneGrid.pixel_photocurrent_holds")]
 lemma HomodyneGrid.pixel_photocurrent_holds {width height : ℕ}
     (grid : HomodyneGrid width height) (column : Fin width) (row : Fin height) :
     grid.pixelPhotocurrent column row =
@@ -333,6 +350,7 @@ lemma HomodyneGrid.pixel_photocurrent_holds {width height : ℕ}
   grid.pixelPhotocurrentLaw column row
 
 /-- A grid pixel phase follows the source I/Q phase map. -/
+@[blueprint "lem:homodyne-homodynegrid-phase-map-holds" (title := "homodyne: HomodyneGrid.phase_map_holds")]
 lemma HomodyneGrid.phase_map_holds {width height : ℕ}
     (grid : HomodyneGrid width height) (column : Fin width) (row : Fin height) :
     grid.phaseMap column row = (grid.signal column row).phase :=
@@ -358,6 +376,7 @@ structure HomodyneTraceSample where
   efficiency : BoundedFactor
 
 /-- A trace sample preserves the raw detector difference law. -/
+@[blueprint "lem:homodyne-homodynetracesample-raw-differential-holds" (title := "homodyne: HomodyneTraceSample.raw_differential_holds")]
 lemma HomodyneTraceSample.raw_differential_holds
     (sample : HomodyneTraceSample) :
     sample.rawDifferential.amperes = sample.detectorA.amperes -
@@ -365,6 +384,7 @@ lemma HomodyneTraceSample.raw_differential_holds
   sample.rawDifferentialLaw
 
 /-- A trace sample preserves its affine calibration result. -/
+@[blueprint "lem:homodyne-homodynetracesample-calibrated-differential-holds" (title := "homodyne: HomodyneTraceSample.calibrated_differential_holds")]
 lemma HomodyneTraceSample.calibrated_differential_holds
     (sample : HomodyneTraceSample) :
     sample.calibratedDifferential.amperes = sample.calibration.calibrated :=
@@ -383,6 +403,7 @@ structure DispersiveHomodyneReadout (state : Type u) where
       detectorMeasurement.differentialCurrent.amperes
 
 /-- The composed record exposes agreement between dispersive phase and homodyne signal. -/
+@[blueprint "lem:homodyne-dispersivehomodynereadout-phase-shift-agrees" (title := "homodyne: DispersiveHomodyneReadout.phase_shift_agrees")]
 lemma DispersiveHomodyneReadout.phase_shift_agrees
     {state : Type u} (measurement : DispersiveHomodyneReadout state) :
     measurement.readout.probePhaseShift =
@@ -390,6 +411,7 @@ lemma DispersiveHomodyneReadout.phase_shift_agrees
   measurement.phaseShiftAgreement
 
 /-- The composed record preserves the detector pair's raw differential current. -/
+@[blueprint "lem:homodyne-dispersivehomodynereadout-raw-current-agrees" (title := "homodyne: DispersiveHomodyneReadout.raw_current_agrees")]
 lemma DispersiveHomodyneReadout.raw_current_agrees
     {state : Type u} (measurement : DispersiveHomodyneReadout state) :
     measurement.calibratedCurrent.rawCurrent.amperes =

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
@@ -23,6 +24,7 @@ def cyclicShift {dimension : ℕ} (dimension_pos : 0 < dimension)
   ⟨(offset.val + label.val) % dimension, Nat.mod_lt _ dimension_pos⟩
 
 /-- A zero shift leaves a finite cyclic label unchanged. -/
+@[blueprint "lem:quditqec-cyclicshift-zero" (title := "quditqec: cyclicShift_zero")]
 lemma cyclicShift_zero {dimension : ℕ} (dimension_pos : 0 < dimension)
     (label : Fin dimension) :
     cyclicShift dimension_pos ⟨0, dimension_pos⟩ label = label := by
@@ -37,6 +39,7 @@ def quditSymplecticPhase (dimension : ℕ)
   x * z' - z * x'
 
 /-- The cyclic qudit phase pairing is antisymmetric. -/
+@[blueprint "lem:quditqec-quditsymplecticphase-antisymmetric" (title := "quditqec: quditSymplecticPhase_antisymmetric")]
 lemma quditSymplecticPhase_antisymmetric (dimension : ℕ)
     (x z x' z' : ZMod dimension) :
     quditSymplecticPhase dimension x z x' z' =
@@ -63,6 +66,7 @@ structure GKPQuditModel (dimension : ℕ) where
     1 / (2 * envelopeParameter ^ 2)
 
 /-- The GKP qudit model exposes the logical displacement spacing. -/
+@[blueprint "lem:quditqec-gkpquditmodel-logical-spacing-holds" (title := "quditqec: GKPQuditModel.logical_spacing_holds")]
 lemma GKPQuditModel.logical_spacing_holds {dimension : ℕ}
     (model : GKPQuditModel dimension) :
     model.logicalPauliSpacing =
@@ -70,6 +74,7 @@ lemma GKPQuditModel.logical_spacing_holds {dimension : ℕ}
   model.logicalPauliSpacingLaw
 
 /-- The GKP qudit model exposes the stabilizer length. -/
+@[blueprint "lem:quditqec-gkpquditmodel-stabilizer-length-holds" (title := "quditqec: GKPQuditModel.stabilizer_length_holds")]
 lemma GKPQuditModel.stabilizer_length_holds {dimension : ℕ}
     (model : GKPQuditModel dimension) :
     model.stabilizerLength =
@@ -97,6 +102,7 @@ means the logical memory decays more slowly than the comparison physical qudit.
 
 /-- A physical/logical decay-rate comparison above break-even has gain above
 one. -/
+@[blueprint "lem:quditqec-quditqecgainobservation-gain-gt-one" (title := "quditqec: QuditQECGainObservation.gain_gt_one")]
 lemma QuditQECGainObservation.gain_gt_one
     (observation : QuditQECGainObservation)
     (logical_slower : observation.logicalDecayRate <
@@ -107,6 +113,7 @@ lemma QuditQECGainObservation.gain_gt_one
   simpa using logical_slower
 
 /-- The reported gain uncertainty still lies above the break-even point. -/
+@[blueprint "lem:quditqec-quditqecgainobservation-reported-gain-gt-one" (title := "quditqec: QuditQECGainObservation.reported_gain_gt_one")]
 lemma QuditQECGainObservation.reported_gain_gt_one
     (observation : QuditQECGainObservation) :
     1 < observation.gain - observation.reportedStandardError :=
@@ -117,6 +124,7 @@ def centeredOAMMode (mode : Fin 100) : ℤ :=
   (mode.val : ℤ) - 50
 
 /-- Centered OAM labels are distinct. -/
+@[blueprint "lem:quditqec-centeredoammode-injective" (title := "quditqec: centeredOAMMode_injective")]
 lemma centeredOAMMode_injective :
     Function.Injective centeredOAMMode := by
   intro left right h
@@ -150,6 +158,7 @@ structure OAM100QuditQECDesign where
   modeDephasingRate_nonnegative : 0 ≤ modeDephasingRate
 
 /-- The OAM design retains exactly 100 finite mode labels. -/
+@[blueprint "lem:quditqec-oam100quditqecdesign-mode-label-injective" (title := "quditqec: OAM100QuditQECDesign.mode_label_injective")]
 lemma OAM100QuditQECDesign.mode_label_injective
     (design : OAM100QuditQECDesign) :
     Function.Injective design.modeLabel :=
@@ -157,6 +166,7 @@ lemma OAM100QuditQECDesign.mode_label_injective
 
 /-- The two GKP stabilizer directions are represented as explicit design
 metadata, not as a completed OAM syndrome circuit. -/
+@[blueprint "lem:quditqec-oam100quditqecdesign-two-syndrome-axes" (title := "quditqec: OAM100QuditQECDesign.two_syndrome_axes")]
 lemma OAM100QuditQECDesign.two_syndrome_axes
     (design : OAM100QuditQECDesign) :
     design.syndromeAxisCount = 2 :=
@@ -165,6 +175,7 @@ lemma OAM100QuditQECDesign.two_syndrome_axes
 /-- The 100-level design can be factored as a 4-by-25 register at the finite
 arithmetic level. This does not assert an error-correcting tensor-product code.
 -/
+@[blueprint "lem:quditqec-oam100quditqecdesign-factorization" (title := "quditqec: OAM100QuditQECDesign.factorization")]
 lemma OAM100QuditQECDesign.factorization
     (design : OAM100QuditQECDesign) :
     design.factorLeft * design.factorRight = 100 :=

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Data.Nat.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
@@ -25,6 +26,7 @@ def majorityDecision (nodeCount hammingWeight : ℕ) : Option Bool :=
     none
 
 /-- A strict majority of zeroes yields logical zero. -/
+@[blueprint "lem:protocolz8-majoritydecision-zero" (title := "protocolz8: majorityDecision_zero")]
 lemma majorityDecision_zero
     {nodeCount hammingWeight : ℕ}
     (zero_majority : 2 * hammingWeight < nodeCount) :
@@ -32,6 +34,7 @@ lemma majorityDecision_zero
   simp [majorityDecision, zero_majority]
 
 /-- A strict majority of ones yields logical one. -/
+@[blueprint "lem:protocolz8-majoritydecision-one" (title := "protocolz8: majorityDecision_one")]
 lemma majorityDecision_one
     {nodeCount hammingWeight : ℕ}
     (one_majority : nodeCount < 2 * hammingWeight) :
@@ -39,6 +42,7 @@ lemma majorityDecision_one
   simp [majorityDecision, one_majority, Nat.not_lt_of_ge (Nat.le_of_lt one_majority)]
 
 /-- A ten-node majority has the Protocol Z.8 threshold at five votes. -/
+@[blueprint "lem:protocolz8-majoritydecision-ten-zero" (title := "protocolz8: majorityDecision_ten_zero")]
 lemma majorityDecision_ten_zero
     (hammingWeight : ℕ) (below_threshold : hammingWeight < 5) :
     majorityDecision 10 hammingWeight = some false := by
@@ -46,6 +50,7 @@ lemma majorityDecision_ten_zero
   omega
 
 /-- A ten-node majority has the Protocol Z.8 threshold at five votes. -/
+@[blueprint "lem:protocolz8-majoritydecision-ten-one" (title := "protocolz8: majorityDecision_ten_one")]
 lemma majorityDecision_ten_one
     (hammingWeight : ℕ) (above_threshold : 5 < hammingWeight) :
     majorityDecision 10 hammingWeight = some true := by
@@ -65,12 +70,14 @@ structure StarConsensusCouncil where
   postProcessingMajority : Bool
 
 /-- The star council exposes its one-anchor topology. -/
+@[blueprint "lem:protocolz8-starconsensuscouncil-one-anchor" (title := "protocolz8: StarConsensusCouncil.one_anchor")]
 lemma StarConsensusCouncil.one_anchor
     (council : StarConsensusCouncil) :
     council.anchorCount = 1 :=
   council.anchorCountLaw
 
 /-- The star council exposes its node-count decomposition. -/
+@[blueprint "lem:protocolz8-starconsensuscouncil-node-count-holds" (title := "protocolz8: StarConsensusCouncil.node_count_holds")]
 lemma StarConsensusCouncil.node_count_holds
     (council : StarConsensusCouncil) :
     council.spokeCount + council.anchorCount = council.nodeCount :=
@@ -92,12 +99,14 @@ structure ConsensusObservation where
     (logicalSuccesses : ℝ) / (shots : ℝ)
 
 /-- The shot-derived logical fidelity is bounded by one. -/
+@[blueprint "lem:protocolz8-consensusobservation-fidelity-le-one" (title := "protocolz8: ConsensusObservation.fidelity_le_one")]
 lemma ConsensusObservation.fidelity_le_one
     (observation : ConsensusObservation) :
     observation.logicalFidelity ≤ 1 :=
   observation.logicalFidelity_le_one
 
 /-- The shot-derived logical fidelity is nonnegative. -/
+@[blueprint "lem:protocolz8-consensusobservation-fidelity-nonnegative" (title := "protocolz8: ConsensusObservation.fidelity_nonnegative")]
 lemma ConsensusObservation.fidelity_nonnegative
     (observation : ConsensusObservation) :
     0 ≤ observation.logicalFidelity :=
@@ -115,6 +124,7 @@ structure MajorityDecodedObservation where
   fidelity : ConsensusObservation
 
 /-- The decoded bit is exactly the supplied majority decision. -/
+@[blueprint "lem:protocolz8-majoritydecodedobservation-decoded-bit-holds" (title := "protocolz8: MajorityDecodedObservation.decoded_bit_holds")]
 lemma MajorityDecodedObservation.decoded_bit_holds
     (observation : MajorityDecodedObservation) :
     observation.decodedBit =
@@ -160,6 +170,7 @@ structure HeartbeatExperiment where
   reportedAverageFidelityLaw : reportedAverageFidelity = 0.9242
 
 /-- The heartbeat record exposes its five-run arithmetic average. -/
+@[blueprint "lem:protocolz8-heartbeatexperiment-average-fidelity-holds" (title := "protocolz8: HeartbeatExperiment.average_fidelity_holds")]
 lemma HeartbeatExperiment.average_fidelity_holds
     (experiment : HeartbeatExperiment) :
     experiment.averageFidelity =
@@ -169,6 +180,7 @@ lemma HeartbeatExperiment.average_fidelity_holds
   experiment.averageFidelityLaw
 
 /-- The heartbeat record exposes the rounded average printed by the source. -/
+@[blueprint "lem:protocolz8-heartbeatexperiment-reported-average-fidelity-holds" (title := "protocolz8: HeartbeatExperiment.reported_average_fidelity_holds")]
 lemma HeartbeatExperiment.reported_average_fidelity_holds
     (experiment : HeartbeatExperiment) :
     experiment.reportedAverageFidelity = 0.9242 :=
@@ -218,6 +230,7 @@ structure ProtocolZ8ReportedBenchmark where
   sourceRepository : String
 
 /-- The Protocol Z.8 report exposes its claimed percentage. -/
+@[blueprint "lem:protocolz8-protocolz8reportedbenchmark-reported-fidelity" (title := "protocolz8: ProtocolZ8ReportedBenchmark.reported_fidelity")]
 lemma ProtocolZ8ReportedBenchmark.reported_fidelity
     (report : ProtocolZ8ReportedBenchmark) :
     report.reportedLogicalFidelity = 0.9885 :=
@@ -232,6 +245,7 @@ def ProtocolZ8ReportedBenchmark.independentlyVerified
 
 /-- A Protocol Z.8 report with incomplete raw counts cannot satisfy the local
 independent-verification predicate. -/
+@[blueprint "lem:protocolz8-protocolz8reportedbenchmark-not-independentlyverified-of-incomplete" (title := "protocolz8: ProtocolZ8ReportedBenchmark.not_independentlyVerified_of_incomplete")]
 lemma ProtocolZ8ReportedBenchmark.not_independentlyVerified_of_incomplete
     (report : ProtocolZ8ReportedBenchmark)
     (incomplete : report.completeRawCounts = false) :

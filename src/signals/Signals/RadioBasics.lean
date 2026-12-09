@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import Signals.IQ
@@ -466,6 +467,7 @@ def RadioReceiver.isInBand (receiver : RadioReceiver) (signalFreq : ℝ) : Prop 
 Obvious property: A signal at exactly the tuned frequency (f_signal = f_tune)
 always satisfies the in-band condition because |0| = 0 ≤ BW/2 for any BW > 0.
 -/
+@[blueprint "lem:radiobasics-radioreceiver-tunefreq-in-band" (title := "radiobasics: RadioReceiver.tuneFreq_in_band")]
 lemma RadioReceiver.tuneFreq_in_band (receiver : RadioReceiver) :
     receiver.isInBand receiver.tuneFreq := by
   unfold RadioReceiver.isInBand
@@ -719,6 +721,7 @@ Real detectors degrade due to:
 This lemma formalizes the ideal case, which serves as a reference for
 calculating real detector efficiency losses.
 -/
+@[blueprint "lem:radiobasics-amdemodulation" (title := "radiobasics: AMDemodulation")]
 lemma AMDemodulation (signal : AMSignal) (t : ℝ) :
     signal.envelope t = signal.carrierAmplitude * (1 + signal.modulationIndex * signal.modulation t) := by
   unfold AMSignal.envelope

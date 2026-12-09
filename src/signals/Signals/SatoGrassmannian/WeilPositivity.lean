@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.MeasureTheory.Group.Integral
@@ -44,6 +45,7 @@ noncomputable def mellinTransform (h : ℝ → ℂ) (z : ℂ) : ℂ :=
 
 /-- **Theorem 3.1 (Weil Convolution–Involution Identity):**
 `M_{f * f̃}(z) = M_f(z) * conj(M_f(conj z))` for every `f` whose shifted exponentials are integrable. -/
+@[blueprint "the:satograssmannian-weilpositivity-mellintransform-weilconv-invol" (title := "satograssmannian-weilpositivity: mellinTransform_weilConv_invol")]
 theorem mellinTransform_weilConv_invol {f : ℝ → ℂ} {z : ℂ}
     (hf1 : Integrable (fun y : ℝ => f y * Complex.exp (Complex.I * z * (y : ℂ))) volume)
     (hf2 : Integrable (fun u : ℝ => f u * Complex.exp (Complex.I * starRingEnd ℂ z * (u : ℂ))) volume) :
@@ -119,6 +121,7 @@ theorem mellinTransform_weilConv_invol {f : ℝ → ℂ} {z : ℂ}
   exact integral_conj
 
 /-- Corollary: On the critical line (`z = γ ∈ ℝ`), `M_{f * f̃}(γ) = ‖M_f(γ)‖² ≥ 0`. -/
+@[blueprint "the:satograssmannian-weilpositivity-mellintransform-weilconv-invol-real" (title := "satograssmannian-weilpositivity: mellinTransform_weilConv_invol_real")]
 theorem mellinTransform_weilConv_invol_real {f : ℝ → ℂ} (γ : ℝ)
     (hf : Integrable (fun y : ℝ => f y * Complex.exp (Complex.I * (γ : ℂ) * (y : ℂ))) volume) :
     mellinTransform (weilConv f (weilInvol f)) (γ : ℂ) =
@@ -137,6 +140,7 @@ def weilQuadForm (Z : Finset ℂ) (m : ℂ → ℕ) (F : ℂ → ℂ) : ℂ :=
 
 /-- **Theorem 3.2 (Hermitian Reality):** Whenever `(Z, m)` is conjugation-invariant,
 `Q_W(F)` is strictly real for every `F : ℂ → ℂ`. -/
+@[blueprint "the:satograssmannian-weilpositivity-weilquadform-im-eq-zero" (title := "satograssmannian-weilpositivity: weilQuadForm_im_eq_zero")]
 theorem weilQuadForm_im_eq_zero {Z : Finset ℂ} {m : ℂ → ℕ}
     (hZ : ∀ z ∈ Z, starRingEnd ℂ z ∈ Z)
     (hm : ∀ z ∈ Z, m (starRingEnd ℂ z) = m z) (F : ℂ → ℂ) :
@@ -158,6 +162,7 @@ theorem weilQuadForm_im_eq_zero {Z : Finset ℂ} {m : ℂ → ℕ}
 /-- **Theorem 3.3 (Weil Positivity Criterion — Full Bidirectional Equivalence):**
 For any finite conjugation-invariant zero set `Z` with positive symmetric multiplicities `m`,
 every zero in `Z` is real (RH) **if and only if** `Re Q_W(P) ≥ 0` for all complex polynomials `P`. -/
+@[blueprint "the:satograssmannian-weilpositivity-weilpositivity-iff-allrealzeros" (title := "satograssmannian-weilpositivity: weilPositivity_iff_allRealZeros")]
 theorem weilPositivity_iff_allRealZeros {Z : Finset ℂ} {m : ℂ → ℕ}
     (hZ : ∀ z ∈ Z, starRingEnd ℂ z ∈ Z)
     (hm_symm : ∀ z ∈ Z, m (starRingEnd ℂ z) = m z)
@@ -249,6 +254,7 @@ structure WeilExplicitPairing where
 If a Kato–Rellich self-adjoint operator `D_inf + V_fin` realizes the zeros of `Ξ` spectrally
 and `E` is a Weil explicit pairing over those zeros, then for every admissible test function `f`,
 `Re(W_pole(f * f̃) + W_arch(f * f̃) - W_prime(f * f̃)) ≥ 0`. -/
+@[blueprint "the:satograssmannian-weilpositivity-weilexplicit-positivity-of-spectral-realization" (title := "satograssmannian-weilpositivity: weilExplicit_positivity_of_spectral_realization")]
 theorem weilExplicit_positivity_of_spectral_realization {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (D_inf : SymmetricOp H) (V_fin : D_inf.dom →ₗ[ℂ] H)

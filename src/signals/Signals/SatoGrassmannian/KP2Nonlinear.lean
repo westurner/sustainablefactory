@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -17,6 +18,7 @@ noncomputable def kpU (τ : ℂ → ℂ → ℂ → ℂ) (t₁ t₂ t₃ : ℂ) 
     deriv (fun x => τ x t₂ t₃) t₁ ^ 2) / τ t₁ t₂ t₃ ^ 2
 
 /-- Quotient-power differentiation helper: `d/dx (P / τ^(k+1)) = (P' τ - (k+1) P τ') / τ^(k+2)`. -/
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-div-pow-succ" (title := "satograssmannian-kp2nonlinear: hasDerivAt_div_pow_succ")]
 lemma hasDerivAt_div_pow_succ {P τ : ℂ → ℂ} {P' τ' x : ℂ} (k : ℕ)
     (hP : HasDerivAt P P' x) (hτ : HasDerivAt τ τ' x) (hτ0 : τ x ≠ 0) :
     HasDerivAt (fun y => P y / τ y ^ (k + 1))
@@ -93,6 +95,7 @@ def w22d1F (t₁ t₂ t₃ : ℂ) : ℂ :=
     2 * τ₁ p01 p02 p03 p12 p13 t₁ t₂ t₃ * τ₂ p01 p03 p12 t₂ ^ 2) /
     τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ^ 3
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-kpu-schurtau-eq-uf" (title := "satograssmannian-kp2nonlinear: kpU_schurTau_eq_uF")]
 lemma kpU_schurTau_eq_uF (t₁ t₂ t₃ : ℂ) :
     kpU (schurTau p01 p02 p03 p12 p13 p23) t₁ t₂ t₃ = uF p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ := by
   have hd1 : (fun x => deriv (fun r => τS p01 p02 p03 p12 p13 p23 r t₂ t₃) x) =
@@ -108,6 +111,7 @@ lemma kpU_schurTau_eq_uF (t₁ t₂ t₃ : ℂ) :
   unfold kpU uF
   rw [hd2, congrFun hd1 t₁]
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-uf-t1" (title := "satograssmannian-kp2nonlinear: hasDerivAt_uF_t1")]
 lemma hasDerivAt_uF_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun x => uF p01 p02 p03 p12 p13 p23 x t₂ t₃)
       (u1F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₁ := by
@@ -119,6 +123,7 @@ lemma hasDerivAt_uF_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23
   · funext x; unfold uF; simp only [Pi.sub_apply, Pi.mul_apply, Pi.pow_apply]
   · unfold u1F; simp only [Pi.sub_apply, Pi.mul_apply, Pi.pow_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-u1f-t1" (title := "satograssmannian-kp2nonlinear: hasDerivAt_u1F_t1")]
 lemma hasDerivAt_u1F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun x => u1F p01 p02 p03 p12 p13 p23 x t₂ t₃)
       (u11F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₁ := by
@@ -132,6 +137,7 @@ lemma hasDerivAt_u1F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p2
   · funext x; unfold u1F; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.pow_apply]
   · unfold u11F; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.pow_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-differentiableat-u11f-t1" (title := "satograssmannian-kp2nonlinear: differentiableAt_u11F_t1")]
 lemma differentiableAt_u11F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     DifferentiableAt ℂ (fun x => u11F p01 p02 p03 p12 p13 p23 x t₂ t₃) t₁ := by
   have h0 := (hasDerivAt_schurTau_t1 p01 p02 p03 p12 p13 p23 t₁ t₂ t₃).differentiableAt
@@ -144,6 +150,7 @@ lemma differentiableAt_u11F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12
     (((h0.pow 2).const_mul 3).mul (h2.pow 2))).add
     (((h0.const_mul 12).mul (h1.pow 2)).mul h2)).sub ((h1.pow 4).const_mul 6) |>.const_mul 2
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-uf-t2" (title := "satograssmannian-kp2nonlinear: hasDerivAt_uF_t2")]
 lemma hasDerivAt_uF_t2 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun y => uF p01 p02 p03 p12 p13 p23 t₁ y t₃)
       (u2F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₂ := by
@@ -154,6 +161,7 @@ lemma hasDerivAt_uF_t2 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23
   · funext y; unfold uF; simp only [Pi.sub_apply, d1Tau]
   · unfold u2F; simp only [Pi.sub_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-u2f-t2" (title := "satograssmannian-kp2nonlinear: hasDerivAt_u2F_t2")]
 lemma hasDerivAt_u2F_t2 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun y => u2F p01 p02 p03 p12 p13 p23 t₁ y t₃)
       (u22F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₂ := by
@@ -165,6 +173,7 @@ lemma hasDerivAt_u2F_t2 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p2
   · funext y; unfold u2F; simp only [Pi.add_apply, Pi.mul_apply, Pi.neg_apply, d1Tau]
   · unfold u22F; simp only [Pi.add_apply, Pi.mul_apply, Pi.neg_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-uf-t3" (title := "satograssmannian-kp2nonlinear: hasDerivAt_uF_t3")]
 lemma hasDerivAt_uF_t3 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun z => uF p01 p02 p03 p12 p13 p23 t₁ t₂ z)
       (u3F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₃ := by
@@ -182,6 +191,7 @@ lemma hasDerivAt_uF_t3 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23
   · funext z; unfold uF; simp only [Pi.sub_apply, Pi.pow_apply]
   · unfold u3F; simp only [Pi.sub_apply, Pi.pow_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-w13f-t1" (title := "satograssmannian-kp2nonlinear: hasDerivAt_w13F_t1")]
 lemma hasDerivAt_w13F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun x => w13F p01 p02 p03 p12 p13 p23 x t₂ t₃)
       ((1 / 2 : ℂ) * u3F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₁ := by
@@ -193,6 +203,7 @@ lemma hasDerivAt_w13F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p
   · funext x; unfold w13F; simp only [Pi.sub_apply, Pi.mul_apply]
   · unfold u3F; simp only [Pi.sub_apply, Pi.mul_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-w22f-t1" (title := "satograssmannian-kp2nonlinear: hasDerivAt_w22F_t1")]
 lemma hasDerivAt_w22F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun x => w22F p01 p02 p03 p12 p13 p23 x t₂ t₃)
       (w22d1F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₁ := by
@@ -202,6 +213,7 @@ lemma hasDerivAt_w22F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p
   · funext x; unfold w22F; simp only [Pi.sub_apply]
   · unfold w22d1F; simp only [Pi.sub_apply]; norm_num; ring
 
+@[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-w22d1f-t1" (title := "satograssmannian-kp2nonlinear: hasDerivAt_w22d1F_t1")]
 lemma hasDerivAt_w22d1F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     HasDerivAt (fun x => w22d1F p01 p02 p03 p12 p13 p23 x t₂ t₃)
       ((1 / 2 : ℂ) * u22F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃) t₁ := by
@@ -215,6 +227,7 @@ lemma hasDerivAt_w22d1F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13
 
 /-- **Theorem 2.1 (Exact Hirota–Potential Bridge Identity):**
 `u₁₁ + 3 u² - 8 w₁₃ + 6 w₂₂ = hirotaKP(τ) / τ²` everywhere `τ ≠ 0`. -/
+@[blueprint "the:satograssmannian-kp2nonlinear-kp-potential-hirota-bridge" (title := "satograssmannian-kp2nonlinear: kp_potential_hirota_bridge")]
 theorem kp_potential_hirota_bridge {t₁ t₂ t₃ : ℂ}
     (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :
     u11F p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ +
@@ -238,6 +251,7 @@ end SchurPotential
 /-- **Theorem 2.2 (Nonlinear KP-II PDE on the Big Cell):**
 On the non-vanishing locus `τ_U(t₁, t₂, t₃) ≠ 0`, `u = 2 ∂₁² log τ_U` satisfies the
 nonlinear KP-II PDE `∂₁(4 u₃ - u₁₁₁ - 6 u u₁) = 3 u₂₂` directly from `hirotaKP_tauU_eq_zero`. -/
+@[blueprint "the:satograssmannian-kp2nonlinear-kpii-tauu-eq-zero" (title := "satograssmannian-kp2nonlinear: kpII_tauU_eq_zero")]
 theorem kpII_tauU_eq_zero (v w : C4) {t₁ t₂ t₃ : ℂ} (hτ : tauU v w t₁ t₂ t₃ ≠ 0) :
     let u := kpU (tauU v w)
     deriv (fun x =>

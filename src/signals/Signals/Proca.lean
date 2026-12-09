@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.IQ
@@ -78,6 +79,7 @@ structure DrivenField (model : Model) where
     coupling.strength * coupling.source.continuityResidual
 
 /-- A conserved source forces the source-driven Proca field to be divergence-free. -/
+@[blueprint "lem:proca-drivenfield-lorenz-condition" (title := "proca: DrivenField.lorenz_condition")]
 lemma DrivenField.lorenz_condition {model : Model} (field : DrivenField model)
     (source_conserved : field.coupling.source.continuityResidual = 0) :
     field.fourDivergence = 0 := by
@@ -87,6 +89,7 @@ lemma DrivenField.lorenz_condition {model : Model} (field : DrivenField model)
     (pow_ne_zero 2 (ne_of_gt model.mass_pos))
 
 /-- The sourced equation exposes the continuity residual used by the model. -/
+@[blueprint "lem:proca-drivenfield-source-balance" (title := "proca: DrivenField.source_balance")]
 lemma DrivenField.source_balance {model : Model} (field : DrivenField model) :
     model.mass ^ 2 * field.fourDivergence =
       field.coupling.strength * field.coupling.source.continuityResidual :=
@@ -130,12 +133,14 @@ noncomputable def Mode.longitudinalPolarization {model : Model} (mode : Mode mod
     z := mode.frequency / model.mass }
 
 /-- The dispersion relation is part of the mode's explicit field assumptions. -/
+@[blueprint "lem:proca-mode-dispersion-relation" (title := "proca: Mode.dispersion_relation")]
 lemma Mode.dispersion_relation {model : Model} (mode : Mode model) :
     mode.frequency ^ 2 = model.mass ^ 2 + mode.transverseWaveNumber ^ 2 +
       mode.longitudinalWaveNumber ^ 2 :=
   mode.dispersion
 
 /-- The longitudinal polarization is Minkowski-orthogonal to its momentum. -/
+@[blueprint "lem:proca-mode-momentum-dot-longitudinalpolarization-eq-zero" (title := "proca: Mode.momentum_dot_longitudinalPolarization_eq_zero")]
 lemma Mode.momentum_dot_longitudinalPolarization_eq_zero {model : Model}
     (mode : Mode model) :
     minkowskiDot mode.momentum mode.longitudinalPolarization = 0 := by
@@ -152,6 +157,7 @@ structure PhaseHeightMeasurement where
   roundTripPhase : unwrappedPhase = 2 * waveNumber * height
 
 /-- Recover height from an unwrapped round-trip phase measurement. -/
+@[blueprint "lem:proca-phaseheightmeasurement-height-eq-heightfromphase" (title := "proca: PhaseHeightMeasurement.height_eq_heightFromPhase")]
 lemma PhaseHeightMeasurement.height_eq_heightFromPhase
     (measurement : PhaseHeightMeasurement) :
     measurement.height =
@@ -166,6 +172,7 @@ noncomputable def PhaseHeightMeasurement.sample (measurement : PhaseHeightMeasur
     quadrature := magnitude * Real.sin measurement.unwrappedPhase }
 
 /-- Under the round-trip assumption, the reconstructed sample height is exact. -/
+@[blueprint "lem:proca-phaseheightmeasurement-sample-height-eq-height" (title := "proca: PhaseHeightMeasurement.sample_height_eq_height")]
 lemma PhaseHeightMeasurement.sample_height_eq_height
   (measurement : PhaseHeightMeasurement) (_magnitude : ℝ) :
     IQ.heightFromPhase measurement.waveNumber measurement.unwrappedPhase =

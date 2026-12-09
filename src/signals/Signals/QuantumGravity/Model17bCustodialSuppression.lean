@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -35,6 +36,7 @@ open Signals.QuantumGravity.TwistorAnomalySplit
 /-- **Sufficient SUSY Custodial Scale (`Model 17b`):**
 For any `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`, quadratic custodial suppression `ε_cust = r²`
 strictly satisfies GW170817 (`r² · (α / π) ≤ 3 × 10⁻¹⁵`). -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-susy-custodial-satisfies-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_susy_custodial_satisfies_gw170817")]
 theorem model17b_susy_custodial_satisfies_gw170817
     {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6) :
     (r ^ 2) * collinsPercolationShift ≤ gw170817SpeedBound := by
@@ -59,6 +61,7 @@ noncomputable def rgSuppressedPercolation (γ nEfolds : ℝ) : ℝ :=
 /-- **Strong-Coupling Emergent Lorentz Sufficiency (`γ ≥ 0.55`, `N = 51.5` e-folds):**
 If `γ ≥ 0.55` across `51.5` e-folds (`ln(M_P / m_e)`), then `γ · 51.5 ≥ 28.325 > 28`
 and `exp(-28) < 10⁻¹²`, suppressing `α / π` strictly below `3 × 10⁻¹⁵`. -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-strong-rg-emergent-lorentz-satisfies-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_strong_rg_emergent_lorentz_satisfies_gw170817")]
 theorem model17b_strong_rg_emergent_lorentz_satisfies_gw170817
     {γ : ℝ} (hγ : 0.55 ≤ γ) :
     rgSuppressedPercolation γ 51.5 ≤ gw170817SpeedBound := by
@@ -91,6 +94,7 @@ theorem model17b_strong_rg_emergent_lorentz_satisfies_gw170817
 /-- **No-Go for Weak QED Running (`γ ≤ 2.4 × 10⁻³`, `N = 51.5` e-folds):**
 Weak logarithmic running (`γ · 51.5 < 0.13`) leaves `exp(-γ · 51.5) > 0.87`, so
 percolation still exceeds GW170817 by more than `10¹¹×`. -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-weak-qed-rg-violates-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_weak_qed_rg_violates_gw170817")]
 theorem model17b_weak_qed_rg_violates_gw170817
     {γ : ℝ} (hγ : γ ≤ 2.4e-3) :
     (1e11 : ℝ) * gw170817SpeedBound < rgSuppressedPercolation γ 51.5 := by
@@ -113,6 +117,7 @@ noncomputable def speciesBirefringence (c0 ci cj : ℝ) : ℝ :=
 
 /-- **Universal Acoustic Metric Protection:** If all sectors couple to the same emergent
 acoustic speed `c_i = c_j = c₀`, tree-level species birefringence vanishes identically. -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-universal-acoustic-coupling-zero-birefringence" (title := "quantumgravity-model17bcustodialsuppression: universal_acoustic_coupling_zero_birefringence")]
 theorem universal_acoustic_coupling_zero_birefringence (c0 : ℝ) :
     speciesBirefringence c0 c0 c0 = 0 := by
   unfold speciesBirefringence

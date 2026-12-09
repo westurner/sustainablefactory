@@ -1,3 +1,4 @@
+import Architect
 import Signals.Propagation
 import Signals.Units
 
@@ -72,6 +73,7 @@ def DirectionalBroadbandAntenna.phasePatternSuperluminal
   vacuumSpeedOfLight < antenna.phasePatternSpeed.metersPerSecond
 
 /-- The track sweep speed follows its measured length and duration. -/
+@[blueprint "lem:directionalbroadbandantenna-directionalbroadbandantenna-sweep-speed-holds" (title := "directionalbroadbandantenna: DirectionalBroadbandAntenna.sweep_speed_holds")]
 lemma DirectionalBroadbandAntenna.sweep_speed_holds
     (antenna : DirectionalBroadbandAntenna) :
     antenna.sweepSpeed.metersPerSecond =
@@ -79,6 +81,7 @@ lemma DirectionalBroadbandAntenna.sweep_speed_holds
   antenna.sweepSpeedLaw
 
 /-- The information speed remains within the supplied causal envelope. -/
+@[blueprint "lem:directionalbroadbandantenna-directionalbroadbandantenna-information-speed-causal" (title := "directionalbroadbandantenna: DirectionalBroadbandAntenna.information_speed_causal")]
 lemma DirectionalBroadbandAntenna.information_speed_causal
     (antenna : DirectionalBroadbandAntenna) :
     antenna.informationSpeed.metersPerSecond ≤ vacuumSpeedOfLight :=
@@ -86,6 +89,7 @@ lemma DirectionalBroadbandAntenna.information_speed_causal
 
 /-- A passive directional broadband antenna cannot radiate more power than it
 receives. -/
+@[blueprint "lem:directionalbroadbandantenna-directionalbroadbandantenna-radiated-power-le-input" (title := "directionalbroadbandantenna: DirectionalBroadbandAntenna.radiated_power_le_input")]
 lemma DirectionalBroadbandAntenna.radiated_power_le_input
     (antenna : DirectionalBroadbandAntenna) :
     antenna.radiatedPower.watts ≤ antenna.inputPower.watts := by
@@ -239,6 +243,7 @@ def ContinuousWaveResonator.isDriven
   0 < resonator.drivePower.watts
 
 /-- The resonator's drive and resonance frequencies match. -/
+@[blueprint "lem:directionalbroadbandantenna-continuouswaveresonator-resonance-match" (title := "directionalbroadbandantenna: ContinuousWaveResonator.resonance_match")]
 lemma ContinuousWaveResonator.resonance_match
     (resonator : ContinuousWaveResonator) :
     resonator.driveFrequency.hz = resonator.resonantFrequency.hz :=
@@ -246,6 +251,7 @@ lemma ContinuousWaveResonator.resonance_match
 
 /-- Intracavity enhancement is no smaller than drive power under the supplied
 enhancement model. -/
+@[blueprint "lem:directionalbroadbandantenna-continuouswaveresonator-drive-power-le-intracavity" (title := "directionalbroadbandantenna: ContinuousWaveResonator.drive_power_le_intracavity")]
 lemma ContinuousWaveResonator.drive_power_le_intracavity
     (resonator : ContinuousWaveResonator) :
     resonator.drivePower.watts ≤ resonator.intracavityPower.watts := by
@@ -254,6 +260,7 @@ lemma ContinuousWaveResonator.drive_power_le_intracavity
     resonator.enhancementFactor_ge_one]
 
 /-- Passive resonator output cannot exceed its supplied drive power. -/
+@[blueprint "lem:directionalbroadbandantenna-continuouswaveresonator-emitted-power-le-drive" (title := "directionalbroadbandantenna: ContinuousWaveResonator.emitted_power_le_drive")]
 lemma ContinuousWaveResonator.emitted_power_le_drive
     (resonator : ContinuousWaveResonator) :
     resonator.emittedPower.watts ≤ resonator.drivePower.watts := by
@@ -282,12 +289,14 @@ structure CWApplicationReadiness where
   cwDriven : resonator.isDriven
 
 /-- A ready application exposes its causal information-speed bound. -/
+@[blueprint "lem:directionalbroadbandantenna-cwapplicationreadiness-information-speed-causal" (title := "directionalbroadbandantenna: CWApplicationReadiness.information_speed_causal")]
 lemma CWApplicationReadiness.information_speed_causal
     (readiness : CWApplicationReadiness) :
     readiness.informationSpeed.metersPerSecond ≤ vacuumSpeedOfLight :=
   readiness.informationSpeed_causal
 
 /-- The active-mask requirement is an explicit readiness condition. -/
+@[blueprint "lem:directionalbroadbandantenna-cwapplicationreadiness-active-mask-requirement" (title := "directionalbroadbandantenna: CWApplicationReadiness.active_mask_requirement")]
 lemma CWApplicationReadiness.active_mask_requirement
     (readiness : CWApplicationReadiness) :
     readiness.application.requirements.activeMask = false ∨
@@ -295,6 +304,7 @@ lemma CWApplicationReadiness.active_mask_requirement
   readiness.activeMaskRequirement
 
 /-- The convergent-beam requirement is an explicit readiness condition. -/
+@[blueprint "lem:directionalbroadbandantenna-cwapplicationreadiness-convergent-beam-requirement" (title := "directionalbroadbandantenna: CWApplicationReadiness.convergent_beam_requirement")]
 lemma CWApplicationReadiness.convergent_beam_requirement
     (readiness : CWApplicationReadiness) :
     readiness.application.requirements.convergentBeams = false ∨
@@ -316,6 +326,7 @@ structure RydbergEITReceiver where
     starkCoefficient * fieldAmplitude.voltsPerMeter ^ 2
 
 /-- The calibrated Stark shift is nonnegative for a nonnegative coefficient. -/
+@[blueprint "lem:directionalbroadbandantenna-rydbergeitreceiver-stark-shift-nonnegative" (title := "directionalbroadbandantenna: RydbergEITReceiver.stark_shift_nonnegative")]
 lemma RydbergEITReceiver.stark_shift_nonnegative
     (receiver : RydbergEITReceiver) :
     0 ≤ receiver.starkShift := by

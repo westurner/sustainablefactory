@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Normed.Module.RieszLemma
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -18,6 +19,7 @@ variable {E F : Type u}
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Every continuous linear map with finite-dimensional range is compact. -/
+@[blueprint "the:satograssmannian-rieszschauder-iscompactoperator-of-finitedimensional-range" (title := "satograssmannian-rieszschauder: isCompactOperator_of_finiteDimensional_range")]
 theorem isCompactOperator_of_finiteDimensional_range (T : E →L[𝕜] F)
     [FiniteDimensional 𝕜 (LinearMap.range T.toLinearMap)] :
     IsCompactOperator (T : E → F) := by
@@ -40,6 +42,7 @@ theorem isCompactOperator_of_finiteDimensional_range (T : E →L[𝕜] F)
 /-- **Hahn–Banach Finite-Dimensional Splitting:** Every finite-dimensional subspace `V ≤ E`
 admits a continuous idempotent projection `P_proj : E →L[𝕜] E` with `range P_proj = V` and closed
 complement `ker P_proj`. -/
+@[blueprint "the:satograssmannian-rieszschauder-exists-closed-compl-of-finitedimensional" (title := "satograssmannian-rieszschauder: exists_closed_compl_of_finiteDimensional")]
 theorem exists_closed_compl_of_finiteDimensional (V : Submodule 𝕜 E)
     [FiniteDimensional 𝕜 V] :
     ∃ (P_proj : E →L[𝕜] E),
@@ -92,6 +95,7 @@ theorem exists_closed_compl_of_finiteDimensional (V : Submodule 𝕜 E)
 
 /-- Sequential compactness under a compact operator: every bounded sequence `(u n)`
 has a subsequence `(u (φ n))` whose image `(K (u (φ n)))` converges. -/
+@[blueprint "lem:satograssmannian-rieszschauder-iscompactoperator-exists-tendsto-subseq" (title := "satograssmannian-rieszschauder: isCompactOperator_exists_tendsto_subseq")]
 lemma isCompactOperator_exists_tendsto_subseq {K : E →L[𝕜] F}
     (hK : IsCompactOperator (K : E → F)) {u : ℕ → E} {M : ℝ} (hM : 0 < M)
     (hu : ∀ n, ‖u n‖ ≤ M) :
@@ -118,6 +122,7 @@ lemma isCompactOperator_exists_tendsto_subseq {K : E →L[𝕜] F}
   rw [map_smul, inv_smul_smul₀ hc𝕜_ne]
 
 /-- If `K : E →L[𝕜] E` is compact, then `(id + K)^n - id` is compact for every `n : ℕ`. -/
+@[blueprint "lem:satograssmannian-rieszschauder-iscompactoperator-pow-sub-one" (title := "satograssmannian-rieszschauder: isCompactOperator_pow_sub_one")]
 lemma isCompactOperator_pow_sub_one {K : E →L[𝕜] E}
     (hK : IsCompactOperator (K : E → E)) (n : ℕ) :
     IsCompactOperator ((((1 + K) ^ n - 1 : E →L[𝕜] E) : E → E)) := by
@@ -142,6 +147,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace
 
 omit [CompleteSpace E] in
 /-- Step 1.1: `ker(id + K)` is finite-dimensional. -/
+@[blueprint "the:satograssmannian-rieszschauder-finitedimensional-ker-id-add-compact" (title := "satograssmannian-rieszschauder: finiteDimensional_ker_id_add_compact")]
 theorem finiteDimensional_ker_id_add_compact {K : E →L[𝕜] E}
     (hK : IsCompactOperator (K : E → E)) :
     FiniteDimensional 𝕜 (LinearMap.ker ((1 : E →L[𝕜] E) + K).toLinearMap) := by
@@ -175,6 +181,7 @@ theorem finiteDimensional_ker_id_add_compact {K : E →L[𝕜] E}
   exact FiniteDimensional.of_isCompact_closedBall 𝕜 hr2 hball_compact
 
 /-- Step 1.2: `range(id + K)` is closed in a Banach space. -/
+@[blueprint "the:satograssmannian-rieszschauder-isclosed-range-id-add-compact" (title := "satograssmannian-rieszschauder: isClosed_range_id_add_compact")]
 theorem isClosed_range_id_add_compact {K : E →L[𝕜] E}
     (hK : IsCompactOperator (K : E → E)) :
     IsClosed (LinearMap.range ((1 : E →L[𝕜] E) + K).toLinearMap : Set E) := by
@@ -263,6 +270,7 @@ theorem isClosed_range_id_add_compact {K : E →L[𝕜] E}
 
 /-- Normalized Riesz lemma: given a proper closed subspace `F ≤ X`, there exists a unit vector
 `v : X` (`‖v‖ = 1`) at distance `≥ 1/2` from every `y ∈ F`. -/
+@[blueprint "lem:satograssmannian-rieszschauder-riesz-unit-vector" (title := "satograssmannian-rieszschauder: riesz_unit_vector")]
 lemma riesz_unit_vector {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     {F : Submodule 𝕜 X} (hF : IsClosed (F : Set X)) (hproper : ∃ x : X, x ∉ F) :
     ∃ v : X, ‖v‖ ≤ 1 ∧ ∀ y ∈ F, (1 / 2 : ℝ) ≤ ‖v - y‖ := by
@@ -291,6 +299,7 @@ lemma riesz_unit_vector {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
 omit [CompleteSpace E] in
 /-- Step 1.3a: Ascent stabilization `∃ p, ker(A^(p+1)) = ker(A^p)` via Riesz's lemma. -/
+@[blueprint "lem:satograssmannian-rieszschauder-ascent-stabilizes" (title := "satograssmannian-rieszschauder: ascent_stabilizes")]
 lemma ascent_stabilizes {K : E →L[𝕜] E} (hK : IsCompactOperator (K : E → E)) :
     ∃ p : ℕ, LinearMap.ker (((1 : E →L[𝕜] E) + K) ^ (p + 1)).toLinearMap =
       LinearMap.ker (((1 : E →L[𝕜] E) + K) ^ p).toLinearMap := by
@@ -359,6 +368,7 @@ lemma ascent_stabilizes {K : E →L[𝕜] E} (hK : IsCompactOperator (K : E → 
   linarith
 
 /-- Step 1.3b: Descent stabilization `∃ q, range(A^(q+1)) = range(A^q)` via Riesz's lemma. -/
+@[blueprint "lem:satograssmannian-rieszschauder-descent-stabilizes" (title := "satograssmannian-rieszschauder: descent_stabilizes")]
 lemma descent_stabilizes {K : E →L[𝕜] E} (hK : IsCompactOperator (K : E → E)) :
     ∃ q : ℕ, LinearMap.range (((1 : E →L[𝕜] E) + K) ^ (q + 1)).toLinearMap =
       LinearMap.range (((1 : E →L[𝕜] E) + K) ^ q).toLinearMap := by
@@ -430,6 +440,7 @@ lemma descent_stabilizes {K : E →L[𝕜] E} (hK : IsCompactOperator (K : E →
 
 /-- **Lemma 1 (Riesz–Schauder Theorem):** For any compact operator `K : E →L[𝕜] E`
 on a Banach space, `id + K` is Fredholm with Fredholm index `0`. -/
+@[blueprint "the:satograssmannian-rieszschauder-rieszschauder-id-add-compact" (title := "satograssmannian-rieszschauder: rieszSchauder_id_add_compact")]
 theorem rieszSchauder_id_add_compact {K : E →L[𝕜] E}
     (hK : IsCompactOperator (K : E → E)) :
     IsFredholm ((1 : E →L[𝕜] E) + K) ∧ fredholmIndex ((1 : E →L[𝕜] E) + K) = 0 := by
@@ -630,6 +641,7 @@ variable {E F : Type u}
 
 /-- Every Fredholm operator admits a bounded two-sided parametrix `R : F →L[𝕜] E`
 such that `R ∘ T - id` and `T ∘ R - id` have finite-dimensional range (hence are compact). -/
+@[blueprint "the:satograssmannian-rieszschauder-exists-finiterank-parametrix" (title := "satograssmannian-rieszschauder: exists_finiteRank_parametrix")]
 theorem exists_finiteRank_parametrix {T : E →L[𝕜] F} (hT : IsFredholm T) :
     ∃ (R : F →L[𝕜] E),
       IsCompactOperator ((R.comp T - ContinuousLinearMap.id 𝕜 E : E →L[𝕜] E) : E → E) ∧
@@ -716,6 +728,7 @@ theorem exists_finiteRank_parametrix {T : E →L[𝕜] F} (hT : IsFredholm T) :
 
 /-- **Lemma 2 (Compact Perturbation Stability):** Adding a compact operator preserves
 both the Fredholm property and the Fredholm index. -/
+@[blueprint "the:satograssmannian-rieszschauder-fredholm-add-compact" (title := "satograssmannian-rieszschauder: fredholm_add_compact")]
 theorem fredholm_add_compact {T K : E →L[𝕜] F}
     (hT : IsFredholm T) (hK : IsCompactOperator (K : E → F)) :
     IsFredholm (T + K) ∧ fredholmIndex (T + K) = fredholmIndex T := by

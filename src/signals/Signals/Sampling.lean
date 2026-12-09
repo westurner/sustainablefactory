@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import Signals.IQ
@@ -47,6 +48,7 @@ def reconstruct (signal : SampledSignal sampleCount) : Fin sampleCount → Sampl
   signal.values
 
 /-- Reconstruction in the finite sample model is exact by construction. -/
+@[blueprint "lem:sampling-reconstruct-exact" (title := "sampling: reconstruct_exact")]
 lemma reconstruct_exact (signal : SampledSignal sampleCount) (index : Fin sampleCount) :
     reconstruct signal index = signal.values index := by
   rfl
@@ -56,6 +58,7 @@ def aliasedFrequency (frequency : ℝ) (rate : SamplingRate) (aliasIndex : ℤ) 
   frequency + (aliasIndex : ℝ) * rate.hz
 
 /-- The sample angle changes by an integer number of full turns under aliasing. -/
+@[blueprint "lem:sampling-sampleangle-aliased" (title := "sampling: sampleAngle_aliased")]
 lemma sampleAngle_aliased (frequency phase : ℝ) (rate : SamplingRate)
     (aliasIndex : ℤ) (index : ℕ) :
     sampleAngle (aliasedFrequency frequency rate aliasIndex) rate.hz phase index =
@@ -68,6 +71,7 @@ lemma sampleAngle_aliased (frequency phase : ℝ) (rate : SamplingRate)
   ring
 
 /-- Integer-rate aliases produce identical in-phase and quadrature samples. -/
+@[blueprint "lem:sampling-tonesample-aliased" (title := "sampling: toneSample_aliased")]
 lemma toneSample_aliased (amplitude frequency phase : ℝ) (rate : SamplingRate)
     (aliasIndex : ℤ) (index : ℕ) :
     toneSample amplitude (aliasedFrequency frequency rate aliasIndex) rate.hz phase index =
@@ -89,6 +93,7 @@ lemma toneSample_aliased (amplitude frequency phase : ℝ) (rate : SamplingRate)
             (aliasIndex * (index : ℤ))))
 
 /-- A finite sampled tone is unchanged by a whole-rate frequency alias. -/
+@[blueprint "lem:sampling-sampletone-aliased" (title := "sampling: sampleTone_aliased")]
 lemma sampleTone_aliased (sampleCount : ℕ) (amplitude frequency phase : ℝ)
   (rate : SamplingRate) (aliasIndex : ℤ) :
   sampleTone sampleCount amplitude (aliasedFrequency frequency rate aliasIndex) rate.hz phase =
@@ -99,6 +104,7 @@ lemma sampleTone_aliased (sampleCount : ℕ) (amplitude frequency phase : ℝ)
   exact toneSample_aliased amplitude frequency phase rate aliasIndex index.val
 
 /-- Strict Nyquist sampling prevents two in-band frequencies from differing by one rate. -/
+@[blueprint "lem:sampling-no-one-rate-alias" (title := "sampling: no_one_rate_alias")]
 lemma no_one_rate_alias {bandwidth : Bandwidth} {rate : SamplingRate}
     (nyquist : NyquistCondition bandwidth rate) {frequency₁ frequency₂ : ℝ}
     (frequency₁_in_band : InBand bandwidth frequency₁)
@@ -112,6 +118,7 @@ lemma no_one_rate_alias {bandwidth : Bandwidth} {rate : SamplingRate}
   nlinarith [nyquist, rate.positive]
 
 /-- The strict Nyquist condition is equivalent to the displayed bandwidth inequality. -/
+@[blueprint "lem:sampling-nyquist-condition-iff" (title := "sampling: nyquist_condition_iff")]
 lemma nyquist_condition_iff {bandwidth : Bandwidth} {rate : SamplingRate} :
     NyquistCondition bandwidth rate ↔ 2 * bandwidth.hz < rate.hz := by
   rfl

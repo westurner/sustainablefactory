@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
@@ -47,6 +48,7 @@ noncomputable def WaveguideSpec.transferFactor (waveguide : WaveguideSpec) : ℝ
     Real.exp (-waveguide.propagationLoss * waveguide.interactionLength.meters)
 
 /-- Modal and confinement factors cannot amplify guided power. -/
+@[blueprint "lem:applications-waveguidespec-transferfactor-bounds" (title := "applications: WaveguideSpec.transferFactor_bounds")]
 lemma WaveguideSpec.transferFactor_bounds (waveguide : WaveguideSpec) :
     0 ≤ waveguide.transferFactor ∧ waveguide.transferFactor ≤ 1 := by
   constructor
@@ -91,6 +93,7 @@ noncomputable def NonlinearConversion.response (conversion : NonlinearConversion
     conversion.boundary.transmissionPower
 
 /-- The modeled nonlinear response is nonnegative. -/
+@[blueprint "lem:applications-nonlinearconversion-response-nonnegative" (title := "applications: NonlinearConversion.response_nonnegative")]
 lemma NonlinearConversion.response_nonnegative (conversion : NonlinearConversion) :
     0 ≤ conversion.response := by
   unfold NonlinearConversion.response
@@ -131,6 +134,7 @@ def MimoArray.sourcePower (array : MimoArray) : ℝ :=
   array.elementCount * array.elementPower.watts * array.arrayEfficiency.value
 
 /-- Array efficiency cannot make source power exceed the element-count budget. -/
+@[blueprint "lem:applications-mimoarray-sourcepower-le-element-budget" (title := "applications: MimoArray.sourcePower_le_element_budget")]
 lemma MimoArray.sourcePower_le_element_budget (array : MimoArray) :
     array.sourcePower ≤ array.elementCount * array.elementPower.watts := by
   unfold MimoArray.sourcePower
@@ -174,6 +178,7 @@ structure CelluloseStripResonator where
 
 /-- The strip's Bragg fundamental is its longitudinal sound speed divided by
 twice the unit-cell period. -/
+@[blueprint "lem:applications-cellulosestripresonator-fundamentalfrequency-eq" (title := "applications: CelluloseStripResonator.fundamentalFrequency_eq")]
 lemma CelluloseStripResonator.fundamentalFrequency_eq
     (resonator : CelluloseStripResonator) :
     resonator.fundamentalFrequency.hz =
@@ -187,6 +192,7 @@ lemma CelluloseStripResonator.fundamentalFrequency_eq
     _ = resonator.longitudinalSoundSpeed.metersPerSecond := resonator.dispersionLaw
 
 /-- Acoustic conversion in the strip cannot exceed supplied drive power. -/
+@[blueprint "lem:applications-cellulosestripresonator-acoustic-output-le-drive" (title := "applications: CelluloseStripResonator.acoustic_output_le_drive")]
 lemma CelluloseStripResonator.acoustic_output_le_drive
     (resonator : CelluloseStripResonator) :
     resonator.acousticOutputPower.watts ≤ resonator.drivePower.watts := by
@@ -199,6 +205,7 @@ lemma CelluloseStripResonator.acoustic_output_le_drive
     _ = resonator.drivePower.watts := by ring
 
 /-- Acoustic output from a passive strip conversion is nonnegative. -/
+@[blueprint "lem:applications-cellulosestripresonator-acoustic-output-nonnegative" (title := "applications: CelluloseStripResonator.acoustic_output_nonnegative")]
 lemma CelluloseStripResonator.acoustic_output_nonnegative
     (resonator : CelluloseStripResonator) :
     0 ≤ resonator.acousticOutputPower.watts := by
@@ -230,6 +237,7 @@ structure FireCannonCelluloseStripDrive where
     resonator.drivePower.watts ≤ pump.beamPowerBudget
 
 /-- The strip's acoustic output cannot exceed the MIMO element-power budget. -/
+@[blueprint "lem:applications-firecannoncellulosestripdrive-acoustic-output-le-array-source" (title := "applications: FireCannonCelluloseStripDrive.acoustic_output_le_array_source")]
 lemma FireCannonCelluloseStripDrive.acoustic_output_le_array_source
     (drive : FireCannonCelluloseStripDrive) :
     drive.resonator.acousticOutputPower.watts ≤ drive.pump.array.sourcePower := by
@@ -241,6 +249,7 @@ def FireCannonPump.sumFrequency (pump : FireCannonPump) : Frequency :=
   { hz := pump.beamA.center.hz + pump.beamB.center.hz }
 
 /-- The central frequency of two 400 GHz beams is 800 GHz. -/
+@[blueprint "lem:applications-firecannonpump-two-400ghz-sum" (title := "applications: FireCannonPump.two_400GHz_sum")]
 lemma FireCannonPump.two_400GHz_sum (pump : FireCannonPump)
     (beamA_400 : pump.beamA.center.hz = (gigahertz 400).hz)
     (beamB_400 : pump.beamB.center.hz = (gigahertz 400).hz) :
@@ -254,6 +263,7 @@ def FireCannonPump.sumHalfWidth (pump : FireCannonPump) : ℝ :=
   pump.beamA.halfWidthHz + pump.beamB.halfWidthHz
 
 /-- A sum-frequency sweep has nonnegative half-width. -/
+@[blueprint "lem:applications-firecannonpump-sumhalfwidth-nonnegative" (title := "applications: FireCannonPump.sumHalfWidth_nonnegative")]
 lemma FireCannonPump.sumHalfWidth_nonnegative (pump : FireCannonPump) :
     0 ≤ pump.sumHalfWidth := by
   unfold FireCannonPump.sumHalfWidth
@@ -269,6 +279,7 @@ noncomputable def PowerTransfer.usablePower (transfer : PowerTransfer) : ℝ :=
   transfer.link.receivedPower * transfer.receiverEfficiency.value
 
 /-- Receiver extraction cannot increase the already-delivered link power. -/
+@[blueprint "lem:applications-powertransfer-usablepower-le-receivedpower" (title := "applications: PowerTransfer.usablePower_le_receivedPower")]
 lemma PowerTransfer.usablePower_le_receivedPower (transfer : PowerTransfer) :
     transfer.usablePower ≤ transfer.link.receivedPower := by
   unfold PowerTransfer.usablePower
@@ -294,6 +305,7 @@ structure PlasmaDrive where
   powerBalance : outputPower ≤ controlPower + propellantPower
 
 /-- The modeled plasma drive cannot output more power than its declared inputs. -/
+@[blueprint "lem:applications-plasmadrive-output-le-input" (title := "applications: PlasmaDrive.output_le_input")]
 lemma PlasmaDrive.output_le_input (drive : PlasmaDrive) :
     drive.outputPower ≤ drive.controlPower + drive.propellantPower :=
   drive.powerBalance

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.Propagation
@@ -36,6 +37,7 @@ structure SemiDiracDispersion where
         (linearVelocity * momentumY) ^ 2
 
 /-- The semi-Dirac energy shell is the supplied anisotropic dispersion law. -/
+@[blueprint "lem:semidirac-semidiracdispersion-dispersion-holds" (title := "semidirac: SemiDiracDispersion.dispersion_holds")]
 lemma SemiDiracDispersion.dispersion_holds
     (dispersion : SemiDiracDispersion) :
     dispersion.energy ^ 2 =
@@ -45,6 +47,7 @@ lemma SemiDiracDispersion.dispersion_holds
 
 /-- Along the quadratic axis, the model energy is quadratic in momentum when
 there is no momentum on the linear axis. -/
+@[blueprint "lem:semidirac-semidiracdispersion-quadratic-axis-energy-squared" (title := "semidirac: SemiDiracDispersion.quadratic_axis_energy_squared")]
 lemma SemiDiracDispersion.quadratic_axis_energy_squared
     (dispersion : SemiDiracDispersion)
     (momentumY_zero : dispersion.momentumY = 0) :
@@ -55,6 +58,7 @@ lemma SemiDiracDispersion.quadratic_axis_energy_squared
 
 /-- Along the linear axis, the model energy is linear in the absolute momentum
 at the level of squared energy. -/
+@[blueprint "lem:semidirac-semidiracdispersion-linear-axis-energy-squared" (title := "semidirac: SemiDiracDispersion.linear_axis_energy_squared")]
 lemma SemiDiracDispersion.linear_axis_energy_squared
     (dispersion : SemiDiracDispersion)
     (momentumX_zero : dispersion.momentumX = 0) :
@@ -88,6 +92,7 @@ structure SemiDiracOpticalResponse where
 
 /-- Optical pumping changes the quadratic-axis response according to the
 supplied calibration law. -/
+@[blueprint "lem:semidirac-semidiracopticalresponse-quadratic-response-holds" (title := "semidirac: SemiDiracOpticalResponse.quadratic_response_holds")]
 lemma SemiDiracOpticalResponse.quadratic_response_holds
     (response : SemiDiracOpticalResponse) :
     response.quadraticSignal =
@@ -97,6 +102,7 @@ lemma SemiDiracOpticalResponse.quadratic_response_holds
 
 /-- Optical pumping changes the linear-axis response according to the supplied
 calibration law. -/
+@[blueprint "lem:semidirac-semidiracopticalresponse-linear-response-holds" (title := "semidirac: SemiDiracOpticalResponse.linear_response_holds")]
 lemma SemiDiracOpticalResponse.linear_response_holds
     (response : SemiDiracOpticalResponse) :
     response.linearSignal =
@@ -106,6 +112,7 @@ lemma SemiDiracOpticalResponse.linear_response_holds
 
 /-- A positive pump and strictly positive calibrated gain increase an axis
 response. -/
+@[blueprint "lem:semidirac-semidiracopticalresponse-quadratic-response-increases" (title := "semidirac: SemiDiracOpticalResponse.quadratic_response_increases")]
 lemma SemiDiracOpticalResponse.quadratic_response_increases
     (response : SemiDiracOpticalResponse)
     (pumpPower_pos : 0 < response.pumpPower.watts)
@@ -115,6 +122,7 @@ lemma SemiDiracOpticalResponse.quadratic_response_increases
   nlinarith
 
 /-- The corresponding monotonicity result for the linear axis. -/
+@[blueprint "lem:semidirac-semidiracopticalresponse-linear-response-increases" (title := "semidirac: SemiDiracOpticalResponse.linear_response_increases")]
 lemma SemiDiracOpticalResponse.linear_response_increases
     (response : SemiDiracOpticalResponse)
     (pumpPower_pos : 0 < response.pumpPower.watts)
@@ -145,6 +153,7 @@ structure SemiDiracOpticalPowerBudget where
 
 /-- The declared fiber-laser input supplies all listed control, process, and
 loss powers. -/
+@[blueprint "lem:semidirac-semidiracopticalpowerbudget-declared-outputs-plus-loss-equals-input" (title := "semidirac: SemiDiracOpticalPowerBudget.declared_outputs_plus_loss_equals_input")]
 lemma SemiDiracOpticalPowerBudget.declared_outputs_plus_loss_equals_input
     (budget : SemiDiracOpticalPowerBudget) :
     budget.resonatorPower.watts + budget.metamaterialPower.watts +
@@ -154,6 +163,7 @@ lemma SemiDiracOpticalPowerBudget.declared_outputs_plus_loss_equals_input
   exact budget.powerBalance
 
 /-- No declared process or control output can exceed the fiber-laser input. -/
+@[blueprint "lem:semidirac-semidiracopticalpowerbudget-outputs-le-fiber-laser" (title := "semidirac: SemiDiracOpticalPowerBudget.outputs_le_fiber_laser")]
 lemma SemiDiracOpticalPowerBudget.outputs_le_fiber_laser
     (budget : SemiDiracOpticalPowerBudget) :
     budget.resonatorPower.watts + budget.metamaterialPower.watts +
@@ -182,6 +192,7 @@ structure SemiDiracGrapheneProcess where
 
 /-- The process threshold is met only when the declared absorbed power reaches
 its calibrated requirement. -/
+@[blueprint "lem:semidirac-semidiracgrapheneprocess-threshold-holds" (title := "semidirac: SemiDiracGrapheneProcess.threshold_holds")]
 lemma SemiDiracGrapheneProcess.threshold_holds
     (process : SemiDiracGrapheneProcess) :
     process.requiredAbsorbedPower.watts ≤ process.absorbedPower.watts :=
@@ -189,6 +200,7 @@ lemma SemiDiracGrapheneProcess.threshold_holds
 
 /-- Under a positive end-to-end efficiency, meeting the calibrated threshold
 requires at least threshold divided by efficiency at the fiber-laser input. -/
+@[blueprint "lem:semidirac-semidiracgrapheneprocess-fiber-laser-power-lower-bound" (title := "semidirac: SemiDiracGrapheneProcess.fiber_laser_power_lower_bound")]
 lemma SemiDiracGrapheneProcess.fiber_laser_power_lower_bound
     (process : SemiDiracGrapheneProcess)
     (efficiency_pos : 0 < process.endToEndEfficiency.value) :

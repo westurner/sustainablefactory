@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.Units
@@ -56,6 +57,7 @@ noncomputable def VortexRingParameters.thrust
   parameters.emissionRate.hz * parameters.ringImpulse
 
 /-- The normalized ring impulse is nonnegative. -/
+@[blueprint "lem:saser-vortexringparameters-ringimpulse-nonnegative" (title := "saser: VortexRingParameters.ringImpulse_nonnegative")]
 lemma VortexRingParameters.ringImpulse_nonnegative
     (parameters : VortexRingParameters) :
     0 ≤ parameters.ringImpulse := by
@@ -70,6 +72,7 @@ lemma VortexRingParameters.ringImpulse_nonnegative
     radius_squared_nonnegative
 
 /-- The normalized SASER thrust is nonnegative. -/
+@[blueprint "lem:saser-vortexringparameters-thrust-nonnegative" (title := "saser: VortexRingParameters.thrust_nonnegative")]
 lemma VortexRingParameters.thrust_nonnegative
     (parameters : VortexRingParameters) :
     0 ≤ parameters.thrust := by

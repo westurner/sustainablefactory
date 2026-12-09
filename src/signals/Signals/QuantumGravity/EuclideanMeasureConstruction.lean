@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
@@ -56,6 +57,7 @@ structure CylindricalMeasureFamily (ι : Type*) [Preorder ι] where
 /-- **Refinement Invariance of Cylindrical Observables:**
 For any two refinements `j₁, j₂ ≥ i` of a coarse triangulation/graph `i`, the pulled-back
 expectations of any observable `F : X i → ℝ` agree identically. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-cylindrical-expectation-refinement-invariant" (title := "quantumgravity-euclideanmeasureconstruction: cylindrical_expectation_refinement_invariant")]
 theorem cylindrical_expectation_refinement_invariant
     {ι : Type*} [Preorder ι] (M : CylindricalMeasureFamily ι)
     {i j₁ j₂ : ι} (h₁ : i ≤ j₁) (h₂ : i ≤ j₂) (F : M.X i → ℝ) :
@@ -64,6 +66,7 @@ theorem cylindrical_expectation_refinement_invariant
 
 /-- **Diffeomorphism Invariance:** If a diffeomorphism `φ : X i → X i` preserves `M.expect i`,
 then any iterated pullback `F ∘ φ ∘ φ` has the same expectation as `F`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-diffeo-invariant-expectation-iter" (title := "quantumgravity-euclideanmeasureconstruction: diffeo_invariant_expectation_iter")]
 theorem diffeo_invariant_expectation_iter
     {ι : Type*} [Preorder ι] (M : CylindricalMeasureFamily ι) (i : ι)
     (φ : M.X i → M.X i)
@@ -82,6 +85,7 @@ def dewittConformalEigenvalue (beta : ℝ) : ℝ :=
 /-- **GHP Conformal Instability at Standard 4D GR (`β = 1/2`):**
 `λ_conf(1/2) = -1 < 0`, making the naive Euclidean Einstein–Hilbert conformal kinetic
 term negative-definite and unbounded below. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-ghp-conformal-instability-at-gr" (title := "quantumgravity-euclideanmeasureconstruction: ghp_conformal_instability_at_gr")]
 theorem ghp_conformal_instability_at_gr :
     dewittConformalEigenvalue (1 / 2) = -1 ∧ dewittConformalEigenvalue (1 / 2) < 0 := by
   unfold dewittConformalEigenvalue
@@ -93,6 +97,7 @@ def ghpStabilizedWeight (k dOmega : ℝ) : ℝ :=
 
 /-- **GHP Contour Stabilization:** Along the rotated conformal contour `δΩ ↦ i δΩ`,
 the Euclidean weight lies strictly in `(0, 1]` for all momenta `k` and amplitudes `δΩ`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-ghp-wick-contour-stabilizes-conformal-mode" (title := "quantumgravity-euclideanmeasureconstruction: ghp_wick_contour_stabilizes_conformal_mode")]
 theorem ghp_wick_contour_stabilizes_conformal_mode (k dOmega : ℝ) :
     0 < ghpStabilizedWeight k dOmega ∧ ghpStabilizedWeight k dOmega ≤ 1 := by
   unfold ghpStabilizedWeight
@@ -108,12 +113,14 @@ def minlosCharFunc (sigmaSq J : ℕ → ℝ) : ℝ :=
   Real.exp (-(1 / 2 : ℝ) * ∑' n : ℕ, sigmaSq n * (J n) ^ 2)
 
 /-- Normalization `Z[0] = 1`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-minlos-characteristic-normalized" (title := "quantumgravity-euclideanmeasureconstruction: minlos_characteristic_normalized")]
 theorem minlos_characteristic_normalized (sigmaSq : ℕ → ℝ) :
     minlosCharFunc sigmaSq (fun _ => 0) = 1 := by
   unfold minlosCharFunc
   simp
 
 /-- Positivity and unit upper bound `0 < Z[J] ≤ 1` for every nonnegative covariance spectrum `σ²`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-minlos-characteristic-pos-le-one" (title := "quantumgravity-euclideanmeasureconstruction: minlos_characteristic_pos_le_one")]
 theorem minlos_characteristic_pos_le_one (sigmaSq J : ℕ → ℝ)
     (hSig : ∀ n : ℕ, 0 ≤ sigmaSq n) :
     0 < minlosCharFunc sigmaSq J ∧ minlosCharFunc sigmaSq J ≤ 1 := by
@@ -125,6 +132,7 @@ theorem minlos_characteristic_pos_le_one (sigmaSq J : ℕ → ℝ)
   linarith
 
 /-- Exact parity / reflection symmetry `Z[-J] = Z[J]`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-minlos-characteristic-even" (title := "quantumgravity-euclideanmeasureconstruction: minlos_characteristic_even")]
 theorem minlos_characteristic_even (sigmaSq J : ℕ → ℝ) :
     minlosCharFunc sigmaSq (fun n => -J n) = minlosCharFunc sigmaSq J := by
   unfold minlosCharFunc
@@ -134,6 +142,7 @@ theorem minlos_characteristic_even (sigmaSq J : ℕ → ℝ) :
 For any `β > 0`, the thermal/Shale–Stinespring covariance spectrum `σ²_n = exp(-β n)`
 is genuinely summable (`∑_n σ²_n < ∞`), and for any bounded test source `|J n| ≤ M`,
 the Gaussian exponent series `∑_n exp(-β n) (J n)²` converges absolutely. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-thermal-covariance-nuclear-summable" (title := "quantumgravity-euclideanmeasureconstruction: thermal_covariance_nuclear_summable")]
 theorem thermal_covariance_nuclear_summable {β : ℝ} (hβ : 0 < β) :
     Summable (fun n : ℕ => Real.exp (-(β * (n : ℝ)))) := by
   have hr0 : 0 ≤ Real.exp (-β) := Real.exp_nonneg _
@@ -144,6 +153,7 @@ theorem thermal_covariance_nuclear_summable {β : ℝ} (hβ : 0 < β) :
   congr 1
   ring
 
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-thermal-covariance-weighted-summable" (title := "quantumgravity-euclideanmeasureconstruction: thermal_covariance_weighted_summable")]
 theorem thermal_covariance_weighted_summable {β M : ℝ} (hβ : 0 < β)
     (J : ℕ → ℝ) (hJ : ∀ n : ℕ, |J n| ≤ M) :
     Summable (fun n : ℕ => Real.exp (-(β * (n : ℝ))) * (J n) ^ 2) := by
@@ -161,6 +171,7 @@ theorem thermal_covariance_weighted_summable {β M : ℝ} (hβ : 0 < β)
 For any positive diffeomorphism-orbit volume `volDiff > 0` and positive Faddeev–Popov
 determinant `detFP > 0`, the normalized expectation `(volDiff * detFP * num) / (volDiff * detFP * den)`
 cancels `volDiff * detFP` identically, leaving `num / den`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-faddeev-popov-vol-diff-cancellation" (title := "quantumgravity-euclideanmeasureconstruction: faddeev_popov_vol_diff_cancellation")]
 theorem faddeev_popov_vol_diff_cancellation
     {volDiff detFP num den : ℝ} (hV : 0 < volDiff) (hFP : 0 < detFP) :
     (volDiff * detFP * num) / (volDiff * detFP * den) = num / den := by

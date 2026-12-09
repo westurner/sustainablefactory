@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.MeanValue
@@ -36,6 +37,7 @@ omit [CompleteSpace E] in
   simp [idAdd]
 
 omit [CompleteSpace E] in
+@[blueprint "lem:satograssmannian-traceclassfredholmdet-idadd-mem-finiterankmonoid" (title := "satograssmannian-traceclassfredholmdet: idAdd_mem_finiteRankMonoid")]
 lemma idAdd_mem_finiteRankMonoid {F : E →L[ℂ] E}
     (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap)) :
     idAdd F ∈ FiniteRankMonoid E := by
@@ -229,6 +231,7 @@ private lemma differentiable_det_affine
 
 /-- **Simon's Theorem 3.4 Lipschitz Bound** on finite-rank operators:
 `‖det_FR(I + F) - det_FR(I + G)‖ ≤ ‖F - G‖₁ * exp(‖F‖₁ + ‖G‖₁ + 1)`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-finiterankdet-lipschitz-simon" (title := "satograssmannian-traceclassfredholmdet: finiteRankDet_lipschitz_simon")]
 theorem finiteRankDet_lipschitz_simon
     (F G : E →L[ℂ] E)
     (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap))
@@ -449,6 +452,7 @@ noncomputable def fredholmDet (A : TraceClassPerturb E) : ℂ :=
   limUnder atTop (fun n =>
     finiteRankDet ⟨idAdd (approxSeq A n).1, idAdd_mem_finiteRankMonoid (approxSeq A n).2.1⟩)
 
+@[blueprint "lem:satograssmannian-traceclassfredholmdet-tendsto-approxseq-fredholmdet" (title := "satograssmannian-traceclassfredholmdet: tendsto_approxSeq_fredholmDet")]
 lemma tendsto_approxSeq_fredholmDet (A : TraceClassPerturb E) :
     Tendsto (fun n =>
       finiteRankDet ⟨idAdd (approxSeq A n).1, idAdd_mem_finiteRankMonoid (approxSeq A n).2.1⟩)
@@ -456,6 +460,7 @@ lemma tendsto_approxSeq_fredholmDet (A : TraceClassPerturb E) :
   tendsto_nhds_limUnder (cauchySeq_tendsto_of_complete (approxSeq_det_cauchy A))
 
 /-- Limit transfer of Simon's Lipschitz bound to all trace-class operators `A, B ∈ ℐ₁(E)`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-lipschitz" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_lipschitz")]
 theorem fredholmDet_lipschitz (A B : TraceClassPerturb E) :
     ‖fredholmDet A - fredholmDet B‖ ≤
       TraceIdealNorm.traceNorm (A.op - B.op) * Real.exp (A.tnorm + B.tnorm + 1) := by
@@ -544,6 +549,7 @@ theorem fredholmDet_lipschitz (A B : TraceClassPerturb E) :
   exact le_of_tendsto_of_tendsto hLHS hRHS (Filter.Eventually.of_forall hBound)
 
 /-- `fredholmDet` agrees identically with `finiteRankDet` on every finite-rank perturbation. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-of-finiterank" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_of_finiteRank")]
 theorem fredholmDet_of_finiteRank (F : E →L[ℂ] E)
     (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap)) :
     fredholmDet ⟨F, TraceIdealNorm.isTraceClass_of_finiteRank hF⟩ =
@@ -606,6 +612,7 @@ theorem fredholmDet_of_finiteRank (F : E →L[ℂ] E)
   exact tendsto_nhds_unique h1 h2
 
 /-- Continuity along any `‖·‖₁`-convergent sequence in `TraceClassPerturb E`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-tendsto-fredholmdet-of-tracenorm" (title := "satograssmannian-traceclassfredholmdet: tendsto_fredholmDet_of_traceNorm")]
 theorem tendsto_fredholmDet_of_traceNorm {A : TraceClassPerturb E} {S : ℕ → TraceClassPerturb E}
     (hS : Tendsto (fun n => TraceIdealNorm.traceNorm ((S n).op - A.op)) atTop (𝓝 0)) :
     Tendsto (fun n => fredholmDet (S n)) atTop (𝓝 (fredholmDet A)) := by
@@ -639,6 +646,7 @@ theorem tendsto_fredholmDet_of_traceNorm {A : TraceClassPerturb E} {S : ℕ → 
     _ = ε := div_mul_cancel₀ ε (ne_of_gt (Real.exp_pos _))
 
 /-- **Axiom 1 (Multiplicativity):** `det_Fr((I + A)(I + B)) = det_Fr(I + A) * det_Fr(I + B)`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-mul" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_mul")]
 theorem fredholmDet_mul (A B : TraceClassPerturb E) :
     fredholmDet (mulP A B) = fredholmDet A * fredholmDet B := by
   let FA : ℕ → TraceClassPerturb E := fun n =>
@@ -735,6 +743,7 @@ theorem fredholmDet_mul (A B : TraceClassPerturb E) :
   exact tendsto_nhds_unique (by simpa [hProdEq] using hLHS) hRHS
 
 /-- **Axiom 2 (Conjugation Invariance):** `det_Fr(q (I + A) q⁻¹) = det_Fr(I + A)`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-conj" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_conj")]
 theorem fredholmDet_conj (q : E ≃L[ℂ] E) (A : TraceClassPerturb E) :
     fredholmDet (conjP q A) = fredholmDet A := by
   let FA : ℕ → TraceClassPerturb E := fun n =>
@@ -803,6 +812,7 @@ theorem fredholmDet_conj (q : E ≃L[ℂ] E) (A : TraceClassPerturb E) :
   exact tendsto_nhds_unique (by simpa [hConjEq] using hLHS) hRHS
 
 /-- **Axiom 3 (Rank-1 Scaling):** `det_Fr(rankOneScale P eP i₀ c) = c`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-rankonescale" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_rankOneScale")]
 theorem fredholmDet_rankOneScale {ιP : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : PolarizedHilbertSpace ℂ H) [TraceIdealNorm P.HPlus]
@@ -822,6 +832,7 @@ theorem fredholmDet_rankOneScale {ιP : Type*} {H : Type*}
 
 /-- **Axiom 4 (Invertibility via Neumann-Series Splitting):**
 `det_Fr(I + A) ≠ 0 ↔ Function.Bijective (I + A)`. -/
+@[blueprint "the:satograssmannian-traceclassfredholmdet-fredholmdet-ne-zero-iff" (title := "satograssmannian-traceclassfredholmdet: fredholmDet_ne_zero_iff")]
 theorem fredholmDet_ne_zero_iff (A : TraceClassPerturb E) :
     fredholmDet A ≠ 0 ↔ Function.Bijective (idAdd A.op) := by
   -- 1. Choose finite-rank `F` with `‖R‖₁ < 1/2` where `R = A - F`.

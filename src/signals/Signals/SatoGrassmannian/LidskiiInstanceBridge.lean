@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Signals.SatoGrassmannian.TraceClassFredholmDet
 import Signals.SatoGrassmannian.SchurPolarTraceBound
@@ -141,6 +142,7 @@ noncomputable def qesPageTimeFraction (betaRad : ℝ) : ℝ :=
 
 /-- At `u = u_Page`, the no-island and island `QES` branches intersect continuously at
 `S_gen(u_Page) = β_rad / (1 + β_rad)` (`0.597537` at `β_rad = 1.4847`). -/
+@[blueprint "the:satograssmannian-lidskiiinstancebridge-qes-page-turnover-exact" (title := "satograssmannian-lidskiiinstancebridge: qes_page_turnover_exact")]
 theorem qes_page_turnover_exact {betaRad : ℝ} (hb : 0 < betaRad) :
     qesNoIslandEntropy betaRad (qesPageTimeFraction betaRad) = betaRad / (1 + betaRad) ∧
     qesIslandEntropy (qesPageTimeFraction betaRad) = betaRad / (1 + betaRad) ∧

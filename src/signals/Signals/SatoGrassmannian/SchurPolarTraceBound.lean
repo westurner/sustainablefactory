@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
@@ -16,6 +17,7 @@ open Complex
 open scoped InnerProductSpace
 
 /-- Elementary complex bound `‖1 + z‖ ≤ exp(‖z‖)`. -/
+@[blueprint "lem:satograssmannian-schurpolartracebound-norm-one-add-le-exp-norm" (title := "satograssmannian-schurpolartracebound: norm_one_add_le_exp_norm")]
 lemma norm_one_add_le_exp_norm (z : ℂ) : ‖(1 : ℂ) + z‖ ≤ Real.exp ‖z‖ := by
   calc
     ‖(1 : ℂ) + z‖ ≤ ‖(1 : ℂ)‖ + ‖z‖ := norm_add_le 1 z
@@ -23,6 +25,7 @@ lemma norm_one_add_le_exp_norm (z : ℂ) : ‖(1 : ℂ) + z‖ ≤ Real.exp ‖z
     _ ≤ Real.exp ‖z‖ := by linarith [Real.add_one_le_exp ‖z‖]
 
 /-- Finite-product exponential bound `‖∏ j, (1 + λ j)‖ ≤ exp(∑ j, ‖λ j‖)`. -/
+@[blueprint "the:satograssmannian-schurpolartracebound-norm-prod-one-add-le-exp-sum-norm" (title := "satograssmannian-schurpolartracebound: norm_prod_one_add_le_exp_sum_norm")]
 theorem norm_prod_one_add_le_exp_sum_norm {ι : Type*} (s : Finset ι) (lam : ι → ℂ) :
     ‖∏ j ∈ s, ((1 : ℂ) + lam j)‖ ≤ Real.exp (∑ j ∈ s, ‖lam j‖) := by
   classical
@@ -37,6 +40,7 @@ if `A = U ∘ R ∘ R` with `R` self-adjoint (`⟪R x, y⟫ = ⟪x, R y⟫`) and
 (`⟪x, U y⟫ = ⟪U⁻¹ x, y⟫`), then for any finite family `e : ι → V`:
   `∑ j, ‖⟪e j, A (e j)⟫_ℂ‖ ≤ (1/2) * (∑ j, ‖R (U⁻¹ (e j))‖² + ∑ j, ‖R (e j)‖²)`.
 When `e` is an orthonormal basis of `V`, both sums equal `Tr_V(R²) = ‖A‖₁`. -/
+@[blueprint "the:satograssmannian-schurpolartracebound-sum-norm-inner-polar-le-half-trace" (title := "satograssmannian-schurpolartracebound: sum_norm_inner_polar_le_half_trace")]
 theorem sum_norm_inner_polar_le_half_trace
     {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (s : Finset ι) (e : ι → V)
@@ -66,6 +70,7 @@ theorem sum_norm_inner_polar_le_half_trace
 
 /-- Combined Schur + polar bound: if `det(I + F) = ∏ j, (1 + ⟪e j, F (e j)⟫)` and
 `∑ j, ‖R (U⁻¹ (e j))‖² = ∑ j, ‖R (e j)‖² = tnorm`, then `‖det(I + F)‖ ≤ exp(tnorm)`. -/
+@[blueprint "the:satograssmannian-schurpolartracebound-norm-det-le-exp-tracenorm-of-schur-polar" (title := "satograssmannian-schurpolartracebound: norm_det_le_exp_traceNorm_of_schur_polar")]
 theorem norm_det_le_exp_traceNorm_of_schur_polar
     {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (s : Finset ι) (e : ι → V) (Uinv R A : V → V)

@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic
@@ -41,12 +42,14 @@ structure BrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V
   symmetric : ∀ u v : V, ⟪Q u, v⟫_ℂ = ⟪u, Q v⟫_ℂ
 
 /-- Every BRST-exact state `Q χ` is orthogonal to every BRST-closed state `ψ ∈ ker Q`. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-closed-orth-exact" (title := "quantumgravity-model17abrstunitarity: brst_closed_orth_exact")]
 theorem brst_closed_orth_exact {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
     ⟪ψ, B.Q χ⟫_ℂ = 0 := by
   rw [← B.symmetric ψ χ, hClosed, inner_zero_left]
 
 /-- Every BRST-exact state `Q χ` is null under the symmetric inner product (`⟪Q χ, Q χ⟫ = 0`). -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-exact-null" (title := "quantumgravity-model17abrstunitarity: brst_exact_null")]
 theorem brst_exact_null {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) (χ : V) :
     ⟪B.Q χ, B.Q χ⟫_ℂ = 0 := by
@@ -55,6 +58,7 @@ theorem brst_exact_null {V : Type*} [NormedAddCommGroup V] [InnerProductSpace �
 /-- **BRST Gauge Invariance of Physical Inner Products (`Model 17a`):**
 Adding any BRST-exact spurious state `Q χ` to a BRST-closed physical state `ψ ∈ ker Q`
 leaves its inner product invariant (`⟪ψ + Q χ, ψ + Q χ⟫ = ⟪ψ, ψ⟫`). -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-physical-inner-gauge-invariant" (title := "quantumgravity-model17abrstunitarity: brst_physical_inner_gauge_invariant")]
 theorem brst_physical_inner_gauge_invariant
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
@@ -80,6 +84,7 @@ structure KreinBrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace 
 /-- **Kugo–Ojima Indefinite-Metric BRST Gauge Invariance (`Model 17a`):**
 In the Krein inner product `⟪·, η ·⟫_ℂ`, shifting any BRST-closed state `ψ ∈ ker Q` by a
 (possibly nonzero!) BRST-exact state `Q χ` preserves `⟪ψ + Q χ, η (ψ + Q χ)⟫_ℂ = ⟪ψ, η ψ⟫_ℂ`. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-inner-gauge-invariant" (title := "quantumgravity-model17abrstunitarity: krein_brst_physical_inner_gauge_invariant")]
 theorem krein_brst_physical_inner_gauge_invariant
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : KreinBrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
@@ -98,6 +103,7 @@ theorem krein_brst_physical_inner_gauge_invariant
 
 /-- **Single-Channel Optical Theorem:** If `S = 1 + i T` is unitary (`‖S‖² = 1`),
 then `2 Im(T) = ‖T‖² ≥ 0` identically, forbidding negative-residue ghost cuts. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-single-channel" (title := "quantumgravity-model17abrstunitarity: optical_theorem_single_channel")]
 theorem optical_theorem_single_channel {T : ℂ}
     (hUnit : Complex.normSq ((1 : ℂ) + Complex.I * T) = 1) :
     2 * T.im = Complex.normSq T ∧ 0 ≤ T.im := by
@@ -112,6 +118,7 @@ theorem optical_theorem_single_channel {T : ℂ}
 /-- **Multi-Channel Matrix Optical Theorem (`S† S = I`):**
 For any `n × n` unitary matrix `S = 1 + i T` satisfying `Sᴴ * S = 1`, every diagonal
 forward amplitude `T α α` obeys `2 Im(T α α) = ∑ β, ‖T β α‖² ≥ 0`. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-multi-channel" (title := "quantumgravity-model17abrstunitarity: optical_theorem_multi_channel")]
 theorem optical_theorem_multi_channel {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
     (hUnit : ((1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • T).conjTranspose *
       ((1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • T) = 1)
@@ -152,6 +159,7 @@ theorem optical_theorem_multi_channel {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
 
 /-- When the quantum anomaly operator `A` vanishes (`A = 0`), the Dirac commutator
 `commH = D_S + A` preserves the physical constraint subspace `ker D_S`. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-operator-dirac-closure-on-constraint-surface" (title := "quantumgravity-model17abrstunitarity: operator_dirac_closure_on_constraint_surface")]
 theorem operator_dirac_closure_on_constraint_surface
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     (commH D_S A : V →ₗ[ℂ] V)

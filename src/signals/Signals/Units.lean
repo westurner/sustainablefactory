@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
@@ -148,10 +149,12 @@ def gigahertz (value : ℝ) : Frequency :=
   { hz := value * 10 ^ 9 }
 
 /-- The representation of 400 GHz in hertz. -/
+@[blueprint "lem:units-gigahertz-400-hz" (title := "units: gigahertz_400_hz")]
 lemma gigahertz_400_hz : (gigahertz 400).hz = 400 * 10 ^ 9 := by
   rfl
 
 /-- A 1e6 V/m peak field corresponds to about 1.33e9 W/m² in vacuum. -/
+@[blueprint "lem:units-irradiance-one-megavolt-per-meter-bounds" (title := "units: irradiance_one_megavolt_per_meter_bounds")]
 lemma irradiance_one_megavolt_per_meter_bounds :
     1.3 * 10 ^ 9 <
         (planeWaveIrradiance ⟨10 ^ 6⟩).wattsPerSquareMeter ∧
@@ -161,6 +164,7 @@ lemma irradiance_one_megavolt_per_meter_bounds :
     hten]
 
 /-- The same field is about 132.7 kW/cm², not 1.3--2.5 kW/cm². -/
+@[blueprint "lem:units-irradiance-one-megavolt-per-meter-watts-per-square-centimeter-bounds" (title := "units: irradiance_one_megavolt_per_meter_watts_per_square_centimeter_bounds")]
 lemma irradiance_one_megavolt_per_meter_watts_per_square_centimeter_bounds :
     132000 < wattsPerSquareCentimeter (planeWaveIrradiance ⟨10 ^ 6⟩) ∧
       wattsPerSquareCentimeter (planeWaveIrradiance ⟨10 ^ 6⟩) < 134000 := by

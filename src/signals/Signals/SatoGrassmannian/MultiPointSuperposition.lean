@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -28,6 +29,7 @@ Sato graph operators `T₁ = diag(σ₁, σ₁)` and `T₂ = diag(σ₂, σ₂)`
 def satoRank2Overlap (σ₁ σ₂ : ℝ) : ℝ :=
   (1 + σ₁ * σ₂) ^ 2 / ((1 + σ₁ ^ 2) * (1 + σ₂ ^ 2))
 
+@[blueprint "the:satograssmannian-multipointsuperposition-satorank2overlap-self" (title := "satograssmannian-multipointsuperposition: satoRank2Overlap_self")]
 theorem satoRank2Overlap_self (σ : ℝ) : satoRank2Overlap σ σ = 1 := by
   unfold satoRank2Overlap
   have hpos : 0 < 1 + σ ^ 2 := by positivity
@@ -35,6 +37,7 @@ theorem satoRank2Overlap_self (σ : ℝ) : satoRank2Overlap σ σ = 1 := by
 
 /-- At `σ = 1`, the big-cell rank-2 Sato points `T₊ = diag(1, 1)` and `T₋ = diag(-1, -1)`
 are strictly orthogonal in semi-infinite Fock space `ℱ(H₊ ⊕ H₋)`. -/
+@[blueprint "the:satograssmannian-multipointsuperposition-satorank2overlap-orthogonal-at-one" (title := "satograssmannian-multipointsuperposition: satoRank2Overlap_orthogonal_at_one")]
 theorem satoRank2Overlap_orthogonal_at_one : satoRank2Overlap 1 (-1) = 0 := by
   unfold satoRank2Overlap
   norm_num
@@ -49,6 +52,7 @@ in `|Ψ_cat⟩`. -/
 def satoCatCovariance (σ : ℝ) : ℝ :=
   satoCatOccupation σ - (satoCatOccupation σ) ^ 2
 
+@[blueprint "the:satograssmannian-multipointsuperposition-satocatcovariance-eq" (title := "satograssmannian-multipointsuperposition: satoCatCovariance_eq")]
 theorem satoCatCovariance_eq (σ : ℝ) :
     satoCatCovariance σ = σ ^ 4 / (1 + σ ^ 4) ^ 2 := by
   unfold satoCatCovariance satoCatOccupation
@@ -56,6 +60,7 @@ theorem satoCatCovariance_eq (σ : ℝ) :
   field_simp [ne_of_gt hpos]
   ring
 
+@[blueprint "the:satograssmannian-multipointsuperposition-satocatcovariance-pos" (title := "satograssmannian-multipointsuperposition: satoCatCovariance_pos")]
 theorem satoCatCovariance_pos {σ : ℝ} (hσ : σ ≠ 0) :
     0 < satoCatCovariance σ := by
   rw [satoCatCovariance_eq]
@@ -63,12 +68,14 @@ theorem satoCatCovariance_pos {σ : ℝ} (hσ : σ ≠ 0) :
   have hden : 0 < (1 + σ ^ 4) ^ 2 := by positivity
   exact div_pos hnum hden
 
+@[blueprint "the:satograssmannian-multipointsuperposition-satocatcovariance-at-one" (title := "satograssmannian-multipointsuperposition: satoCatCovariance_at_one")]
 theorem satoCatCovariance_at_one : satoCatCovariance 1 = 1 / 4 := by
   rw [satoCatCovariance_eq]
   norm_num
 
 /-- Universal single-Sato-point Wick anti-bunching bound for orthogonal particle modes
 `a₁, a₂ ∈ H₊` (`N₊ - N₋ = 0` forces `⟨a₁† a₂†⟩ = 0`, so `Cov(n₁, n₂) = -|⟨a₁† a₂⟩|² ≤ 0`). -/
+@[blueprint "the:satograssmannian-multipointsuperposition-singlesatopoint-wick-cov-nonpos" (title := "satograssmannian-multipointsuperposition: singleSatoPoint_wick_cov_nonpos")]
 theorem singleSatoPoint_wick_cov_nonpos (offDiagAmp : ℂ) :
     -(‖offDiagAmp‖ ^ 2) ≤ 0 := by
   nlinarith [norm_nonneg offDiagAmp]
@@ -76,6 +83,7 @@ theorem singleSatoPoint_wick_cov_nonpos (offDiagAmp : ℂ) :
 /-- **QG-NS3 Non-Gaussian Separation Theorem:** For every `σ ≠ 0`, the 2-point big-cell
 Sato superposition `|Ψ_cat⟩ ∝ |W_{T₊}⟩ + |W_{T₋}⟩` strictly violates the universal
 single-point Gaussian anti-bunching bound. -/
+@[blueprint "the:satograssmannian-multipointsuperposition-twopoint-sato-superposition-violates-gaussian-bound" (title := "satograssmannian-multipointsuperposition: twoPoint_sato_superposition_violates_gaussian_bound")]
 theorem twoPoint_sato_superposition_violates_gaussian_bound
     {σ : ℝ} (hσ : σ ≠ 0) (offDiagAmp : ℂ) :
     -(‖offDiagAmp‖ ^ 2) < satoCatCovariance σ :=
@@ -96,11 +104,13 @@ def qIE (rMinus rPlus r : ℝ) : ℝ :=
 def fIE (rMinus rPlus r : ℝ) : ℝ :=
   (r - rMinus) ^ 3 * qIE rMinus rPlus r
 
+@[blueprint "the:satograssmannian-multipointsuperposition-cie-pos" (title := "satograssmannian-multipointsuperposition: cIE_pos")]
 theorem cIE_pos {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hp : 0 < rPlus) :
     0 < cIE rMinus rPlus := by
   unfold cIE
   positivity
 
+@[blueprint "the:satograssmannian-multipointsuperposition-qie-at-inner-neg" (title := "satograssmannian-multipointsuperposition: qIE_at_inner_neg")]
 theorem qIE_at_inner_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : rMinus < rPlus) :
     qIE rMinus rPlus rMinus < 0 := by
   unfold qIE
@@ -114,6 +124,7 @@ theorem qIE_at_inner_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : rMinus < 
 /-- General triple-root derivative vanishing: for any `C²` factor `q`,
 `g(r) = (r - a)³ q(r)` satisfies `g(a) = 0`, `g'(a) = 0`, `g''(a) = 0`, and
 `g'''(a) = 6 q(a)`. -/
+@[blueprint "the:satograssmannian-multipointsuperposition-triple-root-first-two-derivs-zero" (title := "satograssmannian-multipointsuperposition: triple_root_first_two_derivs_zero")]
 theorem triple_root_first_two_derivs_zero
     (q : ℝ → ℝ) (a : ℝ)
     (hq1 : DifferentiableAt ℝ q a)
@@ -141,6 +152,7 @@ theorem triple_root_first_two_derivs_zero
 
 /-- Exact third-derivative Aretakis coefficient `f'''_IE(r₋) = 6 q_IE(r₋) < 0` on
 Model `17a`'s triple-root inner horizon (`-2214/131 ≈ -16.9008` at `(1, 10)`). -/
+@[blueprint "the:satograssmannian-multipointsuperposition-fie-third-deriv-coeff-neg" (title := "satograssmannian-multipointsuperposition: fIE_third_deriv_coeff_neg")]
 theorem fIE_third_deriv_coeff_neg {rMinus rPlus : ℝ} (hm : 0 < rMinus) (hmp : rMinus < rPlus) :
     6 * qIE rMinus rPlus rMinus < 0 := by
   linarith [qIE_at_inner_neg hm hmp]
@@ -155,12 +167,14 @@ def fIEEffectivePotential (rMinus rPlus : ℝ) (ell : ℕ) (r : ℝ) : ℝ :=
 /-- For every angular momentum mode `ℓ ≥ 0`, `V_ℓ(r)` factors cleanly as `(r - r₋)³ * Q_ℓ(r)`
 and therefore vanishes identically at `r = r₋` (with first two derivatives vanishing whenever
 the quotient factor `Q_ℓ` is `C²` at `r₋`). -/
+@[blueprint "the:satograssmannian-multipointsuperposition-fie-effective-potential-vanishes-at-rminus" (title := "satograssmannian-multipointsuperposition: fIE_effective_potential_vanishes_at_rMinus")]
 theorem fIE_effective_potential_vanishes_at_rMinus
     (rMinus rPlus : ℝ) (ell : ℕ) :
     fIEEffectivePotential rMinus rPlus ell rMinus = 0 := by
   unfold fIEEffectivePotential fIE
   simp
 
+@[blueprint "the:satograssmannian-multipointsuperposition-fie-effective-potential-factor-triple-root" (title := "satograssmannian-multipointsuperposition: fIE_effective_potential_factor_triple_root")]
 theorem fIE_effective_potential_factor_triple_root
     (rMinus rPlus : ℝ) (ell : ℕ) (r : ℝ) :
     fIEEffectivePotential rMinus rPlus ell r =
@@ -174,6 +188,7 @@ theorem fIE_effective_potential_factor_triple_root
 Whenever the smooth quotient factor `Q_ℓ(r) = q_IE(r) * (ℓ(ℓ+1)/r² + f'_IE(r)/r)` is `C²`
 at `r = r₋`, the non-spherical effective potential `V_ℓ(r)` vanishes through second order
 at `r = r₋` (`V_ℓ(r₋) = 0`, `V'_ℓ(r₋) = 0`, and `V''_ℓ(r₋) = 0`). -/
+@[blueprint "the:satograssmannian-multipointsuperposition-fie-effective-potential-first-two-derivs-zero" (title := "satograssmannian-multipointsuperposition: fIE_effective_potential_first_two_derivs_zero")]
 theorem fIE_effective_potential_first_two_derivs_zero
     (rMinus rPlus : ℝ) (ell : ℕ)
     (hq1 : DifferentiableAt ℝ

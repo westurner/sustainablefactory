@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Tactic
 
 namespace Signals.LayerGroups
@@ -52,16 +53,19 @@ def LayerOp.det3 (g : LayerOp) : ℤ :=
   g.det2 * g.rz
 
 /-- Left identity law for `LayerOp.comp`. -/
+@[blueprint "the:layergroups-layerop-id-comp" (title := "layergroups: LayerOp.id_comp")]
 theorem LayerOp.id_comp (g : LayerOp) : LayerOp.id.comp g = g := by
   cases g
   simp [LayerOp.id, LayerOp.comp]
 
 /-- Right identity law for `LayerOp.comp`. -/
+@[blueprint "the:layergroups-layerop-comp-id" (title := "layergroups: LayerOp.comp_id")]
 theorem LayerOp.comp_id (g : LayerOp) : g.comp LayerOp.id = g := by
   cases g
   simp [LayerOp.id, LayerOp.comp]
 
 /-- Associativity of exact layer-group affine composition modulo `ℤ² × {0}`. -/
+@[blueprint "the:layergroups-layerop-comp-assoc" (title := "layergroups: LayerOp.comp_assoc")]
 theorem LayerOp.comp_assoc (f g h : LayerOp) :
     (f.comp g).comp h = f.comp (g.comp h) := by
   cases f
@@ -71,6 +75,7 @@ theorem LayerOp.comp_assoc (f g h : LayerOp) :
   congr 1 <;> ring
 
 /-- Determinant is multiplicative under composition. -/
+@[blueprint "the:layergroups-layerop-det3-comp" (title := "layergroups: LayerOp.det3_comp")]
 theorem LayerOp.det3_comp (g h : LayerOp) :
     (g.comp h).det3 = g.det3 * h.det3 := by
   cases g
@@ -101,6 +106,7 @@ def opM1m10Hex : LayerOp := ⟨0, -1, -1, 0, 1, 0, 0⟩
 - `L_19 = p222`: `C_2x` and `C_2y` multiply to `C_2z`;
 - `L_80 = p6/mmm`: `C_6z`, `m_z`, and `M_110` satisfy the `D_6 × C_s` dihedral/reflection relations
   (giving order `12 × 2 = 24`). -/
+@[blueprint "the:layergroups-layergroup-generator-relations" (title := "layergroups: layerGroup_generator_relations")]
 theorem layerGroup_generator_relations :
     opC2z.comp opC2z = LayerOp.id ∧
       opMz.comp opMz = LayerOp.id ∧
@@ -123,6 +129,7 @@ theorem layerGroup_generator_relations :
 five 2D Bravais-lattice / crystal-system families:
 2 (triclinic/oblique) + 5 (monoclinic/oblique) + 11 (monoclinic/rectangular) +
 30 (orthorhombic/rectangular) + 16 (tetragonal/square) + 16 (trigonal/hexagonal) = 80. -/
+@[blueprint "the:layergroups-eighty-layer-groups-family-partition" (title := "layergroups: eighty_layer_groups_family_partition")]
 theorem eighty_layer_groups_family_partition :
     2 + 5 + 11 + 30 + 16 + 16 = 80 := by
   norm_num

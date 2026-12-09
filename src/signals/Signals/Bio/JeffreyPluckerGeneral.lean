@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -42,6 +43,7 @@ def ludersJeffreyUpdateK {k n : ℕ} (G : Matrix (Fin k) (Fin k) ℂ)
   G * jeffreyScaleCols W w
 
 /-- Submatrix factorization: `(G * W * diag(w))[:, σ] = G * W[:, σ] * diagonal(w ∘ σ)`. -/
+@[blueprint "lem:bio-jeffreypluckergeneral-submatrixcols-ludersjeffrey" (title := "bio-jeffreypluckergeneral: submatrixCols_ludersJeffrey")]
 lemma submatrixCols_ludersJeffrey {k n : ℕ} (G : Matrix (Fin k) (Fin k) ℂ)
     (W : Frame k n) (w : Fin n → ℂ) (σ : Fin k → Fin n) :
     submatrixCols (ludersJeffreyUpdateK G W w) σ =
@@ -60,6 +62,7 @@ lemma submatrixCols_ludersJeffrey {k n : ℕ} (G : Matrix (Fin k) (Fin k) ℂ)
 
 /-- Generalized Plücker Covariance Theorem on `Gr_ℂ(k, n)`:
 `Δ_σ(G * W * diag(w)) = det(G) · (∏ c, w (σ c)) · Δ_σ(W)`. -/
+@[blueprint "the:bio-jeffreypluckergeneral-pluckerk-ludersjeffrey-covariant" (title := "bio-jeffreypluckergeneral: pluckerK_ludersJeffrey_covariant")]
 theorem pluckerK_ludersJeffrey_covariant {k n : ℕ} (G : Matrix (Fin k) (Fin k) ℂ)
     (W : Frame k n) (w : Fin n → ℂ) (σ : Fin k → Fin n) :
     pluckerK (ludersJeffreyUpdateK G W w) σ =
@@ -74,6 +77,7 @@ def prependTwo {m n : ℕ} (J : Fin m → Fin n) (x y : Fin n) : Fin (m + 2) →
   Fin.cases x (Fin.cases y J)
 
 /-- Product of weights along `prependTwo J x y` splits as `w x * w y * ∏ r, w (J r)`. -/
+@[blueprint "lem:bio-jeffreypluckergeneral-prod-weights-prependtwo" (title := "bio-jeffreypluckergeneral: prod_weights_prependTwo")]
 lemma prod_weights_prependTwo {m n : ℕ} (w : Fin n → ℂ) (J : Fin m → Fin n) (x y : Fin n) :
     (∏ c : Fin (m + 2), w (prependTwo J x y c)) =
       w x * w y * (∏ r : Fin m, w (J r)) := by
@@ -90,6 +94,7 @@ def threeTermPluckerPoly {m n : ℕ} (W : Frame (m + 2) n)
 
 /-- Homogeneous Scaling of the Three-Term Grassmann–Plücker Polynomial on `Gr_ℂ(k, n)`:
 `P_J(W'; a,b,c,d) = det(G)^2 · (∏ r, w(J r))^2 · (w_a w_b w_c w_d) · P_J(W; a,b,c,d)`. -/
+@[blueprint "the:bio-jeffreypluckergeneral-threetermplucker-ludersjeffrey-homogeneous" (title := "bio-jeffreypluckergeneral: threeTermPlucker_ludersJeffrey_homogeneous")]
 theorem threeTermPlucker_ludersJeffrey_homogeneous {m n : ℕ}
     (G : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ)
     (W : Frame (m + 2) n) (w : Fin n → ℂ)
@@ -115,6 +120,7 @@ theorem threeTermPlucker_ludersJeffrey_homogeneous {m n : ℕ}
 /-- Main Theorem: Arbitrary multi-channel Lüders–Jeffrey subspace conditioning
 (with `k × k` Gram–Schmidt orthonormalization `G`) preserves the three-term
 Grassmann–Plücker relations across all rank-`k` subspaces in `Gr_ℂ(k, n)`. -/
+@[blueprint "the:bio-jeffreypluckergeneral-ludersjeffrey-preserves-threetermplucker" (title := "bio-jeffreypluckergeneral: ludersJeffrey_preserves_threeTermPlucker")]
 theorem ludersJeffrey_preserves_threeTermPlucker {m n : ℕ}
     (G : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ)
     (W : Frame (m + 2) n) (w : Fin n → ℂ)
@@ -128,6 +134,7 @@ with target scale `α` and orthogonal complement scale `β`. -/
 def singleTargetWeights (n : ℕ) (target : Fin n) (α β : ℂ) (j : Fin n) : ℂ :=
   if j = target then α else β
 
+@[blueprint "the:bio-jeffreypluckergeneral-ludersjeffrey-singletarget-preserves-threetermplucker" (title := "bio-jeffreypluckergeneral: ludersJeffrey_singleTarget_preserves_threeTermPlucker")]
 theorem ludersJeffrey_singleTarget_preserves_threeTermPlucker {m n : ℕ}
     (G : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ)
     (W : Frame (m + 2) n) (target : Fin n) (α β : ℂ)

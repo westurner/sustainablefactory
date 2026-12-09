@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Basic.Real.Basic
@@ -28,11 +29,13 @@ structure ProcaDispersion where
   dispersionLaw : angularFrequency ^ 2 = waveNumber ^ 2 + mass ^ 2
 
 /-- The dispersion relation exposes the squared wave-number law. -/
+@[blueprint "lem:papermodels-procadispersion-dispersion-holds" (title := "papermodels: ProcaDispersion.dispersion_holds")]
 lemma ProcaDispersion.dispersion_holds (mode : ProcaDispersion) :
     mode.angularFrequency ^ 2 = mode.waveNumber ^ 2 + mode.mass ^ 2 :=
   mode.dispersionLaw
 
 /-- A real propagating mode has nonnegative frequency above its mass cutoff. -/
+@[blueprint "lem:papermodels-procadispersion-cutoff-holds" (title := "papermodels: ProcaDispersion.cutoff_holds")]
 lemma ProcaDispersion.cutoff_holds (mode : ProcaDispersion) :
     mode.mass ≤ mode.angularFrequency :=
   mode.aboveCutoff
@@ -53,6 +56,7 @@ structure ProcaMaterialResponse where
       mode.angularFrequency ^ 2
 
 /-- The transverse dielectric response follows the supplied Proca law. -/
+@[blueprint "lem:papermodels-procamaterialresponse-transverse-holds" (title := "papermodels: ProcaMaterialResponse.transverse_holds")]
 lemma ProcaMaterialResponse.transverse_holds (response : ProcaMaterialResponse) :
     response.transverseDielectric =
       1 - response.mode.mass ^ 2 / response.mode.angularFrequency ^ 2 :=
@@ -60,6 +64,7 @@ lemma ProcaMaterialResponse.transverse_holds (response : ProcaMaterialResponse) 
 
 /-- The longitudinal dielectric response follows the supplied spatially
 nonlocal law. -/
+@[blueprint "lem:papermodels-procamaterialresponse-longitudinal-holds" (title := "papermodels: ProcaMaterialResponse.longitudinal_holds")]
 lemma ProcaMaterialResponse.longitudinal_holds (response : ProcaMaterialResponse) :
     response.longitudinalDielectric =
       1 - (response.mode.mass ^ 2 + response.mode.waveNumber ^ 2) /
@@ -67,6 +72,7 @@ lemma ProcaMaterialResponse.longitudinal_holds (response : ProcaMaterialResponse
   response.longitudinalLaw
 
 /-- The longitudinal response vanishes on the supplied Proca dispersion shell. -/
+@[blueprint "lem:papermodels-procamaterialresponse-longitudinal-zero-on-dispersion" (title := "papermodels: ProcaMaterialResponse.longitudinal_zero_on_dispersion")]
 lemma ProcaMaterialResponse.longitudinal_zero_on_dispersion
     (response : ProcaMaterialResponse) :
     response.longitudinalDielectric = 0 := by
@@ -100,6 +106,7 @@ structure PlanarProcaCSResponse where
     Complex.I * chernSimonsMass / (angularFrequency : ℂ) ^ 3
 
 /-- The planar transverse response follows its supplied law. -/
+@[blueprint "lem:papermodels-planarprocacsresponse-transverse-holds" (title := "papermodels: PlanarProcaCSResponse.transverse_holds")]
 lemma PlanarProcaCSResponse.transverse_holds
     (response : PlanarProcaCSResponse) :
     response.transverseDielectric =
@@ -107,6 +114,7 @@ lemma PlanarProcaCSResponse.transverse_holds
   response.transverseLaw
 
 /-- The planar longitudinal response retains wave-number dependence. -/
+@[blueprint "lem:papermodels-planarprocacsresponse-longitudinal-holds" (title := "papermodels: PlanarProcaCSResponse.longitudinal_holds")]
 lemma PlanarProcaCSResponse.longitudinal_holds
     (response : PlanarProcaCSResponse) :
     response.longitudinalDielectric =
@@ -115,6 +123,7 @@ lemma PlanarProcaCSResponse.longitudinal_holds
   response.longitudinalLaw
 
 /-- The planar Chern--Simons response follows its supplied complex law. -/
+@[blueprint "lem:papermodels-planarprocacsresponse-chern-simons-holds" (title := "papermodels: PlanarProcaCSResponse.chern_simons_holds")]
 lemma PlanarProcaCSResponse.chern_simons_holds
     (response : PlanarProcaCSResponse) :
     response.chernSimonsDielectric =
@@ -140,6 +149,7 @@ structure MassiveCavityMode where
     massiveFrequency / masslessFrequency
 
 /-- A nonzero photon-mass frequency raises the normalized cavity frequency. -/
+@[blueprint "lem:papermodels-massivecavitymode-massive-frequency-ge-massless" (title := "papermodels: MassiveCavityMode.massive_frequency_ge_massless")]
 lemma MassiveCavityMode.massive_frequency_ge_massless
     (mode : MassiveCavityMode) :
     mode.masslessFrequency ≤ mode.massiveFrequency := by
@@ -154,6 +164,7 @@ lemma MassiveCavityMode.massive_frequency_ge_massless
   nlinarith [mode.resonanceLaw, sq_nonneg mode.photonMassFrequency]
 
 /-- The massive-cavity radiation-pressure ratio is at least one. -/
+@[blueprint "lem:papermodels-massivecavitymode-radiation-pressure-ratio-ge-one" (title := "papermodels: MassiveCavityMode.radiation_pressure_ratio_ge_one")]
 lemma MassiveCavityMode.radiation_pressure_ratio_ge_one
     (mode : MassiveCavityMode) :
     1 ≤ mode.radiationPressureRatio := by
@@ -163,6 +174,7 @@ lemma MassiveCavityMode.radiation_pressure_ratio_ge_one
 
 /-- The cavity radiation-pressure ratio is strictly above one when the mass
 frequency is nonzero. -/
+@[blueprint "lem:papermodels-massivecavitymode-radiation-pressure-ratio-gt-one" (title := "papermodels: MassiveCavityMode.radiation_pressure_ratio_gt_one")]
 lemma MassiveCavityMode.radiation_pressure_ratio_gt_one
     (mode : MassiveCavityMode)
     (photonMassFrequency_pos : 0 < mode.photonMassFrequency) :
@@ -196,6 +208,7 @@ structure ProcaDipolePattern where
 
 /-- The summed transverse and longitudinal Proca dipole pattern is isotropic in
 this finite angular model. -/
+@[blueprint "lem:papermodels-procadipolepattern-total-isotropic" (title := "papermodels: ProcaDipolePattern.total_isotropic")]
 lemma ProcaDipolePattern.total_isotropic (pattern : ProcaDipolePattern) :
     pattern.totalPattern = pattern.scale := by
   rw [pattern.totalLaw, pattern.transverseLaw, pattern.longitudinalLaw]
@@ -212,6 +225,7 @@ structure QuantumSourceDirectivity where
   directivityLaw : directivity = localDetectionRate / angularAverageRate
 
 /-- A finite directivity is nonnegative. -/
+@[blueprint "lem:papermodels-quantumsourcedirectivity-directivity-nonnegative" (title := "papermodels: QuantumSourceDirectivity.directivity_nonnegative")]
 lemma QuantumSourceDirectivity.directivity_nonnegative
     (source : QuantumSourceDirectivity) :
     0 ≤ source.directivity := by
@@ -221,6 +235,7 @@ lemma QuantumSourceDirectivity.directivity_nonnegative
 
 /-- An isotropic source has unit directivity when its local rate equals the
 angular average. -/
+@[blueprint "lem:papermodels-quantumsourcedirectivity-isotropic-directivity" (title := "papermodels: QuantumSourceDirectivity.isotropic_directivity")]
 lemma QuantumSourceDirectivity.isotropic_directivity
     (source : QuantumSourceDirectivity)
     (rate_eq_average : source.localDetectionRate = source.angularAverageRate) :
@@ -241,6 +256,7 @@ structure NonlocalityDecay where
     coefficient / separation ^ 4
 
 /-- The finite nonlocality-decay witness is positive. -/
+@[blueprint "lem:papermodels-nonlocalitydecay-commutator-positive" (title := "papermodels: NonlocalityDecay.commutator_positive")]
 lemma NonlocalityDecay.commutator_positive (witness : NonlocalityDecay) :
     0 < witness.commutatorMagnitude := by
   rw [witness.commutatorMagnitudeLaw]

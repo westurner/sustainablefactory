@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Signals.SatoGrassmannian.Base
@@ -29,9 +30,11 @@ noncomputable def hardyPlus : Submodule ℂ HCircle :=
 noncomputable def hardyMinus : Submodule ℂ HCircle :=
   hardyPlusᗮ
 
+@[blueprint "lem:satograssmannian-circlel2-hardyplus-isclosed" (title := "satograssmannian-circlel2: hardyPlus_isClosed")]
 lemma hardyPlus_isClosed : IsClosed (hardyPlus : Set HCircle) :=
   Submodule.isClosed_topologicalClosure _
 
+@[blueprint "lem:satograssmannian-circlel2-hardyminus-isclosed" (title := "satograssmannian-circlel2: hardyMinus_isClosed")]
 lemma hardyMinus_isClosed : IsClosed (hardyMinus : Set HCircle) :=
   hardyPlus.isClosed_orthogonal
 
@@ -49,10 +52,12 @@ noncomputable def hardyPolarization : PolarizedHilbertSpace ℂ HCircle where
   complete_HMinus := instCompleteSpaceHardyMinus
   ortho_eq := rfl
 
+@[blueprint "lem:satograssmannian-circlel2-mem-hardyplus-basis" (title := "satograssmannian-circlel2: mem_hardyPlus_basis")]
 lemma mem_hardyPlus_basis (n : ℕ) : eBasis (n : ℤ) ∈ hardyPlus :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨n, rfl⟩)
 
 /-- Fourier coefficient characterization of `H₊`: `f ∈ H₊ ↔ ∀ n < 0, f̂(n) = 0`. -/
+@[blueprint "the:satograssmannian-circlel2-mem-hardyplus-iff" (title := "satograssmannian-circlel2: mem_hardyPlus_iff")]
 theorem mem_hardyPlus_iff (f : HCircle) :
     f ∈ hardyPlus ↔ ∀ n : ℤ, n < 0 → eBasis.repr f n = 0 := by
   constructor
@@ -85,6 +90,7 @@ theorem mem_hardyPlus_iff (f : HCircle) :
       exact hardyPlus.zero_mem
 
 /-- Fourier coefficient characterization of `H₋`: `f ∈ H₋ ↔ ∀ n ≥ 0, f̂(n) = 0`. -/
+@[blueprint "the:satograssmannian-circlel2-mem-hardyminus-iff" (title := "satograssmannian-circlel2: mem_hardyMinus_iff")]
 theorem mem_hardyMinus_iff (f : HCircle) :
     f ∈ hardyMinus ↔ ∀ n : ℤ, 0 ≤ n → eBasis.repr f n = 0 := by
   constructor
@@ -110,6 +116,7 @@ theorem mem_hardyMinus_iff (f : HCircle) :
     rw [hzero, tsum_zero]
 
 /-- `H₋` equals the closed span of the strictly negative Fourier modes `{ eₙ | n < 0 }`. -/
+@[blueprint "the:satograssmannian-circlel2-hardyminus-eq-closure-neg" (title := "satograssmannian-circlel2: hardyMinus_eq_closure_neg")]
 theorem hardyMinus_eq_closure_neg :
     hardyMinus = (Submodule.span ℂ { v : HCircle | ∃ n : ℤ, n < 0 ∧ v = eBasis n }).topologicalClosure := by
   apply le_antisymm
@@ -134,6 +141,7 @@ theorem hardyMinus_eq_closure_neg :
     omega
 
 /-- Orthogonal projection onto `H₊` preserves all Fourier coefficients with `n ≥ 0`. -/
+@[blueprint "lem:satograssmannian-circlel2-repr-projplus-of-nonneg" (title := "satograssmannian-circlel2: repr_projPlus_of_nonneg")]
 lemma repr_projPlus_of_nonneg (x : HCircle) {n : ℤ} (hn : 0 ≤ n) :
     eBasis.repr (hardyPlus.orthogonalProjectionOnto x : HCircle) n = eBasis.repr x n := by
   lift n to ℕ using hn
@@ -174,16 +182,19 @@ noncomputable def lpShift : lp (fun _ : ℤ => ℂ) 2 ≃ₗᵢ[ℂ] lp (fun _ :
 noncomputable def shiftL2 : HCircle ≃ₗᵢ[ℂ] HCircle :=
   eBasis.repr.trans (lpShift.trans eBasis.repr.symm)
 
+@[blueprint "lem:satograssmannian-circlel2-repr-shiftl2" (title := "satograssmannian-circlel2: repr_shiftL2")]
 lemma repr_shiftL2 (f : HCircle) (n : ℤ) :
     eBasis.repr (shiftL2 f) n = eBasis.repr f (n - 1) := by
   simp [shiftL2, lpShift]
 
+@[blueprint "lem:satograssmannian-circlel2-repr-shiftl2-symm" (title := "satograssmannian-circlel2: repr_shiftL2_symm")]
 lemma repr_shiftL2_symm (f : HCircle) (n : ℤ) :
     eBasis.repr (shiftL2.symm f) n = eBasis.repr f (n + 1) := by
   simp [shiftL2]
   rfl
 
 /-- On Fourier modes, `shiftL2` sends `eₙ ↦ e_{n+1}` (i.e., `z · zⁿ = z^{n+1}`). -/
+@[blueprint "the:satograssmannian-circlel2-shiftl2-fourierbasis" (title := "satograssmannian-circlel2: shiftL2_fourierBasis")]
 theorem shiftL2_fourierBasis (n : ℤ) :
     shiftL2 (eBasis n) = eBasis (n + 1) := by
   apply eBasis.repr.injective
@@ -195,6 +206,7 @@ theorem shiftL2_fourierBasis (n : ℤ) :
     simp [lp.single_apply, h, h']
 
 /-- Verify pointwise identity on `S¹`: `fourier 1 x * fourier n x = fourier (n + 1) x`. -/
+@[blueprint "the:satograssmannian-circlel2-fourier-mul-shift" (title := "satograssmannian-circlel2: fourier_mul_shift")]
 theorem fourier_mul_shift (n : ℤ) (x : AddCircle (1 : ℝ)) :
     fourier 1 x * fourier n x = fourier (n + 1) x := by
   rw [← fourier_add, add_comm]
@@ -204,6 +216,7 @@ theorem fourier_mul_shift (n : ℤ) (x : AddCircle (1 : ℝ)) :
 noncomputable abbrev shiftCLE : HCircle ≃L[ℂ] HCircle :=
   shiftL2.toContinuousLinearEquiv
 
+@[blueprint "lem:satograssmannian-circlel2-shiftl2-mem-hardyplus" (title := "satograssmannian-circlel2: shiftL2_mem_hardyPlus")]
 lemma shiftL2_mem_hardyPlus {f : HCircle} (hf : f ∈ hardyPlus) :
     shiftL2 f ∈ hardyPlus := by
   rw [mem_hardyPlus_iff] at hf ⊢
@@ -212,6 +225,7 @@ lemma shiftL2_mem_hardyPlus {f : HCircle} (hf : f ∈ hardyPlus) :
   exact hf (n - 1) (by omega)
 
 /-- The lower-left Hankel block `(M_z)_{-+}` vanishes identically. -/
+@[blueprint "the:satograssmannian-circlel2-blockmp-shift-eq-zero" (title := "satograssmannian-circlel2: blockMP_shift_eq_zero")]
 theorem blockMP_shift_eq_zero :
     blockMP hardyPolarization (shiftCLE : HCircle →L[ℂ] HCircle) = 0 := by
   apply ContinuousLinearMap.ext
@@ -227,6 +241,7 @@ noncomputable def e0 : hardyPolarization.HPlus :=
   ⟨eBasis 0, mem_hardyPlus_basis 0⟩
 
 /-- The upper-right Hankel block `(M_z)_{+-}` is the rank-1 operator `f ↦ f̂(-1) • e₀`. -/
+@[blueprint "the:satograssmannian-circlel2-blockpm-shift-eq-rankone" (title := "satograssmannian-circlel2: blockPM_shift_eq_rankOne")]
 theorem blockPM_shift_eq_rankOne (f : hardyPolarization.HMinus) :
     blockPM hardyPolarization (shiftCLE : HCircle →L[ℂ] HCircle) f =
       eBasis.repr (f : HCircle) (-1) • e0 := by
@@ -270,6 +285,7 @@ noncomputable def shiftGLRes : GLRes hardyPolarization :=
       rw [blockMP_shift_eq_zero]
       exact isCompactOperator_zero⟩
 
+@[blueprint "lem:satograssmannian-circlel2-blockpp-shift-apply" (title := "satograssmannian-circlel2: blockPP_shift_apply")]
 lemma blockPP_shift_apply (f : hardyPolarization.HPlus) :
     (blockPP hardyPolarization (shiftCLE : HCircle →L[ℂ] HCircle) f : HCircle) = shiftL2 f.1 := by
   change (hardyPlus.orthogonalProjectionOnto (shiftL2 f.1) : HCircle) = shiftL2 f.1
@@ -277,6 +293,7 @@ lemma blockPP_shift_apply (f : hardyPolarization.HPlus) :
     (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self ⟨shiftL2 f.1, shiftL2_mem_hardyPlus f.2⟩)
 
 /-- **Theorem (Shift Fredholm Index):** `ind((M_z)_{++}) = -1`. -/
+@[blueprint "the:satograssmannian-circlel2-glresindex-shift" (title := "satograssmannian-circlel2: glResIndex_shift")]
 theorem glResIndex_shift :
     glResIndex hardyPolarization shiftGLRes = -1 := by
   unfold glResIndex fredholmIndex
@@ -329,6 +346,7 @@ theorem glResIndex_shift :
 
 /-- **Corollary (Virtual Dimension Shift):** Multiplying any `W ∈ Gr_res(L²(S¹))` by `z`
 decreases its virtual dimension by `1`. -/
+@[blueprint "the:satograssmannian-circlel2-virtualdim-shift-smul" (title := "satograssmannian-circlel2: virtualDim_shift_smul")]
 theorem virtualDim_shift_smul (W : SatoGr hardyPolarization) :
     virtualDim (shiftGLRes • W) = virtualDim W - 1 := by
   rw [virtualDim_smul, glResIndex_shift]
@@ -336,6 +354,7 @@ theorem virtualDim_shift_smul (W : SatoGr hardyPolarization) :
 
 /-- **Corollary (Winding Sector Bijection):** `z^k · H₊` lies in the connected component
 of virtual dimension `-k` for every `k ∈ ℤ`. -/
+@[blueprint "the:satograssmannian-circlel2-virtualdim-shift-zpow" (title := "satograssmannian-circlel2: virtualDim_shift_zpow")]
 theorem virtualDim_shift_zpow (k : ℤ) :
     virtualDim ((shiftGLRes ^ k) • basepoint hardyPolarization) = -k := by
   have hhom : ∀ n : ℤ, glResIndex hardyPolarization (shiftGLRes ^ n) = -n := by

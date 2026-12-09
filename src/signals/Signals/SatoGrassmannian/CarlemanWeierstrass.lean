@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -29,6 +30,7 @@ section BanachExpDeriv
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- Norm bound `‖exp X‖ ≤ exp ‖X‖` in any complete complex normed algebra with `‖1‖ ≤ 1`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-norm-exp-le-exp-norm" (title := "satograssmannian-carlemanweierstrass: norm_exp_le_exp_norm")]
 lemma norm_exp_le_exp_norm (h1 : ‖(1 : A)‖ ≤ 1) (X : A) :
     ‖NormedSpace.exp X‖ ≤ Real.exp ‖X‖ := by
   have hExp : Summable (fun n : ℕ => ‖X‖ ^ n / (n.factorial : ℝ)) :=
@@ -49,6 +51,7 @@ lemma norm_exp_le_exp_norm (h1 : ‖(1 : A)‖ ≤ 1) (X : A) :
     _ = Real.exp ‖X‖ := by rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
 
 /-- Quadratic remainder bound `‖exp u - 1 - u‖ ≤ ‖u‖² * exp ‖u‖` in any complex Banach algebra. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-norm-exp-sub-one-sub-le" (title := "satograssmannian-carlemanweierstrass: norm_exp_sub_one_sub_le")]
 lemma norm_exp_sub_one_sub_le (u : A) :
     ‖NormedSpace.exp u - 1 - u‖ ≤ ‖u‖ ^ 2 * Real.exp ‖u‖ := by
   have hExp : HasSum (fun n : ℕ => (n.factorial : ℂ)⁻¹ • u ^ n) (NormedSpace.exp u) :=
@@ -85,6 +88,7 @@ lemma norm_exp_sub_one_sub_le (u : A) :
     _ = ‖u‖ ^ 2 * Real.exp ‖u‖ := by rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
 
 /-- Fréchet derivative of `NormedSpace.exp : A → A` at `0` over `ℝ` is the identity map. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-hasfderivat-exp-zero-real" (title := "satograssmannian-carlemanweierstrass: hasFDerivAt_exp_zero_real")]
 lemma hasFDerivAt_exp_zero_real :
     HasFDerivAt (NormedSpace.exp : A → A) (ContinuousLinearMap.id ℝ A) 0 := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
@@ -103,6 +107,7 @@ lemma hasFDerivAt_exp_zero_real :
     _ ≤ c * ‖u‖ := mul_le_mul_of_nonneg_right hu.le (norm_nonneg u)
 
 /-- Derivative of `t ↦ exp(g t)` along any commuting differentiable path `g : ℝ → A`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-hasderivat-exp-commute" (title := "satograssmannian-carlemanweierstrass: hasDerivAt_exp_commute")]
 lemma hasDerivAt_exp_commute {g : ℝ → A} {v : A} {t : ℝ}
     (hg : HasDerivAt g v t) (hcomm : ∀ s : ℝ, Commute (g s) (g t)) :
     HasDerivAt (fun s : ℝ => NormedSpace.exp (g s)) (v * NormedSpace.exp (g t)) t := by
@@ -123,6 +128,7 @@ lemma hasDerivAt_exp_commute {g : ℝ → A} {v : A} {t : ℝ}
   rw [← NormedSpace.exp_add_of_commute hc, sub_add_cancel]
 
 /-- Commutativity lifts through `NormedSpace.exp`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-commute-exp-right" (title := "satograssmannian-carlemanweierstrass: commute_exp_right")]
 lemma commute_exp_right {X Y : A} (h : Commute X Y) :
     Commute X (NormedSpace.exp Y) := by
   have hSum := hasSum_exp_terms Y
@@ -168,10 +174,12 @@ noncomputable def weierstrassExpBound (k : ℕ) (r : ℝ) : ℝ :=
   ∑ m ∈ Finset.Ico 1 k, r ^ m / (m : ℝ)
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-weierstrassfactor-one" (title := "satograssmannian-carlemanweierstrass: weierstrassFactor_one")]
 lemma weierstrassFactor_one (K : A) : weierstrassFactor 1 K = 1 + K := by
   simp [weierstrassFactor, weierstrassPoly]
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-weierstrassfactor-two" (title := "satograssmannian-carlemanweierstrass: weierstrassFactor_two")]
 lemma weierstrassFactor_two (K : A) :
     weierstrassFactor 2 K = (1 + K) * NormedSpace.exp (-K) := by
   unfold weierstrassFactor weierstrassPoly
@@ -180,6 +188,7 @@ lemma weierstrassFactor_two (K : A) :
   simp
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-weierstrassfactor-three" (title := "satograssmannian-carlemanweierstrass: weierstrassFactor_three")]
 lemma weierstrassFactor_three (K : A) :
     weierstrassFactor 3 K = (1 + K) * NormedSpace.exp (-K + (1 / 2 : ℂ) • K ^ 2) := by
   unfold weierstrassFactor weierstrassPoly
@@ -189,6 +198,7 @@ lemma weierstrassFactor_three (K : A) :
   norm_num
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-weierstrasspoly-smul" (title := "satograssmannian-carlemanweierstrass: weierstrassPoly_smul")]
 lemma weierstrassPoly_smul (k : ℕ) (c : ℂ) (K : A) :
     weierstrassPoly k (c • K) =
       ∑ m ∈ Finset.Ico 1 k, (((-1 : ℂ) ^ m / (m : ℂ)) * c ^ m) • K ^ m := by
@@ -197,6 +207,7 @@ lemma weierstrassPoly_smul (k : ℕ) (c : ℂ) (K : A) :
   rw [smul_pow, smul_smul]
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-commute-weierstrasspoly-left" (title := "satograssmannian-carlemanweierstrass: commute_weierstrassPoly_left")]
 lemma commute_weierstrassPoly_left (k : ℕ) (c : ℂ) (K : A) :
     Commute K (weierstrassPoly k (c • K)) := by
   rw [weierstrassPoly_smul]
@@ -204,6 +215,7 @@ lemma commute_weierstrassPoly_left (k : ℕ) (c : ℂ) (K : A) :
   exact (Commute.pow_right rfl m).smul_right _
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-commute-weierstrasspoly-smul" (title := "satograssmannian-carlemanweierstrass: commute_weierstrassPoly_smul")]
 lemma commute_weierstrassPoly_smul (k : ℕ) (c₁ c₂ : ℂ) (K : A) :
     Commute (weierstrassPoly k (c₁ • K)) (weierstrassPoly k (c₂ • K)) := by
   rw [weierstrassPoly_smul, weierstrassPoly_smul]
@@ -213,6 +225,7 @@ lemma commute_weierstrassPoly_smul (k : ℕ) (c₁ c₂ : ℂ) (K : A) :
 omit [CompleteSpace A] in
 /-- Exact telescoping algebraic identity:
 `K + (1 + t K) P_k'(t, K) = (-1)^(k-1) t^(k-1) K^k` for all `k ≥ 1`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-telescoping-weierstrassderiv" (title := "satograssmannian-carlemanweierstrass: telescoping_weierstrassDeriv")]
 lemma telescoping_weierstrassDeriv {k : ℕ} (hk : 1 ≤ k) (t : ℝ) (K : A) :
     K + (1 + (t : ℂ) • K) * weierstrassPolyDeriv k t K =
       ((-1 : ℂ) ^ (k - 1) * (t : ℂ) ^ (k - 1)) • K ^ k := by
@@ -243,6 +256,7 @@ lemma telescoping_weierstrassDeriv {k : ℕ} (hk : 1 ≤ k) (t : ℝ) (K : A) :
     simp [hcancel]
 
 omit [CompleteSpace A] in
+@[blueprint "lem:satograssmannian-carlemanweierstrass-hasderivat-weierstrasspoly-path" (title := "satograssmannian-carlemanweierstrass: hasDerivAt_weierstrassPoly_path")]
 lemma hasDerivAt_weierstrassPoly_path (k : ℕ) (K : A) (t : ℝ) :
     HasDerivAt (fun s : ℝ => weierstrassPoly k ((s : ℂ) • K))
       (weierstrassPolyDeriv k t K) t := by
@@ -271,6 +285,7 @@ lemma hasDerivAt_weierstrassPoly_path (k : ℕ) (K : A) (t : ℝ) :
 
 /-- **Theorem 2.1 (Exact Order-`k` Weierstrass ODE):**
 For `k ≥ 1`, `d/dt E_k(t K) = (-1)^(k-1) t^(k-1) exp(P_k(t K)) K^k`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-hasderivat-weierstrassfactor-path" (title := "satograssmannian-carlemanweierstrass: hasDerivAt_weierstrassFactor_path")]
 theorem hasDerivAt_weierstrassFactor_path {k : ℕ} (hk : 1 ≤ k) (K : A) (t : ℝ) :
     HasDerivAt (fun s : ℝ => weierstrassFactor k ((s : ℂ) • K))
       (((-1 : ℂ) ^ (k - 1) * (t : ℂ) ^ (k - 1)) •
@@ -309,6 +324,7 @@ noncomputable def weierstrassTail (k : ℕ) (K : A) : A :=
   ∫ t in (0 : ℝ)..1,
     ((-1 : ℂ) ^ (k - 1) * (t : ℂ) ^ (k - 1)) • NormedSpace.exp (weierstrassPoly k ((t : ℂ) • K))
 
+@[blueprint "lem:satograssmannian-carlemanweierstrass-continuous-weierstrasstail-integrand" (title := "satograssmannian-carlemanweierstrass: continuous_weierstrassTail_integrand")]
 lemma continuous_weierstrassTail_integrand (k : ℕ) (K : A) :
     Continuous (fun t : ℝ =>
       ((-1 : ℂ) ^ (k - 1) * (t : ℂ) ^ (k - 1)) •
@@ -326,6 +342,7 @@ lemma continuous_weierstrassTail_integrand (k : ℕ) (K : A) :
 
 /-- **Theorem 2.2 (Exact `K^k` Factorization):**
 For every `k ≥ 1`, `R_k(K) = B_k(K) * K^k`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-weierstrassremainder-eq-tail-mul-pow" (title := "satograssmannian-carlemanweierstrass: weierstrassRemainder_eq_tail_mul_pow")]
 theorem weierstrassRemainder_eq_tail_mul_pow {k : ℕ} (hk : 1 ≤ k) (K : A) :
     weierstrassRemainder k K = weierstrassTail k K * K ^ k := by
   let mulRk : A →L[ℝ] A :=
@@ -365,6 +382,7 @@ theorem weierstrassRemainder_eq_tail_mul_pow {k : ℕ} (hk : 1 ≤ k) (K : A) :
 /-- **Theorem 2.3 (Universal Sharp Order-`k` Carleman Norm Bound):**
 For every `k ≥ 1` and `K ∈ A` (with `‖1‖ ≤ 1`),
 `‖E_k(K) - 1‖ ≤ (1 / k) * ‖K‖^k * exp(∑_{m=1}^{k-1} ‖K‖^m / m)`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-norm-weierstrassremainder-le" (title := "satograssmannian-carlemanweierstrass: norm_weierstrassRemainder_le")]
 theorem norm_weierstrassRemainder_le (h1 : ‖(1 : A)‖ ≤ 1) {k : ℕ} (hk : 1 ≤ k) (K : A) :
     ‖weierstrassRemainder k K‖ ≤
       (1 / (k : ℝ)) * ‖K‖ ^ k * Real.exp (weierstrassExpBound k ‖K‖) := by
@@ -437,6 +455,7 @@ variable {ι : Type*} {H : Type*}
 
 omit [CompleteSpace H] in
 /-- Left-ideal closure of trace-class operators `ℐ₁ = ℐ₂ · ℐ₂`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-istraceclass-mul-left" (title := "satograssmannian-carlemanweierstrass: isTraceClass_mul_left")]
 lemma isTraceClass_mul_left {e : HilbertBasis ι ℂ H} {T : H →L[ℂ] H}
     (hT : IsTraceClass e T) (C : H →L[ℂ] H) :
     IsTraceClass e (C * T) := by
@@ -446,6 +465,7 @@ lemma isTraceClass_mul_left {e : HilbertBasis ι ℂ H} {T : H →L[ℂ] H}
 /-- **Theorem 2.4 (Schatten-`k` Trace-Class Lifting):**
 Whenever `K^k ∈ ℐ₁` (which holds automatically for any Hilbert–Schmidt `K` when `k ≥ 2`),
 the order-`k` Carleman remainder `E_k(K) - 1` lies in the trace-class ideal `ℐ₁`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-weierstrassremainder-istraceclass" (title := "satograssmannian-carlemanweierstrass: weierstrassRemainder_isTraceClass")]
 theorem weierstrassRemainder_isTraceClass {e : HilbertBasis ι ℂ H} {k : ℕ} (hk : 1 ≤ k)
     {K : H →L[ℂ] H} (hKk : IsTraceClass e (K ^ k)) :
     IsTraceClass e (weierstrassRemainder k K) := by
@@ -456,6 +476,7 @@ theorem weierstrassRemainder_isTraceClass {e : HilbertBasis ι ℂ H} {k : ℕ} 
 For any `k ≥ 1` and any local prime transfer family `K_n ∈ 𝒜_res(H)` obeying
 `‖K_n‖ ≤ C n^(-σ)` with `σ > 1/k`, the regularized sum `∑ (E_k(K_n) - 1)` converges
 unconditionally in operator norm inside `𝒜_res(H)`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-adelicweierstrass-summable-mem-resalg" (title := "satograssmannian-carlemanweierstrass: adelicWeierstrass_summable_mem_resAlg")]
 theorem adelicWeierstrass_summable_mem_resAlg
     (P : PolarizedHilbertSpace ℂ H) (K : ℕ → (H →L[ℂ] H))
     {k : ℕ} (hk : 1 ≤ k) {C σ : ℝ} (hC : 0 ≤ C) (hσ : (1 / (k : ℝ)) < σ)
@@ -524,6 +545,7 @@ theorem adelicWeierstrass_summable_mem_resAlg
 /-- **Corollary 2.6 (Critical-Line Convergence at `k = 3`):**
 Order-3 Weierstrass–Carleman regularized transfers `(1 + K_n) exp(-K_n + K_n²/2) - 1`
 converge unconditionally in operator norm inside `𝒜_res(H)` directly on the critical line `σ = 1/2`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-adelicweierstrass-critical-line-k3" (title := "satograssmannian-carlemanweierstrass: adelicWeierstrass_critical_line_k3")]
 theorem adelicWeierstrass_critical_line_k3
     (P : PolarizedHilbertSpace ℂ H) (K : ℕ → (H →L[ℂ] H))
     {C : ℝ} (hC : 0 ≤ C)
@@ -543,6 +565,7 @@ end OperatorSchattenAndAdelic
 section ComplexInfiniteProducts
 
 /-- **Elementary Log Bound:** For `‖w‖ ≤ 1/2`, `‖Complex.log (1 + w)‖ ≤ 2 ‖w‖`. -/
+@[blueprint "lem:satograssmannian-carlemanweierstrass-norm-log-one-add-le" (title := "satograssmannian-carlemanweierstrass: norm_log_one_add_le")]
 lemma norm_log_one_add_le {w : ℂ} (hw : ‖w‖ ≤ 1 / 2) :
     ‖Complex.log (1 + w)‖ ≤ 2 * ‖w‖ := by
   have hre_ge : ∀ t ∈ Set.uIcc (0 : ℝ) 1, (1 / 2 : ℝ) ≤ (1 + (t : ℂ) * w).re := by
@@ -595,6 +618,7 @@ lemma norm_log_one_add_le {w : ℂ} (hw : ‖w‖ ≤ 1 / 2) :
 /-- **Theorem 3.1 (Absolute Convergence & Explicit Product Formula for `∏ (1 + a_i)`):**
 If `∑ ‖a_i‖ < ∞`, then `∏ (1 + a_i)` converges to `(∏_{i ∈ F} (1 + a_i)) * exp(L)` for a
 finite exceptional set `F`, and vanishes if and only if some factor `1 + a_i = 0`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-hasprod-one-add-of-summable-norm" (title := "satograssmannian-carlemanweierstrass: hasProd_one_add_of_summable_norm")]
 theorem hasProd_one_add_of_summable_norm {ι : Type*} {a : ι → ℂ}
     (ha : Summable (fun i : ι => ‖a i‖)) :
     ∃ (F : Finset ι) (L : ℂ),
@@ -649,6 +673,7 @@ theorem hasProd_one_add_of_summable_norm {ι : Type*} {a : ι → ℂ}
     exact Complex.exp_log (hF_ne i hnotF)
   rw [hexp_tail, ← Finset.prod_union hdisj, ← hsplit]
 
+@[blueprint "the:satograssmannian-carlemanweierstrass-multipliable-one-add-of-summable-norm" (title := "satograssmannian-carlemanweierstrass: multipliable_one_add_of_summable_norm")]
 theorem multipliable_one_add_of_summable_norm {ι : Type*} {a : ι → ℂ}
     (ha : Summable (fun i : ι => ‖a i‖)) :
     Multipliable (fun i : ι => 1 + a i) := by
@@ -657,6 +682,7 @@ theorem multipliable_one_add_of_summable_norm {ι : Type*} {a : ι → ℂ}
 
 /-- **Theorem 3.2 (Non-Vanishing Criterion):** Under `∑ ‖a_i‖ < ∞`,
 `∏' (1 + a_i) ≠ 0 ↔ ∀ i, 1 + a_i ≠ 0`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-tprod-one-add-ne-zero-iff" (title := "satograssmannian-carlemanweierstrass: tprod_one_add_ne_zero_iff")]
 theorem tprod_one_add_ne_zero_iff {ι : Type*} {a : ι → ℂ}
     (ha : Summable (fun i : ι => ‖a i‖)) :
     (∏' i : ι, (1 + a i)) ≠ 0 ↔ ∀ i : ι, 1 + a i ≠ 0 := by
@@ -687,6 +713,7 @@ noncomputable abbrev det2Diag {ι : Type*} (lam : ι → ℂ) : ℂ :=
   detKDiag 2 lam
 
 /-- Diagonal characterization of `IsHilbertSchmidt`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-ishilbertschmidt-of-diagonal" (title := "satograssmannian-carlemanweierstrass: isHilbertSchmidt_of_diagonal")]
 theorem isHilbertSchmidt_of_diagonal {ι : Type*} {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (e : HilbertBasis ι ℂ H) (K : H →L[ℂ] H) (lam : ι → ℂ)
@@ -700,6 +727,7 @@ theorem isHilbertSchmidt_of_diagonal {ι : Type*} {H : Type*}
 
 /-- **Theorem 4.1 (Summability of Scalar Order-`k` Remainders on `ℓ^k`):**
 If `∑ ‖lam_i‖^k < ∞` (`k ≥ 1`), then `∑ ‖E_k(lam_i) - 1‖ < ∞`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-summable-norm-weierstrassremainder-of-lk" (title := "satograssmannian-carlemanweierstrass: summable_norm_weierstrassRemainder_of_lk")]
 theorem summable_norm_weierstrassRemainder_of_lk {ι : Type*} {k : ℕ} (hk : 1 ≤ k)
     {lam : ι → ℂ} (hlam : Summable (fun i : ι => ‖lam i‖ ^ k)) :
     Summable (fun i : ι => ‖weierstrassRemainder k (lam i)‖) := by
@@ -730,6 +758,7 @@ theorem summable_norm_weierstrassRemainder_of_lk {ι : Type*} {k : ℕ} (hk : 1 
 /-- **Theorem 4.2 (Convergence & Non-Vanishing of `det_k(I + diag(lam))`):**
 For any `k ≥ 1` and `lam ∈ ℓ^k(ι, ℂ)`, the infinite product `detKDiag k lam` converges
 and is nonzero iff `-1` is not an eigenvalue (`∀ i, lam i ≠ -1`). -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-multipliable-weierstrassfactor-of-lk" (title := "satograssmannian-carlemanweierstrass: multipliable_weierstrassFactor_of_lk")]
 theorem multipliable_weierstrassFactor_of_lk {ι : Type*} {k : ℕ} (hk : 1 ≤ k)
     {lam : ι → ℂ} (hlam : Summable (fun i : ι => ‖lam i‖ ^ k)) :
     Multipliable (fun i : ι => weierstrassFactor k (lam i)) := by
@@ -739,6 +768,7 @@ theorem multipliable_weierstrassFactor_of_lk {ι : Type*} {k : ℕ} (hk : 1 ≤ 
   rw [heq]
   exact multipliable_one_add_of_summable_norm (summable_norm_weierstrassRemainder_of_lk hk hlam)
 
+@[blueprint "the:satograssmannian-carlemanweierstrass-detkdiag-ne-zero-iff" (title := "satograssmannian-carlemanweierstrass: detKDiag_ne_zero_iff")]
 theorem detKDiag_ne_zero_iff {ι : Type*} {k : ℕ} (hk : 1 ≤ k)
     {lam : ι → ℂ} (hlam : Summable (fun i : ι => ‖lam i‖ ^ k)) :
     detKDiag k lam ≠ 0 ↔ ∀ i : ι, lam i ≠ -1 := by
@@ -767,6 +797,7 @@ noncomputable abbrev det3Diag {ι : Type*} (lam : ι → ℂ) : ℂ :=
 /-- **Theorem 4.2b (Trace-Class `det_1` Multiplicativity on `ℓ¹`):**
 For commuting diagonal trace-class operators `K₁ = diag(lam)` and `K₂ = diag(μ)` (`lam, μ ∈ ℓ¹`),
 `det_1((I + K₁)(I + K₂)) = det_1(I + K₁) * det_1(I + K₂)` with zero trace anomaly. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det1diag-mul" (title := "satograssmannian-carlemanweierstrass: det1Diag_mul")]
 theorem det1Diag_mul {ι : Type*} {lam μ : ι → ℂ}
     (hlam : Summable (fun i : ι => ‖lam i‖))
     (hμ : Summable (fun i : ι => ‖μ i‖)) :
@@ -788,6 +819,7 @@ theorem det1Diag_mul {ι : Type*} {lam μ : ι → ℂ}
   exact hProd.tprod_eq
 
 /-- Rank-1 diagonal trace-class scaling determinant `det_1(I + (c - 1) P_{i₀}) = c`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det1diag-single" (title := "satograssmannian-carlemanweierstrass: det1Diag_single")]
 theorem det1Diag_single {ι : Type*} [DecidableEq ι] (i₀ : ι) (c : ℂ) :
     det1Diag (Function.update (0 : ι → ℂ) i₀ (c - 1)) = c := by
   unfold det1Diag detKDiag
@@ -803,6 +835,7 @@ theorem det1Diag_single {ι : Type*} [DecidableEq ι] (i₀ : ι) (c : ℂ) :
 /-- **Theorem 4.3 (Hilbert–Schmidt `det_2` Multiplicative Trace Anomaly):**
 For commuting diagonal Hilbert–Schmidt operators `K₁ = diag(lam)` and `K₂ = diag(μ)`,
 `det_2((I + K₁)(I + K₂)) = det_2(I + K₁) * det_2(I + K₂) * exp(-Tr(K₁ K₂))`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det2diag-mul-anomaly" (title := "satograssmannian-carlemanweierstrass: det2Diag_mul_anomaly")]
 theorem det2Diag_mul_anomaly {ι : Type*} {lam μ : ι → ℂ}
     (hlam : Summable (fun i : ι => ‖lam i‖ ^ 2))
     (hμ : Summable (fun i : ι => ‖μ i‖ ^ 2)) :
@@ -849,6 +882,7 @@ theorem det2Diag_mul_anomaly {ι : Type*} {lam μ : ι → ℂ}
 /-- **Theorem 4.4 (Euler Prime Product Convergence & Non-Vanishing for `Re(s) > 1/k`):**
 For every `k ≥ 1` and `s ∈ ℂ` with `Re(s) > 1/k`, the Euler prime eigenvalues
 `lam_p(s) = -p^(-s)` lie in `ℓ^k`, so `detKDiag k lam_p` converges absolutely and is nonzero. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-detkdiag-eulerprimes-converges-and-ne-zero" (title := "satograssmannian-carlemanweierstrass: detKDiag_eulerPrimes_converges_and_ne_zero")]
 theorem detKDiag_eulerPrimes_converges_and_ne_zero {k : ℕ} (hk : 1 ≤ k) {s : ℂ}
     (hs : (1 / (k : ℝ)) < s.re) :
     let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))
@@ -888,12 +922,14 @@ theorem detKDiag_eulerPrimes_converges_and_ne_zero {k : ℕ} (hk : 1 ≤ k) {s :
     (detKDiag_ne_zero_iff hk hLk).mpr hNe⟩
 
 /-- **Corollary 4.5 (Explicit `det_2` on `Re(s) > 1/2` and `det_3` on the Critical Line `Re(s) = 1/2`):** -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det2-eulerprimes-re-gt-half" (title := "satograssmannian-carlemanweierstrass: det2_eulerPrimes_re_gt_half")]
 theorem det2_eulerPrimes_re_gt_half {s : ℂ} (hs : (1 / 2 : ℝ) < s.re) :
     let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))
     Multipliable (fun p : Nat.Primes => weierstrassFactor 2 (lam p)) ∧ det2Diag lam ≠ 0 :=
   let h := detKDiag_eulerPrimes_converges_and_ne_zero (k := 2) (by norm_num) (by simpa using hs)
   ⟨h.2.1, h.2.2⟩
 
+@[blueprint "the:satograssmannian-carlemanweierstrass-det3-eulerprimes-critical-line" (title := "satograssmannian-carlemanweierstrass: det3_eulerPrimes_critical_line")]
 theorem det3_eulerPrimes_critical_line (t : ℝ) :
     let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
     let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))
@@ -909,6 +945,7 @@ For commuting diagonal `ℓ³` operators `K₁ = diag(lam)` and `K₂ = diag(μ)
 `det_3((I + K₁)(I + K₂)) = det_3(I + K₁) * det_3(I + K₂) * exp(∑' (lam_i μ_i (lam_i + μ_i + (1/2) lam_i μ_i)))`.
 Unlike `det₂` (which diverges on `Re(s) = 1/2`), this multiplicative anomaly holds directly on
 the critical line `Re(s) = 1/2`. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det3diag-mul-anomaly" (title := "satograssmannian-carlemanweierstrass: det3Diag_mul_anomaly")]
 theorem det3Diag_mul_anomaly {ι : Type*} {lam μ : ι → ℂ}
     (hlam : Summable (fun i : ι => ‖lam i‖ ^ 3))
     (hμ : Summable (fun i : ι => ‖μ i‖ ^ 3)) :
@@ -1015,6 +1052,7 @@ theorem det3Diag_mul_anomaly {ι : Type*} {lam μ : ι → ℂ}
 /-- **Corollary 4.7 (Critical-Line Euler-Prime `det₃` Multiplicative Anomaly):**
 At `s = 1/2 + i t` on the critical line, `lam_p(s) = -p^(-s)` and `μ_p(s) = (1/2) lam_p(s)`
 obey the exact `det₃` multiplicative anomaly without trace divergence. -/
+@[blueprint "the:satograssmannian-carlemanweierstrass-det3-eulerprimes-critical-line-anomaly" (title := "satograssmannian-carlemanweierstrass: det3_eulerPrimes_critical_line_anomaly")]
 theorem det3_eulerPrimes_critical_line_anomaly (t : ℝ) :
     let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
     let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))

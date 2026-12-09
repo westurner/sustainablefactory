@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Tactic
@@ -31,18 +32,21 @@ def continuumDiracShift (qInv N₁ N₂ : ℝ → ℝ) (x : ℝ) : ℝ :=
   qInv x * (N₁ x * deriv N₂ x - N₂ x * deriv N₁ x)
 
 /-- Exact pointwise skew-symmetry `S(N₁, N₂)(x) = -S(N₂, N₁)(x)`. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-continuum-dirac-shift-skew" (title := "quantumgravity-continuumdiracclosure: continuum_dirac_shift_skew")]
 theorem continuum_dirac_shift_skew (qInv N₁ N₂ : ℝ → ℝ) (x : ℝ) :
     continuumDiracShift qInv N₁ N₂ x = -continuumDiracShift qInv N₂ N₁ x := by
   unfold continuumDiracShift
   ring
 
 /-- Global time translations (`N₁ = c₁`, `N₂ = c₂` spatially constant) commute identically. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-continuum-dirac-constant-lapse-commutes" (title := "quantumgravity-continuumdiracclosure: continuum_dirac_constant_lapse_commutes")]
 theorem continuum_dirac_constant_lapse_commutes (qInv : ℝ → ℝ) (c₁ c₂ x : ℝ) :
     continuumDiracShift qInv (fun _ => c₁) (fun _ => c₂) x = 0 := by
   unfold continuumDiracShift
   simp [deriv_const]
 
 /-- Exact additivity in the first lapse argument for differentiable lapses. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-continuum-dirac-shift-add-left" (title := "quantumgravity-continuumdiracclosure: continuum_dirac_shift_add_left")]
 theorem continuum_dirac_shift_add_left (qInv N₁a N₁b N₂ : ℝ → ℝ) (x : ℝ)
     (ha : DifferentiableAt ℝ N₁a x) (hb : DifferentiableAt ℝ N₁b x) :
     continuumDiracShift qInv (fun y => N₁a y + N₁b y) N₂ x =
@@ -54,6 +58,7 @@ theorem continuum_dirac_shift_add_left (qInv N₁a N₁b N₂ : ℝ → ℝ) (x 
 /-- **Continuum SD/ASD Quantum `[H(N₁), H(N₂)]` Anomaly Cancellation:**
 If `[H(N₁), H(N₂)] = D_tot + (A_SD - A_ASD)` and parity equates `A_SD = A_ASD`,
 then the quantum commutator equals `D_tot` identically and annihilates `ker D_tot`. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-continuum-quantum-dirac-sd-asd-closure" (title := "quantumgravity-continuumdiracclosure: continuum_quantum_dirac_sd_asd_closure")]
 theorem continuum_quantum_dirac_sd_asd_closure
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     (commH D_tot A_SD A_ASD : V →ₗ[ℂ] V)
@@ -68,6 +73,7 @@ theorem continuum_quantum_dirac_sd_asd_closure
 For any three `C²` vector-field 2-jets `(X, dX, d2X)`, `(Y, dY, d2Y)`, `(Z, dZ, d2Z)`
 with Lie bracket `[f, g] = f dg - g df` and derivative `d[f, g] = f d2g - g d2f`,
 `[X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0` holds identically. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-diffeo-lie-bracket-jacobi" (title := "quantumgravity-continuumdiracclosure: diffeo_lie_bracket_jacobi")]
 theorem diffeo_lie_bracket_jacobi
     (X dX d2X Y dY d2Y Z dZ d2Z : ℝ) :
     (X * (Y * d2Z - Z * d2Y) - (Y * dZ - Z * dY) * dX) +

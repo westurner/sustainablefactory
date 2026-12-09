@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Algebra.Lie.Basic
@@ -29,6 +30,7 @@ def IsHS (eE : HilbertBasis ι₁ ℂ E) (T : E →L[ℂ] F) : Prop :=
 
 omit [CompleteSpace E] in
 /-- Parseval norm-square identity derived directly from `HilbertBasis.hasSum_inner_mul_inner`. -/
+@[blueprint "lem:satograssmannian-schwingercocycle-hassum-norm-inner-sq" (title := "satograssmannian-schwingercocycle: hasSum_norm_inner_sq")]
 lemma hasSum_norm_inner_sq (e : HilbertBasis ι₁ ℂ E) (x : E) :
     HasSum (fun i : ι₁ => ‖⟪e i, x⟫_ℂ‖ ^ 2) (‖x‖ ^ 2) := by
   have h := (e.hasSum_inner_mul_inner x x).map Complex.reAddGroupHom Complex.continuous_re
@@ -45,15 +47,18 @@ lemma hasSum_norm_inner_sq (e : HilbertBasis ι₁ ℂ E) (x : E) :
   rwa [hL, hR] at h
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-zero" (title := "satograssmannian-schwingercocycle: IsHS.zero")]
 lemma IsHS.zero (eE : HilbertBasis ι₁ ℂ E) : IsHS eE (0 : E →L[ℂ] F) := by
   unfold IsHS; simp
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-neg" (title := "satograssmannian-schwingercocycle: IsHS.neg")]
 lemma IsHS.neg {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F} (hT : IsHS eE T) :
     IsHS eE (-T) := by
   unfold IsHS at hT ⊢; simpa using hT
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-add" (title := "satograssmannian-schwingercocycle: IsHS.add")]
 lemma IsHS.add {eE : HilbertBasis ι₁ ℂ E} {S T : E →L[ℂ] F}
     (hS : IsHS eE S) (hT : IsHS eE T) : IsHS eE (S + T) := by
   refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun i => ?_)
@@ -62,11 +67,13 @@ lemma IsHS.add {eE : HilbertBasis ι₁ ℂ E} {S T : E →L[ℂ] F}
   nlinarith [sq_nonneg (‖S (eE i)‖ - ‖T (eE i)‖), norm_nonneg ((S + T) (eE i))]
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-sub" (title := "satograssmannian-schwingercocycle: IsHS.sub")]
 lemma IsHS.sub {eE : HilbertBasis ι₁ ℂ E} {S T : E →L[ℂ] F}
     (hS : IsHS eE S) (hT : IsHS eE T) : IsHS eE (S - T) := by
   rw [sub_eq_add_neg]; exact hS.add hT.neg
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-smul" (title := "satograssmannian-schwingercocycle: IsHS.smul")]
 lemma IsHS.smul {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F} (c : ℂ) (hT : IsHS eE T) :
     IsHS eE (c • T) := by
   refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun i => ?_)
@@ -75,6 +82,7 @@ lemma IsHS.smul {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F} (c : ℂ) (h
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace G] in
 /-- Left-ideal closure of `IsHS` under bounded composition. -/
+@[blueprint "lem:satograssmannian-schwingercocycle-ishs-comp-left" (title := "satograssmannian-schwingercocycle: IsHS.comp_left")]
 lemma IsHS.comp_left {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F}
     (hT : IsHS eE T) (A : F →L[ℂ] G) : IsHS eE (A.comp T) := by
   refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun i => ?_)
@@ -84,6 +92,7 @@ lemma IsHS.comp_left {eE : HilbertBasis ι₁ ℂ E} {T : E →L[ℂ] F}
     _ = ‖A‖ ^ 2 * ‖T (eE i)‖ ^ 2 := mul_pow _ _ 2
 
 /-- **Adjoint Symmetry of Hilbert–Schmidt Operators:** `T ∈ ℐ₂ ⟹ T† ∈ ℐ₂`. -/
+@[blueprint "the:satograssmannian-schwingercocycle-ishs-adjoint" (title := "satograssmannian-schwingercocycle: IsHS.adjoint")]
 theorem IsHS.adjoint {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {T : E →L[ℂ] F} (hT : IsHS eE T) :
     IsHS eF (ContinuousLinearMap.adjoint T) := by
@@ -104,6 +113,7 @@ theorem IsHS.adjoint {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ �
   rw [ContinuousLinearMap.adjoint_inner_right, ← inner_conj_symm (T (eE i)) (eF j), RCLike.norm_conj]
 
 /-- Right-ideal closure of `IsHS` under bounded composition via adjoint symmetry. -/
+@[blueprint "the:satograssmannian-schwingercocycle-ishs-comp-right" (title := "satograssmannian-schwingercocycle: IsHS.comp_right")]
 theorem IsHS.comp_right {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {T : E →L[ℂ] F} (hT : IsHS eE T) (B : E →L[ℂ] E) :
     IsHS eE (T.comp B) := by
@@ -121,6 +131,7 @@ noncomputable def hsPairTrace (eE : HilbertBasis ι₁ ℂ E) (X : F →L[ℂ] E
   ∑' i : ι₁, ⟪eE i, X (Y (eE i))⟫_ℂ
 
 /-- Absolute summability of the diagonal trace series for any pair of Hilbert–Schmidt operators. -/
+@[blueprint "lem:satograssmannian-schwingercocycle-summable-hspairtrace" (title := "satograssmannian-schwingercocycle: summable_hsPairTrace")]
 lemma summable_hsPairTrace {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X : F →L[ℂ] E} {Y : E →L[ℂ] F} (hX : IsHS eF X) (hY : IsHS eE Y) :
     Summable (fun i : ι₁ => ⟪eE i, X (Y (eE i))⟫_ℂ) := by
@@ -131,6 +142,7 @@ lemma summable_hsPairTrace {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι
   nlinarith [sq_nonneg (‖ContinuousLinearMap.adjoint X (eE i)‖ - ‖Y (eE i)‖)]
 
 /-- **Theorem 1.1 (Trace Cyclicity `Tr_E(X ∘ Y) = Tr_F(Y ∘ X)`):** -/
+@[blueprint "the:satograssmannian-schwingercocycle-hspairtrace-cyclicity" (title := "satograssmannian-schwingercocycle: hsPairTrace_cyclicity")]
 theorem hsPairTrace_cyclicity {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X : F →L[ℂ] E} {Y : E →L[ℂ] F} (hX : IsHS eF X) (hY : IsHS eE Y) :
     hsPairTrace eE X Y = hsPairTrace eF Y X := by
@@ -181,6 +193,7 @@ theorem hsPairTrace_cyclicity {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis
 
 /-- **Corollary (Diagonal Trace Commutation):** `Tr_E((D ∘ X) ∘ Y) = Tr_E(X ∘ (Y ∘ D))`
 for bounded `D : E →L E` and Hilbert–Schmidt `X, Y`. -/
+@[blueprint "the:satograssmannian-schwingercocycle-hspairtrace-mul-diag" (title := "satograssmannian-schwingercocycle: hsPairTrace_mul_diag")]
 theorem hsPairTrace_mul_diag {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     (D : E →L[ℂ] E) {X : F →L[ℂ] E} {Y : E →L[ℂ] F} (hX : IsHS eF X) (hY : IsHS eE Y) :
     hsPairTrace eE (D.comp X) Y = hsPairTrace eE X (Y.comp D) := by
@@ -188,6 +201,7 @@ theorem hsPairTrace_mul_diag {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis 
       hsPairTrace_cyclicity hX (hY.comp_right (eF := eF) D)]
   rfl
 
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-add-left" (title := "satograssmannian-schwingercocycle: hsPairTrace_add_left")]
 lemma hsPairTrace_add_left {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X₁ X₂ : F →L[ℂ] E} {Y : E →L[ℂ] F} (hX₁ : IsHS eF X₁) (hX₂ : IsHS eF X₂) (hY : IsHS eE Y) :
     hsPairTrace eE (X₁ + X₂) Y = hsPairTrace eE X₁ Y + hsPairTrace eE X₂ Y := by
@@ -197,6 +211,7 @@ lemma hsPairTrace_add_left {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι
     funext i; simp [inner_add_right]
   rw [hfun, (summable_hsPairTrace hX₁ hY).tsum_add (summable_hsPairTrace hX₂ hY)]
 
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-add-right" (title := "satograssmannian-schwingercocycle: hsPairTrace_add_right")]
 lemma hsPairTrace_add_right {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X : F →L[ℂ] E} {Y₁ Y₂ : E →L[ℂ] F} (hX : IsHS eF X) (hY₁ : IsHS eE Y₁) (hY₂ : IsHS eE Y₂) :
     hsPairTrace eE X (Y₁ + Y₂) = hsPairTrace eE X Y₁ + hsPairTrace eE X Y₂ := by
@@ -207,31 +222,37 @@ lemma hsPairTrace_add_right {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis �
   rw [hfun, (summable_hsPairTrace hX hY₁).tsum_add (summable_hsPairTrace hX hY₂)]
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-neg-left" (title := "satograssmannian-schwingercocycle: hsPairTrace_neg_left")]
 lemma hsPairTrace_neg_left (eE : HilbertBasis ι₁ ℂ E) (X : F →L[ℂ] E) (Y : E →L[ℂ] F) :
     hsPairTrace eE (-X) Y = -hsPairTrace eE X Y := by
   unfold hsPairTrace; simp [inner_neg_right, tsum_neg]
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-neg-right" (title := "satograssmannian-schwingercocycle: hsPairTrace_neg_right")]
 lemma hsPairTrace_neg_right (eE : HilbertBasis ι₁ ℂ E) (X : F →L[ℂ] E) (Y : E →L[ℂ] F) :
     hsPairTrace eE X (-Y) = -hsPairTrace eE X Y := by
   unfold hsPairTrace; simp [map_neg, inner_neg_right, tsum_neg]
 
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-sub-left" (title := "satograssmannian-schwingercocycle: hsPairTrace_sub_left")]
 lemma hsPairTrace_sub_left {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X₁ X₂ : F →L[ℂ] E} {Y : E →L[ℂ] F} (hX₁ : IsHS eF X₁) (hX₂ : IsHS eF X₂) (hY : IsHS eE Y) :
     hsPairTrace eE (X₁ - X₂) Y = hsPairTrace eE X₁ Y - hsPairTrace eE X₂ Y := by
   rw [sub_eq_add_neg, hsPairTrace_add_left hX₁ hX₂.neg hY, hsPairTrace_neg_left, sub_eq_add_neg]
 
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-sub-right" (title := "satograssmannian-schwingercocycle: hsPairTrace_sub_right")]
 lemma hsPairTrace_sub_right {eE : HilbertBasis ι₁ ℂ E} {eF : HilbertBasis ι₂ ℂ F}
     {X : F →L[ℂ] E} {Y₁ Y₂ : E →L[ℂ] F} (hX : IsHS eF X) (hY₁ : IsHS eE Y₁) (hY₂ : IsHS eE Y₂) :
     hsPairTrace eE X (Y₁ - Y₂) = hsPairTrace eE X Y₁ - hsPairTrace eE X Y₂ := by
   rw [sub_eq_add_neg, hsPairTrace_add_right hX hY₁ hY₂.neg, hsPairTrace_neg_right, sub_eq_add_neg]
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-smul-left" (title := "satograssmannian-schwingercocycle: hsPairTrace_smul_left")]
 lemma hsPairTrace_smul_left (eE : HilbertBasis ι₁ ℂ E) (c : ℂ) (X : F →L[ℂ] E) (Y : E →L[ℂ] F) :
     hsPairTrace eE (c • X) Y = c * hsPairTrace eE X Y := by
   unfold hsPairTrace; simp [inner_smul_right, tsum_mul_left]
 
 omit [CompleteSpace E] [CompleteSpace F] in
+@[blueprint "lem:satograssmannian-schwingercocycle-hspairtrace-smul-right" (title := "satograssmannian-schwingercocycle: hsPairTrace_smul_right")]
 lemma hsPairTrace_smul_right (eE : HilbertBasis ι₁ ℂ E) (c : ℂ) (X : F →L[ℂ] E) (Y : E →L[ℂ] F) :
     hsPairTrace eE X (c • Y) = c * hsPairTrace eE X Y := by
   unfold hsPairTrace; simp [map_smul, inner_smul_right, tsum_mul_left]
@@ -245,6 +266,7 @@ section RestrictedGL2AndCocycle
 variable {ιP ιM : Type*} {H : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
+@[blueprint "lem:satograssmannian-schwingercocycle-blockpm-comp" (title := "satograssmannian-schwingercocycle: blockPM_comp")]
 lemma blockPM_comp (P : PolarizedHilbertSpace ℂ H) (A B : H →L[ℂ] H) :
     blockPM P (A.comp B) =
       (blockPP P A).comp (blockPM P B) + (blockPM P A).comp (blockMM P B) := by
@@ -257,6 +279,7 @@ lemma blockPM_comp (P : PolarizedHilbertSpace ℂ H) (A B : H →L[ℂ] H) :
   conv_lhs => rw [hBy, map_add, map_add]
   rfl
 
+@[blueprint "lem:satograssmannian-schwingercocycle-blockmp-comp" (title := "satograssmannian-schwingercocycle: blockMP_comp")]
 lemma blockMP_comp (P : PolarizedHilbertSpace ℂ H) (A B : H →L[ℂ] H) :
     blockMP P (A.comp B) =
       (blockMP P A).comp (blockPP P B) + (blockMM P A).comp (blockMP P B) := by
@@ -315,6 +338,7 @@ noncomputable def polarizedBasis (P : PolarizedHilbertSpace ℂ H)
   exact HilbertBasis.mk hortho hdense
 
 /-- `[J, A]` is Hilbert–Schmidt iff both off-diagonal blocks `A₊₋` and `A₋₊` are Hilbert–Schmidt. -/
+@[blueprint "the:satograssmannian-schwingercocycle-ishs-commutator-j-iff" (title := "satograssmannian-schwingercocycle: isHS_commutator_J_iff")]
 theorem isHS_commutator_J_iff (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus) (A : H →L[ℂ] H) :
     IsHS (polarizedBasis P eP eM) ((polarizationJ P).comp A - A.comp (polarizationJ P)) ↔
@@ -470,11 +494,13 @@ noncomputable def schwingerCocycle (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (A B : H →L[ℂ] H) : ℂ :=
   hsPairTrace eP (blockPM P A) (blockMP P B) - hsPairTrace eP (blockPM P B) (blockMP P A)
 
+@[blueprint "the:satograssmannian-schwingercocycle-schwingercocycle-self" (title := "satograssmannian-schwingercocycle: schwingerCocycle_self")]
 theorem schwingerCocycle_self (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (A : H →L[ℂ] H) :
     schwingerCocycle P eP A A = 0 :=
   sub_self _
 
+@[blueprint "the:satograssmannian-schwingercocycle-schwingercocycle-antisymm" (title := "satograssmannian-schwingercocycle: schwingerCocycle_antisymm")]
 theorem schwingerCocycle_antisymm (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (A B : H →L[ℂ] H) :
     schwingerCocycle P eP B A = -schwingerCocycle P eP A B := by
@@ -482,6 +508,7 @@ theorem schwingerCocycle_antisymm (P : PolarizedHilbertSpace ℂ H)
 
 /-- **Theorem 1.3 (Chevalley–Eilenberg 2-Cocycle / Jacobi Identity for `ω`):**
 For all `A, B, C ∈ gl_(2)(H)`, `ω([A, B], C) + ω([B, C], A) + ω([C, A], B) = 0`. -/
+@[blueprint "the:satograssmannian-schwingercocycle-schwingercocycle-jacobi" (title := "satograssmannian-schwingercocycle: schwingerCocycle_jacobi")]
 theorem schwingerCocycle_jacobi (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     {A B C : H →L[ℂ] H}
@@ -564,6 +591,7 @@ noncomputable def centralBracket (P : PolarizedHilbertSpace ℂ H)
    schwingerCocycle P eP X.op.1 Y.op.1⟩
 
 /-- The central extension bracket satisfies the Jacobi identity unconditionally. -/
+@[blueprint "the:satograssmannian-schwingercocycle-centralbracket-jacobi" (title := "satograssmannian-schwingercocycle: centralBracket_jacobi")]
 theorem centralBracket_jacobi (P : PolarizedHilbertSpace ℂ H)
     (eP : HilbertBasis ιP ℂ P.HPlus) (eM : HilbertBasis ιM ℂ P.HMinus)
     (X Y Z : CentralExtElem P eP eM) :
@@ -631,6 +659,7 @@ noncomputable def hardyPlusBasis : HilbertBasis ℕ ℂ hardyPolarization.HPlus 
   exact HilbertBasis.mk hortho hdense
 
 /-- Orthogonal projection onto `H₋` preserves all negative Fourier coefficients `n < 0`. -/
+@[blueprint "lem:satograssmannian-schwingercocycle-repr-projminus-of-neg" (title := "satograssmannian-schwingercocycle: repr_projMinus_of_neg")]
 lemma repr_projMinus_of_neg (x : HCircle) {n : ℤ} (hn : n < 0) :
     eBasis.repr (hardyMinus.orthogonalProjectionOnto x : HCircle) n = eBasis.repr x n := by
   have hmem : eBasis n ∈ hardyMinus := by
@@ -650,6 +679,7 @@ lemma repr_projMinus_of_neg (x : HCircle) {n : ℤ} (hn : n < 0) :
 /-- **Theorem 1.4 (Non-Triviality of the Schwinger 2-Cocycle on `L²(S¹)`):**
 Although `M_{z⁻¹}` and `M_z` commute in `B(L²(S¹))`, `ω(M_{z⁻¹}, M_z) = -1 ≠ 0`,
 producing the canonical Heisenberg central term `[Ŝ⁻¹, Ŝ] = -c`. -/
+@[blueprint "the:satograssmannian-schwingercocycle-schwingercocycle-shiftinv-shift" (title := "satograssmannian-schwingercocycle: schwingerCocycle_shiftInv_shift")]
 theorem schwingerCocycle_shiftInv_shift :
     schwingerCocycle hardyPolarization hardyPlusBasis
       (shiftCLE.symm : HCircle →L[ℂ] HCircle) (shiftCLE : HCircle →L[ℂ] HCircle) = -1 := by
@@ -697,6 +727,7 @@ multiplicative group 2-cocycle identity `Φ(lam, μ) Φ(lam ⋆ μ, ν) = Φ(lam
 noncomputable def det2TorusCocycle {ι : Type*} (lam μ : ι → ℂ) : ℂ :=
   Complex.exp (-∑' i : ι, lam i * μ i)
 
+@[blueprint "the:satograssmannian-schwingercocycle-det2toruscocycle-iscocycle" (title := "satograssmannian-schwingercocycle: det2TorusCocycle_isCocycle")]
 theorem det2TorusCocycle_isCocycle {ι : Type*} {lam μ ν : ι → ℂ}
     (hlam : Summable (fun i : ι => ‖lam i‖ ^ 2))
     (hμ : Summable (fun i : ι => ‖μ i‖ ^ 2))

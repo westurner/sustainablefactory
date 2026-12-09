@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
@@ -21,6 +22,7 @@ structure Calibration where
   errorBound : |measured - expected| ≤ tolerance
 
 /-- The calibration error is bounded by the recorded tolerance. -/
+@[blueprint "lem:fabrication-calibration-error-le-tolerance" (title := "fabrication: Calibration.error_le_tolerance")]
 lemma Calibration.error_le_tolerance (calibration : Calibration) :
     |calibration.measured - calibration.expected| ≤ calibration.tolerance :=
   calibration.errorBound
@@ -32,6 +34,7 @@ structure ThermalBudget where
   safe : peakTemperature ≤ limitTemperature
 
 /-- A recorded thermal budget is safe by its explicit bound. -/
+@[blueprint "lem:fabrication-thermalbudget-peak-le-limit" (title := "fabrication: ThermalBudget.peak_le_limit")]
 lemma ThermalBudget.peak_le_limit (budget : ThermalBudget) :
     budget.peakTemperature ≤ budget.limitTemperature :=
   budget.safe
@@ -45,12 +48,14 @@ def HeightMap.WithinBounds (map : HeightMap width height) (lower upper : ℝ) : 
   ∀ x y, lower ≤ map.elevation x y ∧ map.elevation x y ≤ upper
 
 /-- A bounded height map has the advertised lower bound at every pixel. -/
+@[blueprint "lem:fabrication-heightmap-lower-bound" (title := "fabrication: HeightMap.lower_bound")]
 lemma HeightMap.lower_bound {map : HeightMap width height} {lower upper : ℝ}
     (bounds : map.WithinBounds lower upper) (x : Fin width) (y : Fin height) :
   lower ≤ map.elevation x y :=
   (bounds x y).1
 
 /-- A bounded height map has the advertised upper bound at every pixel. -/
+@[blueprint "lem:fabrication-heightmap-upper-bound" (title := "fabrication: HeightMap.upper_bound")]
 lemma HeightMap.upper_bound {map : HeightMap width height} {lower upper : ℝ}
     (bounds : map.WithinBounds lower upper) (x : Fin width) (y : Fin height) :
   map.elevation x y ≤ upper :=

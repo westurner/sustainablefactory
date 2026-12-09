@@ -16,6 +16,7 @@ Based on the principle that erasing information entangled with an observer (nega
 
 -/
 
+import Architect
 import Mathlib.Basic.Real.Basic
 
 namespace Signals.QuantumCooling
@@ -39,6 +40,7 @@ structure NegativeEntropyCoolingContract where
     sys.heat_transfer = sys.conditional_entropy * ((138 : ℝ) / 10 ^ 25) * temperature
 
 /-- Theorem: Erasing entangled states guarantees system refrigeration (heat extraction). -/
+@[blueprint "the:quantumcooling-quantum-cooling-guaranteed" (title := "quantumcooling: quantum_cooling_guaranteed")]
 theorem quantum_cooling_guaranteed (contract : NegativeEntropyCoolingContract) :
   contract.sys.heat_transfer < 0 := by
   rw [contract.h_landauer_work]

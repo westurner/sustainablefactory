@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Dimension.Finrank
@@ -28,10 +29,12 @@ noncomputable def windowEmbed : C4 →L[ℂ] HCircle :=
 noncomputable def windowEval : HCircle →L[ℂ] C4 :=
   ContinuousLinearMap.pi fun j : Fin 4 => innerSL ℂ (eBasis ((j : ℤ) - 2))
 
+@[blueprint "lem:satograssmannian-gr24truncation-windoweval-apply" (title := "satograssmannian-gr24truncation: windowEval_apply")]
 lemma windowEval_apply (f : HCircle) (j : Fin 4) :
     windowEval f j = eBasis.repr f ((j : ℤ) - 2) := by
   simp [windowEval, HilbertBasis.repr_apply_apply]
 
+@[blueprint "lem:satograssmannian-gr24truncation-repr-windowembed-window" (title := "satograssmannian-gr24truncation: repr_windowEmbed_window")]
 lemma repr_windowEmbed_window (u : C4) (j : Fin 4) :
     eBasis.repr (windowEmbed u) ((j : ℤ) - 2) = u j := by
   simp only [windowEmbed, sum_apply, ContinuousLinearMap.smulRight_apply,
@@ -45,6 +48,7 @@ lemma repr_windowEmbed_window (u : C4) (j : Fin 4) :
     simp [hne]
   · intro h; exact absurd (Finset.mem_univ j) h
 
+@[blueprint "lem:satograssmannian-gr24truncation-repr-windowembed-of-lt" (title := "satograssmannian-gr24truncation: repr_windowEmbed_of_lt")]
 lemma repr_windowEmbed_of_lt (u : C4) {n : ℤ} (hn : n < -2) :
     eBasis.repr (windowEmbed u) n = 0 := by
   simp only [windowEmbed, sum_apply, ContinuousLinearMap.smulRight_apply,
@@ -54,6 +58,7 @@ lemma repr_windowEmbed_of_lt (u : C4) {n : ℤ} (hn : n < -2) :
   have hne : n ≠ (k : ℤ) - 2 := by omega
   simp [hne]
 
+@[blueprint "lem:satograssmannian-gr24truncation-repr-windowembed-of-ge" (title := "satograssmannian-gr24truncation: repr_windowEmbed_of_ge")]
 lemma repr_windowEmbed_of_ge (u : C4) {n : ℤ} (hn : 2 ≤ n) :
     eBasis.repr (windowEmbed u) n = 0 := by
   simp only [windowEmbed, sum_apply, ContinuousLinearMap.smulRight_apply,
@@ -64,11 +69,13 @@ lemma repr_windowEmbed_of_ge (u : C4) {n : ℤ} (hn : 2 ≤ n) :
   have hne : n ≠ (k : ℤ) - 2 := by omega
   simp [hne]
 
+@[blueprint "lem:satograssmannian-gr24truncation-windoweval-windowembed" (title := "satograssmannian-gr24truncation: windowEval_windowEmbed")]
 lemma windowEval_windowEmbed (u : C4) : windowEval (windowEmbed u) = u := by
   ext j
   rw [windowEval_apply, repr_windowEmbed_window]
 
 /-- Orthogonal projection onto `H₋` preserves all strictly negative Fourier modes. -/
+@[blueprint "lem:satograssmannian-gr24truncation-repr-projminus-of-neg" (title := "satograssmannian-gr24truncation: repr_projMinus_of_neg")]
 lemma repr_projMinus_of_neg (x : HCircle) {n : ℤ} (hn : n < 0) :
     eBasis.repr (hardyMinus.orthogonalProjectionOnto x : HCircle) n = eBasis.repr x n := by
   rw [HilbertBasis.repr_apply_apply, HilbertBasis.repr_apply_apply]
@@ -103,6 +110,7 @@ noncomputable def truncSubspace (U : Submodule ℂ C4) : Submodule ℂ HCircle w
     ⟨fun n hn => by simp [ha n hn], by rw [map_smul]; exact U.smul_mem c hb⟩
 
 /-- Explicit direct-sum identification `Ψ(U) = H_{≥ 2} ⊔ ι₄(U)`. -/
+@[blueprint "the:satograssmannian-gr24truncation-truncsubspace-eq-sup" (title := "satograssmannian-gr24truncation: truncSubspace_eq_sup")]
 theorem truncSubspace_eq_sup (U : Submodule ℂ C4) :
     truncSubspace U = hardyGe2 ⊔ U.map windowEmbed.toLinearMap := by
   apply le_antisymm
@@ -134,6 +142,7 @@ theorem truncSubspace_eq_sup (U : Submodule ℂ C4) :
         change windowEval (windowEmbed u) ∈ U
         rwa [windowEval_windowEmbed]⟩
 
+@[blueprint "lem:satograssmannian-gr24truncation-truncsubspace-isclosed" (title := "satograssmannian-gr24truncation: truncSubspace_isClosed")]
 lemma truncSubspace_isClosed (U : Submodule ℂ C4) :
     IsClosed (truncSubspace U : Set HCircle) := by
   have heq : (truncSubspace U : Set HCircle) =
@@ -149,6 +158,7 @@ lemma truncSubspace_isClosed (U : Submodule ℂ C4) :
     isClosed_singleton.preimage (innerSL ℂ (eBasis n)).continuous).inter ?_
   exact (Submodule.closed_of_finiteDimensional U).preimage windowEval.continuous
 
+@[blueprint "lem:satograssmannian-gr24truncation-projminus-truncsubspace-iscompact" (title := "satograssmannian-gr24truncation: projMinus_truncSubspace_isCompact")]
 lemma projMinus_truncSubspace_isCompact (U : Submodule ℂ C4) :
     IsCompactOperator (projMinus hardyPolarization (truncSubspace U)) := by
   have he_m2 : eBasis (-2) ∈ hardyMinus := by
@@ -379,6 +389,7 @@ noncomputable def truncEmbed (U : Gr24) : SatoGr hardyPolarization :=
       projMinus_truncSubspace_isCompact U.1⟩⟩
 
 /-- **Theorem 2 (Injectivity):** `truncEmbed : Gr_ℂ(2, 4) ↪ Gr_res(L²(S¹))` is injective. -/
+@[blueprint "the:satograssmannian-gr24truncation-truncembed-injective" (title := "satograssmannian-gr24truncation: truncEmbed_injective")]
 theorem truncEmbed_injective : Function.Injective truncEmbed := by
   intro U₁ U₂ hEq
   have hSub : truncSubspace U₁.1 = truncSubspace U₂.1 := congrArg Subtype.val hEq
@@ -396,6 +407,7 @@ theorem truncEmbed_injective : Function.Injective truncEmbed := by
 
 /-- **Theorem 3 (Virtual Dimension Zero):** Every truncated 2-plane lies in the
 neutral charge sector `vdim(Ψ(U)) = 0`. -/
+@[blueprint "the:satograssmannian-gr24truncation-virtualdim-truncembed" (title := "satograssmannian-gr24truncation: virtualDim_truncEmbed")]
 theorem virtualDim_truncEmbed (U : Gr24) :
     virtualDim (truncEmbed U) = 0 := by
   unfold virtualDim fredholmIndex truncEmbed
@@ -415,11 +427,13 @@ theorem virtualDim_truncEmbed (U : Gr24) :
 def pluckerCoord (v w : C4) (i j : Fin 4) : ℂ :=
   v i * w j - v j * w i
 
+@[blueprint "the:satograssmannian-gr24truncation-pluckercoord-antisymm" (title := "satograssmannian-gr24truncation: pluckerCoord_antisymm")]
 theorem pluckerCoord_antisymm (v w : C4) (i j : Fin 4) :
     pluckerCoord v w j i = -pluckerCoord v w i j := by
   unfold pluckerCoord; ring
 
 /-- `GL₂(ℂ)`-equivariance: changing basis scales all Plücker coordinates by `det A`. -/
+@[blueprint "the:satograssmannian-gr24truncation-pluckercoord-gl2-change" (title := "satograssmannian-gr24truncation: pluckerCoord_gl2_change")]
 theorem pluckerCoord_gl2_change (v w : C4) (a b c d : ℂ) (i j : Fin 4) :
     pluckerCoord (a • v + b • w) (c • v + d • w) i j =
       (a * d - b * c) * pluckerCoord v w i j := by
@@ -428,6 +442,7 @@ theorem pluckerCoord_gl2_change (v w : C4) (a b c d : ℂ) (i j : Fin 4) :
 
 /-- **Theorem 4 (Klein Quadric `𝒬₄` Plücker Relation):**
 Every 2-plane frame satisfies `p₀₁ p₂₃ - p₀₂ p₁₃ + p₀₃ p₁₂ = 0`. -/
+@[blueprint "the:satograssmannian-gr24truncation-kleinquadric-relation" (title := "satograssmannian-gr24truncation: kleinQuadric_relation")]
 theorem kleinQuadric_relation (v w : C4) :
     pluckerCoord v w 0 1 * pluckerCoord v w 2 3 -
     pluckerCoord v w 0 2 * pluckerCoord v w 1 3 +
@@ -438,6 +453,7 @@ theorem kleinQuadric_relation (v w : C4) :
 /-- **Theorem 5 (Big-Cell Criterion):** For a 2-plane `U = span {v, w}`,
 `Ψ(U)` lies in the Sato big cell (`ker p₊ = ⊥`, so `p₊` is an isomorphism)
 if and only if the top Plücker minor `p₂₃(v, w) ≠ 0`. -/
+@[blueprint "the:satograssmannian-gr24truncation-ker-projplus-eq-bot-iff-plucker23-ne-zero" (title := "satograssmannian-gr24truncation: ker_projPlus_eq_bot_iff_plucker23_ne_zero")]
 theorem ker_projPlus_eq_bot_iff_plucker23_ne_zero (U : Gr24) (v w : C4)
     (hspan : U.1 = Submodule.span ℂ ({v, w} : Set C4))
     (hli : LinearIndependent ℂ ![v, w]) :
@@ -513,6 +529,7 @@ theorem ker_projPlus_eq_bot_iff_plucker23_ne_zero (U : Gr24) (v w : C4)
 `U ∈ Gr_ℂ(2, 4)` with basis `v = (p₀₃/p₂₃, p₁₃/p₂₃, 1, 0)` and
 `w = (-p₀₂/p₂₃, -p₁₂/p₂₃, 0, 1)` realizing the exact projective Plücker coordinates
 (scaled by `p₂₃⁻¹`). -/
+@[blueprint "the:satograssmannian-gr24truncation-kleinquadric-reconstruct-bigcell" (title := "satograssmannian-gr24truncation: kleinQuadric_reconstruct_bigCell")]
 theorem kleinQuadric_reconstruct_bigCell (p01 p02 p03 p12 p13 p23 : ℂ)
     (hQ : p01 * p23 - p02 * p13 + p03 * p12 = 0) (hp23 : p23 ≠ 0) :
     let v : C4 := ![p03 / p23, p13 / p23, 1, 0]

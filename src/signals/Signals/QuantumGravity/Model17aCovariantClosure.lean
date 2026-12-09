@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -41,11 +42,13 @@ noncomputable def nonlocalExpFormFactor (γ : ℝ) (z : ℂ) : ℂ :=
 /-- **Zero Extra Finite Poles (Ostrogradsky Ghost Freedom):**
 `F(z) = exp(γ z)` never vanishes on `ℂ`, so `1 / (k² F(k²/M_*²))` introduces zero
 additional finite poles beyond the massless graviton at `k² = 0`. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-no-extra-poles" (title := "quantumgravity-model17acovariantclosure: entire_exp_formFactor_no_extra_poles")]
 theorem entire_exp_formFactor_no_extra_poles (γ : ℝ) (z : ℂ) :
     nonlocalExpFormFactor γ z ≠ 0 :=
   Complex.exp_ne_zero _
 
 /-- **Exact Massless Spin-2 IR Residue:** `F(0) = 1`, preserving exact IR GR / Donoghue EFT. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-unit-graviton-residue" (title := "quantumgravity-model17acovariantclosure: entire_exp_formFactor_unit_graviton_residue")]
 theorem entire_exp_formFactor_unit_graviton_residue (γ : ℝ) :
     nonlocalExpFormFactor γ 0 = 1 := by
   unfold nonlocalExpFormFactor
@@ -56,6 +59,7 @@ noncomputable def euclideanUvWeight (γ x : ℝ) : ℝ :=
   Real.exp (-(γ * x))
 
 /-- Positivity and unit upper bound `0 < exp(-γ x) ≤ 1` for all `γ > 0, x ≥ 0`. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-euclideanuvweight-pos-and-le-one" (title := "quantumgravity-model17acovariantclosure: euclideanUvWeight_pos_and_le_one")]
 theorem euclideanUvWeight_pos_and_le_one {γ x : ℝ} (hγ : 0 < γ) (hx : 0 ≤ x) :
     0 < euclideanUvWeight γ x ∧ euclideanUvWeight γ x ≤ 1 := by
   unfold euclideanUvWeight
@@ -65,6 +69,7 @@ theorem euclideanUvWeight_pos_and_le_one {γ x : ℝ} (hγ : 0 < γ) (hx : 0 ≤
 
 /-- Linear UV damping bound `x * exp(-γ x) ≤ 1 / γ` for all `γ > 0, x ≥ 0`
 (from `1 + γ x ≤ exp(γ x)`). -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-euclideanuvweight-linear-bound" (title := "quantumgravity-model17acovariantclosure: euclideanUvWeight_linear_bound")]
 theorem euclideanUvWeight_linear_bound {γ x : ℝ} (hγ : 0 < γ) (_hx : 0 ≤ x) :
     x * euclideanUvWeight γ x ≤ 1 / γ := by
   unfold euclideanUvWeight
@@ -79,6 +84,7 @@ theorem euclideanUvWeight_linear_bound {γ x : ℝ} (hγ : 0 < γ) (_hx : 0 ≤ 
 /-- **2-Loop Goroff–Sagnotti `C³` Integrand Damping:**
 For all Euclidean `x ≥ 0` and `γ > 0`, `x³ exp(-γ x) ≤ (3 / γ)³`
 (applying `u ≤ exp(u)` to `u = (γ / 3) x` and cubing). -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-uv-damping-cubic" (title := "quantumgravity-model17acovariantclosure: entire_exp_formFactor_uv_damping_cubic")]
 theorem entire_exp_formFactor_uv_damping_cubic {γ x : ℝ} (hγ : 0 < γ) (hx : 0 ≤ x) :
     x ^ 3 * euclideanUvWeight γ x ≤ (3 / γ) ^ 3 := by
   have hγ3 : 0 < γ / 3 := by linarith
@@ -101,6 +107,7 @@ theorem entire_exp_formFactor_uv_damping_cubic {γ x : ℝ} (hγ : 0 < γ) (hx :
 /-- **All-Loop Geometric UV Majorant Summability:**
 If the `L`-loop counterterm envelope is suppressed as `C₀ * r^L` (`C₀ ≥ 0`, `0 ≤ r < 1`),
 then the full all-loop series is globally summable over all `L : ℕ`. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-allloop-uv-majorant-summable" (title := "quantumgravity-model17acovariantclosure: allLoop_uv_majorant_summable")]
 theorem allLoop_uv_majorant_summable {C0 r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     Summable (fun L : ℕ => C0 * r ^ L) :=
   (summable_geometric_of_lt_one hr0 hr1).mul_left C0
@@ -113,12 +120,14 @@ def diracShiftField (qInv N1 dN1 N2 dN2 : ℝ) : ℝ :=
   qInv * (N1 * dN2 - N2 * dN1)
 
 /-- Antisymmetry of the Dirac hypersurface-deformation shift vector. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-diracshiftfield-skew" (title := "quantumgravity-model17acovariantclosure: diracShiftField_skew")]
 theorem diracShiftField_skew (qInv N1 dN1 N2 dN2 : ℝ) :
     diracShiftField qInv N1 dN1 N2 dN2 = -diracShiftField qInv N2 dN2 N1 dN1 := by
   unfold diracShiftField
   ring
 
 /-- Vanishing self-commutator `S(N, N) = 0`. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-diracshiftfield-self-zero" (title := "quantumgravity-model17acovariantclosure: diracShiftField_self_zero")]
 theorem diracShiftField_self_zero (qInv N dN : ℝ) :
     diracShiftField qInv N dN N dN = 0 := by
   unfold diracShiftField
@@ -128,6 +137,7 @@ theorem diracShiftField_self_zero (qInv N dN : ℝ) :
 Pairing opposite-chirality self-dual (`β_SD = 1 + α_ch`) and anti-self-dual
 (`β_ASD = 1 - α_ch`) twistor sectors cancels the chiral deformation anomaly identically:
 `β_tot = (β_SD + β_ASD) / 2 = 1` and `diracHypersurfaceAnomaly β_tot = 0`. -/
+@[blueprint "the:quantumgravity-model17acovariantclosure-sd-asd-paired-dirac-closure-exact" (title := "quantumgravity-model17acovariantclosure: sd_asd_paired_dirac_closure_exact")]
 theorem sd_asd_paired_dirac_closure_exact (alphaChiral : ℝ) :
     let betaSD := 1 + alphaChiral
     let betaASD := 1 - alphaChiral

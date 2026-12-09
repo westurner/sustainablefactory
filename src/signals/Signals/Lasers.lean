@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 import Signals.DirectionalBroadbandAntenna
@@ -89,6 +90,7 @@ def LaserKind.defaultEvidence : LaserKind → LaserEvidenceStatus
 noncomputable def telecom1550Nm : Length :=
   { meters := 1550 * 10 ^ (-9 : ℤ) }
 
+@[blueprint "lem:lasers-telecom1550nm-positive" (title := "lasers: telecom1550Nm_positive")]
 lemma telecom1550Nm_positive : 0 < telecom1550Nm.meters := by
   norm_num [telecom1550Nm, zpow_neg]
 
@@ -194,6 +196,7 @@ structure SolitonWaveguideParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- The measured or simulated soliton-order control law. -/
+@[blueprint "lem:lasers-solitonwaveguideparameters-soliton-order-squared-holds" (title := "lasers: SolitonWaveguideParameters.soliton_order_squared_holds")]
 lemma SolitonWaveguideParameters.soliton_order_squared_holds
     (parameters : SolitonWaveguideParameters) :
     parameters.solitonOrderSquared =
@@ -203,6 +206,7 @@ lemma SolitonWaveguideParameters.soliton_order_squared_holds
   parameters.solitonOrderSquared_law
 
 /-- The contract is in the compression regime when its supplied order exceeds one. -/
+@[blueprint "lem:lasers-solitonwaveguideparameters-soliton-order-supercritical" (title := "lasers: SolitonWaveguideParameters.soliton_order_supercritical")]
 lemma SolitonWaveguideParameters.soliton_order_supercritical
     (parameters : SolitonWaveguideParameters) :
     1 < parameters.solitonOrderSquared :=
@@ -231,6 +235,7 @@ structure NanophotonicParametricOscillatorParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- The pump energy is above the supplied oscillation threshold. -/
+@[blueprint "lem:lasers-nanophotonicparametricoscillatorparameters-pump-above-threshold" (title := "lasers: NanophotonicParametricOscillatorParameters.pump_above_threshold")]
 lemma NanophotonicParametricOscillatorParameters.pump_above_threshold
     (parameters : NanophotonicParametricOscillatorParameters) :
     parameters.oscillationThresholdEnergy.joules ≤
@@ -263,6 +268,7 @@ structure OpticalSuperconductingQubitControlParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- A transducer's conversion efficiency remains in its declared range. -/
+@[blueprint "lem:lasers-opticalsuperconductingqubitcontrolparameters-conversion-efficiency-nonnegative" (title := "lasers: OpticalSuperconductingQubitControlParameters.conversion_efficiency_nonnegative")]
 lemma OpticalSuperconductingQubitControlParameters.conversion_efficiency_nonnegative
     (parameters : OpticalSuperconductingQubitControlParameters) :
     0 ≤ parameters.conversionEfficiency.value :=
@@ -293,6 +299,7 @@ structure ChiralQuantumInterconnectParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- The interconnect records a four-qubit W-state target, not a generic fidelity claim. -/
+@[blueprint "lem:lasers-chiralquantuminterconnectparameters-w-state-qubit-count" (title := "lasers: ChiralQuantumInterconnectParameters.w_state_qubit_count")]
 lemma ChiralQuantumInterconnectParameters.w_state_qubit_count
     (parameters : ChiralQuantumInterconnectParameters) :
     parameters.wStateQubitCount = 4 :=
@@ -366,6 +373,7 @@ structure PlasmaLensParameters where
   evidenceStatus : LaserEvidenceStatus
 
 /-- The plasma-lens transmission remains in the declared bounded range. -/
+@[blueprint "lem:lasers-plasmalensparameters-transmission-nonnegative" (title := "lasers: PlasmaLensParameters.transmission_nonnegative")]
 lemma PlasmaLensParameters.transmission_nonnegative
     (parameters : PlasmaLensParameters) :
     0 ≤ parameters.transmission.value :=
@@ -623,12 +631,14 @@ def LightSlingerParameters.phasePatternSuperluminal
   parameters.antenna.phasePatternSuperluminal
 
 /-- The LightSlinger group speed remains within the supplied causal bound. -/
+@[blueprint "lem:lasers-lightslingerparameters-groupspeed-causal" (title := "lasers: LightSlingerParameters.groupSpeed_causal")]
 lemma LightSlingerParameters.groupSpeed_causal
     (parameters : LightSlingerParameters) :
     parameters.antenna.groupSpeed.metersPerSecond ≤ vacuumSpeedOfLight :=
   parameters.antenna.groupSpeed_causal
 
 /-- The LightSlinger information speed remains within the supplied causal bound. -/
+@[blueprint "lem:lasers-lightslingerparameters-informationspeed-causal" (title := "lasers: LightSlingerParameters.informationSpeed_causal")]
 lemma LightSlingerParameters.informationSpeed_causal
     (parameters : LightSlingerParameters) :
     parameters.antenna.informationSpeed.metersPerSecond ≤ vacuumSpeedOfLight :=
@@ -805,18 +815,21 @@ def LaserProfile.averagePower : LaserProfile → Power
       { watts := parameters.pulseEnergy.joules * parameters.repetitionRate.hz }
 
 /-- Pulse fluence follows pulse energy divided by illuminated area. -/
+@[blueprint "lem:lasers-pulsedparameters-fluence-holds" (title := "lasers: PulsedParameters.fluence_holds")]
 lemma PulsedParameters.fluence_holds (parameters : PulsedParameters) :
     parameters.fluence.joulesPerSquareMeter * parameters.spotArea.squareMeters =
       parameters.pulseEnergy.joules :=
   parameters.fluenceLaw
 
 /-- Pulse peak power follows pulse energy divided by pulse duration. -/
+@[blueprint "lem:lasers-pulsedparameters-peak-power-holds" (title := "lasers: PulsedParameters.peak_power_holds")]
 lemma PulsedParameters.peak_power_holds (parameters : PulsedParameters) :
     parameters.peakPower.watts * parameters.pulseDuration.seconds =
       parameters.pulseEnergy.joules :=
   parameters.peakPowerLaw
 
 /-- A shock profile meets its explicitly supplied pressure threshold. -/
+@[blueprint "lem:lasers-shockparameters-pressure-threshold-met" (title := "lasers: ShockParameters.pressure_threshold_met")]
 lemma ShockParameters.pressure_threshold_met (parameters : ShockParameters) :
     parameters.shockPressureThreshold.pascals ≤ parameters.shockPressure.pascals :=
   parameters.pressureThresholdLaw

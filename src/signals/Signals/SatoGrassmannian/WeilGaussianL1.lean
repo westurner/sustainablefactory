@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -28,6 +29,7 @@ noncomputable def shiftedGaussian (a : ℝ) (x : ℝ) : ℂ :=
 
 /-- **Lemma 3.1 (Exponentially-Weighted Integrability):**
 For every `a ∈ ℝ` and `z ∈ ℂ`, `x ↦ g_a(x) * exp(i z x)` belongs to `L¹(ℝ)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-integrable-shiftedgaussian-mul-cexp" (title := "satograssmannian-weilgaussianl1: integrable_shiftedGaussian_mul_cexp")]
 theorem integrable_shiftedGaussian_mul_cexp (a : ℝ) (z : ℂ) :
     Integrable (fun x : ℝ => shiftedGaussian a x * Complex.exp (Complex.I * z * (x : ℂ))) volume := by
   let c : ℝ := Real.exp (z.im ^ 2 / 2 - z.im * a)
@@ -55,6 +57,7 @@ theorem integrable_shiftedGaussian_mul_cexp (a : ℝ) (z : ℂ) :
 
 /-- **Theorem 3.1 (Exact Mellin–Fourier Transform of a Shifted Gaussian):**
 `M_{g_a}(z) = (2π)^(1/2) * exp(-z² / 2) * exp(i a z)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-mellintransform-shiftedgaussian" (title := "satograssmannian-weilgaussianl1: mellinTransform_shiftedGaussian")]
 theorem mellinTransform_shiftedGaussian (a : ℝ) (z : ℂ) :
     mellinTransform (shiftedGaussian a) z =
       ((Real.pi / (1 / 2 : ℂ)) ^ (1 / 2 : ℂ)) *
@@ -83,6 +86,7 @@ theorem mellinTransform_shiftedGaussian (a : ℝ) (z : ℂ) :
 noncomputable def gaussianCombo (δ : ℝ) (P : Polynomial ℂ) (x : ℝ) : ℂ :=
   ∑ j ∈ Finset.range (P.natDegree + 1), P.coeff j * shiftedGaussian ((j : ℝ) * δ) x
 
+@[blueprint "the:satograssmannian-weilgaussianl1-integrable-gaussiancombo-mul-cexp" (title := "satograssmannian-weilgaussianl1: integrable_gaussianCombo_mul_cexp")]
 theorem integrable_gaussianCombo_mul_cexp (δ : ℝ) (P : Polynomial ℂ) (z : ℂ) :
     Integrable (fun x : ℝ => gaussianCombo δ P x * Complex.exp (Complex.I * z * (x : ℂ))) volume := by
   have heq : (fun x : ℝ => gaussianCombo δ P x * Complex.exp (Complex.I * z * (x : ℂ))) =
@@ -96,6 +100,7 @@ theorem integrable_gaussianCombo_mul_cexp (δ : ℝ) (P : Polynomial ℂ) (z : �
 
 /-- Exact Mellin–Fourier transform of `gaussianCombo δ P`:
 `M_{f_{δ, P}}(z) = (2π)^(1/2) * exp(-z²/2) * P(exp(i δ z))`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-mellintransform-gaussiancombo" (title := "satograssmannian-weilgaussianl1: mellinTransform_gaussianCombo")]
 theorem mellinTransform_gaussianCombo (δ : ℝ) (P : Polynomial ℂ) (z : ℂ) :
     mellinTransform (gaussianCombo δ P) z =
       ((Real.pi / (1 / 2 : ℂ)) ^ (1 / 2 : ℂ)) * Complex.exp (-z ^ 2 / 2) *
@@ -124,6 +129,7 @@ theorem mellinTransform_gaussianCombo (δ : ℝ) (P : Polynomial ℂ) (z : ℂ) 
 
 /-- **Lemma 3.2 (Frequency Separation on Finite Zero Sets):**
 For any finite set `Z ⊂ ℂ`, there exists `δ > 0` such that `z ↦ exp(i δ z)` is injective on `Z`. -/
+@[blueprint "lem:satograssmannian-weilgaussianl1-exists-delta-exp-injon" (title := "satograssmannian-weilgaussianl1: exists_delta_exp_injOn")]
 lemma exists_delta_exp_injOn (Z : Finset ℂ) :
     ∃ δ : ℝ, 0 < δ ∧ Set.InjOn (fun z : ℂ => Complex.exp (Complex.I * z * (δ : ℂ))) (Z : Set ℂ) := by
   let R : ℝ := ∑ z ∈ Z, ‖z‖
@@ -175,6 +181,7 @@ for every complex spectral point `z ∈ ℂ` (satisfied by every finite `gaussia
 def AdmissibleL1All (f : ℝ → ℂ) : Prop :=
   ∀ z : ℂ, Integrable (fun x : ℝ => f x * Complex.exp (Complex.I * z * (x : ℂ))) volume
 
+@[blueprint "lem:satograssmannian-weilgaussianl1-admissiblel1all-gaussiancombo" (title := "satograssmannian-weilgaussianl1: admissibleL1All_gaussianCombo")]
 lemma admissibleL1All_gaussianCombo (δ : ℝ) (P : Polynomial ℂ) :
     AdmissibleL1All (gaussianCombo δ P) :=
   fun z => integrable_gaussianCombo_mul_cexp δ P z
@@ -183,6 +190,7 @@ lemma admissibleL1All_gaussianCombo (δ : ℝ) (P : Polynomial ℂ) :
 On any horizontal strip `|z.im| ≤ B`, the Mellin–Fourier transform of `shiftedGaussian a`
 decays super-exponentially in `z.re`:
 `‖mellinTransform (shiftedGaussian a) z‖ ≤ √(2π) * exp(-z.re² / 2 + B² / 2 + |a| B)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-norm-mellintransform-shiftedgaussian-strip" (title := "satograssmannian-weilgaussianl1: norm_mellinTransform_shiftedGaussian_strip")]
 theorem norm_mellinTransform_shiftedGaussian_strip (a : ℝ) {B : ℝ}
     {z : ℂ} (hz : |z.im| ≤ B) :
     ‖mellinTransform (shiftedGaussian a) z‖ ≤
@@ -227,6 +235,7 @@ noncomputable def gaussianComboStripConst (δ : ℝ) (P : Polynomial ℂ) (B : �
   ∑ j ∈ Finset.range (P.natDegree + 1),
     ‖P.coeff j‖ * Real.sqrt (2 * Real.pi) * Real.exp (B ^ 2 / 2 + |(j : ℝ) * δ| * B)
 
+@[blueprint "lem:satograssmannian-weilgaussianl1-gaussiancombostripconst-nonneg" (title := "satograssmannian-weilgaussianl1: gaussianComboStripConst_nonneg")]
 lemma gaussianComboStripConst_nonneg (δ : ℝ) (P : Polynomial ℂ) (B : ℝ) :
     0 ≤ gaussianComboStripConst δ P B :=
   Finset.sum_nonneg fun _ _ => by positivity
@@ -234,6 +243,7 @@ lemma gaussianComboStripConst_nonneg (δ : ℝ) (P : Polynomial ℂ) (B : ℝ) :
 /-- **Strip Super-Gaussian Decay for Any `gaussianCombo δ P`:**
 On any horizontal strip `|z.im| ≤ B`,
 `‖mellinTransform (gaussianCombo δ P) z‖ ≤ gaussianComboStripConst δ P B * exp(-z.re² / 2)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-norm-mellintransform-gaussiancombo-strip" (title := "satograssmannian-weilgaussianl1: norm_mellinTransform_gaussianCombo_strip")]
 theorem norm_mellinTransform_gaussianCombo_strip (δ : ℝ) (P : Polynomial ℂ) {B : ℝ}
     {z : ℂ} (hz : |z.im| ≤ B) :
     ‖mellinTransform (gaussianCombo δ P) z‖ ≤
@@ -266,6 +276,7 @@ theorem norm_mellinTransform_gaussianCombo_strip (δ : ℝ) (P : Polynomial ℂ)
 
 /-- Automatic summability of `(m n) * ‖M_f(z n)‖²` for every `f = gaussianCombo δ P` on any
 horizontal strip `|z.im| ≤ B` satisfying sub-Gaussian zero-density convergence. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-summable-weilinfinite-normsq-gaussiancombo-of-strip" (title := "satograssmannian-weilgaussianl1: summable_weilInfinite_normSq_gaussianCombo_of_strip")]
 theorem summable_weilInfinite_normSq_gaussianCombo_of_strip
     (z : ℕ → ℂ) (m : ℕ → ℕ) {B : ℝ} (hStrip : ∀ n : ℕ, |(z n).im| ≤ B)
     (hGauss : Summable (fun n : ℕ => (m n : ℝ) * Real.exp (-((z n).re ^ 2))))
@@ -294,6 +305,7 @@ theorem summable_weilInfinite_normSq_gaussianCombo_of_strip
 /-- Automatic summability of the full complex Weil infinite series
 `∑' n, m(n) * M_{f * f̃}(z n)` for every `f = gaussianCombo δ P` on any strip `|z.im| ≤ B`
 satisfying sub-Gaussian zero-density convergence (no per-`f` summability hypothesis needed). -/
+@[blueprint "the:satograssmannian-weilgaussianl1-summable-weilinfinite-gaussiancombo-of-strip" (title := "satograssmannian-weilgaussianl1: summable_weilInfinite_gaussianCombo_of_strip")]
 theorem summable_weilInfinite_gaussianCombo_of_strip
     (z : ℕ → ℂ) (m : ℕ → ℕ) {B : ℝ} (hStrip : ∀ n : ℕ, |(z n).im| ≤ B)
     (hGauss : Summable (fun n : ℕ => (m n : ℝ) * Real.exp (-((z n).re ^ 2))))
@@ -330,6 +342,7 @@ theorem summable_weilInfinite_gaussianCombo_of_strip
 
 /-- Reusable shifted-Gaussian Lagrange witness on any finite conjugation-invariant zero set `Z`
 containing an off-line zero `z₀` (`z₀.im ≠ 0`). -/
+@[blueprint "the:satograssmannian-weilgaussianl1-exists-gaussiancombo-offline-finite-witness" (title := "satograssmannian-weilgaussianl1: exists_gaussianCombo_offline_finite_witness")]
 theorem exists_gaussianCombo_offline_finite_witness {Z : Finset ℂ} {m : ℂ → ℕ}
     (hZ : ∀ z ∈ Z, starRingEnd ℂ z ∈ Z)
     (hm_symm : ∀ z ∈ Z, m (starRingEnd ℂ z) = m z)
@@ -420,6 +433,7 @@ theorem exists_gaussianCombo_offline_finite_witness {Z : Finset ℂ} {m : ℂ �
 For any finite conjugation-invariant zero set `Z ⊂ ℂ` with positive symmetric multiplicities `m`,
 every zero in `Z` is real **if and only if**
 `Re (∑_{z ∈ Z} m(z) M_{f * f̃}(z)) ≥ 0` for every admissible test function `f ∈ L¹(ℝ)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-weilpositivity-l1-iff-allrealzeros" (title := "satograssmannian-weilgaussianl1: weilPositivity_L1_iff_allRealZeros")]
 theorem weilPositivity_L1_iff_allRealZeros {Z : Finset ℂ} {m : ℂ → ℕ}
     (hZ : ∀ z ∈ Z, starRingEnd ℂ z ∈ Z)
     (hm_symm : ∀ z ∈ Z, m (starRingEnd ℂ z) = m z)
@@ -460,6 +474,7 @@ noncomputable def weilInfiniteSum (z : ℕ → ℂ) (m : ℕ → ℕ) (f : ℝ �
 For any countably infinite zero sequence `z : ℕ → ℂ` lying entirely on `ℝ` (`∀ n, (z n).im = 0`)
 and any globally admissible `L¹(ℝ)` function `f` whose Weil series converges, the infinite Weil
 sum is real and nonnegative. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-weilinfinitesum-nonneg-of-allrealzeros" (title := "satograssmannian-weilgaussianl1: weilInfiniteSum_nonneg_of_allRealZeros")]
 theorem weilInfiniteSum_nonneg_of_allRealZeros (z : ℕ → ℂ) (m : ℕ → ℕ)
     (hReal : ∀ n : ℕ, (z n).im = 0) {f : ℝ → ℂ} (hf : AdmissibleL1All f)
     (hSumm : Summable (fun n : ℕ => (m n : ℝ) * ‖mellinTransform f (z n)‖ ^ 2)) :
@@ -496,6 +511,7 @@ conjugation-invariant finite core `F : Finset ℕ` with an off-line zero `n₀ �
 `f = gaussianCombo δ P` whose core Weil sum equals `-4π m(n₀)`, and whenever the infinite tail
 sum has real part `< 4π m(n₀)`, the full infinite Weil sum `weilInfiniteSum z m f` is strictly
 negative (`< 0`). -/
+@[blueprint "the:satograssmannian-weilgaussianl1-weilinfinitesum-neg-of-offline-pair-tail-lt" (title := "satograssmannian-weilgaussianl1: weilInfiniteSum_neg_of_offline_pair_tail_lt")]
 theorem weilInfiniteSum_neg_of_offline_pair_tail_lt
     (z : ℕ → ℂ) (m : ℕ → ℕ) (F : Finset ℕ)
     (hInj : Set.InjOn z (F : Set ℕ))
@@ -566,6 +582,7 @@ theorem weilInfiniteSum_neg_of_offline_pair_tail_lt
 Under only real-axis zeros (`∀ n, (z n).im = 0`) and sub-Gaussian zero-density convergence
 `Summable (fun n => (m n : ℝ) * exp(-((z n).re)^2))`, `weilInfiniteSum z m (gaussianCombo δ P)`
 converges automatically and is real and nonnegative for **every** `δ : ℝ` and `P : Polynomial ℂ`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-weilinfinitesum-gaussiancombo-nonneg-of-allrealzeros" (title := "satograssmannian-weilgaussianl1: weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros")]
 theorem weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros
     (z : ℕ → ℂ) (m : ℕ → ℕ)
     (hReal : ∀ n : ℕ, (z n).im = 0)
@@ -584,6 +601,7 @@ core `F` containing an off-line zero `n₀ ∈ F` (`(z n₀).im ≠ 0`), there e
 `f = gaussianCombo δ P` that **automatically** makes the infinite Weil series summable, gives
 core sum `-4π m(n₀)`, and makes `(weilInfiniteSum z m f).re < 0` whenever the tail real part is
 `< 4π m(n₀)`. -/
+@[blueprint "the:satograssmannian-weilgaussianl1-weilinfinitesum-gaussiancombo-neg-of-offline-pair-tail-lt" (title := "satograssmannian-weilgaussianl1: weilInfiniteSum_gaussianCombo_neg_of_offline_pair_tail_lt")]
 theorem weilInfiniteSum_gaussianCombo_neg_of_offline_pair_tail_lt
     (z : ℕ → ℂ) (m : ℕ → ℕ) {B : ℝ} (hStrip : ∀ n : ℕ, |(z n).im| ≤ B)
     (hGauss : Summable (fun n : ℕ => (m n : ℝ) * Real.exp (-((z n).re ^ 2))))
