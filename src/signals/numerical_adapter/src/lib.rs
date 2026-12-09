@@ -19,6 +19,7 @@ pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
+pub mod multipartite_entanglement;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
@@ -3290,6 +3291,29 @@ fn py_audit_triple_schubert_and_g_shp_osid<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
+    py: Python<'py>,
+    temp_k: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = multipartite_entanglement::audit_multipartite_entanglement_and_entropy_siphoning(temp_k);
+    let d = PyDict::new(py);
+    d.set_item("ghz_three_tangle", r.ghz_three_tangle)?;
+    d.set_item("w_three_tangle", r.w_three_tangle)?;
+    d.set_item("blockade_3photon_phase_rad", r.blockade_3photon_phase_rad)?;
+    d.set_item("pairwise_kerr_3photon_phase_rad", r.pairwise_kerr_3photon_phase_rad)?;
+    d.set_item("ghz_over_w_wormhole_throat_ratio", r.ghz_over_w_wormhole_throat_ratio)?;
+    d.set_item("readout_absorbed_energy_j", r.readout_absorbed_energy_j)?;
+    d.set_item("werner_p_star", r.werner_p_star)?;
+    d.set_item("werner_f_star", r.werner_f_star)?;
+    d.set_item("local_erasure_heat_j_at_300k_f1", r.local_erasure_heat_j_at_300k_f1)?;
+    d.set_item("closed_loop_heat_j_at_300k_f1", r.closed_loop_heat_j_at_300k_f1)?;
+    d.set_item("local_cooling_power_uw_1thz_260q", r.local_cooling_power_uw_1thz_260q)?;
+    d.set_item("all_five_mpe_passed", r.all_five_mpe_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3452,6 +3476,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_multipartite_entanglement_and_entropy_siphoning, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(

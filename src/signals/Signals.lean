@@ -25,6 +25,7 @@ import Signals.MHD
 import Signals.MagneticsAndMetals
 import Signals.Maxwell
 import Signals.MultiArrayImaging
+import Signals.MultipartiteEntanglement
 import Signals.Nanolithography
 import Signals.NavierStokes
 import Signals.NonDestructive

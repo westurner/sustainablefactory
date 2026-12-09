@@ -12568,4 +12568,49 @@ theorem GShpOsidSimulatorsPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h4
   · exact hr h5
 
+/-- Explicit epistemic boundary for multi-photon GHZ/W entanglement, multipartite
+$\mathrm{ER}=\mathrm{EPR}$ analog wormholes, non-destructive dispersive parity readout,
+and conditional Landauer entropy siphoning. Isolates hardware fidelity, physical QND
+backaction, bolometric/Kapitza thermometry, closed-loop observer reset accounting,
+and multi-boundary analog wormhole controls as open experimental gates. -/
+structure MultipartiteEntropySiphoningPendingBoundary where
+  /-- Calibrated 3-photon GHZ/W fidelity ($F > F_* \approx 0.8107$) & Rydberg blockade yield. -/
+  multiphotonFidelityAndBlockadeMeasured : Prop
+  /-- Real-time dispersive parity readout backaction & photon-loss budget measured below threshold. -/
+  dispersiveQndBackactionAndLossMeasured : Prop
+  /-- Bolometric & Kapitza thermometry separating local $Q_{\mathrm{local}} < 0$ from unentangled $F = 0$ control. -/
+  bolometricThermometryAndZeroControlMeasured : Prop
+  /-- Full closed-loop observer-memory reset heat accounting ($Q_{\mathrm{closed}} \ge k_B T \ln 2$) verified. -/
+  closedLoopObserverResetAccounted : Prop
+  /-- Multi-boundary entanglement / analog wormhole no-signaling & noise control verified. -/
+  multipartiteNoSignalingControlVerified : Prop
+
+/-- Predicate asserting all five multi-photon entanglement & entropy-siphoning gates are closed. -/
+def MultipartiteEntropySiphoningPendingBoundary.allMultipartiteGatesClosed
+    (b : MultipartiteEntropySiphoningPendingBoundary) : Prop :=
+  b.multiphotonFidelityAndBlockadeMeasured ∧
+    b.dispersiveQndBackactionAndLossMeasured ∧
+    b.bolometricThermometryAndZeroControlMeasured ∧
+    b.closedLoopObserverResetAccounted ∧
+    b.multipartiteNoSignalingControlVerified
+
+/-- Falsifiability of `MultipartiteEntropySiphoningPendingBoundary`: refuting any single gate
+rules out `allMultipartiteGatesClosed`. -/
+theorem MultipartiteEntropySiphoningPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : MultipartiteEntropySiphoningPendingBoundary)
+    (h_refuted : ¬ b.multiphotonFidelityAndBlockadeMeasured ∨
+      ¬ b.dispersiveQndBackactionAndLossMeasured ∨
+      ¬ b.bolometricThermometryAndZeroControlMeasured ∨
+      ¬ b.closedLoopObserverResetAccounted ∨
+      ¬ b.multipartiteNoSignalingControlVerified) :
+    ¬ b.allMultipartiteGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4, h5⟩
+  rcases h_refuted with hr | hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+  · exact hr h5
+
 end Signals.Pending
