@@ -42,6 +42,9 @@ In this paper (`Signals.QuantumTrajectories` in {download}`src/signals/Signals/Q
 ## 1. Executive Summary: How Do Our Methods Do on Predicting Paths of Actual Particles?
 
 ```{mermaid}
+:caption: Unified Grassmannian Quantum Trajectory Architecture
+
+%%{init: {"flowchart": {"wrappingWidth": 600}} }%%
 flowchart TB
     Core["Unified Grassmannian Quantum Trajectory Architecture\n• State Manifold: Gr_C(k,n) & Klein Quadric Gr_C(2,4) ≅ Q_4 ⊂ CP⁵\n• 3-Channel Kinetic Split (Paper 48): T_GPE = (1/2) m ρ (v_phase² + v_osm² + v_FS²)\n• Metric Identity: F_μν = 4 g^FS_μν (QFIM = 4 × Fubini–Study Kähler Metric)\n• Chiral Counter-Flow: Coupled Dual-Schubert iGPE on Gr_C(2,4) × Gr_C(2,4)∨"]
 
@@ -65,7 +68,7 @@ flowchart TB
 When predicting the paths of actual particles, our Grassmannian mechanics succeeds precisely where single-channel trajectory models fail because **a quantum trajectory on the Klein quadric $\mathcal{Q}_4 = \mathrm{Gr}_{\mathbb{C}}(2,4) \subset \mathbb{CP}^5$ carries three orthogonal kinematic channels plus a Hodge-dual counter-propagating partner $\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$** ([Paper 19](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md); [Paper 48](grassmannian-qfim-fubini-study-kahler-madelung-unification-paper.md)):
 
 $$
-\frac{2}{m\,\rho}\,\mathcal{T}_{\mathrm{GPE}} = v_{\mathrm{tot}}^2 = \underbrace{\left(\frac{\hbar}{m}\,\mathcal{A}_\mu\right)^2}_{\substack{\text{Channel 1: }\mathbf{v}_{\mathrm{phase}}^2 \\ \text{(Propagating Bohm / Weak-Value Flow)}}} + \underbrace{\left(\frac{\hbar}{2m}\frac{\partial_\mu\rho}{\rho}\right)^2}_{\substack{\text{Channel 2: }\mathbf{v}_{\mathrm{osm}}^2 \\ \text{(Evanescent Density-Fisher / Osmotic Speed)}}} + \underbrace{\frac{\hbar^2}{m^2}\,g_{\mu\mu}^{\mathrm{FS}}}_{\substack{\text{Channel 3: }\mathbf{v}_{\mathrm{FS}}^2 = \frac{\hbar^2}{4m^2}F_{\mu\mu} \\ \text{(Projective Waveguide-Clock / Bloch Trajectory)}}}.
+\frac{2}{m\,\rho}\,\mathcal{T}_{\mathrm{GPE}} = v_{\mathrm{tot}}^2 = \underbrace{\left(\frac{\hbar}{m}\,\mathcal{A}_\mu\right)^2}_{\substack{\text{Channel 1: }\mathbf{v}_{\mathrm{phase}}^2 \\ \\ \text{(Propagating Bohm)} \\ \text{(Weak-Value Flow)}}} + \underbrace{\left(\frac{\hbar}{2m}\frac{\partial_\mu\rho}{\rho}\right)^2}_{\substack{\text{Channel 2: }\mathbf{v}_{\mathrm{osm}}^2 \\ \\ \text{(Evanescent Density-Fisher)} \\ \text{(Osmotic Speed)}}} + \underbrace{\frac{\hbar^2}{m^2}\,g_{\mu\mu}^{\mathrm{FS}}}_{\substack{\text{Channel 3: }\mathbf{v}_{\mathrm{FS}}^2 = \frac{\hbar^2}{4m^2}F_{\mu\mu} \\ \\ \text{(Projective Waveguide-Clock)} \\ \text{(Bloch Trajectory)}}}
 $$
 
 1. **In Classically Allowed Propagating Beams ($\Delta > 0$, Paraxial & Relativistic Interferometers)**:
@@ -97,7 +100,7 @@ The table below synthesizes the mathematical governing laws, check figures, and 
 | **B7. Relativistic Weak-Value Interferometer & Boosted Trajectories**<br>Foo et al. (2022–2025) {cite:p}`foo_relativistic_2022,foo2024interacting,foo2025schwarzschild` | $V = \frac{\langle\hat{k}_w\rangle}{\langle\hat{H}_w\rangle} = \frac{j_K}{\rho_K}$, Lorentz $V' = \frac{V-v}{1-vV}$, & $v_* = \frac{k_{0R}-k_{0L}}{k_{0R}+k_{0L}}$ | No single-particle spacetime trajectories | Paraxial only | Fails Lorentz continuity (Wiseman $\delta t$ slice {cite:p}`foo_relativistic_2022`) | **$\varepsilon_{\mathrm{rel}} = 0$** in optical limit, but **diverges ($V'\to\infty, \rho_K'<0$) at dark fringes** | Non-relativistic 1D waveguides | N/A | **$\varepsilon_{\mathrm{rel}} = 0$** + **Kähler norm $1+\|W\|_{\mathrm{HS}}^2+\|\det W\|^2 \ge 1$** (`kahlerRegularizedWeakVelocity`) & `DDF` sheath jamming $\|v_g\| < c$ |
 | **B8. Optical Double-Slit Time Diffraction in ENZ `ITO`**<br>Tirole et al. (*Nat. Phys.* 2023; 2024) {cite:p}`tirole2023doubleslit,tirole2024shg` | Fringe period $\Delta f = 1/S$, $\tau_r \approx 4.4\text{ fs}$ vs. $110\text{ fs}$, & $\frac{\Delta\chi^{(2)}}{\chi^{(2)}} = 2\frac{\Delta\chi^{(1)}}{\chi^{(1)}}$ | Static Hamiltonian conserving $\hbar\omega$ | Static jump operators | Spatial slits only (conserves $\hbar\omega$) | Spatial interferometer only | Spatial waveguides only | Linear thermal $\tau_r = 110\text{ fs}$ underpredicts bandwidth ($E_{110} < E_{4.4}$) | **$\varepsilon_{\mathrm{rel}} = 0$** via space–time $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker duality (`timeDoubleSlitFringePeriod`, `timeSlitBandwidthEnvelope`, `timeVaryingShgModulation`) |
 | **B9. Two-Photon Rydberg Vortex–Antivortex Pair ($\mathrm{OD}\approx 80$)**<br>Drori et al. (*Science* 2023) {cite:p}`drori2023quantum` | Conditional phase $\phi_0^{(2)} = -\pi$, threshold $\varphi\lambda > 0.94\pi$, core $g^{(2)} = 0.24$ | Linear optics $\phi_0^{(2)} = 0$ (**$\varepsilon_{\mathrm{rel}} = 100\%$**) | Single-atom jumps | Scalar core $\|\nabla\phi\|\to\infty$ at $\psi=0$ | Free/weakly coupled KG | Linear Schrödinger ($\lambda=0 \implies \varepsilon_{\mathrm{rel}}=100\%$) | **$\varepsilon_{\mathrm{rel}} = 0$** for $n=2$ ($\phi_0^{(2)} = -\pi$) | **$\varepsilon_{\mathrm{rel}} = 0$** on $\mathrm{Gr}_{\mathbb{C}}(2,4)$ with core floor `droriVortexCoreCorrelationFloor = 6/25` & smooth QFIM core |
-| **B10. Three-Photon Vortex Ring & Blockade Saturation ($\mathrm{OD}\approx 80$)**<br>Drori et al. (*Science* 2023) {cite:p}`drori2023quantum` | $\phi_0^{(3)} = 2\phi_0^{(2)} = -2\pi$, $E_3 = 3 E_2$, & $g_{c,\min}^{(3)} = -2.5 < 0$ | Linear optics $\phi_0^{(3)} = 0$ (**$\varepsilon_{\mathrm{rel}} = 100\%$**) | No 3-body bound ring | 2-photon only {cite:p}`foo2024interacting` | Linear 1-body only | Pairwise Kerr $\phi_{\mathrm{Kerr}}^{(3)} = -3\pi$ (**$\varepsilon_{\mathrm{rel}} = 50\%$**) & McGuire $E_3 = 4E_2$ (**$\varepsilon_{\mathrm{rel}} = 33.3\%$**) | **$\varepsilon_{\mathrm{rel}} = 0$** on $\mathrm{Gr}_{\mathbb{C}}(3,6)$ (`saturatedBlockadeMultiPhotonPhase 3 (-π) = -2π`, `saturatedBlockadeThreeBodyEnergy`, $g_{c,\min}^{(3)} = -5/2$) |
+| **B10. Three-Photon Vortex Ring & Blockade Saturation ($\mathrm{OD}\approx 80$)**<br>Drori et al. (*Science* 2023) {cite:p}`drori2023quantum` | $\phi_0^{(3)} = 2\phi_0^{(2)} = -2\pi$, $E_3 = 3 E_2$, & $g_{c,\min}^{(3)} = -2.5 < 0$ | Linear optics $\phi_0^{(3)} = 0$ (**$\varepsilon_{\mathrm{rel}} = 100\%$**) | No 3-body bound ring | N/A | Free/weakly coupled KG; 2-photon-only interacting trajectories {cite:p}`foo2024interacting` | Linear 1-body only | Pairwise Kerr $\phi_{\mathrm{Kerr}}^{(3)} = -3\pi$ (**$\varepsilon_{\mathrm{rel}} = 50\%$**) & McGuire $E_3 = 4E_2$ (**$\varepsilon_{\mathrm{rel}} = 33.3\%$**) {cite:p}`mcguire1964study` | **$\varepsilon_{\mathrm{rel}} = 0$** on $\mathrm{Gr}_{\mathbb{C}}(3,6)$ (`saturatedBlockadeMultiPhotonPhase 3 (-π) = -2π`, `saturatedBlockadeThreeBodyEnergy`, $g_{c,\min}^{(3)} = -5/2$) |
 
 ---
 
@@ -108,7 +111,7 @@ The table below synthesizes the mathematical governing laws, check figures, and 
 In **Quantum Trajectory Theory (`QTT`)** ({cite:p}`carmichael1993open,plenio1998quantum`; [Quantum Trajectory Theory — Wikipedia](https://en.wikipedia.org/wiki/Quantum_Trajectory_Theory)) and the **Monte Carlo Wave Function (`MCWF`) / quantum-jump method** {cite:p}`dalibard1992wave`, an open quantum system coupled to monitored environmental channels $\hat{L}_k$ is unraveled into individual conditioned statevector trajectories $|\psi_c(t)\rangle \in \mathbb{C}^N$ whose ensemble average recovers the unconditional Lindblad master equation:
 
 $$
-\frac{d\hat{\rho}}{dt} = -i[\hat{H}, \hat{\rho}] + \sum_k \mathcal{D}[\hat{L}_k]\hat{\rho}, \qquad \mathcal{D}[\hat{L}]\hat{\rho} = \hat{L}\hat{\rho}\hat{L}^\dagger - \frac{1}{2}\bigl(\hat{L}^\dagger\hat{L}\hat{\rho} + \hat{\rho}\hat{L}^\dagger\hat{L}\bigr).
+\frac{d\hat{\rho}}{dt} = -i[\hat{H}, \hat{\rho}] + \sum_k \mathcal{D}[\hat{L}_k]\hat{\rho}, \qquad \mathcal{D}[\hat{L}]\hat{\rho} = \hat{L}\hat{\rho}\hat{L}^\dagger - \frac{1}{2}\bigl(\hat{L}^\dagger\hat{L}\hat{\rho} + \hat{\rho}\hat{L}^\dagger\hat{L}\bigr)
 $$
 
 1. **State-Space Compression (`lindbladDensityMatrixDim`, `mcwfTrajectoryVectorDim`, `pluckerLindbladCompressionRatio`)**:
@@ -224,7 +227,7 @@ Look at what each channel does in the Sharoglazova–Klaers experiment (`Signals
    - The barrier entry probability $a(k, \kappa) = \frac{2k\kappa}{k^2+\kappa^2}$ (`evanescentEntryProbability`) and conditional-to-unconditional dwell-time factor $F(k, \kappa) = \frac{\tau_\lambda}{\tau_{\mathrm{dwell}}^{\mathrm{QM}}} = \frac{k^2+\kappa^2}{2k\kappa}$ (`dwellTimeCorrectionFactor`) satisfy the **$\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker–Steiner complementarity identity** with $d_{\mathrm{bary}} = \frac{k^2 - \kappa^2}{k^2 + \kappa^2}$:
 
      $$
-     d_{\mathrm{bary}}^2 + a(k, \kappa)^2 = \left(\frac{k^2 - \kappa^2}{k^2 + \kappa^2}\right)^2 + \left(\frac{2k\kappa}{k^2 + \kappa^2}\right)^2 = 1, \qquad a(k, \kappa)\cdot F(k, \kappa) = 1, \qquad a(k, \kappa)\,\tau_\lambda = \tau_{\mathrm{dwell}}^{\mathrm{QM}},
+     d_{\mathrm{bary}}^2 + a(k, \kappa)^2 = \left(\frac{k^2 - \kappa^2}{k^2 + \kappa^2}\right)^2 + \left(\frac{2k\kappa}{k^2 + \kappa^2}\right)^2 = 1, \\ \\ \qquad a(k, \kappa)\cdot F(k, \kappa) = 1, \qquad a(k, \kappa)\,\tau_\lambda = \tau_{\mathrm{dwell}}^{\mathrm{QM}},
      $$
 
      with $a(k, k) = F(k, k) = 1$ at $k = \kappa$ ($E = V_0 / 2 = 0.269\text{ meV}$ for $V_0 = 0.538\text{ meV}$); and
@@ -280,7 +283,7 @@ In **Tirole, Vezzoli, Galiffi, Robertson, Maurice, Tilmann, Maier, Pendry, & Sap
 In linear optics, the wave equation is linear and co-propagating photons do not interact ($\phi_0^{(2)} = 0$). In nonlinear optics, the governing operator is non-additive (`nonlinearKerrSuperpositionResidual`, `chi2SecondHarmonicSuperpositionResidual`):
 
 $$
-\mathcal{R}_3(g, \psi_1, \psi_2) = g(\psi_1 + \psi_2)^3 - g\psi_1^3 - g\psi_2^3 = 3g\,\psi_1\psi_2(\psi_1 + \psi_2) > 0, \qquad
+\mathcal{R}_3(g, \psi_1, \psi_2) = g(\psi_1 + \psi_2)^3 - g\psi_1^3 - g\psi_2^3 = 3g\,\psi_1\psi_2(\psi_1 + \psi_2) > 0, \\ \qquad
 \mathcal{R}_2(\chi_2, \psi_1, \psi_2) = \chi_2(\psi_1 + \psi_2)^2 - \chi_2\psi_1^2 - \chi_2\psi_2^2 = 2\chi_2\,\psi_1\psi_2 > 0.
 $$
 
