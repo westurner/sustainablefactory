@@ -3663,11 +3663,20 @@ fn py_benchmark_sato_kp2_akns_navier_stokes_yoshida<'py>(
         vd.set_item("rk4_ms", row.rk4_ms)?;
         vd.set_item("splat_analytic_ms", row.splat_analytic_ms)?;
         vd.set_item("splat_galerkin_ms", row.splat_galerkin_ms)?;
+        vd.set_item("splat_snapshot_galerkin_ms", row.splat_snapshot_galerkin_ms)?;
         vd.set_item("analytic_speedup_vs_rk4", row.analytic_speedup_vs_rk4)?;
         vd.set_item("galerkin_speedup_vs_rk4", row.galerkin_speedup_vs_rk4)?;
+        vd.set_item(
+            "snapshot_galerkin_speedup_vs_rk4",
+            row.snapshot_galerkin_speedup_vs_rk4,
+        )?;
         vd.set_item("analytic_div_l2", row.analytic_div_l2)?;
         vd.set_item("analytic_pde_l2_err", row.analytic_pde_l2_err)?;
         vd.set_item("galerkin_rel_l2_err", row.galerkin_rel_l2_err)?;
+        vd.set_item(
+            "snapshot_galerkin_rel_l2_err",
+            row.snapshot_galerkin_rel_l2_err,
+        )?;
         v3d_list.append(vd)?;
     }
 

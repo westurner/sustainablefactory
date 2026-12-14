@@ -73,6 +73,9 @@ def test_full_sato_ns_yoshida_benchmarks():
         assert row["analytic_pde_l2_err"] < 1e-12
         assert row["galerkin_rel_l2_err"] < 0.05
         assert row["galerkin_speedup_vs_rk4"] > 20.0
+        assert row["snapshot_galerkin_rel_l2_err"] < 0.02
+        assert row["snapshot_galerkin_speedup_vs_rk4"] > 20.0
+        assert row["snapshot_galerkin_rel_l2_err"] < row["galerkin_rel_l2_err"]
     assert r["vortex_3d_osid_nu_err_noiseless"] < 1e-4
     assert r["vortex_3d_osid_noise_advantage"] > 20.0
     assert r["vortex_3d_pruning_ratio"] > 3.0

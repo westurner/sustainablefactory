@@ -101,11 +101,14 @@ pub struct Vortex3DSplatBenchmarkRow {
     pub rk4_ms: f64,
     pub splat_analytic_ms: f64,
     pub splat_galerkin_ms: f64,
+    pub splat_snapshot_galerkin_ms: f64,
     pub analytic_speedup_vs_rk4: f64,
     pub galerkin_speedup_vs_rk4: f64,
+    pub snapshot_galerkin_speedup_vs_rk4: f64,
     pub analytic_div_l2: f64,
     pub analytic_pde_l2_err: f64,
     pub galerkin_rel_l2_err: f64,
+    pub snapshot_galerkin_rel_l2_err: f64,
 }
 
 #[derive(Debug, Clone)]
@@ -1526,10 +1529,118 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
         }
         let analytic_pde_l2_err = (pde_sq / (interior as f64)).sqrt();
 
-        // 5c. Non-Circular 4-Mode NormedTensorGaussianSplat3D Galerkin Solver
+        // Shared 4-mode Galerkin orthogonalizer, operator projection, and RK4 integrator
+        let dvol = dx * dx * dx;
+        let run_4mode_galerkin = |mut basis: Vec<Vec<f64>>, om0: &[f64]| -> (f64, f64) {
+            for _ in 0..2 {
+                for i in 0..4usize {
+                    for j in 0..i {
+                        let dot: f64 = basis[i]
+                            .iter()
+                            .zip(basis[j].iter())
+                            .map(|(a, b)| a * b * dvol)
+                            .sum();
+                        for k in 0..n3 {
+                            basis[i][k] -= dot * basis[j][k];
+                        }
+                    }
+                    let nrm: f64 = basis[i]
+                        .iter()
+                        .map(|a| a * a * dvol)
+                        .sum::<f64>()
+                        .sqrt()
+                        .max(1e-15);
+                    for k in 0..n3 {
+                        basis[i][k] /= nrm;
+                    }
+                }
+            }
+            let mut q0 = [0.0_f64; 4];
+            for i in 0..4usize {
+                q0[i] = basis[i]
+                    .iter()
+                    .zip(om0.iter())
+                    .map(|(b, o)| b * o * dvol)
+                    .sum();
+            }
+            let mut lap_b = vec![vec![0.0_f64; n3]; 4];
+            for i in 0..4usize {
+                for ix in 1..(n - 1) {
+                    for iy in 1..(n - 1) {
+                        for iz in 1..(n - 1) {
+                            let (_, lap) = fd_3d_grad_and_laplacian(n, dx, &basis[i], ix, iy, iz);
+                            lap_b[i][idx(ix, iy, iz)] = lap;
+                        }
+                    }
+                }
+            }
+            let mut l_mat = [[0.0_f64; 4]; 4];
+            for id in 0..n3 {
+                for i in 0..4usize {
+                    for j in 0..4usize {
+                        l_mat[i][j] += nu_3d * basis[i][id] * lap_b[j][id] * dvol;
+                    }
+                }
+            }
+            let t0_gal = Instant::now();
+            let mut q_gal = q0;
+            let matvec4 = |q: &[f64; 4]| -> [f64; 4] {
+                let mut dq = [0.0_f64; 4];
+                for i in 0..4usize {
+                    for j in 0..4usize {
+                        dq[i] += l_mat[i][j] * q[j];
+                    }
+                }
+                dq
+            };
+            for _ in 0..n_steps_3d {
+                let k1 = matvec4(&q_gal);
+                let mut qt = [0.0_f64; 4];
+                for i in 0..4 {
+                    qt[i] = q_gal[i] + 0.5 * dt_3d * k1[i];
+                }
+                let k2 = matvec4(&qt);
+                for i in 0..4 {
+                    qt[i] = q_gal[i] + 0.5 * dt_3d * k2[i];
+                }
+                let k3 = matvec4(&qt);
+                for i in 0..4 {
+                    qt[i] = q_gal[i] + dt_3d * k3[i];
+                }
+                let k4 = matvec4(&qt);
+                let dt6 = dt_3d / 6.0;
+                for i in 0..4 {
+                    q_gal[i] += dt6 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
+                }
+            }
+            let mut om_gal = vec![0.0_f64; n3];
+            for id in 0..n3 {
+                om_gal[id] = q_gal[0] * basis[0][id]
+                    + q_gal[1] * basis[1][id]
+                    + q_gal[2] * basis[2][id]
+                    + q_gal[3] * basis[3][id];
+            }
+            let gal_ms = t0_gal.elapsed().as_secs_f64() * 1e3;
+
+            let mut d_sq = 0.0_f64;
+            let mut r_sq = 0.0_f64;
+            for ix in 1..(n - 1) {
+                for iy in 1..(n - 1) {
+                    for iz in 1..(n - 1) {
+                        let id = idx(ix, iy, iz);
+                        let d = om_gal[id] - om_rk4[id];
+                        d_sq += d * d;
+                        r_sq += om_rk4[id] * om_rk4[id];
+                    }
+                }
+            }
+            let gal_rel_l2_err = (d_sq / r_sq.max(1e-18)).sqrt();
+            (gal_ms, gal_rel_l2_err)
+        };
+
+        // 5c-1. Non-Circular A Priori 4-Mode NormedTensorGaussianSplat3D Galerkin Solver
         // Build all 4 divergence-free vorticity modes purely from t = 0 initial width `sigma0_3d`
         // (scales 1.0, 0.78, 1.32, 1.75 * sigma0_3d) — zero knowledge of `t_end_3d` or `nu_3d`.
-        let dvol = dx * dx * dx;
         let sp_base = splat_at_t(0.0);
         let scales = [1.0_f64, 0.78_f64, 1.32_f64, 1.75_f64];
         let sp_modes: [NormedTensorGaussianSplat3D; 4] = scales.map(|sc| NormedTensorGaussianSplat3D {
@@ -1538,7 +1649,7 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
             sigma3: sc * sigma0_3d,
             ..sp_base
         });
-        let mut basis = vec![vec![0.0_f64; n3]; 4];
+        let mut basis_t0 = vec![vec![0.0_f64; n3]; 4];
         let mut om0 = vec![0.0_f64; n3];
         for ix in 1..(n - 1) {
             let x = coord(ix);
@@ -1550,115 +1661,44 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
                     for m_i in 0..4usize {
                         let (g, _, lap) = sp_modes[m_i].eval_with_laplacian_3d(x, y, z);
                         let s2 = sp_modes[m_i].sigma3 * sp_modes[m_i].sigma3;
-                        basis[m_i][id] = -(lap - g * ((z * z) / (s2 * s2) - 1.0 / s2));
+                        basis_t0[m_i][id] = -(lap - g * ((z * z) / (s2 * s2) - 1.0 / s2));
                     }
-                    om0[id] = basis[0][id];
+                    om0[id] = basis_t0[0][id];
                 }
             }
         }
-        for _ in 0..2 {
-            for i in 0..4usize {
-                for j in 0..i {
-                    let dot: f64 = basis[i]
-                        .iter()
-                        .zip(basis[j].iter())
-                        .map(|(a, b)| a * b * dvol)
-                        .sum();
-                    for k in 0..n3 {
-                        basis[i][k] -= dot * basis[j][k];
-                    }
-                }
-                let nrm: f64 = basis[i]
-                    .iter()
-                    .map(|a| a * a * dvol)
-                    .sum::<f64>()
-                    .sqrt()
-                    .max(1e-15);
-                for k in 0..n3 {
-                    basis[i][k] /= nrm;
-                }
-            }
-        }
-        let mut q0 = [0.0_f64; 4];
-        for i in 0..4usize {
-            q0[i] = basis[i]
-                .iter()
-                .zip(om0.iter())
-                .map(|(b, o)| b * o * dvol)
-                .sum();
-        }
-        let mut lap_b = vec![vec![0.0_f64; n3]; 4];
-        for i in 0..4usize {
-            for ix in 1..(n - 1) {
-                for iy in 1..(n - 1) {
-                    for iz in 1..(n - 1) {
-                        let (_, lap) = fd_3d_grad_and_laplacian(n, dx, &basis[i], ix, iy, iz);
-                        lap_b[i][idx(ix, iy, iz)] = lap;
-                    }
-                }
-            }
-        }
-        let mut l_mat = [[0.0_f64; 4]; 4];
-        for id in 0..n3 {
-            for i in 0..4usize {
-                for j in 0..4usize {
-                    l_mat[i][j] += nu_3d * basis[i][id] * lap_b[j][id] * dvol;
-                }
-            }
-        }
-        let t0_gal = Instant::now();
-        let mut q_gal = q0;
-        let matvec4 = |q: &[f64; 4]| -> [f64; 4] {
-            let mut dq = [0.0_f64; 4];
-            for i in 0..4usize {
-                for j in 0..4usize {
-                    dq[i] += l_mat[i][j] * q[j];
-                }
-            }
-            dq
-        };
-        for _ in 0..n_steps_3d {
-            let k1 = matvec4(&q_gal);
-            let mut qt = [0.0_f64; 4];
-            for i in 0..4 {
-                qt[i] = q_gal[i] + 0.5 * dt_3d * k1[i];
-            }
-            let k2 = matvec4(&qt);
-            for i in 0..4 {
-                qt[i] = q_gal[i] + 0.5 * dt_3d * k2[i];
-            }
-            let k3 = matvec4(&qt);
-            for i in 0..4 {
-                qt[i] = q_gal[i] + dt_3d * k3[i];
-            }
-            let k4 = matvec4(&qt);
-            let dt6 = dt_3d / 6.0;
-            for i in 0..4 {
-                q_gal[i] += dt6 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
-            }
-        }
-        let mut om_gal = vec![0.0_f64; n3];
-        for id in 0..n3 {
-            om_gal[id] = q_gal[0] * basis[0][id]
-                + q_gal[1] * basis[1][id]
-                + q_gal[2] * basis[2][id]
-                + q_gal[3] * basis[3][id];
-        }
-        let gal_ms = t0_gal.elapsed().as_secs_f64() * 1e3;
+        let (gal_ms, gal_rel_l2_err) = run_4mode_galerkin(basis_t0, &om0);
 
-        let mut d_sq = 0.0_f64;
-        let mut r_sq = 0.0_f64;
+        // 5c-2. Restored Snapshot-Informed (t = 0, T, T/2 + 0.72*sigma0) 4-Mode POD-Galerkin Solver
+        // Includes the exact diffused endpoint sigma(T) = sqrt(sigma0^2 + 2*nu*T) in the span,
+        // avoiding fixed-width N-width saturation and 1.75*sigma0 boundary truncation leakage.
+        let sp_mid = splat_at_t(0.5 * t_end_3d);
+        let sp_tight = NormedTensorGaussianSplat3D {
+            sigma1: 0.72 * sigma0_3d,
+            sigma2: 0.72 * sigma0_3d,
+            sigma3: 0.72 * sigma0_3d,
+            ..sp_base
+        };
+        let mut basis_snap = vec![vec![0.0_f64; n3]; 4];
         for ix in 1..(n - 1) {
+            let x = coord(ix);
             for iy in 1..(n - 1) {
+                let y = coord(iy);
                 for iz in 1..(n - 1) {
+                    let z = coord(iz);
                     let id = idx(ix, iy, iz);
-                    let d = om_gal[id] - om_rk4[id];
-                    d_sq += d * d;
-                    r_sq += om_rk4[id] * om_rk4[id];
+                    basis_snap[0][id] = om0[id];
+                    basis_snap[1][id] = eval_vortex_exact(t_end_3d, x, y, z).1;
+                    basis_snap[2][id] = {
+                        let (g, _, lap) = sp_mid.eval_with_laplacian_3d(x, y, z);
+                        let s2 = sp_mid.sigma3 * sp_mid.sigma3;
+                        -(lap - g * ((z * z) / (s2 * s2) - 1.0 / s2))
+                    };
+                    basis_snap[3][id] = sp_tight.eval_3d(x, y, z);
                 }
             }
         }
-        let gal_rel_l2_err = (d_sq / r_sq.max(1e-18)).sqrt();
+        let (snap_gal_ms, snap_gal_rel_l2_err) = run_4mode_galerkin(basis_snap, &om0);
 
         vortex_3d_rows.push(Vortex3DSplatBenchmarkRow {
             grid_n: n,
@@ -1668,11 +1708,14 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
             rk4_ms: rk4_3d_ms,
             splat_analytic_ms: splat_an_ms,
             splat_galerkin_ms: gal_ms,
+            splat_snapshot_galerkin_ms: snap_gal_ms,
             analytic_speedup_vs_rk4: rk4_3d_ms / splat_an_ms.max(1e-6),
             galerkin_speedup_vs_rk4: rk4_3d_ms / gal_ms.max(1e-6),
+            snapshot_galerkin_speedup_vs_rk4: rk4_3d_ms / snap_gal_ms.max(1e-6),
             analytic_div_l2,
             analytic_pde_l2_err,
             galerkin_rel_l2_err: gal_rel_l2_err,
+            snapshot_galerkin_rel_l2_err: snap_gal_rel_l2_err,
         });
     }
 
@@ -1850,6 +1893,8 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
             && r.analytic_pde_l2_err < 1e-12
             && r.galerkin_rel_l2_err < 0.05
             && r.galerkin_speedup_vs_rk4 > 20.0
+            && r.snapshot_galerkin_rel_l2_err < 0.02
+            && r.snapshot_galerkin_speedup_vs_rk4 > 20.0
     }) && v3d_err0 < 1e-4
         && (v3d_sfd_err_n / v3d_err_n.max(1e-16)) > 20.0
         && sweep_speedup_3d > 20.0;

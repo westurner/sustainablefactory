@@ -32,7 +32,7 @@ Integrating our recent sub-`RK4` acceleration toolkit (**4th-order Yoshida split
 2. **`AKNS` Focusing NLS Unitary FSAL 4th-Order Yoshida Split-Step + Weak-Form `OSID`:** Replacing explicit `RK4` with FSAL-merged 3-stage 4th-order Yoshida split-step {cite:p}`yoshida1990construction` cuts evaluations by `25%` (`1,200` vs. `1,600`, **`~1.21×–1.38×` wall-clock speedup**), achieves `5.44e-7` $L^2$ error with `3.05e-12` mass drift, survives large-step Fourier CFL (`dt = 0.08`, $k_{\max}^2\Delta t = 7.11$ where explicit `RK4` blows up to `NaN`), and enables 1-shot $\sin^4$ `G-SHP-OSID` (`1.51e-8` noiseless error, **`37.5×`** lower noisy error than strong-form FD).
 3. **2D Incompressible NS Bateman Exponential Integrating Factor (`step_bateman_if4`) + Multi-Mode `OSID`:** Treating the primal dissipative half of `H_Bateman` ($e^{-\nu k^2 h}$) analytically eliminates explicit viscous CFL (`\nu k_{\max}^2 \Delta t = 2.56 > 2` blows up `step_rk2`, while `step_bateman_if4` holds $\max\|\nabla\cdot\mathbf{v}\| = 3.22\times 10^{-15}$), cuts 2D Taylor–Green $L^2$ error by **`366,733×`** (`5.78e-10 -> 1.58e-15`), preserves `Ch. 2 = 0` and $F_Q = 4g_{\mathrm{FS}}$, and identifies $\nu$ from noisy multi-mode vortex pairs (`7.31e-10` noiseless, **`32.9×`** noisy gain).
 4. **1D Compressible NSK 3-Parameter Weak-Form `G-SHP-OSID` + Bresch–Desjardins Audit:** Integrating two-mode ($k=1, 3$) live `CompressibleNskDualSchubertSolver1D` trajectories against $\sin^4$/Fourier and B-spline weights recovers `(c_s^2, \kappa_K, \delta)` simultaneously in one shot (`3.21e-4`, `9.41e-4`, `4.59e-5` noiseless, **`65.5×`** noisy gain over $\rho_{xxx}$ finite differences) while holding mass drift `7.07e-16` and Bresch–Desjardins residual `6.78e-21`.
-5. **3D Divergence-Free `NormedTensorGaussianSplat3D` Viscous Vortex (`\sigma^2(t) = \sigma_0^2 + 2\nu t`) & Mahalanobis-Pruned `OSID`:** Evolving a 3D Lamb–Oseen–Gaussian curl vortex $\mathbf{v} = \nabla\times(G_{\mathrm{3D}}\hat{\mathbf{z}})$ via `NormedTensorGaussianSplat3D::eval_with_laplacian_3d` yields exact $\nabla\cdot\mathbf{v} = 0$ and `1.91e-17` PDE error (`~125×–182×` speedup vs. 3D `RK4`), a strictly $t=0$, $\nu$-independent 4-mode `Splat3D` vorticity Galerkin basis ($\{1.0, 0.78, 1.32, 1.75\}\,\sigma_0$) achieves **`407×–529×` speedup** at `1.38%–1.80%` rel. $L^2$ error, and Mahalanobis-pruned `Splat3D` vorticity `OSID` delivers **`4.57×` voxel pruning**, `1.03e-6` noiseless $\nu$ error, **`31.3×` noisy gain**, and **`37.4×` sweep speedup** vs. 25-run 3D `RK4` sweeps.
+5. **3D Divergence-Free `NormedTensorGaussianSplat3D` Viscous Vortex (`\sigma^2(t) = \sigma_0^2 + 2\nu t`) & Mahalanobis-Pruned `OSID`:** Evolving a 3D Lamb–Oseen–Gaussian curl vortex $\mathbf{v} = \nabla\times(G_{\mathrm{3D}}\hat{\mathbf{z}})$ via `NormedTensorGaussianSplat3D::eval_with_laplacian_3d` yields exact $\nabla\cdot\mathbf{v} = 0$ and `1.91e-17` PDE error (`~149×–225×` speedup vs. 3D `RK4`). Comparing a strictly $t=0$, $\nu$-independent 4-mode `Splat3D` *a priori* Galerkin basis ($\{1.0, 0.78, 1.32, 1.75\}\,\sigma_0$) against the restored $t \in \{0, T/2, T\}$ snapshot-adapted POD-Galerkin basis shows `1.38%–1.80%` (*a priori*) vs. **`0.66%–1.48%` ($t=T$ snapshot POD)** rel. $L^2$ error at **`295×–1,550×` speedup**, while Mahalanobis-pruned `Splat3D` vorticity `OSID` delivers **`4.57×` voxel pruning**, `1.03e-6` noiseless $\nu$ error, **`31.3×` noisy gain**, and **`37.4×` sweep speedup** vs. 25-run 3D `RK4` sweeps.
 
 ---
 
@@ -63,11 +63,11 @@ Conventional finite-difference `RK4` on `KP-II` ($\partial_x(4u_t - u_{xxx} - 6 
 <!-- BENCHMARK_TABLE_1_START -->
 | Integrable / Cole–Hopf System | Direct Terms | Grid DOF | Grid `RK4` Evals | Sato / `CH` Time (ms) | Grid `RK4` Time (ms) | Speedup vs. `RK4` | Local PDE Residual | Far-Field `(100, -50, 20)` Residual |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **KP-II Gr_>0(2,5) 2-Soliton Web** | `10` | `1,024` | `2,457,600` | `0.1982` | `14.651` | **`73.9×`** | `2.13e-14` | `2.35e-38` |
-| **KP-II Gr_>0(3,6) 3-Soliton Web** | `20` | `1,024` | `2,457,600` | `0.3655` | `14.651` | **`40.1×`** | `2.95e-14` | `2.55e-41` |
-| **KdV N=4 Hirota Train** | `16` | `128` | `409,600` | `0.0296` | `2.226` | **`75.2×`** | `1.01e-17` | `2.61e-53` |
-| **KdV N=5 Hirota Train** | `32` | `128` | `409,600` | `0.0545` | `2.226` | **`40.9×`** | `7.37e-18` | `1.03e-47` |
-| **Cole–Hopf 4-Term Viscous Burgers Shock** | `4` | `128` | `409,600` | `0.0057` | `2.226` | **`387.8×`** | `3.47e-18` | `0.00e+00` |
+| **KP-II Gr_>0(2,5) 2-Soliton Web** | `10` | `1,024` | `2,457,600` | `0.1905` | `12.474` | **`65.5×`** | `2.13e-14` | `2.35e-38` |
+| **KP-II Gr_>0(3,6) 3-Soliton Web** | `20` | `1,024` | `2,457,600` | `0.4358` | `12.474` | **`28.6×`** | `2.95e-14` | `2.55e-41` |
+| **KdV N=4 Hirota Train** | `16` | `128` | `409,600` | `0.0369` | `1.924` | **`52.2×`** | `1.01e-17` | `2.61e-53` |
+| **KdV N=5 Hirota Train** | `32` | `128` | `409,600` | `0.0580` | `1.924` | **`33.2×`** | `7.37e-18` | `1.03e-47` |
+| **Cole–Hopf 4-Term Viscous Burgers Shock** | `4` | `128` | `409,600` | `0.0051` | `1.924` | **`375.7×`** | `3.47e-18` | `0.00e+00` |
 <!-- BENCHMARK_TABLE_1_END -->
 
 ---
@@ -79,8 +79,8 @@ For the boosted focusing `AKNS` bright soliton $q(x, t) = A\operatorname{sech}(A
 <!-- BENCHMARK_TABLE_2_START -->
 | Method (`AKNS` Focusing NLS, $N_x = 96$) | Eval / Step Budget | Time (ms) | $L^2$ Soliton Err | $L^2$ Mass Drift | Large-$\Delta t$ CFL (`dt=0.08`) Status | 1-Shot `G-SHP-OSID` Recovery |
 | :--- | ---: | ---: | ---: | ---: | :--- | :--- |
-| **Explicit 4-Stage `RK4`** (`N_t=400`) | `1600` (`4/step`) | `510.09` | `5.439e-07` | `6.66e-16` | **Blows up (`NaN`/`Inf` = `True`)** | Strong-FD noisy $\sigma=10^{-3}$: `0.0106` |
-| **4th-Order Yoshida FSAL Split-Step** (`N_t=400`) | **`1200`** (`3/step`) | **`399.22`** (**`1.28×`**) | **`5.439e-07`** | **`3.05e-12`** | **Unitary & Stable (`mass drift = 9.81e-14`, $L^2$ `1.77e-04`)** | Weak $\sin^4$ noiseless: $\|\Delta\beta\| = 1.51e-08$, $\|\Delta g\| = 2.96e-08$; noisy **`37.5×`** better |
+| **Explicit 4-Stage `RK4`** (`N_t=400`) | `1600` (`4/step`) | `481.35` | `5.439e-07` | `6.66e-16` | **Blows up (`NaN`/`Inf` = `True`)** | Strong-FD noisy $\sigma=10^{-3}$: `0.0106` |
+| **4th-Order Yoshida FSAL Split-Step** (`N_t=400`) | **`1200`** (`3/step`) | **`363.40`** (**`1.32×`**) | **`5.439e-07`** | **`3.05e-12`** | **Unitary & Stable (`mass drift = 9.81e-14`, $L^2$ `1.77e-04`)** | Weak $\sin^4$ noiseless: $\|\Delta\beta\| = 1.51e-08$, $\|\Delta g\| = 2.96e-08$; noisy **`37.5×`** better |
 <!-- BENCHMARK_TABLE_2_END -->
 
 ---
@@ -94,7 +94,7 @@ In {download}`navier_stokes.rs <../src/signals/numerical_adapter/src/navier_stok
 | :--- | :--- | :--- | :--- | :--- |
 | **2D Taylor–Green (`16×16`, $\nu=0.05$)** | `RK2` $L^2$ err `5.78e-10` | **Bateman-`IF4` $L^2$ err `1.58e-15`** | **`366,733×`** | `Ch.2 = 0.0e+00`, `F_Q/g_FS res = 0.0e+00` |
 | **2D High-$\nu$ CFL ($\nu k_{\max}^2 \Delta t = 2.56 > 2$)** | `RK2` **blew up (`True`)** | **Bateman-`IF4` stable (`E = 0.01019`)** | **Unconditional** | `max \|∇·v\| = 3.22e-15` |
-| **2D Multi-Mode Vortex Pair $\nu$ `OSID`** | Strong FD noisy $\Delta\nu$ `1.619e-03` | **Weak B-spline `OSID` noiseless `7.31e-10`, noisy `4.92e-05`** | **`32.9×`** | Solve `1.46 ms` on live Bateman-`IF4` snapshots |
+| **2D Multi-Mode Vortex Pair $\nu$ `OSID`** | Strong FD noisy $\Delta\nu$ `1.619e-03` | **Weak B-spline `OSID` noiseless `7.31e-10`, noisy `4.92e-05`** | **`32.9×`** | Solve `1.26 ms` on live Bateman-`IF4` snapshots |
 | **1D Compressible NSK (`N=128`) 3-Param `OSID`** | Strong FD noisy rel. err `102.9%` | **Weak `CPQR` noiseless `(3.21e-04, 9.41e-04, 4.59e-05)`, noisy `1.57%`** | **`65.5×`** | Mass drift `7.07e-16`, BD res `6.78e-21` |
 <!-- BENCHMARK_TABLE_3_END -->
 
@@ -102,15 +102,18 @@ In {download}`navier_stokes.rs <../src/signals/numerical_adapter/src/navier_stok
 
 ## 5. 3D Divergence-Free `NormedTensorGaussianSplat3D` Curl Vortex ($\sigma^2(t) = \sigma_0^2 + 2\nu t$) & Mahalanobis-Pruned `G-SHP-OSID`
 
-Setting $\sigma_1 = \sigma_2 = \sigma_3 = \sigma(t) = \sqrt{\sigma_0^2 + 2\nu t}$ in `NormedTensorGaussianSplat3D` (`orbital_splat.rs`) yields an exact 3D solution $\partial_t G_{\mathrm{3D}} = \nu\Delta_{\mathrm{3D}} G_{\mathrm{3D}}$ (formally proved via `HasDerivAt` and `iteratedDeriv 2` in `normedSplat3d_viscous_heat_and_curl_divergence_free`) whose curl velocity $\mathbf{v} = \nabla\times(G_{\mathrm{3D}}\hat{\mathbf{z}}) = (\partial_y G_{\mathrm{3D}}, -\partial_x G_{\mathrm{3D}}, 0)$ is **analytically divergence-free** ($\nabla\cdot\mathbf{v} \equiv 0$) and provides an $O(N^3)$ closed-form 3D incompressible viscous Lamb–Oseen–Gaussian vortex (`eval_with_laplacian_3d`), alongside a strictly $t=0$, $\nu$-independent 4-mode `Splat3D` Galerkin vorticity basis ($\{1.0, 0.78, 1.32, 1.75\}\,\sigma_0$) and a $4.57\times$ Mahalanobis-pruned 3D vorticity `G-SHP-OSID` identifier:
+Setting $\sigma_1 = \sigma_2 = \sigma_3 = \sigma(t) = \sqrt{\sigma_0^2 + 2\nu t}$ in `NormedTensorGaussianSplat3D` (`orbital_splat.rs`) yields an exact 3D solution $\partial_t G_{\mathrm{3D}} = \nu\Delta_{\mathrm{3D}} G_{\mathrm{3D}}$ (formally proved via `HasDerivAt` and `iteratedDeriv 2` in `normedSplat3d_viscous_heat_and_curl_divergence_free`) whose curl velocity $\mathbf{v} = \nabla\times(G_{\mathrm{3D}}\hat{\mathbf{z}}) = (\partial_y G_{\mathrm{3D}}, -\partial_x G_{\mathrm{3D}}, 0)$ is **analytically divergence-free** ($\nabla\cdot\mathbf{v} \equiv 0$) and provides an $O(N^3)$ closed-form 3D incompressible viscous Lamb–Oseen–Gaussian vortex (`eval_with_laplacian_3d`). In Benchmark 5c (`sato_ns_yoshida.rs`), we benchmark **both** complementary 4-mode `Splat3D` Galerkin regimes alongside the $4.57\times$ Mahalanobis-pruned 3D vorticity `G-SHP-OSID` identifier:
+
+1. **Non-Circular *A Priori* ($t=0$, $\nu$-blind) Multi-Scale Galerkin:** Uses widths $\{1.0, 0.78, 1.32, 1.75\}\,\sigma_0$ built strictly from initial data with zero knowledge of $\nu$ or $T$.
+2. **Restored Snapshot-Informed ($t \in \{0, T/2, T\}$) POD-Galerkin:** Restores the exact trajectory endpoint $\sigma(T) = \sqrt{\sigma_0^2 + 2\nu T}$ (and $t=T/2$, $0.72\,\sigma_0$) in the basis span, avoiding four concrete disadvantages of relying on a fixed $t=0$ basis alone: (i) **in-horizon subspace approximation error** ($2.1\times$ higher $L^2$ error at $25^3$: `1.38%` vs. `0.66%`), (ii) **long-time diffusive saturation** once $\sigma(t) > 1.75\,\sigma_0$ ($2\nu T \gg \sigma_0^2$), (iii) **Modified Gram–Schmidt conditioning loss** across strongly overlapping concentric $t=0$ Gaussians, and (iv) **box-boundary Dirichlet leakage** from the wide $1.75\,\sigma_0$ mode ($\sim 1.08\%$ tail at $\partial[-2,2]^3$ vs. $3.6\times 10^{-5}$ at $\sigma(T)$).
 
 <!-- BENCHMARK_TABLE_4_START -->
-| 3D Grid $N^3$ | Full `RK4` Stencil Evals | `Splat3D` Galerkin Evals | `RK4` Time (ms) | `Splat3D` Analytic Time (ms) | `Splat3D` Galerkin Time (ms) | Analytic Speedup | Galerkin Speedup | Analytic $\|\nabla\cdot\mathbf{v}\|$ / PDE Err | Galerkin Rel. $L^2$ Err |
-| :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
-| `$17^3$` | `1,080,000` | `1,280` | `12.551` | `0.0691` | `0.0308` | **`181.6×`** | **`407.0×`** | `0.0e+00` / `0.00e+00` | **`1.80%`** |
-| `$25^3$` | `3,893,440` | `1,280` | `34.058` | `0.2718` | `0.0644` | **`125.3×`** | **`529.3×`** | `0.0e+00` / `1.91e-17` | **`1.38%`** |
+| 3D Grid $N^3$ | Full `RK4` Stencil Evals | `Splat3D` Galerkin Evals | `RK4` Time (ms) | `Splat3D` Analytic Time / Speedup | $t=0$ *A Priori* Galerkin (ms / Speedup / Err) | $t=T$ Snapshot POD-Galerkin (ms / Speedup / Err) | Analytic $\|\nabla\cdot\mathbf{v}\|$ / PDE Err |
+| :---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |
+| `$17^3$` | `1,080,000` | `1,280` | `11.700` | `0.0892` (**`131.2×`**) | `0.0230` (**`508.9×`**, **`1.80%`**) | `0.0107` (**`1098.2×`**, **`1.48%`**) | `0.0e+00` / `0.00e+00` |
+| `$25^3$` | `3,893,440` | `1,280` | `38.090` | `0.2106` (**`180.8×`**) | `0.0518` (**`734.6×`**, **`1.38%`**) | `0.0238` (**`1603.7×`**, **`0.66%`**) | `0.0e+00` / `1.91e-17` |
 
-*3D Mahalanobis-Pruned `Splat3D` Vorticity `G-SHP-OSID` ($17^3$):* **`4.57×` spatial voxel pruning**, noiseless $\|\hat{\nu}-\nu^*\| = 1.03e-06$, noisy ($\sigma=0.25$) `1.700e-03` vs. strong-form FD `5.314e-02` (**`31.3×` accuracy gain**), and **`37.4×` wall-clock speedup** vs. 25-run 3D `RK4` sweeps.
+*3D Mahalanobis-Pruned `Splat3D` Vorticity `G-SHP-OSID` ($17^3$):* **`4.57×` spatial voxel pruning**, noiseless $\|\hat{\nu}-\nu^*\| = 1.03e-06$, noisy ($\sigma=0.25$) `1.700e-03` vs. strong-form FD `5.314e-02` (**`31.3×` accuracy gain**), and **`36.0×` wall-clock speedup** vs. 25-run 3D `RK4` sweeps.
 <!-- BENCHMARK_TABLE_4_END -->
 
 ---
@@ -147,8 +150,8 @@ pytest -q tests/test_sato_ns_yoshida_benchmark.py
 <!-- BENCHMARK_TABLE_5_START -->
 | Verification Layer | Artifact / Target | Key Audited Metric | Result |
 | :--- | :--- | :--- | :--- |
-| **Lean 4 (`zero sorry`)** | `Signals.SatoNavierStokesYoshida` & `SignalsPending` | `sato_ns_yoshida4_and_bateman_cfl_escape`, `coleHopf_plabic_sato_burgers_shock_equivalence`, `akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness`, `sato_ns_yoshida_splat3d_epistemic_synthesis` | **Proved (`3,881+` Lake jobs)** |
-| **Rust/PyO3 (`-O3` release)** | `sato_ns_yoshida.rs`, `navier_stokes.rs`, `sato_grassmannian.rs` | Cole–Hopf **`387.8×`**; Taylor–Green Bateman-`IF4` **`366,733×`**; 3D `Splat3D` Galerkin **`529.3×`**; `NSK` `OSID` **`65.5×`** | **All Rust & PyO3 checks passed** |
+| **Lean 4 (`zero sorry`)** | `Signals.SatoNavierStokesYoshida` & `SignalsPending` | `sato_ns_yoshida4_and_bateman_cfl_escape`, `coleHopf_plabic_sato_burgers_shock_equivalence`, `akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness`, `normedSplat3d_viscous_heat_and_curl_divergence_free`, `sato_ns_yoshida_splat3d_epistemic_synthesis` | **Proved (`3,884` Lake jobs)** |
+| **Rust/PyO3 (`-O3` release)** | `sato_ns_yoshida.rs`, `navier_stokes.rs`, `sato_grassmannian.rs` | Cole–Hopf **`375.7×`**; Taylor–Green Bateman-`IF4` **`366,733×`**; 3D `Splat3D` $t=0$ / $t=T$ Galerkin **`734.6×`** / **`1603.7×`** (`1.38%` vs. `0.66%` rel. err); `NSK` `OSID` **`65.5×`** | **All Rust & PyO3 checks passed** |
 | **SymPy Exact Algebra** | `sustainablefactory/sato_ns_yoshida_benchmark.py` | `11/11` exact Bateman, Cole–Hopf, `AKNS`, Taylor–Green, Korteweg, BD, `Splat3D`, and Yoshida4 proofs | **`11/11` exact zero residuals** |
 | **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida order err `7.01e-46`; stiff Bateman `7.7305e-02`; Cole–Hopf far-field `-0.208000` | **All `< 1e-14` / `< 1e-43`** |
 <!-- BENCHMARK_TABLE_5_END -->

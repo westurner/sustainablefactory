@@ -236,16 +236,17 @@ def format_markdown_tables(data: dict[str, Any]) -> dict[str, str]:
 
     # Table 4: 3D Divergence-Free NormedTensorGaussianSplat3D Vortex + Mahalanobis-Pruned OSID
     t4_lines = [
-        "| 3D Grid $N^3$ | Full `RK4` Stencil Evals | `Splat3D` Galerkin Evals | `RK4` Time (ms) | `Splat3D` Analytic Time (ms) | `Splat3D` Galerkin Time (ms) | Analytic Speedup | Galerkin Speedup | Analytic $\\|\\nabla\\cdot\\mathbf{v}\\|$ / PDE Err | Galerkin Rel. $L^2$ Err |",
-        "| :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |",
+        "| 3D Grid $N^3$ | Full `RK4` Stencil Evals | `Splat3D` Galerkin Evals | `RK4` Time (ms) | `Splat3D` Analytic Time / Speedup | $t=0$ *A Priori* Galerkin (ms / Speedup / Err) | $t=T$ Snapshot POD-Galerkin (ms / Speedup / Err) | Analytic $\\|\\nabla\\cdot\\mathbf{v}\\|$ / PDE Err |",
+        "| :---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |",
     ]
     for row in r["vortex_3d_rows"]:
         t4_lines.append(
             f"| `${row['grid_n']}^3$` | `{row['rk4_stencil_evals']:,}` | `{row['splat_galerkin_evals']:,}` "
-            f"| `{row['rk4_ms']:.3f}` | `{row['splat_analytic_ms']:.4f}` | `{row['splat_galerkin_ms']:.4f}` "
-            f"| **`{row['analytic_speedup_vs_rk4']:.1f}×`** | **`{row['galerkin_speedup_vs_rk4']:.1f}×`** "
-            f"| `{row['analytic_div_l2']:.1e}` / `{row['analytic_pde_l2_err']:.2e}` "
-            f"| **`{row['galerkin_rel_l2_err']*100.0:.2f}%`** |"
+            f"| `{row['rk4_ms']:.3f}` "
+            f"| `{row['splat_analytic_ms']:.4f}` (**`{row['analytic_speedup_vs_rk4']:.1f}×`**) "
+            f"| `{row['splat_galerkin_ms']:.4f}` (**`{row['galerkin_speedup_vs_rk4']:.1f}×`**, **`{row['galerkin_rel_l2_err']*100.0:.2f}%`**) "
+            f"| `{row['splat_snapshot_galerkin_ms']:.4f}` (**`{row['snapshot_galerkin_speedup_vs_rk4']:.1f}×`**, **`{row['snapshot_galerkin_rel_l2_err']*100.0:.2f}%`**) "
+            f"| `{row['analytic_div_l2']:.1e}` / `{row['analytic_pde_l2_err']:.2e}` |"
         )
     t4_lines.append("")
     t4_lines.append(
@@ -260,8 +261,8 @@ def format_markdown_tables(data: dict[str, Any]) -> dict[str, str]:
     t5_lines = [
         "| Verification Layer | Artifact / Target | Key Audited Metric | Result |",
         "| :--- | :--- | :--- | :--- |",
-        "| **Lean 4 (`zero sorry`)** | `Signals.SatoNavierStokesYoshida` & `SignalsPending` | `sato_ns_yoshida4_and_bateman_cfl_escape`, `coleHopf_plabic_sato_burgers_shock_equivalence`, `akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness`, `normedSplat3d_viscous_heat_and_curl_divergence_free`, `sato_ns_yoshida_splat3d_epistemic_synthesis` | **Proved (`3,882+` Lake jobs)** |",
-        f"| **Rust/PyO3 (`-O3` release)** | `sato_ns_yoshida.rs`, `navier_stokes.rs`, `sato_grassmannian.rs` | Cole–Hopf **`{r['sato_rows'][-1]['speedup_vs_rk4']:.1f}×`**; Taylor–Green Bateman-`IF4` **`{inc['tg_accuracy_gain']:,.0f}×`**; 3D `Splat3D` Galerkin **`{r['vortex_3d_rows'][-1]['galerkin_speedup_vs_rk4']:.1f}×`**; `NSK` `OSID` **`{cmp['osid_noise_advantage']:.1f}×`** | **All Rust & PyO3 checks passed** |",
+        "| **Lean 4 (`zero sorry`)** | `Signals.SatoNavierStokesYoshida` & `SignalsPending` | `sato_ns_yoshida4_and_bateman_cfl_escape`, `coleHopf_plabic_sato_burgers_shock_equivalence`, `akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness`, `normedSplat3d_viscous_heat_and_curl_divergence_free`, `sato_ns_yoshida_splat3d_epistemic_synthesis` | **Proved (`3,884` Lake jobs)** |",
+        f"| **Rust/PyO3 (`-O3` release)** | `sato_ns_yoshida.rs`, `navier_stokes.rs`, `sato_grassmannian.rs` | Cole–Hopf **`{r['sato_rows'][-1]['speedup_vs_rk4']:.1f}×`**; Taylor–Green Bateman-`IF4` **`{inc['tg_accuracy_gain']:,.0f}×`**; 3D `Splat3D` $t=0$ / $t=T$ Galerkin **`{r['vortex_3d_rows'][-1]['galerkin_speedup_vs_rk4']:.1f}×`** / **`{r['vortex_3d_rows'][-1]['snapshot_galerkin_speedup_vs_rk4']:.1f}×`** (`{r['vortex_3d_rows'][-1]['galerkin_rel_l2_err']*100.0:.2f}%` vs. `{r['vortex_3d_rows'][-1]['snapshot_galerkin_rel_l2_err']*100.0:.2f}%` rel. err); `NSK` `OSID` **`{cmp['osid_noise_advantage']:.1f}×`** | **All Rust & PyO3 checks passed** |",
         f"| **SymPy Exact Algebra** | `sustainablefactory/sato_ns_yoshida_benchmark.py` | `{sym_count}/{len(sym_res)}` exact Bateman, Cole–Hopf, `AKNS`, Taylor–Green, Korteweg, BD, `Splat3D`, and Yoshida4 proofs | **`{sym_count}/{len(sym_res)}` exact zero residuals** |",
         f"| **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida order err `{mp_res['yoshida_order3_mp45_err']:.2e}`; stiff Bateman `{mp_res['bateman_stiff_mode_factor']:.4e}`; Cole–Hopf far-field `{mp_res['cole_hopf_far_field_v']:.6f}` | **All `< 1e-14` / `< 1e-43`** |",
     ]
