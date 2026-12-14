@@ -3449,6 +3449,102 @@ fn py_audit_triple_schubert_and_g_shp_osid<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (n_steps=800, horizon=4.0))]
+fn py_audit_nonlinear_yoshida_g_shp_osid<'py>(
+    py: Python<'py>,
+    n_steps: usize,
+    horizon: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = wakefield_reactor::benchmark_nonlinear_yoshida_g_shp_osid(n_steps, horizon);
+    let d = PyDict::new(py);
+    d.set_item("n_steps", r.n_steps)?;
+    d.set_item("horizon", r.horizon)?;
+    d.set_item("rk4_evals", r.rk4_evals)?;
+    d.set_item("verlet_evals", r.verlet_evals)?;
+    d.set_item("yoshida4_evals", r.yoshida4_evals)?;
+    d.set_item("rk4_over_yoshida4_eval_ratio", r.rk4_over_yoshida4_eval_ratio)?;
+    d.set_item("rk4_h_drift", r.rk4_h_drift)?;
+    d.set_item("verlet_h_drift", r.verlet_h_drift)?;
+    d.set_item("yoshida4_h_drift", r.yoshida4_h_drift)?;
+    d.set_item("rk4_osid_kp2_err", r.rk4_osid_kp2_err)?;
+    d.set_item("verlet_osid_kp2_err", r.verlet_osid_kp2_err)?;
+    d.set_item("yoshida4_osid_kp2_err", r.yoshida4_osid_kp2_err)?;
+    d.set_item("equal_budget_rk4_h_drift", r.equal_budget_rk4_h_drift)?;
+    d.set_item("equal_budget_yoshida4_h_drift", r.equal_budget_yoshida4_h_drift)?;
+    d.set_item("damped_nl_cpqr_kp2_err", r.damped_nl_cpqr_kp2_err)?;
+    d.set_item("damped_nl_cpqr_gamma_err", r.damped_nl_cpqr_gamma_err)?;
+    d.set_item("damped_nl_cpqr_sigma_min", r.damped_nl_cpqr_sigma_min)?;
+    d.set_item("rk4_time_us", r.rk4_time_us)?;
+    d.set_item("verlet_time_us", r.verlet_time_us)?;
+    d.set_item("yoshida4_time_us", r.yoshida4_time_us)?;
+    d.set_item("all_checks_passed", r.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (grid_sizes=vec![13, 17, 25, 33], n_steps=80, noise_levels=vec![0.0, 1e-4, 1e-3, 1e-2]))]
+fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
+    py: Python<'py>,
+    grid_sizes: Vec<usize>,
+    n_steps: usize,
+    noise_levels: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::benchmark_g_shp_osid_3p1d_collapse(
+        &grid_sizes,
+        n_steps,
+        &noise_levels,
+    );
+    let grid_list = PyList::empty(py);
+    for row in &rep.grid_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("grid_n", row.grid_n)?;
+        rd.set_item("total_dof", row.total_dof)?;
+        rd.set_item("rk4_stencil_evals", row.rk4_stencil_evals)?;
+        rd.set_item("symp_stencil_evals", row.symp_stencil_evals)?;
+        rd.set_item("splat_evals", row.splat_evals)?;
+        rd.set_item("rk4_ms", row.rk4_ms)?;
+        rd.set_item("symp_ms", row.symp_ms)?;
+        rd.set_item("splat_ms", row.splat_ms)?;
+        rd.set_item("symp_speedup_vs_rk4", row.symp_speedup_vs_rk4)?;
+        rd.set_item("splat_speedup_vs_rk4", row.splat_speedup_vs_rk4)?;
+        rd.set_item("rk4_wave_l2_err", row.rk4_wave_l2_err)?;
+        rd.set_item("symp_wave_l2_err", row.symp_wave_l2_err)?;
+        rd.set_item("splat_wave_l2_err", row.splat_wave_l2_err)?;
+        rd.set_item("rk4_min_lapse", row.rk4_min_lapse)?;
+        rd.set_item("symp_min_lapse", row.symp_min_lapse)?;
+        grid_list.append(rd)?;
+    }
+    let noise_list = PyList::empty(py);
+    for row in &rep.noise_rows {
+        let nd = PyDict::new(py);
+        nd.set_item("noise_sigma", row.noise_sigma)?;
+        nd.set_item("osid_gamma_err", row.osid_gamma_err)?;
+        nd.set_item("osid_lambda_err", row.osid_lambda_err)?;
+        nd.set_item("osid_max_rel_err", row.osid_max_rel_err)?;
+        nd.set_item("strong_fd_gamma_err", row.strong_fd_gamma_err)?;
+        nd.set_item("strong_fd_lambda_err", row.strong_fd_lambda_err)?;
+        nd.set_item("strong_fd_max_rel_err", row.strong_fd_max_rel_err)?;
+        nd.set_item("osid_noise_advantage_ratio", row.osid_noise_advantage_ratio)?;
+        noise_list.append(nd)?;
+    }
+    let d = PyDict::new(py);
+    d.set_item("grid_rows", grid_list)?;
+    d.set_item("noise_rows", noise_list)?;
+    d.set_item("osid_solve_ms", rep.osid_solve_ms)?;
+    d.set_item("osid_cpqr_sigma_min", rep.osid_cpqr_sigma_min)?;
+    d.set_item("symp_17_plus_osid_ms", rep.symp_17_plus_osid_ms)?;
+    d.set_item("sweep_25_rk4_17_ms", rep.sweep_25_rk4_17_ms)?;
+    d.set_item("sweep_speedup_vs_25_rk4", rep.sweep_speedup_vs_25_rk4)?;
+    d.set_item("landauer_heat_savings_factor", rep.landauer_heat_savings_factor)?;
+    d.set_item("exp_bssn_large_dt_min_lapse", rep.exp_bssn_large_dt_min_lapse)?;
+    d.set_item("explicit_rk_large_dt_min_lapse", rep.explicit_rk_large_dt_min_lapse)?;
+    d.set_item("all_checks_passed", rep.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
     py: Python<'py>,
     temp_k: f64,
@@ -3666,6 +3762,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nonlinear_yoshida_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_benchmark_3p1d_collapse_g_shp_osid, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_multipartite_entanglement_and_entropy_siphoning, m)?)?;
     m.add_function(wrap_pyfunction!(py_compute_pz_design_q_factors, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;

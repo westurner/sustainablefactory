@@ -120,6 +120,17 @@ Sections `OSID-1`–`OSID-6` established `QCI-OSID` in standalone Lean 4, Rust/P
 
 ---
 
+## 5. Part IV: Nonlinear 3+1D GR Collapse PDEs (`QG-ENG-11e`/`11f`) & 4th-Order Yoshida `G-SHP-OSID` (`OSID-QG-3P1D`)
+
+1. **`OSID-QG-3P1D-1`: Lean 4 Sub-RK4 Complexity, Exact Exponential BSSN, & 3+1D Weak-Form Uniqueness (`Signals.QuantumGravity.GShpOsidCollapse` & `SignalsPending.lean`):**
+   - Prove `bssn_exponential_slicing_positivity_and_agreement` (unconditional $\alpha > 0$ vs. explicit overshoot), `gShp_3p1d_complexity_and_yoshida_advantage` ($4\times$ 3D stencil reduction, $O(N^3)$ analytic splat dominance, $3 N_t < 4 N_t$ 4th-order Yoshida advantage, and $M$-fold Landauer savings), `weakForm3p1d_cauchyBinet_parameter_uniqueness`, and `gShpOsid_3p1d_collapse_epistemic_synthesis`.
+2. **`OSID-QG-3P1D-2`: Rust/PyO3 `-O3` Forward & Inverse Kernels (`quantum_gravity.rs`, `wakefield_reactor.rs`, `lib.rs`):**
+   - Implement `benchmark_g_shp_osid_3p1d_collapse` (`py_benchmark_3p1d_collapse_g_shp_osid`: $13^3$–$33^3$ `RK4` vs. 1-sweep Strang-Verlet + exact exponential BSSN vs. analytic 3D splat bulk, plus derivative-free 3+1D weak-form `CPQR` across $W_0, W_1$ and B-splines $u^m(1-u)^2$ with 6th-order Composite Boole quadrature) and `benchmark_nonlinear_yoshida_g_shp_osid` (`py_audit_nonlinear_yoshida_g_shp_osid`: 3-stage 4th-order Yoshida + $\sin^4(\pi\xi/L)$ upgrading `< 1e-4` Verlet to `2.37e-9`).
+3. **`OSID-QG-3P1D-3`: Python Benchmark Runner, SymPy, 45-Digit `mpmath`, & Automated Paper Tables (`sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py`, `tests/test_g_shp_osid_3p1d_gr_benchmark.py`):**
+   - Verify 13 exact SymPy PDE/Cauchy–Binet/B-spline/Yoshida identities and 45-digit `mpmath` parity, and generate Tables 1–4 directly in [grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md](grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md).
+
+---
+
 ## References
 
 ```{bibliography}

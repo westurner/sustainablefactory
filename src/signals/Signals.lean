@@ -45,6 +45,7 @@ import Signals.QuantumCooling
 import Signals.QuantumGravity.ContinuumDiracClosure
 import Signals.QuantumGravity.ContinuumOSReflection
 import Signals.QuantumGravity.EuclideanMeasureConstruction
+import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.QuantumGravity.GoroffSagnottiRG
 import Signals.QuantumGravity.Model17aBrstUnitarity
 import Signals.QuantumGravity.Model17aCovariantClosure

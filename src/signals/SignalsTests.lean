@@ -10882,4 +10882,30 @@ example :
 
 end MultipartiteAndPenroseZeldovichQTests
 
+section GShpOsid3p1dCollapseTests
+
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.rk4Grid3p1dEvals 80 17 =
+        4 * Signals.QuantumGravity.GShpOsidCollapse.sympGrid3p1dEvals 80 17 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 ∧
+      0 < Signals.QuantumGravity.GShpOsidCollapse.bssnExpLapseStep 1 5 2 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bssnExplicitLinStep 1 5 2 ≤ 0 := by
+  have hCmp := Signals.QuantumGravity.GShpOsidCollapse.gShp_3p1d_complexity_and_yoshida_advantage
+    400 17 10 25 (by norm_num) (by norm_num) (by norm_num) 10 1 1 0
+    (by norm_num) (by norm_num) (le_refl _)
+  have hCmp80 := Signals.QuantumGravity.GShpOsidCollapse.gShp_3p1d_complexity_and_yoshida_advantage
+    80 17 10 25 (by norm_num) (by norm_num) (by norm_num) 10 1 1 0
+    (by norm_num) (by norm_num) (le_refl _)
+  have hBssn := Signals.QuantumGravity.GShpOsidCollapse.bssn_exponential_slicing_positivity_and_agreement
+    (alpha := 1) (dt := 5) (kTr := 2) (alpha0 := 1) (thetaT := 0) (by norm_num)
+  exact ⟨hCmp80.1, hCmp.2.2.2.1, hBssn.1, hBssn.2.1 (by norm_num)⟩
+
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual (-1) 1 1 0 1 = 0 := by
+  unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual
+  norm_num
+
+end GShpOsid3p1dCollapseTests
+
 end SignalsTests

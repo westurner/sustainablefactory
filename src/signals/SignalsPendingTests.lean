@@ -8070,4 +8070,9 @@ example (b : Signals.Pending.PenroseZeldovichEnergyPendingBoundary)
     ¬ b.allPzGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inl h)
 
+example :
+    Nonempty Signals.Pending.NonsingularDynamicCollapseCertificate :=
+  (SignalsPending.pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
+    1 10 1 (5 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+
 end SignalsPendingTests

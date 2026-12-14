@@ -1,6 +1,7 @@
 import Architect
 import Signals.Pending
 import Signals.PaperModels
+import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 namespace SignalsPending
@@ -3109,5 +3110,25 @@ theorem bp_stage3_semiDirac_residual_jitter_lt_cdgm_minigap
   stage3_semiDirac_residual_jitter_lt_cdgm_minigap hω hε
 
 end MetaplecticTautochroneBlueprint
+
+@[blueprint "lem:signals-pending-g-shp-osid-3p1d-collapse-epistemic-synthesis"
+  (title := "Epistemic synthesis for 3+1D G-SHP-OSID collapse acceleration (QG-ENG-11f)")
+  (statement := /-- Exports the unconditional 3+1D collapse PDE certificate together
+    with the falsifiability gates isolating unrestricted arbitrary-data GR PDEs,
+    Banach zero-one measures, and external PIC/neutronics/experimental calibration. -/)
+  (proof := /-- Apply \texttt{Signals.QuantumGravity.GShpOsidCollapse.gShpOsid\_3p1d\_collapse\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
+    (r rS lCore alpha : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hl : 0 < lCore) (hAlpha : 0 < alpha) :
+    Nonempty NonsingularDynamicCollapseCertificate ∧
+      ((∀ g : GShpOsidSimulatorsPendingBoundary,
+          ¬g.externalPicAndNeutronicsBenchmarked → ¬g.allGShpOsidGatesClosed) ∧
+       (∀ b : OneShotQuantumSysIdPendingBoundary,
+          ¬b.banachZeroOneAnalyticClosed → ¬b.allOsidGatesClosed)) ∧
+      Signals.QuantumGravity.NonlinearCollapseStability.bssn3p1dKretschmann
+          lCore 1 0 alpha 0 0 0 0 ≤
+        (24 / lCore ^ 4) * (1 + |(1 : ℝ)| / (Real.exp 1 * alpha)) :=
+  Signals.QuantumGravity.GShpOsidCollapse.gShpOsid_3p1d_collapse_epistemic_synthesis
+    r rS lCore alpha hr hrS hl hAlpha
 
 end SignalsPending

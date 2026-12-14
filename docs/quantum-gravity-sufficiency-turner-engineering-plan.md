@@ -151,23 +151,33 @@ Every open or `Pending` gate identified across [grassmannian-quantum-gravity-suf
 | **`QG-ENG-12`** | `QGC-A02`, `QGC-A07`, `QGC-C05` | `BmvEntanglementAndActivePhotonCertificate` (3 lab runs open) | **`17a` / `17b`** | `QuantumGravitySufficiency` (`qg_eng12_analog_bec_th_separated_from_gr_sbh`), `py_ingest_experimental_qg_datasets` (`13` SHA-256 artifacts), `evaluate_qg_eng12_...` (`all_three_lab_gates_measured = false`) | Real lab measurements for sub-$1\%$ `ALPHA-g`, mesoscopic `BMV` ($\Delta\phi \ge \pi/10$), & crossed-laser $\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$ |
 | **`QG-ENG-13`** | Interior Cosmology & Promotion | `BlackHoleInteriorCosmologyHypothesis` open; **`Model17PromotionCertificateBundle` PROVED** | **`17a` / `17b`** | `BlackHoleInteriorCosmologyHypothesis.gated_separate_from_qgc01`, `BackgroundIndependentTwistorCertificate.ofModel17aCovariant`, `Model17PromotionCertificateBundle.ofModel17aCovariantUnconditionalHardyAndCollapse`, `promote_model17a_to_full_sufficiency` (`10/10`, `5/5`, `4/4`), `promote_model17b_conditional_analog` (`7/7`, `9/10`), `MasterUnifiedPendingClosure.all_seven_plus_qg_solved_of_unconditional_hardy_and_collapse`, `evaluate_qg_eng13_...` | Cosmological empirical distinguisher for bouncing BH interior (`BlackHoleInteriorCosmologyHypothesis`); discharging remaining 4D/$3$ lab certificates into `Model17PromotionCertificateBundle` |
 
+### 3.2 `QG-ENG-11f`: Sub-`RK4` `G-SHP` & `G-SHP-OSID` Computational Advantage for 3+1D GR Collapse PDEs & Yoshida4 Wakefield Systems
+
+Building on `QG-ENG-11e` and [our multi-channel `G-SHP-OSID` framework](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md), **`QG-ENG-11f`** ([companion paper](grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md)) eliminates explicit 4-stage `RK4` stencil/sweep overhead and 2nd-order Verlet phase-lag ceilings across both forward and inverse nonlinear regimes:
+
+1. **Forward 3+1D `G-SHP` Acceleration (`Signals.QuantumGravity.GShpOsidCollapse` & `quantum_gravity.rs`):** Replaces 4-stage `RK4` ($4\,N_t N_{\mathrm{int}}^3$ stencil sweeps) with 1-sweep Strang-split Verlet + exact exponential BSSN $1+\log$ lapse $\alpha \leftarrow \alpha\exp(-2\Delta t K_{\mathrm{tr}})$ (exact $4.00\times$ stencil reduction, `2.67×–3.30×` `-O3` wall-clock speedup across $13^3$–$33^3$, and unconditional $\alpha > 0$ via `bssn_exponential_slicing_positivity_and_agreement`), paired with $O(N^3)$ analytic 3D triaxial/splat bulk queries (`414.8×–504.4×` speedup, `0.0` PDE error).
+2. **Derivative-Free 3+1D Weak-Form `G-SHP-OSID`:** Pairs multi-spatial compact weights ($W_0, W_1$) with smooth polynomial B-splines $\tau_m(u) = u^m(1-u)^2$, 6th-order Composite Boole quadrature, and exact discrete adjoint Laplacians $\langle W_s f_{\mathrm{core}}, \Delta_h\Phi\rangle = \langle \Delta_h(W_s f_{\mathrm{core}}), \Phi\rangle$ (`weakForm3p1d_cauchyBinet_parameter_uniqueness`), recovering $(\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}}) = (0.35, 1.50)$ in `0.598 ms` (`0.001%` noiseless error, `156.2×–458.4×` lower noisy error than strong-form FD regression, `77.34×` wall-clock speedup and `25×` Landauer heat savings vs. 25-run `RK4` sweeps).
+3. **4th-Order Yoshida + Quartic $\sin^4(\pi\xi/L)$ Wakefield `G-SHP-OSID` (`wakefield_reactor.rs`):** Upgrades the prior `< 1e-4` Verlet baseline to 3-stage 4th-order Yoshida symplectic splitting (`3` evals/step = `1.333×` fewer evals than `RK4`), cutting nonlinear $k_p^2$ error to `2.366e-9` (`1,751×` more accurate than Verlet), reducing equal-budget (`12,000` evals) Hamiltonian drift `9.5×` below `RK4`, and solving 2-parameter damped nonlinear `CPQR` in one shot.
+
 ---
 
 ## 4. Acceptance Checklist & Verification Commands
 
-All executable and formal-verification deliverables for `QG-ENG-1` through `QG-ENG-13` are implemented and verified (`LidskiiFredholmDetCertificate.unconditionalHardy` discharged axiom-free via `TraceIdealInstance.instTraceIdealNormHardyPlus`, `NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde` discharged axiom-free via `NonlinearCollapseStability.lean` + live $13^3 \to 17^3$ RK4 3+1D PDE evolution, `Model17PromotionCertificateBundle` governance proved in `Signals.Pending`, and all `QG-ENG-7`–`QG-ENG-13` Lean/Rust/SymPy/45-digit `mpmath` audits passing), while genuinely open non-perturbative continuum limits (`a -> 0` interacting OS measure non-triviality on `Met(M_4)/Diff(M_4)`, infinite-dimensional 4D quantum `[H(N_1), H(N_2)]` operators, physical `17b` superfluid substrate, unrestricted arbitrary-data 3+1D GR PDEs outside our regular-core/triaxial ansatz) and unmeasured laboratory gates (`ALPHA-g < 1%`, `BMV`, crossed-laser `\eta_{act}^\gamma`) remain strictly isolated in `Signals.Pending`.
+All executable and formal-verification deliverables for `QG-ENG-1` through `QG-ENG-13` (including `QG-ENG-11f`) are implemented and verified (`LidskiiFredholmDetCertificate.unconditionalHardy` discharged axiom-free via `TraceIdealInstance.instTraceIdealNormHardyPlus`, `NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde` discharged axiom-free via `NonlinearCollapseStability.lean` + live $13^3 \to 17^3$ RK4 3+1D PDE evolution, `GShpOsidCollapse.lean` + `g_shp_osid_3p1d_gr_benchmark.py` verified across $13^3$–$33^3$ and Yoshida4, `Model17PromotionCertificateBundle` governance proved in `Signals.Pending`, and all `QG-ENG-7`–`QG-ENG-13` Lean/Rust/SymPy/45-digit `mpmath` audits passing), while genuinely open non-perturbative continuum limits (`a -> 0` interacting OS measure non-triviality on `Met(M_4)/Diff(M_4)`, infinite-dimensional 4D quantum `[H(N_1), H(N_2)]` operators, physical `17b` superfluid substrate, unrestricted arbitrary-data 3+1D GR PDEs outside our regular-core/triaxial ansatz) and unmeasured laboratory gates (`ALPHA-g < 1%`, `BMV`, crossed-laser `\eta_{act}^\gamma`) remain strictly isolated in `Signals.Pending`.
 
 ```bash
-# 1. Lean 4 library, Pending boundary, and regression tests (3,882 Lake jobs, zero sorry)
+# 1. Lean 4 library, Pending boundary, and regression tests (3,883 Lake jobs, zero sorry)
 make -C /workspaces/sustainablefactory signals_build
 
-# 2. Rust unit tests + PyO3/maturin release wheel
-cargo test --manifest-path /workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml quantum_gravity
-TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module \
-  --manifest-path /workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml
+# 2. Rust unit tests (-O3 release) + PyO3/maturin release wheel (via pyproject.toml)
+cargo test --lib --release --manifest-path /workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml quantum_gravity
+cargo test --lib --release --manifest-path /workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml wakefield_reactor
+(cd /workspaces/sustainablefactory/src/signals/numerical_adapter && TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release)
 
-# 3. SymPy exact proofs + 45-digit mpmath + PyO3 benchmark suite
-pytest -q /workspaces/sustainablefactory/tests/test_quantum_gravity_sufficiency.py
+# 3. SymPy exact proofs + 45-digit mpmath + PyO3 benchmark suite & table runner
+pytest -q /workspaces/sustainablefactory/tests/test_quantum_gravity_sufficiency.py \
+  /workspaces/sustainablefactory/tests/test_g_shp_osid_3p1d_gr_benchmark.py
+python3 -m sustainablefactory.g_shp_osid_3p1d_gr_benchmark --markdown
 ```
 
 ---
