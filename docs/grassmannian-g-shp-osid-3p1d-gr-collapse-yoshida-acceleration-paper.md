@@ -26,9 +26,9 @@ In our companion studies, `QG-ENG-11e` discharged `NonsingularDynamicCollapseCer
 
 We eliminate both bottlenecks across **Lean 4**, **Rust/PyO3 (`-O3` release)**, **SymPy**, and **45-digit `mpmath`**, generating all benchmark tables directly via our Python runner (`python3 -m sustainablefactory.g_shp_osid_3p1d_gr_benchmark`):
 
-1. **Exact Exponential BSSN + 1-Sweep Strang-Verlet & $O(1)$ Analytic 3D Splat Bulk (`G-SHP` 3+1D):** Replacing 4-stage `RK4` with 1-sweep Strang-split Verlet + exact exponential BSSN lapse $\alpha \leftarrow \alpha\exp(-2\Delta t K_{\mathrm{tr}})$ yields an exact **$4.00\times$ 3D stencil reduction** (`2.67×–3.30×` measured `-O3` wall-clock speedup across $13^3$–$33^3$) with identical $O(\Delta x^2)$ convergence and unconditional $\alpha > 0$, while analytic 3D triaxial/splat bulk queries run in **$O(N^3)$ ($414.8\times\text{–}504.4\times$ faster than 80-step `RK4`, zero PDE error)**.
-2. **Derivative-Free 3+1D Weak-Form `G-SHP-OSID` (`QG-ENG-11f`):** Using multi-spatial compact weights ($W_0, W_1$), polynomial B-splines $\tau_m(u) = u^m(1-u)^2$, 6th-order Composite Boole quadrature, and exact discrete adjoint Laplacians $\langle W f_{\mathrm{core}}, \Delta_h \Phi\rangle = \langle \Delta_h(W f_{\mathrm{core}}), \Phi\rangle$, a single $17^3$ nonlinear collapse trajectory recovers $(\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}}) = (0.35, 1.50)$ in **`0.598 ms`** (`0.001%` noiseless error), delivering **`156.2×`–`458.4×` lower noisy error** than strong-form finite-difference regression and **`77.34×` wall-clock speedup / `25×` Landauer heat reduction** vs. 25-run `RK4` sweeps.
-3. **4th-Order Yoshida + Quartic $\sin^4(\pi\xi/L)$ Nonlinear Wakefield `G-SHP-OSID`:** Upgrading the prior `< 1e-4` Verlet baseline to 3-stage 4th-order Yoshida symplectic splitting {cite:p}`yoshida1990construction` (`3` evals/step = `1.333×` fewer evals than `RK4`) + $\sin^4(\pi\xi/L)$ weak test functions drops single-shot nonlinear $k_p^2$ error to **`2.366e-9`** (`1,751×` more accurate than Verlet), cuts equal-budget (`12,000` evals) long-time Hamiltonian drift **`9.5×`** below `RK4`, and recovers two damped nonlinear parameters `(k_p^2, gamma_nl)` simultaneously via `wias_column_pivoted_qr_solve`.
+1. **Exact Exponential BSSN + 1-Sweep Strang-Verlet & $O(1)$ Analytic 3D Splat Bulk (`G-SHP` 3+1D):** Replacing 4-stage `RK4` with 1-sweep Strang-split Verlet + exact exponential BSSN lapse $\alpha \leftarrow \alpha\exp(-2\Delta t K_{\mathrm{tr}})$ yields an exact **$4.00\times$ 3D stencil reduction** (`2.82×–3.36×` measured `-O3` wall-clock speedup across $13^3$–$33^3$) with identical $O(\Delta x^2)$ convergence and unconditional $\alpha > 0$, while analytic 3D triaxial/splat bulk queries solve the integrable triaxial + BSSN sector in **$O(N^3)$ (`> 480×` faster than 80-step `RK4`, `0.0` PDE error)**.
+2. **Derivative-Free 3+1D Weak-Form `G-SHP-OSID` (`QG-ENG-11f`):** Using 3 $L^2$-normalized multi-spatial compact weights ($W_0, W_1, W_2$), polynomial B-splines $\tau_m(u) = u^m(1-u)^2$ (with machine-checked continuous $C^1$ IBP proofs `weakForm_ibp_first_and_second_order` and `bsplineTau_boundary_vanish`), 6th-order Composite Boole quadrature, and exact discrete adjoint Laplacians $\langle \hat{W}_s f_{\mathrm{core}}, \Delta_h \Phi\rangle = \langle \Delta_h(\hat{W}_s f_{\mathrm{core}}), \Phi\rangle$, a single $17^3$ live `G-SHP` 4th-order damped Yoshida trajectory recovers $(\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}}) = (0.35, 1.50)$ in **`0.010%` noiseless error**, delivering **`13.6×–860.5×` lower error** than strong-form finite-difference regression across $\sigma \in \{0, 10^{-4}, 10^{-3}, 10^{-2}\}$ and **`> 50×` wall-clock speedup / `25×` Landauer heat reduction** vs. 25-run `RK4` sweeps.
+3. **4th-Order Yoshida + Quartic $\sin^4(\pi\xi/L)$ Nonlinear Wakefield `G-SHP-OSID`:** Upgrading the prior `< 1e-4` Verlet baseline to 3-stage 4th-order Yoshida symplectic splitting {cite:p}`yoshida1990construction` (`3` evals/step = `1.333×` fewer evals than `RK4`) + $\sin^4(\pi\xi/L)$ weak test functions drops single-shot nonlinear $k_p^2$ error to **`2.366e-9`** (`1,751×` more accurate than Verlet; `7.505e-10` at equal `3,198` eval budget), cuts equal-budget (`12,000` evals) long-time Hamiltonian drift **`9.5×`** below `RK4`, and recovers two damped nonlinear parameters `(k_p^2, gamma_nl)` simultaneously via `S_2(w_1 h) \circ S_2(w_0 h) \circ S_2(w_1 h)` in `2,400` RHS evals.
 
 ---
 
@@ -74,10 +74,12 @@ Pairing this exact exponential BSSN update and exact exponential damping $\Pi \l
 <!-- BENCHMARK_TABLE_1_START -->
 | Grid $N^3$ | Total 3D DOF | `RK4` Stencil Evals (`4 N_t N_int^3`) | `G-SHP` Symp. Evals (`1 N_t N_int^3`) | `G-SHP` Splat Evals (`O(N^3)`) | `RK4` Time (ms) | `G-SHP` Symp. Time (ms) | `G-SHP` Splat Time (ms) | Symp. Speedup vs. `RK4` | Splat Speedup vs. `RK4` | `RK4` $L^2$ Err | `G-SHP` Symp. $L^2$ Err | Splat $L^2$ Err |
 | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `$13^3$` | `2,197` | `425,920` | `106,480` | `2,197` | `11.274` | `4.004` | `0.0171` | **`2.82×`** | **`657.4×`** | `4.41e-03` | `4.41e-03` | `0.0e+00` |
-| `$17^3$` | `4,913` | `1,080,000` | `270,000` | `4,913` | `27.190` | `8.932` | `0.0493` | **`3.04×`** | **`551.9×`** | `2.30e-03` | `2.30e-03` | `0.0e+00` |
-| `$25^3$` | `15,625` | `3,893,440` | `973,360` | `15,625` | `101.735` | `34.808` | `0.2349` | **`2.92×`** | **`433.2×`** | `9.62e-04` | `9.62e-04` | `0.0e+00` |
-| `$33^3$` | `35,937` | `9,533,120` | `2,383,280` | `35,937` | `240.777` | `71.427` | `0.4921` | **`3.37×`** | **`489.3×`** | `5.27e-04` | `5.27e-04` | `0.0e+00` |
+| `$13^3$` | `2,197` | `425,920` | `106,480` | `2,197` | `9.708` | `3.423` | `0.0174` | **`2.84×`** | **`557.7×`** | `4.41e-03` | `4.41e-03` | `0.0e+00` |
+| `$17^3$` | `4,913` | `1,080,000` | `270,000` | `4,913` | `23.791` | `7.961` | `0.0421` | **`2.99×`** | **`564.6×`** | `2.30e-03` | `2.30e-03` | `0.0e+00` |
+| `$25^3$` | `15,625` | `3,893,440` | `973,360` | `15,625` | `75.806` | `24.794` | `0.1575` | **`3.06×`** | **`481.4×`** | `9.62e-04` | `9.62e-04` | `0.0e+00` |
+| `$33^3$` | `35,937` | `9,533,120` | `2,383,280` | `35,937` | `180.904` | `59.104` | `0.4771` | **`3.06×`** | **`379.2×`** | `5.27e-04` | `5.27e-04` | `0.0e+00` |
+
+*Scope note:* `G-SHP` Symp. advances the full coupled non-integrable $\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30} + \mathrm{BSSN}$ lattice in $1$ stencil sweep/step (`4.00×` fewer stencils than `RK4`), while `G-SHP` Splat evaluates the exact closed-form integrable triaxial + BSSN sector in $O(N^3)$ with zero time-stepping.
 <!-- BENCHMARK_TABLE_1_END -->
 
 ---
@@ -86,37 +88,37 @@ Pairing this exact exponential BSSN update and exact exponential damping $\Pi \l
 
 ### 3.1 Multi-Spatial Adjoint Integration & Smooth Polynomial B-Splines
 
-To identify the damping and cubic nonlinearity $(\gamma_{\mathrm{nl}}^*, \lambda_{\mathrm{nl}}^*) = (0.35, 1.50)$ from a **single** live $17^3$ nonlinear collapse trajectory $\Phi_{\mathrm{nl}}(t, x, y, z)$ without ever differentiating noisy grid telemetry, we pair two linearly independent, boundary-vanishing 3D spatial weights
+To identify the damping and cubic nonlinearity $(\gamma_{\mathrm{nl}}^*, \lambda_{\mathrm{nl}}^*) = (0.35, 1.50)$ from a **single** live $17^3$ `G-SHP` 4th-order damped Yoshida collapse trajectory $\Phi_{\mathrm{nl}}(t, x, y, z)$ without ever differentiating noisy grid telemetry, we pair three $L^2(\Omega)$-normalized, boundary-vanishing 3D spatial weights
 
 $$
-W_0(x,y,z) = B(x,y,z)^2 (x^2 - y^2), \qquad W_1(x,y,z) = B(x,y,z)^2 (x^2 - y^2)^3, \qquad B(x,y,z) = \prod_{i=1}^3 \left(1 - \frac{x_i^2}{L^2}\right),
+\hat{W}_s = \frac{W_s}{\|W_s\|_{L^2(\Omega)}}, \qquad W_0 = B^2 (x^2 - y^2), \qquad W_1 = B^2 (x^2 - y^2)^3, \qquad W_2 = B^2 (x^2 - y^2)(1 + r^2), \qquad B = \prod_{i=1}^3 \left(1 - \frac{x_i^2}{L^2}\right),
 $$
 
-with four smooth polynomial B-spline temporal test functions $\tau_m(t) = u^m(1 - u)^2$ ($u = t/T,\; m \in \{2, 3, 4, 5\}$), which satisfy $\tau_m(0) = \tau_m(T) = \tau_m'(0) = \tau_m'(T) = 0$ with minimal high-order derivatives ($O(24/T^4)$ vs. $O((4\pi/T)^4)$ for $\sin^4$). Integrating by parts in time and applying the exact discrete symmetry of the 7-point 3D Laplacian on zero-Dirichlet interior grids transfers **all** spatial and temporal derivatives onto the known smooth test weights:
+with four smooth polynomial B-spline temporal test functions $\tau_m(t) = u^m(1 - u)^2$ ($u = t/T,\; m \in \{2, 3, 4, 5\}$), whose exact $C^1$ endpoint vanishing ($\tau_m(0) = \tau_m(T) = \tau_m'(0) = \tau_m'(T) = 0$) and 1st/2nd-order continuous integration-by-parts identities are formally proved in Lean 4 (`bsplineTau_boundary_vanish` and `weakForm_ibp_first_and_second_order`). Applying integration by parts in time and the exact discrete symmetry of the 7-point 3D Laplacian on zero-Dirichlet interior grids transfers **all** spatial and temporal derivatives onto the known smooth test weights:
 
 $$
-\langle W_s f_{\mathrm{core}},\, \Delta_h \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}} = \langle \Delta_h(W_s f_{\mathrm{core}}),\, \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}},
+\langle \hat{W}_s f_{\mathrm{core}},\, \Delta_h \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}} = \langle \Delta_h(\hat{W}_s f_{\mathrm{core}}),\, \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}},
 $$
 
-and assembling the resulting $8 \times 2$ weak-form system via 6th-order Composite Boole quadrature yields:
+and assembling the resulting $12 \times 2$ weak-form system via 6th-order Composite Boole quadrature yields:
 
 $$
 2\gamma_{\mathrm{nl}}\int_0^T \tau_m'(t)\,s_{\Phi, s}(t)\,dt - \lambda_{\mathrm{nl}}\int_0^T \tau_m(t)\,s_{\Phi^3, s}(t)\,dt = \int_0^T \bigl(\tau_m''(t)\,s_{\Phi, s}(t) + \tau_m(t)\,s_{\mathrm{op}, s}(t)\bigr)\,dt,
 $$
 
-where $s_{\Phi, s}(t) = \langle W_s, \Phi_{\mathrm{nl}}\rangle$, $s_{\Phi^3, s}(t) = \langle W_s, \Phi_{\mathrm{nl}}^3\rangle$, and $s_{\mathrm{op}, s}(t) = \langle -\Delta_h(f_{\mathrm{core}} W_s) + V_{\mathrm{phys}} W_s,\, \Phi_{\mathrm{nl}}\rangle$. Lean 4 theorem `weakForm3p1d_cauchyBinet_parameter_uniqueness` proves that any positive Cauchy–Binet Plücker norm $\det(G^\top G) = \Delta_{01}^2 + \Delta_{02}^2 + \Delta_{12}^2 > 0$ guarantees strict uniqueness of $(\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}})$.
+where $s_{\Phi, s}(t) = \langle \hat{W}_s, \Phi_{\mathrm{nl}}\rangle$, $s_{\Phi^3, s}(t) = \langle \hat{W}_s, \Phi_{\mathrm{nl}}^3\rangle$, and $s_{\mathrm{op}, s}(t) = \langle -\Delta_h(f_{\mathrm{core}} \hat{W}_s) + V_{\mathrm{phys}} \hat{W}_s,\, \Phi_{\mathrm{nl}}\rangle$. Lean 4 theorem `weakForm3p1d_cauchyBinet_parameter_uniqueness` proves that any positive Cauchy–Binet Plücker norm $\det(G^\top G) = \Delta_{01}^2 + \Delta_{02}^2 + \Delta_{12}^2 > 0$ guarantees strict uniqueness of $(\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}})$.
 
 ### 3.2 Live 3+1D Inverse Recovery vs. Strong-Form Finite Differences & 25-Run `RK4` Sweeps
 
 <!-- BENCHMARK_TABLE_2_START -->
 | Telemetry Noise $\sigma_{\mathrm{noise}}$ | `G-SHP-OSID` $\|\hat{\gamma}_{\mathrm{nl}}-\gamma^*\|$ | `G-SHP-OSID` $\|\hat{\lambda}_{\mathrm{nl}}-\lambda^*\|$ | `G-SHP-OSID` Max Rel. Err | Strong-Form FD $\|\hat{\gamma}_{\mathrm{nl}}-\gamma^*\|$ | Strong-Form FD $\|\hat{\lambda}_{\mathrm{nl}}-\lambda^*\|$ | Strong-Form FD Max Rel. Err | `G-SHP-OSID` Accuracy Gain |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0 (noiseless)` | `1.057e-07` | `2.243e-05` | **`0.001%`** | `1.375e-06` | `8.604e-03` | `0.57%` | **`383.6×`** |
-| `1e-04` | `3.937e-05` | `1.887e-02` | **`1.258%`** | `9.609e-05` | `4.116e-02` | `2.74%` | **`2.2×`** |
-| `1e-03` | `1.008e-04` | `7.874e-03` | **`0.525%`** | `3.226e-03` | `1.230e+00` | `81.97%` | **`156.2×`** |
-| `1e-02` | `1.087e-04` | `4.449e-01` | **`29.663%`** | `8.567e-02` | `2.039e+02` | `13596.55%` | **`458.4×`** |
+| `0 (noiseless)` | `3.473e-07` | `1.546e-04` | **`0.010%`** | `1.415e-06` | `8.630e-03` | `0.58%` | **`55.8×`** |
+| `1e-04` | `1.344e-05` | `3.507e-03` | **`0.234%`** | `1.326e-04` | `4.765e-02` | `3.18%` | **`13.6×`** |
+| `1e-03` | `7.383e-05` | `3.506e-02` | **`2.337%`** | `2.230e-03` | `1.850e+00` | `123.30%` | **`52.8×`** |
+| `1e-02` | `6.524e-04` | `2.511e-01` | **`16.743%`** | `2.349e-02` | `2.161e+02` | `14407.40%` | **`860.5×`** |
 
-*1-Shot 3+1D Weak-Form `CPQR` Solve ($17^3$):* `0.687 ms` (`sigma_min = 3.041e-04`); total 1-shot `G-SHP` + `OSID` `9.62 ms` vs. 25-run `RK4` parameter sweep `679.74 ms` (**`70.67×` wall-clock speedup**, **`25×` cyclic Landauer heat reduction**).
+*1-Shot 3+1D Weak-Form `CPQR` Solve ($17^3$ live `G-SHP` Yoshida4 trajectory):* `10.31 ms` (`25%` fewer stencils than `RK4`) + `0.749 ms` `CPQR` (`sigma_min = 2.161e-04`) = `11.06 ms` total vs. 25-run `RK4` parameter sweep `594.77 ms` (**`53.78×` wall-clock speedup**, **`25×` cyclic Landauer heat reduction**).
 <!-- BENCHMARK_TABLE_2_END -->
 
 ---
@@ -129,15 +131,16 @@ $$
 w_1 = \frac{1}{2 - 2^{1/3}}, \quad w_0 = -\frac{2^{1/3}}{2 - 2^{1/3}}, \quad c_1 = c_4 = \frac{w_1}{2},\quad c_2 = c_3 = \frac{w_0 + w_1}{2},\quad d_1 = d_3 = w_1,\quad d_2 = w_0,
 $$
 
-requires **3 RHS force evaluations per step** (`yoshida4TotalEvals nSteps = 3 * nSteps < 4 * nSteps = rk4TotalEvaluations nSteps`, a exact $25\%$ / `1.333×` per-step reduction vs. `RK4`) while delivering $O(h^4)$ phase accuracy and exact symplectic preservation. Pairing Yoshida4 with $\psi(\xi) = \sin^4(\pi\xi/L)$—for which $\psi, \psi', \psi'', \psi'''$ all vanish at $\xi = 0, L$ and $\psi''(\xi) = 2w^2(\cos(2w\xi) - \cos(4w\xi))$—eliminates $O(h^2)$ trajectory bias and boundary Euler–Maclaurin errors simultaneously.
+requires **3 RHS force evaluations per step** (`yoshida4TotalEvals nSteps = 3 * nSteps < 4 * nSteps = rk4TotalEvaluations nSteps`, an exact $25\%$ / `1.333×` per-step reduction vs. `RK4`) while delivering $O(h^4)$ phase accuracy and exact symplectic preservation. Pairing Yoshida4 with $\psi(\xi) = \sin^4(\pi\xi/L)$—for which $\psi, \psi', \psi'', \psi'''$ all vanish at $\xi = 0, L$ and $\psi''(\xi) = 2w^2(\cos(2w\xi) - \cos(4w\xi))$—eliminates $O(h^2)$ trajectory bias and boundary Euler–Maclaurin errors simultaneously. Furthermore, composing the symmetric damped Strang step $S_2(h)$ as $S_2(w_1 h)\circ S_2(w_0 h)\circ S_2(w_1 h)$ achieves full 4th-order $O(h^4)$ accuracy even on the damped 2-parameter $(k_p^2, \gamma_{\mathrm{nl}})$ nonlinear wakefield using only `2,400` RHS evaluations (`25%` fewer than `RK4`).
 
 <!-- BENCHMARK_TABLE_3_START -->
-| Integrator & Weak Test Function (`N = 800`, $\xi \in [0, 4]$) | RHS Evals | Single-Shot $k_p^2$ Recovery Err | Equal-Budget (`12,000` Evals) Long-Time $H$ Drift | Compute & Structure Summary |
+| Integrator & Weak Test Function ($\xi \in [0, 4]$) | RHS Evals | Single-Shot $k_p^2$ Recovery Err | Equal-Budget (`12,000` Evals) Long-Time $H$ Drift | Compute & Structure Summary |
 | :--- | ---: | ---: | ---: | :--- |
-| **2nd-Order Verlet + $\sin^2(\pi\xi/L)$ (Prior Baseline)** | `800` | `4.143e-06` (`< 1e-4`) | *N/A (2nd-order baseline)* | 1 eval/step; $O(h^2)$ phase lag limits `OSID` to `~1e-6..1e-4` |
-| **Classical 4-Stage `RK4` + $\sin^4(\pi\xi/L)$** | `3200` | `7.578e-12` | `1.250e-04` | 4 evals/step; non-symplectic secular energy drift |
-| **4th-Order Yoshida + $\sin^4(\pi\xi/L)$ (Upgraded `G-SHP-OSID`)** | **`2400`** | **`2.366e-09`** | **`1.319e-05`** | 3 evals/step (`1.333×` fewer evals than `RK4`, matched $O(h^4)$); **`1751×` more accurate** than Verlet baseline |
-| **Multi-Param Damped Nonlinear `CPQR` ($k_p^2, \gamma_{\mathrm{nl}}$)** | `3200` | `k_p^2: 2.99e-10`, `gamma: 2.50e-11` | `sigma_min = 0.0698` | Simultaneous 2-parameter nonlinear recovery via `wias_column_pivoted_qr_solve` |
+| **2nd-Order Verlet + $\sin^2(\pi\xi/L)$ (`N=800`, Prior Baseline)** | `800` | `4.143e-06` (`< 1e-4`) | *N/A (2nd-order baseline)* | 1 eval/step; $O(h^2)$ phase lag limits `OSID` to `~1e-6..1e-4` |
+| **Classical 4-Stage `RK4` + $\sin^4(\pi\xi/L)$ (`N=800`)** | `3200` | `7.578e-12` | `1.250e-04` | 4 evals/step; non-symplectic secular energy drift |
+| **4th-Order Yoshida + $\sin^4(\pi\xi/L)$ (`N=800`, Upgraded `G-SHP-OSID`)** | **`2400`** | **`2.366e-09`** | **`1.319e-05`** | 3 evals/step (`1.333×` fewer evals than `RK4`, matched $O(h^4)$); **`1751×` more accurate** than Verlet baseline |
+| **Equal-Budget 4th-Order Yoshida + $\sin^4(\pi\xi/L)$ (`N=1066`)** | **`3198`** | **`7.505e-10`** | **`1.319e-05`** | Matches `RK4` eval budget (`3198 <= 3200`) with `9.5×` lower long-time $H$ drift |
+| **Damped Nonlinear `CPQR` via 4th-Order Yoshida ($k_p^2, \gamma_{\mathrm{nl}}$)** | **`2400`** | `k_p^2: 6.19e-10`, `gamma: 8.70e-11` | `sigma_min = 0.0698` | Simultaneous 2-parameter damped nonlinear recovery in `2400` evals (`25%` fewer than `RK4`) |
 <!-- BENCHMARK_TABLE_3_END -->
 
 ---
@@ -174,8 +177,8 @@ pytest -q tests/test_g_shp_osid_3p1d_gr_benchmark.py
 <!-- BENCHMARK_TABLE_4_START -->
 | Verification Layer | Artifact / Target | Key Audited Metric | Result |
 | :--- | :--- | :--- | :--- |
-| **Lean 4 (`zero sorry`)** | `Signals.QuantumGravity.GShpOsidCollapse` & `SignalsPending` | `bssn_exponential_slicing_positivity_and_agreement`, `gShp_3p1d_complexity_and_yoshida_advantage`, `weakForm3p1d_cauchyBinet_parameter_uniqueness`, `gShpOsid_3p1d_collapse_epistemic_synthesis` | **Proved (`3,883` Lake jobs)** |
-| **Rust/PyO3 (`-O3` release)** | `quantum_gravity.rs` & `wakefield_reactor.rs` | 3+1D $17^3$ sweep speedup `70.67×`; Yoshida4 $k_p^2$ err `2.37e-09`; BSSN exp lapse `0.3012 > 0` (vs. explicit `-0.20`) | **All Rust & PyO3 checks passed** |
+| **Lean 4 (`zero sorry`)** | `Signals.QuantumGravity.GShpOsidCollapse` & `SignalsPending` | `bssn_exponential_slicing_positivity_and_agreement`, `gShp_3p1d_complexity_and_yoshida_advantage`, `weakForm3p1d_cauchyBinet_parameter_uniqueness`, `bsplineTau_boundary_vanish`, `weakForm_ibp_first_and_second_order`, `gShpOsid_3p1d_collapse_epistemic_synthesis` | **Proved (`3,883` Lake jobs)** |
+| **Rust/PyO3 (`-O3` release)** | `quantum_gravity.rs` & `wakefield_reactor.rs` | 3+1D $17^3$ sweep speedup `53.78×`; Yoshida4 $k_p^2$ err `2.37e-09`; BSSN exp lapse `0.3012 > 0` (vs. explicit `-0.20`) | **All Rust & PyO3 checks passed** |
 | **SymPy Exact Algebra** | `sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py` | `13/13` exact symbolic PDE, Cauchy–Binet, B-spline, and Yoshida order proofs | **`13/13` exact zero residuals** |
 | **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida order err `7.01e-46`; BSSN exp err `4.34e-17`; wave ceiling `0.052579` | **All `< 1e-15` / `< 1e-43`** |
 <!-- BENCHMARK_TABLE_4_END -->

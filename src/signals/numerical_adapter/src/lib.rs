@@ -3469,8 +3469,12 @@ fn py_audit_nonlinear_yoshida_g_shp_osid<'py>(
     d.set_item("rk4_osid_kp2_err", r.rk4_osid_kp2_err)?;
     d.set_item("verlet_osid_kp2_err", r.verlet_osid_kp2_err)?;
     d.set_item("yoshida4_osid_kp2_err", r.yoshida4_osid_kp2_err)?;
+    d.set_item("yoshida4_eq_steps", r.yoshida4_eq_steps)?;
+    d.set_item("yoshida4_eq_evals", r.yoshida4_eq_evals)?;
+    d.set_item("yoshida4_eq_osid_kp2_err", r.yoshida4_eq_osid_kp2_err)?;
     d.set_item("equal_budget_rk4_h_drift", r.equal_budget_rk4_h_drift)?;
     d.set_item("equal_budget_yoshida4_h_drift", r.equal_budget_yoshida4_h_drift)?;
+    d.set_item("damped_nl_cpqr_evals", r.damped_nl_cpqr_evals)?;
     d.set_item("damped_nl_cpqr_kp2_err", r.damped_nl_cpqr_kp2_err)?;
     d.set_item("damped_nl_cpqr_gamma_err", r.damped_nl_cpqr_gamma_err)?;
     d.set_item("damped_nl_cpqr_sigma_min", r.damped_nl_cpqr_sigma_min)?;
@@ -3533,6 +3537,8 @@ fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
     d.set_item("noise_rows", noise_list)?;
     d.set_item("osid_solve_ms", rep.osid_solve_ms)?;
     d.set_item("osid_cpqr_sigma_min", rep.osid_cpqr_sigma_min)?;
+    d.set_item("yoshida4_17_ms", rep.yoshida4_17_ms)?;
+    d.set_item("yoshida4_17_speedup_vs_rk4", rep.yoshida4_17_speedup_vs_rk4)?;
     d.set_item("symp_17_plus_osid_ms", rep.symp_17_plus_osid_ms)?;
     d.set_item("sweep_25_rk4_17_ms", rep.sweep_25_rk4_17_ms)?;
     d.set_item("sweep_speedup_vs_25_rk4", rep.sweep_speedup_vs_25_rk4)?;

@@ -910,8 +910,12 @@ pub struct NonlinearYoshidaGShpOsidReport {
     pub rk4_osid_kp2_err: f64,
     pub verlet_osid_kp2_err: f64,
     pub yoshida4_osid_kp2_err: f64,
+    pub yoshida4_eq_steps: usize,
+    pub yoshida4_eq_evals: usize,
+    pub yoshida4_eq_osid_kp2_err: f64,
     pub equal_budget_rk4_h_drift: f64,
     pub equal_budget_yoshida4_h_drift: f64,
+    pub damped_nl_cpqr_evals: usize,
     pub damped_nl_cpqr_kp2_err: f64,
     pub damped_nl_cpqr_gamma_err: f64,
     pub damped_nl_cpqr_sigma_min: f64,
@@ -1026,6 +1030,38 @@ pub fn benchmark_nonlinear_yoshida_g_shp_osid(
     let verlet_osid_kp2_err = recover_kp2(&traj_ver, false);
     let yoshida4_osid_kp2_err = recover_kp2(&traj_y4, true);
 
+    // 3b. Equal-RHS-Budget Yoshida4 (<= 4*n evals => n_eq = (4*n)/3 rounded down to even, e.g. 1066 -> 3198 evals)
+    let mut yoshida4_eq_steps = (4 * n) / 3;
+    if yoshida4_eq_steps % 2 == 1 {
+        yoshida4_eq_steps -= 1;
+    }
+    let (traj_y4_eq, _, yoshida4_eq_evals, _) =
+        solve_1d_nonlinear_wakefield_yoshida4(phi0, kp_true_sq, horizon, yoshida4_eq_steps);
+    let dxi_eq = horizon / (yoshida4_eq_steps as f64);
+    let yoshida4_eq_osid_kp2_err = {
+        let w = PI / horizon;
+        let mut num = 0.0_f64;
+        let mut den = 0.0_f64;
+        for (j, &phi_j) in traj_y4_eq.iter().enumerate() {
+            let xi = (j as f64) * dxi_eq;
+            let simp_w = if j == 0 || j == yoshida4_eq_steps {
+                1.0
+            } else if j % 2 == 1 {
+                4.0
+            } else {
+                2.0
+            };
+            let s = (w * xi).sin();
+            let s2 = s * s;
+            let psi = s2 * s2;
+            let psi_dd = 2.0 * w * w * ((2.0 * w * xi).cos() - (4.0 * w * xi).cos());
+            let rhs_basis = 1.0 / (2.0 * (1.0 + phi_j) * (1.0 + phi_j)) - 0.5;
+            num += simp_w * (psi_dd * phi_j) * (dxi_eq / 3.0);
+            den += simp_w * (psi * rhs_basis) * (dxi_eq / 3.0);
+        }
+        (num / den - kp_true_sq).abs()
+    };
+
     // 4. Equal-RHS-Budget long-time Hamiltonian drift (12,000 RHS evals over xi in [0, 400]):
     //    Yoshida4: 4,000 steps @ h = 0.10 (12,000 evals) vs RK4: 3,000 steps @ h = 400/3000 (12,000 evals)
     let (_, equal_budget_yoshida4_h_drift, _, _) =
@@ -1050,27 +1086,31 @@ pub fn benchmark_nonlinear_yoshida_g_shp_osid(
             equal_budget_rk4_h_drift.max((wakefield_cold_fluid_hamiltonian(pr_eq, dr_eq, 0.0) - h0_eq).abs());
     }
 
-    // 5. 2-Parameter Multi-Mode Weak-Form CPQR on damped nonlinear wakefield:
+    // 5. 2-Parameter Multi-Mode Weak-Form CPQR on damped nonlinear wakefield via
+    //    true 4th-order Yoshida composition S_2(w1*h) o S_2(w0*h) o S_2(w1*h) (3 evals/step = 2400 evals!):
     //    phi'' + 2 gamma_nl phi' = k_p^2 (1/(2(1+phi)^2) - 1/2), true (k_p^2, gamma_nl) = (1.44, 0.15)
     let gamma_true = 0.15_f64;
+    let cbrt2 = 2.0_f64.cbrt();
+    let w1 = 1.0 / (2.0 - cbrt2);
+    let w0 = -cbrt2 / (2.0 - cbrt2);
+    let stages = [w1, w0, w1];
     let mut pd = phi0;
     let mut dd = 0.0_f64;
-    let mut traj_damped = Vec::with_capacity(n + 1);
-    traj_damped.push(pd);
-    let damped_rhs = |q_v: f64, p_v: f64| -> f64 { accel(q_v, kp_true_sq) - 2.0 * gamma_true * p_v };
-    for _ in 0..n {
-        let k1p = dd;
-        let k1d = damped_rhs(pd, dd);
-        let k2p = dd + 0.5 * dxi * k1d;
-        let k2d = damped_rhs(pd + 0.5 * dxi * k1p, dd + 0.5 * dxi * k1d);
-        let k3p = dd + 0.5 * dxi * k2d;
-        let k3d = damped_rhs(pd + 0.5 * dxi * k2p, dd + 0.5 * dxi * k2d);
-        let k4p = dd + dxi * k3d;
-        let k4d = damped_rhs(pd + dxi * k3p, dd + dxi * k3d);
-        pd += (dxi / 6.0) * (k1p + 2.0 * k2p + 2.0 * k3p + k4p);
-        dd += (dxi / 6.0) * (k1d + 2.0 * k2d + 2.0 * k3d + k4d);
-        traj_damped.push(pd);
+    let mut traj_damped = vec![0.0_f64; n + 1];
+    traj_damped[0] = pd;
+    for step_idx in 0..n {
+        for &w_s in &stages {
+            let h_s = w_s * dxi;
+            let damp_s = (-gamma_true * h_s).exp(); // exp(-2*gamma*(h_s/2))
+            dd *= damp_s;
+            pd += 0.5 * h_s * dd;
+            dd += h_s * accel(pd, kp_true_sq); // 1 RHS eval per sub-stage (3 total/step!)
+            pd += 0.5 * h_s * dd;
+            dd *= damp_s;
+        }
+        traj_damped[step_idx + 1] = pd;
     }
+    let damped_nl_cpqr_evals = 3 * n;
 
     // Test functions tau_k(xi) = sin^4(pi*xi/L) * (xi/L)^k for k = 0..5 -> all boundary derivs 0
     let mut cpqr_rows: Vec<Vec<f64>> = Vec::with_capacity(6);
@@ -1150,8 +1190,12 @@ pub fn benchmark_nonlinear_yoshida_g_shp_osid(
         rk4_osid_kp2_err,
         verlet_osid_kp2_err,
         yoshida4_osid_kp2_err,
+        yoshida4_eq_steps,
+        yoshida4_eq_evals,
+        yoshida4_eq_osid_kp2_err,
         equal_budget_rk4_h_drift,
         equal_budget_yoshida4_h_drift,
+        damped_nl_cpqr_evals,
         damped_nl_cpqr_kp2_err,
         damped_nl_cpqr_gamma_err,
         damped_nl_cpqr_sigma_min: qr.sigma_min_est,

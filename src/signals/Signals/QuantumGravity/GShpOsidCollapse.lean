@@ -1,6 +1,9 @@
 import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
 import Signals.QuantumGravity.NonlinearCollapseStability
 import Signals.QuantumCausalInference
@@ -281,6 +284,105 @@ theorem gShpOsid_3p1d_collapse_epistemic_synthesis
   · exact (bssn3p1d_conformal_lapse_evolution_pde (alpha0 := 1) (theta := fun _ => 0)
       (by norm_num) hl hAlpha (by norm_num) (by norm_num)
       (hasDerivAt_const 0 0)).2.2.2
+
+/-- Polynomial B-spline temporal test function $\tau_m(t) = (t / T)^m (1 - t / T)^2$
+used in 3+1D weak-form `G-SHP-OSID`. -/
+@[blueprint "def:quantumgravity-gshposidcollapse-bsplinetau"
+  (title := "quantumgravity-gshposidcollapse: bsplineTau")]
+def bsplineTau (m : ℕ) (T t : ℝ) : ℝ :=
+  (t / T) ^ m * (1 - t / T) ^ 2
+
+/-- First derivative of `bsplineTau m T` at $t$:
+$\frac{1}{T}\bigl(m (t/T)^{m-1} (1 - t/T)^2 - 2 (t/T)^m (1 - t/T)\bigr)$. -/
+@[blueprint "def:quantumgravity-gshposidcollapse-bsplinetauderiv"
+  (title := "quantumgravity-gshposidcollapse: bsplineTauDeriv")]
+def bsplineTauDeriv (m : ℕ) (T t : ℝ) : ℝ :=
+  (1 / T) * ((m : ℝ) * (t / T) ^ (m - 1) * (1 - t / T) ^ 2 - 2 * (t / T) ^ m * (1 - t / T))
+
+/-- **Theorem 5 (Exact B-Spline $C^1$ Boundary Vanishing):**
+For any degree $m \ge 2$ and horizon $T \neq 0$, both $\tau_m$ and its derivative $\tau_m'$
+vanish identically at both endpoints $t = 0$ and $t = T$. -/
+@[blueprint "thm:quantumgravity-gshposidcollapse-bspline-boundary-vanish"
+  (title := "B-Spline C1 Endpoint Vanishing for Weak-Form G-SHP-OSID")
+  (statement := /-- For $m \ge 2$ and $T \neq 0$, $\tau_m(0) = \tau_m(T) = 0$ and
+    $\tau_m'(0) = \tau_m'(T) = 0$. -/)]
+theorem bsplineTau_boundary_vanish {m : ℕ} (hm : 2 ≤ m) {T : ℝ} (hT : T ≠ 0) :
+    bsplineTau m T 0 = 0 ∧ bsplineTau m T T = 0 ∧
+      (∀ t : ℝ, HasDerivAt (bsplineTau m T) (bsplineTauDeriv m T t) t) ∧
+      bsplineTauDeriv m T 0 = 0 ∧ bsplineTauDeriv m T T = 0 := by
+  have hm0 : m ≠ 0 := by omega
+  have hm1 : m - 1 ≠ 0 := by omega
+  have hD : ∀ t : ℝ, HasDerivAt (bsplineTau m T) (bsplineTauDeriv m T t) t := fun t => by
+    have hLin : HasDerivAt (fun s => s / T) (1 / T) t := by
+      simpa [div_eq_mul_inv, one_div] using (hasDerivAt_id t).mul_const T⁻¹
+    have hPow : HasDerivAt (fun s => (s / T) ^ m) ((m : ℝ) * (t / T) ^ (m - 1) * (1 / T)) t :=
+      hLin.fun_pow m
+    have hSub : HasDerivAt (fun s => 1 - s / T) (-(1 / T)) t := by
+      convert (hasDerivAt_const t (1 : ℝ)).fun_sub hLin using 1
+      ring
+    have hSq : HasDerivAt (fun s => (1 - s / T) ^ 2)
+        (2 * (1 - t / T) ^ 1 * (-(1 / T))) t :=
+      hSub.fun_pow 2
+    have hMul := hPow.fun_mul hSq
+    unfold bsplineTau bsplineTauDeriv
+    convert hMul using 1
+    ring
+  refine ⟨?_, ?_, hD, ?_, ?_⟩
+  · unfold bsplineTau
+    simp [zero_div, zero_pow hm0]
+  · unfold bsplineTau
+    simp [div_self hT]
+  · unfold bsplineTauDeriv
+    simp [zero_div, zero_pow hm0, zero_pow hm1]
+  · unfold bsplineTauDeriv
+    simp [div_self hT]
+
+/-- **Theorem 6 (Continuous Integration-by-Parts Identity for 1st- and 2nd-Order Weak Forms):**
+For any $C^2$ test function $\tau$ satisfying $\tau(0) = \tau(T) = \tau'(0) = \tau'(T) = 0$
+and any $C^2$ state trajectory $s(t)$ on $[0, T]$:
+1. First-order weak transfer: $\int_0^T \tau'(t)\,s(t)\,dt = -\int_0^T \tau(t)\,s'(t)\,dt$;
+2. Second-order weak transfer: $\int_0^T \tau''(t)\,s(t)\,dt = \int_0^T \tau(t)\,s''(t)\,dt$. -/
+@[blueprint "thm:quantumgravity-gshposidcollapse-weakform-ibp"
+  (title := "Continuous 1st and 2nd Order Weak-Form Integration by Parts")
+  (statement := /-- Whenever $\tau(0)=\tau(T)=\tau'(0)=\tau'(T)=0$,
+    $\int_0^T \tau' s = -\int_0^T \tau s'$ and $\int_0^T \tau'' s = \int_0^T \tau s''$. -/)]
+theorem weakForm_ibp_first_and_second_order
+    {T : ℝ} {tau dtau ddtau s ds dds : ℝ → ℝ}
+    (hTau0 : tau 0 = 0) (hTauT : tau T = 0)
+    (hDtau0 : dtau 0 = 0) (hDtauT : dtau T = 0)
+    (h1 : ∀ t ∈ Set.uIcc 0 T, HasDerivAt tau (dtau t) t)
+    (h2 : ∀ t ∈ Set.uIcc 0 T, HasDerivAt dtau (ddtau t) t)
+    (hs1 : ∀ t ∈ Set.uIcc 0 T, HasDerivAt s (ds t) t)
+    (hs2 : ∀ t ∈ Set.uIcc 0 T, HasDerivAt ds (dds t) t)
+    (hiDtauS : IntervalIntegrable (fun t => dtau t * s t) MeasureTheory.volume 0 T)
+    (hiTauDs : IntervalIntegrable (fun t => tau t * ds t) MeasureTheory.volume 0 T)
+    (hiDtauDs : IntervalIntegrable (fun t => dtau t * ds t) MeasureTheory.volume 0 T)
+    (hiDdtauS : IntervalIntegrable (fun t => ddtau t * s t) MeasureTheory.volume 0 T)
+    (hiTauDds : IntervalIntegrable (fun t => tau t * dds t) MeasureTheory.volume 0 T) :
+    (∫ t in (0 : ℝ)..T, dtau t * s t = - ∫ t in (0 : ℝ)..T, tau t * ds t) ∧
+      (∫ t in (0 : ℝ)..T, ddtau t * s t = ∫ t in (0 : ℝ)..T, tau t * dds t) := by
+  have hIbp1 : ∀ (f df g dg : ℝ → ℝ),
+      f 0 = 0 → f T = 0 →
+      (∀ t ∈ Set.uIcc 0 T, HasDerivAt f (df t) t) →
+      (∀ t ∈ Set.uIcc 0 T, HasDerivAt g (dg t) t) →
+      IntervalIntegrable (fun t => df t * g t) MeasureTheory.volume 0 T →
+      IntervalIntegrable (fun t => f t * dg t) MeasureTheory.volume 0 T →
+      ∫ t in (0 : ℝ)..T, df t * g t = - ∫ t in (0 : ℝ)..T, f t * dg t := by
+    intro f df g dg hf0 hfT hf hg hi1 hi2
+    have hProd : ∀ t ∈ Set.uIcc 0 T,
+        HasDerivAt (fun u => f u * g u) (df t * g t + f t * dg t) t := fun t ht =>
+      (hf t ht).fun_mul (hg t ht)
+    have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hProd (hi1.add hi2)
+    rw [hfT, hf0, zero_mul, zero_mul, sub_zero, intervalIntegral.integral_add hi1 hi2] at hFTC
+    linarith
+  have hFirst : ∫ t in (0 : ℝ)..T, dtau t * s t = - ∫ t in (0 : ℝ)..T, tau t * ds t :=
+    hIbp1 tau dtau s ds hTau0 hTauT h1 hs1 hiDtauS hiTauDs
+  have hMid : ∫ t in (0 : ℝ)..T, ddtau t * s t = - ∫ t in (0 : ℝ)..T, dtau t * ds t :=
+    hIbp1 dtau ddtau s ds hDtau0 hDtauT h2 hs1 hiDdtauS hiDtauDs
+  have hSwap : ∫ t in (0 : ℝ)..T, dtau t * ds t = - ∫ t in (0 : ℝ)..T, tau t * dds t :=
+    hIbp1 tau dtau ds dds hTau0 hTauT h1 hs2 hiDtauDs hiTauDds
+  refine ⟨hFirst, ?_⟩
+  linarith
 
 end
 

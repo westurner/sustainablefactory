@@ -10906,6 +10906,15 @@ example :
   unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual
   norm_num
 
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.bsplineTau 2 5 0 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTau 2 5 5 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTauDeriv 2 5 0 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTauDeriv 2 5 5 = 0 := by
+  have h := Signals.QuantumGravity.GShpOsidCollapse.bsplineTau_boundary_vanish (m := 2) (T := 5)
+    (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
 end GShpOsid3p1dCollapseTests
 
 end SignalsTests

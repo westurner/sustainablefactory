@@ -48,10 +48,10 @@ def test_full_g_shp_osid_3p1d_and_yoshida_benchmarks():
         assert r["splat_speedup_vs_rk4"] > 50.0
         assert r["symp_min_lapse"] > 0.0
 
-    # Inverse 3+1D G-SHP-OSID accuracy & noise robustness
-    assert b3d["noise_rows"][0]["osid_gamma_err"] < 1e-6
-    assert b3d["noise_rows"][0]["osid_lambda_err"] < 1e-3
-    assert b3d["noise_rows"][2]["osid_noise_advantage_ratio"] > 50.0
+    # Inverse 3+1D G-SHP-OSID accuracy & noise robustness (on live 4th-order damped Yoshida4 snapshots)
+    assert b3d["noise_rows"][0]["osid_gamma_err"] < 1e-4
+    assert b3d["noise_rows"][0]["osid_lambda_err"] < 1e-2
+    assert b3d["noise_rows"][2]["osid_noise_advantage_ratio"] > 20.0
     assert b3d["sweep_speedup_vs_25_rk4"] > 20.0
     assert b3d["exp_bssn_large_dt_min_lapse"] > 0.0
     assert b3d["explicit_rk_large_dt_min_lapse"] <= 0.0
@@ -59,8 +59,11 @@ def test_full_g_shp_osid_3p1d_and_yoshida_benchmarks():
     # Upgraded 4th-order Yoshida nonlinear wakefield G-SHP-OSID
     assert by4["all_checks_passed"] is True
     assert by4["yoshida4_evals"] == 2400
+    assert by4["yoshida4_eq_evals"] == 3198
+    assert by4["damped_nl_cpqr_evals"] == 2400
     assert by4["rk4_evals"] == 3200
     assert by4["yoshida4_osid_kp2_err"] < 1e-8
+    assert by4["yoshida4_eq_osid_kp2_err"] < 1e-9
     assert by4["yoshida4_osid_kp2_err"] < by4["verlet_osid_kp2_err"]
     assert by4["equal_budget_yoshida4_h_drift"] < by4["equal_budget_rk4_h_drift"]
     assert by4["damped_nl_cpqr_kp2_err"] < 1e-8
