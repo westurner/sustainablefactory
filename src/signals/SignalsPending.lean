@@ -2928,6 +2928,62 @@ lemma pending_model17a_promotion_protocol
   have h := bundle.promote_model17a_to_full_sufficiency
   exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
+@[blueprint "lem:signals-pending-sato-unconditional-hardy-and-strip"
+  (title := "Unconditional Hardy Trace-Class Lidskii + Strip-Gaussian Sato Closure (QG-ENG-10d / RH-OPEN-1)")
+  (statement := /-- Supplying RH certificates \texttt{c1..c4}, strip-Gaussian Weil
+    \texttt{cStrip}, and calibrated evanescent QFIM telemetry \texttt{cEv} closes
+    \texttt{SatoRiemannSpectralPendingBoundary.allSatoGatesClosed} using the
+    unconditional infinite-dimensional Hardy $H_+$ trace-class Fredholm determinant
+    without an external \texttt{LidskiiFredholmDetCertificate}. -/)
+  (proof := /-- Apply \texttt{SatoRiemannSpectralPendingBoundary.solved\_of\_unconditional\_hardy\_and\_strip\_certificates}. -/)
+  (latexEnv := "lemma")]
+lemma pending_sato_unconditional_hardy_and_strip
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (c1 : DeBruijnNewmanUpperCertificate)
+    (c2 : AdelicSatoTraceLimitCertificate H2)
+    (c3 : GlobalWeilLiJensenCertificate)
+    (c4 : SelfAdjointSpectralOperatorCertificate H4)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ)
+    (cStrip : StripGaussianWeilCertificate)
+    (cEv : EvanescentQfimExperimentalCertificate)
+    (mult : Nat) (hMult : 0 < mult) (tCrit : ℝ) :
+    (SatoRiemannSpectralPendingBoundary.ofUnconditionalHardyAndStripCertificates
+      c1 c2 c3 c4 v w hp23 t1 t2 t3 cStrip cEv mult hMult).allSatoGatesClosed :=
+  (SatoRiemannSpectralPendingBoundary.solved_of_unconditional_hardy_and_strip_certificates
+    c1 c2 c3 c4 v w hp23 t1 t2 t3 cStrip cEv mult hMult tCrit).1
+
+@[blueprint "lem:signals-pending-model17-of-unconditional-hardy"
+  (title := "Model 17a Promotion Protocol Using Covariant Twistor & Unconditional Hardy Lidskii (QG-ENG-13b)")
+  (statement := /-- Constructing \texttt{Model17PromotionCertificateBundle.ofModel17aCovariantAndUnconditionalHardy}
+    connects \texttt{twistor.covariant17a} to \texttt{BackgroundIndependentTwistorCertificate},
+    automatically discharges \texttt{QG-ENG-4} / Sato Gate 2's Hardy $H_+$ trace-class
+    Fredholm determinant, and promotes Model \texttt{17a} to $10/10$, $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_of_unconditional_hardy_protocol
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Model17TwistorGovernanceGate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c4 : NonsingularDynamicCollapseCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (BackgroundIndependentTwistorCertificate.ofModel17aCovariant mElectron hm twistor.covariant17a)
+      c3 c4 c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  pending_model17a_promotion_protocol
+    (Model17PromotionCertificateBundle.ofModel17aCovariantAndUnconditionalHardy
+      c1 mElectron hm twistor c3 c4 c5 v w hp23 t1 t2 t3)
+
 /-! ## Blueprint Dependency Graph: Quantum Tautochrone Soliton Bus -/
 
 section MetaplecticTautochroneBlueprint

@@ -7960,6 +7960,39 @@ example (ppnProp : Prop) (hPpn : ppnProp) :
   ⟨Signals.Pending.Model17bCollinsCustodialGate.ofSusyScale (r := 1e-6)
     (by norm_num) (le_refl _) ppnProp hPpn⟩
 
+example
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (u : Signals.Pending.MasterUnifiedPendingClosure H2 H4) (tCrit : ℝ)
+    (c1 : Signals.Pending.GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Signals.Pending.Model17TwistorGovernanceGate)
+    (c3 : Signals.Pending.MicroscopicBHMicrostatesPageCertificate)
+    (c4 : Signals.Pending.NonsingularDynamicCollapseCertificate)
+    (c5 : Signals.Pending.BmvEntanglementAndActivePhotonCertificate) :
+    (Signals.Pending.RiemannHypothesisPendingBoundary.ofCertificates u.rh1 u.rh2 u.rh3 u.rh4).allFourBridgesClosed ∧
+      (Signals.Pending.SatoRiemannSpectralPendingBoundary.ofUnconditionalHardyAndStripCertificates
+        u.rh1 u.rh2 u.rh3 u.rh4 u.satoV u.satoW u.satoHp23 u.satoT1 u.satoT2 u.satoT3
+        u.satoStripWeil u.sharedEvanescent u.satoMult u.satoMult_pos).allSatoGatesClosed ∧
+      (Signals.Pending.ToupinCelestialMillenniumPendingBoundary.ofCertificates
+        u.rh1 u.rh2 u.rh3 u.rh4 u.meyer u.bsd u.ym1 u.ym2).allMillenniumBridgesClosed ∧
+      (Signals.Pending.DualSchubertNavierStokesPendingBoundary.ofCertificates
+        u.ns1 u.ns2 u.ns3 u.ns4).allNavierStokesGatesClosed ∧
+      (Signals.Pending.AntimatterAnnihilationAlphaGPendingBoundary.ofCertificates
+        u.ag1 u.ag2 u.sharedActivePhoton u.sharedPlancherel).allAntimatterGatesClosed ∧
+      (Signals.Pending.YangMillsMassGapHiggsCPTPendingBoundary.ofCertificates
+        u.ym1 u.ym2 u.ym3 u.ym4 u.higgsVevGeV u.higgsVevGeV_pos).allYangMillsHiggsCptGatesClosed ∧
+      (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+        (Signals.Pending.BackgroundIndependentTwistorCertificate.ofModel17aCovariant
+          mElectron hm twistor.covariant17a)
+        c3 c4 c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 := by
+  have h := u.all_seven_plus_qg_solved_of_unconditional_hardy
+    tCrit c1 mElectron hm twistor c3 c4 c5
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
+
 example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
     b.modulatorPulseDurationSec < b.probeOpticalCycleSec ∧
       b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧
