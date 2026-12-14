@@ -15,7 +15,7 @@ description: "Thirteen-workstream mathematical, formal-verification (Lean 4), co
   - [Formalizing the Infinite-Dimensional Sato Grassmannian $\mathrm{Gr}_p(H)$ on Polarized Hilbert Space $L^2(S^1) = H_+ \oplus H_-$](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md)
   - [Adelic Carleman–Weierstrass Determinants, Schwinger 2-Cocycle Central Extensions, Segal–Wilson Determinant Bundles, & Axiom-Free `finiteRankDet`](grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md)
 - **Owning Code & Formal Verification Artifacts:**
-  - Lean 4: {download}`src/signals/Signals/QuantumGravitySufficiency.lean <../src/signals/Signals/QuantumGravitySufficiency.lean>`, {download}`src/signals/Signals/Pending.lean <../src/signals/Signals/Pending.lean>` (`QuantumGravitySufficiencyPendingBoundary`, `Model17TwistorGovernanceGate`, `BlackHoleInteriorCosmologyHypothesis`), {download}`src/signals/SignalsPending.lean <../src/signals/SignalsPending.lean>`, `Signals.QuantumGravity.*` (`GoroffSagnottiRG`, `WetterichFRG`, `ContinuumOSReflection`, `EuclideanMeasureConstruction`, `NonGaussianOSMeasure`, `TwistorAnomalySplit`, `Model17aCovariantClosure`, `Model17aBrstUnitarity`, `ContinuumDiracClosure`, `Model17bCustodialSuppression`, `Model17bSuperfluidCustodial`, `NonlinearCollapseStability`), and `Signals.SatoGrassmannian.*` (`TraceClassFredholmDet`, `LidskiiInstanceBridge`, `MultiPointSuperposition`)
+  - Lean 4: {download}`src/signals/Signals/QuantumGravitySufficiency.lean <../src/signals/Signals/QuantumGravitySufficiency.lean>`, {download}`src/signals/Signals/Pending.lean <../src/signals/Signals/Pending.lean>` (`QuantumGravitySufficiencyPendingBoundary`, `Model17TwistorGovernanceGate`, `BlackHoleInteriorCosmologyHypothesis`, `Model17PromotionCertificateBundle`), {download}`src/signals/SignalsPending.lean <../src/signals/SignalsPending.lean>`, `Signals.QuantumGravity.*` (`GoroffSagnottiRG`, `WetterichFRG`, `ContinuumOSReflection`, `EuclideanMeasureConstruction`, `NonGaussianOSMeasure`, `TwistorAnomalySplit`, `Model17aCovariantClosure`, `Model17aBrstUnitarity`, `ContinuumDiracClosure`, `Model17bCustodialSuppression`, `Model17bSuperfluidCustodial`, `NonlinearCollapseStability`), and `Signals.SatoGrassmannian.*` (`TraceClassFredholmDet`, `TraceIdealInstance`, `LidskiiInstanceBridge`, `MultiPointSuperposition`)
   - Rust/PyO3: {download}`src/signals/numerical_adapter/src/quantum_gravity.rs <../src/signals/numerical_adapter/src/quantum_gravity.rs>` (`py_audit_quantum_gravity_sufficiency`)
   - Python / SymPy / 45-digit `mpmath`: {download}`sustainablefactory/quantum_gravity_sufficiency.py <../sustainablefactory/quantum_gravity_sufficiency.py>`, {download}`tests/test_quantum_gravity_sufficiency.py <../tests/test_quantum_gravity_sufficiency.py>`
 
@@ -225,8 +225,10 @@ Every open or `Pending` gate identified across [grassmannian-quantum-gravity-suf
 
 ## 4. Acceptance Checklist & Verification Commands
 
+All executable and formal-verification deliverables for `QG-ENG-1` through `QG-ENG-13` are implemented and verified (`LidskiiFredholmDetCertificate.unconditionalHardy` discharged axiom-free via `TraceIdealInstance.instTraceIdealNormHardyPlus`, `Model17PromotionCertificateBundle` governance proved in `Signals.Pending`, and all `QG-ENG-7`–`QG-ENG-13` Lean/Rust/SymPy/45-digit `mpmath` audits passing), while genuinely open non-perturbative continuum limits (`a -> 0` interacting OS measure non-triviality on `Met(M_4)/Diff(M_4)`, infinite-dimensional 4D quantum `[H(N_1), H(N_2)]` operators, physical `17b` superfluid substrate, full 3+1D backreacted NR collapse without symmetry assumptions) and unmeasured laboratory gates (`ALPHA-g < 1%`, `BMV`, crossed-laser `\eta_{act}^\gamma`) remain strictly isolated in `Signals.Pending`.
+
 ```bash
-# 1. Lean 4 library, Pending boundary, and regression tests (3,862 Lake jobs, zero sorry)
+# 1. Lean 4 library, Pending boundary, and regression tests (3,882 Lake jobs, zero sorry)
 make -C /workspaces/sustainablefactory signals_build
 
 # 2. Rust unit tests + PyO3/maturin release wheel
