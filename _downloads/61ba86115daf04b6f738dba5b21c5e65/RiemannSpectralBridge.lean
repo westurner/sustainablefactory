@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Signals.RiemannSpectral
 import Signals.SatoGrassmannian.Gr24Truncation
@@ -8,7 +9,7 @@ import Signals.SatoGrassmannian.CarlemanWeierstrass
 import Signals.SatoGrassmannian.WeilPositivity
 import Signals.SatoGrassmannian.WeilGaussianL1
 import Signals.SatoGrassmannian.SegalWilsonGr24
-import Signals.SatoGrassmannian.DualSchubertQFIM
+import Signals.SatoGrassmannian.SchubertQFIM
 
 /-!
 # Formal Bridge Between `Signals.RiemannSpectral` and `Signals.SatoGrassmannian`
@@ -59,6 +60,7 @@ open Signals.SatoGrassmannian.WeilGaussianL1
 
 /-- Exact identity between `Signals.RiemannSpectral.liTransformModulusSq` and
 `‖RHGaps.cayley ρ‖²` at `ρ = (1/2 + σ_dev) + i γ ≠ 0`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-litransformmodulussq-eq-norm-sq-cayley" (title := "satograssmannian-riemannspectralbridge: liTransformModulusSq_eq_norm_sq_cayley")]
 theorem liTransformModulusSq_eq_norm_sq_cayley (sigmaDev gamma : ℝ)
     (h_rho_ne_zero : 0 < (sigmaDev + 1 / 2) ^ 2 + gamma ^ 2) :
     let ρ : ℂ := ⟨sigmaDev + 1 / 2, gamma⟩
@@ -84,6 +86,7 @@ theorem liTransformModulusSq_eq_norm_sq_cayley (sigmaDev gamma : ℝ)
 /-- Unified critical-line equivalence combining `Signals.RiemannSpectral` and `RHGaps`:
 for `ρ = (1/2 + σ_dev) + i γ ≠ 0`, `‖cayley ρ‖² = 1 ↔ liTransformModulusSq σ_dev γ = 1 ↔ σ_dev = 0`,
 and on the critical line (`σ_dev = 0`) every `n`-th Li summand is nonnegative. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-li-cayley-critical-line-bridge" (title := "satograssmannian-riemannspectralbridge: li_cayley_critical_line_bridge")]
 theorem li_cayley_critical_line_bridge (sigmaDev gamma : ℝ)
     (h_rho_ne_zero : 0 < (sigmaDev + 1 / 2) ^ 2 + gamma ^ 2) :
     let ρ : ℂ := ⟨sigmaDev + 1 / 2, gamma⟩
@@ -107,6 +110,7 @@ theorem li_cayley_critical_line_bridge (sigmaDev gamma : ℝ)
 /-- Exact match between `Signals.RiemannSpectral.dbnQuadraticHeatSolution` (with curvature `z₂ = -2`)
 and the real part of `RHGaps.localDoubleZero`:
 `dbnQuadraticHeatSolution z0 (-2) t dz = -(localDoubleZero (t + z0 / 2) dz).re`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-dbnquadraticheatsolution-eq-localdoublezero" (title := "satograssmannian-riemannspectralbridge: dbnQuadraticHeatSolution_eq_localDoubleZero")]
 theorem dbnQuadraticHeatSolution_eq_localDoubleZero (z0 t dz : ℝ) :
     dbnQuadraticHeatSolution z0 (-2) t dz = -(localDoubleZero (t + z0 / 2) dz).re := by
   unfold dbnQuadraticHeatSolution localDoubleZero
@@ -120,6 +124,7 @@ theorem dbnQuadraticHeatSolution_eq_localDoubleZero (z0 t dz : ℝ) :
 /-- Unified de Bruijn–Newman collision threshold: at `z₀ > 0, z₂ = -2`, the critical time is
 `t_crit = -z₀ / 2 < 0`; for `t ≥ t_crit` the local double-zero polynomial has all real zeros,
 while for `t < t_crit` `dbnQuadraticHeatSolution z0 (-2) t dz < 0` for every real `dz`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-dbn-collision-bridge" (title := "satograssmannian-riemannspectralbridge: dbn_collision_bridge")]
 theorem dbn_collision_bridge (z0 : ℝ) (hz0 : 0 < z0) :
     let tCrit := -(z0 / 2)
     tCrit < 0 ∧
@@ -138,6 +143,7 @@ theorem dbn_collision_bridge (z0 : ℝ) (hz0 : 0 < z0) :
 
 /-- Exact equivalence between degree-2 Jensen–Pólya real-rootedness in `RHGaps`
 and nonnegativity of the osmotic + Bohm channel sum in `Signals.RiemannSpectral`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-jensen2-turan-iff-madelung-bohm" (title := "satograssmannian-riemannspectralbridge: jensen2_turan_iff_madelung_bohm")]
 theorem jensen2_turan_iff_madelung_bohm (a0 a1 a2 : ℝ) (ha2 : 0 < a2) :
     (∀ z : ℂ, jensen2 a0 a1 a2 z = 0 → z.im = 0) ↔
       0 ≤ jensenPolyaOsmoticChannel a1 + jensenPolyaBohmChannel a0 a2 := by
@@ -152,6 +158,7 @@ theorem jensen2_turan_iff_madelung_bohm (a0 a1 a2 : ℝ) (ha2 : 0 < a2) :
 /-- Lifting a real 4-component Wronskian pair `(f, df)` into `C4 = Fin 4 → ℂ` identifies
 `RiemannSpectral.wronskianMinor` with `Gr24Truncation.pluckerCoord` and automatically
 satisfies both `sato_hirota_bilinear_plucker_identity` and `HirotaKP.hirotaKP_tauU_eq_zero`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-wronskianminor-eq-pluckercoord-cast" (title := "satograssmannian-riemannspectralbridge: wronskianMinor_eq_pluckerCoord_cast")]
 theorem wronskianMinor_eq_pluckerCoord_cast (f df : Fin 4 → ℝ) (i j : Fin 4) :
     ((wronskianMinor (f i) (f j) (df i) (df j) : ℝ) : ℂ) =
       pluckerCoord (fun k => (f k : ℂ)) (fun k => (df k : ℂ)) i j := by
@@ -159,6 +166,7 @@ theorem wronskianMinor_eq_pluckerCoord_cast (f df : Fin 4 → ℝ) (i j : Fin 4)
   push_cast
   ring
 
+@[blueprint "the:satograssmannian-riemannspectralbridge-riemannspectral-wronskian-solves-hirotakp" (title := "satograssmannian-riemannspectralbridge: riemannSpectral_wronskian_solves_hirotaKP")]
 theorem riemannSpectral_wronskian_solves_hirotaKP (f df : Fin 4 → ℝ) (t₁ t₂ t₃ : ℂ) :
     let v : C4 := fun k => (f k : ℂ)
     let w : C4 := fun k => (df k : ℂ)
@@ -174,6 +182,7 @@ theorem riemannSpectral_wronskian_solves_hirotaKP (f df : Fin 4 → ℝ) (t₁ t
 operator from `Signals.RiemannSpectral.finiteDiagonalOperator`) to an everywhere-defined
 `SymmetricOp (EuclideanSpace ℂ (Fin n))` in the unbounded Hilbert–Pólya framework of
 `RHGaps.katoRellich_closure`. -/
+@[blueprint "def:satograssmannian-riemannspectralbridge-finitediagonalsymmetricop" (title := "satograssmannian-riemannspectralbridge: finiteDiagonalSymmetricOp")]
 noncomputable def finiteDiagonalSymmetricOp {n : ℕ} (d : Fin n → ℝ) :
     SymmetricOp (EuclideanSpace ℂ (Fin n)) where
   dom := ⊤
@@ -192,6 +201,7 @@ noncomputable def finiteDiagonalSymmetricOp {n : ℕ} (d : Fin n → ℝ) :
     ring
 
 /-- Every real diagonal value `d i` is a genuine real eigenvalue of `finiteDiagonalSymmetricOp d`. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-finitediagonalsymmetricop-eigenvalue" (title := "satograssmannian-riemannspectralbridge: finiteDiagonalSymmetricOp_eigenvalue")]
 theorem finiteDiagonalSymmetricOp_eigenvalue {n : ℕ} (d : Fin n → ℝ) (i : Fin n) :
     let e : EuclideanSpace ℂ (Fin n) := EuclideanSpace.single i (1 : ℂ)
     (finiteDiagonalSymmetricOp d).op ⟨e, Submodule.mem_top⟩ = (d i : ℂ) • e := by
@@ -209,6 +219,7 @@ theorem finiteDiagonalSymmetricOp_eigenvalue {n : ℕ} (d : Fin n → ℝ) (i : 
 with `li_cayley_critical_line_bridge`: for any nontrivial zero height `γ ≠ 0`,
 vanishing of the celestial chiral Casimir imaginary part, unit-circle membership of the
 Li/Cayley transform, and `σ_dev = 0` are mutually equivalent. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-celestialchiralcasimir-and-cayley-critical-line-equiv" (title := "satograssmannian-riemannspectralbridge: celestialChiralCasimir_and_cayley_critical_line_equiv")]
 theorem celestialChiralCasimir_and_cayley_critical_line_equiv
     (sigmaDev gamma : ℝ) (h_gamma_ne : gamma ≠ 0) :
     let ρ : ℂ := ⟨sigmaDev + 1 / 2, gamma⟩
@@ -234,6 +245,7 @@ and `RHGaps.norm_cayley_le_one_iff` / `liSummand_nonneg_of_re_ge_half` / `cayley
    (`celestialChiralCasimirIm σ_rg γ ≠ 0`) and shifting `Δ_re = d_CFT * (1/2 + σ_rg) > d_CFT / 2`.
 2. Conversely, any negative shift `σ_neg < 0` gives `Re(s) < 1/2`, triggering exponential blowup
    `‖(cayley s)^n‖ → ∞` (`RHGaps.cayley_pow_unbounded_of_re_lt_half`). -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-celestialdimtransmutation-cayley-contraction-and-ir-bridge" (title := "satograssmannian-riemannspectralbridge: celestialDimTransmutation_cayley_contraction_and_ir_bridge")]
 theorem celestialDimTransmutation_cayley_contraction_and_ir_bridge
     (b0 gCoupling gamma dBulk sigmaNeg : ℝ)
     (hb0 : 0 < b0) (hg : gCoupling ≠ 0) (hgam : gamma ≠ 0)
@@ -290,6 +302,7 @@ theorem celestialDimTransmutation_cayley_contraction_and_ir_bridge
 Directly on the critical line `ρ = 1/2 + i t`, `‖cayley ρ‖² = 1`, every Li summand is
 nonnegative, and the order-3 Carleman–Weierstrass prime product `det3Diag` both converges
 non-vanishingly (`det₃ ≠ 0`) and obeys the exact `ℓ³` multiplicative trace anomaly. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-det3-critical-line-and-li-cayley-bridge" (title := "satograssmannian-riemannspectralbridge: det3_critical_line_and_li_cayley_bridge")]
 theorem det3_critical_line_and_li_cayley_bridge (t : ℝ) :
     let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
     let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))
@@ -318,8 +331,9 @@ theorem det3_critical_line_and_li_cayley_bridge (t : ℝ) :
 
 /-- **Infinite-Zero `L¹(ℝ)` Weil Positivity & Evanescent QFIM Bridge**:
 Pairs real-axis infinite-zero `L¹(ℝ)` Weil positivity (`weilInfiniteSum_nonneg_of_allRealZeros`)
-with the exact Sharoglazova–Klaers evanescent speed law (`DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law`),
+with the exact Sharoglazova–Klaers evanescent speed law (`SchubertQFIM.sharoglazova_klaers_evanescent_speed_law`),
 keeping finite/analytic QFIM verification distinct from physical calibration gates. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-weil-infinite-real-vs-evanescent-qfim-bridge" (title := "satograssmannian-riemannspectralbridge: weil_infinite_real_vs_evanescent_qfim_bridge")]
 theorem weil_infinite_real_vs_evanescent_qfim_bridge
     (z : ℕ → ℂ) (m : ℕ → ℕ) (hReal : ∀ n : ℕ, (z n).im = 0)
     {f : ℝ → ℂ} (hf : AdmissibleL1All f)
@@ -334,19 +348,19 @@ theorem weil_infinite_real_vs_evanescent_qfim_bridge
        let ρ : ℝ := Real.exp (-2 * κbar * x) * Real.cosh (2 * δκ * x)
        let dρ : ℝ := 2 * ρ * (-κbar + δκ * Real.tanh (2 * δκ * x))
        let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * x))
-       let p : DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let p : SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((Real.cosh (δκ * x) / r : ℝ) : ℂ)
          else if i = 1 then ((Real.sinh (δκ * x) / r : ℝ) : ℂ)
          else 0)
-       let dp : DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let dp : SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((-(δκ * Real.sinh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
          else if i = 1 then (((δκ * Real.cosh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
          else 0)
-       DualSchubertQFIM.fubiniStudy p dp = δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 ∧
-       (ℏ / mass) ^ 2 * ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 + DualSchubertQFIM.qfim p dp / 4) =
+       SchubertQFIM.fubiniStudy p dp = δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 ∧
+       (ℏ / mass) ^ 2 * ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 + SchubertQFIM.qfim p dp / 4) =
          (2 / mass) * (eAbs - ℏ * j0 * Real.tanh (2 * δκ * x))) := by
   have hweil := weilInfiniteSum_nonneg_of_allRealZeros z m hReal hf hSumm
-  have hsk := DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law hℏ hm hkp hkm x
+  have hsk := SchubertQFIM.sharoglazova_klaers_evanescent_speed_law hℏ hm hkp hkm x
   exact ⟨hweil.1, hweil.2, hsk.2.2.1, hsk.2.2.2⟩
 
 /-- **Upgraded Strip-Automatic `L¹(ℝ)` Weil Positivity & Evanescent QFIM Bridge**:
@@ -354,6 +368,7 @@ Replaces the per-test-function `hSumm` hypothesis with the intrinsic sub-Gaussia
 condition `Summable (fun n => (m n : ℝ) * Real.exp (-((z n).re ^ 2)))`, proving `Re ≥ 0, Im = 0`
 for every `gaussianCombo δ P` automatically while pairing with the Sharoglazova–Klaers QFIM
 evanescent speed law. -/
+@[blueprint "the:satograssmannian-riemannspectralbridge-weil-infinite-gaussiancombo-strip-vs-evanescent-qfim-bridge" (title := "satograssmannian-riemannspectralbridge: weil_infinite_gaussianCombo_strip_vs_evanescent_qfim_bridge")]
 theorem weil_infinite_gaussianCombo_strip_vs_evanescent_qfim_bridge
     (z : ℕ → ℂ) (m : ℕ → ℕ) (hReal : ∀ n : ℕ, (z n).im = 0)
     (hGauss : Summable (fun n : ℕ => (m n : ℝ) * Real.exp (-((z n).re ^ 2))))
@@ -368,19 +383,19 @@ theorem weil_infinite_gaussianCombo_strip_vs_evanescent_qfim_bridge
        let ρ : ℝ := Real.exp (-2 * κbar * x) * Real.cosh (2 * δκ * x)
        let dρ : ℝ := 2 * ρ * (-κbar + δκ * Real.tanh (2 * δκ * x))
        let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * x))
-       let p : DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let p : SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((Real.cosh (δκ * x) / r : ℝ) : ℂ)
          else if i = 1 then ((Real.sinh (δκ * x) / r : ℝ) : ℂ)
          else 0)
-       let dp : DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+       let dp : SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
          if i = 0 then ((-(δκ * Real.sinh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
          else if i = 1 then (((δκ * Real.cosh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
          else 0)
-       DualSchubertQFIM.fubiniStudy p dp = δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 ∧
-       (ℏ / mass) ^ 2 * ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 + DualSchubertQFIM.qfim p dp / 4) =
+       SchubertQFIM.fubiniStudy p dp = δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 ∧
+       (ℏ / mass) ^ 2 * ((⟪p, dp⟫_ℂ).im ^ 2 + (dρ / (2 * ρ)) ^ 2 + SchubertQFIM.qfim p dp / 4) =
          (2 / mass) * (eAbs - ℏ * j0 * Real.tanh (2 * δκ * x))) := by
   have hweil := weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros z m hReal hGauss δ P
-  have hsk := DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law hℏ hm hkp hkm x
+  have hsk := SchubertQFIM.sharoglazova_klaers_evanescent_speed_law hℏ hm hkp hkm x
   exact ⟨hweil.1, hweil.2, hsk.2.2.1, hsk.2.2.2⟩
 
 end Signals.SatoGrassmannian.RiemannSpectralBridge

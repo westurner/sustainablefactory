@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multi-Photon &amp; Multipartite Entanglement on \(\mathrm{Gr}_{\mathbb{C}}(k,n)\), Multipartite \(\mathrm{ER}=\mathrm{EPR}\) Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="The Penrose Process, Zel’dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors" href="grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html" />
+    <link rel="prev" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-W6VtXJs0dMGzy8sP6YxWLhrAiFw17AQD6LZ9TXfeGune6HFz8DZMfX2yriJ74brF"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-I44PLSkRXbj4bAtpQe41Pb5KK/hFpxJjBgaT0Rx27Ld1iLDQbONXSKzZqpnQj8vY"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Multi-Photon &amp; Multipartite Entanglement on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#unified-four-layer-architecture">1. Unified Four-Layer Architecture</a></li>
+<li><a class="reference internal" href="#ten-verified-literature-check-figures-mpe-01-mpe-10">2. Ten Verified Literature Check Figures (<code class="docutils literal notranslate"><span class="pre">MPE-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MPE-10</span></code>)</a></li>
+<li><a class="reference internal" href="#why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential">3. Why Non-Destructive Dispersive Readout and Closed-Loop Accounting Are Essential</a><ul>
+<li><a class="reference internal" href="#multi-vortex-synthesis-across-sato-kp-ii-akns-g-shp-elimination-of-latent-bohmian-nodal-singularities">3.1 Multi-Vortex Synthesis Across Sato KP-II / AKNS, <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>, &amp; Elimination of Latent Bohmian Nodal Singularities</a></li>
+<li><a class="reference internal" href="#gjw-double-trace-keying-m1-m2-m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning">3.2 GJW Double-Trace Keying (<code class="docutils literal notranslate"><span class="pre">M1</span></code> / <code class="docutils literal notranslate"><span class="pre">M2</span></code> / <code class="docutils literal notranslate"><span class="pre">M3</span></code>) and Its Thermodynamic Duality with Conditional Landauer Entropy Siphoning</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#epistemic-boundary-multipartiteentropysiphoningpendingboundary">4. Epistemic Boundary (<code class="docutils literal notranslate"><span class="pre">MultipartiteEntropySiphoningPendingBoundary</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">5. Reproducible Verification Commands</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html" title="The Penrose Process, Zel’dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Multi-Photon &amp; Multipartite Entanglement on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#unified-four-layer-architecture">1. Unified Four-Layer Architecture</a></li>
+<li><a class="reference internal" href="#ten-verified-literature-check-figures-mpe-01-mpe-10">2. Ten Verified Literature Check Figures (<code class="docutils literal notranslate"><span class="pre">MPE-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MPE-10</span></code>)</a></li>
+<li><a class="reference internal" href="#why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential">3. Why Non-Destructive Dispersive Readout and Closed-Loop Accounting Are Essential</a><ul>
+<li><a class="reference internal" href="#multi-vortex-synthesis-across-sato-kp-ii-akns-g-shp-elimination-of-latent-bohmian-nodal-singularities">3.1 Multi-Vortex Synthesis Across Sato KP-II / AKNS, <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>, &amp; Elimination of Latent Bohmian Nodal Singularities</a></li>
+<li><a class="reference internal" href="#gjw-double-trace-keying-m1-m2-m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning">3.2 GJW Double-Trace Keying (<code class="docutils literal notranslate"><span class="pre">M1</span></code> / <code class="docutils literal notranslate"><span class="pre">M2</span></code> / <code class="docutils literal notranslate"><span class="pre">M3</span></code>) and Its Thermodynamic Duality with Conditional Landauer Entropy Siphoning</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#epistemic-boundary-multipartiteentropysiphoningpendingboundary">4. Epistemic Boundary (<code class="docutils literal notranslate"><span class="pre">MultipartiteEntropySiphoningPendingBoundary</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-verification-commands">5. Reproducible Verification Commands</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"
+                          title="previous chapter">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html"
+                          title="next chapter">The Penrose Process, Zel’dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper">
+<span id="multi-photon-multipartite-entanglement-on-mathrm-gr-mathbb-c-k-n-multipartite-mathrm-er-mathrm-epr-wormholes-non-destructive-dispersive-readout-and-closed-loop-conditional-landauer-entropy-siphoning-in-lean-4-rust-pyo3-and-sympy"></span><span id="multi-photon--multipartite-entanglement-on--multipartite--wormholes-non-destructive-dispersive-readout-and-closed-loop-conditional-landauer-entropy-siphoning-in-lean-4-rustpyo3-and-sympy"></span><h1>Multi-Photon &amp; Multipartite Entanglement on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy<a class="headerlink" href="#grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Formal Verification &amp; Simulation Artifacts:</strong></p>
+<ul>
+<li><p><strong>Lean 4:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/MultipartiteEntanglement.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">ckwThreeTangle</span></code>, <code class="docutils literal notranslate"><span class="pre">multipartiteWormholeThroatArea</span></code>, <code class="docutils literal notranslate"><span class="pre">closedLoopEntropySiphoningHeat</span></code>, <code class="docutils literal notranslate"><span class="pre">multipartite_entanglement_wormhole_nondestructive_entropy_siphoning_identities</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/NonDestructive.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">PhaseFingerprint</span></code>, <code class="docutils literal notranslate"><span class="pre">DispersiveReadout</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumCausalInference.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">delRioConditionalLandauerHeat</span></code>, <code class="docutils literal notranslate"><span class="pre">wernerFidelityFromVisibility</span></code>), <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code> (<code class="docutils literal notranslate"><span class="pre">MultipartiteEntropySiphoningPendingBoundary</span></code>)</p></li>
+<li><p><strong>Rust / PyO3:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/multipartite_entanglement.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">py_audit_multipartite_entanglement_and_entropy_siphoning</span></code> in <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></p></li>
+<li><p><strong>Python / SymPy + 45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/multipartite_entanglement.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_multipartite_entanglement.py</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-quantum-causal-inference-mpemba-paper.html"><span class="std std-doc">Grassmannian Quantum Causal Inference, Counterfactual Semantics, Quantum Switch, Mpemba Shortcuts, &amp; Conditional Landauer Erasure</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories in Complex Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Three-Channel Plücker–Madelung–QFIM, &amp; Nonlinear Photon Vortices</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.html"><span class="std std-doc">Formalizing the Infinite-Dimensional Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_p(H)\)</span>, Plabic <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\ge 0}(2,4)\)</span> KP-II / KdV / AKNS Soliton PDE Solvers, Baker–Akhiezer Lax Pairs, &amp; 6-Channel Dual-Schubert QFIM</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.html"><span class="std std-doc">DDF Fracture-Based Communication vs. <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Entanglement &amp; Wormholes</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">Quantum Gravity Sufficiency Audit &amp; Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-tequila-rust-pyo3-quantum-simulator-paper.html"><span class="std std-doc">A Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) Quantum Simulation Backend for <code class="docutils literal notranslate"><span class="pre">Tequila</span></code></span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>How do <strong>multi-photon entanglement</strong>, <strong>multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> wormhole throats</strong>, <strong>non-destructive dispersive readout</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>), and <strong>conditional Landauer erasure (“entropy siphoning”)</strong> fit together inside one mathematically consistent, thermodynamically honest framework?</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.MultipartiteEntanglement</span></code> (Lean 4, zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>), <code class="docutils literal notranslate"><span class="pre">multipartite_entanglement.rs</span></code> (Rust/PyO3, zero warnings), and <code class="docutils literal notranslate"><span class="pre">sustainablefactory/multipartite_entanglement.py</span></code> (SymPy + 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>), we unify and machine-check five check figures (<code class="docutils literal notranslate"><span class="pre">MPE-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MPE-05</span></code>):</p>
+<ol class="arabic simple">
+<li><p><strong>CKW Monogamy &amp; GHZ vs. W Multi-Photon Dichotomy (<code class="docutils literal notranslate"><span class="pre">MPE-01</span></code>):</strong> Coffman–Kundu–Wootters (2000) monogamy separates genuine 3-photon GHZ entanglement (<span class="math notranslate nohighlight">\(\tau_3(\mathrm{GHZ}) = 1\)</span>, <span class="math notranslate nohighlight">\(\mathcal{C}_{AB}^2 = \mathcal{C}_{AC}^2 = 0\)</span>) from W-state pairwise entanglement (<span class="math notranslate nohighlight">\(\tau_3(W) = 0\)</span>, <span class="math notranslate nohighlight">\(\mathcal{C}_{AB}^2 = \mathcal{C}_{AC}^2 = 4/9\)</span>, <span class="math notranslate nohighlight">\(\tau_{A|BC} = 8/9\)</span>).</p></li>
+<li><p><strong>3-Photon Rydberg Blockade Saturation on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3, 6)\)</span> (<code class="docutils literal notranslate"><span class="pre">MPE-02</span></code>):</strong> Reproduces the Drori et al. (<em>Science</em> 2023) blockade-saturated 3-photon phase <span class="math notranslate nohighlight">\(\phi_{\mathrm{sat}}^{(3)} = 2\phi_0^{(2)} = -2\pi\)</span> (<span class="math notranslate nohighlight">\(0\%\)</span> error vs. unsaturated pairwise Kerr <span class="math notranslate nohighlight">\(-3\pi\)</span>, <span class="math notranslate nohighlight">\(50\%\)</span> error) and native <code class="docutils literal notranslate"><span class="pre">RydbergBlockadePhase</span></code> gates in our 128-bit <code class="docutils literal notranslate"><span class="pre">Tequila</span></code> simulator.</p></li>
+<li><p><strong>Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Wormhole Throats (<code class="docutils literal notranslate"><span class="pre">MPE-03</span></code>):</strong> Extends bipartite Bell throat area <span class="math notranslate nohighlight">\(A_{\mathrm{ER}} = 16\ell_P^2 S_{\max}|p_{23}|^2\)</span> to 3-boundary shared throats, proving <span class="math notranslate nohighlight">\(A_{\mathrm{GHZ}} / A_W = 9/8 &gt; 1\)</span> while preserving exact boundary no-signaling (<code class="docutils literal notranslate"><span class="pre">erEprNoSignalingMarginalA</span></code>) and Horodecki’s <span class="math notranslate nohighlight">\(2/3\)</span> classical teleportation bound.</p></li>
+<li><p><strong>Non-Destructive Dispersive Parity Readout (<code class="docutils literal notranslate"><span class="pre">MPE-04</span></code>):</strong> Integrates <code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive.DispersiveReadout</span></code> and <code class="docutils literal notranslate"><span class="pre">PhaseFingerprint</span></code> (preserving signal state, signal energy, polarization, and zero absorbed signal/probe energy) as the parity-syndrome interface coupling the multi-photon bus to observer memory <span class="math notranslate nohighlight">\(O\)</span>.</p></li>
+<li><p><strong>Conditional Landauer Entropy Siphoning vs. Strict Closed-Loop Second Law (<code class="docutils literal notranslate"><span class="pre">MPE-05</span></code>):</strong> Proves that entanglement fidelity <span class="math notranslate nohighlight">\(F \in (1/2, 1]\)</span> (with exact 45-digit isotropic Werner threshold <span class="math notranslate nohighlight">\(p_* \approx 0.747614 \implies F_* \approx 0.810710\)</span>) yields strictly negative local erasure heat <span class="math notranslate nohighlight">\(Q_{\mathrm{local}}(F) = k_B T \ln 2 \cdot (1 - 2F) &lt; 0\)</span> (<span class="math notranslate nohighlight">\(-0.7464\text{ }\mu\text{W}\)</span> at <span class="math notranslate nohighlight">\(300\text{ K}\)</span> for <span class="math notranslate nohighlight">\(260\)</span> qubits at <span class="math notranslate nohighlight">\(1\text{ THz}\)</span> optical clock), while mandatory observer-memory reset (<span class="math notranslate nohighlight">\(Q_{\mathrm{reset}} \ge 2 F k_B T \ln 2\)</span>) enforces <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} = Q_{\mathrm{local}} + Q_{\mathrm{reset}} \ge +k_B T \ln 2 &gt; 0\)</span>. Local entropy siphoning is a <strong>causal quantum heat pump</strong>, never a free-energy source.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="unified-four-layer-architecture">
+<span id="1-unified-four-layer-architecture"></span><h2>1. Unified Four-Layer Architecture<a class="headerlink" href="#unified-four-layer-architecture" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    MPE[&quot;1. Multi-Photon Entanglement&lt;br/&gt;GHZ (tau_3 = 1) vs. W (tau_3 = 0, C^2 = 4/9)&lt;br/&gt;+ Gr_C(3,6) Rydberg Blockade (phi_sat^(3) = -2 pi)&lt;br/&gt;(MPE-01, MPE-02)&quot;] --&gt; WH[&quot;2. Multipartite ER=EPR Throats&lt;br/&gt;A_GHZ / A_W = 9/8 &gt; 1&lt;br/&gt;Exact Boundary No-Signaling&lt;br/&gt;&amp; Horodecki 2/3 Bound (MPE-03)&quot;]
+    WH --&gt; NDM[&quot;3. Signals.NonDestructive Readout&lt;br/&gt;DispersiveReadout &amp; PhaseFingerprint&lt;br/&gt;Zero Absorbed Signal/Probe Energy&lt;br/&gt;delta_phi_p = g * O_sig (MPE-04)&quot;]
+    NDM --&gt; LAND[&quot;4. Conditional Landauer Heat Pump&lt;br/&gt;Q_local(F) = k_B T ln2 (1 - 2F) &lt; 0 (F &gt; F_*)&lt;br/&gt;Strict Closed-Loop Second Law:&lt;br/&gt;Q_closed = Q_local + Q_reset &gt;= +k_B T ln2 &gt; 0 (MPE-05)&quot;]
+    </pre></section>
+<hr class="docutils" />
+<section id="ten-verified-literature-check-figures-mpe-01-mpe-10">
+<span id="2-ten-verified-literature-check-figures-mpe-01--mpe-10"></span><h2>2. Ten Verified Literature Check Figures (<code class="docutils literal notranslate"><span class="pre">MPE-01</span></code> – <code class="docutils literal notranslate"><span class="pre">MPE-10</span></code>)<a class="headerlink" href="#ten-verified-literature-check-figures-mpe-01-mpe-10" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check ID</p></th>
+<th class="head"><p>Physical Law / Literature Criterion</p></th>
+<th class="head"><p>Primary Reference</p></th>
+<th class="head"><p>Exact Value / Bound (Lean 4, Rust, SymPy)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-01</span></code></strong></p></td>
+<td><p>CKW Monogamy <span class="math notranslate nohighlight">\(\tau_3 = \tau_{A|BC} - \mathcal{C}_{AB}^2 - \mathcal{C}_{AC}^2 \ge 0\)</span></p></td>
+<td><p><a class="reference internal" href="#ckw2000"><span class="xref myst">Coffman, Kundu, &amp; Wootters (2000)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\tau_3(\mathrm{GHZ}) = 1\)</span>; <span class="math notranslate nohighlight">\(\tau_3(W) = 0\)</span> (<span class="math notranslate nohighlight">\(\mathcal{C}_{AB}^2 = \mathcal{C}_{AC}^2 = 4/9\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-02</span></code></strong></p></td>
+<td><p>3-Photon Rydberg Blockade Saturation vs. Pairwise Kerr</p></td>
+<td><p><a class="reference internal" href="#drori2023"><span class="xref myst">Drori et al. (2023)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(3\phi_0 &lt; 2\phi_0 &lt; 0\)</span> (<span class="math notranslate nohighlight">\(\phi_{\mathrm{sat}}^{(3)} = -2\pi\)</span> vs. <span class="math notranslate nohighlight">\(-3\pi\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-03</span></code></strong></p></td>
+<td><p>Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Shared Throat Ordering</p></td>
+<td><p><a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html#gjw2017"><span class="std std-ref">Gao, Jafferis, &amp; Wall (2017)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_W &lt; A_{\mathrm{GHZ}}\)</span> (<span class="math notranslate nohighlight">\(A_{\mathrm{GHZ}} / A_W = 9/8 = 1.125\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-04</span></code></strong></p></td>
+<td><p>Non-Destructive Dispersive Syndrome Readout</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive.DispersiveReadout</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(E_{\mathrm{abs,sig}} = E_{\mathrm{abs,probe}} = 0\)</span>; <span class="math notranslate nohighlight">\(\Delta\phi_p = g\,O_{\mathrm{sig}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-05</span></code></strong></p></td>
+<td><p>Local Entropy Siphoning vs. Closed-Loop Second Law</p></td>
+<td><p><a class="reference internal" href="#delrio2011"><span class="xref myst">del Rio et al. (2011)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(p_* \approx 0.747614 \implies F_* \approx 0.810710\)</span>; <span class="math notranslate nohighlight">\(Q_{\mathrm{local}}(1) = -k_B T \ln 2\)</span>; <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} \ge +k_B T \ln 2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-06</span></code></strong></p></td>
+<td><p>GJW Double-Trace Keying across <code class="docutils literal notranslate"><span class="pre">M1</span></code> / <code class="docutils literal notranslate"><span class="pre">M2</span></code> / <code class="docutils literal notranslate"><span class="pre">M3</span></code> &amp; Throat Isolation</p></td>
+<td><p><a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html#gjw2017"><span class="std std-ref">Gao, Jafferis, &amp; Wall (2017)</span></a></p></td>
+<td><p>Unkeyed <code class="docutils literal notranslate"><span class="pre">M3</span></code> <span class="math notranslate nohighlight">\(= 0\)</span>; <code class="docutils literal notranslate"><span class="pre">M1+M3</span></code> <span class="math notranslate nohighlight">\(= 1\)</span>; <code class="docutils literal notranslate"><span class="pre">M2+M3</span></code> <span class="math notranslate nohighlight">\(= 1\)</span>; un-normalized <code class="docutils literal notranslate"><span class="pre">M1+M2+M3</span></code> <span class="math notranslate nohighlight">\(= 4/5\)</span>; <code class="docutils literal notranslate"><span class="pre">triModalWormholeThroatLoad</span> <span class="pre">1000</span> <span class="pre">1000</span> <span class="pre">4</span> <span class="pre">=</span> <span class="pre">4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-07</span></code></strong></p></td>
+<td><p>GJW Keying <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Conditional Landauer Causal Duality</p></td>
+<td><p><a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html#gjw2017"><span class="std std-ref">GJW (2017)</span></a>; <a class="reference internal" href="#delrio2011"><span class="xref myst">del Rio et al. (2011)</span></a></p></td>
+<td><p>Unkeyed / blind (<span class="math notranslate nohighlight">\(F=0\)</span>): contrast <span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(Q_{\mathrm{local}} = +k_B T \ln 2\)</span>; <code class="docutils literal notranslate"><span class="pre">M1</span></code>/<code class="docutils literal notranslate"><span class="pre">M2</span></code>-keyed (<span class="math notranslate nohighlight">\(F=1\)</span>): contrast <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(Q_{\mathrm{local}} = -k_B T \ln 2\)</span>, <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} \ge +k_B T \ln 2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-08</span></code></strong></p></td>
+<td><p>Mermin &amp; Svetlichny Genuine 3-Photon Nonlocality</p></td>
+<td><p><a class="reference internal" href="#mermin1990"><span class="xref myst">Mermin (1990)</span></a>; <a class="reference internal" href="#svetlichny1987"><span class="xref myst">Svetlichny (1987)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{M}_3^{\mathrm{LHV}} = 2 &lt; 4 = \mathcal{M}_3^{\mathrm{GHZ}}\)</span>; <span class="math notranslate nohighlight">\(\mathcal{S}_3^{\mathrm{bisep}} = 4 &lt; 4\sqrt{2} \approx 5.6569 = \mathcal{S}_3^{\mathrm{GHZ}}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-09</span></code></strong></p></td>
+<td><p>Quantum Chaos Lyapunov Bound &amp; GJW Probe Throughput Ceiling</p></td>
+<td><p><a class="reference internal" href="#mss2016"><span class="xref myst">Maldacena, Shenker, &amp; Stanford (2016)</span></a>; <a class="reference internal" href="#msy2017"><span class="xref myst">MSY (2017)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lambda_L \le 2\pi / \beta\)</span> (strictly decreasing in <span class="math notranslate nohighlight">\(\beta\)</span>); single-pulse GJW bits <span class="math notranslate nohighlight">\(N_{\mathrm{bits}} \ll S_{\mathrm{BH}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">MPE-10</span></code></strong></p></td>
+<td><p>Room-Temp Landauer Limit &amp; Parasitic Readout Cooling Cutoff</p></td>
+<td><p><a class="reference internal" href="#landauer1961"><span class="xref myst">Landauer (1961)</span></a>; <a class="reference internal" href="#berut2012"><span class="xref myst">Bérut et al. (2012)</span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(k_B T \ln 2\big|_{300\text{ K}} = 2.87093 \times 10^{-21}\text{ J}\)</span>; net local cooling iff <span class="math notranslate nohighlight">\(Q_{\mathrm{parasitic}} &lt; k_B T \ln 2 \cdot (2F - 1)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential">
+<span id="3-why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential"></span><h2>3. Why Non-Destructive Dispersive Readout and Closed-Loop Accounting Are Essential<a class="headerlink" href="#why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Zero-Absorption Parity Conditioning (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>):</strong>
+If measuring the multi-photon entanglement parity absorbed the signal photons, the causal side-channel to observer memory <span class="math notranslate nohighlight">\(O\)</span> would collapse before erasure. <code class="docutils literal notranslate"><span class="pre">DispersiveReadout</span></code> and <code class="docutils literal notranslate"><span class="pre">PhaseFingerprint</span></code> formalize the idealized classical/dispersive energy invariant (<span class="math notranslate nohighlight">\(E_{\mathrm{abs,sig}} = E_{\mathrm{abs,probe}} = 0\)</span>, signal state preserved, <span class="math notranslate nohighlight">\(\Delta\phi_p = g\,O_{\mathrm{sig}}\)</span>), while keeping real physical backaction and photon-loss limits explicitly separated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending.QuantumNonDemolitionParity</span></code> and <code class="docutils literal notranslate"><span class="pre">MultipartiteEntropySiphoningPendingBoundary</span></code>.</p></li>
+<li><p><strong>Closed-Loop Second-Law Conservation (“Entropy Siphoning” = Causal Heat Pump):</strong>
+For a single qubit <span class="math notranslate nohighlight">\(A\)</span> entangled with observer memory <span class="math notranslate nohighlight">\(O\)</span> at fidelity <span class="math notranslate nohighlight">\(F &gt; F_* \approx 0.810710\)</span> (the exact isotropic 2-qubit Werner threshold where <span class="math notranslate nohighlight">\(S(A \mid O) = 0\)</span>, verified to <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-35</span></code> in 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>), conditional erasure withdraws heat locally from qubit <span class="math notranslate nohighlight">\(A\)</span>’s bath:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[Q_{\mathrm{local}}(F) = k_B T \ln 2 \cdot (1 - 2F) &lt; 0 \qquad (1/2 &lt; F \le 1),\]</div>
+<p>yielding <span class="math notranslate nohighlight">\(-0.7464\text{ }\mu\text{W}\)</span> at <span class="math notranslate nohighlight">\(300\text{ K}\)</span> for <span class="math notranslate nohighlight">\(260\)</span> qubits cycled at <span class="math notranslate nohighlight">\(1\text{ THz}\)</span> optical clock (<code class="docutils literal notranslate"><span class="pre">local_cooling_power_uw_1thz_260q</span></code>). However, to run cyclically, the entangled observer memory <span class="math notranslate nohighlight">\(O\)</span> must be reset at a remote heat sink, costing at least <span class="math notranslate nohighlight">\(Q_{\mathrm{reset}} \ge 2 F k_B T \ln 2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[Q_{\mathrm{closed}} = Q_{\mathrm{local}}(F) + Q_{\mathrm{reset}} \ge k_B T \ln 2 \cdot (1 - 2F) + 2 F k_B T \ln 2 = +k_B T \ln 2 &gt; 0.\]</div>
+<p>Thus multi-photon entanglement + dispersive readout acts as a <strong>reversible entropy siphon / quantum heat pump</strong> shifting heat away from cold/sensitive qubits <span class="math notranslate nohighlight">\(A\)</span> to a remote bath <span class="math notranslate nohighlight">\(O\)</span> while strictly obeying the Second Law globally.</p>
+<section id="multi-vortex-synthesis-across-sato-kp-ii-akns-g-shp-elimination-of-latent-bohmian-nodal-singularities">
+<span id="31-multi-vortex-synthesis-across-sato-kp-ii--akns-g-shp--elimination-of-latent-bohmian-nodal-singularities"></span><h3>3.1 Multi-Vortex Synthesis Across Sato KP-II / AKNS, <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>, &amp; Elimination of Latent Bohmian Nodal Singularities<a class="headerlink" href="#multi-vortex-synthesis-across-sato-kp-ii-akns-g-shp-elimination-of-latent-bohmian-nodal-singularities" title="Link to this heading">¶</a></h3>
+<p>Multi-photon vortices (<code class="docutils literal notranslate"><span class="pre">MPE-02</span></code>) share an exact geometric and analytic backbone with five other multi-vortex and nodal-regularization results across our companion papers:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Multi-Vortex / Nodal Regime</p></th>
+<th class="head"><p>Companion Paper(s)</p></th>
+<th class="head"><p>Verified Lean 4 / Rust Engine</p></th>
+<th class="head"><p>Key Resolution &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Connection</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Sato KP-II / KdV <span class="math notranslate nohighlight">\(N\)</span>-Soliton &amp; Multi-Vortex Webs (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(2,5)\)</span>, <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span>)</strong></p></td>
+<td><p><a class="reference internal" href="grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.html"><span class="std std-doc">Sato KP-II / AKNS Paper</span></a>, <a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Paper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>, <code class="docutils literal notranslate"><span class="pre">solitonTauKN_pos_of_totallyNonneg</span></code>, <code class="docutils literal notranslate"><span class="pre">brightSoliton_nls_pde</span></code>, <code class="docutils literal notranslate"><span class="pre">darkSoliton_gpe_pde</span></code></p></td>
+<td><p>Totally nonnegative Plabic weights guarantee <span class="math notranslate nohighlight">\(\tau(x,y,t) &gt; 0\)</span> globally (zero density blowup); <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> evaluates <span class="math notranslate nohighlight">\(N=4, 5\)</span> KdV and 20-term <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}(3,6)\)</span> webs directly in <span class="math notranslate nohighlight">\(O(\binom{n}{k})\)</span> (<code class="docutils literal notranslate"><span class="pre">KP-II</span> <span class="pre">residual</span> <span class="pre">&lt;</span> <span class="pre">5e-15</span></code>; AKNS NLS <code class="docutils literal notranslate"><span class="pre">2.48e-16</span></code>, dark GPE <code class="docutils literal notranslate"><span class="pre">2.29e-16</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Elimination of Latent Bohmian Nodal Singularities (<span class="math notranslate nohighlight">\(1/\rho_0^2 \to +\infty\)</span>) at Vortex Cores &amp; Wormhole Waists</strong></p></td>
+<td><p><a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">QG Sufficiency Paper</span></a> (Sec. 4.5), <a class="reference internal" href="grassmannian-hawking-radiation-decoding-paper.html"><span class="std std-doc">Hawking Paper</span></a>, <a class="reference internal" href="grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.html"><span class="std std-doc">DDF vs. ER=EPR Paper</span></a> (Sec. 3.3.5)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kahlerRegularizedBohmCushion</span></code>, <code class="docutils literal notranslate"><span class="pre">dualSchubertQfimWormholeCushion</span></code>, <code class="docutils literal notranslate"><span class="pre">qg_eng5_bohmian_nodal_singularity_free_core_audit</span></code></p></td>
+<td><p>Replaces singular scalar <span class="math notranslate nohighlight">\(\rho_0^2\)</span> with the <span class="math notranslate nohighlight">\(\mathcal{Q}_4 = \mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Kähler norm <span class="math notranslate nohighlight">\((1 + |W|_{\mathrm{HS}}^2 + (\det W)^2)^2 \ge 1\)</span>, eliminating <span class="math notranslate nohighlight">\(1/\rho_0^2\)</span> blowup at dark fringes, vortex cores, and wormhole waists while keeping 6-channel QFIM cushion strictly positive (<code class="docutils literal notranslate"><span class="pre">5.0</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>) at symmetric centers (<span class="math notranslate nohighlight">\(\partial_r\rho = 0\)</span>).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3-Photon Rydberg Vortex Lines + Central Vortex Ring (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3,6)\)</span>)</strong></p></td>
+<td><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories Paper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Signals.QuantumTrajectories</span></code>, <code class="docutils literal notranslate"><span class="pre">RydbergBlockadePhase</span></code> (<code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code>)</p></td>
+<td><p>Reproduces <span class="math notranslate nohighlight">\(\phi_{\mathrm{sat}}^{(3)} = -2\pi\)</span>, <span class="math notranslate nohighlight">\(E_3 = 3 E_2\)</span>, <span class="math notranslate nohighlight">\(g_{c,\min}^{(3)} = -2.5 &lt; 0\)</span>, and multi-mode vortex-core floor <span class="math notranslate nohighlight">\(g^{(2)} = 6/25 = 0.24 &gt; 0\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2D Nonlinear Multi-Mode Vortex Pairs &amp; Nonlocal Tubular OAM Soliton Stability</strong></p></td>
+<td><p><a class="reference internal" href="grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.html"><span class="std std-doc">Navier–Stokes Paper</span></a>, <a class="reference internal" href="grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.html"><span class="std std-doc">Maxwell Twistors Paper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IncompressibleDualSchubertSolver2D</span></code>, <code class="docutils literal notranslate"><span class="pre">clebsch_berry_vorticity_nonzero</span></code>, <code class="docutils literal notranslate"><span class="pre">nonlocalStabilizedAzimuthalMiGain</span></code></p></td>
+<td><p>Clebsch spinor Berry curvature yields continuous multi-mode vortex pairs; nonlocal stabilization cures local-Kerr azimuthal modulational instability of tubular OAM vortices (<code class="docutils literal notranslate"><span class="pre">-798/101</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supersolid Vortices in Rhombohedral &amp; Moiré Graphene (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span>, <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,10)\)</span>)</strong></p></td>
+<td><p><a class="reference internal" href="grassmannian-rhombohedral-graphene-superconductivity-qc-paper.html"><span class="std std-doc">Rhombohedral Graphene Paper</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Sec. 18 (<code class="docutils literal notranslate"><span class="pre">G-MGS</span></code>)</p></td>
+<td><p>Couples supersolid vortex lattices with <span class="math notranslate nohighlight">\(C = \pm 5\)</span> QAHE, Jain FQAH, and <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> parafermion topological QC.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gjw-double-trace-keying-m1-m2-m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning">
+<span id="32-gjw-double-trace-keying-m1--m2--m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning"></span><h3>3.2 GJW Double-Trace Keying (<code class="docutils literal notranslate"><span class="pre">M1</span></code> / <code class="docutils literal notranslate"><span class="pre">M2</span></code> / <code class="docutils literal notranslate"><span class="pre">M3</span></code>) and Its Thermodynamic Duality with Conditional Landauer Entropy Siphoning<a class="headerlink" href="#gjw-double-trace-keying-m1-m2-m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning" title="Link to this heading">¶</a></h3>
+<p>In <a class="reference internal" href="grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.html"><span class="std std-doc">grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md</span></a> (<code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Section 25.2), Gao–Jafferis–Wall (<code class="docutils literal notranslate"><span class="pre">GJW</span></code>) double-trace keying (<span class="math notranslate nohighlight">\(e^{i g_{\mathrm{GJW}} \mathcal{O}_L \mathcal{O}_R}\)</span>) connects three physical channels: <strong><code class="docutils literal notranslate"><span class="pre">M1</span></code></strong> (exterior photons around the wormhole), <strong><code class="docutils literal notranslate"><span class="pre">M2</span></code></strong> (photons/phonons guided through a DDF fracture corridor around the wormhole), and <strong><code class="docutils literal notranslate"><span class="pre">M3</span></code></strong> (Semi-Dirac fermions / soft photons traversing the <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> throat). As proved in <code class="docutils literal notranslate"><span class="pre">Signals.MultipartiteEntanglement.gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">MPE-06</span></code>, <code class="docutils literal notranslate"><span class="pre">MPE-07</span></code>):</p>
+<ol class="arabic simple">
+<li><p><strong>Structural Identity Between Unkeyed <code class="docutils literal notranslate"><span class="pre">M3</span></code> and Blind Landauer Erasure:</strong> Without a classical causal key (<span class="math notranslate nohighlight">\(g_{\mathrm{GJW}} = 0\)</span>, <span class="math notranslate nohighlight">\(x_{\mathrm{around}} = x_{\mathrm{frac}} = 0\)</span>), <code class="docutils literal notranslate"><span class="pre">M3</span></code> has <strong>identically zero standalone signaling contrast</strong> (<code class="docutils literal notranslate"><span class="pre">0</span></code>), just as blind erasure without observer-memory conditioning (<span class="math notranslate nohighlight">\(F = 0\)</span>) dumps <span class="math notranslate nohighlight">\(+k_B T \ln 2\)</span> with zero local cooling.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">M1</span></code>/<code class="docutils literal notranslate"><span class="pre">M2</span></code> Causal Keys Unlock Both Quantum Transfer &amp; Local Entropy Siphoning Without Throat Overload:</strong> Delivering the non-destructive dispersive parity syndrome (<span class="math notranslate nohighlight">\(\Delta\phi_p = g\,O_{\mathrm{sig}}\)</span>, <code class="docutils literal notranslate"><span class="pre">MPE-04</span></code>) over <code class="docutils literal notranslate"><span class="pre">M1</span></code> (<code class="docutils literal notranslate"><span class="pre">M1</span> <span class="pre">+</span> <span class="pre">M3</span></code>) or <code class="docutils literal notranslate"><span class="pre">M2</span></code> (<code class="docutils literal notranslate"><span class="pre">M2</span> <span class="pre">+</span> <span class="pre">M3</span></code>) unlocks exact unit Cayley-saturated contrast (<code class="docutils literal notranslate"><span class="pre">1</span></code>) while keeping high classical key power completely outside the fragile wormhole throat (<code class="docutils literal notranslate"><span class="pre">triModalWormholeThroatLoad</span> <span class="pre">1000</span> <span class="pre">1000</span> <span class="pre">4</span> <span class="pre">=</span> <span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">wormholeNetNullDefocusingFlux</span> <span class="pre">≤</span> <span class="pre">0</span></code>). Thermodynamically, that same exterior <code class="docutils literal notranslate"><span class="pre">M1</span></code>/<code class="docutils literal notranslate"><span class="pre">M2</span></code> classical side-channel carries the observer conditioning needed for <span class="math notranslate nohighlight">\(Q_{\mathrm{local}}(1) = -k_B T \ln 2 &lt; 0\)</span> at target <span class="math notranslate nohighlight">\(A\)</span>, while exporting the mandatory Second-Law reset heat <span class="math notranslate nohighlight">\(Q_{\mathrm{reset}} \ge 2 k_B T \ln 2\)</span> to the remote observer bath <span class="math notranslate nohighlight">\(O\)</span> (<span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} \ge +k_B T \ln 2\)</span>).</p></li>
+<li><p><strong>Dual-Diversity <code class="docutils literal notranslate"><span class="pre">M1</span> <span class="pre">+</span> <span class="pre">M2</span> <span class="pre">+</span> <span class="pre">M3</span></code> Overdrive &amp; AGC:</strong> Naively summing two simultaneously healthy unit keys (<code class="docutils literal notranslate"><span class="pre">x_around</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">x_frac</span> <span class="pre">=</span> <span class="pre">1</span></code>) overshoots the Cayley peak to contrast <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">/</span> <span class="pre">5</span></code>, which is why AGC-normalized <code class="docutils literal notranslate"><span class="pre">M1</span> <span class="pre">+</span> <span class="pre">M2</span> <span class="pre">+</span> <span class="pre">M3</span></code> (<code class="docutils literal notranslate"><span class="pre">triModalAgcDualKeyedErEprRxProbability</span></code>) is required to hold exact unit contrast while reducing single-channel outage probability to <span class="math notranslate nohighlight">\(p_1 p_2 &lt; \min(p_1, p_2)\)</span>.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundary-multipartiteentropysiphoningpendingboundary">
+<span id="4-epistemic-boundary-multipartiteentropysiphoningpendingboundary"></span><h2>4. Epistemic Boundary (<code class="docutils literal notranslate"><span class="pre">MultipartiteEntropySiphoningPendingBoundary</span></code>)<a class="headerlink" href="#epistemic-boundary-multipartiteentropysiphoningpendingboundary" title="Link to this heading">¶</a></h2>
+<p>All hardware and physical QND claims remain isolated in <code class="docutils literal notranslate"><span class="pre">Signals.Pending.MultipartiteEntropySiphoningPendingBoundary</span></code> (with falsifiability theorem <code class="docutils literal notranslate"><span class="pre">not_allGatesClosed_of_any_refuted</span></code>), requiring five open experimental gates:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">multiphotonFidelityAndBlockadeMeasured</span></code>: calibrated 3-photon GHZ/W fidelity (<span class="math notranslate nohighlight">\(F &gt; F_*\)</span>) &amp; Rydberg blockade yield.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dispersiveQndBackactionAndLossMeasured</span></code>: measured dispersive readout backaction and photon-loss budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bolometricThermometryAndZeroControlMeasured</span></code>: bolometric/Kapitza thermometry subtracting unentangled <span class="math notranslate nohighlight">\(F = 0\)</span> controls.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">closedLoopObserverResetAccounted</span></code>: full closed-loop observer-memory reset heat budget (<span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} \ge k_B T \ln 2\)</span>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multipartiteNoSignalingControlVerified</span></code>: multi-boundary no-signaling and noise control verification.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="reproducible-verification-commands">
+<span id="5-reproducible-verification-commands"></span><h2>5. Reproducible Verification Commands<a class="headerlink" href="#reproducible-verification-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.MultipartiteEntanglement<span class="w"> </span>Signals.Pending
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>multipartite_entanglement
+cargo<span class="w"> </span>check<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>--features<span class="w"> </span>python
+pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_multipartite_entanglement.py
+</pre></div>
+</div>
+<hr class="docutils" />
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a id="ckw2000"></a> Coffman, V., Kundu, J., &amp; Wootters, W. K. (2000). Distributed entanglement. <em>Physical Review A</em>, 61(5), 052306. DOI: <code class="docutils literal notranslate"><span class="pre">10.1103/PhysRevA.61.052306</span></code>.</p></li>
+<li><p><a id="mermin1990"></a> Mermin, N. D. (1990). Extreme quantum entanglement in a superposition of macroscopically distinct states. <em>Physical Review Letters</em>, 65(15), 1838–1840. DOI: <code class="docutils literal notranslate"><span class="pre">10.1103/PhysRevLett.65.1838</span></code>.</p></li>
+<li><p><a id="svetlichny1987"></a> Svetlichny, G. (1987). Distinguishing three-body from two-body nonseparability by a Bell-type inequality. <em>Physical Review D</em>, 35(10), 3066–3069. DOI: <code class="docutils literal notranslate"><span class="pre">10.1103/PhysRevD.35.3066</span></code>.</p></li>
+<li><p><a id="drori2023"></a> Drori, L., Das, B. C., Zohar, T. D., Winer, G., Poem, E., Poddubny, A., &amp; Firstenberg, O. (2023). Quantum vortices of strongly interacting photons. <em>Science</em>, 381(6654), 193–198. DOI: <code class="docutils literal notranslate"><span class="pre">10.1126/science.adh5315</span></code>.</p></li>
+<li><p><a id="gjw2017"></a> Gao, P., Jafferis, D. L., &amp; Wall, A. C. (2017). Traversable wormholes via a double trace deformation. <em>Journal of High Energy Physics</em>, 2017(12), 151. DOI: <code class="docutils literal notranslate"><span class="pre">10.1007/JHEP12(2017)151</span></code>.</p></li>
+<li><p><a id="msy2017"></a> Maldacena, J., Stanford, D., &amp; Yang, Z. (2017). Diving into traversable wormholes. <em>Fortschritte der Physik</em>, 65(5), 1700034. DOI: <code class="docutils literal notranslate"><span class="pre">10.1002/prop.201700034</span></code>.</p></li>
+<li><p><a id="mss2016"></a> Maldacena, J., Shenker, S. H., &amp; Stanford, D. (2016). A bound on chaos. <em>Journal of High Energy Physics</em>, 2016(8), 106. DOI: <code class="docutils literal notranslate"><span class="pre">10.1007/JHEP08(2016)106</span></code>.</p></li>
+<li><p><a id="landauer1961"></a> Landauer, R. (1961). Irreversibility and heat generation in the computing process. <em>IBM Journal of Research and Development</em>, 5(3), 183–191. DOI: <code class="docutils literal notranslate"><span class="pre">10.1147/rd.53.0183</span></code>.</p></li>
+<li><p><a id="delrio2011"></a> del Rio, L., Åberg, J., Renner, R., Dahlsten, O., &amp; Vedral, V. (2011). The thermodynamic meaning of negative entropy. <em>Nature</em>, 474(7349), 61–63. DOI: <code class="docutils literal notranslate"><span class="pre">10.1038/nature10123</span></code>.</p></li>
+<li><p><a id="berut2012"></a> Bérut, A., Arakelyan, A., Petrosyan, A., Ciliberto, S., Dillenschneider, R., &amp; Lutz, E. (2012). Experimental verification of Landauer’s principle linking information and thermodynamics. <em>Nature</em>, 483(7388), 187–189. DOI: <code class="docutils literal notranslate"><span class="pre">10.1038/nature10872</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" >previous</a></li>
+        <li><a href="grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html" title="The Penrose Process, Zel’dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

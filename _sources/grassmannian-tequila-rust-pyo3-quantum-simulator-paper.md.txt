@@ -221,6 +221,21 @@ To achieve order-of-magnitude speedups over existing C++ and Python Tequila back
    - **Particle-Conserving & Sparse Regime ($n = 4\dots 126$ Qubits)**: For `HCB-SPA`, `MRA-PNO`, Givens, GHZ, and Clifford+$R_z$ circuits whose active Slater-determinant support remains within $\tau_{\mathrm{sparse}}$, diagonal and permutation gates (`X`, `CNOT`, `Z`, `S`, `T`, `Rz`, `Phase`, `SWAP`) execute in-place without increasing support size, and `expectation_sparse` evaluates $\langle \Psi \mid H \mid \Psi \rangle$ directly on `scratch_sparse` in $O(M \cdot |\mathrm{supp}| \log |\mathrm{supp}|)$ with **zero $2^n$ memory allocation**, scaling seamlessly past 64 qubits up to **$n = 126$ qubits** ($2^{126} \approx 8.51 \times 10^{37}$ Hilbert dimension, covering the 108–120 orbital FeMoco active space!). In parallel, `simulate_grassmann_plucker_hcb_sector` uses **Gosper's combinatorial bit-hack** (`u = x & -x; v = x + u; x = v + (((v ^ x) / u) >> 2)`) to enumerate $\binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}}$ Plücker coordinates in $O\bigl(\binom{n_{\mathrm{orb}}}{n_{\mathrm{occ}}}\bigr)$ without $2^{n_{\mathrm{orb}}}$ iteration.
    - **Full Dense $2^n$ Handoff ($n = 12\dots 28$ Qubits)**: When a dense circuit's active support crosses $\tau_{\mathrm{sparse}} = \min(2^{n-3}, 16{,}384)$ at instruction `handoff_idx`, `materialize_sparse_into_dense` scatters the already-computed amplitudes into `scratch_state` and executes only the remaining slice `instructions[handoff_idx..]` on the 20-thread Rayon butterfly engine—skipping the first ~13 full-statevector sweeps of Layer 0!
 
+### 3.1 Bit-Width Scaling Trade-Offs: `u128` vs. 256-Bit (`AVX2`) / 512-Bit (`AVX-512`) and the Combinatorial $\binom{n}{k}$ Ceiling
+
+A natural engineering question is whether widening determinant bitmasks beyond 128 bits (`u128` $\to$ `[u64; 4]` 256-bit $\to$ `[u64; 8]` 512-bit) yields further scaling returns for quantum chemistry. The answer exhibits a sharp architectural boundary:
+
+| Bitmask Width | Max Spin-Orbitals ($n$) / Spatial Orbitals | Entry Size (`key + C64`) | Hardware Register / SIMD Mapping | When Widening Yields Real Returns vs. Diminishing Returns |
+|---|---|---|---|---|
+| **64-bit (`u64`)** | $\le 62$ / $31$ | $24\text{ B}$ | 1 scalar GPR | Optimal for small active spaces; overflows at FeMoco ($108$ spin-orbitals). |
+| **128-bit (`u128`, Current Default)** | $\le 126$ / $63$ | **$32\text{ B}$** | 2 GPRs / 1 XMM (`SSE`) | **Cache-optimal sweet spot**: covers FeMoco $(76e, 54o)$, $\mathrm{Cr}_2$, and transition-metal catalysts with zero heap allocation. |
+| **256-bit (`[u64; 4]`)** | $\le 254$ / $127$ | $48\text{ B}$ ($+50\%$) | 1 YMM (`AVX2`) | **Real return for sparse $n \in (126, 254]$** (`HCB`/`SPA`/selected-CI/`MRA-PNO` metalloproteins & cuprate supercells); $1.5\times$ cache penalty if used for $n \le 126$. |
+| **512-bit (`[u64; 8]`)** | $\le 510$ / $255$ | $80\text{ B}$ ($+150\%$) | 1 ZMM (`AVX-512`) | **Real return only for ultra-sparse $n \in (254, 510]$** paired with amplitude truncation; $2.5\times$ cache penalty otherwise. |
+
+1. **Combinatorial Support $\binom{n}{k}$ — Not Bit-Width — Is the True Classical Ceiling:** Even at $n = 128, k = 64$, the full sector dimension $\binom{128}{64} \approx 2.4 \times 10^{37}$ exceeds any classical RAM. Widening bitmasks beyond `u128` **only** pays off when the circuit stays within a sparse, low-rank Plücker / `HCB` / `SPA` / `QCI-GXC` / selected-CI support ($|\mathrm{supp}| \ll \binom{n}{k}$).
+2. **No Practical Return from Wider Floating-Point Amplitudes (`f128`) for Routine VQE/DFT:** `Complex<f64>` ($53$-bit significand $\approx 10^{-16}\text{ Ha}$) is already 12 orders of magnitude finer than chemical accuracy ($1.6\text{ mHa}$); wider floats only pay off on severely ill-conditioned overlap/Hankel matrices or 45-digit `mpmath` symbolic audits.
+3. **Recommended Dispatch Rule:** Retain **`u128` as the cache-optimal fast path** for $n \le 126$ spin-orbitals, dispatch to **SIMD-aligned `[u64; 4]` (256-bit) / `[u64; 8]` (512-bit)** strictly when $n > 126$ in sparse `HCB`/`SPA`/selected-CI regimes, and pair wider bitmasks with amplitude-threshold truncation or `MPS`/`MRA-PNO` compression.
+
 ---
 
 ## 4. Head-to-Head Comparative Benchmarks & Qubit Limit Analysis Across Tequila Backends

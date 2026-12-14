@@ -68,22 +68,26 @@ def timeInterfaceFrequency (n1 n2 omega1 : ℝ) : ℝ :=
 /-- Temporal Fresnel displacement-field ($D$) forward time-refraction transmission coefficient
 across $n_1 \to n_2$ (matching continuous $D$ and $\partial_t D$):
 $$t_D(n_1, n_2) = \frac{n_1 + n_2}{2 n_1}.$$ -/
+@[blueprint "def:timecrystals-temporalfresneldrefract" (title := "timecrystals: temporalFresnelDRefract")]
 def temporalFresnelDRefract (n1 n2 : ℝ) : ℝ :=
   (n1 + n2) / (2 * n1)
 
 /-- Temporal Fresnel displacement-field ($D$) backward time-reflection coefficient
 across $n_1 \to n_2$:
 $$r_D(n_1, n_2) = \frac{n_1 - n_2}{2 n_1}.$$ -/
+@[blueprint "def:timecrystals-temporalfresneldreflect" (title := "timecrystals: temporalFresnelDReflect")]
 def temporalFresnelDReflect (n1 n2 : ℝ) : ℝ :=
   (n1 - n2) / (2 * n1)
 
 /-- Temporal Fresnel electric-field ($E = D/(n^2\varepsilon_0)$) time-refraction amplitude:
 $$t_E(n_1, n_2) = \frac{n_1(n_1 + n_2)}{2 n_2^2}.$$ -/
+@[blueprint "def:timecrystals-temporalfresnelerefract" (title := "timecrystals: temporalFresnelERefract")]
 def temporalFresnelERefract (n1 n2 : ℝ) : ℝ :=
   n1 * (n1 + n2) / (2 * n2 ^ 2)
 
 /-- Temporal Fresnel electric-field ($E = D/(n^2\varepsilon_0)$) time-reflection amplitude:
 $$r_E(n_1, n_2) = \frac{n_1(n_1 - n_2)}{2 n_2^2}.$$ -/
+@[blueprint "def:timecrystals-temporalfresnelereflect" (title := "timecrystals: temporalFresnelEReflect")]
 def temporalFresnelEReflect (n1 n2 : ℝ) : ℝ :=
   n1 * (n1 - n2) / (2 * n2 ^ 2)
 
@@ -105,12 +109,14 @@ def timeInterfaceBogoliubovBeta (n1 n2 : ℝ) : ℝ :=
 
 /-- Total normalized electromagnetic energy ratio $U_2 / U_1 = \alpha_T^2 + \beta_T^2 = \frac{n_1^2 + n_2^2}{2 n_1 n_2}$
 across a step time interface (exceeding $1$ whenever $n_1 \neq n_2$, supplied by the modulator pulse). -/
+@[blueprint "def:timecrystals-timeinterfaceenergyratio" (title := "timecrystals: timeInterfaceEnergyRatio")]
 def timeInterfaceEnergyRatio (n1 n2 : ℝ) : ℝ :=
   (n1 ^ 2 + n2 ^ 2) / (2 * n1 * n2)
 
 /-- Exponential sub-cycle adiabatic suppression factor $\exp(-\omega_1 \tau_{\mathrm{rise}})$
 modeling the transition from deep sub-cycle ($\tau_{\mathrm{rise}} < T_{\mathrm{cycle}}$) to
 multi-cycle modulation ($\tau_{\mathrm{rise}} > T_{\mathrm{cycle}}$, Segal et al. 2026 Fig. 4). -/
+@[blueprint "def:timecrystals-subcyclerisetimeenvelope" (title := "timecrystals: subCycleRiseTimeEnvelope")]
 def subCycleRiseTimeEnvelope (omega1 tau_rise : ℝ) : ℝ :=
   Real.exp (-omega1 * tau_rise)
 
@@ -208,16 +214,19 @@ theorem segal_2026_optical_time_reflection_identities
 /-- Helicity $h = \mathbf{S}\cdot\hat{\mathbf{k}}$ after reflection from a **spatial** mirror:
 reverses $\mathbf{k} \mapsto -\mathbf{k}$ while keeping lab-frame transverse rotation unchanged,
 flipping helicity $h_{\mathrm{spatial}} = -h_{\mathrm{in}}$. -/
+@[blueprint "def:timecrystals-spatialmirrorhelicity" (title := "timecrystals: spatialMirrorHelicity")]
 def spatialMirrorHelicity (h_in : ℝ) : ℝ := -h_in
 
 /-- Helicity $h = \mathbf{S}\cdot\hat{\mathbf{k}}$ after **time-reflection** (phase conjugation):
 reverses both $\mathbf{k} \mapsto -\mathbf{k}$ and lab-frame rotation $\mathbf{E} \mapsto \mathbf{E}^*$,
 preserving helicity $h_{\mathrm{TR}} = +h_{\mathrm{in}}$ (Segal et al. 2026 Fig. 2). -/
+@[blueprint "def:timecrystals-temporalreflectionhelicity" (title := "timecrystals: temporalReflectionHelicity")]
 def temporalReflectionHelicity (h_in : ℝ) : ℝ := h_in
 
 /-- Dual-Schubert $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$
 $\mathrm{SU}(1,1)$ symplectic charge $\|\Psi\|^2 - \|\Phi\|^2$ between the forward time-refracted
 Plücker branch $\Psi$ and the backward phase-conjugated time-reflected branch $\Phi$. -/
+@[blueprint "def:timecrystals-dualschuberttimesymplecticcharge" (title := "timecrystals: dualSchubertTimeSymplecticCharge")]
 def dualSchubertTimeSymplecticCharge (psi_sq phi_sq : ℝ) : ℝ :=
   psi_sq - phi_sq
 
@@ -301,10 +310,12 @@ abbrev Mat2R := Matrix (Fin 2) (Fin 2) ℝ
 continuous Maxwell displacement state $(D, \frac{1}{ck}\partial_t D)^\top$ across duration $t$
 with accumulated phase $\phi = (ck/n)t$:
 $$T(n, \phi) = \begin{pmatrix} \cos\phi & n\sin\phi \\ -\frac{1}{n}\sin\phi & \cos\phi \end{pmatrix}.$$ -/
+@[blueprint "def:timecrystals-ptclayermatrix" (title := "timecrystals: ptcLayerMatrix")]
 def ptcLayerMatrix (n phi : ℝ) : Mat2R :=
   !![Real.cos phi, n * Real.sin phi; -(1 / n) * Real.sin phi, Real.cos phi]
 
 /-- Two-layer Photonic Time Crystal (`PTC`) Floquet period monodromy matrix $M_T = T(n_2, \phi_2) T(n_1, \phi_1)$. -/
+@[blueprint "def:timecrystals-ptcperiodmonodromy" (title := "timecrystals: ptcPeriodMonodromy")]
 def ptcPeriodMonodromy (n1 phi1 n2 phi2 : ℝ) : Mat2R :=
   ptcLayerMatrix n2 phi2 * ptcLayerMatrix n1 phi1
 
@@ -448,23 +459,27 @@ end PhotonicTimeCrystalFloquet
 /-- Hopf limit-cycle squared amplitude $r_*^2(\mu_{\mathrm{ctc}}, g_{\mathrm{sat}}) = \mu_{\mathrm{ctc}} / g_{\mathrm{sat}}$
 for Wu et al. (2026) `PAM` Continuous Time Crystal (`CTC`) oscillations on the collective
 $\mathbb{CP}^1$ Bloch sphere when $W > W_{\mathrm{th}}$. -/
+@[blueprint "def:timecrystals-ctchopflimitcycleradiussq" (title := "timecrystals: ctcHopfLimitCycleRadiusSq")]
 def ctcHopfLimitCycleRadiusSq (mu_ctc g_sat : ℝ) : ℝ :=
   mu_ctc / g_sat
 
 /-- Exact $\mathbb{CP}^1$ Floquet $\pi$-pulse spin-flip matrix $X_{\pi} = -i\sigma_x$
 driving a Discrete Time Crystal (`DTC`): $X_\pi^2 = -I$ (exact $2T$ period return up to
 overall projective phase on $\mathbb{CP}^1$, preserving $u^2 + v^2 + w^2 = 1$). -/
+@[blueprint "def:timecrystals-dtcpipulsespinormatrix" (title := "timecrystals: dtcPiPulseSpinorMatrix")]
 def dtcPiPulseSpinorMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
   !![0, -Complex.I; -Complex.I, 0]
 
 /-- Temporal density-Fisher osmotic squared speed $v_{\mathrm{osm}, t}^2(\hbar, m, \rho, \partial_t\rho) =
 \left(\frac{\hbar}{2m}\frac{\partial_t\rho}{\rho}\right)^2$, the temporal dual of Channel 2 in
 the Three-Channel Plücker–Madelung–QFIM decomposition inside a $k$-gap. -/
+@[blueprint "def:timecrystals-temporalosmoticfisherspeedsq" (title := "timecrystals: temporalOsmoticFisherSpeedSq")]
 def temporalOsmoticFisherSpeedSq (hbar m rho drho_dt : ℝ) : ℝ :=
   (hbar / (2 * m) * (drho_dt / rho)) ^ 2
 
 /-- Causal high-frequency electromagnetic front speed $v_{\mathrm{front}}(c, n_\infty) = c / n_\infty$
 (bounded by $c$ for $n_\infty \ge 1$, ensuring no FTL signaling in dispersive/PTC media). -/
+@[blueprint "def:timecrystals-causalfrontspeed" (title := "timecrystals: causalFrontSpeed")]
 def causalFrontSpeed (c n_inf : ℝ) : ℝ :=
   c / n_inf
 
@@ -580,12 +595,14 @@ theorem unified_ctc_dtc_ptc_dft_ddf_qfim_identities
 generated across a non-adiabatic temporal boundary ($n_1 \neq n_2$): vanishes identically on the
 on-shell $\mathrm{Gr}_{>0}(2,4)$ limit ($n_1 = n_2$) and becomes strictly positive in
 $\mathrm{Gr}_{\mathbb{C}}(2,4) \setminus \mathrm{Gr}_{\ge 0}(2,4)$. -/
+@[blueprint "def:timecrystals-ptcvirtualpairdensity" (title := "timecrystals: ptcVirtualPairDensity")]
 def ptcVirtualPairDensity (n1 n2 : ℝ) : ℝ :=
   (timeInterfaceBogoliubovBeta n1 n2) ^ 2
 
 /-- Dimensionless quarter-wave `PTC` imaginary Floquet growth exponent
 $\gamma_T = |\ln(n_1/n_2)| = \operatorname{arccosh}\!\left(\frac{n_1^2 + n_2^2}{2 n_1 n_2}\right)$
 inside the temporal tachyonic $k$-gap ($\Delta_{\mathrm{PTC}} < -1$). -/
+@[blueprint "def:timecrystals-ptcfloquetgrowthratelog" (title := "timecrystals: ptcFloquetGrowthRateLog")]
 def ptcFloquetGrowthRateLog (n1 n2 : ℝ) : ℝ :=
   |Real.log (n1 / n2)|
 

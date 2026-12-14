@@ -11,6 +11,7 @@
 - [Multi-Spectral & Multi-Array Grassmannian Imaging & 3D Layer-Coding `Plabic` Provenance (`grassmannian-multispectral-hubble-medical-nanoimaging-paper.md`)](grassmannian-multispectral-hubble-medical-nanoimaging-paper.md)
 - [Causal Second-Sound Thermal Conduction, Inverse Compton, & Raman Thermometry (`grassmannian-thermal-compton-raman-paper.md`)](grassmannian-thermal-compton-raman-paper.md)
 - [Huygens–Steiner Double-Slit, OAM, & Plabic LGV Networks (`grassmannian-huygens-double-slit-oam-paper.md`)](grassmannian-huygens-double-slit-oam-paper.md)
+- [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Mpemba Relaxation, and Turner Models `17a`/`17b` (`grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md`)](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
 
 ---
 

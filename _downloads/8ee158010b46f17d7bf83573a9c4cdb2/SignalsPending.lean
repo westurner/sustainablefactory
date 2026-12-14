@@ -1,7 +1,10 @@
 import Architect
 import Signals.Pending
 import Signals.PaperModels
+import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.SatoGrassmannian.MetaplecticTautochrone
+import Signals.SatoNavierStokesYoshida
+import Signals.DissipativeSymplectic
 
 namespace SignalsPending
 
@@ -2897,6 +2900,137 @@ lemma pending_lidskii_of_trace_ideal_norm
     Nonempty LidskiiFredholmDetCertificate :=
   ⟨LidskiiFredholmDetCertificate.ofTraceIdealNorm hSub v w hp23 t1 t2 t3⟩
 
+@[blueprint "lem:signals-pending-lidskii-unconditional-hardy"
+  (title := "Unconditional LidskiiFredholmDetCertificate on Hardy H+ (QG-ENG-10d)")
+  (statement := /-- On any big-cell $\mathrm{Gr}_{\mathbb{C}}(2,4)$ frame $(v, w)$ with $p_{23} \ne 0$,
+    \texttt{LidskiiFredholmDetCertificate.unconditionalHardy} constructs a complete
+    infinite-dimensional $1 + \mathcal{I}_1$ Fredholm determinant certificate with zero axioms. -/)
+  (proof := /-- Apply \texttt{LidskiiFredholmDetCertificate.unconditionalHardy}. -/)
+  (latexEnv := "lemma")]
+lemma pending_lidskii_unconditional_hardy
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty LidskiiFredholmDetCertificate :=
+  ⟨LidskiiFredholmDetCertificate.unconditionalHardy v w hp23 t1 t2 t3⟩
+
+@[blueprint "lem:signals-pending-model17-promotion-protocol"
+  (title := "Master promotion protocol for Model 17a and conditional Model 17b (QG-ENG-13)")
+  (statement := /-- Given a verified \texttt{Model17PromotionCertificateBundle},
+    \texttt{QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed} holds and candidate
+    Model \texttt{17a} reaches $10/10$ (Group A+B), $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_promotion_protocol
+    (bundle : Model17PromotionCertificateBundle) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 := by
+  have h := bundle.promote_model17a_to_full_sufficiency
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+@[blueprint "lem:signals-pending-sato-unconditional-hardy-and-strip"
+  (title := "Unconditional Hardy Trace-Class Lidskii + Strip-Gaussian Sato Closure (QG-ENG-10d / RH-OPEN-1)")
+  (statement := /-- Supplying RH certificates \texttt{c1..c4}, strip-Gaussian Weil
+    \texttt{cStrip}, and calibrated evanescent QFIM telemetry \texttt{cEv} closes
+    \texttt{SatoRiemannSpectralPendingBoundary.allSatoGatesClosed} using the
+    unconditional infinite-dimensional Hardy $H_+$ trace-class Fredholm determinant
+    without an external \texttt{LidskiiFredholmDetCertificate}. -/)
+  (proof := /-- Apply \texttt{SatoRiemannSpectralPendingBoundary.solved\_of\_unconditional\_hardy\_and\_strip\_certificates}. -/)
+  (latexEnv := "lemma")]
+lemma pending_sato_unconditional_hardy_and_strip
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (c1 : DeBruijnNewmanUpperCertificate)
+    (c2 : AdelicSatoTraceLimitCertificate H2)
+    (c3 : GlobalWeilLiJensenCertificate)
+    (c4 : SelfAdjointSpectralOperatorCertificate H4)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ)
+    (cStrip : StripGaussianWeilCertificate)
+    (cEv : EvanescentQfimExperimentalCertificate)
+    (mult : Nat) (hMult : 0 < mult) (tCrit : ℝ) :
+    (SatoRiemannSpectralPendingBoundary.ofUnconditionalHardyAndStripCertificates
+      c1 c2 c3 c4 v w hp23 t1 t2 t3 cStrip cEv mult hMult).allSatoGatesClosed :=
+  (SatoRiemannSpectralPendingBoundary.solved_of_unconditional_hardy_and_strip_certificates
+    c1 c2 c3 c4 v w hp23 t1 t2 t3 cStrip cEv mult hMult tCrit).1
+
+@[blueprint "lem:signals-pending-model17-of-unconditional-hardy"
+  (title := "Model 17a Promotion Protocol Using Covariant Twistor & Unconditional Hardy Lidskii (QG-ENG-13b)")
+  (statement := /-- Constructing \texttt{Model17PromotionCertificateBundle.ofModel17aCovariantAndUnconditionalHardy}
+    connects \texttt{twistor.covariant17a} to \texttt{BackgroundIndependentTwistorCertificate},
+    automatically discharges \texttt{QG-ENG-4} / Sato Gate 2's Hardy $H_+$ trace-class
+    Fredholm determinant, and promotes Model \texttt{17a} to $10/10$, $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_of_unconditional_hardy_protocol
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Model17TwistorGovernanceGate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c4 : NonsingularDynamicCollapseCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (BackgroundIndependentTwistorCertificate.ofModel17aCovariant mElectron hm twistor.covariant17a)
+      c3 c4 c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  pending_model17a_promotion_protocol
+    (Model17PromotionCertificateBundle.ofModel17aCovariantAndUnconditionalHardy
+      c1 mElectron hm twistor c3 c4 c5 v w hp23 t1 t2 t3)
+
+@[blueprint "lem:signals-pending-nonsingular-collapse-unconditional-3p1d-pde"
+  (title := "Unconditional 3+1D Collapse PDE NonsingularDynamicCollapseCertificate (QG-ENG-11e)")
+  (statement := /-- For any positive core scales $(r, r_S, \ell_{\mathrm{core}})$,
+    \texttt{NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde} constructs
+    a verified 3+1D Vaidya--Hayward + triaxial ($\ell=2,m=2$) damped wave + BSSN
+    $1+\log$ lapse evolution + $\kappa_- = 0$ bounded-mass + $\mathcal{Q}_4$ Kähler
+    nodal-free collapse certificate with zero axioms. -/)
+  (proof := /-- Apply \texttt{NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde}. -/)
+  (latexEnv := "lemma")]
+lemma pending_nonsingular_collapse_unconditional_3p1d_pde
+    (r rS lCore : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hlCore : 0 < lCore) :
+    Nonempty NonsingularDynamicCollapseCertificate :=
+  ⟨NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde r rS lCore hr hrS hlCore⟩
+
+@[blueprint "lem:signals-pending-model17-of-unconditional-hardy-and-collapse"
+  (title := "Model 17a Promotion Protocol With Unconditional Hardy Lidskii and 3+1D Collapse PDE (QG-ENG-13b)")
+  (statement := /-- Constructing \texttt{Model17PromotionCertificateBundle.ofModel17aCovariantUnconditionalHardyAndCollapse}
+    automatically supplies \texttt{c2} from \texttt{twistor.covariant17a},
+    \texttt{lidskii} from Hardy $H_+$, and \texttt{c4} from \texttt{unconditional3p1dTriaxialPde},
+    promoting Model \texttt{17a} to $10/10$, $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_of_unconditional_hardy_and_collapse_protocol
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Model17TwistorGovernanceGate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (BackgroundIndependentTwistorCertificate.ofModel17aCovariant mElectron hm twistor.covariant17a)
+      c3
+      (NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde
+        1 10 1 (by norm_num) (by norm_num) (by norm_num))
+      c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  pending_model17a_promotion_protocol
+    (Model17PromotionCertificateBundle.ofModel17aCovariantUnconditionalHardyAndCollapse
+      c1 mElectron hm twistor c3 c5 v w hp23 t1 t2 t3)
+
 /-! ## Blueprint Dependency Graph: Quantum Tautochrone Soliton Bus -/
 
 section MetaplecticTautochroneBlueprint
@@ -2978,5 +3112,64 @@ theorem bp_stage3_semiDirac_residual_jitter_lt_cdgm_minigap
   stage3_semiDirac_residual_jitter_lt_cdgm_minigap hω hε
 
 end MetaplecticTautochroneBlueprint
+
+@[blueprint "lem:signals-pending-g-shp-osid-3p1d-collapse-epistemic-synthesis"
+  (title := "Epistemic synthesis for 3+1D G-SHP-OSID collapse acceleration (QG-ENG-11f)")
+  (statement := /-- Exports the unconditional 3+1D collapse PDE certificate together
+    with the falsifiability gates isolating unrestricted arbitrary-data GR PDEs,
+    Banach zero-one measures, and external PIC/neutronics/experimental calibration. -/)
+  (proof := /-- Apply \texttt{Signals.QuantumGravity.GShpOsidCollapse.gShpOsid\_3p1d\_collapse\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
+    (r rS lCore alpha : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hl : 0 < lCore) (hAlpha : 0 < alpha) :
+    Nonempty NonsingularDynamicCollapseCertificate ∧
+      ((∀ g : GShpOsidSimulatorsPendingBoundary,
+          ¬g.externalPicAndNeutronicsBenchmarked → ¬g.allGShpOsidGatesClosed) ∧
+       (∀ b : OneShotQuantumSysIdPendingBoundary,
+          ¬b.banachZeroOneAnalyticClosed → ¬b.allOsidGatesClosed)) ∧
+      Signals.QuantumGravity.NonlinearCollapseStability.bssn3p1dKretschmann
+          lCore 1 0 alpha 0 0 0 0 ≤
+        (24 / lCore ^ 4) * (1 + |(1 : ℝ)| / (Real.exp 1 * alpha)) :=
+  Signals.QuantumGravity.GShpOsidCollapse.gShpOsid_3p1d_collapse_epistemic_synthesis
+    r rS lCore alpha hr hrS hl hAlpha
+
+@[blueprint "lem:signals-pending-sato-ns-yoshida-epistemic-synthesis"
+  (title := "Epistemic synthesis across Sato KP-II/AKNS, Dual-Schubert NS, and G-SHP-OSID")
+  (statement := /-- Exports the explicit falsifiability gates across
+    \texttt{DualSchubertNavierStokesPendingBoundary},
+    \texttt{SatoRiemannSpectralPendingBoundary}, and \texttt{OneShotQuantumSysIdPendingBoundary}. -/)
+  (proof := /-- Apply \texttt{Signals.SatoNavierStokesYoshida.sato\_ns\_yoshida\_splat3d\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_sato_ns_yoshida_epistemic_synthesis :
+    (∀ b : DualSchubertNavierStokesPendingBoundary,
+      ¬b.millennium3DGlobalRegularityProved → ¬b.allNavierStokesGatesClosed) ∧
+    (∀ s : SatoRiemannSpectralPendingBoundary,
+      ¬s.evanescentQfimExperimentalValidation → ¬s.allSatoGatesClosed) ∧
+    (∀ o : OneShotQuantumSysIdPendingBoundary,
+      ¬o.banachZeroOneAnalyticClosed → ¬o.allOsidGatesClosed) :=
+  Signals.SatoNavierStokesYoshida.sato_ns_yoshida_splat3d_epistemic_synthesis
+
+@[blueprint "lem:signals-pending-dissipative-symplectic-epistemic-synthesis"
+  (title := "Epistemic synthesis across dissipative symplectic integrators, Mpemba shortcuts, G-DDF-TEM, and Turner 17a/17b")
+  (statement := /-- Exports the explicit falsifiability gates across
+    \texttt{DualSchubertNavierStokesPendingBoundary}, \texttt{QuantumGravitySufficiencyPendingBoundary},
+    \texttt{GShpOsidSimulatorsPendingBoundary}, \texttt{OneShotQuantumSysIdPendingBoundary}, and
+    \texttt{QuantumCausalMpembaSynthesisContract}. -/)
+  (proof := /-- Apply \texttt{Signals.DissipativeSymplectic.dissipative\_symplectic\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_dissipative_symplectic_epistemic_synthesis :
+    (∀ b : DualSchubertNavierStokesPendingBoundary,
+      ¬b.millennium3DGlobalRegularityProved → ¬b.allNavierStokesGatesClosed) ∧
+    (∀ q : QuantumGravitySufficiencyPendingBoundary,
+      ¬q.bmvEntanglementAndActivePhotonLabClosed → ¬q.allQgGatesClosed) ∧
+    (∀ g : GShpOsidSimulatorsPendingBoundary,
+      ¬g.externalPicAndNeutronicsBenchmarked → ¬g.allGShpOsidGatesClosed) ∧
+    (∀ o : OneShotQuantumSysIdPendingBoundary,
+      ¬o.banachZeroOneAnalyticClosed → ¬o.allOsidGatesClosed) ∧
+    (∀ c : QuantumCausalMpembaSynthesisContract,
+      c.thermalScaleJoules ≤
+        Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
+          c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules) :=
+  Signals.DissipativeSymplectic.dissipative_symplectic_epistemic_synthesis
 
 end SignalsPending

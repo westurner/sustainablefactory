@@ -66,14 +66,17 @@ def penroseMaxRotationalEfficiency (a_star : ℝ) : ℝ :=
 
 /-- Maximum single-event equatorial particle-splitting Penrose efficiency (Wald / Bardeen–Press–Teukolsky):
 $\eta_{\mathrm{split}}^{\max} = \frac{\sqrt{2} - 1}{2} \approx 20.71\%$. -/
+@[blueprint "def:superradiance-penrosesinglesplitmaxefficiency" (title := "superradiance: penroseSingleSplitMaxEfficiency")]
 def penroseSingleSplitMaxEfficiency : ℝ :=
   (Real.sqrt 2 - 1) / 2
 
 /-- Absorbed lab-frame wave energy flux $\Delta E = \omega (1 - |R|^2)$ across a rotating boundary. -/
+@[blueprint "def:superradiance-zeldovichabsorbedenergy" (title := "superradiance: zeldovichAbsorbedEnergy")]
 def zeldovichAbsorbedEnergy (ω R2 : ℝ) : ℝ :=
   ω * (1 - R2)
 
 /-- Absorbed lab-frame angular-momentum flux $\Delta J = m (1 - |R|^2)$ across a rotating boundary. -/
+@[blueprint "def:superradiance-zeldovichabsorbedangmom" (title := "superradiance: zeldovichAbsorbedAngMom")]
 def zeldovichAbsorbedAngMom (m R2 : ℝ) : ℝ :=
   m * (1 - R2)
 
@@ -198,11 +201,13 @@ theorem penrose_and_zeldovich_rotational_superradiance_identities
 
 /-- Acoustic event horizon radius $r_H = A / c_s$ of a 2D draining-bathtub superfluid vortex
 with radial drain strength $A > 0$ and sound speed $c_s > 0$. -/
+@[blueprint "def:superradiance-drainingvortexhorizonradius" (title := "superradiance: drainingVortexHorizonRadius")]
 def drainingVortexHorizonRadius (A cs : ℝ) : ℝ :=
   A / cs
 
 /-- Acoustic ergosphere radius $r_E = \sqrt{A^2 + B^2} / c_s$ of a 2D draining-bathtub vortex
 with circulation $B$. -/
+@[blueprint "def:superradiance-drainingvortexergosphereradius" (title := "superradiance: drainingVortexErgosphereRadius")]
 def drainingVortexErgosphereRadius (A B cs : ℝ) : ℝ :=
   Real.sqrt (A ^ 2 + B ^ 2) / cs
 
@@ -215,15 +220,18 @@ def drainingVortexErgoregionArea (A B cs : ℝ) : ℝ :=
   Real.pi * (drainingVortexErgosphereRadius A B cs ^ 2 - drainingVortexHorizonRadius A cs ^ 2)
 
 /-- Superfluid BEC healing length $\xi = \frac{\hbar}{\sqrt{2}\,m c_s}$. -/
+@[blueprint "def:superradiance-superfluidhealinglength" (title := "superradiance: superfluidHealingLength")]
 def superfluidHealingLength (hbar m cs : ℝ) : ℝ :=
   hbar / (Real.sqrt 2 * m * cs)
 
 /-- Superluminal Bogoliubov dispersion frequency $\omega_{\mathrm{Bog}}(k) = \sqrt{c_s^2 k^2 + k^4 / 4}$
 (in dimensionless units $\hbar = m = 1$). -/
+@[blueprint "def:superradiance-bogoliubovdispersionfreq" (title := "superradiance: bogoliubovDispersionFreq")]
 def bogoliubovDispersionFreq (cs k : ℝ) : ℝ :=
   Real.sqrt (cs ^ 2 * k ^ 2 + k ^ 4 / 4)
 
 /-- Squared Bogoliubov superradiant cutoff wavenumber $k_{\max}^2(c_s, W) = 2(\sqrt{c_s^4 + W^2} - c_s^2)$. -/
+@[blueprint "def:superradiance-bogoliubovsuperradiantkmaxsq" (title := "superradiance: bogoliubovSuperradiantKMaxSq")]
 def bogoliubovSuperradiantKMaxSq (cs W : ℝ) : ℝ :=
   2 * (Real.sqrt (cs ^ 4 + W ^ 2) - cs ^ 2)
 
@@ -409,11 +417,13 @@ def superradiantDraggedFreq (ω_c ω_s kappa_c kappa_s : ℝ) : ℝ :=
 /-- Asymptotic two-horizon BEC black-hole laser cavity mode spacing
 $\Delta L = \frac{\pi}{k_0} = \frac{\pi \hbar}{2 m \sqrt{v^2 - c_{\mathrm{in}}^2}}$
 (Corley & Jacobson 1999; Finazzi & Parentani 2010; `Inflation,-Laniakea,-and-Superfluid-Black-Holes.md`, line 392). -/
+@[blueprint "def:superradiance-blackholelasermodespacing" (title := "superradiance: blackHoleLaserModeSpacing")]
 def blackHoleLaserModeSpacing (hbar m_atom v c_in : ℝ) : ℝ :=
   Real.pi * hbar / (2 * m_atom * Real.sqrt (v ^ 2 - c_in ^ 2))
 
 /-- ENZ-enhanced collective spin/dipole coupling squared $G_{\mathrm{ENZ}}^2 = N g_0^2 \Gamma_{\mathrm{ENZ}}$
 bridging `Signals.DDF.regularizedEnzEnhancement` and collective Dicke cooperativity. -/
+@[blueprint "def:superradiance-enzenhancedcollectivecouplingsq" (title := "superradiance: enzEnhancedCollectiveCouplingSq")]
 def enzEnhancedCollectiveCouplingSq (g0 N gamma_enz : ℝ) : ℝ :=
   N * g0 ^ 2 * gamma_enz
 
@@ -510,15 +520,18 @@ def superabsorptionCompleteTime (n0 rho_eg N g : ℝ) : ℝ :=
 
 /-- Quadratic cooperative absorbed-photon capacity $\langle \hat{n}(t) \rangle = (\rho_{eg} N g t)^2 \propto N^2$
 during time-reversed superabsorption (Yang et al. 2021 / `arXiv:1906.06477v2`). -/
+@[blueprint "def:superradiance-superabsorptionphotoncapacity" (title := "superradiance: superabsorptionPhotonCapacity")]
 def superabsorptionPhotonCapacity (rho_eg N g t : ℝ) : ℝ :=
   (rho_eg * N * g * t) ^ 2
 
 /-- Short-time absorbed photons per atom in superabsorption: $(\Delta n / N)_{\mathrm{SA}} = \sqrt{n_0}\,g\,\Delta t$. -/
+@[blueprint "def:superradiance-superabsorptionperatomdelta" (title := "superradiance: superabsorptionPerAtomDelta")]
 def superabsorptionPerAtomDelta (n0 g dt : ℝ) : ℝ :=
   Real.sqrt n0 * g * dt
 
 /-- Short-time absorbed photons per atom in ordinary ground-state absorption:
 $(\Delta n / N)_{\mathrm{OA}} = n_0\,g^2\,\tau\,\Delta t$. -/
+@[blueprint "def:superradiance-ordinaryabsorptionperatomdelta" (title := "superradiance: ordinaryAbsorptionPerAtomDelta")]
 def ordinaryAbsorptionPerAtomDelta (n0 g tau dt : ℝ) : ℝ :=
   n0 * g ^ 2 * tau * dt
 
@@ -655,15 +668,18 @@ theorem superabsorption_time_reversal_and_gsa_bleaching_identities
 /-! ## Section 5: Draining-Vortex Ergoregion Width Corridor & Quantized Vortex Kinetic Energy (Reused from `Inflation,-Laniakea,-and-Superfluid-Black-Holes.md` blocks `035-lean.lean` & `051-lean.lean`) -/
 
 /-- Radial width $\Delta r = r_E - r_H$ of the draining-bathtub superfluid ergoregion. -/
+@[blueprint "def:superradiance-drainingvortexergoregionwidth" (title := "superradiance: drainingVortexErgoregionWidth")]
 def drainingVortexErgoregionWidth (A B cs : ℝ) : ℝ :=
   drainingVortexErgosphereRadius A B cs - drainingVortexHorizonRadius A cs
 
 /-- Quantized vortex circulation $B_n = n\hbar / m$ for integer winding $n \in \mathbb{Z}$. -/
+@[blueprint "def:superradiance-quantizedvortexcirculation" (title := "superradiance: quantizedVortexCirculation")]
 def quantizedVortexCirculation (n : ℤ) (hbar mass : ℝ) : ℝ :=
   (n : ℝ) * hbar / mass
 
 /-- Logarithmically regularized vortex kinetic energy per unit length:
 $E_{\mathrm{kin}} = \pi \rho_0 B^2 \ln(R_{\mathrm{sys}} / \xi)$. -/
+@[blueprint "def:superradiance-vortexkineticenergy" (title := "superradiance: vortexKineticEnergy")]
 def vortexKineticEnergy (ρ0 B R_sys ξ : ℝ) : ℝ :=
   Real.pi * ρ0 * B ^ 2 * Real.log (R_sys / ξ)
 
@@ -808,32 +824,39 @@ open Complex Matrix
 abbrev Mat2C := Matrix (Fin 2) (Fin 2) ℂ
 
 /-- Pauli-X matrix $\sigma_1$. -/
+@[blueprint "def:superradiance-zssigma1" (title := "superradiance: zsSigma1")]
 def zsSigma1 : Mat2C := !![0, 1; 1, 0]
 
 /-- Off-diagonal potential matrix $Q$ of the Hermitian defocusing Zakharov–Shabat Dirac operator
 $L = i \sigma_3 \partial_x + Q$ for 1D BEC black-hole laser dark-soliton trains. -/
+@[blueprint "def:superradiance-zspotential" (title := "superradiance: zsPotential")]
 def zsPotential (s : ℝ) (q : ℂ) : Mat2C :=
   !![0, -I * (s : ℂ) * q; I * (s : ℂ) * star q, 0]
 
 /-- Spatial Lax matrix $U(\lambda)$ for defocusing NLS ($s = \sqrt{g} = c_s$). -/
+@[blueprint "def:superradiance-zsu" (title := "superradiance: zsU")]
 def zsU (lam s q qb : ℂ) : Mat2C :=
   !![-I * lam, s * q; s * qb, I * lam]
 
 /-- Temporal Lax matrix $V(\lambda)$ for defocusing NLS. -/
+@[blueprint "def:superradiance-zsv" (title := "superradiance: zsV")]
 def zsV (lam s q qb qx qbx : ℂ) : Mat2C :=
   !![-I * lam ^ 2 - I * s ^ 2 * q * qb / 2, s * lam * q + I * s * qx / 2;
       s * lam * qb - I * s * qbx / 2,       I * lam ^ 2 + I * s ^ 2 * q * qb / 2]
 
 /-- Algebraic time derivative $\partial_t U$. -/
+@[blueprint "def:superradiance-zsut" (title := "superradiance: zsUt")]
 def zsUt (s qt qbt : ℂ) : Mat2C :=
   !![0, s * qt; s * qbt, 0]
 
 /-- Algebraic spatial derivative $\partial_x V$. -/
+@[blueprint "def:superradiance-zsvx" (title := "superradiance: zsVx")]
 def zsVx (lam s q qb qx qbx qxx qbxx : ℂ) : Mat2C :=
   !![-I * s ^ 2 * (qx * qb + q * qbx) / 2, s * lam * qx + I * s * qxx / 2;
       s * lam * qbx - I * s * qbxx / 2,    I * s ^ 2 * (qx * qb + q * qbx) / 2]
 
 /-- Zero-curvature residual $\partial_t U - \partial_x V + [U, V]$. -/
+@[blueprint "def:superradiance-zszerocurvature" (title := "superradiance: zsZeroCurvature")]
 def zsZeroCurvature (lam s q qb qx qbx qt qbt qxx qbxx : ℂ) : Mat2C :=
   zsUt s qt qbt - zsVx lam s q qb qx qbx qxx qbxx
     + (zsU lam s q qb * zsV lam s q qb qx qbx - zsV lam s q qb qx qbx * zsU lam s q qb)
@@ -906,19 +929,23 @@ theorem dark_soliton_eigenvalue_cancellation (v_s gamma th sech_val : ℂ) :
   constructor <;> (ring_nf; simp [hI2])
 
 /-- Spatial discrete Ablowitz–Ladik Lax matrix $L_n(z)$. -/
+@[blueprint "def:superradiance-all" (title := "superradiance: alL")]
 def alL (z qn rn : ℂ) : Mat2C :=
   !![z, qn; rn, z⁻¹]
 
 /-- Temporal discrete Ablowitz–Ladik Lax matrix $M_n(z)$. -/
+@[blueprint "def:superradiance-alm" (title := "superradiance: alM")]
 def alM (z qm qn rm rn : ℂ) : Mat2C :=
   !![I * (z ^ 2 - 1 - qn * rm),      I * (z * qn - z⁻¹ * qm);
      I * (z * rm - z⁻¹ * rn),        I * (-(z⁻¹) ^ 2 + 1 + qm * rn)]
 
 /-- Algebraic time derivative $\partial_t L_n$. -/
+@[blueprint "def:superradiance-allt" (title := "superradiance: alLt")]
 def alLt (qnt rnt : ℂ) : Mat2C :=
   !![0, qnt; rnt, 0]
 
 /-- Discrete zero-curvature residual $\partial_t L_n + L_n M_n - M_{n+1} L_n$. -/
+@[blueprint "def:superradiance-alzerocurvature" (title := "superradiance: alZeroCurvature")]
 def alZeroCurvature (z qm qn qp rm rn rp qnt rnt : ℂ) : Mat2C :=
   alLt qnt rnt + alL z qn rn * alM z qm qn rm rn - alM z qn qp rn rp * alL z qn rn
 
@@ -971,11 +998,13 @@ theorem al_zero_curvature_iff
     · ring
 
 /-- Monodromy matrix $T_n = L_{n-1} \cdots L_0$. -/
+@[blueprint "def:superradiance-almonodromy" (title := "superradiance: alMonodromy")]
 def alMonodromy (L : ℕ → Mat2C) : ℕ → Mat2C
   | 0 => 1
   | n + 1 => L n * alMonodromy L n
 
 /-- Algebraic time derivative $\partial_t T_n$ by the Leibniz product rule. -/
+@[blueprint "def:superradiance-almonodromyderiv" (title := "superradiance: alMonodromyDeriv")]
 def alMonodromyDeriv (L dL : ℕ → Mat2C) : ℕ → Mat2C
   | 0 => 0
   | n + 1 => dL n * alMonodromy L n + L n * alMonodromyDeriv L dL n
@@ -996,6 +1025,7 @@ theorem alMonodromyDeriv_eq_comm
       abel
 
 /-- Algebraic time derivative $\partial_t(T^k)$ by the Leibniz product rule. -/
+@[blueprint "def:superradiance-alpowderiv" (title := "superradiance: alPowDeriv")]
 def alPowDeriv (T dT : Mat2C) : ℕ → Mat2C
   | 0 => 0
   | k + 1 => dT * T ^ k + T * alPowDeriv T dT k
@@ -1052,22 +1082,27 @@ end IntegrableSolitonLax
 /-! ## Section 7: Gimbal-Lock-Free Grassmannian $\mathbb{CP}^1 = \mathrm{Gr}_{\mathbb{C}}(1, 2)$ & ENZ Maxwell–Bloch Solitons -/
 
 /-- Real Bloch-vector $u = 2\operatorname{Re}(c_e \bar{c}_g)$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+@[blueprint "def:superradiance-cp1blochu" (title := "superradiance: cp1BlochU")]
 def cp1BlochU (ce cg : ℂ) : ℝ :=
   2 * (ce * star cg).re
 
 /-- Real Bloch-vector $v = 2\operatorname{Im}(c_e \bar{c}_g)$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+@[blueprint "def:superradiance-cp1blochv" (title := "superradiance: cp1BlochV")]
 def cp1BlochV (ce cg : ℂ) : ℝ :=
   2 * (ce * star cg).im
 
 /-- Real Bloch-vector population inversion $w = |c_e|^2 - |c_g|^2$ projected from a $\mathbb{CP}^1$ two-spinor. -/
+@[blueprint "def:superradiance-cp1blochw" (title := "superradiance: cp1BlochW")]
 def cp1BlochW (ce cg : ℂ) : ℝ :=
   Complex.normSq ce - Complex.normSq cg
 
 /-- Fubini–Study Kähler metric $g^{\mathrm{FS}}_{\theta\theta} = 1/4$ on $\mathbb{CP}^1 = \mathrm{Gr}_{\mathbb{C}}(1,2)$
 for $|\psi(\theta)\rangle = (\cos(\theta/2), \sin(\theta/2))^T$. -/
+@[blueprint "def:superradiance-cp1fubinistudymetric" (title := "superradiance: cp1FubiniStudyMetric")]
 def cp1FubiniStudyMetric : ℝ := 1 / 4
 
 /-- Quantum Fisher Information Metric $F_{\theta\theta} = 4 g^{\mathrm{FS}}_{\theta\theta} = 1$ on $\mathbb{CP}^1$. -/
+@[blueprint "def:superradiance-cp1qfimmetric" (title := "superradiance: cp1QfimMetric")]
 def cp1QfimMetric : ℝ := 4 * cp1FubiniStudyMetric
 
 /-- ENZ longitudinal-$E_z$ Rabi coupling enhancement factor $\sqrt{\Gamma_{\mathrm{ENZ,reg}}}$. -/
@@ -1137,16 +1172,19 @@ def shgOpaSqueezedCoupling (g r_sq : ℝ) : ℝ :=
 
 /-- Squeezed time-reversed superabsorption finite complete-absorption time
 $t_0(r_{\mathrm{sq}}) = \frac{\sqrt{n_0}}{\rho_{eg} N g \cosh(r_{\mathrm{sq}})}$. -/
+@[blueprint "def:superradiance-squeezedsuperabsorptioncompletetime" (title := "superradiance: squeezedSuperabsorptionCompleteTime")]
 def squeezedSuperabsorptionCompleteTime (n0 rho_eg N g r_sq : ℝ) : ℝ :=
   superabsorptionCompleteTime n0 rho_eg N (shgOpaSqueezedCoupling g r_sq)
 
 /-- Volumetric holographic Bragg diffraction efficiency $\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}) = (M_\# / M_{\mathrm{depth}})^2$. -/
+@[blueprint "def:superradiance-lhatbraggdiffractionefficiency" (title := "superradiance: lhatBraggDiffractionEfficiency")]
 def lhatBraggDiffractionEfficiency (m_num m_depth : ℝ) : ℝ :=
   (m_num / m_depth) ^ 2
 
 /-- Phase-sensitive $\chi^{(2)}$ OPA pre-amplified `LHAT-v2` readout signal
 $S_{\mathrm{out}} = G_+(r_{\mathrm{sq}})\,\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}})\,S_{\mathrm{in}}$,
 where $G_+(r_{\mathrm{sq}}) = \exp(2 r_{\mathrm{sq}})$ (`Signals.Scattering.opaAmplifiedQuadratureGain`). -/
+@[blueprint "def:superradiance-lhatshgopacompensatedreadoutsignal" (title := "superradiance: lhatShgOpaCompensatedReadoutSignal")]
 def lhatShgOpaCompensatedReadoutSignal (r_sq m_num m_depth s_in : ℝ) : ℝ :=
   Signals.Scattering.opaAmplifiedQuadratureGain r_sq *
     lhatBraggDiffractionEfficiency m_num m_depth * s_in
@@ -1163,23 +1201,28 @@ def superradiantRadiativeQuantumEfficiency (n_coh gamma_r gamma_nr : ℝ) : ℝ 
 
 /-- Anti-Stokes optical cooling coefficient of performance (Epstein et al. 1995; Sheik-Bahae & Epstein 2007):
 $\mathrm{COP}_{\mathrm{opt,cool}}(\eta_{\mathrm{ext}}, \omega_p, \omega_f) = \frac{\eta_{\mathrm{ext}} \omega_f - \omega_p}{\omega_p}$. -/
+@[blueprint "def:superradiance-antistokesopticalcoolingcop" (title := "superradiance: antiStokesOpticalCoolingCop")]
 def antiStokesOpticalCoolingCop (eta_ext omega_p omega_f : ℝ) : ℝ :=
   (eta_ext * omega_f - omega_p) / omega_p
 
 /-- Reversible Carnot cooling coefficient of performance $\mathrm{COP}_{\mathrm{Carnot,cool}} = \frac{T_C}{T_H - T_C}$. -/
+@[blueprint "def:superradiance-carnotcoolingcop" (title := "superradiance: carnotCoolingCop")]
 def carnotCoolingCop (T_c T_h : ℝ) : ℝ :=
   T_c / (T_h - T_c)
 
 /-- Reversible Carnot heating coefficient of performance $\mathrm{COP}_{\mathrm{Carnot,HP}} = \frac{T_H}{T_H - T_C}$. -/
+@[blueprint "def:superradiance-carnotheatingcop" (title := "superradiance: carnotHeatingCop")]
 def carnotHeatingCop (T_c T_h : ℝ) : ℝ :=
   T_h / (T_h - T_c)
 
 /-- Practical second-law-derated heating COP $\mathrm{COP}_{\mathrm{HP}} = \eta_{\mathrm{II}} \frac{T_H}{T_H - T_C}$. -/
+@[blueprint "def:superradiance-practicalheatpumpcop" (title := "superradiance: practicalHeatPumpCop")]
 def practicalHeatPumpCop (eta_II T_c T_h : ℝ) : ℝ :=
   eta_II * carnotHeatingCop T_c T_h
 
 /-- Shelved chemical charging power in the superabsorptive iodine `Omni-Carbon` battery:
 $P_{\mathrm{shelved}} = \eta_{\mathrm{CT}} P_{\mathrm{SA}}$. -/
+@[blueprint "def:superradiance-iodinephotochargeshelvedpower" (title := "superradiance: iodinePhotoChargeShelvedPower")]
 def iodinePhotoChargeShelvedPower (eta_ct p_sa : ℝ) : ℝ :=
   eta_ct * p_sa
 

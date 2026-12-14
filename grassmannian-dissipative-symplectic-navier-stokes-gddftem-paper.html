@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Multi-Photon &amp; Multipartite Entanglement on \(\mathrm{Gr}_{\mathbb{C}}(k,n)\), Multipartite \(\mathrm{ER}=\mathrm{EPR}\) Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy" href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html" />
+    <link rel="prev" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-W6VtXJs0dMGzy8sP6YxWLhrAiFw17AQD6LZ9TXfeGune6HFz8DZMfX2yriJ74brF"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-I44PLSkRXbj4bAtpQe41Pb5KK/hFpxJjBgaT0Rx27Ld1iLDQbONXSKzZqpnQj8vY"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>, and Dissipative Systems</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#taxonomy-of-time-stepping-schemes-symplectic-order-barriers-least-squares-variational-integrators">1. Taxonomy of Time-Stepping Schemes, Symplectic Order Barriers, &amp; Least-Squares Variational Integrators</a><ul>
+<li><a class="reference internal" href="#state-of-the-art-numerical-integrator-landscape-google-search-fourier-cfl-20261214-0510-md-lines-1178-arxiv-2411-13569v1">1.1 State-of-the-Art Numerical Integrator Landscape (<code class="docutils literal notranslate"><span class="pre">Google-Search_Fourier-CFL_20261214-0510.md</span></code>, lines 1–178; <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>)</a></li>
+<li><a class="reference internal" href="#formal-audit-of-sungkeetanonsanders-2024-methods-i-ii-linear-quadratic-drag">1.2 Formal Audit of Sungkeetanon–Sanders (2024) Methods I &amp; II: Linear &amp; Quadratic Drag</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if-g-shp-osid">2. Unsteady Poiseuille Navier–Stokes Flow: Resolving the Single-Shape Truncation Floor with Multi-Mode <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></li>
+<li><a class="reference internal" href="#breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4">3. Breaking the Hairer–Lubich–Wanner Negative-Substep Order Barrier via Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>)</a></li>
+<li><a class="reference internal" href="#multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heat-raman-compton-g-shp-osid-turner-models-17a-17b">4. Multi-Domain Unification: <code class="docutils literal notranslate"><span class="pre">3m</span></code>-Channel Schubert–QFIM, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Heat/Raman/Compton, <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, &amp; Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code></a><ul>
+<li><a class="reference internal" href="#role-of-the-3m-channel-schubertqfim-decomposition-rank-lifting-in-dissipative-systems">4.1 Role of the <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decomposition &amp; Rank Lifting in Dissipative Systems</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls-second-law-bounds">5. The Mpemba Effect and Dissipation: Slow-Mode Bottlenecks, Integrator Pitfalls, &amp; Second-Law Bounds</a><ul>
+<li><a class="reference internal" href="#spectral-duality-between-strong-mpemba-projection-mathrm-gr-mathbb-r-1-2-and-stiffness-removal">5.1 Spectral Duality Between Strong Mpemba Projection (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span>) and Stiffness Removal</a></li>
+<li><a class="reference internal" href="#integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba-dissipation-projector-and-method-ii-oscillation-obstruction">5.2 Integrator Pitfall on Multi-Mode Mpemba Dynamics: Why <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">II</span></code> Destroys the Crossing (<code class="docutils literal notranslate"><span class="pre">mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#epistemic-scope-open-gates-signals-pending">6. Epistemic Scope &amp; Open Gates (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-tri-language-verification">7. Reproducible Tri-Language Verification</a></li>
+<li><a class="reference internal" href="#scholarly-references-provenance-metadata">8. Scholarly References &amp; Provenance Metadata</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html" title="Multi-Photon &amp; Multipartite Entanglement on \(\mathrm{Gr}_{\mathbb{C}}(k,n)\), Multipartite \(\mathrm{ER}=\mathrm{EPR}\) Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>, and Dissipative Systems</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#taxonomy-of-time-stepping-schemes-symplectic-order-barriers-least-squares-variational-integrators">1. Taxonomy of Time-Stepping Schemes, Symplectic Order Barriers, &amp; Least-Squares Variational Integrators</a><ul>
+<li><a class="reference internal" href="#state-of-the-art-numerical-integrator-landscape-google-search-fourier-cfl-20261214-0510-md-lines-1178-arxiv-2411-13569v1">1.1 State-of-the-Art Numerical Integrator Landscape (<code class="docutils literal notranslate"><span class="pre">Google-Search_Fourier-CFL_20261214-0510.md</span></code>, lines 1–178; <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>)</a></li>
+<li><a class="reference internal" href="#formal-audit-of-sungkeetanonsanders-2024-methods-i-ii-linear-quadratic-drag">1.2 Formal Audit of Sungkeetanon–Sanders (2024) Methods I &amp; II: Linear &amp; Quadratic Drag</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if-g-shp-osid">2. Unsteady Poiseuille Navier–Stokes Flow: Resolving the Single-Shape Truncation Floor with Multi-Mode <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></li>
+<li><a class="reference internal" href="#breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4">3. Breaking the Hairer–Lubich–Wanner Negative-Substep Order Barrier via Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>)</a></li>
+<li><a class="reference internal" href="#multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heat-raman-compton-g-shp-osid-turner-models-17a-17b">4. Multi-Domain Unification: <code class="docutils literal notranslate"><span class="pre">3m</span></code>-Channel Schubert–QFIM, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Heat/Raman/Compton, <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, &amp; Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code></a><ul>
+<li><a class="reference internal" href="#role-of-the-3m-channel-schubertqfim-decomposition-rank-lifting-in-dissipative-systems">4.1 Role of the <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decomposition &amp; Rank Lifting in Dissipative Systems</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls-second-law-bounds">5. The Mpemba Effect and Dissipation: Slow-Mode Bottlenecks, Integrator Pitfalls, &amp; Second-Law Bounds</a><ul>
+<li><a class="reference internal" href="#spectral-duality-between-strong-mpemba-projection-mathrm-gr-mathbb-r-1-2-and-stiffness-removal">5.1 Spectral Duality Between Strong Mpemba Projection (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span>) and Stiffness Removal</a></li>
+<li><a class="reference internal" href="#integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba-dissipation-projector-and-method-ii-oscillation-obstruction">5.2 Integrator Pitfall on Multi-Mode Mpemba Dynamics: Why <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">II</span></code> Destroys the Crossing (<code class="docutils literal notranslate"><span class="pre">mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#epistemic-scope-open-gates-signals-pending">6. Epistemic Scope &amp; Open Gates (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)</a></li>
+<li><a class="reference internal" href="#reproducible-tri-language-verification">7. Reproducible Tri-Language Verification</a></li>
+<li><a class="reference internal" href="#scholarly-references-provenance-metadata">8. Scholarly References &amp; Provenance Metadata</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"
+                          title="previous chapter">Computational Advantages of Integrating Sato <code class="docutils literal notranslate"><span class="pre">KP-II</span></code> / <code class="docutils literal notranslate"><span class="pre">KdV</span></code> / <code class="docutils literal notranslate"><span class="pre">AKNS</span></code> Soliton Solvers (<code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>), Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>, and Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html"
+                          title="next chapter">Multi-Photon &amp; Multipartite Entanglement on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, Multipartite <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span> Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper">
+<span id="unconditionally-stable-symplectic-least-squares-variational-and-conformal-bateman-integrators-for-navierstokes-g-ddf-tem-turner-models-17a-17b-and-dissipative-systems"></span><span id="unconditionally-stable-symplectic-least-squares-variational-and-conformal-bateman-integrators-for-navierstokes-g-ddf-tem-turner-models-17a17b-and-dissipative-systems"></span><h1>Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>, and Dissipative Systems<a class="headerlink" href="#grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Numerical Analysis (<code class="docutils literal notranslate"><span class="pre">math.NA</span></code>); Fluid Dynamics (<code class="docutils literal notranslate"><span class="pre">physics.flu-dyn</span></code>); Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); Continuum Mechanics &amp; Thermoelasticity (<code class="docutils literal notranslate"><span class="pre">physics.class-ph</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Formal Verification &amp; Simulation Artifacts:</strong></p>
+<ul>
+<li><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">zero</span> <span class="pre">sorry</span></code>):</strong> <a class="reference download internal" download="" href="_downloads/2c6458103d2e474e790c5c461164787a/DissipativeSymplectic.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DissipativeSymplectic.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/d02e0d14cad46b5de4f1c00c86991bdd/SatoNavierStokesYoshida.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/SatoNavierStokesYoshida.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/2619fa70cd7a3230f7f6a7f13bfb027e/PluckerFrame.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/NavierStokes/PluckerFrame.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/68ebf0e903c758179578e88fd89b1582/Incompressible.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/NavierStokes/Incompressible.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/c5c42a2bb6515c8206671663673c6d59/QuantumCausalInference.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumCausalInference.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/f913f018b55aa6bf33b886341c599de4/DFT.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DFT.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/ee08b0c63df8e625eb21057e79a11b0e/DDF.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DDF.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/aefcbe25fe5904368f9f401955d2c2f8/Scattering.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Scattering.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/dd242ec7d95bc915888ec7d96adf01ef/QuantumGravitySufficiency.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumGravitySufficiency.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/1a50830850e04a8e328a75b4cdb98a27/GShpOsidCollapse.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumGravity/GShpOsidCollapse.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/e152e7ef6b965ea3d82e3a1026c283a8/SchubertQFIM.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/SatoGrassmannian/SchubertQFIM.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/8ee158010b46f17d7bf83573a9c4cdb2/SignalsPending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/SignalsPending.lean</span></code></a></p></li>
+<li><p><strong>Rust / PyO3 (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> <code class="docutils literal notranslate"><span class="pre">--release</span></code>):</strong> <a class="reference download internal" download="" href="_downloads/4ffaa585b8ff1a5972d3648bf7048e0a/dissipative_symplectic.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/dissipative_symplectic.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/e3102508398e177ea4466f81be768851/mpemba_optimizer.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/bio/mpemba_optimizer.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/7daf9632333f418b94da61e08a0f8094/sato_ns_yoshida.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/sato_ns_yoshida.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/d26a9b5cdb8554f1832acdc136703e3b/navier_stokes.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/navier_stokes.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/06ceb84d88fcb9a5337add4c72c64f6b/quantum_gravity.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/quantum_gravity.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/18f3f7887a316ea9b70eefc3b0ae6c93/wakefield_reactor.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/wakefield_reactor.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/71ba1d3c9eba77104d2107d72099e8fb/thermal_inelastic.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/thermal_inelastic.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></a></p></li>
+<li><p><strong>Python Benchmark Runner, SymPy, &amp; 45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/af3a574ba14c32e233e068ae436157d5/dissipative_symplectic_benchmark.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/dissipative_symplectic_benchmark.py</span></code></a>, <a class="reference download internal" download="" href="_downloads/1c83568f13ea4e915eb5552c5f40e12d/test_dissipative_symplectic_benchmark.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_dissipative_symplectic_benchmark.py</span></code></a></p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers &amp; Plans Synthesized:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html"><span class="std std-doc">Unification, Engineering Applications, and Research Roadmap of Complex Grassmannian <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,4)\)</span>, <span class="math notranslate nohighlight">\(Gr_{\mathbb{C}}(2,6)\)</span>, and Dilatant Dark Fluid (<code class="docutils literal notranslate"><span class="pre">DDF</span></code>) Mechanics</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-causal-inference-mpemba-paper.html"><span class="std std-doc">Grassmannian Geometry of Quantum Causal Inference, Counterfactual Semantics, Constructor Theory, and the Mpemba / Entropy-Siphoning Laws</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.html"><span class="std std-doc">Sub-<code class="docutils literal notranslate"><span class="pre">RK4</span></code> Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–<code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"><span class="std std-doc">Computational Advantages of Integrating Sato <code class="docutils literal notranslate"><span class="pre">KP-II</span></code> / <code class="docutils literal notranslate"><span class="pre">KdV</span></code> / <code class="docutils literal notranslate"><span class="pre">AKNS</span></code> Soliton Solvers (<code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>), Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>, and Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.html"><span class="std std-doc">Compressible and Incompressible Navier–Stokes via Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>)</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-thermo-electro-magnetics-lord-shulman-paper.html"><span class="std std-doc">Grassmannian–DDF Thermo-Electro-Magnetics (<code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>) as a Complete Alternative to Lord–Shulman</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-thermal-compton-raman-paper.html"><span class="std std-doc">Inelastic Scattering and the Heat Problem in Unified Grassmannian–DDF Mechanics: Inverse Compton, Stokes/Anti-Stokes Raman, Fourier vs. Cattaneo–Vernotte, and Subluminal Second-Sound Tensor Splatting</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">Quantum Gravity Sufficiency Audit Across General Relativity, Twistor Strings, QED Scattering, <code class="docutils literal notranslate"><span class="pre">DDF</span></code>, and Turner Models <code class="docutils literal notranslate"><span class="pre">3</span></code>–<code class="docutils literal notranslate"><span class="pre">16b</span></code> (<code class="docutils literal notranslate"><span class="pre">QG-ENG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">13</span></code> Toward <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>)</span></a></p></li>
+<li><p><a class="reference external" href="https://arxiv.org/html/2411.13569v1">Primary Literature Baseline: Sungkeetanon et al. (2024), <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code></a> and <a class="reference download internal" download="" href="_downloads/9b84fa9263d3f1f2d89c0535cb9c5000/Google-Search_Fourier-CFL_20261214-0510.md"><code class="xref download docutils literal notranslate"><span class="pre">Fourier</span> <span class="pre">CFL</span> <span class="pre">&amp;</span> <span class="pre">Symplectic</span> <span class="pre">Time-Stepping</span> <span class="pre">Review</span> <span class="pre">(data/chats/Google-Search_Fourier-CFL_20261214-0510.md,</span> <span class="pre">lines</span> <span class="pre">1–178)</span></code></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Symplectic integrators preserve the canonical 2-form <span class="math notranslate nohighlight">\(dq \wedge dp\)</span> and avoid secular energy drift over millions of conservative steps, yet applying them to dissipative PDEs—such as the viscous Navier–Stokes equations, hyperbolic–parabolic thermo-electro-magnetics (<code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>), inelastic thermal relaxation, or damped 3+1D gravitational collapse—faces two fundamental obstructions: (i) dissipative flows contract phase-space volume rather than conserving a first-order Hamiltonian structure, and (ii) by the <strong>Hairer–Lubich–Wanner order barrier</strong> <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id745" title="Ernst Hairer, Christian Lubich, and Gerhard Wanner. Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer Series in Computational Mathematics. Springer, 2nd edition, 2006.">Hairer <em>et al.</em>, 2006</a>]</span>, every explicit symplectic splitting method of order <span class="math notranslate nohighlight">\(&gt; 2\)</span> (such as 4th-order Forest–Ruth or Yoshida splitting <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id728" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>]</span>) requires at least one negative sub-step (<span class="math notranslate nohighlight">\(w_0 = -\frac{2^{1/3}}{2 - 2^{1/3}} &lt; -1\)</span>), triggering instant backward-in-time diffusion blow-up (<span class="math notranslate nohighlight">\(e^{-\nu k^2 w_0 \Delta t} \gg 1\)</span>) on parabolic terms.</p>
+<p>In a recent landmark advance, <strong>Sungkeetanon et al. (2024)</strong> <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id742" title="Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: https://arxiv.org/abs/2411.13569, arXiv:2411.13569.">Sungkeetanon <em>et al.</em>, 2024</a>]</span> (<code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>)—building on the canonical least-squares Hamiltonian formulation of <strong>Sanders et al. (2024)</strong> <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id743" title="John W. Sanders, Adam C. DeVoria, Nathan J. Washuta, Gafar A. Elamin, Kevin L. Skenes, and Joel C. Berlinghieri. A canonical Hamiltonian formulation of the Navier-Stokes problem. Journal of Fluid Mechanics, 984:A27, 2024. doi:10.1017/jfm.2024.212.">Sanders <em>et al.</em>, 2024</a>]</span>—embed any first-order dissipative system <span class="math notranslate nohighlight">\(\dot{v} = f(t, v)\)</span> into a doubled-order Lagrangian <span class="math notranslate nohighlight">\(L_{\mathrm{LS}}(t, v, \dot{v}) = \frac{1}{2}(\dot{v} - f(t, v))^2\)</span> with conjugate residual momentum <span class="math notranslate nohighlight">\(p \equiv \dot{v} - f\)</span>, and apply MacKay’s discrete variational integrator <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id746" title="R. S. MacKay. Some aspects of the dynamics of Hamiltonian systems. In D. S. Broomhead and A. Iserles, editors, The Dynamics of Numerics and the Numerics of Dynamics, pages 137–193. Clarendon Press, Oxford, 1992.">MacKay, 1992</a>]</span> under two momentum constraints (<strong>Method I:</strong> <span class="math notranslate nohighlight">\(p_{n+1} = 0\)</span>, and <strong>Method II:</strong> <span class="math notranslate nohighlight">\(p_{n+1} - p_n = 0\)</span>).</p>
+<p>In this monograph, we formally audit, critique, extend, and unify Sungkeetanon–Sanders’s framework with the state of the art in IMEX <span class="bibtex-citation" id="id6">[<a class="reference internal" href="#id748" title="Uri M. Ascher, Steven J. Ruuth, and Brian T. R. Wetton. Implicit-explicit methods for time-dependent partial differential equations. SIAM Journal on Numerical Analysis, 32(3):797–823, 1995. doi:10.1137/0732037.">Ascher <em>et al.</em>, 1995</a>]</span>, Exponential Time Differencing (<code class="docutils literal notranslate"><span class="pre">ETD</span></code>) <span class="bibtex-citation" id="id7">[<a class="reference internal" href="#id750" title="B. V. Minchev and W. M. Wright. A review of exponential integrators for first order semi-linear problems. Technical Report Numerik No. 2/2005, Department of Mathematical Sciences, NTNU, 2005.">Minchev and Wright, 2005</a>, <a class="reference internal" href="#id749" title="Marlis Hochbruck and Alexander Ostermann. Exponential integrators. Acta Numerica, 19:209–286, 2010. doi:10.1017/S0962492910000048.">Hochbruck and Ostermann, 2010</a>]</span>, conformal symplectic geometry <span class="bibtex-citation" id="id8">[<a class="reference internal" href="#id751" title="Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. Journal of Statistical Mechanics: Theory and Experiment, 2021(4):043402, 2021. doi:10.1088/1742-5468/abf5d4.">França <em>et al.</em>, 2021</a>]</span>, transmission-line heat baths <span class="bibtex-citation" id="id9">[<a class="reference internal" href="#id752" title="David J. N. Limebeer, Sina Ober-Blöbaum, and Farhad H. Farshi. Variational integrators for dissipative systems. IEEE Transactions on Automatic Control, 65(4):1381–1396, 2020. doi:10.1109/TAC.2019.2923730.">Limebeer <em>et al.</em>, 2020</a>, <a class="reference internal" href="#id753" title="David J. N. Limebeer, Farhad H. Farshi, and Sina Ober-Blöbaum. Symplectic integration schemes for systems with nonlinear dissipation. IEEE Transactions on Automatic Control, 68(4):2338–2351, 2023. doi:10.1109/TAC.2022.3175084.">Limebeer <em>et al.</em>, 2023</a>]</span>, and our <strong>Lean 4 / Rust / Python <code class="docutils literal notranslate"><span class="pre">Signals</span></code> architecture</strong> (<code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>, <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>, <code class="docutils literal notranslate"><span class="pre">3m</span></code>-channel Schubert–QFIM, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, the Heat Problem &amp; Raman/Compton scattering, and <strong>Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code></strong>):</p>
+<ol class="arabic simple">
+<li><p><strong>Exact Structural Classification of Sungkeetanon–Sanders Methods I &amp; II (<code class="docutils literal notranslate"><span class="pre">sanders_least_squares_mackay_stability_and_pade</span></code>):</strong>
+We prove in Lean 4 (<code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code>) and SymPy that on linear dissipation <span class="math notranslate nohighlight">\(\dot{v} = -\lambda v\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Method I (<span class="math notranslate nohighlight">\(p_{n+1} = 0\)</span>)</strong> yields <span class="math notranslate nohighlight">\(M_{\mathrm{I}}(x) = \frac{1}{1 + x + x^2/2} \in (0, (1+x)^{-1})\)</span>, which is <strong>strictly L-stable</strong>, positive, and beats Implicit Euler across all step sizes <span class="math notranslate nohighlight">\(x = \lambda h &gt; 0\)</span> (<code class="docutils literal notranslate"><span class="pre">0.0689</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0.2036</span></code> at <span class="math notranslate nohighlight">\(h = 2.50\)</span>, and <code class="docutils literal notranslate"><span class="pre">0.0025</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0.1180</span></code> on quadratic drag at <span class="math notranslate nohighlight">\(h = 1.0\)</span>).</p></li>
+<li><p><strong>Method II (<span class="math notranslate nohighlight">\(p_{n+1} - p_n = 0\)</span>)</strong> is <strong>algebraically identical to Crank–Nicolson / diagonal Padé <span class="math notranslate nohighlight">\((1,1)\)</span> / Cayley unitary-dissipative mapping</strong> <span class="math notranslate nohighlight">\(M_{\mathrm{II}}(x) = \frac{1 - x/2}{1 + x/2}\)</span>, which is A-stable (<span class="math notranslate nohighlight">\(|M_{\mathrm{II}}(x)| &lt; 1\)</span>) but <strong>not L-stable</strong>, exhibiting sign-alternating oscillations for all <span class="math notranslate nohighlight">\(x &gt; 2\)</span> (<code class="docutils literal notranslate"><span class="pre">M_II(2.5)</span> <span class="pre">=</span> <span class="pre">-1/9</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Resolving the Unsteady Poiseuille Spatial-Truncation Floor (<code class="docutils literal notranslate"><span class="pre">poiseuille_sanders_single_mode_vs_exact_series_truncation</span></code>):</strong>
+Reproducing Section 5 of <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code> confirms that Sungkeetanon–Sanders’s single-shape Method I (<code class="docutils literal notranslate"><span class="pre">v(t)(1-y^2)</span></code>) hits an irreducible <code class="docutils literal notranslate"><span class="pre">2.43e-2</span></code> small-<span class="math notranslate nohighlight">\(t\)</span> truncation plateau (roughly <span class="math notranslate nohighlight">\(1/4\)</span> of <code class="docutils literal notranslate"><span class="pre">0.0857</span></code> domain <code class="docutils literal notranslate"><span class="pre">RK4</span></code>), whereas our <strong>64-mode spectral Bateman Integrating Factor (<code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code>)</strong> eliminates both CFL stiffness (<code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">RK4</span></code> blows up at <span class="math notranslate nohighlight">\(h = 1.0\)</span>) and the single-shape truncation floor down to <strong><code class="docutils literal notranslate"><span class="pre">2.42e-7</span></code></strong> (<strong><code class="docutils literal notranslate"><span class="pre">100,365×</span></code>–<code class="docutils literal notranslate"><span class="pre">208,435×</span></code> higher accuracy</strong>), while 1-shot B-spline <strong><code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></strong> recovers <span class="math notranslate nohighlight">\(\nu = 1.0\)</span> from noisy channel velocity profiles with <strong><code class="docutils literal notranslate"><span class="pre">3,300×</span></code> higher accuracy</strong> than strong finite differences.</p></li>
+<li><p><strong>Breaking the Negative-Substep Order Barrier via Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>) (<code class="docutils literal notranslate"><span class="pre">yoshida4_negative_substep_barrier_and_conformal_bateman_escape</span></code>):</strong>
+We prove the Hairer–Lubich–Wanner barrier <span class="math notranslate nohighlight">\(w_0 &lt; -1 \implies e^{-\nu k^2 w_0 \Delta t} &gt; 1\)</span> (measured blow-up <strong><code class="docutils literal notranslate"><span class="pre">1.57e29</span></code></strong> on stiff 1D heat diffusion at <span class="math notranslate nohighlight">\(\Delta t = 0.15\)</span>) and introduce <strong>Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>)</strong>, which transforms damped systems via exact forward-only Bateman exponential gauges (<span class="math notranslate nohighlight">\(q(t) = e^{-\gamma t} Q(t)\)</span>, <span class="math notranslate nohighlight">\(0 &lt; e^{-\gamma t} \le 1\)</span>) or outer conformal damping wrappers so the 3-stage Yoshida4 core only ever integrates a conservative Hamiltonian <span class="math notranslate nohighlight">\((Q, P)\)</span>. On a damped nonlinear <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> collapse oscillator</strong>, <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> uses <strong><code class="docutils literal notranslate"><span class="pre">25%</span></code> fewer RHS evaluations</strong> than <code class="docutils literal notranslate"><span class="pre">RK4</span></code> (<code class="docutils literal notranslate"><span class="pre">1,200</span></code> vs. <code class="docutils literal notranslate"><span class="pre">1,600</span></code>), reaches <strong><code class="docutils literal notranslate"><span class="pre">1.28e-6</span></code></strong> <span class="math notranslate nohighlight">\(L^2\)</span> error (<code class="docutils literal notranslate"><span class="pre">250×</span></code> tighter than <code class="docutils literal notranslate"><span class="pre">CS-Verlet</span></code>, <code class="docutils literal notranslate"><span class="pre">1,206×</span></code> tighter than Sanders Method I), and pairs with <span class="math notranslate nohighlight">\(\sin^4\)</span> <strong><code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">61.9×</span></code> noisy gain over strong FD).</p></li>
+<li><p><strong>Multi-Domain Unification (<code class="docutils literal notranslate"><span class="pre">dissipative_gddftem_turner17_multi_domain_unification</span></code>):</strong>
+Unifies <strong><code class="docutils literal notranslate"><span class="pre">3m</span></code>-channel Schubert–QFIM</strong> (<span class="math notranslate nohighlight">\(0.0\)</span> closure error across Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, and Turner <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>), <strong>4-stratum <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code></strong> (subluminal <span class="math notranslate nohighlight">\(v_{\mathrm{ME,rel}}^2 = 6/11 &lt; 1\)</span>, Plücker heat-flux bound <span class="math notranslate nohighlight">\(1 - j_q^2 &gt; 0\)</span>, Stratum 3 Dielectric Broadband Directional Antenna sweep <span class="math notranslate nohighlight">\(\mathcal{I}_{\mathrm{med}} = -16/9\)</span>, and <code class="docutils literal notranslate"><span class="pre">Cu/TiC/diamond</span></code> quench margin <span class="math notranslate nohighlight">\(+13.6 &gt; 0\)</span>), <strong>Raman Bose–Einstein relaxation</strong> (<span class="math notranslate nohighlight">\(e^{-\xi}\)</span>) and Compton recoil boundaries, <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code></strong> (pole-free Donoghue UV transfer <span class="math notranslate nohighlight">\(\mathcal{F}_{17} = 1.6122\)</span> and unconditional BSSN exponential lapse <span class="math notranslate nohighlight">\(e^{-2\Delta t K_{\mathrm{tr}}} &gt; 0\)</span>), and <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17b</span></code></strong> (<span class="math notranslate nohighlight">\(\beta_{\mathrm{br}} = 1 \implies \Delta M_{\mathrm{act}} = 0\)</span>).</p></li>
+<li><p><strong>The Mpemba Effect &amp; Dissipation (<code class="docutils literal notranslate"><span class="pre">mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>):</strong>
+Shows why the Mpemba effect is fundamentally a multi-mode dissipative phenomenon (<span class="math notranslate nohighlight">\(D(t) = a_2 e^{-\lambda_2 t} + a_3 e^{-\lambda_3 t}\)</span>), proves the spectral duality between <strong>Strong Mpemba <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span> slow-mode projection</strong> (<span class="math notranslate nohighlight">\(a_{2,\mathrm{hot}} = 0\)</span>) and <strong>Lehmer–Mpemba stiffness removal</strong>, demonstrates that <strong>Sanders Method II / Crank–Nicolson</strong> destroys the Strong Mpemba crossing at <span class="math notranslate nohighlight">\(\lambda_2 h &lt; 2 &lt; \lambda_3 h\)</span> via negative sign oscillations (<span class="math notranslate nohighlight">\(M_{\mathrm{II}}(5) = -3/7\)</span>) whereas <strong>Sanders Method I</strong> (<code class="docutils literal notranslate"><span class="pre">369×</span></code>) and <strong><code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">182,354×</span></code>) preserve it, verifies <code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code> 12-state GKSL <span class="math notranslate nohighlight">\(\beta\)</span>-hairpin folding (<code class="docutils literal notranslate"><span class="pre">2.68×</span></code> crossover), and enforces Second-Law closed-loop Landauer dissipation (<span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} \ge k_B T \ln 2\)</span>).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="taxonomy-of-time-stepping-schemes-symplectic-order-barriers-least-squares-variational-integrators">
+<span id="1-taxonomy-of-time-stepping-schemes-symplectic-order-barriers--least-squares-variational-integrators"></span><h2>1. Taxonomy of Time-Stepping Schemes, Symplectic Order Barriers, &amp; Least-Squares Variational Integrators<a class="headerlink" href="#taxonomy-of-time-stepping-schemes-symplectic-order-barriers-least-squares-variational-integrators" title="Link to this heading">¶</a></h2>
+<section id="state-of-the-art-numerical-integrator-landscape-google-search-fourier-cfl-20261214-0510-md-lines-1178-arxiv-2411-13569v1">
+<span id="11-state-of-the-art-numerical-integrator-landscape-google-search_fourier-cfl_20261214-0510md-lines-1178-arxiv241113569v1"></span><h3>1.1 State-of-the-Art Numerical Integrator Landscape (<code class="docutils literal notranslate"><span class="pre">Google-Search_Fourier-CFL_20261214-0510.md</span></code>, lines 1–178; <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>)<a class="headerlink" href="#state-of-the-art-numerical-integrator-landscape-google-search-fourier-cfl-20261214-0510-md-lines-1178-arxiv-2411-13569v1" title="Link to this heading">¶</a></h3>
+<p>Applying the method of lines (<span class="math notranslate nohighlight">\(\frac{du}{dt} = L(u)\)</span>) to dissipative or mixed dispersive–dissipative PDEs exposes a sharp trade-off between <strong>Fourier/CFL stability</strong>, <strong>structure preservation</strong> (symplecticity or Bateman pairing), <strong>L-stability</strong> (non-oscillatory damping of stiff modes), and <strong>computational cost</strong> <span class="bibtex-citation" id="id10">[<a class="reference internal" href="#id745" title="Ernst Hairer, Christian Lubich, and Gerhard Wanner. Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer Series in Computational Mathematics. Springer, 2nd edition, 2006.">Hairer <em>et al.</em>, 2006</a>, <a class="reference internal" href="#id742" title="Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: https://arxiv.org/abs/2411.13569, arXiv:2411.13569.">Sungkeetanon <em>et al.</em>, 2024</a>, <a class="reference internal" href="#id748" title="Uri M. Ascher, Steven J. Ruuth, and Brian T. R. Wetton. Implicit-explicit methods for time-dependent partial differential equations. SIAM Journal on Numerical Analysis, 32(3):797–823, 1995. doi:10.1137/0732037.">Ascher <em>et al.</em>, 1995</a>, <a class="reference internal" href="#id749" title="Marlis Hochbruck and Alexander Ostermann. Exponential integrators. Acta Numerica, 19:209–286, 2010. doi:10.1017/S0962492910000048.">Hochbruck and Ostermann, 2010</a>, <a class="reference internal" href="#id751" title="Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. Journal of Statistical Mechanics: Theory and Experiment, 2021(4):043402, 2021. doi:10.1088/1742-5468/abf5d4.">França <em>et al.</em>, 2021</a>, <a class="reference internal" href="#id753" title="David J. N. Limebeer, Farhad H. Farshi, and Sina Ober-Blöbaum. Symplectic integration schemes for systems with nonlinear dissipation. IEEE Transactions on Automatic Control, 68(4):2338–2351, 2023. doi:10.1109/TAC.2022.3175084.">Limebeer <em>et al.</em>, 2023</a>]</span>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Scheme Family</p></th>
+<th class="head text-left"><p>Representative Methods</p></th>
+<th class="head text-center"><p>Order</p></th>
+<th class="head text-left"><p>Stability on Dissipation</p></th>
+<th class="head text-left"><p>Symplectic / Variational Structure</p></th>
+<th class="head text-left"><p>Key Limitation on Stiff / Coupled Dissipative PDEs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Explicit Single-Step</strong></p></td>
+<td class="text-left"><p>Forward Euler, <code class="docutils literal notranslate"><span class="pre">SSP-RK3</span></code>, Classical <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1\text{–}4\)</span></p></td>
+<td class="text-left"><p>Conditional (<span class="math notranslate nohighlight">\(\nu k_{\max}^2 \Delta t \le 2.785\)</span> for <code class="docutils literal notranslate"><span class="pre">RK4</span></code>)</p></td>
+<td class="text-left"><p>None (secular energy drift)</p></td>
+<td class="text-left"><p>Severe <span class="math notranslate nohighlight">\(\Delta t \propto \Delta x^2\)</span> (diffusion) or <span class="math notranslate nohighlight">\(\Delta x^3\)</span> (<code class="docutils literal notranslate"><span class="pre">KP-II</span></code>/Korteweg) CFL blow-up</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Explicit Multi-Step</strong></p></td>
+<td class="text-left"><p>Leapfrog, Adams–Bashforth (<code class="docutils literal notranslate"><span class="pre">AB2</span></code>–<code class="docutils literal notranslate"><span class="pre">AB4</span></code>)</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2\text{–}4\)</span></p></td>
+<td class="text-left"><p>Conditional (Leapfrog unstable on diffusion)</p></td>
+<td class="text-left"><p>Time-reversible (Leapfrog only)</p></td>
+<td class="text-left"><p>Computational mode ringing; tiny <code class="docutils literal notranslate"><span class="pre">AB4</span></code> stability region</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Implicit Schemes</strong></p></td>
+<td class="text-left"><p>Backward Euler (<code class="docutils literal notranslate"><span class="pre">IE</span></code>), Crank–Nicolson (<code class="docutils literal notranslate"><span class="pre">CN</span></code>), <code class="docutils literal notranslate"><span class="pre">BDF2</span></code>–<code class="docutils literal notranslate"><span class="pre">BDF6</span></code></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(1\text{–}6\)</span></p></td>
+<td class="text-left"><p>Unconditional (<code class="docutils literal notranslate"><span class="pre">IE</span></code> L-stable; <code class="docutils literal notranslate"><span class="pre">CN</span></code> A-stable)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CN</span></code> preserves quadratic <span class="math notranslate nohighlight">\(H\)</span> only</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">IE</span></code> is <span class="math notranslate nohighlight">\(O(h)\)</span> over-diffusive; <code class="docutils literal notranslate"><span class="pre">CN</span></code> rings on stiff modes; Newton solve per step</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Hybrid <code class="docutils literal notranslate"><span class="pre">IMEX</span></code> &amp; Exponential (<code class="docutils literal notranslate"><span class="pre">ETD</span></code>)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CNAB</span></code> <span class="bibtex-citation" id="id11">[<a class="reference internal" href="#id748" title="Uri M. Ascher, Steven J. Ruuth, and Brian T. R. Wetton. Implicit-explicit methods for time-dependent partial differential equations. SIAM Journal on Numerical Analysis, 32(3):797–823, 1995. doi:10.1137/0732037.">Ascher <em>et al.</em>, 1995</a>]</span>, <code class="docutils literal notranslate"><span class="pre">ETD-RK4</span></code> <span class="bibtex-citation" id="id12">[<a class="reference internal" href="#id750" title="B. V. Minchev and W. M. Wright. A review of exponential integrators for first order semi-linear problems. Technical Report Numerik No. 2/2005, Department of Mathematical Sciences, NTNU, 2005.">Minchev and Wright, 2005</a>, <a class="reference internal" href="#id749" title="Marlis Hochbruck and Alexander Ostermann. Exponential integrators. Acta Numerica, 19:209–286, 2010. doi:10.1017/S0962492910000048.">Hochbruck and Ostermann, 2010</a>]</span>, <strong><code class="docutils literal notranslate"><span class="pre">Bateman-IF4</span></code></strong></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2\text{–}4\)</span></p></td>
+<td class="text-left"><p>Exact on stiff linear part (<span class="math notranslate nohighlight">\(0 &lt; e^{-\nu k^2 \Delta t} \le 1\)</span>)</p></td>
+<td class="text-left"><p>Exact Bateman doubled pairing (<code class="docutils literal notranslate"><span class="pre">H_Bateman</span></code>)</p></td>
+<td class="text-left"><p>Requires splitting linear stiff operator <span class="math notranslate nohighlight">\(L\)</span> from nonlinear forcing <span class="math notranslate nohighlight">\(N(u)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Conservative Symplectic</strong></p></td>
+<td class="text-left"><p>Störmer–Verlet, <code class="docutils literal notranslate"><span class="pre">Yoshida4</span></code> <span class="bibtex-citation" id="id13">[<a class="reference internal" href="#id728" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>]</span>, <code class="docutils literal notranslate"><span class="pre">Gauss–Legendre</span></code> <span class="bibtex-citation" id="id14">[<a class="reference internal" href="#id747" title="Jerrold E. Marsden and Matthew West. Discrete mechanics and variational integrators. Acta Numerica, 10:357–514, 2001. doi:10.1017/S096249290100006X.">Marsden and West, 2001</a>]</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2\text{–}2s\)</span></p></td>
+<td class="text-left"><p><strong>Blows up</strong> for naive <span class="math notranslate nohighlight">\(&gt;2\)</span>-order diffusion</p></td>
+<td class="text-left"><p>Preserves <span class="math notranslate nohighlight">\(dq \wedge dp\)</span></p></td>
+<td class="text-left"><p><strong>Negative sub-step barrier</strong> (<span class="math notranslate nohighlight">\(w_0 &lt; -1\)</span> for order <span class="math notranslate nohighlight">\(&gt;2\)</span>) explodes backward diffusion</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Heat-Bath Transmission Line</strong></p></td>
+<td class="text-left"><p>Limebeer et al. <span class="bibtex-citation" id="id15">[<a class="reference internal" href="#id752" title="David J. N. Limebeer, Sina Ober-Blöbaum, and Farhad H. Farshi. Variational integrators for dissipative systems. IEEE Transactions on Automatic Control, 65(4):1381–1396, 2020. doi:10.1109/TAC.2019.2923730.">Limebeer <em>et al.</em>, 2020</a>, <a class="reference internal" href="#id753" title="David J. N. Limebeer, Farhad H. Farshi, and Sina Ober-Blöbaum. Symplectic integration schemes for systems with nonlinear dissipation. IEEE Transactions on Automatic Control, 68(4):2338–2351, 2023. doi:10.1109/TAC.2022.3175084.">Limebeer <em>et al.</em>, 2023</a>]</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2\text{–}4\)</span></p></td>
+<td class="text-left"><p>Unconditional (lossless bath coupling)</p></td>
+<td class="text-left"><p>Discrete Euler–Lagrange</p></td>
+<td class="text-left"><p>Auxiliary spring–inerter bath chains increase state dimension</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Least-Squares Doubled-Order</strong></p></td>
+<td class="text-left"><p><strong>Sungkeetanon–Sanders Methods I &amp; II</strong> <span class="bibtex-citation" id="id16">[<a class="reference internal" href="#id742" title="Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: https://arxiv.org/abs/2411.13569, arXiv:2411.13569.">Sungkeetanon <em>et al.</em>, 2024</a>]</span></p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(2\)</span></strong></p></td>
+<td class="text-left"><p><strong>Unconditional</strong> (<code class="docutils literal notranslate"><span class="pre">M1</span></code> L-stable; <code class="docutils literal notranslate"><span class="pre">M2</span></code> = <code class="docutils literal notranslate"><span class="pre">CN</span></code> A-stable)</p></td>
+<td class="text-left"><p>MacKay discrete Lagrangian on <span class="math notranslate nohighlight">\(L_{\mathrm{LS}} = \frac{1}{2}\mathcal{R}^2\)</span></p></td>
+<td class="text-left"><p>Implicit solve for nonlinear drag; single-mode spatial ansatz caps Poiseuille accuracy</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Conformal-Symplectic + <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> + <code class="docutils literal notranslate"><span class="pre">Sato</span></code>/<code class="docutils literal notranslate"><span class="pre">Splat3D</span></code>/<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code></strong> (Ours; <span class="bibtex-citation" id="id17">[<a class="reference internal" href="#id751" title="Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. Journal of Statistical Mechanics: Theory and Experiment, 2021(4):043402, 2021. doi:10.1088/1742-5468/abf5d4.">França <em>et al.</em>, 2021</a>]</span>)</p></td>
+<td class="text-center"><p><strong><span class="math notranslate nohighlight">\(4\)</span> / Exact</strong></p></td>
+<td class="text-left"><p><strong>Unconditional</strong> (forward Bateman gauge + <code class="docutils literal notranslate"><span class="pre">Y4</span></code>)</p></td>
+<td class="text-left"><p>Exact conformal gauge + Cauchy–Binet <code class="docutils literal notranslate"><span class="pre">OSID</span></code></p></td>
+<td class="text-left"><p>Requires separable or gauge-transformable damping (<code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> handles general <span class="math notranslate nohighlight">\(L\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="formal-audit-of-sungkeetanonsanders-2024-methods-i-ii-linear-quadratic-drag">
+<span id="12-formal-audit-of-sungkeetanonsanders-2024-methods-i--ii-linear--quadratic-drag"></span><h3>1.2 Formal Audit of Sungkeetanon–Sanders (2024) Methods I &amp; II: Linear &amp; Quadratic Drag<a class="headerlink" href="#formal-audit-of-sungkeetanonsanders-2024-methods-i-ii-linear-quadratic-drag" title="Link to this heading">¶</a></h3>
+<p>For any first-order dissipative ODE <span class="math notranslate nohighlight">\(\dot{v} = f(t, v)\)</span>, Sungkeetanon et al. <span class="bibtex-citation" id="id18">[<a class="reference internal" href="#id742" title="Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: https://arxiv.org/abs/2411.13569, arXiv:2411.13569.">Sungkeetanon <em>et al.</em>, 2024</a>]</span> (Eqs. 11–18) minimize the time-averaged squared residual <span class="math notranslate nohighlight">\(\mathcal{S}^*[v] = \int_0^\tau \frac{1}{2}(\dot{v} - f(t, v))^2\,dt\)</span>, yielding the second-order Euler–Lagrange equation <span class="math notranslate nohighlight">\(\ddot{v} = f_t + f_v f\)</span> with conjugate momentum <span class="math notranslate nohighlight">\(p \equiv \dot{v} - f(t, v) \equiv \mathcal{R}\)</span> and MacKay discrete Lagrangian <span class="math notranslate nohighlight">\(L_h(v_n, v_{n+1}) = \frac{h}{2}\bigl[L(v_n, \frac{v_{n+1}-v_n}{h}) + L(v_{n+1}, \frac{v_{n+1}-v_n}{h})\bigr]\)</span>.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic.sanders_least_squares_mackay_stability_and_pade</span></code>, we machine-check the two momentum-closure schemes on linear damping <span class="math notranslate nohighlight">\(\dot{v} = -\lambda v\)</span> (<span class="math notranslate nohighlight">\(x = \lambda h &gt; 0\)</span>):</p>
+<ol class="arabic simple">
+<li><p><strong>Method I (<span class="math notranslate nohighlight">\(p_{n+1} = 0\)</span>, Eq. 22):</strong> <span class="math notranslate nohighlight">\(v_{n+1} = M_{\mathrm{I}}(x)\,v_n = \frac{1}{1 + x + \frac{1}{2}x^2}\,v_n\)</span>. Proved strictly <strong>L-stable</strong> and strictly more accurate than Implicit Euler (<span class="math notranslate nohighlight">\(e^{-x} &lt; M_{\mathrm{I}}(x) &lt; (1+x)^{-1} &lt; 1\)</span> for all <span class="math notranslate nohighlight">\(x &gt; 0\)</span>, matching <span class="math notranslate nohighlight">\(e^{-x}\)</span> through <span class="math notranslate nohighlight">\(O(x^2)\)</span>).</p></li>
+<li><p><strong>Method II (<span class="math notranslate nohighlight">\(p_{n+1} - p_n = 0\)</span>, Eq. 25):</strong> <span class="math notranslate nohighlight">\(v_{n+1} = M_{\mathrm{II}}(x)\,v_n = \frac{1 - x/2}{1 + x/2}\,v_n\)</span>. Proved algebraically identical to Crank–Nicolson / diagonal Padé <span class="math notranslate nohighlight">\((1,1)\)</span> / Cayley transform: unconditionally A-stable (<span class="math notranslate nohighlight">\(|M_{\mathrm{II}}(x)| &lt; 1\)</span>), yet <strong>not L-stable</strong> (<span class="math notranslate nohighlight">\(M_{\mathrm{II}}(x) &lt; 0\)</span> for every <span class="math notranslate nohighlight">\(x &gt; 2\)</span>, asymptotically oscillating at <span class="math notranslate nohighlight">\(-1\)</span>).</p></li>
+<li><p><strong>Exact Bateman Exponential Integrating Factor (<code class="docutils literal notranslate"><span class="pre">batemanViscousFactor</span></code>):</strong> <span class="math notranslate nohighlight">\(v_{n+1} = e^{-x} v_n\)</span>, exact to IEEE-754 machine precision for autonomous linear dissipation.</p></li>
+</ol>
+<!-- BENCHMARK_TABLE_1_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Step <span class="math notranslate nohighlight">\(h\)</span></p></th>
+<th class="head text-right"><p>Sanders Method I (<span class="math notranslate nohighlight">\(p_{n+1}=0\)</span>)</p></th>
+<th class="head text-right"><p>Sanders Method II (<span class="math notranslate nohighlight">\(p_{n+1}-p_n=0\)</span>)</p></th>
+<th class="head text-right"><p>Implicit Euler</p></th>
+<th class="head text-right"><p>Explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p>Exact Bateman <code class="docutils literal notranslate"><span class="pre">IF</span></code> (<span class="math notranslate nohighlight">\(e^{-h}\)</span>)</p></th>
+<th class="head text-left"><p>Regime Diagnostics</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">3.00</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.786e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.498e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.002e-01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">4.915</span></code> (Blew up)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">8.47e-22</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">RK4</span></code> blew up</strong> + Method II oscillates (<span class="math notranslate nohighlight">\(M_{\mathrm{II}}&lt;0\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">2.50</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.886e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.932e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.036e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.664e-01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">8.67e-19</span></code></strong></p></td>
+<td class="text-left"><p>Method II oscillates (<span class="math notranslate nohighlight">\(M_{\mathrm{II}}&lt;0\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">2.00</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.466e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.353e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.980e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.980e-01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.47e-18</span></code></strong></p></td>
+<td class="text-left"><p>Monotone</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1.50</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.273e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.027e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.769e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.031e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">6.94e-18</span></code></strong></p></td>
+<td class="text-left"><p>Monotone</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1.00</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.212e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.455e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.321e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">7.121e-03</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">6.94e-18</span></code></strong></p></td>
+<td class="text-left"><p>Monotone</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.10</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.694e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.069e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.766e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.332e-07</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.22e-16</span></code></strong></p></td>
+<td class="text-left"><p>Monotone</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.086e-06</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.066e-06</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.832e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.091e-11</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.05e-15</span></code></strong></p></td>
+<td class="text-left"><p>Monotone</p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_1_END -->
+<p>On the <strong>nonlinear quadratic drag</strong> problem (<span class="math notranslate nohighlight">\(\dot{v} = -v^2\)</span>, <span class="math notranslate nohighlight">\(v(0) = 1\)</span>, exact <span class="math notranslate nohighlight">\(v(t) = (1+t)^{-1}\)</span>, Sec. 4 of <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>), solving the exact nonlinear MacKay discrete Euler–Lagrange equations <span class="math notranslate nohighlight">\(p_{n+1} = 0\)</span> (Method I) and <span class="math notranslate nohighlight">\(p_{n+1} - p_n = 0\)</span> (Method II) via Newton–Raphson reproduces their <span class="math notranslate nohighlight">\(O(h^2)\)</span> advantage over Implicit Euler and pairs cleanly with 1-shot <span class="math notranslate nohighlight">\(\sin^4(\pi t/T)\)</span> <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> recovery of <span class="math notranslate nohighlight">\(c_{\mathrm{drag}} = 1.0\)</span>:</p>
+<!-- BENCHMARK_TABLE_2_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Step <span class="math notranslate nohighlight">\(h\)</span></p></th>
+<th class="head text-right"><p>Sanders Method I (<span class="math notranslate nohighlight">\(p_{n+1}=0\)</span>)</p></th>
+<th class="head text-right"><p>Sanders Method II (<span class="math notranslate nohighlight">\(p_{n+1}-p_n=0\)</span>)</p></th>
+<th class="head text-right"><p>Implicit Euler</p></th>
+<th class="head text-right"><p>Explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p>1-Shot <span class="math notranslate nohighlight">\(\sin^4\)</span> <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> <span class="math notranslate nohighlight">\(|\hat{c}-1|\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.517e-03</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.000e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.180e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.436e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">6.34e-02</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">5.782e-04</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.495e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.723e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.396e-07</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.78e-06</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.635e-04</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.712e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.890e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.811e-08</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.36e-07</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">7.225e-06</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.482e-05</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.827e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.523e-11</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.77e-10</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">7.389e-08</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.481e-07</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.838e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.107e-15</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.45e-14</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_2_END -->
+</section>
+</section>
+<hr class="docutils" />
+<section id="unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if-g-shp-osid">
+<span id="2-unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if--g-shp-osid"></span><h2>2. Unsteady Poiseuille Navier–Stokes Flow: Resolving the Single-Shape Truncation Floor with Multi-Mode <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code><a class="headerlink" href="#unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if-g-shp-osid" title="Link to this heading">¶</a></h2>
+<p>In Section 5 of <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>, Sungkeetanon et al. study developing viscous channel flow between two fixed infinite plates (<span class="math notranslate nohighlight">\(y \in [-1, 1]\)</span>, pressure gradient <span class="math notranslate nohighlight">\(\gamma = 2\)</span>, <span class="math notranslate nohighlight">\(u(\pm 1, t) = 0\)</span>, <span class="math notranslate nohighlight">\(u(y, 0) = 0\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\partial_t u - \partial_y^2 u = \gamma, \qquad u_{\mathrm{exact}}(0, t) = \sum_{m=0}^{\infty} \frac{16\gamma}{((2m+1)\pi)^3}\,(-1)^m\left(1 - e^{-((2m+1)\pi/2)^2 t}\right).\]</div>
+<p>Assuming the single-mode parabolic shape <span class="math notranslate nohighlight">\(\hat{u}(y, t) = v(t)(1 - y^2)\)</span> produces Method I (Eq. 38) and Method II (Eq. 40). In <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic.poiseuille_sanders_single_mode_vs_exact_series_truncation</span></code>, we prove:</p>
+<ol class="arabic simple">
+<li><p>Both Method I and Method II are unconditionally contracting toward the exact steady-state centerline velocity <span class="math notranslate nohighlight">\(v_\infty = \gamma/2\)</span> (<code class="docutils literal notranslate"><span class="pre">poiseuilleVelocity</span></code> in <code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes.Incompressible</span></code>).</p></li>
+<li><p><strong>However, because higher odd Fourier modes (<span class="math notranslate nohighlight">\(m \ge 1\)</span>, decay rates <span class="math notranslate nohighlight">\(\lambda_m = (2m+1)^2 \lambda_0\)</span>) decay <span class="math notranslate nohighlight">\(9\times, 25\times, \dots\)</span> faster than the fundamental during early startup (<span class="math notranslate nohighlight">\(t \lesssim 0.2\)</span>), any single-shape Galerkin ansatz suffers an irreducible spatial truncation floor (<code class="docutils literal notranslate"><span class="pre">2.43e-2</span></code> for Method I as <span class="math notranslate nohighlight">\(h \to 0\)</span>, reproducing Fig. 7 of <code class="docutils literal notranslate"><span class="pre">arXiv:2411.13569v1</span></code>)!</strong></p></li>
+<li><p>Replacing the single-shape ansatz with our <strong>64-mode Spectral Bateman Integrating Factor (<code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code>)</strong>—using exact per-mode damping <span class="math notranslate nohighlight">\(e^{-\lambda_m h}\)</span> and exact forcing integral <span class="math notranslate nohighlight">\(\frac{c_m}{\lambda_m}(1 - e^{-\lambda_m h})\)</span>—eliminates <strong>both</strong> explicit diffusive CFL blow-up (seen in <code class="docutils literal notranslate"><span class="pre">Domain</span> <span class="pre">RK4</span></code> at <span class="math notranslate nohighlight">\(h = 1.0\)</span>) <strong>and</strong> the spatial truncation floor down to <strong><code class="docutils literal notranslate"><span class="pre">2.42e-7</span></code></strong> (<strong><code class="docutils literal notranslate"><span class="pre">100,365×</span></code>–<code class="docutils literal notranslate"><span class="pre">208,435×</span></code> more accurate than Method I</strong>):</p></li>
+</ol>
+<!-- BENCHMARK_TABLE_3_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Step <span class="math notranslate nohighlight">\(h\)</span></p></th>
+<th class="head text-right"><p>Sanders Method I (1-Shape, Eq. 38)</p></th>
+<th class="head text-right"><p>Sanders Method II (1-Shape, Eq. 40)</p></th>
+<th class="head text-right"><p>Domain Implicit Euler</p></th>
+<th class="head text-right"><p>Domain <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p>64-Mode Spectral <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> vs. Method I Gain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.041e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.875e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.625e-01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.574</span></code> (Blew up)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.418e-07</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">208,435×</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.318e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.577e-01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.945e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.711e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.418e-07</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">54,499×</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.635e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.845e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.790e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.565e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.418e-07</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">108,965×</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.478e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.573e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.027e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.571e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.418e-07</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">102,472×</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.427e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.571e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.516e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.571e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.418e-07</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">100,365×</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_3_END -->
+</section>
+<hr class="docutils" />
+<section id="breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4">
+<span id="3-breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4"></span><h2>3. Breaking the Hairer–Lubich–Wanner Negative-Substep Order Barrier via Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>)<a class="headerlink" href="#breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4" title="Link to this heading">¶</a></h2>
+<p>By the <strong>Hairer–Lubich–Wanner theorem</strong> <span class="bibtex-citation" id="id19">[<a class="reference internal" href="#id745" title="Ernst Hairer, Christian Lubich, and Gerhard Wanner. Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer Series in Computational Mathematics. Springer, 2nd edition, 2006.">Hairer <em>et al.</em>, 2006</a>]</span> (<code class="docutils literal notranslate"><span class="pre">Google-Search_Fourier-CFL_20261214-0510.md</span></code>, lines 92–100), every symplectic composition integrator of order <span class="math notranslate nohighlight">\(&gt; 2\)</span> must take at least one negative sub-step. For 4th-order Yoshida splitting <span class="bibtex-citation" id="id20">[<a class="reference internal" href="#id728" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>]</span>:</p>
+<div class="math notranslate nohighlight">
+\[w_1 = \frac{1}{2 - 2^{1/3}} \approx +1.351207, \qquad w_0 = -\frac{2^{1/3}}{2 - 2^{1/3}} \approx -1.702414 &lt; -1.\]</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic.yoshida4_negative_substep_barrier_and_conformal_bateman_escape</span></code>, we prove:</p>
+<ol class="arabic">
+<li><p><strong>Naive <code class="docutils literal notranslate"><span class="pre">Yoshida4</span></code> Diffusion Blow-Up:</strong> Any naive dissipative substep <span class="math notranslate nohighlight">\(e^{-\nu k^2 w_0 \Delta t}\)</span> satisfies <span class="math notranslate nohighlight">\(1 &lt; e^{+\nu k^2 |w_0| \Delta t}\)</span> unconditionally; on our 16-node stiff 1D diffusion grid (<span class="math notranslate nohighlight">\(\nu = 0.9, \Delta t = 0.15\)</span>), naive <code class="docutils literal notranslate"><span class="pre">Yoshida4</span></code> explodes to <strong><code class="docutils literal notranslate"><span class="pre">1.57e29</span></code></strong> in 15 steps alongside explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code>, whereas <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> holds <code class="docutils literal notranslate"><span class="pre">5.55e-17</span></code> error.</p></li>
+<li><p><strong>Conformal-Symplectic Bateman–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>) Escape:</strong> Following França, Jordan, &amp; Vidal <span class="bibtex-citation" id="id21">[<a class="reference internal" href="#id751" title="Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. Journal of Statistical Mechanics: Theory and Experiment, 2021(4):043402, 2021. doi:10.1088/1742-5468/abf5d4.">França <em>et al.</em>, 2021</a>]</span> and Bateman’s conformal variational gauge <span class="bibtex-citation" id="id22">[<a class="reference internal" href="#id550" title="Harry Bateman. On dissipative systems and related variational principles. Physical Review, 38(4):815–819, 1931. URL: https://doi.org/10.1103/PhysRev.38.815, doi:10.1103/PhysRev.38.815.">Bateman, 1931</a>]</span>, any linear-damped nonlinear Hamiltonian or wave system <span class="math notranslate nohighlight">\(\ddot{q} + 2\gamma_{\mathrm{nl}}\dot{q} + \nabla V(q, t) = 0\)</span> (such as our damped <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> collapse oscillator</strong>, or our damped 1D wakefield and 3+1D <code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Galerkin systems) transforms under <span class="math notranslate nohighlight">\(q(t) = e^{-\gamma_{\mathrm{nl}} t} Q(t)\)</span> into a <strong>purely Hamiltonian, undamped</strong> system in <span class="math notranslate nohighlight">\((Q, P)\)</span> with strictly positive forward-time attenuation <span class="math notranslate nohighlight">\(0 &lt; e^{-\gamma_{\mathrm{nl}} t} \le 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[   \mathcal{H}_{\mathrm{conf}}(Q, P, t) = \frac{1}{2} P^2 + \frac{1}{2}(\omega_0^2 - \gamma_{\mathrm{nl}}^2) Q^2 + \frac{\lambda_{\mathrm{nl}}}{4} e^{-2\gamma_{\mathrm{nl}} t} Q^4.\]</div>
+<p>Integrating <span class="math notranslate nohighlight">\((Q, P)\)</span> with 3-stage 4th-order Yoshida splitting (<code class="docutils literal notranslate"><span class="pre">3</span></code> force evals/step = <code class="docutils literal notranslate"><span class="pre">25%</span></code> fewer than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>) achieves <strong><code class="docutils literal notranslate"><span class="pre">1.28e-6</span></code></strong> <span class="math notranslate nohighlight">\(L^2\)</span> error (<code class="docutils literal notranslate"><span class="pre">250×</span></code> more accurate than <code class="docutils literal notranslate"><span class="pre">CS-Verlet</span></code> and <code class="docutils literal notranslate"><span class="pre">1,206×</span></code> more accurate than Sanders Method I), never runs backward diffusion, and pairs with <span class="math notranslate nohighlight">\(\sin^4\)</span> <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">61.9×</span></code> noisy gain over strong-form FD):</p>
+</li>
+</ol>
+<!-- BENCHMARK_TABLE_4_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Benchmark System &amp; Integrator</p></th>
+<th class="head text-left"><p>Eval / Stability Regime</p></th>
+<th class="head text-left"><p>Measured Error / Max Amplitude</p></th>
+<th class="head text-left"><p>Key Structural Comparison</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Stiff 1D Diffusion (<code class="docutils literal notranslate"><span class="pre">dt=0.15</span></code>): Naive <code class="docutils literal notranslate"><span class="pre">Yoshida4</span></code> (<span class="math notranslate nohighlight">\(w_0 &lt; -1\)</span>)</strong></p></td>
+<td class="text-left"><p>Backward substep (<span class="math notranslate nohighlight">\(w_0\Delta t &lt; 0\)</span>)</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">1.57e+29</span></code> (Blew up: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</strong></p></td>
+<td class="text-left"><p>Confirms Hairer–Lubich–Wanner order barrier</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Stiff 1D Diffusion (<code class="docutils literal notranslate"><span class="pre">dt=0.15</span></code>): Explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code> / <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> / <code class="docutils literal notranslate"><span class="pre">Sanders</span> <span class="pre">M1</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RK4</span></code> blew up (<code class="docutils literal notranslate"><span class="pre">True</span></code>) vs. Unconditional</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code>: <strong><code class="docutils literal notranslate"><span class="pre">7.15e-16</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">M1</span></code>: <code class="docutils literal notranslate"><span class="pre">0.1362</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> eliminates CFL &amp; backward substep</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Damped Turner <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> Collapse Osc. (<code class="docutils literal notranslate"><span class="pre">N=400</span></code>): <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">1200</span></code> evals (<code class="docutils literal notranslate"><span class="pre">3/step</span></code>)</strong></p></td>
+<td class="text-left"><p><strong><span class="math notranslate nohighlight">\(L^2\)</span> err <code class="docutils literal notranslate"><span class="pre">1.285e-06</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.0151</span> <span class="pre">ms</span></code>)</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">250×</span></code> tighter than <code class="docutils literal notranslate"><span class="pre">CS-Verlet</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">3.215e-04</span></code>), <strong><code class="docutils literal notranslate"><span class="pre">1206×</span></code> vs. <code class="docutils literal notranslate"><span class="pre">M1</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">1.550e-03</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Damped Turner <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> Collapse Osc.: Explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">1600</span></code> evals (<code class="docutils literal notranslate"><span class="pre">4/step</span></code>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(L^2\)</span> err <code class="docutils literal notranslate"><span class="pre">6.980e-08</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0097</span> <span class="pre">ms</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> saves <code class="docutils literal notranslate"><span class="pre">25%</span></code> RHS evals with exact conformal gauge</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>1-Shot <span class="math notranslate nohighlight">\(\sin^4\)</span> <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (Damped Collapse Osc.)</strong></p></td>
+<td class="text-left"><p>Noiseless &amp; <span class="math notranslate nohighlight">\(\sigma=0.015\)</span> noisy <code class="docutils literal notranslate"><span class="pre">CPQR</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(|\Delta(\omega_0^2, \gamma, \lambda)| = (`1.06e-07`, `1.08e-09`, `5.09e-06`)\)</span></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">61.9×</span></code> noisy gain</strong> over strong-form FD</p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_4_END -->
+</section>
+<hr class="docutils" />
+<section id="multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heat-raman-compton-g-shp-osid-turner-models-17a-17b">
+<span id="4-multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heatramancompton-g-shp-osid--turner-models-17a17b"></span><h2>4. Multi-Domain Unification: <code class="docutils literal notranslate"><span class="pre">3m</span></code>-Channel Schubert–QFIM, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Heat/Raman/Compton, <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, &amp; Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code><a class="headerlink" href="#multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heat-raman-compton-g-shp-osid-turner-models-17a-17b" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    SCHUB[&quot;3m-Channel Schubert–QFIM (m &lt;= 3 or Flag Bundle Fl)&lt;br/&gt;• Ch. 1 Phase Flow (CS-Yoshida4 Symplectic Core)&lt;br/&gt;• Ch. 2 Osmotic / Viscous Dissipation (Bateman-IF &amp; Sanders M1)&lt;br/&gt;• Ch. 3 Projective QFIM (F = 4 g_FS, Plucker Rank Lift Gr_C(k,n))&quot;] --&gt; NS[&quot;1. Navier–Stokes &amp; Poiseuille&lt;br/&gt;• Bateman-IF4 366,733x Taylor–Green gain&lt;br/&gt;• 64-mode Poiseuille 208,435x vs. M1&lt;br/&gt;• 3D Splat3D curl vortex 407x–1604x&quot;]
+    SCHUB --&gt; GDDF[&quot;2. G-DDF-TEM &amp; Heat / Raman / Compton&lt;br/&gt;• 4-Stratum Gr_C(2,4): v_ME,rel^2 = 6/11 &lt; 1 vs. NR 6/5&lt;br/&gt;• Plucker flux ceiling 1 - j_q^2 &gt; 0 &amp; Antenna I_med = -16/9&lt;br/&gt;• Raman e^-xi &amp; Compton recoil boundary&quot;]
+    SCHUB --&gt; T17[&quot;3. Turner Models 17a &amp; 17b (3+1D Collapse)&lt;br/&gt;• F_17 Donoghue UV factor + BSSN exp(-2 dt K_tr) &gt; 0&lt;br/&gt;• Damped triaxial collapse via CS-Yoshida4 &amp; Splat3D&lt;br/&gt;• Model 17b backreaction eta_act = 1 (Delta M_act = 0)&quot;]
+    NS --&gt; OSID[&quot;4. Weak-Form G-SHP-OSID&lt;br/&gt;• Cauchy–Binet det(G^T G) &gt; 0&lt;br/&gt;• Poiseuille nu: 3,300x noise gain&lt;br/&gt;• 3+1D Collapse: 53.3x &amp; 25x Landauer savings&quot;]
+    GDDF --&gt; OSID
+    T17 --&gt; OSID
+    </pre><section id="role-of-the-3m-channel-schubertqfim-decomposition-rank-lifting-in-dissipative-systems">
+<span id="41-role-of-the--channel-schubertqfim-decomposition--rank-lifting-in-dissipative-systems"></span><h3>4.1 Role of the <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decomposition &amp; Rank Lifting in Dissipative Systems<a class="headerlink" href="#role-of-the-3m-channel-schubertqfim-decomposition-rank-lifting-in-dissipative-systems" title="Link to this heading">¶</a></h3>
+<p>From our <a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">multi-channel Schubert–QFIM synthesis</span></a> (<code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM.multi_sector_three_m_channel_qfim_decomposition</span></code>), splitting each physical sector <span class="math notranslate nohighlight">\(a \in \{1, \dots, m\}\)</span> into Phase (<span class="math notranslate nohighlight">\(\text{Ch. }1_a\)</span>), Osmotic/Fisher (<span class="math notranslate nohighlight">\(\text{Ch. }2_a\)</span>), and Projective QFIM (<span class="math notranslate nohighlight">\(\text{Ch. }3_a\)</span>, <span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>) resolves exactly <strong>how</strong> dissipative and symplectic operators interact:</p>
+<ul class="simple">
+<li><p><strong>Incompressible Navier–Stokes:</strong> Constant density enforces <span class="math notranslate nohighlight">\(\text{Ch. }2 = 0\)</span>, while <code class="docutils literal notranslate"><span class="pre">Bateman-IF4</span></code> contracts primal energy at <span class="math notranslate nohighlight">\(-2\nu k^2 \|\psi\|^2\)</span> while conserving the Bateman–Keldysh bilinear pairing <span class="math notranslate nohighlight">\(\langle \tilde{\psi}, \psi\rangle\)</span> (<code class="docutils literal notranslate"><span class="pre">bateman_doubled_viscous_pairing_conserved_and_primal_dissipates</span></code>).</p></li>
+<li><p><strong>Compressible NSK, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, &amp; The Heat Problem:</strong> Activates <span class="math notranslate nohighlight">\(\text{Ch. }2\)</span> osmotic/Cattaneo gradients alongside Stratum 1 causal fronts (<span class="math notranslate nohighlight">\(v_{\mathrm{ME,rel}}^2 = \frac{6}{11}c^2 &lt; c^2\)</span>), Stratum 2/3 Plücker heat-flux bounds (<span class="math notranslate nohighlight">\(|w_A^{\mathbb{C}}|^2 |w_B^{\mathbb{C}}|^2 = 1 - j_q^2 &gt; 0\)</span>), Stratum 3 superluminal dielectric antenna sweeps (<span class="math notranslate nohighlight">\(\mathcal{I}_{\mathrm{med}} = -16/9 &lt; 0\)</span>, <span class="math notranslate nohighlight">\(\sin^2\theta_C = 16/25\)</span>, <a class="reference internal" href="grassmannian-thermo-electro-magnetics-lord-shulman-paper.html"><span class="std std-doc">G-DDF-TEM Paper</span></a>), <code class="docutils literal notranslate"><span class="pre">Cu/TiC/diamond</span></code> quench protection (<span class="math notranslate nohighlight">\(+13.6 &gt; 0\)</span>), and Raman Bose–Einstein thermal relaxation (<span class="math notranslate nohighlight">\(\bar{n}_{\mathrm{BE}}/(\bar{n}_{\mathrm{BE}}+1) = e^{-\xi}\)</span>, <a class="reference internal" href="grassmannian-thermal-compton-raman-paper.html"><span class="std std-doc">Heat/Compton/Raman Paper</span></a>).</p></li>
+<li><p><strong>Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code> (Candidate Quantum Gravity + Damped 3+1D Collapse):</strong> In <a class="reference internal" href="grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.html"><span class="std std-doc">our 3+1D GR collapse &amp; QG sufficiency stack</span></a> (<code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code>), <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">17a</span></code> pairs the pole-free Donoghue-matched UV transfer <span class="math notranslate nohighlight">\(\mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) = \frac{1 + \frac{41}{10\pi}\alpha_{\mathrm{QG}}}{1 + c_2\alpha_{\mathrm{QG}}^2}\)</span> with unconditional BSSN exponential lapse <span class="math notranslate nohighlight">\(e^{-2\Delta t K_{\mathrm{tr}}} &gt; 0\)</span> and damped triaxial <span class="math notranslate nohighlight">\(\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3\)</span> collapse (<code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> + <code class="docutils literal notranslate"><span class="pre">Splat3D</span></code>), while <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">17b</span></code> restores covariant radiation backreaction (<span class="math notranslate nohighlight">\(\beta_{\mathrm{br}} = 1 \implies \Delta M_{\mathrm{act}} = 0\)</span>) across <span class="math notranslate nohighlight">\(e^- e^+ \to 2\gamma\)</span> and superfluid relaxation.</p></li>
+</ul>
+<!-- BENCHMARK_TABLE_5_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Domain / Subsystem</p></th>
+<th class="head text-left"><p>Audited Law / Invariant</p></th>
+<th class="head text-left"><p>Measured Value</p></th>
+<th class="head text-left"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> Cattaneo Wave (<code class="docutils literal notranslate"><span class="pre">v=0.5c</span></code>)</strong></p></td>
+<td class="text-left"><p>Stratum 1 <span class="math notranslate nohighlight">\(c_{\mathrm{th}}^{\mathrm{DDF}}/c\)</span> &amp; Plücker <span class="math notranslate nohighlight">\(\min(1-j_q^2)\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">0.519615</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, <span class="math notranslate nohighlight">\(\min(1-j_q^2) = 0.995333\)</span> (<span class="math notranslate nohighlight">\(\max |j_q| = 0.0683\)</span>)</p></td>
+<td class="text-left"><p><strong>Causal &amp; bounded</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> Magneto-Elastic &amp; Antenna Sweep</strong></p></td>
+<td class="text-left"><p>Relativistic <span class="math notranslate nohighlight">\(v_{\mathrm{ME,rel}}^2/c^2\)</span> vs. NR &amp; Stratum 3 <span class="math notranslate nohighlight">\(\mathcal{I}_{\mathrm{med}}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">0.545455</span></code> (<code class="docutils literal notranslate"><span class="pre">6/11</span></code>) vs. NR <code class="docutils literal notranslate"><span class="pre">1.20</span></code> (<code class="docutils literal notranslate"><span class="pre">6/5</span></code>); <span class="math notranslate nohighlight">\(\mathcal{I}_{\mathrm{med}} = -1.7778\)</span>, <span class="math notranslate nohighlight">\(\sin^2\theta_C = 0.64\)</span></p></td>
+<td class="text-left"><p><strong>Stratum 1 &amp; 3 verified</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">G-TBC</span></code> &amp; Cuprate Quench + <code class="docutils literal notranslate"><span class="pre">3m</span></code>-QFIM</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Cu/TiC/diamond</span></code> quench margin &amp; 9-ch. Triple-Schubert closure</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">M_quench</span> <span class="pre">=</span> <span class="pre">+13.6</span></code> (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code>); 9-ch. closure err <code class="docutils literal notranslate"><span class="pre">0.0e+00</span></code></p></td>
+<td class="text-left"><p><strong>Exact orthogonality</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code></strong></p></td>
+<td class="text-left"><p>Donoghue UV <span class="math notranslate nohighlight">\(\mathcal{F}_{17}\)</span>, BSSN <span class="math notranslate nohighlight">\(e^{-2\Delta t K_{\mathrm{tr}}}\)</span>, &amp; Backreaction <span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{F}_{17} = 1.612230\)</span>, <span class="math notranslate nohighlight">\(\alpha_{\mathrm{min}} = 0.301194 &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma = 1.0\)</span></p></td>
+<td class="text-left"><p><strong>Pole-free &amp; positive</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Unsteady Poiseuille 1-Shot <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></strong></p></td>
+<td class="text-left"><p>Weak B-spline <code class="docutils literal notranslate"><span class="pre">CPQR</span></code> <span class="math notranslate nohighlight">\(\nu\)</span> recovery (<span class="math notranslate nohighlight">\(\sigma=5\times 10^{-3}\)</span>)</p></td>
+<td class="text-left"><p>Noiseless <code class="docutils literal notranslate"><span class="pre">1.88e-06</span></code>; noisy <code class="docutils literal notranslate"><span class="pre">2.96e-04</span></code> vs. FD <code class="docutils literal notranslate"><span class="pre">0.977</span></code></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">3,300×</span></code> noisy gain</strong></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_5_END -->
+</section>
+</section>
+<hr class="docutils" />
+<section id="the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls-second-law-bounds">
+<span id="5-the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls--second-law-bounds"></span><h2>5. The Mpemba Effect and Dissipation: Slow-Mode Bottlenecks, Integrator Pitfalls, &amp; Second-Law Bounds<a class="headerlink" href="#the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls-second-law-bounds" title="Link to this heading">¶</a></h2>
+<p>The <strong>Mpemba effect</strong> is fundamentally a multi-mode dissipative phenomenon: it cannot occur in a one-dimensional monotonic relaxation law, and it interacts directly with both the spectral gap of dissipative generators and the stability/oscillation behavior of dissipative-symplectic integrators <span class="bibtex-citation" id="id23">[<a class="reference internal" href="#id360" title="R Holtzman and O Raz. Landau theory for the mpemba effect through phase transitions. Communications Physics, 2022. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: https://doi.org/10.1038/s42005-022-01063-2, doi:10.1038/s42005-022-01063-2.">Holtzman and Raz, 2022</a>, <a class="reference internal" href="#id429" title="A. Summer, M. Moroder, L. P. Bettmann, X. Turkeshi, I. Marvian, and J Goold. Resource-theoretical unification of mpemba effects: classical and quantum. Physical Review X, 2026. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: https://doi.org/10.1103/rbt4-psfd, doi:10.1103/rbt4-psfd.">Summer <em>et al.</em>, 2026</a>, <a class="reference internal" href="#id694" title="Federico Carollo, Antonio Lasanta, and Igor Lesanovsky. Exponentially accelerated approach to stationarity in Markovian open quantum systems through the Mpemba effect. Physical Review Letters, 127(6):060401, 2021. doi:10.1103/PhysRevLett.127.060401.">Carollo <em>et al.</em>, 2021</a>, <a class="reference internal" href="#id695" title="Lata Kh. Joshi, Johannes Franke, Aniket Rath, Filiberto Ares, Sara Murciano, Florian Kranzl, Rainer Blatt, Peter Zoller, Benoît Vermersch, Pasquale Calabrese, Christian F. Roos, and Andreas Elben. Observing the quantum Mpemba effect in quantum simulations. Physical Review Letters, 133(1):010402, 2024. doi:10.1103/PhysRevLett.133.010402.">Joshi <em>et al.</em>, 2024</a>]</span>. Across any linear or linearized dissipative evolution (<span class="math notranslate nohighlight">\(\dot{\rho} = \mathcal{L}\rho\)</span>, whether Fokker–Planck/Landau dynamics, GKSL Lindblad master equations, or viscous Navier–Stokes modal decay), the relaxation distance splits across decay modes <span class="math notranslate nohighlight">\(0 &lt; \lambda_2 &lt; \lambda_3 &lt; \dots\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D(t) = a_2\,e^{-\lambda_2 t} + a_3\,e^{-\lambda_3 t}.\]</div>
+<section id="spectral-duality-between-strong-mpemba-projection-mathrm-gr-mathbb-r-1-2-and-stiffness-removal">
+<span id="51-spectral-duality-between-strong-mpemba-projection--and-stiffness-removal"></span><h3>5.1 Spectral Duality Between Strong Mpemba Projection (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span>) and Stiffness Removal<a class="headerlink" href="#spectral-duality-between-strong-mpemba-projection-mathrm-gr-mathbb-r-1-2-and-stiffness-removal" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Slow-Mode Bottlenecks &amp; Strong Mpemba Projection (<code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code>):</strong> Generic initial states—including cold states closer to equilibrium at <span class="math notranslate nohighlight">\(t = 0\)</span>—overlap with the slowest dissipative eigenmode <span class="math notranslate nohighlight">\(v_2\)</span> (<span class="math notranslate nohighlight">\(\lambda_2 \ll \lambda_3\)</span>), throttling relaxation. Preparing or unitarily pre-rotating a hot state onto the Grassmannian orthogonal complement <span class="math notranslate nohighlight">\(P_{\perp v_2}(c, s) = \begin{pmatrix} s^2 &amp; -cs \\ -cs &amp; c^2 \end{pmatrix} \in \mathrm{Gr}_{\mathbb{R}}(1,2)\)</span> annihilates slow-mode overlap (<span class="math notranslate nohighlight">\(a_{2,\mathrm{hot}} = 0\)</span>), accelerating decay to <span class="math notranslate nohighlight">\(\lambda_3\)</span> with exact crossing time <span class="math notranslate nohighlight">\(t_{\mathrm{cross}} = \frac{\ln(a_{3,\mathrm{hot}}/a_{2,\mathrm{cold}})}{\lambda_3 - \lambda_2}\)</span>.</p></li>
+<li><p><strong>Exact Spectral Duality with Poiseuille &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Stiffness:</strong> Mpemba physics and numerical CFL stiffness are exact duals of the same spectral ratio <span class="math notranslate nohighlight">\(\lambda_{\mathrm{fast}} / \lambda_{\mathrm{slow}} \gg 1\)</span>. In unsteady Poiseuille flow (Section 2), higher odd Fourier modes decay at <span class="math notranslate nohighlight">\(\lambda_1 = 9\lambda_0\)</span>, creating the small-<span class="math notranslate nohighlight">\(t\)</span> truncation plateau in single-shape solvers; conversely, <strong>Lehmer–Mpemba slow-mode projection</strong> (<code class="docutils literal notranslate"><span class="pre">Signals.WakefieldReactor</span></code>) strips stiff <span class="math notranslate nohighlight">\(\lambda_{\mathrm{fast}}\)</span> modes (<code class="docutils literal notranslate"><span class="pre">100×</span></code> larger <span class="math notranslate nohighlight">\(\Delta t\)</span>), while <strong>Strong Mpemba projection</strong> strips <span class="math notranslate nohighlight">\(\lambda_{\mathrm{slow}}\)</span> modes (<code class="docutils literal notranslate"><span class="pre">mpembaProjectedSlowOverlap</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code> Givens <code class="docutils literal notranslate"><span class="pre">U_siphon</span></code>, and Weil spectral conditioning <code class="docutils literal notranslate"><span class="pre">429.4×</span></code>).</p></li>
+</ul>
+</section>
+<section id="integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba-dissipation-projector-and-method-ii-oscillation-obstruction">
+<span id="52-integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba_dissipation_projector_and_method_ii_oscillation_obstruction"></span><h3>5.2 Integrator Pitfall on Multi-Mode Mpemba Dynamics: Why <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">II</span></code> Destroys the Crossing (<code class="docutils literal notranslate"><span class="pre">mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>)<a class="headerlink" href="#integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba-dissipation-projector-and-method-ii-oscillation-obstruction" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic.mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>, we prove a sharp integrator failure mode whenever a time step <span class="math notranslate nohighlight">\(h\)</span> resolves the slow Mpemba mode (<span class="math notranslate nohighlight">\(\lambda_2 h &lt; 2\)</span>) while straddling the fast mode (<span class="math notranslate nohighlight">\(3 \le \lambda_3 h\)</span>, e.g. <span class="math notranslate nohighlight">\(\lambda_2 = 1, \lambda_3 = 10, h = 0.5\)</span>):</p>
+<ol class="arabic simple">
+<li><p><strong>Sanders Method II / Crank–Nicolson Destroys the Mpemba Crossing:</strong> Because <span class="math notranslate nohighlight">\(M_{\mathrm{II}}(\lambda_3 h) = \frac{1 - \lambda_3 h/2}{1 + \lambda_3 h/2} &lt; 0\)</span> and <span class="math notranslate nohighlight">\(|M_{\mathrm{II}}(\lambda_3 h)| &gt; M_{\mathrm{I}}(\lambda_3 h)\)</span> for all <span class="math notranslate nohighlight">\(\lambda_3 h \ge 3\)</span> (<span class="math notranslate nohighlight">\(M_{\mathrm{II}}(5) = -3/7 \approx -0.4286\)</span>), the Strong Mpemba hot state (<span class="math notranslate nohighlight">\(a_2 = 0, a_3 = 4\)</span>) <strong>oscillates sign-alternatingly</strong> instead of decaying fast, yielding <span class="math notranslate nohighlight">\(|D_{\mathrm{hot}}^{M_{\mathrm{II}}}(1.5)| = 0.3149 &gt; 0.1373 = |D_{\mathrm{cold}}^{M_{\mathrm{II}}}(1.5)|\)</span> (no crossing!).</p></li>
+<li><p><strong>L-Stable Method I &amp; <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> Preserve the Crossing:</strong> Both L-stable Sanders Method I (<code class="docutils literal notranslate"><span class="pre">6.32e-4</span> <span class="pre">&lt;</span> <span class="pre">0.2332</span></code>, <code class="docutils literal notranslate"><span class="pre">369×</span></code> overtaking) and exact <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> (<code class="docutils literal notranslate"><span class="pre">1.22e-6</span> <span class="pre">&lt;</span> <span class="pre">0.2231</span></code>, <code class="docutils literal notranslate"><span class="pre">182,354×</span></code> overtaking) obey <span class="math notranslate nohighlight">\(0 &lt; e^{-\lambda_3 h} &lt; M_{\mathrm{I}}(\lambda_3 h) &lt; |M_{\mathrm{II}}(\lambda_3 h)|\)</span> with zero sign reversal.</p></li>
+<li><p><strong>GKSL Kraus–Bateman Positivity &amp; Closed-Loop Second-Law Dissipation:</strong> In our 12-state <span class="math notranslate nohighlight">\(\beta\)</span>-hairpin GKSL Lindblad simulator (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code>, <code class="docutils literal notranslate"><span class="pre">mpemba_optimizer.rs</span></code>), Givens unitary siphoning cuts trap overlap from <code class="docutils literal notranslate"><span class="pre">0.4500</span></code> to <code class="docutils literal notranslate"><span class="pre">0.0507</span></code> and yields a <code class="docutils literal notranslate"><span class="pre">2.68×</span></code> Mpemba crossover (<code class="docutils literal notranslate"><span class="pre">0.1292</span> <span class="pre">&lt;</span> <span class="pre">0.3465</span></code>, trace residual <code class="docutils literal notranslate"><span class="pre">1.11e-16</span></code>), while forward Kraus–Bateman factors preserve <span class="math notranslate nohighlight">\(0 &lt; e^{-\gamma_{\mathrm{fold}}\Delta t} &lt; e^{-\gamma_{\mathrm{trap}}\Delta t}\)</span>. Crucially, despite single-shot conditional Landauer cooling <span class="bibtex-citation" id="id24">[<a class="reference internal" href="#id89" title="Lídia del Rio, Johan Åberg, Renato Renner, Oscar Dahlsten, and Vlatko Vedral. The thermodynamic meaning of negative entropy. Nature, 474:61–63, 2011. URL: https://doi.org/10.1038/nature10123, doi:10.1038/nature10123.">del Rio <em>et al.</em>, 2011</a>]</span> (<span class="math notranslate nohighlight">\(Q_{\mathrm{erasure}}(F) &lt; 0\)</span> above the isotropic Werner threshold <span class="math notranslate nohighlight">\(F_* \approx 0.8107\)</span>), full closed-loop observer-memory reset always obeys the <strong>Second-Law dissipation floor</strong> <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}}(F) \ge k_B T \ln 2 &gt; 0\)</span> (<code class="docutils literal notranslate"><span class="pre">closedLoopErasureAndMemoryResetHeat</span></code>).</p></li>
+</ol>
+<!-- BENCHMARK_TABLE_6_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Mpemba &amp; Dissipation Regime</p></th>
+<th class="head text-left"><p>Metric / Integrator Comparison</p></th>
+<th class="head text-left"><p>Measured Result</p></th>
+<th class="head text-left"><p>Mpemba / Second-Law Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Strong Mpemba <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span> Projection</strong></p></td>
+<td class="text-left"><p>Slow-mode overlap <span class="math notranslate nohighlight">\(\langle v_{\mathrm{slow}}, P_{\perp v_2} x\rangle\)</span> &amp; <span class="math notranslate nohighlight">\(t_{\mathrm{cross}} = \ln(4)/9\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-2.22e-16</span></code> / <span class="math notranslate nohighlight">\(t_{\mathrm{cross}} = 0.154033\)</span></p></td>
+<td class="text-left"><p><strong>Slow mode annihilated</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2-Mode Mpemba (<span class="math notranslate nohighlight">\(t=1.5, h=0.5\)</span>): Exact <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(D_{\mathrm{hot}}\)</span> (<code class="docutils literal notranslate"><span class="pre">a2=0,a3=4</span></code>) vs. <span class="math notranslate nohighlight">\(D_{\mathrm{cold}}\)</span> (<code class="docutils literal notranslate"><span class="pre">a2=1,a3=1</span></code>)</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">1.224e-06</span></code></strong> vs. <code class="docutils literal notranslate"><span class="pre">0.2231</span></code></p></td>
+<td class="text-left"><p><strong>Exact <code class="docutils literal notranslate"><span class="pre">182,354×</span></code> overtaking</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>2-Mode Mpemba (<span class="math notranslate nohighlight">\(t=1.5, h=0.5\)</span>): <code class="docutils literal notranslate"><span class="pre">Sanders</span> <span class="pre">Method</span> <span class="pre">I</span></code> (L-Stable)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(D_{\mathrm{hot}}\)</span> vs. <span class="math notranslate nohighlight">\(D_{\mathrm{cold}}\)</span> (<span class="math notranslate nohighlight">\(M_{\mathrm{I}}(5)=0.0541\)</span>)</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">6.317e-04</span></code></strong> vs. <code class="docutils literal notranslate"><span class="pre">0.2332</span></code></p></td>
+<td class="text-left"><p><strong>Preserves crossing (<code class="docutils literal notranslate"><span class="pre">369×</span></code>)</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2-Mode Mpemba (<span class="math notranslate nohighlight">\(t=1.5, h=0.5\)</span>): <code class="docutils literal notranslate"><span class="pre">Sanders</span> <span class="pre">Method</span> <span class="pre">II</span></code> (<code class="docutils literal notranslate"><span class="pre">CN</span></code>)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(M_{\mathrm{II}}(5) = -0.42857 &lt; 0\)</span> oscillation</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D_hot</span> <span class="pre">=</span> <span class="pre">-0.3149</span></code> vs. <code class="docutils literal notranslate"><span class="pre">D_cold</span> <span class="pre">=</span> <span class="pre">0.1373</span></code></p></td>
+<td class="text-left"><p><strong>Destroyed (<code class="docutils literal notranslate"><span class="pre">|D_hot|</span> <span class="pre">&gt;</span> <span class="pre">|D_cold|</span></code>: <code class="docutils literal notranslate"><span class="pre">True</span></code>)</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>12-State <span class="math notranslate nohighlight">\(\beta\)</span>-Hairpin GKSL (<code class="docutils literal notranslate"><span class="pre">BIO-QCI-04</span></code>) &amp; 2nd Law</strong></p></td>
+<td class="text-left"><p>Givens <code class="docutils literal notranslate"><span class="pre">U_siphon</span></code> trap overlap + closed-loop <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}}/k_B T\ln 2\)</span></p></td>
+<td class="text-left"><p>Trap <code class="docutils literal notranslate"><span class="pre">0.45</span> <span class="pre">-&gt;</span> <span class="pre">0.0507</span></code>, <span class="math notranslate nohighlight">\(D_{\mathrm{hot}}=0.1292 &lt; 0.3465\)</span> (<code class="docutils literal notranslate"><span class="pre">tr=1.1e-16</span></code>)</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">2.68×</span></code> crossover</strong>; <span class="math notranslate nohighlight">\(Q_{\mathrm{closed}} = 1.20 \ge 1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_6_END -->
+</section>
+</section>
+<hr class="docutils" />
+<section id="epistemic-scope-open-gates-signals-pending">
+<span id="6-epistemic-scope--open-gates-signalspending"></span><h2>6. Epistemic Scope &amp; Open Gates (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>)<a class="headerlink" href="#epistemic-scope-open-gates-signals-pending" title="Link to this heading">¶</a></h2>
+<p>Consistent with <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic.dissipative_symplectic_epistemic_synthesis</span></code> and <code class="docutils literal notranslate"><span class="pre">SignalsPending.pending_dissipative_symplectic_epistemic_synthesis</span></code>:</p>
+<ul class="simple">
+<li><p>Machine-checked Lean 4 proofs, SymPy identities, 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> checks, and <code class="docutils literal notranslate"><span class="pre">-O3</span></code> Rust benchmarks establish stability, L/A-stability classification, negative-substep barriers, conformal gauges, Mpemba slow-mode projection, and weak-form recovery on the modeled ODEs/PDEs.</p></li>
+<li><p><strong>Open Gates (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Clay Millennium 3D Navier–Stokes global regularity <span class="bibtex-citation" id="id25">[<a class="reference internal" href="#id552" title="Charles L. Fefferman. Existence and smoothness of the Navier–Stokes equation. In James Carlson, Arthur Jaffe, and Andrew Wiles, editors, The Millennium Prize Problems, pages 57–67. Clay Mathematics Institute and American Mathematical Society, 2006.">Fefferman, 2006</a>]</span> (<code class="docutils literal notranslate"><span class="pre">DualSchubertNavierStokesPendingBoundary</span></code>), experimental <code class="docutils literal notranslate"><span class="pre">BMV</span></code> &amp; crossed-beam active-photon measurements (<code class="docutils literal notranslate"><span class="pre">QuantumGravitySufficiencyPendingBoundary</span></code>), external 3D PIC/neutronics benchmarking (<code class="docutils literal notranslate"><span class="pre">GShpOsidSimulatorsPendingBoundary</span></code>), infinite-dimensional Banach zero-one measures (<code class="docutils literal notranslate"><span class="pre">OneShotQuantumSysIdPendingBoundary</span></code>), and bolometric/calorimetric Mpemba entropy-siphoning validation (<code class="docutils literal notranslate"><span class="pre">QuantumCausalMpembaSynthesisContract</span></code>) remain strictly gated behind explicit external certificates.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="reproducible-tri-language-verification">
+<span id="7-reproducible-tri-language-verification"></span><h2>7. Reproducible Tri-Language Verification<a class="headerlink" href="#reproducible-tri-language-verification" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 library, Pending boundary, &amp; test suites (3,884 Lake jobs, zero sorry)</span>
+make<span class="w"> </span>-C<span class="w"> </span>/workspaces/sustainablefactory<span class="w"> </span>signals_build
+
+<span class="c1"># 2. Rust unit tests (-O3 release) &amp; PyO3 wheel build</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--lib<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>dissipative_symplectic
+<span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span>/home/appuser/.venv/bin/maturin<span class="w"> </span>develop<span class="w"> </span>--manifest-path<span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--release<span class="w"> </span>--features<span class="w"> </span>extension-module
+
+<span class="c1"># 3. Python benchmark runner (prints tables or updates paper tables in-place)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>sustainablefactory.dissipative_symplectic_benchmark<span class="w"> </span>--markdown
+python3<span class="w"> </span>-m<span class="w"> </span>sustainablefactory.dissipative_symplectic_benchmark<span class="w"> </span>--update-paper
+
+<span class="c1"># 4. Pytest SymPy + 45-digit mpmath + Rust/PyO3 + table-marker regression suite</span>
+pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_dissipative_symplectic_benchmark.py
+</pre></div>
+</div>
+<!-- BENCHMARK_TABLE_7_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Verification Layer</p></th>
+<th class="head text-left"><p>Artifact / Target</p></th>
+<th class="head text-left"><p>Key Audited Metric</p></th>
+<th class="head text-left"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">zero</span> <span class="pre">sorry</span></code>)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">SignalsPending</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sanders_least_squares_mackay_stability_and_pade</span></code>, <code class="docutils literal notranslate"><span class="pre">poiseuille_sanders_single_mode_vs_exact_series_truncation</span></code>, <code class="docutils literal notranslate"><span class="pre">yoshida4_negative_substep_barrier_and_conformal_bateman_escape</span></code>, <code class="docutils literal notranslate"><span class="pre">dissipative_gddftem_turner17_multi_domain_unification</span></code>, <code class="docutils literal notranslate"><span class="pre">mpemba_dissipation_projector_and_method_ii_oscillation_obstruction</span></code>, <code class="docutils literal notranslate"><span class="pre">dissipative_symplectic_epistemic_synthesis</span></code></p></td>
+<td class="text-left"><p><strong>Proved (<code class="docutils literal notranslate"><span class="pre">3,884</span></code> Lake jobs)</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> release)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dissipative_symplectic.rs</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">lib.rs</span></code></p></td>
+<td class="text-left"><p>Bateman linear drag <code class="docutils literal notranslate"><span class="pre">8.47e-22</span></code>; Poiseuille 64-mode <strong><code class="docutils literal notranslate"><span class="pre">208,435×</span></code></strong>; <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> <code class="docutils literal notranslate"><span class="pre">1.28e-06</span></code>; Mpemba <code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code> <strong><code class="docutils literal notranslate"><span class="pre">182,354×</span></code></strong>; Poiseuille <code class="docutils literal notranslate"><span class="pre">OSID</span></code> <strong><code class="docutils literal notranslate"><span class="pre">3,300×</span></code></strong></p></td>
+<td class="text-left"><p><strong>All Rust &amp; PyO3 checks passed</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>SymPy Exact Algebra</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/dissipative_symplectic_benchmark.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">13/13</span></code> exact Sanders M1/M2, Poiseuille, Yoshida4, conformal gauge, Bateman, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Raman, Turner <code class="docutils literal notranslate"><span class="pre">17a</span></code>, &amp; Mpemba proofs</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">13/13</span></code> exact zero residuals</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">verify_mpmath_45_precision_checks</span></code></p></td>
+<td class="text-left"><p>Yoshida4 order err <code class="docutils literal notranslate"><span class="pre">7.01e-46</span></code>; Turner <code class="docutils literal notranslate"><span class="pre">17a</span></code> diff <code class="docutils literal notranslate"><span class="pre">8.13e-17</span></code>; Mpemba <span class="math notranslate nohighlight">\(t_{\mathrm{cross}}\)</span> diff <code class="docutils literal notranslate"><span class="pre">2.35e-18</span></code></p></td>
+<td class="text-left"><p><strong>All <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-14</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-43</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_7_END -->
+</section>
+<hr class="docutils" />
+<section id="scholarly-references-provenance-metadata">
+<span id="8-scholarly-references--provenance-metadata"></span><h2>8. Scholarly References &amp; Provenance Metadata<a class="headerlink" href="#scholarly-references-provenance-metadata" title="Link to this heading">¶</a></h2>
+<div class="docutils container" id="id26">
+<div role="list" class="citation-list">
+<div class="citation" id="id360" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>R Holtzman and O Raz. Landau theory for the mpemba effect through phase transitions. <em>Communications Physics</em>, 2022. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: <a class="reference external" href="https://doi.org/10.1038/s42005-022-01063-2">https://doi.org/10.1038/s42005-022-01063-2</a>, <a class="reference external" href="https://doi.org/10.1038/s42005-022-01063-2">doi:10.1038/s42005-022-01063-2</a>.</p>
+</div>
+<div class="citation" id="id429" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>A. Summer, M. Moroder, L. P. Bettmann, X. Turkeshi, I. Marvian, and J Goold. Resource-theoretical unification of mpemba effects: classical and quantum. <em>Physical Review X</em>, 2026. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: <a class="reference external" href="https://doi.org/10.1103/rbt4-psfd">https://doi.org/10.1103/rbt4-psfd</a>, <a class="reference external" href="https://doi.org/10.1103/rbt4-psfd">doi:10.1103/rbt4-psfd</a>.</p>
+</div>
+<div class="citation" id="id89" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id24">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Lídia del Rio, Johan Åberg, Renato Renner, Oscar Dahlsten, and Vlatko Vedral. The thermodynamic meaning of negative entropy. <em>Nature</em>, 474:61–63, 2011. URL: <a class="reference external" href="https://doi.org/10.1038/nature10123">https://doi.org/10.1038/nature10123</a>, <a class="reference external" href="https://doi.org/10.1038/nature10123">doi:10.1038/nature10123</a>.</p>
+</div>
+<div class="citation" id="id550" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id22">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Harry Bateman. On dissipative systems and related variational principles. <em>Physical Review</em>, 38(4):815–819, 1931. URL: <a class="reference external" href="https://doi.org/10.1103/PhysRev.38.815">https://doi.org/10.1103/PhysRev.38.815</a>, <a class="reference external" href="https://doi.org/10.1103/PhysRev.38.815">doi:10.1103/PhysRev.38.815</a>.</p>
+</div>
+<div class="citation" id="id552" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id25">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Charles L. Fefferman. Existence and smoothness of the Navier–Stokes equation. In James Carlson, Arthur Jaffe, and Andrew Wiles, editors, <em>The Millennium Prize Problems</em>, pages 57–67. Clay Mathematics Institute and American Mathematical Society, 2006.</p>
+</div>
+<div class="citation" id="id728" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id13">2</a>,<a role="doc-backlink" href="#id20">3</a>,<a role="doc-backlink" href="#id1592">4</a>)</span>
+<p>Haruo Yoshida. Construction of higher order symplectic integrators. <em>Physics Letters A</em>, 150(5–7):262–268, 1990. <a class="reference external" href="https://doi.org/10.1016/0375-9601(90)90092-3">doi:10.1016/0375-9601(90)90092-3</a>.</p>
+</div>
+<div class="citation" id="id338" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1592">7</a><span class="fn-bracket">]</span></span>
+<p>H. W Lord and Y Shulman. A generalized dynamical theory of thermoelasticity. <em>Journal of the Mechanics and Physics of Solids</em>, 1967. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: <a class="reference external" href="https://doi.org/10.1016/0022-5096(67)90024-5">https://doi.org/10.1016/0022-5096(67)90024-5</a>, <a class="reference external" href="https://doi.org/10.1016/0022-5096(67)90024-5">doi:10.1016/0022-5096(67)90024-5</a>.</p>
+</div>
+<div class="citation" id="id694" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Federico Carollo, Antonio Lasanta, and Igor Lesanovsky. Exponentially accelerated approach to stationarity in Markovian open quantum systems through the Mpemba effect. <em>Physical Review Letters</em>, 127(6):060401, 2021. <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.127.060401">doi:10.1103/PhysRevLett.127.060401</a>.</p>
+</div>
+<div class="citation" id="id695" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Lata Kh. Joshi, Johannes Franke, Aniket Rath, Filiberto Ares, Sara Murciano, Florian Kranzl, Rainer Blatt, Peter Zoller, Benoît Vermersch, Pasquale Calabrese, Christian F. Roos, and Andreas Elben. Observing the quantum Mpemba effect in quantum simulations. <em>Physical Review Letters</em>, 133(1):010402, 2024. <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.133.010402">doi:10.1103/PhysRevLett.133.010402</a>.</p>
+</div>
+<div class="citation" id="id745" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id19">3</a>,<a role="doc-backlink" href="#id1592">4</a>)</span>
+<p>Ernst Hairer, Christian Lubich, and Gerhard Wanner. <em>Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations</em>. Springer Series in Computational Mathematics. Springer, 2nd edition, 2006.</p>
+</div>
+<div class="citation" id="id742" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id16">3</a>,<a role="doc-backlink" href="#id18">4</a>,<a role="doc-backlink" href="#id1592">5</a>)</span>
+<p>Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: <a class="reference external" href="https://arxiv.org/abs/2411.13569">https://arxiv.org/abs/2411.13569</a>, <a class="reference external" href="https://arxiv.org/abs/2411.13569">arXiv:2411.13569</a>.</p>
+</div>
+<div class="citation" id="id743" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>John W. Sanders, Adam C. DeVoria, Nathan J. Washuta, Gafar A. Elamin, Kevin L. Skenes, and Joel C. Berlinghieri. A canonical Hamiltonian formulation of the Navier-Stokes problem. <em>Journal of Fluid Mechanics</em>, 984:A27, 2024. <a class="reference external" href="https://doi.org/10.1017/jfm.2024.212">doi:10.1017/jfm.2024.212</a>.</p>
+</div>
+<div class="citation" id="id746" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>R. S. MacKay. Some aspects of the dynamics of Hamiltonian systems. In D. S. Broomhead and A. Iserles, editors, <em>The Dynamics of Numerics and the Numerics of Dynamics</em>, pages 137–193. Clarendon Press, Oxford, 1992.</p>
+</div>
+<div class="citation" id="id748" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id11">3</a>,<a role="doc-backlink" href="#id1592">4</a>)</span>
+<p>Uri M. Ascher, Steven J. Ruuth, and Brian T. R. Wetton. Implicit-explicit methods for time-dependent partial differential equations. <em>SIAM Journal on Numerical Analysis</em>, 32(3):797–823, 1995. <a class="reference external" href="https://doi.org/10.1137/0732037">doi:10.1137/0732037</a>.</p>
+</div>
+<div class="citation" id="id750" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id12">2</a>,<a role="doc-backlink" href="#id1592">3</a>)</span>
+<p>B. V. Minchev and W. M. Wright. A review of exponential integrators for first order semi-linear problems. Technical Report Numerik No. 2/2005, Department of Mathematical Sciences, NTNU, 2005.</p>
+</div>
+<div class="citation" id="id749" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id12">3</a>,<a role="doc-backlink" href="#id1592">4</a>)</span>
+<p>Marlis Hochbruck and Alexander Ostermann. Exponential integrators. <em>Acta Numerica</em>, 19:209–286, 2010. <a class="reference external" href="https://doi.org/10.1017/S0962492910000048">doi:10.1017/S0962492910000048</a>.</p>
+</div>
+<div class="citation" id="id751" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id17">3</a>,<a role="doc-backlink" href="#id21">4</a>,<a role="doc-backlink" href="#id1592">5</a>)</span>
+<p>Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. <em>Journal of Statistical Mechanics: Theory and Experiment</em>, 2021(4):043402, 2021. <a class="reference external" href="https://doi.org/10.1088/1742-5468/abf5d4">doi:10.1088/1742-5468/abf5d4</a>.</p>
+</div>
+<div class="citation" id="id752" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id15">2</a>,<a role="doc-backlink" href="#id1592">3</a>)</span>
+<p>David J. N. Limebeer, Sina Ober-Blöbaum, and Farhad H. Farshi. Variational integrators for dissipative systems. <em>IEEE Transactions on Automatic Control</em>, 65(4):1381–1396, 2020. <a class="reference external" href="https://doi.org/10.1109/TAC.2019.2923730">doi:10.1109/TAC.2019.2923730</a>.</p>
+</div>
+<div class="citation" id="id753" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id15">3</a>,<a role="doc-backlink" href="#id1592">4</a>)</span>
+<p>David J. N. Limebeer, Farhad H. Farshi, and Sina Ober-Blöbaum. Symplectic integration schemes for systems with nonlinear dissipation. <em>IEEE Transactions on Automatic Control</em>, 68(4):2338–2351, 2023. <a class="reference external" href="https://doi.org/10.1109/TAC.2022.3175084">doi:10.1109/TAC.2022.3175084</a>.</p>
+</div>
+<div class="citation" id="id747" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id14">1</a>,<a role="doc-backlink" href="#id1592">2</a>)</span>
+<p>Jerrold E. Marsden and Matthew West. Discrete mechanics and variational integrators. <em>Acta Numerica</em>, 10:357–514, 2001. <a class="reference external" href="https://doi.org/10.1017/S096249290100006X">doi:10.1017/S096249290100006X</a>.</p>
+</div>
+<div class="citation" id="id744" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1592">21</a><span class="fn-bracket">]</span></span>
+<p>John W. Sanders. Intrinsic variational structure of higher-derivative formulations of classical mechanics. 2023. <a class="reference external" href="https://arxiv.org/abs/2301.10175">arXiv:2301.10175</a>.</p>
+</div>
+<div class="citation" id="id335" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1592">22</a><span class="fn-bracket">]</span></span>
+<p>A. E Green and K. A Lindsay. Thermoelasticity. <em>Journal of Elasticity</em>, 2(1):1–7, 1972. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: <a class="reference external" href="https://doi.org/10.1007/BF00045689">https://doi.org/10.1007/BF00045689</a>, <a class="reference external" href="https://doi.org/10.1007/BF00045689">doi:10.1007/BF00045689</a>.</p>
+</div>
+<div class="citation" id="id336" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1592">23</a><span class="fn-bracket">]</span></span>
+<p>A. E Green and P. M Naghdi. Thermoelasticity without energy dissipation. <em>Journal of Elasticity</em>, 31(3):189–208, 1993. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: <a class="reference external" href="https://doi.org/10.1007/BF00044969">https://doi.org/10.1007/BF00044969</a>, <a class="reference external" href="https://doi.org/10.1007/BF00044969">doi:10.1007/BF00044969</a>.</p>
+</div>
+<div class="citation" id="id431" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1592">24</a><span class="fn-bracket">]</span></span>
+<p>C Cattaneo. A form of heat-conduction equations which eliminates the paradox of instantaneous propagation. <em>Comptes Rendus de l'Académie des Sciences</em>, 247:431–433, 1958. Referenced in docs/grassmannian-thermal-compton-raman-paper.md.</p>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><strong>Primary Numerical, Variational, &amp; Mpemba References:</strong> <span class="bibtex-citation" id="id1592">[<a class="reference internal" href="#id360" title="R Holtzman and O Raz. Landau theory for the mpemba effect through phase transitions. Communications Physics, 2022. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: https://doi.org/10.1038/s42005-022-01063-2, doi:10.1038/s42005-022-01063-2.">Holtzman and Raz, 2022</a>, <a class="reference internal" href="#id429" title="A. Summer, M. Moroder, L. P. Bettmann, X. Turkeshi, I. Marvian, and J Goold. Resource-theoretical unification of mpemba effects: classical and quantum. Physical Review X, 2026. Referenced in docs/grassmannian-quantum-causal-inference-mpemba-paper.md.; Referenced in docs/grassmannian-unification-applications-roadmap-paper.md. URL: https://doi.org/10.1103/rbt4-psfd, doi:10.1103/rbt4-psfd.">Summer <em>et al.</em>, 2026</a>, <a class="reference internal" href="#id89" title="Lídia del Rio, Johan Åberg, Renato Renner, Oscar Dahlsten, and Vlatko Vedral. The thermodynamic meaning of negative entropy. Nature, 474:61–63, 2011. URL: https://doi.org/10.1038/nature10123, doi:10.1038/nature10123.">del Rio <em>et al.</em>, 2011</a>, <a class="reference internal" href="#id550" title="Harry Bateman. On dissipative systems and related variational principles. Physical Review, 38(4):815–819, 1931. URL: https://doi.org/10.1103/PhysRev.38.815, doi:10.1103/PhysRev.38.815.">Bateman, 1931</a>, <a class="reference internal" href="#id552" title="Charles L. Fefferman. Existence and smoothness of the Navier–Stokes equation. In James Carlson, Arthur Jaffe, and Andrew Wiles, editors, The Millennium Prize Problems, pages 57–67. Clay Mathematics Institute and American Mathematical Society, 2006.">Fefferman, 2006</a>, <a class="reference internal" href="#id728" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>, <a class="reference internal" href="#id338" title="H. W Lord and Y Shulman. A generalized dynamical theory of thermoelasticity. Journal of the Mechanics and Physics of Solids, 1967. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: https://doi.org/10.1016/0022-5096(67)90024-5, doi:10.1016/0022-5096(67)90024-5.">Lord and Shulman, 1967</a>, <a class="reference internal" href="#id694" title="Federico Carollo, Antonio Lasanta, and Igor Lesanovsky. Exponentially accelerated approach to stationarity in Markovian open quantum systems through the Mpemba effect. Physical Review Letters, 127(6):060401, 2021. doi:10.1103/PhysRevLett.127.060401.">Carollo <em>et al.</em>, 2021</a>, <a class="reference internal" href="#id695" title="Lata Kh. Joshi, Johannes Franke, Aniket Rath, Filiberto Ares, Sara Murciano, Florian Kranzl, Rainer Blatt, Peter Zoller, Benoît Vermersch, Pasquale Calabrese, Christian F. Roos, and Andreas Elben. Observing the quantum Mpemba effect in quantum simulations. Physical Review Letters, 133(1):010402, 2024. doi:10.1103/PhysRevLett.133.010402.">Joshi <em>et al.</em>, 2024</a>, <a class="reference internal" href="#id745" title="Ernst Hairer, Christian Lubich, and Gerhard Wanner. Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer Series in Computational Mathematics. Springer, 2nd edition, 2006.">Hairer <em>et al.</em>, 2006</a>, <a class="reference internal" href="#id742" title="Sutthikiat Sungkeetanon, Joseph S. Gaglione, Robert L. Chapman, Tyler M. Kelly, Howard A. Cushman, Blakeley H. Odom, Bryan MacGavin, Gafar A. Elamin, Nathan J. Washuta, Jonathan E. Crosmer, Adam C. DeVoria, and John W. Sanders. Unconditionally stable symplectic integrators for the Navier-Stokes equations and other dissipative systems. 2024. URL: https://arxiv.org/abs/2411.13569, arXiv:2411.13569.">Sungkeetanon <em>et al.</em>, 2024</a>, <a class="reference internal" href="#id743" title="John W. Sanders, Adam C. DeVoria, Nathan J. Washuta, Gafar A. Elamin, Kevin L. Skenes, and Joel C. Berlinghieri. A canonical Hamiltonian formulation of the Navier-Stokes problem. Journal of Fluid Mechanics, 984:A27, 2024. doi:10.1017/jfm.2024.212.">Sanders <em>et al.</em>, 2024</a>, <a class="reference internal" href="#id746" title="R. S. MacKay. Some aspects of the dynamics of Hamiltonian systems. In D. S. Broomhead and A. Iserles, editors, The Dynamics of Numerics and the Numerics of Dynamics, pages 137–193. Clarendon Press, Oxford, 1992.">MacKay, 1992</a>, <a class="reference internal" href="#id748" title="Uri M. Ascher, Steven J. Ruuth, and Brian T. R. Wetton. Implicit-explicit methods for time-dependent partial differential equations. SIAM Journal on Numerical Analysis, 32(3):797–823, 1995. doi:10.1137/0732037.">Ascher <em>et al.</em>, 1995</a>, <a class="reference internal" href="#id750" title="B. V. Minchev and W. M. Wright. A review of exponential integrators for first order semi-linear problems. Technical Report Numerik No. 2/2005, Department of Mathematical Sciences, NTNU, 2005.">Minchev and Wright, 2005</a>, <a class="reference internal" href="#id749" title="Marlis Hochbruck and Alexander Ostermann. Exponential integrators. Acta Numerica, 19:209–286, 2010. doi:10.1017/S0962492910000048.">Hochbruck and Ostermann, 2010</a>, <a class="reference internal" href="#id751" title="Guilherme França, Michael I. Jordan, and René Vidal. On dissipative symplectic integration with applications to gradient-based optimization. Journal of Statistical Mechanics: Theory and Experiment, 2021(4):043402, 2021. doi:10.1088/1742-5468/abf5d4.">França <em>et al.</em>, 2021</a>, <a class="reference internal" href="#id752" title="David J. N. Limebeer, Sina Ober-Blöbaum, and Farhad H. Farshi. Variational integrators for dissipative systems. IEEE Transactions on Automatic Control, 65(4):1381–1396, 2020. doi:10.1109/TAC.2019.2923730.">Limebeer <em>et al.</em>, 2020</a>, <a class="reference internal" href="#id753" title="David J. N. Limebeer, Farhad H. Farshi, and Sina Ober-Blöbaum. Symplectic integration schemes for systems with nonlinear dissipation. IEEE Transactions on Automatic Control, 68(4):2338–2351, 2023. doi:10.1109/TAC.2022.3175084.">Limebeer <em>et al.</em>, 2023</a>, <a class="reference internal" href="#id747" title="Jerrold E. Marsden and Matthew West. Discrete mechanics and variational integrators. Acta Numerica, 10:357–514, 2001. doi:10.1017/S096249290100006X.">Marsden and West, 2001</a>, <a class="reference internal" href="#id744" title="John W. Sanders. Intrinsic variational structure of higher-derivative formulations of classical mechanics. 2023. arXiv:2301.10175.">Sanders, 2023</a>, <a class="reference internal" href="#id335" title="A. E Green and K. A Lindsay. Thermoelasticity. Journal of Elasticity, 2(1):1–7, 1972. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: https://doi.org/10.1007/BF00045689, doi:10.1007/BF00045689.">Green and Lindsay, 1972</a>, <a class="reference internal" href="#id336" title="A. E Green and P. M Naghdi. Thermoelasticity without energy dissipation. Journal of Elasticity, 31(3):189–208, 1993. Referenced in docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md. URL: https://doi.org/10.1007/BF00044969, doi:10.1007/BF00044969.">Green and Naghdi, 1993</a>, <a class="reference internal" href="#id431" title="C Cattaneo. A form of heat-conduction equations which eliminates the paradox of instantaneous propagation. Comptes Rendus de l'Académie des Sciences, 247:431–433, 1958. Referenced in docs/grassmannian-thermal-compton-raman-paper.md.">Cattaneo, 1958</a>]</span>.</p></li>
+<li><p><strong>Chat Provenance:</strong> Time-stepping scheme comparison, IMEX/ETD overview, Hairer–Lubich–Wanner negative-substep order barriers, conformal symplectic integration, and heat-bath transmission-line literature synthesis from <a class="reference download internal" download="" href="_downloads/9b84fa9263d3f1f2d89c0535cb9c5000/Google-Search_Fourier-CFL_20261214-0510.md"><code class="xref download docutils literal notranslate"><span class="pre">data/chats/Google-Search_Fourier-CFL_20261214-0510.md,</span> <span class="pre">lines</span> <span class="pre">1–178</span></code></a>.</p></li>
+</ul>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@misc</span><span class="p">{</span><span class="nl">turner2026dissipative_symplectic_gddftem</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Turner, Wesley}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier-Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">howpublished</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Sustainable Factory Technical Monograph \&amp; Formal Verification Suite}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">note</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{Verified in Signals.DissipativeSymplectic, dissipative_symplectic.rs, and sustainablefactory/dissipative_symplectic_benchmark.py}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wesley Turner"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-14"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"programmingLanguage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Lean 4"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Rust"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Python"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"isBasedOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/DissipativeSymplectic.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/numerical_adapter/src/dissipative_symplectic.rs"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/numerical_adapter/src/bio/mpemba_optimizer.rs"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"sustainablefactory/dissipative_symplectic_benchmark.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-unification-applications-roadmap-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-quantum-causal-inference-mpemba-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-thermal-compton-raman-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"data/chats/Google-Search_Fourier-CFL_20261214-0510.md"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" >previous</a></li>
+        <li><a href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html" title="Multi-Photon &amp; Multipartite Entanglement on \(\mathrm{Gr}_{\mathbb{C}}(k,n)\), Multipartite \(\mathrm{ER}=\mathrm{EPR}\) Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

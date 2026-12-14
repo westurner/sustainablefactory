@@ -6,7 +6,7 @@
 //!    soliton webs, KdV 2-solitons, and Y-junctions (`PDESolver.lean`, `KP2Nonlinear.lean`).
 //! 2. Baker–Akhiezer `B₂`/`B₃` Lax pair verifier (`LaxPair.lean`).
 //! 3. AKNS focusing NLS bright soliton & defocusing GPE dark soliton verifiers (`AKNS.lean`).
-//! 4. 3-channel Plücker–Madelung & 6-channel Dual-Schubert QFIM (`DualSchubertQFIM.lean`).
+//! 4. 3-channel Plücker–Madelung & 6-channel Dual-Schubert QFIM (`SchubertQFIM.lean`).
 //! 5. Order-1/2/3 Carleman–Weierstrass Euler products & `det₂` anomaly (`CarlemanWeierstrass.lean`).
 //! 6. Shifted-Gaussian `L¹(ℝ)` Weil quadratic form & off-line negative witness (`WeilGaussianL1.lean`).
 //! 7. Segal–Wilson `Gr(2,4)` Fredholm determinant vs. Schur `τ_U / p₂₃` (`SegalWilsonGr24.lean`)
@@ -742,7 +742,7 @@ pub fn evaluate_akns_solitons(amp: f64, x: f64, t: f64) -> AknsSolitonAudit {
     }
 }
 
-/// 3-channel Plücker–Madelung & 6-channel Dual-Schubert QFIM evaluation (`DualSchubertQFIM.lean`).
+/// 3-channel Plücker–Madelung & 6-channel Dual-Schubert QFIM evaluation (`SchubertQFIM.lean`).
 #[derive(Debug, Clone, Copy)]
 pub struct DualSchubertQfimAudit {
     pub fq_forward: f64,
@@ -865,7 +865,7 @@ pub fn evaluate_dual_schubert_qfim(
     }
 }
 
-/// Numerical verification of `DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law`:
+/// Numerical verification of `SchubertQFIM.sharoglazova_klaers_evanescent_speed_law`:
 /// for the coupled-waveguide stationary evanescent state `Ψ(x) = e^{-κ̄ x} (cosh(δκ x), sinh(δκ x))`,
 /// checks Channel 1 (Bohmian phase speed `= 0`), Channel 2 (scalar osmotic speed²),
 /// Channel 3 (projective Fubini–Study / QFIM speed² `= (ℏ/m)² δκ² / cosh²(2 δκ x) > 0`),

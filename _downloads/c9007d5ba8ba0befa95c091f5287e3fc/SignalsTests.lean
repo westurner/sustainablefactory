@@ -9304,17 +9304,17 @@ example (x : ℝ) :
     let km : ℝ := Real.sqrt 8
     let δκ : ℝ := (km - kp) / 2
     let r : ℝ := Real.sqrt (Real.cosh (2 * δκ * x))
-    let p : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let p : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((Real.cosh (δκ * x) / r : ℝ) : ℂ)
       else if i = 1 then ((Real.sinh (δκ * x) / r : ℝ) : ℂ)
       else 0)
-    let dp : Signals.SatoGrassmannian.DualSchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
+    let dp : Signals.SatoGrassmannian.SchubertQFIM.Plucker6 := WithLp.toLp 2 (fun i : Fin 6 =>
       if i = 0 then ((-(δκ * Real.sinh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
       else if i = 1 then (((δκ * Real.cosh (δκ * x)) / (r * Real.cosh (2 * δκ * x)) : ℝ) : ℂ)
       else 0)
-    Signals.SatoGrassmannian.DualSchubertQFIM.fubiniStudy p dp =
+    Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy p dp =
       δκ ^ 2 / Real.cosh (2 * δκ * x) ^ 2 := by
-  have h := Signals.SatoGrassmannian.DualSchubertQFIM.sharoglazova_klaers_evanescent_speed_law
+  have h := Signals.SatoGrassmannian.SchubertQFIM.sharoglazova_klaers_evanescent_speed_law
     (ℏ := 1) (m := 1) (E_abs := 5 / 2) (J₀ := 3 / 2)
     (κ_plus := Real.sqrt 2) (κ_minus := Real.sqrt 8)
     (by norm_num) (by norm_num)
@@ -9409,7 +9409,7 @@ example (Z : Signals.NavierStokes.PluckerFrame.Stiefel4x2)
         Signals.NavierStokes.PluckerFrame.pluckerMinor Z 0 2) =
       Signals.NavierStokes.PluckerFrame.pluckerMinor Z 2 3 /
         Signals.NavierStokes.PluckerFrame.pluckerMinor Z 0 1 ∧
-    Signals.SatoGrassmannian.DualSchubertQFIM.qfim
+    Signals.SatoGrassmannian.SchubertQFIM.qfim
       (Signals.NavierStokes.PluckerFrame.clebschSpinor θ φ₁ φ₂)
       (Signals.NavierStokes.PluckerFrame.clebschSpinorDeriv θ φ₁ φ₂ dθ dφ₁ dφ₂) =
       dθ ^ 2 + Real.sin θ ^ 2 * (dφ₁ - dφ₂) ^ 2 ∧
@@ -10849,5 +10849,201 @@ example :
   exact ⟨h.1, h.2.2.2.2.1⟩
 
 end WakefieldReactorTests
+
+section MultipartiteAndPenroseZeldovichQTests
+
+example (kBT_ln2 : ℝ) :
+    Signals.MultipartiteEntanglement.ckwThreeTangle 1 0 0 = 1 ∧
+      Signals.MultipartiteEntanglement.mermin3LocalBound <
+        Signals.MultipartiteEntanglement.mermin3GhzValue ∧
+      Signals.MultipartiteEntanglement.svetlichny3BiseparableBound <
+        Signals.MultipartiteEntanglement.svetlichny3GhzValue ∧
+      Signals.QuantumCausalInference.delRioConditionalLandauerHeat kBT_ln2 1 = -kBT_ln2 := by
+  have h1 := Signals.MultipartiteEntanglement.gjw_keying_trimodal_m1_m2_m3_and_entropy_siphoning_identities
+    1000 1000 4 kBT_ln2 (2 * kBT_ln2) (le_refl _)
+  have h2 := Signals.MultipartiteEntanglement.literature_check_figures_mpe08_through_mpe10_identities
+    1 2 kBT_ln2 1 0 (by norm_num) (by norm_num)
+  exact ⟨by unfold Signals.MultipartiteEntanglement.ckwThreeTangle; norm_num,
+    h2.1.1, h2.1.2, h1.2.2.1⟩
+
+example :
+    Signals.PenroseZeldovichQ.zeldovichInducedResistance (12 / 100) 50 2 45 < 0 ∧
+      Signals.PenroseZeldovichQ.designEngineeringQ (8 / 10) 0 < 0 ∧
+      Signals.PenroseZeldovichQ.kerrSingleSplitPenroseCeiling <
+        Signals.PenroseZeldovichQ.kerrExtremalPenroseCeiling := by
+  have h1 := Signals.PenroseZeldovichQ.penrose_zeldovich_q_factor_model_identities
+    (12 / 100) 50 (8 / 100) (2 / 10) (1 / 10) 2 45 (8 / 10) (8635 / 10000) 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by unfold Signals.PenroseZeldovichQ.zeldovichInducedResistance; norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  have h2 := Signals.PenroseZeldovichQ.penrose_zeldovich_load_matching_and_literature_cf_identities
+    (12 / 100) (-(24 / 100)) 4 300 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h1.1, h1.2.2.2.1, h2.1.2.1⟩
+
+end MultipartiteAndPenroseZeldovichQTests
+
+section GShpOsid3p1dCollapseTests
+
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.rk4Grid3p1dEvals 80 17 =
+        4 * Signals.QuantumGravity.GShpOsidCollapse.sympGrid3p1dEvals 80 17 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 ∧
+      0 < Signals.QuantumGravity.GShpOsidCollapse.bssnExpLapseStep 1 5 2 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bssnExplicitLinStep 1 5 2 ≤ 0 := by
+  have hCmp := Signals.QuantumGravity.GShpOsidCollapse.gShp_3p1d_complexity_and_yoshida_advantage
+    400 17 10 25 (by norm_num) (by norm_num) (by norm_num) 10 1 1 0
+    (by norm_num) (by norm_num) (le_refl _)
+  have hCmp80 := Signals.QuantumGravity.GShpOsidCollapse.gShp_3p1d_complexity_and_yoshida_advantage
+    80 17 10 25 (by norm_num) (by norm_num) (by norm_num) 10 1 1 0
+    (by norm_num) (by norm_num) (le_refl _)
+  have hBssn := Signals.QuantumGravity.GShpOsidCollapse.bssn_exponential_slicing_positivity_and_agreement
+    (alpha := 1) (dt := 5) (kTr := 2) (alpha0 := 1) (thetaT := 0) (by norm_num)
+  exact ⟨hCmp80.1, hCmp.2.2.2.1, hBssn.1, hBssn.2.1 (by norm_num)⟩
+
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual (-1) 1 1 0 1 = 0 := by
+  unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual
+  norm_num
+
+example :
+    Signals.QuantumGravity.GShpOsidCollapse.bsplineTau 2 5 0 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTau 2 5 5 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTauDeriv 2 5 0 = 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.bsplineTauDeriv 2 5 5 = 0 := by
+  have h := Signals.QuantumGravity.GShpOsidCollapse.bsplineTau_boundary_vanish (m := 2) (T := 5)
+    (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+example (t x y z : ℝ) :
+    3 * 80 * 4 < Signals.QuantumGravity.GShpOsidCollapse.rk4Grid3p1dEvals 80 17 ∧
+      3 * 1200 < Signals.QuantumGravity.GShpOsidCollapse.sympGrid3p1dEvals 80 17 := by
+  have hSplat := Signals.QuantumGravity.GShpOsidCollapse.normedSplat3d_triaxial_bssn_bohm_and_pruning_identities
+    (alphaG := 1.25) (a0 := 0.25) (gammaNl := 0.35) (wTheta := 1) (mBoson := 1) (hbar := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    t x y z 80 17 1200 3 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hSplat.2.2.2.2.2.2.2.2.2, lt_of_le_of_lt hSplat.2.2.2.2.2.2.2.1 hSplat.2.2.2.2.2.2.2.2.1⟩
+
+end GShpOsid3p1dCollapseTests
+
+section SatoNavierStokesYoshidaTests
+
+example :
+    0 < Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.25 8 0.05 ∧
+      Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.25 8 0.05 ≤ 1 ∧
+      1 < |Signals.SatoNavierStokesYoshida.explicitViscousFactor 0.8 8 0.05| ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 ∧
+      20 < Signals.SatoNavierStokesYoshida.rk4Grid2DEvals 400 64 := by
+  have hLt : 20 < Signals.SatoNavierStokesYoshida.rk4Grid2DEvals 400 64 := by
+    unfold Signals.SatoNavierStokesYoshida.rk4Grid2DEvals
+    norm_num
+  have h1 := Signals.SatoNavierStokesYoshida.sato_ns_yoshida4_and_bateman_cfl_escape
+    (nu := 0.25) (k := 8) (dt := 0.05) (by norm_num) (by norm_num) 400 64 20 (by norm_num) hLt
+  have h2 := Signals.SatoNavierStokesYoshida.sato_ns_yoshida4_and_bateman_cfl_escape
+    (nu := 0.8) (k := 8) (dt := 0.05) (by norm_num) (by norm_num) 400 64 20 (by norm_num) hLt
+  exact ⟨h1.1.1, h1.1.2, h2.2.1 (by norm_num), h1.2.2.1, h1.2.2.2.2⟩
+
+example (c alpha : Fin 3 → ℝ) (hc : ∀ i ∈ (Finset.univ : Finset (Fin 3)), 0 < c i) (nu x t : ℝ) :
+    0 < Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu x t ∧
+      deriv (fun s => Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu x s) t =
+        nu * iteratedDeriv 2
+          (fun u => Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu u t) x :=
+  Signals.SatoNavierStokesYoshida.coleHopf_plabic_sato_burgers_shock_equivalence
+    Finset.univ Finset.univ_nonempty c alpha hc nu x t
+
+example (q : ℂ) (theta psi_xy : ℝ) :
+    Complex.normSq (q * Complex.exp ((theta : ℂ) * Complex.I)) = Complex.normSq q ∧
+      psi_xy + (-psi_xy) = 0 := by
+  have h := Signals.SatoNavierStokesYoshida.akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness
+    q theta 1 0 1 0 1 1 0 (-1) (-1) 0 1 0 1 (by
+      unfold Signals.QuantumCausalInference.osidRecovery2x3GramDet; norm_num)
+    (by unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual; norm_num)
+    (by unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual; norm_num)
+    psi_xy psi_xy rfl
+  exact ⟨h.1, h.2.1⟩
+
+example (x y z : ℝ) :
+    let G := fun a b c s =>
+      Signals.SatoNavierStokesYoshida.splat3dViscousKernel 1 0.38 0.08 a b c s (by norm_num)
+    let vx := fun a b c => deriv (fun b' => G a b' c 0.1) b
+    let vy := fun a b c => -deriv (fun a' => G a' b c 0.1) a
+    deriv (fun s => G x y z s) 0.1 =
+      0.08 * (iteratedDeriv 2 (fun a => G a y z 0.1) x +
+        iteratedDeriv 2 (fun b => G x b z 0.1) y +
+        iteratedDeriv 2 (fun c => G x y c 0.1) z) ∧
+      deriv (fun a => vx a y z) x + deriv (fun b => vy x b z) y = 0 :=
+  Signals.SatoNavierStokesYoshida.normedSplat3d_viscous_heat_and_curl_divergence_free
+    (w := 1) (sigma0 := 0.38) (nu := 0.08) (t := 0.1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) x y z
+
+end SatoNavierStokesYoshidaTests
+
+section DissipativeSymplecticTests
+
+example :
+    0 < Signals.DissipativeSymplectic.sandersMethodIFactor 3 ∧
+      Signals.DissipativeSymplectic.sandersMethodIFactor 3 <
+        Signals.DissipativeSymplectic.implicitEulerFactor 3 ∧
+      |Signals.DissipativeSymplectic.sandersMethodIIFactor 3| < 1 ∧
+      Signals.DissipativeSymplectic.sandersMethodIIFactor 3 < 0 ∧
+      Real.exp (-3) < Signals.DissipativeSymplectic.sandersMethodIFactor 3 := by
+  have h := Signals.DissipativeSymplectic.sanders_least_squares_mackay_stability_and_pade
+    (lam := 1) (x := 3) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, (h.2.2.2.2.2.1 (by norm_num)).1, h.2.2.2.2.2.2⟩
+
+example (gamma : ℝ) :
+    Signals.DissipativeSymplectic.sandersPoiseuilleMethodIStep (gamma / 2) gamma 0.5 = gamma / 2 ∧
+      Signals.DissipativeSymplectic.sandersPoiseuilleMethodIIStep (gamma / 2) gamma 0.5 = gamma / 2 := by
+  have h := Signals.DissipativeSymplectic.poiseuille_sanders_single_mode_vs_exact_series_truncation
+    (gamma := gamma) (h := 0.5) (lam0 := (Real.pi / 2) ^ 2) (t := 0.1)
+    (by norm_num) (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num))) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.1⟩
+
+example (q : ℂ) (theta : ℝ) :
+    Signals.DissipativeSymplectic.yoshida4W0 < -1 ∧
+      1 < Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.08 8
+        (Signals.DissipativeSymplectic.yoshida4W0 * 0.05) ∧
+      Complex.normSq (((Real.exp (-(0.2 * 0.05)) : ℝ) : ℂ) *
+        (q * Complex.exp ((theta : ℂ) * Complex.I))) =
+        Real.exp (-2 * 0.2 * 0.05) * Complex.normSq q := by
+  have h := Signals.DissipativeSymplectic.yoshida4_negative_substep_barrier_and_conformal_bateman_escape
+    (nu := 0.08) (k := 8) (dt := 0.05) (gamma := 0.2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) q theta
+  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+example (ψ ψt : ℂ) :
+    0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor 0.5 0.1 ∧
+      Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1 = 1 ∧
+      2 * (starRingEnd ℂ ψ * (((-Complex.I) / (1 : ℂ)) *
+        (Signals.NavierStokes.PluckerFrame.batemanDoubledViscousMatrix 1 1 0.05 2 0 0 * ψ))).re ≤ 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 := by
+  have h := Signals.DissipativeSymplectic.dissipative_gddftem_turner17_multi_domain_unification
+    (tau0 := 1) (betaM_sq := 0) (epsT := 0.5) (cE_sq := 0.6) (vA_sq := 0.6) (c_sq := 1)
+    (xi := 0.5) (alpha_qg := 0.5) (c2 := 0.1) (dt := 0.05) (kTr := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) 1 0.05 2 (by norm_num) (by norm_num) ψ ψt
+    400 (by norm_num)
+    1 0 0 0 1 0 0.15 0.15 1.5 1.5 0.3 1.5 0
+    (by unfold Signals.QuantumCausalInference.osidRecovery2x3GramDet; norm_num)
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
+
+example (x0 x1 : ℝ) :
+    Signals.QuantumCausalInference.mpembaProjectedSlowOverlap (4 / 5) (3 / 5) x0 x1 = 0 ∧
+      Signals.DissipativeSymplectic.sandersMethodIIFactor (10 * 0.5) < 0 ∧
+      Signals.DissipativeSymplectic.sandersMethodIFactor (10 * 0.5) <
+        |Signals.DissipativeSymplectic.sandersMethodIIFactor (10 * 0.5)| ∧
+      1 ≤ Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat 1 0.99 0.2 := by
+  have h := Signals.DissipativeSymplectic.mpemba_dissipation_projector_and_method_ii_oscillation_obstruction
+    (c := 4 / 5) (s := 3 / 5) (x0 := x0) (x1 := x1)
+    (lamSlow := 1) (lamFast := 10) (h := 0.5)
+    (gammaTrap := 0.08) (gammaFold := 3) (dt := 0.02) (kBT_ln2 := 1) (F := 0.99) (qOver := 0.2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1.2, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+end DissipativeSymplecticTests
 
 end SignalsTests

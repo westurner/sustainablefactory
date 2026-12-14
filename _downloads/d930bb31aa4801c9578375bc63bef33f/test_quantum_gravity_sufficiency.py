@@ -10,6 +10,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
     run_pyo3_and_mpmath_qg_eng3_eng4_audit,
     run_pyo3_and_mpmath_qg_eng5_audit,
     run_pyo3_and_mpmath_qg_eng5_collapse_and_data_ingestion,
+    run_pyo3_and_mpmath_qg_eng7_to_eng13_audit,
     run_pyo3_and_mpmath_qg_sections_10_to_13_audit,
     run_pyo3_and_mpmath_qg_sufficiency_audit,
     verify_symbolic_quantum_gravity_sufficiency_identities,
@@ -18,7 +19,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 37
+    assert len(results) == 47
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -310,3 +311,65 @@ def test_qg_criteria_canonical_bijection_and_groups():
     assert len(CANONICAL_QG_CRITERIA_GROUPS["Group B"]) == 3
     assert len(CANONICAL_QG_CRITERIA_GROUPS["Group C"]) == 5
     assert len(CANONICAL_QG_CRITERIA_GROUPS["Group D"]) == 4
+
+
+def test_qg_eng7_to_eng13_open_gate_closure_audits():
+    rep = run_pyo3_and_mpmath_qg_eng7_to_eng13_audit()
+    e7, e8, e9 = rep["eng7"], rep["eng8"], rep["eng9"]
+    e10, e11, e12, e13 = rep["eng10"], rep["eng11"], rep["eng12"], rep["eng13"]
+
+    # QG-ENG-7
+    assert e7["frg_drift_8"] < e7["frg_drift_6"]
+    assert e7["os_cs_margin"] >= 0.0
+    assert e7["u4_cont"] < -0.05
+    assert e7["nonlocal_l3_err"] < 1e-6
+    assert e7["stelle_ghost_res"] == -1.0
+
+    # QG-ENG-8
+    assert e8["weyl_comm_err"] < 1e-15
+    assert e8["trace_inv_err"] < 1e-14
+    assert e8["dirac_reg_err_1e4"] < 1e-7
+    assert e8["krein_phys_norm_err"] < 1e-15
+
+    # QG-ENG-9
+    assert e9["two_loop_weak_shift"] > 1e11 * 3e-15
+    assert e9["two_loop_strong_shift"] <= 3e-15
+    assert e9["ppn_alpha1"] < 4e-5 and e9["ppn_alpha2"] < 2e-9
+    assert e9["nogo_splitting"] > 6e-15
+    assert e9["model17a_independent_of_17b"] is True
+
+    # QG-ENG-10
+    assert e10["k4_nongaussian_cov"] > 0.0
+    assert e10["otoc_tstar"] < e10["otoc_t0"]
+    assert e10["bi_match_err"] < 1e-14
+    assert e10["qes_peak_err"] < 1e-4
+    assert e10["hs_det_exp_ratio"] <= 1.0
+
+    # QG-ENG-11 (Live time-evolved 3+1D PDE + grid convergence + Aretakis + echoes + QFIM)
+    assert 0.0 < e11["bssn_kret_max"] < 100.0
+    assert 0.5 < e11["bssn_min_lapse"] <= 1.0
+    assert e11["bssn_hamiltonian_l2"] < e11["bssn_hamiltonian_l2_coarse_13"]
+    assert e11["bssn_hamiltonian_l2"] < 0.05
+    assert e11["wave_pde_l2_err_17"] < e11["wave_pde_l2_err_13"]
+    assert e11["wave_pde_l2_err_17"] < 0.01
+    assert e11["triaxial_energy_final"] < e11["triaxial_energy_initial"]
+    assert e11["live_3d_qfim_trace_max"] > 0.0
+    assert e11["live_3d_qfim_fs_err"] < 1e-13
+    assert e11["aretakis_d3_decay_ratio"] < 1e-2
+    assert e11["kerr_echo_delay"] > 30.0
+    assert e11["min_kahler_denom"] >= 1.0
+    assert e11["min_qfim_cushion"] >= 5.0
+
+    # QG-ENG-12
+    assert 1.0 < e12["alpha_g_chi2_1g"] < 2.0
+    assert e12["bmv_mass_gap_ratio"] > 4.0e7
+    assert 0.3 < e12["bmv_vis_threshold"] < 0.35
+    assert e12["bec_th_invariant_err"] < 1e-30
+    assert abs(e12["sbh_halving_ratio"] - 0.5) < 1e-15
+    assert e12["all_three_lab_gates_measured"] is False
+
+    # QG-ENG-13
+    assert (e13["proto_17a_legacy_score"], e13["proto_17a_group_c"], e13["proto_17a_group_d"]) == (5, 3, 0)
+    assert (e13["promoted_17a_legacy"], e13["promoted_17a_group_c"], e13["promoted_17a_group_d"]) == (10, 5, 4)
+    assert (e13["conditional_17b_group_a"], e13["conditional_17b_legacy"]) == (7, 9)
+    assert e13["bh_interior_gated_closed"] is False

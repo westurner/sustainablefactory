@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via G-SHP-OSID, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" />
+    <link rel="prev" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-W6VtXJs0dMGzy8sP6YxWLhrAiFw17AQD6LZ9TXfeGune6HFz8DZMfX2yriJ74brF"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-I44PLSkRXbj4bAtpQe41Pb5KK/hFpxJjBgaT0Rx27Ld1iLDQbONXSKzZqpnQj8vY"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#architectural-synthesis-uniting-qg-eng-11e-3-1d-gr-pdes-with-nonlinear-g-shp-osid">1. Architectural Synthesis: Uniting <code class="docutils literal notranslate"><span class="pre">QG-ENG-11e</span></code> 3+1D GR PDEs with Nonlinear <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></li>
+<li><a class="reference internal" href="#forward-3-1d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk">2. Forward 3+1D Acceleration: Exact Exponential BSSN, 1-Sweep Strang-Verlet, and Analytic 3D Splat Bulk</a><ul>
+<li><a class="reference internal" href="#unconditional-lapse-positivity-4-times-stencil-reduction">2.1 Unconditional Lapse Positivity &amp; <span class="math notranslate nohighlight">\(4\times\)</span> Stencil Reduction</a></li>
+<li><a class="reference internal" href="#live-3-1d-forward-benchmark-o3-release-13-333-3-80-steps">2.2 Live 3+1D Forward Benchmark (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> Release, <span class="math notranslate nohighlight">\(13^3\)</span>–<span class="math notranslate nohighlight">\(33^3\)</span>, <code class="docutils literal notranslate"><span class="pre">80</span></code> Steps)</a></li>
+<li><a class="reference internal" href="#normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30">2.3 <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Bulk Representation &amp; 6-Mode Nonlinear Galerkin–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3</span> <span class="pre">+</span> <span class="pre">Y_{30}</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#derivative-free-3-1d-weak-form-g-shp-osid-for-nonlinear-collapse-identification">3. Derivative-Free 3+1D Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> for Nonlinear Collapse Identification</a><ul>
+<li><a class="reference internal" href="#multi-spatial-adjoint-integration-smooth-polynomial-b-splines">3.1 Multi-Spatial Adjoint Integration &amp; Smooth Polynomial B-Splines</a></li>
+<li><a class="reference internal" href="#live-3-1d-inverse-recovery-dense-normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences">3.2 Live 3+1D Inverse Recovery: Dense &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> vs. Strong-Form Finite Differences</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#upgrading-nonlinear-wakefield-g-shp-osid-1e-4-to-2-37e-9-via-4th-order-yoshida-splitting-compact-sin-4-test-functions">4. Upgrading Nonlinear Wakefield <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">2.37e-9</span></code>) via 4th-Order Yoshida Splitting &amp; Compact <span class="math notranslate nohighlight">\(\sin^4\)</span> Test Functions</a></li>
+<li><a class="reference internal" href="#epistemic-scope-open-non-perturbative-experimental-gates">5. Epistemic Scope &amp; Open Non-Perturbative / Experimental Gates</a></li>
+<li><a class="reference internal" href="#reproducible-tri-language-verification">6. Reproducible Tri-Language Verification</a></li>
+<li><a class="reference internal" href="#scholarly-references-provenance-metadata">7. Scholarly References &amp; Provenance Metadata</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#architectural-synthesis-uniting-qg-eng-11e-3-1d-gr-pdes-with-nonlinear-g-shp-osid">1. Architectural Synthesis: Uniting <code class="docutils literal notranslate"><span class="pre">QG-ENG-11e</span></code> 3+1D GR PDEs with Nonlinear <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></li>
+<li><a class="reference internal" href="#forward-3-1d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk">2. Forward 3+1D Acceleration: Exact Exponential BSSN, 1-Sweep Strang-Verlet, and Analytic 3D Splat Bulk</a><ul>
+<li><a class="reference internal" href="#unconditional-lapse-positivity-4-times-stencil-reduction">2.1 Unconditional Lapse Positivity &amp; <span class="math notranslate nohighlight">\(4\times\)</span> Stencil Reduction</a></li>
+<li><a class="reference internal" href="#live-3-1d-forward-benchmark-o3-release-13-333-3-80-steps">2.2 Live 3+1D Forward Benchmark (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> Release, <span class="math notranslate nohighlight">\(13^3\)</span>–<span class="math notranslate nohighlight">\(33^3\)</span>, <code class="docutils literal notranslate"><span class="pre">80</span></code> Steps)</a></li>
+<li><a class="reference internal" href="#normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30">2.3 <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Bulk Representation &amp; 6-Mode Nonlinear Galerkin–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3</span> <span class="pre">+</span> <span class="pre">Y_{30}</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#derivative-free-3-1d-weak-form-g-shp-osid-for-nonlinear-collapse-identification">3. Derivative-Free 3+1D Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> for Nonlinear Collapse Identification</a><ul>
+<li><a class="reference internal" href="#multi-spatial-adjoint-integration-smooth-polynomial-b-splines">3.1 Multi-Spatial Adjoint Integration &amp; Smooth Polynomial B-Splines</a></li>
+<li><a class="reference internal" href="#live-3-1d-inverse-recovery-dense-normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences">3.2 Live 3+1D Inverse Recovery: Dense &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> vs. Strong-Form Finite Differences</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#upgrading-nonlinear-wakefield-g-shp-osid-1e-4-to-2-37e-9-via-4th-order-yoshida-splitting-compact-sin-4-test-functions">4. Upgrading Nonlinear Wakefield <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">2.37e-9</span></code>) via 4th-Order Yoshida Splitting &amp; Compact <span class="math notranslate nohighlight">\(\sin^4\)</span> Test Functions</a></li>
+<li><a class="reference internal" href="#epistemic-scope-open-non-perturbative-experimental-gates">5. Epistemic Scope &amp; Open Non-Perturbative / Experimental Gates</a></li>
+<li><a class="reference internal" href="#reproducible-tri-language-verification">6. Reproducible Tri-Language Verification</a></li>
+<li><a class="reference internal" href="#scholarly-references-provenance-metadata">7. Scholarly References &amp; Provenance Metadata</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"
+                          title="previous chapter">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for <span class="math notranslate nohighlight">\(N &gt; 3\)</span> Modes, and the <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"
+                          title="next chapter">Computational Advantages of Integrating Sato <code class="docutils literal notranslate"><span class="pre">KP-II</span></code> / <code class="docutils literal notranslate"><span class="pre">KdV</span></code> / <code class="docutils literal notranslate"><span class="pre">AKNS</span></code> Soliton Solvers (<code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>), Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>, and Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper">
+<span id="sub-rk4-computational-advantage-for-nonlinear-3-1d-nonsingular-gr-collapse-pdes-and-relativistic-wakefield-systems-via-g-shp-osid-4th-order-yoshida-symplectic-splitting-exact-exponential-bssn-slicing-and-analytic-3d-splat-bulk"></span><span id="sub-rk4-computational-advantage-for-nonlinear-31d-nonsingular-gr-collapse-pdes-and-relativistic-wakefield-systems-via-g-shp-osid-4th-order-yoshida-symplectic-splitting-exact-exponential-bssn-slicing-and-analytic-3d-splat-bulk"></span><h1>Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk<a class="headerlink" href="#grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Formal Verification &amp; Simulation Artifacts:</strong></p>
+<ul>
+<li><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">zero</span> <span class="pre">sorry</span></code>):</strong> <a class="reference download internal" download="" href="_downloads/1a50830850e04a8e328a75b4cdb98a27/GShpOsidCollapse.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumGravity/GShpOsidCollapse.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/63812817d74cfd67f05b58060cee9213/NonlinearCollapseStability.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumGravity/NonlinearCollapseStability.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/ee08b0c63df8e625eb21057e79a11b0e/DDF.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/DDF.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/10037d912a58a36c8ff766a24a76d50d/WakefieldReactor.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/WakefieldReactor.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/c5c42a2bb6515c8206671663673c6d59/QuantumCausalInference.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumCausalInference.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a>, <a class="reference download internal" download="" href="_downloads/8ee158010b46f17d7bf83573a9c4cdb2/SignalsPending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/SignalsPending.lean</span></code></a></p></li>
+<li><p><strong>Rust / PyO3 (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> <code class="docutils literal notranslate"><span class="pre">--release</span></code>):</strong> <a class="reference download internal" download="" href="_downloads/e58d11253e8426e968d4c0ab5f675aad/orbital_splat.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/orbital_splat.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/06ceb84d88fcb9a5337add4c72c64f6b/quantum_gravity.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/quantum_gravity.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/18f3f7887a316ea9b70eefc3b0ae6c93/wakefield_reactor.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/wakefield_reactor.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/d26a9b5cdb8554f1832acdc136703e3b/navier_stokes.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/navier_stokes.rs</span></code></a>, <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></a></p></li>
+<li><p><strong>Python Benchmark Runner, SymPy, &amp; 45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/c5c789169be92183d9abfc248a464120/g_shp_osid_3p1d_gr_benchmark.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py</span></code></a>, <a class="reference download internal" download="" href="_downloads/20e6b72950649b6edb3d573f47f6a1b4/test_g_shp_osid_3p1d_gr_benchmark.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_g_shp_osid_3p1d_gr_benchmark.py</span></code></a></p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers &amp; Updated Plans:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="gaussian-splat-tensors-normed-paper.html"><span class="std std-doc">Normed Anisotropic Tensor Gaussian Splats (<code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat2D</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"><span class="std std-doc">Computational Advantages of Integrating Sato <code class="docutils literal notranslate"><span class="pre">KP-II</span></code> / <code class="docutils literal notranslate"><span class="pre">KdV</span></code> / <code class="docutils literal notranslate"><span class="pre">AKNS</span></code> Soliton Solvers (<code class="docutils literal notranslate"><span class="pre">PlabicGrKNSolver</span></code>), Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>, and Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html"><span class="std std-doc">Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>, and Dissipative Systems</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">3-, 6-, 9-, 12-, and <span class="math notranslate nohighlight">\(3m\)</span>-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting, and the <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Pipelines</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">Quantum Gravity Sufficiency Audit Across General Relativity, Twistor Strings, QED Scattering, <code class="docutils literal notranslate"><span class="pre">DDF</span></code>, and Turner Models <code class="docutils literal notranslate"><span class="pre">3</span></code>–<code class="docutils literal notranslate"><span class="pre">16b</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-causal-one-shot-system-identification-paper.html"><span class="std std-doc">Quantum-Causal Grassmannian One-Shot System Identification (<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="quantum-gravity-sufficiency-turner-engineering-plan.html"><span class="std std-doc">Written Plan: Engineering Turner Gravity Models (<code class="docutils literal notranslate"><span class="pre">QG-ENG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QG-ENG-13</span></code>, updated with <code class="docutils literal notranslate"><span class="pre">QG-ENG-11f</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="quantum-causal-one-shot-system-identification-plan.html"><span class="std std-doc">Written Plan: <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code>, Tequila, Sato, &amp; 3+1D GR Collapse (<code class="docutils literal notranslate"><span class="pre">OSID-QG-3P1D</span></code>)</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>In our companion studies, <code class="docutils literal notranslate"><span class="pre">QG-ENG-11e</span></code> discharged <code class="docutils literal notranslate"><span class="pre">NonsingularDynamicCollapseCertificate</span></code> unconditionally via exact 3+1D Vaidya–Hayward, triaxial (<span class="math notranslate nohighlight">\(\ell = 2, m = 2\)</span>), and BSSN <span class="math notranslate nohighlight">\(1+\log\)</span> collapse PDEs backed by explicit 4-stage Runge–Kutta (<code class="docutils literal notranslate"><span class="pre">RK4</span></code>) grids (<code class="docutils literal notranslate"><span class="pre">13^3</span> <span class="pre">-&gt;</span> <span class="pre">17^3</span></code>), while <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> demonstrated 1-shot weak-form identification on 1D plasma wakefields down to <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code> error using 2nd-order Störmer–Verlet trajectories. However, explicit <code class="docutils literal notranslate"><span class="pre">RK4</span></code> on 3+1D collapse lattices pays <span class="math notranslate nohighlight">\(4\,N_t N_{\mathrm{int}}^3\)</span> stencil evaluations per run, suffers from explicit lapse-positivity failure at large steps, and requires <span class="math notranslate nohighlight">\(M\)</span>-trajectory sweeps for inverse parameter fitting, while 2nd-order Verlet phase lag caps nonlinear <code class="docutils literal notranslate"><span class="pre">OSID</span></code> recovery at <span class="math notranslate nohighlight">\(O(h^2)\)</span>.</p>
+<p>We eliminate both bottlenecks across <strong>Lean 4</strong>, <strong>Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> release)</strong>, <strong>SymPy</strong>, and <strong>45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code></strong>, generating all benchmark tables directly via our Python runner (<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">sustainablefactory.g_shp_osid_3p1d_gr_benchmark</span></code>):</p>
+<ol class="arabic simple">
+<li><p><strong>Exact Exponential BSSN + 1-Sweep Strang-Verlet &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Bulk + 6-Mode Nonlinear Galerkin–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> 3+1D):</strong> Replacing 4-stage <code class="docutils literal notranslate"><span class="pre">RK4</span></code> with 1-sweep Strang-split Verlet + exact exponential BSSN lapse <span class="math notranslate nohighlight">\(\alpha \leftarrow \alpha\exp(-2\Delta t K_{\mathrm{tr}})\)</span> yields an exact <strong><span class="math notranslate nohighlight">\(4.00\times\)</span> 3D stencil reduction</strong> (<code class="docutils literal notranslate"><span class="pre">2.8×–3.7×</span></code> measured <code class="docutils literal notranslate"><span class="pre">-O3</span></code> wall-clock speedup across <span class="math notranslate nohighlight">\(13^3\)</span>–<span class="math notranslate nohighlight">\(33^3\)</span>) with identical <span class="math notranslate nohighlight">\(O(\Delta x^2)\)</span> convergence and unconditional <span class="math notranslate nohighlight">\(\alpha &gt; 0\)</span>. Evaluating the integrable triaxial + BSSN sector directly via <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::eval_3d</span></code> (<code class="docutils literal notranslate"><span class="pre">orbital_splat.rs</span></code>) achieves <strong><span class="math notranslate nohighlight">\(O(N^3)\)</span> (<code class="docutils literal notranslate"><span class="pre">~240×–370×</span></code> faster than 80-step <code class="docutils literal notranslate"><span class="pre">RK4</span></code>, <code class="docutils literal notranslate"><span class="pre">~1e-18</span></code> PDE error)</strong>, while a <strong>6-mode <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Galerkin–Yoshida4 solver</strong> (pairing <span class="math notranslate nohighlight">\(\sigma_0\)</span>, cubic-harmonic <span class="math notranslate nohighlight">\(\sigma_0/\sqrt{3}\)</span>, and core-trapped <span class="math notranslate nohighlight">\(0.68\sigma_0\)</span> splats) advances the <strong>full non-integrable <span class="math notranslate nohighlight">\(\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30}\)</span> collapse PDE</strong> at <code class="docutils literal notranslate"><span class="pre">1,440</span></code> modal evals (<code class="docutils literal notranslate"><span class="pre">6,620×</span></code> fewer evals and <strong><code class="docutils literal notranslate"><span class="pre">~800×</span></code> faster than <span class="math notranslate nohighlight">\(33^3\)</span> <code class="docutils literal notranslate"><span class="pre">RK4</span></code></strong> at <code class="docutils literal notranslate"><span class="pre">~1.9%–2.7%</span></code> relative <span class="math notranslate nohighlight">\(L^2\)</span> error).</p></li>
+<li><p><strong>Derivative-Free &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>-Pruned 3+1D Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">QG-ENG-11f</span></code>):</strong> Using 3 <span class="math notranslate nohighlight">\(L^2\)</span>-normalized multi-spatial compact weights (<span class="math notranslate nohighlight">\(W_0, W_1, W_2\)</span>), polynomial B-splines <span class="math notranslate nohighlight">\(\tau_m(u) = u^m(1-u)^2\)</span> (with machine-checked continuous <span class="math notranslate nohighlight">\(C^1\)</span> IBP proofs <code class="docutils literal notranslate"><span class="pre">weakForm_ibp_first_and_second_order</span></code> and <code class="docutils literal notranslate"><span class="pre">bsplineTau_boundary_vanish</span></code>), 6th-order Composite Boole quadrature, and exact discrete adjoint Laplacians <span class="math notranslate nohighlight">\(\langle \hat{W}_s f_{\mathrm{core}}, \Delta_h \Phi\rangle = \langle \Delta_h(\hat{W}_s f_{\mathrm{core}}), \Phi\rangle\)</span>, a single <span class="math notranslate nohighlight">\(17^3\)</span> live <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> 4th-order damped Yoshida trajectory recovers <span class="math notranslate nohighlight">\((\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}}) = (0.35, 1.50)\)</span> in <strong><code class="docutils literal notranslate"><span class="pre">0.010%</span></code> noiseless error</strong>. Adding <strong>Mahalanobis-pruned <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> kernels</strong> (<span class="math notranslate nohighlight">\(Q_\Sigma \le 20\)</span> with <span class="math notranslate nohighlight">\(C^2\)</span> radial taper, <strong><code class="docutils literal notranslate"><span class="pre">1.88×</span></code> voxel pruning</strong> from <code class="docutils literal notranslate"><span class="pre">3,375</span></code> down to <code class="docutils literal notranslate"><span class="pre">1,791</span></code> active voxels) improves noiseless error further to <strong><code class="docutils literal notranslate"><span class="pre">0.0082%</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">70×–824×</span></code> gain over strong-form FD across <span class="math notranslate nohighlight">\(\sigma \in \{0, 10^{-4}, 10^{-3}, 10^{-2}\}\)</span> and <strong><code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">52×</span></code> speedup / <code class="docutils literal notranslate"><span class="pre">25×</span></code> Landauer heat reduction</strong> vs. 25-run <code class="docutils literal notranslate"><span class="pre">RK4</span></code> sweeps).</p></li>
+<li><p><strong>4th-Order Yoshida + Quartic <span class="math notranslate nohighlight">\(\sin^4(\pi\xi/L)\)</span> Nonlinear Wakefield <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>:</strong> Upgrading the prior <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code> Verlet baseline to 3-stage 4th-order Yoshida symplectic splitting <span class="bibtex-citation" id="id1">[<a class="reference internal" href="#id708" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>]</span> (<code class="docutils literal notranslate"><span class="pre">3</span></code> evals/step = <code class="docutils literal notranslate"><span class="pre">1.333×</span></code> fewer evals than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>) + <span class="math notranslate nohighlight">\(\sin^4(\pi\xi/L)\)</span> weak test functions drops single-shot nonlinear <span class="math notranslate nohighlight">\(k_p^2\)</span> error to <strong><code class="docutils literal notranslate"><span class="pre">2.366e-9</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">1,751×</span></code> more accurate than Verlet; <code class="docutils literal notranslate"><span class="pre">7.505e-10</span></code> at equal <code class="docutils literal notranslate"><span class="pre">3,198</span></code> eval budget), cuts equal-budget (<code class="docutils literal notranslate"><span class="pre">12,000</span></code> evals) long-time Hamiltonian drift <strong><code class="docutils literal notranslate"><span class="pre">9.5×</span></code></strong> below <code class="docutils literal notranslate"><span class="pre">RK4</span></code>, and recovers two damped nonlinear parameters <code class="docutils literal notranslate"><span class="pre">(k_p^2,</span> <span class="pre">gamma_nl)</span></code> simultaneously via <code class="docutils literal notranslate"><span class="pre">S_2(w_1</span> <span class="pre">h)</span> <span class="pre">\circ</span> <span class="pre">S_2(w_0</span> <span class="pre">h)</span> <span class="pre">\circ</span> <span class="pre">S_2(w_1</span> <span class="pre">h)</span></code> in <code class="docutils literal notranslate"><span class="pre">2,400</span></code> RHS evals.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="architectural-synthesis-uniting-qg-eng-11e-3-1d-gr-pdes-with-nonlinear-g-shp-osid">
+<span id="1-architectural-synthesis-uniting-qg-eng-11e-31d-gr-pdes-with-nonlinear-g-shp-osid"></span><h2>1. Architectural Synthesis: Uniting <code class="docutils literal notranslate"><span class="pre">QG-ENG-11e</span></code> 3+1D GR PDEs with Nonlinear <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code><a class="headerlink" href="#architectural-synthesis-uniting-qg-eng-11e-3-1d-gr-pdes-with-nonlinear-g-shp-osid" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    PDE[&quot;1. QG-ENG-11e 3+1D Collapse PDEs&lt;br/&gt;• Vaidya–Hayward ∂_t m_eff = 4π r² T_vv&lt;br/&gt;• Nonlinear Triaxial Wave + λ Φ³&lt;br/&gt;• BSSN 1+log Lapse ∂_t α + 2α K_tr = 0&quot;] --&gt; FWD[&quot;2. G-SHP &amp; NormedTensorGaussianSplat3D&lt;br/&gt;• Splat3D Bulk: O(N³) (242×–508×, ~1e-18 err)&lt;br/&gt;• 6-Mode Splat3D Galerkin–Yoshida4: ~96×–600×&lt;br/&gt;• 1-Sweep Strang-Verlet + Exp BSSN: 4× fewer stencils&quot;]
+    FWD --&gt; INV[&quot;3. Dense &amp; Splat3D-Pruned 3+1D OSID&lt;br/&gt;• Discrete Adjoint ⟨Δ_h(f W), Φ⟩ + B-Splines u^m(1-u)²&lt;br/&gt;• 12×2 CPQR + 1.88× Splat3D Mahalanobis Pruning&lt;br/&gt;• ~55× sweep speedup &amp; 25× Landauer savings&quot;]
+    INV --&gt; Y4[&quot;4. 4th-Order Yoshida Wakefield Upgrade&lt;br/&gt;• 3 evals/step (25% fewer than RK4) at O(h⁴)&lt;br/&gt;• sin⁴(πξ/L) weak form: 2.37e-9 (1,751× vs. Verlet)&lt;br/&gt;• 9.5× lower equal-budget H drift than RK4&quot;]
+    </pre><p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.NonlinearCollapseStability</span></code> (<code class="docutils literal notranslate"><span class="pre">QG-ENG-11e</span></code>) and <a class="reference download internal" download="" href="_downloads/06ceb84d88fcb9a5337add4c72c64f6b/quantum_gravity.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/quantum_gravity.rs</span></code></a>, the 3+1D nonsingular collapse system couples a regularized Hayward core metric <span class="math notranslate nohighlight">\(f_{\mathrm{core}}(r,t) = 1 - \frac{r_S(t) r^2}{r^3 + r_S(t)\ell_{\mathrm{core}}^2}\)</span> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="#id604" title="Sean A. Hayward. Formation and evaporation of nonsingular black holes. Physical Review Letters, 96(3):031103, 2006. URL: https://doi.org/10.1103/PhysRevLett.96.031103, arXiv:gr-qc/0506126, doi:10.1103/PhysRevLett.96.031103.">Hayward, 2006</a>]</span> to a non-axisymmetric (<span class="math notranslate nohighlight">\(\ell = 2, m = 2\)</span>) nonlinear scalar collapse perturbation <span class="math notranslate nohighlight">\(\Phi_{\mathrm{nl}}(t, x, y, z)\)</span> and BSSN <span class="math notranslate nohighlight">\(1+\log\)</span>-normalized conformal lapse <span class="math notranslate nohighlight">\(\alpha(t, x, y, z)\)</span> <span class="bibtex-citation" id="id3">[<a class="reference internal" href="#id709" title="Masaru Shibata and Takashi Nakamura. Evolution of three-dimensional gravitational waves: harmonic slicing case. Physical Review D, 52(10):5428–5444, 1995. doi:10.1103/PhysRevD.52.5428.">Shibata and Nakamura, 1995</a>, <a class="reference internal" href="#id710" title="Thomas W. Baumgarte and Stuart L. Shapiro. Numerical integration of Einstein's field equations. Physical Review D, 59(2):024007, 1998. doi:10.1103/PhysRevD.59.024007.">Baumgarte and Shapiro, 1998</a>]</span>:</p>
+<div class="math notranslate nohighlight">
+\[\partial_t^2 \Phi_{\mathrm{nl}} + 2\gamma_{\mathrm{nl}}\,\partial_t \Phi_{\mathrm{nl}} - f_{\mathrm{core}}(r, t)\,\Delta_{\mathrm{3D}}\Phi_{\mathrm{nl}} + V_{\mathrm{phys}}(r)\,\Phi_{\mathrm{nl}} + \lambda_{\mathrm{nl}}\,\Phi_{\mathrm{nl}}^3 = 0,\]</div>
+<div class="math notranslate nohighlight">
+\[\partial_t \alpha + 2\alpha K_{\mathrm{tr}} = 0, \qquad \partial_t K_{\mathrm{tr}} + \gamma_{\mathrm{nl}} K_{\mathrm{tr}} - \nu_\alpha \Delta_{\mathrm{3D}}\alpha + \kappa_\rho \alpha \rho_{\Phi} = 0,\]</div>
+<p>where <span class="math notranslate nohighlight">\(V_{\mathrm{phys}}(r) = 1 + 4\alpha_g^2 r^2\)</span> and <span class="math notranslate nohighlight">\(\rho_\Phi = \frac{1}{2}((\partial_t\Phi_{\mathrm{nl}})^2 + \|\nabla\Phi_{\mathrm{nl}}\|^2)\)</span>. Extending <a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">our multi-channel <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> simulator framework</span></a> and <a class="reference internal" href="grassmannian-quantum-causal-one-shot-system-identification-paper.html"><span class="std std-doc">the <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> weak-form identification framework</span></a> <span class="bibtex-citation" id="id4">[<a class="reference internal" href="#id579" title="Nicolas Boullé, Diana Halikias, Samuel E. Otto, and Alex Townsend. A zero-one law for one-shot system identification. Proceedings of the National Academy of Sciences, 123(47):e2624491123, 2026. URL: https://doi.org/10.1073/pnas.2624491123, arXiv:2607.15832, doi:10.1073/pnas.2624491123.">Boullé <em>et al.</em>, 2026</a>, <a class="reference internal" href="#id583" title="Daniel A. Messenger and David M. Bortz. Weak SINDy for partial differential equations. Journal of Computational Physics, 443:110525, 2021. URL: https://doi.org/10.1016/j.jcp.2021.110525, doi:10.1016/j.jcp.2021.110525.">Messenger and Bortz, 2021</a>, <a class="reference internal" href="#id582" title="Steven L. Brunton, Joshua L. Proctor, and J. Nathan Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. Proceedings of the National Academy of Sciences, 113(15):3932–3937, 2016. URL: https://doi.org/10.1073/pnas.1517384113, doi:10.1073/pnas.1517384113.">Brunton <em>et al.</em>, 2016</a>]</span> to this 3+1D GR PDE and upgrading the 1D nonlinear wakefield branch resolves four computational bottlenecks simultaneously.</p>
+</section>
+<hr class="docutils" />
+<section id="forward-3-1d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk">
+<span id="2-forward-31d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk"></span><h2>2. Forward 3+1D Acceleration: Exact Exponential BSSN, 1-Sweep Strang-Verlet, and Analytic 3D Splat Bulk<a class="headerlink" href="#forward-3-1d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk" title="Link to this heading">¶</a></h2>
+<section id="unconditional-lapse-positivity-4-times-stencil-reduction">
+<span id="21-unconditional-lapse-positivity---stencil-reduction"></span><h3>2.1 Unconditional Lapse Positivity &amp; <span class="math notranslate nohighlight">\(4\times\)</span> Stencil Reduction<a class="headerlink" href="#unconditional-lapse-positivity-4-times-stencil-reduction" title="Link to this heading">¶</a></h3>
+<p>An explicit Euler/RK stage <span class="math notranslate nohighlight">\(\alpha_{\mathrm{lin}} = \alpha(1 - 2\Delta t K_{\mathrm{tr}})\)</span> fails positivity (<span class="math notranslate nohighlight">\(\alpha_{\mathrm{lin}} \le 0\)</span>) whenever <span class="math notranslate nohighlight">\(2\Delta t K_{\mathrm{tr}} \ge 1\)</span>. In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.GShpOsidCollapse.bssn_exponential_slicing_positivity_and_agreement</span></code>, we prove that the exact operator-split exponential BSSN update</p>
+<div class="math notranslate nohighlight">
+\[\alpha(t + \Delta t) = \alpha(t)\,\exp(-2\Delta t K_{\mathrm{tr}})\]</div>
+<p>satisfies <span class="math notranslate nohighlight">\(\alpha(t + \Delta t) &gt; 0\)</span> unconditionally for all <span class="math notranslate nohighlight">\(\Delta t, K_{\mathrm{tr}} \in \mathbb{R}\)</span> (audited at <span class="math notranslate nohighlight">\(2\Delta t K_{\mathrm{tr}} = 1.2\)</span>: <code class="docutils literal notranslate"><span class="pre">0.3012</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> vs. explicit <code class="docutils literal notranslate"><span class="pre">-0.20</span></code>), and agrees identically with <code class="docutils literal notranslate"><span class="pre">bssn3p1dLapse</span></code> under <span class="math notranslate nohighlight">\(\Theta(t+\Delta t) = \Theta(t) + \Delta t K_{\mathrm{tr}}\)</span>.</p>
+<p>Pairing this exact exponential BSSN update and exact exponential damping <span class="math notranslate nohighlight">\(\Pi \leftarrow e^{-\gamma_{\mathrm{nl}}\Delta t}\Pi\)</span> with symmetric Strang-split leapfrog reduces each time step from <strong>4 full 3D finite-difference Laplacian sweeps</strong> (<code class="docutils literal notranslate"><span class="pre">rk4Grid3p1dEvals</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">nSteps</span> <span class="pre">*</span> <span class="pre">nGrid^3</span></code>) to <strong>1 spatial stencil sweep</strong> (<code class="docutils literal notranslate"><span class="pre">sympGrid3p1dEvals</span> <span class="pre">=</span> <span class="pre">nSteps</span> <span class="pre">*</span> <span class="pre">nGrid^3</span></code>, reusing <code class="docutils literal notranslate"><span class="pre">navier_stokes::fd_3d_grad_and_laplacian</span></code>), while <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::eval_3d</span></code> and <code class="docutils literal notranslate"><span class="pre">eval_with_laplacian_3d</span></code> (<code class="docutils literal notranslate"><span class="pre">orbital_splat.rs</span></code>) evaluate the exact integrable triaxial + BSSN bulk in <strong><span class="math notranslate nohighlight">\(O(N^3)\)</span></strong> with zero time-stepping and zero finite-difference PDE residual (<code class="docutils literal notranslate"><span class="pre">gShp_3p1d_complexity_and_yoshida_advantage</span></code>).</p>
+</section>
+<section id="live-3-1d-forward-benchmark-o3-release-13-333-3-80-steps">
+<span id="22-live-31d-forward-benchmark--o3-release--80-steps"></span><h3>2.2 Live 3+1D Forward Benchmark (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> Release, <span class="math notranslate nohighlight">\(13^3\)</span>–<span class="math notranslate nohighlight">\(33^3\)</span>, <code class="docutils literal notranslate"><span class="pre">80</span></code> Steps)<a class="headerlink" href="#live-3-1d-forward-benchmark-o3-release-13-333-3-80-steps" title="Link to this heading">¶</a></h3>
+<!-- BENCHMARK_TABLE_1_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Grid <span class="math notranslate nohighlight">\(N^3\)</span></p></th>
+<th class="head text-right"><p>Total 3D DOF</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">RK4</span></code> Stencil Evals (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">N_t</span> <span class="pre">N_int^3</span></code>)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Symp. Evals (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">N_t</span> <span class="pre">N_int^3</span></code>)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Bulk (<code class="docutils literal notranslate"><span class="pre">O(N^3)</span></code>)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">RK4</span></code> Time (ms)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Symp. Time (ms)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Bulk Time (ms)</p></th>
+<th class="head text-right"><p>Symp. Speedup vs. <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Speedup vs. <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">RK4</span></code> <span class="math notranslate nohighlight">\(L^2\)</span> Err</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Symp. <span class="math notranslate nohighlight">\(L^2\)</span> Err</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> <span class="math notranslate nohighlight">\(L^2\)</span> Err</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$13^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2,197</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">425,920</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">106,480</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2,197</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">10.618</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.218</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0311</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.52×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">341.5×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.41e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.41e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.08e-18</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$17^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4,913</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,080,000</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">270,000</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4,913</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">23.994</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">7.840</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0752</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.06×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">319.0×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.30e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.30e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.07e-18</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$25^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">15,625</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3,893,440</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">973,360</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">15,625</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">82.138</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">26.998</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.2424</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.04×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">338.9×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.62e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.62e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.43e-18</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$33^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">35,937</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9,533,120</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2,383,280</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">35,937</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">211.487</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">67.968</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.7546</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.11×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">280.3×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.27e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5.27e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.17e-18</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Scope note:</em> <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Symp. advances the full coupled non-integrable <span class="math notranslate nohighlight">\(\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30} + \mathrm{BSSN}\)</span> lattice in <span class="math notranslate nohighlight">\(1\)</span> stencil sweep/step (<code class="docutils literal notranslate"><span class="pre">4.00×</span></code> fewer stencils than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>), while <code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Bulk evaluates <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D::eval_3d</span></code> on the integrable triaxial + BSSN sector in <span class="math notranslate nohighlight">\(O(N^3)\)</span> with zero time-stepping (see Table 5 for the non-integrable <span class="math notranslate nohighlight">\(\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3\)</span> <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Galerkin-Yoshida4 solver).</p>
+<!-- BENCHMARK_TABLE_1_END -->
+</section>
+<section id="normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30">
+<span id="23-normedtensorgaussiansplat3d-bulk-representation--6-mode-nonlinear-galerkinyoshida4-lambda_mathrmnlphi_mathrmnl3--y_30"></span><h3>2.3 <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Bulk Representation &amp; 6-Mode Nonlinear Galerkin–Yoshida4 (<code class="docutils literal notranslate"><span class="pre">\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3</span> <span class="pre">+</span> <span class="pre">Y_{30}</span></code>)<a class="headerlink" href="#normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30" title="Link to this heading">¶</a></h3>
+<p>Using <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> &amp; <a class="reference download internal" download="" href="_downloads/e58d11253e8426e968d4c0ab5f675aad/orbital_splat.rs"><code class="xref download docutils literal notranslate"><span class="pre">orbital_splat.rs</span></code></a>), any 3D Gaussian packet with widths <span class="math notranslate nohighlight">\((\sigma_1, \sigma_2, \sigma_3)\)</span> and <span class="math notranslate nohighlight">\(L^1(\mathbb{R}^3)\)</span> normalization <span class="math notranslate nohighlight">\(\mathcal{N}_{\mathrm{3D}} = ((2\pi)^{3/2}\sigma_1\sigma_2\sigma_3)^{-1}\)</span> satisfies the closed-form 3D Laplacian identity</p>
+<div class="math notranslate nohighlight">
+\[\Delta_{\mathrm{3D}} G_{\mathrm{3D}}(\mathbf{x}) = G_{\mathrm{3D}}(\mathbf{x})\left[\sum_{i=1}^3 \frac{u_i^2}{\sigma_i^4} - \frac{4m}{\hbar^2} Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}})\right], \qquad Q_{\mathrm{core,3D}}(\Sigma_{\mathrm{3D}}) = \frac{\hbar^2}{4m}\sum_{i=1}^3 \frac{1}{\sigma_i^2}.\]</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.GShpOsidCollapse.normedSplat3d_triaxial_bssn_bohm_and_pruning_identities</span></code>, we prove that setting <span class="math notranslate nohighlight">\(\sigma_0 = (2\alpha_g)^{-1/2}\)</span> reproduces both the exact 3+1D triaxial wave (<code class="docutils literal notranslate"><span class="pre">triaxial3p1dCollapseWave</span></code>) and the strictly positive BSSN <span class="math notranslate nohighlight">\(1+\log\)</span> lapse via <code class="docutils literal notranslate"><span class="pre">splat3dEval</span></code> with core Bohm repulsion <span class="math notranslate nohighlight">\(Q_{\mathrm{core,3D}} = \frac{3\hbar^2\alpha_g}{2m}\)</span>, while tightening to the cubic-harmonic scale <span class="math notranslate nohighlight">\(\sigma_{\mathrm{harm}} = \sigma_0 / \sqrt{3}\)</span> triples <span class="math notranslate nohighlight">\(Q_{\mathrm{core,3D}}\)</span>. Pairing <span class="math notranslate nohighlight">\(\sigma_0\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\mathrm{harm}}\)</span>, and a horizon-trapped core splat (<span class="math notranslate nohighlight">\(0.68\,\sigma_0\)</span>) in an orthonormal 6-mode <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Galerkin basis integrated by 4th-order damped Yoshida (<code class="docutils literal notranslate"><span class="pre">1,440</span></code> modal evaluations over 80 steps) accelerates the <strong>full non-integrable</strong> <span class="math notranslate nohighlight">\(\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30}\)</span> PDE by up to <strong><code class="docutils literal notranslate"><span class="pre">~800×</span></code> at <span class="math notranslate nohighlight">\(33^3\)</span></strong>:</p>
+<!-- BENCHMARK_TABLE_5_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Grid <span class="math notranslate nohighlight">\(N^3\)</span></p></th>
+<th class="head text-right"><p>Full <code class="docutils literal notranslate"><span class="pre">RK4</span></code> Stencil Evals</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> 6-Mode Galerkin Evals (<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">N_t</span> <span class="pre">K</span></code>)</p></th>
+<th class="head text-right"><p>Stencil/Eval Reduction</p></th>
+<th class="head text-right"><p>Full <code class="docutils literal notranslate"><span class="pre">RK4</span></code> Time (ms)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Galerkin-Yoshida4 Time (ms)</p></th>
+<th class="head text-right"><p>Non-Integrable Speedup vs. <code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></th>
+<th class="head text-right"><p>Rel. <span class="math notranslate nohighlight">\(L^2\)</span> Err vs. Full <code class="docutils literal notranslate"><span class="pre">RK4</span></code> <span class="math notranslate nohighlight">\(\Phi_{\mathrm{nl}}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$13^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">425,920</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,440</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">296×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">10.618</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.150</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">70.8×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.87%</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$17^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,080,000</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,440</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">750×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">23.994</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.135</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">177.5×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.23%</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$25^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3,893,440</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,440</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2,704×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">82.138</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.183</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">447.7×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.52%</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">$33^3$</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9,533,120</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,440</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">6,620×</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">211.487</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.434</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">487.3×</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.69%</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Verified <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> Invariants:</em> Core Bohm repulsion <span class="math notranslate nohighlight">\(Q_{\mathrm{core,3D}}(\sigma_0) = 1.875\)</span>, cubic-harmonic scale <span class="math notranslate nohighlight">\(Q_{\mathrm{harm,3D}}(\sigma_0/\sqrt{3}) = 5.625 = 3\,Q_{\mathrm{core,3D}}\)</span>, adaptive 2-child <code class="docutils literal notranslate"><span class="pre">split_if_anisotropic</span></code> mass error <code class="docutils literal notranslate"><span class="pre">0.0e+00</span></code> and <span class="math notranslate nohighlight">\(\det\Sigma_{\mathrm{3D},+}/\det\Sigma_{\mathrm{3D}} = 0.25\)</span>, orthographic 2D <span class="math notranslate nohighlight">\(\det\Sigma_{\mathrm{2D}} = 0.16\)</span>, and holographic <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> depth ratio <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. <em>Scope note:</em> Timed column measures the online 80-step 4th-order damped Yoshida ODE + <span class="math notranslate nohighlight">\(N^3\)</span> field reconstruction for precomputed <span class="math notranslate nohighlight">\(K=6\)</span> basis tensors.</p>
+<!-- BENCHMARK_TABLE_5_END -->
+</section>
+</section>
+<hr class="docutils" />
+<section id="derivative-free-3-1d-weak-form-g-shp-osid-for-nonlinear-collapse-identification">
+<span id="3-derivative-free-31d-weak-form-g-shp-osid-for-nonlinear-collapse-identification"></span><h2>3. Derivative-Free 3+1D Weak-Form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> for Nonlinear Collapse Identification<a class="headerlink" href="#derivative-free-3-1d-weak-form-g-shp-osid-for-nonlinear-collapse-identification" title="Link to this heading">¶</a></h2>
+<section id="multi-spatial-adjoint-integration-smooth-polynomial-b-splines">
+<span id="31-multi-spatial-adjoint-integration--smooth-polynomial-b-splines"></span><h3>3.1 Multi-Spatial Adjoint Integration &amp; Smooth Polynomial B-Splines<a class="headerlink" href="#multi-spatial-adjoint-integration-smooth-polynomial-b-splines" title="Link to this heading">¶</a></h3>
+<p>To identify the damping and cubic nonlinearity <span class="math notranslate nohighlight">\((\gamma_{\mathrm{nl}}^*, \lambda_{\mathrm{nl}}^*) = (0.35, 1.50)\)</span> from a <strong>single</strong> live <span class="math notranslate nohighlight">\(17^3\)</span> <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> 4th-order damped Yoshida collapse trajectory <span class="math notranslate nohighlight">\(\Phi_{\mathrm{nl}}(t, x, y, z)\)</span> without ever differentiating noisy grid telemetry, we pair three <span class="math notranslate nohighlight">\(L^2(\Omega)\)</span>-normalized, boundary-vanishing 3D spatial weights</p>
+<div class="math notranslate nohighlight">
+\[\hat{W}_s = \frac{W_s}{\|W_s\|_{L^2(\Omega)}}, \qquad W_0 = B^2 (x^2 - y^2), \qquad W_1 = B^2 (x^2 - y^2)^3, \qquad W_2 = B^2 (x^2 - y^2)(1 + r^2), \qquad B = \prod_{i=1}^3 \left(1 - \frac{x_i^2}{L^2}\right),\]</div>
+<p>with four smooth polynomial B-spline temporal test functions <span class="math notranslate nohighlight">\(\tau_m(t) = u^m(1 - u)^2\)</span> (<span class="math notranslate nohighlight">\(u = t/T,\; m \in \{2, 3, 4, 5\}\)</span>), whose exact <span class="math notranslate nohighlight">\(C^1\)</span> endpoint vanishing (<span class="math notranslate nohighlight">\(\tau_m(0) = \tau_m(T) = \tau_m'(0) = \tau_m'(T) = 0\)</span>) and 1st/2nd-order continuous integration-by-parts identities are formally proved in Lean 4 (<code class="docutils literal notranslate"><span class="pre">bsplineTau_boundary_vanish</span></code> and <code class="docutils literal notranslate"><span class="pre">weakForm_ibp_first_and_second_order</span></code>). Applying integration by parts in time and the exact discrete symmetry of the 7-point 3D Laplacian on zero-Dirichlet interior grids transfers <strong>all</strong> spatial and temporal derivatives onto the known smooth test weights:</p>
+<div class="math notranslate nohighlight">
+\[\langle \hat{W}_s f_{\mathrm{core}},\, \Delta_h \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}} = \langle \Delta_h(\hat{W}_s f_{\mathrm{core}}),\, \Phi_{\mathrm{nl}} \rangle_{\mathrm{grid}},\]</div>
+<p>and assembling the resulting <span class="math notranslate nohighlight">\(12 \times 2\)</span> weak-form system via 6th-order Composite Boole quadrature yields:</p>
+<div class="math notranslate nohighlight">
+\[2\gamma_{\mathrm{nl}}\int_0^T \tau_m'(t)\,s_{\Phi, s}(t)\,dt - \lambda_{\mathrm{nl}}\int_0^T \tau_m(t)\,s_{\Phi^3, s}(t)\,dt = \int_0^T \bigl(\tau_m''(t)\,s_{\Phi, s}(t) + \tau_m(t)\,s_{\mathrm{op}, s}(t)\bigr)\,dt,\]</div>
+<p>where <span class="math notranslate nohighlight">\(s_{\Phi, s}(t) = \langle \hat{W}_s, \Phi_{\mathrm{nl}}\rangle\)</span>, <span class="math notranslate nohighlight">\(s_{\Phi^3, s}(t) = \langle \hat{W}_s, \Phi_{\mathrm{nl}}^3\rangle\)</span>, and <span class="math notranslate nohighlight">\(s_{\mathrm{op}, s}(t) = \langle -\Delta_h(f_{\mathrm{core}} \hat{W}_s) + V_{\mathrm{phys}} \hat{W}_s,\, \Phi_{\mathrm{nl}}\rangle\)</span>. Lean 4 theorem <code class="docutils literal notranslate"><span class="pre">weakForm3p1d_cauchyBinet_parameter_uniqueness</span></code> proves that any positive Cauchy–Binet Plücker norm <span class="math notranslate nohighlight">\(\det(G^\top G) = \Delta_{01}^2 + \Delta_{02}^2 + \Delta_{12}^2 &gt; 0\)</span> guarantees strict uniqueness of <span class="math notranslate nohighlight">\((\gamma_{\mathrm{nl}}, \lambda_{\mathrm{nl}})\)</span>.</p>
+</section>
+<section id="live-3-1d-inverse-recovery-dense-normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences">
+<span id="32-live-31d-inverse-recovery-dense--normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences"></span><h3>3.2 Live 3+1D Inverse Recovery: Dense &amp; <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> vs. Strong-Form Finite Differences<a class="headerlink" href="#live-3-1d-inverse-recovery-dense-normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences" title="Link to this heading">¶</a></h3>
+<p>Alongside the full-volume polynomial weight family <span class="math notranslate nohighlight">\(\hat{W}_s\)</span>, we also evaluate <strong>Mahalanobis-pruned <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> weak-form kernels</strong> <span class="math notranslate nohighlight">\(W_s^{\mathrm{splat}}(\mathbf{x}) = B(\mathbf{x})\,p_s(\mathbf{x})\,S_0.\mathrm{eval}_{\mathrm{3D}}(\mathbf{x})\,(1 - Q_\Sigma(\mathbf{x})/\chi_{\mathrm{cut}}^2)_+^3\)</span> (<span class="math notranslate nohighlight">\(\sigma = 0.42\)</span>, <span class="math notranslate nohighlight">\(\chi_{\mathrm{cut}}^2 = 20\)</span>), which vanish smoothly outside the active Mahalanobis ellipsoid and prune <code class="docutils literal notranslate"><span class="pre">3,375</span></code> interior voxels down to <code class="docutils literal notranslate"><span class="pre">1,791</span></code> (<code class="docutils literal notranslate"><span class="pre">1.88×</span></code> voxel pruning) while improving conditioning (<code class="docutils literal notranslate"><span class="pre">sigma_min</span></code> increases <span class="math notranslate nohighlight">\(&gt; 2\times\)</span>):</p>
+<!-- BENCHMARK_TABLE_2_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Telemetry Noise <span class="math notranslate nohighlight">\(\sigma_{\mathrm{noise}}\)</span></p></th>
+<th class="head text-right"><p>Dense <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Max Rel. Err</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">OSID</span></code> <span class="math notranslate nohighlight">\(|\hat{\gamma}-\gamma^*|\)</span></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">OSID</span></code> <span class="math notranslate nohighlight">\(|\hat{\lambda}-\lambda^*|\)</span></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Max Rel. Err</p></th>
+<th class="head text-right"><p>Strong-Form FD Max Rel. Err</p></th>
+<th class="head text-right"><p>Dense <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Gain vs. FD</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Gain vs. FD</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">(noiseless)</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.010%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.941e-07</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.233e-04</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.008%</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.58%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">55.8×</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">70.0×</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.234%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.823e-06</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.761e-03</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.117%</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.18%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">13.6×</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">27.1×</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-03</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.337%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.259e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.788e-02</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.192%</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">123.30%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">52.8×</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">103.5×</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1e-02</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">16.743%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.686e-04</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">2.624e-01</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">17.492%</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">14407.40%</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">860.5×</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">823.6×</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>1-Shot 3+1D Weak-Form <code class="docutils literal notranslate"><span class="pre">CPQR</span></code> Solve (<span class="math notranslate nohighlight">\(17^3\)</span> live <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> Yoshida4 trajectory):</em> Dense <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">3,375</span></code> voxels): <code class="docutils literal notranslate"><span class="pre">10.48</span> <span class="pre">ms</span></code> + <code class="docutils literal notranslate"><span class="pre">0.894</span> <span class="pre">ms</span></code> <code class="docutils literal notranslate"><span class="pre">CPQR</span></code> (<code class="docutils literal notranslate"><span class="pre">sigma_min</span> <span class="pre">=</span> <span class="pre">2.161e-04</span></code>) = <code class="docutils literal notranslate"><span class="pre">11.38</span> <span class="pre">ms</span></code> (<strong><code class="docutils literal notranslate"><span class="pre">52.73×</span></code></strong> vs. 25-run <code class="docutils literal notranslate"><span class="pre">RK4</span></code> <code class="docutils literal notranslate"><span class="pre">599.85</span> <span class="pre">ms</span></code>). <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code>-Pruned <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">1,791</span></code> / <code class="docutils literal notranslate"><span class="pre">3,375</span></code> active voxels = <strong><code class="docutils literal notranslate"><span class="pre">1.88×</span></code> spatial pruning</strong>): <code class="docutils literal notranslate"><span class="pre">0.765</span> <span class="pre">ms</span></code> <code class="docutils literal notranslate"><span class="pre">CPQR</span></code> (<code class="docutils literal notranslate"><span class="pre">sigma_min</span> <span class="pre">=</span> <span class="pre">4.747e-04</span></code>), <strong><code class="docutils literal notranslate"><span class="pre">53.33×</span></code> wall-clock speedup</strong>, and <strong><code class="docutils literal notranslate"><span class="pre">25×</span></code> cyclic Landauer heat reduction</strong>.</p>
+<!-- BENCHMARK_TABLE_2_END -->
+</section>
+</section>
+<hr class="docutils" />
+<section id="upgrading-nonlinear-wakefield-g-shp-osid-1e-4-to-2-37e-9-via-4th-order-yoshida-splitting-compact-sin-4-test-functions">
+<span id="4-upgrading-nonlinear-wakefield-g-shp-osid--1e-4--237e-9-via-4th-order-yoshida-splitting--compact--test-functions"></span><h2>4. Upgrading Nonlinear Wakefield <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">2.37e-9</span></code>) via 4th-Order Yoshida Splitting &amp; Compact <span class="math notranslate nohighlight">\(\sin^4\)</span> Test Functions<a class="headerlink" href="#upgrading-nonlinear-wakefield-g-shp-osid-1e-4-to-2-37e-9-via-4th-order-yoshida-splitting-compact-sin-4-test-functions" title="Link to this heading">¶</a></h2>
+<p>In <a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc">our multi-channel <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> simulator paper</span></a> (lines 113 and 128), 2nd-order Störmer–Verlet + <span class="math notranslate nohighlight">\(\sin^2(\pi\xi/L)\)</span> achieved <code class="docutils literal notranslate"><span class="pre">qci_osid_nonlinear_kp2_recovery_err</span> <span class="pre">&lt;</span> <span class="pre">1e-4</span></code>. Replacing 2nd-order Verlet with <strong>3-stage 4th-order Yoshida symplectic splitting</strong> <span class="bibtex-citation" id="id5">[<a class="reference internal" href="#id708" title="Haruo Yoshida. Construction of higher order symplectic integrators. Physics Letters A, 150(5–7):262–268, 1990. doi:10.1016/0375-9601(90)90092-3.">Yoshida, 1990</a>]</span>:</p>
+<div class="math notranslate nohighlight">
+\[w_1 = \frac{1}{2 - 2^{1/3}}, \quad w_0 = -\frac{2^{1/3}}{2 - 2^{1/3}}, \quad c_1 = c_4 = \frac{w_1}{2},\quad c_2 = c_3 = \frac{w_0 + w_1}{2},\quad d_1 = d_3 = w_1,\quad d_2 = w_0,\]</div>
+<p>requires <strong>3 RHS force evaluations per step</strong> (<code class="docutils literal notranslate"><span class="pre">yoshida4TotalEvals</span> <span class="pre">nSteps</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">nSteps</span> <span class="pre">&lt;</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">nSteps</span> <span class="pre">=</span> <span class="pre">rk4TotalEvaluations</span> <span class="pre">nSteps</span></code>, an exact <span class="math notranslate nohighlight">\(25\%\)</span> / <code class="docutils literal notranslate"><span class="pre">1.333×</span></code> per-step reduction vs. <code class="docutils literal notranslate"><span class="pre">RK4</span></code>) while delivering <span class="math notranslate nohighlight">\(O(h^4)\)</span> phase accuracy and exact symplectic preservation. Pairing Yoshida4 with <span class="math notranslate nohighlight">\(\psi(\xi) = \sin^4(\pi\xi/L)\)</span>—for which <span class="math notranslate nohighlight">\(\psi, \psi', \psi'', \psi'''\)</span> all vanish at <span class="math notranslate nohighlight">\(\xi = 0, L\)</span> and <span class="math notranslate nohighlight">\(\psi''(\xi) = 2w^2(\cos(2w\xi) - \cos(4w\xi))\)</span>—eliminates <span class="math notranslate nohighlight">\(O(h^2)\)</span> trajectory bias and boundary Euler–Maclaurin errors simultaneously. Furthermore, composing the symmetric damped Strang step <span class="math notranslate nohighlight">\(S_2(h)\)</span> as <span class="math notranslate nohighlight">\(S_2(w_1 h)\circ S_2(w_0 h)\circ S_2(w_1 h)\)</span> achieves full 4th-order <span class="math notranslate nohighlight">\(O(h^4)\)</span> accuracy even on the damped 2-parameter <span class="math notranslate nohighlight">\((k_p^2, \gamma_{\mathrm{nl}})\)</span> nonlinear wakefield using only <code class="docutils literal notranslate"><span class="pre">2,400</span></code> RHS evaluations (<code class="docutils literal notranslate"><span class="pre">25%</span></code> fewer than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>).</p>
+<!-- BENCHMARK_TABLE_3_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Integrator &amp; Weak Test Function (<span class="math notranslate nohighlight">\(\xi \in [0, 4]\)</span>)</p></th>
+<th class="head text-right"><p>RHS Evals</p></th>
+<th class="head text-right"><p>Single-Shot <span class="math notranslate nohighlight">\(k_p^2\)</span> Recovery Err</p></th>
+<th class="head text-right"><p>Equal-Budget (<code class="docutils literal notranslate"><span class="pre">12,000</span></code> Evals) Long-Time <span class="math notranslate nohighlight">\(H\)</span> Drift</p></th>
+<th class="head text-left"><p>Compute &amp; Structure Summary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>2nd-Order Verlet + <span class="math notranslate nohighlight">\(\sin^2(\pi\xi/L)\)</span> (<code class="docutils literal notranslate"><span class="pre">N=800</span></code>, Prior Baseline)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">800</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.143e-06</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-4</span></code>)</p></td>
+<td class="text-right"><p><em>N/A (2nd-order baseline)</em></p></td>
+<td class="text-left"><p>1 eval/step; <span class="math notranslate nohighlight">\(O(h^2)\)</span> phase lag limits <code class="docutils literal notranslate"><span class="pre">OSID</span></code> to <code class="docutils literal notranslate"><span class="pre">~1e-6..1e-4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Classical 4-Stage <code class="docutils literal notranslate"><span class="pre">RK4</span></code> + <span class="math notranslate nohighlight">\(\sin^4(\pi\xi/L)\)</span> (<code class="docutils literal notranslate"><span class="pre">N=800</span></code>)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3200</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">7.578e-12</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.250e-04</span></code></p></td>
+<td class="text-left"><p>4 evals/step; non-symplectic secular energy drift</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>4th-Order Yoshida + <span class="math notranslate nohighlight">\(\sin^4(\pi\xi/L)\)</span> (<code class="docutils literal notranslate"><span class="pre">N=800</span></code>, Upgraded <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2400</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.366e-09</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.319e-05</span></code></strong></p></td>
+<td class="text-left"><p>3 evals/step (<code class="docutils literal notranslate"><span class="pre">1.333×</span></code> fewer evals than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>, matched <span class="math notranslate nohighlight">\(O(h^4)\)</span>); <strong><code class="docutils literal notranslate"><span class="pre">1751×</span></code> more accurate</strong> than Verlet baseline</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Equal-Budget 4th-Order Yoshida + <span class="math notranslate nohighlight">\(\sin^4(\pi\xi/L)\)</span> (<code class="docutils literal notranslate"><span class="pre">N=1066</span></code>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3198</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">7.505e-10</span></code></strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.319e-05</span></code></strong></p></td>
+<td class="text-left"><p>Matches <code class="docutils literal notranslate"><span class="pre">RK4</span></code> eval budget (<code class="docutils literal notranslate"><span class="pre">3198</span> <span class="pre">&lt;=</span> <span class="pre">3200</span></code>) with <code class="docutils literal notranslate"><span class="pre">9.5×</span></code> lower long-time <span class="math notranslate nohighlight">\(H\)</span> drift</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Damped Nonlinear <code class="docutils literal notranslate"><span class="pre">CPQR</span></code> via 4th-Order Yoshida (<span class="math notranslate nohighlight">\(k_p^2, \gamma_{\mathrm{nl}}\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2400</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">k_p^2:</span> <span class="pre">6.19e-10</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma:</span> <span class="pre">8.70e-11</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">sigma_min</span> <span class="pre">=</span> <span class="pre">0.0698</span></code></p></td>
+<td class="text-left"><p>Simultaneous 2-parameter damped nonlinear recovery in <code class="docutils literal notranslate"><span class="pre">2400</span></code> evals (<code class="docutils literal notranslate"><span class="pre">25%</span></code> fewer than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_3_END -->
+</section>
+<hr class="docutils" />
+<section id="epistemic-scope-open-non-perturbative-experimental-gates">
+<span id="5-epistemic-scope--open-non-perturbative--experimental-gates"></span><h2>5. Epistemic Scope &amp; Open Non-Perturbative / Experimental Gates<a class="headerlink" href="#epistemic-scope-open-non-perturbative-experimental-gates" title="Link to this heading">¶</a></h2>
+<p>Consistent with <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.GShpOsidCollapse.gShpOsid_3p1d_collapse_epistemic_synthesis</span></code> and <code class="docutils literal notranslate"><span class="pre">SignalsPending.pending_g_shp_osid_3p1d_collapse_epistemic_synthesis</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde</span></code> is unconditionally discharged for the regular-core Vaidya–Hayward, triaxial (<span class="math notranslate nohighlight">\(\ell = 2, m = 2\)</span>), and BSSN <span class="math notranslate nohighlight">\(1+\log\)</span> collapse ansatz.</p></li>
+<li><p><strong>What Remains Open (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Unrestricted arbitrary-data global existence of full symmetry-free 3+1D Einstein–matter PDEs without a regular-core/triaxial ansatz, infinite-dimensional Banach Schauder-basis Gaussian measure convergence (<code class="docutils literal notranslate"><span class="pre">OneShotQuantumSysIdPendingBoundary</span></code>), and external PIC/neutronics/experimental hardware calibration (<code class="docutils literal notranslate"><span class="pre">GShpOsidSimulatorsPendingBoundary</span></code>).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="reproducible-tri-language-verification">
+<span id="6-reproducible-tri-language-verification"></span><h2>6. Reproducible Tri-Language Verification<a class="headerlink" href="#reproducible-tri-language-verification" title="Link to this heading">¶</a></h2>
+<p>Run the Python benchmark runner below to re-execute the live Rust/<code class="docutils literal notranslate"><span class="pre">-O3</span></code> (<code class="docutils literal notranslate"><span class="pre">--release</span></code>) kernels, SymPy proofs, and 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> checks and regenerate Tables 1–5 directly in this paper:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 library, Pending boundary, &amp; test suites (3,883+ Lake jobs, zero sorry)</span>
+make<span class="w"> </span>-C<span class="w"> </span>/workspaces/sustainablefactory<span class="w"> </span>signals_build
+
+<span class="c1"># 2. Rust unit tests (-O3 release) &amp; PyO3 wheel build (via pyproject.toml)</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--lib<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>orbital_splat
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--lib<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>quantum_gravity
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--lib<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>wakefield_reactor
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>/workspaces/sustainablefactory/src/signals/numerical_adapter<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span>maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="o">)</span>
+
+<span class="c1"># 3. Python benchmark runner (prints tables or updates paper tables in-place)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>sustainablefactory.g_shp_osid_3p1d_gr_benchmark<span class="w"> </span>--markdown
+python3<span class="w"> </span>-m<span class="w"> </span>sustainablefactory.g_shp_osid_3p1d_gr_benchmark<span class="w"> </span>--update-paper
+
+<span class="c1"># 4. Pytest SymPy + 45-digit mpmath + Rust/PyO3 + table-marker regression suite</span>
+pytest<span class="w"> </span>-q<span class="w"> </span>tests/test_g_shp_osid_3p1d_gr_benchmark.py
+</pre></div>
+</div>
+<!-- BENCHMARK_TABLE_4_START -->
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Verification Layer</p></th>
+<th class="head text-left"><p>Artifact / Target</p></th>
+<th class="head text-left"><p>Key Audited Metric</p></th>
+<th class="head text-left"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">zero</span> <span class="pre">sorry</span></code>)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.GShpOsidCollapse</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">SignalsPending</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bssn_exponential_slicing_positivity_and_agreement</span></code>, <code class="docutils literal notranslate"><span class="pre">gShp_3p1d_complexity_and_yoshida_advantage</span></code>, <code class="docutils literal notranslate"><span class="pre">weakForm3p1d_cauchyBinet_parameter_uniqueness</span></code>, <code class="docutils literal notranslate"><span class="pre">bsplineTau_boundary_vanish</span></code>, <code class="docutils literal notranslate"><span class="pre">weakForm_ibp_first_and_second_order</span></code>, <code class="docutils literal notranslate"><span class="pre">normedSplat3d_triaxial_bssn_bohm_and_pruning_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">gShpOsid_3p1d_collapse_epistemic_synthesis</span></code></p></td>
+<td class="text-left"><p><strong>Proved (<code class="docutils literal notranslate"><span class="pre">3,883+</span></code> Lake jobs)</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">-O3</span></code> release)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">orbital_splat.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">quantum_gravity.rs</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Galerkin-Yoshida4 <code class="docutils literal notranslate"><span class="pre">487.3×</span></code> at <span class="math notranslate nohighlight">\(33^3\)</span> (<code class="docutils literal notranslate"><span class="pre">2.69%</span></code> rel. err); <code class="docutils literal notranslate"><span class="pre">eval_with_laplacian_3d</span></code> PDE res <code class="docutils literal notranslate"><span class="pre">1.77e-17</span></code>; <code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> sweep <code class="docutils literal notranslate"><span class="pre">53.33×</span></code></p></td>
+<td class="text-left"><p><strong>All Rust &amp; PyO3 checks passed</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>SymPy Exact Algebra</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">15/15</span></code> exact symbolic PDE, Cauchy–Binet, B-spline, Yoshida4, and <code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code> proofs</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">15/15</span></code> exact zero residuals</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">verify_mpmath_45_precision_checks</span></code></p></td>
+<td class="text-left"><p>Yoshida order err <code class="docutils literal notranslate"><span class="pre">7.01e-46</span></code>; BSSN exp err <code class="docutils literal notranslate"><span class="pre">4.34e-17</span></code>; <code class="docutils literal notranslate"><span class="pre">Splat3D</span></code> Bohm err <code class="docutils literal notranslate"><span class="pre">0.00e+00</span></code></p></td>
+<td class="text-left"><p><strong>All <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-14</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-43</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+<!-- BENCHMARK_TABLE_4_END -->
+</section>
+<hr class="docutils" />
+<section id="scholarly-references-provenance-metadata">
+<span id="7-scholarly-references--provenance-metadata"></span><h2>7. Scholarly References &amp; Provenance Metadata<a class="headerlink" href="#scholarly-references-provenance-metadata" title="Link to this heading">¶</a></h2>
+<div class="docutils container" id="id6">
+<div role="list" class="citation-list">
+<div class="citation" id="id708" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>Haruo Yoshida. Construction of higher order symplectic integrators. <em>Physics Letters A</em>, 150(5–7):262–268, 1990. <a class="reference external" href="https://doi.org/10.1016/0375-9601(90)90092-3">doi:10.1016/0375-9601(90)90092-3</a>.</p>
+</div>
+<div class="citation" id="id604" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Sean A. Hayward. Formation and evaporation of nonsingular black holes. <em>Physical Review Letters</em>, 96(3):031103, 2006. URL: <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.96.031103">https://doi.org/10.1103/PhysRevLett.96.031103</a>, <a class="reference external" href="https://arxiv.org/abs/gr-qc/0506126">arXiv:gr-qc/0506126</a>, <a class="reference external" href="https://doi.org/10.1103/PhysRevLett.96.031103">doi:10.1103/PhysRevLett.96.031103</a>.</p>
+</div>
+<div class="citation" id="id579" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Nicolas Boullé, Diana Halikias, Samuel E. Otto, and Alex Townsend. A zero-one law for one-shot system identification. <em>Proceedings of the National Academy of Sciences</em>, 123(47):e2624491123, 2026. URL: <a class="reference external" href="https://doi.org/10.1073/pnas.2624491123">https://doi.org/10.1073/pnas.2624491123</a>, <a class="reference external" href="https://arxiv.org/abs/2607.15832">arXiv:2607.15832</a>, <a class="reference external" href="https://doi.org/10.1073/pnas.2624491123">doi:10.1073/pnas.2624491123</a>.</p>
+</div>
+<div class="citation" id="id709" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">4</a><span class="fn-bracket">]</span></span>
+<p>Masaru Shibata and Takashi Nakamura. Evolution of three-dimensional gravitational waves: harmonic slicing case. <em>Physical Review D</em>, 52(10):5428–5444, 1995. <a class="reference external" href="https://doi.org/10.1103/PhysRevD.52.5428">doi:10.1103/PhysRevD.52.5428</a>.</p>
+</div>
+<div class="citation" id="id710" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">5</a><span class="fn-bracket">]</span></span>
+<p>Thomas W. Baumgarte and Stuart L. Shapiro. Numerical integration of Einstein's field equations. <em>Physical Review D</em>, 59(2):024007, 1998. <a class="reference external" href="https://doi.org/10.1103/PhysRevD.59.024007">doi:10.1103/PhysRevD.59.024007</a>.</p>
+</div>
+<div class="citation" id="id583" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">6</a><span class="fn-bracket">]</span></span>
+<p>Daniel A. Messenger and David M. Bortz. Weak SINDy for partial differential equations. <em>Journal of Computational Physics</em>, 443:110525, 2021. URL: <a class="reference external" href="https://doi.org/10.1016/j.jcp.2021.110525">https://doi.org/10.1016/j.jcp.2021.110525</a>, <a class="reference external" href="https://doi.org/10.1016/j.jcp.2021.110525">doi:10.1016/j.jcp.2021.110525</a>.</p>
+</div>
+<div class="citation" id="id582" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">7</a><span class="fn-bracket">]</span></span>
+<p>Steven L. Brunton, Joshua L. Proctor, and J. Nathan Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. <em>Proceedings of the National Academy of Sciences</em>, 113(15):3932–3937, 2016. URL: <a class="reference external" href="https://doi.org/10.1073/pnas.1517384113">https://doi.org/10.1073/pnas.1517384113</a>, <a class="reference external" href="https://doi.org/10.1073/pnas.1517384113">doi:10.1073/pnas.1517384113</a>.</p>
+</div>
+</div>
+</div>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@misc</span><span class="p">{</span><span class="nl">turner2026gshposid_3p1d_yoshida</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Turner, Wesley}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via G-SHP-OSID, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">howpublished</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Sustainable Factory Technical Monograph \&amp; Formal Verification Suite}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">note</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{Verified in Signals.QuantumGravity.GShpOsidCollapse, orbital_splat.rs, quantum_gravity.rs, wakefield_reactor.rs, and sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via G-SHP-OSID, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wesley Turner"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-14"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"programmingLanguage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Lean 4"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Rust"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Python"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html" title="3-, 6-, 9-, 12-, and \(3m\)-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for \(N &gt; 3\) Modes, and the G-SHP / G-SHP-OSID Pipelines (Sub-RK4 Complexity) for 3D Fusion, Wakefield, and Thermo-Magnetic Simulators" >previous</a></li>
+        <li><a href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html" title="Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

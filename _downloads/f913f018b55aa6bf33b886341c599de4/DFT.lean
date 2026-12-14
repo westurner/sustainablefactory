@@ -1902,6 +1902,7 @@ def cuprateElectronicEntropyWithPseudogap (gamma_n temp_k t_pg_eff : ℝ) : ℝ 
 
 /-- Electronic entropy suppression $\Delta S_{\mathrm{el}} = \gamma_N T - S_{\mathrm{el}}(\gamma_N, T, T_{\mathrm{PG}})$
 in the cuprate pseudogap regime. -/
+@[blueprint "def:dft-cupratepseudogapentropysuppression" (title := "dft: cupratePseudogapEntropySuppression")]
 def cupratePseudogapEntropySuppression (gamma_n temp_k t_pg_eff : ℝ) : ℝ :=
   gamma_n * temp_k - cuprateElectronicEntropyWithPseudogap gamma_n temp_k t_pg_eff
 
@@ -1983,10 +1984,15 @@ def cuprateChargeTransferSuperexchange (t_pd delta_ct u_eff : ℝ) : ℝ :=
 canonical cuprate families highlighted in Discovered Materials Problem 01:
 `LSCO` ($38\text{ K}$), `Tl2201` ($90\text{ K}$), `Bi2212` ($92\text{ K}$),
 `YBCO` ($93\text{ K}$), and `Hg1201` ($97\text{ K}$). -/
+@[blueprint "def:dft-cupratefamilylscotcmax" (title := "dft: cuprateFamilyLscoTcMax")]
 def cuprateFamilyLscoTcMax : ℝ := 38
+@[blueprint "def:dft-cupratefamilytl2201tcmax" (title := "dft: cuprateFamilyTl2201TcMax")]
 def cuprateFamilyTl2201TcMax : ℝ := 90
+@[blueprint "def:dft-cupratefamilybi2212tcmax" (title := "dft: cuprateFamilyBi2212TcMax")]
 def cuprateFamilyBi2212TcMax : ℝ := 92
+@[blueprint "def:dft-cupratefamilyybcotcmax" (title := "dft: cuprateFamilyYbcoTcMax")]
 def cuprateFamilyYbcoTcMax : ℝ := 93
+@[blueprint "def:dft-cupratefamilyhg1201tcmax" (title := "dft: cuprateFamilyHg1201TcMax")]
 def cuprateFamilyHg1201TcMax : ℝ := 97
 
 /-- **Theorem (Discovered Materials Grand Challenge Problem 01 — "A Predictive Theory of
@@ -2507,14 +2513,22 @@ def giepCompositionProfileLinear (c_surface c_interface z x_ox : ℝ) : ℝ :=
 Crystallographic orientation hierarchy of passivated midgap interface-trap density
 $D_{\mathrm{it,midgap}}$ ($\times 10^{10}\text{ cm}^{-2}\text{\,eV}^{-1}$) and fixed oxide charge
 $Q_f / q$ ($\times 10^{10}\text{ cm}^{-2}$) on thermally oxidized `(100)`, `(511)`, `(110)`, and `(111)` silicon. -/
+@[blueprint "def:dft-giepsi100passivateddit" (title := "dft: giepSi100PassivatedDit")]
 def giepSi100PassivatedDit : ℝ := 15 / 10
+@[blueprint "def:dft-giepsi511passivateddit" (title := "dft: giepSi511PassivatedDit")]
 def giepSi511PassivatedDit : ℝ := 32 / 10
+@[blueprint "def:dft-giepsi110passivateddit" (title := "dft: giepSi110PassivatedDit")]
 def giepSi110PassivatedDit : ℝ := 54 / 10
+@[blueprint "def:dft-giepsi111passivateddit" (title := "dft: giepSi111PassivatedDit")]
 def giepSi111PassivatedDit : ℝ := 85 / 10
 
+@[blueprint "def:dft-giepsi100fixedcharge" (title := "dft: giepSi100FixedCharge")]
 def giepSi100FixedCharge : ℝ := 9
+@[blueprint "def:dft-giepsi511fixedcharge" (title := "dft: giepSi511FixedCharge")]
 def giepSi511FixedCharge : ℝ := 15
+@[blueprint "def:dft-giepsi110fixedcharge" (title := "dft: giepSi110FixedCharge")]
 def giepSi110FixedCharge : ℝ := 24
+@[blueprint "def:dft-giepsi111fixedcharge" (title := "dft: giepSi111FixedCharge")]
 def giepSi111FixedCharge : ℝ := 38
 
 /-- Brower–Stesmans hydrogen / forming-gas passivation of interfacial dangling-bond traps:

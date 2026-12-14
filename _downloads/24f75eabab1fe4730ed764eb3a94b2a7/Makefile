@@ -364,13 +364,28 @@ e2etest:
 	./e2etest.sh --on-host
 
 
-HTTP_SERVER_PORT=18088
+HTTP_SERVER_PORT_PY=18088
 
 .PHONY: serve
 serve:
-	@echo "serve  #  Serve docs with HTTP server on port HTTP_SERVER_PORT=18088"
+	@echo "serve      #  Serve the docs"
+	$(MAKE) serve_vite
+
+.PHONY: serve_npm
+serve_npm:
+	@echo "serve_npm  #  Serve docs with npm run dev (vite)"
+	npm run dev
+
+.PHONY: serve_vite
+serve_vite:
+	@echo "serve_vite #  Serve docs with vite"
+	npm run dev
+
+.PHONY: serve_py
+serve_py:
+	@echo "serve_py    #  Serve docs with HTTP server on port HTTP_SERVER_PORT=18088"
 	(type -a tree && tree -a -L 2 ./docs/_build/html) || true
-	python3 -m http.server ${HTTP_SERVER_PORT} --directory docs/_build/html
+	python3 -m http.server ${HTTP_SERVER_PORT_PY} --directory docs/_build/html
 
 
 TEQUILA_BACKENDS_ALL ?= signals,qulacs,cirq,qiskit

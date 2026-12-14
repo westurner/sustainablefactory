@@ -10,6 +10,7 @@ import Signals.Contracts
 import Signals.DDF
 import Signals.DFT
 import Signals.DirectionalBroadbandAntenna
+import Signals.DissipativeSymplectic
 import Signals.EMT
 import Signals.Fabrication
 import Signals.FireSuppression
@@ -25,11 +26,13 @@ import Signals.MHD
 import Signals.MagneticsAndMetals
 import Signals.Maxwell
 import Signals.MultiArrayImaging
+import Signals.MultipartiteEntanglement
 import Signals.Nanolithography
 import Signals.NavierStokes
 import Signals.NonDestructive
 import Signals.NuclearFusion
 import Signals.OAM
+import Signals.PenroseZeldovichQ
 import Signals.Photoelectric
 import Signals.Physlib
 import Signals.Plabic
@@ -43,6 +46,7 @@ import Signals.QuantumCooling
 import Signals.QuantumGravity.ContinuumDiracClosure
 import Signals.QuantumGravity.ContinuumOSReflection
 import Signals.QuantumGravity.EuclideanMeasureConstruction
+import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.QuantumGravity.GoroffSagnottiRG
 import Signals.QuantumGravity.Model17aBrstUnitarity
 import Signals.QuantumGravity.Model17aCovariantClosure
@@ -59,6 +63,7 @@ import Signals.RiemannSpectral
 import Signals.Sampling
 import Signals.Saser
 import Signals.SatoGrassmannian
+import Signals.SatoNavierStokesYoshida
 import Signals.Scattering
 import Signals.SolitonBus
 import Signals.Superradiance

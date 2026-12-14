@@ -11,6 +11,7 @@ pub mod cannon_mask_cad;
 pub mod carbon_qc_tc;
 pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
+pub mod dissipative_symplectic;
 pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
@@ -19,9 +20,11 @@ pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
+pub mod multipartite_entanglement;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
+pub mod penrose_zeldovich_q;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
@@ -29,6 +32,7 @@ pub mod quantum_gravity;
 pub mod quantum_trajectories;
 pub mod riemann_spectral;
 pub mod sato_grassmannian;
+pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
 pub mod superradiance;
 pub mod tautochrone_bus_bench;
@@ -2313,6 +2317,163 @@ fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, Py
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        frg_drift_6,
+        frg_drift_8,
+        os_cs_margin,
+        u4_cont,
+        nonlocal_l3_err,
+        stelle_ghost_res,
+    ) = quantum_gravity::evaluate_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal_audit(
+    );
+    let d = PyDict::new(py);
+    d.set_item("frg_drift_6", frg_drift_6)?;
+    d.set_item("frg_drift_8", frg_drift_8)?;
+    d.set_item("os_cs_margin", os_cs_margin)?;
+    d.set_item("u4_cont", u4_cont)?;
+    d.set_item("nonlocal_l3_err", nonlocal_l3_err)?;
+    d.set_item("stelle_ghost_res", stelle_ghost_res)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng8_holonomy_flux_dense_dirac_brst<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (weyl_comm_err, trace_inv_err, dirac_reg_err_1e4, krein_phys_norm_err, ir_lorentz_err) =
+        quantum_gravity::evaluate_qg_eng8_holonomy_flux_dense_dirac_brst_audit();
+    let d = PyDict::new(py);
+    d.set_item("weyl_comm_err", weyl_comm_err)?;
+    d.set_item("trace_inv_err", trace_inv_err)?;
+    d.set_item("dirac_reg_err_1e4", dirac_reg_err_1e4)?;
+    d.set_item("krein_phys_norm_err", krein_phys_norm_err)?;
+    d.set_item("ir_lorentz_err", ir_lorentz_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng9_model17b_multiloop_ppn_nogo<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        two_loop_weak_shift,
+        two_loop_strong_shift,
+        ppn_alpha1,
+        ppn_alpha2,
+        nogo_splitting,
+        model17a_independent_of_17b,
+    ) = quantum_gravity::evaluate_qg_eng9_model17b_multiloop_ppn_nogo_audit();
+    let d = PyDict::new(py);
+    d.set_item("two_loop_weak_shift", two_loop_weak_shift)?;
+    d.set_item("two_loop_strong_shift", two_loop_strong_shift)?;
+    d.set_item("ppn_alpha1", ppn_alpha1)?;
+    d.set_item("ppn_alpha2", ppn_alpha2)?;
+    d.set_item("nogo_splitting", nogo_splitting)?;
+    d.set_item("model17a_independent_of_17b", model17a_independent_of_17b)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (k4_nongaussian_cov, otoc_t0, otoc_tstar, bi_match_err, qes_peak_err, hs_det_exp_ratio) =
+        quantum_gravity::evaluate_qg_eng10_sato_kpoint_otoc_untuned_qes_audit();
+    let d = PyDict::new(py);
+    d.set_item("k4_nongaussian_cov", k4_nongaussian_cov)?;
+    d.set_item("otoc_t0", otoc_t0)?;
+    d.set_item("otoc_tstar", otoc_tstar)?;
+    d.set_item("bi_match_err", bi_match_err)?;
+    d.set_item("qes_peak_err", qes_peak_err)?;
+    d.set_item("hs_det_exp_ratio", hs_det_exp_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let e11 = quantum_gravity::evaluate_qg_eng11_3p1d_pde_evolution_audit();
+    let d = PyDict::new(py);
+    d.set_item("bssn_kret_max", e11.bssn_kret_max)?;
+    d.set_item("bssn_min_lapse", e11.bssn_min_lapse)?;
+    d.set_item("bssn_hamiltonian_l2", e11.bssn_hamiltonian_l2)?;
+    d.set_item("bssn_hamiltonian_l2_coarse_13", e11.bssn_hamiltonian_l2_coarse_13)?;
+    d.set_item("wave_pde_l2_err_13", e11.wave_pde_l2_err_13)?;
+    d.set_item("wave_pde_l2_err_17", e11.wave_pde_l2_err_17)?;
+    d.set_item("triaxial_energy_initial", e11.triaxial_energy_initial)?;
+    d.set_item("triaxial_energy_final", e11.triaxial_energy_final)?;
+    d.set_item("madelung_bohm_origin", e11.madelung_bohm_origin)?;
+    d.set_item("live_3d_qfim_trace_max", e11.live_3d_qfim_trace_max)?;
+    d.set_item("live_3d_qfim_fs_err", e11.live_3d_qfim_fs_err)?;
+    d.set_item("aretakis_d3_decay_ratio", e11.aretakis_d3_decay_ratio)?;
+    d.set_item("kerr_echo_delay", e11.kerr_echo_delay)?;
+    d.set_item("min_kahler_denom", e11.min_kahler_denom)?;
+    d.set_item("min_qfim_cushion", e11.min_qfim_cushion)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng12_lab_telemetry_forecasts_and_qgc05<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        alpha_g_chi2_1g,
+        bmv_mass_gap_ratio,
+        bmv_vis_threshold,
+        bec_th_k,
+        bec_th_invariant_err,
+        sbh_halving_ratio,
+        all_three_lab_gates_measured,
+    ) = quantum_gravity::evaluate_qg_eng12_lab_telemetry_forecasts_and_qgc05_audit();
+    let d = PyDict::new(py);
+    d.set_item("alpha_g_chi2_1g", alpha_g_chi2_1g)?;
+    d.set_item("bmv_mass_gap_ratio", bmv_mass_gap_ratio)?;
+    d.set_item("bmv_vis_threshold", bmv_vis_threshold)?;
+    d.set_item("bec_th_k", bec_th_k)?;
+    d.set_item("bec_th_invariant_err", bec_th_invariant_err)?;
+    d.set_item("sbh_halving_ratio", sbh_halving_ratio)?;
+    d.set_item("all_three_lab_gates_measured", all_three_lab_gates_measured)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng13_promotion_protocol<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        proto_17a_legacy_score,
+        proto_17a_group_c,
+        proto_17a_group_d,
+        promoted_17a_legacy,
+        promoted_17a_group_c,
+        promoted_17a_group_d,
+        conditional_17b_group_a,
+        conditional_17b_legacy,
+        bh_interior_gated_closed,
+    ) = quantum_gravity::evaluate_qg_eng13_promotion_protocol_audit();
+    let d = PyDict::new(py);
+    d.set_item("proto_17a_legacy_score", proto_17a_legacy_score)?;
+    d.set_item("proto_17a_group_c", proto_17a_group_c)?;
+    d.set_item("proto_17a_group_d", proto_17a_group_d)?;
+    d.set_item("promoted_17a_legacy", promoted_17a_legacy)?;
+    d.set_item("promoted_17a_group_c", promoted_17a_group_c)?;
+    d.set_item("promoted_17a_group_d", promoted_17a_group_d)?;
+    d.set_item("conditional_17b_group_a", conditional_17b_group_a)?;
+    d.set_item("conditional_17b_legacy", conditional_17b_legacy)?;
+    d.set_item("bh_interior_gated_closed", bh_interior_gated_closed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_superradiance_and_zeldovich<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = superradiance::evaluate_superradiance_and_zeldovich_audit();
     let d = PyDict::new(py);
@@ -3290,6 +3451,541 @@ fn py_audit_triple_schubert_and_g_shp_osid<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (n_steps=800, horizon=4.0))]
+fn py_audit_nonlinear_yoshida_g_shp_osid<'py>(
+    py: Python<'py>,
+    n_steps: usize,
+    horizon: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = wakefield_reactor::benchmark_nonlinear_yoshida_g_shp_osid(n_steps, horizon);
+    let d = PyDict::new(py);
+    d.set_item("n_steps", r.n_steps)?;
+    d.set_item("horizon", r.horizon)?;
+    d.set_item("rk4_evals", r.rk4_evals)?;
+    d.set_item("verlet_evals", r.verlet_evals)?;
+    d.set_item("yoshida4_evals", r.yoshida4_evals)?;
+    d.set_item("rk4_over_yoshida4_eval_ratio", r.rk4_over_yoshida4_eval_ratio)?;
+    d.set_item("rk4_h_drift", r.rk4_h_drift)?;
+    d.set_item("verlet_h_drift", r.verlet_h_drift)?;
+    d.set_item("yoshida4_h_drift", r.yoshida4_h_drift)?;
+    d.set_item("rk4_osid_kp2_err", r.rk4_osid_kp2_err)?;
+    d.set_item("verlet_osid_kp2_err", r.verlet_osid_kp2_err)?;
+    d.set_item("yoshida4_osid_kp2_err", r.yoshida4_osid_kp2_err)?;
+    d.set_item("yoshida4_eq_steps", r.yoshida4_eq_steps)?;
+    d.set_item("yoshida4_eq_evals", r.yoshida4_eq_evals)?;
+    d.set_item("yoshida4_eq_osid_kp2_err", r.yoshida4_eq_osid_kp2_err)?;
+    d.set_item("equal_budget_rk4_h_drift", r.equal_budget_rk4_h_drift)?;
+    d.set_item("equal_budget_yoshida4_h_drift", r.equal_budget_yoshida4_h_drift)?;
+    d.set_item("damped_nl_cpqr_evals", r.damped_nl_cpqr_evals)?;
+    d.set_item("damped_nl_cpqr_kp2_err", r.damped_nl_cpqr_kp2_err)?;
+    d.set_item("damped_nl_cpqr_gamma_err", r.damped_nl_cpqr_gamma_err)?;
+    d.set_item("damped_nl_cpqr_sigma_min", r.damped_nl_cpqr_sigma_min)?;
+    d.set_item("rk4_time_us", r.rk4_time_us)?;
+    d.set_item("verlet_time_us", r.verlet_time_us)?;
+    d.set_item("yoshida4_time_us", r.yoshida4_time_us)?;
+    d.set_item("all_checks_passed", r.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (grid_sizes=vec![13, 17, 25, 33], n_steps=80, noise_levels=vec![0.0, 1e-4, 1e-3, 1e-2]))]
+fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
+    py: Python<'py>,
+    grid_sizes: Vec<usize>,
+    n_steps: usize,
+    noise_levels: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = quantum_gravity::benchmark_g_shp_osid_3p1d_collapse(
+        &grid_sizes,
+        n_steps,
+        &noise_levels,
+    );
+    let grid_list = PyList::empty(py);
+    for row in &rep.grid_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("grid_n", row.grid_n)?;
+        rd.set_item("total_dof", row.total_dof)?;
+        rd.set_item("rk4_stencil_evals", row.rk4_stencil_evals)?;
+        rd.set_item("symp_stencil_evals", row.symp_stencil_evals)?;
+        rd.set_item("splat_evals", row.splat_evals)?;
+        rd.set_item("rk4_ms", row.rk4_ms)?;
+        rd.set_item("symp_ms", row.symp_ms)?;
+        rd.set_item("splat_ms", row.splat_ms)?;
+        rd.set_item("symp_speedup_vs_rk4", row.symp_speedup_vs_rk4)?;
+        rd.set_item("splat_speedup_vs_rk4", row.splat_speedup_vs_rk4)?;
+        rd.set_item("rk4_wave_l2_err", row.rk4_wave_l2_err)?;
+        rd.set_item("symp_wave_l2_err", row.symp_wave_l2_err)?;
+        rd.set_item("splat_wave_l2_err", row.splat_wave_l2_err)?;
+        rd.set_item("rk4_min_lapse", row.rk4_min_lapse)?;
+        rd.set_item("symp_min_lapse", row.symp_min_lapse)?;
+        rd.set_item("splat_nl_galerkin_evals", row.splat_nl_galerkin_evals)?;
+        rd.set_item("splat_nl_galerkin_ms", row.splat_nl_galerkin_ms)?;
+        rd.set_item(
+            "splat_nl_galerkin_speedup_vs_rk4",
+            row.splat_nl_galerkin_speedup_vs_rk4,
+        )?;
+        rd.set_item(
+            "splat_nl_galerkin_rel_l2_err",
+            row.splat_nl_galerkin_rel_l2_err,
+        )?;
+        grid_list.append(rd)?;
+    }
+    let noise_list = PyList::empty(py);
+    for row in &rep.noise_rows {
+        let nd = PyDict::new(py);
+        nd.set_item("noise_sigma", row.noise_sigma)?;
+        nd.set_item("osid_gamma_err", row.osid_gamma_err)?;
+        nd.set_item("osid_lambda_err", row.osid_lambda_err)?;
+        nd.set_item("osid_max_rel_err", row.osid_max_rel_err)?;
+        nd.set_item("strong_fd_gamma_err", row.strong_fd_gamma_err)?;
+        nd.set_item("strong_fd_lambda_err", row.strong_fd_lambda_err)?;
+        nd.set_item("strong_fd_max_rel_err", row.strong_fd_max_rel_err)?;
+        nd.set_item("osid_noise_advantage_ratio", row.osid_noise_advantage_ratio)?;
+        nd.set_item("splat_osid_gamma_err", row.splat_osid_gamma_err)?;
+        nd.set_item("splat_osid_lambda_err", row.splat_osid_lambda_err)?;
+        nd.set_item("splat_osid_max_rel_err", row.splat_osid_max_rel_err)?;
+        nd.set_item("splat_osid_advantage_ratio", row.splat_osid_advantage_ratio)?;
+        noise_list.append(nd)?;
+    }
+    let d = PyDict::new(py);
+    d.set_item("grid_rows", grid_list)?;
+    d.set_item("noise_rows", noise_list)?;
+    d.set_item("osid_solve_ms", rep.osid_solve_ms)?;
+    d.set_item("osid_cpqr_sigma_min", rep.osid_cpqr_sigma_min)?;
+    d.set_item("yoshida4_17_ms", rep.yoshida4_17_ms)?;
+    d.set_item("yoshida4_17_speedup_vs_rk4", rep.yoshida4_17_speedup_vs_rk4)?;
+    d.set_item("symp_17_plus_osid_ms", rep.symp_17_plus_osid_ms)?;
+    d.set_item("sweep_25_rk4_17_ms", rep.sweep_25_rk4_17_ms)?;
+    d.set_item("sweep_speedup_vs_25_rk4", rep.sweep_speedup_vs_25_rk4)?;
+    d.set_item("landauer_heat_savings_factor", rep.landauer_heat_savings_factor)?;
+    d.set_item("exp_bssn_large_dt_min_lapse", rep.exp_bssn_large_dt_min_lapse)?;
+    d.set_item("explicit_rk_large_dt_min_lapse", rep.explicit_rk_large_dt_min_lapse)?;
+    d.set_item("splat_osid_solve_ms", rep.splat_osid_solve_ms)?;
+    d.set_item("splat_osid_cpqr_sigma_min", rep.splat_osid_cpqr_sigma_min)?;
+    d.set_item("splat_osid_active_voxels", rep.splat_osid_active_voxels)?;
+    d.set_item("splat_osid_total_voxels", rep.splat_osid_total_voxels)?;
+    d.set_item("splat_osid_pruning_ratio", rep.splat_osid_pruning_ratio)?;
+    d.set_item("splat_sweep_speedup_vs_25_rk4", rep.splat_sweep_speedup_vs_25_rk4)?;
+    d.set_item("splat_core_bohm_q", rep.splat_core_bohm_q)?;
+    d.set_item("splat_harm_bohm_q", rep.splat_harm_bohm_q)?;
+    d.set_item("splat_split_weight_err", rep.splat_split_weight_err)?;
+    d.set_item("splat_split_cov_det_ratio", rep.splat_split_cov_det_ratio)?;
+    d.set_item("splat_ortho_2d_cov_det", rep.splat_ortho_2d_cov_det)?;
+    d.set_item("splat_holographic_depth_ratio", rep.splat_holographic_depth_ratio)?;
+    d.set_item(
+        "splat_analytic_pde_l2_residual",
+        rep.splat_analytic_pde_l2_residual,
+    )?;
+    d.set_item("all_checks_passed", rep.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_benchmark_sato_kp2_akns_navier_stokes_yoshida<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = sato_ns_yoshida::benchmark_sato_kp2_akns_navier_stokes_yoshida();
+    let sato_list = PyList::empty(py);
+    for row in &rep.sato_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("label", &row.label)?;
+        rd.set_item("num_terms", row.num_terms)?;
+        rd.set_item("grid_dof", row.grid_dof)?;
+        rd.set_item("rk4_evals", row.rk4_evals)?;
+        rd.set_item("sato_ms", row.sato_ms)?;
+        rd.set_item("rk4_ms", row.rk4_ms)?;
+        rd.set_item("speedup_vs_rk4", row.speedup_vs_rk4)?;
+        rd.set_item("max_pde_residual", row.max_pde_residual)?;
+        rd.set_item("far_field_residual", row.far_field_residual)?;
+        sato_list.append(rd)?;
+    }
+
+    let ak = PyDict::new(py);
+    ak.set_item("nx", rep.akns.nx)?;
+    ak.set_item("n_steps", rep.akns.n_steps)?;
+    ak.set_item("rk4_evals", rep.akns.rk4_evals)?;
+    ak.set_item("yoshida4_evals", rep.akns.yoshida4_evals)?;
+    ak.set_item("rk4_ms", rep.akns.rk4_ms)?;
+    ak.set_item("yoshida4_ms", rep.akns.yoshida4_ms)?;
+    ak.set_item("speedup_vs_rk4", rep.akns.speedup_vs_rk4)?;
+    ak.set_item("rk4_l2_err", rep.akns.rk4_l2_err)?;
+    ak.set_item("yoshida4_l2_err", rep.akns.yoshida4_l2_err)?;
+    ak.set_item("rk4_mass_drift", rep.akns.rk4_mass_drift)?;
+    ak.set_item("yoshida4_mass_drift", rep.akns.yoshida4_mass_drift)?;
+    ak.set_item("cfl_rk4_blew_up", rep.akns.cfl_rk4_blew_up)?;
+    ak.set_item("cfl_yoshida4_mass_drift", rep.akns.cfl_yoshida4_mass_drift)?;
+    ak.set_item("cfl_yoshida4_l2_err", rep.akns.cfl_yoshida4_l2_err)?;
+    ak.set_item("osid_noiseless_beta_err", rep.akns.osid_noiseless_beta_err)?;
+    ak.set_item("osid_noiseless_g_err", rep.akns.osid_noiseless_g_err)?;
+    ak.set_item("osid_noisy_beta_err", rep.akns.osid_noisy_beta_err)?;
+    ak.set_item("osid_noisy_g_err", rep.akns.osid_noisy_g_err)?;
+    ak.set_item("osid_strong_fd_noisy_err", rep.akns.osid_strong_fd_noisy_err)?;
+    ak.set_item("osid_noise_advantage_ratio", rep.akns.osid_noise_advantage_ratio)?;
+
+    let inc = PyDict::new(py);
+    inc.set_item("grid_n", rep.incomp_2d.grid_n)?;
+    inc.set_item("tg_rk2_l2_err", rep.incomp_2d.tg_rk2_l2_err)?;
+    inc.set_item("tg_bateman_if4_l2_err", rep.incomp_2d.tg_bateman_if4_l2_err)?;
+    inc.set_item("tg_accuracy_gain", rep.incomp_2d.tg_accuracy_gain)?;
+    inc.set_item("tg_ch2_osmotic_energy", rep.incomp_2d.tg_ch2_osmotic_energy)?;
+    inc.set_item("tg_qfim_fs_ratio_residual", rep.incomp_2d.tg_qfim_fs_ratio_residual)?;
+    inc.set_item("stiff_rk2_blew_up", rep.incomp_2d.stiff_rk2_blew_up)?;
+    inc.set_item("stiff_bateman_if4_energy", rep.incomp_2d.stiff_bateman_if4_energy)?;
+    inc.set_item("stiff_bateman_if4_max_div", rep.incomp_2d.stiff_bateman_if4_max_div)?;
+    inc.set_item("mm_bateman_if4_ms", rep.incomp_2d.mm_bateman_if4_ms)?;
+    inc.set_item("mm_osid_solve_ms", rep.incomp_2d.mm_osid_solve_ms)?;
+    inc.set_item("mm_osid_nu_err_noiseless", rep.incomp_2d.mm_osid_nu_err_noiseless)?;
+    inc.set_item("mm_osid_nu_err_noisy", rep.incomp_2d.mm_osid_nu_err_noisy)?;
+    inc.set_item("mm_strong_fd_nu_err_noisy", rep.incomp_2d.mm_strong_fd_nu_err_noisy)?;
+    inc.set_item("mm_osid_noise_advantage", rep.incomp_2d.mm_osid_noise_advantage)?;
+
+    let cmp = PyDict::new(py);
+    cmp.set_item("n_cells", rep.comp_nsk_1d.n_cells)?;
+    cmp.set_item("mass_drift", rep.comp_nsk_1d.mass_drift)?;
+    cmp.set_item("momentum_drift", rep.comp_nsk_1d.momentum_drift)?;
+    cmp.set_item("bd_identity_residual", rep.comp_nsk_1d.bd_identity_residual)?;
+    cmp.set_item("osid_cs2_err_noiseless", rep.comp_nsk_1d.osid_cs2_err_noiseless)?;
+    cmp.set_item("osid_kappa_err_noiseless", rep.comp_nsk_1d.osid_kappa_err_noiseless)?;
+    cmp.set_item("osid_delta_err_noiseless", rep.comp_nsk_1d.osid_delta_err_noiseless)?;
+    cmp.set_item("osid_max_rel_err_noisy", rep.comp_nsk_1d.osid_max_rel_err_noisy)?;
+    cmp.set_item("strong_fd_max_rel_err_noisy", rep.comp_nsk_1d.strong_fd_max_rel_err_noisy)?;
+    cmp.set_item("osid_noise_advantage", rep.comp_nsk_1d.osid_noise_advantage)?;
+    cmp.set_item("osid_solve_ms", rep.comp_nsk_1d.osid_solve_ms)?;
+
+    let v3d_list = PyList::empty(py);
+    for row in &rep.vortex_3d_rows {
+        let vd = PyDict::new(py);
+        vd.set_item("grid_n", row.grid_n)?;
+        vd.set_item("total_dof", row.total_dof)?;
+        vd.set_item("rk4_stencil_evals", row.rk4_stencil_evals)?;
+        vd.set_item("splat_galerkin_evals", row.splat_galerkin_evals)?;
+        vd.set_item("rk4_ms", row.rk4_ms)?;
+        vd.set_item("splat_analytic_ms", row.splat_analytic_ms)?;
+        vd.set_item("splat_galerkin_ms", row.splat_galerkin_ms)?;
+        vd.set_item("splat_snapshot_galerkin_ms", row.splat_snapshot_galerkin_ms)?;
+        vd.set_item("analytic_speedup_vs_rk4", row.analytic_speedup_vs_rk4)?;
+        vd.set_item("galerkin_speedup_vs_rk4", row.galerkin_speedup_vs_rk4)?;
+        vd.set_item(
+            "snapshot_galerkin_speedup_vs_rk4",
+            row.snapshot_galerkin_speedup_vs_rk4,
+        )?;
+        vd.set_item("analytic_div_l2", row.analytic_div_l2)?;
+        vd.set_item("analytic_pde_l2_err", row.analytic_pde_l2_err)?;
+        vd.set_item("galerkin_rel_l2_err", row.galerkin_rel_l2_err)?;
+        vd.set_item(
+            "snapshot_galerkin_rel_l2_err",
+            row.snapshot_galerkin_rel_l2_err,
+        )?;
+        v3d_list.append(vd)?;
+    }
+
+    let d = PyDict::new(py);
+    d.set_item("sato_rows", sato_list)?;
+    d.set_item("akns", ak)?;
+    d.set_item("incomp_2d", inc)?;
+    d.set_item("comp_nsk_1d", cmp)?;
+    d.set_item("vortex_3d_rows", v3d_list)?;
+    d.set_item("vortex_3d_osid_nu_err_noiseless", rep.vortex_3d_osid_nu_err_noiseless)?;
+    d.set_item("vortex_3d_osid_nu_err_noisy", rep.vortex_3d_osid_nu_err_noisy)?;
+    d.set_item("vortex_3d_strong_fd_nu_err_noisy", rep.vortex_3d_strong_fd_nu_err_noisy)?;
+    d.set_item("vortex_3d_osid_noise_advantage", rep.vortex_3d_osid_noise_advantage)?;
+    d.set_item("vortex_3d_pruning_ratio", rep.vortex_3d_pruning_ratio)?;
+    d.set_item("vortex_3d_sweep_speedup_vs_25_rk4", rep.vortex_3d_sweep_speedup_vs_25_rk4)?;
+    d.set_item("all_checks_passed", rep.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_benchmark_dissipative_symplectic_systems<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = dissipative_symplectic::benchmark_dissipative_symplectic_systems();
+
+    let lin_list = PyList::empty(py);
+    for row in &rep.linear_drag_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("implicit_euler_max_err", row.implicit_euler_max_err)?;
+        rd.set_item("rk4_max_err", row.rk4_max_err)?;
+        rd.set_item("rk4_blew_up", row.rk4_blew_up)?;
+        rd.set_item("bateman_if_max_err", row.bateman_if_max_err)?;
+        rd.set_item("sanders_m2_oscillated", row.sanders_m2_oscillated)?;
+        lin_list.append(rd)?;
+    }
+
+    let quad_list = PyList::empty(py);
+    for row in &rep.quadratic_drag_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("implicit_euler_max_err", row.implicit_euler_max_err)?;
+        rd.set_item("rk4_max_err", row.rk4_max_err)?;
+        rd.set_item("rk4_blew_up", row.rk4_blew_up)?;
+        rd.set_item("osid_drag_coeff_err", row.osid_drag_coeff_err)?;
+        quad_list.append(rd)?;
+    }
+
+    let pois_list = PyList::empty(py);
+    for row in &rep.poiseuille_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("domain_ie_max_err", row.domain_ie_max_err)?;
+        rd.set_item("domain_rk4_max_err", row.domain_rk4_max_err)?;
+        rd.set_item("domain_rk4_blew_up", row.domain_rk4_blew_up)?;
+        rd.set_item("multimode_bateman_max_err", row.multimode_bateman_max_err)?;
+        rd.set_item(
+            "bateman_vs_sanders_m1_gain",
+            row.bateman_vs_sanders_m1_gain,
+        )?;
+        pois_list.append(rd)?;
+    }
+
+    let cy = PyDict::new(py);
+    cy.set_item(
+        "naive_yoshida4_diffusion_blew_up",
+        rep.conformal_yoshida.naive_yoshida4_diffusion_blew_up,
+    )?;
+    cy.set_item(
+        "naive_yoshida4_diffusion_max_abs",
+        rep.conformal_yoshida.naive_yoshida4_diffusion_max_abs,
+    )?;
+    cy.set_item(
+        "rk4_stiff_diffusion_blew_up",
+        rep.conformal_yoshida.rk4_stiff_diffusion_blew_up,
+    )?;
+    cy.set_item(
+        "bateman_stiff_diffusion_err",
+        rep.conformal_yoshida.bateman_stiff_diffusion_err,
+    )?;
+    cy.set_item(
+        "sanders_m1_stiff_diffusion_max_abs",
+        rep.conformal_yoshida.sanders_m1_stiff_diffusion_max_abs,
+    )?;
+    cy.set_item("cs_yoshida4_evals", rep.conformal_yoshida.cs_yoshida4_evals)?;
+    cy.set_item("rk4_evals", rep.conformal_yoshida.rk4_evals)?;
+    cy.set_item(
+        "cs_yoshida4_l2_err",
+        rep.conformal_yoshida.cs_yoshida4_l2_err,
+    )?;
+    cy.set_item("cs_verlet_l2_err", rep.conformal_yoshida.cs_verlet_l2_err)?;
+    cy.set_item(
+        "sanders_m1_osc_l2_err",
+        rep.conformal_yoshida.sanders_m1_osc_l2_err,
+    )?;
+    cy.set_item("rk4_osc_l2_err", rep.conformal_yoshida.rk4_osc_l2_err)?;
+    cy.set_item("cs_yoshida4_ms", rep.conformal_yoshida.cs_yoshida4_ms)?;
+    cy.set_item("rk4_osc_ms", rep.conformal_yoshida.rk4_osc_ms)?;
+    cy.set_item(
+        "osid_osc_omega2_err",
+        rep.conformal_yoshida.osid_osc_omega2_err,
+    )?;
+    cy.set_item(
+        "osid_osc_gamma_err",
+        rep.conformal_yoshida.osid_osc_gamma_err,
+    )?;
+    cy.set_item(
+        "osid_osc_lambda_err",
+        rep.conformal_yoshida.osid_osc_lambda_err,
+    )?;
+    cy.set_item(
+        "osid_osc_noisy_gain_vs_fd",
+        rep.conformal_yoshida.osid_osc_noisy_gain_vs_fd,
+    )?;
+
+    let gt = PyDict::new(py);
+    gt.set_item("c_th_ddf_over_c", rep.gddf_turner17.c_th_ddf_over_c)?;
+    gt.set_item(
+        "min_plucker_flux_product",
+        rep.gddf_turner17.min_plucker_flux_product,
+    )?;
+    gt.set_item("max_abs_jq", rep.gddf_turner17.max_abs_jq)?;
+    gt.set_item(
+        "gddf_rel_me_speed_sq",
+        rep.gddf_turner17.gddf_rel_me_speed_sq,
+    )?;
+    gt.set_item("nr_me_speed_sq", rep.gddf_turner17.nr_me_speed_sq)?;
+    gt.set_item(
+        "antenna_medium_interval",
+        rep.gddf_turner17.antenna_medium_interval,
+    )?;
+    gt.set_item(
+        "antenna_cherenkov_sin_sq",
+        rep.gddf_turner17.antenna_cherenkov_sin_sq,
+    )?;
+    gt.set_item("tic_quench_margin", rep.gddf_turner17.tic_quench_margin)?;
+    gt.set_item(
+        "turner17_uv_transfer",
+        rep.gddf_turner17.turner17_uv_transfer,
+    )?;
+    gt.set_item("bssn_exp_lapse_min", rep.gddf_turner17.bssn_exp_lapse_min)?;
+    gt.set_item("model17b_eta_act", rep.gddf_turner17.model17b_eta_act)?;
+    gt.set_item(
+        "qfim_9ch_closure_residual",
+        rep.gddf_turner17.qfim_9ch_closure_residual,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_nu_err_noiseless",
+        rep.gddf_turner17.poiseuille_osid_nu_err_noiseless,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_nu_err_noisy",
+        rep.gddf_turner17.poiseuille_osid_nu_err_noisy,
+    )?;
+    gt.set_item(
+        "poiseuille_strong_fd_nu_err_noisy",
+        rep.gddf_turner17.poiseuille_strong_fd_nu_err_noisy,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_noise_advantage",
+        rep.gddf_turner17.poiseuille_osid_noise_advantage,
+    )?;
+
+    let mp = PyDict::new(py);
+    mp.set_item(
+        "gr12_slow_mode_overlap_after",
+        rep.mpemba_dissipation.gr12_slow_mode_overlap_after,
+    )?;
+    mp.set_item(
+        "strong_mpemba_t_cross",
+        rep.mpemba_dissipation.strong_mpemba_t_cross,
+    )?;
+    mp.set_item(
+        "bateman_d_hot_at_t15",
+        rep.mpemba_dissipation.bateman_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "bateman_d_cold_at_t15",
+        rep.mpemba_dissipation.bateman_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m1_d_hot_at_t15",
+        rep.mpemba_dissipation.sanders_m1_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m1_d_cold_at_t15",
+        rep.mpemba_dissipation.sanders_m1_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_d_hot_at_t15",
+        rep.mpemba_dissipation.sanders_m2_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_d_cold_at_t15",
+        rep.mpemba_dissipation.sanders_m2_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_fast_factor",
+        rep.mpemba_dissipation.sanders_m2_fast_factor,
+    )?;
+    mp.set_item(
+        "sanders_m2_destroyed_crossing",
+        rep.mpemba_dissipation.sanders_m2_destroyed_crossing,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_d_hot",
+        rep.mpemba_dissipation.gksl_hairpin_d_hot,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_d_warm",
+        rep.mpemba_dissipation.gksl_hairpin_d_warm,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trap_before",
+        rep.mpemba_dissipation.gksl_hairpin_trap_before,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trap_after",
+        rep.mpemba_dissipation.gksl_hairpin_trap_after,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trace_err",
+        rep.mpemba_dissipation.gksl_hairpin_trace_err,
+    )?;
+    mp.set_item(
+        "gksl_mpemba_crossover",
+        rep.mpemba_dissipation.gksl_mpemba_crossover,
+    )?;
+    mp.set_item(
+        "closed_loop_q_over_kbtln2",
+        rep.mpemba_dissipation.closed_loop_q_over_kbtln2,
+    )?;
+
+    let d = PyDict::new(py);
+    d.set_item("linear_drag_rows", lin_list)?;
+    d.set_item("quadratic_drag_rows", quad_list)?;
+    d.set_item("poiseuille_rows", pois_list)?;
+    d.set_item("conformal_yoshida", cy)?;
+    d.set_item("gddf_turner17", gt)?;
+    d.set_item("mpemba_dissipation", mp)?;
+    d.set_item("all_checks_passed", rep.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
+    py: Python<'py>,
+    temp_k: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = multipartite_entanglement::audit_multipartite_entanglement_and_entropy_siphoning(temp_k);
+    let d = PyDict::new(py);
+    d.set_item("ghz_three_tangle", r.ghz_three_tangle)?;
+    d.set_item("w_three_tangle", r.w_three_tangle)?;
+    d.set_item("blockade_3photon_phase_rad", r.blockade_3photon_phase_rad)?;
+    d.set_item("pairwise_kerr_3photon_phase_rad", r.pairwise_kerr_3photon_phase_rad)?;
+    d.set_item("ghz_over_w_wormhole_throat_ratio", r.ghz_over_w_wormhole_throat_ratio)?;
+    d.set_item("readout_absorbed_energy_j", r.readout_absorbed_energy_j)?;
+    d.set_item("werner_p_star", r.werner_p_star)?;
+    d.set_item("werner_f_star", r.werner_f_star)?;
+    d.set_item("local_erasure_heat_j_at_300k_f1", r.local_erasure_heat_j_at_300k_f1)?;
+    d.set_item("closed_loop_heat_j_at_300k_f1", r.closed_loop_heat_j_at_300k_f1)?;
+    d.set_item("local_cooling_power_uw_1thz_260q", r.local_cooling_power_uw_1thz_260q)?;
+    d.set_item("gjw_unkeyed_m3_contrast", r.gjw_unkeyed_m3_contrast)?;
+    d.set_item("gjw_m1_m3_contrast", r.gjw_m1_m3_contrast)?;
+    d.set_item("gjw_m2_m3_contrast", r.gjw_m2_m3_contrast)?;
+    d.set_item("gjw_m1_m2_m3_overdrive_contrast", r.gjw_m1_m2_m3_overdrive_contrast)?;
+    d.set_item("gjw_throat_load_isolated", r.gjw_throat_load_isolated)?;
+    d.set_item("mermin3_ghz_value", r.mermin3_ghz_value)?;
+    d.set_item("svetlichny3_ghz_value", r.svetlichny3_ghz_value)?;
+    d.set_item("landauer_300k_j", r.landauer_300k_j)?;
+    d.set_item("parasitic_cooling_cutoff_j_at_f09", r.parasitic_cooling_cutoff_j_at_f09)?;
+    d.set_item("all_ten_mpe_passed", r.all_ten_mpe_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_compute_pz_design_q_factors<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    let rows = penrose_zeldovich_q::compute_pz_design_q_factors();
+    let list = PyList::empty(py);
+    for r in rows {
+        let d = PyDict::new(py);
+        d.set_item("design_id", r.design_id)?;
+        d.set_item("design_name", r.design_name)?;
+        d.set_item("q0_unloaded", r.q0_unloaded)?;
+        d.set_item("rind_over_rloss", r.rind_over_rloss)?;
+        d.set_item("r_load_matched_ohm", r.r_load_matched_ohm)?;
+        d.set_item("eta_elec_matched", r.eta_elec_matched)?;
+        d.set_item("q_eff_or_loaded", r.q_eff_or_loaded)?;
+        d.set_item("superradiant_active", r.superradiant_active)?;
+        d.set_item("q_plasma", r.q_plasma)?;
+        d.set_item("eta_grid", r.eta_grid)?;
+        d.set_item("q_engineering", r.q_engineering)?;
+        list.append(d)?;
+    }
+    Ok(list)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = nuclear_fusion::audit_frc_kp2_soliton_fusion();
     let d = PyDict::new(py);
@@ -3452,6 +4148,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_run_fusion_reactor_3d_sim, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_quantum_trajectories_fusion_wakefield, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_triple_schubert_and_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nonlinear_yoshida_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_benchmark_3p1d_collapse_g_shp_osid, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_multipartite_entanglement_and_entropy_siphoning, m)?)?;
+    m.add_function(wrap_pyfunction!(py_compute_pz_design_q_factors, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_frc_kp2_soliton_fusion, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_qci_one_shot_sysid, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -3520,6 +4220,31 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_4d_continuum_quantum_dirac_hh,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng8_holonomy_flux_dense_dirac_brst,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng9_model17b_multiloop_ppn_nogo,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng12_lab_telemetry_forecasts_and_qgc05,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_eng13_promotion_protocol, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -3584,6 +4309,14 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<navier_stokes::IncompressibleDualSchubertSolver2D>()?;
     m.add_class::<navier_stokes::CompressibleSnapshot1D>()?;
     m.add_class::<navier_stokes::CompressibleNskDualSchubertSolver1D>()?;
+    m.add_function(wrap_pyfunction!(
+        py_benchmark_sato_kp2_akns_navier_stokes_yoshida,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_benchmark_dissipative_symplectic_systems,
+        m
+    )?)?;
     Ok(())
 }
 

@@ -1508,6 +1508,80 @@ impl NormedTensorGaussianSplat3D {
         ((hbar * hbar) / (4.0 * m_boson)) * (1.0 / s1_sq + 1.0 / s2_sq + 1.0 / s3_sq)
     }
 
+    /// Principal-frame coordinates $(u_1, u_2, u_3)$ along the orthonormal triad
+    /// $\mathbf{u}_1 = (\cos\psi\cos\theta, \cos\psi\sin\theta, \sin\psi)$,
+    /// $\mathbf{u}_2 = (-\sin\theta, \cos\theta, 0)$,
+    /// $\mathbf{u}_3 = (-\sin\psi\cos\theta, -\sin\psi\sin\theta, \cos\psi)$,
+    /// matching `Signals.DDF.NormedTensorGaussianSplat3D.splitMajorPlus` and
+    /// reducing identically to `NormedTensorGaussianSplat2D` when $\psi = 0$.
+    #[inline]
+    pub fn principal_coords(&self, x: f64, y: f64, z: f64) -> [f64; 3] {
+        let dx = x - self.center_x;
+        let dy = y - self.center_y;
+        let dz = z - self.center_z;
+        let (st, ct) = self.orientation_angle.sin_cos();
+        let (sp, cp) = self.pitch_angle.sin_cos();
+        let r_xy_para = dx * ct + dy * st;
+        let u1 = r_xy_para * cp + dz * sp;
+        let u2 = -dx * st + dy * ct;
+        let u3 = -r_xy_para * sp + dz * cp;
+        [u1, u2, u3]
+    }
+
+    /// Rotated 3D Mahalanobis quadratic form
+    /// $Q_{\Sigma,\mathrm{3D}}(x, y, z) = (u_1/\sigma_1)^2 + (u_2/\sigma_2)^2 + (u_3/\sigma_3)^2$.
+    #[inline]
+    pub fn mahalanobis_sq(&self, x: f64, y: f64, z: f64) -> f64 {
+        let [u1, u2, u3] = self.principal_coords(x, y, z);
+        let q1 = u1 / self.sigma1;
+        let q2 = u2 / self.sigma2;
+        let q3 = u3 / self.sigma3;
+        q1 * q1 + q2 * q2 + q3 * q3
+    }
+
+    /// Pointwise evaluation of the $L^1(\mathbb{R}^3)$-normed 3D Tensor Gaussian Splat:
+    /// $G_{\mathrm{3D}}(x, y, z) = w\,\mathcal{N}_{\mathrm{3D}}(\Sigma_{\mathrm{3D}})\exp\!\left(-\frac{1}{2} Q_{\Sigma,\mathrm{3D}}(x, y, z)\right)$.
+    #[inline]
+    pub fn eval_3d(&self, x: f64, y: f64, z: f64) -> f64 {
+        self.weight * self.norm_factor() * (-0.5 * self.mahalanobis_sq(x, y, z)).exp()
+    }
+
+    /// Exact closed-form value, 3D Cartesian gradient $\nabla G_{\mathrm{3D}}$, and 3D Laplacian
+    /// $\Delta_{\mathrm{3D}} G_{\mathrm{3D}} = G_{\mathrm{3D}}\left(\sum_{i=1}^3 u_i^2/\sigma_i^4 - \sum_{i=1}^3 \sigma_i^{-2}\right)$
+    /// (with zero finite-difference truncation error).
+    #[inline]
+    pub fn eval_with_laplacian_3d(&self, x: f64, y: f64, z: f64) -> (f64, [f64; 3], f64) {
+        let dx = x - self.center_x;
+        let dy = y - self.center_y;
+        let dz = z - self.center_z;
+        let (st, ct) = self.orientation_angle.sin_cos();
+        let (sp, cp) = self.pitch_angle.sin_cos();
+        let r_xy_para = dx * ct + dy * st;
+        let u1 = r_xy_para * cp + dz * sp;
+        let u2 = -dx * st + dy * ct;
+        let u3 = -r_xy_para * sp + dz * cp;
+
+        let inv_s1_sq = 1.0 / (self.sigma1 * self.sigma1);
+        let inv_s2_sq = 1.0 / (self.sigma2 * self.sigma2);
+        let inv_s3_sq = 1.0 / (self.sigma3 * self.sigma3);
+        let mah_sq = u1 * u1 * inv_s1_sq + u2 * u2 * inv_s2_sq + u3 * u3 * inv_s3_sq;
+        let val = self.weight * self.norm_factor() * (-0.5 * mah_sq).exp();
+
+        let g1 = -u1 * inv_s1_sq;
+        let g2 = -u2 * inv_s2_sq;
+        let g3 = -u3 * inv_s3_sq;
+        let g_para = g1 * cp - g3 * sp;
+        let grad = [
+            val * (g_para * ct - g2 * st),
+            val * (g_para * st + g2 * ct),
+            val * (g1 * sp + g3 * cp),
+        ];
+        let sq_norm_grad_log =
+            u1 * u1 * inv_s1_sq * inv_s1_sq + u2 * u2 * inv_s2_sq * inv_s2_sq + u3 * u3 * inv_s3_sq * inv_s3_sq;
+        let lap = val * (sq_norm_grad_log - (inv_s1_sq + inv_s2_sq + inv_s3_sq));
+        (val, grad, lap)
+    }
+
     /// 3D aspect ratio $\max(\sigma_1, \sigma_2, \sigma_3) / \min(\sigma_1, \sigma_2, \sigma_3) \ge 1$.
     #[inline]
     pub fn aspect_ratio(&self) -> f64 {
@@ -2382,6 +2456,32 @@ mod tests {
         let (_, _, _, enz_400) =
             debye_wolf_enz_longitudinal_summary(2.0, PI / 2.0, 3.0, 4.0, 1.0, 1.0, 0.05);
         assert!((enz_400 - 400.0).abs() < 1e-10);
+
+        // Verify NormedTensorGaussianSplat3D::eval_3d & eval_with_laplacian_3d against FD
+        let (val_3d, grad_3d, lap_3d) = splat3d.eval_with_laplacian_3d(0.45, -0.25, 1.85);
+        assert!((val_3d - splat3d.eval_3d(0.45, -0.25, 1.85)).abs() < 1e-15);
+        let h_fd = 1e-5_f64;
+        let gx_fd = (splat3d.eval_3d(0.45 + h_fd, -0.25, 1.85)
+            - splat3d.eval_3d(0.45 - h_fd, -0.25, 1.85))
+            / (2.0 * h_fd);
+        let gy_fd = (splat3d.eval_3d(0.45, -0.25 + h_fd, 1.85)
+            - splat3d.eval_3d(0.45, -0.25 - h_fd, 1.85))
+            / (2.0 * h_fd);
+        let gz_fd = (splat3d.eval_3d(0.45, -0.25, 1.85 + h_fd)
+            - splat3d.eval_3d(0.45, -0.25, 1.85 - h_fd))
+            / (2.0 * h_fd);
+        assert!((grad_3d[0] - gx_fd).abs() < 1e-9);
+        assert!((grad_3d[1] - gy_fd).abs() < 1e-9);
+        assert!((grad_3d[2] - gz_fd).abs() < 1e-9);
+        let lap_fd = (splat3d.eval_3d(0.45 + h_fd, -0.25, 1.85)
+            + splat3d.eval_3d(0.45 - h_fd, -0.25, 1.85)
+            + splat3d.eval_3d(0.45, -0.25 + h_fd, 1.85)
+            + splat3d.eval_3d(0.45, -0.25 - h_fd, 1.85)
+            + splat3d.eval_3d(0.45, -0.25, 1.85 + h_fd)
+            + splat3d.eval_3d(0.45, -0.25, 1.85 - h_fd)
+            - 6.0 * val_3d)
+            / (h_fd * h_fd);
+        assert!((lap_3d - lap_fd).abs() < 1e-6);
     }
 
     #[test]

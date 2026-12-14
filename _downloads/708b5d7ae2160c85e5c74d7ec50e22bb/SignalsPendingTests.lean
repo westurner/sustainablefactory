@@ -7934,10 +7934,90 @@ example
     Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
   SignalsPending.pending_lidskii_of_trace_ideal_norm hSub v w hp23 t1 t2 t3
 
+example
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
+  SignalsPending.pending_lidskii_unconditional_hardy v w hp23 t1 t2 t3
+
+example (h : Signals.Pending.BlackHoleInteriorCosmologyHypothesis)
+    (hMissing : ¬ h.empiricalDistinguisherObserved) :
+    Signals.QuantumGravitySufficiency.model17aPrototypeNSProfile.qgC01 = true ∧
+      ¬ h.allGatesClosed :=
+  h.gated_separate_from_qgc01 hMissing
+
+example (bundle : Signals.Pending.Model17PromotionCertificateBundle) :
+    (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  SignalsPending.pending_model17a_promotion_protocol bundle
+
 example (ppnProp : Prop) (hPpn : ppnProp) :
     Nonempty Signals.Pending.Model17bCollinsCustodialGate :=
   ⟨Signals.Pending.Model17bCollinsCustodialGate.ofSusyScale (r := 1e-6)
     (by norm_num) (le_refl _) ppnProp hPpn⟩
+
+example
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (u : Signals.Pending.MasterUnifiedPendingClosure H2 H4) (tCrit : ℝ)
+    (c1 : Signals.Pending.GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Signals.Pending.Model17TwistorGovernanceGate)
+    (c3 : Signals.Pending.MicroscopicBHMicrostatesPageCertificate)
+    (c4 : Signals.Pending.NonsingularDynamicCollapseCertificate)
+    (c5 : Signals.Pending.BmvEntanglementAndActivePhotonCertificate) :
+    (Signals.Pending.RiemannHypothesisPendingBoundary.ofCertificates u.rh1 u.rh2 u.rh3 u.rh4).allFourBridgesClosed ∧
+      (Signals.Pending.SatoRiemannSpectralPendingBoundary.ofUnconditionalHardyAndStripCertificates
+        u.rh1 u.rh2 u.rh3 u.rh4 u.satoV u.satoW u.satoHp23 u.satoT1 u.satoT2 u.satoT3
+        u.satoStripWeil u.sharedEvanescent u.satoMult u.satoMult_pos).allSatoGatesClosed ∧
+      (Signals.Pending.ToupinCelestialMillenniumPendingBoundary.ofCertificates
+        u.rh1 u.rh2 u.rh3 u.rh4 u.meyer u.bsd u.ym1 u.ym2).allMillenniumBridgesClosed ∧
+      (Signals.Pending.DualSchubertNavierStokesPendingBoundary.ofCertificates
+        u.ns1 u.ns2 u.ns3 u.ns4).allNavierStokesGatesClosed ∧
+      (Signals.Pending.AntimatterAnnihilationAlphaGPendingBoundary.ofCertificates
+        u.ag1 u.ag2 u.sharedActivePhoton u.sharedPlancherel).allAntimatterGatesClosed ∧
+      (Signals.Pending.YangMillsMassGapHiggsCPTPendingBoundary.ofCertificates
+        u.ym1 u.ym2 u.ym3 u.ym4 u.higgsVevGeV u.higgsVevGeV_pos).allYangMillsHiggsCptGatesClosed ∧
+      (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+        (Signals.Pending.BackgroundIndependentTwistorCertificate.ofModel17aCovariant
+          mElectron hm twistor.covariant17a)
+        c3 c4 c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 := by
+  have h := u.all_seven_plus_qg_solved_of_unconditional_hardy
+    tCrit c1 mElectron hm twistor c3 c4 c5
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
+
+example (r rS lCore : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hlCore : 0 < lCore) :
+    Nonempty Signals.Pending.NonsingularDynamicCollapseCertificate :=
+  SignalsPending.pending_nonsingular_collapse_unconditional_3p1d_pde r rS lCore hr hrS hlCore
+
+example
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (u : Signals.Pending.MasterUnifiedPendingClosure H2 H4) (tCrit : ℝ)
+    (c1 : Signals.Pending.GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Signals.Pending.Model17TwistorGovernanceGate)
+    (c3 : Signals.Pending.MicroscopicBHMicrostatesPageCertificate)
+    (c5 : Signals.Pending.BmvEntanglementAndActivePhotonCertificate) :
+    (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (Signals.Pending.BackgroundIndependentTwistorCertificate.ofModel17aCovariant
+        mElectron hm twistor.covariant17a)
+      c3
+      (Signals.Pending.NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde
+        1 10 1 (by norm_num) (by norm_num) (by norm_num))
+      c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 := by
+  have h := u.all_seven_plus_qg_solved_of_unconditional_hardy_and_collapse
+    tCrit c1 mElectron hm twistor c3 c5
+  exact ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
 
 example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
     b.modulatorPulseDurationSec < b.probeOpticalCycleSec ∧
@@ -7974,5 +8054,41 @@ example (b : Signals.Pending.InductionWeldingCarbonLoadingPendingBoundary)
     (h : ¬ b.percolationConductivityMeasured) :
     ¬ b.allInductionWeldingGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
+example (b : Signals.Pending.GShpOsidSimulatorsPendingBoundary)
+    (h : ¬ b.externalPicAndNeutronicsBenchmarked) :
+    ¬ b.allGShpOsidGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
+example (b : Signals.Pending.MultipartiteEntropySiphoningPendingBoundary)
+    (h : ¬ b.bolometricThermometryAndZeroControlMeasured) :
+    ¬ b.allMultipartiteGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inl h)))
+
+example (b : Signals.Pending.PenroseZeldovichEnergyPendingBoundary)
+    (h : ¬ b.benchtopZeldovichNegativeResistanceVerified) :
+    ¬ b.allPzGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
+example :
+    Nonempty Signals.Pending.NonsingularDynamicCollapseCertificate :=
+  (SignalsPending.pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
+    1 10 1 (5 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+
+example (b : Signals.Pending.DualSchubertNavierStokesPendingBoundary)
+    (h : ¬ b.millennium3DGlobalRegularityProved) :
+    ¬ b.allNavierStokesGatesClosed :=
+  (SignalsPending.pending_sato_ns_yoshida_epistemic_synthesis).1 b h
+
+example (q : Signals.Pending.QuantumGravitySufficiencyPendingBoundary)
+    (h : ¬ q.bmvEntanglementAndActivePhotonLabClosed) :
+    ¬ q.allQgGatesClosed :=
+  (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.1 q h
+
+example (c : Signals.Pending.QuantumCausalMpembaSynthesisContract) :
+    c.thermalScaleJoules ≤
+      Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
+        c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules :=
+  (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.2.2.2 c
 
 end SignalsPendingTests

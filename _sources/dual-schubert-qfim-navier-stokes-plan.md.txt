@@ -14,6 +14,7 @@ description: "Phased implementation and formal verification plan uniting incompr
   - [Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Fubini–Study Gross–Pitaevskii Equation, Dual-Schubert `iGPE`, and Homogeneous Plücker Madelung Hydrodynamics on the Klein Quadric $\mathcal{Q}_4$](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md)
   - [From Superfluid Gross–Pitaevskii Action and Madelung Polar Substitution to Euler–Lagrange Hydrodynamics and Dilatant Dark Fluid (DDF) Jamming Recovery](grassmannian-madelung-lagrangian-ddf-jamming-paper.md)
   - [Quantum Trajectories in Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Three-Channel Plücker–Madelung–QFIM ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), Dual-Schubert `iGPE`, and Dilatant Dark Fluid (`DDF`) Mechanics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md)
+  - [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
 - **Primary Source Chat Provenance:**
   - {download}`data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md <../data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md>` (`216` lines, `sha256: d575c8992e1398f02228d62d4300a223d8efd0f4e1b82c929e2c72401897bea0`; lines `1–140` primary derivation, lines `143–216` duplicate paste).
 
@@ -37,7 +38,7 @@ Before implementing any Lean 4 or numerical code, an audit of `data/chats/bohmia
 
 ## 2. Unified Mathematical Architecture: Dual-Schubert QFIM to Incompressible & Compressible Navier–Stokes
 
-Building directly on `Signals.SatoGrassmannian.DualSchubertQFIM` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`) and `Signals.DFT` Section 27 ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), a normalized Plücker / Clebsch-spinor fluid state $\Psi = \sqrt{\rho}\,\hat{p}$ ($\|\hat{p}\| = 1$) obeys:
+Building directly on `Signals.SatoGrassmannian.SchubertQFIM` (`three_channel_plucker_madelung_qfim`, `dual_schubert_six_channel_decomposition`) and `Signals.DFT` Section 27 ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), a normalized Plücker / Clebsch-spinor fluid state $\Psi = \sqrt{\rho}\,\hat{p}$ ($\|\hat{p}\| = 1$) obeys:
 
 $$
 \frac{\hbar^2}{2m}\|\nabla\Psi\|^2 = \underbrace{\frac{1}{2}m\rho\|\mathbf{v}\|^2}_{\text{Ch. 1: Macroscopic flow } \mathbf{v} = \frac{\hbar}{m}\mathbf{A}_{\mathrm{Berry}}} + \underbrace{\frac{\hbar^2}{8m}\frac{\|\nabla\rho\|^2}{\rho}}_{\text{Ch. 2: Compressible osmotic/Fisher}} + \underbrace{\frac{\hbar^2}{8m}\rho\operatorname{Tr}(F_{\mu\nu})}_{\text{Ch. 3: Projective QFIM } (= \frac{\hbar^2}{2m}\rho\operatorname{Tr}(g_{\mu\nu}^{\mathrm{FS}}))}.
@@ -100,3 +101,9 @@ $$
 Integrated with [unified-pending-closure-roadmap-plan.md](unified-pending-closure-roadmap-plan.md):
 - Add `NavierStokes3DRegularityCertificate`, `NavierStokes3DHirotaLinearizabilityCertificate`, `TurbulenceSubgridClosureCertificate`, and `ExperimentalFluidTelemetryCertificate` in `Signals.Pending`.
 - Prove `DualSchubertNavierStokesPendingBoundary.solved_of_certificates`, tying `Signals.NavierStokes` (`taylorGreen2D_solves_incompressible_ns`, `korteweg_stress_div_eq_quantum_force`, `breschDesjardins_dual_schubert_qfim_split`, `coleHopf_burgers_solves_viscous_burgers`), `FlowBoundaryObservation`, and `ControlledMeasurement` into `MasterUnifiedPendingBoundaryClosure`.
+
+### `NS-7`: Integrated Sato `KP-II`/`KdV`/`AKNS` + Bateman-`IF4` + 4th-Order Yoshida + `NormedTensorGaussianSplat3D` + Weak-Form `G-SHP-OSID` (`Signals.SatoNavierStokesYoshida`)
+- **Paper & Runner:** [grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md) and {download}`sustainablefactory/sato_ns_yoshida_benchmark.py <../sustainablefactory/sato_ns_yoshida_benchmark.py>`.
+- **Verified Deliverables:**
+  - `Signals.SatoNavierStokesYoshida`: `sato_ns_yoshida4_and_bateman_cfl_escape`, `coleHopf_plabic_sato_burgers_shock_equivalence`, `akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness`, and `sato_ns_yoshida_splat3d_epistemic_synthesis`.
+  - `navier_stokes.rs` & `sato_ns_yoshida.rs`: `IncompressibleDualSchubertSolver2D::step_bateman_if4_rust` (`366,733×` Taylor–Green gain & unconditional high-$\nu$ CFL stability), Cole–Hopf 4-term Burgers cumulant evaluation (`~403×` vs. grid `RK4`), `AKNS` FSAL 4th-order Yoshida split-step (`~1.21×–1.38×` speedup + unitary CFL survival), 1D `NSK` 3-parameter `G-SHP-OSID` (`65.5×` gain), and 3D `NormedTensorGaussianSplat3D` Lamb–Oseen–Gaussian curl vortex (`~177×–191×` analytic, `~414×–468×` Galerkin, `4.57×` Mahalanobis pruning, `35.6×` sweep speedup).

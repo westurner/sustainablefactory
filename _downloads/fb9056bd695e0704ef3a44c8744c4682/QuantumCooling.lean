@@ -16,16 +16,19 @@ Based on the principle that erasing information entangled with an observer (nega
 
 -/
 
+import Architect
 import Mathlib.Basic.Real.Basic
 
 namespace Signals.QuantumCooling
 
 /-- Thermodynamic state tracking information entropy and heat transfer. -/
+@[blueprint "def:quantumcooling-quantumsystem" (title := "quantumcooling: QuantumSystem")]
 structure QuantumSystem where
   conditional_entropy : ℝ   -- S(A|B) < 0 indicates quantum entanglement with observer
   heat_transfer : ℝ         -- ΔQ (negative means cooling/heat extraction)
 
 /-- Contract implementing del Rio et al. (2011) thermodynamic extraction. -/
+@[blueprint "def:quantumcooling-negativeentropycoolingcontract" (title := "quantumcooling: NegativeEntropyCoolingContract")]
 structure NegativeEntropyCoolingContract where
   sys : QuantumSystem
   temperature : ℝ
@@ -39,6 +42,7 @@ structure NegativeEntropyCoolingContract where
     sys.heat_transfer = sys.conditional_entropy * ((138 : ℝ) / 10 ^ 25) * temperature
 
 /-- Theorem: Erasing entangled states guarantees system refrigeration (heat extraction). -/
+@[blueprint "the:quantumcooling-quantum-cooling-guaranteed" (title := "quantumcooling: quantum_cooling_guaranteed")]
 theorem quantum_cooling_guaranteed (contract : NegativeEntropyCoolingContract) :
   contract.sys.heat_transfer < 0 := by
   rw [contract.h_landauer_work]

@@ -350,6 +350,95 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         and sp.simplify(csf_c / xi_c**2 - 1 / (4 * lP2_c)).subs(csf_c, xi_c**2 / (4 * lP2_c)) == 0
     )
 
+    # 20. QG-ENG-7..13 Exact Symbolic Checks:
+    # 7d: 3-loop nonlocal integral int_0^oo x^5 exp(-gamma*x) dx = 120 / gamma^6
+    x_nl, gam_nl = sp.symbols("x_nl gam_nl", positive=True)
+    int_l3 = sp.integrate(x_nl**5 * sp.exp(-gam_nl * x_nl), (x_nl, 0, sp.oo))
+    results["qg_eng7_nonlocal_l3_integral_exact"] = (
+        sp.simplify(int_l3 - 120 / gam_nl**6) == 0
+    )
+
+    # 9b: Two-component superfluid splitting & PPN alpha_1, alpha_2 exact ratio
+    c1_sq, c2_sq, g_sf, c0_sq = sp.symbols("c1_sq c2_sq g_sf c0_sq", positive=True)
+    eig_diff = 2 * sp.sqrt(((c1_sq - c2_sq) / 2) ** 2 + g_sf**2)
+    results["qg_eng9_z2_splitting_and_nogo_exact"] = (
+        sp.simplify(eig_diff.subs(c2_sq, c1_sq) - 2 * g_sf) == 0
+        and float(eig_diff.subs({c1_sq: 1 + sp.Rational(8, 10**15), c2_sq: 1, g_sf: sp.Rational(2, 10**15)}))
+        > 6e-15
+    )
+
+    # 10a/b/c: OTOC scrambling time, un-tuned Meissner BI match, & QES Page turnover
+    eps_o, lam_o, s_o, t_o = sp.symbols("eps_o lam_o s_o t_o", positive=True)
+    f_otoc = 1 - eps_o * (1 - sp.exp(-lam_o * t_o))
+    t_star_o = sp.log(s_o) / lam_o
+    results["qg_eng10_otoc_scrambling_exact"] = (
+        sp.simplify(f_otoc.subs(t_o, 0) - 1) == 0
+        and sp.simplify(f_otoc.subs(t_o, t_star_o) - (1 - eps_o * (1 - 1 / s_o))) == 0
+    )
+    gamma_meiss = sp.log(2) / (sp.pi * sp.sqrt(3))
+    area_meiss = 8 * sp.pi * gamma_meiss * lp_sq * sp.sqrt(sp.Rational(1, 2) * sp.Rational(3, 2))
+    results["qg_eng10_untuned_meissner_bi_exact"] = (
+        sp.simplify(area_meiss - 4 * lp_sq * sp.log(2)) == 0
+    )
+    beta_q, u_q = sp.symbols("beta_q u_q", positive=True)
+    u_page_q = 1 - (beta_q / (1 + beta_q)) ** sp.Rational(3, 2)
+    s_no_q = beta_q * (1 - (1 - u_q) ** sp.Rational(2, 3))
+    s_isl_q = (1 - u_q) ** sp.Rational(2, 3)
+    results["qg_eng10_qes_page_turnover_exact"] = (
+        sp.simplify(s_no_q.subs(u_q, u_page_q) - beta_q / (1 + beta_q)) == 0
+        and sp.simplify(s_isl_q.subs(u_q, u_page_q) - beta_q / (1 + beta_q)) == 0
+    )
+
+    # 11c: Rotating Kerr-Hayward echo delay positivity
+    rp_e, rm_e, a_e, eps_e = sp.symbols("rp_e rm_e a_e eps_e", positive=True)
+    dt_echo = 2 * (rp_e - rm_e) * sp.log(1 / eps_e) / (1 - a_e**2)
+    results["qg_eng11_kerr_hayward_echo_delay_pos"] = (
+        float(dt_echo.subs({rp_e: sp.Rational(3, 2), rm_e: sp.Rational(1, 2), a_e: sp.Rational(4, 5), eps_e: sp.Rational(1, 10000)}))
+        > 50.0
+    )
+
+    # 11e: 3+1D Triaxial (l=2, m=2) Collapse Wave PDE, Vaidya Continuity PDE, Hayward Source, & BSSN 1+log Lapse PDE
+    A0_p, gam_p, al_p, nu_p = sp.symbols("A0_p gam_p al_p nu_p", positive=True)
+    x_p, y_p, z_p, t_p = sp.symbols("x_p y_p z_p t_p", real=True)
+    r2_p = x_p**2 + y_p**2 + z_p**2
+    phi_3d = A0_p * sp.exp(-gam_p * t_p) * (x_p**2 - y_p**2) * sp.exp(-al_p * r2_p)
+    lap_3d = sp.diff(phi_3d, x_p, 2) + sp.diff(phi_3d, y_p, 2) + sp.diff(phi_3d, z_p, 2)
+    v_conf_p = 4 * al_p**2 * r2_p - 14 * al_p
+    phi_3d_t = sp.diff(phi_3d, t_p)
+    phi_3d_tt = sp.diff(phi_3d, t_p, 2)
+    results["qg_eng11_triaxial_3p1d_wave_and_relaxation_pdes_exact"] = (
+        sp.simplify(lap_3d - v_conf_p * phi_3d) == 0
+        and sp.simplify(phi_3d_tt + 2 * gam_p * phi_3d_t - lap_3d + (v_conf_p + gam_p**2) * phi_3d) == 0
+        and sp.simplify(phi_3d_t - nu_p * lap_3d + (gam_p + nu_p * v_conf_p) * phi_3d) == 0
+    )
+
+    l_v, r_v = sp.symbols("l_v r_v", positive=True)
+    rs_fn = sp.Function("rs_fn")(t_p)
+    r_cart = sp.sqrt(x_p**2 + y_p**2 + z_p**2)
+    m_3d = rs_fn * r_cart**3 / (2 * (r_cart**3 + rs_fn * l_v**2))
+    tvv_3d = sp.diff(rs_fn, t_p) * r_cart**4 / (8 * sp.pi * (r_cart**3 + rs_fn * l_v**2) ** 2)
+    phi_core_3d = -rs_fn * r_cart**2 / (2 * (r_cart**3 + rs_fn * l_v**2))
+    lap_core_3d = sp.diff(phi_core_3d, x_p, 2) + sp.diff(phi_core_3d, y_p, 2) + sp.diff(phi_core_3d, z_p, 2)
+    lap_core_exact = 3 * rs_fn**2 * l_v**2 * (2 * r_cart**3 - rs_fn * l_v**2) / (r_cart**3 + rs_fn * l_v**2) ** 3
+    results["qg_eng11_vaidya_3p1d_continuity_and_hayward_source_exact"] = (
+        sp.simplify(sp.diff(m_3d, t_p) - 4 * sp.pi * r_cart**2 * tvv_3d) == 0
+        and sp.simplify(lap_core_3d - lap_core_exact) == 0
+    )
+
+    al0_p = sp.symbols("al0_p", positive=True)
+    theta_fn = sp.Function("theta_fn")(t_p)
+    lapse_3d = al0_p * sp.exp(-2 * theta_fn)
+    results["qg_eng11_bssn_3p1d_lapse_slicing_exact"] = (
+        sp.simplify(sp.diff(lapse_3d, t_p) + 2 * lapse_3d * sp.diff(theta_fn, t_p)) == 0
+    )
+
+    # 12d (QGC-C05): Analog BEC sonic T_H independence of G vs S_BH scaling
+    cs_b, kap_b = sp.symbols("cs_b kap_b", positive=True)
+    th_bec = hbar * kap_b / (2 * sp.pi * cs_b * kB)
+    results["qg_eng12_analog_bec_th_independent_of_G"] = (
+        sp.diff(th_bec, G) == 0 and sp.simplify(s_bh.subs(G, 2 * G) / s_bh - 2) == 0
+    )
+
     return results
 
 
@@ -585,3 +674,54 @@ def run_pyo3_and_mpmath_qg_sections_10_to_13_audit() -> dict[str, object]:
     assert abs(rep["slow_roll_ns_quasi_ds"] - 0.965) < 1e-15
     assert rep["kantowski_sachs_interior_lapse"] < 0.0 < rep["local_ds_core_lapse"]
     return rep
+
+
+def run_pyo3_and_mpmath_qg_eng7_to_eng13_audit() -> dict[str, dict[str, object]]:
+    """Cross-verify `QG-ENG-7` through `QG-ENG-13` Rust/PyO3 audits against 45-digit `mpmath`."""
+    mp.mp.dps = 45
+
+    eng7 = sna.py_audit_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal()
+    eng8 = sna.py_audit_qg_eng8_holonomy_flux_dense_dirac_brst()
+    eng9 = sna.py_audit_qg_eng9_model17b_multiloop_ppn_nogo()
+    eng10 = sna.py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes()
+    eng11 = sna.py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim()
+    eng12 = sna.py_audit_qg_eng12_lab_telemetry_forecasts_and_qgc05()
+    eng13 = sna.py_audit_qg_eng13_promotion_protocol()
+
+    # 45-digit mpmath cross-checks
+    collins_mp = (mp.mpf(1) / 137) / mp.pi
+    weak_2loop_mp = collins_mp * mp.exp(-(mp.mpf("0.0023") + mp.mpf("0.0001")) * mp.mpf("51.5"))
+    strong_2loop_mp = collins_mp * mp.exp(-(mp.mpf("0.55") + mp.mpf("0.01")) * mp.mpf("51.5"))
+    assert abs(eng9["two_loop_weak_shift"] - float(weak_2loop_mp)) < 1e-15
+    assert abs(eng9["two_loop_strong_shift"] - float(strong_2loop_mp)) < 1e-25
+
+    otoc_tstar_mp = 1 - mp.mpf("0.85") * (1 - mp.mpf(1) / 100)
+    assert abs(eng10["otoc_tstar"] - float(otoc_tstar_mp)) < 1e-14
+
+    r_plus_mp = 1 + mp.sqrt(1 - mp.mpf("0.85") ** 2)
+    r_minus_mp = 1 - mp.sqrt(1 - mp.mpf("0.85") ** 2)
+    echo_mp = 2 * (r_plus_mp - r_minus_mp) * mp.log(10000) / (1 - mp.mpf("0.85") ** 2)
+    assert abs(eng11["kerr_echo_delay"] - float(echo_mp)) < 1e-12
+    assert eng11["bssn_min_lapse"] > 0.5
+    assert eng11["bssn_hamiltonian_l2"] < eng11["bssn_hamiltonian_l2_coarse_13"] < 0.1
+    assert eng11["wave_pde_l2_err_17"] < eng11["wave_pde_l2_err_13"] < 0.01
+    assert eng11["triaxial_energy_final"] < eng11["triaxial_energy_initial"]
+    assert eng11["live_3d_qfim_trace_max"] > 0.0 and eng11["live_3d_qfim_fs_err"] < 1e-13
+
+    bmv_gap_mp = mp.mpf("0.43e-6") / mp.mpf("1e-14")
+    assert abs(eng12["bmv_mass_gap_ratio"] - float(bmv_gap_mp)) / float(bmv_gap_mp) < 1e-14
+    assert eng12["all_three_lab_gates_measured"] is False
+    assert eng13["promoted_17a_legacy"] == 10
+    assert eng13["promoted_17a_group_c"] == 5
+    assert eng13["promoted_17a_group_d"] == 4
+    assert eng13["bh_interior_gated_closed"] is False
+
+    return {
+        "eng7": eng7,
+        "eng8": eng8,
+        "eng9": eng9,
+        "eng10": eng10,
+        "eng11": eng11,
+        "eng12": eng12,
+        "eng13": eng13,
+    }

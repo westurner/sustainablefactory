@@ -1,3 +1,4 @@
+import Architect
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -25,6 +26,7 @@ If `W ∈ Gr_res(L²(S¹))` is invariant under multiplication by `z^r` (`S^r(W) 
 then the entire `r`-th KP flow `exp(s z^r)` fixes `W` identically:
 - `r = 2`: `t₂`-independence (KdV hierarchy),
 - `r = 3`: `t₃`-independence (Boussinesq hierarchy). -/
+@[blueprint "the:sato-pdesolver-kpflow-fixed-of-shiftpow-invariant" (title := "sato-pdesolver: kpFlow_fixed_of_shiftPow_invariant")]
 theorem kpFlow_fixed_of_shiftPow_invariant (r : ℕ+) (W : SatoGr hardyPolarization)
     (hInv : ∀ f ∈ W.1, (shiftOp ^ (r : ℕ)) f ∈ W.1) (s : ℂ) :
     kpFlow (lp.single 1 r s) • W = W := by
@@ -72,27 +74,33 @@ theorem kpFlow_fixed_of_shiftPow_invariant (r : ℕ+) (W : SatoGr hardyPolarizat
 ============================================================================ -/
 
 /-- General finite exponential `τ`-function `∑_{i ∈ S} c_i exp(α_i t₁ + β_i t₂ + γ_i t₃)`. -/
+@[blueprint "def:satograssmannian-pdesolver-expsum" (title := "satograssmannian-pdesolver: expSum")]
 noncomputable def expSum {ι : Type*} (S : Finset ι) (c α β γ : ι → ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   ∑ i ∈ S, c i * Complex.exp (α i * t₁ + β i * t₂ + γ i * t₃)
 
 /-- Hirota KP dispersion polynomial `(α₁ - α₂)⁴ - 4 (α₁ - α₂)(γ₁ - γ₂) + 3 (β₁ - β₂)²`. -/
+@[blueprint "def:satograssmannian-pdesolver-kpdispersion" (title := "satograssmannian-pdesolver: kpDispersion")]
 def kpDispersion (α₁ β₁ γ₁ α₂ β₂ γ₂ : ℂ) : ℂ :=
   (α₁ - α₂) ^ 4 - 4 * (α₁ - α₂) * (γ₁ - γ₂) + 3 * (β₁ - β₂) ^ 2
 
+@[blueprint "lem:sato-pdesolver-kpdispersion-self" (title := "sato-pdesolver: kpDispersion_self")]
 lemma kpDispersion_self (α β γ : ℂ) : kpDispersion α β γ α β γ = 0 := by
   unfold kpDispersion; ring
 
+@[blueprint "lem:sato-pdesolver-kpdispersion-shared" (title := "sato-pdesolver: kpDispersion_shared")]
 lemma kpDispersion_shared (a b c : ℂ) :
     kpDispersion (a + b) (a ^ 2 + b ^ 2) (a ^ 3 + b ^ 3)
                  (a + c) (a ^ 2 + c ^ 2) (a ^ 3 + c ^ 3) = 0 := by
   unfold kpDispersion; ring
 
+@[blueprint "lem:sato-pdesolver-kpdispersion-disjoint" (title := "sato-pdesolver: kpDispersion_disjoint")]
 lemma kpDispersion_disjoint (a b c d : ℂ) :
     kpDispersion (a + b) (a ^ 2 + b ^ 2) (a ^ 3 + b ^ 3)
                  (c + d) (c ^ 2 + d ^ 2) (c ^ 3 + d ^ 3) =
       12 * (a - c) * (a - d) * (b - c) * (b - d) := by
   unfold kpDispersion; ring
 
+@[blueprint "lem:sato-pdesolver-hasderivat-finset-cexp" (title := "sato-pdesolver: hasDerivAt_finset_cexp")]
 lemma hasDerivAt_finset_cexp {κ : Type*} (T : Finset κ) (w a : κ → ℂ) (k : ℕ) (y : ℂ) :
     HasDerivAt (fun u => ∑ p ∈ T, w p * a p ^ k * Complex.exp (a p * u))
       (∑ p ∈ T, w p * a p ^ (k + 1) * Complex.exp (a p * y)) y := by
@@ -106,6 +114,7 @@ lemma hasDerivAt_finset_cexp {κ : Type*} (T : Finset κ) (w a : κ → ℂ) (k 
   · rfl
   · rw [pow_succ]; ring
 
+@[blueprint "lem:sato-pdesolver-iteratedderiv-finset-cexp" (title := "sato-pdesolver: iteratedDeriv_finset_cexp")]
 lemma iteratedDeriv_finset_cexp {κ : Type*} (T : Finset κ) (w a : κ → ℂ) (n : ℕ) (y : ℂ) :
     iteratedDeriv n (fun u => ∑ p ∈ T, w p * Complex.exp (a p * u)) y =
       ∑ p ∈ T, w p * a p ^ n * Complex.exp (a p * y) := by
@@ -121,6 +130,7 @@ lemma iteratedDeriv_finset_cexp {κ : Type*} (T : Finset κ) (w a : κ → ℂ) 
 /-- **Theorem 2 (Exact Hirota Dispersion Formula for Exponential `τ`-Functions):**
 For any finite exponential sum `τ = ∑_{i ∈ S} c_i E_i(t)`,
 `(D₁⁴ - 4 D₁ D₃ + 3 D₂²)(τ · τ) = ∑_{i, j ∈ S} c_i c_j E_i E_j · kpDispersion(i, j)`. -/
+@[blueprint "the:sato-pdesolver-hirotakp-expsum" (title := "sato-pdesolver: hirotaKP_expSum")]
 theorem hirotaKP_expSum {ι : Type*} (S : Finset ι) (c α β γ : ι → ℂ) (t₁ t₂ t₃ : ℂ) :
     let E : ι → ℂ := fun i => Complex.exp (α i * t₁ + β i * t₂ + γ i * t₃)
     hirotaKP (expSum S c α β γ) t₁ t₂ t₃ =
@@ -224,6 +234,7 @@ theorem hirotaKP_expSum {ι : Type*} (S : Finset ι) (c α β γ : ι → ℂ) (
 ============================================================================ -/
 
 /-- Canonical enumeration of the 6 index pairs `0 ≤ i < j ≤ 3`. -/
+@[blueprint "def:satograssmannian-pdesolver-pairidx" (title := "satograssmannian-pdesolver: pairIdx")]
 def pairIdx : Fin 6 → Fin 4 × Fin 4
   | 0 => (0, 1)
   | 1 => (0, 2)
@@ -233,10 +244,12 @@ def pairIdx : Fin 6 → Fin 4 × Fin 4
   | 5 => (2, 3)
 
 /-- Vandermonde determinant `Δ(κ) = ∏_{0 ≤ i < j ≤ 3} (κ_j - κ_i)`. -/
+@[blueprint "def:satograssmannian-pdesolver-vandermonde4" (title := "satograssmannian-pdesolver: vandermonde4")]
 def vandermonde4 (κ : C4) : ℂ :=
   (κ 1 - κ 0) * (κ 2 - κ 0) * (κ 3 - κ 0) * (κ 2 - κ 1) * (κ 3 - κ 1) * (κ 3 - κ 2)
 
 /-- General 6-Plücker exponential `τ`-function for wavenumbers `κ : Fin 4 → ℂ`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontaugeneral" (title := "satograssmannian-pdesolver: solitonTauGeneral")]
 noncomputable def solitonTauGeneral (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) (t₁ t₂ t₃ : ℂ) : ℂ :=
   let coeff : Fin 6 → ℂ := fun r => match r with
     | 0 => p01 * (κ 1 - κ 0)
@@ -251,6 +264,7 @@ noncomputable def solitonTauGeneral (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) (t
   expSum Finset.univ coeff α β γ t₁ t₂ t₃
 
 /-- Frame-based Wronskian `τ`-function `τ_{κ, v, w}(t₁, t₂, t₃)` for `(v, w)` in `Gr_ℂ(2, 4)`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontau" (title := "satograssmannian-pdesolver: solitonTau")]
 noncomputable def solitonTau (κ v w : C4) (t₁ t₂ t₃ : ℂ) : ℂ :=
   solitonTauGeneral κ
     (pluckerCoord v w 0 1) (pluckerCoord v w 0 2) (pluckerCoord v w 0 3)
@@ -260,6 +274,7 @@ noncomputable def solitonTau (κ v w : C4) (t₁ t₂ t₃ : ℂ) : ℂ :=
 /-- **Theorem 3.1 (Cauchy–Binet Wronskian Identity):**
 `solitonTau κ v w = f₁ * f₂' - f₁' * f₂` for the linear heat/Airy waves
 `f₁(t) = ∑ v_j e^{κ_j t₁ + κ_j² t₂ + κ_j³ t₃}`, `f₂(t) = ∑ w_j e^{κ_j t₁ + κ_j² t₂ + κ_j³ t₃}`. -/
+@[blueprint "the:sato-pdesolver-solitontau-eq-wronskian" (title := "sato-pdesolver: solitonTau_eq_wronskian")]
 theorem solitonTau_eq_wronskian (κ v w : C4) (t₁ t₂ t₃ : ℂ) :
     let E : Fin 4 → ℂ := fun j => Complex.exp (κ j * t₁ + κ j ^ 2 * t₂ + κ j ^ 3 * t₃)
     let f1 : ℂ := ∑ j : Fin 4, v j * E j
@@ -279,6 +294,7 @@ theorem solitonTau_eq_wronskian (κ v w : C4) (t₁ t₂ t₃ : ℂ) :
 
 /-- **Theorem 3.2 (Exact Klein-Quadric Factorization of `hirotaKP (solitonTauGeneral)`):**
 `(D₁⁴ - 4 D₁ D₃ + 3 D₂²)(τ · τ) = 24 Δ(κ) E₀ E₁ E₂ E₃ (p₀₁ p₂₃ - p₀₂ p₁₃ + p₀₃ p₁₂)`. -/
+@[blueprint "the:sato-pdesolver-hirotakp-solitontaugeneral-eq" (title := "sato-pdesolver: hirotaKP_solitonTauGeneral_eq")]
 theorem hirotaKP_solitonTauGeneral_eq (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) (t₁ t₂ t₃ : ℂ) :
     let E : Fin 4 → ℂ := fun j => Complex.exp (κ j * t₁ + κ j ^ 2 * t₂ + κ j ^ 3 * t₃)
     hirotaKP (solitonTauGeneral κ p01 p02 p03 p12 p13 p23) t₁ t₂ t₃ =
@@ -314,6 +330,7 @@ theorem hirotaKP_solitonTauGeneral_eq (κ : C4) (p01 p02 p03 p12 p13 p23 : ℂ) 
 /-- **Theorem 3.3 (Exact KP-II Multi-Soliton Solver):**
 For every 2-plane frame `(v, w)` and wavenumbers `κ`, `solitonTau κ v w` solves the
 Hirota bilinear KP PDE identically on `ℂ³` as a direct consequence of `kleinQuadric_relation`. -/
+@[blueprint "the:sato-pdesolver-hirotakp-solitontau-eq-zero" (title := "sato-pdesolver: hirotaKP_solitonTau_eq_zero")]
 theorem hirotaKP_solitonTau_eq_zero (κ v w : C4) (t₁ t₂ t₃ : ℂ) :
     hirotaKP (solitonTau κ v w) t₁ t₂ t₃ = 0 := by
   unfold solitonTau
@@ -323,6 +340,7 @@ theorem hirotaKP_solitonTau_eq_zero (κ v w : C4) (t₁ t₂ t₃ : ℂ) :
 If `κ₀ < κ₁ < κ₂ < κ₃` are real and all 6 Plücker minors `p_{ij}(v, w) ≥ 0` with at least one
 strictly positive, then `τ_{κ, v, w}(t₁, t₂, t₃) > 0` for ALL `(t₁, t₂, t₃) ∈ ℝ³`—
 guaranteeing globally smooth, singularity-free KP-II multi-solitons. -/
+@[blueprint "the:sato-pdesolver-solitontau-pos-of-totallynonneg" (title := "sato-pdesolver: solitonTau_pos_of_totallyNonneg")]
 theorem solitonTau_pos_of_totallyNonneg (κ v w : Fin 4 → ℝ)
     (hκ : StrictMono κ)
     (hNN : ∀ i j : Fin 4, i < j → 0 ≤ v i * w j - v j * w i)
@@ -389,6 +407,7 @@ theorem solitonTau_pos_of_totallyNonneg (κ v w : Fin 4 → ℝ)
 
 /-- **Theorem 4.1 (Exponential Gauge Invariance of `u = 2 ∂₁² log τ`):**
 Multiplying `τ` by `exp(a t₁ + b t₂ + c t₃)` leaves the KP potential `kpU τ` unchanged. -/
+@[blueprint "the:sato-pdesolver-kpu-mul-cexp-linear" (title := "sato-pdesolver: kpU_mul_cexp_linear")]
 theorem kpU_mul_cexp_linear {τ : ℂ → ℂ → ℂ → ℂ} {d1 : ℂ → ℂ} {d2 : ℂ}
     (a b c t₁ t₂ t₃ : ℂ)
     (h1 : ∀ x, HasDerivAt (fun u => τ u t₂ t₃) (d1 x) x)
@@ -439,6 +458,7 @@ With symmetric wavenumbers `κ = (-k₂, -k₁, k₁, k₂)` (`0 < k₁ < k₂`)
 parameters `c₁, c₂ > 0`, the `Gr_≥0(2, 4)` frame `v = (1, 0, 0, -c₂)`, `w = (0, 1, c₁, 0)`
 produces a globally nonvanishing `τ`-function on `ℝ³` whose KP-II potential `u` is
 strictly independent of `y` (reducing KP-II to KdV). -/
+@[blueprint "the:sato-pdesolver-kdv2soliton-y-invariant-and-smooth" (title := "sato-pdesolver: kdv2Soliton_y_invariant_and_smooth")]
 theorem kdv2Soliton_y_invariant_and_smooth {k₁ k₂ c₁ c₂ : ℝ}
     (hk₁ : 0 < k₁) (hk12 : k₁ < k₂) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) :
     let κR : Fin 4 → ℝ := ![-k₂, -k₁, k₁, k₂]
@@ -473,12 +493,14 @@ theorem kdv2Soliton_y_invariant_and_smooth {k₁ k₂ c₁ c₂ : ℝ}
     ring
 
 /-- The classic 1-soliton wave `u(x, t) = 2 k² / cosh²(k x + k³ t)` of the KdV equation. -/
+@[blueprint "def:satograssmannian-pdesolver-kdvonesoliton" (title := "satograssmannian-pdesolver: kdvOneSoliton")]
 noncomputable def kdvOneSoliton (k x t : ℝ) : ℝ :=
   2 * k ^ 2 / Real.cosh (k * x + k ^ 3 * t) ^ 2
 
 /-- **Theorem 4.3 (Exact Nonlinear KdV 1-Soliton PDE):**
 `u(x, t) = 2 k² sech²(k x + k³ t)` satisfies `4 u_t - u_{xxx} - 6 u u_x = 0`
 for all `k, x, t ∈ ℝ`. -/
+@[blueprint "the:sato-pdesolver-kdv-onesoliton-pde" (title := "sato-pdesolver: kdv_oneSoliton_pde")]
 theorem kdv_oneSoliton_pde (k x t : ℝ) :
     4 * deriv (fun s => kdvOneSoliton k x s) t -
     iteratedDeriv 3 (fun r => kdvOneSoliton k r t) x -
@@ -582,9 +604,11 @@ theorem kdv_oneSoliton_pde (k x t : ℝ) :
 ============================================================================ -/
 
 /-- Subset Vandermonde product `∏_{i < j in I} (κ j - κ i)` over any finite index set `I : Finset (Fin n)`. -/
+@[blueprint "def:satograssmannian-pdesolver-subsetvandermonde" (title := "satograssmannian-pdesolver: subsetVandermonde")]
 noncomputable def subsetVandermonde {n : ℕ} (I : Finset (Fin n)) (κ : Fin n → ℝ) : ℝ :=
   ∏ i ∈ I, ∏ j ∈ I.filter (fun j => i < j), (κ j - κ i)
 
+@[blueprint "lem:sato-pdesolver-subsetvandermonde-pos" (title := "sato-pdesolver: subsetVandermonde_pos")]
 lemma subsetVandermonde_pos {n : ℕ} (I : Finset (Fin n)) {κ : Fin n → ℝ} (hκ : StrictMono κ) :
     0 < subsetVandermonde I κ := by
   unfold subsetVandermonde
@@ -594,6 +618,7 @@ lemma subsetVandermonde_pos {n : ℕ} (I : Finset (Fin n)) {κ : Fin n → ℝ} 
 
 /-- General `(k, n)` Kodama–Williams KP-II `N`-soliton `τ`-function on `Gr_≥0(k, n)`
 indexed over all `k`-element subsets `I` of `Fin n`. -/
+@[blueprint "def:satograssmannian-pdesolver-solitontaukn" (title := "satograssmannian-pdesolver: solitonTauKN")]
 noncomputable def solitonTauKN (k n : ℕ) (κ : Fin n → ℝ) (p : Finset (Fin n) → ℝ)
     (t₁ t₂ t₃ : ℂ) : ℂ :=
   let S := Finset.univ.powersetCard k
@@ -607,6 +632,7 @@ noncomputable def solitonTauKN (k n : ℕ) (κ : Fin n → ℝ) (p : Finset (Fin
 For ANY `k, n : ℕ`, strictly increasing real wavenumbers `κ : Fin n → ℝ`, and totally
 nonnegative `k × k` Plücker coordinates `p : Finset (Fin n) → ℝ` (`p I ≥ 0` with at least one
 `p I₀ > 0` for `I₀.card = k`), `solitonTauKN k n κ p x y t > 0` globally on all of `ℝ³`. -/
+@[blueprint "the:sato-pdesolver-solitontaukn-pos-of-totallynonneg" (title := "sato-pdesolver: solitonTauKN_pos_of_totallyNonneg")]
 theorem solitonTauKN_pos_of_totallyNonneg (k n : ℕ) (κ : Fin n → ℝ) (p : Finset (Fin n) → ℝ)
     (hκ : StrictMono κ)
     (hNN : ∀ I ∈ Finset.univ.powersetCard k, 0 ≤ p I)
@@ -646,12 +672,14 @@ theorem solitonTauKN_pos_of_totallyNonneg (k n : ℕ) (κ : Fin n → ℝ) (p : 
   linarith
 
 /-- Pairwise Hirota KdV phase-shift coefficient `A_{r,s} = ((k_r - k_s) / (k_r + k_s))²`. -/
+@[blueprint "def:satograssmannian-pdesolver-kdvpairinteraction" (title := "satograssmannian-pdesolver: kdvPairInteraction")]
 noncomputable def kdvPairInteraction (k_r k_s : ℝ) : ℝ :=
   ((k_r - k_s) / (k_r + k_s)) ^ 2
 
 /-- Arbitrary `N`-soliton Hirota KdV `τ`-function in Sato KP normalization (`4 u_t - u_{xxx} - 6 u u_x = 0`):
 `τ^{(N)}(x, y, t) = ∑_{I ⊆ Fin N} (∏_{r < s ∈ I} A_{r,s}) exp(∑_{r ∈ I} (2 k_r x + 2 k_r³ t + δ_r))`
 (`y`-independent, matching `kdvOneSoliton` and `hirotaKP` identically for all `N`). -/
+@[blueprint "def:satograssmannian-pdesolver-kdvnsolitontau" (title := "satograssmannian-pdesolver: kdvNSolitonTau")]
 noncomputable def kdvNSolitonTau {N : ℕ} (k δ : Fin N → ℝ) (x y t : ℂ) : ℂ :=
   let c : Finset (Fin N) → ℂ := fun I =>
     (((∏ r ∈ I, ∏ s ∈ I.filter (fun s => r < s), kdvPairInteraction (k r) (k s)) *
@@ -665,6 +693,7 @@ noncomputable def kdvNSolitonTau {N : ℕ} (k δ : Fin N → ℝ) (x y t : ℂ) 
 For EVERY `N : ℕ`, any amplitude vector `k : Fin N → ℝ`, and any shifts `δ : Fin N → ℝ`:
 1. `0 < (kdvNSolitonTau k δ x y t).re` and `kdvNSolitonTau k δ x y t ≠ 0` for all `x, y, t ∈ ℝ`;
 2. `kdvNSolitonTau k δ x y t = kdvNSolitonTau k δ x 0 t` identically on `ℂ³` (`y`-invariance). -/
+@[blueprint "the:sato-pdesolver-kdvnsolitontau-pos-and-y-invariant" (title := "sato-pdesolver: kdvNSolitonTau_pos_and_y_invariant")]
 theorem kdvNSolitonTau_pos_and_y_invariant {N : ℕ} (k δ : Fin N → ℝ) :
     (∀ x y t : ℝ,
       0 < (kdvNSolitonTau k δ (x : ℂ) (y : ℂ) (t : ℂ)).re ∧
@@ -712,6 +741,7 @@ theorem kdvNSolitonTau_pos_and_y_invariant {N : ℕ} (k δ : Fin N → ℝ) :
 For any three amplitudes `k₀, k₁, k₂ : ℝ` with pairwise sums `k_i + k_j ≠ 0` and any shifts `δ`,
 the 8-term `kdvNSolitonTau` (`N = 3`) satisfies `hirotaKP (kdvNSolitonTau k δ) x y t = 0`
 identically on `ℂ³` (verifying the general 3-soliton Hirota dispersion cancellation). -/
+@[blueprint "the:sato-pdesolver-hirotakp-kdv3solitontau-eq-zero" (title := "sato-pdesolver: hirotaKP_kdv3SolitonTau_eq_zero")]
 theorem hirotaKP_kdv3SolitonTau_eq_zero (k δ : Fin 3 → ℝ)
     (h01 : k 0 + k 1 ≠ 0) (h02 : k 0 + k 2 ≠ 0) (h12 : k 1 + k 2 ≠ 0)
     (x y t : ℂ) :

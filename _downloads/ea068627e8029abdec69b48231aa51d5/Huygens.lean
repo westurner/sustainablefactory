@@ -25,10 +25,12 @@ asserts an exact vector boundary-value solution or a quantum path measure.
 abbrev Point3 := Fin 3 → ℝ
 
 /-- Squared Euclidean separation in square metres. -/
+@[blueprint "def:huygens-squareddistance" (title := "huygens: squaredDistance")]
 def squaredDistance (source detector : Point3) : ℝ :=
   ∑ coordinate, (detector coordinate - source coordinate) ^ 2
 
 /-- Euclidean separation in metres. -/
+@[blueprint "def:huygens-distance" (title := "huygens: distance")]
 noncomputable def distance (source detector : Point3) : ℝ :=
   Real.sqrt (squaredDistance source detector)
 
@@ -63,6 +65,7 @@ structure MonochromaticWave where
   wavelength_positive : 0 < wavelength.meters
 
 /-- Angular wavenumber in radians per metre. -/
+@[blueprint "def:huygens-monochromaticwave-wavenumber" (title := "huygens: MonochromaticWave.wavenumber")]
 noncomputable def MonochromaticWave.wavenumber (wave : MonochromaticWave) : ℝ :=
   2 * Real.pi / wave.wavelength.meters
 
@@ -81,6 +84,7 @@ noncomputable def MonochromaticWave.kernel (wave : MonochromaticWave)
     (distance source detector : ℂ)
 
 /-- An analytic two-segment path reference, independent of aperture summation. -/
+@[blueprint "def:huygens-monochromaticwave-pathamplitude" (title := "huygens: MonochromaticWave.pathAmplitude")]
 noncomputable def MonochromaticWave.pathAmplitude (wave : MonochromaticWave)
     (firstDistance secondDistance : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((wave.wavenumber * (firstDistance + secondDistance) : ℝ) : ℂ)) /
@@ -106,6 +110,7 @@ lemma MonochromaticWave.pathAmplitude_norm (wave : MonochromaticWave)
   simp only [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (mul_pos firstPositive secondPositive)]
 
 /-- Finite aperture samples with supplied complex quadrature coefficients. -/
+@[blueprint "def:huygens-aperture" (title := "huygens: Aperture")]
 structure Aperture (sampleCount : ℕ) where
   point : Fin sampleCount → Point3
   weight : Fin sampleCount → ℂ
@@ -137,6 +142,7 @@ lemma Aperture.amplitude_empty (aperture : Aperture 0)
   simp [Aperture.amplitude]
 
 /-- Apply a uniform complex transmission factor without changing aperture geometry. -/
+@[blueprint "def:huygens-aperture-scale" (title := "huygens: Aperture.scale")]
 def Aperture.scale {sampleCount : ℕ} (aperture : Aperture sampleCount) (factor : ℂ) :
     Aperture sampleCount :=
   { aperture with weight := fun sample => factor * aperture.weight sample }
@@ -175,6 +181,7 @@ lemma Aperture.detector_distance_pos {sampleCount : ℕ} (aperture : Aperture sa
   distance_pos_of_ne _ _ (regular sample).2
 
 /-- A supplied positive lower bound on all finite source and detector separations. -/
+@[blueprint "def:huygens-apertureseparation" (title := "huygens: ApertureSeparation")]
 structure ApertureSeparation {sampleCount : ℕ} (aperture : Aperture sampleCount)
     (source detector : Point3) where
   minimum : Signals.Units.Length
@@ -343,10 +350,12 @@ structure FixedPlanarField where
   normalization : ℂ
 
 /-- Embed aperture coordinates in the fixed plane. -/
+@[blueprint "def:huygens-fixedplanarfield-point" (title := "huygens: FixedPlanarField.point")]
 def FixedPlanarField.point (field : FixedPlanarField) (coordinate : ℝ × ℝ) : Point3 :=
   ![coordinate.1, coordinate.2, field.height]
 
 /-- The fixed-field approximation density under the explicitly supplied normalization. -/
+@[blueprint "def:huygens-fixedplanarfield-density" (title := "huygens: FixedPlanarField.density")]
 noncomputable def FixedPlanarField.density (field : FixedPlanarField) (detector : Point3)
     (coordinate : ℝ × ℝ) : ℂ :=
   field.normalization * field.transmission coordinate *
@@ -354,6 +363,7 @@ noncomputable def FixedPlanarField.density (field : FixedPlanarField) (detector 
     field.wave.kernel (field.point coordinate) detector
 
 /-- Integrate the fixed scalar field against area in the aperture's two-dimensional coordinates. -/
+@[blueprint "def:huygens-fixedplanarfield-amplitude" (title := "huygens: FixedPlanarField.amplitude")]
 noncomputable def FixedPlanarField.amplitude (field : FixedPlanarField)
     (region : Set (ℝ × ℝ)) (detector : Point3) : ℂ :=
   ∫ coordinate in region, field.density detector coordinate
@@ -370,6 +380,7 @@ structure IntegrablePlanarEvaluation (field : FixedPlanarField) (region : Set (�
   integrable : MeasureTheory.IntegrableOn (field.density detector) region
 
 /-- A proof-gated continuum amplitude for the selected fixed-field approximation. -/
+@[blueprint "def:huygens-fixedplanarfield-regularamplitude" (title := "huygens: FixedPlanarField.regularAmplitude")]
 noncomputable def FixedPlanarField.regularAmplitude (field : FixedPlanarField)
     (region : Set (ℝ × ℝ)) (detector : Point3)
     (_evaluation : IntegrablePlanarEvaluation field region detector) : ℂ :=
@@ -411,6 +422,7 @@ lemma integral_error_le {Coordinate : Type*} [MeasurableSpace Coordinate]
   exact MeasureTheory.norm_integral_le_of_norm_le_const densityError
 
 /-- Two finite slit apertures with independent open/closed boundary masks. -/
+@[blueprint "def:huygens-doubleslit" (title := "huygens: DoubleSlit")]
 structure DoubleSlit (firstCount secondCount : ℕ) where
   wave : MonochromaticWave
   source : Point3
@@ -420,17 +432,20 @@ structure DoubleSlit (firstCount secondCount : ℕ) where
   secondOpen : Bool
 
 /-- The total scalar field at an arbitrary three-dimensional detector position. -/
+@[blueprint "def:huygens-doubleslit-amplitude" (title := "huygens: DoubleSlit.amplitude")]
 noncomputable def DoubleSlit.amplitude {firstCount secondCount : ℕ}
     (slits : DoubleSlit firstCount secondCount) (detector : Point3) : ℂ :=
   (if slits.firstOpen then slits.first.amplitude slits.wave slits.source detector else 0) +
     (if slits.secondOpen then slits.second.amplitude slits.wave slits.source detector else 0)
 
 /-- The detector's uncalibrated scalar intensity profile. -/
+@[blueprint "def:huygens-doubleslit-intensity" (title := "huygens: DoubleSlit.intensity")]
 noncomputable def DoubleSlit.intensity {firstCount secondCount : ℕ}
     (slits : DoubleSlit firstCount secondCount) (detector : Point3) : ℝ :=
   Signals.Huygens.intensity (slits.amplitude detector)
 
 /-- Conservative regularity requires both apertures to avoid coincident points, even if masked. -/
+@[blueprint "def:huygens-regularslitevaluation" (title := "huygens: RegularSlitEvaluation")]
 structure RegularSlitEvaluation {firstCount secondCount : ℕ}
     (slits : DoubleSlit firstCount secondCount) (detector : Point3) : Prop where
   firstRegular : slits.first.regularAt slits.source detector
@@ -506,6 +521,7 @@ Actions and `hbar` use a common action unit (joule seconds in SI). This is a
 finite algebraic sum, not a continuum path integral; physical use needs positive
 `hbar` and a separately justified history discretization.
 -/
+@[blueprint "def:huygens-finitehistoryamplitude" (title := "huygens: finiteHistoryAmplitude")]
 noncomputable def finiteHistoryAmplitude {historyCount : ℕ}
     (action : Fin historyCount → ℝ) (coefficient : Fin historyCount → ℂ) (hbar : ℝ) : ℂ :=
   ∑ history, coefficient history *
@@ -533,6 +549,7 @@ lemma ActionScale.nonzero (scale : ActionScale) : scale.hbar ≠ 0 :=
   ne_of_gt scale.positive
 
 /-- A finite history amplitude whose action scale is required to be positive. -/
+@[blueprint "def:huygens-actionscale-amplitude" (title := "huygens: ActionScale.amplitude")]
 noncomputable def ActionScale.amplitude {historyCount : ℕ} (scale : ActionScale)
     (action : Fin historyCount → ℝ) (coefficient : Fin historyCount → ℂ) : ℂ :=
   finiteHistoryAmplitude action coefficient scale.hbar
@@ -2406,6 +2423,7 @@ noncomputable def fresnelKirchhoffObliquity (theta : ℝ) : ℝ :=
 
 /-- Fresnel–Kirchhoff effective channel intensity weight
 $w^{\mathrm{FK}}(w_0, \theta, r) = w_0 \left(\frac{K(\theta)}{r}\right)^2$. -/
+@[blueprint "def:huygens-fresnelkirchhoffchannelweight" (title := "huygens: fresnelKirchhoffChannelWeight")]
 noncomputable def fresnelKirchhoffChannelWeight (w0 theta r : ℝ) : ℝ :=
   w0 * (fresnelKirchhoffObliquity theta / r) ^ 2
 

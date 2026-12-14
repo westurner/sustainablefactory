@@ -418,6 +418,7 @@ entanglement benchmark $I_3^{\mathrm{CGLMP}} = \frac{69}{25} = 2.76 > 2$
   (statement := /-- Define $\operatorname{cglmpClassicalBound} = 2$ and $\operatorname{cglmpQutritQuantumBenchmark} = 69 / 25$. -/)]
 def cglmpClassicalBound : ℝ := 2
 
+@[blueprint "def:nanolithography-cglmpqutritquantumbenchmark" (title := "nanolithography: cglmpQutritQuantumBenchmark")]
 noncomputable def cglmpQutritQuantumBenchmark : ℝ := 69 / 25
 
 /-- **Critique & Gap-Closure Theorem for Semi-Dirac Devices (Paper 31) and Phase-Lased Carbon Qudit Waveguides (Paper 32) (`semi_dirac_applications_and_phase_lasing_critique_gap_closure_identities`)**:

@@ -49,9 +49,9 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-uawpkaylElTB3CX+HycWCeUh/WlV9loYCNkcucvenZb4lSqTXg6RhVK7i1v4DS1B"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-W6VtXJs0dMGzy8sP6YxWLhrAiFw17AQD6LZ9TXfeGune6HFz8DZMfX2yriJ74brF"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-7kv9rbsYNPe66a565R1C0iTc7aHDk0NcJpW4iwTFtdb8aKFsh/Qtdd3Gem+81nBj"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-I44PLSkRXbj4bAtpQe41Pb5KK/hFpxJjBgaT0Rx27Ld1iLDQbONXSKzZqpnQj8vY"  />
   <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -490,7 +490,10 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#quantum-trajectory-mcwf-homodyne-heterodyne-unravelings-heralded-zero-jump-post-selection-parameter-shift-fubinistudy-qfim-f-mu-mu-4-g-mu-mu-mathrm-fs-quantum-natural-gradient-qng-and-nonlinear-kerr-rydberg-blockade-gates">2.5 Quantum Trajectory (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code> / Homodyne / Heterodyne) Unravelings, Heralded Zero-Jump Post-Selection, Parameter-Shift Fubini–Study / QFIM (<span class="math notranslate nohighlight">\(F_{\mu\mu} = 4\,g_{\mu\mu}^{\mathrm{FS}}\)</span>) Quantum Natural Gradient (<code class="docutils literal notranslate"><span class="pre">QNG</span></code>), and Nonlinear Kerr / Rydberg Blockade Gates</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#high-performance-systems-engineering-high-n-scaling-architecture-n-4-126-qubits">3. High-Performance Systems Engineering &amp; High-<span class="math notranslate nohighlight">\(n\)</span> Scaling Architecture (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">..</span> <span class="pre">126</span></code> Qubits)</a></li>
+<li><a class="reference internal" href="#high-performance-systems-engineering-high-n-scaling-architecture-n-4-126-qubits">3. High-Performance Systems Engineering &amp; High-<span class="math notranslate nohighlight">\(n\)</span> Scaling Architecture (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">..</span> <span class="pre">126</span></code> Qubits)</a><ul>
+<li><a class="reference internal" href="#bit-width-scaling-trade-offs-u128-vs-256-bit-avx2-512-bit-avx-512-and-the-combinatorial-binom-n-k-ceiling">3.1 Bit-Width Scaling Trade-Offs: <code class="docutils literal notranslate"><span class="pre">u128</span></code> vs. 256-Bit (<code class="docutils literal notranslate"><span class="pre">AVX2</span></code>) / 512-Bit (<code class="docutils literal notranslate"><span class="pre">AVX-512</span></code>) and the Combinatorial <span class="math notranslate nohighlight">\(\binom{n}{k}\)</span> Ceiling</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#head-to-head-comparative-benchmarks-qubit-limit-analysis-across-tequila-backends">4. Head-to-Head Comparative Benchmarks &amp; Qubit Limit Analysis Across Tequila Backends</a><ul>
 <li><a class="reference internal" href="#table-1-full-dense-2-n-parametrized-circuit-pauli-hamiltonian-scaling-n-4-dots-28-qubits">4.1 Table 1: Full Dense <span class="math notranslate nohighlight">\(2^n\)</span> Parametrized Circuit + Pauli Hamiltonian Scaling (<span class="math notranslate nohighlight">\(n = 4 \dots 28\)</span> Qubits)</a></li>
 <li><a class="reference internal" href="#table-2-particle-number-conserving-hcb-spa-mra-pno-chemistry-scaling-n-4-dots-126-qubits-femoco-scale">4.2 Table 2: Particle-Number-Conserving <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> / <code class="docutils literal notranslate"><span class="pre">MRA-PNO</span></code> Chemistry Scaling (<span class="math notranslate nohighlight">\(n = 4 \dots 126\)</span> Qubits — FeMoco Scale!)</a></li>
@@ -566,7 +569,10 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#quantum-trajectory-mcwf-homodyne-heterodyne-unravelings-heralded-zero-jump-post-selection-parameter-shift-fubinistudy-qfim-f-mu-mu-4-g-mu-mu-mathrm-fs-quantum-natural-gradient-qng-and-nonlinear-kerr-rydberg-blockade-gates">2.5 Quantum Trajectory (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code> / Homodyne / Heterodyne) Unravelings, Heralded Zero-Jump Post-Selection, Parameter-Shift Fubini–Study / QFIM (<span class="math notranslate nohighlight">\(F_{\mu\mu} = 4\,g_{\mu\mu}^{\mathrm{FS}}\)</span>) Quantum Natural Gradient (<code class="docutils literal notranslate"><span class="pre">QNG</span></code>), and Nonlinear Kerr / Rydberg Blockade Gates</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#high-performance-systems-engineering-high-n-scaling-architecture-n-4-126-qubits">3. High-Performance Systems Engineering &amp; High-<span class="math notranslate nohighlight">\(n\)</span> Scaling Architecture (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">..</span> <span class="pre">126</span></code> Qubits)</a></li>
+<li><a class="reference internal" href="#high-performance-systems-engineering-high-n-scaling-architecture-n-4-126-qubits">3. High-Performance Systems Engineering &amp; High-<span class="math notranslate nohighlight">\(n\)</span> Scaling Architecture (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">..</span> <span class="pre">126</span></code> Qubits)</a><ul>
+<li><a class="reference internal" href="#bit-width-scaling-trade-offs-u128-vs-256-bit-avx2-512-bit-avx-512-and-the-combinatorial-binom-n-k-ceiling">3.1 Bit-Width Scaling Trade-Offs: <code class="docutils literal notranslate"><span class="pre">u128</span></code> vs. 256-Bit (<code class="docutils literal notranslate"><span class="pre">AVX2</span></code>) / 512-Bit (<code class="docutils literal notranslate"><span class="pre">AVX-512</span></code>) and the Combinatorial <span class="math notranslate nohighlight">\(\binom{n}{k}\)</span> Ceiling</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#head-to-head-comparative-benchmarks-qubit-limit-analysis-across-tequila-backends">4. Head-to-Head Comparative Benchmarks &amp; Qubit Limit Analysis Across Tequila Backends</a><ul>
 <li><a class="reference internal" href="#table-1-full-dense-2-n-parametrized-circuit-pauli-hamiltonian-scaling-n-4-dots-28-qubits">4.1 Table 1: Full Dense <span class="math notranslate nohighlight">\(2^n\)</span> Parametrized Circuit + Pauli Hamiltonian Scaling (<span class="math notranslate nohighlight">\(n = 4 \dots 28\)</span> Qubits)</a></li>
 <li><a class="reference internal" href="#table-2-particle-number-conserving-hcb-spa-mra-pno-chemistry-scaling-n-4-dots-126-qubits-femoco-scale">4.2 Table 2: Particle-Number-Conserving <code class="docutils literal notranslate"><span class="pre">HCB-SPA</span></code> / <code class="docutils literal notranslate"><span class="pre">MRA-PNO</span></code> Chemistry Scaling (<span class="math notranslate nohighlight">\(n = 4 \dots 126\)</span> Qubits — FeMoco Scale!)</a></li>
@@ -919,6 +925,51 @@ Every circuit initialized from a computational basis state <span class="math not
 </ul>
 </li>
 </ol>
+<section id="bit-width-scaling-trade-offs-u128-vs-256-bit-avx2-512-bit-avx-512-and-the-combinatorial-binom-n-k-ceiling">
+<span id="31-bit-width-scaling-trade-offs-u128-vs-256-bit-avx2--512-bit-avx-512-and-the-combinatorial--ceiling"></span><h3>3.1 Bit-Width Scaling Trade-Offs: <code class="docutils literal notranslate"><span class="pre">u128</span></code> vs. 256-Bit (<code class="docutils literal notranslate"><span class="pre">AVX2</span></code>) / 512-Bit (<code class="docutils literal notranslate"><span class="pre">AVX-512</span></code>) and the Combinatorial <span class="math notranslate nohighlight">\(\binom{n}{k}\)</span> Ceiling<a class="headerlink" href="#bit-width-scaling-trade-offs-u128-vs-256-bit-avx2-512-bit-avx-512-and-the-combinatorial-binom-n-k-ceiling" title="Link to this heading">¶</a></h3>
+<p>A natural engineering question is whether widening determinant bitmasks beyond 128 bits (<code class="docutils literal notranslate"><span class="pre">u128</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">4]</span></code> 256-bit <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">8]</span></code> 512-bit) yields further scaling returns for quantum chemistry. The answer exhibits a sharp architectural boundary:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bitmask Width</p></th>
+<th class="head"><p>Max Spin-Orbitals (<span class="math notranslate nohighlight">\(n\)</span>) / Spatial Orbitals</p></th>
+<th class="head"><p>Entry Size (<code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">+</span> <span class="pre">C64</span></code>)</p></th>
+<th class="head"><p>Hardware Register / SIMD Mapping</p></th>
+<th class="head"><p>When Widening Yields Real Returns vs. Diminishing Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>64-bit (<code class="docutils literal notranslate"><span class="pre">u64</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 62\)</span> / <span class="math notranslate nohighlight">\(31\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(24\text{ B}\)</span></p></td>
+<td><p>1 scalar GPR</p></td>
+<td><p>Optimal for small active spaces; overflows at FeMoco (<span class="math notranslate nohighlight">\(108\)</span> spin-orbitals).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>128-bit (<code class="docutils literal notranslate"><span class="pre">u128</span></code>, Current Default)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 126\)</span> / <span class="math notranslate nohighlight">\(63\)</span></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(32\text{ B}\)</span></strong></p></td>
+<td><p>2 GPRs / 1 XMM (<code class="docutils literal notranslate"><span class="pre">SSE</span></code>)</p></td>
+<td><p><strong>Cache-optimal sweet spot</strong>: covers FeMoco <span class="math notranslate nohighlight">\((76e, 54o)\)</span>, <span class="math notranslate nohighlight">\(\mathrm{Cr}_2\)</span>, and transition-metal catalysts with zero heap allocation.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>256-bit (<code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">4]</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 254\)</span> / <span class="math notranslate nohighlight">\(127\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(48\text{ B}\)</span> (<span class="math notranslate nohighlight">\(+50\%\)</span>)</p></td>
+<td><p>1 YMM (<code class="docutils literal notranslate"><span class="pre">AVX2</span></code>)</p></td>
+<td><p><strong>Real return for sparse <span class="math notranslate nohighlight">\(n \in (126, 254]\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">HCB</span></code>/<code class="docutils literal notranslate"><span class="pre">SPA</span></code>/selected-CI/<code class="docutils literal notranslate"><span class="pre">MRA-PNO</span></code> metalloproteins &amp; cuprate supercells); <span class="math notranslate nohighlight">\(1.5\times\)</span> cache penalty if used for <span class="math notranslate nohighlight">\(n \le 126\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>512-bit (<code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">8]</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 510\)</span> / <span class="math notranslate nohighlight">\(255\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(80\text{ B}\)</span> (<span class="math notranslate nohighlight">\(+150\%\)</span>)</p></td>
+<td><p>1 ZMM (<code class="docutils literal notranslate"><span class="pre">AVX-512</span></code>)</p></td>
+<td><p><strong>Real return only for ultra-sparse <span class="math notranslate nohighlight">\(n \in (254, 510]\)</span></strong> paired with amplitude truncation; <span class="math notranslate nohighlight">\(2.5\times\)</span> cache penalty otherwise.</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p><strong>Combinatorial Support <span class="math notranslate nohighlight">\(\binom{n}{k}\)</span> — Not Bit-Width — Is the True Classical Ceiling:</strong> Even at <span class="math notranslate nohighlight">\(n = 128, k = 64\)</span>, the full sector dimension <span class="math notranslate nohighlight">\(\binom{128}{64} \approx 2.4 \times 10^{37}\)</span> exceeds any classical RAM. Widening bitmasks beyond <code class="docutils literal notranslate"><span class="pre">u128</span></code> <strong>only</strong> pays off when the circuit stays within a sparse, low-rank Plücker / <code class="docutils literal notranslate"><span class="pre">HCB</span></code> / <code class="docutils literal notranslate"><span class="pre">SPA</span></code> / <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> / selected-CI support (<span class="math notranslate nohighlight">\(|\mathrm{supp}| \ll \binom{n}{k}\)</span>).</p></li>
+<li><p><strong>No Practical Return from Wider Floating-Point Amplitudes (<code class="docutils literal notranslate"><span class="pre">f128</span></code>) for Routine VQE/DFT:</strong> <code class="docutils literal notranslate"><span class="pre">Complex&lt;f64&gt;</span></code> (<span class="math notranslate nohighlight">\(53\)</span>-bit significand <span class="math notranslate nohighlight">\(\approx 10^{-16}\text{ Ha}\)</span>) is already 12 orders of magnitude finer than chemical accuracy (<span class="math notranslate nohighlight">\(1.6\text{ mHa}\)</span>); wider floats only pay off on severely ill-conditioned overlap/Hankel matrices or 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> symbolic audits.</p></li>
+<li><p><strong>Recommended Dispatch Rule:</strong> Retain <strong><code class="docutils literal notranslate"><span class="pre">u128</span></code> as the cache-optimal fast path</strong> for <span class="math notranslate nohighlight">\(n \le 126\)</span> spin-orbitals, dispatch to <strong>SIMD-aligned <code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">4]</span></code> (256-bit) / <code class="docutils literal notranslate"><span class="pre">[u64;</span> <span class="pre">8]</span></code> (512-bit)</strong> strictly when <span class="math notranslate nohighlight">\(n &gt; 126\)</span> in sparse <code class="docutils literal notranslate"><span class="pre">HCB</span></code>/<code class="docutils literal notranslate"><span class="pre">SPA</span></code>/selected-CI regimes, and pair wider bitmasks with amplitude-threshold truncation or <code class="docutils literal notranslate"><span class="pre">MPS</span></code>/<code class="docutils literal notranslate"><span class="pre">MRA-PNO</span></code> compression.</p></li>
+</ol>
+</section>
 </section>
 <hr class="docutils" />
 <section id="head-to-head-comparative-benchmarks-qubit-limit-analysis-across-tequila-backends">

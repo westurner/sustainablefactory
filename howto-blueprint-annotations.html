@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-W6VtXJs0dMGzy8sP6YxWLhrAiFw17AQD6LZ9TXfeGune6HFz8DZMfX2yriJ74brF"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-I44PLSkRXbj4bAtpQe41Pb5KK/hFpxJjBgaT0Rx27Ld1iLDQbONXSKzZqpnQj8vY"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-1+tWRt+HQPfr57YN5kxU5WY2hmpbxZsn29yJ+aRKnJtiixboRkwoNaIKKKh1YDbU" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code></a><ul>
+<li><a class="reference internal" href="#what-are-the-advantages-of-blueprint-annotations">1. What Are the Advantages of <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Annotations?</a></li>
+<li><a class="reference internal" href="#do-we-need-blueprint-everywhere">2. Do We <em>Need</em> <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Everywhere?</a></li>
+<li><a class="reference internal" href="#what-goes-in-docstrings-vs-blueprint">3. What Goes in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>?</a><ul>
+<li><a class="reference internal" href="#canonical-example-good-practice">Canonical Example (Good Practice)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#lean-4-syntax-rules-common-pitfalls">4. Lean 4 Syntax Rules &amp; Common Pitfalls</a></li>
+<li><a class="reference internal" href="#reproducible-build-verification-commands">5. Reproducible Build &amp; Verification Commands</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/howto-blueprint-annotations.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code></a><ul>
+<li><a class="reference internal" href="#what-are-the-advantages-of-blueprint-annotations">1. What Are the Advantages of <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Annotations?</a></li>
+<li><a class="reference internal" href="#do-we-need-blueprint-everywhere">2. Do We <em>Need</em> <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Everywhere?</a></li>
+<li><a class="reference internal" href="#what-goes-in-docstrings-vs-blueprint">3. What Goes in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>?</a><ul>
+<li><a class="reference internal" href="#canonical-example-good-practice">Canonical Example (Good Practice)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#lean-4-syntax-rules-common-pitfalls">4. Lean 4 Syntax Rules &amp; Common Pitfalls</a></li>
+<li><a class="reference internal" href="#reproducible-build-verification-commands">5. Reproducible Build &amp; Verification Commands</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/howto-blueprint-annotations.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="howto-blueprint-annotations">
+<span id="how-to-guide-lean-4-blueprint-annotations-blueprint-vs-docstrings-in-signals"></span><h1>How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code><a class="headerlink" href="#howto-blueprint-annotations" title="Link to this heading">¶</a></h1>
+<p>This guide explains <strong>why</strong> <code class="docutils literal notranslate"><span class="pre">Signals</span></code> uses <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>), <strong>when</strong> annotations are worth adding vs. skipping, <strong>what</strong> belongs in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Lean docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code> metadata, and the exact syntax conventions verified in this repository.</p>
+<hr class="docutils" />
+<section id="what-are-the-advantages-of-blueprint-annotations">
+<span id="1-what-are-the-advantages-of-blueprint-annotations"></span><h2>1. What Are the Advantages of <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Annotations?<a class="headerlink" href="#what-are-the-advantages-of-blueprint-annotations" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> (<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">Architect</span></code>) hooks into <code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">:blueprint</span></code> and <code class="docutils literal notranslate"><span class="pre">src/signals/Makefile</span></code> (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">src/signals</span> <span class="pre">blueprint</span></code>) to extract structured mathematical documentation directly from compiled Lean 4 declarations:</p>
+<ol class="arabic simple">
+<li><p><strong>Live Proof-Dependency Graph (<code class="docutils literal notranslate"><span class="pre">plastex</span></code> HTML &amp; PDF):</strong>
+LeanArchitect inspects actual Lean 4 proof terms and emits <code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code>, <code class="docutils literal notranslate"><span class="pre">\lean{...}</span></code>, and <code class="docutils literal notranslate"><span class="pre">\leanok</span></code> into <code class="docutils literal notranslate"><span class="pre">.lake/build/blueprint/library/Signals.tex</span></code> and <code class="docutils literal notranslate"><span class="pre">SignalsPending.tex</span></code>. Every proved theorem renders as verified, while any <code class="docutils literal notranslate"><span class="pre">sorry</span></code> or open <code class="docutils literal notranslate"><span class="pre">Pending</span></code> obligation stands out immediately in the dependency graph.</p></li>
+<li><p><strong>Single-Source-of-Truth LaTeX &amp; Web Documentation:</strong>
+Equations and statements stay synchronized with the exact Lean 4 file and symbol name—preventing prose papers and formal proofs from drifting apart.</p></li>
+<li><p><strong>Machine-Readable <code class="docutils literal notranslate"><span class="pre">:blueprintJson</span></code> Export:</strong>
+Downstream tooling (including Sphinx / <code class="docutils literal notranslate"><span class="pre">docindex</span></code> and our Rust blueprint importer in <a class="reference internal" href="lean-blueprint-rust-port-plan.html"><span class="std std-doc">lean-blueprint-rust-port-plan.md</span></a>) can query exact theorem labels, titles, and dependency edges without scraping Lean source files with regexes.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="do-we-need-blueprint-everywhere">
+<span id="2-do-we-need-blueprint-everywhere"></span><h2>2. Do We <em>Need</em> <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Everywhere?<a class="headerlink" href="#do-we-need-blueprint-everywhere" title="Link to this heading">¶</a></h2>
+<p><strong>No.</strong> Lean 4 typechecking (<code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals</span></code>) and <code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code> API HTML (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">src/signals</span> <span class="pre">lean-api</span></code>) work completely without <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>. Treat <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> as a <strong>curation layer</strong>, not mandatory boilerplate:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Declaration Category</p></th>
+<th class="head"><p>Add <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>?</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Main physics/engineering <code class="docutils literal notranslate"><span class="pre">theorem</span></code>s &amp; check-figure suites</strong> (<code class="docutils literal notranslate"><span class="pre">FCR-*</span></code>, <code class="docutils literal notranslate"><span class="pre">MCR-*</span></code>, <code class="docutils literal notranslate"><span class="pre">WKF-*</span></code>, <code class="docutils literal notranslate"><span class="pre">QTF-*</span></code>, <code class="docutils literal notranslate"><span class="pre">MPE-*</span></code>, <code class="docutils literal notranslate"><span class="pre">PZ-CF-*</span></code>)</p></td>
+<td><p><strong>Yes (with <code class="docutils literal notranslate"><span class="pre">title</span></code> + LaTeX <code class="docutils literal notranslate"><span class="pre">statement</span></code>)</strong></p></td>
+<td><p>Anchor nodes in the blueprint graph and cross-referenced by papers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Public domain <code class="docutils literal notranslate"><span class="pre">structure</span></code> / <code class="docutils literal notranslate"><span class="pre">inductive</span></code> contracts &amp; key <code class="docutils literal notranslate"><span class="pre">def</span></code>s</strong></p></td>
+<td><p><strong>Yes (<code class="docutils literal notranslate"><span class="pre">def:...</span></code> label + <code class="docutils literal notranslate"><span class="pre">title</span></code>)</strong></p></td>
+<td><p>Keeps the dependency graph connected from definitions to theorems.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code> boundaries &amp; falsifiability theorems</strong></p></td>
+<td><p><strong>Yes (<code class="docutils literal notranslate"><span class="pre">thm:pending-...-falsifiable</span></code>)</strong></p></td>
+<td><p>Surfaces epistemic quarantine gates directly in <code class="docutils literal notranslate"><span class="pre">SignalsPending.tex</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">private</span></code> helpers, trivial <code class="docutils literal notranslate"><span class="pre">rfl</span></code>/<code class="docutils literal notranslate"><span class="pre">simp</span></code> glue, or test fixtures (<code class="docutils literal notranslate"><span class="pre">SignalsTests</span></code>)</strong></p></td>
+<td><p><strong>Skip</strong></p></td>
+<td><p>Over-annotating trivial helpers clutters the dependency graph and slows <code class="docutils literal notranslate"><span class="pre">plastex</span></code> rendering.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="what-goes-in-docstrings-vs-blueprint">
+<span id="3-what-goes-in-------docstrings-vs-blueprint-"></span><h2>3. What Goes in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>?<a class="headerlink" href="#what-goes-in-docstrings-vs-blueprint" title="Link to this heading">¶</a></h2>
+<p>Keep the two documentation layers complementary rather than duplicating long prose in both:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field / Layer</p></th>
+<th class="head"><p>Consumed By</p></th>
+<th class="head"><p>What to Put Here</p></th>
+<th class="head"><p>Syntax Dialect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Lean Docstring</strong></p></td>
+<td><p>IDE hover, <code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code> (<code class="docutils literal notranslate"><span class="pre">signals-api</span></code>), Lean contributors</p></td>
+<td><p>Physical intuition, units, DOI citations, epistemic status, and Lean API usage notes</p></td>
+<td><p>Markdown + <code class="docutils literal notranslate"><span class="pre">$...$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">&quot;label&quot;</span> <span class="pre">...]</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code>, <code class="docutils literal notranslate"><span class="pre">plastex</span></code> HTML/PDF, <code class="docutils literal notranslate"><span class="pre">:blueprintJson</span></code></p></td>
+<td><p>Stable unique label (<code class="docutils literal notranslate"><span class="pre">def:...</span></code>, <code class="docutils literal notranslate"><span class="pre">thm:...</span></code>, <code class="docutils literal notranslate"><span class="pre">lem:...</span></code>), concise human <code class="docutils literal notranslate"><span class="pre">title</span></code>, and (for key nodes) a crisp mathematical <code class="docutils literal notranslate"><span class="pre">statement</span></code></p></td>
+<td><p><strong>LaTeX</strong> (<code class="docutils literal notranslate"><span class="pre">$...$</span></code>, <code class="docutils literal notranslate"><span class="pre">\texttt{...}</span></code> — avoid raw Markdown backticks!)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">(proof</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plastex</span></code> proof block (optional)</p></td>
+<td><p>Only when a short human-readable proof sketch adds insight beyond the Lean tactic script</p></td>
+<td><p>LaTeX</p></td>
+</tr>
+</tbody>
+</table>
+<section id="canonical-example-good-practice">
+<h3>Canonical Example (Good Practice)<a class="headerlink" href="#canonical-example-good-practice" title="Link to this heading">¶</a></h3>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Architect</span>
+<span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic</span>
+
+<span class="kn">namespace</span><span class="w"> </span><span class="n">Signals.Example</span>
+
+<span class="sd">/-- Unloaded helical OAM stator resonator quality factor $Q_0 = \omega L / R_{\mathrm{loss}}$.</span>
+<span class="sd">Units: $\omega$ in $\mathrm{rad/s}$, $L$ in $\mathrm{H}$, $R_{\mathrm{loss}}$ in $\Omega$. -/</span>
+<span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"def:example-stator-unloaded-q"</span>
+<span class="w">  </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Unloaded helical OAM stator quality factor Q_0"</span><span class="o">)</span><span class="kd">]</span>
+<span class="kd">def</span><span class="w"> </span><span class="n">statorUnloadedQ</span><span class="w"> </span><span class="o">(</span><span class="n">omega</span><span class="w"> </span><span class="n">indL</span><span class="w"> </span><span class="n">rLoss</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">omega</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">indL</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">rLoss</span>
+
+<span class="sd">/-- Sub-threshold Zel'dovich amplification strictly increases the resonator quality factor</span>
+<span class="sd">above $Q_0$ (Braidotti et al. 2024, doi:10.1038/s41467-024-49689-w). -/</span>
+<span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:example-zeldovich-q-boost"</span>
+<span class="w">  </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Sub-threshold Zel'dovich resonator Q-factor amplification"</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">statement</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="sd">/-- For $\omega L &gt; 0$, $R_{\mathrm{loss}} &gt; 0$, $R_{\mathrm{ind}} &lt; 0$, and</span>
+<span class="sd">    $0 &lt; R_{\mathrm{loss}} + R_{\mathrm{ind}}$, we have</span>
+<span class="sd">    $Q_0 = \frac{\omega L}{R_{\mathrm{loss}}} &lt; \frac{\omega L}{R_{\mathrm{loss}} + R_{\mathrm{ind}}}$. -/</span><span class="o">)</span><span class="kd">]</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">zeldovich_q_boost</span>
+<span class="w">    </span><span class="o">(</span><span class="n">omega</span><span class="w"> </span><span class="n">indL</span><span class="w"> </span><span class="n">rLoss</span><span class="w"> </span><span class="n">rInd</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">hNum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">indL</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hSub</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">rLoss</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">rInd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNeg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">rInd</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<span class="w">    </span><span class="n">statorUnloadedQ</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="n">indL</span><span class="w"> </span><span class="n">rLoss</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">omega</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">indL</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">rLoss</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">rInd</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">statorUnloadedQ</span>
+<span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">div_lt_div_of_pos_left</span><span class="w"> </span><span class="n">hNum</span><span class="w"> </span><span class="n">hSub</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">linarith</span><span class="o">)</span>
+
+<span class="kd">end</span><span class="w"> </span><span class="n">Signals.Example</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="lean-4-syntax-rules-common-pitfalls">
+<span id="4-lean-4-syntax-rules--common-pitfalls"></span><h2>4. Lean 4 Syntax Rules &amp; Common Pitfalls<a class="headerlink" href="#lean-4-syntax-rules-common-pitfalls" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Docstring First, Attributes Second:</strong>
+Always place <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> <strong>above</strong> <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>. Putting a docstring after <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code> is a Lean 4 syntax error.</p></li>
+<li><p><strong>Combine <code class="docutils literal notranslate"><span class="pre">&#64;[simp]</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> in One Bracket:</strong>
+Lean 4 rejects stacking <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;[simp]</span></code> on separate lines above a declaration. Write them together:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kd">@[</span><span class="n">simp</span><span class="o">,</span><span class="w"> </span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"lem:kpflow-coe-expcle"</span><span class="w"> </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Coercion of expCLE to NormedSpace.exp"</span><span class="o">)</span><span class="kd">]</span>
+<span class="kd">lemma</span><span class="w"> </span><span class="n">coe_expCLE</span><span class="w"> </span><span class="bp">...</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Globally Unique Labels:</strong>
+Every <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">&quot;...&quot;]</span></code> label must be unique across all modules under <code class="docutils literal notranslate"><span class="pre">src/signals/Signals/</span></code>. Prefix labels by role and module (<code class="docutils literal notranslate"><span class="pre">def:&lt;module&gt;-&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">thm:&lt;module&gt;-&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">lem:&lt;module&gt;-&lt;name&gt;</span></code>).</p></li>
+<li><p><strong>LaTeX-Safe <code class="docutils literal notranslate"><span class="pre">statement</span></code> Text:</strong>
+Inside <code class="docutils literal notranslate"><span class="pre">(statement</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code>, <code class="docutils literal notranslate"><span class="pre">plastex</span></code> parses the body as LaTeX—not Markdown. Use <code class="docutils literal notranslate"><span class="pre">\texttt{foo\_bar}</span></code> (escaping underscores) instead of <code class="docutils literal notranslate"><span class="pre">`foo_bar`</span></code>, and avoid raw unescaped <code class="docutils literal notranslate"><span class="pre">%</span></code> or <code class="docutils literal notranslate"><span class="pre">#</span></code>.</p></li>
+<li><p><strong>Avoid Duplicate <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Blocks:</strong>
+When adding annotations via scripts or edits, always check for an existing multi-line <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...</span> <span class="pre">\n</span> <span class="pre">(statement</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)]</span></code> block above the declaration so you never emit two <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> attributes on the same symbol.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="reproducible-build-verification-commands">
+<span id="5-reproducible-build--verification-commands"></span><h2>5. Reproducible Build &amp; Verification Commands<a class="headerlink" href="#reproducible-build-verification-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Fast Lean compile check (verifies all @[blueprint] syntax &amp; types)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals<span class="w"> </span>Signals.Pending
+
+<span class="c1"># 2. Generate LeanArchitect .tex blueprint artifacts</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>:blueprint
+
+<span class="c1"># 3. Build full HTML blueprint + Signals API docs (cached by SHA-256)</span>
+make<span class="w"> </span>-C<span class="w"> </span>src/signals<span class="w"> </span>blueprint
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

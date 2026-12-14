@@ -10,11 +10,11 @@
     var collapsedWidth = 32;
     var displaySettings = [
         { key: 'width', label: 'Width', defaultValue: 'wide',
-            options: ['Full', 'Wide', 'Middle', 'Narrow'] },
+            options: ['Middle', 'Wide', 'Full', 'Narrow'] },
         { key: 'alignment', label: 'Content alignment', defaultValue: 'left',
             options: ['Left', 'Center', 'Right'] },
         { key: 'line-height', label: 'Line-height', defaultValue: 'middle',
-            options: ['Wide', 'Middle', 'Compact'] },
+            options: ['Compact', 'Middle', 'Wide'] },
         { key: 'font-size', label: 'Font size', defaultValue: 'medium',
             options: ['Small', 'Medium', 'Large', 'X-large'] },
         { key: 'font-family', label: 'Font family', defaultValue: 'default',

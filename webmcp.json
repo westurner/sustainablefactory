@@ -35,10 +35,12 @@
       "grassmannian-cuprate-superconductivity-paper",
       "grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper",
       "grassmannian-ddf-moving-sheath-paper",
+      "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper",
       "grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper",
       "grassmannian-enz-hyperbolic-metamaterials-paper",
       "grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper",
       "grassmannian-frc-plasma-fusion-scattering-qci-paper",
+      "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper",
       "grassmannian-gebr-chat-porting-plan",
       "grassmannian-gebr-layer-groups-dpp-noci-arc-paper",
       "grassmannian-gravity-from-qed-scattering-paper",
@@ -59,9 +61,11 @@
       "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
       "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
       "grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper",
+      "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
       "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
       "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
       "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
+      "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
       "grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper",
       "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
       "grassmannian-polariton-spp-mechanics-paper",
@@ -85,6 +89,7 @@
       "grassmannian-riscv-holographic-nanolithography-kicad-paper",
       "grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper",
       "grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper",
+      "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper",
       "grassmannian-semi-dirac-fermions-ddf-paper",
       "grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper",
       "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
@@ -212046,6 +212051,14 @@
             ],
             "level": 3,
             "title": "NS-6: Constructive Certificate Closure & Cross-Boundary Unification (DualSchubertNavierStokesPendingBoundary)"
+          },
+          {
+            "ids": [
+              "ns-7-integrated-sato-kp-ii-kdv-akns-bateman-if4-4th-order-yoshida-normedtensorgaussiansplat3d-weak-form-g-shp-osid-signals-satonavierstokesyoshida",
+              "ns-7-integrated-sato-kp-iikdvakns--bateman-if4--4th-order-yoshida--normedtensorgaussiansplat3d--weak-form-g-shp-osid-signalssatonavierstokesyoshida"
+            ],
+            "level": 3,
+            "title": "NS-7: Integrated Sato KP-II/KdV/AKNS + Bateman-IF4 + 4th-Order Yoshida + NormedTensorGaussianSplat3D + Weak-Form G-SHP-OSID (Signals.SatoNavierStokesYoshida)"
           }
         ]
       },
@@ -214082,19 +214095,19 @@
           },
           {
             "ids": [
-              "how-resolving-scalar-bohmian-node-blowup-and-the-sharoglazovaklaers-nature-2025-evanescent-speed-law-refines-collapses-if-e-throat-b-bohm-signals-quantumtrajectories-section-9-dualschubertqfim",
-              "335-how-resolving-scalar-bohmian-node-blowup-and-the-sharoglazovaklaers-nature-2025-evanescent-speed-law-refines-collapses-if-e_throat--b_bohm-signalsquantumtrajectories-section-9--dualschubertqfim"
+              "how-resolving-scalar-bohmian-node-blowup-and-the-sharoglazovaklaers-nature-2025-evanescent-speed-law-refines-collapses-if-e-throat-b-bohm-signals-quantumtrajectories-section-9-schubertqfim",
+              "335-how-resolving-scalar-bohmian-node-blowup-and-the-sharoglazovaklaers-nature-2025-evanescent-speed-law-refines-collapses-if-e_throat--b_bohm-signalsquantumtrajectories-section-9--schubertqfim"
             ],
             "level": 4,
-            "title": "3.3.5 How Resolving Scalar Bohmian Node Blowup and the Sharoglazova\u2013Klaers (Nature 2025) Evanescent Speed Law Refines collapses if E_throat > B_Bohm (Signals.QuantumTrajectories Section 9 & DualSchubertQFIM)"
+            "title": "3.3.5 How Resolving Scalar Bohmian Node Blowup and the Sharoglazova\u2013Klaers (Nature 2025) Evanescent Speed Law Refines collapses if E_throat > B_Bohm (Signals.QuantumTrajectories Section 9 & SchubertQFIM)"
           },
           {
             "ids": [
-              "machine-checked-lean-4-formalization-signals-dft-sections-2525-2-1-signals-quantumtrajectories-section-9-dualschubertqfim-and-signals-pending",
-              "4-machine-checked-lean-4-formalization-signalsdft-sections-252521-signalsquantumtrajectories-section-9-dualschubertqfim-and-signalspending"
+              "machine-checked-lean-4-formalization-signals-dft-sections-2525-2-1-signals-quantumtrajectories-section-9-schubertqfim-and-signals-pending",
+              "4-machine-checked-lean-4-formalization-signalsdft-sections-252521-signalsquantumtrajectories-section-9-schubertqfim-and-signalspending"
             ],
             "level": 2,
-            "title": "4. Machine-Checked Lean 4 Formalization (Signals.DFT Sections 25\u201325.2.1, Signals.QuantumTrajectories Section 9, DualSchubertQFIM, and Signals.Pending)"
+            "title": "4. Machine-Checked Lean 4 Formalization (Signals.DFT Sections 25\u201325.2.1, Signals.QuantumTrajectories Section 9, SchubertQFIM, and Signals.Pending)"
           },
           {
             "ids": [
@@ -214284,6 +214297,137 @@
       "source": "grassmannian-ddf-moving-sheath-paper.md",
       "title": "Complex Grassmannian Gr_{\\mathbb{C}}(2,4) & N-ary Gr_{\\mathbb{C}}(2, N+2) Unification with Dilatant Dark Fluid (DDF) Moving Sheaths, Pl\u00fccker Sink Fluxes, Anosov Invariance, and Sorkin Triple-Slit Interferometry in Lean 4",
       "url": "grassmannian-ddf-moving-sheath-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper",
+              "unconditionally-stable-symplectic-least-squares-variational-and-conformal-bateman-integrators-for-navierstokes-g-ddf-tem-turner-models-17a-17b-and-dissipative-systems",
+              "unconditionally-stable-symplectic-least-squares-variational-and-conformal-bateman-integrators-for-navierstokes-g-ddf-tem-turner-models-17a17b-and-dissipative-systems"
+            ],
+            "level": 1,
+            "title": "Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier\u2013Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "taxonomy-of-time-stepping-schemes-symplectic-order-barriers-least-squares-variational-integrators",
+              "1-taxonomy-of-time-stepping-schemes-symplectic-order-barriers--least-squares-variational-integrators"
+            ],
+            "level": 2,
+            "title": "1. Taxonomy of Time-Stepping Schemes, Symplectic Order Barriers, & Least-Squares Variational Integrators"
+          },
+          {
+            "ids": [
+              "state-of-the-art-numerical-integrator-landscape-google-search-fourier-cfl-20261214-0510-md-lines-1178-arxiv-2411-13569v1",
+              "11-state-of-the-art-numerical-integrator-landscape-google-search_fourier-cfl_20261214-0510md-lines-1178-arxiv241113569v1"
+            ],
+            "level": 3,
+            "title": "1.1 State-of-the-Art Numerical Integrator Landscape (Google-Search_Fourier-CFL_20261214-0510.md, lines 1\u2013178; arXiv:2411.13569v1)"
+          },
+          {
+            "ids": [
+              "formal-audit-of-sungkeetanonsanders-2024-methods-i-ii-linear-quadratic-drag",
+              "12-formal-audit-of-sungkeetanonsanders-2024-methods-i--ii-linear--quadratic-drag"
+            ],
+            "level": 3,
+            "title": "1.2 Formal Audit of Sungkeetanon\u2013Sanders (2024) Methods I & II: Linear & Quadratic Drag"
+          },
+          {
+            "ids": [
+              "unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if-g-shp-osid",
+              "2-unsteady-poiseuille-navierstokes-flow-resolving-the-single-shape-truncation-floor-with-multi-mode-bateman-if--g-shp-osid"
+            ],
+            "level": 2,
+            "title": "2. Unsteady Poiseuille Navier\u2013Stokes Flow: Resolving the Single-Shape Truncation Floor with Multi-Mode Bateman-IF & G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4",
+              "3-breaking-the-hairerlubichwanner-negative-substep-order-barrier-via-conformal-symplectic-batemanyoshida4-cs-yoshida4"
+            ],
+            "level": 2,
+            "title": "3. Breaking the Hairer\u2013Lubich\u2013Wanner Negative-Substep Order Barrier via Conformal-Symplectic Bateman\u2013Yoshida4 (CS-Yoshida4)"
+          },
+          {
+            "ids": [
+              "multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heat-raman-compton-g-shp-osid-turner-models-17a-17b",
+              "4-multi-domain-unification-3m-channel-schubertqfim-g-ddf-tem-heatramancompton-g-shp-osid--turner-models-17a17b"
+            ],
+            "level": 2,
+            "title": "4. Multi-Domain Unification: 3m-Channel Schubert\u2013QFIM, G-DDF-TEM, Heat/Raman/Compton, G-SHP-OSID, & Turner Models 17a/17b"
+          },
+          {
+            "ids": [
+              "role-of-the-3m-channel-schubertqfim-decomposition-rank-lifting-in-dissipative-systems",
+              "41-role-of-the--channel-schubertqfim-decomposition--rank-lifting-in-dissipative-systems"
+            ],
+            "level": 3,
+            "title": "4.1 Role of the 3m-Channel Schubert\u2013QFIM Decomposition & Rank Lifting in Dissipative Systems"
+          },
+          {
+            "ids": [
+              "the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls-second-law-bounds",
+              "5-the-mpemba-effect-and-dissipation-slow-mode-bottlenecks-integrator-pitfalls--second-law-bounds"
+            ],
+            "level": 2,
+            "title": "5. The Mpemba Effect and Dissipation: Slow-Mode Bottlenecks, Integrator Pitfalls, & Second-Law Bounds"
+          },
+          {
+            "ids": [
+              "spectral-duality-between-strong-mpemba-projection-mathrm-gr-mathbb-r-1-2-and-stiffness-removal",
+              "51-spectral-duality-between-strong-mpemba-projection--and-stiffness-removal"
+            ],
+            "level": 3,
+            "title": "5.1 Spectral Duality Between Strong Mpemba Projection (\\mathrm{Gr}_{\\mathbb{R}}(1,2)) and Stiffness Removal"
+          },
+          {
+            "ids": [
+              "integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba-dissipation-projector-and-method-ii-oscillation-obstruction",
+              "52-integrator-pitfall-on-multi-mode-mpemba-dynamics-why-method-ii-destroys-the-crossing-mpemba_dissipation_projector_and_method_ii_oscillation_obstruction"
+            ],
+            "level": 3,
+            "title": "5.2 Integrator Pitfall on Multi-Mode Mpemba Dynamics: Why Method II Destroys the Crossing (mpemba_dissipation_projector_and_method_ii_oscillation_obstruction)"
+          },
+          {
+            "ids": [
+              "epistemic-scope-open-gates-signals-pending",
+              "6-epistemic-scope--open-gates-signalspending"
+            ],
+            "level": 2,
+            "title": "6. Epistemic Scope & Open Gates (Signals.Pending)"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification",
+              "7-reproducible-tri-language-verification"
+            ],
+            "level": 2,
+            "title": "7. Reproducible Tri-Language Verification"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata",
+              "8-scholarly-references--provenance-metadata"
+            ],
+            "level": 2,
+            "title": "8. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md",
+      "title": "Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier\u2013Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems",
+      "url": "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html"
     },
     {
       "children": [],
@@ -214931,6 +215075,129 @@
       "source": "grassmannian-frc-plasma-fusion-scattering-qci-paper.md",
       "title": "Field-Reversed Configuration (FRC) Applied Fusion: High-\\beta Equilibrium, Pulsed Cermet\u2013Sendust Electromagnets, Neutron Scattering Trajectories, Direct Inductive Recovery, and Quantum Causal Plasma Control",
       "url": "grassmannian-frc-plasma-fusion-scattering-qci-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper",
+              "sub-rk4-computational-advantage-for-nonlinear-3-1d-nonsingular-gr-collapse-pdes-and-relativistic-wakefield-systems-via-g-shp-osid-4th-order-yoshida-symplectic-splitting-exact-exponential-bssn-slicing-and-analytic-3d-splat-bulk",
+              "sub-rk4-computational-advantage-for-nonlinear-31d-nonsingular-gr-collapse-pdes-and-relativistic-wakefield-systems-via-g-shp-osid-4th-order-yoshida-symplectic-splitting-exact-exponential-bssn-slicing-and-analytic-3d-splat-bulk"
+            ],
+            "level": 1,
+            "title": "Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via G-SHP-OSID, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "architectural-synthesis-uniting-qg-eng-11e-3-1d-gr-pdes-with-nonlinear-g-shp-osid",
+              "1-architectural-synthesis-uniting-qg-eng-11e-31d-gr-pdes-with-nonlinear-g-shp-osid"
+            ],
+            "level": 2,
+            "title": "1. Architectural Synthesis: Uniting QG-ENG-11e 3+1D GR PDEs with Nonlinear G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "forward-3-1d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk",
+              "2-forward-31d-acceleration-exact-exponential-bssn-1-sweep-strang-verlet-and-analytic-3d-splat-bulk"
+            ],
+            "level": 2,
+            "title": "2. Forward 3+1D Acceleration: Exact Exponential BSSN, 1-Sweep Strang-Verlet, and Analytic 3D Splat Bulk"
+          },
+          {
+            "ids": [
+              "unconditional-lapse-positivity-4-times-stencil-reduction",
+              "21-unconditional-lapse-positivity---stencil-reduction"
+            ],
+            "level": 3,
+            "title": "2.1 Unconditional Lapse Positivity & 4\\times Stencil Reduction"
+          },
+          {
+            "ids": [
+              "live-3-1d-forward-benchmark-o3-release-13-333-3-80-steps",
+              "22-live-31d-forward-benchmark--o3-release--80-steps"
+            ],
+            "level": 3,
+            "title": "2.2 Live 3+1D Forward Benchmark (-O3 Release, 13^3\u201333^3, 80 Steps)"
+          },
+          {
+            "ids": [
+              "normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30",
+              "23-normedtensorgaussiansplat3d-bulk-representation--6-mode-nonlinear-galerkinyoshida4-lambda_mathrmnlphi_mathrmnl3--y_30"
+            ],
+            "level": 3,
+            "title": "2.3 NormedTensorGaussianSplat3D Bulk Representation & 6-Mode Nonlinear Galerkin\u2013Yoshida4 (\\lambda_{\\mathrm{nl}}\\Phi_{\\mathrm{nl}}^3 + Y_{30})"
+          },
+          {
+            "ids": [
+              "derivative-free-3-1d-weak-form-g-shp-osid-for-nonlinear-collapse-identification",
+              "3-derivative-free-31d-weak-form-g-shp-osid-for-nonlinear-collapse-identification"
+            ],
+            "level": 2,
+            "title": "3. Derivative-Free 3+1D Weak-Form G-SHP-OSID for Nonlinear Collapse Identification"
+          },
+          {
+            "ids": [
+              "multi-spatial-adjoint-integration-smooth-polynomial-b-splines",
+              "31-multi-spatial-adjoint-integration--smooth-polynomial-b-splines"
+            ],
+            "level": 3,
+            "title": "3.1 Multi-Spatial Adjoint Integration & Smooth Polynomial B-Splines"
+          },
+          {
+            "ids": [
+              "live-3-1d-inverse-recovery-dense-normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences",
+              "32-live-31d-inverse-recovery-dense--normedtensorgaussiansplat3d-pruned-g-shp-osid-vs-strong-form-finite-differences"
+            ],
+            "level": 3,
+            "title": "3.2 Live 3+1D Inverse Recovery: Dense & NormedTensorGaussianSplat3D-Pruned G-SHP-OSID vs. Strong-Form Finite Differences"
+          },
+          {
+            "ids": [
+              "upgrading-nonlinear-wakefield-g-shp-osid-1e-4-to-2-37e-9-via-4th-order-yoshida-splitting-compact-sin-4-test-functions",
+              "4-upgrading-nonlinear-wakefield-g-shp-osid--1e-4--237e-9-via-4th-order-yoshida-splitting--compact--test-functions"
+            ],
+            "level": 2,
+            "title": "4. Upgrading Nonlinear Wakefield G-SHP-OSID (< 1e-4 \\to 2.37e-9) via 4th-Order Yoshida Splitting & Compact \\sin^4 Test Functions"
+          },
+          {
+            "ids": [
+              "epistemic-scope-open-non-perturbative-experimental-gates",
+              "5-epistemic-scope--open-non-perturbative--experimental-gates"
+            ],
+            "level": 2,
+            "title": "5. Epistemic Scope & Open Non-Perturbative / Experimental Gates"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification",
+              "6-reproducible-tri-language-verification"
+            ],
+            "level": 2,
+            "title": "6. Reproducible Tri-Language Verification"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata",
+              "7-scholarly-references--provenance-metadata"
+            ],
+            "level": 2,
+            "title": "7. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md",
+      "title": "Sub-RK4 Computational Advantage for Nonlinear 3+1D Nonsingular GR Collapse PDEs and Relativistic Wakefield Systems via G-SHP-OSID, 4th-Order Yoshida Symplectic Splitting, Exact Exponential BSSN Slicing, and Analytic 3D Splat Bulk",
+      "url": "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.html"
     },
     {
       "children": [],
@@ -217723,6 +217990,96 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
+              "multi-photon-multipartite-entanglement-on-mathrm-gr-mathbb-c-k-n-multipartite-mathrm-er-mathrm-epr-wormholes-non-destructive-dispersive-readout-and-closed-loop-conditional-landauer-entropy-siphoning-in-lean-4-rust-pyo3-and-sympy",
+              "multi-photon--multipartite-entanglement-on--multipartite--wormholes-non-destructive-dispersive-readout-and-closed-loop-conditional-landauer-entropy-siphoning-in-lean-4-rustpyo3-and-sympy"
+            ],
+            "level": 1,
+            "title": "Multi-Photon & Multipartite Entanglement on \\mathrm{Gr}_{\\mathbb{C}}(k,n), Multipartite \\mathrm{ER}=\\mathrm{EPR} Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "unified-four-layer-architecture",
+              "1-unified-four-layer-architecture"
+            ],
+            "level": 2,
+            "title": "1. Unified Four-Layer Architecture"
+          },
+          {
+            "ids": [
+              "ten-verified-literature-check-figures-mpe-01-mpe-10",
+              "2-ten-verified-literature-check-figures-mpe-01--mpe-10"
+            ],
+            "level": 2,
+            "title": "2. Ten Verified Literature Check Figures (MPE-01 \u2013 MPE-10)"
+          },
+          {
+            "ids": [
+              "why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential",
+              "3-why-non-destructive-dispersive-readout-and-closed-loop-accounting-are-essential"
+            ],
+            "level": 2,
+            "title": "3. Why Non-Destructive Dispersive Readout and Closed-Loop Accounting Are Essential"
+          },
+          {
+            "ids": [
+              "multi-vortex-synthesis-across-sato-kp-ii-akns-g-shp-elimination-of-latent-bohmian-nodal-singularities",
+              "31-multi-vortex-synthesis-across-sato-kp-ii--akns-g-shp--elimination-of-latent-bohmian-nodal-singularities"
+            ],
+            "level": 3,
+            "title": "3.1 Multi-Vortex Synthesis Across Sato KP-II / AKNS, G-SHP, & Elimination of Latent Bohmian Nodal Singularities"
+          },
+          {
+            "ids": [
+              "gjw-double-trace-keying-m1-m2-m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning",
+              "32-gjw-double-trace-keying-m1--m2--m3-and-its-thermodynamic-duality-with-conditional-landauer-entropy-siphoning"
+            ],
+            "level": 3,
+            "title": "3.2 GJW Double-Trace Keying (M1 / M2 / M3) and Its Thermodynamic Duality with Conditional Landauer Entropy Siphoning"
+          },
+          {
+            "ids": [
+              "epistemic-boundary-multipartiteentropysiphoningpendingboundary",
+              "4-epistemic-boundary-multipartiteentropysiphoningpendingboundary"
+            ],
+            "level": 2,
+            "title": "4. Epistemic Boundary (MultipartiteEntropySiphoningPendingBoundary)"
+          },
+          {
+            "ids": [
+              "reproducible-verification-commands",
+              "5-reproducible-verification-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Verification Commands"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          }
+        ]
+      },
+      "source": "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md",
+      "title": "Multi-Photon & Multipartite Entanglement on \\mathrm{Gr}_{\\mathbb{C}}(k,n), Multipartite \\mathrm{ER}=\\mathrm{EPR} Wormholes, Non-Destructive Dispersive Readout, and Closed-Loop Conditional Landauer Entropy Siphoning in Lean 4, Rust/PyO3, and SymPy",
+      "url": "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
       "doctree": {
         "headings": [
@@ -218190,6 +218547,95 @@
       "source": "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper.md",
       "title": "Lignolux Omni-Carbon Kinetic Batteries (Al-LGBPC, Dual-Ion Iodine, & Na-Ion Hard Carbon), Q-Node Quinone Pseudocapacitors, Semi-Dirac Quantum Capacitance, QCI-GXC Kohn\u2013Sham DFT Passivation, and Biodegradable / Closed-Loop Recyclable Electrical Components in Lean 4, Rust/WASM, Python, and KiCAD v8",
       "url": "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
+              "the-penrose-process-zeldovich-rotational-superradiance-and-multipartite-entanglement-a-grounded-engineering-plan-for-helical-oam-rotational-energy-recovery-across-frc-fusion-wakefield-and-conductive-argon-mhd-reactors"
+            ],
+            "level": 1,
+            "title": "The Penrose Process, Zel\u2019dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "evidence-triage-of-iq-sampling-for-signal-phase-md-what-fails-vs-what-works",
+              "1-evidence-triage-of-iq-sampling-for-signal-phasemd-what-fails-vs-what-works"
+            ],
+            "level": 2,
+            "title": "1. Evidence Triage of IQ-Sampling-for-Signal-Phase.md (What Fails vs. What Works)"
+          },
+          {
+            "ids": [
+              "physics-synthesis-penrose-zeldovich-superradiance-multipartite-entanglement-across-grounded-reactors",
+              "2-physics-synthesis-penrose--zeldovich-superradiance--multipartite-entanglement-across-grounded-reactors"
+            ],
+            "level": 2,
+            "title": "2. Physics Synthesis: Penrose / Zel\u2019dovich Superradiance + Multipartite Entanglement Across Grounded Reactors"
+          },
+          {
+            "ids": [
+              "why-multipartite-entanglement-amplifies-sensing-thermal-control-not-free-energy",
+              "21-why-multipartite-entanglement-amplifies-sensing--thermal-control-not-free-energy"
+            ],
+            "level": 3,
+            "title": "2.1 Why Multipartite Entanglement Amplifies Sensing & Thermal Control (Not Free Energy)"
+          },
+          {
+            "ids": [
+              "five-phase-grounded-engineering-development-plan-pz-1-pz-5",
+              "3-five-phase-grounded-engineering-development-plan-pz-1--pz-5"
+            ],
+            "level": 2,
+            "title": "3. Five-Phase Grounded Engineering Development Plan (PZ-1 \u2013 PZ-5)"
+          },
+          {
+            "ids": [
+              "unified-resonator-q-0-q-mathrm-eff-q-l-engineering-q-mathrm-plasma-q-mathrm-eng-q-factor-model-design-table",
+              "31-unified-resonator---engineering---factor-model--design-table"
+            ],
+            "level": 3,
+            "title": "3.1 Unified Resonator (Q_0, Q_{\\mathrm{eff}}, Q_L) & Engineering (Q_{\\mathrm{plasma}}, Q_{\\mathrm{eng}}) Q-Factor Model & Design Table"
+          },
+          {
+            "ids": [
+              "six-peer-reviewed-literature-check-figures-pz-cf-01-pz-cf-06-penrosezeldovichenergypendingboundary",
+              "32-six-peer-reviewed-literature-check-figures-pz-cf-01--pz-cf-06--penrosezeldovichenergypendingboundary"
+            ],
+            "level": 3,
+            "title": "3.2 Six Peer-Reviewed Literature Check Figures (PZ-CF-01 \u2013 PZ-CF-06) & PenroseZeldovichEnergyPendingBoundary"
+          },
+          {
+            "ids": [
+              "named-check-figures-reproducible-verification-commands",
+              "4-named-check-figures--reproducible-verification-commands"
+            ],
+            "level": 2,
+            "title": "4. Named Check Figures & Reproducible Verification Commands"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          }
+        ]
+      },
+      "source": "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.md",
+      "title": "The Penrose Process, Zel\u2019dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors",
+      "url": "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html"
     },
     {
       "children": [],
@@ -220028,11 +220474,11 @@
           },
           {
             "ids": [
-              "three-group-quantum-gravity-criteria-core-empirical-eft-group-a-schwarzschild-anchored-classical-gr-group-b-non-schwarzschild-rational-alternatives-group-c",
-              "2-three-group-quantum-gravity-criteria-core-empiricaleft-group-a-schwarzschild-anchored-classical-gr-group-b--non-schwarzschild-rational-alternatives-group-c"
+              "four-group-quantum-gravity-criteria-core-empirical-eft-group-a-schwarzschild-anchored-classical-gr-group-b-non-schwarzschild-rational-alternatives-group-c-continuum-4d-measure-dirac-group-d",
+              "2-four-group-quantum-gravity-criteria-core-empiricaleft-group-a-schwarzschild-anchored-classical-gr-group-b-non-schwarzschild-rational-alternatives-group-c--continuum-4d-measuredirac-group-d"
             ],
             "level": 2,
-            "title": "2. Three-Group Quantum Gravity Criteria: Core Empirical/EFT (Group A), Schwarzschild-Anchored Classical-GR (Group B), & Non-Schwarzschild Rational Alternatives (Group C)"
+            "title": "2. Four-Group Quantum Gravity Criteria: Core Empirical/EFT (Group A), Schwarzschild-Anchored Classical-GR (Group B), Non-Schwarzschild Rational Alternatives (Group C), & Continuum 4D Measure/Dirac (Group D)"
           },
           {
             "ids": [
@@ -220228,11 +220674,11 @@
           },
           {
             "ids": [
-              "summary-of-the-six-workstream-engineering-plan-qg-eng-1qg-eng-6",
-              "7-summary-of-the-six-workstream-engineering-plan-qg-eng-1qg-eng-6"
+              "summary-of-the-thirteen-workstream-engineering-plan-qg-eng-1qg-eng-13",
+              "7-summary-of-the-thirteen-workstream-engineering-plan-qg-eng-1qg-eng-13"
             ],
             "level": 2,
-            "title": "7. Summary of the Six-Workstream Engineering Plan (QG-ENG-1\u2013QG-ENG-6)"
+            "title": "7. Summary of the Thirteen-Workstream Engineering Plan (QG-ENG-1\u2013QG-ENG-13)"
           },
           {
             "ids": [
@@ -220244,11 +220690,11 @@
           },
           {
             "ids": [
-              "phase-2-qg-open-1qg-open-4-verification-summary-vs-genuinely-open-frontier",
-              "81-phase-2--qg-open-1qg-open-4-verification-summary-vs-genuinely-open-frontier"
+              "phase-2-qg-eng-7qg-eng-13-verification-summary-vs-genuinely-open-frontier",
+              "81-phase-2--qg-eng-7qg-eng-13-verification-summary-vs-genuinely-open-frontier"
             ],
             "level": 2,
-            "title": "8.1 Phase 2 & QG-OPEN-1\u2013QG-OPEN-4 Verification Summary vs. Genuinely Open Frontier"
+            "title": "8.1 Phase 2 & QG-ENG-7\u2013QG-ENG-13 Verification Summary vs. Genuinely Open Frontier"
           },
           {
             "ids": [
@@ -221714,6 +222160,97 @@
       "source": "grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md",
       "title": "Formalizing the Infinite-Dimensional Sato Grassmannian \\mathrm{Gr}_p(H), Plabic \\mathrm{Gr}_{\\ge 0}(2,4) KP-II / KdV / AKNS Soliton PDE Solvers, Baker\u2013Akhiezer Lax Pairs, and 6-Channel Dual-Schubert QFIM in Lean 4, Rust/PyO3, and SymPy",
       "url": "grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper",
+              "computational-advantages-of-integrating-sato-kp-ii-kdv-akns-soliton-solvers-plabicgrknsolver-dual-schubert-qfim-navierstokes-bateman-exponential-integrating-factors-4th-order-yoshida-splitting-normedtensorgaussiansplat3d-and-weak-form-g-shp-osid",
+              "computational-advantages-of-integrating-sato-kp-ii--kdv--akns-soliton-solvers-plabicgrknsolver-dual-schubert-qfim-navierstokes-bateman-exponential-integrating-factors-4th-order-yoshida-splitting-normedtensorgaussiansplat3d-and-weak-form-g-shp-osid"
+            ],
+            "level": 1,
+            "title": "Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier\u2013Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "unified-architecture-sato-tau-functions-dual-schubert-qfim-bateman-yoshida-splitting-normedtensorgaussiansplat3d",
+              "1-unified-architecture-sato--functions-dual-schubert-qfim-batemanyoshida-splitting--normedtensorgaussiansplat3d"
+            ],
+            "level": 2,
+            "title": "1. Unified Architecture: Sato \\tau-Functions, Dual-Schubert QFIM, Bateman/Yoshida Splitting, & NormedTensorGaussianSplat3D"
+          },
+          {
+            "ids": [
+              "integrable-kp-ii-kdv-plabicgrknsolver-colehopf-viscous-burgers-vs-dispersive-grid-rk4",
+              "2-integrable-kp-ii--kdv-plabicgrknsolver--colehopf-viscous-burgers-vs-dispersive-grid-rk4"
+            ],
+            "level": 2,
+            "title": "2. Integrable KP-II / KdV (PlabicGrKNSolver) & Cole\u2013Hopf Viscous Burgers vs. Dispersive Grid RK4"
+          },
+          {
+            "ids": [
+              "akns-focusing-nls-unitary-fsal-4th-order-yoshida-split-step-vs-explicit-rk4-weak-form-g-shp-osid",
+              "3-akns-focusing-nls-unitary-fsal-4th-order-yoshida-split-step-vs-explicit-rk4--weak-form-g-shp-osid"
+            ],
+            "level": 2,
+            "title": "3. AKNS Focusing NLS: Unitary FSAL 4th-Order Yoshida Split-Step vs. Explicit RK4 & Weak-Form G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "dual-schubert-qfim-navierstokes-incompressible-compressible-nsk-bateman-exponential-if4-3-parameter-g-shp-osid",
+              "4-dual-schubert-qfim-navierstokes-incompressible--compressible-nsk-bateman-exponential-if4--3-parameter-g-shp-osid"
+            ],
+            "level": 2,
+            "title": "4. Dual-Schubert QFIM Navier\u2013Stokes (Incompressible & Compressible NSK): Bateman Exponential IF4 & 3-Parameter G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "d-divergence-free-normedtensorgaussiansplat3d-curl-vortex-sigma-2-t-sigma-0-2-2-nu-t-mahalanobis-pruned-g-shp-osid",
+              "5-3d-divergence-free-normedtensorgaussiansplat3d-curl-vortex---mahalanobis-pruned-g-shp-osid"
+            ],
+            "level": 2,
+            "title": "5. 3D Divergence-Free NormedTensorGaussianSplat3D Curl Vortex (\\sigma^2(t) = \\sigma_0^2 + 2\\nu t) & Mahalanobis-Pruned G-SHP-OSID"
+          },
+          {
+            "ids": [
+              "epistemic-scope-open-gates-signals-pending",
+              "6-epistemic-scope--open-gates-signalspending"
+            ],
+            "level": 2,
+            "title": "6. Epistemic Scope & Open Gates (Signals.Pending)"
+          },
+          {
+            "ids": [
+              "reproducible-tri-language-verification",
+              "7-reproducible-tri-language-verification"
+            ],
+            "level": 2,
+            "title": "7. Reproducible Tri-Language Verification"
+          },
+          {
+            "ids": [
+              "scholarly-references-provenance-metadata",
+              "8-scholarly-references--provenance-metadata"
+            ],
+            "level": 2,
+            "title": "8. Scholarly References & Provenance Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md",
+      "title": "Computational Advantages of Integrating Sato KP-II / KdV / AKNS Soliton Solvers (PlabicGrKNSolver), Dual-Schubert QFIM Navier\u2013Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, NormedTensorGaussianSplat3D, and Weak-Form G-SHP-OSID",
+      "url": "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"
     },
     {
       "children": [],
@@ -223568,6 +224105,14 @@
           },
           {
             "ids": [
+              "bit-width-scaling-trade-offs-u128-vs-256-bit-avx2-512-bit-avx-512-and-the-combinatorial-binom-n-k-ceiling",
+              "31-bit-width-scaling-trade-offs-u128-vs-256-bit-avx2--512-bit-avx-512-and-the-combinatorial--ceiling"
+            ],
+            "level": 3,
+            "title": "3.1 Bit-Width Scaling Trade-Offs: u128 vs. 256-Bit (AVX2) / 512-Bit (AVX-512) and the Combinatorial \\binom{n}{k} Ceiling"
+          },
+          {
+            "ids": [
               "head-to-head-comparative-benchmarks-qubit-limit-analysis-across-tequila-backends",
               "4-head-to-head-comparative-benchmarks--qubit-limit-analysis-across-tequila-backends"
             ],
@@ -224321,11 +224866,11 @@
           },
           {
             "ids": [
-              "revised-turner-2026-superposition-model-6-gravity-models-14a-14b-and-gravitational-wave-models-14a-14b-synthesis-via-homogeneous-plucker-mathcal-q-4-madelung-dual-grassmannian-igpe",
-              "14-revised-turner-2026-superposition-model-6-gravity-models-14a--14b-and-gravitational-wave-models-14a--14b-synthesis-via-homogeneous-pl\u00fccker--madelung--dual-grassmannian-igpe"
+              "revised-turner-2026-superposition-model-6-gravity-gravitational-wave-lineage-models-14a-14b-15a-15b-16a-16b-and-candidate-17a-17b",
+              "14-revised-turner-2026-superposition-model-6-gravity--gravitational-wave-lineage-models-14a14b-15a15b-16a16b-and-candidate-17a17b"
             ],
             "level": 3,
-            "title": "1.4 Revised Turner (2026) Superposition (Model 6), Gravity (Models 14a & 14b), and Gravitational-Wave (Models 14a & 14b) Synthesis via Homogeneous Pl\u00fccker \\mathcal{Q}_4 Madelung & Dual-Grassmannian iGPE"
+            "title": "1.4 Revised Turner (2026) Superposition (Model 6), Gravity & Gravitational-Wave Lineage (Models 14a/14b, 15a/15b, 16a/16b, and Candidate 17a/17b)"
           },
           {
             "ids": [
@@ -224449,6 +224994,126 @@
           },
           {
             "ids": [
+              "quantum-causal-one-shot-system-identification-qci-osid-signals-quantumcausalinference-one-shot-sysid-py",
+              "215-quantum-causal-one-shot-system-identification-qci-osid-signalsquantumcausalinference-one_shot_sysidpy"
+            ],
+            "level": 3,
+            "title": "2.15 Quantum-Causal One-Shot System Identification (QCI-OSID) (Signals.QuantumCausalInference, one_shot_sysid.py)"
+          },
+          {
+            "ids": [
+              "superradiance-zeldovich-oam-amplification-shg-opa-iodine-lhat-heat-pumps-signals-superradiance-superradiance-rs",
+              "216-superradiance-zeldovich-oam-amplification--shg-opa-iodine-lhat-heat-pumps-signalssuperradiance-superradiancers"
+            ],
+            "level": 3,
+            "title": "2.16 Superradiance, Zel\u2019dovich OAM Amplification, & SHG-OPA Iodine LHAT Heat Pumps (Signals.Superradiance, superradiance.rs)"
+          },
+          {
+            "ids": [
+              "cuda-q-quantum-error-correction-qec-algorithm-porting-grassmannian-cudaq-qec-algorithms-porting-plan-paper-md",
+              "217-cuda-q-quantum-error-correction-qec-algorithm-porting-grassmannian-cudaq-qec-algorithms-porting-plan-papermd"
+            ],
+            "level": 3,
+            "title": "2.17 CUDA-Q Quantum Error Correction (QEC) Algorithm Porting (grassmannian-cudaq-qec-algorithms-porting-plan-paper.md)"
+          },
+          {
+            "ids": [
+              "quantum-tautochrone-soliton-bus-tsb-signals-solitonbus-tautochrone-bus-bench-rs",
+              "218-quantum-tautochrone-soliton-bus-tsb-signalssolitonbus-tautochrone_bus_benchrs"
+            ],
+            "level": 3,
+            "title": "2.18 Quantum Tautochrone Soliton Bus (TSB) (Signals.SolitonBus, tautochrone_bus_bench.rs)"
+          },
+          {
+            "ids": [
+              "bio-qci-genome-scale-dream35-grn-inference-geneci-gr-loop-signals-bio-bio-rs",
+              "219-bio-qci--genome-scale-dream35-grn-inference-geneci-gr_loop-signalsbio-biors"
+            ],
+            "level": 3,
+            "title": "2.19 BIO-QCI & Genome-Scale DREAM3\u20135 GRN Inference (GENECI GR_LOOP) (Signals.Bio, bio.rs)"
+          },
+          {
+            "ids": [
+              "quantum-causal-semantic-graphrag-tautological-bundle-kgc-from-beeline-kgc-to-streamline-causalbench-qci-graphrag-kgc-py-trajectory-benchmarks-py",
+              "220-quantum-causal-semantic-graphrag--tautological-bundle-kgc-from-beeline-kgc-to-streamline--causalbench-qci_graphrag_kgcpy-trajectory_benchmarkspy"
+            ],
+            "level": 3,
+            "title": "2.20 Quantum Causal Semantic GraphRAG & Tautological-Bundle KGC: From BEELINE-KGC to STREAMLINE & CausalBench (qci_graphrag_kgc.py, trajectory_benchmarks.py)"
+          },
+          {
+            "ids": [
+              "floquet-discrete-time-crystals-optical-time-reflection-signals-timecrystals-time-crystals-rs",
+              "221-floquet-discrete-time-crystals--optical-time-reflection-signalstimecrystals-time_crystalsrs"
+            ],
+            "level": 3,
+            "title": "2.21 Floquet Discrete Time Crystals & Optical Time Reflection (Signals.TimeCrystals, time_crystals.rs)"
+          },
+          {
+            "ids": [
+              "applied-nuclear-fusion-19-fuel-cycles-automatic-18-loop-efm-discovery-high-beta-frc-tri-mode-6-mathrm-li-10-mathrm-b-11-mathrm-b-va-cnt-breeder-86-35-split-bus-lignolux-recovery-loop-signals-nuclearfusion-nuclear-fusion-rs-appliedfusionbreederpendingboundary",
+              "222-applied-nuclear-fusion-19-fuel-cycles-automatic-18-loop-efm-discovery-high--frc-tri-mode-va-cnt-breeder---split-bus-lignolux-recovery-loop-signalsnuclearfusion-nuclear_fusionrs-appliedfusionbreederpendingboundary"
+            ],
+            "level": 3,
+            "title": "2.22 Applied Nuclear Fusion (19+ Fuel Cycles, Automatic 18-Loop EFM Discovery, High-\\beta FRC), Tri-Mode ^6\\mathrm{Li}\u2013^{10}\\mathrm{B}\u2013^{11}\\mathrm{B}\u2013VA-CNT Breeder, & 86.35\\% Split-Bus Lignolux Recovery Loop (Signals.NuclearFusion, nuclear_fusion.rs, AppliedFusionBreederPendingBoundary)"
+          },
+          {
+            "ids": [
+              "red-mud-metalplantb-metallurgy-rare-earth-free-magnets-mathrm-fe-16-mathrm-n-2-mathrm-mnbi-sendust-3d-induction-welding-holographic-vectorial-e-z-laser-processing-signals-magneticsandmetals-magnetics-and-metals-rs-welding-3d-rs",
+              "223-red-mud--metalplantb-metallurgy-rare-earth-free-magnets---sendust-3d-induction-welding--holographicvectorial--laser-processing-signalsmagneticsandmetals-magnetics_and_metalsrs-welding_3drs"
+            ],
+            "level": 3,
+            "title": "2.23 Red-Mud & MetalPlantB Metallurgy, Rare-Earth-Free Magnets (\\mathrm{Fe}_{16}\\mathrm{N}_2, \\mathrm{MnBi}, Sendust), 3D Induction Welding, & Holographic/Vectorial-E_z Laser Processing (Signals.MagneticsAndMetals, magnetics_and_metals.rs, welding_3d.rs)"
+          },
+          {
+            "ids": [
+              "d-fusion-wakefield-plasma-reactor-simulators-quantum-trajectories-integration-qtf-01qtf-04-universal-3m-channel-schubertqfim-g-shp-g-shp-osid-sub-rk4-pipelines-signals-wakefieldreactor-fusion-reactor-3d-rs-wakefield-reactor-rs-gshposidsimulatorspendingboundary",
+              "224-3d-fusion--wakefield-plasma-reactor-simulators-quantum-trajectories-integration-qtf-01qtf-04-universal--channel-schubertqfim--g-shp--g-shp-osid-sub-rk4-pipelines-signalswakefieldreactor-fusion_reactor_3drs-wakefield_reactorrs-gshposidsimulatorspendingboundary"
+            ],
+            "level": 3,
+            "title": "2.24 3D Fusion & Wakefield Plasma Reactor Simulators, Quantum Trajectories Integration (QTF-01\u2013QTF-04), Universal 3m-Channel Schubert\u2013QFIM, & G-SHP / G-SHP-OSID Sub-RK4 Pipelines (Signals.WakefieldReactor, fusion_reactor_3d.rs, wakefield_reactor.rs, GShpOsidSimulatorsPendingBoundary)"
+          },
+          {
+            "ids": [
+              "multi-photon-multipartite-entanglement-gjw-m1-m2-m3-keying-non-destructive-readout-closed-loop-conditional-landauer-entropy-siphoning-signals-multipartiteentanglement-multipartite-entanglement-rs-mpe-01mpe-10",
+              "225-multi-photon--multipartite-entanglement-gjw-m1m2m3-keying-non-destructive-readout--closed-loop-conditional-landauer-entropy-siphoning-signalsmultipartiteentanglement-multipartite_entanglementrs-mpe-01mpe-10"
+            ],
+            "level": 3,
+            "title": "2.25 Multi-Photon & Multipartite Entanglement, GJW M1/M2/M3 Keying, Non-Destructive Readout, & Closed-Loop Conditional Landauer Entropy Siphoning (Signals.MultipartiteEntanglement, multipartite_entanglement.rs, MPE-01\u2013MPE-10)"
+          },
+          {
+            "ids": [
+              "penrose-process-zeldovich-rotational-superradiance-unified-q-factor-model-signals-penrosezeldovichq-penrose-zeldovich-q-rs-pz-1pz-5-pz-cf-01pz-cf-06",
+              "226-penrose-process-zeldovich-rotational-superradiance--unified--factor-model-signalspenrosezeldovichq-penrose_zeldovich_qrs-pz-1pz-5-pz-cf-01pz-cf-06"
+            ],
+            "level": 3,
+            "title": "2.26 Penrose Process, Zel\u2019dovich Rotational Superradiance, & Unified Q-Factor Model (Signals.PenroseZeldovichQ, penrose_zeldovich_q.rs, PZ-1\u2013PZ-5, PZ-CF-01\u2013PZ-CF-06)"
+          },
+          {
+            "ids": [
+              "quantum-gravity-sufficiency-audit-0-21-unconditional-qg-eng-713-closures-and-sub-rk4-3-1d-collapse-wakefield-acceleration-via-g-shp-osid-yoshida4-normedtensorgaussiansplat3d-signals-quantumgravitysufficiency-signals-quantumgravity-quantum-gravity-rs",
+              "227-quantum-gravity-sufficiency-audit-021-unconditional-qg-eng-713-closures-and-sub-rk4-31d-collapse--wakefield-acceleration-via-g-shp-osid-yoshida4--normedtensorgaussiansplat3d-signalsquantumgravitysufficiency-signalsquantumgravity-quantum_gravityrs"
+            ],
+            "level": 3,
+            "title": "2.27 Quantum Gravity Sufficiency Audit (0/21), Unconditional QG-ENG-7\u201313 Closures, and Sub-RK4 3+1D Collapse & Wakefield Acceleration via G-SHP-OSID, Yoshida4, & NormedTensorGaussianSplat3D (Signals.QuantumGravitySufficiency, Signals.QuantumGravity.*, quantum_gravity.rs)"
+          },
+          {
+            "ids": [
+              "integrated-sato-kp-ii-kdv-akns-dual-schubert-ns-bateman-if4-yoshida4-normedtensorgaussiansplat3d-curl-vortex-g-shp-osid-unconditionally-stable-dissipative-symplectic-integrators-signals-satonavierstokesyoshida-signals-dissipativesymplectic-sato-ns-yoshida-rs-dissipative-symplectic-rs",
+              "228-integrated-sato-kp-iikdvakns-dual-schubert-ns-bateman-if4-yoshida4-normedtensorgaussiansplat3d-curl-vortex-g-shp-osid--unconditionally-stable-dissipative-symplectic-integrators-signalssatonavierstokesyoshida-signalsdissipativesymplectic-sato_ns_yoshidars-dissipative_symplecticrs"
+            ],
+            "level": 3,
+            "title": "2.28 Integrated Sato KP-II/KdV/AKNS, Dual-Schubert NS, Bateman-IF4, Yoshida4, NormedTensorGaussianSplat3D Curl Vortex, G-SHP-OSID, & Unconditionally Stable Dissipative Symplectic Integrators (Signals.SatoNavierStokesYoshida, Signals.DissipativeSymplectic, sato_ns_yoshida.rs, dissipative_symplectic.rs)"
+          },
+          {
+            "ids": [
+              "finite-spectral-rh-5-graph-tower-g-14-barbell-c-4-p-jet2-g-ebr-all-80-crystallographic-layer-groups-slavnovgram-dpp-noci-tequila-grid-dsls-signals-riemannspectral-signals-grassmannianebr-signals-layergroups",
+              "229-finite-spectral-rh-5-graph-tower--barbell--jet2--g-ebr-all-80-crystallographic-layer-groups-slavnovgram-dpp-noci--tequila-grid-dsls-signalsriemannspectral-signalsgrassmannianebr-signalslayergroups"
+            ],
+            "level": 3,
+            "title": "2.29 Finite Spectral RH (5-Graph Tower, G_{14} Barbell, C_4(p) Jet2) & G-EBR, All 80 Crystallographic Layer Groups, Slavnov\u2013Gram DPP, NOCI, & Tequila Grid DSLs (Signals.RiemannSpectral, Signals.GrassmannianEBR, Signals.LayerGroups)"
+          },
+          {
+            "ids": [
               "cross-document-architecture-what-belongs-in-which-document-summary-of-existing-plan-documents",
               "3-cross-document-architecture-what-belongs-in-which-document--summary-of-existing-plan-documents"
             ],
@@ -224465,19 +225130,11 @@
           },
           {
             "ids": [
-              "concise-summary-of-all-fourteen-project-plan-documents",
-              "32-concise-summary-of-all-fourteen-project-plan-documents"
+              "concise-summary-of-project-plan-documents-core-114-extended-frontier-plans-1535-see-plan-index-md",
+              "32-concise-summary-of-project-plan-documents-core-114--extended-frontier-plans-1535-see-plan-indexmd"
             ],
             "level": 3,
-            "title": "3.2 Concise Summary of All Fourteen Project Plan Documents"
-          },
-          {
-            "ids": [
-              "extended-frontier-papers-plans-docs-toc-yml-lines-135174",
-              "31-extended-frontier-papers--plans-docs_tocyml-lines-135174"
-            ],
-            "level": 3,
-            "title": "3.1 Extended Frontier Papers & Plans (docs/_toc.yml, Lines 135\u2013174)"
+            "title": "3.2 Concise Summary of Project Plan Documents (Core 1\u201314 & Extended Frontier Plans 15\u201335; see plan-index.md)"
           },
           {
             "ids": [
@@ -224486,6 +225143,14 @@
             ],
             "level": 2,
             "title": "4. Prioritized Next Steps for Research"
+          },
+          {
+            "ids": [
+              "epistemic-quarantine-closure-architecture-signals-pending-signalspending-signalspendingtests-the-21-pendingboundary-gates",
+              "41-epistemic-quarantine--closure-architecture-signalspending-signalspending-signalspendingtests--the-21-pendingboundary-gates"
+            ],
+            "level": 3,
+            "title": "4.1 Epistemic Quarantine & Closure Architecture: Signals.Pending, SignalsPending, SignalsPendingTests, & the 21 PendingBoundary Gates"
           },
           {
             "ids": [
@@ -224902,6 +225567,72 @@
       "source": "holographic-vectorial-laser-processing-magnetics-metals-plan.md",
       "title": "Optimized Holographic & Vectorial-Polarization Laser Processing Plan for MagneticsAndMetals Materials",
       "url": "holographic-vectorial-laser-processing-magnetics-metals-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "howto-blueprint-annotations",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "howto-blueprint-annotations",
+              "how-to-guide-lean-4-blueprint-annotations-blueprint-vs-docstrings-in-signals"
+            ],
+            "level": 1,
+            "title": "How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals"
+          },
+          {
+            "ids": [
+              "what-are-the-advantages-of-blueprint-annotations",
+              "1-what-are-the-advantages-of-blueprint-annotations"
+            ],
+            "level": 2,
+            "title": "1. What Are the Advantages of @[blueprint] Annotations?"
+          },
+          {
+            "ids": [
+              "do-we-need-blueprint-everywhere",
+              "2-do-we-need-blueprint-everywhere"
+            ],
+            "level": 2,
+            "title": "2. Do We Need @[blueprint] Everywhere?"
+          },
+          {
+            "ids": [
+              "what-goes-in-docstrings-vs-blueprint",
+              "3-what-goes-in-------docstrings-vs-blueprint-"
+            ],
+            "level": 2,
+            "title": "3. What Goes in /-- ... -/ Docstrings vs. @[blueprint ...]?"
+          },
+          {
+            "ids": [
+              "canonical-example-good-practice"
+            ],
+            "level": 3,
+            "title": "Canonical Example (Good Practice)"
+          },
+          {
+            "ids": [
+              "lean-4-syntax-rules-common-pitfalls",
+              "4-lean-4-syntax-rules--common-pitfalls"
+            ],
+            "level": 2,
+            "title": "4. Lean 4 Syntax Rules & Common Pitfalls"
+          },
+          {
+            "ids": [
+              "reproducible-build-verification-commands",
+              "5-reproducible-build--verification-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Build & Verification Commands"
+          }
+        ]
+      },
+      "source": "howto-blueprint-annotations.md",
+      "title": "How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals",
+      "url": "howto-blueprint-annotations.html"
     },
     {
       "children": [],
@@ -225377,10 +226108,12 @@
         "grassmannian-cuprate-superconductivity-paper",
         "grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper",
         "grassmannian-ddf-moving-sheath-paper",
+        "grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper",
         "grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper",
         "grassmannian-enz-hyperbolic-metamaterials-paper",
         "grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper",
         "grassmannian-frc-plasma-fusion-scattering-qci-paper",
+        "grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper",
         "grassmannian-gebr-chat-porting-plan",
         "grassmannian-gebr-layer-groups-dpp-noci-arc-paper",
         "grassmannian-gravity-from-qed-scattering-paper",
@@ -225401,9 +226134,11 @@
         "grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper",
         "grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper",
         "grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper",
+        "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
         "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
         "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
         "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
+        "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
         "grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper",
         "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
         "grassmannian-polariton-spp-mechanics-paper",
@@ -225427,6 +226162,7 @@
         "grassmannian-riscv-holographic-nanolithography-kicad-paper",
         "grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper",
         "grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper",
+        "grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper",
         "grassmannian-semi-dirac-fermions-ddf-paper",
         "grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper",
         "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
@@ -226893,6 +227629,14 @@
           },
           {
             "ids": [
+              "part-iv-nonlinear-3-1d-gr-collapse-pdes-qg-eng-11e-11f-4th-order-yoshida-g-shp-osid-osid-qg-3p1d",
+              "5-part-iv-nonlinear-31d-gr-collapse-pdes-qg-eng-11e11f--4th-order-yoshida-g-shp-osid-osid-qg-3p1d"
+            ],
+            "level": 2,
+            "title": "5. Part IV: Nonlinear 3+1D GR Collapse PDEs (QG-ENG-11e/11f) & 4th-Order Yoshida G-SHP-OSID (OSID-QG-3P1D)"
+          },
+          {
+            "ids": [
               "references"
             ],
             "level": 2,
@@ -226912,19 +227656,19 @@
           {
             "ids": [
               "quantum-gravity-sufficiency-turner-engineering-plan",
-              "written-plan-engineering-the-turner-gravity-models-16a-16b-to-17a-17b-for-quantum-gravity-sufficiency-qg-eng-1qg-eng-6",
-              "written-plan-engineering-the-turner-gravity-models-16a16b--17a17b-for-quantum-gravity-sufficiency-qg-eng-1qg-eng-6"
+              "written-plan-engineering-the-turner-gravity-models-16a-16b-to-17a-17b-for-quantum-gravity-sufficiency-qg-eng-1qg-eng-13",
+              "written-plan-engineering-the-turner-gravity-models-16a16b--17a17b-for-quantum-gravity-sufficiency-qg-eng-1qg-eng-13"
             ],
             "level": 1,
-            "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-6)"
+            "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-13)"
           },
           {
             "ids": [
-              "diagnosis-three-group-criteria-structure-group-a-group-b-group-c-qgc-c01qgc-c05-why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity",
-              "1-diagnosis-three-group-criteria-structure-group-a--group-b--group-c-qgc-c01qgc-c05--why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity"
+              "diagnosis-four-group-criteria-structure-group-a-group-b-group-c-qgc-c01qgc-c05-group-d-qgc-d01qgc-d04-why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity",
+              "1-diagnosis-four-group-criteria-structure-group-a--group-b--group-c-qgc-c01qgc-c05--group-d-qgc-d01qgc-d04--why-no-current-tabled-model-116b-is-sufficient-as-quantum-gravity"
             ],
             "level": 2,
-            "title": "1. Diagnosis: Three-Group Criteria Structure (Group A / Group B / Group C: QGC-C01\u2013QGC-C05) & Why No Current Tabled Model (1\u201316b) Is Sufficient as Quantum Gravity"
+            "title": "1. Diagnosis: Four-Group Criteria Structure (Group A / Group B / Group C: QGC-C01\u2013QGC-C05 / Group D: QGC-D01\u2013QGC-D04) & Why No Current Tabled Model (1\u201316b) Is Sufficient as Quantum Gravity"
           },
           {
             "ids": [
@@ -226999,11 +227743,35 @@
           },
           {
             "ids": [
-              "acceptance-checklist-verification-commands",
-              "3-acceptance-checklist--verification-commands"
+              "open-gate-closure-roadmap-for-model-17a-17b-qg-eng-7qg-eng-13",
+              "3-open-gate-closure-roadmap-for-model-17a--17b-qg-eng-7qg-eng-13"
             ],
             "level": 2,
-            "title": "3. Acceptance Checklist & Verification Commands"
+            "title": "3. Open-Gate Closure Roadmap for Model 17a / 17b (QG-ENG-7\u2013QG-ENG-13)"
+          },
+          {
+            "ids": [
+              "master-routing-matrix-qg-eng-7qg-eng-13-verified-baselines-vs-remaining-open-targets",
+              "31-master-routing-matrix-qg-eng-7qg-eng-13-verified-baselines-vs-remaining-open-targets"
+            ],
+            "level": 3,
+            "title": "3.1 Master Routing Matrix: QG-ENG-7\u2013QG-ENG-13 Verified Baselines vs. Remaining Open Targets"
+          },
+          {
+            "ids": [
+              "qg-eng-11f-sub-rk4-g-shp-g-shp-osid-computational-advantage-for-3-1d-gr-collapse-pdes-yoshida4-wakefield-systems",
+              "32-qg-eng-11f-sub-rk4-g-shp--g-shp-osid-computational-advantage-for-31d-gr-collapse-pdes--yoshida4-wakefield-systems"
+            ],
+            "level": 3,
+            "title": "3.2 QG-ENG-11f: Sub-RK4 G-SHP & G-SHP-OSID Computational Advantage for 3+1D GR Collapse PDEs & Yoshida4 Wakefield Systems"
+          },
+          {
+            "ids": [
+              "acceptance-checklist-verification-commands",
+              "4-acceptance-checklist--verification-commands"
+            ],
+            "level": 2,
+            "title": "4. Acceptance Checklist & Verification Commands"
           },
           {
             "ids": [
@@ -227015,7 +227783,7 @@
         ]
       },
       "source": "quantum-gravity-sufficiency-turner-engineering-plan.md",
-      "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-6)",
+      "title": "Written Plan: Engineering the Turner Gravity Models (16a/16b \\to 17a/17b) for Quantum Gravity Sufficiency (QG-ENG-1\u2013QG-ENG-13)",
       "url": "quantum-gravity-sufficiency-turner-engineering-plan.html"
     },
     {
