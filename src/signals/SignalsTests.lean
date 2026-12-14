@@ -10963,6 +10963,20 @@ example (q : ℂ) (theta psi_xy : ℝ) :
     psi_xy psi_xy rfl
   exact ⟨h.1, h.2.1⟩
 
+example (x y z : ℝ) :
+    let G := fun a b c s =>
+      Signals.SatoNavierStokesYoshida.splat3dViscousKernel 1 0.38 0.08 a b c s (by norm_num)
+    let vx := fun a b c => deriv (fun b' => G a b' c 0.1) b
+    let vy := fun a b c => -deriv (fun a' => G a' b c 0.1) a
+    deriv (fun s => G x y z s) 0.1 =
+      0.08 * (iteratedDeriv 2 (fun a => G a y z 0.1) x +
+        iteratedDeriv 2 (fun b => G x b z 0.1) y +
+        iteratedDeriv 2 (fun c => G x y c 0.1) z) ∧
+      deriv (fun a => vx a y z) x + deriv (fun b => vy x b z) y = 0 :=
+  Signals.SatoNavierStokesYoshida.normedSplat3d_viscous_heat_and_curl_divergence_free
+    (w := 1) (sigma0 := 0.38) (nu := 0.08) (t := 0.1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) x y z
+
 end SatoNavierStokesYoshidaTests
 
 end SignalsTests

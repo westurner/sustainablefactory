@@ -243,6 +243,269 @@ theorem sato_ns_yoshida_splat3d_epistemic_synthesis :
     exact Signals.Pending.OneShotQuantumSysIdPendingBoundary.not_allOsidGatesClosed_of_any_refuted
       o (Or.inl hNot)
 
+/-- Time-dependent $L^1$-normalized 3D `NormedTensorGaussianSplat3D` viscous kernel with
+diffusive variance $\sigma(t)^2 = \sigma_0^2 + 2\nu t$. -/
+@[blueprint "def:satonavierstokesyoshida-splat3dviscouskernel"
+  (title := "satonavierstokesyoshida: splat3dViscousKernel")]
+def splat3dViscousKernel (w sigma0 nu x y z t : ℝ) (hw : 0 ≤ w) : ℝ :=
+  if h : 0 < sigma0 ^ 2 + 2 * nu * t then
+    splat3dEval
+      (splat3dIsotropic w (Real.sqrt (sigma0 ^ 2 + 2 * nu * t)) hw (Real.sqrt_pos.mpr h))
+      x y z
+  else 0
+
+private lemma splat3dEval_isotropic_eq
+    {w sig : ℝ} (hw : 0 ≤ w) (hs : 0 < sig) (x y z : ℝ) :
+    splat3dEval (splat3dIsotropic w sig hw hs) x y z =
+      (w / (2 * Real.pi * Real.sqrt (2 * Real.pi))) * sig⁻¹ ^ 3 *
+        Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * sig ^ 2))) := by
+  unfold splat3dEval splat3dMahalanobisSq splat3dIsotropic
+    Signals.DDF.NormedTensorGaussianSplat3D.normFactor
+  simp only [Real.cos_zero, Real.sin_zero, sub_zero, mul_one, mul_zero, add_zero]
+  have hpi : (2 * Real.pi * Real.sqrt (2 * Real.pi)) ≠ 0 := by positivity
+  have hs0 : sig ≠ 0 := hs.ne'
+  ring_nf
+
+/-- **Theorem 5 (`NormedTensorGaussianSplat3D` 3D Viscous Heat PDE & Exact Curl Solenoidality):**
+For any $\sigma_0 > 0$, $\nu \ge 0$, $t \ge 0$, and weight $w \ge 0$, setting
+$\sigma(t) = \sqrt{\sigma_0^2 + 2\nu t}$ inside `NormedTensorGaussianSplat3D` yields:
+1. **Exact 3D Heat Equation:** $\partial_t G_{\mathrm{3D}} = \nu(\partial_{xx} + \partial_{yy} + \partial_{zz}) G_{\mathrm{3D}}$
+   directly via the $L^1(\mathbb{R}^3)$ normalization factor $\sigma(t)^{-3}$;
+2. **Exact Curl-Vortex Solenoidality:** The curl velocity $\mathbf{v} = (\partial_y G_{\mathrm{3D}}, -\partial_x G_{\mathrm{3D}}, 0)$
+   satisfies $\partial_x v_x + \partial_y v_y = 0$ identically everywhere in $\mathbb{R}^3$. -/
+@[blueprint "thm:satonavierstokesyoshida-splat3d-viscous-curl"
+  (title := "NormedTensorGaussianSplat3D 3D Viscous Heat PDE and Curl Solenoidality")
+  (statement := /-- Proves via \texttt{HasDerivAt} and \texttt{iteratedDeriv 2} that the
+    $L^1$-normalized 3D Gaussian splat with $\sigma(t)^2 = \sigma_0^2 + 2\nu t$ satisfies
+    $\partial_t G_{\mathrm{3D}} = \nu \Delta_{\mathrm{3D}} G_{\mathrm{3D}}$ and generates an
+    identically divergence-free curl velocity $\mathbf{v} = \nabla \times (G_{\mathrm{3D}} \hat{\mathbf{z}})$. -/)]
+theorem normedSplat3d_viscous_heat_and_curl_divergence_free
+    {w sigma0 nu t : ℝ} (hw : 0 ≤ w) (hs0 : 0 < sigma0) (hnu : 0 ≤ nu) (ht : 0 ≤ t)
+    (x y z : ℝ) :
+    let G := fun a b c s => splat3dViscousKernel w sigma0 nu a b c s hw
+    let vx := fun a b c => deriv (fun b' => G a b' c t) b
+    let vy := fun a b c => -deriv (fun a' => G a' b c t) a
+    deriv (fun s => G x y z s) t =
+      nu * (iteratedDeriv 2 (fun a => G a y z t) x +
+        iteratedDeriv 2 (fun b => G x b z t) y +
+        iteratedDeriv 2 (fun c => G x y c t) z) ∧
+      deriv (fun a => vx a y z) x + deriv (fun b => vy x b z) y = 0 := by
+  intro G vx vy
+  have hv_pos : 0 < sigma0 ^ 2 + 2 * nu * t := by positivity
+  set v : ℝ := sigma0 ^ 2 + 2 * nu * t
+  set C0 : ℝ := w / (2 * Real.pi * Real.sqrt (2 * Real.pi))
+  have hG_at_t : ∀ a b c : ℝ,
+      G a b c t = C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b ^ 2 + c ^ 2) / (2 * v))) := by
+    intro a b c
+    change splat3dViscousKernel w sigma0 nu a b c t hw = _
+    unfold splat3dViscousKernel
+    rw [dite_eq_left_of_eq_true (eq_true hv_pos)]
+    simpa [C0, v, Real.sq_sqrt hv_pos.le] using
+      splat3dEval_isotropic_eq hw (Real.sqrt_pos.mpr hv_pos) a b c
+  have hG_t_near : (fun s => G x y z s) =ᶠ[nhds t]
+      fun s => C0 * (Real.sqrt (sigma0 ^ 2 + 2 * nu * s))⁻¹ ^ 3 *
+        Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * (sigma0 ^ 2 + 2 * nu * s)))) := by
+    have hOpen : IsOpen {s : ℝ | 0 < sigma0 ^ 2 + 2 * nu * s} :=
+      isOpen_lt continuous_const (continuous_const.add (continuous_const.mul continuous_id))
+    filter_upwards [hOpen.mem_nhds hv_pos] with s hs
+    change splat3dViscousKernel w sigma0 nu x y z s hw = _
+    unfold splat3dViscousKernel
+    rw [dite_eq_left_of_eq_true (eq_true hs)]
+    simpa [C0, Real.sq_sqrt hs.le] using
+      splat3dEval_isotropic_eq hw (Real.sqrt_pos.mpr hs) x y z
+  have hv_deriv : HasDerivAt (fun s => sigma0 ^ 2 + 2 * nu * s) (2 * nu) t := by
+    simpa using ((hasDerivAt_id t).const_mul (2 * nu)).const_add (sigma0 ^ 2)
+  have hSqrt : HasDerivAt (fun s => Real.sqrt (sigma0 ^ 2 + 2 * nu * s))
+      ((2 * nu) / (2 * Real.sqrt v)) t :=
+    hv_deriv.sqrt hv_pos.ne'
+  have hInv : HasDerivAt (fun s => (Real.sqrt (sigma0 ^ 2 + 2 * nu * s))⁻¹)
+      (-((2 * nu) / (2 * Real.sqrt v)) / (Real.sqrt v) ^ 2) t :=
+    hSqrt.inv (Real.sqrt_pos.mpr hv_pos).ne'
+  have hPow3 : HasDerivAt (fun s => (Real.sqrt (sigma0 ^ 2 + 2 * nu * s))⁻¹ ^ 3)
+      (3 * (Real.sqrt v)⁻¹ ^ 2 * (-((2 * nu) / (2 * Real.sqrt v)) / (Real.sqrt v) ^ 2)) t :=
+    hInv.pow 3
+  have hArg : HasDerivAt (fun s => -((x ^ 2 + y ^ 2 + z ^ 2) / (2 * (sigma0 ^ 2 + 2 * nu * s))))
+      ((x ^ 2 + y ^ 2 + z ^ 2) * (2 * nu) / (2 * v ^ 2)) t := by
+    have hDen : HasDerivAt (fun s => 2 * (sigma0 ^ 2 + 2 * nu * s)) (2 * (2 * nu)) t :=
+      hv_deriv.const_mul 2
+    have hDiv := (hasDerivAt_const t (x ^ 2 + y ^ 2 + z ^ 2)).div hDen (by positivity)
+    refine hDiv.fun_neg.congr_deriv ?_
+    change -((0 * (2 * (sigma0 ^ 2 + 2 * nu * t)) - (x ^ 2 + y ^ 2 + z ^ 2) * (2 * (2 * nu))) /
+        (2 * (sigma0 ^ 2 + 2 * nu * t)) ^ 2) = _
+    rw [show sigma0 ^ 2 + 2 * nu * t = v from rfl]
+    field_simp [hv_pos.ne']
+    ring
+  have hExp : HasDerivAt
+      (fun s => Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * (sigma0 ^ 2 + 2 * nu * s)))))
+      (Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        ((x ^ 2 + y ^ 2 + z ^ 2) * (2 * nu) / (2 * v ^ 2))) t :=
+    hArg.exp
+  have hMul := (hPow3.const_mul C0).mul hExp
+  have hDt_raw : HasDerivAt
+      (fun s => C0 * (Real.sqrt (sigma0 ^ 2 + 2 * nu * s))⁻¹ ^ 3 *
+        Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * (sigma0 ^ 2 + 2 * nu * s)))))
+      (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        nu * ((x ^ 2 + y ^ 2 + z ^ 2) / v ^ 2 - 3 / v)) t := by
+    refine hMul.congr_deriv ?_
+    dsimp only [v]
+    have hsq : Real.sqrt (sigma0 ^ 2 + 2 * nu * t) ^ 2 = sigma0 ^ 2 + 2 * nu * t :=
+      Real.sq_sqrt hv_pos.le
+    have hsq_pos : 0 < Real.sqrt (sigma0 ^ 2 + 2 * nu * t) := Real.sqrt_pos.mpr hv_pos
+    field_simp [hv_pos.ne', hsq_pos.ne']
+    rw [hsq]
+    ring
+  have hDt : deriv (fun s => G x y z s) t =
+      C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        nu * ((x ^ 2 + y ^ 2 + z ^ 2) / v ^ 2 - 3 / v) := by
+    rw [hG_t_near.deriv_eq]
+    exact hDt_raw.deriv
+  have hGx_deriv : ∀ a b c : ℝ,
+      HasDerivAt (fun a' => G a' b c t)
+        (-(a / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b ^ 2 + c ^ 2) / (2 * v))))) a := by
+    intro a b c
+    have hEq : (fun a' => G a' b c t) =
+        (fun a' => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a' ^ 2 + b ^ 2 + c ^ 2) / (2 * v)))) := by
+      ext a'; exact hG_at_t a' b c
+    rw [hEq]
+    have hArgA : HasDerivAt (fun a' => -((a' ^ 2 + b ^ 2 + c ^ 2) / (2 * v))) (-(a / v)) a := by
+      have hSq : HasDerivAt (fun a' => a' ^ 2 + b ^ 2 + c ^ 2) (2 * a) a := by
+        simpa using ((hasDerivAt_pow 2 a).add_const (b ^ 2)).add_const (c ^ 2)
+      refine (hSq.div_const (2 * v)).fun_neg.congr_deriv ?_
+      field_simp [hv_pos.ne']
+    exact (hArgA.exp.const_mul (C0 * (Real.sqrt v)⁻¹ ^ 3)).congr_deriv (by ring)
+  have hGy_deriv : ∀ a b c : ℝ,
+      HasDerivAt (fun b' => G a b' c t)
+        (-(b / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b ^ 2 + c ^ 2) / (2 * v))))) b := by
+    intro a b c
+    have hEq : (fun b' => G a b' c t) =
+        (fun b' => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b' ^ 2 + c ^ 2) / (2 * v)))) := by
+      ext b'; exact hG_at_t a b' c
+    rw [hEq]
+    have hArgB : HasDerivAt (fun b' => -((a ^ 2 + b' ^ 2 + c ^ 2) / (2 * v))) (-(b / v)) b := by
+      have hSq : HasDerivAt (fun b' => a ^ 2 + b' ^ 2 + c ^ 2) (2 * b) b := by
+        simpa using ((hasDerivAt_pow 2 b).const_add (a ^ 2)).add_const (c ^ 2)
+      refine (hSq.div_const (2 * v)).fun_neg.congr_deriv ?_
+      field_simp [hv_pos.ne']
+    exact (hArgB.exp.const_mul (C0 * (Real.sqrt v)⁻¹ ^ 3)).congr_deriv (by ring)
+  have hGz_deriv : ∀ a b c : ℝ,
+      HasDerivAt (fun c' => G a b c' t)
+        (-(c / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b ^ 2 + c ^ 2) / (2 * v))))) c := by
+    intro a b c
+    have hEq : (fun c' => G a b c' t) =
+        (fun c' => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + b ^ 2 + c' ^ 2) / (2 * v)))) := by
+      ext c'; exact hG_at_t a b c'
+    rw [hEq]
+    have hArgC : HasDerivAt (fun c' => -((a ^ 2 + b ^ 2 + c' ^ 2) / (2 * v))) (-(c / v)) c := by
+      have hSq : HasDerivAt (fun c' => a ^ 2 + b ^ 2 + c' ^ 2) (2 * c) c := by
+        simpa using (hasDerivAt_pow 2 c).const_add (a ^ 2 + b ^ 2)
+      refine (hSq.div_const (2 * v)).fun_neg.congr_deriv ?_
+      field_simp [hv_pos.ne']
+    exact (hArgC.exp.const_mul (C0 * (Real.sqrt v)⁻¹ ^ 3)).congr_deriv (by ring)
+  have hGxx : iteratedDeriv 2 (fun a => G a y z t) x =
+      C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        (x ^ 2 / v ^ 2 - 1 / v) := by
+    have hd1 : deriv (fun a => G a y z t) =
+        fun a => -(a / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) := by
+      ext a; exact (hGx_deriv a y z).deriv
+    have h2 : HasDerivAt (fun a => -(a / v) *
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))))
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+          (x ^ 2 / v ^ 2 - 1 / v)) x := by
+      have hLin : HasDerivAt (fun a => -(a / v)) (-(1 / v)) x := by
+        refine ((hasDerivAt_id x).div_const v).fun_neg.congr_deriv ?_
+        ring
+      have hG := hGx_deriv x y z
+      have hEqG : (fun a => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) =
+          fun a => G a y z t := by
+        ext a; exact (hG_at_t a y z).symm
+      rw [← hEqG] at hG
+      refine (hLin.mul hG).congr_deriv ?_
+      field_simp [hv_pos.ne']; ring
+    rw [iteratedDeriv_succ, iteratedDeriv_one, hd1, h2.deriv]
+  have hGyy : iteratedDeriv 2 (fun b => G x b z t) y =
+      C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        (y ^ 2 / v ^ 2 - 1 / v) := by
+    have hd1 : deriv (fun b => G x b z t) =
+        fun b => -(b / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + b ^ 2 + z ^ 2) / (2 * v)))) := by
+      ext b; exact (hGy_deriv x b z).deriv
+    have h2 : HasDerivAt (fun b => -(b / v) *
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + b ^ 2 + z ^ 2) / (2 * v)))))
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+          (y ^ 2 / v ^ 2 - 1 / v)) y := by
+      have hLin : HasDerivAt (fun b => -(b / v)) (-(1 / v)) y := by
+        refine ((hasDerivAt_id y).div_const v).fun_neg.congr_deriv ?_
+        ring
+      have hG := hGy_deriv x y z
+      have hEqG : (fun b => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + b ^ 2 + z ^ 2) / (2 * v)))) =
+          fun b => G x b z t := by
+        ext b; exact (hG_at_t x b z).symm
+      rw [← hEqG] at hG
+      refine (hLin.mul hG).congr_deriv ?_
+      field_simp [hv_pos.ne']; ring
+    rw [iteratedDeriv_succ, iteratedDeriv_one, hd1, h2.deriv]
+  have hGzz : iteratedDeriv 2 (fun c => G x y c t) z =
+      C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+        (z ^ 2 / v ^ 2 - 1 / v) := by
+    have hd1 : deriv (fun c => G x y c t) =
+        fun c => -(c / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + c ^ 2) / (2 * v)))) := by
+      ext c; exact (hGz_deriv x y c).deriv
+    have h2 : HasDerivAt (fun c => -(c / v) *
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + c ^ 2) / (2 * v)))))
+        (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v))) *
+          (z ^ 2 / v ^ 2 - 1 / v)) z := by
+      have hLin : HasDerivAt (fun c => -(c / v)) (-(1 / v)) z := by
+        refine ((hasDerivAt_id z).div_const v).fun_neg.congr_deriv ?_
+        ring
+      have hG := hGz_deriv x y z
+      have hEqG : (fun c => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + c ^ 2) / (2 * v)))) =
+          fun c => G x y c t := by
+        ext c; exact (hG_at_t x y c).symm
+      rw [← hEqG] at hG
+      refine (hLin.mul hG).congr_deriv ?_
+      field_simp [hv_pos.ne']; ring
+    rw [iteratedDeriv_succ, iteratedDeriv_one, hd1, h2.deriv]
+  have hHeat : deriv (fun s => G x y z s) t =
+      nu * (iteratedDeriv 2 (fun a => G a y z t) x +
+        iteratedDeriv 2 (fun b => G x b z t) y +
+        iteratedDeriv 2 (fun c => G x y c t) z) := by
+    rw [hDt, hGxx, hGyy, hGzz]
+    ring
+  have hVx_deriv : deriv (fun a => vx a y z) x =
+      (y * x / v ^ 2) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) := by
+    have hVx_eq : (fun a => vx a y z) =
+        fun a => -(y / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) := by
+      ext a
+      exact (hGy_deriv a y z).deriv
+    rw [hVx_eq]
+    have hG := hGx_deriv x y z
+    have hEqG : (fun a => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((a ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) =
+        fun a => G a y z t := by
+      ext a; exact (hG_at_t a y z).symm
+    rw [← hEqG] at hG
+    have hMul := hG.const_mul (-(y / v))
+    rw [hMul.deriv]
+    ring_nf
+  have hVy_deriv : deriv (fun b => vy x b z) y =
+      -(x * y / v ^ 2) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + y ^ 2 + z ^ 2) / (2 * v)))) := by
+    have hVy_eq : (fun b => vy x b z) =
+        fun b => (x / v) * (C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + b ^ 2 + z ^ 2) / (2 * v)))) := by
+      ext b
+      change -deriv (fun a' => G a' b z t) x = _
+      rw [(hGx_deriv x b z).deriv]
+      ring
+    rw [hVy_eq]
+    have hG := hGy_deriv x y z
+    have hEqG : (fun b => C0 * (Real.sqrt v)⁻¹ ^ 3 * Real.exp (-((x ^ 2 + b ^ 2 + z ^ 2) / (2 * v)))) =
+        fun b => G x b z t := by
+      ext b; exact (hG_at_t x b z).symm
+    rw [← hEqG] at hG
+    have hMul := hG.const_mul (x / v)
+    rw [hMul.deriv]
+    ring_nf
+  refine ⟨hHeat, ?_⟩
+  rw [hVx_deriv, hVy_deriv]
+  ring
+
 end
 
 end Signals.SatoNavierStokesYoshida

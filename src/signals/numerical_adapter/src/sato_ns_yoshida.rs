@@ -1333,7 +1333,7 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
 
     let mut vortex_3d_rows = Vec::with_capacity(2);
     let mut rk4_17_3d_ms = 0.0_f64;
-    let mut y4_17_3d_ms = 0.0_f64;
+    let mut mid2_17_3d_ms = 0.0_f64;
     let mut osid_w_snaps: Vec<Vec<f64>> = Vec::new();
 
     for &n in &[17usize, 25usize] {
@@ -1475,7 +1475,7 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
                 apply_bc_3d(t + dt_3d, &mut om_y);
                 osid_w_snaps.push(om_y.clone());
             }
-            y4_17_3d_ms = t0_y.elapsed().as_secs_f64() * 1e3;
+            mid2_17_3d_ms = t0_y.elapsed().as_secs_f64() * 1e3;
         }
 
         // 5b. Analytic NormedTensorGaussianSplat3D Bateman Vortex Evolution (O(N^3), zero time-stepping)
@@ -1526,17 +1526,18 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
         }
         let analytic_pde_l2_err = (pde_sq / (interior as f64)).sqrt();
 
-        // 5c. 4-Mode NormedTensorGaussianSplat3D Bateman-Yoshida4 Galerkin Solver
-        // Include exact t=0 and t=T splat vorticity ring + intermediate tight/wide splats
+        // 5c. Non-Circular 4-Mode NormedTensorGaussianSplat3D Galerkin Solver
+        // Build all 4 divergence-free vorticity modes purely from t = 0 initial width `sigma0_3d`
+        // (scales 1.0, 0.78, 1.32, 1.75 * sigma0_3d) — zero knowledge of `t_end_3d` or `nu_3d`.
         let dvol = dx * dx * dx;
         let sp_base = splat_at_t(0.0);
-        let sp_mid = splat_at_t(0.5 * t_end_3d);
-        let sp_tight = NormedTensorGaussianSplat3D {
-            sigma1: 0.72 * sigma0_3d,
-            sigma2: 0.72 * sigma0_3d,
-            sigma3: 0.72 * sigma0_3d,
+        let scales = [1.0_f64, 0.78_f64, 1.32_f64, 1.75_f64];
+        let sp_modes: [NormedTensorGaussianSplat3D; 4] = scales.map(|sc| NormedTensorGaussianSplat3D {
+            sigma1: sc * sigma0_3d,
+            sigma2: sc * sigma0_3d,
+            sigma3: sc * sigma0_3d,
             ..sp_base
-        };
+        });
         let mut basis = vec![vec![0.0_f64; n3]; 4];
         let mut om0 = vec![0.0_f64; n3];
         for ix in 1..(n - 1) {
@@ -1546,14 +1547,11 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
                 for iz in 1..(n - 1) {
                     let z = coord(iz);
                     let id = idx(ix, iy, iz);
-                    basis[0][id] = eval_vortex_exact(0.0, x, y, z).1;
-                    basis[1][id] = eval_vortex_exact(t_end_3d, x, y, z).1;
-                    basis[2][id] = {
-                        let (g, _, lap) = sp_mid.eval_with_laplacian_3d(x, y, z);
-                        let s2 = sp_mid.sigma3 * sp_mid.sigma3;
-                        -(lap - g * ((z * z) / (s2 * s2) - 1.0 / s2))
-                    };
-                    basis[3][id] = sp_tight.eval_3d(x, y, z);
+                    for m_i in 0..4usize {
+                        let (g, _, lap) = sp_modes[m_i].eval_with_laplacian_3d(x, y, z);
+                        let s2 = sp_modes[m_i].sigma3 * sp_modes[m_i].sigma3;
+                        basis[m_i][id] = -(lap - g * ((z * z) / (s2 * s2) - 1.0 / s2));
+                    }
                     om0[id] = basis[0][id];
                 }
             }
@@ -1824,7 +1822,7 @@ pub fn benchmark_sato_kp2_akns_navier_stokes_yoshida() -> SatoNsYoshidaIntegrati
     }
     let v3d_sfd_err_n = (num_sfd_3d / den_sfd_3d - nu_3d).abs();
     let pruning_ratio_3d = ((n17 - 2).pow(3) as f64) / (active_3d.len().max(1) as f64);
-    let sweep_speedup_3d = (25.0 * rk4_17_3d_ms) / (y4_17_3d_ms + v3d_osid_ms).max(1e-6);
+    let sweep_speedup_3d = (25.0 * rk4_17_3d_ms) / (mid2_17_3d_ms + v3d_osid_ms).max(1e-6);
 
     let sato_ok = sato_rows
         .iter()

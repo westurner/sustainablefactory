@@ -8075,4 +8075,9 @@ example :
   (SignalsPending.pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
     1 10 1 (5 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
 
+example (b : Signals.Pending.DualSchubertNavierStokesPendingBoundary)
+    (h : ¬ b.millennium3DGlobalRegularityProved) :
+    ¬ b.allNavierStokesGatesClosed :=
+  (SignalsPending.pending_sato_ns_yoshida_epistemic_synthesis).1 b h
+
 end SignalsPendingTests
