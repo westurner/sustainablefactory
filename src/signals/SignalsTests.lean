@@ -10926,4 +10926,43 @@ example (t x y z : ℝ) :
 
 end GShpOsid3p1dCollapseTests
 
+section SatoNavierStokesYoshidaTests
+
+example :
+    0 < Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.25 8 0.05 ∧
+      Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.25 8 0.05 ≤ 1 ∧
+      1 < |Signals.SatoNavierStokesYoshida.explicitViscousFactor 0.8 8 0.05| ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 ∧
+      20 < Signals.SatoNavierStokesYoshida.rk4Grid2DEvals 400 64 := by
+  have hLt : 20 < Signals.SatoNavierStokesYoshida.rk4Grid2DEvals 400 64 := by
+    unfold Signals.SatoNavierStokesYoshida.rk4Grid2DEvals
+    norm_num
+  have h1 := Signals.SatoNavierStokesYoshida.sato_ns_yoshida4_and_bateman_cfl_escape
+    (nu := 0.25) (k := 8) (dt := 0.05) (by norm_num) (by norm_num) 400 64 20 (by norm_num) hLt
+  have h2 := Signals.SatoNavierStokesYoshida.sato_ns_yoshida4_and_bateman_cfl_escape
+    (nu := 0.8) (k := 8) (dt := 0.05) (by norm_num) (by norm_num) 400 64 20 (by norm_num) hLt
+  exact ⟨h1.1.1, h1.1.2, h2.2.1 (by norm_num), h1.2.2.1, h1.2.2.2.2⟩
+
+example (c alpha : Fin 3 → ℝ) (hc : ∀ i ∈ (Finset.univ : Finset (Fin 3)), 0 < c i) (nu x t : ℝ) :
+    0 < Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu x t ∧
+      deriv (fun s => Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu x s) t =
+        nu * iteratedDeriv 2
+          (fun u => Signals.SatoNavierStokesYoshida.coleHopfExpTau Finset.univ c alpha nu u t) x :=
+  Signals.SatoNavierStokesYoshida.coleHopf_plabic_sato_burgers_shock_equivalence
+    Finset.univ Finset.univ_nonempty c alpha hc nu x t
+
+example (q : ℂ) (theta psi_xy : ℝ) :
+    Complex.normSq (q * Complex.exp ((theta : ℂ) * Complex.I)) = Complex.normSq q ∧
+      psi_xy + (-psi_xy) = 0 := by
+  have h := Signals.SatoNavierStokesYoshida.akns_yoshida4_unitary_mass_conservation_and_osid_uniqueness
+    q theta 1 0 1 0 1 1 0 (-1) (-1) 0 1 0 1 (by
+      unfold Signals.QuantumCausalInference.osidRecovery2x3GramDet; norm_num)
+    (by unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual; norm_num)
+    (by unfold Signals.QuantumGravity.GShpOsidCollapse.weakForm3p1dResidual; norm_num)
+    psi_xy psi_xy rfl
+  exact ⟨h.1, h.2.1⟩
+
+end SatoNavierStokesYoshidaTests
+
 end SignalsTests

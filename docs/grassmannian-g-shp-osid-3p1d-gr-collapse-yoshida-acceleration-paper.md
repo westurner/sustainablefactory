@@ -13,6 +13,7 @@ description: "Formal verification (Lean 4, zero sorry), Rust/PyO3 (-O3 release) 
   - **Python Benchmark Runner, SymPy, & 45-Digit `mpmath`:** {download}`sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py <../sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py>`, {download}`tests/test_g_shp_osid_3p1d_gr_benchmark.py <../tests/test_g_shp_osid_3p1d_gr_benchmark.py>`
 - **Companion Papers & Updated Plans:**
   - [Normed Anisotropic Tensor Gaussian Splats (`NormedTensorGaussianSplat2D` & `NormedTensorGaussianSplat3D`)](gaussian-splat-tensors-normed-paper.md)
+  - [Computational Advantages of Integrating Sato `KP-II` / `KdV` / `AKNS` Soliton Solvers (`PlabicGrKNSolver`), Dual-Schubert `QFIM` Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, `NormedTensorGaussianSplat3D`, and Weak-Form `G-SHP-OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md)
   - [3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting, and the `G-SHP` / `G-SHP-OSID` Pipelines](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)
   - [Quantum Gravity Sufficiency Audit Across General Relativity, Twistor Strings, QED Scattering, `DDF`, and Turner Models `3`–`16b`](grassmannian-quantum-gravity-sufficiency-turner-models-paper.md)
   - [Quantum-Causal Grassmannian One-Shot System Identification (`QCI-OSID`)](grassmannian-quantum-causal-one-shot-system-identification-paper.md)

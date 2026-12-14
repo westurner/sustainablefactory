@@ -3,6 +3,7 @@ import Signals.Pending
 import Signals.PaperModels
 import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.SatoGrassmannian.MetaplecticTautochrone
+import Signals.SatoNavierStokesYoshida
 
 namespace SignalsPending
 
@@ -3130,5 +3131,21 @@ lemma pending_g_shp_osid_3p1d_collapse_epistemic_synthesis
         (24 / lCore ^ 4) * (1 + |(1 : ℝ)| / (Real.exp 1 * alpha)) :=
   Signals.QuantumGravity.GShpOsidCollapse.gShpOsid_3p1d_collapse_epistemic_synthesis
     r rS lCore alpha hr hrS hl hAlpha
+
+@[blueprint "lem:signals-pending-sato-ns-yoshida-epistemic-synthesis"
+  (title := "Epistemic synthesis across Sato KP-II/AKNS, Dual-Schubert NS, and G-SHP-OSID")
+  (statement := /-- Exports the explicit falsifiability gates across
+    \texttt{DualSchubertNavierStokesPendingBoundary},
+    \texttt{SatoRiemannSpectralPendingBoundary}, and \texttt{OneShotQuantumSysIdPendingBoundary}. -/)
+  (proof := /-- Apply \texttt{Signals.SatoNavierStokesYoshida.sato\_ns\_yoshida\_splat3d\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_sato_ns_yoshida_epistemic_synthesis :
+    (∀ b : DualSchubertNavierStokesPendingBoundary,
+      ¬b.millennium3DGlobalRegularityProved → ¬b.allNavierStokesGatesClosed) ∧
+    (∀ s : SatoRiemannSpectralPendingBoundary,
+      ¬s.evanescentQfimExperimentalValidation → ¬s.allSatoGatesClosed) ∧
+    (∀ o : OneShotQuantumSysIdPendingBoundary,
+      ¬o.banachZeroOneAnalyticClosed → ¬o.allOsidGatesClosed) :=
+  Signals.SatoNavierStokesYoshida.sato_ns_yoshida_splat3d_epistemic_synthesis
 
 end SignalsPending

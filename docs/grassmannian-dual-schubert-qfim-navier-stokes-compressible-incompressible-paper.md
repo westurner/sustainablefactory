@@ -21,6 +21,7 @@ description: "An arXiv-ready MyST Markdown formal verification and computational
   - [Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Fubini–Study Gross–Pitaevskii Equation, Dual-Schubert `iGPE`, and Homogeneous Plücker Madelung Hydrodynamics on the Klein Quadric $\mathcal{Q}_4$](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md)
   - [From Superfluid Gross–Pitaevskii Action and Madelung Polar Substitution to Euler–Lagrange Hydrodynamics and Dilatant Dark Fluid (DDF) Jamming Recovery](grassmannian-madelung-lagrangian-ddf-jamming-paper.md)
   - [Quantum Trajectories in Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Three-Channel Plücker–Madelung–QFIM ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), Dual-Schubert `iGPE`, and Dilatant Dark Fluid (`DDF`) Mechanics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md)
+  - [Computational Advantages of Integrating Sato `KP-II` / `KdV` / `AKNS` Soliton Solvers (`PlabicGrKNSolver`), Dual-Schubert `QFIM` Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, `NormedTensorGaussianSplat3D`, and Weak-Form `G-SHP-OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md)
 - **Formal Verification & Computational Artifacts:**
   - `Signals` Lean 4 Library (`3,834` Lake jobs via `make signals_build`, zero `sorry`):
     - {download}`src/signals/Signals/NavierStokes.lean <../src/signals/Signals/NavierStokes.lean>`

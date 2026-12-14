@@ -18,6 +18,7 @@ description: "An arXiv-ready MyST Markdown formal verification paper presenting 
   - [Adelic Carleman–Weierstrass Regularized Determinants ($\det_2, \det_3$), Schwinger 2-Cocycle Central Extensions, Segal–Wilson Determinant Bundles, `L¹(ℝ)` Weil Positivity, and Formal Bridges to `Signals.RiemannSpectral`](grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md) (Paper 2 of this series)
   - [Why the Quantum Fisher Information Metric Is Four Times the Fubini–Study Kähler Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$)](grassmannian-qfim-fubini-study-kahler-madelung-unification-paper.md)
   - [Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Fubini–Study GPE, Dual-Schubert `iGPE`, Homogeneous Plücker $\mathcal{Q}_4$ Madelung Hydrodynamics, and Revised Turner (2026) Models](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md)
+  - [Computational Advantages of Integrating Sato `KP-II` / `KdV` / `AKNS` Soliton Solvers (`PlabicGrKNSolver`), Dual-Schubert `QFIM` Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, `NormedTensorGaussianSplat3D`, and Weak-Form `G-SHP-OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md)
 - **Formal Verification & Computational Artifacts:**
   - `Signals` Lean 4 Library (`3,837` Lake jobs via `make signals_build`, zero `sorry`):
     - {download}`src/signals/Signals/SatoGrassmannian.lean <../src/signals/Signals/SatoGrassmannian.lean>`

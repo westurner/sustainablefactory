@@ -62,6 +62,7 @@ import Signals.RiemannSpectral
 import Signals.Sampling
 import Signals.Saser
 import Signals.SatoGrassmannian
+import Signals.SatoNavierStokesYoshida
 import Signals.Scattering
 import Signals.SolitonBus
 import Signals.Superradiance

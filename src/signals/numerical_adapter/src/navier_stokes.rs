@@ -799,7 +799,7 @@ pub struct IncompressibleDualSchubertSolver2D {
     v: Vec<f64>,
 }
 
-fn dft_2d_forward(n: usize, field: &[f64]) -> Vec<C64> {
+pub(crate) fn dft_2d_forward(n: usize, field: &[f64]) -> Vec<C64> {
     // Separable 2D DFT: transform rows, then columns.
     let inv_n = 1.0 / (n as f64);
     let mut tmp = vec![C64::new(0.0, 0.0); n * n];
@@ -830,7 +830,7 @@ fn dft_2d_forward(n: usize, field: &[f64]) -> Vec<C64> {
     out
 }
 
-fn dft_2d_inverse_real(n: usize, hat: &[C64]) -> Vec<f64> {
+pub(crate) fn dft_2d_inverse_real(n: usize, hat: &[C64]) -> Vec<f64> {
     let inv_n = 1.0 / (n as f64);
     let mut tmp = vec![C64::new(0.0, 0.0); n * n];
     for ky in 0..n {
@@ -1048,6 +1048,128 @@ impl IncompressibleDualSchubertSolver2D {
         (nl_u_hat, nl_v_hat)
     }
 
+    fn spectral_convective_rhs(&self, u_hat: &[C64], v_hat: &[C64]) -> (Vec<C64>, Vec<C64>) {
+        let n = self.n;
+        let u = dft_2d_inverse_real(n, u_hat);
+        let v = dft_2d_inverse_real(n, v_hat);
+
+        let mut omega_hat = vec![C64::new(0.0, 0.0); n * n];
+        for ky_idx in 0..n {
+            let ky = signed_wavenumber(ky_idx, n);
+            for kx_idx in 0..n {
+                let kx = signed_wavenumber(kx_idx, n);
+                let idx = ky_idx * n + kx_idx;
+                let diff = v_hat[idx].scale(kx).sub(u_hat[idx].scale(ky));
+                omega_hat[idx] = C64::new(-diff.im, diff.re);
+            }
+        }
+        let omega = dft_2d_inverse_real(n, &omega_hat);
+
+        let mut nl_u = vec![0.0; n * n];
+        let mut nl_v = vec![0.0; n * n];
+        for idx in 0..(n * n) {
+            nl_u[idx] = v[idx] * omega[idx];
+            nl_v[idx] = -u[idx] * omega[idx];
+        }
+        let mut nl_u_hat = dft_2d_forward(n, &nl_u);
+        let mut nl_v_hat = dft_2d_forward(n, &nl_v);
+
+        let k_cut = (n as f64) / 3.0;
+        for ky_idx in 0..n {
+            let ky = signed_wavenumber(ky_idx, n);
+            for kx_idx in 0..n {
+                let kx = signed_wavenumber(kx_idx, n);
+                let idx = ky_idx * n + kx_idx;
+                let k2 = kx * kx + ky * ky;
+                if kx.abs() > k_cut || ky.abs() > k_cut {
+                    nl_u_hat[idx] = C64::new(0.0, 0.0);
+                    nl_v_hat[idx] = C64::new(0.0, 0.0);
+                } else if k2 > 0.0 {
+                    let dot = nl_u_hat[idx].scale(kx).add(nl_v_hat[idx].scale(ky));
+                    nl_u_hat[idx] = nl_u_hat[idx].sub(dot.scale(kx / k2));
+                    nl_v_hat[idx] = nl_v_hat[idx].sub(dot.scale(ky / k2));
+                }
+            }
+        }
+        (nl_u_hat, nl_v_hat)
+    }
+
+    pub fn u_field(&self) -> &[f64] {
+        &self.u
+    }
+
+    pub fn v_field(&self) -> &[f64] {
+        &self.v
+    }
+
+    /// 4th-order **Bateman Exponential Integrating-Factor (`IF4`)** spectral Navier–Stokes stepper:
+    /// treats the dissipative linear operator $e^{-\nu k^2 h}$ analytically (escaping explicit
+    /// viscous CFL $\nu k_{\max}^2 \Delta t \le 2$) while advancing dealiased Leray convection at $O(\Delta t^4)$.
+    pub fn step_bateman_if4_rust(
+        &mut self,
+        dt: f64,
+        steps: usize,
+    ) -> Result<IncompressibleSnapshot2D, String> {
+        if dt <= 0.0 {
+            return Err("dt must be strictly positive".to_string());
+        }
+        let n = self.n;
+        let n2 = n * n;
+        let mut e_half = vec![1.0_f64; n2];
+        let mut e_full = vec![1.0_f64; n2];
+        for ky_idx in 0..n {
+            let ky = signed_wavenumber(ky_idx, n);
+            for kx_idx in 0..n {
+                let kx = signed_wavenumber(kx_idx, n);
+                let k2 = kx * kx + ky * ky;
+                let idx = ky_idx * n + kx_idx;
+                e_half[idx] = (-0.5 * self.nu * k2 * dt).exp();
+                e_full[idx] = (-self.nu * k2 * dt).exp();
+            }
+        }
+
+        let mut u_hat = dft_2d_forward(n, &self.u);
+        let mut v_hat = dft_2d_forward(n, &self.v);
+        let mut u_tmp = vec![C64::new(0.0, 0.0); n2];
+        let mut v_tmp = vec![C64::new(0.0, 0.0); n2];
+
+        for _ in 0..steps {
+            let (k1u, k1v) = self.spectral_convective_rhs(&u_hat, &v_hat);
+            for idx in 0..n2 {
+                u_tmp[idx] = u_hat[idx].add(k1u[idx].scale(0.5 * dt)).scale(e_half[idx]);
+                v_tmp[idx] = v_hat[idx].add(k1v[idx].scale(0.5 * dt)).scale(e_half[idx]);
+            }
+            let (k2u, k2v) = self.spectral_convective_rhs(&u_tmp, &v_tmp);
+            for idx in 0..n2 {
+                u_tmp[idx] = u_hat[idx].scale(e_half[idx]).add(k2u[idx].scale(0.5 * dt));
+                v_tmp[idx] = v_hat[idx].scale(e_half[idx]).add(k2v[idx].scale(0.5 * dt));
+            }
+            let (k3u, k3v) = self.spectral_convective_rhs(&u_tmp, &v_tmp);
+            for idx in 0..n2 {
+                u_tmp[idx] = u_hat[idx].scale(e_full[idx]).add(k3u[idx].scale(dt * e_half[idx]));
+                v_tmp[idx] = v_hat[idx].scale(e_full[idx]).add(k3v[idx].scale(dt * e_half[idx]));
+            }
+            let (k4u, k4v) = self.spectral_convective_rhs(&u_tmp, &v_tmp);
+            let dt6 = dt / 6.0;
+            for idx in 0..n2 {
+                let nl_sum_u = k1u[idx]
+                    .scale(e_full[idx])
+                    .add(k2u[idx].add(k3u[idx]).scale(2.0 * e_half[idx]))
+                    .add(k4u[idx]);
+                let nl_sum_v = k1v[idx]
+                    .scale(e_full[idx])
+                    .add(k2v[idx].add(k3v[idx]).scale(2.0 * e_half[idx]))
+                    .add(k4v[idx]);
+                u_hat[idx] = u_hat[idx].scale(e_full[idx]).add(nl_sum_u.scale(dt6));
+                v_hat[idx] = v_hat[idx].scale(e_full[idx]).add(nl_sum_v.scale(dt6));
+            }
+            self.time += dt;
+        }
+        self.u = dft_2d_inverse_real(n, &u_hat);
+        self.v = dft_2d_inverse_real(n, &v_hat);
+        Ok(self.snapshot_rust())
+    }
+
     pub fn step_rk2_rust(&mut self, dt: f64, steps: usize) -> Result<IncompressibleSnapshot2D, String> {
         if dt <= 0.0 {
             return Err("dt must be strictly positive".to_string());
@@ -1229,6 +1351,11 @@ impl IncompressibleDualSchubertSolver2D {
 
     fn step_rk2(&mut self, dt: f64, steps: usize) -> PyResult<IncompressibleSnapshot2D> {
         self.step_rk2_rust(dt, steps).map_err(PyValueError::new_err)
+    }
+
+    fn step_bateman_if4(&mut self, dt: f64, steps: usize) -> PyResult<IncompressibleSnapshot2D> {
+        self.step_bateman_if4_rust(dt, steps)
+            .map_err(PyValueError::new_err)
     }
 
     fn snapshot(&self) -> IncompressibleSnapshot2D {
@@ -1441,6 +1568,14 @@ impl CompressibleNskDualSchubertSolver1D {
         steps: usize,
     ) -> Result<CompressibleSnapshot1D, String> {
         self.step_rk2_internal(dt, steps, false)
+    }
+
+    pub fn rho_field(&self) -> &[f64] {
+        &self.rho
+    }
+
+    pub fn mom_field(&self) -> &[f64] {
+        &self.mom
     }
 
     pub fn snapshot_rust(&self) -> CompressibleSnapshot1D {
