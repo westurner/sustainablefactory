@@ -2315,6 +2315,161 @@ fn py_audit_qg_sections_10_to_13<'py>(py: Python<'py>) -> PyResult<Bound<'py, Py
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        frg_drift_6,
+        frg_drift_8,
+        os_cs_margin,
+        u4_cont,
+        nonlocal_l3_err,
+        stelle_ghost_res,
+    ) = quantum_gravity::evaluate_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal_audit(
+    );
+    let d = PyDict::new(py);
+    d.set_item("frg_drift_6", frg_drift_6)?;
+    d.set_item("frg_drift_8", frg_drift_8)?;
+    d.set_item("os_cs_margin", os_cs_margin)?;
+    d.set_item("u4_cont", u4_cont)?;
+    d.set_item("nonlocal_l3_err", nonlocal_l3_err)?;
+    d.set_item("stelle_ghost_res", stelle_ghost_res)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng8_holonomy_flux_dense_dirac_brst<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (weyl_comm_err, trace_inv_err, dirac_reg_err_1e4, krein_phys_norm_err, ir_lorentz_err) =
+        quantum_gravity::evaluate_qg_eng8_holonomy_flux_dense_dirac_brst_audit();
+    let d = PyDict::new(py);
+    d.set_item("weyl_comm_err", weyl_comm_err)?;
+    d.set_item("trace_inv_err", trace_inv_err)?;
+    d.set_item("dirac_reg_err_1e4", dirac_reg_err_1e4)?;
+    d.set_item("krein_phys_norm_err", krein_phys_norm_err)?;
+    d.set_item("ir_lorentz_err", ir_lorentz_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng9_model17b_multiloop_ppn_nogo<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        two_loop_weak_shift,
+        two_loop_strong_shift,
+        ppn_alpha1,
+        ppn_alpha2,
+        nogo_splitting,
+        model17a_independent_of_17b,
+    ) = quantum_gravity::evaluate_qg_eng9_model17b_multiloop_ppn_nogo_audit();
+    let d = PyDict::new(py);
+    d.set_item("two_loop_weak_shift", two_loop_weak_shift)?;
+    d.set_item("two_loop_strong_shift", two_loop_strong_shift)?;
+    d.set_item("ppn_alpha1", ppn_alpha1)?;
+    d.set_item("ppn_alpha2", ppn_alpha2)?;
+    d.set_item("nogo_splitting", nogo_splitting)?;
+    d.set_item("model17a_independent_of_17b", model17a_independent_of_17b)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (k4_nongaussian_cov, otoc_t0, otoc_tstar, bi_match_err, qes_peak_err, hs_det_exp_ratio) =
+        quantum_gravity::evaluate_qg_eng10_sato_kpoint_otoc_untuned_qes_audit();
+    let d = PyDict::new(py);
+    d.set_item("k4_nongaussian_cov", k4_nongaussian_cov)?;
+    d.set_item("otoc_t0", otoc_t0)?;
+    d.set_item("otoc_tstar", otoc_tstar)?;
+    d.set_item("bi_match_err", bi_match_err)?;
+    d.set_item("qes_peak_err", qes_peak_err)?;
+    d.set_item("hs_det_exp_ratio", hs_det_exp_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        bssn_kret_max,
+        bssn_hamiltonian_l2,
+        aretakis_d3_decay_ratio,
+        kerr_echo_delay,
+        min_kahler_denom,
+        min_qfim_cushion,
+    ) = quantum_gravity::evaluate_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim_audit();
+    let d = PyDict::new(py);
+    d.set_item("bssn_kret_max", bssn_kret_max)?;
+    d.set_item("bssn_hamiltonian_l2", bssn_hamiltonian_l2)?;
+    d.set_item("aretakis_d3_decay_ratio", aretakis_d3_decay_ratio)?;
+    d.set_item("kerr_echo_delay", kerr_echo_delay)?;
+    d.set_item("min_kahler_denom", min_kahler_denom)?;
+    d.set_item("min_qfim_cushion", min_qfim_cushion)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng12_lab_telemetry_forecasts_and_qgc05<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        alpha_g_chi2_1g,
+        bmv_mass_gap_ratio,
+        bmv_vis_threshold,
+        bec_th_k,
+        bec_th_invariant_err,
+        sbh_halving_ratio,
+        all_three_lab_gates_measured,
+    ) = quantum_gravity::evaluate_qg_eng12_lab_telemetry_forecasts_and_qgc05_audit();
+    let d = PyDict::new(py);
+    d.set_item("alpha_g_chi2_1g", alpha_g_chi2_1g)?;
+    d.set_item("bmv_mass_gap_ratio", bmv_mass_gap_ratio)?;
+    d.set_item("bmv_vis_threshold", bmv_vis_threshold)?;
+    d.set_item("bec_th_k", bec_th_k)?;
+    d.set_item("bec_th_invariant_err", bec_th_invariant_err)?;
+    d.set_item("sbh_halving_ratio", sbh_halving_ratio)?;
+    d.set_item("all_three_lab_gates_measured", all_three_lab_gates_measured)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_qg_eng13_promotion_protocol<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let (
+        proto_17a_legacy_score,
+        proto_17a_group_c,
+        proto_17a_group_d,
+        promoted_17a_legacy,
+        promoted_17a_group_c,
+        promoted_17a_group_d,
+        conditional_17b_group_a,
+        conditional_17b_legacy,
+        bh_interior_gated_closed,
+    ) = quantum_gravity::evaluate_qg_eng13_promotion_protocol_audit();
+    let d = PyDict::new(py);
+    d.set_item("proto_17a_legacy_score", proto_17a_legacy_score)?;
+    d.set_item("proto_17a_group_c", proto_17a_group_c)?;
+    d.set_item("proto_17a_group_d", proto_17a_group_d)?;
+    d.set_item("promoted_17a_legacy", promoted_17a_legacy)?;
+    d.set_item("promoted_17a_group_c", promoted_17a_group_c)?;
+    d.set_item("promoted_17a_group_d", promoted_17a_group_d)?;
+    d.set_item("conditional_17b_group_a", conditional_17b_group_a)?;
+    d.set_item("conditional_17b_legacy", conditional_17b_legacy)?;
+    d.set_item("bh_interior_gated_closed", bh_interior_gated_closed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_superradiance_and_zeldovich<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = superradiance::evaluate_superradiance_and_zeldovich_audit();
     let d = PyDict::new(py);
@@ -3579,6 +3734,31 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_4d_continuum_quantum_dirac_hh,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng8_holonomy_flux_dense_dirac_brst,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng9_model17b_multiloop_ppn_nogo,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_audit_qg_eng12_lab_telemetry_forecasts_and_qgc05,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_qg_eng13_promotion_protocol, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_superradiance_and_zeldovich, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_bec_step_horizon_smatrix, m)?)?;
     m.add_function(wrap_pyfunction!(
