@@ -14,6 +14,7 @@ description: "Phased implementation and formal verification plan uniting incompr
   - [Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Fubini–Study Gross–Pitaevskii Equation, Dual-Schubert `iGPE`, and Homogeneous Plücker Madelung Hydrodynamics on the Klein Quadric $\mathcal{Q}_4$](grassmannian-complex-gpe-igpe-plucker-madelung-paper.md)
   - [From Superfluid Gross–Pitaevskii Action and Madelung Polar Substitution to Euler–Lagrange Hydrodynamics and Dilatant Dark Fluid (DDF) Jamming Recovery](grassmannian-madelung-lagrangian-ddf-jamming-paper.md)
   - [Quantum Trajectories in Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Three-Channel Plücker–Madelung–QFIM ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), Dual-Schubert `iGPE`, and Dilatant Dark Fluid (`DDF`) Mechanics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md)
+  - [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
 - **Primary Source Chat Provenance:**
   - {download}`data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md <../data/chats/bohmian-mechanics-and-navier-stokes-and-nonlinearity.md>` (`216` lines, `sha256: d575c8992e1398f02228d62d4300a223d8efd0f4e1b82c929e2c72401897bea0`; lines `1–140` primary derivation, lines `143–216` duplicate paste).
 

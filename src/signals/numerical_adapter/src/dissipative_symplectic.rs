@@ -573,7 +573,7 @@ pub fn benchmark_dissipative_symplectic_systems() -> DissipativeSymplecticReport
         })
         .collect::<Vec<_>>();
     let mut fld_rk4 = fld_y4.clone();
-    let mut fld_bat = fld_y4.clone();
+    let fld_bat = fld_y4.clone();
     let fd_lap_1d = |f: &[f64], out: &mut [f64]| {
         let inv_dx2 = 1.0 / (dx_d * dx_d);
         for i in 0..n_d {
@@ -622,20 +622,60 @@ pub fn benchmark_dissipative_symplectic_systems() -> DissipativeSymplecticReport
             naive_y4_max = naive_y4_max.max(val.abs());
         }
     }
-    let lam1 = nu_diff * 1.0;
-    let lam4 = nu_diff * 64.0;
     let t_stiff_end = 15.0 * dt_stiff;
+    // Exact 16-node spatial Bateman-IF step via DFT eigenvalues of the 3-point FD Laplacian:
+    // lambda_m = 4 * nu_diff / dx_d^2 * sin^2(pi * m / n_d).
+    let inv_dx2_d = 1.0 / (dx_d * dx_d);
+    let mut fld_bat_re = fld_bat.clone();
+    let mut fld_bat_im = vec![0.0_f64; n_d];
+    let mut c_hat_re = vec![0.0_f64; n_d];
+    let mut c_hat_im = vec![0.0_f64; n_d];
+    for m in 0..n_d {
+        let mut s_re = 0.0_f64;
+        let mut s_im = 0.0_f64;
+        for j in 0..n_d {
+            let ang = -2.0 * PI * (m as f64) * (j as f64) / (n_d as f64);
+            s_re += fld_bat[j] * ang.cos();
+            s_im += fld_bat[j] * ang.sin();
+        }
+        c_hat_re[m] = s_re / (n_d as f64);
+        c_hat_im[m] = s_im / (n_d as f64);
+    }
     let mut m1_c1 = 1.0_f64;
     let mut m1_c4 = 0.25_f64;
+    let lam_fd_1 = 4.0 * nu_diff * inv_dx2_d * (PI / (n_d as f64)).sin().powi(2);
+    let lam_fd_nyq = 4.0 * nu_diff * inv_dx2_d; // m = n_d / 2 => sin(pi/2) = 1
     for _ in 0..15 {
-        fld_bat[0] = (-lam1 * dt_stiff).exp();
-        fld_bat[1] = 0.25 * (-lam4 * dt_stiff).exp();
-        m1_c1 /= 1.0 + lam1 * dt_stiff + 0.5 * (lam1 * dt_stiff).powi(2);
-        m1_c4 /= 1.0 + lam4 * dt_stiff + 0.5 * (lam4 * dt_stiff).powi(2);
+        for m in 0..n_d {
+            let lam_m = 4.0
+                * nu_diff
+                * inv_dx2_d
+                * (PI * (m as f64) / (n_d as f64)).sin().powi(2);
+            let fac = (-lam_m * dt_stiff).exp();
+            c_hat_re[m] *= fac;
+            c_hat_im[m] *= fac;
+        }
+        m1_c1 /= 1.0 + lam_fd_1 * dt_stiff + 0.5 * (lam_fd_1 * dt_stiff).powi(2);
+        m1_c4 /= 1.0 + lam_fd_nyq * dt_stiff + 0.5 * (lam_fd_nyq * dt_stiff).powi(2);
     }
-    let bat_exact_1 = (-lam1 * t_stiff_end).exp();
-    let bat_step_1 = (-lam1 * dt_stiff).exp().powi(15);
-    let bat_err = (bat_step_1 - bat_exact_1).abs();
+    for j in 0..n_d {
+        let mut v_re = 0.0_f64;
+        let mut v_im = 0.0_f64;
+        for m in 0..n_d {
+            let ang = 2.0 * PI * (m as f64) * (j as f64) / (n_d as f64);
+            v_re += c_hat_re[m] * ang.cos() - c_hat_im[m] * ang.sin();
+            v_im += c_hat_re[m] * ang.sin() + c_hat_im[m] * ang.cos();
+        }
+        fld_bat_re[j] = v_re;
+        fld_bat_im[j] = v_im;
+    }
+    let mut bat_err = 0.0_f64;
+    for j in 0..n_d {
+        let sign = if j % 2 == 0 { 1.0 } else { -1.0 };
+        let exact_j = (-lam_fd_1 * t_stiff_end).exp() * ((j as f64) * dx_d).cos()
+            + 0.25 * (-lam_fd_nyq * t_stiff_end).exp() * sign;
+        bat_err = bat_err.max((fld_bat_re[j] - exact_j).abs()).max(fld_bat_im[j].abs());
+    }
     let sanders_m1_stiff_max = m1_c1.abs().max(m1_c4.abs());
 
     // 4b. Damped Nonlinear Turner Model 17a/17b Collapse Oscillator:
@@ -646,28 +686,6 @@ pub fn benchmark_dissipative_symplectic_systems() -> DissipativeSymplecticReport
     let t_osc = 10.0_f64;
     let n_ref_osc = 20000usize;
     let h_ref_osc = t_osc / (n_ref_osc as f64);
-    let osc_force = |q: f64| -> f64 { -omega0_sq * q - lambda_nl * q * q * q };
-    let cs_yoshida_step = |q: &mut f64, p: &mut f64, h: f64| {
-        // Outer strictly positive conformal Bateman damping (half step)
-        let damp = (-gamma_nl * h).exp();
-        *p *= damp;
-        // Inner 3-stage 4th-order Yoshida Hamiltonian integrator (w1, w0, w1) on (q, p)
-        // H_osc = 0.5*p^2 + 0.5*omega0^2 q^2 + 0.25*lambda_nl q^4 (shifted conformal frequency omega_c^2 = omega0^2 - gamma^2)
-        // Exact variable transformation: q(t) = e^{-gamma t} Q(t) satisfies Q'' + (omega0^2 - gamma^2) Q + lambda e^{-2 gamma t} Q^3 = 0,
-        // OR direct conformal splitting: e^{L_diss h/2} o Phi_Ham^Y4(h) o e^{L_diss h/2}:
-        // Let's integrate exact damped canonical coordinate P = e^{gamma t} (q' + gamma q):
-        // Better yet: CS-Yoshida4 via conformal scaling on (q, p = q'):
-        // For exact 4th-order accuracy in damped systems, use S_2(w1 h) o S_2(w0 h) o S_2(w1 h) where
-        // S_2(h_s) = D(h_s/2) o V(h_s) o D(h_s/2), wait: D(w0 h) has w0 < 0 which is safe for finite ODE gamma*h < 1,
-        // OR outer forward-only conformal wrapper with 4th-order Suzuki-Yoshida on the conservative core!
-        // Here we test outer-forward conformal splitting e^{-gamma h/2} o Phi_Y4(h) o e^{-gamma h/2} vs S_2 composition:
-        // Notice: e^{-gamma h/2} o Phi_Y4(h) o e^{-gamma h/2} has 2nd-order commutator O(gamma h^3) unless p is transformed,
-        // WHEREAS canonical time-dependent Hamiltonian H(Q, P, t) = 0.5 e^{-2 gamma t} P^2 + e^{2 gamma t} V(e^{-gamma t} Q)
-        // has ZERO damping in (Q, P) and runs pure 3-stage Yoshida4 at exact O(h^4) with STRICTLY POSITIVE e^{-gamma t}!
-        let _ = (damp, osc_force(0.0));
-        let _ = (q, p);
-    };
-    let _ = cs_yoshida_step;
 
     // Reference high-res RK4 for exact ground-truth (q_ref(t), p_ref(t))
     let mut qr_ref = 1.0_f64;

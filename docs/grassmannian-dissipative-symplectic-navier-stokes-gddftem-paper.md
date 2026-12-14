@@ -149,9 +149,9 @@ In `Signals.DissipativeSymplectic.yoshida4_negative_substep_barrier_and_conforma
 | Benchmark System & Integrator | Eval / Stability Regime | Measured Error / Max Amplitude | Key Structural Comparison |
 | :--- | :--- | :--- | :--- |
 | **Stiff 1D Diffusion (`dt=0.15`): Naive `Yoshida4` ($w_0 < -1$)** | Backward substep ($w_0\Delta t < 0$) | **`1.57e+29` (Blew up: `True`)** | Confirms Hairer–Lubich–Wanner order barrier |
-| **Stiff 1D Diffusion (`dt=0.15`): Explicit `RK4` / `Bateman-IF` / `Sanders M1`** | `RK4` blew up (`True`) vs. Unconditional | `Bateman-IF`: **`5.55e-17`**, `M1`: `0.1327` | `Bateman-IF` eliminates CFL & backward substep |
-| **Damped Turner `17a`/`17b` Collapse Osc. (`N=400`): `CS-Yoshida4`** | **`1200` evals (`3/step`)** | **$L^2$ err `1.285e-06`** (`0.0122 ms`) | **`250×` tighter than `CS-Verlet`** (`3.215e-04`), **`1206×` vs. `M1`** (`1.550e-03`) |
-| **Damped Turner `17a`/`17b` Collapse Osc.: Explicit `RK4`** | `1600` evals (`4/step`) | $L^2$ err `6.980e-08` (`0.0079 ms`) | `CS-Yoshida4` saves `25%` RHS evals with exact conformal gauge |
+| **Stiff 1D Diffusion (`dt=0.15`): Explicit `RK4` / `Bateman-IF` / `Sanders M1`** | `RK4` blew up (`True`) vs. Unconditional | `Bateman-IF`: **`7.15e-16`**, `M1`: `0.1362` | `Bateman-IF` eliminates CFL & backward substep |
+| **Damped Turner `17a`/`17b` Collapse Osc. (`N=400`): `CS-Yoshida4`** | **`1200` evals (`3/step`)** | **$L^2$ err `1.285e-06`** (`0.0151 ms`) | **`250×` tighter than `CS-Verlet`** (`3.215e-04`), **`1206×` vs. `M1`** (`1.550e-03`) |
+| **Damped Turner `17a`/`17b` Collapse Osc.: Explicit `RK4`** | `1600` evals (`4/step`) | $L^2$ err `6.980e-08` (`0.0097 ms`) | `CS-Yoshida4` saves `25%` RHS evals with exact conformal gauge |
 | **1-Shot $\sin^4$ `G-SHP-OSID` (Damped Collapse Osc.)** | Noiseless & $\sigma=0.015$ noisy `CPQR` | $\|\Delta(\omega_0^2, \gamma, \lambda)\| = (`1.06e-07`, `1.08e-09`, `5.09e-06`)$ | **`61.9×` noisy gain** over strong-form FD |
 <!-- BENCHMARK_TABLE_4_END -->
 

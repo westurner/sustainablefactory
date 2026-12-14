@@ -11016,13 +11016,19 @@ example (ψ ψt : ℂ) :
     0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor 0.5 0.1 ∧
       Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1 = 1 ∧
       2 * (starRingEnd ℂ ψ * (((-Complex.I) / (1 : ℂ)) *
-        (Signals.NavierStokes.PluckerFrame.batemanDoubledViscousMatrix 1 1 0.05 2 0 0 * ψ))).re ≤ 0 := by
+        (Signals.NavierStokes.PluckerFrame.batemanDoubledViscousMatrix 1 1 0.05 2 0 0 * ψ))).re ≤ 0 ∧
+      Signals.QuantumGravity.GShpOsidCollapse.yoshida4TotalEvals 400 <
+        Signals.WakefieldReactor.rk4TotalEvaluations 400 := by
   have h := Signals.DissipativeSymplectic.dissipative_gddftem_turner17_multi_domain_unification
     (tau0 := 1) (betaM_sq := 0) (epsT := 0.5) (cE_sq := 0.6) (vA_sq := 0.6) (c_sq := 1)
     (xi := 0.5) (alpha_qg := 0.5) (c2 := 0.1) (dt := 0.05) (kTr := 1)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) 1 0.05 2 (by norm_num) (by norm_num) ψ ψt
-  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.1⟩
+    400 (by norm_num)
+    1 0 0 0 1 0 0.15 0.15 1.5 1.5 0.3 1.5 0
+    (by unfold Signals.QuantumCausalInference.osidRecovery2x3GramDet; norm_num)
+    ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
 
 example (x0 x1 : ℝ) :
     Signals.QuantumCausalInference.mpembaProjectedSlowOverlap (4 / 5) (3 / 5) x0 x1 = 0 ∧

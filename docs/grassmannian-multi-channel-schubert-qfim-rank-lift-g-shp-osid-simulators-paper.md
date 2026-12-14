@@ -16,6 +16,7 @@ description: "Formal verification (Lean 4), Rust/WASM/PyO3 + WebGL2, and Python/
   - [Formalizing the Infinite-Dimensional Sato Grassmannian $\mathrm{Gr}_p(H)$, Plabic $\mathrm{Gr}_{\ge 0}(2,4)$ KP-II / KdV / AKNS Soliton PDE Solvers, Baker–Akhiezer Lax Pairs, and 6-Channel Dual-Schubert QFIM](grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md)
   - [Quantum-Causal Grassmannian One-Shot System Identification (`QCI-OSID`)](grassmannian-quantum-causal-one-shot-system-identification-paper.md)
   - [Applied Field-Reversed Configuration (FRC) Fusion Plasma, Coherent Scattering, Sato KP-II Solitons, and Quantum Causal Inference](grassmannian-frc-plasma-fusion-scattering-qci-paper.md)
+  - [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators (`CS-Yoshida4`) for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
   - [Research & Implementation Plan: Relativistic Wakefield & 3D Fusion Reactor Simulators](wakefield-plasma-reactor-simulator-plan.md)
   - [Integration Plan: Grassmannian Quantum Trajectories with 3D Fusion and Wakefield Reactors](quantum-trajectories-fusion-wakefield-integration-plan.md)
 

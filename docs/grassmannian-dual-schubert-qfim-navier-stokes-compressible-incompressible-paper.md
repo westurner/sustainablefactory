@@ -22,6 +22,7 @@ description: "An arXiv-ready MyST Markdown formal verification and computational
   - [From Superfluid Gross–Pitaevskii Action and Madelung Polar Substitution to Euler–Lagrange Hydrodynamics and Dilatant Dark Fluid (DDF) Jamming Recovery](grassmannian-madelung-lagrangian-ddf-jamming-paper.md)
   - [Quantum Trajectories in Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k,n)$, Three-Channel Plücker–Madelung–QFIM ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), Dual-Schubert `iGPE`, and Dilatant Dark Fluid (`DDF`) Mechanics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md)
   - [Computational Advantages of Integrating Sato `KP-II` / `KdV` / `AKNS` Soliton Solvers (`PlabicGrKNSolver`), Dual-Schubert `QFIM` Navier–Stokes, Bateman Exponential Integrating Factors, 4th-Order Yoshida Splitting, `NormedTensorGaussianSplat3D`, and Weak-Form `G-SHP-OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md)
+  - [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
 - **Formal Verification & Computational Artifacts:**
   - `Signals` Lean 4 Library (`3,834` Lake jobs via `make signals_build`, zero `sorry`):
     - {download}`src/signals/Signals/NavierStokes.lean <../src/signals/Signals/NavierStokes.lean>`

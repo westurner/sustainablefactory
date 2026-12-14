@@ -100,8 +100,7 @@ For every dimensionless damping step $x = \lambda h > 0$:
    and equals the Cayley / Crank–Nicolson Padé $(1,1)$ factor, yet crosses zero into stiff oscillation
    ($M_{\mathrm{II}}(x) < 0$) for all $x > 2$;
 4. By contrast, explicit Euler $|1 - x| > 1$ blows up for $x > 2$, while exact Bateman $e^{-x}$ lies
-   strictly inside $(0, M_{\mathrm{I}}(x))$ for all $x > 0$ (`e^x > 1 + x + x^2/2` wait: `1 / e^x < 1 / (1 + x + x^2/2)`?
-   Indeed `1 + x + x^2/2 < exp(x)` for `x > 0`, so `exp(-x) < M_I(x)`!). -/
+   strictly inside $(0, M_{\mathrm{I}}(x))$ for all $x > 0$ because $1 + x + x^2/2 < e^x \implies e^{-x} < M_{\mathrm{I}}(x)$. -/
 @[blueprint "thm:dissipativesymplectic-sanders-mackay-stability"
   (title := "Unconditional Stability of Sanders-MacKay Methods I & II vs. Explicit Euler & Bateman")
   (statement := /-- Certifies $0 < M_{\mathrm{I}}(x) < (1+x)^{-1} < 1$ (L-stable) and
@@ -361,7 +360,13 @@ theorem dissipative_gddftem_turner17_multi_domain_unification
     (htau0 : 0 < tau0) (hbetaM : 0 ≤ betaM_sq) (hepsT : 0 < epsT)
     (hcE_vA : 0 < cE_sq + vA_sq) (hc_sq : 0 < c_sq)
     (hxi : 0 < xi) (hAlphaQg : 0 ≤ alpha_qg) (hc2 : 0 < c2)
-    (hbar nu k : ℝ) (hℏ : 0 < hbar) (hnu : 0 ≤ nu) (ψ ψt : ℂ) :
+    (hbar nu k : ℝ) (hℏ : 0 < hbar) (hnu : 0 ≤ nu) (ψ ψt : ℂ)
+    (nSteps : ℕ) (hn : 0 < nSteps)
+    (a0 a1 a2 b0 b1 b2 g1 g2 l1 l2 r0 r1 r2 : ℝ)
+    (hDet : 0 < osidRecovery2x3GramDet a0 a1 a2 b0 b1 b2)
+    (hEq0 : 2 * g1 * a0 + l1 * b0 = r0 ∧ 2 * g2 * a0 + l2 * b0 = r0)
+    (hEq1 : 2 * g1 * a1 + l1 * b1 = r1 ∧ 2 * g2 * a1 + l2 * b1 = r1)
+    (hEq2 : 2 * g1 * a2 + l1 * b2 = r2 ∧ 2 * g2 * a2 + l2 * b2 = r2) :
     0 < lordShulmanDiscriminant tau0 betaM_sq epsT ∧
       gddfRelativisticMagnetoElasticSpeedSq cE_sq vA_sq c_sq < c_sq ∧
       dielectricBroadbandAntennaMediumPluckerInterval 1 (9 / 25) = -16 / 9 ∧
@@ -370,7 +375,9 @@ theorem dissipative_gddftem_turner17_multi_domain_unification
         (batemanDoubledViscousMatrix 1 hbar nu k 0 0 * ψ))).re ≤ 0 ∧
       0 < turnerModel17UvTransferFactor alpha_qg c2 ∧
       model17bBackreactedEtaAct 1 = 1 ∧
-      0 < Real.exp (-2 * dt * kTr) := by
+      0 < Real.exp (-2 * dt * kTr) ∧
+      yoshida4TotalEvals nSteps < rk4TotalEvaluations nSteps ∧
+      (g1 = g2 ∧ l1 = l2) := by
   have hGddf := gddf_thermo_electro_magnetics_vs_lord_shulman_and_four_strata_identities
     tau0 betaM_sq epsT cE_sq vA_sq c_sq 1 1 0 1 1 300 1 1 1
     htau0 hbetaM hepsT hcE_vA hc_sq one_ne_zero one_ne_zero one_ne_zero one_pos
@@ -383,8 +390,18 @@ theorem dissipative_gddftem_turner17_multi_domain_unification
     have hPi : 0 < Real.pi := Real.pi_pos
     positivity
   have hBssn : 0 < Real.exp (-2 * dt * kTr) := Real.exp_pos _
+  have hEvals : yoshida4TotalEvals nSteps < rk4TotalEvaluations nSteps := by
+    unfold yoshida4TotalEvals rk4TotalEvaluations; omega
+  have hOsid := weakForm3p1d_cauchyBinet_parameter_uniqueness
+    a0 a1 a2 b0 b1 b2 (-r0) (-r1) (-r2) g1 l1 g2 l2 0 hDet
+    ⟨by unfold weakForm3p1dResidual; linarith [hEq0.1],
+     by unfold weakForm3p1dResidual; linarith [hEq1.1],
+     by unfold weakForm3p1dResidual; linarith [hEq2.1]⟩
+    ⟨by unfold weakForm3p1dResidual; linarith [hEq0.2],
+     by unfold weakForm3p1dResidual; linarith [hEq1.2],
+     by unfold weakForm3p1dResidual; linarith [hEq2.2]⟩
   exact ⟨hGddf.1, hGddf.2.2.2.2.2.2.2.2.2.2.2.1, hGddf.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
-    hRam.2.1, hBat.2.2.1, hUv, rfl, hBssn⟩
+    hRam.2.1, hBat.2.2.1, hUv, rfl, hBssn, hEvals, hOsid.1, hOsid.2.1⟩
 
 /-! ### Section 4b: The Mpemba Effect and Dissipation (`Gr_R(1,2)` Bottlenecks, `Method II` Pitfall, GKSL Kraus–Bateman, & Second-Law Bounds) -/
 

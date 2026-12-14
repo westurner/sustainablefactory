@@ -21,7 +21,8 @@ description: "An arXiv-ready MyST Markdown formal verification and numerical ben
   6. [$\mathrm{ER}=\mathrm{EPR}$ in Witten's $\mathrm{SU}(4)$ Twistor Theory and Plücker Coordinates on $\mathrm{Gr}_{\mathbb{C}}(2,4)$: Positive-Grassmannian Light-Cone Restriction, Tachyons, Off-Shell Virtual Particles, and Massless vs. Semi-Dirac Wormhole Transit in Lean 4 and Rust](grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper.md)
   7. [Semi-Dirac Nanoelectronic, Hyperbolic THz Plasmonic, and Orthogonal Thermoelectric Devices in $405\text{ nm} / 532\text{ nm}$ Carbon Nanolithography and Volumetric KiCAD/GDSII EDA](grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.md)
   8. [Polaritons and Surface Plasmon Polaritons (SPPs) in Unified Grassmannian–DDF Mechanics: Hopfield–Rabi Anticrossing, Lyddane–Sachs–Teller Reststrahlen Bands, $Gr_{\mathbb{C}}(2,4)$ Evanescent Skin-Depth Duality, and Sub-Wavelength Tensor Splatting in Lean 4](grassmannian-polariton-spp-mechanics-paper.md)
-  9. [Unification, Engineering Applications, and Research Roadmap of Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$, $Gr_{\mathbb{C}}(2,6)$, and Dilatant Dark Fluid (DDF) Mechanics](grassmannian-unification-applications-roadmap-paper.md)
+  9. [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
+  10. [Unification, Engineering Applications, and Research Roadmap of Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$, $Gr_{\mathbb{C}}(2,6)$, and Dilatant Dark Fluid (DDF) Mechanics](grassmannian-unification-applications-roadmap-paper.md)
 
 ---
 
