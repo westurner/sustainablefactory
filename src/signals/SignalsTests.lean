@@ -10915,6 +10915,15 @@ example :
     (by norm_num) (by norm_num)
   exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
+example (t x y z : ℝ) :
+    3 * 80 * 4 < Signals.QuantumGravity.GShpOsidCollapse.rk4Grid3p1dEvals 80 17 ∧
+      3 * 1200 < Signals.QuantumGravity.GShpOsidCollapse.sympGrid3p1dEvals 80 17 := by
+  have hSplat := Signals.QuantumGravity.GShpOsidCollapse.normedSplat3d_triaxial_bssn_bohm_and_pruning_identities
+    (alphaG := 1.25) (a0 := 0.25) (gammaNl := 0.35) (wTheta := 1) (mBoson := 1) (hbar := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    t x y z 80 17 1200 3 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hSplat.2.2.2.2.2.2.2.2.2, lt_of_le_of_lt hSplat.2.2.2.2.2.2.2.1 hSplat.2.2.2.2.2.2.2.2.1⟩
+
 end GShpOsid3p1dCollapseTests
 
 end SignalsTests

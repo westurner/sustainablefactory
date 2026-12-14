@@ -20,7 +20,7 @@ from sustainablefactory.g_shp_osid_3p1d_gr_benchmark import (
 
 def test_symbolic_g_shp_osid_3p1d_identities():
     results = verify_symbolic_g_shp_osid_3p1d_identities()
-    assert len(results) == 13
+    assert len(results) == 15
     for name, ok in results.items():
         assert ok is True, f"Symbolic identity failed: {name}"
 
@@ -47,12 +47,24 @@ def test_full_g_shp_osid_3p1d_and_yoshida_benchmarks():
         assert r["splat_wave_l2_err"] < 1e-14
         assert r["splat_speedup_vs_rk4"] > 50.0
         assert r["symp_min_lapse"] > 0.0
+        assert r["splat_nl_galerkin_evals"] == 1440
+        assert r["splat_nl_galerkin_speedup_vs_rk4"] > 20.0
+        assert r["splat_nl_galerkin_rel_l2_err"] < 0.05
 
-    # Inverse 3+1D G-SHP-OSID accuracy & noise robustness (on live 4th-order damped Yoshida4 snapshots)
+    # Inverse 3+1D G-SHP-OSID & Splat3D-Pruned OSID accuracy & noise robustness
     assert b3d["noise_rows"][0]["osid_gamma_err"] < 1e-4
     assert b3d["noise_rows"][0]["osid_lambda_err"] < 1e-2
+    assert b3d["noise_rows"][0]["splat_osid_gamma_err"] < 1e-4
+    assert b3d["noise_rows"][0]["splat_osid_lambda_err"] < 1e-2
     assert b3d["noise_rows"][2]["osid_noise_advantage_ratio"] > 20.0
+    assert b3d["noise_rows"][2]["splat_osid_advantage_ratio"] > 20.0
     assert b3d["sweep_speedup_vs_25_rk4"] > 20.0
+    assert b3d["splat_sweep_speedup_vs_25_rk4"] > 20.0
+    assert b3d["splat_osid_pruning_ratio"] > 1.5
+    assert b3d["splat_split_weight_err"] < 1e-14
+    assert abs(b3d["splat_split_cov_det_ratio"] - 0.25) < 1e-14
+    assert abs(b3d["splat_harm_bohm_q"] - 3.0 * b3d["splat_core_bohm_q"]) < 1e-12
+    assert b3d["splat_analytic_pde_l2_residual"] < 1e-14
     assert b3d["exp_bssn_large_dt_min_lapse"] > 0.0
     assert b3d["explicit_rk_large_dt_min_lapse"] <= 0.0
 
@@ -72,19 +84,20 @@ def test_full_g_shp_osid_3p1d_and_yoshida_benchmarks():
     # 45-digit mpmath parity
     assert mp_res["all_mp45_checks_ok"] is True
 
-    # Generated Markdown tables contain escaped pipes if any and all 4 headers
+    # Generated Markdown tables contain escaped pipes if any and all 5 headers
     tables = format_markdown_tables(data)
-    assert set(tables.keys()) == {"table1", "table2", "table3", "table4"}
+    assert set(tables.keys()) == {"table1", "table2", "table3", "table4", "table5"}
     assert "33^3" in tables["table1"]
-    assert "Strong-Form FD" in tables["table2"]
+    assert "Splat3D" in tables["table2"]
     assert "4th-Order Yoshida" in tables["table3"]
     assert "45-Digit `mpmath`" in tables["table4"]
+    assert "Galerkin-Yoshida4" in tables["table5"]
 
 
 def test_benchmark_cli_and_paper_markers(tmp_path: Path):
     assert benchmark_main(["--grids", "13", "17", "--markdown"]) == 0
     if DEFAULT_PAPER_PATH.exists():
         text = DEFAULT_PAPER_PATH.read_text(encoding="utf-8")
-        for idx in range(1, 5):
+        for idx in range(1, 6):
             assert f"<!-- BENCHMARK_TABLE_{idx}_START -->" in text
             assert f"<!-- BENCHMARK_TABLE_{idx}_END -->" in text

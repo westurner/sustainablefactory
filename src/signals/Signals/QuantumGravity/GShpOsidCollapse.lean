@@ -34,6 +34,7 @@ noncomputable section
 open Signals.QuantumGravity.NonlinearCollapseStability
 open Signals.QuantumCausalInference
 open Signals.WakefieldReactor
+open Signals.DDF
 
 /-- Total 3D stencil RHS evaluations for `nSteps` of classical 4-stage RK4 on an `nGrid³` lattice. -/
 @[blueprint "def:quantumgravity-gshposidcollapse-rk4grid3p1devals"
@@ -383,6 +384,176 @@ theorem weakForm_ibp_first_and_second_order
     hIbp1 tau dtau ds dds hTau0 hTauT h1 hs2 hiDtauDs hiTauDds
   refine ⟨hFirst, ?_⟩
   linarith
+
+/-- Principal-frame rotated 3D Mahalanobis quadratic form for a `NormedTensorGaussianSplat3D`,
+matching Rust `NormedTensorGaussianSplat3D::mahalanobis_sq` and reducing to
+`NormedTensorGaussianSplat2D.mahalanobisSq` when `pitchAngle = 0` and $z = z_c$. -/
+@[blueprint "def:quantumgravity-gshposidcollapse-splat3dmahalanobis"
+  (title := "quantumgravity-gshposidcollapse: splat3dMahalanobisSq")]
+def splat3dMahalanobisSq (splat : NormedTensorGaussianSplat3D) (x y z : ℝ) : ℝ :=
+  let dx := x - splat.centerX
+  let dy := y - splat.centerY
+  let dz := z - splat.centerZ
+  let rPara := dx * Real.cos splat.orientationAngle + dy * Real.sin splat.orientationAngle
+  let u1 := rPara * Real.cos splat.pitchAngle + dz * Real.sin splat.pitchAngle
+  let u2 := -dx * Real.sin splat.orientationAngle + dy * Real.cos splat.orientationAngle
+  let u3 := -rPara * Real.sin splat.pitchAngle + dz * Real.cos splat.pitchAngle
+  (u1 / splat.sigma1) ^ 2 + (u2 / splat.sigma2) ^ 2 + (u3 / splat.sigma3) ^ 2
+
+/-- Pointwise evaluation of a `NormedTensorGaussianSplat3D`:
+$G_{\mathrm{3D}}(x,y,z) = w\,\mathcal{N}_{\mathrm{3D}}(\Sigma_{\mathrm{3D}})\exp\!\left(-\frac{1}{2}Q_{\Sigma,\mathrm{3D}}(x,y,z)\right)$. -/
+@[blueprint "def:quantumgravity-gshposidcollapse-splat3deval"
+  (title := "quantumgravity-gshposidcollapse: splat3dEval")]
+def splat3dEval (splat : NormedTensorGaussianSplat3D) (x y z : ℝ) : ℝ :=
+  splat.weight * splat.normFactor * Real.exp (-(splat3dMahalanobisSq splat x y z / 2))
+
+/-- Centered isotropic 3D `NormedTensorGaussianSplat3D` with equal principal widths
+$\sigma_1 = \sigma_2 = \sigma_3 = \sigma_0 > 0$ and weight $w \ge 0$. -/
+@[blueprint "def:quantumgravity-gshposidcollapse-splat3disotropic"
+  (title := "quantumgravity-gshposidcollapse: splat3dIsotropic")]
+def splat3dIsotropic (w sigma0 : ℝ) (hw : 0 ≤ w) (hs : 0 < sigma0) :
+    NormedTensorGaussianSplat3D :=
+  { centerX := 0
+    centerY := 0
+    centerZ := 0
+    weight := w
+    weight_nonneg := hw
+    sigma1 := sigma0
+    sigma1_pos := hs
+    sigma2 := sigma0
+    sigma2_pos := hs
+    sigma3 := sigma0
+    sigma3_pos := hs
+    orientationAngle := 0
+    pitchAngle := 0 }
+
+/-- **Theorem 7 (`NormedTensorGaussianSplat3D` 3+1D Collapse Bulk, Bohm Harmonic Scaling, & Pruning Advantage):**
+For $\alpha_g > 0$, setting $\sigma_0 = 1 / \sqrt{2\alpha_g}$ in `splat3dIsotropic`:
+1. **Exact Triaxial & BSSN Splat Representation:** With $w_\Phi = A_0 e^{-\gamma_{\mathrm{nl}} t} / S.\mathrm{normFactor}$
+   and $w_\Theta \ge 0$, $(x^2 - y^2)\,\mathrm{splat3dEval}(S_\Phi, x, y, z) = \mathrm{triaxial3p1dCollapseWave}(A_0, \gamma_{\mathrm{nl}}, \alpha_g, x, y, z, t)$
+   and the BSSN exponential lapse $\exp(-2\,\mathrm{splat3dEval}(S_\Theta, x, y, z)) > 0$ unconditionally;
+2. **Exact Core Bohm Potential & Cubic-Harmonic Scaling:**
+   $S.\mathrm{coreBohmPotential}(m,\hbar) = \frac{3\hbar^2\alpha_g}{2m} > 0$,
+   $\det\Sigma_{\mathrm{3D}} = \frac{1}{8\alpha_g^3}$, and tightening the nonlinear cubic-harmonic splat
+   to $\sigma_{\mathrm{harm}} = \sigma_0 / \sqrt{3}$ triples the core Bohm repulsion;
+3. **Adaptive Splitting & Splat-Sparse Sub-`RK4` Complexity:**
+   `splitMajorPlus`/`splitMajorMinus` conserve $L^1$ weight ($w_+ + w_- = w$) and quarter $\det\Sigma_{\mathrm{3D}}$,
+   while $k$-splat Mahalanobis pruning ($n_{\mathrm{active}} \le n_{\mathrm{grid}}^3, k < n_{\mathrm{steps}}$)
+   and $K$-splat Galerkin Yoshida4 ($K < n_{\mathrm{grid}}^3$) stay strictly below `sympGrid3p1dEvals`
+   and `rk4Grid3p1dEvals` respectively. -/
+@[blueprint "thm:quantumgravity-gshposidcollapse-splat3d-collapse"
+  (title := "NormedTensorGaussianSplat3D Collapse Bulk, Bohm Harmonic Scaling, and Pruning Advantage")
+  (statement := /-- For $\alpha_g > 0$ and $\sigma_0 = 1/\sqrt{2\alpha_g}$, a centered
+    \texttt{NormedTensorGaussianSplat3D} reproduces the exact 3+1D triaxial collapse wave and
+    strictly positive BSSN lapse, carries core Bohm energy $3\hbar^2\alpha_g/(2m)$, triples its
+    Bohm energy at the cubic-harmonic scale $\sigma_0/\sqrt{3}$, and delivers strict sub-\texttt{RK4}
+    evaluation counts under both Mahalanobis pruning and Galerkin Yoshida4 reduction. -/)]
+theorem normedSplat3d_triaxial_bssn_bohm_and_pruning_identities
+    {alphaG a0 gammaNl wTheta mBoson hbar : ℝ}
+    (ha : 0 < alphaG) (ha0 : 0 ≤ a0) (hwTheta : 0 ≤ wTheta)
+    (hm : 0 < mBoson) (hhbar : hbar ≠ 0)
+    (t x y z : ℝ)
+    (nSteps nGrid nActive kSplats kGalerkin : ℕ)
+    (hAct : nActive ≤ nGrid ^ 3) (hkS : kSplats < nSteps) (hkG : kGalerkin < nGrid ^ 3)
+    (hn : 0 < nSteps) :
+    let sigma0 := 1 / Real.sqrt (2 * alphaG)
+    let hs0 : 0 < sigma0 := by positivity
+    let S0 := splat3dIsotropic 1 sigma0 (by norm_num) hs0
+    let wPhi := a0 * Real.exp (-(gammaNl * t)) / S0.normFactor
+    let hwPhi : 0 ≤ wPhi := div_nonneg (mul_nonneg ha0 (Real.exp_nonneg _))
+      (by unfold NormedTensorGaussianSplat3D.normFactor; positivity)
+    let SPhi := splat3dIsotropic wPhi sigma0 hwPhi hs0
+    let STheta := splat3dIsotropic wTheta sigma0 hwTheta hs0
+    let SHarm := splat3dIsotropic 1 (sigma0 / Real.sqrt 3) (by norm_num) (by positivity)
+    (x ^ 2 - y ^ 2) * splat3dEval SPhi x y z =
+        triaxial3p1dCollapseWave a0 gammaNl alphaG x y z t ∧
+      0 < Real.exp (-2 * splat3dEval STheta x y z) ∧
+      S0.coreBohmPotential mBoson hbar = (3 * hbar ^ 2 * alphaG) / (2 * mBoson) ∧
+      S0.covDet = 1 / (8 * alphaG ^ 3) ∧
+      SHarm.coreBohmPotential mBoson hbar = 3 * S0.coreBohmPotential mBoson hbar ∧
+      S0.splitMajorPlus.weight + S0.splitMajorMinus.weight = S0.weight ∧
+      S0.splitMajorPlus.covDet = (1 / 4) * S0.covDet ∧
+      kSplats * nActive ≤ kSplats * nGrid ^ 3 ∧
+      kSplats * nGrid ^ 3 < sympGrid3p1dEvals nSteps nGrid ∧
+      3 * nSteps * kGalerkin < rk4Grid3p1dEvals nSteps nGrid := by
+  intro sigma0 hs0 S0 wPhi hwPhi SPhi STheta SHarm
+  have h2a_pos : 0 < 2 * alphaG := by linarith
+  have hsq2a : (Real.sqrt (2 * alphaG)) ^ 2 = 2 * alphaG := Real.sq_sqrt h2a_pos.le
+  have hsig_sq : sigma0 ^ 2 = 1 / (2 * alphaG) := by
+    dsimp [sigma0]
+    rw [div_pow, one_pow, hsq2a]
+  have hmah : splat3dMahalanobisSq SPhi x y z = 2 * alphaG * (x ^ 2 + y ^ 2 + z ^ 2) := by
+    unfold splat3dMahalanobisSq SPhi splat3dIsotropic
+    simp only [sub_zero, Real.cos_zero, Real.sin_zero, mul_one, mul_zero, add_zero, zero_add]
+    have h1 : (x / sigma0) ^ 2 = 2 * alphaG * x ^ 2 := by
+      rw [div_pow, hsig_sq]; field_simp [ha.ne']
+    have h2 : (y / sigma0) ^ 2 = 2 * alphaG * y ^ 2 := by
+      rw [div_pow, hsig_sq]; field_simp [ha.ne']
+    have h3 : (z / sigma0) ^ 2 = 2 * alphaG * z ^ 2 := by
+      rw [div_pow, hsig_sq]; field_simp [ha.ne']
+    linarith [h1, h2, h3]
+  have h_norm_eq : SPhi.normFactor = S0.normFactor := by
+    unfold NormedTensorGaussianSplat3D.normFactor SPhi S0 splat3dIsotropic
+    rfl
+  have h_norm_ne : S0.normFactor ≠ 0 := by
+    unfold NormedTensorGaussianSplat3D.normFactor S0 splat3dIsotropic
+    positivity
+  have h_wave :
+      (x ^ 2 - y ^ 2) * splat3dEval SPhi x y z =
+        triaxial3p1dCollapseWave a0 gammaNl alphaG x y z t := by
+    unfold splat3dEval triaxial3p1dCollapseWave
+    rw [hmah, h_norm_eq]
+    dsimp [SPhi, splat3dIsotropic, wPhi]
+    have hdiv : a0 * Real.exp (-(gammaNl * t)) / S0.normFactor * S0.normFactor =
+        a0 * Real.exp (-(gammaNl * t)) := div_mul_cancel₀ _ h_norm_ne
+    rw [hdiv]
+    have hexp_arg : -(2 * alphaG * (x ^ 2 + y ^ 2 + z ^ 2) / 2) = -(alphaG * (x ^ 2 + y ^ 2 + z ^ 2)) := by
+      ring
+    rw [hexp_arg]
+    ring
+  have h_bohm : S0.coreBohmPotential mBoson hbar = (3 * hbar ^ 2 * alphaG) / (2 * mBoson) := by
+    unfold NormedTensorGaussianSplat3D.coreBohmPotential S0 splat3dIsotropic
+    change (hbar ^ 2 / (4 * mBoson)) * (1 / sigma0 ^ 2 + 1 / sigma0 ^ 2 + 1 / sigma0 ^ 2) =
+      (3 * hbar ^ 2 * alphaG) / (2 * mBoson)
+    rw [hsig_sq]
+    field_simp [hm.ne', ha.ne']
+    ring
+  have h_det : S0.covDet = 1 / (8 * alphaG ^ 3) := by
+    unfold NormedTensorGaussianSplat3D.covDet S0 splat3dIsotropic
+    change sigma0 ^ 2 * sigma0 ^ 2 * sigma0 ^ 2 = 1 / (8 * alphaG ^ 3)
+    rw [hsig_sq]
+    ring
+  have h_harm : SHarm.coreBohmPotential mBoson hbar = 3 * S0.coreBohmPotential mBoson hbar := by
+    unfold NormedTensorGaussianSplat3D.coreBohmPotential SHarm S0 splat3dIsotropic
+    have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    change (hbar ^ 2 / (4 * mBoson)) *
+        (1 / (sigma0 / Real.sqrt 3) ^ 2 + 1 / (sigma0 / Real.sqrt 3) ^ 2 +
+          1 / (sigma0 / Real.sqrt 3) ^ 2) =
+      3 * ((hbar ^ 2 / (4 * mBoson)) * (1 / sigma0 ^ 2 + 1 / sigma0 ^ 2 + 1 / sigma0 ^ 2))
+    rw [div_pow, h3]
+    field_simp [hs0.ne', hm.ne']
+  have h_split_w : S0.splitMajorPlus.weight + S0.splitMajorMinus.weight = S0.weight := by
+    unfold NormedTensorGaussianSplat3D.splitMajorPlus NormedTensorGaussianSplat3D.splitMajorMinus
+    ring
+  have h_split_det : S0.splitMajorPlus.covDet = (1 / 4) * S0.covDet := by
+    unfold NormedTensorGaussianSplat3D.splitMajorPlus NormedTensorGaussianSplat3D.covDet
+    ring
+  have h_pruned : kSplats * nActive ≤ kSplats * nGrid ^ 3 :=
+    Nat.mul_le_mul_left kSplats hAct
+  have h_lt_symp : kSplats * nGrid ^ 3 < sympGrid3p1dEvals nSteps nGrid := by
+    unfold sympGrid3p1dEvals
+    have hgPos : 0 < nGrid ^ 3 := Nat.lt_of_le_of_lt (Nat.zero_le kGalerkin) hkG
+    exact Nat.mul_lt_mul_of_pos_right hkS hgPos
+  have h_gal_lt_rk4 : 3 * nSteps * kGalerkin < rk4Grid3p1dEvals nSteps nGrid := by
+    unfold rk4Grid3p1dEvals
+    have h1 : 3 * nSteps * kGalerkin < 3 * nSteps * nGrid ^ 3 :=
+      Nat.mul_lt_mul_of_pos_left hkG (by omega)
+    have h2 : 3 * nSteps * nGrid ^ 3 ≤ 4 * nSteps * nGrid ^ 3 := by
+      have hgPos : 0 < nGrid ^ 3 := Nat.lt_of_le_of_lt (Nat.zero_le kGalerkin) hkG
+      nlinarith
+    exact lt_of_lt_of_le h1 h2
+  refine ⟨h_wave, Real.exp_pos _, h_bohm, h_det, h_harm, h_split_w, h_split_det,
+    h_pruned, h_lt_symp, h_gal_lt_rk4⟩
 
 end
 

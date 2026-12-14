@@ -3517,6 +3517,16 @@ fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
         rd.set_item("splat_wave_l2_err", row.splat_wave_l2_err)?;
         rd.set_item("rk4_min_lapse", row.rk4_min_lapse)?;
         rd.set_item("symp_min_lapse", row.symp_min_lapse)?;
+        rd.set_item("splat_nl_galerkin_evals", row.splat_nl_galerkin_evals)?;
+        rd.set_item("splat_nl_galerkin_ms", row.splat_nl_galerkin_ms)?;
+        rd.set_item(
+            "splat_nl_galerkin_speedup_vs_rk4",
+            row.splat_nl_galerkin_speedup_vs_rk4,
+        )?;
+        rd.set_item(
+            "splat_nl_galerkin_rel_l2_err",
+            row.splat_nl_galerkin_rel_l2_err,
+        )?;
         grid_list.append(rd)?;
     }
     let noise_list = PyList::empty(py);
@@ -3530,6 +3540,10 @@ fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
         nd.set_item("strong_fd_lambda_err", row.strong_fd_lambda_err)?;
         nd.set_item("strong_fd_max_rel_err", row.strong_fd_max_rel_err)?;
         nd.set_item("osid_noise_advantage_ratio", row.osid_noise_advantage_ratio)?;
+        nd.set_item("splat_osid_gamma_err", row.splat_osid_gamma_err)?;
+        nd.set_item("splat_osid_lambda_err", row.splat_osid_lambda_err)?;
+        nd.set_item("splat_osid_max_rel_err", row.splat_osid_max_rel_err)?;
+        nd.set_item("splat_osid_advantage_ratio", row.splat_osid_advantage_ratio)?;
         noise_list.append(nd)?;
     }
     let d = PyDict::new(py);
@@ -3545,6 +3559,22 @@ fn py_benchmark_3p1d_collapse_g_shp_osid<'py>(
     d.set_item("landauer_heat_savings_factor", rep.landauer_heat_savings_factor)?;
     d.set_item("exp_bssn_large_dt_min_lapse", rep.exp_bssn_large_dt_min_lapse)?;
     d.set_item("explicit_rk_large_dt_min_lapse", rep.explicit_rk_large_dt_min_lapse)?;
+    d.set_item("splat_osid_solve_ms", rep.splat_osid_solve_ms)?;
+    d.set_item("splat_osid_cpqr_sigma_min", rep.splat_osid_cpqr_sigma_min)?;
+    d.set_item("splat_osid_active_voxels", rep.splat_osid_active_voxels)?;
+    d.set_item("splat_osid_total_voxels", rep.splat_osid_total_voxels)?;
+    d.set_item("splat_osid_pruning_ratio", rep.splat_osid_pruning_ratio)?;
+    d.set_item("splat_sweep_speedup_vs_25_rk4", rep.splat_sweep_speedup_vs_25_rk4)?;
+    d.set_item("splat_core_bohm_q", rep.splat_core_bohm_q)?;
+    d.set_item("splat_harm_bohm_q", rep.splat_harm_bohm_q)?;
+    d.set_item("splat_split_weight_err", rep.splat_split_weight_err)?;
+    d.set_item("splat_split_cov_det_ratio", rep.splat_split_cov_det_ratio)?;
+    d.set_item("splat_ortho_2d_cov_det", rep.splat_ortho_2d_cov_det)?;
+    d.set_item("splat_holographic_depth_ratio", rep.splat_holographic_depth_ratio)?;
+    d.set_item(
+        "splat_analytic_pde_l2_residual",
+        rep.splat_analytic_pde_l2_residual,
+    )?;
     d.set_item("all_checks_passed", rep.all_checks_passed)?;
     Ok(d)
 }

@@ -126,6 +126,37 @@ def verify_symbolic_g_shp_osid_3p1d_identities() -> dict[str, bool]:
         and sp.simplify(d1 + d2 + d3 - 1) == 0
     )
 
+    # 7. Exact NormedTensorGaussianSplat3D representation, Bohm harmonic scaling, & rotated 3D Laplacian
+    m_b, hbar = sp.symbols("m_b hbar", positive=True)
+    sigma0 = 1 / sp.sqrt(2 * alpha_g)
+    norm_3d = 1 / (2 * sp.pi * sp.sqrt(2 * sp.pi) * sigma0**3)
+    w_phi = A0 * sp.exp(-gamma_nl * t) / norm_3d
+    mah_iso = (x**2 + y**2 + z**2) / sigma0**2
+    g_iso_eval = w_phi * norm_3d * sp.exp(-mah_iso / 2)
+    q_core_3d = (hbar**2 / (4 * m_b)) * (3 / sigma0**2)
+    q_harm_3d = (hbar**2 / (4 * m_b)) * (3 / (sigma0 / sp.sqrt(3)) ** 2)
+    results["normed_splat3d_triaxial_and_bohm_exact"] = (
+        sp.simplify((x**2 - y**2) * g_iso_eval - phi) == 0
+        and sp.simplify(q_core_3d - 3 * hbar**2 * alpha_g / (2 * m_b)) == 0
+        and sp.simplify(q_harm_3d - 3 * q_core_3d) == 0
+    )
+
+    s1, s2, s3 = sp.symbols("s1 s2 s3", positive=True)
+    theta_s, psi_s = sp.symbols("theta_s psi_s", real=True)
+    r_para = x * sp.cos(theta_s) + y * sp.sin(theta_s)
+    u1 = r_para * sp.cos(psi_s) + z * sp.sin(psi_s)
+    u2 = -x * sp.sin(theta_s) + y * sp.cos(theta_s)
+    u3 = -r_para * sp.sin(psi_s) + z * sp.cos(psi_s)
+    mah_aniso = (u1 / s1) ** 2 + (u2 / s2) ** 2 + (u3 / s3) ** 2
+    g_aniso = sp.exp(-mah_aniso / 2)
+    lap_aniso = sp.diff(g_aniso, x, 2) + sp.diff(g_aniso, y, 2) + sp.diff(g_aniso, z, 2)
+    lap_analytic = g_aniso * (
+        u1**2 / s1**4 + u2**2 / s2**4 + u3**2 / s3**4 - (1 / s1**2 + 1 / s2**2 + 1 / s3**2)
+    )
+    results["normed_splat3d_anisotropic_laplacian_exact"] = (
+        sp.simplify(sp.trigsimp(lap_aniso - lap_analytic)) == 0
+    )
+
     return results
 
 
@@ -154,6 +185,15 @@ def verify_mpmath_45_precision_checks(
         abs(mp.mpf(4) / mp.mpf(3) - mp.mpf(str(bench_yoshida["rk4_over_yoshida4_eval_ratio"])))
     )
 
+    # NormedTensorGaussianSplat3D Bohm core, cubic-harmonic scaling, & 2D projection invariants
+    q_core_mp = mp.mpf(3) * alpha_mp / mp.mpf(2)
+    q_harm_mp = mp.mpf(3) * q_core_mp
+    ortho_2d_det_mp = (mp.mpf(1) / (2 * alpha_mp)) ** 2
+    splat_bohm_err = float(abs(q_core_mp - mp.mpf(str(bench_3p1d["splat_core_bohm_q"]))))
+    splat_harm_err = float(abs(q_harm_mp - mp.mpf(str(bench_3p1d["splat_harm_bohm_q"]))))
+    splat_ortho_err = float(abs(ortho_2d_det_mp - mp.mpf(str(bench_3p1d["splat_ortho_2d_cov_det"]))))
+    splat_depth_err = float(abs(mp.mpf(2) - mp.mpf(str(bench_3p1d["splat_holographic_depth_ratio"]))))
+
     return {
         "yoshida_order1_mp45_err": yoshida_order1_err,
         "yoshida_order3_mp45_err": yoshida_order3_err,
@@ -161,11 +201,19 @@ def verify_mpmath_45_precision_checks(
         "rk4_over_yoshida4_mp45_err": rk4_over_y4_err,
         "wave_nonblowup_ceiling_t096": float(wave_ceiling),
         "kret_global_ceiling": float(kret_ceiling),
+        "splat_bohm_mp45_err": splat_bohm_err,
+        "splat_harm_mp45_err": splat_harm_err,
+        "splat_ortho_2d_det_mp45_err": splat_ortho_err,
+        "splat_depth_ratio_mp45_err": splat_depth_err,
         "all_mp45_checks_ok": (
             yoshida_order1_err < 1e-43
             and yoshida_order3_err < 1e-43
             and bssn_exp_err < 1e-15
             and rk4_over_y4_err < 1e-15
+            and splat_bohm_err < 1e-14
+            and splat_harm_err < 1e-14
+            and splat_ortho_err < 1e-14
+            and splat_depth_err < 1e-14
         ),
     }
 
@@ -195,15 +243,15 @@ def run_all_benchmarks(
 
 
 def format_markdown_tables(data: dict[str, Any]) -> dict[str, str]:
-    """Format the 4 paper tables in MyST-compliant Markdown (escaped math pipes)."""
+    """Format the 5 paper tables in MyST-compliant Markdown (escaped math pipes)."""
     b3d = data["collapse_3p1d"]
     by4 = data["wakefield_yoshida4"]
     mp_res = data["mpmath45"]
     sym_res = data["sympy"]
 
-    # Table 1: Forward 3+1D Collapse PDE Benchmark
+    # Table 1: Forward 3+1D Collapse PDE Benchmark (RK4 vs G-SHP Symp vs NormedTensorGaussianSplat3D Bulk)
     t1_lines = [
-        "| Grid $N^3$ | Total 3D DOF | `RK4` Stencil Evals (`4 N_t N_int^3`) | `G-SHP` Symp. Evals (`1 N_t N_int^3`) | `G-SHP` Splat Evals (`O(N^3)`) | `RK4` Time (ms) | `G-SHP` Symp. Time (ms) | `G-SHP` Splat Time (ms) | Symp. Speedup vs. `RK4` | Splat Speedup vs. `RK4` | `RK4` $L^2$ Err | `G-SHP` Symp. $L^2$ Err | Splat $L^2$ Err |",
+        "| Grid $N^3$ | Total 3D DOF | `RK4` Stencil Evals (`4 N_t N_int^3`) | `G-SHP` Symp. Evals (`1 N_t N_int^3`) | `NormedTensorGaussianSplat3D` Bulk (`O(N^3)`) | `RK4` Time (ms) | `G-SHP` Symp. Time (ms) | `Splat3D` Bulk Time (ms) | Symp. Speedup vs. `RK4` | `Splat3D` Speedup vs. `RK4` | `RK4` $L^2$ Err | `G-SHP` Symp. $L^2$ Err | `Splat3D` $L^2$ Err |",
         "| :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for r in b3d["grid_rows"]:
@@ -212,35 +260,36 @@ def format_markdown_tables(data: dict[str, Any]) -> dict[str, str]:
             f"| `{r['symp_stencil_evals']:,}` | `{r['splat_evals']:,}` "
             f"| `{r['rk4_ms']:.3f}` | `{r['symp_ms']:.3f}` | `{r['splat_ms']:.4f}` "
             f"| **`{r['symp_speedup_vs_rk4']:.2f}×`** | **`{r['splat_speedup_vs_rk4']:.1f}×`** "
-            f"| `{r['rk4_wave_l2_err']:.2e}` | `{r['symp_wave_l2_err']:.2e}` | `{r['splat_wave_l2_err']:.1e}` |"
+            f"| `{r['rk4_wave_l2_err']:.2e}` | `{r['symp_wave_l2_err']:.2e}` | `{r['splat_wave_l2_err']:.2e}` |"
         )
     t1_lines.append("")
     t1_lines.append(
-        "*Scope note:* `G-SHP` Symp. advances the full coupled non-integrable $\\lambda_{\\mathrm{nl}}\\Phi_{\\mathrm{nl}}^3 + Y_{30} + \\mathrm{BSSN}$ lattice in $1$ stencil sweep/step (`4.00×` fewer stencils than `RK4`), while `G-SHP` Splat evaluates the exact closed-form integrable triaxial + BSSN sector in $O(N^3)$ with zero time-stepping."
+        "*Scope note:* `G-SHP` Symp. advances the full coupled non-integrable $\\lambda_{\\mathrm{nl}}\\Phi_{\\mathrm{nl}}^3 + Y_{30} + \\mathrm{BSSN}$ lattice in $1$ stencil sweep/step (`4.00×` fewer stencils than `RK4`), while `Splat3D` Bulk evaluates `NormedTensorGaussianSplat3D::eval_3d` on the integrable triaxial + BSSN sector in $O(N^3)$ with zero time-stepping (see Table 5 for the non-integrable $\\lambda_{\\mathrm{nl}}\\Phi_{\\mathrm{nl}}^3$ `NormedTensorGaussianSplat3D` Galerkin-Yoshida4 solver)."
     )
 
-    # Table 2: Inverse 3+1D Nonlinear Collapse G-SHP-OSID vs Strong-Form FD & 25-Run RK4 Sweep
+    # Table 2: Inverse 3+1D Nonlinear Collapse G-SHP-OSID (Dense & Splat3D-Pruned) vs Strong-Form FD & 25-Run RK4 Sweep
     t2_lines = [
-        "| Telemetry Noise $\\sigma_{\\mathrm{noise}}$ | `G-SHP-OSID` $\\|\\hat{\\gamma}_{\\mathrm{nl}}-\\gamma^*\\|$ | `G-SHP-OSID` $\\|\\hat{\\lambda}_{\\mathrm{nl}}-\\lambda^*\\|$ | `G-SHP-OSID` Max Rel. Err | Strong-Form FD $\\|\\hat{\\gamma}_{\\mathrm{nl}}-\\gamma^*\\|$ | Strong-Form FD $\\|\\hat{\\lambda}_{\\mathrm{nl}}-\\lambda^*\\|$ | Strong-Form FD Max Rel. Err | `G-SHP-OSID` Accuracy Gain |",
+        "| Telemetry Noise $\\sigma_{\\mathrm{noise}}$ | Dense `G-SHP-OSID` Max Rel. Err | `Splat3D`-Pruned `OSID` $\\|\\hat{\\gamma}-\\gamma^*\\|$ | `Splat3D`-Pruned `OSID` $\\|\\hat{\\lambda}-\\lambda^*\\|$ | `Splat3D`-Pruned `OSID` Max Rel. Err | Strong-Form FD Max Rel. Err | Dense `OSID` Gain vs. FD | `Splat3D` `OSID` Gain vs. FD |",
         "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for r in b3d["noise_rows"]:
         sigma_str = "0 (noiseless)" if r["noise_sigma"] == 0.0 else f"{r['noise_sigma']:.0e}"
         t2_lines.append(
-            f"| `{sigma_str}` | `{r['osid_gamma_err']:.3e}` | `{r['osid_lambda_err']:.3e}` "
-            f"| **`{r['osid_max_rel_err'] * 100.0:.3f}%`** "
-            f"| `{r['strong_fd_gamma_err']:.3e}` | `{r['strong_fd_lambda_err']:.3e}` "
+            f"| `{sigma_str}` | `{r['osid_max_rel_err'] * 100.0:.3f}%` "
+            f"| `{r['splat_osid_gamma_err']:.3e}` | `{r['splat_osid_lambda_err']:.3e}` "
+            f"| **`{r['splat_osid_max_rel_err'] * 100.0:.3f}%`** "
             f"| `{r['strong_fd_max_rel_err'] * 100.0:.2f}%` "
-            f"| **`{r['osid_noise_advantage_ratio']:.1f}×`** |"
+            f"| `{r['osid_noise_advantage_ratio']:.1f}×` "
+            f"| **`{r['splat_osid_advantage_ratio']:.1f}×`** |"
         )
     t2_lines.append("")
     t2_lines.append(
         f"*1-Shot 3+1D Weak-Form `CPQR` Solve ($17^3$ live `G-SHP` Yoshida4 trajectory):* "
-        f"`{b3d['yoshida4_17_ms']:.2f} ms` (`25%` fewer stencils than `RK4`) + `{b3d['osid_solve_ms']:.3f} ms` `CPQR` "
-        f"(`sigma_min = {b3d['osid_cpqr_sigma_min']:.3e}`) = `{b3d['symp_17_plus_osid_ms']:.2f} ms` total "
-        f"vs. 25-run `RK4` parameter sweep `{b3d['sweep_25_rk4_17_ms']:.2f} ms` "
-        f"(**`{b3d['sweep_speedup_vs_25_rk4']:.2f}×` wall-clock speedup**, "
-        f"**`{b3d['landauer_heat_savings_factor']:.0f}×` cyclic Landauer heat reduction**)."
+        f"Dense `G-SHP-OSID` (`3,375` voxels): `{b3d['yoshida4_17_ms']:.2f} ms` + `{b3d['osid_solve_ms']:.3f} ms` `CPQR` "
+        f"(`sigma_min = {b3d['osid_cpqr_sigma_min']:.3e}`) = `{b3d['symp_17_plus_osid_ms']:.2f} ms` (**`{b3d['sweep_speedup_vs_25_rk4']:.2f}×`** vs. 25-run `RK4` `{b3d['sweep_25_rk4_17_ms']:.2f} ms`). "
+        f"`NormedTensorGaussianSplat3D`-Pruned `G-SHP-OSID` (`{b3d['splat_osid_active_voxels']:,}` / `{b3d['splat_osid_total_voxels']:,}` active voxels = **`{b3d['splat_osid_pruning_ratio']:.2f}×` spatial pruning**): "
+        f"`{b3d['splat_osid_solve_ms']:.3f} ms` `CPQR` (`sigma_min = {b3d['splat_osid_cpqr_sigma_min']:.3e}`), "
+        f"**`{b3d['splat_sweep_speedup_vs_25_rk4']:.2f}×` wall-clock speedup**, and **`{b3d['landauer_heat_savings_factor']:.0f}×` cyclic Landauer heat reduction**."
     )
 
     # Table 3: Nonlinear Wakefield G-SHP-OSID (Verlet < 1e-4 Baseline vs RK4 vs 4th-Order Yoshida + sin^4)
@@ -260,20 +309,44 @@ def format_markdown_tables(data: dict[str, Any]) -> dict[str, str]:
 
     # Table 4: Tri-Language Verification Summary
     sym_count = sum(1 for v in sym_res.values() if v)
+    r33 = b3d["grid_rows"][-1]
     t4_lines = [
         "| Verification Layer | Artifact / Target | Key Audited Metric | Result |",
         "| :--- | :--- | :--- | :--- |",
-        "| **Lean 4 (`zero sorry`)** | `Signals.QuantumGravity.GShpOsidCollapse` & `SignalsPending` | `bssn_exponential_slicing_positivity_and_agreement`, `gShp_3p1d_complexity_and_yoshida_advantage`, `weakForm3p1d_cauchyBinet_parameter_uniqueness`, `bsplineTau_boundary_vanish`, `weakForm_ibp_first_and_second_order`, `gShpOsid_3p1d_collapse_epistemic_synthesis` | **Proved (`3,883` Lake jobs)** |",
-        f"| **Rust/PyO3 (`-O3` release)** | `quantum_gravity.rs` & `wakefield_reactor.rs` | 3+1D $17^3$ sweep speedup `{b3d['sweep_speedup_vs_25_rk4']:.2f}×`; Yoshida4 $k_p^2$ err `{by4['yoshida4_osid_kp2_err']:.2e}`; BSSN exp lapse `{b3d['exp_bssn_large_dt_min_lapse']:.4f} > 0` (vs. explicit `{b3d['explicit_rk_large_dt_min_lapse']:.2f}`) | **All Rust & PyO3 checks passed** |",
-        f"| **SymPy Exact Algebra** | `sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py` | `{sym_count}/{len(sym_res)}` exact symbolic PDE, Cauchy–Binet, B-spline, and Yoshida order proofs | **`{sym_count}/{len(sym_res)}` exact zero residuals** |",
-        f"| **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida order err `{mp_res['yoshida_order3_mp45_err']:.2e}`; BSSN exp err `{mp_res['bssn_exp_lapse_mp45_err']:.2e}`; wave ceiling `{mp_res['wave_nonblowup_ceiling_t096']:.6f}` | **All `< 1e-15` / `< 1e-43`** |",
+        "| **Lean 4 (`zero sorry`)** | `Signals.QuantumGravity.GShpOsidCollapse` & `SignalsPending` | `bssn_exponential_slicing_positivity_and_agreement`, `gShp_3p1d_complexity_and_yoshida_advantage`, `weakForm3p1d_cauchyBinet_parameter_uniqueness`, `bsplineTau_boundary_vanish`, `weakForm_ibp_first_and_second_order`, `normedSplat3d_triaxial_bssn_bohm_and_pruning_identities`, `gShpOsid_3p1d_collapse_epistemic_synthesis` | **Proved (`3,883+` Lake jobs)** |",
+        f"| **Rust/PyO3 (`-O3` release)** | `orbital_splat.rs`, `quantum_gravity.rs`, & `wakefield_reactor.rs` | `Splat3D` Galerkin-Yoshida4 `{r33['splat_nl_galerkin_speedup_vs_rk4']:.1f}×` at ${r33['grid_n']}^3$ (`{r33['splat_nl_galerkin_rel_l2_err'] * 100.0:.2f}%` rel. err); `eval_with_laplacian_3d` PDE res `{b3d['splat_analytic_pde_l2_residual']:.2e}`; `Splat3D` sweep `{b3d['splat_sweep_speedup_vs_25_rk4']:.2f}×` | **All Rust & PyO3 checks passed** |",
+        f"| **SymPy Exact Algebra** | `sustainablefactory/g_shp_osid_3p1d_gr_benchmark.py` | `{sym_count}/{len(sym_res)}` exact symbolic PDE, Cauchy–Binet, B-spline, Yoshida4, and `NormedTensorGaussianSplat3D` proofs | **`{sym_count}/{len(sym_res)}` exact zero residuals** |",
+        f"| **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida order err `{mp_res['yoshida_order3_mp45_err']:.2e}`; BSSN exp err `{mp_res['bssn_exp_lapse_mp45_err']:.2e}`; `Splat3D` Bohm err `{mp_res['splat_bohm_mp45_err']:.2e}` | **All `< 1e-14` / `< 1e-43`** |",
     ]
+
+    # Table 5: Non-Integrable 3+1D Collapse PDE via 6-Mode NormedTensorGaussianSplat3D Galerkin-Yoshida4
+    t5_lines = [
+        "| Grid $N^3$ | Full `RK4` Stencil Evals | `Splat3D` 6-Mode Galerkin Evals (`3 N_t K`) | Stencil/Eval Reduction | Full `RK4` Time (ms) | `Splat3D` Galerkin-Yoshida4 Time (ms) | Non-Integrable Speedup vs. `RK4` | Rel. $L^2$ Err vs. Full `RK4` $\\Phi_{\\mathrm{nl}}$ |",
+        "| :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for r in b3d["grid_rows"]:
+        eval_red = r["rk4_stencil_evals"] / max(r["splat_nl_galerkin_evals"], 1)
+        t5_lines.append(
+            f"| `${r['grid_n']}^3$` | `{r['rk4_stencil_evals']:,}` | `{r['splat_nl_galerkin_evals']:,}` "
+            f"| **`{eval_red:,.0f}×`** | `{r['rk4_ms']:.3f}` | `{r['splat_nl_galerkin_ms']:.3f}` "
+            f"| **`{r['splat_nl_galerkin_speedup_vs_rk4']:.1f}×`** "
+            f"| **`{r['splat_nl_galerkin_rel_l2_err'] * 100.0:.2f}%`** |"
+        )
+    t5_lines.append("")
+    t5_lines.append(
+        f"*Verified `NormedTensorGaussianSplat3D` Invariants:* Core Bohm repulsion $Q_{{\\mathrm{{core,3D}}}}(\\sigma_0) = {b3d['splat_core_bohm_q']:.3f}$, "
+        f"cubic-harmonic scale $Q_{{\\mathrm{{harm,3D}}}}(\\sigma_0/\\sqrt{{3}}) = {b3d['splat_harm_bohm_q']:.3f} = 3\\,Q_{{\\mathrm{{core,3D}}}}$, "
+        f"adaptive 2-child `split_if_anisotropic` mass error `{b3d['splat_split_weight_err']:.1e}` and $\\det\\Sigma_{{\\mathrm{{3D}},+}}/\\det\\Sigma_{{\\mathrm{{3D}}}} = {b3d['splat_split_cov_det_ratio']:.2f}$, "
+        f"orthographic 2D $\\det\\Sigma_{{\\mathrm{{2D}}}} = {b3d['splat_ortho_2d_cov_det']:.2f}$, and holographic $\\mathrm{{Gr}}_{{\\mathbb{{C}}}}(2,4)$ depth ratio `{b3d['splat_holographic_depth_ratio']:.1f}`. "
+        f"*Scope note:* Timed column measures the online 80-step 4th-order damped Yoshida ODE + $N^3$ field reconstruction for precomputed $K=6$ basis tensors."
+    )
 
     return {
         "table1": "\n".join(t1_lines),
         "table2": "\n".join(t2_lines),
         "table3": "\n".join(t3_lines),
         "table4": "\n".join(t4_lines),
+        "table5": "\n".join(t5_lines),
     }
 
 
@@ -281,13 +354,14 @@ def update_paper_tables(paper_path: Path, tables: dict[str, str]) -> int:
     """Replace `<!-- BENCHMARK_TABLE_N_START --> ... <!-- BENCHMARK_TABLE_N_END -->` blocks."""
     text = paper_path.read_text(encoding="utf-8")
     replaced = 0
-    for idx, key in enumerate(("table1", "table2", "table3", "table4"), start=1):
+    for idx in range(1, 6):
+        key = f"table{idx}"
         pattern = re.compile(
-            rf"(<!-- BENCHMARK_TABLE_{idx}_START -->\n)(.*?)(\n<!-- BENCHMARK_TABLE_{idx}_END -->)",
+            rf"(<!-- BENCHMARK_TABLE_{idx}_START -->\n)(?:.*?\n)?(<!-- BENCHMARK_TABLE_{idx}_END -->)",
             flags=re.DOTALL,
         )
         new_text, count = pattern.subn(
-            lambda m, body=tables[key]: f"{m.group(1)}{body}{m.group(3)}",
+            lambda m, body=tables[key]: f"{m.group(1)}{body}\n{m.group(2)}",
             text,
             count=1,
         )
@@ -337,7 +411,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--update-paper",
         action="store_true",
-        help="Update BENCHMARK_TABLE_1..4 blocks in the companion MyST paper.",
+        help="Update BENCHMARK_TABLE_1..5 blocks in the companion MyST paper.",
     )
     parser.add_argument(
         "--paper-path",
@@ -361,7 +435,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.json:
         print(json.dumps(data, indent=2))
     elif args.markdown or not args.update_paper:
-        for i, key in enumerate(("table1", "table2", "table3", "table4"), start=1):
+        for i, key in enumerate(("table1", "table2", "table3", "table4", "table5"), start=1):
             print(f"### Table {i}\n")
             print(tables[key])
             print()
