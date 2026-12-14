@@ -10979,4 +10979,65 @@ example (x y z : ℝ) :
 
 end SatoNavierStokesYoshidaTests
 
+section DissipativeSymplecticTests
+
+example :
+    0 < Signals.DissipativeSymplectic.sandersMethodIFactor 3 ∧
+      Signals.DissipativeSymplectic.sandersMethodIFactor 3 <
+        Signals.DissipativeSymplectic.implicitEulerFactor 3 ∧
+      |Signals.DissipativeSymplectic.sandersMethodIIFactor 3| < 1 ∧
+      Signals.DissipativeSymplectic.sandersMethodIIFactor 3 < 0 ∧
+      Real.exp (-3) < Signals.DissipativeSymplectic.sandersMethodIFactor 3 := by
+  have h := Signals.DissipativeSymplectic.sanders_least_squares_mackay_stability_and_pade
+    (lam := 1) (x := 3) (by norm_num)
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1, (h.2.2.2.2.2.1 (by norm_num)).1, h.2.2.2.2.2.2⟩
+
+example (gamma : ℝ) :
+    Signals.DissipativeSymplectic.sandersPoiseuilleMethodIStep (gamma / 2) gamma 0.5 = gamma / 2 ∧
+      Signals.DissipativeSymplectic.sandersPoiseuilleMethodIIStep (gamma / 2) gamma 0.5 = gamma / 2 := by
+  have h := Signals.DissipativeSymplectic.poiseuille_sanders_single_mode_vs_exact_series_truncation
+    (gamma := gamma) (h := 0.5) (lam0 := (Real.pi / 2) ^ 2) (t := 0.1)
+    (by norm_num) (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num))) (by norm_num)
+  exact ⟨h.2.2.1, h.2.2.2.1⟩
+
+example (q : ℂ) (theta : ℝ) :
+    Signals.DissipativeSymplectic.yoshida4W0 < -1 ∧
+      1 < Signals.SatoNavierStokesYoshida.batemanViscousFactor 0.08 8
+        (Signals.DissipativeSymplectic.yoshida4W0 * 0.05) ∧
+      Complex.normSq (((Real.exp (-(0.2 * 0.05)) : ℝ) : ℂ) *
+        (q * Complex.exp ((theta : ℂ) * Complex.I))) =
+        Real.exp (-2 * 0.2 * 0.05) * Complex.normSq q := by
+  have h := Signals.DissipativeSymplectic.yoshida4_negative_substep_barrier_and_conformal_bateman_escape
+    (nu := 0.08) (k := 8) (dt := 0.05) (gamma := 0.2) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) q theta
+  exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+example (ψ ψt : ℂ) :
+    0 < Signals.QuantumGravitySufficiency.turnerModel17UvTransferFactor 0.5 0.1 ∧
+      Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1 = 1 ∧
+      2 * (starRingEnd ℂ ψ * (((-Complex.I) / (1 : ℂ)) *
+        (Signals.NavierStokes.PluckerFrame.batemanDoubledViscousMatrix 1 1 0.05 2 0 0 * ψ))).re ≤ 0 := by
+  have h := Signals.DissipativeSymplectic.dissipative_gddftem_turner17_multi_domain_unification
+    (tau0 := 1) (betaM_sq := 0) (epsT := 0.5) (cE_sq := 0.6) (vA_sq := 0.6) (c_sq := 1)
+    (xi := 0.5) (alpha_qg := 0.5) (c2 := 0.1) (dt := 0.05) (kTr := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) 1 0.05 2 (by norm_num) (by norm_num) ψ ψt
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.1⟩
+
+example (x0 x1 : ℝ) :
+    Signals.QuantumCausalInference.mpembaProjectedSlowOverlap (4 / 5) (3 / 5) x0 x1 = 0 ∧
+      Signals.DissipativeSymplectic.sandersMethodIIFactor (10 * 0.5) < 0 ∧
+      Signals.DissipativeSymplectic.sandersMethodIFactor (10 * 0.5) <
+        |Signals.DissipativeSymplectic.sandersMethodIIFactor (10 * 0.5)| ∧
+      1 ≤ Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat 1 0.99 0.2 := by
+  have h := Signals.DissipativeSymplectic.mpemba_dissipation_projector_and_method_ii_oscillation_obstruction
+    (c := 4 / 5) (s := 3 / 5) (x0 := x0) (x1 := x1)
+    (lamSlow := 1) (lamFast := 10) (h := 0.5)
+    (gammaTrap := 0.08) (gammaFold := 3) (dt := 0.02) (kBT_ln2 := 1) (F := 0.99) (qOver := 0.2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1.2, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
+end DissipativeSymplecticTests
+
 end SignalsTests

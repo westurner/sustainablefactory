@@ -10,6 +10,7 @@ import Signals.Contracts
 import Signals.DDF
 import Signals.DFT
 import Signals.DirectionalBroadbandAntenna
+import Signals.DissipativeSymplectic
 import Signals.EMT
 import Signals.Fabrication
 import Signals.FireSuppression

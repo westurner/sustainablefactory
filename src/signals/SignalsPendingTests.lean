@@ -8080,4 +8080,15 @@ example (b : Signals.Pending.DualSchubertNavierStokesPendingBoundary)
     ¬ b.allNavierStokesGatesClosed :=
   (SignalsPending.pending_sato_ns_yoshida_epistemic_synthesis).1 b h
 
+example (q : Signals.Pending.QuantumGravitySufficiencyPendingBoundary)
+    (h : ¬ q.bmvEntanglementAndActivePhotonLabClosed) :
+    ¬ q.allQgGatesClosed :=
+  (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.1 q h
+
+example (c : Signals.Pending.QuantumCausalMpembaSynthesisContract) :
+    c.thermalScaleJoules ≤
+      Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
+        c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules :=
+  (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.2.2.2 c
+
 end SignalsPendingTests

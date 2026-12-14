@@ -4,6 +4,7 @@ import Signals.PaperModels
 import Signals.QuantumGravity.GShpOsidCollapse
 import Signals.SatoGrassmannian.MetaplecticTautochrone
 import Signals.SatoNavierStokesYoshida
+import Signals.DissipativeSymplectic
 
 namespace SignalsPending
 
@@ -3147,5 +3148,28 @@ lemma pending_sato_ns_yoshida_epistemic_synthesis :
     (∀ o : OneShotQuantumSysIdPendingBoundary,
       ¬o.banachZeroOneAnalyticClosed → ¬o.allOsidGatesClosed) :=
   Signals.SatoNavierStokesYoshida.sato_ns_yoshida_splat3d_epistemic_synthesis
+
+@[blueprint "lem:signals-pending-dissipative-symplectic-epistemic-synthesis"
+  (title := "Epistemic synthesis across dissipative symplectic integrators, Mpemba shortcuts, G-DDF-TEM, and Turner 17a/17b")
+  (statement := /-- Exports the explicit falsifiability gates across
+    \texttt{DualSchubertNavierStokesPendingBoundary}, \texttt{QuantumGravitySufficiencyPendingBoundary},
+    \texttt{GShpOsidSimulatorsPendingBoundary}, \texttt{OneShotQuantumSysIdPendingBoundary}, and
+    \texttt{QuantumCausalMpembaSynthesisContract}. -/)
+  (proof := /-- Apply \texttt{Signals.DissipativeSymplectic.dissipative\_symplectic\_epistemic\_synthesis}. -/)
+  (latexEnv := "lemma")]
+lemma pending_dissipative_symplectic_epistemic_synthesis :
+    (∀ b : DualSchubertNavierStokesPendingBoundary,
+      ¬b.millennium3DGlobalRegularityProved → ¬b.allNavierStokesGatesClosed) ∧
+    (∀ q : QuantumGravitySufficiencyPendingBoundary,
+      ¬q.bmvEntanglementAndActivePhotonLabClosed → ¬q.allQgGatesClosed) ∧
+    (∀ g : GShpOsidSimulatorsPendingBoundary,
+      ¬g.externalPicAndNeutronicsBenchmarked → ¬g.allGShpOsidGatesClosed) ∧
+    (∀ o : OneShotQuantumSysIdPendingBoundary,
+      ¬o.banachZeroOneAnalyticClosed → ¬o.allOsidGatesClosed) ∧
+    (∀ c : QuantumCausalMpembaSynthesisContract,
+      c.thermalScaleJoules ≤
+        Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
+          c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules) :=
+  Signals.DissipativeSymplectic.dissipative_symplectic_epistemic_synthesis
 
 end SignalsPending

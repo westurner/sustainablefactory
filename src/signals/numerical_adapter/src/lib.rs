@@ -11,6 +11,7 @@ pub mod cannon_mask_cad;
 pub mod carbon_qc_tc;
 pub mod finite_constraint_solvers;
 pub mod dft_plabic_vrc;
+pub mod dissipative_symplectic;
 pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
@@ -3698,6 +3699,238 @@ fn py_benchmark_sato_kp2_akns_navier_stokes_yoshida<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_benchmark_dissipative_symplectic_systems<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = dissipative_symplectic::benchmark_dissipative_symplectic_systems();
+
+    let lin_list = PyList::empty(py);
+    for row in &rep.linear_drag_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("implicit_euler_max_err", row.implicit_euler_max_err)?;
+        rd.set_item("rk4_max_err", row.rk4_max_err)?;
+        rd.set_item("rk4_blew_up", row.rk4_blew_up)?;
+        rd.set_item("bateman_if_max_err", row.bateman_if_max_err)?;
+        rd.set_item("sanders_m2_oscillated", row.sanders_m2_oscillated)?;
+        lin_list.append(rd)?;
+    }
+
+    let quad_list = PyList::empty(py);
+    for row in &rep.quadratic_drag_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("implicit_euler_max_err", row.implicit_euler_max_err)?;
+        rd.set_item("rk4_max_err", row.rk4_max_err)?;
+        rd.set_item("rk4_blew_up", row.rk4_blew_up)?;
+        rd.set_item("osid_drag_coeff_err", row.osid_drag_coeff_err)?;
+        quad_list.append(rd)?;
+    }
+
+    let pois_list = PyList::empty(py);
+    for row in &rep.poiseuille_rows {
+        let rd = PyDict::new(py);
+        rd.set_item("step_h", row.step_h)?;
+        rd.set_item("sanders_m1_max_err", row.sanders_m1_max_err)?;
+        rd.set_item("sanders_m2_max_err", row.sanders_m2_max_err)?;
+        rd.set_item("domain_ie_max_err", row.domain_ie_max_err)?;
+        rd.set_item("domain_rk4_max_err", row.domain_rk4_max_err)?;
+        rd.set_item("domain_rk4_blew_up", row.domain_rk4_blew_up)?;
+        rd.set_item("multimode_bateman_max_err", row.multimode_bateman_max_err)?;
+        rd.set_item(
+            "bateman_vs_sanders_m1_gain",
+            row.bateman_vs_sanders_m1_gain,
+        )?;
+        pois_list.append(rd)?;
+    }
+
+    let cy = PyDict::new(py);
+    cy.set_item(
+        "naive_yoshida4_diffusion_blew_up",
+        rep.conformal_yoshida.naive_yoshida4_diffusion_blew_up,
+    )?;
+    cy.set_item(
+        "naive_yoshida4_diffusion_max_abs",
+        rep.conformal_yoshida.naive_yoshida4_diffusion_max_abs,
+    )?;
+    cy.set_item(
+        "rk4_stiff_diffusion_blew_up",
+        rep.conformal_yoshida.rk4_stiff_diffusion_blew_up,
+    )?;
+    cy.set_item(
+        "bateman_stiff_diffusion_err",
+        rep.conformal_yoshida.bateman_stiff_diffusion_err,
+    )?;
+    cy.set_item(
+        "sanders_m1_stiff_diffusion_max_abs",
+        rep.conformal_yoshida.sanders_m1_stiff_diffusion_max_abs,
+    )?;
+    cy.set_item("cs_yoshida4_evals", rep.conformal_yoshida.cs_yoshida4_evals)?;
+    cy.set_item("rk4_evals", rep.conformal_yoshida.rk4_evals)?;
+    cy.set_item(
+        "cs_yoshida4_l2_err",
+        rep.conformal_yoshida.cs_yoshida4_l2_err,
+    )?;
+    cy.set_item("cs_verlet_l2_err", rep.conformal_yoshida.cs_verlet_l2_err)?;
+    cy.set_item(
+        "sanders_m1_osc_l2_err",
+        rep.conformal_yoshida.sanders_m1_osc_l2_err,
+    )?;
+    cy.set_item("rk4_osc_l2_err", rep.conformal_yoshida.rk4_osc_l2_err)?;
+    cy.set_item("cs_yoshida4_ms", rep.conformal_yoshida.cs_yoshida4_ms)?;
+    cy.set_item("rk4_osc_ms", rep.conformal_yoshida.rk4_osc_ms)?;
+    cy.set_item(
+        "osid_osc_omega2_err",
+        rep.conformal_yoshida.osid_osc_omega2_err,
+    )?;
+    cy.set_item(
+        "osid_osc_gamma_err",
+        rep.conformal_yoshida.osid_osc_gamma_err,
+    )?;
+    cy.set_item(
+        "osid_osc_lambda_err",
+        rep.conformal_yoshida.osid_osc_lambda_err,
+    )?;
+    cy.set_item(
+        "osid_osc_noisy_gain_vs_fd",
+        rep.conformal_yoshida.osid_osc_noisy_gain_vs_fd,
+    )?;
+
+    let gt = PyDict::new(py);
+    gt.set_item("c_th_ddf_over_c", rep.gddf_turner17.c_th_ddf_over_c)?;
+    gt.set_item(
+        "min_plucker_flux_product",
+        rep.gddf_turner17.min_plucker_flux_product,
+    )?;
+    gt.set_item("max_abs_jq", rep.gddf_turner17.max_abs_jq)?;
+    gt.set_item(
+        "gddf_rel_me_speed_sq",
+        rep.gddf_turner17.gddf_rel_me_speed_sq,
+    )?;
+    gt.set_item("nr_me_speed_sq", rep.gddf_turner17.nr_me_speed_sq)?;
+    gt.set_item(
+        "antenna_medium_interval",
+        rep.gddf_turner17.antenna_medium_interval,
+    )?;
+    gt.set_item(
+        "antenna_cherenkov_sin_sq",
+        rep.gddf_turner17.antenna_cherenkov_sin_sq,
+    )?;
+    gt.set_item("tic_quench_margin", rep.gddf_turner17.tic_quench_margin)?;
+    gt.set_item(
+        "turner17_uv_transfer",
+        rep.gddf_turner17.turner17_uv_transfer,
+    )?;
+    gt.set_item("bssn_exp_lapse_min", rep.gddf_turner17.bssn_exp_lapse_min)?;
+    gt.set_item("model17b_eta_act", rep.gddf_turner17.model17b_eta_act)?;
+    gt.set_item(
+        "qfim_9ch_closure_residual",
+        rep.gddf_turner17.qfim_9ch_closure_residual,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_nu_err_noiseless",
+        rep.gddf_turner17.poiseuille_osid_nu_err_noiseless,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_nu_err_noisy",
+        rep.gddf_turner17.poiseuille_osid_nu_err_noisy,
+    )?;
+    gt.set_item(
+        "poiseuille_strong_fd_nu_err_noisy",
+        rep.gddf_turner17.poiseuille_strong_fd_nu_err_noisy,
+    )?;
+    gt.set_item(
+        "poiseuille_osid_noise_advantage",
+        rep.gddf_turner17.poiseuille_osid_noise_advantage,
+    )?;
+
+    let mp = PyDict::new(py);
+    mp.set_item(
+        "gr12_slow_mode_overlap_after",
+        rep.mpemba_dissipation.gr12_slow_mode_overlap_after,
+    )?;
+    mp.set_item(
+        "strong_mpemba_t_cross",
+        rep.mpemba_dissipation.strong_mpemba_t_cross,
+    )?;
+    mp.set_item(
+        "bateman_d_hot_at_t15",
+        rep.mpemba_dissipation.bateman_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "bateman_d_cold_at_t15",
+        rep.mpemba_dissipation.bateman_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m1_d_hot_at_t15",
+        rep.mpemba_dissipation.sanders_m1_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m1_d_cold_at_t15",
+        rep.mpemba_dissipation.sanders_m1_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_d_hot_at_t15",
+        rep.mpemba_dissipation.sanders_m2_d_hot_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_d_cold_at_t15",
+        rep.mpemba_dissipation.sanders_m2_d_cold_at_t15,
+    )?;
+    mp.set_item(
+        "sanders_m2_fast_factor",
+        rep.mpemba_dissipation.sanders_m2_fast_factor,
+    )?;
+    mp.set_item(
+        "sanders_m2_destroyed_crossing",
+        rep.mpemba_dissipation.sanders_m2_destroyed_crossing,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_d_hot",
+        rep.mpemba_dissipation.gksl_hairpin_d_hot,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_d_warm",
+        rep.mpemba_dissipation.gksl_hairpin_d_warm,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trap_before",
+        rep.mpemba_dissipation.gksl_hairpin_trap_before,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trap_after",
+        rep.mpemba_dissipation.gksl_hairpin_trap_after,
+    )?;
+    mp.set_item(
+        "gksl_hairpin_trace_err",
+        rep.mpemba_dissipation.gksl_hairpin_trace_err,
+    )?;
+    mp.set_item(
+        "gksl_mpemba_crossover",
+        rep.mpemba_dissipation.gksl_mpemba_crossover,
+    )?;
+    mp.set_item(
+        "closed_loop_q_over_kbtln2",
+        rep.mpemba_dissipation.closed_loop_q_over_kbtln2,
+    )?;
+
+    let d = PyDict::new(py);
+    d.set_item("linear_drag_rows", lin_list)?;
+    d.set_item("quadratic_drag_rows", quad_list)?;
+    d.set_item("poiseuille_rows", pois_list)?;
+    d.set_item("conformal_yoshida", cy)?;
+    d.set_item("gddf_turner17", gt)?;
+    d.set_item("mpemba_dissipation", mp)?;
+    d.set_item("all_checks_passed", rep.all_checks_passed)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_multipartite_entanglement_and_entropy_siphoning<'py>(
     py: Python<'py>,
     temp_k: f64,
@@ -4078,6 +4311,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<navier_stokes::CompressibleNskDualSchubertSolver1D>()?;
     m.add_function(wrap_pyfunction!(
         py_benchmark_sato_kp2_akns_navier_stokes_yoshida,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_benchmark_dissipative_symplectic_systems,
         m
     )?)?;
     Ok(())
