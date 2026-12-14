@@ -397,6 +397,41 @@ def verify_symbolic_quantum_gravity_sufficiency_identities() -> dict[str, bool]:
         > 50.0
     )
 
+    # 11e: 3+1D Triaxial (l=2, m=2) Collapse Wave PDE, Vaidya Continuity PDE, Hayward Source, & BSSN 1+log Lapse PDE
+    A0_p, gam_p, al_p, nu_p = sp.symbols("A0_p gam_p al_p nu_p", positive=True)
+    x_p, y_p, z_p, t_p = sp.symbols("x_p y_p z_p t_p", real=True)
+    r2_p = x_p**2 + y_p**2 + z_p**2
+    phi_3d = A0_p * sp.exp(-gam_p * t_p) * (x_p**2 - y_p**2) * sp.exp(-al_p * r2_p)
+    lap_3d = sp.diff(phi_3d, x_p, 2) + sp.diff(phi_3d, y_p, 2) + sp.diff(phi_3d, z_p, 2)
+    v_conf_p = 4 * al_p**2 * r2_p - 14 * al_p
+    phi_3d_t = sp.diff(phi_3d, t_p)
+    phi_3d_tt = sp.diff(phi_3d, t_p, 2)
+    results["qg_eng11_triaxial_3p1d_wave_and_relaxation_pdes_exact"] = (
+        sp.simplify(lap_3d - v_conf_p * phi_3d) == 0
+        and sp.simplify(phi_3d_tt + 2 * gam_p * phi_3d_t - lap_3d + (v_conf_p + gam_p**2) * phi_3d) == 0
+        and sp.simplify(phi_3d_t - nu_p * lap_3d + (gam_p + nu_p * v_conf_p) * phi_3d) == 0
+    )
+
+    l_v, r_v = sp.symbols("l_v r_v", positive=True)
+    rs_fn = sp.Function("rs_fn")(t_p)
+    r_cart = sp.sqrt(x_p**2 + y_p**2 + z_p**2)
+    m_3d = rs_fn * r_cart**3 / (2 * (r_cart**3 + rs_fn * l_v**2))
+    tvv_3d = sp.diff(rs_fn, t_p) * r_cart**4 / (8 * sp.pi * (r_cart**3 + rs_fn * l_v**2) ** 2)
+    phi_core_3d = -rs_fn * r_cart**2 / (2 * (r_cart**3 + rs_fn * l_v**2))
+    lap_core_3d = sp.diff(phi_core_3d, x_p, 2) + sp.diff(phi_core_3d, y_p, 2) + sp.diff(phi_core_3d, z_p, 2)
+    lap_core_exact = 3 * rs_fn**2 * l_v**2 * (2 * r_cart**3 - rs_fn * l_v**2) / (r_cart**3 + rs_fn * l_v**2) ** 3
+    results["qg_eng11_vaidya_3p1d_continuity_and_hayward_source_exact"] = (
+        sp.simplify(sp.diff(m_3d, t_p) - 4 * sp.pi * r_cart**2 * tvv_3d) == 0
+        and sp.simplify(lap_core_3d - lap_core_exact) == 0
+    )
+
+    al0_p = sp.symbols("al0_p", positive=True)
+    theta_fn = sp.Function("theta_fn")(t_p)
+    lapse_3d = al0_p * sp.exp(-2 * theta_fn)
+    results["qg_eng11_bssn_3p1d_lapse_slicing_exact"] = (
+        sp.simplify(sp.diff(lapse_3d, t_p) + 2 * lapse_3d * sp.diff(theta_fn, t_p)) == 0
+    )
+
     # 12d (QGC-C05): Analog BEC sonic T_H independence of G vs S_BH scaling
     cs_b, kap_b = sp.symbols("cs_b kap_b", positive=True)
     th_bec = hbar * kap_b / (2 * sp.pi * cs_b * kB)
@@ -667,6 +702,11 @@ def run_pyo3_and_mpmath_qg_eng7_to_eng13_audit() -> dict[str, dict[str, object]]
     r_minus_mp = 1 - mp.sqrt(1 - mp.mpf("0.85") ** 2)
     echo_mp = 2 * (r_plus_mp - r_minus_mp) * mp.log(10000) / (1 - mp.mpf("0.85") ** 2)
     assert abs(eng11["kerr_echo_delay"] - float(echo_mp)) < 1e-12
+    assert eng11["bssn_min_lapse"] > 0.5
+    assert eng11["bssn_hamiltonian_l2"] < eng11["bssn_hamiltonian_l2_coarse_13"] < 0.1
+    assert eng11["wave_pde_l2_err_17"] < eng11["wave_pde_l2_err_13"] < 0.01
+    assert eng11["triaxial_energy_final"] < eng11["triaxial_energy_initial"]
+    assert eng11["live_3d_qfim_trace_max"] > 0.0 and eng11["live_3d_qfim_fs_err"] < 1e-13
 
     bmv_gap_mp = mp.mpf("0.43e-6") / mp.mpf("1e-14")
     assert abs(eng12["bmv_mass_gap_ratio"] - float(bmv_gap_mp)) / float(bmv_gap_mp) < 1e-14

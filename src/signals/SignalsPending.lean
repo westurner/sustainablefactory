@@ -2984,6 +2984,50 @@ lemma pending_model17a_of_unconditional_hardy_protocol
     (Model17PromotionCertificateBundle.ofModel17aCovariantAndUnconditionalHardy
       c1 mElectron hm twistor c3 c4 c5 v w hp23 t1 t2 t3)
 
+@[blueprint "lem:signals-pending-nonsingular-collapse-unconditional-3p1d-pde"
+  (title := "Unconditional 3+1D Collapse PDE NonsingularDynamicCollapseCertificate (QG-ENG-11e)")
+  (statement := /-- For any positive core scales $(r, r_S, \ell_{\mathrm{core}})$,
+    \texttt{NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde} constructs
+    a verified 3+1D Vaidya--Hayward + triaxial ($\ell=2,m=2$) damped wave + BSSN
+    $1+\log$ lapse evolution + $\kappa_- = 0$ bounded-mass + $\mathcal{Q}_4$ Kähler
+    nodal-free collapse certificate with zero axioms. -/)
+  (proof := /-- Apply \texttt{NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde}. -/)
+  (latexEnv := "lemma")]
+lemma pending_nonsingular_collapse_unconditional_3p1d_pde
+    (r rS lCore : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hlCore : 0 < lCore) :
+    Nonempty NonsingularDynamicCollapseCertificate :=
+  ⟨NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde r rS lCore hr hrS hlCore⟩
+
+@[blueprint "lem:signals-pending-model17-of-unconditional-hardy-and-collapse"
+  (title := "Model 17a Promotion Protocol With Unconditional Hardy Lidskii and 3+1D Collapse PDE (QG-ENG-13b)")
+  (statement := /-- Constructing \texttt{Model17PromotionCertificateBundle.ofModel17aCovariantUnconditionalHardyAndCollapse}
+    automatically supplies \texttt{c2} from \texttt{twistor.covariant17a},
+    \texttt{lidskii} from Hardy $H_+$, and \texttt{c4} from \texttt{unconditional3p1dTriaxialPde},
+    promoting Model \texttt{17a} to $10/10$, $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_of_unconditional_hardy_and_collapse_protocol
+    (c1 : GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Model17TwistorGovernanceGate)
+    (c3 : MicroscopicBHMicrostatesPageCertificate)
+    (c5 : BmvEntanglementAndActivePhotonCertificate)
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (BackgroundIndependentTwistorCertificate.ofModel17aCovariant mElectron hm twistor.covariant17a)
+      c3
+      (NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde
+        1 10 1 (by norm_num) (by norm_num) (by norm_num))
+      c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  pending_model17a_promotion_protocol
+    (Model17PromotionCertificateBundle.ofModel17aCovariantUnconditionalHardyAndCollapse
+      c1 mElectron hm twistor c3 c5 v w hp23 t1 t2 t3)
+
 /-! ## Blueprint Dependency Graph: Quantum Tautochrone Soliton Bus -/
 
 section MetaplecticTautochroneBlueprint

@@ -2398,21 +2398,23 @@ fn py_audit_qg_eng10_sato_kpoint_otoc_untuned_qes<'py>(
 fn py_audit_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim<'py>(
     py: Python<'py>,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let (
-        bssn_kret_max,
-        bssn_hamiltonian_l2,
-        aretakis_d3_decay_ratio,
-        kerr_echo_delay,
-        min_kahler_denom,
-        min_qfim_cushion,
-    ) = quantum_gravity::evaluate_qg_eng11_3p1d_bssn_aretakis_kerr_echo_qfim_audit();
+    let e11 = quantum_gravity::evaluate_qg_eng11_3p1d_pde_evolution_audit();
     let d = PyDict::new(py);
-    d.set_item("bssn_kret_max", bssn_kret_max)?;
-    d.set_item("bssn_hamiltonian_l2", bssn_hamiltonian_l2)?;
-    d.set_item("aretakis_d3_decay_ratio", aretakis_d3_decay_ratio)?;
-    d.set_item("kerr_echo_delay", kerr_echo_delay)?;
-    d.set_item("min_kahler_denom", min_kahler_denom)?;
-    d.set_item("min_qfim_cushion", min_qfim_cushion)?;
+    d.set_item("bssn_kret_max", e11.bssn_kret_max)?;
+    d.set_item("bssn_min_lapse", e11.bssn_min_lapse)?;
+    d.set_item("bssn_hamiltonian_l2", e11.bssn_hamiltonian_l2)?;
+    d.set_item("bssn_hamiltonian_l2_coarse_13", e11.bssn_hamiltonian_l2_coarse_13)?;
+    d.set_item("wave_pde_l2_err_13", e11.wave_pde_l2_err_13)?;
+    d.set_item("wave_pde_l2_err_17", e11.wave_pde_l2_err_17)?;
+    d.set_item("triaxial_energy_initial", e11.triaxial_energy_initial)?;
+    d.set_item("triaxial_energy_final", e11.triaxial_energy_final)?;
+    d.set_item("madelung_bohm_origin", e11.madelung_bohm_origin)?;
+    d.set_item("live_3d_qfim_trace_max", e11.live_3d_qfim_trace_max)?;
+    d.set_item("live_3d_qfim_fs_err", e11.live_3d_qfim_fs_err)?;
+    d.set_item("aretakis_d3_decay_ratio", e11.aretakis_d3_decay_ratio)?;
+    d.set_item("kerr_echo_delay", e11.kerr_echo_delay)?;
+    d.set_item("min_kahler_denom", e11.min_kahler_denom)?;
+    d.set_item("min_qfim_cushion", e11.min_qfim_cushion)?;
     Ok(d)
 }
 

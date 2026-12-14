@@ -7993,6 +7993,32 @@ example
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1,
     h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
 
+example (r rS lCore : ℝ) (hr : 0 < r) (hrS : 0 < rS) (hlCore : 0 < lCore) :
+    Nonempty Signals.Pending.NonsingularDynamicCollapseCertificate :=
+  SignalsPending.pending_nonsingular_collapse_unconditional_3p1d_pde r rS lCore hr hrS hlCore
+
+example
+    {H2 H4 : Type}
+    [NormedAddCommGroup H2] [InnerProductSpace ℂ H2] [CompleteSpace H2]
+    [NormedAddCommGroup H4] [InnerProductSpace ℂ H4] [CompleteSpace H4]
+    (u : Signals.Pending.MasterUnifiedPendingClosure H2 H4) (tCrit : ℝ)
+    (c1 : Signals.Pending.GoroffSagnottiAllLoopUVCertificate)
+    (mElectron : ℝ) (hm : 0 < mElectron)
+    (twistor : Signals.Pending.Model17TwistorGovernanceGate)
+    (c3 : Signals.Pending.MicroscopicBHMicrostatesPageCertificate)
+    (c5 : Signals.Pending.BmvEntanglementAndActivePhotonCertificate) :
+    (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates c1
+      (Signals.Pending.BackgroundIndependentTwistorCertificate.ofModel17aCovariant
+        mElectron hm twistor.covariant17a)
+      c3
+      (Signals.Pending.NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde
+        1 10 1 (by norm_num) (by norm_num) (by norm_num))
+      c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 := by
+  have h := u.all_seven_plus_qg_solved_of_unconditional_hardy_and_collapse
+    tCrit c1 mElectron hm twistor c3 c5
+  exact ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.1⟩
+
 example (b : Signals.Pending.OpticalTimeReflectionPTCPendingBoundary) :
     b.modulatorPulseDurationSec < b.probeOpticalCycleSec ∧
       b.emAmplifiedEnergyJoules ≤ b.modulatorPumpEnergyJoules ∧

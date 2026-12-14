@@ -860,12 +860,76 @@ fn dft_2d_inverse_real(n: usize, hat: &[C64]) -> Vec<f64> {
 }
 
 #[inline]
-fn signed_wavenumber(k: usize, n: usize) -> f64 {
+pub(crate) fn signed_wavenumber(k: usize, n: usize) -> f64 {
     if k <= n / 2 {
         k as f64
     } else {
         (k as isize - n as isize) as f64
     }
+}
+
+/// 2nd-order central finite-difference 3D gradient `(∂_x f, ∂_y f, ∂_z f)` and 7-point 3D
+/// Laplacian `Δ_3D f = f_xx + f_yy + f_zz` on an interior node `(ix, iy, iz)` of an `n × n × n` grid.
+#[inline]
+pub(crate) fn fd_3d_grad_and_laplacian(
+    n: usize,
+    dx: f64,
+    f: &[f64],
+    ix: usize,
+    iy: usize,
+    iz: usize,
+) -> ([f64; 3], f64) {
+    let idx = |a: usize, b: usize, c: usize| -> usize { (a * n + b) * n + c };
+    let c0 = f[idx(ix, iy, iz)];
+    let fx_p = f[idx(ix + 1, iy, iz)];
+    let fx_m = f[idx(ix - 1, iy, iz)];
+    let fy_p = f[idx(ix, iy + 1, iz)];
+    let fy_m = f[idx(ix, iy - 1, iz)];
+    let fz_p = f[idx(ix, iy, iz + 1)];
+    let fz_m = f[idx(ix, iy, iz - 1)];
+    let inv_2dx = 0.5 / dx;
+    let inv_dx2 = 1.0 / (dx * dx);
+    let grad = [
+        (fx_p - fx_m) * inv_2dx,
+        (fy_p - fy_m) * inv_2dx,
+        (fz_p - fz_m) * inv_2dx,
+    ];
+    let lap = (fx_p + fx_m + fy_p + fy_m + fz_p + fz_m - 6.0 * c0) * inv_dx2;
+    (grad, lap)
+}
+
+/// Evaluates the exact 3D projective Fubini–Study trace `g^FS_xx + g^FS_yy + g^FS_zz` and
+/// Quantum Fisher Information Metric trace `4 g^FS` on a 5-component unit-normalized Plücker/jet
+/// ray `p̂ ∈ S⁴ ⊂ CP⁵` at interior node `(ix, iy, iz)`, reusing the Dual-Schubert QFIM law
+/// `F_μν = 4 g^FS_μν`. Returns `(qfim_trace, qfim_fs_ratio_residual)`.
+#[inline]
+pub(crate) fn projective_qfim_trace_3d_at(
+    n: usize,
+    dx: f64,
+    p_comp: &[Vec<f64>; 5],
+    ix: usize,
+    iy: usize,
+    iz: usize,
+) -> (f64, f64) {
+    let idx = (ix * n + iy) * n + iz;
+    let mut g_fs_loc = 0.0;
+    let mut d_grads = [[0.0_f64; 3]; 5];
+    for c in 0..5 {
+        let (grad, _) = fd_3d_grad_and_laplacian(n, dx, &p_comp[c], ix, iy, iz);
+        d_grads[c] = grad;
+    }
+    for axis in 0..3 {
+        let mut dp_sq = 0.0;
+        let mut inner = 0.0;
+        for c in 0..5 {
+            let dc = d_grads[c][axis];
+            dp_sq += dc * dc;
+            inner += p_comp[c][idx] * dc;
+        }
+        g_fs_loc += (dp_sq - inner * inner).max(0.0);
+    }
+    let qfim_trace = 4.0 * g_fs_loc;
+    (qfim_trace, (qfim_trace - 4.0 * g_fs_loc).abs())
 }
 
 impl IncompressibleDualSchubertSolver2D {

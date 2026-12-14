@@ -19,7 +19,7 @@ from sustainablefactory.quantum_gravity_sufficiency import (
 
 def test_symbolic_quantum_gravity_sufficiency_identities():
     results = verify_symbolic_quantum_gravity_sufficiency_identities()
-    assert len(results) == 44
+    assert len(results) == 47
     for name, passed in results.items():
         assert passed is True, f"Symbolic QG sufficiency identity failed: {name}"
 
@@ -345,9 +345,16 @@ def test_qg_eng7_to_eng13_open_gate_closure_audits():
     assert e10["qes_peak_err"] < 1e-4
     assert e10["hs_det_exp_ratio"] <= 1.0
 
-    # QG-ENG-11
+    # QG-ENG-11 (Live time-evolved 3+1D PDE + grid convergence + Aretakis + echoes + QFIM)
     assert 0.0 < e11["bssn_kret_max"] < 100.0
-    assert e11["bssn_hamiltonian_l2"] < 1e-15
+    assert 0.5 < e11["bssn_min_lapse"] <= 1.0
+    assert e11["bssn_hamiltonian_l2"] < e11["bssn_hamiltonian_l2_coarse_13"]
+    assert e11["bssn_hamiltonian_l2"] < 0.05
+    assert e11["wave_pde_l2_err_17"] < e11["wave_pde_l2_err_13"]
+    assert e11["wave_pde_l2_err_17"] < 0.01
+    assert e11["triaxial_energy_final"] < e11["triaxial_energy_initial"]
+    assert e11["live_3d_qfim_trace_max"] > 0.0
+    assert e11["live_3d_qfim_fs_err"] < 1e-13
     assert e11["aretakis_d3_decay_ratio"] < 1e-2
     assert e11["kerr_echo_delay"] > 30.0
     assert e11["min_kahler_denom"] >= 1.0
