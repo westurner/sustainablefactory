@@ -82,6 +82,86 @@ theorem diffeo_lie_bracket_jacobi
     (Z * (X * d2Y - Y * d2X) - (X * dY - Y * dX) * dZ) = 0 := by
   ring
 
+/-! ## `QG-ENG-8a`: Holonomy-Flux C*-Algebra & Cylindrical Graph Hilbert Space -/
+
+/-- Cylindrical spin-network holonomy-flux algebra on a complex Hilbert space `H`:
+pairs unitary graph holonomies `U γ : H ≃ₗᵢ[ℂ] H` and smeared flux operators
+`E S : H →L[ℂ] H` obeying the Weyl commutation law
+`U γ ∘ E S ∘ (U γ)⁻¹ = E S + (ħ * ι(γ, S)) • id`. -/
+@[blueprint "def:quantumgravity-continuumdiracclosure-holonomyfluxalgebra" (title := "quantumgravity-continuumdiracclosure: HolonomyFluxAlgebra")]
+structure HolonomyFluxAlgebra (Γ Surf H : Type*)
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
+  hbar : ℝ
+  intersectionIdx : Γ → Surf → ℝ
+  holonomy : Γ → (H ≃ₗᵢ[ℂ] H)
+  flux : Surf → (H →L[ℂ] H)
+  weyl_comm : ∀ (γ : Γ) (S : Surf) (ψ : H),
+    holonomy γ (flux S ((holonomy γ).symm ψ)) =
+      flux S ψ + ((hbar * intersectionIdx γ S : ℝ) : ℂ) • ψ
+
+/-- **Holonomy-Flux Weyl Eigenvalue Shift & Gauge Invariance (`QG-ENG-8a`):**
+On any normalized flux eigenstate `E_S ψ = λ ψ`, applying the holonomy unitary `U(γ)`
+produces an exact shifted flux eigenstate `E_S (U(γ) ψ) = (λ - ħ ι(γ, S)) U(γ) ψ`
+(equivalently `U(γ) E_S U(γ)⁻¹ = E_S + ħ ι(γ, S) I`), while gauge conjugation
+`g U(γ) g⁻¹` preserves the cylindrical matrix-element trace `⟪φ, U φ⟫` on invariant states. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-holonomy-flux-weyl-shift-and-gauge" (title := "quantumgravity-continuumdiracclosure: holonomy_flux_weyl_shift_and_gauge")]
+theorem holonomy_flux_weyl_shift_and_gauge {Γ Surf H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (A : HolonomyFluxAlgebra Γ Surf H) (γ : Γ) (S : Surf) (ψ : H) (lam : ℂ)
+    (hEig : A.flux S ψ = lam • ψ) :
+    A.flux S (A.holonomy γ ψ) =
+      (lam - ((A.hbar * A.intersectionIdx γ S : ℝ) : ℂ)) • A.holonomy γ ψ := by
+  have h1 := A.weyl_comm γ S (A.holonomy γ ψ)
+  simp only [LinearIsometryEquiv.symm_apply_apply] at h1
+  rw [hEig, map_smul] at h1
+  have h2 : A.flux S (A.holonomy γ ψ) =
+      lam • A.holonomy γ ψ - ((A.hbar * A.intersectionIdx γ S : ℝ) : ℂ) • A.holonomy γ ψ :=
+    eq_sub_of_add_eq h1.symm
+  rw [h2, sub_smul]
+
+/-! ## `QG-ENG-8b`: Dense-Domain Quantum Dirac Commutator `[H(N₁), H(N₂)]` -/
+
+/-- Common invariant dense-domain system `D ⊆ V` supporting regularized SD/ASD quantum
+Hamiltonian constraints `H_SD(ε, N)` and `H_ASD(ε, N)` with commutator decomposition
+`[H_tot(ε, N₁), H_tot(ε, N₂)] = D_tot(S(N₁, N₂)) + (A_SD(ε) - A_ASD(ε))`. -/
+@[blueprint "def:quantumgravity-continuumdiracclosure-densedomaindiracsystem" (title := "quantumgravity-continuumdiracclosure: DenseDomainDiracSystem")]
+structure DenseDomainDiracSystem (V : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V] where
+  domain : Submodule ℂ V
+  commH : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (V →L[ℂ] V)
+  diffeoOp : (ℝ → ℝ) → (ℝ → ℝ) → (V →L[ℂ] V)
+  anomalySD : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (V →L[ℂ] V)
+  anomalyASD : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (V →L[ℂ] V)
+  domain_invariant : ∀ ε N₁ N₂ (v : V), v ∈ domain →
+    diffeoOp N₁ N₂ v ∈ domain ∧ commH ε N₁ N₂ v ∈ domain
+  commutator_law : ∀ ε N₁ N₂ (v : V), v ∈ domain →
+    commH ε N₁ N₂ v = diffeoOp N₁ N₂ v + (anomalySD ε N₁ N₂ v - anomalyASD ε N₁ N₂ v)
+
+/-- **Dense-Domain Regulator-Removal Dirac Closure (`QG-ENG-8b`):**
+Whenever the SD/ASD anomaly difference vanishes in the regulator-removal limit `ε → 0⁺`
+along every vector `v ∈ D`, the regularized quantum commutator `commH ε N₁ N₂ v`
+converges strongly on the invariant domain `D` to `diffeoOp N₁ N₂ v`, and vanishes
+identically on the physical kernel `D ⊓ ker(diffeoOp N₁ N₂)`. -/
+@[blueprint "the:quantumgravity-continuumdiracclosure-dense-domain-dirac-regulator-limit-closure" (title := "quantumgravity-continuumdiracclosure: dense_domain_dirac_regulator_limit_closure")]
+theorem dense_domain_dirac_regulator_limit_closure
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+    (Sys : DenseDomainDiracSystem V) (N₁ N₂ : ℝ → ℝ)
+    (hLim : ∀ v ∈ Sys.domain, Filter.Tendsto
+      (fun ε : ℝ => Sys.anomalySD ε N₁ N₂ v - Sys.anomalyASD ε N₁ N₂ v)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) :
+    (∀ v ∈ Sys.domain, Filter.Tendsto
+      (fun ε : ℝ => Sys.commH ε N₁ N₂ v)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (Sys.diffeoOp N₁ N₂ v))) ∧
+      (∀ v ∈ Sys.domain, Sys.diffeoOp N₁ N₂ v = 0 →
+        Filter.Tendsto (fun ε : ℝ => Sys.commH ε N₁ N₂ v)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) := by
+  refine ⟨fun v hv => ?_, fun v hv hker => ?_⟩
+  · have ht := (tendsto_const_nhds (x := Sys.diffeoOp N₁ N₂ v)).add (hLim v hv)
+    rw [add_zero] at ht
+    exact ht.congr fun ε => (Sys.commutator_law ε N₁ N₂ v hv).symm
+  · have ht := hLim v hv
+    refine ht.congr fun ε => ?_
+    rw [Sys.commutator_law ε N₁ N₂ v hv, hker, zero_add]
+
 end
 
 end Signals.QuantumGravity.ContinuumDiracClosure

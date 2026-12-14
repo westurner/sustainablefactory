@@ -21,6 +21,7 @@ import Signals.SatoGrassmannian.WeilGaussianL1
 import Signals.SatoGrassmannian.RiemannSpectralBridge
 import Signals.SatoGrassmannian.SchurPolarTraceBound
 import Signals.SatoGrassmannian.TraceClassFredholmDet
+import Signals.SatoGrassmannian.TraceIdealInstance
 import Signals.SatoGrassmannian.LidskiiInstanceBridge
 import Signals.SatoGrassmannian.MultiPointSuperposition
 import Signals.SatoGrassmannian.AlpogeRHBridge

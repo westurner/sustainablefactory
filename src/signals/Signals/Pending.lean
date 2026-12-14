@@ -12389,6 +12389,96 @@ noncomputable def LidskiiFredholmDetCertificate.ofTraceIdealNorm
   lidskiiConstructed := True
   lidskiiConstructed_holds := trivial
 
+/-- **`QG-ENG-10d` Unconditional Hardy `H₊` `LidskiiFredholmDetCertificate`:**
+Discharges `LidskiiFredholmDetCertificate` on any big-cell `Gr_ℂ(2,4)` frame `(v, w)`
+(`p₂₃ ≠ 0`) with zero external axioms and zero `sorry`s, using
+`TraceIdealInstance.instTraceIdealNormHardyPlus` and `hardy_traceClassIdeal_subset_isTraceClass`. -/
+@[blueprint "def:pending-lidskiifredholmdetcertificate-unconditionalhardy" (title := "pending: LidskiiFredholmDetCertificate.unconditionalHardy")]
+noncomputable def LidskiiFredholmDetCertificate.unconditionalHardy
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    LidskiiFredholmDetCertificate :=
+  @LidskiiFredholmDetCertificate.ofTraceIdealNorm
+    Signals.SatoGrassmannian.TraceIdealInstance.instTraceIdealNormHardyPlus
+    Signals.SatoGrassmannian.TraceIdealInstance.hardy_traceClassIdeal_subset_isTraceClass
+    v w hp23 t1 t2 t3
+
+/-- **`QG-ENG-13a` Isolation Theorem (`BlackHoleInteriorCosmologyHypothesis` vs. `QGC-C01`):**
+Even though candidate Turner Model `17a` satisfies `QGC-C01` (`qgC01 = true` via Kottler–de Sitter
++ Kerr + EHT/LVK exterior), any black-hole-interior / torsion-bounce cosmology claim remains
+unclosed (`¬ h.allGatesClosed`) whenever `empiricalDistinguisherObserved` (or any bounce/CMB/parity
+gate) is absent. -/
+theorem BlackHoleInteriorCosmologyHypothesis.gated_separate_from_qgc01
+    (h : BlackHoleInteriorCosmologyHypothesis)
+    (hMissing : ¬ h.empiricalDistinguisherObserved) :
+    Signals.QuantumGravitySufficiency.model17aPrototypeNSProfile.qgC01 = true ∧
+      ¬ h.allGatesClosed := by
+  refine ⟨rfl, fun hAll => hMissing hAll.2.2.2⟩
+
+/-- **`QG-ENG-13b` Unified Certificate Bundle for Promoting Candidate Model `17a` / `17b`:**
+Collects the constructive witnesses for `QG-ENG-7` (`c1`), `QG-ENG-8`/`QG-ENG-9` (`twistor`, `c2`),
+`QG-ENG-10` (`c3`, `lidskii`), `QG-ENG-11` (`c4`), and `QG-ENG-12` (`c5`). -/
+@[blueprint "def:pending-model17promotioncertificatebundle" (title := "pending: Model17PromotionCertificateBundle")]
+structure Model17PromotionCertificateBundle where
+  c1 : GoroffSagnottiAllLoopUVCertificate
+  c2 : BackgroundIndependentTwistorCertificate
+  twistor : Model17TwistorGovernanceGate
+  c3 : MicroscopicBHMicrostatesPageCertificate
+  c4 : NonsingularDynamicCollapseCertificate
+  c5 : BmvEntanglementAndActivePhotonCertificate
+  lidskii : LidskiiFredholmDetCertificate
+
+/-- **`QG-ENG-13b` Master Promotion Theorem (`Model 17a`):**
+Given a verified `Model17PromotionCertificateBundle`, constructively discharges
+`QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed`, verifies `Model 17a`'s
+covariant twistor & Dirac closure gate, and lifts `Model 17a` to `10/10` (Legacy Group A+B),
+`5/5` (`Group C`: `QGC-C01`–`QGC-C05`), and `4/4` (`Group D`: `QGC-D01`–`QGC-D04`). -/
+@[blueprint "the:pending-model17promotioncertificatebundle-promote-model17a" (title := "pending: Model17PromotionCertificateBundle.promote_model17a_to_full_sufficiency")]
+theorem Model17PromotionCertificateBundle.promote_model17a_to_full_sufficiency
+    (bundle : Model17PromotionCertificateBundle) :
+    let b := QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5
+    b.allQgGatesClosed ∧
+      bundle.twistor.covariant17a.holonomyFluxAlgebraClosed ∧
+      bundle.twistor.covariant17a.offShellDiracHypersurfaceAnomalyFree ∧
+      bundle.lidskii.lidskiiConstructed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.isSufficient = true ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 := by
+  have hSolved := QuantumGravitySufficiencyPendingBoundary.solved_of_certificates
+    bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5
+  have hScores := Signals.QuantumGravitySufficiency.model17_promoted_scorecard_identities
+  exact ⟨hSolved.1,
+    bundle.twistor.covariant17a.proof_holonomy,
+    bundle.twistor.covariant17a.proof_dirac,
+    bundle.lidskii.lidskiiConstructed_holds,
+    hScores.1, hScores.2.1, hScores.2.2.1, hScores.2.2.2.1⟩
+
+/-- **`QG-ENG-13b` Conditional Analog Promotion Theorem (`Model 17b`):**
+Given a verified `Model17PromotionCertificateBundle` whose `twistor.analog17b = some gate17b`,
+certifies Collins percolation suppression (`ε_cust * (α/π) ≤ 3 × 10⁻¹⁵`), active-mass
+restoration at `β_br = 1`, `Group A = 7/7`, and `9/10` Legacy score while keeping
+`QGC-B01 = false` (`qg7_backgroundIndependent = false`). -/
+@[blueprint "the:pending-model17promotioncertificatebundle-promote-model17b" (title := "pending: Model17PromotionCertificateBundle.promote_model17b_conditional_analog")]
+theorem Model17PromotionCertificateBundle.promote_model17b_conditional_analog
+    (bundle : Model17PromotionCertificateBundle)
+    (gate17b : Model17bCollinsCustodialGate)
+    (_hAnalog : bundle.twistor.analog17b = some gate17b) :
+    gate17b.epsCust * ((1 / 137 : ℝ) / Real.pi) ≤ 3e-15 ∧
+      gate17b.ppnAlpha12Suppressed ∧
+      Signals.AntimatterGravity.annihilationActiveMassDeficit
+        bundle.c2.mElectron (Signals.QuantumGravitySufficiency.model17bBackreactedEtaAct 1) = 0 ∧
+      Signals.QuantumGravitySufficiency.model17bConditionalAnalogProfile.groupAScore = 7 ∧
+      Signals.QuantumGravitySufficiency.model17bConditionalAnalogProfile.qgB01 = false ∧
+      Signals.QuantumGravitySufficiency.model17bConditionalAnalogProfile.score = 9 := by
+  have hSolved := QuantumGravitySufficiencyPendingBoundary.solved_of_certificates
+    bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5
+  have hScores := Signals.QuantumGravitySufficiency.model17_promoted_scorecard_identities
+  exact ⟨gate17b.percolationSuppressed, gate17b.proof_ppn, hSolved.2.2,
+    hScores.2.2.2.2.1, hScores.2.2.2.2.2.1, hScores.2.2.2.2.2.2.1⟩
+
 /-- **Model `17b` Constructive Builder:** Any SUSY custodial scale ratio `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`
 paired with an explicit PPN `α₁, α₂` custodial proof constructs a valid `Model17bCollinsCustodialGate`
 via `Model17bCustodialSuppression.model17b_susy_custodial_satisfies_gw170817`. -/

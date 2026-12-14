@@ -125,4 +125,32 @@ theorem universal_acoustic_coupling_zero_birefringence (c0 : ℝ) :
   unfold speciesBirefringence
   simp
 
+/-! ## 4. `QG-ENG-9a`: Multi-Loop (2-Loop SM Yukawa/Gauge) RG Stability Audit -/
+
+/-- Two-loop RG-evolved radiative percolation after `nEfolds` with 1-loop anomalous
+dimension `γ₁` and 2-loop SM Yukawa/gauge mixing correction `γ₂`. -/
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-twolooprgpercolation" (title := "quantumgravity-model17bcustodialsuppression: twoLoopRgPercolation")]
+noncomputable def twoLoopRgPercolation (γ₁ γ₂ nEfolds : ℝ) : ℝ :=
+  collinsPercolationShift * Real.exp (-((γ₁ + γ₂) * nEfolds))
+
+/-- **2-Loop Perturbative QED/SM Failure (`QG-ENG-9a`):**
+Even with 2-loop Standard Model mixing `γ₂ ≤ 10⁻⁴` augmenting weak QED running `γ₁ ≤ 2.3 × 10⁻³`,
+the combined exponent `(γ₁ + γ₂) ≤ 2.4 × 10⁻³` still violates GW170817 by `> 10¹¹×`. -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-weak-qed-violates-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_two_loop_weak_qed_violates_gw170817")]
+theorem model17b_two_loop_weak_qed_violates_gw170817
+    {γ₁ γ₂ : ℝ} (h1 : γ₁ ≤ 2.3e-3) (h2 : γ₂ ≤ 1e-4) :
+    (1e11 : ℝ) * gw170817SpeedBound < twoLoopRgPercolation γ₁ γ₂ 51.5 := by
+  unfold twoLoopRgPercolation
+  exact model17b_weak_qed_rg_violates_gw170817 (by linarith)
+
+/-- **2-Loop Emergent-Lorentz Stability (`QG-ENG-9a`):**
+If an emergent Lorentz UV fixed point maintains `0.55 ≤ γ₁ + γ₂` even after 2-loop
+SM Yukawa/gauge mixing `γ₂`, custodial suppression stays below `3 × 10⁻¹⁵`. -/
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-strong-rg-stable" (title := "quantumgravity-model17bcustodialsuppression: model17b_two_loop_strong_rg_stable")]
+theorem model17b_two_loop_strong_rg_stable
+    {γ₁ γ₂ : ℝ} (hSum : 0.55 ≤ γ₁ + γ₂) :
+    twoLoopRgPercolation γ₁ γ₂ 51.5 ≤ gw170817SpeedBound := by
+  unfold twoLoopRgPercolation
+  exact model17b_strong_rg_emergent_lorentz_satisfies_gw170817 hSum
+
 end Signals.QuantumGravity.Model17bCustodialSuppression

@@ -155,6 +155,42 @@ theorem three_coupling_uv_fixed_point_exists
     field_simp [hne]; ring
   · exact div_pos (mul_pos cGSLoop_pos (pow_pos hgS 3)) hIrrel
 
+/-! ## QG-ENG-7a: `N_trunc = 4, 6, 8` Higher-Curvature (`R², C², 𝒲_n`) Extension -/
+
+/-- Higher-curvature coupling beta function `β_{hc}(g_*, g_{hc}) = (d_{hc} + γ_{hc}(g_*)) g_{hc} - c_{hc} g_*²`
+for `R²`, `C²`, and nonlocal form-factor couplings `𝒲_n` at truncation orders `N = 4, 6, 8`. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-betahighercurvature" (title := "quantumgravity-goroffsagnottirg: betaHigherCurvature")]
+def betaHigherCurvature (dEff cSrc g gHc : ℝ) : ℝ :=
+  dEff * gHc - cSrc * g ^ 2
+
+/-- Fixed point `g_{hc}^* = c_{src} g_*² / d_{eff}` for each higher-curvature or nonlocal operator. -/
+@[blueprint "def:quantumgravity-goroffsagnottirg-ghighercurvaturestar" (title := "quantumgravity-goroffsagnottirg: gHigherCurvatureStar")]
+def gHigherCurvatureStar (dEff cSrc g : ℝ) : ℝ :=
+  cSrc * g ^ 2 / dEff
+
+/-- **QG-ENG-7a Higher-Curvature UV Predictivity:**
+For any positive effective scaling dimension `d_{eff} > 0` (`R²`, `C²`, or nonlocal `𝒲_n`),
+`g_{hc}^*` uniquely zeros `betaHigherCurvature`, stays positive for `c_{src} > 0, g_* > 0`,
+and exhibits positive slope `∂β_{hc}/∂g_{hc} = d_{eff} > 0` (UV-irrelevant, no new free parameters). -/
+@[blueprint "the:quantumgravity-goroffsagnottirg-higher-curvature-ladder-uv-predictive" (title := "quantumgravity-goroffsagnottirg: higher_curvature_ladder_uv_predictive")]
+theorem higher_curvature_ladder_uv_predictive
+    {dEff cSrc g : ℝ} (hd : 0 < dEff) (hc : 0 < cSrc) (hg : 0 < g) :
+    let gStarHc := gHigherCurvatureStar dEff cSrc g
+    betaHigherCurvature dEff cSrc g gStarHc = 0 ∧
+      0 < gStarHc ∧
+      ∀ g1 g2 : ℝ, g1 < g2 → betaHigherCurvature dEff cSrc g g1 < betaHigherCurvature dEff cSrc g g2 := by
+  intro gStarHc
+  refine ⟨?_, ?_, ?_⟩
+  · dsimp only [gStarHc]; unfold betaHigherCurvature gHigherCurvatureStar
+    have hd_ne : dEff ≠ 0 := ne_of_gt hd
+    field_simp [hd_ne]
+    ring
+  · dsimp only [gStarHc]; unfold gHigherCurvatureStar
+    exact div_pos (mul_pos hc (sq_pos_of_pos hg)) hd
+  · intro g1 g2 h12
+    unfold betaHigherCurvature
+    nlinarith
+
 end
 
 end Signals.QuantumGravity.GoroffSagnottiRG

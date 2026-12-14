@@ -7934,6 +7934,27 @@ example
     Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
   SignalsPending.pending_lidskii_of_trace_ideal_norm hSub v w hp23 t1 t2 t3
 
+example
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty Signals.Pending.LidskiiFredholmDetCertificate :=
+  SignalsPending.pending_lidskii_unconditional_hardy v w hp23 t1 t2 t3
+
+example (h : Signals.Pending.BlackHoleInteriorCosmologyHypothesis)
+    (hMissing : ¬ h.empiricalDistinguisherObserved) :
+    Signals.QuantumGravitySufficiency.model17aPrototypeNSProfile.qgC01 = true ∧
+      ¬ h.allGatesClosed :=
+  h.gated_separate_from_qgc01 hMissing
+
+example (bundle : Signals.Pending.Model17PromotionCertificateBundle) :
+    (Signals.Pending.QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 :=
+  SignalsPending.pending_model17a_promotion_protocol bundle
+
 example (ppnProp : Prop) (hPpn : ppnProp) :
     Nonempty Signals.Pending.Model17bCollinsCustodialGate :=
   ⟨Signals.Pending.Model17bCollinsCustodialGate.ofSusyScale (r := 1e-6)

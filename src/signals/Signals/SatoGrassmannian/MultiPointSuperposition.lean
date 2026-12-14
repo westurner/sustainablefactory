@@ -216,6 +216,50 @@ theorem fIE_effective_potential_first_two_derivs_zero
   have h := triple_root_first_two_derivs_zero _ rMinus hq1 hq2
   exact ⟨h.1, h.2.1⟩
 
+/-! ## 3. `QG-ENG-10a`: `K`-Point Sato Non-Gaussian Scrambling & 4-Point OTOC Decay -/
+
+/-- Haar/Page-like 4-point Out-of-Time-Order Correlator (`OTOC`) decay envelope
+`F_OTOC(t) = 1 - ε (1 - exp(-λ_L t))` for coherent multi-point Sato scrambling
+with Lyapunov exponent `λ_L > 0` and non-Gaussian scrambling coupling `ε ∈ (0, 1)`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-satootoc" (title := "satograssmannian-multipointsuperposition: satoOtoc")]
+def satoOtoc (eps lamL t : ℝ) : ℝ :=
+  1 - eps * (1 - Real.exp (-(lamL * t)))
+
+/-- Scrambling time `t_* = ln(S) / λ_L` at entropy scale `S > 1`. -/
+@[blueprint "def:satograssmannian-multipointsuperposition-satoscramblingtime" (title := "satograssmannian-multipointsuperposition: satoScramblingTime")]
+def satoScramblingTime (lamL sBH : ℝ) : ℝ :=
+  Real.log sBH / lamL
+
+/-- **`QG-ENG-10a` Multi-Point Sato Non-Gaussian Scrambling & OTOC Theorem (`QGC-C03`):**
+For any `0 < ε < 1`, `λ_L > 0`, and `S > 1`:
+1. `F_OTOC(0) = 1` (unscrambled initial state),
+2. `0 < F_OTOC(t) < 1` for all `t > 0`,
+3. Strict decay `t₁ < t₂ ⇒ F_OTOC(t₂) < F_OTOC(t₁)`,
+4. Exact scrambling-time value `F_OTOC(t_*) = 1 - ε (1 - 1 / S)`. -/
+@[blueprint "the:satograssmannian-multipointsuperposition-sato-otoc-scrambling-decay" (title := "satograssmannian-multipointsuperposition: sato_otoc_scrambling_decay")]
+theorem sato_otoc_scrambling_decay
+    {eps lamL sBH : ℝ} (he0 : 0 < eps) (he1 : eps < 1) (hl : 0 < lamL) (hS : 1 < sBH) :
+    satoOtoc eps lamL 0 = 1 ∧
+      (∀ t : ℝ, 0 < t → 0 < satoOtoc eps lamL t ∧ satoOtoc eps lamL t < 1) ∧
+      (∀ t₁ t₂ : ℝ, t₁ < t₂ → satoOtoc eps lamL t₂ < satoOtoc eps lamL t₁) ∧
+      satoOtoc eps lamL (satoScramblingTime lamL sBH) = 1 - eps * (1 - 1 / sBH) := by
+  refine ⟨by unfold satoOtoc; simp, ?_, ?_, ?_⟩
+  · intro t ht
+    unfold satoOtoc
+    have hexp_lt : Real.exp (-(lamL * t)) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith)
+    have hexp_pos : 0 < Real.exp (-(lamL * t)) := Real.exp_pos _
+    have h1m_pos : 0 < 1 - Real.exp (-(lamL * t)) := by linarith
+    have h1m_lt : 1 - Real.exp (-(lamL * t)) < 1 := by linarith
+    exact ⟨by nlinarith, by nlinarith⟩
+  · intro t₁ t₂ h12
+    unfold satoOtoc
+    have hexp : Real.exp (-(lamL * t₂)) < Real.exp (-(lamL * t₁)) :=
+      Real.exp_lt_exp.mpr (by nlinarith)
+    nlinarith
+  · unfold satoOtoc satoScramblingTime
+    have hmul : lamL * (Real.log sBH / lamL) = Real.log sBH := mul_div_cancel₀ _ hl.ne'
+    rw [hmul, Real.exp_neg, Real.exp_log (by linarith), one_div]
+
 end
 
 end Signals.SatoGrassmannian.MultiPointSuperposition

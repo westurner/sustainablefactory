@@ -94,6 +94,74 @@ theorem bondi_quadrupole_mass_monotone_and_remnant_bounded
   unfold bondiExteriorMass
   exact ⟨by linarith [hMono h12], by linarith [hCap v2]⟩
 
+/-! ## `QG-ENG-11`: 3+1D Regularity, Aretakis Damping, Kerr-Hayward Echoes, & Bohmian Cushion -/
+
+/-- Nonlocal curvature-damped Aretakis transverse transient `|Φ_3(0)| * exp(-γ_nl * v)`
+along the degenerate `κ₋ = 0` inner horizon (`QG-ENG-11b`). -/
+@[blueprint "def:quantumgravity-nonlinearcollapsestability-aretakisnonlocaltransient" (title := "quantumgravity-nonlinearcollapsestability: aretakisNonlocalTransient")]
+def aretakisNonlocalTransient (amp0 gammaNl v : ℝ) : ℝ :=
+  amp0 * Real.exp (-(gammaNl * v))
+
+/-- **`QG-ENG-11b` Nonlocal Exponential Decay of Degenerate-Horizon Transients:**
+For `amp0 ≥ 0, gammaNl > 0`, and `0 ≤ v1 ≤ v2`, the transverse Aretakis transient
+decays monotonically and stays globally bounded by `amp0`. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-aretakis-nonlocal-damping-decays" (title := "quantumgravity-nonlinearcollapsestability: aretakis_nonlocal_damping_decays")]
+theorem aretakis_nonlocal_damping_decays
+    {amp0 gammaNl v1 v2 : ℝ} (ha : 0 ≤ amp0) (hg : 0 < gammaNl) (hv1 : 0 ≤ v1) (h12 : v1 ≤ v2) :
+    0 ≤ aretakisNonlocalTransient amp0 gammaNl v2 ∧
+      aretakisNonlocalTransient amp0 gammaNl v2 ≤ aretakisNonlocalTransient amp0 gammaNl v1 ∧
+      aretakisNonlocalTransient amp0 gammaNl v1 ≤ amp0 := by
+  unfold aretakisNonlocalTransient
+  have hexp_nn : 0 ≤ Real.exp (-(gammaNl * v2)) := Real.exp_nonneg _
+  have hexp_le : Real.exp (-(gammaNl * v2)) ≤ Real.exp (-(gammaNl * v1)) :=
+    Real.exp_le_exp.mpr (by nlinarith)
+  have hexp_le1 : Real.exp (-(gammaNl * v1)) ≤ 1 := by
+    rw [Real.exp_le_one_iff]; nlinarith
+  exact ⟨mul_nonneg ha hexp_nn, mul_le_mul_of_nonneg_left hexp_le ha,
+    by nlinarith⟩
+
+/-- Rotating Kerr–Hayward / Inner-Extremal horizonless core light-ring echo delay (`QG-ENG-11c`):
+`Δt_echo(r₊, r₋, a_*, ε) = 2 (r₊ - r₋) ln(1 / ε) / (1 - a_*²)`. -/
+@[blueprint "def:quantumgravity-nonlinearcollapsestability-kerrhaywardechodelay" (title := "quantumgravity-nonlinearcollapsestability: kerrHaywardEchoDelay")]
+def kerrHaywardEchoDelay (rPlus rMinus aStar eps : ℝ) : ℝ :=
+  2 * (rPlus - rMinus) * Real.log (1 / eps) / (1 - aStar ^ 2)
+
+/-- **`QG-ENG-11c` Rotating Kerr–Hayward Echo Delay Positivity & Compactness Scaling:**
+For `r₋ < r₊`, `0 ≤ a_* < 1`, and `0 < ε₂ ≤ ε₁ < 1`, the echo delay is strictly positive
+and increases monotonically as the core compactness gap `ε → 0⁺`. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-kerr-hayward-echo-delay-pos-and-monotone" (title := "quantumgravity-nonlinearcollapsestability: kerr_hayward_echo_delay_pos_and_monotone")]
+theorem kerr_hayward_echo_delay_pos_and_monotone
+    {rPlus rMinus aStar eps1 eps2 : ℝ}
+    (hr : rMinus < rPlus) (ha0 : 0 ≤ aStar) (ha1 : aStar < 1)
+    (he2 : 0 < eps2) (he12 : eps2 ≤ eps1) (he1 : eps1 < 1) :
+    0 < kerrHaywardEchoDelay rPlus rMinus aStar eps1 ∧
+      kerrHaywardEchoDelay rPlus rMinus aStar eps1 ≤
+        kerrHaywardEchoDelay rPlus rMinus aStar eps2 := by
+  unfold kerrHaywardEchoDelay
+  have ha_sq : 0 < 1 - aStar ^ 2 := by nlinarith
+  have h1e1 : 1 < 1 / eps1 := (one_lt_div (lt_of_lt_of_le he2 he12)).mpr he1
+  have hlog1 : 0 < Real.log (1 / eps1) := Real.log_pos h1e1
+  have hinv_le : 1 / eps1 ≤ 1 / eps2 := one_div_le_one_div_of_le he2 he12
+  have hlog_le : Real.log (1 / eps1) ≤ Real.log (1 / eps2) :=
+    Real.log_le_log (by positivity) hinv_le
+  have hpos : 0 < 2 * (rPlus - rMinus) * Real.log (1 / eps1) / (1 - aStar ^ 2) := by
+    have hr0 : 0 < rPlus - rMinus := sub_pos.mpr hr
+    positivity
+  have hmono : 2 * (rPlus - rMinus) * Real.log (1 / eps1) / (1 - aStar ^ 2) ≤
+      2 * (rPlus - rMinus) * Real.log (1 / eps2) / (1 - aStar ^ 2) := by
+    refine div_le_div_of_nonneg_right ?_ ha_sq.le
+    exact mul_le_mul_of_nonneg_left hlog_le (by linarith)
+  exact ⟨hpos, hmono⟩
+
+/-- **`QG-ENG-11d` Dynamical Bohmian `𝒬₄` Kähler Denominator Lower Bound:**
+Along any 3+1D trajectory `(‖W‖_HS², det W)`, `(1 + ‖W‖_HS² + (det W)²)² ≥ 1 > 0`
+never vanishes, preventing `1/ρ₀²` Bohmian nodal singularities at interference zeros. -/
+@[blueprint "the:quantumgravity-nonlinearcollapsestability-kahler-denom-ge-one" (title := "quantumgravity-nonlinearcollapsestability: kahler_denom_ge_one")]
+theorem kahler_denom_ge_one {wHS detW : ℝ} (hw : 0 ≤ wHS) :
+    1 ≤ (1 + wHS + detW ^ 2) ^ 2 := by
+  have h1 : 1 ≤ 1 + wHS + detW ^ 2 := by linarith [sq_nonneg detW]
+  nlinarith
+
 end
 
 end Signals.QuantumGravity.NonlinearCollapseStability

@@ -120,6 +120,70 @@ theorem continuum_limit_exists_of_quadratic_discretization_bound
     linarith
   exact cauchySeq_tendsto_of_complete hCauchy
 
+/-! ## QG-ENG-7b: OS Sesquilinear Inner Product, Cauchy–Schwarz, & GNS Seminorm -/
+
+/-- Osterwalder–Schrader Euclidean sesquilinear inner product
+`⟨Θ F, G⟩_OS = ∑ α ∈ s, w α * star (F α) * G α`. -/
+@[blueprint "def:quantumgravity-continuumosreflection-osinnerproduct" (title := "quantumgravity-continuumosreflection: osInnerProduct")]
+def osInnerProduct {ι : Type*} (s : Finset ι) (w : ι → ℝ) (F G : ι → ℂ) : ℂ :=
+  ∑ α ∈ s, (w α : ℂ) * star (F α) * G α
+
+/-- Exact diagonal identity `(⟨Θ F, F⟩_OS).re = osReflectionNormSq s w F`. -/
+@[blueprint "the:quantumgravity-continuumosreflection-osinnerproduct-self-eq-normsq" (title := "quantumgravity-continuumosreflection: osInnerProduct_self_eq_normSq")]
+theorem osInnerProduct_self_eq_normSq {ι : Type*} (s : Finset ι) (w : ι → ℝ) (F : ι → ℂ) :
+    (osInnerProduct s w F F).re = osReflectionNormSq s w F := by
+  unfold osInnerProduct osReflectionNormSq
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl fun α _ => ?_
+  have hmul : (w α : ℂ) * star (F α) * F α = (w α : ℂ) * (star (F α) * F α) := by ring
+  rw [hmul]
+  have hns : star (F α) * F α = (Complex.normSq (F α) : ℂ) := by
+    rw [Complex.star_def, Complex.conj_mul', Complex.normSq_eq_norm_sq]
+    push_cast; rfl
+  rw [hns]
+  simp
+
+/-- **OS / GNS Cauchy–Schwarz Inequality (`‖⟨Θ F, G⟩_OS‖² ≤ ⟨Θ F, F⟩_OS · ⟨Θ G, G⟩_OS`):**
+Guarantees that the GNS inner product is well-defined on the quotient Hilbert space `ℰ_+ / 𝒩`. -/
+@[blueprint "the:quantumgravity-continuumosreflection-os-gns-cauchy-schwarz" (title := "quantumgravity-continuumosreflection: os_gns_cauchy_schwarz")]
+theorem os_gns_cauchy_schwarz {ι : Type*} (s : Finset ι) (w : ι → ℝ)
+    (F G : ι → ℂ) (hw : ∀ α ∈ s, 0 ≤ w α) :
+    ‖osInnerProduct s w F G‖ ^ 2 ≤
+      osReflectionNormSq s w F * osReflectionNormSq s w G := by
+  have h1 : ‖osInnerProduct s w F G‖ ≤
+      ∑ α ∈ s, (Real.sqrt (w α) * ‖F α‖) * (Real.sqrt (w α) * ‖G α‖) := by
+    unfold osInnerProduct
+    calc
+      ‖∑ α ∈ s, (w α : ℂ) * star (F α) * G α‖
+          ≤ ∑ α ∈ s, ‖(w α : ℂ) * star (F α) * G α‖ := norm_sum_le s _
+      _ = ∑ α ∈ s, (Real.sqrt (w α) * ‖F α‖) * (Real.sqrt (w α) * ‖G α‖) := by
+            refine Finset.sum_congr rfl fun α hα => ?_
+            rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hw α hα), norm_star]
+            have hsq : Real.sqrt (w α) * Real.sqrt (w α) = w α :=
+              Real.mul_self_sqrt (hw α hα)
+            calc
+              w α * ‖F α‖ * ‖G α‖ = (Real.sqrt (w α) * Real.sqrt (w α)) * ‖F α‖ * ‖G α‖ := by
+                rw [hsq]
+              _ = (Real.sqrt (w α) * ‖F α‖) * (Real.sqrt (w α) * ‖G α‖) := by ring
+  have hSumPos : 0 ≤ ∑ α ∈ s, (Real.sqrt (w α) * ‖F α‖) * (Real.sqrt (w α) * ‖G α‖) :=
+    Finset.sum_nonneg fun α _ => mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+      (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+  have h2 : ‖osInnerProduct s w F G‖ ^ 2 ≤
+      (∑ α ∈ s, (Real.sqrt (w α) * ‖F α‖) * (Real.sqrt (w α) * ‖G α‖)) ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) h1 2
+  have hCS := Finset.sum_mul_sq_le_sq_mul_sq s
+    (fun α => Real.sqrt (w α) * ‖F α‖) (fun α => Real.sqrt (w α) * ‖G α‖)
+  have hF : ∑ α ∈ s, (Real.sqrt (w α) * ‖F α‖) ^ 2 = osReflectionNormSq s w F := by
+    unfold osReflectionNormSq
+    refine Finset.sum_congr rfl fun α hα => ?_
+    rw [mul_pow, Real.sq_sqrt (hw α hα), Complex.normSq_eq_norm_sq]
+  have hG : ∑ α ∈ s, (Real.sqrt (w α) * ‖G α‖) ^ 2 = osReflectionNormSq s w G := by
+    unfold osReflectionNormSq
+    refine Finset.sum_congr rfl fun α hα => ?_
+    rw [mul_pow, Real.sq_sqrt (hw α hα), Complex.normSq_eq_norm_sq]
+  rw [hF, hG] at hCS
+  exact h2.trans hCS
+
 end
 
 end Signals.QuantumGravity.ContinuumOSReflection

@@ -107,6 +107,60 @@ theorem threePointInteracting_u4_at_zero :
   simp
   norm_num
 
+/-! ## `QG-ENG-7c`: Multiscale Continuum Non-Triviality (`U₄^cont ≠ 0`) Under Lebowitz Bounds -/
+
+/-- **Continuum Non-Triviality (`QGC-D03`):**
+If a sequence of lattice/cutoff Ursell cumulants `U4 : ℕ → ℝ` converges to `U4_cont` as
+`a → 0` and stays uniformly bounded away from zero by `-U4_min` (`U4 n ≤ -U4_min < 0` for
+all `n`, e.g., when multiscale coupling stays inside the Lebowitz window `4 exp(-λ_n) ≥ c > 1`),
+then the continuum limit obeys `U4_cont ≤ -U4_min < 0`, ruling out trivial Gaussian collapse. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-continuum-u4-nontrivial-of-uniform-lebowitz-bound" (title := "quantumgravity-nongaussianosmeasure: continuum_u4_nontrivial_of_uniform_lebowitz_bound")]
+theorem continuum_u4_nontrivial_of_uniform_lebowitz_bound
+    (U4 : ℕ → ℝ) (U4_cont U4_min : ℝ)
+    (hMin : 0 < U4_min)
+    (hTend : Filter.Tendsto U4 Filter.atTop (nhds U4_cont))
+    (hBound : ∀ n : ℕ, U4 n ≤ -U4_min) :
+    U4_cont ≤ -U4_min ∧ U4_cont < 0 ∧ U4_cont ≠ 0 := by
+  have hLe : U4_cont ≤ -U4_min :=
+    le_of_tendsto hTend (Filter.Eventually.of_forall hBound)
+  have hNeg : U4_cont < 0 := by linarith
+  exact ⟨hLe, hNeg, ne_of_lt hNeg⟩
+
+/-- Concrete uniform Lebowitz window for the 3-state interacting measure:
+whenever `0 ≤ lam n ≤ lam_max` with `1 < 4 * Real.exp (-lam_max)`, every lattice scale `n`
+satisfies `U₄(lam n) < 0` uniformly below `-(2 exp(-lam_max) (4 exp(-lam_max) - 1) / (1 + 2)^2)`. -/
+@[blueprint "the:quantumgravity-nongaussianosmeasure-threepoint-uniform-lebowitz-window" (title := "quantumgravity-nongaussianosmeasure: threePoint_uniform_lebowitz_window")]
+theorem threePoint_uniform_lebowitz_window
+    {lam lamMax : ℝ} (h0 : 0 ≤ lam) (hle : lam ≤ lamMax)
+    (hWin : 1 < 4 * Real.exp (-lamMax)) :
+    ursellFourPointCumulant (threePointMoment lam) (threePointMoment lam) ≤
+      -(2 * Real.exp (-lamMax) * (4 * Real.exp (-lamMax) - 1) / 9) := by
+  rw [threePointInteracting_u4_formula]
+  have hexp_le1 : Real.exp (-lam) ≤ 1 := by
+    rw [Real.exp_le_one_iff]; linarith
+  have hexp_ge : Real.exp (-lamMax) ≤ Real.exp (-lam) :=
+    Real.exp_le_exp.mpr (by linarith)
+  have heMax_pos : 0 < Real.exp (-lamMax) := Real.exp_pos (-lamMax)
+  have hZ_le3 : threePointZ lam ≤ 3 := by
+    unfold threePointZ; linarith
+  have hZ_pos : 0 < threePointZ lam := threePointZ_pos lam
+  have hZ2_le9 : (threePointZ lam) ^ 2 ≤ 9 := by nlinarith
+  have hnum_ge : 2 * Real.exp (-lamMax) * (4 * Real.exp (-lamMax) - 1) ≤
+      2 * Real.exp (-lam) * (4 * Real.exp (-lam) - 1) := by
+    have h1 : 0 ≤ 4 * Real.exp (-lamMax) - 1 := by linarith
+    have h2 : 4 * Real.exp (-lamMax) - 1 ≤ 4 * Real.exp (-lam) - 1 := by linarith
+    exact mul_le_mul (by linarith) h2 h1 (by positivity)
+  have hpos_div :
+      2 * Real.exp (-lamMax) * (4 * Real.exp (-lamMax) - 1) / 9 ≤
+      2 * Real.exp (-lam) * (4 * Real.exp (-lam) - 1) / (threePointZ lam) ^ 2 := by
+    exact div_le_div₀ (mul_nonneg (by positivity) (by linarith)) hnum_ge (sq_pos_of_pos hZ_pos) hZ2_le9
+  have hneg_eq :
+      2 * Real.exp (-lam) * (1 - 4 * Real.exp (-lam)) / (threePointZ lam) ^ 2 =
+      -(2 * Real.exp (-lam) * (4 * Real.exp (-lam) - 1) / (threePointZ lam) ^ 2) := by
+    ring
+  rw [hneg_eq]
+  linarith
+
 end
 
 end Signals.QuantumGravity.NonGaussianOSMeasure

@@ -125,6 +125,45 @@ theorem asymptotic_safety_relevant_contraction
   rw [abs_mul, abs_of_pos hpow_pos]
   exact mul_lt_of_lt_one_left (abs_pos.mpr hδ) hpow_lt
 
+/-! ## QG-ENG-7a: FRG Truncation Convergence Ladder (`N_trunc = 4, 6, 8`) -/
+
+/-- Effective Wetterich threshold denominator including `R²`, `C²`, and nonlocal `𝒲_n`
+higher-curvature couplings `(gR2, gC2, wNL)` at truncation order `N_trunc ∈ {4, 6, 8}`. -/
+@[blueprint "def:quantumgravity-wetterichfrg-truncationladdereffmass" (title := "quantumgravity-wetterichfrg: truncationLadderEffMass")]
+def truncationLadderEffMass (lam gR2 gC2 wNL : ℝ) : ℝ :=
+  -2 * lam + gR2 + 2 * gC2 + wNL
+
+/-- Geometric truncation-ladder drift contraction `|u_{k+1} - u_k| ≤ r^k * δ₀`:
+for `0 ≤ r < 1` and `0 < δ₀`, successive truncation jumps shrink monotonically and sum
+to a convergent fixed-point shift bounded by `δ₀ / (1 - r)`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-frg-truncation-ladder-converges" (title := "quantumgravity-wetterichfrg: frg_truncation_ladder_converges")]
+theorem frg_truncation_ladder_converges
+    {r delta0 : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (hd0 : 0 < delta0) (n : ℕ) :
+    delta0 * r ^ (n + 1) ≤ delta0 * r ^ n ∧
+      (delta0 * r ^ n < delta0 ∨ n = 0) ∧
+      0 < 1 - r := by
+  have h1mr : 0 < 1 - r := sub_pos.mpr hr1
+  have hrn_nonneg : 0 ≤ r ^ n := pow_nonneg hr0 n
+  have hstep : r ^ (n + 1) ≤ r ^ n := by
+    rw [pow_succ]
+    exact mul_le_of_le_one_right hrn_nonneg (le_of_lt hr1)
+  refine ⟨mul_le_mul_of_nonneg_left hstep (le_of_lt hd0), ?_, h1mr⟩
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact Or.inr rfl
+  · refine Or.inl ?_
+    have hrn_lt : r ^ n < 1 := pow_lt_one₀ hr0 hr1 (Nat.ne_of_gt hn)
+    nlinarith
+
+/-- Higher-curvature (`R², C², 𝒲_n`) truncation-ladder bosonic mode positivity:
+whenever `k² + (-2λ + gR2 + 2 gC2 + wNL) > 0`, the sub-cutoff Litim propagator stays
+pole-free and strictly positive across truncation orders `N = 4, 6, 8`. -/
+@[blueprint "the:quantumgravity-wetterichfrg-frg-truncation-ladder-mode-pos" (title := "quantumgravity-wetterichfrg: frg_truncation_ladder_mode_pos")]
+theorem frg_truncation_ladder_mode_pos
+    {k z lam gR2 gC2 wNL : ℝ} (hk : 0 < k) (hz : z < k ^ 2)
+    (hden : 0 < k ^ 2 + truncationLadderEffMass lam gR2 gC2 wNL) :
+    0 < wetterichModeContribution 1 k z (truncationLadderEffMass lam gR2 gC2 wNL) :=
+  (wetterich_bosonic_mode_exact_and_pos hk hz hden).2
+
 end
 
 end Signals.QuantumGravity.WetterichFRG

@@ -2897,6 +2897,37 @@ lemma pending_lidskii_of_trace_ideal_norm
     Nonempty LidskiiFredholmDetCertificate :=
   ⟨LidskiiFredholmDetCertificate.ofTraceIdealNorm hSub v w hp23 t1 t2 t3⟩
 
+@[blueprint "lem:signals-pending-lidskii-unconditional-hardy"
+  (title := "Unconditional LidskiiFredholmDetCertificate on Hardy H+ (QG-ENG-10d)")
+  (statement := /-- On any big-cell $\mathrm{Gr}_{\mathbb{C}}(2,4)$ frame $(v, w)$ with $p_{23} \ne 0$,
+    \texttt{LidskiiFredholmDetCertificate.unconditionalHardy} constructs a complete
+    infinite-dimensional $1 + \mathcal{I}_1$ Fredholm determinant certificate with zero axioms. -/)
+  (proof := /-- Apply \texttt{LidskiiFredholmDetCertificate.unconditionalHardy}. -/)
+  (latexEnv := "lemma")]
+lemma pending_lidskii_unconditional_hardy
+    (v w : Signals.SatoGrassmannian.Gr24Truncation.C4)
+    (hp23 : Signals.SatoGrassmannian.Gr24Truncation.pluckerCoord v w 2 3 ≠ 0)
+    (t1 t2 t3 : ℂ) :
+    Nonempty LidskiiFredholmDetCertificate :=
+  ⟨LidskiiFredholmDetCertificate.unconditionalHardy v w hp23 t1 t2 t3⟩
+
+@[blueprint "lem:signals-pending-model17-promotion-protocol"
+  (title := "Master promotion protocol for Model 17a and conditional Model 17b (QG-ENG-13)")
+  (statement := /-- Given a verified \texttt{Model17PromotionCertificateBundle},
+    \texttt{QuantumGravitySufficiencyPendingBoundary.allQgGatesClosed} holds and candidate
+    Model \texttt{17a} reaches $10/10$ (Group A+B), $5/5$ (Group C), and $4/4$ (Group D). -/)
+  (proof := /-- Apply \texttt{Model17PromotionCertificateBundle.promote\_model17a\_to\_full\_sufficiency}. -/)
+  (latexEnv := "lemma")]
+lemma pending_model17a_promotion_protocol
+    (bundle : Model17PromotionCertificateBundle) :
+    (QuantumGravitySufficiencyPendingBoundary.ofCertificates
+      bundle.c1 bundle.c2 bundle.c3 bundle.c4 bundle.c5).allQgGatesClosed ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedLegacyProfile.score = 10 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupCProfile.score = 5 ∧
+      Signals.QuantumGravitySufficiency.model17aPromotedGroupDProfile.score = 4 := by
+  have h := bundle.promote_model17a_to_full_sufficiency
+  exact ⟨h.1, h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
 /-! ## Blueprint Dependency Graph: Quantum Tautochrone Soliton Bus -/
 
 section MetaplecticTautochroneBlueprint

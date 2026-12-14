@@ -173,4 +173,114 @@ theorem qes_page_turnover_exact {betaRad : ℝ} (hb : 0 < betaRad) :
   unfold qesGeneralizedEntropy
   rw [hNoIsl, hIsl, min_self]
 
+/-- **QG-ENG-10c: Full Continuous-Time `QES` Page-Curve Unitarity & Monotonicity (`0 ≤ u ≤ 1`):**
+1. Boundary purity: `S_gen(0) = 0` and `S_gen(1) = 0`,
+2. Pre-Page phase (`0 ≤ u ≤ u_Page`): `S_gen(u) = S_no_island(u)` (monotone increasing),
+3. Post-Page phase (`u_Page ≤ u ≤ 1`): `S_gen(u) = S_island(u)` (monotone decreasing),
+4. Global unique peak `S_gen(u) ≤ β_rad / (1 + β_rad)` across all `u ∈ [0, 1]`. -/
+@[blueprint "the:satograssmannian-lidskiiinstancebridge-qes-full-page-curve-monotonicity-and-peak" (title := "satograssmannian-lidskiiinstancebridge: qes_full_page_curve_monotonicity_and_peak")]
+theorem qes_full_page_curve_monotonicity_and_peak {betaRad : ℝ} (hb : 0 < betaRad) :
+    qesGeneralizedEntropy betaRad 0 = 0 ∧
+      qesGeneralizedEntropy betaRad 1 = 0 ∧
+      (∀ u : ℝ, u ≤ qesPageTimeFraction betaRad → u ≤ 1 →
+        qesGeneralizedEntropy betaRad u = qesNoIslandEntropy betaRad u) ∧
+      (∀ u : ℝ, qesPageTimeFraction betaRad ≤ u → u ≤ 1 →
+        qesGeneralizedEntropy betaRad u = qesIslandEntropy u) ∧
+      (∀ u : ℝ, 0 ≤ u → u ≤ 1 →
+        qesGeneralizedEntropy betaRad u ≤ betaRad / (1 + betaRad)) := by
+  have h1mb_pos : 0 < 1 + betaRad := by linarith
+  have hturn := (qes_page_turnover_exact hb).2.2
+  have hNo0 : qesNoIslandEntropy betaRad 0 = 0 := by
+    unfold qesNoIslandEntropy; simp
+  have hIsl0 : qesIslandEntropy 0 = 1 := by
+    unfold qesIslandEntropy; simp
+  have hNo1 : qesNoIslandEntropy betaRad 1 = betaRad := by
+    unfold qesNoIslandEntropy
+    rw [sub_self, Real.zero_rpow (by norm_num), sub_zero, mul_one]
+  have hIsl1 : qesIslandEntropy 1 = 0 := by
+    unfold qesIslandEntropy
+    rw [sub_self, Real.zero_rpow (by norm_num)]
+  have hPre : ∀ u : ℝ, u ≤ qesPageTimeFraction betaRad → u ≤ 1 →
+      qesGeneralizedEntropy betaRad u = qesNoIslandEntropy betaRad u := by
+    intro u hu h1
+    have hSub : (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) ≤ 1 - u := by
+      have : 1 - qesPageTimeFraction betaRad = (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+        unfold qesPageTimeFraction; ring
+      linarith
+    have hPow : betaRad / (1 + betaRad) ≤ (1 - u) ^ ((2 : ℝ) / 3) := by
+      have hr : 0 ≤ betaRad / (1 + betaRad) := by positivity
+      have hpow0 : ((betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2)) ^ ((2 : ℝ) / 3) =
+          betaRad / (1 + betaRad) := by
+        rw [← Real.rpow_mul hr]; norm_num
+      rw [← hpow0]
+      exact Real.rpow_le_rpow (Real.rpow_nonneg hr _) hSub (by norm_num)
+    have hCmp : qesNoIslandEntropy betaRad u ≤ qesIslandEntropy u := by
+      unfold qesNoIslandEntropy qesIslandEntropy
+      set y := (1 - u) ^ ((2 : ℝ) / 3)
+      have hy : betaRad / (1 + betaRad) ≤ y := hPow
+      have hmul : betaRad ≤ y * (1 + betaRad) := (div_le_iff₀ h1mb_pos).mp hy
+      linarith
+    unfold qesGeneralizedEntropy
+    exact min_eq_left hCmp
+  have hPost : ∀ u : ℝ, qesPageTimeFraction betaRad ≤ u → u ≤ 1 →
+      qesGeneralizedEntropy betaRad u = qesIslandEntropy u := by
+    intro u hu h1
+    have h1mu : 0 ≤ 1 - u := sub_nonneg.mpr h1
+    have hSub : 1 - u ≤ (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+      have : 1 - qesPageTimeFraction betaRad = (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+        unfold qesPageTimeFraction; ring
+      linarith
+    have hPow : (1 - u) ^ ((2 : ℝ) / 3) ≤ betaRad / (1 + betaRad) := by
+      have hr : 0 ≤ betaRad / (1 + betaRad) := by positivity
+      have hpow0 : ((betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2)) ^ ((2 : ℝ) / 3) =
+          betaRad / (1 + betaRad) := by
+        rw [← Real.rpow_mul hr]; norm_num
+      rw [← hpow0]
+      exact Real.rpow_le_rpow h1mu hSub (by norm_num)
+    have hCmp : qesIslandEntropy u ≤ qesNoIslandEntropy betaRad u := by
+      unfold qesNoIslandEntropy qesIslandEntropy
+      set y := (1 - u) ^ ((2 : ℝ) / 3)
+      have hy : y ≤ betaRad / (1 + betaRad) := hPow
+      have hmul : y * (1 + betaRad) ≤ betaRad := (le_div_iff₀ h1mb_pos).mp hy
+      linarith
+    unfold qesGeneralizedEntropy
+    exact min_eq_right hCmp
+  refine ⟨?_, ?_, hPre, hPost, ?_⟩
+  · unfold qesGeneralizedEntropy; rw [hNo0, hIsl0]; exact min_eq_left (by norm_num)
+  · unfold qesGeneralizedEntropy; rw [hNo1, hIsl1]; exact min_eq_right hb.le
+  · intro u _hu0 hu1
+    by_cases hle : u ≤ qesPageTimeFraction betaRad
+    · rw [hPre u hle hu1]
+      have hSub : (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) ≤ 1 - u := by
+        have : 1 - qesPageTimeFraction betaRad = (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+          unfold qesPageTimeFraction; ring
+        linarith
+      have hPow : betaRad / (1 + betaRad) ≤ (1 - u) ^ ((2 : ℝ) / 3) := by
+        have hr : 0 ≤ betaRad / (1 + betaRad) := by positivity
+        have hpow0 : ((betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2)) ^ ((2 : ℝ) / 3) =
+            betaRad / (1 + betaRad) := by
+          rw [← Real.rpow_mul hr]; norm_num
+        rw [← hpow0]
+        exact Real.rpow_le_rpow (Real.rpow_nonneg hr _) hSub (by norm_num)
+      unfold qesNoIslandEntropy
+      have hmul : betaRad ≤ (1 - u) ^ ((2 : ℝ) / 3) * (1 + betaRad) := (div_le_iff₀ h1mb_pos).mp hPow
+      have hdiv : betaRad * (1 - (1 - u) ^ ((2 : ℝ) / 3)) ≤ betaRad / (1 + betaRad) := by
+        rw [le_div_iff₀ h1mb_pos]; nlinarith
+      exact hdiv
+    · push Not at hle
+      rw [hPost u hle.le hu1]
+      have h1mu : 0 ≤ 1 - u := sub_nonneg.mpr hu1
+      have hSub : 1 - u ≤ (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+        have : 1 - qesPageTimeFraction betaRad = (betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2) := by
+          unfold qesPageTimeFraction; ring
+        linarith
+      have hPow : (1 - u) ^ ((2 : ℝ) / 3) ≤ betaRad / (1 + betaRad) := by
+        have hr : 0 ≤ betaRad / (1 + betaRad) := by positivity
+        have hpow0 : ((betaRad / (1 + betaRad)) ^ ((3 : ℝ) / 2)) ^ ((2 : ℝ) / 3) =
+            betaRad / (1 + betaRad) := by
+          rw [← Real.rpow_mul hr]; norm_num
+        rw [← hpow0]
+        exact Real.rpow_le_rpow h1mu hSub (by norm_num)
+      exact hPow
+
 end Signals.SatoGrassmannian.LidskiiInstanceBridge

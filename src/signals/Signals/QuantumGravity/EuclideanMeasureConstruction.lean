@@ -182,6 +182,36 @@ theorem faddeev_popov_vol_diff_cancellation
   have hne : volDiff * detFP ≠ 0 := ne_of_gt (mul_pos hV hFP)
   exact mul_div_mul_left num den hne
 
+/-! ## 4. `QG-ENG-7b`: Projective `Met(M₄) / Diff(M₄)` Measure & OS Positivity Preservation -/
+
+/-- Projective cylindrical measure family enriched with an Osterwalder–Schrader time-reflection
+involution `refl i : X i → X i` commuting with projections and preserving reflection positivity
+`0 ≤ expect i (fun x => F x * F (refl i x))` across all refinements. -/
+@[blueprint "def:quantumgravity-euclideanmeasureconstruction-projectivediffeoosmeasure" (title := "quantumgravity-euclideanmeasureconstruction: ProjectiveDiffeoOSMeasure")]
+structure ProjectiveDiffeoOSMeasure (ι : Type*) [Preorder ι] extends CylindricalMeasureFamily ι where
+  refl : ∀ (i : ι), X i → X i
+  refl_comm : ∀ {i j : ι} (hij : i ≤ j) (x : X j),
+    proj hij (refl j x) = refl i (proj hij x)
+  os_pos : ∀ (i : ι) (F : X i → ℝ),
+    0 ≤ expect i (fun x => F x * F (refl i x))
+
+/-- **Projective OS Reflection-Positivity Invariance (`QGC-D02`):**
+Pulling back any coarse half-space observable `F : X i → ℝ` along any projective refinement
+`j ≥ i` preserves both its exact expectation value and OS reflection positivity `⟨Θ F, F⟩_OS ≥ 0`. -/
+@[blueprint "the:quantumgravity-euclideanmeasureconstruction-projective-os-reflection-preserved" (title := "quantumgravity-euclideanmeasureconstruction: projective_os_reflection_preserved")]
+theorem projective_os_reflection_preserved
+    {ι : Type*} [Preorder ι] (M : ProjectiveDiffeoOSMeasure ι)
+    {i j : ι} (hij : i ≤ j) (F : M.X i → ℝ) :
+    M.expect j (fun x => F (M.proj hij x) * F (M.proj hij (M.refl j x))) =
+      M.expect i (fun y => F y * F (M.refl i y)) ∧
+      0 ≤ M.expect j (fun x => F (M.proj hij x) * F (M.proj hij (M.refl j x))) := by
+  have hEq : (fun x => F (M.proj hij x) * F (M.proj hij (M.refl j x))) =
+      (fun x => (fun y => F y * F (M.refl i y)) (M.proj hij x)) := by
+    funext x
+    rw [M.refl_comm hij x]
+  rw [hEq, M.consistent hij (fun y => F y * F (M.refl i y))]
+  exact ⟨rfl, M.os_pos i F⟩
+
 end
 
 end Signals.QuantumGravity.EuclideanMeasureConstruction

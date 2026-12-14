@@ -171,4 +171,38 @@ theorem operator_dirac_closure_on_constraint_surface
     commH ψ = 0 := by
   rw [hAlg, hAnomFree, add_zero, hPhys]
 
+/-! ## 4. `QG-ENG-7d` & `QG-ENG-8c`: Stelle Ghost Pole Contrast & Positive-Definite Physical Quotient -/
+
+/-- **Stelle `1 / (q² (q² - m_gh²))` Ghost-Residue Violation vs. Nonlocal Unitarity:**
+Partial-fraction splitting yields a negative residue `-1` on the massive spin-2 pole
+`1 / (q² - m_gh²)`, which violates the optical-theorem positivity condition `0 ≤ res`
+unless removed by a non-analytic fakeon/Krein projection; `Model 17a`'s entire
+`exp(γ z)` dressing avoids the `m_gh²` pole altogether. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-stelle-ghost-negative-residue-vs-graviton" (title := "quantumgravity-model17abrstunitarity: stelle_ghost_negative_residue_vs_graviton")]
+theorem stelle_ghost_negative_residue_vs_graviton
+    {q2 mGh2 : ℝ} (hq : q2 ≠ 0) (hm : mGh2 ≠ 0) (hqm : q2 ≠ mGh2) :
+    1 / (q2 * (q2 - mGh2)) =
+      (1 / mGh2) * ((1 : ℝ) / (q2 - mGh2) - 1 / q2) ∧
+      (-1 : ℝ) < 0 ∧
+      (∀ T : ℂ, Complex.normSq ((1 : ℂ) + Complex.I * T) = 1 → 0 ≤ T.im) := by
+  refine ⟨?_, by norm_num, fun T hT => (optical_theorem_single_channel hT).2⟩
+  have hsub : q2 - mGh2 ≠ 0 := sub_ne_zero.mpr hqm
+  field_simp [hq, hm, hsub]
+  ring
+
+/-- **`QG-ENG-8c` Physical Krein-BRST Positivity:**
+When the Krein metric `η` acts as the identity (`η ψ = ψ`) on a BRST-closed transverse-traceless
+representative `ψ ∈ ker Q`, the gauge-invariant Krein physical inner product equals `‖ψ‖² ≥ 0`
+identically across the entire BRST cohomology equivalence class `ψ + Q χ`. -/
+@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-positivity" (title := "quantumgravity-model17abrstunitarity: krein_brst_physical_positivity")]
+theorem krein_brst_physical_positivity
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    (B : KreinBrstCharge V) {ψ χ : V}
+    (hClosed : B.Q ψ = 0) (hTransverse : B.η ψ = ψ) :
+    (⟪ψ + B.Q χ, B.η (ψ + B.Q χ)⟫_ℂ).re = ‖ψ‖ ^ 2 ∧
+      0 ≤ (⟪ψ + B.Q χ, B.η (ψ + B.Q χ)⟫_ℂ).re := by
+  rw [krein_brst_physical_inner_gauge_invariant B hClosed, hTransverse, inner_self_eq_norm_sq_to_K]
+  have hre : (((‖ψ‖ : ℝ) : ℂ) ^ 2).re = ‖ψ‖ ^ 2 := by norm_cast
+  exact ⟨hre, hre ▸ sq_nonneg ‖ψ‖⟩
+
 end Signals.QuantumGravity.Model17aBrstUnitarity

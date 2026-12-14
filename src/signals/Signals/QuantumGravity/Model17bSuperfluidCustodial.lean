@@ -124,6 +124,50 @@ theorem parity_invariance_kills_linear_liv {c0 kUV eta1 eta2 : ℝ} (hk : kUV �
   have hk2 : kUV ^ 2 ≠ 0 := pow_ne_zero 2 hk
   exact (mul_eq_zero.mp hzero).resolve_right hk2
 
+/-! ## 3. `QG-ENG-9b`: PPN `α₁, α₂` Suppression & Formal Two-Component No-Go Obstruction -/
+
+/-- Preferred-frame PPN parameter `α₁ = 8 |c₊² - c₋²| / c₀²` induced by two-component splitting. -/
+@[blueprint "def:quantumgravity-model17bsuperfluidcustodial-ppnalpha1fromsplitting" (title := "quantumgravity-model17bsuperfluidcustodial: ppnAlpha1FromSplitting")]
+def ppnAlpha1FromSplitting (c1Sq c2Sq g c0Sq : ℝ) : ℝ :=
+  8 * (superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g) / c0Sq
+
+/-- Preferred-frame PPN parameter `α₂ = |c₊² - c₋²| / c₀²` induced by two-component splitting. -/
+@[blueprint "def:quantumgravity-model17bsuperfluidcustodial-ppnalpha2fromsplitting" (title := "quantumgravity-model17bsuperfluidcustodial: ppnAlpha2FromSplitting")]
+def ppnAlpha2FromSplitting (c1Sq c2Sq g c0Sq : ℝ) : ℝ :=
+  (superfluidEigenSpeedSqPlus c1Sq c2Sq g - superfluidEigenSpeedSqMinus c1Sq c2Sq g) / c0Sq
+
+/-- **PPN `α₁ < 4 × 10⁻⁵` & `α₂ < 2 × 10⁻⁹` Custodial Guarantee (`QG-ENG-9b`):**
+Any `ℤ₂`-locked superfluid satisfying the GW170817 splitting tolerance `|g| / c₀² ≤ 3 × 10⁻¹⁵`
+automatically satisfies lunar-laser / pulsar PPN bounds `α₁ < 4 × 10⁻⁵` and `α₂ < 2 × 10⁻⁹`. -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-z2-superfluid-ppn-alpha12-bounds" (title := "quantumgravity-model17bsuperfluidcustodial: z2_superfluid_ppn_alpha12_bounds")]
+theorem z2_superfluid_ppn_alpha12_bounds {c0Sq g : ℝ} (_hc0 : 0 < c0Sq)
+    (hTol : |g| / c0Sq ≤ 3e-15) :
+    ppnAlpha1FromSplitting c0Sq c0Sq g c0Sq < 4e-5 ∧
+      ppnAlpha2FromSplitting c0Sq c0Sq g c0Sq < 2e-9 := by
+  unfold ppnAlpha1FromSplitting ppnAlpha2FromSplitting
+  rw [z2_symmetric_coupling_splitting_exact]
+  have h1 : 8 * (2 * |g|) / c0Sq = 16 * (|g| / c0Sq) := by ring
+  have h2 : (2 * |g|) / c0Sq = 2 * (|g| / c0Sq) := by ring
+  rw [h1, h2]
+  exact ⟨by linarith, by linarith⟩
+
+/-- **Formal Two-Component Superfluid No-Go Obstruction (`QG-ENG-9b`):**
+For arbitrary `(c₁², c₂², g)` with `c₀² > 0`, if either `ℤ₂` detuning exceeds `6 × 10⁻¹⁵`
+or velocity mixing exceeds `3 × 10⁻¹⁵`, then the physical acoustic branch splitting strictly
+exceeds GW170817's `6 × 10⁻¹⁵` squared-speed ceiling (`(c₊² - c₋²) / c₀² > 6 × 10⁻¹⁵`). -/
+@[blueprint "the:quantumgravity-model17bsuperfluidcustodial-model17b-two-component-no-go-obstruction" (title := "quantumgravity-model17bsuperfluidcustodial: model17b_two_component_no_go_obstruction")]
+theorem model17b_two_component_no_go_obstruction {c1Sq c2Sq g c0Sq : ℝ} (hc0 : 0 < c0Sq)
+    (hFail : 6e-15 < |c1Sq - c2Sq| / c0Sq ∨ 3e-15 < |g| / c0Sq) :
+    6e-15 < (superfluidEigenSpeedSqPlus c1Sq c2Sq g -
+      superfluidEigenSpeedSqMinus c1Sq c2Sq g) / c0Sq := by
+  have hge := general_two_component_splitting_ge_both c1Sq c2Sq g
+  rcases hFail with hDet | hMix
+  · have hdiv := div_le_div_of_nonneg_right hge.1 (le_of_lt hc0)
+    linarith
+  · have hdiv := div_le_div_of_nonneg_right hge.2 (le_of_lt hc0)
+    have h2 : (2 * |g|) / c0Sq = 2 * (|g| / c0Sq) := by ring
+    linarith
+
 end
 
 end Signals.QuantumGravity.Model17bSuperfluidCustodial
