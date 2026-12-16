@@ -60,7 +60,7 @@
     }
 
     function setThemePreference(mode, persist) {
-        var supportedModes = ['system', 'light', 'dark', 'darker'];
+        var supportedModes = ['system', 'light', 'dark', 'darker', 'darker-red'];
         if (supportedModes.indexOf(mode) === -1) mode = 'system';
 
         themePreference = mode;
@@ -71,16 +71,17 @@
             rule.media.mediaText = mediaText;
         });
 
-        function updateOledClass() {
+        function updateThemeClasses() {
             if (document.body) {
                 document.body.classList.toggle('theme-oled', themePreference === 'darker');
+                document.body.classList.toggle('theme-darker-red', themePreference === 'darker-red');
             }
         }
 
         if (document.body) {
-            updateOledClass();
+            updateThemeClasses();
         } else {
-            document.addEventListener('DOMContentLoaded', updateOledClass, { once: true });
+            document.addEventListener('DOMContentLoaded', updateThemeClasses, { once: true });
         }
 
         if (persist) writeStorage(themeStorageKey, mode);
@@ -103,7 +104,8 @@
             { value: 'system', label: 'System' },
             { value: 'light', label: 'Light' },
             { value: 'dark', label: 'Dark' },
-            { value: 'darker', label: 'Darker' }
+            { value: 'darker', label: 'Darker' },
+            { value: 'darker-red', label: 'Darker Red' }
         ].forEach(function(option) {
             var optionElement = document.createElement('option');
             optionElement.value = option.value;

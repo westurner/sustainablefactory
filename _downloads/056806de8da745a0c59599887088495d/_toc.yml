@@ -56,9 +56,11 @@ chapters:
   - file: anti-fire-cannon-review
   - file: water
 
-  - file: flat-light-nanolithography-scholarly
-  - file: longitudinal-wave-polycbd-upt-dff-evidence
   - file: flat-light-proca-nlig-validation-plan
+  - file: flat-light-nanolithography-scholarly
+
+  - file: longitudinal-wave-polycbd-upt-dff-evidence
+
   - file: huygens-grassmannian-amplituhedron-plan
 
 
@@ -150,12 +152,12 @@ chapters:
   - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper
   - file: quantum-tautochrone-soliton-bus-and-biological-simulation-plan
   - file: bio-qci-superradiance-superabsorption-maxwell-bloch-plan
-  - file: grassmannian-quantum-tautochrone-soliton-bus-section
-  - file: grassmannian-quantum-tautochrone-soliton-bus-paper
-  - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper
   - file: dream3-4-5-and-geneci-grassmannian-grn-plan
   - file: dream3-4-5-loop-scattering-auroc-plan
   - file: trajectories-graphrag-kgc-metrics-plan
+  - file: grassmannian-quantum-tautochrone-soliton-bus-section
+  - file: grassmannian-quantum-tautochrone-soliton-bus-paper
+  - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper
   - file: grassmannian-time-crystals-optical-time-reflection-paper
   - file: grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper
   - file: standard-model-applied-frc-fusion-breeder-research-plan
