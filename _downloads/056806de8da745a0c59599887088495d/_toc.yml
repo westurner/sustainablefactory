@@ -150,12 +150,12 @@ chapters:
   - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper
   - file: quantum-tautochrone-soliton-bus-and-biological-simulation-plan
   - file: bio-qci-superradiance-superabsorption-maxwell-bloch-plan
-  - file: dream3-4-5-and-geneci-grassmannian-grn-plan
-  - file: dream3-4-5-loop-scattering-auroc-plan
-  - file: trajectories-graphrag-kgc-metrics-plan
   - file: grassmannian-quantum-tautochrone-soliton-bus-section
   - file: grassmannian-quantum-tautochrone-soliton-bus-paper
   - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper
+  - file: dream3-4-5-and-geneci-grassmannian-grn-plan
+  - file: dream3-4-5-loop-scattering-auroc-plan
+  - file: trajectories-graphrag-kgc-metrics-plan
   - file: grassmannian-time-crystals-optical-time-reflection-paper
   - file: grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper
   - file: standard-model-applied-frc-fusion-breeder-research-plan
@@ -171,10 +171,11 @@ chapters:
   - file: wakefield-plasma-reactor-simulator-plan
   - file: quantum-trajectories-fusion-wakefield-integration-plan
   - file: grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper
+  - file: grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper
+  - file: grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper
   - file: grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper
   - file: grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper
   - file: grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper
-  - file: grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper
-  - file: grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper
+
 - file: references
 
