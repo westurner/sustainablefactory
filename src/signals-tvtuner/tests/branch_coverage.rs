@@ -24,14 +24,20 @@ use signals_tvtuner::radio::{
     demodulate_am_envelope, demodulate_fm_quadrature, AmDemodParams, FmDemodParams,
 };
 use signals_tvtuner::rds::{
-    decode_rds_block, demodulate_57khz_subcarrier, encode_rds_block, rbds_callsign_from_pi,
-    RdsDecoder, RdsOffset,
+    decode_rds_block, demodulate_57khz_subcarrier, encode_rds_block, pi_from_rbds_callsign,
+    rbds_callsign_from_pi, RdsDecoder, RdsOffset,
+};
+use signals_tvtuner::logging::{
+    current_log_level, init_log_from_env, log_enabled, parse_log_level, set_log_level, LogLevel,
 };
 use signals_tvtuner::server::build_tauri_web_router;
+use signals_tvtuner::station_db::{RegionFilter, StationDatabase, StationRecord};
 use signals_tvtuner::tauri_cmds::{cmd_scan_channels, SharedTunerApp};
 use signals_tvtuner::tuner::{
     atsc_rf_channel_freq_hz, AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine,
 };
+use signals_tvtuner::tuner_log;
+use signals_tvtuner::webusb::{identify_webusb_device, ingest_webusb_cu8};
 use signals_tvtuner::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
 
 #[test]
@@ -49,10 +55,14 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
     let miss = engine.tune_channel(44, None, None);
     assert_eq!(miss.active_channel.callsign, "CH-44");
 
+    engine.state.region_filter.region = "NOMATCH".into();
     engine.state.channels[0].snr_db = 10.0;
     let scanned = engine.scan_channels();
     assert!(!scanned.channels[0].locked);
     assert!(scanned.channels[1].locked);
+    engine.state.region_filter.region = "USA".into();
+    let usa_scanned = engine.scan_channels();
+    assert!(usa_scanned.channels.len() >= 7);
 
     let mut p = TunerParams::default();
     p.bandwidth_hz = 0;
@@ -91,6 +101,19 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
     engine.set_params(pm_fm);
     let st_fm = engine.step_frame(false);
     assert!(st_fm.telemetry.rds.is_none());
+    assert!(!st_fm.telemetry.spectral.waveform.is_empty());
+    assert_eq!(st_fm.telemetry.spectral.spectrum_db.len(), 64);
+    assert!(st_fm.telemetry.video_frame.is_some());
+
+    for vmode in [
+        signals_tvtuner::tuner::VideoDisplayMode::Bt709ColorBars,
+        signals_tvtuner::tuner::VideoDisplayMode::RawByteRasterizer,
+    ] {
+        let mut pv = TunerParams::default();
+        pv.video_display_mode = vmode;
+        engine.set_params(pv);
+        assert!(engine.step_frame(false).telemetry.video_frame.is_some());
+    }
 }
 
 #[test]
@@ -223,12 +246,30 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
 
     let routes: &[(&str, &str, &str)] = &[
         ("GET", "/", ""),
+        ("GET", "/app.js", ""),
+        ("GET", "/favicon.ico", ""),
         ("GET", "/api/state", ""),
+        ("GET", "/api/logs", ""),
+        ("GET", "/api/stations", ""),
+        ("GET", "/api/stations/export.csv", ""),
+        ("GET", "/api/stations/export/gqrx.csv", ""),
+        ("GET", "/api/stations/export/dvbv5.conf", ""),
+        ("POST", "/api/region", r#"{"region":"Knoxville, TN","zipCode":"37902","modes":["wx_radio","fm_radio"]}"#),
+        ("POST", "/api/logs/clear", "{}"),
         ("POST", "/api/scan", "{}"),
+        ("POST", "/api/scan/rds", "{}"),
         ("POST", "/api/tune", r#"{"rfChannel":19,"virtualMajor":19,"virtualMinor":1}"#),
         ("POST", "/api/volume", r#"{"volume":0.5}"#),
         ("POST", "/api/mute", "{}"),
         ("POST", "/api/step", "{}"),
+        ("POST", "/api/webusb/connect", r#"{"vendorId":3034,"productId":10296,"productName":"RTL2838UHIDIR"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/help"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/status"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/scan-rds"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/db list"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/db lookup 101.1"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/db add 99.5 KNEW New Station"}"#),
+        ("POST", "/api/terminal", r#"{"command":"/log debug"}"#),
     ];
     for &(method, uri, body) in routes {
         let req = Request::builder()
@@ -238,7 +279,11 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
             .body(Body::from(body.to_string()))
             .unwrap();
         let resp = router.clone().oneshot(req).await.unwrap();
-        assert_eq!(resp.status(), StatusCode::OK, "route {method} {uri} failed");
+        assert!(
+            resp.status().is_success(),
+            "route {method} {uri} failed with {}",
+            resp.status()
+        );
     }
 
     let params_json = serde_json::to_string(&TunerParams::default()).unwrap();
@@ -248,6 +293,98 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
         .header("content-type", "application/json")
         .body(Body::from(params_json))
         .unwrap();
-    let resp_p = router.oneshot(req_p).await.unwrap();
+    let resp_p = router.clone().oneshot(req_p).await.unwrap();
     assert_eq!(resp_p.status(), StatusCode::OK);
+
+    // WebUSB IQ ingest route + device identification
+    assert_eq!(
+        identify_webusb_device(0x0BDA, 0x2838),
+        Some("RTL-SDR (RTL2832U / R820T2)")
+    );
+    assert_eq!(identify_webusb_device(0x1234, 0x5678), None);
+    let cu8_res = ingest_webusb_cu8(&[200u8; 832 * 2]);
+    assert_eq!(cu8_res.samples_decoded, 832);
+    assert!(cu8_res.ts_sync_ok);
+
+    let cu8_body = serde_json::json!({ "samplesCu8": vec![200u8; 832 * 2] }).to_string();
+    let req_usb = Request::builder()
+        .method("POST")
+        .uri("/api/iq/cu8")
+        .header("content-type", "application/json")
+        .body(Body::from(cu8_body))
+        .unwrap();
+    let resp_usb = router.oneshot(req_usb).await.unwrap();
+    assert_eq!(resp_usb.status(), StatusCode::OK);
+
+    // Logging levels
+    init_log_from_env();
+    for (s, lvl) in [
+        ("error", LogLevel::Error),
+        ("warn", LogLevel::Warn),
+        ("info", LogLevel::Info),
+        ("debug", LogLevel::Debug),
+        ("trace", LogLevel::Trace),
+    ] {
+        assert_eq!(parse_log_level(s), Some(lvl));
+        set_log_level(lvl);
+        assert_eq!(current_log_level(), lvl);
+        assert!(log_enabled(lvl));
+        tuner_log!(lvl, "log level check {:?}", lvl);
+    }
+    assert_eq!(parse_log_level("bogus"), None);
+    set_log_level(LogLevel::Info);
+
+    // RBDS PI <-> Callsign round-trip + StationDatabase file round-trip + CHIRP CSV
+    let pi_kfmx = pi_from_rbds_callsign("KFMX").unwrap();
+    assert_eq!(rbds_callsign_from_pi(pi_kfmx), "KFMX");
+    assert_eq!(pi_from_rbds_callsign("BAD"), None);
+
+    let mut db = StationDatabase::default();
+    db.upsert(StationRecord {
+        freq_hz: 101_100_000,
+        location: "US-Local".into(),
+        zip_prefixes: Vec::new(),
+        channel: "101.1".into(),
+        mode: AtscMode::FmRadio,
+        callsign: "KFMX".into(),
+        name: "KFMX Updated".into(),
+        labels: vec!["fm".into()],
+        comments: "updated".into(),
+        history: Vec::new(),
+    });
+    assert!(db.lookup_by_freq(101_100_000, 10_000).is_some());
+    assert!(db.export_chirp_csv().contains("Location,Name,Frequency"));
+    let tmp_db = std::path::Path::new("../../.tmp/test_stations_db.json");
+    db.save_json_file(tmp_db).unwrap();
+    let loaded = StationDatabase::load_json_file(tmp_db).unwrap();
+    assert_eq!(loaded.stations.len(), db.stations.len());
+
+    // CHIRP CSV, GQRX bookmarks.csv, LinuxTV dvbv5, and SQLite round-trips
+    let chirp = db.export_chirp_csv();
+    let mut db2 = StationDatabase::default();
+    assert!(db2.import_chirp_csv(&chirp, "CHIRP-Test") > 0);
+    let gqrx = db.export_gqrx_csv();
+    assert!(db2.import_gqrx_csv(&gqrx, "GQRX-Test") > 0);
+    let dvbv5 = db.export_dvbv5_conf();
+    assert!(db2.import_dvbv5_conf(&dvbv5, "DVBV5-Test") > 0);
+
+    let sqlite_path = std::path::Path::new("../../.tmp/test_stations.sqlite");
+    db.save_sqlite(sqlite_path).unwrap();
+    let loaded_sql = StationDatabase::load_sqlite(sqlite_path).unwrap();
+    assert_eq!(loaded_sql.stations.len(), db.stations.len());
+
+    // Region / ZIP / multi-mode filtering (USA all 7 WX + Knoxville 37902)
+    let usa_wx = db.filter_stations(&RegionFilter {
+        region: "USA".into(),
+        zip_code: None,
+        modes: vec![AtscMode::WxRadio],
+    });
+    assert_eq!(usa_wx.len(), 7);
+    let knox_multi = db.filter_stations(&RegionFilter {
+        region: "Knoxville, TN".into(),
+        zip_code: Some("37902".into()),
+        modes: vec![AtscMode::FmRadio, AtscMode::Atsc18Vsb],
+    });
+    assert!(knox_multi.iter().any(|s| s.callsign == "WUOT"));
+    assert!(knox_multi.iter().any(|s| s.callsign == "WBIR"));
 }

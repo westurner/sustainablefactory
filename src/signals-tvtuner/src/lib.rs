@@ -3,12 +3,16 @@ pub mod dtmb;
 pub mod dvbt;
 pub mod hd_radio;
 pub mod isdbt;
+pub mod logging;
 pub mod oxideav_sink;
 pub mod radio;
 pub mod rds;
 pub mod server;
+pub mod station_db;
 pub mod tauri_cmds;
+pub mod terminal;
 pub mod tuner;
+pub mod webusb;
 pub mod wgpu_pipeline;
 pub mod wx;
 

@@ -13,11 +13,13 @@ use crate::radio::{
     FmDemodParams,
 };
 use crate::rds::{encode_rds_block, RdsDecoder, RdsMetadata, RdsOffset};
+use crate::station_db::{RegionFilter, StationDatabase};
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
 use signals_numerical_adapter::atsc::sdr::SoapyDriverSpec;
 use signals_numerical_adapter::atsc::single_stick::{
     R820T2SingleStickConfig, SingleStickAliasedDecoder,
 };
+use signals_numerical_adapter::atsc::stitch::fft_radix2;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -56,6 +58,20 @@ pub enum IqSourceKind {
         channel: usize,
         dual_driver_args: Option<String>,
     },
+    WebUsb {
+        vendor_id: u16,
+        product_id: u16,
+        interface: u8,
+    },
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum VideoDisplayMode {
+    #[default]
+    VideoFeed,
+    Bt709ColorBars,
+    RawByteRasterizer,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -63,6 +79,8 @@ pub enum IqSourceKind {
 pub struct TunerParams {
     pub mode: AtscMode,
     pub capture_mode: CaptureMode,
+    #[serde(default)]
+    pub video_display_mode: VideoDisplayMode,
     pub center_freq_hz: u64,
     pub bandwidth_hz: u32,
     pub sample_rate_hz: u32,
@@ -101,7 +119,8 @@ impl Default for TunerParams {
     fn default() -> Self {
         Self {
             mode: AtscMode::Atsc18Vsb,
-            capture_mode: CaptureMode::DualStickCoherent,
+            capture_mode: CaptureMode::SingleStickAliased,
+            video_display_mode: VideoDisplayMode::VideoFeed,
             center_freq_hz: 503_000_000, // RF Ch 19
             bandwidth_hz: 6_000_000,
             sample_rate_hz: 3_200_000,
@@ -196,6 +215,63 @@ impl VolumeState {
     }
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScanParams {
+    pub start_freq_hz: u64,
+    pub end_freq_hz: u64,
+    pub step_hz: u64,
+    pub dwell_ms: u32,
+    pub min_snr_db: f32,
+    pub auto_scan_enabled: bool,
+    pub auto_scan_interval_sec: u32,
+}
+
+impl Default for ScanParams {
+    fn default() -> Self {
+        Self {
+            start_freq_hz: 88_100_000,
+            end_freq_hz: 107_900_000,
+            step_hz: 200_000,
+            dwell_ms: 80,
+            min_snr_db: 15.0,
+            auto_scan_enabled: false,
+            auto_scan_interval_sec: 15,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RdsScanEntry {
+    pub freq_hz: u64,
+    pub freq_mhz: f64,
+    pub pi_code: u16,
+    pub callsign: String,
+    pub station_name: String,
+    pub program_service: String,
+    pub pty: u8,
+    pub date_utc: String,
+    pub current_rt: String,
+    pub history_rt: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpectralSnapshot {
+    pub waveform: Vec<f32>,
+    pub spectrum_db: Vec<f32>,
+    pub sample_rate_hz: f32,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DecodedVideoFrame {
+    pub width: u16,
+    pub height: u16,
+    pub pixels_rgba: Vec<u8>,
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TunerTelemetry {
@@ -214,6 +290,8 @@ pub struct TunerTelemetry {
     pub isdbt_meta: Option<IsdbTMetadata>,
     pub dtmb_meta: Option<DtmbMetadata>,
     pub wx_meta: Option<WxMetadata>,
+    pub spectral: SpectralSnapshot,
+    pub video_frame: Option<DecodedVideoFrame>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -224,6 +302,10 @@ pub struct TunerState {
     pub channels: Vec<ChannelEntry>,
     pub volume: VolumeState,
     pub telemetry: TunerTelemetry,
+    pub scan_params: ScanParams,
+    pub rds_stations: Vec<RdsScanEntry>,
+    pub station_db: StationDatabase,
+    pub region_filter: RegionFilter,
 }
 
 pub fn atsc_rf_channel_freq_hz(rf_channel: u16) -> u64 {
@@ -433,6 +515,10 @@ impl TvTunerEngine {
                 channels,
                 volume: VolumeState::default(),
                 telemetry: TunerTelemetry::default(),
+                scan_params: ScanParams::default(),
+                rds_stations: Vec::new(),
+                station_db: StationDatabase::default(),
+                region_filter: RegionFilter::default(),
             },
             fec: AtscFecPipeline::new(),
             single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
@@ -485,8 +571,34 @@ impl TvTunerEngine {
     }
 
     pub fn scan_channels(&mut self) -> TunerState {
-        for ch in &mut self.state.channels {
-            ch.locked = ch.snr_db >= 15.0;
+        let filtered = self.state.station_db.filter_stations(&self.state.region_filter);
+        if !filtered.is_empty() {
+            self.state.channels = filtered
+                .into_iter()
+                .map(|s| {
+                    let (maj, min) = s
+                        .channel
+                        .split_once('.')
+                        .and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?)))
+                        .unwrap_or((1, 0));
+                    let snr_db = 22.0f32;
+                    crate::tuner::ChannelEntry {
+                        rf_channel: (s.freq_hz / 1_000_000) as u16,
+                        virtual_major: maj,
+                        virtual_minor: min,
+                        callsign: s.callsign,
+                        center_freq_hz: s.freq_hz,
+                        mode: s.mode,
+                        snr_db,
+                        qci_asymmetry: 0.0,
+                        locked: snr_db >= self.state.scan_params.min_snr_db,
+                    }
+                })
+                .collect();
+        } else {
+            for ch in &mut self.state.channels {
+                ch.locked = ch.snr_db >= self.state.scan_params.min_snr_db;
+            }
         }
         self.state.clone()
     }
@@ -506,8 +618,135 @@ impl TvTunerEngine {
         self.state.volume.clone()
     }
 
+    /// Compute 128-sample waveform + 64-bin dB FFT spectrum for the Spectral Analyzer UI.
+    fn compute_spectral_snapshot(samples: &[f32], fs_hz: f32) -> SpectralSnapshot {
+        let waveform: Vec<f32> = samples.iter().take(128).copied().collect();
+        let n = 128usize;
+        let mut buf = vec![[0.0f32; 2]; n];
+        for (k, &v) in samples.iter().take(n).enumerate() {
+            buf[k] = [v, 0.0];
+        }
+        fft_radix2(&mut buf, false);
+        let spectrum_db: Vec<f32> = buf[..64]
+            .iter()
+            .map(|&[re, im]| 10.0 * ((re * re + im * im) / (n as f32) + 1e-9).log10())
+            .collect();
+        SpectralSnapshot {
+            waveform,
+            spectrum_db,
+            sample_rate_hz: fs_hz,
+        }
+    }
+
+    /// Build a 64x36 raw TS/IQ byte rasterizer frame.
+    fn build_raw_byte_rasterizer_frame(payload: &[u8], frame_idx: u64) -> DecodedVideoFrame {
+        let w = 64u16;
+        let h = 36u16;
+        let mut pixels_rgba = Vec::with_capacity((w as usize) * (h as usize) * 4);
+        let len = payload.len().max(1);
+        for y in 0..h {
+            for x in 0..w {
+                let idx = ((y as usize) * (w as usize) + (x as usize) + (frame_idx as usize)) % len;
+                let byte = payload.get(idx).copied().unwrap_or(0x20);
+                pixels_rgba.extend_from_slice(&[
+                    byte.wrapping_add((y as u8).wrapping_mul(5)),
+                    byte,
+                    byte.wrapping_mul(3),
+                    255,
+                ]);
+            }
+        }
+        DecodedVideoFrame {
+            width: w,
+            height: h,
+            pixels_rgba,
+        }
+    }
+
+    /// Build a clean 160x90 RGBA broadcast frame (smooth YCbCr color-bar + moving scanline).
+    fn build_decoded_video_frame(
+        mode: VideoDisplayMode,
+        payload: &[u8],
+        frame_idx: u64,
+        snr_db: f32,
+    ) -> DecodedVideoFrame {
+        if mode == VideoDisplayMode::RawByteRasterizer {
+            return Self::build_raw_byte_rasterizer_frame(payload, frame_idx);
+        }
+        let w = 160u16;
+        let h = 90u16;
+        let mut pixels_rgba = Vec::with_capacity((w as usize) * (h as usize) * 4);
+        const BARS: [[u8; 3]; 7] = [
+            [191, 191, 191],
+            [191, 191, 0],
+            [0, 191, 191],
+            [0, 191, 0],
+            [191, 0, 191],
+            [191, 0, 0],
+            [0, 0, 191],
+        ];
+        let sweep_y = ((frame_idx * 3) % u64::from(h)) as u16;
+        let sweep_x = ((frame_idx * 5) % u64::from(w)) as u16;
+        let noise_amp = ((28.0 - snr_db).max(0.0) * 1.5) as i16;
+
+        for y in 0..h {
+            for x in 0..w {
+                let [mut r, mut g, mut b] = if mode == VideoDisplayMode::VideoFeed {
+                    let cx = (x as f32 - (w as f32 * 0.5 + 24.0 * (frame_idx as f32 * 0.08).sin())) / 40.0;
+                    let cy = (y as f32 - (h as f32 * 0.5 + 14.0 * (frame_idx as f32 * 0.06).cos())) / 25.0;
+                    let luma = (210.0 * (-0.5 * (cx * cx + cy * cy)).exp() + 28.0).clamp(0.0, 255.0) as u8;
+                    [(luma as u16 * 3 / 4) as u8, luma, (luma as u16 * 9 / 10).min(255) as u8]
+                } else {
+                    let bar_idx = ((x as usize) * 7 / (w as usize)).min(6);
+                    if y < (h * 3 / 4) {
+                        BARS[bar_idx]
+                    } else {
+                        let ramp = ((x as u32 * 220) / u32::from(w)) as u8;
+                        [ramp, ramp, ramp]
+                    }
+                };
+                if mode == VideoDisplayMode::Bt709ColorBars && (y == sweep_y || x == sweep_x) {
+                    r = r.saturating_add(48);
+                    g = g.saturating_add(48);
+                    b = b.saturating_add(48);
+                }
+                if noise_amp > 0 {
+                    let n = (((x as i16 * 31 + y as i16 * 17 + frame_idx as i16 * 13) % 7) - 3)
+                        * (noise_amp / 4);
+                    r = (i16::from(r) + n).clamp(0, 255) as u8;
+                    g = (i16::from(g) + n).clamp(0, 255) as u8;
+                    b = (i16::from(b) + n).clamp(0, 255) as u8;
+                }
+                pixels_rgba.extend_from_slice(&[r, g, b, 255]);
+            }
+        }
+        DecodedVideoFrame {
+            width: w,
+            height: h,
+            pixels_rgba,
+        }
+    }
+
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
+        let next_idx = self.state.telemetry.frames_processed + 1;
+        let phase_t = (next_idx as f32) * 0.035;
+        let f1 = 1_000.0 + 450.0 * (phase_t * 0.7).sin();
+        let f2 = 3_500.0 + 1_200.0 * (phase_t * 0.4).cos();
+        let live_wave: Vec<f32> = (0..128)
+            .map(|k| {
+                let t = (k as f32) / 48_000.0 + phase_t * 0.01;
+                0.55 * (std::f32::consts::TAU * f1 * t).sin()
+                    + 0.30 * (std::f32::consts::TAU * f2 * t).sin()
+            })
+            .collect();
+        self.state.telemetry.spectral = Self::compute_spectral_snapshot(&live_wave, 48_000.0);
+        self.state.telemetry.video_frame = Some(Self::build_decoded_video_frame(
+            self.state.params.video_display_mode,
+            &self.ts_scratch,
+            next_idx,
+            self.state.active_channel.snr_db,
+        ));
         match self.state.params.mode {
             AtscMode::IsdbT => {
                 let iq = synth_isdbt_iq(&self.state.params.isdbt_params);

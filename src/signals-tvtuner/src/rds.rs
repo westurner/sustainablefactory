@@ -81,6 +81,31 @@ pub fn rbds_callsign_from_pi(pi: u16) -> String {
     }
 }
 
+/// Encode a 4-letter US `K...` or `W...` callsign into its standard RBDS PI code.
+pub fn pi_from_rbds_callsign(callsign: &str) -> Option<u16> {
+    let bytes = callsign.trim().as_bytes();
+    if bytes.len() != 4 {
+        return None;
+    }
+    let base = match bytes[0].to_ascii_uppercase() {
+        b'K' => 0x1000u16,
+        b'W' => 0x54A8u16,
+        _ => return None,
+    };
+    let idx = |b: u8| -> Option<u16> {
+        let u = b.to_ascii_uppercase();
+        if u.is_ascii_uppercase() {
+            Some(u16::from(u - b'A'))
+        } else {
+            None
+        }
+    };
+    let c1 = idx(bytes[1])?;
+    let c2 = idx(bytes[2])?;
+    let c3 = idx(bytes[3])?;
+    Some(base + c1 * 676 + c2 * 26 + c3)
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RdsMetadata {
