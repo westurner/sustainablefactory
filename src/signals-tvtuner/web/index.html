@@ -69,11 +69,13 @@
       <label>McWeeny Interval: <input id="mcweeny-slider" type="range" min="1" max="64" step="1" value="12" /> <span id="mcweeny-val">12 sym</span></label>
       <label>Subspace Rank: <input id="rank-slider" type="range" min="1" max="4" step="1" value="2" /> <span id="rank-val">2</span></label>
       <button id="step-btn">Step Grassmannian Frame</button>
+      <button id="capture-iq-btn">Capture IQ Fixture</button>
       <button id="webusb-btn">Connect WebUSB SDR</button>
       <p id="webusb-status"></p>
     </section>
     <section class="card">
       <h2>RBDS / RDS Station Scanner</h2>
+      <pre id="rds-live-readout">RBDS/RDS: tune to FM or click Scan RDS</pre>
       <div id="rds-scan-controls"></div>
       <table>
         <thead>
@@ -111,6 +113,15 @@
     <section class="card">
       <h2>wgpu Video Feed &amp; Telemetry</h2>
       <div class="row" style="margin-bottom:0.4rem;">
+        <label style="display:inline;margin-right:0.75rem;"><input id="chk-show-video" type="checkbox" checked /> Video Feed</label>
+        <label style="display:inline;margin-right:0.75rem;"><input id="chk-show-locks" type="checkbox" checked /> Lock Badges</label>
+        <label style="display:inline;"><input id="chk-show-telemetry" type="checkbox" checked /> Telemetry JSON</label>
+      </div>
+      <div class="row" style="margin-bottom:0.4rem;">
+        <span id="lock-badges-wrap">
+          <span id="badge-signal-lock" style="padding:0.15rem 0.5rem;border-radius:4px;font-size:0.8rem;font-weight:600;background:#7f1d1d;margin-right:0.5rem;">Signal Lock: NO</span>
+          <span id="badge-video-lock" style="padding:0.15rem 0.5rem;border-radius:4px;font-size:0.8rem;font-weight:600;background:#7f1d1d;margin-right:0.75rem;">Video Lock: NO</span>
+        </span>
         <label style="display:inline;margin-right:1rem;"><input id="video-auto-chk" type="checkbox" /> Video Auto-Update</label>
         <label style="display:inline;margin-right:1rem;">Interval (ms): <input id="video-interval-input" type="number" min="50" max="5000" step="50" value="250" /></label>
         <label style="display:inline;">Display:

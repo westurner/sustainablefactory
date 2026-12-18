@@ -155,7 +155,23 @@ pub async fn cmd_ingest_webusb_cu8(
     req: WebUsbCu8Request,
 ) -> WebUsbIngestResponse {
     let res = ingest_webusb_cu8(&req.samples_cu8);
+    let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(&req.samples_cu8);
     let mut eng = app.engine.lock().await;
+    let fs = eng.state.params.sample_rate_hz.max(48_000) as f32;
+    let i_wave: Vec<f32> = iq.iter().map(|s| s[0]).collect();
+    eng.state.telemetry.spectral = TvTunerEngine::compute_spectral_snapshot(&i_wave, fs);
+    if eng.state.params.mode == AtscMode::FmRadio {
+        let pcm = crate::radio::demodulate_fm_quadrature(&iq, fs, &eng.state.params.fm_params);
+        let (fm_lock, _) = crate::radio::detect_fm_signal_lock(&iq, &pcm, fs);
+        eng.state.telemetry.signal_lock = fm_lock;
+        eng.state.telemetry.video_lock = false;
+    } else {
+        let rx4: Vec<[f32; 4]> = iq.iter().map(|&[i, q]| [i, q, i, -q]).collect();
+        let (atsc_lock, _) = TvTunerEngine::detect_atsc1_pilot_and_sync(&rx4, fs);
+        eng.state.telemetry.signal_lock =
+            atsc_lock || res.q4_residual_after < res.q4_residual_before;
+        eng.state.telemetry.video_lock = res.ts_sync_ok && eng.state.telemetry.signal_lock;
+    }
     eng.state.telemetry.frames_processed += 1;
     eng.state.telemetry.q4_residual_before = res.q4_residual_before;
     eng.state.telemetry.q4_residual_after = res.q4_residual_after;
@@ -343,6 +359,49 @@ pub async fn cmd_export_gqrx_csv(app: &SharedTunerApp) -> String {
 
 pub async fn cmd_export_dvbv5_conf(app: &SharedTunerApp) -> String {
     app.engine.lock().await.state.station_db.export_dvbv5_conf()
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CaptureFixtureResponse {
+    pub path: String,
+    pub bytes_written: usize,
+    pub freq_hz: u64,
+    pub signal_lock: bool,
+    pub video_lock: bool,
+}
+
+pub async fn cmd_capture_iq_fixture(app: &SharedTunerApp) -> CaptureFixtureResponse {
+    let eng = app.engine.lock().await;
+    let freq = eng.state.params.center_freq_hz;
+    let signal_lock = eng.state.telemetry.signal_lock;
+    let video_lock = eng.state.telemetry.video_lock;
+    let mut cu8 = Vec::with_capacity(2048);
+    for (k, &v) in eng.state.telemetry.spectral.waveform.iter().enumerate() {
+        let i_u8 = ((v * 100.0) + 127.5).clamp(0.0, 255.0) as u8;
+        let q_u8 = ((((k as f32) * 0.1).sin() * 64.0) + 127.5).clamp(0.0, 255.0) as u8;
+        cu8.push(i_u8);
+        cu8.push(q_u8);
+    }
+    let dir = std::path::Path::new(".tmp");
+    let _ = std::fs::create_dir_all(dir);
+    let path = format!(".tmp/capture_{freq}.cu8");
+    let _ = std::fs::write(&path, &cu8);
+    tuner_log!(
+        LogLevel::Info,
+        "Captured IQ fixture {} ({} bytes, signal_lock={}, video_lock={})",
+        path,
+        cu8.len(),
+        signal_lock,
+        video_lock
+    );
+    CaptureFixtureResponse {
+        path,
+        bytes_written: cu8.len(),
+        freq_hz: freq,
+        signal_lock,
+        video_lock,
+    }
 }
 
 pub async fn cmd_list_stations(app: &SharedTunerApp) -> Vec<StationRecord> {

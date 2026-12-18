@@ -171,6 +171,16 @@ export async function refreshTuner() {
   if (state.rdsStations) {
     renderRdsTable(state.rdsStations);
   }
+  const rdsLive = document.getElementById("rds-live-readout");
+  if (rdsLive) {
+    const r = state.telemetry?.rds;
+    if (r) {
+      rdsLive.textContent =
+        `PI: 0x${r.piCode.toString(16).toUpperCase().padStart(4, "0")} | Sign: ${r.rbdsCallsign || "—"} | ` +
+        `PS: "${r.programService}" | PTY: ${r.pty} | Groups: ${r.groupsDecoded}\n` +
+        `RT: ${r.radioText || "--"}`;
+    }
+  }
   if (state.stationDb?.stations) {
     renderStationDb(state.stationDb.stations);
   }
@@ -179,7 +189,23 @@ export async function refreshTuner() {
   await refreshLogs();
 }
 
+function updateLockBadges(tel) {
+  const sigEl = document.getElementById("badge-signal-lock");
+  const vidEl = document.getElementById("badge-video-lock");
+  const sig = Boolean(tel?.signalLock);
+  const vid = Boolean(tel?.videoLock);
+  if (sigEl) {
+    sigEl.textContent = `Signal Lock: ${sig ? "LOCKED" : "NO"}`;
+    sigEl.style.background = sig ? "#14532d" : "#7f1d1d";
+  }
+  if (vidEl) {
+    vidEl.textContent = `Video Lock: ${vid ? "LOCKED" : "NO"}`;
+    vidEl.style.background = vid ? "#14532d" : "#7f1d1d";
+  }
+}
+
 function renderWgpuVideoFeed(state) {
+  updateLockBadges(state.telemetry);
   const canvas = document.getElementById("wgpu-video-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -475,6 +501,12 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("mute-btn")?.addEventListener("click", () => void api("/api/mute", {}).then(refreshTuner));
   document.getElementById("step-btn")?.addEventListener("click", () => void api("/api/step", {}).then(refreshTuner));
+  document.getElementById("capture-iq-btn")?.addEventListener("click", async () => {
+    const res = await api("/api/capture", {});
+    const statusEl = document.getElementById("webusb-status");
+    if (statusEl) statusEl.textContent = `Captured ${res.bytesWritten}B -> ${res.path}`;
+    await refreshLogs();
+  });
   document.getElementById("webusb-btn")?.addEventListener("click", () => void connectWebUsb());
   document.getElementById("log-refresh-btn")?.addEventListener("click", () => void refreshLogs());
   document.getElementById("log-clear-btn")?.addEventListener("click", async () => {
@@ -522,6 +554,22 @@ window.addEventListener("DOMContentLoaded", () => {
   };
   document.getElementById("video-auto-chk")?.addEventListener("change", resetVideoTimer);
   document.getElementById("video-interval-input")?.addEventListener("change", resetVideoTimer);
+
+  const syncFeedVisibility = () => {
+    const showVideo = document.getElementById("chk-show-video")?.checked ?? true;
+    const showLocks = document.getElementById("chk-show-locks")?.checked ?? true;
+    const showTel = document.getElementById("chk-show-telemetry")?.checked ?? true;
+    const vc = document.getElementById("wgpu-video-canvas");
+    const lw = document.getElementById("lock-badges-wrap");
+    const tel = document.getElementById("telemetry");
+    if (vc) vc.style.display = showVideo ? "block" : "none";
+    if (lw) lw.style.display = showLocks ? "inline" : "none";
+    if (tel) tel.style.display = showTel ? "block" : "none";
+  };
+  ["chk-show-video", "chk-show-locks", "chk-show-telemetry"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", syncFeedVisibility);
+  });
+  syncFeedVisibility();
   document.getElementById("region-apply-btn")?.addEventListener("click", async () => {
     const region = document.getElementById("region-input")?.value || "USA";
     const zipRaw = document.getElementById("zip-input")?.value?.trim();

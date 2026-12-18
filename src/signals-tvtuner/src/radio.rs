@@ -112,6 +112,50 @@ pub fn demodulate_fm_quadrature(
     out
 }
 
+/// Single-pass Goertzel detector for the 19 kHz FM stereo pilot tone.
+pub fn detect_fm_19khz_pilot(pcm: &[f32], fs_hz: f32) -> f32 {
+    if pcm.is_empty() || fs_hz <= 38_000.0 {
+        return 0.0;
+    }
+    let mut re = 0.0f32;
+    let mut im = 0.0f32;
+    let mut total_e = 0.0f32;
+    for (n, &s) in pcm.iter().enumerate() {
+        let ang = TAU * 19_000.0 * (n as f32) / fs_hz;
+        re += s * ang.cos();
+        im -= s * ang.sin();
+        total_e += s * s;
+    }
+    if total_e <= 1e-9 {
+        return 0.0;
+    }
+    (2.0 * (re * re + im * im) / (pcm.len() as f32)) / total_e
+}
+
+/// Detect FM signal lock via constant-envelope amplitude stability and 19 kHz pilot / MPX energy.
+pub fn detect_fm_signal_lock(iq: &[[f32; 2]], pcm: &[f32], fs_hz: f32) -> (bool, f32) {
+    if iq.is_empty() || pcm.is_empty() || fs_hz <= 0.0 {
+        return (false, -10.0);
+    }
+    let mut sum_mag = 0.0f32;
+    let mut sum_mag_sq = 0.0f32;
+    for &[i, q] in iq {
+        let m = (i * i + q * q).sqrt();
+        sum_mag += m;
+        sum_mag_sq += m * m;
+    }
+    let n = iq.len() as f32;
+    let mean = sum_mag / n;
+    let var = (sum_mag_sq / n - mean * mean).max(0.0);
+    let cv = var.sqrt() / (mean + 1e-6);
+
+    let pilot_ratio = detect_fm_19khz_pilot(pcm, fs_hz);
+    let pcm_e: f32 = pcm.iter().map(|&s| s * s).sum::<f32>() / (pcm.len() as f32);
+    let snr_db = 10.0 * ((mean * mean + pcm_e + pilot_ratio) / (var + 1e-4)).log10();
+    let locked = mean > 0.1 && cv < 0.35 && (snr_db >= 10.0 || pilot_ratio >= 0.02);
+    (locked, snr_db.clamp(-10.0, 45.0))
+}
+
 /// Synthesize a baseband AM IQ signal with a sinusoidal audio tone.
 pub fn synth_am_iq(
     n_samples: usize,

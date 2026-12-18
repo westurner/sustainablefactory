@@ -11,11 +11,12 @@ use axum::{
 use crate::logging::{clear_logs, get_logs, LogEntry};
 use crate::station_db::{RegionFilter, StationRecord};
 use crate::tauri_cmds::{
-    cmd_connect_webusb, cmd_export_dvbv5_conf, cmd_export_gqrx_csv, cmd_export_stations_csv,
-    cmd_get_tuner_state, cmd_ingest_webusb_cu8, cmd_list_stations, cmd_scan_channels,
-    cmd_scan_rds, cmd_set_region, cmd_set_tuner_params, cmd_set_volume, cmd_step_tuner_frame,
-    cmd_toggle_mute, cmd_tune_channel, cmd_upsert_station, RdsScanParams, SharedTunerApp,
-    TuneChannelRequest, VolumeRequest, VolumeResponse, WebUsbConnectRequest,
+    cmd_capture_iq_fixture, cmd_connect_webusb, cmd_export_dvbv5_conf, cmd_export_gqrx_csv,
+    cmd_export_stations_csv, cmd_get_tuner_state, cmd_ingest_webusb_cu8, cmd_list_stations,
+    cmd_scan_channels, cmd_scan_rds, cmd_set_region, cmd_set_tuner_params, cmd_set_volume,
+    cmd_step_tuner_frame, cmd_toggle_mute, cmd_tune_channel, cmd_upsert_station,
+    CaptureFixtureResponse, RdsScanParams, SharedTunerApp, TuneChannelRequest, VolumeRequest,
+    VolumeResponse, WebUsbConnectRequest,
 };
 use crate::terminal::{execute_slash_command, TerminalRequest, TerminalResponse};
 use crate::tuner::{RdsScanEntry, TunerParams, TunerState};
@@ -47,6 +48,7 @@ pub fn build_tauri_web_router(app: Arc<SharedTunerApp>) -> Router {
         .route("/api/stations/export/gqrx.csv", get(handle_export_gqrx_csv))
         .route("/api/stations/export/dvbv5.conf", get(handle_export_dvbv5_conf))
         .route("/api/region", post(handle_set_region))
+        .route("/api/capture", post(handle_capture_iq))
         .with_state(app)
 }
 
@@ -166,4 +168,8 @@ async fn handle_set_region(
     Json(filter): Json<RegionFilter>,
 ) -> Json<TunerState> {
     Json(cmd_set_region(&app, filter).await)
+}
+
+async fn handle_capture_iq(State(app): State<Arc<SharedTunerApp>>) -> Json<CaptureFixtureResponse> {
+    Json(cmd_capture_iq_fixture(&app).await)
 }

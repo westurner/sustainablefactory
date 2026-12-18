@@ -11,6 +11,7 @@ pub mod server;
 pub mod station_db;
 pub mod tauri_cmds;
 pub mod terminal;
+pub mod ts_demux;
 pub mod tuner;
 pub mod webusb;
 pub mod wgpu_pipeline;

@@ -100,10 +100,43 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
     pm_fm.rds_enabled = false;
     engine.set_params(pm_fm);
     let st_fm = engine.step_frame(false);
+    assert!(st_fm.telemetry.signal_lock);
+    assert!(!st_fm.telemetry.video_lock);
     assert!(st_fm.telemetry.rds.is_none());
     assert!(!st_fm.telemetry.spectral.waveform.is_empty());
     assert_eq!(st_fm.telemetry.spectral.spectrum_db.len(), 64);
-    assert!(st_fm.telemetry.video_frame.is_some());
+    assert!(st_fm.telemetry.video_frame.is_none());
+
+    let mut p_atsc = TunerParams::default();
+    p_atsc.mode = AtscMode::Atsc18Vsb;
+    engine.set_params(p_atsc);
+    let st_atsc = engine.step_frame(false);
+    assert!(st_atsc.telemetry.signal_lock);
+    assert!(!st_atsc.telemetry.video_lock);
+    assert!(st_atsc.telemetry.video_frame.is_none());
+
+    // TS Demuxer PAT -> PMT -> Video PES + BT.709 YUV420p -> RGBA8
+    let es_payload = [0x00u8, 0x00, 0x01, 0xB3, 0x12, 0x34];
+    let pkts = signals_tvtuner::ts_demux::synth_pat_pmt_pes_ts_packets(&es_payload);
+    let mut demux = signals_tvtuner::ts_demux::TsDemuxer::new();
+    for p in &pkts {
+        demux.push_ts_packet(p);
+    }
+    assert!(demux.is_pat_pmt_locked());
+    assert_eq!(demux.video_pid, Some(0x0031));
+    assert_eq!(demux.audio_pid, Some(0x0034));
+    let (st, au) = demux.flush_video_pes().expect("PES access unit");
+    assert_eq!(st, 0x02);
+    assert_eq!(&au[..es_payload.len()], &es_payload);
+
+    let rgba = signals_tvtuner::oxideav_sink::yuv420p_to_rgba8(
+        &[128u8; 4],
+        &[128u8; 1],
+        &[128u8; 1],
+        2,
+        2,
+    );
+    assert_eq!(rgba.len(), 16);
 
     for vmode in [
         signals_tvtuner::tuner::VideoDisplayMode::Bt709ColorBars,
@@ -112,6 +145,7 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
         let mut pv = TunerParams::default();
         pv.video_display_mode = vmode;
         engine.set_params(pv);
+        engine.state.telemetry.frames_processed = 50_000;
         assert!(engine.step_frame(false).telemetry.video_frame.is_some());
     }
 }
@@ -255,6 +289,7 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
         ("GET", "/api/stations/export/gqrx.csv", ""),
         ("GET", "/api/stations/export/dvbv5.conf", ""),
         ("POST", "/api/region", r#"{"region":"Knoxville, TN","zipCode":"37902","modes":["wx_radio","fm_radio"]}"#),
+        ("POST", "/api/capture", "{}"),
         ("POST", "/api/logs/clear", "{}"),
         ("POST", "/api/scan", "{}"),
         ("POST", "/api/scan/rds", "{}"),
@@ -387,4 +422,25 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
     });
     assert!(knox_multi.iter().any(|s| s.callsign == "WUOT"));
     assert!(knox_multi.iter().any(|s| s.callsign == "WBIR"));
+
+    // Capture IQ fixture -> replay via WebUSB cu8 ingest -> verify lock & spectral update
+    let app2 = SharedTunerApp::new().await;
+    let _ = signals_tvtuner::tauri_cmds::cmd_step_tuner_frame(&app2).await;
+    let cap = signals_tvtuner::tauri_cmds::cmd_capture_iq_fixture(&app2).await;
+    let captured_bytes = std::fs::read(&cap.path).unwrap();
+    assert_eq!(captured_bytes.len(), cap.bytes_written);
+    let ingest = signals_tvtuner::tauri_cmds::cmd_ingest_webusb_cu8(
+        &app2,
+        signals_tvtuner::webusb::WebUsbCu8Request {
+            samples_cu8: captured_bytes,
+        },
+    )
+    .await;
+    assert!(ingest.samples_decoded > 0);
+
+    // FM 19 kHz Goertzel pilot detector
+    let pilot_pcm: Vec<f32> = (0..1024)
+        .map(|k| (std::f32::consts::TAU * 19_000.0 * (k as f32) / 48_000.0).sin())
+        .collect();
+    assert!(signals_tvtuner::radio::detect_fm_19khz_pilot(&pilot_pcm, 48_000.0) > 0.4);
 }

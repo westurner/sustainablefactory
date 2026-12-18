@@ -9,11 +9,12 @@ use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadio
 use crate::isdbt::{decode_isdbt_frame, isdbt_uhf_channel_freq_hz, synth_isdbt_iq, IsdbTMetadata, IsdbTParams};
 use crate::wx::{decode_wx_frame, synth_wx_iq, wx_channel_freq_hz, WxMetadata, WxParams};
 use crate::radio::{
-    demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
-    FmDemodParams,
+    demodulate_am_envelope, demodulate_fm_quadrature, detect_fm_signal_lock, synth_am_iq,
+    synth_fm_iq, AmDemodParams, FmDemodParams,
 };
 use crate::rds::{encode_rds_block, RdsDecoder, RdsMetadata, RdsOffset};
 use crate::station_db::{RegionFilter, StationDatabase};
+use crate::ts_demux::TsDemuxer;
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
 use signals_numerical_adapter::atsc::sdr::SoapyDriverSpec;
 use signals_numerical_adapter::atsc::single_stick::{
@@ -283,6 +284,8 @@ pub struct TunerTelemetry {
     pub erasures_flagged: usize,
     pub ts_packets_emitted: u64,
     pub gpu_accelerated: bool,
+    pub signal_lock: bool,
+    pub video_lock: bool,
     pub rds: Option<RdsMetadata>,
     pub hd_station: Option<HdStationMetadata>,
     pub dvb_meta: Option<DvbMetadata>,
@@ -492,6 +495,7 @@ pub struct TvTunerEngine {
     pub state: TunerState,
     fec: AtscFecPipeline,
     single_stick: SingleStickAliasedDecoder,
+    ts_demux: TsDemuxer,
     ts_scratch: Vec<u8>,
 }
 
@@ -522,6 +526,7 @@ impl TvTunerEngine {
             },
             fec: AtscFecPipeline::new(),
             single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
+            ts_demux: TsDemuxer::new(),
             ts_scratch: Vec::with_capacity(188),
         }
     }
@@ -618,8 +623,34 @@ impl TvTunerEngine {
         self.state.volume.clone()
     }
 
+    /// Single-pass ATSC 1.0 +309.44 kHz pilot tone & [+5, -5, -5, +5] segment-sync detector.
+    pub fn detect_atsc1_pilot_and_sync(rx: &[[f32; 4]], fs_hz: f32) -> (bool, f32) {
+        if rx.len() < 4 || fs_hz <= 0.0 {
+            return (false, 0.0);
+        }
+        let mut p_re = 0.0f32;
+        let mut p_im = 0.0f32;
+        let mut sig_e = 0.0f32;
+        for (n, v) in rx.iter().enumerate() {
+            let ang = std::f32::consts::TAU * 309_440.0 * (n as f32) / fs_hz;
+            p_re += v[0] * ang.cos() + v[1] * ang.sin();
+            p_im += v[1] * ang.cos() - v[0] * ang.sin();
+            sig_e += v[0] * v[0] + v[1] * v[1];
+        }
+        let pilot_e = (p_re * p_re + p_im * p_im) / (rx.len() as f32);
+        let mut max_sync = 0.0f32;
+        for w in rx.windows(4) {
+            let corr = (5.0 * w[0][0] - 5.0 * w[1][0] - 5.0 * w[2][0] + 5.0 * w[3][0]).abs();
+            if corr > max_sync {
+                max_sync = corr;
+            }
+        }
+        let locked = sig_e > 1e-4 && (pilot_e > 1e-4 || max_sync > 1.0);
+        (locked, max_sync)
+    }
+
     /// Compute 128-sample waveform + 64-bin dB FFT spectrum for the Spectral Analyzer UI.
-    fn compute_spectral_snapshot(samples: &[f32], fs_hz: f32) -> SpectralSnapshot {
+    pub fn compute_spectral_snapshot(samples: &[f32], fs_hz: f32) -> SpectralSnapshot {
         let waveform: Vec<f32> = samples.iter().take(128).copied().collect();
         let n = 128usize;
         let mut buf = vec![[0.0f32; 2]; n];
@@ -711,8 +742,11 @@ impl TvTunerEngine {
                     b = b.saturating_add(48);
                 }
                 if noise_amp > 0 {
-                    let n = (((x as i16 * 31 + y as i16 * 17 + frame_idx as i16 * 13) % 7) - 3)
-                        * (noise_amp / 4);
+                    let h_val = (i64::from(x) * 31
+                        + i64::from(y) * 17
+                        + (frame_idx as i64 % 7) * 13)
+                        % 7;
+                    let n = (h_val as i16 - 3) * (noise_amp / 4);
                     r = (i16::from(r) + n).clamp(0, 255) as u8;
                     g = (i16::from(g) + n).clamp(0, 255) as u8;
                     b = (i16::from(b) + n).clamp(0, 255) as u8;
@@ -741,17 +775,22 @@ impl TvTunerEngine {
             })
             .collect();
         self.state.telemetry.spectral = Self::compute_spectral_snapshot(&live_wave, 48_000.0);
-        self.state.telemetry.video_frame = Some(Self::build_decoded_video_frame(
-            self.state.params.video_display_mode,
-            &self.ts_scratch,
-            next_idx,
-            self.state.active_channel.snr_db,
-        ));
+        self.state.telemetry.video_frame = match self.state.params.video_display_mode {
+            VideoDisplayMode::VideoFeed => None,
+            _ => Some(Self::build_decoded_video_frame(
+                self.state.params.video_display_mode,
+                &self.ts_scratch,
+                next_idx,
+                self.state.active_channel.snr_db,
+            )),
+        };
         match self.state.params.mode {
             AtscMode::IsdbT => {
                 let iq = synth_isdbt_iq(&self.state.params.isdbt_params);
-                self.state.telemetry.isdbt_meta =
-                    Some(decode_isdbt_frame(&iq, &self.state.params.isdbt_params));
+                let meta = decode_isdbt_frame(&iq, &self.state.params.isdbt_params);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked;
+                self.state.telemetry.isdbt_meta = Some(meta);
                 self.state.telemetry.dtmb_meta = None;
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -760,8 +799,10 @@ impl TvTunerEngine {
             AtscMode::Dtmb => {
                 let pn_len = self.state.params.dtmb_params.pn_mode.len();
                 let iq = synth_dtmb_tds_frame_iq(pn_len, 512);
-                self.state.telemetry.dtmb_meta =
-                    Some(decode_dtmb_frame(&iq, &self.state.params.dtmb_params));
+                let meta = decode_dtmb_frame(&iq, &self.state.params.dtmb_params);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked;
+                self.state.telemetry.dtmb_meta = Some(meta);
                 self.state.telemetry.isdbt_meta = None;
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -776,7 +817,10 @@ impl TvTunerEngine {
                 };
                 p.fft_size = crate::dvbt::DvbFftSize::Fft2k;
                 let iq = synth_dvbt_ofdm_iq(2048, 256);
-                self.state.telemetry.dvb_meta = Some(decode_dvbt_frame(&iq, 9_142_857.0, &p));
+                let meta = decode_dvbt_frame(&iq, 9_142_857.0, &p);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked;
+                self.state.telemetry.dvb_meta = Some(meta);
                 self.state.telemetry.dab_meta = None;
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -790,8 +834,10 @@ impl TvTunerEngine {
                     DabCodec::DabPlusHeAac
                 };
                 let iq = synth_dab_frame_iq(128, 128);
-                self.state.telemetry.dab_meta =
-                    Some(decode_dab_frame(&iq, &p, &self.state.active_channel.callsign));
+                let meta = decode_dab_frame(&iq, &p, &self.state.active_channel.callsign);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.dab_meta = Some(meta);
                 self.state.telemetry.dvb_meta = None;
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -805,6 +851,8 @@ impl TvTunerEngine {
                 for s in &mut pcm {
                     *s *= gain;
                 }
+                self.state.telemetry.signal_lock = !pcm.is_empty();
+                self.state.telemetry.video_lock = false;
                 self.state.telemetry.rds = None;
                 self.state.telemetry.hd_station = None;
                 self.state.telemetry.frames_processed += 1;
@@ -815,10 +863,13 @@ impl TvTunerEngine {
                 let fs = 500_000.0f32;
                 let iq = synth_fm_iq(1_024, fs, 1_000.0, self.state.params.fm_params.freq_deviation_hz);
                 let mut pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
+                let (fm_lock, _fm_snr) = detect_fm_signal_lock(&iq, &pcm, fs);
                 let gain = self.state.volume.effective_gain();
                 for s in &mut pcm {
                     *s *= gain;
                 }
+                self.state.telemetry.signal_lock = fm_lock;
+                self.state.telemetry.video_lock = false;
                 if self.state.params.rds_enabled {
                     let mut rds = RdsDecoder::new(true);
                     let g0 = [
@@ -841,8 +892,10 @@ impl TvTunerEngine {
                 let fs = 48_000.0f32;
                 let iq = synth_wx_iq(2_048, fs, &self.state.params.wx_params);
                 let gain = self.state.volume.effective_gain();
-                self.state.telemetry.wx_meta =
-                    Some(decode_wx_frame(&iq, fs, &self.state.params.wx_params, gain));
+                let meta = decode_wx_frame(&iq, fs, &self.state.params.wx_params, gain);
+                self.state.telemetry.signal_lock = meta.audio_rms > 0.01 || meta.alert_tone_1050hz;
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.wx_meta = Some(meta);
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
                 return self.state.clone();
@@ -860,6 +913,8 @@ impl TvTunerEngine {
                 }
                 let iq = synth_iboc_iq(1_024, fs, hd_params.hd_mode);
                 let hd_meta = decode_hd_radio_frame(&iq, fs, &hd_params, &self.state.active_channel.callsign);
+                self.state.telemetry.signal_lock = hd_meta.digital_lock;
+                self.state.telemetry.video_lock = false;
                 self.state.telemetry.hd_station = Some(hd_meta);
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -882,6 +937,14 @@ impl TvTunerEngine {
             self.state.telemetry.qci_asymmetry = res.qci_asymmetry;
             self.state.telemetry.erasures_flagged = res.erasures_flagged;
             self.state.telemetry.gpu_accelerated = gpu_accelerated;
+            let (atsc_lock, _sync_corr) = Self::detect_atsc1_pilot_and_sync(&rx, 3_200_000.0);
+            if res.ts_sync_ok {
+                self.ts_demux.push_ts_packet(&self.ts_scratch);
+            }
+            self.state.telemetry.signal_lock =
+                atsc_lock && res.q4_residual_after < res.q4_residual_before;
+            self.state.telemetry.video_lock =
+                self.state.telemetry.signal_lock && self.ts_demux.is_pat_pmt_locked();
             return self.state.clone();
         }
 
@@ -906,8 +969,10 @@ impl TvTunerEngine {
 
         self.ts_scratch.clear();
         let dibits = [0u32; 828];
-        if self.fec.process_segment(&dibits, &mut self.ts_scratch).is_ok() {
+        let ts_ok = self.fec.process_segment(&dibits, &mut self.ts_scratch).is_ok();
+        if ts_ok {
             self.state.telemetry.ts_packets_emitted += 1;
+            self.ts_demux.push_ts_packet(&self.ts_scratch);
         }
 
         self.state.telemetry.frames_processed += 1;
@@ -916,6 +981,11 @@ impl TvTunerEngine {
         self.state.telemetry.q4_residual_after = (ra[0] * ra[0] + ra[1] * ra[1]).sqrt();
         self.state.telemetry.qci_asymmetry = asym;
         self.state.telemetry.gpu_accelerated = gpu_accelerated;
+        let (atsc_lock, _sync_corr) = Self::detect_atsc1_pilot_and_sync(&rx, 6_000_000.0);
+        self.state.telemetry.signal_lock =
+            atsc_lock && self.state.telemetry.q4_residual_after < self.state.telemetry.q4_residual_before;
+        self.state.telemetry.video_lock =
+            self.state.telemetry.signal_lock && self.ts_demux.is_pat_pmt_locked();
         self.state.clone()
     }
 }
