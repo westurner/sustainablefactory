@@ -1,3 +1,5 @@
+pub mod dab;
+pub mod dvbt;
 pub mod hd_radio;
 pub mod oxideav_sink;
 pub mod radio;
@@ -19,6 +21,39 @@ mod tests {
     };
     use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_dvbt_t2_and_dab_dab_plus() {
+        use crate::dab::{dab_band3_freq_hz, detect_dab_null_symbol, synth_dab_frame_iq};
+        use crate::dvbt::{detect_ofdm_cyclic_prefix_lock, dvbt_uhf_channel_freq_hz, synth_dvbt_ofdm_iq};
+
+        assert_eq!(dvbt_uhf_channel_freq_hz(21), 474_000_000);
+        assert_eq!(dvbt_uhf_channel_freq_hz(32), 562_000_000);
+        let dvb_iq = synth_dvbt_ofdm_iq(512, 64);
+        let (rho, cfo) = detect_ofdm_cyclic_prefix_lock(&dvb_iq, 512, 64, 9_142_857.0);
+        assert!(rho > 0.99);
+        assert!(cfo.abs() < 1.0);
+
+        assert_eq!(dab_band3_freq_hz("5A"), 174_928_000);
+        assert_eq!(dab_band3_freq_hz("12B"), 225_648_000);
+        let dab_iq = synth_dab_frame_iq(128, 128);
+        assert_eq!(detect_dab_null_symbol(&dab_iq, 128), Some(32));
+
+        let mut engine = TvTunerEngine::new();
+        let st_t2 = engine.tune_channel(32, Some(32), Some(1));
+        assert_eq!(st_t2.active_channel.mode, AtscMode::DvbT2);
+        let st_t2_step = engine.step_frame(false);
+        let dvb_meta = st_t2_step.telemetry.dvb_meta.expect("DVB-T2 metadata");
+        assert_eq!(dvb_meta.standard, "DVB-T2");
+        assert!(dvb_meta.locked);
+
+        let st_dabp = engine.tune_channel(120, Some(12), Some(2));
+        assert_eq!(st_dabp.active_channel.mode, AtscMode::DabPlus);
+        let st_dabp_step = engine.step_frame(false);
+        let dab_meta = st_dabp_step.telemetry.dab_meta.expect("DAB+ metadata");
+        assert_eq!(dab_meta.codec, "DAB+ (HE-AACv2 + RS)");
+        assert!(dab_meta.locked);
+    }
 
     #[test]
     fn test_rds_rbds_and_hd_radio_iboc() {

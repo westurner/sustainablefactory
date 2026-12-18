@@ -2,6 +2,8 @@ use serde::{Deserialize, Serialize};
 use signals_numerical_adapter::atsc::bench::{
     project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
 };
+use crate::dab::{dab_band3_freq_hz, decode_dab_frame, synth_dab_frame_iq, DabCodec, DabMetadata, DabParams};
+use crate::dvbt::{decode_dvbt_frame, dvbt_uhf_channel_freq_hz, synth_dvbt_ofdm_iq, DvbMetadata, DvbParams, DvbStandard};
 use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadioParams, HdStationMetadata};
 use crate::radio::{
     demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
@@ -27,6 +29,10 @@ pub enum CaptureMode {
 pub enum AtscMode {
     Atsc18Vsb,
     Atsc3Cofdm,
+    DvbT,
+    DvbT2,
+    Dab,
+    DabPlus,
     AmRadio,
     FmRadio,
     HdRadioFm,
@@ -69,6 +75,10 @@ pub struct TunerParams {
     pub hd_params: HdRadioParams,
     #[serde(default = "default_true")]
     pub rds_enabled: bool,
+    #[serde(default)]
+    pub dvb_params: DvbParams,
+    #[serde(default)]
+    pub dab_params: DabParams,
 }
 
 fn default_true() -> bool {
@@ -94,6 +104,8 @@ impl Default for TunerParams {
             fm_params: FmDemodParams::default(),
             hd_params: HdRadioParams::default(),
             rds_enabled: true,
+            dvb_params: DvbParams::default(),
+            dab_params: DabParams::default(),
         }
     }
 }
@@ -182,6 +194,8 @@ pub struct TunerTelemetry {
     pub gpu_accelerated: bool,
     pub rds: Option<RdsMetadata>,
     pub hd_station: Option<HdStationMetadata>,
+    pub dvb_meta: Option<DvbMetadata>,
+    pub dab_meta: Option<DabMetadata>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -294,6 +308,50 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             qci_asymmetry: 0.0,
             locked: true,
         },
+        ChannelEntry {
+            rf_channel: 21,
+            virtual_major: 21,
+            virtual_minor: 1,
+            callsign: "EURO-DVBT".into(),
+            center_freq_hz: dvbt_uhf_channel_freq_hz(21),
+            mode: AtscMode::DvbT,
+            snr_db: 25.0,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 32,
+            virtual_major: 32,
+            virtual_minor: 1,
+            callsign: "EURO-T2".into(),
+            center_freq_hz: dvbt_uhf_channel_freq_hz(32),
+            mode: AtscMode::DvbT2,
+            snr_db: 27.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 120,
+            virtual_major: 12,
+            virtual_minor: 1,
+            callsign: "DAB-12B".into(),
+            center_freq_hz: dab_band3_freq_hz("12B"),
+            mode: AtscMode::Dab,
+            snr_db: 22.0,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 120,
+            virtual_major: 12,
+            virtual_minor: 2,
+            callsign: "DAB+12B".into(),
+            center_freq_hz: dab_band3_freq_hz("12B"),
+            mode: AtscMode::DabPlus,
+            snr_db: 23.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
     ]
 }
 
@@ -397,6 +455,42 @@ impl TvTunerEngine {
 
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
+        if matches!(
+            self.state.params.mode,
+            AtscMode::DvbT | AtscMode::DvbT2 | AtscMode::Dab | AtscMode::DabPlus
+        ) {
+            match self.state.params.mode {
+                AtscMode::DvbT | AtscMode::DvbT2 => {
+                    let mut p = self.state.params.dvb_params.clone();
+                    p.standard = if self.state.params.mode == AtscMode::DvbT {
+                        DvbStandard::DvbT
+                    } else {
+                        DvbStandard::DvbT2
+                    };
+                    p.fft_size = crate::dvbt::DvbFftSize::Fft2k;
+                    let iq = synth_dvbt_ofdm_iq(2048, 256);
+                    self.state.telemetry.dvb_meta = Some(decode_dvbt_frame(&iq, 9_142_857.0, &p));
+                    self.state.telemetry.dab_meta = None;
+                }
+                AtscMode::Dab | AtscMode::DabPlus => {
+                    let mut p = self.state.params.dab_params.clone();
+                    p.codec = if self.state.params.mode == AtscMode::Dab {
+                        DabCodec::DabMp2
+                    } else {
+                        DabCodec::DabPlusHeAac
+                    };
+                    let iq = synth_dab_frame_iq(128, 128);
+                    self.state.telemetry.dab_meta =
+                        Some(decode_dab_frame(&iq, &p, &self.state.active_channel.callsign));
+                    self.state.telemetry.dvb_meta = None;
+                }
+                _ => unreachable!(),
+            }
+            self.state.telemetry.frames_processed += 1;
+            self.state.telemetry.gpu_accelerated = gpu_accelerated;
+            return self.state.clone();
+        }
+
         if matches!(
             self.state.params.mode,
             AtscMode::AmRadio | AtscMode::FmRadio | AtscMode::HdRadioFm | AtscMode::HdRadioAm
