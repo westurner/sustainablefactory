@@ -761,6 +761,62 @@ impl TvTunerEngine {
         }
     }
 
+    pub fn process_webusb_cu8(
+        &mut self,
+        raw_cu8: &[u8],
+    ) -> (crate::webusb::WebUsbIngestResponse, Option<(u8, Vec<u8>)>) {
+        let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(raw_cu8);
+        let fs = self.state.params.sample_rate_hz.max(48_000) as f32;
+        let i_wave: Vec<f32> = iq.iter().map(|s| s[0]).collect();
+        self.state.telemetry.spectral = Self::compute_spectral_snapshot(&i_wave, fs);
+
+        self.ts_scratch.clear();
+        let res = self.single_stick.decode_segment(&iq, &mut self.ts_scratch);
+        let mut video_au = None;
+        if res.ts_sync_ok {
+            self.state.telemetry.ts_packets_emitted += 1;
+            video_au = self.ts_demux.push_ts_packet(&self.ts_scratch);
+        }
+
+        if self.state.params.mode == AtscMode::FmRadio {
+            let pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
+            let (fm_lock, _) = detect_fm_signal_lock(&iq, &pcm, fs);
+            self.state.telemetry.signal_lock = fm_lock;
+            self.state.telemetry.video_lock = false;
+        } else {
+            let rx4: Vec<[f32; 4]> = iq.iter().map(|&[i, q]| [i, q, i, -q]).collect();
+            let (atsc_lock, _) = Self::detect_atsc1_pilot_and_sync(&rx4, fs);
+            self.state.telemetry.signal_lock =
+                atsc_lock || res.q4_residual_after < res.q4_residual_before;
+            self.state.telemetry.video_lock =
+                self.state.telemetry.signal_lock && self.ts_demux.is_pat_pmt_locked();
+        }
+
+        self.state.telemetry.frames_processed += 1;
+        self.state.telemetry.q4_residual_before = res.q4_residual_before;
+        self.state.telemetry.q4_residual_after = res.q4_residual_after;
+        self.state.telemetry.qci_asymmetry = res.qci_asymmetry;
+        self.state.telemetry.erasures_flagged = res.erasures_flagged;
+
+        let resp = crate::webusb::WebUsbIngestResponse {
+            samples_decoded: iq.len(),
+            q4_residual_before: res.q4_residual_before,
+            q4_residual_after: res.q4_residual_after,
+            qci_asymmetry: res.qci_asymmetry,
+            erasures_flagged: res.erasures_flagged,
+            ts_sync_ok: res.ts_sync_ok,
+        };
+        (resp, video_au)
+    }
+
+    pub fn push_demuxed_ts_packet(&mut self, pkt: &[u8]) -> Option<(u8, Vec<u8>)> {
+        self.ts_demux.push_ts_packet(pkt)
+    }
+
+    pub fn flush_demuxed_video_pes(&mut self) -> Option<(u8, Vec<u8>)> {
+        self.ts_demux.flush_video_pes()
+    }
+
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
         let next_idx = self.state.telemetry.frames_processed + 1;

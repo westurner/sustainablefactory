@@ -441,13 +441,14 @@ async function connectWebUsb() {
     productName: device.productName || null,
     interface: 0,
   });
-  if (statusEl) statusEl.textContent = `Connected WebUSB: ${device.productName || "SDR"}`;
-  const transfer = await device.transferIn(1, 1664);
-  if (transfer.data) {
+  if (statusEl) statusEl.textContent = `Connected WebUSB: ${device.productName || "SDR"} (streaming...)`;
+  while (device.opened) {
+    const transfer = await device.transferIn(1, 1664);
+    if (!transfer?.data || transfer.data.byteLength === 0) break;
     const bytes = Array.from(new Uint8Array(transfer.data.buffer));
     await api("/api/iq/cu8", { samplesCu8: bytes });
+    await refreshTuner();
   }
-  await refreshTuner();
 }
 
 window.addEventListener("DOMContentLoaded", () => {

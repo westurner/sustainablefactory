@@ -443,4 +443,42 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
         .map(|k| (std::f32::consts::TAU * 19_000.0 * (k as f32) / 48_000.0).sin())
         .collect();
     assert!(signals_tvtuner::radio::detect_fm_19khz_pilot(&pilot_pcm, 48_000.0) > 0.4);
+
+    // Ch 6.1 Single-Stick WebUSB multi-chunk streaming + PAT/PMT/PES persistence
+    let app_ch6 = SharedTunerApp::new().await;
+    let _ = signals_tvtuner::tauri_cmds::cmd_tune_channel(
+        &app_ch6,
+        signals_tvtuner::tauri_cmds::TuneChannelRequest {
+            rf_channel: 26,
+            virtual_major: Some(6),
+            virtual_minor: Some(1),
+        },
+    )
+    .await;
+    for _ in 0..3 {
+        let r = signals_tvtuner::tauri_cmds::cmd_ingest_webusb_cu8(
+            &app_ch6,
+            signals_tvtuner::webusb::WebUsbCu8Request {
+                samples_cu8: vec![200u8; 832 * 2],
+            },
+        )
+        .await;
+        assert!(r.ts_sync_ok);
+    }
+    let st6 = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app_ch6).await;
+    assert_eq!(st6.telemetry.ts_packets_emitted, 3);
+    assert_eq!(st6.telemetry.frames_processed, 3);
+
+    // Feed PAT/PMT/PES into engine's persistent TsDemuxer -> verify video_au extraction
+    let es = [0x00u8, 0x00, 0x01, 0xB3, 0x20, 0x20];
+    let pkts = signals_tvtuner::ts_demux::synth_pat_pmt_pes_ts_packets(&es);
+    {
+        let mut eng = app_ch6.engine.lock().await;
+        for p in &pkts {
+            eng.push_demuxed_ts_packet(p);
+        }
+        let (st, au) = eng.flush_demuxed_video_pes().expect("PES AU from engine");
+        assert_eq!(st, 0x02);
+        assert_eq!(&au[..es.len()], &es);
+    }
 }

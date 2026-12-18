@@ -12,7 +12,7 @@ use crate::tuner::{
     AtscMode, RdsScanEntry, ScanParams, TunerParams, TunerState, TvTunerEngine, VolumeState,
 };
 use crate::tuner_log;
-use crate::webusb::{identify_webusb_device, ingest_webusb_cu8, WebUsbCu8Request, WebUsbIngestResponse};
+use crate::webusb::{identify_webusb_device, WebUsbCu8Request, WebUsbIngestResponse};
 use crate::wgpu_pipeline::WgpuPluckerPipeline;
 
 pub struct SharedTunerApp {
@@ -154,31 +154,12 @@ pub async fn cmd_ingest_webusb_cu8(
     app: &SharedTunerApp,
     req: WebUsbCu8Request,
 ) -> WebUsbIngestResponse {
-    let res = ingest_webusb_cu8(&req.samples_cu8);
-    let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(&req.samples_cu8);
-    let mut eng = app.engine.lock().await;
-    let fs = eng.state.params.sample_rate_hz.max(48_000) as f32;
-    let i_wave: Vec<f32> = iq.iter().map(|s| s[0]).collect();
-    eng.state.telemetry.spectral = TvTunerEngine::compute_spectral_snapshot(&i_wave, fs);
-    if eng.state.params.mode == AtscMode::FmRadio {
-        let pcm = crate::radio::demodulate_fm_quadrature(&iq, fs, &eng.state.params.fm_params);
-        let (fm_lock, _) = crate::radio::detect_fm_signal_lock(&iq, &pcm, fs);
-        eng.state.telemetry.signal_lock = fm_lock;
-        eng.state.telemetry.video_lock = false;
-    } else {
-        let rx4: Vec<[f32; 4]> = iq.iter().map(|&[i, q]| [i, q, i, -q]).collect();
-        let (atsc_lock, _) = TvTunerEngine::detect_atsc1_pilot_and_sync(&rx4, fs);
-        eng.state.telemetry.signal_lock =
-            atsc_lock || res.q4_residual_after < res.q4_residual_before;
-        eng.state.telemetry.video_lock = res.ts_sync_ok && eng.state.telemetry.signal_lock;
-    }
-    eng.state.telemetry.frames_processed += 1;
-    eng.state.telemetry.q4_residual_before = res.q4_residual_before;
-    eng.state.telemetry.q4_residual_after = res.q4_residual_after;
-    eng.state.telemetry.qci_asymmetry = res.qci_asymmetry;
-    eng.state.telemetry.erasures_flagged = res.erasures_flagged;
-    if res.ts_sync_ok {
-        eng.state.telemetry.ts_packets_emitted += 1;
+    let (res, video_au) = {
+        let mut eng = app.engine.lock().await;
+        eng.process_webusb_cu8(&req.samples_cu8)
+    };
+    if let Some((st, au)) = video_au {
+        app.sink.lock().await.on_video_access_unit(st, &au);
     }
     tuner_log!(
         LogLevel::Debug,
