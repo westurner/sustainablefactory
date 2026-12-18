@@ -7,6 +7,7 @@ use crate::dtmb::{decode_dtmb_frame, dtmb_uhf_channel_freq_hz, synth_dtmb_tds_fr
 use crate::dvbt::{decode_dvbt_frame, dvbt_uhf_channel_freq_hz, synth_dvbt_ofdm_iq, DvbMetadata, DvbParams, DvbStandard};
 use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadioParams, HdStationMetadata};
 use crate::isdbt::{decode_isdbt_frame, isdbt_uhf_channel_freq_hz, synth_isdbt_iq, IsdbTMetadata, IsdbTParams};
+use crate::wx::{decode_wx_frame, synth_wx_iq, wx_channel_freq_hz, WxMetadata, WxParams};
 use crate::radio::{
     demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
     FmDemodParams,
@@ -39,6 +40,7 @@ pub enum AtscMode {
     Dtmb,
     AmRadio,
     FmRadio,
+    WxRadio,
     HdRadioFm,
     HdRadioAm,
 }
@@ -87,6 +89,8 @@ pub struct TunerParams {
     pub isdbt_params: IsdbTParams,
     #[serde(default)]
     pub dtmb_params: DtmbParams,
+    #[serde(default)]
+    pub wx_params: WxParams,
 }
 
 fn default_true() -> bool {
@@ -116,6 +120,7 @@ impl Default for TunerParams {
             dab_params: DabParams::default(),
             isdbt_params: IsdbTParams::default(),
             dtmb_params: DtmbParams::default(),
+            wx_params: WxParams::default(),
         }
     }
 }
@@ -208,6 +213,7 @@ pub struct TunerTelemetry {
     pub dab_meta: Option<DabMetadata>,
     pub isdbt_meta: Option<IsdbTMetadata>,
     pub dtmb_meta: Option<DtmbMetadata>,
+    pub wx_meta: Option<WxMetadata>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -383,6 +389,17 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             center_freq_hz: dtmb_uhf_channel_freq_hz(22),
             mode: AtscMode::Dtmb,
             snr_db: 24.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 162,
+            virtual_major: 162,
+            virtual_minor: 1,
+            callsign: "NOAA-WX1".into(),
+            center_freq_hz: wx_channel_freq_hz(1),
+            mode: AtscMode::WxRadio,
+            snr_db: 29.0,
             qci_asymmetry: 0.0,
             locked: true,
         },
@@ -577,6 +594,16 @@ impl TvTunerEngine {
                     self.state.telemetry.rds = None;
                 }
                 self.state.telemetry.hd_station = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
+            }
+            AtscMode::WxRadio => {
+                let fs = 48_000.0f32;
+                let iq = synth_wx_iq(2_048, fs, &self.state.params.wx_params);
+                let gain = self.state.volume.effective_gain();
+                self.state.telemetry.wx_meta =
+                    Some(decode_wx_frame(&iq, fs, &self.state.params.wx_params, gain));
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
                 return self.state.clone();

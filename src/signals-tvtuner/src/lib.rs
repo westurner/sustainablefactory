@@ -10,6 +10,7 @@ pub mod server;
 pub mod tauri_cmds;
 pub mod tuner;
 pub mod wgpu_pipeline;
+pub mod wx;
 
 #[cfg(test)]
 mod tests {
@@ -23,6 +24,50 @@ mod tests {
     };
     use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_wx_weather_radio_and_same() {
+        use crate::wx::{
+            decode_wx_frame, detect_wx_1050hz_tone, parse_same_header, wx_channel_freq_hz,
+            WxParams,
+        };
+
+        for (ch, freq) in [
+            (1, 162_550_000),
+            (2, 162_400_000),
+            (3, 162_475_000),
+            (4, 162_425_000),
+            (5, 162_450_000),
+            (6, 162_500_000),
+            (7, 162_525_000),
+            (9, 162_550_000),
+        ] {
+            assert_eq!(wx_channel_freq_hz(ch), freq);
+        }
+
+        let same = parse_same_header("ZCZC-WXR-TOR-012345+0030-3521700-KWO35-")
+            .expect("valid SAME header");
+        assert_eq!(same.originator, "WXR");
+        assert_eq!(same.event_code, "TOR");
+        assert_eq!(same.duration_hhmm, "0030");
+        assert!(parse_same_header("NNNN").is_none());
+
+        assert!(!detect_wx_1050hz_tone(&[0.0; 16], 48_000.0));
+        assert!(!detect_wx_1050hz_tone(&[0.0; 128], 48_000.0));
+
+        let wx_silent = decode_wx_frame(&[[0.0, 0.0]; 32], 48_000.0, &WxParams::default(), 1.0);
+        assert!(!wx_silent.alert_tone_1050hz);
+        assert!(wx_silent.same_alert.is_none());
+
+        let mut engine = TvTunerEngine::new();
+        let st_wx = engine.tune_channel(162, Some(162), Some(1));
+        assert_eq!(st_wx.active_channel.mode, AtscMode::WxRadio);
+        let st_wx2 = engine.step_frame(false);
+        let wx_meta = st_wx2.telemetry.wx_meta.expect("WX metadata");
+        assert_eq!(wx_meta.freq_hz, 162_550_000);
+        assert!(wx_meta.alert_tone_1050hz);
+        assert_eq!(wx_meta.same_alert.unwrap().event_code, "RWT");
+    }
 
     #[test]
     fn test_isdbt_and_dtmb() {
