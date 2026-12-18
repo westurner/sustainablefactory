@@ -3,8 +3,10 @@ use signals_numerical_adapter::atsc::bench::{
     project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
 };
 use crate::dab::{dab_band3_freq_hz, decode_dab_frame, synth_dab_frame_iq, DabCodec, DabMetadata, DabParams};
+use crate::dtmb::{decode_dtmb_frame, dtmb_uhf_channel_freq_hz, synth_dtmb_tds_frame_iq, DtmbMetadata, DtmbParams};
 use crate::dvbt::{decode_dvbt_frame, dvbt_uhf_channel_freq_hz, synth_dvbt_ofdm_iq, DvbMetadata, DvbParams, DvbStandard};
 use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadioParams, HdStationMetadata};
+use crate::isdbt::{decode_isdbt_frame, isdbt_uhf_channel_freq_hz, synth_isdbt_iq, IsdbTMetadata, IsdbTParams};
 use crate::radio::{
     demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
     FmDemodParams,
@@ -33,6 +35,8 @@ pub enum AtscMode {
     DvbT2,
     Dab,
     DabPlus,
+    IsdbT,
+    Dtmb,
     AmRadio,
     FmRadio,
     HdRadioFm,
@@ -79,6 +83,10 @@ pub struct TunerParams {
     pub dvb_params: DvbParams,
     #[serde(default)]
     pub dab_params: DabParams,
+    #[serde(default)]
+    pub isdbt_params: IsdbTParams,
+    #[serde(default)]
+    pub dtmb_params: DtmbParams,
 }
 
 fn default_true() -> bool {
@@ -106,6 +114,8 @@ impl Default for TunerParams {
             rds_enabled: true,
             dvb_params: DvbParams::default(),
             dab_params: DabParams::default(),
+            isdbt_params: IsdbTParams::default(),
+            dtmb_params: DtmbParams::default(),
         }
     }
 }
@@ -196,6 +206,8 @@ pub struct TunerTelemetry {
     pub hd_station: Option<HdStationMetadata>,
     pub dvb_meta: Option<DvbMetadata>,
     pub dab_meta: Option<DabMetadata>,
+    pub isdbt_meta: Option<IsdbTMetadata>,
+    pub dtmb_meta: Option<DtmbMetadata>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -352,6 +364,28 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             qci_asymmetry: 0.0,
             locked: true,
         },
+        ChannelEntry {
+            rf_channel: 27,
+            virtual_major: 27,
+            virtual_minor: 11,
+            callsign: "ISDB-HD".into(),
+            center_freq_hz: isdbt_uhf_channel_freq_hz(27),
+            mode: AtscMode::IsdbT,
+            snr_db: 26.0,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 22,
+            virtual_major: 22,
+            virtual_minor: 1,
+            callsign: "CCTV-DTMB".into(),
+            center_freq_hz: dtmb_uhf_channel_freq_hz(22),
+            mode: AtscMode::Dtmb,
+            snr_db: 24.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
     ]
 }
 
@@ -455,6 +489,28 @@ impl TvTunerEngine {
 
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
+        if matches!(self.state.params.mode, AtscMode::IsdbT | AtscMode::Dtmb) {
+            match self.state.params.mode {
+                AtscMode::IsdbT => {
+                    let iq = synth_isdbt_iq(&self.state.params.isdbt_params);
+                    self.state.telemetry.isdbt_meta =
+                        Some(decode_isdbt_frame(&iq, &self.state.params.isdbt_params));
+                    self.state.telemetry.dtmb_meta = None;
+                }
+                AtscMode::Dtmb => {
+                    let pn_len = self.state.params.dtmb_params.pn_mode.len();
+                    let iq = synth_dtmb_tds_frame_iq(pn_len, 512);
+                    self.state.telemetry.dtmb_meta =
+                        Some(decode_dtmb_frame(&iq, &self.state.params.dtmb_params));
+                    self.state.telemetry.isdbt_meta = None;
+                }
+                _ => unreachable!(),
+            }
+            self.state.telemetry.frames_processed += 1;
+            self.state.telemetry.gpu_accelerated = gpu_accelerated;
+            return self.state.clone();
+        }
+
         if matches!(
             self.state.params.mode,
             AtscMode::DvbT | AtscMode::DvbT2 | AtscMode::Dab | AtscMode::DabPlus

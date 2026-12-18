@@ -1,6 +1,8 @@
 pub mod dab;
+pub mod dtmb;
 pub mod dvbt;
 pub mod hd_radio;
+pub mod isdbt;
 pub mod oxideav_sink;
 pub mod radio;
 pub mod rds;
@@ -21,6 +23,36 @@ mod tests {
     };
     use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_isdbt_and_dtmb() {
+        use crate::dtmb::{detect_dtmb_pn_header, dtmb_uhf_channel_freq_hz, generate_dtmb_pn_sequence, synth_dtmb_tds_frame_iq};
+        use crate::isdbt::isdbt_uhf_channel_freq_hz;
+
+        assert_eq!(isdbt_uhf_channel_freq_hz(13), 473_142_857);
+        assert_eq!(dtmb_uhf_channel_freq_hz(13), 474_000_000);
+
+        let pn = generate_dtmb_pn_sequence(420);
+        let dtmb_iq = synth_dtmb_tds_frame_iq(420, 256);
+        let (idx, rho) = detect_dtmb_pn_header(&dtmb_iq, &pn);
+        assert_eq!(idx, Some(16));
+        assert!(rho > 0.99);
+
+        let mut engine = TvTunerEngine::new();
+        let st_isdb = engine.tune_channel(27, Some(27), Some(11));
+        assert_eq!(st_isdb.active_channel.mode, AtscMode::IsdbT);
+        let st_isdb2 = engine.step_frame(false);
+        let isdb_meta = st_isdb2.telemetry.isdbt_meta.expect("ISDB-T metadata");
+        assert_eq!(isdb_meta.segments_active, 13);
+        assert!(isdb_meta.locked);
+
+        let st_dtmb = engine.tune_channel(22, Some(22), Some(1));
+        assert_eq!(st_dtmb.active_channel.mode, AtscMode::Dtmb);
+        let st_dtmb2 = engine.step_frame(false);
+        let dtmb_meta = st_dtmb2.telemetry.dtmb_meta.expect("DTMB metadata");
+        assert_eq!(dtmb_meta.pn_mode, "PN420");
+        assert!(dtmb_meta.locked);
+    }
 
     #[test]
     fn test_dvbt_t2_and_dab_dab_plus() {
