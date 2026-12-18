@@ -1,0 +1,253 @@
+use axum::body::Body;
+use http::{Request, StatusCode};
+use tower::ServiceExt;
+
+use signals_numerical_adapter::atsc::cmaf_demux::OxideAvMediaSink;
+use signals_tvtuner::dab::{
+    dab_band3_freq_hz, decode_dab_frame, demodulate_dqpsk_symbol, detect_dab_null_symbol,
+    DabCodec, DabMode, DabParams,
+};
+use signals_tvtuner::dtmb::{
+    decode_dtmb_frame, detect_dtmb_pn_header, dtmb_uhf_channel_freq_hz,
+    generate_dtmb_pn_sequence, synth_dtmb_tds_frame_iq, DtmbParams, DtmbPnMode,
+};
+use signals_tvtuner::dvbt::{
+    decode_dvbt_frame, detect_ofdm_cyclic_prefix_lock, dvbt_uhf_channel_freq_hz, DvbFftSize,
+    DvbParams, DvbStandard,
+};
+use signals_tvtuner::hd_radio::{decode_hd_radio_frame, HdRadioMode, HdRadioParams};
+use signals_tvtuner::isdbt::{
+    decode_isdbt_frame, isdbt_uhf_channel_freq_hz, IsdbTLayer, IsdbTMode, IsdbTParams,
+};
+use signals_tvtuner::oxideav_sink::OxideAvTunerSink;
+use signals_tvtuner::radio::{
+    demodulate_am_envelope, demodulate_fm_quadrature, AmDemodParams, FmDemodParams,
+};
+use signals_tvtuner::rds::{
+    decode_rds_block, demodulate_57khz_subcarrier, encode_rds_block, rbds_callsign_from_pi,
+    RdsDecoder, RdsOffset,
+};
+use signals_tvtuner::server::build_tauri_web_router;
+use signals_tvtuner::tauri_cmds::{cmd_scan_channels, SharedTunerApp};
+use signals_tvtuner::tuner::{
+    atsc_rf_channel_freq_hz, AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine,
+};
+use signals_tvtuner::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+#[test]
+fn test_tuner_all_freq_bands_clamping_and_modes() {
+    assert_eq!(atsc_rf_channel_freq_hz(2), 57_000_000);
+    assert_eq!(atsc_rf_channel_freq_hz(5), 79_000_000);
+    assert_eq!(atsc_rf_channel_freq_hz(7), 177_000_000);
+    assert_eq!(atsc_rf_channel_freq_hz(14), 473_000_000);
+    assert_eq!(atsc_rf_channel_freq_hz(99), 503_000_000);
+
+    let mut engine = TvTunerEngine::default();
+    engine.set_audio_track(2);
+    assert_eq!(engine.state.volume.audio_track, 2);
+
+    let miss = engine.tune_channel(44, None, None);
+    assert_eq!(miss.active_channel.callsign, "CH-44");
+
+    engine.state.channels[0].snr_db = 10.0;
+    let scanned = engine.scan_channels();
+    assert!(!scanned.channels[0].locked);
+    assert!(scanned.channels[1].locked);
+
+    let mut p = TunerParams::default();
+    p.bandwidth_hz = 0;
+    p.capture_mode = CaptureMode::SingleStickAliased;
+    p.sample_rate_hz = 0;
+    p.r820t2_if_bw_hz = 1_000_000;
+    let s1 = engine.set_params(p);
+    assert_eq!(s1.params.bandwidth_hz, 6_000_000);
+    assert_eq!(s1.params.sample_rate_hz, 3_200_000);
+    assert_eq!(s1.params.r820t2_if_bw_hz, 6_000_000);
+
+    let mut p2 = TunerParams::default();
+    p2.capture_mode = CaptureMode::Wideband;
+    p2.sample_rate_hz = 3_200_000;
+    p2.iq_source = IqSourceKind::Synthetic;
+    let s2 = engine.set_params(p2);
+    assert_eq!(s2.params.sample_rate_hz, 6_144_000);
+
+    for mode in [
+        AtscMode::DvbT,
+        AtscMode::Dab,
+        AtscMode::AmRadio,
+        AtscMode::HdRadioAm,
+        AtscMode::Atsc3Cofdm,
+    ] {
+        let mut pm = TunerParams::default();
+        pm.mode = mode;
+        engine.state.active_channel.virtual_minor = 0;
+        engine.set_params(pm);
+        engine.step_frame(false);
+    }
+
+    let mut pm_fm = TunerParams::default();
+    pm_fm.mode = AtscMode::FmRadio;
+    pm_fm.rds_enabled = false;
+    engine.set_params(pm_fm);
+    let st_fm = engine.step_frame(false);
+    assert!(st_fm.telemetry.rds.is_none());
+}
+
+#[test]
+fn test_rds_all_offsets_groups_and_errors() {
+    assert_eq!(RdsOffset::Cp.word(), 0x350);
+    assert_eq!(rbds_callsign_from_pi(0x0001), "PI-0001");
+
+    let mut rds = RdsDecoder::default();
+    assert!(!rds.process_group([0, 0, 0, 0]));
+    let a = encode_rds_block(0x1000, RdsOffset::A);
+    assert!(!rds.process_group([a, 0, 0, 0]));
+    let b0 = encode_rds_block(0x0000, RdsOffset::B);
+    assert!(!rds.process_group([a, b0, 0, 0]));
+    let c = encode_rds_block(0x0000, RdsOffset::C);
+    assert!(!rds.process_group([a, b0, c, 0]));
+
+    let b2b = encode_rds_block(0x2800, RdsOffset::B);
+    let cp = encode_rds_block(0x0000, RdsOffset::Cp);
+    let d = encode_rds_block(u16::from_be_bytes(*b"AB"), RdsOffset::D);
+    assert!(rds.process_group([a, b2b, cp, d]));
+    assert_eq!(rds.meta.radio_text, "AB");
+
+    let b5 = encode_rds_block(0x5000, RdsOffset::B);
+    assert!(rds.process_group([a, b5, c, d]));
+
+    assert!(demodulate_57khz_subcarrier(&[], 228_000.0).is_empty());
+    assert!(demodulate_57khz_subcarrier(&[0.1; 100], 100_000.0).is_empty());
+    let bits = demodulate_57khz_subcarrier(&[0.5; 250], 228_000.0);
+    assert!(!bits.is_empty());
+    assert!(decode_rds_block(a, RdsOffset::A).is_some());
+}
+
+#[test]
+fn test_dab_dtmb_isdbt_dvbt_hd_radio_and_oxideav_branches() {
+    for b in ["5A", "5B", "5C", "5D", "10B", "11D", "12A", "12B", "12C", "12D", "13F"] {
+        assert!(dab_band3_freq_hz(b) > 0);
+    }
+    assert_eq!(detect_dab_null_symbol(&[], 16), None);
+    assert_eq!(detect_dab_null_symbol(&[[0.0, 0.0]; 32], 16), None);
+    assert_eq!(detect_dab_null_symbol(&[[1.0, 0.0]; 32], 16), None);
+    let mut dip_zero = vec![[0.0, 0.0]; 16];
+    dip_zero.extend(std::iter::repeat_n([1.0, 0.0], 32));
+    assert_eq!(detect_dab_null_symbol(&dip_zero, 16), Some(0));
+
+    let dibits = demodulate_dqpsk_symbol(
+        &[[1.0, 0.0], [1.0, 0.0], [1.0, 0.0], [1.0, 0.0]],
+        &[[1.0, 1.0], [1.0, -1.0], [-1.0, 1.0], [-1.0, -1.0]],
+    );
+    assert_eq!(dibits, vec![0b00, 0b01, 0b10, 0b11]);
+    let dab_short = decode_dab_frame(&[[1.0, 0.0]; 8], &DabParams {
+        codec: DabCodec::DabMp2,
+        tx_mode: DabMode::ModeII,
+        subchannel_id: 1,
+        ensemble_block: "5A".into(),
+    }, "SHORT");
+    assert!(!dab_short.locked);
+
+    assert_eq!(dtmb_uhf_channel_freq_hz(99), 474_000_000);
+    assert_eq!(DtmbPnMode::Pn595.len(), 595);
+    assert_eq!(DtmbPnMode::Pn945.len(), 945);
+    assert_eq!(detect_dtmb_pn_header(&[], &[1.0]), (None, 0.0));
+    assert_eq!(detect_dtmb_pn_header(&[[1.0, 0.0]; 16], &[0.0; 4]), (None, 0.0));
+    let pn = generate_dtmb_pn_sequence(32);
+    let dtmb_noise = vec![[0.1, 0.1]; 64];
+    assert!(detect_dtmb_pn_header(&dtmb_noise, &pn).0.is_none());
+    let _ = synth_dtmb_tds_frame_iq(32, 32);
+    let dtmb_un = decode_dtmb_frame(&[[0.0, 0.0]; 16], &DtmbParams::default());
+    assert!(!dtmb_un.locked);
+
+    assert_eq!(isdbt_uhf_channel_freq_hz(99), 473_142_857);
+    assert_eq!(IsdbTMode::Mode2.n_fft(), 4096);
+    assert_eq!(IsdbTMode::Mode3.n_fft(), 8192);
+    let isdb_un = decode_isdbt_frame(&[[0.0, 0.0]; 16], &IsdbTParams {
+        tx_mode: IsdbTMode::Mode1,
+        guard_interval_denom: 8,
+        one_seg_only: true,
+        active_layer: IsdbTLayer::LayerA,
+    });
+    assert_eq!(isdb_un.segments_active, 1);
+    assert!(!isdb_un.locked);
+
+    assert_eq!(dvbt_uhf_channel_freq_hz(99), 474_000_000);
+    assert_eq!(DvbFftSize::Fft4k.n_fft(), 4096);
+    assert_eq!(DvbFftSize::Fft16k.n_fft(), 16384);
+    assert_eq!(DvbFftSize::Fft32k.n_fft(), 32768);
+    assert_eq!(detect_ofdm_cyclic_prefix_lock(&[], 64, 8, 1e6), (0.0, 0.0));
+    let dvb_un = decode_dvbt_frame(&[[0.0, 0.0]; 16], 1e6, &DvbParams {
+        standard: DvbStandard::DvbT,
+        fft_size: DvbFftSize::Fft2k,
+        guard_interval_denom: 8,
+        bandwidth_hz: 8_000_000,
+        plp_id: 0,
+    });
+    assert!(!dvb_un.locked);
+
+    let hd_un = decode_hd_radio_frame(&[[0.0, 0.0]; 64], 500_000.0, &HdRadioParams {
+        hd_mode: HdRadioMode::AmIboc,
+        program_id: 0,
+        blend_to_analog: true,
+    }, "AM-HD");
+    assert!(!hd_un.digital_lock);
+
+    assert!(demodulate_am_envelope(&[], &AmDemodParams::default()).is_empty());
+    let am_th = demodulate_am_envelope(&[[0.1, 0.0], [0.8, 0.0]], &AmDemodParams {
+        modulation_index: 0.8,
+        audio_bw_hz: 5000.0,
+        crystal_threshold: 0.3,
+    });
+    assert_eq!(am_th.len(), 2);
+    assert_eq!(demodulate_fm_quadrature(&[[1.0, 0.0]], 48_000.0, &FmDemodParams::default()), vec![0.0]);
+
+    let mut sink = OxideAvTunerSink::default();
+    sink.on_ac4_frame(&[]).unwrap();
+    sink.on_ac4_frame(&[0xAC, 0x40, 0x00, 0x00]).unwrap();
+    assert_eq!(sink.audio_frames_decoded, 2);
+}
+
+#[tokio::test]
+async fn test_wgpu_fallback_and_all_axum_routes() {
+    let gpu_cpu = WgpuPluckerPipeline::new_with_fallback(true).await;
+    assert!(!gpu_cpu.is_gpu_active());
+    let mut empty: [Plucker6Gpu; 0] = [];
+    gpu_cpu.project_batch(&mut empty);
+    let mut one = [Plucker6Gpu::default()];
+    gpu_cpu.project_batch(&mut one);
+
+    let app = SharedTunerApp::new().await;
+    let _ = cmd_scan_channels(&app).await;
+    let router = build_tauri_web_router(app);
+
+    let routes: &[(&str, &str, &str)] = &[
+        ("GET", "/", ""),
+        ("GET", "/api/state", ""),
+        ("POST", "/api/scan", "{}"),
+        ("POST", "/api/tune", r#"{"rfChannel":19,"virtualMajor":19,"virtualMinor":1}"#),
+        ("POST", "/api/volume", r#"{"volume":0.5}"#),
+        ("POST", "/api/mute", "{}"),
+        ("POST", "/api/step", "{}"),
+    ];
+    for &(method, uri, body) in routes {
+        let req = Request::builder()
+            .method(method)
+            .uri(uri)
+            .header("content-type", "application/json")
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        let resp = router.clone().oneshot(req).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK, "route {method} {uri} failed");
+    }
+
+    let params_json = serde_json::to_string(&TunerParams::default()).unwrap();
+    let req_p = Request::builder()
+        .method("POST")
+        .uri("/api/params")
+        .header("content-type", "application/json")
+        .body(Body::from(params_json))
+        .unwrap();
+    let resp_p = router.oneshot(req_p).await.unwrap();
+    assert_eq!(resp_p.status(), StatusCode::OK);
+}

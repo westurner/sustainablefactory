@@ -3143,12 +3143,14 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "bytemuck",
+ "http",
  "oxideav",
  "serde",
  "serde_json",
  "signals-numerical-adapter",
  "tauri",
  "tokio",
+ "tower",
  "wgpu",
 ]
 

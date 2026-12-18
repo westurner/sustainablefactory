@@ -491,119 +491,115 @@ impl TvTunerEngine {
 
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
-        if matches!(self.state.params.mode, AtscMode::IsdbT | AtscMode::Dtmb) {
-            match self.state.params.mode {
-                AtscMode::IsdbT => {
-                    let iq = synth_isdbt_iq(&self.state.params.isdbt_params);
-                    self.state.telemetry.isdbt_meta =
-                        Some(decode_isdbt_frame(&iq, &self.state.params.isdbt_params));
-                    self.state.telemetry.dtmb_meta = None;
-                }
-                AtscMode::Dtmb => {
-                    let pn_len = self.state.params.dtmb_params.pn_mode.len();
-                    let iq = synth_dtmb_tds_frame_iq(pn_len, 512);
-                    self.state.telemetry.dtmb_meta =
-                        Some(decode_dtmb_frame(&iq, &self.state.params.dtmb_params));
-                    self.state.telemetry.isdbt_meta = None;
-                }
-                _ => unreachable!(),
+        match self.state.params.mode {
+            AtscMode::IsdbT => {
+                let iq = synth_isdbt_iq(&self.state.params.isdbt_params);
+                self.state.telemetry.isdbt_meta =
+                    Some(decode_isdbt_frame(&iq, &self.state.params.isdbt_params));
+                self.state.telemetry.dtmb_meta = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
             }
-            self.state.telemetry.frames_processed += 1;
-            self.state.telemetry.gpu_accelerated = gpu_accelerated;
-            return self.state.clone();
-        }
-
-        if matches!(
-            self.state.params.mode,
-            AtscMode::DvbT | AtscMode::DvbT2 | AtscMode::Dab | AtscMode::DabPlus
-        ) {
-            match self.state.params.mode {
-                AtscMode::DvbT | AtscMode::DvbT2 => {
-                    let mut p = self.state.params.dvb_params.clone();
-                    p.standard = if self.state.params.mode == AtscMode::DvbT {
-                        DvbStandard::DvbT
-                    } else {
-                        DvbStandard::DvbT2
-                    };
-                    p.fft_size = crate::dvbt::DvbFftSize::Fft2k;
-                    let iq = synth_dvbt_ofdm_iq(2048, 256);
-                    self.state.telemetry.dvb_meta = Some(decode_dvbt_frame(&iq, 9_142_857.0, &p));
-                    self.state.telemetry.dab_meta = None;
-                }
-                AtscMode::Dab | AtscMode::DabPlus => {
-                    let mut p = self.state.params.dab_params.clone();
-                    p.codec = if self.state.params.mode == AtscMode::Dab {
-                        DabCodec::DabMp2
-                    } else {
-                        DabCodec::DabPlusHeAac
-                    };
-                    let iq = synth_dab_frame_iq(128, 128);
-                    self.state.telemetry.dab_meta =
-                        Some(decode_dab_frame(&iq, &p, &self.state.active_channel.callsign));
-                    self.state.telemetry.dvb_meta = None;
-                }
-                _ => unreachable!(),
+            AtscMode::Dtmb => {
+                let pn_len = self.state.params.dtmb_params.pn_mode.len();
+                let iq = synth_dtmb_tds_frame_iq(pn_len, 512);
+                self.state.telemetry.dtmb_meta =
+                    Some(decode_dtmb_frame(&iq, &self.state.params.dtmb_params));
+                self.state.telemetry.isdbt_meta = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
             }
-            self.state.telemetry.frames_processed += 1;
-            self.state.telemetry.gpu_accelerated = gpu_accelerated;
-            return self.state.clone();
-        }
-
-        if matches!(
-            self.state.params.mode,
-            AtscMode::AmRadio | AtscMode::FmRadio | AtscMode::HdRadioFm | AtscMode::HdRadioAm
-        ) {
-            let fs = 500_000.0f32;
-            match self.state.params.mode {
-                AtscMode::AmRadio => {
-                    let iq = synth_am_iq(1_024, fs, 1_000.0, self.state.params.am_params.modulation_index);
-                    let mut pcm = demodulate_am_envelope(&iq, &self.state.params.am_params);
-                    let gain = self.state.volume.effective_gain();
-                    for s in &mut pcm {
-                        *s *= gain;
-                    }
+            AtscMode::DvbT | AtscMode::DvbT2 => {
+                let mut p = self.state.params.dvb_params.clone();
+                p.standard = if self.state.params.mode == AtscMode::DvbT {
+                    DvbStandard::DvbT
+                } else {
+                    DvbStandard::DvbT2
+                };
+                p.fft_size = crate::dvbt::DvbFftSize::Fft2k;
+                let iq = synth_dvbt_ofdm_iq(2048, 256);
+                self.state.telemetry.dvb_meta = Some(decode_dvbt_frame(&iq, 9_142_857.0, &p));
+                self.state.telemetry.dab_meta = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
+            }
+            AtscMode::Dab | AtscMode::DabPlus => {
+                let mut p = self.state.params.dab_params.clone();
+                p.codec = if self.state.params.mode == AtscMode::Dab {
+                    DabCodec::DabMp2
+                } else {
+                    DabCodec::DabPlusHeAac
+                };
+                let iq = synth_dab_frame_iq(128, 128);
+                self.state.telemetry.dab_meta =
+                    Some(decode_dab_frame(&iq, &p, &self.state.active_channel.callsign));
+                self.state.telemetry.dvb_meta = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
+            }
+            AtscMode::AmRadio => {
+                let fs = 500_000.0f32;
+                let iq = synth_am_iq(1_024, fs, 1_000.0, self.state.params.am_params.modulation_index);
+                let mut pcm = demodulate_am_envelope(&iq, &self.state.params.am_params);
+                let gain = self.state.volume.effective_gain();
+                for s in &mut pcm {
+                    *s *= gain;
+                }
+                self.state.telemetry.rds = None;
+                self.state.telemetry.hd_station = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
+            }
+            AtscMode::FmRadio => {
+                let fs = 500_000.0f32;
+                let iq = synth_fm_iq(1_024, fs, 1_000.0, self.state.params.fm_params.freq_deviation_hz);
+                let mut pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
+                let gain = self.state.volume.effective_gain();
+                for s in &mut pcm {
+                    *s *= gain;
+                }
+                if self.state.params.rds_enabled {
+                    let mut rds = RdsDecoder::new(true);
+                    let g0 = [
+                        encode_rds_block(0x28F0, RdsOffset::A),
+                        encode_rds_block(0x00A0, RdsOffset::B),
+                        encode_rds_block(0x0000, RdsOffset::C),
+                        encode_rds_block(u16::from_be_bytes(*b"KF"), RdsOffset::D),
+                    ];
+                    rds.process_group(g0);
+                    self.state.telemetry.rds = Some(rds.meta);
+                } else {
                     self.state.telemetry.rds = None;
-                    self.state.telemetry.hd_station = None;
                 }
-                AtscMode::FmRadio => {
-                    let iq = synth_fm_iq(1_024, fs, 1_000.0, self.state.params.fm_params.freq_deviation_hz);
-                    let mut pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
-                    let gain = self.state.volume.effective_gain();
-                    for s in &mut pcm {
-                        *s *= gain;
-                    }
-                    if self.state.params.rds_enabled {
-                        let mut rds = RdsDecoder::new(true);
-                        let g0 = [
-                            encode_rds_block(0x28F0, RdsOffset::A),
-                            encode_rds_block(0x00A0, RdsOffset::B),
-                            encode_rds_block(0x0000, RdsOffset::C),
-                            encode_rds_block(u16::from_be_bytes(*b"KF"), RdsOffset::D),
-                        ];
-                        rds.process_group(g0);
-                        self.state.telemetry.rds = Some(rds.meta);
-                    }
-                    self.state.telemetry.hd_station = None;
-                }
-                AtscMode::HdRadioFm | AtscMode::HdRadioAm => {
-                    let mut hd_params = self.state.params.hd_params.clone();
-                    hd_params.hd_mode = if self.state.params.mode == AtscMode::HdRadioFm {
-                        HdRadioMode::FmIboc
-                    } else {
-                        HdRadioMode::AmIboc
-                    };
-                    if self.state.active_channel.virtual_minor > 0 {
-                        hd_params.program_id = (self.state.active_channel.virtual_minor as u8).saturating_sub(1);
-                    }
-                    let iq = synth_iboc_iq(1_024, fs, hd_params.hd_mode);
-                    let hd_meta = decode_hd_radio_frame(&iq, fs, &hd_params, &self.state.active_channel.callsign);
-                    self.state.telemetry.hd_station = Some(hd_meta);
-                }
-                _ => unreachable!(),
+                self.state.telemetry.hd_station = None;
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
             }
-            self.state.telemetry.frames_processed += 1;
-            self.state.telemetry.gpu_accelerated = gpu_accelerated;
-            return self.state.clone();
+            AtscMode::HdRadioFm | AtscMode::HdRadioAm => {
+                let fs = 500_000.0f32;
+                let mut hd_params = self.state.params.hd_params.clone();
+                hd_params.hd_mode = if self.state.params.mode == AtscMode::HdRadioFm {
+                    HdRadioMode::FmIboc
+                } else {
+                    HdRadioMode::AmIboc
+                };
+                if self.state.active_channel.virtual_minor > 0 {
+                    hd_params.program_id = (self.state.active_channel.virtual_minor as u8).saturating_sub(1);
+                }
+                let iq = synth_iboc_iq(1_024, fs, hd_params.hd_mode);
+                let hd_meta = decode_hd_radio_frame(&iq, fs, &hd_params, &self.state.active_channel.callsign);
+                self.state.telemetry.hd_station = Some(hd_meta);
+                self.state.telemetry.frames_processed += 1;
+                self.state.telemetry.gpu_accelerated = gpu_accelerated;
+                return self.state.clone();
+            }
+            AtscMode::Atsc18Vsb | AtscMode::Atsc3Cofdm => {}
         }
 
         if self.state.params.capture_mode == CaptureMode::SingleStickAliased {

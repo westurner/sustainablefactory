@@ -25,6 +25,18 @@ impl WgpuPluckerPipeline {
     /// Initialize a headless `wgpu` compute pipeline if a GPU adapter is present;
     /// otherwise return a CPU-fallback pipeline that still preserves exact Q4 semantics.
     pub async fn new_headless() -> Self {
+        Self::new_with_fallback(false).await
+    }
+
+    pub async fn new_with_fallback(force_cpu_only: bool) -> Self {
+        if force_cpu_only {
+            return Self {
+                device: None,
+                queue: None,
+                pipeline: None,
+                bind_group_layout: None,
+            };
+        }
         let instance = wgpu::Instance::default();
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {

@@ -21,3 +21,7 @@ signals-numerical-adapter = { path = "../signals/numerical_adapter" }
 tauri = { version = "2", optional = true }
 tokio = { version = "1.47", features = ["macros", "rt-multi-thread", "sync", "net"] }
 wgpu = "24"
+
+[dev-dependencies]
+http = "1"
+tower = { version = "0.5", features = ["util"] }
