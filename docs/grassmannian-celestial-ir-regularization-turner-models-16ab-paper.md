@@ -163,7 +163,12 @@ Note two key analytical properties proved in Lean 4 and SymPy:
 2. **2.5PN Gravitational-Wave Luminosity (`turnerModel16aGWLuminosity`, `turnerModel16bGWLuminosity`):**
 
    $$
-   P_{\mathrm{GW}}^{\mathrm{Model\,16a/b}} = \mathcal{G}_{16}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, \kappa_{\mathrm{IR}})\,\frac{32 G_\phi^4 m_1^2 m_2^2 (m_1 + m_2)}{5 c^5 a^5}\,\frac{P_{\mathrm{PM}}(e)}{\bigl(\sqrt{\mathcal{D}(W_{\mathrm{orb}}) - 3}\bigr)^7}\,\Theta(2\Omega_{\mathrm{orb}} - \omega_{\mathrm{gap}}) + \delta P_{\mathrm{Jos}},
+   \begin{aligned}
+   P_{\mathrm{GW}}^{\mathrm{Model\,16a/b}} &= \mathcal{G}_{16}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, \kappa_{\mathrm{IR}}) \\
+   &\quad {}\times \frac{32 G_\phi^4 m_1^2 m_2^2 (m_1 + m_2)}{5 c^5 a^5} \\
+   &\quad {}\times \frac{P_{\mathrm{PM}}(e)}{\bigl(\sqrt{\mathcal{D}(W_{\mathrm{orb}}) - 3}\bigr)^7}
+   \Theta(2\Omega_{\mathrm{orb}} - \omega_{\mathrm{gap}}) + \delta P_{\mathrm{Jos}}.
+   \end{aligned}
    $$
 
    with $\omega_{\mathrm{gap}} = m_{\mathrm{gap}} c^2/\hbar$ in Model `16a` (cutting off quadrupolar radiation below a hard mass gap: `turnerModel16aGWLuminosity ... = 0` when $2\Omega_{\mathrm{orb}} < \omega_{\mathrm{gap}}$) vs. $\omega_{\mathrm{gap}} = 0$ in Model `16b` (gapless long-wavelength DDF phonons retain positive emission `0 < turnerModel16bGWLuminosity`).

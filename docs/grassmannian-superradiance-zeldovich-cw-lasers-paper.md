@@ -132,7 +132,9 @@ In `Signals.Superradiance` Section 1 (`penrose_and_zeldovich_rotational_superrad
 1. **Penrose Process (Particle Ergoregion Splitting, {cite:p}`penrose1969gravitational,penrose1971extraction,christodoulou1970reversible`):** Inside a Kerr ergosphere ($r_+ < r < r_E$), the asymptotic timelike Killing vector $\partial_t$ turns spacelike, permitting negative Killing-energy trajectories ($E_{\mathrm{in}} < 0$). Splitting an incoming particle ($E_0 = E_{\mathrm{esc}} + E_{\mathrm{in}}$) yields $E_{\mathrm{esc}} > E_0 \iff E_{\mathrm{in}} < 0$, while Hawking's area theorem ($E_{\mathrm{in}} - \Omega_H L_{\mathrm{in}} \ge 0$) forces angular-momentum extraction ($L_{\mathrm{in}} < 0$) and preserves the Christodoulou–Ruffini irreducible mass:
 
    $$
-   M_{\mathrm{irr}}^2(M, a_*) = \frac{M^2}{2}\!\left(1 + \sqrt{1 - a_*^2}\right) \implies \eta_{\mathrm{Penrose}}^{\max}(1) = 1 - \frac{1}{\sqrt{2}} \approx 29.29\%, \qquad \eta_{\mathrm{split}}^{\max} = \frac{\sqrt{2}-1}{2} \approx 20.71\%.
+   M_{\mathrm{irr}}^2(M, a_*) = \frac{M^2}{2}\!\left(1 + \sqrt{1 - a_*^2}\right) \implies \\
+    \eta_{\mathrm{Penrose}}^{\max}(1) = 1 - \frac{1}{\sqrt{2}} \approx 29.29\%, \\
+    \qquad \eta_{\mathrm{split}}^{\max} = \frac{\sqrt{2}-1}{2} \approx 20.71\%.
    $$
 
 2. **Zel'dovich–Misner Wave Superradiance ({cite:p}`zeldovich1971generation,cromb2020amplification,braidotti2024amplification,moussa2022penrose`):** For waves of frequency $\omega > 0$ and azimuthal OAM number $m$ scattering off a rotating horizon or absorbing cylinder of angular velocity $\Omega_H$, Wronskian conservation $\omega(1 - |R|^2) = (\omega - m\Omega_H)|T|^2$ proves:
