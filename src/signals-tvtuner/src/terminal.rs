@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use crate::local_sdr::probe_local_sdr_tools;
 use crate::logging::{parse_log_level, set_log_level};
 use crate::station_db::{StationHistoryEntry, StationRecord};
 use crate::tauri_cmds::{
@@ -50,12 +51,30 @@ pub async fn execute_slash_command(app: &SharedTunerApp, raw: &str) -> TerminalR
                 "  /mute                         Toggle audio mute",
                 "  /mode <mode>                  Set mode (atsc1|atsc3|dvb-t|dvb-t2|dab|dab+|isdb-t|dtmb|am|fm|wx|hd-fm|hd-am)",
                 "  /db list | lookup <mhz>       Inspect location/channel/frequency station database",
+                "  /local-sdr                    Probe local USB SDR tools (rtl_sdr / rtl_tcp / SoapySDR)",
                 "  /log <level>                  Set log level (error|warn|info|debug|trace)",
                 "  /clear                        Clear terminal output",
             ]
             .join("\n"),
             clear: false,
         },
+        "/local-sdr" => {
+            let p = probe_local_sdr_tools();
+            TerminalResponse {
+                ok: true,
+                output: format!(
+                    "LocalUSB Probe: native_usb={} (devices={:?}) | rtl_sdr={} | rtl_tcp={} | soapy_feature={} | SoapySDRUtil={} | recommended={}",
+                    p.native_usb_supported,
+                    p.native_usb_devices,
+                    p.rtl_sdr_available,
+                    p.rtl_tcp_available,
+                    p.soapy_feature_enabled,
+                    p.soapy_util_available,
+                    p.recommended_backend
+                ),
+                clear: false,
+            }
+        }
         "/clear" => TerminalResponse {
             ok: true,
             output: String::new(),

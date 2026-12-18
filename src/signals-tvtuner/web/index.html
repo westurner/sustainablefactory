@@ -64,6 +64,7 @@
       <div class="row">
         <button id="step-btn">Step Grassmannian Frame</button>
         <button id="capture-iq-btn">Capture IQ Fixture</button>
+        <button id="local-sdr-btn">Connect Local USB SDR</button>
         <button id="webusb-btn">Connect WebUSB SDR</button>
       </div>
       <p id="webusb-status"></p>
@@ -137,6 +138,7 @@
         </label>
         <label style="margin-top:0;">ZIP Code: <input id="zip-input" type="text" value="" placeholder="e.g. 37902" size="8" /></label>
         <button id="region-scan-btn" type="button">Scan Region &amp; Check Locks</button>
+        <button id="auto-scan-btn" type="button">Auto-Scan Channels</button>
         <a href="/api/stations/export.csv" download="stations_chirp.csv"><button type="button">Export CHIRP CSV</button></a>
         <a href="/api/stations/export/gqrx.csv" download="bookmarks.csv"><button type="button">Export GQRX CSV</button></a>
         <a href="/api/stations/export/dvbv5.conf" download="channels.conf"><button type="button">Export dvbv5 conf</button></a>

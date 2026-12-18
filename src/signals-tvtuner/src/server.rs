@@ -8,15 +8,17 @@ use axum::{
     Json, Router,
 };
 
+use crate::local_sdr::{LocalSdrConnectRequest, LocalSdrProbe};
 use crate::logging::{clear_logs, get_logs, LogEntry};
 use crate::station_db::{RegionFilter, StationRecord};
 use crate::tauri_cmds::{
-    cmd_capture_iq_fixture, cmd_connect_webusb, cmd_export_dvbv5_conf, cmd_export_gqrx_csv,
+    cmd_auto_scan_channels, cmd_capture_iq_fixture, cmd_connect_local_sdr, cmd_connect_webusb,
+    cmd_disconnect_local_sdr, cmd_export_dvbv5_conf, cmd_export_gqrx_csv,
     cmd_export_stations_csv, cmd_get_tuner_state, cmd_ingest_webusb_cu8, cmd_list_stations,
-    cmd_scan_channels, cmd_scan_rds, cmd_set_region, cmd_set_tuner_params, cmd_set_volume,
-    cmd_step_tuner_frame, cmd_toggle_mute, cmd_tune_channel, cmd_upsert_station,
-    CaptureFixtureResponse, RdsScanParams, SharedTunerApp, TuneChannelRequest, VolumeRequest,
-    VolumeResponse, WebUsbConnectRequest,
+    cmd_probe_local_sdr, cmd_scan_channels, cmd_scan_rds, cmd_set_region, cmd_set_tuner_params,
+    cmd_set_volume, cmd_step_tuner_frame, cmd_toggle_mute, cmd_tune_channel, cmd_upsert_station,
+    AutoScanRequest, AutoScanResponse, CaptureFixtureResponse, RdsScanParams, SharedTunerApp,
+    TuneChannelRequest, VolumeRequest, VolumeResponse, WebUsbConnectRequest,
 };
 use crate::terminal::{execute_slash_command, TerminalRequest, TerminalResponse};
 use crate::tuner::{RdsScanEntry, TunerParams, TunerState};
@@ -34,12 +36,16 @@ pub fn build_tauri_web_router(app: Arc<SharedTunerApp>) -> Router {
         .route("/api/params", post(handle_set_params))
         .route("/api/tune", post(handle_tune))
         .route("/api/scan", post(handle_scan))
+        .route("/api/scan/auto", post(handle_auto_scan))
         .route("/api/scan/rds", post(handle_scan_rds))
         .route("/api/volume", post(handle_volume))
         .route("/api/mute", post(handle_mute))
         .route("/api/step", post(handle_step))
         .route("/api/iq/cu8", post(handle_webusb_cu8))
         .route("/api/webusb/connect", post(handle_webusb_connect))
+        .route("/api/local-sdr/probe", get(handle_local_sdr_probe))
+        .route("/api/local-sdr/connect", post(handle_local_sdr_connect))
+        .route("/api/local-sdr/disconnect", post(handle_local_sdr_disconnect))
         .route("/api/logs", get(handle_get_logs))
         .route("/api/logs/clear", post(handle_clear_logs))
         .route("/api/terminal", post(handle_terminal))
@@ -85,6 +91,13 @@ async fn handle_scan(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState>
     Json(cmd_scan_channels(&app).await)
 }
 
+async fn handle_auto_scan(
+    State(app): State<Arc<SharedTunerApp>>,
+    Json(req): Json<AutoScanRequest>,
+) -> Json<AutoScanResponse> {
+    Json(cmd_auto_scan_channels(&app, req).await)
+}
+
 async fn handle_volume(
     State(app): State<Arc<SharedTunerApp>>,
     Json(req): Json<VolumeRequest>,
@@ -112,6 +125,21 @@ async fn handle_webusb_connect(
     Json(req): Json<WebUsbConnectRequest>,
 ) -> Json<TunerState> {
     Json(cmd_connect_webusb(&app, req).await)
+}
+
+async fn handle_local_sdr_probe() -> Json<LocalSdrProbe> {
+    Json(cmd_probe_local_sdr().await)
+}
+
+async fn handle_local_sdr_connect(
+    State(app): State<Arc<SharedTunerApp>>,
+    Json(req): Json<LocalSdrConnectRequest>,
+) -> Json<TunerState> {
+    Json(cmd_connect_local_sdr(&app, req).await)
+}
+
+async fn handle_local_sdr_disconnect(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState> {
+    Json(cmd_disconnect_local_sdr(&app).await)
 }
 
 async fn handle_scan_rds(

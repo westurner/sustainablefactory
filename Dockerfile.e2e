@@ -7,6 +7,7 @@ ENV NODE_VERSION=22.x
 
 #ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.33.0
 ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.34.0-rc2
+ARG RUST_TOOLCHAIN=nightly
 
 #ARG TZ=America/New_York
 ENV LANG=C.UTF-8
@@ -212,6 +213,33 @@ RUN --mount=type=cache,target=/mnt/elan-cache,uid=1000,gid=1000,id=elan-home-cac
     cp -a /mnt/elan-cache/. /home/appuser/.elan/ && \
     lean --version && \
     lake --version
+
+# Install Cargo and the Rust nightly toolchain with LLVM coverage tools.
+ENV RUSTUP_HOME=/home/appuser/.rustup
+ENV CARGO_HOME=/home/appuser/.cargo
+ENV PATH=/home/appuser/.cargo/bin:${PATH}
+USER root
+RUN mkdir -p "$RUSTUP_HOME" "$CARGO_HOME" /mnt/rustup-cache /mnt/cargo-cache && \
+    chown -R "$USERNAME:$USERNAME" "$RUSTUP_HOME" "$CARGO_HOME" /mnt/rustup-cache /mnt/cargo-cache
+USER $USERNAME
+RUN --mount=type=cache,target=/mnt/rustup-cache,uid=1000,gid=1000,id=rustup-home-cache,sharing=locked \
+    --mount=type=cache,target=/mnt/cargo-cache,uid=1000,gid=1000,id=cargo-home-cache,sharing=locked \
+    export RUSTUP_HOME=/mnt/rustup-cache; \
+    export CARGO_HOME=/mnt/cargo-cache; \
+    export PATH="/mnt/cargo-cache/bin:$PATH"; \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
+    -y --no-modify-path --default-toolchain "$RUST_TOOLCHAIN" \
+    --component llvm-tools-preview && \
+    rustup toolchain install "$RUST_TOOLCHAIN" --component llvm-tools-preview && \
+    rustup default "$RUST_TOOLCHAIN" && \
+    cargo install cargo-llvm-cov --locked && \
+    rm -rf /home/appuser/.rustup /home/appuser/.cargo && \
+    mkdir -p /home/appuser/.rustup /home/appuser/.cargo && \
+    cp -a /mnt/rustup-cache/. /home/appuser/.rustup/ && \
+    cp -a /mnt/cargo-cache/. /home/appuser/.cargo/ && \
+    rustc --version && \
+    cargo --version && \
+    cargo llvm-cov --version
 
 # Switch to the non-root user
 WORKDIR /app

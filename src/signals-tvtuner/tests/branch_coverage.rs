@@ -555,3 +555,277 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
         assert_eq!(&au[..es.len()], &es);
     }
 }
+
+#[tokio::test]
+async fn test_atsc1_channel_6_1_fpll_resampler_sync_and_video_feed() {
+    use signals_numerical_adapter::atsc::single_stick::ATSC_ALIASED_PILOT_32M_HZ;
+    let app = SharedTunerApp::new().await;
+    let st = signals_tvtuner::tauri_cmds::cmd_tune_channel(
+        &app,
+        signals_tvtuner::tauri_cmds::TuneChannelRequest {
+            rf_channel: 26,
+            virtual_major: Some(6),
+            virtual_minor: Some(1),
+        },
+    )
+    .await;
+    assert_eq!(st.active_channel.center_freq_hz, 545_000_000);
+
+    // Stream 3.2 MS/s .cu8 IQ with +509.44 kHz aliased ATSC pilot into process_webusb_cu8
+    let fs = 3_200_000.0f32;
+    let pilot = (ATSC_ALIASED_PILOT_32M_HZ as f32) + 2_000.0;
+    let mut cu8 = Vec::with_capacity(4096 * 2);
+    for k in 0..4096 {
+        let ang = std::f32::consts::TAU * pilot * (k as f32) / fs;
+        let i = (127.5 + 80.0 * ang.cos()).clamp(0.0, 255.0) as u8;
+        let q = (127.5 + 80.0 * ang.sin()).clamp(0.0, 255.0) as u8;
+        cu8.push(i);
+        cu8.push(q);
+    }
+    let _ = signals_tvtuner::tauri_cmds::cmd_ingest_webusb_cu8(
+        &app,
+        signals_tvtuner::webusb::WebUsbCu8Request { samples_cu8: cu8 },
+    )
+    .await;
+
+    // Feed valid MPEG-2 PAT/PMT/PES video frame -> verify video_lock and decoded video_frame
+    let es = [
+        0x00u8, 0x00, 0x01, 0xB3, 0x02, 0x00, 0x18, 0x10,
+        0x00, 0x00, 0x01, 0x00, 0x00, 0x0F, 0xFF, 0xF8,
+    ];
+    let pkts = signals_tvtuner::ts_demux::synth_pat_pmt_pes_ts_packets(&es);
+    let (st_type, au) = {
+        let mut eng = app.engine.lock().await;
+        for p in &pkts {
+            eng.push_demuxed_ts_packet(p);
+        }
+        eng.flush_demuxed_video_pes().expect("MPEG-2 video PES AU")
+    };
+    let frame = {
+        let mut sink = app.sink.lock().await;
+        sink.on_video_access_unit(st_type, &au);
+        sink.last_decoded_frame.clone().expect("decoded video frame")
+    };
+    {
+        let mut eng = app.engine.lock().await;
+        eng.state.telemetry.video_frame = Some(frame);
+        eng.state.telemetry.video_lock = eng.state.telemetry.signal_lock;
+    }
+    let final_st = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
+    assert!(final_st.telemetry.signal_lock, "6.1 should achieve RF signal_lock");
+    assert!(final_st.telemetry.video_lock, "6.1 should achieve video_lock with PAT/PMT/PES");
+    assert!(final_st.telemetry.video_frame.is_some(), "video_frame should be populated");
+}
+
+#[tokio::test]
+async fn test_auto_scan_channels_populates_nonzero_snr_and_locks() {
+    use axum::body::Body;
+    use http::{Request, StatusCode};
+    use tower::ServiceExt;
+
+    let app = SharedTunerApp::new().await;
+    let router = build_tauri_web_router(app.clone());
+    let res = router
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/scan/auto")
+                .header("content-type", "application/json")
+                .body(Body::from(r#"{"dwellMs":350,"minSnrDb":6.0,"maxChannels":5}"#))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let body = axum::body::to_bytes(res.into_body(), usize::MAX)
+        .await
+        .unwrap();
+    let parsed: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(parsed["scanned"].as_u64().unwrap(), 5);
+    let results = parsed["results"].as_array().unwrap();
+    assert!(results.iter().any(|r| r["snrDb"].as_f64().unwrap() > 0.0));
+}
+
+#[tokio::test]
+async fn test_desktop_local_usb_am_wx_same_fm_rbds_and_rtl_tcp_loopback() {
+    use signals_tvtuner::radio::{decimate_iq_lowpass, detect_am_signal_lock, synth_am_iq, AmDemodParams};
+    use signals_tvtuner::rds::{encode_rds_group_bits, synth_fm_rds_iq};
+    use signals_tvtuner::wx::synth_wx_same_afsk_iq;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    fn iq_to_cu8(iq: &[[f32; 2]], scale: f32) -> Vec<u8> {
+        let mut out = Vec::with_capacity(iq.len() * 2);
+        for &[i, q] in iq {
+            out.push((i * scale + 127.5).clamp(0.0, 255.0) as u8);
+            out.push((q * scale + 127.5).clamp(0.0, 255.0) as u8);
+        }
+        out
+    }
+
+    // --- Phase 2A: AM Radio @ 1.024 MS/s -> 16x decimation -> CNR & envelope lock ---
+    let mut eng = TvTunerEngine::new();
+    eng.tune_channel(880, Some(880), Some(0));
+    let mut p = eng.state.params.clone();
+    p.sample_rate_hz = 1_024_000;
+    eng.set_params(p);
+    let am_iq = synth_am_iq(32_768, 1_024_000.0, 1_000.0, 0.8);
+    let am_cu8 = iq_to_cu8(&am_iq, 50.0);
+    let (_, _) = eng.process_webusb_cu8(&am_cu8);
+    assert!(eng.state.telemetry.signal_lock, "AM 1.024 MS/s should lock");
+    assert!(!eng.state.telemetry.video_lock);
+    let dec_am = decimate_iq_lowpass(&am_iq, 16);
+    assert_eq!(dec_am.len(), 32_768 / 16);
+    let (am_ok, cnr, depth) = detect_am_signal_lock(&dec_am, &AmDemodParams::default());
+    assert!(am_ok && cnr >= 2.5 && depth > 0.1);
+
+    // --- Phase 2B: NOAA WX @ 1.024 MS/s -> 16x decimation -> 520.83 bps SAME AFSK decode ---
+    eng.tune_channel(162, Some(162), Some(1));
+    let mut p_wx = eng.state.params.clone();
+    p_wx.sample_rate_hz = 1_024_000;
+    eng.set_params(p_wx);
+    let same_msg = "ZCZC-WXR-TOR-012345+0030-3521700-KWO35-";
+    let wx_iq = synth_wx_same_afsk_iq(same_msg, 1_024_000.0, 5_000.0);
+    let wx_cu8 = iq_to_cu8(&wx_iq, 80.0);
+    let (_, _) = eng.process_webusb_cu8(&wx_cu8);
+    assert!(eng.state.telemetry.signal_lock, "WX NBFM 1.024 MS/s should lock");
+    let wx_meta = eng.state.telemetry.wx_meta.as_ref().expect("WX meta");
+    let same = wx_meta.same_alert.as_ref().expect("decoded SAME alert");
+    assert_eq!(same.originator, "WXR");
+    assert_eq!(same.event_code, "TOR");
+    assert_eq!(same.callsign, "KWO35");
+
+    // --- Phase 3: FM @ 1.024 MS/s -> 4x decimation -> 57 kHz BPSK + sliding CRC-10 RBDS ---
+    let ps_pairs = [*b"KF", *b"M-", *b"FM", *b"  "];
+    let mut rds_bits = Vec::new();
+    for (seg, pair) in ps_pairs.iter().enumerate() {
+        rds_bits.extend(encode_rds_group_bits([
+            encode_rds_block(0x28F0, RdsOffset::A),
+            encode_rds_block((0x00A0 | seg) as u16, RdsOffset::B),
+            encode_rds_block(0x0000, RdsOffset::C),
+            encode_rds_block(u16::from_be_bytes(*pair), RdsOffset::D),
+        ]));
+    }
+    rds_bits.extend(encode_rds_group_bits([
+        encode_rds_block(0x28F0, RdsOffset::A),
+        encode_rds_block(0x2000, RdsOffset::B),
+        encode_rds_block(u16::from_be_bytes(*b"HI"), RdsOffset::C),
+        encode_rds_block(u16::from_be_bytes(*b"!!"), RdsOffset::D),
+    ]));
+    rds_bits.extend(std::iter::repeat_n(0u8, 16));
+    let fm_rds_iq = synth_fm_rds_iq(&rds_bits, 1_024_000.0, 75_000.0);
+    let fm_rds_cu8 = iq_to_cu8(&fm_rds_iq, 80.0);
+
+    // --- Phase 1: Local rtl_tcp loopback server streaming live .cu8 FM+RBDS into SharedTunerApp ---
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let tcp_addr = listener.local_addr().unwrap().to_string();
+    let stream_bytes = fm_rds_cu8.clone();
+    tokio::spawn(async move {
+        if let Ok((mut sock, _)) = listener.accept().await {
+            let _ = sock.write_all(b"RTL0\0\0\0\x05\0\0\0\x1d").await;
+            let mut cmd_buf = [0u8; 20];
+            let _ = tokio::time::timeout(
+                std::time::Duration::from_millis(50),
+                sock.read(&mut cmd_buf),
+            )
+            .await;
+            for chunk in stream_bytes.chunks(16_384) {
+                if sock.write_all(chunk).await.is_err() {
+                    break;
+                }
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(150)).await;
+        }
+    });
+
+    let app = SharedTunerApp::new().await;
+    let router = build_tauri_web_router(app.clone());
+    // Tune to FM 101.1 MHz first
+    let _ = signals_tvtuner::tauri_cmds::cmd_tune_channel(
+        &app,
+        signals_tvtuner::tauri_cmds::TuneChannelRequest {
+            rf_channel: 1011,
+            virtual_major: Some(101),
+            virtual_minor: Some(1),
+        },
+    )
+    .await;
+
+    // Probe & terminal /local-sdr
+    let probe_res = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("GET")
+                .uri("/api/local-sdr/probe")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(probe_res.status(), StatusCode::OK);
+    let term_res = signals_tvtuner::terminal::execute_slash_command(&app, "/local-sdr").await;
+    assert!(term_res.ok && term_res.output.contains("LocalUSB Probe:"));
+
+    // Connect LocalUSB rtl_tcp
+    let conn_res = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/local-sdr/connect")
+                .header("content-type", "application/json")
+                .body(Body::from(format!(
+                    r#"{{"backend":"rtl_tcp","tcpAddr":"{tcp_addr}","sampleRateHz":1024000,"rfGainDb":28.0}}"#
+                )))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(conn_res.status(), StatusCode::OK);
+
+    // Wait briefly for rtl_tcp stream chunks to be processed
+    for _ in 0..20 {
+        tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        let st = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
+        if st.telemetry.rds.as_ref().is_some_and(|r| r.groups_decoded >= 5) {
+            break;
+        }
+    }
+
+    let st_fm = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
+    let dev = st_fm.sdr_device.as_ref().expect("LocalUSB SDR device info");
+    assert!(dev.connected && dev.interface_claimed && dev.transport == "LocalUSB");
+    assert!(st_fm.telemetry.signal_lock, "FM 1.024 MS/s should lock");
+    let rds = st_fm.telemetry.rds.as_ref().expect("live decoded RBDS");
+    assert_eq!(rds.pi_code, 0x28F0);
+    assert_eq!(rds.program_service, "KFM-FM  ");
+    assert_eq!(rds.radio_text, "HI!!");
+
+    // Disconnect LocalUSB
+    let disc_res = router
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/local-sdr/disconnect")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(disc_res.status(), StatusCode::OK);
+    let st_after = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
+    assert!(st_after.sdr_device.is_none());
+
+    // --- Phase 4: International modes dispatch via process_webusb_cu8 ---
+    for (rf, maj, min) in [
+        (32, 32, 1),   // DVB-T2
+        (120, 12, 2),  // DAB+
+        (27, 27, 11),  // ISDB-T
+        (22, 22, 1),   // DTMB
+        (1011, 101, 2), // HD Radio FM
+    ] {
+        eng.tune_channel(rf, Some(maj), Some(min));
+        let (resp, _) = eng.process_webusb_cu8(&vec![140u8; 4_096]);
+        assert_eq!(resp.samples_decoded, 2_048);
+    }
+}

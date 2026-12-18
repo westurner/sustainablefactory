@@ -12,7 +12,10 @@
     "--net=host",
     "--gpus=all",
     "--device", "/dev/dri",
-    "-e", "NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video"
+    "-e", "NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video",
+    "--device=/dev/bus/usb",
+
+    "--group-add=keep-groups",
   ],
   "mounts": [
     {
@@ -24,6 +27,11 @@
       "type": "volume",
       "source": "sustainablefactory-${localWorkspaceFolderBasename}-signals-lake",
       "target": "${containerWorkspaceFolder}/src/signals/.lake"
+    },
+    {
+      "type": "bind",
+      "source": "/dev/bus/usb",
+      "target": "/dev/bus/usb"
     }
   ],
   "forwardPorts": [3000, 8000],

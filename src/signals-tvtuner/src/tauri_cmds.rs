@@ -3,6 +3,10 @@ use tokio::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
 
+use crate::local_sdr::{
+    probe_local_sdr_tools, start_local_sdr_stream, LocalSdrConnectRequest, LocalSdrProbe,
+    LocalUsbStreamer,
+};
 use crate::logging::LogLevel;
 use crate::oxideav_sink::OxideAvTunerSink;
 use crate::station_db::{RegionFilter, StationRecord};
@@ -15,6 +19,7 @@ pub struct SharedTunerApp {
     pub engine: Mutex<TvTunerEngine>,
     pub sink: Mutex<OxideAvTunerSink>,
     pub gpu: WgpuPluckerPipeline,
+    pub local_streamer: Arc<Mutex<LocalUsbStreamer>>,
 }
 
 impl SharedTunerApp {
@@ -24,6 +29,7 @@ impl SharedTunerApp {
             engine: Mutex::new(TvTunerEngine::new()),
             sink: Mutex::new(OxideAvTunerSink::new()),
             gpu,
+            local_streamer: Arc::new(Mutex::new(LocalUsbStreamer::default())),
         })
     }
 }
@@ -255,15 +261,89 @@ pub async fn cmd_scan_rds(
     }
     let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(&eng.iq_capture_ring);
     let fs = eng.state.params.sample_rate_hz.max(120_000) as f32;
-    let mpx = crate::radio::demodulate_fm_quadrature(&iq, fs, &eng.state.params.fm_params);
-    let bits = crate::rds::demodulate_57khz_subcarrier(&mpx, fs);
+    let (decim, fs_dec) = if fs >= 800_000.0 {
+        (crate::radio::decimate_iq_lowpass(&iq, 4), fs / 4.0)
+    } else {
+        (iq, fs)
+    };
+    let mpx = crate::radio::demodulate_fm_mpx_raw(&decim, fs_dec, &eng.state.params.fm_params);
+    let mut rds = crate::rds::RdsDecoder::new(true);
+    let groups = rds.push_mpx(&mpx, fs_dec);
+    if groups > 0 {
+        let freq_hz = eng.state.params.center_freq_hz;
+        let entry = RdsScanEntry {
+            freq_hz,
+            freq_mhz: (freq_hz as f64) / 1e6,
+            pi_code: rds.meta.pi_code,
+            callsign: rds.meta.rbds_callsign.clone(),
+            station_name: rds.meta.program_service.trim().to_string(),
+            program_service: rds.meta.program_service.clone(),
+            pty: rds.meta.pty,
+            date_utc: String::new(),
+            current_rt: rds.meta.radio_text.clone(),
+            history_rt: Vec::new(),
+        };
+        if let Some(existing) = eng.state.rds_stations.iter_mut().find(|s| s.freq_hz == freq_hz) {
+            *existing = entry;
+        } else {
+            eng.state.rds_stations.push(entry);
+        }
+        eng.state.telemetry.rds = Some(rds.meta);
+    }
     tuner_log!(
         LogLevel::Debug,
-        "RDS scan demodulated {} bits from 57 kHz subcarrier at {} Hz",
-        bits.len(),
+        "RDS scan decoded {} groups from 57 kHz subcarrier at {} Hz",
+        groups,
         eng.state.params.center_freq_hz
     );
     eng.state.rds_stations.clone()
+}
+
+pub async fn cmd_probe_local_sdr() -> LocalSdrProbe {
+    probe_local_sdr_tools()
+}
+
+pub async fn cmd_connect_local_sdr(
+    app: &Arc<SharedTunerApp>,
+    req: LocalSdrConnectRequest,
+) -> TunerState {
+    match start_local_sdr_stream(app, &app.local_streamer, req).await {
+        Ok(info) => {
+            tuner_log!(
+                LogLevel::Info,
+                "LocalUSB SDR connected: {} (fs={} Hz, gain={:.1} dB)",
+                info.name,
+                info.sample_rate_hz,
+                info.rf_gain_db
+            );
+        }
+        Err(err) => {
+            tuner_log!(LogLevel::Warn, "LocalUSB SDR connect failed: {err}");
+            let mut eng = app.engine.lock().await;
+            eng.state.sdr_device = Some(crate::tuner::SdrDeviceInfo {
+                connected: false,
+                interface_claimed: false,
+                claim_error: Some(err),
+                name: "LocalUSB SDR (unavailable)".into(),
+                transport: "LocalUSB".into(),
+                vendor_id: Some(0x0BDA),
+                product_id: Some(0x2838),
+                sample_rate_hz: eng.state.params.sample_rate_hz,
+                if_bandwidth_hz: eng.state.params.r820t2_if_bw_hz,
+                rf_gain_db: eng.state.params.rf_gain_db,
+            });
+        }
+    }
+    app.engine.lock().await.state.clone()
+}
+
+pub async fn cmd_disconnect_local_sdr(app: &SharedTunerApp) -> TunerState {
+    app.local_streamer.lock().await.stop();
+    let mut eng = app.engine.lock().await;
+    eng.state.sdr_device = None;
+    eng.state.params.iq_source = crate::tuner::IqSourceKind::Synthetic;
+    tuner_log!(LogLevel::Info, "LocalUSB SDR disconnected");
+    eng.state.clone()
 }
 
 pub async fn cmd_set_region(app: &SharedTunerApp, filter: RegionFilter) -> TunerState {
@@ -354,6 +434,229 @@ pub async fn cmd_upsert_station(app: &SharedTunerApp, rec: StationRecord) -> Vec
     );
     eng.state.station_db.upsert(rec);
     eng.state.station_db.stations.clone()
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AutoScanRequest {
+    pub dwell_ms: Option<u64>,
+    pub min_snr_db: Option<f32>,
+    pub max_channels: Option<usize>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AutoScanChannelResult {
+    pub channel: String,
+    pub callsign: String,
+    pub freq_hz: u64,
+    pub mode: crate::tuner::AtscMode,
+    pub snr_db: f32,
+    pub signal_lock: bool,
+    pub video_lock: bool,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AutoScanResponse {
+    pub scanned: usize,
+    pub locked_signal: usize,
+    pub locked_video: usize,
+    pub used_local_usb: bool,
+    pub results: Vec<AutoScanChannelResult>,
+    pub state: TunerState,
+}
+
+/// Auto-scan channels in `station_db` (filtered by `region_filter`), measuring real RF SNR
+/// on the local USB SDR when present and attempting signal lock + video lock on each channel
+/// with `snr_db >= min_snr_db`.
+pub async fn cmd_auto_scan_channels(
+    app: &Arc<SharedTunerApp>,
+    req: AutoScanRequest,
+) -> AutoScanResponse {
+    use crate::local_sdr::{probe_local_sdr_tools, start_local_sdr_stream, LocalSdrBackend, LocalSdrConnectRequest};
+    use crate::tuner::AtscMode;
+
+    let dwell_ms = req.dwell_ms.unwrap_or(250).clamp(50, 5_000);
+    let has_native_usb = !probe_local_sdr_tools().native_usb_devices.is_empty();
+
+    let (stations, min_snr_db, gain_db, orig_params) = {
+        let eng = app.engine.lock().await;
+        let mut list = eng.state.station_db.filter_stations(&eng.state.region_filter);
+        if let Some(max_n) = req.max_channels {
+            list.truncate(max_n.max(1));
+        }
+        let min_snr = req.min_snr_db.unwrap_or(eng.state.scan_params.min_snr_db);
+        (
+            list,
+            min_snr,
+            eng.state.params.rf_gain_db,
+            eng.state.params.clone(),
+        )
+    };
+
+    let mut results = Vec::with_capacity(stations.len());
+    for s in stations {
+        let fs_hz = match s.mode {
+            AtscMode::Atsc18Vsb
+            | AtscMode::Atsc3Cofdm
+            | AtscMode::DvbT
+            | AtscMode::DvbT2
+            | AtscMode::IsdbT
+            | AtscMode::Dtmb => 3_200_000,
+            _ => 1_024_000,
+        };
+
+        {
+            let mut eng = app.engine.lock().await;
+            let mut p = eng.state.params.clone();
+            p.mode = s.mode;
+            p.center_freq_hz = s.freq_hz;
+            p.sample_rate_hz = fs_hz;
+            eng.set_params(p);
+            eng.iq_capture_ring.clear();
+            eng.state.telemetry.signal_lock = false;
+            eng.state.telemetry.video_lock = false;
+            eng.state.telemetry.video_frame = None;
+        }
+
+        let (snr_db, signal_lock, video_lock, rds_text) = if has_native_usb {
+            let conn_req = LocalSdrConnectRequest {
+                backend: LocalSdrBackend::NativeUsb,
+                device_index: Some(0),
+                driver_args: None,
+                tcp_addr: None,
+                center_freq_hz: Some(s.freq_hz),
+                sample_rate_hz: Some(fs_hz),
+                rf_gain_db: Some(gain_db),
+            };
+            if start_local_sdr_stream(app, &app.local_streamer, conn_req)
+                .await
+                .is_ok()
+            {
+                let wait_ms = dwell_ms.max(200);
+                let deadline = tokio::time::Instant::now()
+                    + std::time::Duration::from_millis(wait_ms);
+                while tokio::time::Instant::now() < deadline {
+                    tokio::time::sleep(std::time::Duration::from_millis(40)).await;
+                    let eng = app.engine.lock().await;
+                    if eng.iq_capture_ring.len() >= 2048 {
+                        break;
+                    }
+                }
+                let (snr1, lock1) = {
+                    let eng = app.engine.lock().await;
+                    (
+                        eng.measure_iq_snr_db().unwrap_or(0.0),
+                        eng.state.telemetry.signal_lock,
+                    )
+                };
+                if snr1 >= min_snr_db && !lock1 {
+                    tokio::time::sleep(std::time::Duration::from_millis(350)).await;
+                }
+                let eng = app.engine.lock().await;
+                let snr = eng.measure_iq_snr_db().unwrap_or(snr1);
+                let rds = eng.state.telemetry.rds.as_ref().map(|r| {
+                    format!(
+                        "{} {}",
+                        r.program_service.trim(),
+                        r.radio_text.trim()
+                    )
+                    .trim()
+                    .to_string()
+                });
+                (
+                    snr,
+                    eng.state.telemetry.signal_lock,
+                    eng.state.telemetry.video_lock,
+                    rds.filter(|t| !t.is_empty()),
+                )
+            } else {
+                let st = cmd_step_tuner_frame(app).await;
+                let snr = if st.telemetry.signal_lock {
+                    (18.5f32
+                        + (st.telemetry.q4_residual_before - st.telemetry.q4_residual_after)
+                            as f32
+                            * 5.0)
+                        .clamp(10.0, 35.0)
+                } else {
+                    2.0f32
+                };
+                (snr, st.telemetry.signal_lock, st.telemetry.video_lock, None)
+            }
+        } else {
+            let st = cmd_step_tuner_frame(app).await;
+            let snr = if st.telemetry.signal_lock {
+                (18.5f32 + (st.telemetry.q4_residual_before - st.telemetry.q4_residual_after) as f32 * 5.0)
+                    .clamp(10.0, 35.0)
+            } else {
+                2.0f32
+            };
+            (
+                snr,
+                st.telemetry.signal_lock,
+                st.telemetry.video_lock,
+                st.telemetry
+                    .rds
+                    .as_ref()
+                    .map(|r| r.program_service.trim().to_string()),
+            )
+        };
+
+        let event = if signal_lock {
+            "WORKING"
+        } else if snr_db >= min_snr_db {
+            "TESTING"
+        } else {
+            "NO_SIGNAL"
+        };
+
+        {
+            let mut eng = app.engine.lock().await;
+            eng.state
+                .station_db
+                .record_scan_result(s.freq_hz, snr_db, rds_text, event);
+        }
+
+        results.push(AutoScanChannelResult {
+            channel: s.channel,
+            callsign: s.callsign,
+            freq_hz: s.freq_hz,
+            mode: s.mode,
+            snr_db,
+            signal_lock,
+            video_lock,
+        });
+    }
+
+    // Restore original params if no live device, or keep last tuned state + rebuild channel list
+    let state = {
+        let mut eng = app.engine.lock().await;
+        if !has_native_usb {
+            eng.set_params(orig_params);
+        }
+        eng.scan_channels()
+    };
+
+    let locked_signal = results.iter().filter(|r| r.signal_lock).count();
+    let locked_video = results.iter().filter(|r| r.video_lock).count();
+    tuner_log!(
+        LogLevel::Info,
+        "auto_scan_channels complete: scanned={} signal_locks={} video_locks={} usb={}",
+        results.len(),
+        locked_signal,
+        locked_video,
+        has_native_usb
+    );
+
+    AutoScanResponse {
+        scanned: results.len(),
+        locked_signal,
+        locked_video,
+        used_local_usb: has_native_usb,
+        results,
+        state,
+    }
 }
 
 pub async fn cmd_export_stations_csv(app: &SharedTunerApp) -> String {

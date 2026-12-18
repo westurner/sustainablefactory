@@ -7,12 +7,15 @@ use crate::dtmb::{decode_dtmb_frame, dtmb_uhf_channel_freq_hz, synth_dtmb_tds_fr
 use crate::dvbt::{decode_dvbt_frame, dvbt_uhf_channel_freq_hz, synth_dvbt_ofdm_iq, DvbMetadata, DvbParams, DvbStandard};
 use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadioParams, HdStationMetadata};
 use crate::isdbt::{decode_isdbt_frame, isdbt_uhf_channel_freq_hz, synth_isdbt_iq, IsdbTMetadata, IsdbTParams};
-use crate::wx::{decode_wx_frame, synth_wx_iq, wx_channel_freq_hz, WxMetadata, WxParams};
 use crate::radio::{
-    demodulate_am_envelope, demodulate_fm_quadrature, detect_fm_signal_lock, synth_am_iq,
-    synth_fm_iq, AmDemodParams, FmDemodParams,
+    decimate_iq_lowpass, demodulate_am_envelope, demodulate_fm_mpx_raw, demodulate_fm_quadrature,
+    detect_am_signal_lock, detect_fm_signal_lock, synth_am_iq, synth_fm_iq, AmDemodParams,
+    FmDemodParams,
 };
 use crate::rds::{encode_rds_block, RdsDecoder, RdsMetadata, RdsOffset};
+use crate::wx::{
+    decode_wx_frame, detect_wx_signal_lock, synth_wx_iq, wx_channel_freq_hz, WxMetadata, WxParams,
+};
 use crate::station_db::{RegionFilter, StationDatabase};
 use crate::ts_demux::TsDemuxer;
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
@@ -63,6 +66,10 @@ pub enum IqSourceKind {
         vendor_id: u16,
         product_id: u16,
         interface: u8,
+    },
+    LocalUsb {
+        backend: String,
+        detail: String,
     },
 }
 
@@ -513,6 +520,7 @@ pub struct TvTunerEngine {
     single_stick: SingleStickAliasedDecoder,
     ts_demux: TsDemuxer,
     ts_scratch: Vec<u8>,
+    rds_decoder: RdsDecoder,
     pub iq_capture_ring: Vec<u8>,
 }
 
@@ -546,12 +554,20 @@ impl TvTunerEngine {
             single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
             ts_demux: TsDemuxer::new(),
             ts_scratch: Vec::with_capacity(188),
+            rds_decoder: RdsDecoder::new(true),
             iq_capture_ring: Vec::new(),
         }
     }
 
     pub fn set_params(&mut self, params: TunerParams) -> TunerState {
-        self.state.params = params.clamped();
+        let clamped = params.clamped();
+        if clamped.center_freq_hz != self.state.params.center_freq_hz
+            || clamped.mode != self.state.params.mode
+        {
+            self.rds_decoder = RdsDecoder::new(true);
+            self.state.telemetry.rds = None;
+        }
+        self.state.params = clamped;
         self.single_stick.config.sample_rate_hz = self.state.params.sample_rate_hz;
         self.single_stick.config.if_bandwidth_hz = self.state.params.r820t2_if_bw_hz;
         self.single_stick.config.qci_erasure_threshold = f64::from(self.state.params.qci_threshold);
@@ -595,6 +611,18 @@ impl TvTunerEngine {
                 if_bandwidth_hz: self.state.params.r820t2_if_bw_hz,
                 rf_gain_db: self.state.params.rf_gain_db,
             }),
+            IqSourceKind::LocalUsb { backend, detail } => Some(SdrDeviceInfo {
+                connected: true,
+                interface_claimed: true,
+                claim_error: None,
+                name: format!("LocalUSB {backend} ({detail})"),
+                transport: "LocalUSB".into(),
+                vendor_id: Some(0x0BDA),
+                product_id: Some(0x2838),
+                sample_rate_hz: self.state.params.sample_rate_hz,
+                if_bandwidth_hz: self.state.params.r820t2_if_bw_hz,
+                rf_gain_db: self.state.params.rf_gain_db,
+            }),
             IqSourceKind::Synthetic | IqSourceKind::File { .. } => None,
         };
         self.state.clone()
@@ -632,30 +660,56 @@ impl TvTunerEngine {
         self.state.active_channel = found;
         self.fec.on_field_sync();
         self.single_stick.on_field_sync();
+        self.rds_decoder = RdsDecoder::new(true);
         self.state.clone()
     }
 
-    /// Estimate SNR (dB) from the live `.cu8` IQ ring buffer via 128-pt FFT peak-to-floor ratio.
-    fn measure_iq_snr_db(&self) -> Option<f32> {
+    /// Estimate SNR (dB) from the live `.cu8` IQ ring buffer (DC-removed narrowband peak + wideband power).
+    pub fn measure_iq_snr_db(&self) -> Option<f32> {
         if self.iq_capture_ring.len() < 256 {
             return None;
         }
-        let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(
-            &self.iq_capture_ring[self.iq_capture_ring.len() - 256..],
+        let use_bytes = if self.iq_capture_ring.len() >= 2048 {
+            2048
+        } else {
+            256
+        };
+        let n = use_bytes / 2;
+        let mut iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(
+            &self.iq_capture_ring[self.iq_capture_ring.len() - use_bytes..],
         );
-        let mut buf = [[0.0f32; 2]; 128];
-        buf.copy_from_slice(&iq[..128]);
-        fft_radix2(&mut buf, false);
-        let mut pwrs: Vec<f32> = buf.iter().map(|&[r, i]| r * r + i * i).collect();
+        let dc_i = iq.iter().map(|z| z[0]).sum::<f32>() / (n as f32);
+        let dc_q = iq.iter().map(|z| z[1]).sum::<f32>() / (n as f32);
+        let mut mean_ac_pwr = 0.0f32;
+        for z in &mut iq {
+            z[0] -= dc_i;
+            z[1] -= dc_q;
+            mean_ac_pwr += z[0] * z[0] + z[1] * z[1];
+        }
+        mean_ac_pwr /= n as f32;
+
+        fft_radix2(&mut iq, false);
+        let mut pwrs: Vec<f32> = iq.iter().map(|&[r, i]| r * r + i * i).collect();
         pwrs.sort_by(|a, b| a.total_cmp(b));
         let noise_floor = pwrs[pwrs.len() / 2].max(1e-9);
         let peak = pwrs[pwrs.len() - 1].max(noise_floor);
-        Some((10.0 * (peak / noise_floor).log10()).clamp(0.0, 45.0))
+        let narrowband_snr = 10.0 * (peak / noise_floor).log10();
+        // Compare wideband AC power against RTL-SDR ~ -33 dBFS thermal noise baseline (0.0005)
+        let wideband_snr = 10.0 * (mean_ac_pwr / 0.0005).log10();
+        Some(narrowband_snr.max(wideband_snr).clamp(0.0, 45.0))
     }
 
     pub fn scan_channels(&mut self) -> TunerState {
         let has_device = self.state.sdr_device.as_ref().is_some_and(|d| d.connected && d.interface_claimed);
         let measured_snr = if has_device { self.measure_iq_snr_db() } else { None };
+        if let Some(snr) = measured_snr {
+            let cur_freq = self.state.params.center_freq_hz;
+            let locked_now = self.state.telemetry.signal_lock || snr >= self.state.scan_params.min_snr_db;
+            let event = if locked_now { "WORKING" } else { "NO_SIGNAL" };
+            self.state
+                .station_db
+                .record_scan_result(cur_freq, snr, None, event);
+        }
         let filtered = self.state.station_db.filter_stations(&self.state.region_filter);
         if !filtered.is_empty() {
             self.state.channels = filtered
@@ -666,10 +720,11 @@ impl TvTunerEngine {
                         .split_once('.')
                         .and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?)))
                         .unwrap_or((1, 0));
+                    let hist_snr = s.history.iter().rev().find_map(|h| h.snr_db);
                     let snr_db = if has_device && s.freq_hz == self.state.params.center_freq_hz {
-                        measured_snr.unwrap_or(0.0)
+                        measured_snr.or(hist_snr).unwrap_or(0.0)
                     } else {
-                        0.0
+                        hist_snr.unwrap_or(0.0)
                     };
                     crate::tuner::ChannelEntry {
                         rf_channel: (s.freq_hz / 1_000_000) as u16,
@@ -680,7 +735,8 @@ impl TvTunerEngine {
                         mode: s.mode,
                         snr_db,
                         qci_asymmetry: 0.0,
-                        locked: has_device && snr_db >= self.state.scan_params.min_snr_db,
+                        locked: (has_device || hist_snr.is_some())
+                            && snr_db >= self.state.scan_params.min_snr_db,
                     }
                 })
                 .collect();
@@ -861,26 +917,151 @@ impl TvTunerEngine {
         self.state.telemetry.spectral = Self::compute_spectral_snapshot(&i_wave, fs);
 
         self.ts_scratch.clear();
-        let res = self.single_stick.decode_segment(&iq, &mut self.ts_scratch);
         let mut video_au = None;
-        if res.ts_sync_ok {
-            self.state.telemetry.ts_packets_emitted += 1;
-            video_au = self.ts_demux.push_ts_packet(&self.ts_scratch);
-        }
-
-        if self.state.params.mode == AtscMode::FmRadio {
-            let pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
-            let (fm_lock, _) = detect_fm_signal_lock(&iq, &pcm, fs);
-            self.state.telemetry.signal_lock = fm_lock;
-            self.state.telemetry.video_lock = false;
+        let res = if matches!(
+            self.state.params.mode,
+            AtscMode::Atsc18Vsb | AtscMode::Atsc3Cofdm
+        ) {
+            let (seg_res, pkts) = self.single_stick.ingest_iq_and_decode_segments(&iq);
+            if pkts.is_empty() {
+                if seg_res.ts_sync_ok {
+                    self.state.telemetry.ts_packets_emitted += 1;
+                }
+            } else {
+                for pkt in pkts {
+                    self.state.telemetry.ts_packets_emitted += 1;
+                    if let Some(au) = self.ts_demux.push_ts_packet(&pkt) {
+                        video_au = Some(au);
+                    }
+                }
+            }
+            seg_res
         } else {
-            let rx4: Vec<[f32; 4]> = iq.iter().map(|&[i, q]| [i, q, i, -q]).collect();
-            let (atsc_lock, _) = Self::detect_atsc1_pilot_and_sync(&rx4, fs);
-            self.state.telemetry.signal_lock =
-                atsc_lock || res.q4_residual_after < res.q4_residual_before;
-            self.state.telemetry.video_lock = self.state.telemetry.signal_lock
-                && self.ts_demux.is_pat_pmt_locked()
-                && self.state.telemetry.video_frame.is_some();
+            self.single_stick.decode_segment(&iq, &mut self.ts_scratch)
+        };
+
+        match self.state.params.mode {
+            AtscMode::AmRadio => {
+                let (decim, _fs_dec) = if fs >= 512_000.0 {
+                    (decimate_iq_lowpass(&iq, 16), fs / 16.0)
+                } else {
+                    (iq.clone(), fs)
+                };
+                let _pcm = demodulate_am_envelope(&decim, &self.state.params.am_params);
+                let (am_lock, _cnr, _depth) =
+                    detect_am_signal_lock(&decim, &self.state.params.am_params);
+                self.state.telemetry.signal_lock = am_lock;
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.rds = None;
+                self.state.telemetry.wx_meta = None;
+            }
+            AtscMode::WxRadio => {
+                if let Some(ch) = crate::wx::wx_channel_from_freq_hz(self.state.params.center_freq_hz) {
+                    self.state.params.wx_params.wx_channel = ch;
+                }
+                let (decim, fs_dec, lock_iq, lock_fs) = if fs >= 512_000.0 {
+                    let d1 = decimate_iq_lowpass(&iq, 16);
+                    let d2 = decimate_iq_lowpass(&d1, 2);
+                    (d1, fs / 16.0, d2, fs / 32.0)
+                } else {
+                    (iq.clone(), fs, iq.clone(), fs)
+                };
+                let gain = self.state.volume.effective_gain().max(0.1);
+                let meta = decode_wx_frame(&decim, fs_dec, &self.state.params.wx_params, gain);
+                let fm_p = FmDemodParams {
+                    freq_deviation_hz: self.state.params.wx_params.nbfm_deviation_hz,
+                    max_audio_freq_hz: 3_000.0,
+                    deemphasis_us: 75.0,
+                };
+                let pcm = demodulate_fm_quadrature(&lock_iq, lock_fs, &fm_p);
+                let (wx_lock, _snr) = detect_wx_signal_lock(&lock_iq, &pcm);
+                self.state.telemetry.signal_lock = wx_lock || meta.alert_tone_1050hz || meta.same_alert.is_some();
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.wx_meta = Some(meta);
+            }
+            AtscMode::FmRadio => {
+                let (decim, fs_dec) = if fs >= 800_000.0 {
+                    (decimate_iq_lowpass(&iq, 4), fs / 4.0)
+                } else {
+                    (iq.clone(), fs)
+                };
+                let mpx_raw = demodulate_fm_mpx_raw(&decim, fs_dec, &self.state.params.fm_params);
+                let (fm_lock, _) = detect_fm_signal_lock(&decim, &mpx_raw, fs_dec);
+                self.state.telemetry.signal_lock = fm_lock;
+                self.state.telemetry.video_lock = false;
+                if self.state.params.rds_enabled {
+                    self.rds_decoder.push_mpx(&mpx_raw, fs_dec);
+                    if self.rds_decoder.meta.groups_decoded > 0 {
+                        self.state.telemetry.rds = Some(self.rds_decoder.meta.clone());
+                    }
+                } else {
+                    self.state.telemetry.rds = None;
+                }
+            }
+            AtscMode::HdRadioFm | AtscMode::HdRadioAm => {
+                let mut hd_params = self.state.params.hd_params.clone();
+                hd_params.hd_mode = if self.state.params.mode == AtscMode::HdRadioFm {
+                    HdRadioMode::FmIboc
+                } else {
+                    HdRadioMode::AmIboc
+                };
+                let hd_meta = decode_hd_radio_frame(
+                    &iq,
+                    fs,
+                    &hd_params,
+                    &self.state.active_channel.callsign,
+                );
+                self.state.telemetry.signal_lock = hd_meta.digital_lock;
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.hd_station = Some(hd_meta);
+            }
+            AtscMode::DvbT | AtscMode::DvbT2 => {
+                let mut p = self.state.params.dvb_params.clone();
+                p.standard = if self.state.params.mode == AtscMode::DvbT {
+                    DvbStandard::DvbT
+                } else {
+                    DvbStandard::DvbT2
+                };
+                let meta = decode_dvbt_frame(&iq, fs, &p);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.dvb_meta = Some(meta);
+            }
+            AtscMode::Dab | AtscMode::DabPlus => {
+                let mut p = self.state.params.dab_params.clone();
+                p.codec = if self.state.params.mode == AtscMode::Dab {
+                    DabCodec::DabMp2
+                } else {
+                    DabCodec::DabPlusHeAac
+                };
+                let meta = decode_dab_frame(&iq, &p, &self.state.active_channel.callsign);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = false;
+                self.state.telemetry.dab_meta = Some(meta);
+            }
+            AtscMode::IsdbT => {
+                let meta = decode_isdbt_frame(&iq, &self.state.params.isdbt_params);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.isdbt_meta = Some(meta);
+            }
+            AtscMode::Dtmb => {
+                let meta = decode_dtmb_frame(&iq, &self.state.params.dtmb_params);
+                self.state.telemetry.signal_lock = meta.locked;
+                self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.dtmb_meta = Some(meta);
+            }
+            AtscMode::Atsc18Vsb | AtscMode::Atsc3Cofdm => {
+                let rx4: Vec<[f32; 4]> = iq.iter().map(|&[i, q]| [i, q, i, -q]).collect();
+                let (atsc_lock, _) = Self::detect_atsc1_pilot_and_sync(&rx4, fs);
+                self.state.telemetry.signal_lock = (atsc_lock
+                    || res.pilot_locked
+                    || res.segment_sync_locked)
+                    && res.q4_residual_after < res.q4_residual_before;
+                self.state.telemetry.video_lock = self.state.telemetry.signal_lock
+                    && self.ts_demux.is_pat_pmt_locked()
+                    && self.state.telemetry.video_frame.is_some();
+            }
         }
 
         self.state.telemetry.frames_processed += 1;

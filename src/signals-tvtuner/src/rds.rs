@@ -118,9 +118,27 @@ pub struct RdsMetadata {
     pub is_rbds: bool,
 }
 
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+enum RdsSyncState {
+    SearchingA,
+    CollectB,
+    CollectC,
+    CollectD,
+}
+
 pub struct RdsDecoder {
     ps_buf: [u8; 8],
     rt_buf: [u8; 64],
+    shift_reg: u32,
+    bit_count: u8,
+    sync_state: RdsSyncState,
+    blocks: [u32; 4],
+    mpx_buf: Vec<f32>,
+    mpx_phase: f64,
+    mpx_q_err: f64,
+    q_hist: Vec<[f32; 2]>,
+    best_phase: Option<usize>,
+    prev_sym: [[f32; 2]; 4],
     pub meta: RdsMetadata,
 }
 
@@ -135,12 +153,172 @@ impl RdsDecoder {
         Self {
             ps_buf: *b"        ",
             rt_buf: [b' '; 64],
+            shift_reg: 0,
+            bit_count: 0,
+            sync_state: RdsSyncState::SearchingA,
+            blocks: [0; 4],
+            mpx_buf: Vec::new(),
+            mpx_phase: 0.0,
+            mpx_q_err: 0.0,
+            q_hist: Vec::new(),
+            best_phase: None,
+            prev_sym: [[0.0, 0.0]; 4],
             meta: RdsMetadata {
                 is_rbds,
                 program_service: "        ".into(),
                 ..Default::default()
             },
         }
+    }
+
+    /// Stateful 57 kHz quadrature biphase (Manchester) BPSK demodulator with 4-phase quarter-bit
+    /// timing recovery + sliding-window CRC-10 across arbitrary MPX chunk sizes.
+    pub fn push_mpx(&mut self, mpx: &[f32], fs_hz: f32) -> usize {
+        if mpx.is_empty() || fs_hz <= 2.0 * RDS_SUBCARRIER_HZ {
+            return 0;
+        }
+        self.mpx_buf.extend_from_slice(mpx);
+        // Quarter-bit rate = 4 * 1187.5 = 4750 Hz
+        let spq_exact = f64::from(fs_hz) / (4.0 * f64::from(RDS_BITRATE_BPS));
+        let dphase = std::f64::consts::TAU * f64::from(RDS_SUBCARRIER_HZ) / f64::from(fs_hz);
+        let mut consumed = 0usize;
+        loop {
+            let target = spq_exact + self.mpx_q_err;
+            let spq = target.round().max(1.0) as usize;
+            if consumed + spq > self.mpx_buf.len() {
+                break;
+            }
+            self.mpx_q_err = target - (spq as f64);
+            let mut acc_re = 0.0f32;
+            let mut acc_im = 0.0f32;
+            for &s in &self.mpx_buf[consumed..consumed + spq] {
+                let ang = self.mpx_phase as f32;
+                acc_re += s * ang.cos();
+                acc_im -= s * ang.sin();
+                self.mpx_phase = (self.mpx_phase + dphase) % std::f64::consts::TAU;
+            }
+            self.q_hist.push([acc_re, acc_im]);
+            consumed += spq;
+        }
+        if consumed > 0 {
+            self.mpx_buf.drain(..consumed);
+        }
+
+        // Need at least 7 quarter-bits to evaluate all 4 timing phases (0..4)
+        if self.q_hist.len() < 7 {
+            return 0;
+        }
+        let usable_bits = (self.q_hist.len() - 3) / 4;
+        if usable_bits == 0 {
+            return 0;
+        }
+
+        let mut phase_bits: [Vec<u8>; 4] = [
+            Vec::with_capacity(usable_bits),
+            Vec::with_capacity(usable_bits),
+            Vec::with_capacity(usable_bits),
+            Vec::with_capacity(usable_bits),
+        ];
+        let mut phase_energy = [0.0f32; 4];
+
+        for b in 0..usable_bits {
+            let base = b * 4;
+            for p in 0..4 {
+                let q0 = self.q_hist[base + p];
+                let q1 = self.q_hist[base + p + 1];
+                let q2 = self.q_hist[base + p + 2];
+                let q3 = self.q_hist[base + p + 3];
+                // Biphase (Manchester): first half-bit minus second half-bit
+                let s_re = (q0[0] + q1[0]) - (q2[0] + q3[0]);
+                let s_im = (q0[1] + q1[1]) - (q2[1] + q3[1]);
+                let prev = self.prev_sym[p];
+                let dot = s_re * prev[0] + s_im * prev[1];
+                phase_bits[p].push(if dot < 0.0 { 1 } else { 0 });
+                phase_energy[p] += s_re * s_re + s_im * s_im;
+                self.prev_sym[p] = [s_re, s_im];
+            }
+        }
+        self.q_hist.drain(..usable_bits * 4);
+
+        let chosen = match self.best_phase {
+            None => phase_energy
+                .iter()
+                .enumerate()
+                .max_by(|a, b| a.1.total_cmp(b.1))
+                .map(|(i, _)| i)
+                .unwrap_or(0),
+            Some(cur) => {
+                let mut best = cur;
+                let mut best_e = phase_energy[cur];
+                for (p, &e) in phase_energy.iter().enumerate() {
+                    if e > best_e * 1.25 {
+                        best_e = e;
+                        best = p;
+                    }
+                }
+                best
+            }
+        };
+        self.best_phase = Some(chosen);
+        self.push_bits(&phase_bits[chosen])
+    }
+
+    /// Sliding-window 26-bit CRC-10 synchronizer (`A -> B -> C/C' -> D`) over demodulated RDS bits.
+    /// Returns the number of complete 104-bit groups decoded.
+    pub fn push_bits(&mut self, bits: &[u8]) -> usize {
+        let mut decoded = 0usize;
+        for &bit in bits {
+            self.shift_reg = ((self.shift_reg << 1) | u32::from(bit & 1)) & 0x03FF_FFFF;
+            self.bit_count = self.bit_count.saturating_add(1);
+            match self.sync_state {
+                RdsSyncState::SearchingA => {
+                    if self.bit_count >= 26
+                        && decode_rds_block(self.shift_reg, RdsOffset::A).is_some()
+                    {
+                        self.blocks[0] = self.shift_reg;
+                        self.bit_count = 0;
+                        self.sync_state = RdsSyncState::CollectB;
+                    }
+                }
+                RdsSyncState::CollectB => {
+                    if self.bit_count == 26 {
+                        if decode_rds_block(self.shift_reg, RdsOffset::B).is_some() {
+                            self.blocks[1] = self.shift_reg;
+                            self.bit_count = 0;
+                            self.sync_state = RdsSyncState::CollectC;
+                        } else {
+                            self.sync_state = RdsSyncState::SearchingA;
+                        }
+                    }
+                }
+                RdsSyncState::CollectC => {
+                    if self.bit_count == 26 {
+                        if decode_rds_block(self.shift_reg, RdsOffset::C).is_some()
+                            || decode_rds_block(self.shift_reg, RdsOffset::Cp).is_some()
+                        {
+                            self.blocks[2] = self.shift_reg;
+                            self.bit_count = 0;
+                            self.sync_state = RdsSyncState::CollectD;
+                        } else {
+                            self.sync_state = RdsSyncState::SearchingA;
+                        }
+                    }
+                }
+                RdsSyncState::CollectD => {
+                    if self.bit_count == 26 {
+                        if decode_rds_block(self.shift_reg, RdsOffset::D).is_some() {
+                            self.blocks[3] = self.shift_reg;
+                            if self.process_group(self.blocks) {
+                                decoded += 1;
+                            }
+                        }
+                        self.bit_count = 0;
+                        self.sync_state = RdsSyncState::SearchingA;
+                    }
+                }
+            }
+        }
+        decoded
     }
 
     /// Decode a 4-block (104-bit) RDS/RBDS group `[b1, b2, b3, b4]`.
@@ -199,25 +377,72 @@ impl RdsDecoder {
     }
 }
 
-/// Demodulate 57 kHz BPSK RDS/RBDS subcarrier from FM MPX baseband samples.
+/// Encode 4 26-bit RDS blocks into a 104-bit MSB-first stream.
+pub fn encode_rds_group_bits(blocks: [u32; 4]) -> Vec<u8> {
+    let mut bits = Vec::with_capacity(104);
+    for blk in blocks {
+        for shift in (0..26).rev() {
+            bits.push(((blk >> shift) & 1) as u8);
+        }
+    }
+    bits
+}
+
+/// Synthesize a baseband FM IQ signal with a 19 kHz stereo pilot and 57 kHz differential-BPSK RDS subcarrier.
+pub fn synth_fm_rds_iq(bits: &[u8], fs_hz: f32, freq_dev_hz: f32) -> Vec<[f32; 2]> {
+    let spb_exact = f64::from(fs_hz) / f64::from(RDS_BITRATE_BPS);
+    let mut iq = Vec::with_capacity(((bits.len() as f64) * spb_exact) as usize + 16);
+    let dt = 1.0 / fs_hz;
+    let mut rf_phase = 0.0f32;
+    let mut diff_state = 1.0f32;
+    let mut n = 0usize;
+    let mut bit_err = 0.0f64;
+    for &b in bits {
+        if (b & 1) == 1 {
+            diff_state = -diff_state;
+        }
+        let target = spb_exact + bit_err;
+        let spb = target.round().max(8.0) as usize;
+        bit_err = target - (spb as f64);
+        for k in 0..spb {
+            let t = (n as f32) * dt;
+            let pilot = 0.1 * (TAU * 19_000.0 * t).sin();
+            let biphase = if k < spb / 2 { diff_state } else { -diff_state };
+            let rds_sub = 0.25 * biphase * (TAU * RDS_SUBCARRIER_HZ * t).cos();
+            let mpx = pilot + rds_sub;
+            rf_phase += TAU * freq_dev_hz * mpx * dt;
+            iq.push([rf_phase.cos(), rf_phase.sin()]);
+            n += 1;
+        }
+    }
+    iq
+}
+
+/// Demodulate 57 kHz BPSK RDS/RBDS subcarrier from FM MPX baseband samples using quadrature I/Q correlation.
 pub fn demodulate_57khz_subcarrier(mpx: &[f32], fs_hz: f32) -> Vec<u8> {
     if mpx.is_empty() || fs_hz <= 2.0 * RDS_SUBCARRIER_HZ {
         return Vec::new();
     }
     let samples_per_bit = (fs_hz / RDS_BITRATE_BPS).round().max(1.0) as usize;
     let mut bits = Vec::new();
-    let mut prev_sym = 0.0f32;
+    let mut prev_re = 0.0f32;
+    let mut prev_im = 0.0f32;
     for (idx, chunk) in mpx.chunks(samples_per_bit).enumerate() {
         if chunk.len() < samples_per_bit / 2 {
             break;
         }
-        let mut acc = 0.0f32;
+        let mut acc_re = 0.0f32;
+        let mut acc_im = 0.0f32;
         for (j, &s) in chunk.iter().enumerate() {
             let n = (idx * samples_per_bit + j) as f32;
-            acc += s * (TAU * RDS_SUBCARRIER_HZ * n / fs_hz).cos();
+            let ang = TAU * RDS_SUBCARRIER_HZ * n / fs_hz;
+            acc_re += s * ang.cos();
+            acc_im -= s * ang.sin();
         }
-        let bit = if (acc >= 0.0) != (prev_sym >= 0.0) { 1 } else { 0 };
-        prev_sym = acc;
+        let dot = acc_re * prev_re + acc_im * prev_im;
+        let bit = if dot < 0.0 { 1 } else { 0 };
+        prev_re = acc_re;
+        prev_im = acc_im;
         bits.push(bit);
     }
     bits

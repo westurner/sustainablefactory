@@ -433,9 +433,10 @@ function renderStationDb(stations, scannedChannels) {
   tbody.innerHTML = stations
     .map((s) => {
       const scanned = chByFreq.get(s.freqHz);
-      const locked = scanned ? scanned.locked : false;
-      const snr = scanned ? `${scanned.snrDb.toFixed(1)} dB` : "—";
-      const lockBadge = scanned
+      const locked = scanned ? scanned.locked : s.status === "WORKING";
+      const snrVal = s.snrDb != null ? s.snrDb : (scanned ? scanned.snrDb : null);
+      const snr = snrVal != null ? `${Number(snrVal).toFixed(1)} dB` : "—";
+      const lockBadge = (scanned || s.snrDb != null)
         ? `<span class="lock-pill" style="background:${locked ? "#14532d" : "#7f1d1d"};">${locked ? "LOCKED" : "NO"}</span>`
         : `<span class="lock-pill" style="background:#334155;">UNTESTED</span>`;
       const [maj, min] = String(s.channel).includes(".")
@@ -507,6 +508,24 @@ async function runTerminalCommand(cmd) {
     }
   }
   await refreshTuner();
+}
+
+async function connectLocalSdr() {
+  const statusEl = document.getElementById("webusb-status");
+  if (statusEl) statusEl.textContent = "Probing local USB SDR (rtl_sdr / rtl_tcp / SoapySDR)...";
+  try {
+    const probe = await fetch("/api/local-sdr/probe").then((r) => r.json());
+    const st = await api("/api/local-sdr/connect", { backend: "auto" });
+    const dev = st.sdrDevice;
+    if (statusEl) {
+      statusEl.textContent = dev?.connected
+        ? `Connected LocalUSB: ${dev.name} (recommended=${probe.recommendedBackend})`
+        : `LocalUSB unavailable: ${dev?.claimError || probe.recommendedBackend}`;
+    }
+    await refreshTuner();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `LocalUSB error: ${err?.message || err}`;
+  }
 }
 
 async function connectWebUsb() {
@@ -611,12 +630,22 @@ window.addEventListener("DOMContentLoaded", () => {
     stepKhz: 6000,
     dwellMs: 80,
     intervalSec: 20,
-    buttonLabel: "Scan Channels",
-    onTrigger: async () => {
-      await api("/api/scan", {});
+    buttonLabel: "Auto-Scan Channels",
+    onTrigger: async (scan) => {
+      await api("/api/scan/auto", { dwellMs: scan.dwellMs || 250, minSnrDb: 6.0 });
       await refreshTuner();
+      await refreshLogs();
     },
   });
+
+  const autoScanBtn = document.getElementById("auto-scan-btn");
+  if (autoScanBtn) {
+    autoScanBtn.addEventListener("click", async () => {
+      await api("/api/scan/auto", { dwellMs: 250, minSnrDb: 6.0 });
+      await refreshTuner();
+      await refreshLogs();
+    });
+  }
 
   renderScanControls("rds-scan-controls", {
     id: "rdsscan",
@@ -660,6 +689,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (statusEl) statusEl.textContent = `Captured ${res.bytesWritten}B -> ${res.path}`;
     await refreshLogs();
   });
+  document.getElementById("local-sdr-btn")?.addEventListener("click", () => void connectLocalSdr());
   document.getElementById("webusb-btn")?.addEventListener("click", () => void connectWebUsb());
   document.getElementById("log-refresh-btn")?.addEventListener("click", () => void refreshLogs());
   document.getElementById("log-clear-btn")?.addEventListener("click", async () => {

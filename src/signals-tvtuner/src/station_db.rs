@@ -174,6 +174,30 @@ impl Default for StationDatabase {
 }
 
 impl StationDatabase {
+    pub fn latest_snr_db(&self, freq_hz: u64) -> Option<f32> {
+        self.stations
+            .iter()
+            .find(|s| s.freq_hz == freq_hz)
+            .and_then(|s| s.history.iter().rev().find_map(|h| h.snr_db))
+    }
+
+    pub fn record_scan_result(
+        &mut self,
+        freq_hz: u64,
+        snr_db: f32,
+        rds_text: Option<String>,
+        event: &str,
+    ) {
+        if let Some(st) = self.stations.iter_mut().find(|s| s.freq_hz == freq_hz) {
+            st.history.push(StationHistoryEntry {
+                timestamp_utc: "auto-scan".into(),
+                event: event.into(),
+                snr_db: Some(snr_db),
+                rds_text,
+            });
+        }
+    }
+
     pub fn load_json_file(path: &Path) -> Result<Self, String> {
         let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
         serde_json::from_str(&text).map_err(|e| e.to_string())

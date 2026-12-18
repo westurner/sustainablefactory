@@ -59,6 +59,85 @@ impl FmDemodParams {
     }
 }
 
+/// Low-pass Hann-windowed sinc FIR filter + integer decimation for narrowband AM/WX and wideband FM.
+pub fn decimate_iq_lowpass(iq: &[[f32; 2]], factor: usize) -> Vec<[f32; 2]> {
+    if factor <= 1 || iq.len() < factor {
+        return iq.to_vec();
+    }
+    let taps_len = (factor * 2 + 1).min(65);
+    let half = (taps_len / 2) as isize;
+    let cutoff = 0.45 / (factor as f32);
+    let mut taps = Vec::with_capacity(taps_len);
+    let mut sum_taps = 0.0f32;
+    for k in 0..taps_len {
+        let m = (k as isize - half) as f32;
+        let sinc = if m == 0.0 {
+            2.0 * cutoff
+        } else {
+            (TAU * cutoff * m).sin() / (std::f32::consts::PI * m)
+        };
+        let win = 0.5 * (1.0 - (TAU * (k as f32) / ((taps_len - 1) as f32)).cos());
+        let w = sinc * win;
+        sum_taps += w;
+        taps.push(w);
+    }
+    if sum_taps > 1e-9 {
+        for t in &mut taps {
+            *t /= sum_taps;
+        }
+    }
+
+    let mut out = Vec::with_capacity(iq.len() / factor);
+    for center in (0..iq.len()).step_by(factor) {
+        let mut acc_i = 0.0f32;
+        let mut acc_q = 0.0f32;
+        for (k, &h) in taps.iter().enumerate() {
+            let idx = center as isize + (k as isize - half);
+            if idx >= 0 && (idx as usize) < iq.len() {
+                let s = iq[idx as usize];
+                acc_i += h * s[0];
+                acc_q += h * s[1];
+            }
+        }
+        out.push([acc_i, acc_q]);
+    }
+    out
+}
+
+/// Detect AM signal lock via carrier-to-noise ratio (CNR >= 10 dB) and envelope modulation depth.
+pub fn detect_am_signal_lock(iq: &[[f32; 2]], params: &AmDemodParams) -> (bool, f32, f32) {
+    if iq.len() < 16 {
+        return (false, -10.0, 0.0);
+    }
+    let mut sum_i = 0.0f32;
+    let mut sum_q = 0.0f32;
+    let mut env_min = f32::MAX;
+    let mut env_max = 0.0f32;
+    let mut total_pwr = 0.0f32;
+    for &[i, q] in iq {
+        sum_i += i;
+        sum_q += q;
+        let mag = (i * i + q * q).sqrt();
+        env_min = env_min.min(mag);
+        env_max = env_max.max(mag);
+        total_pwr += i * i + q * q;
+    }
+    let n = iq.len() as f32;
+    let dc_i = sum_i / n;
+    let dc_q = sum_q / n;
+    let carrier_pwr = dc_i * dc_i + dc_q * dc_q;
+    let ac_pwr = (total_pwr / n - carrier_pwr).max(1e-7);
+    let cnr_db = (10.0 * (carrier_pwr / ac_pwr).log10()).clamp(-10.0, 45.0);
+    let mod_depth = if env_max + env_min > 1e-6 {
+        (env_max - env_min) / (env_max + env_min)
+    } else {
+        0.0
+    };
+    let expected_min = (params.modulation_index * 0.05).min(0.05);
+    let locked = carrier_pwr > 1e-3 && cnr_db >= 2.5 && (mod_depth >= expected_min || cnr_db >= 12.0);
+    (locked, cnr_db, mod_depth)
+}
+
 /// Demodulate baseband AM IQ samples via envelope detection + DC removal.
 pub fn demodulate_am_envelope(iq: &[[f32; 2]], params: &AmDemodParams) -> Vec<f32> {
     if iq.is_empty() {
@@ -79,6 +158,28 @@ pub fn demodulate_am_envelope(iq: &[[f32; 2]], params: &AmDemodParams) -> Vec<f3
     mean /= iq.len() as f32;
     let inv_mu = 1.0 / params.modulation_index.clamp(0.05, 1.0);
     env.into_iter().map(|v| (v - mean) * inv_mu).collect()
+}
+
+/// Demodulate raw pre-deemphasis FM MPX baseband (0–100 kHz, preserving 19 kHz pilot & 57 kHz RDS).
+pub fn demodulate_fm_mpx_raw(
+    iq: &[[f32; 2]],
+    sample_rate_hz: f32,
+    params: &FmDemodParams,
+) -> Vec<f32> {
+    if iq.len() < 2 {
+        return vec![0.0; iq.len()];
+    }
+    let scale = sample_rate_hz / (TAU * params.freq_deviation_hz.max(1.0));
+    let mut out = Vec::with_capacity(iq.len());
+    out.push(0.0);
+    for k in 1..iq.len() {
+        let [i0, q0] = iq[k - 1];
+        let [i1, q1] = iq[k];
+        let re = i1 * i0 + q1 * q0;
+        let im = q1 * i0 - i1 * q0;
+        out.push(im.atan2(re) * scale);
+    }
+    out
 }
 
 /// Demodulate baseband FM IQ samples via polar quadrature discriminator + de-emphasis.
