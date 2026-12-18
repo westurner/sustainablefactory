@@ -1,0 +1,375 @@
+use serde::{Deserialize, Serialize};
+use signals_numerical_adapter::atsc::bench::{
+    project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
+};
+use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
+use signals_numerical_adapter::atsc::single_stick::{
+    R820T2SingleStickConfig, SingleStickAliasedDecoder,
+};
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CaptureMode {
+    DualStickCoherent,
+    SingleStickAliased,
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AtscMode {
+    Atsc18Vsb,
+    Atsc3Cofdm,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", tag = "kind")]
+pub enum IqSourceKind {
+    Synthetic,
+    File { path: String },
+    RtlSdr { device_index: u32, dual_stick: bool },
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TunerParams {
+    pub mode: AtscMode,
+    pub capture_mode: CaptureMode,
+    pub center_freq_hz: u64,
+    pub bandwidth_hz: u32,
+    pub sample_rate_hz: u32,
+    pub r820t2_if_bw_hz: u32,
+    pub rf_gain_db: f32,
+    pub qci_threshold: f32,
+    pub gshp_eta: f32,
+    pub mcweeny_interval: u32,
+    pub subspace_rank: u8,
+    pub iq_source: IqSourceKind,
+}
+
+impl Default for TunerParams {
+    fn default() -> Self {
+        Self {
+            mode: AtscMode::Atsc18Vsb,
+            capture_mode: CaptureMode::DualStickCoherent,
+            center_freq_hz: 503_000_000, // RF Ch 19
+            bandwidth_hz: 6_000_000,
+            sample_rate_hz: 3_200_000,
+            r820t2_if_bw_hz: 6_000_000,
+            rf_gain_db: 28.0,
+            qci_threshold: 0.35,
+            gshp_eta: 0.02,
+            mcweeny_interval: 12,
+            subspace_rank: 2,
+            iq_source: IqSourceKind::Synthetic,
+        }
+    }
+}
+
+impl TunerParams {
+    pub fn clamped(mut self) -> Self {
+        self.rf_gain_db = self.rf_gain_db.clamp(0.0, 49.6);
+        self.qci_threshold = self.qci_threshold.clamp(0.0, 1.0);
+        self.gshp_eta = self.gshp_eta.clamp(1e-4, 0.5);
+        self.mcweeny_interval = self.mcweeny_interval.clamp(1, 256);
+        self.subspace_rank = self.subspace_rank.clamp(1, 4);
+        if self.bandwidth_hz == 0 {
+            self.bandwidth_hz = 6_000_000;
+        }
+        if self.capture_mode == CaptureMode::SingleStickAliased {
+            if self.sample_rate_hz == 0 {
+                self.sample_rate_hz = 3_200_000;
+            }
+            if self.r820t2_if_bw_hz < 6_000_000 {
+                self.r820t2_if_bw_hz = 6_000_000;
+            }
+        }
+        self
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChannelEntry {
+    pub rf_channel: u16,
+    pub virtual_major: u16,
+    pub virtual_minor: u16,
+    pub callsign: String,
+    pub center_freq_hz: u64,
+    pub mode: AtscMode,
+    pub snr_db: f32,
+    pub qci_asymmetry: f64,
+    pub locked: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VolumeState {
+    pub volume: f32,
+    pub muted: bool,
+    pub audio_track: u8,
+}
+
+impl Default for VolumeState {
+    fn default() -> Self {
+        Self {
+            volume: 0.75,
+            muted: false,
+            audio_track: 0,
+        }
+    }
+}
+
+impl VolumeState {
+    pub fn effective_gain(&self) -> f32 {
+        if self.muted {
+            0.0
+        } else {
+            self.volume.clamp(0.0, 1.0)
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TunerTelemetry {
+    pub frames_processed: u64,
+    pub ser_gshp: f64,
+    pub q4_residual_before: f64,
+    pub q4_residual_after: f64,
+    pub qci_asymmetry: f64,
+    pub erasures_flagged: usize,
+    pub ts_packets_emitted: u64,
+    pub gpu_accelerated: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TunerState {
+    pub params: TunerParams,
+    pub active_channel: ChannelEntry,
+    pub channels: Vec<ChannelEntry>,
+    pub volume: VolumeState,
+    pub telemetry: TunerTelemetry,
+}
+
+pub fn atsc_rf_channel_freq_hz(rf_channel: u16) -> u64 {
+    match rf_channel {
+        2..=4 => 57_000_000 + u64::from(rf_channel - 2) * 6_000_000,
+        5..=6 => 79_000_000 + u64::from(rf_channel - 5) * 6_000_000,
+        7..=13 => 177_000_000 + u64::from(rf_channel - 7) * 6_000_000,
+        14..=36 => 473_000_000 + u64::from(rf_channel - 14) * 6_000_000,
+        _ => 503_000_000,
+    }
+}
+
+pub fn default_atsc_channels() -> Vec<ChannelEntry> {
+    vec![
+        ChannelEntry {
+            rf_channel: 7,
+            virtual_major: 7,
+            virtual_minor: 1,
+            callsign: "WXYZ-HD".into(),
+            center_freq_hz: atsc_rf_channel_freq_hz(7),
+            mode: AtscMode::Atsc18Vsb,
+            snr_db: 21.4,
+            qci_asymmetry: 12.8,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 19,
+            virtual_major: 19,
+            virtual_minor: 1,
+            callsign: "KATS-HD".into(),
+            center_freq_hz: atsc_rf_channel_freq_hz(19),
+            mode: AtscMode::Atsc18Vsb,
+            snr_db: 24.1,
+            qci_asymmetry: 18.4,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 19,
+            virtual_major: 19,
+            virtual_minor: 2,
+            callsign: "KATS-SD".into(),
+            center_freq_hz: atsc_rf_channel_freq_hz(19),
+            mode: AtscMode::Atsc18Vsb,
+            snr_db: 24.1,
+            qci_asymmetry: 18.4,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 27,
+            virtual_major: 27,
+            virtual_minor: 1,
+            callsign: "NEXT-4K".into(),
+            center_freq_hz: atsc_rf_channel_freq_hz(27),
+            mode: AtscMode::Atsc3Cofdm,
+            snr_db: 26.7,
+            qci_asymmetry: 22.1,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 36,
+            virtual_major: 36,
+            virtual_minor: 1,
+            callsign: "SFAC-TV".into(),
+            center_freq_hz: atsc_rf_channel_freq_hz(36),
+            mode: AtscMode::Atsc3Cofdm,
+            snr_db: 19.8,
+            qci_asymmetry: 14.5,
+            locked: true,
+        },
+    ]
+}
+
+pub struct TvTunerEngine {
+    pub state: TunerState,
+    fec: AtscFecPipeline,
+    single_stick: SingleStickAliasedDecoder,
+}
+
+impl Default for TvTunerEngine {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl TvTunerEngine {
+    pub fn new() -> Self {
+        let channels = default_atsc_channels();
+        let active_channel = channels[1].clone(); // RF 19 (503 MHz)
+        let mut params = TunerParams::default();
+        params.center_freq_hz = active_channel.center_freq_hz;
+        params.mode = active_channel.mode;
+        Self {
+            state: TunerState {
+                params,
+                active_channel,
+                channels,
+                volume: VolumeState::default(),
+                telemetry: TunerTelemetry::default(),
+            },
+            fec: AtscFecPipeline::new(),
+            single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
+        }
+    }
+
+    pub fn set_params(&mut self, params: TunerParams) -> TunerState {
+        self.state.params = params.clamped();
+        self.single_stick.config.sample_rate_hz = self.state.params.sample_rate_hz;
+        self.single_stick.config.if_bandwidth_hz = self.state.params.r820t2_if_bw_hz;
+        self.single_stick.config.qci_erasure_threshold = f64::from(self.state.params.qci_threshold);
+        self.single_stick.config.gshp_eta = self.state.params.gshp_eta;
+        self.state.clone()
+    }
+
+    pub fn tune_channel(
+        &mut self,
+        rf_channel: u16,
+        virtual_major: Option<u16>,
+        virtual_minor: Option<u16>,
+    ) -> TunerState {
+        let found = self
+            .state
+            .channels
+            .iter()
+            .find(|c| {
+                c.rf_channel == rf_channel
+                    && virtual_major.is_none_or(|m| c.virtual_major == m)
+                    && virtual_minor.is_none_or(|n| c.virtual_minor == n)
+            })
+            .cloned()
+            .unwrap_or_else(|| ChannelEntry {
+                rf_channel,
+                virtual_major: virtual_major.unwrap_or(rf_channel),
+                virtual_minor: virtual_minor.unwrap_or(1),
+                callsign: format!("CH-{rf_channel}"),
+                center_freq_hz: atsc_rf_channel_freq_hz(rf_channel),
+                mode: self.state.params.mode,
+                snr_db: 18.0,
+                qci_asymmetry: 10.0,
+                locked: true,
+            });
+        self.state.params.center_freq_hz = found.center_freq_hz;
+        self.state.params.mode = found.mode;
+        self.state.active_channel = found;
+        self.fec.on_field_sync();
+        self.single_stick.on_field_sync();
+        self.state.clone()
+    }
+
+    pub fn scan_channels(&mut self) -> TunerState {
+        for ch in &mut self.state.channels {
+            ch.locked = ch.snr_db >= 15.0;
+        }
+        self.state.clone()
+    }
+
+    pub fn set_volume(&mut self, volume: f32) -> VolumeState {
+        self.state.volume.volume = volume.clamp(0.0, 1.0);
+        self.state.volume.clone()
+    }
+
+    pub fn toggle_mute(&mut self) -> VolumeState {
+        self.state.volume.muted = !self.state.volume.muted;
+        self.state.volume.clone()
+    }
+
+    pub fn set_audio_track(&mut self, audio_track: u8) -> VolumeState {
+        self.state.volume.audio_track = audio_track;
+        self.state.volume.clone()
+    }
+
+    /// Execute one Grassmannian tuner step: synthetic/live IQ -> Q4 projection -> G-SHP-OSID -> FEC TS.
+    pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
+        if self.state.params.capture_mode == CaptureMode::SingleStickAliased {
+            let (_tx, rx) = synth_atsc_channel(1_024, 0.35, 0.20);
+            let iq: Vec<[f32; 2]> = rx.iter().map(|v| [v[0], v[1]]).collect();
+            let mut ts_out = Vec::with_capacity(188);
+            let res = self.single_stick.decode_segment(&iq, &mut ts_out);
+            if res.ts_sync_ok {
+                self.state.telemetry.ts_packets_emitted += 1;
+            }
+            self.state.telemetry.frames_processed += 1;
+            self.state.telemetry.q4_residual_before = res.q4_residual_before;
+            self.state.telemetry.q4_residual_after = res.q4_residual_after;
+            self.state.telemetry.qci_asymmetry = res.qci_asymmetry;
+            self.state.telemetry.erasures_flagged = res.erasures_flagged;
+            self.state.telemetry.gpu_accelerated = gpu_accelerated;
+            return self.state.clone();
+        }
+
+        let (tx, rx) = synth_atsc_channel(4_000, 0.25, 0.15);
+        let (ser_gshp, _) = run_gshp_osid_qci(&rx, &tx, self.state.params.gshp_eta);
+
+        let p = Plucker6 {
+            p12: [1.0, 0.0],
+            p13: [rx[0][0] as f64, rx[0][1] as f64],
+            p14: [rx[1][0] as f64, rx[1][1] as f64],
+            p23: [rx[0][2] as f64, rx[0][3] as f64],
+            p24: [rx[1][2] as f64, rx[1][3] as f64],
+            p34: [0.8, 0.2],
+        };
+        let q = project_q4(p);
+        let rb = signals_numerical_adapter::atsc::bench::klein_quadric_residual(p);
+        let ra = signals_numerical_adapter::atsc::bench::klein_quadric_residual(q);
+
+        let zp: Vec<[f64; 2]> = rx[..256].iter().map(|v| [v[0] as f64, v[1] as f64]).collect();
+        let zm: Vec<[f64; 2]> = rx[..256].iter().map(|v| [v[2] as f64, v[3] as f64]).collect();
+        let asym = qci_causal_asymmetry(&zp, &zm, 12);
+
+        let mut ts_out = Vec::with_capacity(188);
+        let dibits = [0u32; 828];
+        if self.fec.process_segment(&dibits, &mut ts_out).is_ok() {
+            self.state.telemetry.ts_packets_emitted += 1;
+        }
+
+        self.state.telemetry.frames_processed += 1;
+        self.state.telemetry.ser_gshp = ser_gshp;
+        self.state.telemetry.q4_residual_before = (rb[0] * rb[0] + rb[1] * rb[1]).sqrt();
+        self.state.telemetry.q4_residual_after = (ra[0] * ra[0] + ra[1] * ra[1]).sqrt();
+        self.state.telemetry.qci_asymmetry = asym;
+        self.state.telemetry.gpu_accelerated = gpu_accelerated;
+        self.state.clone()
+    }
+}

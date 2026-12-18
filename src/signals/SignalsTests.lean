@@ -11049,4 +11049,58 @@ example (x0 x1 : ℝ) :
 
 end DissipativeSymplecticTests
 
+section ATSCTests
+
+open Signals.ATSC
+open Signals.ATSC3
+
+example (w : PlabicFaceWeights) :
+    Signals.ATSC.OnKleinQuadric (pluckerFromFaces (plabicSquareMove w)) :=
+  plabicSquareMove_preserves_Q4 w
+
+example (w : PlabicFaceWeights) (θ : ℝ) :
+    Signals.ATSC.OnKleinQuadric (Complex.exp (Complex.I * (2 * θ)) • pluckerFromFaces w) :=
+  kleinQuadric_phase_invariant (pluckerFromFaces w) θ (pluckerFromFaces_on_Q4 w)
+
+example (ε : ℝ) :
+    Signals.DFT.mcweenyPurificationPoly (1 - ε) = 1 - 3 * ε ^ 2 + 2 * ε ^ 3 :=
+  mcWeeny_scalar_near_one ε
+
+example (x1 x2 xX : ℂ) :
+    let vrc := Signals.Plabic.gr24HomogeneousVRC x1 x2 xX
+    let B := vrc.boundaryMatrix
+    Signals.ATSC.OnKleinQuadric (mkPlucker6
+      (Signals.Plabic.plucker2x4Minor B 0 1)
+      (Signals.Plabic.plucker2x4Minor B 0 2)
+      (Signals.Plabic.plucker2x4Minor B 0 3)
+      (Signals.Plabic.plucker2x4Minor B 1 2)
+      (Signals.Plabic.plucker2x4Minor B 1 3)
+      (Signals.Plabic.plucker2x4Minor B 2 3)) :=
+  plabic_vrc_klein_quadric_bridge x1 x2 xX
+
+example {S : ℕ} (zPlus zMinus zPlusLag zMinusLag : Fin S → ℂ) :
+    qciCausalAsymmetry zMinus zPlus zMinusLag zPlusLag =
+      -qciCausalAsymmetry zPlus zMinus zPlusLag zMinusLag :=
+  qciCausalAsymmetry_swap_neg zPlus zMinus zPlusLag zMinusLag
+
+example (N u : ℕ) :
+    ∑ n : Fin N, zadoffChu N u n * starRingEnd ℂ (zadoffChu N u n) = (N : ℂ) :=
+  zadoffChu_zero_lag_autocorr N u
+
+example {w_qci llr_raw : ℝ} (hw0 : 0 ≤ w_qci) (hw1 : w_qci ≤ 1) :
+    |qciGatedLLR w_qci llr_raw| ≤ |llr_raw| :=
+  qciGatedLLR_abs_le hw0 hw1
+
+example {R : Type*} [CommRing R] [CharP R 2] {n : ℕ}
+    (c : Fin n → Bool) (α : R) (j : ℕ) :
+    bchSyndrome c α (2 * j) = (bchSyndrome c α j) ^ 2 :=
+  bchSyndrome_even_eq_sq c α j
+
+example (N : ℕ) (X : Fin (2 * N) → ℂ) (Y : Fin N → ℂ) :
+    ∑ k : Fin N, aliasFold2 N X k * Y k =
+      ∑ m : Fin (2 * N), X m * aliasFold2Adjoint N Y m :=
+  aliasFold2_bilinear_adjoint N X Y
+
+end ATSCTests
+
 end SignalsTests

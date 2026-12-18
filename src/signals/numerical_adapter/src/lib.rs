@@ -6,6 +6,7 @@ use std::fmt;
 
 pub mod antimatter_gravity;
 pub mod arc_dsl;
+pub mod atsc;
 pub mod bio;
 pub mod cannon_mask_cad;
 pub mod carbon_qc_tc;
@@ -4008,6 +4009,228 @@ fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, 
 }
 
 #[cfg(feature = "python")]
+#[pyclass(name = "AtscFecPipeline")]
+pub struct PyAtscFecPipeline {
+    inner: atsc::fec::AtscFecPipeline,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscFecPipeline {
+    #[new]
+    fn new() -> Self {
+        Self {
+            inner: atsc::fec::AtscFecPipeline::new(),
+        }
+    }
+
+    fn on_field_sync(&mut self) {
+        self.inner.on_field_sync();
+    }
+
+    fn process_segment(&mut self, wgsl_dibits: Vec<u32>) -> PyResult<(Vec<u8>, Option<usize>)> {
+        let arr: [u32; 828] = wgsl_dibits
+            .try_into()
+            .map_err(|_| PyValueError::new_err("wgsl_dibits must have length 828"))?;
+        let mut ts_out = Vec::with_capacity(188);
+        let rs_res = self
+            .inner
+            .process_segment(&arr, &mut ts_out)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok((ts_out, rs_res.ok()))
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n_syms=50000, alias_amp=0.35, noise_std=0.20))]
+fn py_bench_atsc_gshp_vs_lms(
+    n_syms: usize,
+    alias_amp: f32,
+    noise_std: f32,
+) -> (f64, f64, f64, f64) {
+    let (tx, rx) = atsc::bench::synth_atsc_channel(n_syms, alias_amp, noise_std);
+    let (ser_lms, ms_lms) = atsc::bench::run_lms_dfe(&rx, &tx, 1e-4);
+    let (ser_gshp, ms_gshp) = atsc::bench::run_gshp_osid_qci(&rx, &tx, 0.02);
+    (ser_lms, ms_lms, ser_gshp, ms_gshp)
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscTransmitterNode")]
+#[derive(Clone)]
+pub struct PyAtscTransmitterNode {
+    #[pyo3(get, set)]
+    pub pos_m: [f64; 3],
+    #[pyo3(get, set)]
+    pub carrier_hz: f64,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscTransmitterNode {
+    #[new]
+    fn new(pos_m: [f64; 3], carrier_hz: f64) -> Self {
+        Self { pos_m, carrier_hz }
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscBistaticObservation")]
+#[derive(Clone)]
+pub struct PyAtscBistaticObservation {
+    #[pyo3(get, set)]
+    pub tx_idx: usize,
+    #[pyo3(get, set)]
+    pub tau_s: f64,
+    #[pyo3(get, set)]
+    pub nu_hz: f64,
+    #[pyo3(get, set)]
+    pub sigma_tau: f64,
+    #[pyo3(get, set)]
+    pub sigma_nu: f64,
+    #[pyo3(get, set)]
+    pub aoa_rad: Option<f64>,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscBistaticObservation {
+    #[new]
+    #[pyo3(signature = (tx_idx, tau_s, nu_hz, sigma_tau=5e-8, sigma_nu=0.5, aoa_rad=None))]
+    fn new(
+        tx_idx: usize,
+        tau_s: f64,
+        nu_hz: f64,
+        sigma_tau: f64,
+        sigma_nu: f64,
+        aoa_rad: Option<f64>,
+    ) -> Self {
+        Self {
+            tx_idx,
+            tau_s,
+            nu_hz,
+            sigma_tau,
+            sigma_nu,
+            aoa_rad,
+        }
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscOcclusionState")]
+pub struct PyAtscOcclusionState {
+    #[pyo3(get)]
+    pub pos_m: [f64; 3],
+    #[pyo3(get)]
+    pub vel_mps: [f64; 3],
+    #[pyo3(get)]
+    pub residual_norm: f64,
+    #[pyo3(get)]
+    pub iterations: usize,
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (rx_pos_m, transmitters, obs, init_pos_m=[0.0, 0.0, 100.0], init_vel_mps=[0.0, 0.0, 0.0], max_iters=25))]
+fn py_solve_atsc_occlusion_3d(
+    rx_pos_m: [f64; 3],
+    transmitters: Vec<PyAtscTransmitterNode>,
+    obs: Vec<PyAtscBistaticObservation>,
+    init_pos_m: [f64; 3],
+    init_vel_mps: [f64; 3],
+    max_iters: usize,
+) -> PyResult<Option<PyAtscOcclusionState>> {
+    let txs: Vec<atsc::occlusion_solver::TransmitterNode> = transmitters
+        .into_iter()
+        .map(|t| atsc::occlusion_solver::TransmitterNode {
+            pos_m: t.pos_m,
+            carrier_hz: t.carrier_hz,
+        })
+        .collect();
+    let observations: Vec<atsc::occlusion_solver::BistaticObservation> = obs
+        .into_iter()
+        .map(|o| atsc::occlusion_solver::BistaticObservation {
+            tx_idx: o.tx_idx,
+            tau_s: o.tau_s,
+            nu_hz: o.nu_hz,
+            sigma_tau: o.sigma_tau,
+            sigma_nu: o.sigma_nu,
+            aoa_rad: o.aoa_rad,
+        })
+        .collect();
+    Ok(atsc::occlusion_solver::solve_occlusion_3d(
+        rx_pos_m,
+        &txs,
+        &observations,
+        init_pos_m,
+        init_vel_mps,
+        max_iters,
+    )
+    .map(|s| PyAtscOcclusionState {
+        pos_m: s.pos_m,
+        vel_mps: s.vel_mps,
+        residual_norm: s.residual_norm,
+        iterations: s.iterations,
+    }))
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_project_q4(coords: [[f64; 2]; 6]) -> ([[f64; 2]; 6], f64, f64) {
+    let p = atsc::bench::Plucker6 {
+        p12: coords[0],
+        p13: coords[1],
+        p14: coords[2],
+        p23: coords[3],
+        p24: coords[4],
+        p34: coords[5],
+    };
+    let rb = atsc::bench::klein_quadric_residual(p);
+    let r_before = (rb[0] * rb[0] + rb[1] * rb[1]).sqrt();
+    let q = atsc::bench::project_q4(p);
+    let ra = atsc::bench::klein_quadric_residual(q);
+    let r_after = (ra[0] * ra[0] + ra[1] * ra[1]).sqrt();
+    (
+        [q.p12, q.p13, q.p14, q.p23, q.p24, q.p34],
+        r_before,
+        r_after,
+    )
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_qci_causal_asymmetry(
+    z_plus: Vec<[f64; 2]>,
+    z_minus: Vec<[f64; 2]>,
+    lag: usize,
+) -> f64 {
+    atsc::bench::qci_causal_asymmetry(&z_plus, &z_minus, lag)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_alias_fold_2x(spectrum: Vec<[f32; 2]>) -> Vec<[f32; 2]> {
+    atsc::single_stick::alias_fold_2x(&spectrum)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_single_stick_decode_cu8(raw_cu8: Vec<u8>) -> (Vec<u8>, f64, f64, f64, usize) {
+    let iq = atsc::single_stick::decode_cu8_iq(&raw_cu8);
+    let mut dec = atsc::single_stick::SingleStickAliasedDecoder::default();
+    dec.on_field_sync();
+    let mut ts_out = Vec::with_capacity(188);
+    let res = dec.decode_segment(&iq, &mut ts_out);
+    (
+        ts_out,
+        res.q4_residual_before,
+        res.q4_residual_after,
+        res.qci_asymmetry,
+        res.erasures_flagged,
+    )
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -4317,6 +4540,16 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_benchmark_dissipative_symplectic_systems,
         m
     )?)?;
+    m.add_class::<PyAtscFecPipeline>()?;
+    m.add_class::<PyAtscTransmitterNode>()?;
+    m.add_class::<PyAtscBistaticObservation>()?;
+    m.add_class::<PyAtscOcclusionState>()?;
+    m.add_function(wrap_pyfunction!(py_bench_atsc_gshp_vs_lms, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_atsc_occlusion_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_project_q4, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_qci_causal_asymmetry, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_alias_fold_2x, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_single_stick_decode_cu8, m)?)?;
     Ok(())
 }
 

@@ -1,4 +1,6 @@
 import Signals.Acoustics
+import Signals.ATSC
+import Signals.ATSC3
 import Signals.AntiFireCannon
 import Signals.AntimatterGravity
 import Signals.Applications

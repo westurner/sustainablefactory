@@ -1,0 +1,128 @@
+pub mod oxideav_sink;
+pub mod server;
+pub mod tauri_cmds;
+pub mod tuner;
+pub mod wgpu_pipeline;
+
+#[cfg(test)]
+mod tests {
+    use signals_numerical_adapter::atsc::cmaf_demux::{demux_cmaf_to_oxideav, CmafTrackKind};
+
+    use crate::oxideav_sink::OxideAvTunerSink;
+    use crate::server::build_tauri_web_router;
+    use crate::tauri_cmds::{
+        cmd_get_tuner_state, cmd_set_tuner_params, cmd_set_volume, cmd_step_tuner_frame,
+        cmd_toggle_mute, cmd_tune_channel, SharedTunerApp, TuneChannelRequest, VolumeRequest,
+    };
+    use crate::tuner::{AtscMode, CaptureMode, TunerParams, TvTunerEngine};
+    use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_single_stick_aliased_capture_in_tuner() {
+        let mut engine = TvTunerEngine::new();
+        let mut params = TunerParams::default();
+        params.capture_mode = CaptureMode::SingleStickAliased;
+        params.sample_rate_hz = 3_200_000;
+        params.r820t2_if_bw_hz = 2_000_000; // should widen to >= 6 MHz
+        let updated = engine.set_params(params);
+        assert_eq!(updated.params.capture_mode, CaptureMode::SingleStickAliased);
+        assert_eq!(updated.params.r820t2_if_bw_hz, 6_000_000);
+
+        let st = engine.step_frame(false);
+        assert_eq!(st.telemetry.frames_processed, 1);
+        assert_eq!(st.telemetry.ts_packets_emitted, 1);
+        assert!(st.telemetry.q4_residual_after < st.telemetry.q4_residual_before);
+    }
+
+    #[test]
+    fn test_tuner_params_channels_and_volume() {
+        let mut engine = TvTunerEngine::new();
+        assert_eq!(engine.state.active_channel.rf_channel, 19);
+
+        let tuned = engine.tune_channel(27, Some(27), Some(1));
+        assert_eq!(tuned.active_channel.rf_channel, 27);
+        assert_eq!(tuned.params.mode, AtscMode::Atsc3Cofdm);
+        assert_eq!(tuned.params.center_freq_hz, 551_000_000);
+
+        let mut p = TunerParams::default();
+        p.rf_gain_db = 99.0; // should clamp to 49.6
+        p.qci_threshold = 2.0; // should clamp to 1.0
+        let updated = engine.set_params(p);
+        assert!((updated.params.rf_gain_db - 49.6).abs() < 1e-5);
+        assert!((updated.params.qci_threshold - 1.0).abs() < 1e-5);
+
+        let v = engine.set_volume(0.4);
+        assert!((v.effective_gain() - 0.4).abs() < 1e-5);
+        let m = engine.toggle_mute();
+        assert!(m.muted);
+        assert_eq!(m.effective_gain(), 0.0);
+    }
+
+    #[test]
+    fn test_oxideav_sink_cmaf_and_volume() {
+        let mut sink = OxideAvTunerSink::new();
+        let mut pcm = [1.0f32, -0.5f32, 0.25f32, -0.25f32];
+        sink.volume_state.volume = 0.5;
+        sink.volume_state.muted = false;
+        sink.apply_volume_pcm_f32(&mut pcm);
+        assert!((pcm[0] - 0.5).abs() < 1e-6);
+        assert!((sink.peak_audio_level - 0.5).abs() < 1e-6);
+
+        // Minimal ISOBMFF mdat box carrying one 4-byte length-prefixed HEVC IDR NALU (type 19)
+        let nalu = [19u8 << 1, 0x01, 0xAA, 0xBB];
+        let mut mdat = Vec::new();
+        mdat.extend_from_slice(&(16u32).to_be_bytes());
+        mdat.extend_from_slice(b"mdat");
+        mdat.extend_from_slice(&(4u32).to_be_bytes());
+        mdat.extend_from_slice(&nalu);
+
+        let dispatched = demux_cmaf_to_oxideav(&mdat, CmafTrackKind::HevcVideo, &mut sink).unwrap();
+        assert_eq!(dispatched, 1);
+        assert_eq!(sink.video_nalus_decoded, 1);
+        assert_eq!(sink.last_nal_type, Some(19));
+    }
+
+    #[tokio::test]
+    async fn test_wgpu_and_tauri_web_commands() {
+        let gpu = WgpuPluckerPipeline::new_headless().await;
+        let mut batch = [Plucker6Gpu {
+            p12: [1.0, 0.0],
+            p13: [1.2, 0.3],
+            p14: [0.4, -0.2],
+            p23: [0.7, 0.1],
+            p24: [0.9, 0.5],
+            p34: [0.8, 0.2],
+        }];
+        gpu.project_batch(&mut batch);
+        assert!(batch[0].p12[0].is_finite());
+
+        let app = SharedTunerApp::new().await;
+        let _router = build_tauri_web_router(app.clone());
+
+        let s0 = cmd_get_tuner_state(&app).await;
+        assert_eq!(s0.active_channel.rf_channel, 19);
+
+        let s1 = cmd_tune_channel(
+            &app,
+            TuneChannelRequest {
+                rf_channel: 36,
+                virtual_major: Some(36),
+                virtual_minor: Some(1),
+            },
+        )
+        .await;
+        assert_eq!(s1.active_channel.callsign, "SFAC-TV");
+
+        let v1 = cmd_set_volume(&app, VolumeRequest { volume: 0.3 }).await;
+        assert!((v1.effective_gain - 0.3).abs() < 1e-5);
+        let v2 = cmd_toggle_mute(&app).await;
+        assert_eq!(v2.effective_gain, 0.0);
+
+        let s2 = cmd_set_tuner_params(&app, TunerParams::default()).await;
+        assert_eq!(s2.params.center_freq_hz, 503_000_000);
+
+        let s3 = cmd_step_tuner_frame(&app).await;
+        assert_eq!(s3.telemetry.frames_processed, 1);
+        assert!(s3.telemetry.q4_residual_after < s3.telemetry.q4_residual_before);
+    }
+}
