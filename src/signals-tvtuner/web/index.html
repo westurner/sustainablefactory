@@ -27,6 +27,14 @@
     </section>
     <section class="card">
       <h2>Tuner Parameters</h2>
+      <label>Modulation Mode:
+        <select id="mod-mode-select">
+          <option value="atsc18_vsb">ATSC 1.0 (8-VSB)</option>
+          <option value="atsc3_cofdm">ATSC 3.0 (COFDM)</option>
+          <option value="am_radio">AM Radio (Envelope, 10 kHz)</option>
+          <option value="fm_radio">FM Radio (Quadrature + 75 us, Carson 180 kHz)</option>
+        </select>
+      </label>
       <label>Capture Mode:
         <select id="capture-mode-select">
           <option value="dual_stick_coherent">Dual-Stick Coherent (6 MHz)</option>

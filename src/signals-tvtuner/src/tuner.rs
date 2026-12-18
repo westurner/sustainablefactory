@@ -2,6 +2,10 @@ use serde::{Deserialize, Serialize};
 use signals_numerical_adapter::atsc::bench::{
     project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
 };
+use crate::radio::{
+    demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
+    FmDemodParams,
+};
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
 use signals_numerical_adapter::atsc::sdr::SoapyDriverSpec;
 use signals_numerical_adapter::atsc::single_stick::{
@@ -21,6 +25,8 @@ pub enum CaptureMode {
 pub enum AtscMode {
     Atsc18Vsb,
     Atsc3Cofdm,
+    AmRadio,
+    FmRadio,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -51,6 +57,10 @@ pub struct TunerParams {
     pub mcweeny_interval: u32,
     pub subspace_rank: u8,
     pub iq_source: IqSourceKind,
+    #[serde(default)]
+    pub am_params: AmDemodParams,
+    #[serde(default)]
+    pub fm_params: FmDemodParams,
 }
 
 impl Default for TunerParams {
@@ -68,6 +78,8 @@ impl Default for TunerParams {
             mcweeny_interval: 12,
             subspace_rank: 2,
             iq_source: IqSourceKind::Synthetic,
+            am_params: AmDemodParams::default(),
+            fm_params: FmDemodParams::default(),
         }
     }
 }
@@ -233,6 +245,28 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             qci_asymmetry: 14.5,
             locked: true,
         },
+        ChannelEntry {
+            rf_channel: 880,
+            virtual_major: 880,
+            virtual_minor: 0,
+            callsign: "WAM-AM".into(),
+            center_freq_hz: 880_000,
+            mode: AtscMode::AmRadio,
+            snr_db: 28.0,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 1011,
+            virtual_major: 101,
+            virtual_minor: 1,
+            callsign: "KFM-FM".into(),
+            center_freq_hz: 101_100_000,
+            mode: AtscMode::FmRadio,
+            snr_db: 32.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
     ]
 }
 
@@ -334,8 +368,30 @@ impl TvTunerEngine {
         self.state.volume.clone()
     }
 
-    /// Execute one Grassmannian tuner step: synthetic/live IQ -> Q4 projection -> G-SHP-OSID -> FEC TS.
+    /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
+        if matches!(self.state.params.mode, AtscMode::AmRadio | AtscMode::FmRadio) {
+            let fs = 240_000.0f32;
+            let mut pcm = match self.state.params.mode {
+                AtscMode::AmRadio => {
+                    let iq = synth_am_iq(1_024, fs, 1_000.0, self.state.params.am_params.modulation_index);
+                    demodulate_am_envelope(&iq, &self.state.params.am_params)
+                }
+                AtscMode::FmRadio => {
+                    let iq = synth_fm_iq(1_024, fs, 1_000.0, self.state.params.fm_params.freq_deviation_hz);
+                    demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params)
+                }
+                _ => unreachable!(),
+            };
+            let gain = self.state.volume.effective_gain();
+            for s in &mut pcm {
+                *s *= gain;
+            }
+            self.state.telemetry.frames_processed += 1;
+            self.state.telemetry.gpu_accelerated = gpu_accelerated;
+            return self.state.clone();
+        }
+
         if self.state.params.capture_mode == CaptureMode::SingleStickAliased {
             let (_tx, rx) = synth_atsc_channel(1_024, 0.35, 0.20);
             let iq: Vec<[f32; 2]> = rx.iter().map(|v| [v[0], v[1]]).collect();

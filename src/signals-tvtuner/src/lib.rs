@@ -1,4 +1,5 @@
 pub mod oxideav_sink;
+pub mod radio;
 pub mod server;
 pub mod tauri_cmds;
 pub mod tuner;
@@ -16,6 +17,43 @@ mod tests {
     };
     use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_am_and_fm_radio_demodulation_and_tuner() {
+        use crate::radio::{
+            demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq,
+            AmDemodParams, FmDemodParams,
+        };
+
+        let am_params = AmDemodParams::default();
+        assert!((am_params.bandwidth_hz() - 10_000.0).abs() < 1e-3);
+        let am_iq = synth_am_iq(4_096, 48_000.0, 1_000.0, am_params.modulation_index);
+        let am_pcm = demodulate_am_envelope(&am_iq, &am_params);
+        assert_eq!(am_pcm.len(), 4_096);
+        let am_peak = am_pcm.iter().fold(0.0f32, |m, &x| m.max(x.abs()));
+        assert!((am_peak - 1.0).abs() < 0.05);
+
+        let fm_params = FmDemodParams::default();
+        assert!((fm_params.carson_bandwidth_hz() - 180_000.0).abs() < 1e-3);
+        let fm_iq = synth_fm_iq(4_096, 240_000.0, 1_000.0, fm_params.freq_deviation_hz);
+        let fm_pcm = demodulate_fm_quadrature(&fm_iq, 240_000.0, &fm_params);
+        assert_eq!(fm_pcm.len(), 4_096);
+        let fm_rms = (fm_pcm.iter().map(|&x| x * x).sum::<f32>() / fm_pcm.len() as f32).sqrt();
+        assert!(fm_rms > 0.3);
+
+        let mut engine = TvTunerEngine::new();
+        let st_am = engine.tune_channel(880, Some(880), Some(0));
+        assert_eq!(st_am.active_channel.mode, AtscMode::AmRadio);
+        assert_eq!(st_am.params.center_freq_hz, 880_000);
+        let st_am2 = engine.step_frame(false);
+        assert_eq!(st_am2.telemetry.frames_processed, 1);
+
+        let st_fm = engine.tune_channel(1011, Some(101), Some(1));
+        assert_eq!(st_fm.active_channel.mode, AtscMode::FmRadio);
+        assert_eq!(st_fm.params.center_freq_hz, 101_100_000);
+        let st_fm2 = engine.step_frame(false);
+        assert_eq!(st_fm2.telemetry.frames_processed, 2);
+    }
 
     #[test]
     fn test_soapysdr_wideband_capture_params() {
