@@ -1,5 +1,7 @@
+pub mod hd_radio;
 pub mod oxideav_sink;
 pub mod radio;
+pub mod rds;
 pub mod server;
 pub mod tauri_cmds;
 pub mod tuner;
@@ -17,6 +19,65 @@ mod tests {
     };
     use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_rds_rbds_and_hd_radio_iboc() {
+        use crate::rds::{
+            decode_rds_block, demodulate_57khz_subcarrier, encode_rds_block,
+            rbds_callsign_from_pi, RdsDecoder, RdsOffset,
+        };
+
+        // 1. RBDS PI-to-callsign & CRC-10 + offset word verification
+        assert_eq!(rbds_callsign_from_pi(0x1000), "KAAA");
+        assert_eq!(rbds_callsign_from_pi(0x54A8), "WAAA");
+        let blk_a = encode_rds_block(0x28F0, RdsOffset::A);
+        assert_eq!(decode_rds_block(blk_a, RdsOffset::A), Some(0x28F0));
+        assert_eq!(decode_rds_block(blk_a, RdsOffset::B), None);
+        assert_eq!(decode_rds_block(blk_a ^ 0x01, RdsOffset::A), None);
+
+        // 2. Group 0A Program Service (8 chars) + Group 2A RadioText
+        let mut rds = RdsDecoder::new(true);
+        let ps_pairs = [*b"KF", *b"M-", *b"FM", *b"  "];
+        for (seg, pair) in ps_pairs.iter().enumerate() {
+            let g0 = [
+                encode_rds_block(0x28F0, RdsOffset::A),
+                encode_rds_block((0x00A0 | seg) as u16, RdsOffset::B),
+                encode_rds_block(0x0000, RdsOffset::C),
+                encode_rds_block(u16::from_be_bytes(*pair), RdsOffset::D),
+            ];
+            assert!(rds.process_group(g0));
+        }
+        assert_eq!(rds.meta.program_service, "KFM-FM  ");
+        assert_eq!(rds.meta.pty, 5);
+
+        let g2 = [
+            encode_rds_block(0x28F0, RdsOffset::A),
+            encode_rds_block(0x2000, RdsOffset::B),
+            encode_rds_block(u16::from_be_bytes(*b"HI"), RdsOffset::C),
+            encode_rds_block(u16::from_be_bytes(*b"!!"), RdsOffset::D),
+        ];
+        assert!(rds.process_group(g2));
+        assert_eq!(rds.meta.radio_text, "HI!!");
+
+        // 3. 57 kHz subcarrier demodulation
+        let mpx = vec![0.1f32; 4_000];
+        let bits = demodulate_57khz_subcarrier(&mpx, 228_000.0);
+        assert!(!bits.is_empty());
+
+        // 4. HD Radio FM IBOC (HD2) + FM RBDS in TvTunerEngine
+        let mut engine = TvTunerEngine::new();
+        let st_fm = engine.tune_channel(1011, Some(101), Some(1));
+        assert_eq!(st_fm.active_channel.mode, AtscMode::FmRadio);
+        let st_fm2 = engine.step_frame(false);
+        assert!(st_fm2.telemetry.rds.is_some());
+
+        let st_hd = engine.tune_channel(1011, Some(101), Some(2));
+        assert_eq!(st_hd.active_channel.mode, AtscMode::HdRadioFm);
+        let st_hd2 = engine.step_frame(false);
+        let hd = st_hd2.telemetry.hd_station.expect("HD station metadata");
+        assert_eq!(hd.program_label, "HD2");
+        assert!(hd.digital_lock);
+    }
 
     #[test]
     fn test_am_and_fm_radio_demodulation_and_tuner() {

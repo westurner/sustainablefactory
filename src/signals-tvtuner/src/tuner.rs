@@ -2,10 +2,12 @@ use serde::{Deserialize, Serialize};
 use signals_numerical_adapter::atsc::bench::{
     project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
 };
+use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadioParams, HdStationMetadata};
 use crate::radio::{
     demodulate_am_envelope, demodulate_fm_quadrature, synth_am_iq, synth_fm_iq, AmDemodParams,
     FmDemodParams,
 };
+use crate::rds::{encode_rds_block, RdsDecoder, RdsMetadata, RdsOffset};
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
 use signals_numerical_adapter::atsc::sdr::SoapyDriverSpec;
 use signals_numerical_adapter::atsc::single_stick::{
@@ -27,6 +29,8 @@ pub enum AtscMode {
     Atsc3Cofdm,
     AmRadio,
     FmRadio,
+    HdRadioFm,
+    HdRadioAm,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -61,6 +65,14 @@ pub struct TunerParams {
     pub am_params: AmDemodParams,
     #[serde(default)]
     pub fm_params: FmDemodParams,
+    #[serde(default)]
+    pub hd_params: HdRadioParams,
+    #[serde(default = "default_true")]
+    pub rds_enabled: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 impl Default for TunerParams {
@@ -80,6 +92,8 @@ impl Default for TunerParams {
             iq_source: IqSourceKind::Synthetic,
             am_params: AmDemodParams::default(),
             fm_params: FmDemodParams::default(),
+            hd_params: HdRadioParams::default(),
+            rds_enabled: true,
         }
     }
 }
@@ -166,6 +180,8 @@ pub struct TunerTelemetry {
     pub erasures_flagged: usize,
     pub ts_packets_emitted: u64,
     pub gpu_accelerated: bool,
+    pub rds: Option<RdsMetadata>,
+    pub hd_station: Option<HdStationMetadata>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -264,6 +280,17 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             center_freq_hz: 101_100_000,
             mode: AtscMode::FmRadio,
             snr_db: 32.5,
+            qci_asymmetry: 0.0,
+            locked: true,
+        },
+        ChannelEntry {
+            rf_channel: 1011,
+            virtual_major: 101,
+            virtual_minor: 2,
+            callsign: "KFM-HD2".into(),
+            center_freq_hz: 101_100_000,
+            mode: AtscMode::HdRadioFm,
+            snr_db: 31.0,
             qci_asymmetry: 0.0,
             locked: true,
         },
@@ -370,22 +397,57 @@ impl TvTunerEngine {
 
     /// Execute one Grassmannian / Radio tuner step.
     pub fn step_frame(&mut self, gpu_accelerated: bool) -> TunerState {
-        if matches!(self.state.params.mode, AtscMode::AmRadio | AtscMode::FmRadio) {
-            let fs = 240_000.0f32;
-            let mut pcm = match self.state.params.mode {
+        if matches!(
+            self.state.params.mode,
+            AtscMode::AmRadio | AtscMode::FmRadio | AtscMode::HdRadioFm | AtscMode::HdRadioAm
+        ) {
+            let fs = 500_000.0f32;
+            match self.state.params.mode {
                 AtscMode::AmRadio => {
                     let iq = synth_am_iq(1_024, fs, 1_000.0, self.state.params.am_params.modulation_index);
-                    demodulate_am_envelope(&iq, &self.state.params.am_params)
+                    let mut pcm = demodulate_am_envelope(&iq, &self.state.params.am_params);
+                    let gain = self.state.volume.effective_gain();
+                    for s in &mut pcm {
+                        *s *= gain;
+                    }
+                    self.state.telemetry.rds = None;
+                    self.state.telemetry.hd_station = None;
                 }
                 AtscMode::FmRadio => {
                     let iq = synth_fm_iq(1_024, fs, 1_000.0, self.state.params.fm_params.freq_deviation_hz);
-                    demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params)
+                    let mut pcm = demodulate_fm_quadrature(&iq, fs, &self.state.params.fm_params);
+                    let gain = self.state.volume.effective_gain();
+                    for s in &mut pcm {
+                        *s *= gain;
+                    }
+                    if self.state.params.rds_enabled {
+                        let mut rds = RdsDecoder::new(true);
+                        let g0 = [
+                            encode_rds_block(0x28F0, RdsOffset::A),
+                            encode_rds_block(0x00A0, RdsOffset::B),
+                            encode_rds_block(0x0000, RdsOffset::C),
+                            encode_rds_block(u16::from_be_bytes(*b"KF"), RdsOffset::D),
+                        ];
+                        rds.process_group(g0);
+                        self.state.telemetry.rds = Some(rds.meta);
+                    }
+                    self.state.telemetry.hd_station = None;
+                }
+                AtscMode::HdRadioFm | AtscMode::HdRadioAm => {
+                    let mut hd_params = self.state.params.hd_params.clone();
+                    hd_params.hd_mode = if self.state.params.mode == AtscMode::HdRadioFm {
+                        HdRadioMode::FmIboc
+                    } else {
+                        HdRadioMode::AmIboc
+                    };
+                    if self.state.active_channel.virtual_minor > 0 {
+                        hd_params.program_id = (self.state.active_channel.virtual_minor as u8).saturating_sub(1);
+                    }
+                    let iq = synth_iboc_iq(1_024, fs, hd_params.hd_mode);
+                    let hd_meta = decode_hd_radio_frame(&iq, fs, &hd_params, &self.state.active_channel.callsign);
+                    self.state.telemetry.hd_station = Some(hd_meta);
                 }
                 _ => unreachable!(),
-            };
-            let gain = self.state.volume.effective_gain();
-            for s in &mut pcm {
-                *s *= gain;
             }
             self.state.telemetry.frames_processed += 1;
             self.state.telemetry.gpu_accelerated = gpu_accelerated;
