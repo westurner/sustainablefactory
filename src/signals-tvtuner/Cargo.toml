@@ -8,6 +8,7 @@ description = "Tauri-web + wgpu + oxideav ATSC 1.0/3.0 TV tuner with Grassmannia
 
 [features]
 default = []
+soapy = ["signals-numerical-adapter/soapy"]
 tauri-desktop = ["dep:tauri"]
 
 [dependencies]

@@ -14,8 +14,24 @@ mod tests {
         cmd_get_tuner_state, cmd_set_tuner_params, cmd_set_volume, cmd_step_tuner_frame,
         cmd_toggle_mute, cmd_tune_channel, SharedTunerApp, TuneChannelRequest, VolumeRequest,
     };
-    use crate::tuner::{AtscMode, CaptureMode, TunerParams, TvTunerEngine};
+    use crate::tuner::{AtscMode, CaptureMode, IqSourceKind, TunerParams, TvTunerEngine};
     use crate::wgpu_pipeline::{Plucker6Gpu, WgpuPluckerPipeline};
+
+    #[test]
+    fn test_soapysdr_wideband_capture_params() {
+        let mut engine = TvTunerEngine::new();
+        let mut params = TunerParams::default();
+        params.capture_mode = CaptureMode::Wideband;
+        params.sample_rate_hz = 3_200_000;
+        params.iq_source = IqSourceKind::SoapySdr {
+            driver_args: "driver=airspy".into(),
+            channel: 0,
+            dual_driver_args: None,
+        };
+        let updated = engine.set_params(params);
+        assert_eq!(updated.params.capture_mode, CaptureMode::Wideband);
+        assert_eq!(updated.params.sample_rate_hz, 10_000_000);
+    }
 
     #[test]
     fn test_single_stick_aliased_capture_in_tuner() {

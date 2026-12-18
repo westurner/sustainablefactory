@@ -107,6 +107,13 @@ For single-dongle operation (`CaptureMode::SingleStickAliased`), one RTL-SDR v3/
 3. **Spectral-Inversion Degeneracy at $\Delta f \approx 0$:** When the folded image lands symmetrically on its own conjugate without sufficient Hilbert/multipath asymmetry, second-order covariance cannot separate them; segment-rate QCI causal asymmetry ($S = 832$) is required and degrades under severe flat fading.
 4. **Hardware Register & USB 2.0 Constraints:** Widening the R820T2 IF filter requires vendor-specific register overrides (`0x0A`/`0x0B`), and sustained $3.2\text{ MS/s}$ bulk transfers can drop USB 2.0 packets on congested host controllers (requiring fallback to $2.56\text{ MS/s}$ with a higher alias fold ratio).
 
+### 2.8 Hardware-Agnostic `SoapySDR` & Wideband Frontend
+
+To decouple the tuner from RTL2832U/R820T2 hardware (`data/chats/Decoding-ATSC-with-RTL-SDR.md` lines `4481–4652`), `atsc/sdr.rs` defines the unified `IqSource` trait with:
+- **`SoapySdrSource` (`--features soapy`):** Opens any SoapySDR device (`driver=hackrf`, `driver=airspy`, `driver=lime`, `driver=plutosdr,uri=...`, `driver=rtlsdr,serial=...`) via `soapysdr = "0.4"`.
+- **`FileIqSource`:** Reads offline `.cu8` (RTL-SDR 8-bit), `.cs16` (HackRF/BladeRF/USRP 16-bit), and `.cf32` (GNU Radio 32-bit float) IQ captures.
+- **`CaptureMode::Wideband`:** For wideband radios ($\ge 6.144\text{ MS/s}$), `signals-tvtuner` automatically selects the driver's recommended wideband sample rate (e.g., $10\text{ MS/s}$ for Airspy, $8\text{ MS/s}$ for HackRF/LimeSDR/USRP) and bypasses both 2-fold aliasing and 2-stick stitching.
+
 ---
 
 ## 3. Computational Complexity Advantages

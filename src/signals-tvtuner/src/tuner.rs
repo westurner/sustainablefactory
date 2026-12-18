@@ -3,6 +3,7 @@ use signals_numerical_adapter::atsc::bench::{
     project_q4, qci_causal_asymmetry, run_gshp_osid_qci, synth_atsc_channel, Plucker6,
 };
 use signals_numerical_adapter::atsc::fec::AtscFecPipeline;
+use signals_numerical_adapter::atsc::sdr::SoapyDriverSpec;
 use signals_numerical_adapter::atsc::single_stick::{
     R820T2SingleStickConfig, SingleStickAliasedDecoder,
 };
@@ -12,6 +13,7 @@ use signals_numerical_adapter::atsc::single_stick::{
 pub enum CaptureMode {
     DualStickCoherent,
     SingleStickAliased,
+    Wideband,
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -27,6 +29,11 @@ pub enum IqSourceKind {
     Synthetic,
     File { path: String },
     RtlSdr { device_index: u32, dual_stick: bool },
+    SoapySdr {
+        driver_args: String,
+        channel: usize,
+        dual_driver_args: Option<String>,
+    },
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -81,6 +88,13 @@ impl TunerParams {
             }
             if self.r820t2_if_bw_hz < 6_000_000 {
                 self.r820t2_if_bw_hz = 6_000_000;
+            }
+        } else if self.capture_mode == CaptureMode::Wideband && self.sample_rate_hz < 6_144_000 {
+            if let IqSourceKind::SoapySdr { driver_args, .. } = &self.iq_source {
+                let spec = SoapyDriverSpec::parse(driver_args);
+                self.sample_rate_hz = spec.recommended_fs_hz.max(6_144_000);
+            } else {
+                self.sample_rate_hz = 6_144_000;
             }
         }
         self
