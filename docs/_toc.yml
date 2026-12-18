@@ -42,10 +42,14 @@ chapters:
 - file: wiki
   sections:
 
+  - file: syntax-lean-blueprint
+  - file: howto-blueprint-annotations
+
   - file: chat-physics-catalog
 
   - file: paper
   - file: paper-model-review
+
   - file: soliton-bus
   - file: dispersive-homodyne-plan
 
@@ -56,9 +60,11 @@ chapters:
   - file: anti-fire-cannon-review
   - file: water
 
-  - file: flat-light-nanolithography-scholarly
-  - file: longitudinal-wave-polycbd-upt-dff-evidence
   - file: flat-light-proca-nlig-validation-plan
+  - file: flat-light-nanolithography-scholarly
+
+  - file: longitudinal-wave-polycbd-upt-dff-evidence
+
   - file: huygens-grassmannian-amplituhedron-plan
 
 
