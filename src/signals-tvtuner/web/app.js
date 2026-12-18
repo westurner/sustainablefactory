@@ -181,17 +181,66 @@ export async function refreshTuner() {
         `RT: ${r.radioText || "--"}`;
     }
   }
+  const deviceConnected = Boolean(state.sdrDevice && state.sdrDevice.connected);
   if (state.stationDb?.stations) {
-    renderStationDb(state.stationDb.stations);
+    renderStationDb(state.stationDb.stations, state.channels, deviceConnected);
   }
   renderWgpuVideoFeed(state);
-  renderSpectralAnalyzer(state.telemetry?.spectral);
+  renderSpectralAnalyzer(state.telemetry?.spectral, deviceConnected);
+  renderSdrDeviceBox(state.sdrDevice);
+  syncDeviceDependentControls(deviceConnected);
   await refreshLogs();
 }
 
-function updateLockBadges(tel) {
+function syncDeviceDependentControls(connected) {
+  ["region-scan-btn", "chscan-btn", "rdsscan-btn", "step-btn", "capture-iq-btn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.disabled = !connected;
+      btn.style.opacity = connected ? "1" : "0.45";
+      btn.style.cursor = connected ? "pointer" : "not-allowed";
+      btn.title = connected ? "" : "Connect a WebUSB or local SDR device first";
+    }
+  });
+}
+
+function renderSdrDeviceBox(sdr) {
+  const box = document.getElementById("sdr-device-box");
+  const info = document.getElementById("sdr-device-info");
+  if (!box || !info) return;
+  if (sdr && sdr.connected) {
+    box.style.display = "block";
+    const vidPid =
+      sdr.vendorId != null && sdr.productId != null
+        ? ` | VID:PID=0x${sdr.vendorId.toString(16).padStart(4, "0")}:0x${sdr.productId.toString(16).padStart(4, "0")}`
+        : "";
+    const claimLine = sdr.interfaceClaimed
+      ? "Interface: claimed (ready for IQ)"
+      : `Interface: NOT CLAIMED (${sdr.claimError || "kernel driver busy"}) — Linux fix: sudo modprobe -r dvb_usb_rtl28xxu rtl2832`;
+    info.textContent =
+      `Device: ${sdr.name} (${sdr.transport}${vidPid})\n` +
+      `${claimLine}\n` +
+      `SDR Params: fs=${(sdr.sampleRateHz / 1e6).toFixed(3)} MS/s | IF BW=${(sdr.ifBandwidthHz / 1e6).toFixed(3)} MHz | Gain=${sdr.rfGainDb.toFixed(1)} dB`;
+  } else {
+    box.style.display = "none";
+    info.textContent = "";
+  }
+}
+
+function updateLockBadges(tel, deviceConnected) {
   const sigEl = document.getElementById("badge-signal-lock");
   const vidEl = document.getElementById("badge-video-lock");
+  if (!deviceConnected) {
+    if (sigEl) {
+      sigEl.textContent = "Signal Lock: NO DEVICE";
+      sigEl.style.background = "#334155";
+    }
+    if (vidEl) {
+      vidEl.textContent = "Video Lock: NO DEVICE";
+      vidEl.style.background = "#334155";
+    }
+    return;
+  }
   const sig = Boolean(tel?.signalLock);
   const vid = Boolean(tel?.videoLock);
   if (sigEl) {
@@ -205,7 +254,8 @@ function updateLockBadges(tel) {
 }
 
 function renderWgpuVideoFeed(state) {
-  updateLockBadges(state.telemetry);
+  const deviceConnected = Boolean(state.sdrDevice && state.sdrDevice.connected);
+  updateLockBadges(state.telemetry, deviceConnected);
   const canvas = document.getElementById("wgpu-video-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -216,7 +266,12 @@ function renderWgpuVideoFeed(state) {
   ctx.fillRect(0, 0, w, h);
 
   const vf = state.telemetry?.videoFrame;
-  if (vf && vf.pixelsRgba && vf.pixelsRgba.length === vf.width * vf.height * 4) {
+  if (!deviceConnected) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "13px monospace";
+    ctx.fillText("No SDR device connected —", 16, h / 2 - 10);
+    ctx.fillText("connect WebUSB or local SDR for live video feed", 16, h / 2 + 12);
+  } else if (vf && vf.pixelsRgba && vf.pixelsRgba.length === vf.width * vf.height * 4) {
     const off = document.createElement("canvas");
     off.width = vf.width;
     off.height = vf.height;
@@ -226,9 +281,10 @@ function renderWgpuVideoFeed(state) {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(off, 0, 0, w, h);
   } else {
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#94a3b8";
     ctx.font = "13px monospace";
-    ctx.fillText("No decoded video frames yet — click Step or enable Auto-Update", 16, h / 2);
+    ctx.fillText("No decoded video frames yet —", 16, h / 2 - 10);
+    ctx.fillText("click Step, enable Auto-Update, or stream WebUSB", 16, h / 2 + 12);
   }
 
   ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
@@ -264,11 +320,25 @@ function drawAxes(ctx, w, h, pad, yLabels, xLabels) {
   });
 }
 
-function renderSpectralAnalyzer(spectral) {
+function renderSpectralAnalyzer(spectral, deviceConnected) {
+  const hasData = Boolean(deviceConnected && spectral?.waveform?.length && spectral?.spectrumDb?.length);
   const fs = spectral?.sampleRateHz || 48000;
-  const wave = spectral?.waveform?.length ? spectral.waveform : Array.from({ length: 128 }, (_, i) => Math.sin(i * 0.25) * 0.5);
-  const fft = spectral?.spectrumDb?.length ? spectral.spectrumDb : Array.from({ length: 64 }, (_, i) => -40 + 30 * Math.exp(-((i - 12) ** 2) / 18));
   const pad = { l: 38, r: 8, t: 8, b: 18 };
+  if (!hasData) {
+    ["spec-waveform", "spec-fft", "spec-waterfall"].forEach((id) => {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "12px monospace";
+      ctx.fillText("No live IQ data (connect SDR)", 16, c.height / 2);
+    });
+    return;
+  }
+  const wave = spectral.waveform;
+  const fft = spectral.spectrumDb;
   const durMs = ((wave.length / fs) * 1000).toFixed(1);
   const nyqKhz = (fs / 2000).toFixed(1);
 
@@ -356,23 +426,45 @@ function renderSpectralAnalyzer(spectral) {
   }
 }
 
-function renderStationDb(stations) {
+function renderStationDb(stations, scannedChannels) {
   const tbody = document.getElementById("station-db-tbody");
   if (!tbody) return;
+  const chByFreq = new Map((scannedChannels || []).map((c) => [c.centerFreqHz, c]));
   tbody.innerHTML = stations
-    .map(
-      (s) => `<tr>
-        <td>${(s.freqHz / 1e6).toFixed(3)} MHz</td>
-        <td>${escapeHtml(s.location)}</td>
+    .map((s) => {
+      const scanned = chByFreq.get(s.freqHz);
+      const locked = scanned ? scanned.locked : false;
+      const snr = scanned ? `${scanned.snrDb.toFixed(1)} dB` : "—";
+      const lockBadge = scanned
+        ? `<span class="lock-pill" style="background:${locked ? "#14532d" : "#7f1d1d"};">${locked ? "LOCKED" : "NO"}</span>`
+        : `<span class="lock-pill" style="background:#334155;">UNTESTED</span>`;
+      const [maj, min] = String(s.channel).includes(".")
+        ? String(s.channel).split(".").map(Number)
+        : [Math.round(s.freqHz / 1e6), 0];
+      const rf = Math.round(s.freqHz / 1e6);
+      return `<tr>
         <td>${escapeHtml(s.channel)}</td>
+        <td>${(s.freqHz / 1e6).toFixed(3)} MHz</td>
         <td>${escapeHtml(s.callsign)}</td>
         <td>${escapeHtml(s.name)}</td>
+        <td>${escapeHtml(s.mode)}</td>
+        <td>${snr}</td>
+        <td>${lockBadge}</td>
         <td>${escapeHtml((s.labels || []).join(", "))}</td>
-        <td>${escapeHtml(s.comments)}</td>
-        <td>${(s.history || []).length}</td>
-      </tr>`
-    )
+        <td><button class="db-tune-btn" data-rf="${rf}" data-maj="${maj || rf}" data-min="${min || 0}">Tune</button></td>
+      </tr>`;
+    })
     .join("");
+  tbody.querySelectorAll(".db-tune-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await api("/api/tune", {
+        rfChannel: Number(btn.getAttribute("data-rf")),
+        virtualMajor: Number(btn.getAttribute("data-maj")),
+        virtualMinor: Number(btn.getAttribute("data-min")),
+      });
+      await refreshTuner();
+    });
+  });
 }
 
 function wireSlider(sliderId, labelId, fmt, onCommit) {
@@ -424,30 +516,90 @@ async function connectWebUsb() {
     if (statusEl) statusEl.textContent = "WebUSB not supported in this browser.";
     return;
   }
-  const device = await navUsb.requestDevice({
-    filters: [
-      { vendorId: 0x0bda, productId: 0x2838 },
-      { vendorId: 0x0bda, productId: 0x2832 },
-      { vendorId: 0x1d50, productId: 0x6089 },
-      { vendorId: 0x1d50, productId: 0x60a1 },
-    ],
-  });
-  await device.open();
-  await device.selectConfiguration(1);
-  await device.claimInterface(0);
-  await api("/api/webusb/connect", {
-    vendorId: device.vendorId,
-    productId: device.productId,
-    productName: device.productName || null,
-    interface: 0,
-  });
-  if (statusEl) statusEl.textContent = `Connected WebUSB: ${device.productName || "SDR"} (streaming...)`;
-  while (device.opened) {
-    const transfer = await device.transferIn(1, 1664);
-    if (!transfer?.data || transfer.data.byteLength === 0) break;
-    const bytes = Array.from(new Uint8Array(transfer.data.buffer));
-    await api("/api/iq/cu8", { samplesCu8: bytes });
+  try {
+    if (statusEl) statusEl.textContent = "Requesting WebUSB SDR device...";
+    const device = await navUsb.requestDevice({
+      filters: [
+        { vendorId: 0x0bda, productId: 0x2838 },
+        { vendorId: 0x0bda, productId: 0x2832 },
+        { vendorId: 0x1d50, productId: 0x6089 },
+        { vendorId: 0x1d50, productId: 0x60a1 },
+      ],
+    });
+    if (statusEl) statusEl.textContent = `Opening ${device.productName || "WebUSB SDR"}...`;
+    await device.open();
+    if (device.configuration === null) {
+      await device.selectConfiguration(1);
+    }
+    const ifaces = device.configuration?.interfaces || [];
+    let claimedIface = null;
+    let bulkInEndpoint = null;
+    let claimErrMsg = null;
+
+    const findBulkInAlt = (iface) => {
+      for (const alt of iface.alternates || []) {
+        const ep = (alt.endpoints || []).find((e) => e.direction === "in" && e.type === "bulk");
+        if (ep) return { alt, ep };
+      }
+      return null;
+    };
+
+    for (const iface of ifaces) {
+      const match = findBulkInAlt(iface);
+      if (!match) continue;
+      try {
+        if (!iface.claimed) {
+          await device.claimInterface(iface.interfaceNumber);
+        }
+        await device.selectAlternateInterface(iface.interfaceNumber, match.alt.alternateSetting);
+        claimedIface = iface.interfaceNumber;
+        bulkInEndpoint = match.ep.endpointNumber;
+        break;
+      } catch (e) {
+        claimErrMsg = e?.message || String(e);
+      }
+    }
+    if (claimedIface === null && ifaces.length === 0) {
+      try {
+        await device.claimInterface(0);
+        claimedIface = 0;
+        bulkInEndpoint = 1;
+      } catch (e) {
+        claimErrMsg = e?.message || String(e);
+      }
+    }
+    if (claimedIface === null && !claimErrMsg) {
+      claimErrMsg = "No claimable interface with a bulk-in IQ endpoint (interface 0 may still be bound by dvb_usb_rtl28xxu)";
+    }
+    const isClaimed = claimedIface !== null && bulkInEndpoint !== null;
+    await api("/api/webusb/connect", {
+      vendorId: device.vendorId,
+      productId: device.productId,
+      productName: device.productName || null,
+      interface: claimedIface ?? 0,
+      interfaceClaimed: isClaimed,
+      claimError: isClaimed ? null : claimErrMsg,
+    });
+    if (statusEl) {
+      statusEl.textContent = isClaimed
+        ? `Connected WebUSB: ${device.productName || "SDR"} (iface ${claimedIface}, epIn ${bulkInEndpoint})`
+        : `Opened ${device.productName || "SDR"}, but unable to claim bulk-in IQ endpoint (${claimErrMsg}).`;
+    }
     await refreshTuner();
+
+    if (isClaimed) {
+      while (device.opened) {
+        const transfer = await device.transferIn(bulkInEndpoint, 1664);
+        if (!transfer?.data || transfer.data.byteLength === 0) break;
+        const bytes = Array.from(new Uint8Array(transfer.data.buffer));
+        await api("/api/iq/cu8", { samplesCu8: bytes });
+        await refreshTuner();
+      }
+    }
+  } catch (err) {
+    if (statusEl) {
+      statusEl.textContent = `WebUSB error: ${err?.message || err}`;
+    }
   }
 }
 
@@ -526,14 +678,16 @@ window.addEventListener("DOMContentLoaded", () => {
     if (chk?.checked) {
       specTimer = setInterval(async () => {
         const st = await api("/api/step", {});
-        renderSpectralAnalyzer(st.telemetry?.spectral);
+        renderSpectralAnalyzer(st.telemetry?.spectral, Boolean(st.sdrDevice?.connected));
       }, ms);
     }
   };
   document.getElementById("spec-auto-chk")?.addEventListener("change", resetSpecTimer);
   document.getElementById("spec-interval-input")?.addEventListener("change", resetSpecTimer);
   document.getElementById("spec-mode-select")?.addEventListener("change", () => {
-    if (cachedState?.telemetry?.spectral) renderSpectralAnalyzer(cachedState.telemetry.spectral);
+    if (cachedState?.telemetry?.spectral) {
+      renderSpectralAnalyzer(cachedState.telemetry.spectral, Boolean(cachedState.sdrDevice?.connected));
+    }
   });
 
   let videoTimer = null;
@@ -571,14 +725,10 @@ window.addEventListener("DOMContentLoaded", () => {
     document.getElementById(id)?.addEventListener("change", syncFeedVisibility);
   });
   syncFeedVisibility();
-  document.getElementById("region-apply-btn")?.addEventListener("click", async () => {
-    const region = document.getElementById("region-input")?.value || "USA";
+  document.getElementById("region-scan-btn")?.addEventListener("click", async () => {
+    const region = document.getElementById("region-select")?.value || "USA";
     const zipRaw = document.getElementById("zip-input")?.value?.trim();
-    const modesRaw = document.getElementById("modes-input")?.value || "";
-    const modes = modesRaw
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const modes = Array.from(document.querySelectorAll(".scan-mode-chk:checked")).map((el) => el.value);
     await api("/api/region", { region, zipCode: zipRaw || null, modes });
     await refreshTuner();
   });

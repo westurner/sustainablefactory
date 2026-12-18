@@ -71,7 +71,7 @@ mod tests {
         let wx_meta = st_wx2.telemetry.wx_meta.expect("WX metadata");
         assert_eq!(wx_meta.freq_hz, 162_550_000);
         assert!(wx_meta.alert_tone_1050hz);
-        assert_eq!(wx_meta.same_alert.unwrap().event_code, "RWT");
+        assert!(wx_meta.same_alert.is_none());
     }
 
     #[test]

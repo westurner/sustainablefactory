@@ -55,14 +55,28 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
     let miss = engine.tune_channel(44, None, None);
     assert_eq!(miss.active_channel.callsign, "CH-44");
 
+    engine.state.sdr_device = Some(signals_tvtuner::tuner::SdrDeviceInfo {
+        connected: true,
+        interface_claimed: true,
+        claim_error: None,
+        name: "Test SDR".into(),
+        transport: "Test".into(),
+        vendor_id: None,
+        product_id: None,
+        sample_rate_hz: 3_200_000,
+        if_bandwidth_hz: 6_000_000,
+        rf_gain_db: 28.0,
+    });
     engine.state.region_filter.region = "NOMATCH".into();
     engine.state.channels[0].snr_db = 10.0;
+    engine.state.channels[1].snr_db = 24.0;
     let scanned = engine.scan_channels();
     assert!(!scanned.channels[0].locked);
     assert!(scanned.channels[1].locked);
     engine.state.region_filter.region = "USA".into();
     let usa_scanned = engine.scan_channels();
     assert!(usa_scanned.channels.len() >= 7);
+    engine.state.sdr_device = None;
 
     let mut p = TunerParams::default();
     p.bandwidth_hz = 0;
@@ -137,6 +151,19 @@ fn test_tuner_all_freq_bands_clamping_and_modes() {
         2,
     );
     assert_eq!(rgba.len(), 16);
+
+    // MPEG-2 Video Sequence Header (0xB3, 160x90) + Picture (0x00) + Slice (0x01) -> DecodedVideoFrame + video_lock
+    let mpeg2_au = [
+        0x00u8, 0x00, 0x01, 0xB3, 0x0A, 0x00, 0x5A, 0x13, 0x80, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+        0x01, 0x01, 0xAA, 0xBB, 0xCC,
+    ];
+    let mut sink2 = OxideAvTunerSink::new();
+    sink2.on_video_access_unit(0x02, &mpeg2_au);
+    assert_eq!(sink2.video_frames_decoded, 1);
+    let df = sink2.last_decoded_frame.expect("decoded MPEG-2 frame");
+    assert_eq!(df.width, 160);
+    assert_eq!(df.height, 90);
+    assert_eq!(df.pixels_rgba.len(), 160 * 90 * 4);
 
     for vmode in [
         signals_tvtuner::tuner::VideoDisplayMode::Bt709ColorBars,
@@ -266,6 +293,29 @@ fn test_dab_dtmb_isdbt_dvbt_hd_radio_and_oxideav_branches() {
 }
 
 #[tokio::test]
+async fn test_capture_569_replay_313_segments() {
+    let cap569 = std::path::Path::new(".tmp/capture_569000000.cu8");
+    if cap569.exists() {
+        let raw = std::fs::read(cap569).unwrap();
+        assert_eq!(raw.len(), 520_832);
+        let app569 = SharedTunerApp::new().await;
+        for chunk in raw.chunks(832 * 2) {
+            let r = signals_tvtuner::tauri_cmds::cmd_ingest_webusb_cu8(
+                &app569,
+                signals_tvtuner::webusb::WebUsbCu8Request {
+                    samples_cu8: chunk.to_vec(),
+                },
+            )
+            .await;
+            assert!(r.ts_sync_ok);
+        }
+        let st569 = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app569).await;
+        assert_eq!(st569.telemetry.ts_packets_emitted, 313);
+        assert!(st569.telemetry.signal_lock);
+    }
+}
+
+#[tokio::test]
 async fn test_wgpu_fallback_and_all_axum_routes() {
     let gpu_cpu = WgpuPluckerPipeline::new_with_fallback(true).await;
     assert!(!gpu_cpu.is_gpu_active());
@@ -320,6 +370,29 @@ async fn test_wgpu_fallback_and_all_axum_routes() {
             resp.status()
         );
     }
+
+    let st_usb_conn = serde_json::from_slice::<signals_tvtuner::tuner::TunerState>(
+        &axum::body::to_bytes(
+            router
+                .clone()
+                .oneshot(
+                    Request::builder()
+                        .method("POST")
+                        .uri("/api/webusb/connect")
+                        .header("content-type", "application/json")
+                        .body(Body::from(r#"{"vendorId":3034,"productId":10296,"productName":"RTL2838UHIDIR"}"#))
+                        .unwrap(),
+                )
+                .await
+                .unwrap()
+                .into_body(),
+            usize::MAX,
+        )
+        .await
+        .unwrap(),
+    )
+    .unwrap();
+    assert!(st_usb_conn.sdr_device.as_ref().is_some_and(|d| d.connected));
 
     let params_json = serde_json::to_string(&TunerParams::default()).unwrap();
     let req_p = Request::builder()

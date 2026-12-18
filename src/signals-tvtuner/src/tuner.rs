@@ -299,6 +299,21 @@ pub struct TunerTelemetry {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct SdrDeviceInfo {
+    pub connected: bool,
+    pub interface_claimed: bool,
+    pub claim_error: Option<String>,
+    pub name: String,
+    pub transport: String,
+    pub vendor_id: Option<u16>,
+    pub product_id: Option<u16>,
+    pub sample_rate_hz: u32,
+    pub if_bandwidth_hz: u32,
+    pub rf_gain_db: f32,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TunerState {
     pub params: TunerParams,
     pub active_channel: ChannelEntry,
@@ -309,6 +324,7 @@ pub struct TunerState {
     pub rds_stations: Vec<RdsScanEntry>,
     pub station_db: StationDatabase,
     pub region_filter: RegionFilter,
+    pub sdr_device: Option<SdrDeviceInfo>,
 }
 
 pub fn atsc_rf_channel_freq_hz(rf_channel: u16) -> u64 {
@@ -330,9 +346,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "WXYZ-HD".into(),
             center_freq_hz: atsc_rf_channel_freq_hz(7),
             mode: AtscMode::Atsc18Vsb,
-            snr_db: 21.4,
-            qci_asymmetry: 12.8,
-            locked: true,
+            snr_db: 0.0,
+            qci_asymmetry: 0.0,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 19,
@@ -341,9 +357,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "KATS-HD".into(),
             center_freq_hz: atsc_rf_channel_freq_hz(19),
             mode: AtscMode::Atsc18Vsb,
-            snr_db: 24.1,
-            qci_asymmetry: 18.4,
-            locked: true,
+            snr_db: 0.0,
+            qci_asymmetry: 0.0,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 19,
@@ -352,9 +368,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "KATS-SD".into(),
             center_freq_hz: atsc_rf_channel_freq_hz(19),
             mode: AtscMode::Atsc18Vsb,
-            snr_db: 24.1,
-            qci_asymmetry: 18.4,
-            locked: true,
+            snr_db: 0.0,
+            qci_asymmetry: 0.0,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 27,
@@ -363,9 +379,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "NEXT-4K".into(),
             center_freq_hz: atsc_rf_channel_freq_hz(27),
             mode: AtscMode::Atsc3Cofdm,
-            snr_db: 26.7,
-            qci_asymmetry: 22.1,
-            locked: true,
+            snr_db: 0.0,
+            qci_asymmetry: 0.0,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 36,
@@ -374,9 +390,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "SFAC-TV".into(),
             center_freq_hz: atsc_rf_channel_freq_hz(36),
             mode: AtscMode::Atsc3Cofdm,
-            snr_db: 19.8,
-            qci_asymmetry: 14.5,
-            locked: true,
+            snr_db: 0.0,
+            qci_asymmetry: 0.0,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 880,
@@ -385,9 +401,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "WAM-AM".into(),
             center_freq_hz: 880_000,
             mode: AtscMode::AmRadio,
-            snr_db: 28.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 1011,
@@ -396,9 +412,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "KFM-FM".into(),
             center_freq_hz: 101_100_000,
             mode: AtscMode::FmRadio,
-            snr_db: 32.5,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 1011,
@@ -407,9 +423,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "KFM-HD2".into(),
             center_freq_hz: 101_100_000,
             mode: AtscMode::HdRadioFm,
-            snr_db: 31.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 21,
@@ -418,9 +434,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "EURO-DVBT".into(),
             center_freq_hz: dvbt_uhf_channel_freq_hz(21),
             mode: AtscMode::DvbT,
-            snr_db: 25.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 32,
@@ -429,9 +445,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "EURO-T2".into(),
             center_freq_hz: dvbt_uhf_channel_freq_hz(32),
             mode: AtscMode::DvbT2,
-            snr_db: 27.5,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 120,
@@ -440,9 +456,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "DAB-12B".into(),
             center_freq_hz: dab_band3_freq_hz("12B"),
             mode: AtscMode::Dab,
-            snr_db: 22.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 120,
@@ -451,9 +467,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "DAB+12B".into(),
             center_freq_hz: dab_band3_freq_hz("12B"),
             mode: AtscMode::DabPlus,
-            snr_db: 23.5,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 27,
@@ -462,9 +478,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "ISDB-HD".into(),
             center_freq_hz: isdbt_uhf_channel_freq_hz(27),
             mode: AtscMode::IsdbT,
-            snr_db: 26.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 22,
@@ -473,9 +489,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "CCTV-DTMB".into(),
             center_freq_hz: dtmb_uhf_channel_freq_hz(22),
             mode: AtscMode::Dtmb,
-            snr_db: 24.5,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
         ChannelEntry {
             rf_channel: 162,
@@ -484,9 +500,9 @@ pub fn default_atsc_channels() -> Vec<ChannelEntry> {
             callsign: "NOAA-WX1".into(),
             center_freq_hz: wx_channel_freq_hz(1),
             mode: AtscMode::WxRadio,
-            snr_db: 29.0,
+            snr_db: 0.0,
             qci_asymmetry: 0.0,
-            locked: true,
+            locked: false,
         },
     ]
 }
@@ -497,6 +513,7 @@ pub struct TvTunerEngine {
     single_stick: SingleStickAliasedDecoder,
     ts_demux: TsDemuxer,
     ts_scratch: Vec<u8>,
+    pub iq_capture_ring: Vec<u8>,
 }
 
 impl Default for TvTunerEngine {
@@ -523,11 +540,13 @@ impl TvTunerEngine {
                 rds_stations: Vec::new(),
                 station_db: StationDatabase::default(),
                 region_filter: RegionFilter::default(),
+                sdr_device: None,
             },
             fec: AtscFecPipeline::new(),
             single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
             ts_demux: TsDemuxer::new(),
             ts_scratch: Vec::with_capacity(188),
+            iq_capture_ring: Vec::new(),
         }
     }
 
@@ -537,6 +556,47 @@ impl TvTunerEngine {
         self.single_stick.config.if_bandwidth_hz = self.state.params.r820t2_if_bw_hz;
         self.single_stick.config.qci_erasure_threshold = f64::from(self.state.params.qci_threshold);
         self.single_stick.config.gshp_eta = self.state.params.gshp_eta;
+        self.state.sdr_device = match &self.state.params.iq_source {
+            IqSourceKind::RtlSdr { device_index, dual_stick } => Some(SdrDeviceInfo {
+                connected: true,
+                interface_claimed: true,
+                claim_error: None,
+                name: format!("RTL-SDR #{device_index} (dual={dual_stick})"),
+                transport: "RTL-SDR".into(),
+                vendor_id: Some(0x0BDA),
+                product_id: Some(0x2838),
+                sample_rate_hz: self.state.params.sample_rate_hz,
+                if_bandwidth_hz: self.state.params.r820t2_if_bw_hz,
+                rf_gain_db: self.state.params.rf_gain_db,
+            }),
+            IqSourceKind::SoapySdr { driver_args, .. } => Some(SdrDeviceInfo {
+                connected: true,
+                interface_claimed: true,
+                claim_error: None,
+                name: format!("SoapySDR ({driver_args})"),
+                transport: "SoapySDR".into(),
+                vendor_id: None,
+                product_id: None,
+                sample_rate_hz: self.state.params.sample_rate_hz,
+                if_bandwidth_hz: self.state.params.bandwidth_hz,
+                rf_gain_db: self.state.params.rf_gain_db,
+            }),
+            IqSourceKind::WebUsb { vendor_id, product_id, .. } => Some(SdrDeviceInfo {
+                connected: true,
+                interface_claimed: true,
+                claim_error: None,
+                name: crate::webusb::identify_webusb_device(*vendor_id, *product_id)
+                    .unwrap_or("WebUSB SDR")
+                    .to_string(),
+                transport: "WebUSB".into(),
+                vendor_id: Some(*vendor_id),
+                product_id: Some(*product_id),
+                sample_rate_hz: self.state.params.sample_rate_hz,
+                if_bandwidth_hz: self.state.params.r820t2_if_bw_hz,
+                rf_gain_db: self.state.params.rf_gain_db,
+            }),
+            IqSourceKind::Synthetic | IqSourceKind::File { .. } => None,
+        };
         self.state.clone()
     }
 
@@ -575,7 +635,27 @@ impl TvTunerEngine {
         self.state.clone()
     }
 
+    /// Estimate SNR (dB) from the live `.cu8` IQ ring buffer via 128-pt FFT peak-to-floor ratio.
+    fn measure_iq_snr_db(&self) -> Option<f32> {
+        if self.iq_capture_ring.len() < 256 {
+            return None;
+        }
+        let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(
+            &self.iq_capture_ring[self.iq_capture_ring.len() - 256..],
+        );
+        let mut buf = [[0.0f32; 2]; 128];
+        buf.copy_from_slice(&iq[..128]);
+        fft_radix2(&mut buf, false);
+        let mut pwrs: Vec<f32> = buf.iter().map(|&[r, i]| r * r + i * i).collect();
+        pwrs.sort_by(|a, b| a.total_cmp(b));
+        let noise_floor = pwrs[pwrs.len() / 2].max(1e-9);
+        let peak = pwrs[pwrs.len() - 1].max(noise_floor);
+        Some((10.0 * (peak / noise_floor).log10()).clamp(0.0, 45.0))
+    }
+
     pub fn scan_channels(&mut self) -> TunerState {
+        let has_device = self.state.sdr_device.as_ref().is_some_and(|d| d.connected && d.interface_claimed);
+        let measured_snr = if has_device { self.measure_iq_snr_db() } else { None };
         let filtered = self.state.station_db.filter_stations(&self.state.region_filter);
         if !filtered.is_empty() {
             self.state.channels = filtered
@@ -586,7 +666,11 @@ impl TvTunerEngine {
                         .split_once('.')
                         .and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?)))
                         .unwrap_or((1, 0));
-                    let snr_db = 22.0f32;
+                    let snr_db = if has_device && s.freq_hz == self.state.params.center_freq_hz {
+                        measured_snr.unwrap_or(0.0)
+                    } else {
+                        0.0
+                    };
                     crate::tuner::ChannelEntry {
                         rf_channel: (s.freq_hz / 1_000_000) as u16,
                         virtual_major: maj,
@@ -596,13 +680,13 @@ impl TvTunerEngine {
                         mode: s.mode,
                         snr_db,
                         qci_asymmetry: 0.0,
-                        locked: snr_db >= self.state.scan_params.min_snr_db,
+                        locked: has_device && snr_db >= self.state.scan_params.min_snr_db,
                     }
                 })
                 .collect();
         } else {
             for ch in &mut self.state.channels {
-                ch.locked = ch.snr_db >= self.state.scan_params.min_snr_db;
+                ch.locked = has_device && ch.snr_db >= self.state.scan_params.min_snr_db;
             }
         }
         self.state.clone()
@@ -765,6 +849,12 @@ impl TvTunerEngine {
         &mut self,
         raw_cu8: &[u8],
     ) -> (crate::webusb::WebUsbIngestResponse, Option<(u8, Vec<u8>)>) {
+        const MAX_RING_BYTES: usize = 313 * 832 * 2; // 1 full ATSC Field (520,832 bytes)
+        self.iq_capture_ring.extend_from_slice(raw_cu8);
+        if self.iq_capture_ring.len() > MAX_RING_BYTES {
+            let excess = self.iq_capture_ring.len() - MAX_RING_BYTES;
+            self.iq_capture_ring.drain(..excess);
+        }
         let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(raw_cu8);
         let fs = self.state.params.sample_rate_hz.max(48_000) as f32;
         let i_wave: Vec<f32> = iq.iter().map(|s| s[0]).collect();
@@ -788,8 +878,9 @@ impl TvTunerEngine {
             let (atsc_lock, _) = Self::detect_atsc1_pilot_and_sync(&rx4, fs);
             self.state.telemetry.signal_lock =
                 atsc_lock || res.q4_residual_after < res.q4_residual_before;
-            self.state.telemetry.video_lock =
-                self.state.telemetry.signal_lock && self.ts_demux.is_pat_pmt_locked();
+            self.state.telemetry.video_lock = self.state.telemetry.signal_lock
+                && self.ts_demux.is_pat_pmt_locked()
+                && self.state.telemetry.video_frame.is_some();
         }
 
         self.state.telemetry.frames_processed += 1;

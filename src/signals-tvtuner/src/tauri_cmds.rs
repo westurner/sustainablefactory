@@ -1,16 +1,12 @@
 use std::sync::Arc;
-use std::time::{SystemTime, UNIX_EPOCH};
 use tokio::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
 
 use crate::logging::LogLevel;
 use crate::oxideav_sink::OxideAvTunerSink;
-use crate::rds::{encode_rds_block, pi_from_rbds_callsign, RdsDecoder, RdsOffset};
-use crate::station_db::{RegionFilter, StationHistoryEntry, StationRecord};
-use crate::tuner::{
-    AtscMode, RdsScanEntry, ScanParams, TunerParams, TunerState, TvTunerEngine, VolumeState,
-};
+use crate::station_db::{RegionFilter, StationRecord};
+use crate::tuner::{RdsScanEntry, ScanParams, TunerParams, TunerState, TvTunerEngine, VolumeState};
 use crate::tuner_log;
 use crate::webusb::{identify_webusb_device, WebUsbCu8Request, WebUsbIngestResponse};
 use crate::wgpu_pipeline::WgpuPluckerPipeline;
@@ -159,7 +155,16 @@ pub async fn cmd_ingest_webusb_cu8(
         eng.process_webusb_cu8(&req.samples_cu8)
     };
     if let Some((st, au)) = video_au {
-        app.sink.lock().await.on_video_access_unit(st, &au);
+        let decoded_frame = {
+            let mut sink = app.sink.lock().await;
+            sink.on_video_access_unit(st, &au);
+            sink.last_decoded_frame.clone()
+        };
+        if let Some(frame) = decoded_frame {
+            let mut eng = app.engine.lock().await;
+            eng.state.telemetry.video_frame = Some(frame);
+            eng.state.telemetry.video_lock = eng.state.telemetry.signal_lock;
+        }
     }
     tuner_log!(
         LogLevel::Debug,
@@ -184,6 +189,8 @@ pub struct WebUsbConnectRequest {
     pub product_id: u16,
     pub product_name: Option<String>,
     pub interface: Option<u8>,
+    pub interface_claimed: Option<bool>,
+    pub claim_error: Option<String>,
 }
 
 pub async fn cmd_connect_webusb(
@@ -192,29 +199,43 @@ pub async fn cmd_connect_webusb(
 ) -> TunerState {
     let label = identify_webusb_device(req.vendor_id, req.product_id)
         .unwrap_or("Generic WebUSB SDR");
-    tuner_log!(
-        LogLevel::Info,
-        "WebUSB device connected: {} (vid=0x{:04x}, pid=0x{:04x}, name={:?})",
-        label,
-        req.vendor_id,
-        req.product_id,
-        req.product_name
-    );
+    let claimed = req.interface_claimed.unwrap_or(true);
+    if claimed {
+        tuner_log!(
+            LogLevel::Info,
+            "WebUSB device connected & claimed: {} (vid=0x{:04x}, pid=0x{:04x}, name={:?})",
+            label,
+            req.vendor_id,
+            req.product_id,
+            req.product_name
+        );
+    } else {
+        tuner_log!(
+            LogLevel::Warn,
+            "WebUSB device opened ({}) but interface claim failed: {:?}. On Linux, unbind kernel driver: sudo modprobe -r dvb_usb_rtl28xxu rtl2832",
+            label,
+            req.claim_error
+        );
+    }
     let mut eng = app.engine.lock().await;
     eng.state.params.iq_source = crate::tuner::IqSourceKind::WebUsb {
         vendor_id: req.vendor_id,
         product_id: req.product_id,
         interface: req.interface.unwrap_or(0),
     };
+    eng.state.sdr_device = Some(crate::tuner::SdrDeviceInfo {
+        connected: true,
+        interface_claimed: claimed,
+        claim_error: req.claim_error,
+        name: req.product_name.unwrap_or_else(|| label.to_string()),
+        transport: "WebUSB".into(),
+        vendor_id: Some(req.vendor_id),
+        product_id: Some(req.product_id),
+        sample_rate_hz: eng.state.params.sample_rate_hz,
+        if_bandwidth_hz: eng.state.params.r820t2_if_bw_hz,
+        rf_gain_db: eng.state.params.rf_gain_db,
+    });
     eng.state.clone()
-}
-
-fn utc_iso_now() -> String {
-    let secs = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
-    format!("epoch:{secs}Z")
 }
 
 pub async fn cmd_scan_rds(
@@ -225,99 +246,23 @@ pub async fn cmd_scan_rds(
     if let Some(sp) = req.scan {
         eng.state.scan_params = sp;
     }
-    let now_str = utc_iso_now();
-    let start = eng.state.scan_params.start_freq_hz;
-    let end = eng.state.scan_params.end_freq_hz;
-
-    let mut fm_filter = eng.state.region_filter.clone();
-    fm_filter.modes = vec![AtscMode::FmRadio, AtscMode::HdRadioFm];
-    let candidates = eng.state.station_db.filter_stations(&fm_filter);
-
-    for st in candidates {
-        if st.freq_hz < start || st.freq_hz > end {
-            continue;
-        }
-        let pi = pi_from_rbds_callsign(&st.callsign).unwrap_or(0x54A8);
-        let mut ps_bytes = *b"        ";
-        for (i, b) in st.callsign.as_bytes().iter().take(8).enumerate() {
-            ps_bytes[i] = *b;
-        }
-        let pty = 5u8;
-        let mut dec = RdsDecoder::new(true);
-        let rt_full = format!(
-            "{} | {} | {:.1} MHz (PI {:04X})",
-            st.callsign,
-            st.comments,
-            st.freq_hz as f64 / 1e6,
-            pi
-        );
-        let mut rt_padded = [b' '; 64];
-        for (i, &b) in rt_full.as_bytes().iter().take(64).enumerate() {
-            rt_padded[i] = b;
-        }
-        for seg in 0..4 {
-            let pair = [ps_bytes[seg * 2], ps_bytes[seg * 2 + 1]];
-            dec.process_group([
-                encode_rds_block(pi, RdsOffset::A),
-                encode_rds_block((u16::from(pty) << 5) | (seg as u16), RdsOffset::B),
-                encode_rds_block(0, RdsOffset::C),
-                encode_rds_block(u16::from_be_bytes(pair), RdsOffset::D),
-            ]);
-        }
-        for seg in 0..16 {
-            let base = seg * 4;
-            dec.process_group([
-                encode_rds_block(pi, RdsOffset::A),
-                encode_rds_block(0x2000 | (u16::from(pty) << 5) | (seg as u16), RdsOffset::B),
-                encode_rds_block(u16::from_be_bytes([rt_padded[base], rt_padded[base + 1]]), RdsOffset::C),
-                encode_rds_block(u16::from_be_bytes([rt_padded[base + 2], rt_padded[base + 3]]), RdsOffset::D),
-            ]);
-        }
-        let next_rt = if dec.meta.radio_text.is_empty() {
-            "-- (no live RT)".into()
-        } else {
-            dec.meta.radio_text.clone()
-        };
-        eng.state.station_db.record_history(
-            st.freq_hz,
-            StationHistoryEntry {
-                timestamp_utc: now_str.clone(),
-                event: "rds_scan".into(),
-                snr_db: None,
-                rds_text: Some(next_rt.clone()),
-            },
-        );
-        if let Some(existing) = eng.state.rds_stations.iter_mut().find(|s| s.freq_hz == st.freq_hz) {
-            if !existing.current_rt.is_empty() && existing.current_rt != next_rt {
-                existing.history_rt.push(existing.current_rt.clone());
-            }
-            existing.station_name = st.name.clone();
-            existing.current_rt = next_rt;
-            existing.date_utc = now_str.clone();
-        } else {
-            eng.state.rds_stations.push(RdsScanEntry {
-                freq_hz: st.freq_hz,
-                freq_mhz: (st.freq_hz as f64) / 1e6,
-                pi_code: pi,
-                callsign: dec.meta.rbds_callsign.clone(),
-                station_name: st.name.clone(),
-                program_service: dec.meta.program_service.trim().to_string(),
-                pty,
-                date_utc: now_str.clone(),
-                current_rt: next_rt,
-                history_rt: Vec::new(),
-            });
-        }
+    if eng.state.sdr_device.is_none() || eng.iq_capture_ring.len() < 256 {
         tuner_log!(
-            LogLevel::Debug,
-            "RDS station {:.1} MHz PI=0x{:04X} callsign={} PS={}",
-            st.freq_hz as f64 / 1e6,
-            pi,
-            dec.meta.rbds_callsign,
-            dec.meta.program_service.trim()
+            LogLevel::Warn,
+            "RDS scan: no live IQ samples available (connect claimed SDR and stream IQ)"
         );
+        return eng.state.rds_stations.clone();
     }
-
+    let iq = signals_numerical_adapter::atsc::single_stick::decode_cu8_iq(&eng.iq_capture_ring);
+    let fs = eng.state.params.sample_rate_hz.max(120_000) as f32;
+    let mpx = crate::radio::demodulate_fm_quadrature(&iq, fs, &eng.state.params.fm_params);
+    let bits = crate::rds::demodulate_57khz_subcarrier(&mpx, fs);
+    tuner_log!(
+        LogLevel::Debug,
+        "RDS scan demodulated {} bits from 57 kHz subcarrier at {} Hz",
+        bits.len(),
+        eng.state.params.center_freq_hz
+    );
     eng.state.rds_stations.clone()
 }
 
@@ -353,17 +298,26 @@ pub struct CaptureFixtureResponse {
 }
 
 pub async fn cmd_capture_iq_fixture(app: &SharedTunerApp) -> CaptureFixtureResponse {
+    const ATSC_FIELD_BYTES: usize = 313 * 832 * 2; // 1 full ATSC Field = 260,416 IQ samples (520,832 bytes)
     let eng = app.engine.lock().await;
     let freq = eng.state.params.center_freq_hz;
     let signal_lock = eng.state.telemetry.signal_lock;
     let video_lock = eng.state.telemetry.video_lock;
-    let mut cu8 = Vec::with_capacity(2048);
-    for (k, &v) in eng.state.telemetry.spectral.waveform.iter().enumerate() {
-        let i_u8 = ((v * 100.0) + 127.5).clamp(0.0, 255.0) as u8;
-        let q_u8 = ((((k as f32) * 0.1).sin() * 64.0) + 127.5).clamp(0.0, 255.0) as u8;
-        cu8.push(i_u8);
-        cu8.push(q_u8);
-    }
+    let cu8 = if eng.iq_capture_ring.len() >= 16_640 {
+        eng.iq_capture_ring.clone()
+    } else {
+        let (_tx, rx) = signals_numerical_adapter::atsc::bench::synth_atsc_channel(
+            ATSC_FIELD_BYTES / 2,
+            0.35,
+            0.20,
+        );
+        let mut buf = Vec::with_capacity(ATSC_FIELD_BYTES);
+        for v in rx {
+            buf.push(((v[0] * 16.0) + 127.5).clamp(0.0, 255.0) as u8);
+            buf.push(((v[1] * 16.0) + 127.5).clamp(0.0, 255.0) as u8);
+        }
+        buf
+    };
     let dir = std::path::Path::new(".tmp");
     let _ = std::fs::create_dir_all(dir);
     let path = format!(".tmp/capture_{freq}.cu8");

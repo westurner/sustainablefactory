@@ -6,12 +6,13 @@
   <title>Signals Multi-Band TV &amp; Radio Tuner (tauri-web + wgpu + oxideav + WebUSB)</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; max-width: 1320px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1360px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
     .card { background: #1e293b; border-radius: 8px; padding: 1rem 1.25rem; }
     .card.full-width { grid-column: 1 / -1; }
     label { display: block; margin-top: 0.45rem; font-size: 0.88rem; }
     input[type="range"] { width: 62%; vertical-align: middle; }
-    input[type="number"], select { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 4px; padding: 0.2rem 0.4rem; }
+    input[type="number"], input[type="text"], select { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 4px; padding: 0.25rem 0.45rem; }
     button { margin: 0.35rem 0.25rem 0 0; padding: 0.4rem 0.8rem; cursor: pointer; background: #2563eb; color: #fff; border: none; border-radius: 4px; }
     button:hover { background: #1d4ed8; }
     table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
@@ -20,23 +21,15 @@
     pre { background: #0b1120; padding: 0.65rem; border-radius: 6px; max-height: 220px; overflow: auto; font-size: 0.8rem; }
     .term-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
     .term-row input { flex: 1; background: #0b1120; color: #38bdf8; border: 1px solid #334155; border-radius: 4px; padding: 0.4rem; font-family: monospace; }
-    .scan-box .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.35rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.35rem; }
+    .mode-pill { display: inline-flex; align-items: center; gap: 0.25rem; background: #0f172a; border: 1px solid #334155; border-radius: 4px; padding: 0.2rem 0.45rem; font-size: 0.82rem; margin-top: 0; }
+    .lock-pill { padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.78rem; font-weight: 600; display: inline-block; }
   </style>
 </head>
 <body>
   <h1>Signals Multi-Band TV &amp; Radio Tuner</h1>
   <div class="grid">
-    <section class="card">
-      <h2>Channels &amp; Scan</h2>
-      <div id="channel-list"></div>
-      <div id="ch-scan-controls"></div>
-    </section>
-    <section class="card">
-      <h2>Volume &amp; Audio (oxideav)</h2>
-      <label>Volume: <input id="vol-slider" type="range" min="0" max="1" step="0.01" value="0.75" /> <span id="vol-val">75%</span></label>
-      <button id="mute-btn">Mute / Unmute</button>
-      <p id="vol-readout"></p>
-    </section>
+    <!-- Row 1 Left: Tuner Parameters -->
     <section class="card">
       <h2>Tuner Parameters (Sliders)</h2>
       <label>Modulation Mode:
@@ -68,48 +61,19 @@
       <label>G-SHP Eta: <input id="eta-slider" type="range" min="0.001" max="0.5" step="0.005" value="0.02" /> <span id="eta-val">0.020</span></label>
       <label>McWeeny Interval: <input id="mcweeny-slider" type="range" min="1" max="64" step="1" value="12" /> <span id="mcweeny-val">12 sym</span></label>
       <label>Subspace Rank: <input id="rank-slider" type="range" min="1" max="4" step="1" value="2" /> <span id="rank-val">2</span></label>
-      <button id="step-btn">Step Grassmannian Frame</button>
-      <button id="capture-iq-btn">Capture IQ Fixture</button>
-      <button id="webusb-btn">Connect WebUSB SDR</button>
-      <p id="webusb-status"></p>
-    </section>
-    <section class="card">
-      <h2>RBDS / RDS Station Scanner</h2>
-      <pre id="rds-live-readout">RBDS/RDS: tune to FM or click Scan RDS</pre>
-      <div id="rds-scan-controls"></div>
-      <table>
-        <thead>
-          <tr><th>Freq</th><th>Sign</th><th>Name</th><th>Date</th><th>Current / Previous RDS Text</th></tr>
-        </thead>
-        <tbody id="rds-tbody"></tbody>
-      </table>
-    </section>
-    <section class="card full-width">
-      <h2>Location / Channel / Frequency Station Database</h2>
       <div class="row">
-        <label>Region: <input id="region-input" type="text" value="USA" placeholder="USA, Knoxville, TN, EU, JP, CN" /></label>
-        <label>ZIP Code: <input id="zip-input" type="text" value="" placeholder="e.g. 37902" /></label>
-        <label>Filter Modes (comma-sep, empty=all): <input id="modes-input" type="text" value="" placeholder="wx_radio,fm_radio,atsc18_vsb" /></label>
-        <button id="region-apply-btn" type="button">Apply Region / ZIP</button>
-        <a href="/api/stations/export.csv" download="stations_chirp.csv"><button type="button">Export CHIRP CSV</button></a>
-        <a href="/api/stations/export/gqrx.csv" download="bookmarks.csv"><button type="button">Export GQRX CSV</button></a>
-        <a href="/api/stations/export/dvbv5.conf" download="channels.conf"><button type="button">Export dvbv5 conf</button></a>
+        <button id="step-btn">Step Grassmannian Frame</button>
+        <button id="capture-iq-btn">Capture IQ Fixture</button>
+        <button id="webusb-btn">Connect WebUSB SDR</button>
       </div>
-      <table>
-        <thead>
-          <tr><th>Freq</th><th>Loc</th><th>Ch</th><th>Callsign</th><th>Name</th><th>Labels</th><th>Comments</th><th>History</th></tr>
-        </thead>
-        <tbody id="station-db-tbody"></tbody>
-      </table>
-    </section>
-    <section class="card full-width">
-      <h2>Interactive Terminal (/slash-commands)</h2>
-      <pre id="terminal-output">Type /help for available commands.</pre>
-      <div class="term-row">
-        <input id="terminal-input" type="text" placeholder="/help, /status, /tune 19 19.1, /scan-rds, /vol 50, /log debug" />
-        <button id="terminal-run-btn">Run</button>
+      <p id="webusb-status"></p>
+      <div id="sdr-device-box" style="display:none;margin-top:0.5rem;padding:0.5rem;background:#0f172a;border:1px solid #334155;border-radius:6px;">
+        <div style="font-size:0.85rem;font-weight:600;">SDR Device Info &amp; SDR Params</div>
+        <pre id="sdr-device-info" style="margin:0.35rem 0 0 0;"></pre>
       </div>
     </section>
+
+    <!-- Row 1 Right: wgpu Video Feed & Telemetry -->
     <section class="card">
       <h2>wgpu Video Feed &amp; Telemetry</h2>
       <div class="row" style="margin-bottom:0.4rem;">
@@ -119,11 +83,11 @@
       </div>
       <div class="row" style="margin-bottom:0.4rem;">
         <span id="lock-badges-wrap">
-          <span id="badge-signal-lock" style="padding:0.15rem 0.5rem;border-radius:4px;font-size:0.8rem;font-weight:600;background:#7f1d1d;margin-right:0.5rem;">Signal Lock: NO</span>
-          <span id="badge-video-lock" style="padding:0.15rem 0.5rem;border-radius:4px;font-size:0.8rem;font-weight:600;background:#7f1d1d;margin-right:0.75rem;">Video Lock: NO</span>
+          <span id="badge-signal-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.4rem;">Signal Lock: NO</span>
+          <span id="badge-video-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.6rem;">Video Lock: NO</span>
         </span>
-        <label style="display:inline;margin-right:1rem;"><input id="video-auto-chk" type="checkbox" /> Video Auto-Update</label>
-        <label style="display:inline;margin-right:1rem;">Interval (ms): <input id="video-interval-input" type="number" min="50" max="5000" step="50" value="250" /></label>
+        <label style="display:inline;margin-right:0.6rem;"><input id="video-auto-chk" type="checkbox" /> Video Auto-Update</label>
+        <label style="display:inline;margin-right:0.6rem;">Interval (ms): <input id="video-interval-input" type="number" min="1" max="5000" step="50" value="250" /></label>
         <label style="display:inline;">Display:
           <select id="video-display-select">
             <option value="video_feed" selected>Video Feed</option>
@@ -137,11 +101,74 @@
       <pre id="telemetry"></pre>
     </section>
 
+    <!-- Row 2 Left: RBDS / RDS Station Scanner -->
+    <section class="card">
+      <h2>RBDS / RDS Station Scanner</h2>
+      <pre id="rds-live-readout">RBDS/RDS: tune to FM or click Scan RDS</pre>
+      <div id="rds-scan-controls"></div>
+      <table>
+        <thead>
+          <tr><th>Freq</th><th>Sign</th><th>Name</th><th>Date</th><th>Current / Previous RDS Text</th></tr>
+        </thead>
+        <tbody id="rds-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Row 2 Right: Volume & Audio (just below wgpu Video Feed) -->
+    <section class="card">
+      <h2>Volume &amp; Audio (oxideav)</h2>
+      <label>Volume: <input id="vol-slider" type="range" min="0" max="1" step="0.01" value="0.75" /> <span id="vol-val">75%</span></label>
+      <button id="mute-btn">Mute / Unmute</button>
+      <p id="vol-readout"></p>
+    </section>
+
+    <!-- Row 3 Full-Width: Unified Channels, Scan & Station Database -->
+    <section class="card full-width">
+      <h2>Channels, Scan &amp; Station Database</h2>
+      <div class="row">
+        <label style="margin-top:0;">Region:
+          <select id="region-select">
+            <option value="USA" selected>USA</option>
+            <option value="Knoxville, TN">Knoxville, TN, USA</option>
+            <option value="EU">EU</option>
+            <option value="JP">JP</option>
+            <option value="CN">CN</option>
+          </select>
+        </label>
+        <label style="margin-top:0;">ZIP Code: <input id="zip-input" type="text" value="" placeholder="e.g. 37902" size="8" /></label>
+        <button id="region-scan-btn" type="button">Scan Region &amp; Check Locks</button>
+        <a href="/api/stations/export.csv" download="stations_chirp.csv"><button type="button">Export CHIRP CSV</button></a>
+        <a href="/api/stations/export/gqrx.csv" download="bookmarks.csv"><button type="button">Export GQRX CSV</button></a>
+        <a href="/api/stations/export/dvbv5.conf" download="channels.conf"><button type="button">Export dvbv5 conf</button></a>
+      </div>
+      <div class="row" id="mode-checkboxes">
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="atsc18_vsb" checked /> ATSC 1.0</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="atsc3_cofdm" checked /> ATSC 3.0</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="am_radio" checked /> AM</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="wx_radio" checked /> WX</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="fm_radio" checked /> FM</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="hd_radio_fm" checked /> HD Radio</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="dvb_t" /> DVB-T</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="dvb_t2" /> DVB-T2</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="dab_plus" /> DAB+</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="isdb_t" /> ISDB-T</label>
+        <label class="mode-pill"><input type="checkbox" class="scan-mode-chk" value="dtmb" /> DTMB</label>
+      </div>
+      <div id="ch-scan-controls"></div>
+      <table>
+        <thead>
+          <tr><th>Ch</th><th>Freq</th><th>Callsign</th><th>Name</th><th>Mode</th><th>SNR</th><th>Signal Lock</th><th>Labels</th><th>Action</th></tr>
+        </thead>
+        <tbody id="station-db-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Full-Width: Spectral Analyzer -->
     <section class="card full-width">
       <h2>Spectral Analyzer (Audio Waveform, Frequency Spectrum, Spectrogram)</h2>
       <div class="row" style="margin-bottom:0.5rem;">
         <label style="display:inline;margin-right:1rem;"><input id="spec-auto-chk" type="checkbox" /> Spectral Auto-Update</label>
-        <label style="display:inline;margin-right:1rem;">Interval (ms): <input id="spec-interval-input" type="number" min="50" max="5000" step="50" value="250" /></label>
+        <label style="display:inline;margin-right:1rem;">Interval (ms): <input id="spec-interval-input" type="number" min="1" max="5000" step="50" value="250" /></label>
         <label style="display:inline;">Spectrogram Mode:
           <select id="spec-mode-select">
             <option value="waterfall" selected>Spectrogram (Waterfall)</option>
@@ -165,6 +192,17 @@
       </div>
     </section>
 
+    <!-- Full-Width: Interactive Terminal -->
+    <section class="card full-width">
+      <h2>Interactive Terminal (/slash-commands)</h2>
+      <pre id="terminal-output">Type /help for available commands.</pre>
+      <div class="term-row">
+        <input id="terminal-input" type="text" placeholder="/help, /status, /tune 19 19.1, /scan-rds, /vol 50, /log debug" />
+        <button id="terminal-run-btn">Run</button>
+      </div>
+    </section>
+
+    <!-- Full-Width: Live Log Viewer -->
     <section class="card full-width">
       <h2>Live Log Viewer</h2>
       <label>Filter Level:

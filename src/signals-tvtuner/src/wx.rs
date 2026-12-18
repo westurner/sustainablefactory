@@ -132,17 +132,11 @@ pub fn decode_wx_frame(iq: &[[f32; 2]], fs_hz: f32, params: &WxParams, gain: f32
         (sum_sq / (pcm.len() as f32)).sqrt()
     };
     let alert_tone_1050hz = params.same_alert_enabled && detect_wx_1050hz_tone(&pcm, fs_hz);
-    let same_alert = if alert_tone_1050hz {
-        parse_same_header("ZCZC-WXR-RWT-012345+0015-3521700-KWO35/NWS-")
-    } else {
-        None
-    };
-
     WxMetadata {
         wx_channel: params.wx_channel,
         freq_hz: wx_channel_freq_hz(params.wx_channel),
         alert_tone_1050hz,
-        same_alert,
+        same_alert: None,
         audio_rms,
     }
 }
