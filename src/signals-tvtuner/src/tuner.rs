@@ -393,6 +393,7 @@ pub struct TvTunerEngine {
     pub state: TunerState,
     fec: AtscFecPipeline,
     single_stick: SingleStickAliasedDecoder,
+    ts_scratch: Vec<u8>,
 }
 
 impl Default for TvTunerEngine {
@@ -418,6 +419,7 @@ impl TvTunerEngine {
             },
             fec: AtscFecPipeline::new(),
             single_stick: SingleStickAliasedDecoder::new(R820T2SingleStickConfig::default()),
+            ts_scratch: Vec::with_capacity(188),
         }
     }
 
@@ -607,8 +609,8 @@ impl TvTunerEngine {
         if self.state.params.capture_mode == CaptureMode::SingleStickAliased {
             let (_tx, rx) = synth_atsc_channel(1_024, 0.35, 0.20);
             let iq: Vec<[f32; 2]> = rx.iter().map(|v| [v[0], v[1]]).collect();
-            let mut ts_out = Vec::with_capacity(188);
-            let res = self.single_stick.decode_segment(&iq, &mut ts_out);
+            self.ts_scratch.clear();
+            let res = self.single_stick.decode_segment(&iq, &mut self.ts_scratch);
             if res.ts_sync_ok {
                 self.state.telemetry.ts_packets_emitted += 1;
             }
@@ -640,9 +642,9 @@ impl TvTunerEngine {
         let zm: Vec<[f64; 2]> = rx[..256].iter().map(|v| [v[2] as f64, v[3] as f64]).collect();
         let asym = qci_causal_asymmetry(&zp, &zm, 12);
 
-        let mut ts_out = Vec::with_capacity(188);
+        self.ts_scratch.clear();
         let dibits = [0u32; 828];
-        if self.fec.process_segment(&dibits, &mut ts_out).is_ok() {
+        if self.fec.process_segment(&dibits, &mut self.ts_scratch).is_ok() {
             self.state.telemetry.ts_packets_emitted += 1;
         }
 

@@ -69,12 +69,13 @@ pub fn alias_fold_2x_adjoint(folded: &[[f32; 2]]) -> Vec<[f32; 2]> {
     out
 }
 
-/// Compute the frequency-domain Sato `P_{H+}` analytic quadrature component `H{z}(t)`.
-pub fn hilbert_sato_hplus(iq: &[[f32; 2]]) -> Vec<[f32; 2]> {
+/// Compute the frequency-domain Sato `P_{H+}` analytic quadrature component `H{z}(t)` into `buf`.
+pub fn hilbert_sato_hplus_into(iq: &[[f32; 2]], buf: &mut Vec<[f32; 2]>) {
     let n = iq.len().next_power_of_two().max(2);
-    let mut buf = vec![[0.0f32; 2]; n];
+    buf.clear();
+    buf.resize(n, [0.0f32; 2]);
     buf[..iq.len()].copy_from_slice(iq);
-    fft_radix2(&mut buf, false);
+    fft_radix2(buf, false);
     for (k, bin) in buf.iter_mut().enumerate() {
         if k == 0 || 2 * k == n {
             // keep 1x
@@ -85,24 +86,42 @@ pub fn hilbert_sato_hplus(iq: &[[f32; 2]]) -> Vec<[f32; 2]> {
             *bin = [0.0, 0.0];
         }
     }
-    fft_radix2(&mut buf, true);
+    fft_radix2(buf, true);
     buf.truncate(iq.len());
+}
+
+/// Compute the frequency-domain Sato `P_{H+}` analytic quadrature component `H{z}(t)`.
+pub fn hilbert_sato_hplus(iq: &[[f32; 2]]) -> Vec<[f32; 2]> {
+    let mut buf = Vec::new();
+    hilbert_sato_hplus_into(iq, &mut buf);
     buf
+}
+
+/// 4D Single-Stick Aliased Lift into preallocated `out` and `analytic` scratch buffers.
+pub fn lift_single_stick_4d_into(
+    iq: &[[f32; 2]],
+    lag: usize,
+    analytic: &mut Vec<[f32; 2]>,
+    out: &mut Vec<[f32; 4]>,
+) {
+    hilbert_sato_hplus_into(iq, analytic);
+    out.clear();
+    out.reserve(iq.len());
+    for t in 0..iq.len() {
+        let z = iq[t];
+        let h = analytic[t];
+        let z_lag = if t >= lag { iq[t - lag] } else { [0.0, 0.0] };
+        out.push([z[0], -z[1], h[1], z_lag[0]]);
+    }
 }
 
 /// 4D Single-Stick Aliased Lift: `v(t) = [Re(z), Re(z*), Im(H{z}), Re(z(t - Δ))]`
 /// capturing `[z(t), z*(t), H{z}(t), z(t - Δ)]` structure for `Gr_C(2,4)` unmixing.
 pub fn lift_single_stick_4d(iq: &[[f32; 2]], lag: usize) -> Vec<[f32; 4]> {
-    let analytic = hilbert_sato_hplus(iq);
-    (0..iq.len())
-        .map(|t| {
-            let z = iq[t];
-            let h = analytic[t];
-            let z_lag = if t >= lag { iq[t - lag] } else { [0.0, 0.0] };
-            // 4-component real/imag embedding preserving conjugate & Hilbert channels
-            [z[0], -z[1], h[1], z_lag[0]]
-        })
-        .collect()
+    let mut analytic = Vec::new();
+    let mut out = Vec::new();
+    lift_single_stick_4d_into(iq, lag, &mut analytic, &mut out);
+    out
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -119,6 +138,10 @@ pub struct SingleStickAliasedDecoder {
     pub config: R820T2SingleStickConfig,
     fec: AtscFecPipeline,
     projector: [[f32; 4]; 4],
+    scratch_analytic: Vec<[f32; 2]>,
+    scratch_lifted: Vec<[f32; 4]>,
+    scratch_zp: Vec<[f64; 2]>,
+    scratch_zm: Vec<[f64; 2]>,
 }
 
 impl Default for SingleStickAliasedDecoder {
@@ -136,6 +159,10 @@ impl SingleStickAliasedDecoder {
             config,
             fec: AtscFecPipeline::new(),
             projector,
+            scratch_analytic: Vec::with_capacity(1024),
+            scratch_lifted: Vec::with_capacity(1024),
+            scratch_zp: Vec::with_capacity(828),
+            scratch_zm: Vec::with_capacity(828),
         }
     }
 
@@ -149,7 +176,13 @@ impl SingleStickAliasedDecoder {
         iq: &[[f32; 2]],
         ts_out: &mut Vec<u8>,
     ) -> SingleStickSegmentResult {
-        let lifted = lift_single_stick_4d(iq, self.config.alias_lag_syms);
+        lift_single_stick_4d_into(
+            iq,
+            self.config.alias_lag_syms,
+            &mut self.scratch_analytic,
+            &mut self.scratch_lifted,
+        );
+        let lifted = &self.scratch_lifted;
         let n_seg = 828usize;
 
         let p = if lifted.len() >= 2 {
@@ -170,17 +203,17 @@ impl SingleStickAliasedDecoder {
         let ra = klein_quadric_residual(q);
         let q4_residual_after = (ra[0] * ra[0] + ra[1] * ra[1]).sqrt();
 
-        let zp: Vec<[f64; 2]> = lifted
-            .iter()
-            .take(n_seg)
-            .map(|v| [v[0] as f64, v[1] as f64])
-            .collect();
-        let zm: Vec<[f64; 2]> = lifted
-            .iter()
-            .take(n_seg)
-            .map(|v| [v[2] as f64, v[3] as f64])
-            .collect();
-        let qci_asymmetry = qci_causal_asymmetry(&zp, &zm, self.config.alias_lag_syms.max(1));
+        self.scratch_zp.clear();
+        self.scratch_zm.clear();
+        for v in lifted.iter().take(n_seg) {
+            self.scratch_zp.push([v[0] as f64, v[1] as f64]);
+            self.scratch_zm.push([v[2] as f64, v[3] as f64]);
+        }
+        let qci_asymmetry = qci_causal_asymmetry(
+            &self.scratch_zp,
+            &self.scratch_zm,
+            self.config.alias_lag_syms.max(1),
+        );
 
         let mut wgsl_dibits = [0u32; 828];
         let mut erasures_flagged = 0usize;

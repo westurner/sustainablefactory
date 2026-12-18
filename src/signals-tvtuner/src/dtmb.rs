@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use signals_numerical_adapter::atsc::stitch::fft_radix2;
 
 pub const DTMB_SYMBOL_RATE_HZ: f32 = 7_560_000.0;
 pub const DTMB_DFT_LEN: usize = 3780;
@@ -81,25 +82,47 @@ pub fn generate_dtmb_pn_sequence(len: usize) -> Vec<f32> {
         .collect()
 }
 
-/// Matched-filter correlation detector for the DTMB TDS-OFDM PN guard header.
+/// Matched-filter correlation detector for the DTMB TDS-OFDM PN guard header
+/// using O(N) sliding-window energy and O(N log N) FFT cross-correlation.
 pub fn detect_dtmb_pn_header(iq: &[[f32; 2]], pn: &[f32]) -> (Option<usize>, f32) {
     if iq.len() < pn.len() || pn.is_empty() {
         return (None, 0.0);
     }
+    let m = iq.len();
+    let l = pn.len();
     let pn_energy: f32 = pn.iter().map(|&x| x * x).sum();
+    if pn_energy <= 1e-12 {
+        return (None, 0.0);
+    }
+
+    let n_fft = (m + l).next_power_of_two();
+    let mut a = vec![[0.0f32; 2]; n_fft];
+    let mut b = vec![[0.0f32; 2]; n_fft];
+    a[..m].copy_from_slice(iq);
+    for (k, &p) in pn.iter().enumerate() {
+        b[k] = [p, 0.0];
+    }
+    fft_radix2(&mut a, false);
+    fft_radix2(&mut b, false);
+    for k in 0..n_fft {
+        let [ar, ai] = a[k];
+        let [br, bi] = b[k];
+        // A * conj(B)
+        a[k] = [ar * br + ai * bi, ai * br - ar * bi];
+    }
+    fft_radix2(&mut a, true);
+
+    let mut sig_e: f32 = iq[..l].iter().map(|&[i, q]| i * i + q * q).sum();
     let mut best_idx = 0usize;
     let mut best_rho = 0.0f32;
 
-    for start in 0..=(iq.len() - pn.len()) {
-        let mut c_re = 0.0f32;
-        let mut c_im = 0.0f32;
-        let mut sig_e = 0.0f32;
-        for (k, &p) in pn.iter().enumerate() {
-            let [i, q] = iq[start + k];
-            c_re += i * p;
-            c_im += q * p;
-            sig_e += i * i + q * q;
+    for start in 0..=(m - l) {
+        if start > 0 {
+            let [pi, pq] = iq[start - 1];
+            let [ni, nq] = iq[start + l - 1];
+            sig_e = (sig_e + (ni * ni + nq * nq) - (pi * pi + pq * pq)).max(0.0);
         }
+        let [c_re, c_im] = a[start];
         let rho = (c_re * c_re + c_im * c_im).sqrt() / ((pn_energy * sig_e).sqrt() + 1e-9);
         if rho > best_rho {
             best_rho = rho;
