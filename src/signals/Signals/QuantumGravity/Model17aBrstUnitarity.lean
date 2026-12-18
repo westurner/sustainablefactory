@@ -32,25 +32,43 @@ namespace Signals.QuantumGravity.Model17aBrstUnitarity
 open Complex
 open scoped InnerProductSpace
 
+blueprint_comment /--
+\subsection{Model 17a, Step 17a.3: Kugo--Ojima BRST Cohomology, S-Matrix Optical Unitarity, and Operator Dirac Closure}
+We formalize the quantum unitarity pillar of covariant Model~17a: nilpotent BRST cohomology
+on both definite and indefinite-metric (Krein) spaces, exact single- and multi-channel optical
+theorems $2\operatorname{Im}(T_{\alpha\alpha}) = \sum_\beta |T_{\beta\alpha}|^2 \ge 0$ contrasting
+against Stelle's negative-residue ghost pole, and anomaly-free operator Dirac closure on $\ker D_S$.
+-/
+
 /-! ## 1. Nilpotent BRST Cohomology & Gauge-Invariant Physical Norms -/
 
 /-- Symmetric nilpotent BRST charge on a complex inner-product state space `V`
 (modeling Kugo–Ojima BRST cohomology `ker Q / im Q`). -/
-@[blueprint "def:quantumgravity-model17abrstunitarity-brstcharge" (title := "quantumgravity-model17abrstunitarity: BrstCharge")]
+@[blueprint "def:quantumgravity-model17abrstunitarity-brstcharge"
+  (title := "Symmetric nilpotent BRST charge (Q^2 = 0)")
+  (statement := /-- A linear operator $Q : V \to_{\mathbb{C}} V$ on a complex inner-product space $V$
+    satisfying nilpotency $Q(Q v) = 0$ and symmetry $\langle Q u, v \rangle = \langle u, Q v \rangle$. -/)]
 structure BrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] where
   Q : V →ₗ[ℂ] V
   nilpotent : ∀ v : V, Q (Q v) = 0
   symmetric : ∀ u v : V, ⟪Q u, v⟫_ℂ = ⟪u, Q v⟫_ℂ
 
 /-- Every BRST-exact state `Q χ` is orthogonal to every BRST-closed state `ψ ∈ ker Q`. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-brst-closed-orth-exact" (title := "quantumgravity-model17abrstunitarity: brst_closed_orth_exact")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-closed-orth-exact"
+  (title := "BRST-closed states are orthogonal to BRST-exact states")
+  (statement := /-- For any symmetric nilpotent BRST charge $Q$ and any $\psi \in \ker Q$, $\chi \in V$,
+    $\langle \psi, Q \chi \rangle = 0$. -/)
+  (proof := /-- Move $Q$ to the left slot by symmetry and apply $Q\psi = 0$. -/)]
 theorem brst_closed_orth_exact {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
     ⟪ψ, B.Q χ⟫_ℂ = 0 := by
   rw [← B.symmetric ψ χ, hClosed, inner_zero_left]
 
 /-- Every BRST-exact state `Q χ` is null under the symmetric inner product (`⟪Q χ, Q χ⟫ = 0`). -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-brst-exact-null" (title := "quantumgravity-model17abrstunitarity: brst_exact_null")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-exact-null"
+  (title := "BRST-exact states have zero norm")
+  (statement := /-- For every $\chi \in V$, $\langle Q\chi, Q\chi \rangle = 0$. -/)
+  (proof := /-- Move $Q$ to the right slot by symmetry and apply $Q^2\chi = 0$. -/)]
 theorem brst_exact_null {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) (χ : V) :
     ⟪B.Q χ, B.Q χ⟫_ℂ = 0 := by
@@ -59,7 +77,13 @@ theorem brst_exact_null {V : Type*} [NormedAddCommGroup V] [InnerProductSpace �
 /-- **BRST Gauge Invariance of Physical Inner Products (`Model 17a`):**
 Adding any BRST-exact spurious state `Q χ` to a BRST-closed physical state `ψ ∈ ker Q`
 leaves its inner product invariant (`⟪ψ + Q χ, ψ + Q χ⟫ = ⟪ψ, ψ⟫`). -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-brst-physical-inner-gauge-invariant" (title := "quantumgravity-model17abrstunitarity: brst_physical_inner_gauge_invariant")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-brst-physical-inner-gauge-invariant"
+  (title := "BRST gauge invariance of physical inner products (Model 17a)")
+  (statement := /-- For any $\psi \in \ker Q$ and $\chi \in V$,
+    $\langle \psi + Q\chi, \psi + Q\chi \rangle = \langle \psi, \psi \rangle$. -/)
+  (proof := /-- Expand by sesquilinearity and cancel cross and exact terms using
+    \cref{the:quantumgravity-model17abrstunitarity-brst-closed-orth-exact} and
+    \cref{the:quantumgravity-model17abrstunitarity-brst-exact-null}. -/)]
 theorem brst_physical_inner_gauge_invariant
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : BrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
@@ -76,7 +100,10 @@ theorem brst_physical_inner_gauge_invariant
 On a state space with indefinite metric operator `η` (modeling Minkowski/ghost-pair
 indefinite inner product `⟪u, η v⟫_ℂ`), a nilpotent `η`-symmetric BRST charge `Q`
 supports **nonzero** null BRST-exact states `Q χ ≠ 0` with `⟪Q χ, η (Q χ)⟫_ℂ = 0`. -/
-@[blueprint "def:quantumgravity-model17abrstunitarity-kreinbrstcharge" (title := "quantumgravity-model17abrstunitarity: KreinBrstCharge")]
+@[blueprint "def:quantumgravity-model17abrstunitarity-kreinbrstcharge"
+  (title := "Kugo-Ojima indefinite-metric (Krein) BRST charge")
+  (statement := /-- A pair $(Q, \eta)$ of linear operators on $V$ satisfying nilpotency
+    $Q^2 = 0$ and Krein symmetry $\langle Q u, \eta v \rangle = \langle u, \eta(Q v) \rangle$. -/)]
 structure KreinBrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] where
   Q : V →ₗ[ℂ] V
   η : V →ₗ[ℂ] V
@@ -86,7 +113,12 @@ structure KreinBrstCharge (V : Type*) [NormedAddCommGroup V] [InnerProductSpace 
 /-- **Kugo–Ojima Indefinite-Metric BRST Gauge Invariance (`Model 17a`):**
 In the Krein inner product `⟪·, η ·⟫_ℂ`, shifting any BRST-closed state `ψ ∈ ker Q` by a
 (possibly nonzero!) BRST-exact state `Q χ` preserves `⟪ψ + Q χ, η (ψ + Q χ)⟫_ℂ = ⟪ψ, η ψ⟫_ℂ`. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-inner-gauge-invariant" (title := "quantumgravity-model17abrstunitarity: krein_brst_physical_inner_gauge_invariant")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-inner-gauge-invariant"
+  (title := "Kugo-Ojima Krein-metric BRST gauge invariance (Model 17a)")
+  (statement := /-- For any $\psi \in \ker Q$ and $\chi \in V$ in a Krein BRST space $(Q, \eta)$,
+    $\langle \psi + Q\chi, \eta(\psi + Q\chi) \rangle = \langle \psi, \eta\psi \rangle$. -/)
+  (proof := /-- Expand by linearity of $\eta$ and sesquilinearity, then eliminate cross and
+    exact terms via Krein symmetry and $Q^2 = 0$. -/)]
 theorem krein_brst_physical_inner_gauge_invariant
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : KreinBrstCharge V) {ψ χ : V} (hClosed : B.Q ψ = 0) :
@@ -105,7 +137,11 @@ theorem krein_brst_physical_inner_gauge_invariant
 
 /-- **Single-Channel Optical Theorem:** If `S = 1 + i T` is unitary (`‖S‖² = 1`),
 then `2 Im(T) = ‖T‖² ≥ 0` identically, forbidding negative-residue ghost cuts. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-single-channel" (title := "quantumgravity-model17abrstunitarity: optical_theorem_single_channel")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-single-channel"
+  (title := "Single-channel S-matrix optical theorem 2 Im(T) = |T|^2 >= 0")
+  (statement := /-- If $S = 1 + i T \in \mathbb{C}$ satisfies $|S|^2 = 1$, then
+    $2\operatorname{Im}(T) = |T|^2$ and $\operatorname{Im}(T) \ge 0$. -/)
+  (proof := /-- Expand $|1 + iT|^2 = 1 - 2\operatorname{Im}(T) + |T|^2 = 1$ and use $|T|^2 \ge 0$. -/)]
 theorem optical_theorem_single_channel {T : ℂ}
     (hUnit : Complex.normSq ((1 : ℂ) + Complex.I * T) = 1) :
     2 * T.im = Complex.normSq T ∧ 0 ≤ T.im := by
@@ -120,7 +156,12 @@ theorem optical_theorem_single_channel {T : ℂ}
 /-- **Multi-Channel Matrix Optical Theorem (`S† S = I`):**
 For any `n × n` unitary matrix `S = 1 + i T` satisfying `Sᴴ * S = 1`, every diagonal
 forward amplitude `T α α` obeys `2 Im(T α α) = ∑ β, ‖T β α‖² ≥ 0`. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-multi-channel" (title := "quantumgravity-model17abrstunitarity: optical_theorem_multi_channel")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-optical-theorem-multi-channel"
+  (title := "Multi-channel matrix optical theorem 2 Im(T_{aa}) = sum_b |T_{ba}|^2 >= 0")
+  (statement := /-- For any $n \times n$ complex matrix $T$ with $S = I + i T$ unitary
+    ($S^\dagger S = I$), every diagonal forward amplitude obeys
+    $2\operatorname{Im}(T_{\alpha\alpha}) = \sum_{\beta} |T_{\beta\alpha}|^2 \ge 0$. -/)
+  (proof := /-- Take the real part of the $(\alpha, \alpha)$ entry of $(I + iT)^\dagger(I + iT) = I$. -/)]
 theorem optical_theorem_multi_channel {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
     (hUnit : ((1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • T).conjTranspose *
       ((1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • T) = 1)
@@ -161,7 +202,11 @@ theorem optical_theorem_multi_channel {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
 
 /-- When the quantum anomaly operator `A` vanishes (`A = 0`), the Dirac commutator
 `commH = D_S + A` preserves the physical constraint subspace `ker D_S`. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-operator-dirac-closure-on-constraint-surface" (title := "quantumgravity-model17abrstunitarity: operator_dirac_closure_on_constraint_surface")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-operator-dirac-closure-on-constraint-surface"
+  (title := "Anomaly-free operator Dirac closure on ker(D_S)")
+  (statement := /-- If $[H(N_1), H(N_2)] = D_S + A$ with $A = 0$, then every physical state
+    $\psi \in \ker D_S$ satisfies $[H(N_1), H(N_2)]\psi = 0$. -/)
+  (proof := /-- Substitute $A = 0$ and $D_S \psi = 0$. -/)]
 theorem operator_dirac_closure_on_constraint_surface
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     (commH D_S A : V →ₗ[ℂ] V)
@@ -178,7 +223,14 @@ Partial-fraction splitting yields a negative residue `-1` on the massive spin-2 
 `1 / (q² - m_gh²)`, which violates the optical-theorem positivity condition `0 ≤ res`
 unless removed by a non-analytic fakeon/Krein projection; `Model 17a`'s entire
 `exp(γ z)` dressing avoids the `m_gh²` pole altogether. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-stelle-ghost-negative-residue-vs-graviton" (title := "quantumgravity-model17abrstunitarity: stelle_ghost_negative_residue_vs_graviton")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-stelle-ghost-negative-residue-vs-graviton"
+  (title := "Stelle negative-residue ghost contrast vs. Model 17a optical positivity")
+  (statement := /-- For $q^2 \ne 0$, $m_{\mathrm{gh}}^2 \ne 0$, and $q^2 \ne m_{\mathrm{gh}}^2$,
+    $\frac{1}{q^2(q^2 - m_{\mathrm{gh}}^2)} = \frac{1}{m_{\mathrm{gh}}^2}\left(\frac{1}{q^2 - m_{\mathrm{gh}}^2} - \frac{1}{q^2}\right)$
+    exposes opposite-sign residues ($-1 < 0$), whereas every unitary amplitude $S = 1 + iT$
+    satisfies $\operatorname{Im}(T) \ge 0$. -/)
+  (proof := /-- Combine exact partial fractions with
+    \cref{the:quantumgravity-model17abrstunitarity-optical-theorem-single-channel}. -/)]
 theorem stelle_ghost_negative_residue_vs_graviton
     {q2 mGh2 : ℝ} (hq : q2 ≠ 0) (hm : mGh2 ≠ 0) (hqm : q2 ≠ mGh2) :
     1 / (q2 * (q2 - mGh2)) =
@@ -194,7 +246,12 @@ theorem stelle_ghost_negative_residue_vs_graviton
 When the Krein metric `η` acts as the identity (`η ψ = ψ`) on a BRST-closed transverse-traceless
 representative `ψ ∈ ker Q`, the gauge-invariant Krein physical inner product equals `‖ψ‖² ≥ 0`
 identically across the entire BRST cohomology equivalence class `ψ + Q χ`. -/
-@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-positivity" (title := "quantumgravity-model17abrstunitarity: krein_brst_physical_positivity")]
+@[blueprint "the:quantumgravity-model17abrstunitarity-krein-brst-physical-positivity"
+  (title := "Positive-definite physical Krein-BRST quotient norm on transverse states")
+  (statement := /-- If $\psi \in \ker Q$ satisfies $\eta\psi = \psi$, then for every $\chi \in V$,
+    $\operatorname{Re}\langle \psi + Q\chi, \eta(\psi + Q\chi) \rangle = \|\psi\|^2 \ge 0$. -/)
+  (proof := /-- Apply \cref{the:quantumgravity-model17abrstunitarity-krein-brst-physical-inner-gauge-invariant}
+    and $\eta\psi = \psi$. -/)]
 theorem krein_brst_physical_positivity
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     (B : KreinBrstCharge V) {ψ χ : V}

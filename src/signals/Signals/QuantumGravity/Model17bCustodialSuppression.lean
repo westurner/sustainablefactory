@@ -31,12 +31,26 @@ namespace Signals.QuantumGravity.Model17bCustodialSuppression
 
 open Signals.QuantumGravity.TwistorAnomalySplit
 
+blueprint_comment /--
+\subsection{Model 17b, Step 17b.2: Macroscopic Custodial Suppression Mechanisms and Weak-QED No-Go}
+Given the Collins radiative percolation barrier $\Delta c_{\mathrm{rad}} = \alpha/\pi > 10^{11}\,\delta c_{\mathrm{GW170817}}$,
+we analyze three custodial pathways for preferred-frame Model~17b: (1)~softly broken SUSY with
+$r = m_{\mathrm{SUSY}}/M_P \le 10^{-6}$; (2)~emergent Lorentz RG running over $N = 51.5$ e-folds, proving
+a sharp dichotomy between weak QED/2-loop SM failure ($\gamma_1 + \gamma_2 \le 2.4 \times 10^{-3}$) and
+strong-coupling sufficiency ($\gamma_1 + \gamma_2 \ge 0.55$); and (3)~universal acoustic-metric coupling.
+-/
+
 /-! ## 1. Mechanism 1: Softly Broken SUSY Quadratic Suppression `ε_cust = r²` -/
 
 /-- **Sufficient SUSY Custodial Scale (`Model 17b`):**
 For any `0 ≤ r = m_SUSY / M_P ≤ 10⁻⁶`, quadratic custodial suppression `ε_cust = r²`
 strictly satisfies GW170817 (`r² · (α / π) ≤ 3 × 10⁻¹⁵`). -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-susy-custodial-satisfies-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_susy_custodial_satisfies_gw170817")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-susy-custodial-satisfies-gw170817"
+  (title := "Softly broken SUSY custodial sufficiency (r <= 1e-6 satisfies GW170817)")
+  (statement := /-- For any $0 \le r = m_{\mathrm{SUSY}} / M_P \le 10^{-6}$, quadratic custodial
+    suppression satisfies $r^2 \cdot \Delta c_{\mathrm{rad}} \le \delta c_{\mathrm{GW170817}}$. -/)
+  (proof := /-- Use $\pi > 3.14$ to bound $\frac{1}{137\pi} \le 2.33 \times 10^{-3}$ and
+    multiply by $r^2 \le 10^{-12}$. -/)]
 theorem model17b_susy_custodial_satisfies_gw170817
     {r : ℝ} (hr0 : 0 ≤ r) (hr_le : r ≤ 1e-6) :
     (r ^ 2) * collinsPercolationShift ≤ gw170817SpeedBound := by
@@ -55,14 +69,22 @@ theorem model17b_susy_custodial_satisfies_gw170817
 /-! ## 2. Mechanism 2: Emergent Lorentz RG Running vs. Weak QED Failure -/
 
 /-- RG-suppressed radiative percolation after `nEfolds` of running with anomalous dimension `γ`. -/
-@[blueprint "def:quantumgravity-model17bcustodialsuppression-rgsuppressedpercolation" (title := "quantumgravity-model17bcustodialsuppression: rgSuppressedPercolation")]
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-rgsuppressedpercolation"
+  (title := "1-loop RG-suppressed radiative percolation")
+  (statement := /-- Define the 1-loop RG-evolved radiative percolation shift
+    $\Delta c_{\mathrm{RG}}(\gamma, N) := \Delta c_{\mathrm{rad}} \cdot \exp(-\gamma N)$. -/)]
 noncomputable def rgSuppressedPercolation (γ nEfolds : ℝ) : ℝ :=
   collinsPercolationShift * Real.exp (-(γ * nEfolds))
 
 /-- **Strong-Coupling Emergent Lorentz Sufficiency (`γ ≥ 0.55`, `N = 51.5` e-folds):**
 If `γ ≥ 0.55` across `51.5` e-folds (`ln(M_P / m_e)`), then `γ · 51.5 ≥ 28.325 > 28`
 and `exp(-28) < 10⁻¹²`, suppressing `α / π` strictly below `3 × 10⁻¹⁵`. -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-strong-rg-emergent-lorentz-satisfies-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_strong_rg_emergent_lorentz_satisfies_gw170817")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-strong-rg-emergent-lorentz-satisfies-gw170817"
+  (title := "Strong-coupling emergent Lorentz RG sufficiency (gamma >= 0.55 over 51.5 e-folds)")
+  (statement := /-- If $\gamma \ge 0.55$ across $N = 51.5$ e-folds ($\ln(M_P/m_e)$), then
+    $\Delta c_{\mathrm{RG}}(\gamma, 51.5) \le \delta c_{\mathrm{GW170817}}$. -/)
+  (proof := /-- Since $\gamma \cdot 51.5 \ge 28$ and $e^{28} > 2.718^{28} > 10^{12}$, we obtain
+    $\exp(-\gamma \cdot 51.5) \le 10^{-12}$ and $\frac{1}{137\pi} \cdot 10^{-12} \le 3 \times 10^{-15}$. -/)]
 theorem model17b_strong_rg_emergent_lorentz_satisfies_gw170817
     {γ : ℝ} (hγ : 0.55 ≤ γ) :
     rgSuppressedPercolation γ 51.5 ≤ gw170817SpeedBound := by
@@ -95,7 +117,12 @@ theorem model17b_strong_rg_emergent_lorentz_satisfies_gw170817
 /-- **No-Go for Weak QED Running (`γ ≤ 2.4 × 10⁻³`, `N = 51.5` e-folds):**
 Weak logarithmic running (`γ · 51.5 < 0.13`) leaves `exp(-γ · 51.5) > 0.87`, so
 percolation still exceeds GW170817 by more than `10¹¹×`. -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-weak-qed-rg-violates-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_weak_qed_rg_violates_gw170817")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-weak-qed-rg-violates-gw170817"
+  (title := "No-go for weak QED RG running (gamma <= 2.4e-3 violates GW170817 by > 10^11x)")
+  (statement := /-- For any $\gamma \le 2.4 \times 10^{-3}$ over $N = 51.5$ e-folds,
+    $10^{11}\,\delta c_{\mathrm{GW170817}} < \Delta c_{\mathrm{RG}}(\gamma, 51.5)$. -/)
+  (proof := /-- Apply $1 - \gamma \cdot 51.5 \le \exp(-\gamma \cdot 51.5)$ to bound the damping
+    factor from below by $0.87$ and combine with $\frac{1}{137\pi} > 2.31 \times 10^{-3}$. -/)]
 theorem model17b_weak_qed_rg_violates_gw170817
     {γ : ℝ} (hγ : γ ≤ 2.4e-3) :
     (1e11 : ℝ) * gw170817SpeedBound < rgSuppressedPercolation γ 51.5 := by
@@ -113,13 +140,20 @@ theorem model17b_weak_qed_rg_violates_gw170817
 /-! ## 3. Mechanism 3: Universal Acoustic-Metric Coupling (Zero Tree-Level Birefringence) -/
 
 /-- Relative species-speed birefringence `|c_i - c_j| / c₀` between two matter/gauge sectors. -/
-@[blueprint "def:quantumgravity-model17bcustodialsuppression-speciesbirefringence" (title := "quantumgravity-model17bcustodialsuppression: speciesBirefringence")]
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-speciesbirefringence"
+  (title := "Relative species-speed birefringence |c_i - c_j| / c_0")
+  (statement := /-- Define the relative tree-level species birefringence
+    $\delta_{\mathrm{biref}}(c_0; c_i, c_j) := \frac{|c_i - c_j|}{c_0}$. -/)]
 noncomputable def speciesBirefringence (c0 ci cj : ℝ) : ℝ :=
   |ci - cj| / c0
 
 /-- **Universal Acoustic Metric Protection:** If all sectors couple to the same emergent
 acoustic speed `c_i = c_j = c₀`, tree-level species birefringence vanishes identically. -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-universal-acoustic-coupling-zero-birefringence" (title := "quantumgravity-model17bcustodialsuppression: universal_acoustic_coupling_zero_birefringence")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-universal-acoustic-coupling-zero-birefringence"
+  (title := "Universal acoustic-metric coupling yields zero tree-level birefringence")
+  (statement := /-- For any common acoustic speed $c_0 \in \mathbb{R}$,
+    $\delta_{\mathrm{biref}}(c_0; c_0, c_0) = 0$. -/)
+  (proof := /-- Simplify $|c_0 - c_0| / c_0 = 0$. -/)]
 theorem universal_acoustic_coupling_zero_birefringence (c0 : ℝ) :
     speciesBirefringence c0 c0 c0 = 0 := by
   unfold speciesBirefringence
@@ -129,14 +163,22 @@ theorem universal_acoustic_coupling_zero_birefringence (c0 : ℝ) :
 
 /-- Two-loop RG-evolved radiative percolation after `nEfolds` with 1-loop anomalous
 dimension `γ₁` and 2-loop SM Yukawa/gauge mixing correction `γ₂`. -/
-@[blueprint "def:quantumgravity-model17bcustodialsuppression-twolooprgpercolation" (title := "quantumgravity-model17bcustodialsuppression: twoLoopRgPercolation")]
+@[blueprint "def:quantumgravity-model17bcustodialsuppression-twolooprgpercolation"
+  (title := "2-loop SM Yukawa/gauge RG-evolved radiative percolation")
+  (statement := /-- Define the 2-loop RG-evolved radiative percolation shift
+    $\Delta c_{\mathrm{RG}}^{(2)}(\gamma_1, \gamma_2, N) := \Delta c_{\mathrm{rad}} \cdot \exp(-(\gamma_1 + \gamma_2) N)$. -/)]
 noncomputable def twoLoopRgPercolation (γ₁ γ₂ nEfolds : ℝ) : ℝ :=
   collinsPercolationShift * Real.exp (-((γ₁ + γ₂) * nEfolds))
 
 /-- **2-Loop Perturbative QED/SM Failure (`QG-ENG-9a`):**
 Even with 2-loop Standard Model mixing `γ₂ ≤ 10⁻⁴` augmenting weak QED running `γ₁ ≤ 2.3 × 10⁻³`,
 the combined exponent `(γ₁ + γ₂) ≤ 2.4 × 10⁻³` still violates GW170817 by `> 10¹¹×`. -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-weak-qed-violates-gw170817" (title := "quantumgravity-model17bcustodialsuppression: model17b_two_loop_weak_qed_violates_gw170817")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-weak-qed-violates-gw170817"
+  (title := "2-loop perturbative QED/SM running still violates GW170817 by > 10^11x (QG-ENG-9a)")
+  (statement := /-- If $\gamma_1 \le 2.3 \times 10^{-3}$ and $\gamma_2 \le 10^{-4}$, then
+    $10^{11}\,\delta c_{\mathrm{GW170817}} < \Delta c_{\mathrm{RG}}^{(2)}(\gamma_1, \gamma_2, 51.5)$. -/)
+  (proof := /-- Apply \cref{the:quantumgravity-model17bcustodialsuppression-model17b-weak-qed-rg-violates-gw170817}
+    to $\gamma = \gamma_1 + \gamma_2 \le 2.4 \times 10^{-3}$. -/)]
 theorem model17b_two_loop_weak_qed_violates_gw170817
     {γ₁ γ₂ : ℝ} (h1 : γ₁ ≤ 2.3e-3) (h2 : γ₂ ≤ 1e-4) :
     (1e11 : ℝ) * gw170817SpeedBound < twoLoopRgPercolation γ₁ γ₂ 51.5 := by
@@ -146,7 +188,12 @@ theorem model17b_two_loop_weak_qed_violates_gw170817
 /-- **2-Loop Emergent-Lorentz Stability (`QG-ENG-9a`):**
 If an emergent Lorentz UV fixed point maintains `0.55 ≤ γ₁ + γ₂` even after 2-loop
 SM Yukawa/gauge mixing `γ₂`, custodial suppression stays below `3 × 10⁻¹⁵`. -/
-@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-strong-rg-stable" (title := "quantumgravity-model17bcustodialsuppression: model17b_two_loop_strong_rg_stable")]
+@[blueprint "the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-strong-rg-stable"
+  (title := "2-loop emergent-Lorentz fixed-point stability (gamma_1 + gamma_2 >= 0.55)")
+  (statement := /-- If $\gamma_1 + \gamma_2 \ge 0.55$, then
+    $\Delta c_{\mathrm{RG}}^{(2)}(\gamma_1, \gamma_2, 51.5) \le \delta c_{\mathrm{GW170817}}$. -/)
+  (proof := /-- Apply \cref{the:quantumgravity-model17bcustodialsuppression-model17b-strong-rg-emergent-lorentz-satisfies-gw170817}
+    to $\gamma = \gamma_1 + \gamma_2 \ge 0.55$. -/)]
 theorem model17b_two_loop_strong_rg_stable
     {γ₁ γ₂ : ℝ} (hSum : 0.55 ≤ γ₁ + γ₂) :
     twoLoopRgPercolation γ₁ γ₂ 51.5 ≤ gw170817SpeedBound := by

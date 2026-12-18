@@ -11840,9 +11840,9 @@ required for full `10/10` sufficiency:
 5. Laboratory observation of gravitationally induced entanglement (`BMV`) & active photon sourcing ($\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$) (`bmvEntanglementAndActivePhotonLabClosed`). -/
 @[blueprint "def:pending-quantumgravitysufficiencypendingboundary" (title := "pending: QuantumGravitySufficiencyPendingBoundary")]
 structure QuantumGravitySufficiencyPendingBoundary where
-  /-- Number of currently tabled gravity models audited (`21`). -/
+  /-- Number of currently tabled gravity models audited (`23`). -/
   auditedModelCount : Nat
-  auditedModelCount_eq : auditedModelCount = 21
+  auditedModelCount_eq : auditedModelCount = 23
   /-- UV softening stiffness $c_2 > 0$ in candidate Model `17` transfer factor. -/
   uvStiffnessC2 : ℝ
   uvStiffnessC2_pos : 0 < uvStiffnessC2
@@ -11886,7 +11886,7 @@ theorem QuantumGravitySufficiencyPendingBoundary.not_allQgGatesClosed_of_any_ref
   · exact hr h5
 
 /-- Verified Donoghue EFT matching, pole-free Model `17` UV transfer, Hayward core algebra,
-and 21-model audit checks do **not** close the five non-perturbative QG sufficiency gates
+and 23-model audit checks do **not** close the five non-perturbative QG sufficiency gates
 when external mathematical and experimental witnesses are absent. -/
 theorem qg_sufficiency_identities_do_not_close_pending_gates
     (c2 : ℝ) (hc2 : 0 < c2) :
@@ -11900,7 +11900,7 @@ theorem qg_sufficiency_identities_do_not_close_pending_gates
         microscopicBHMicrostatesPageClosed := False
         nonsingularDynamicCollapseClosed := False
         bmvEntanglementAndActivePhotonLabClosed := False }
-    b.auditedModelCount = 21 ∧
+    b.auditedModelCount = 23 ∧
       0 < b.uvStiffnessC2 ∧
       ¬ b.allQgGatesClosed := by
   dsimp only

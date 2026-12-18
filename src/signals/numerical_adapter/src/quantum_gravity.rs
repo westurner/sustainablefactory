@@ -1005,7 +1005,7 @@ pub fn evaluate_quantum_gravity_sufficiency_audit() -> Result<QuantumGravitySuff
         0.15,
     )?;
 
-    // Exhaustive 21-model scorecard matching Signals.QuantumGravitySufficiency bit-for-bit
+    // Exhaustive 23-model scorecard matching Signals.QuantumGravitySufficiency bit-for-bit
     let models = vec![
         QGModelScorecardRow::new("Newtonian 1/r Gravity", "Tier 0: Falsified/Classical", [false, false, false, false, false, false, false, false, false, false]),
         QGModelScorecardRow::new("Nordstrom (1913) Scalar Gravity", "Tier 0: Falsified", [false, false, false, false, false, false, false, false, false, false]),
@@ -1028,6 +1028,8 @@ pub fn evaluate_quantum_gravity_sufficiency_audit() -> Result<QuantumGravitySuff
         QGModelScorecardRow::new("Turner Model 15b (Celestial + Plancherel + DDF)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
         QGModelScorecardRow::new("Turner Model 16a (IR-Reg. Celestial, Massless Graviton Limit, No DDF)", "Tier 2: Celestial IR-Reg.", [true, true, true, false, false, true, false, false, false, true]),
         QGModelScorecardRow::new("Turner Model 16b (UV-Core Celestial + DDF)", "Tier 1: Split Analog (eta_act=0)", [true, false, true, false, false, true, false, false, false, false]),
+        QGModelScorecardRow::new("Turner Model 17a (Nonlocal Covariant Twistor, Pre-Promotion, No DDF)", "Tier 2: Donoghue-Matched Covariant (Pre-Promotion)", [true, true, true, true, false, true, false, false, false, true]),
+        QGModelScorecardRow::new("Turner Model 17b (Backreacted Custodial DDF Analog, Pre-Promotion)", "Tier 2: Backreacted Analog (Pre-Promotion)", [true, true, true, true, false, true, false, false, false, false]),
     ];
 
     let current_model_count = models.len();
@@ -3983,33 +3985,35 @@ pub fn benchmark_g_shp_osid_3p1d_collapse(
 mod tests {
     use super::*;
 
+    // Criteria: QGC-A01, QGC-A02, QGC-A03, QGC-A04, QGC-A05, QGC-A06, QGC-A07,
+    //           QGC-B01, QGC-B02, QGC-B03, QGC-C03
     #[test]
     fn test_quantum_gravity_sufficiency_audit_and_literature_figures() {
         let rep = evaluate_quantum_gravity_sufficiency_audit().expect("audit succeeds");
 
-        // 1. CODATA Planck scales
+        // 1. CODATA Planck scales (QGC-A04, QGC-A05)
         assert!((rep.planck_length_m - 1.616_255e-35).abs() / 1.616_255e-35 < 1e-4);
         assert!((rep.planck_mass_gev - 1.220_89e19).abs() / 1.220_89e19 < 1e-4);
         assert!((rep.planck_time_s - 5.391_247e-44).abs() / 5.391_247e-44 < 1e-4);
 
-        // 2. Classical GR check figures
+        // 2. Classical GR check figures (QGC-A01, QGC-A06)
         assert!((rep.mercury_gr_precession_arcsec_per_cy - 42.9814).abs() < 0.01);
         assert!((rep.solar_gr_deflection_arcsec - 1.7505).abs() < 0.002);
         assert!(rep.graviton_compton_wavelength_lower_m > 9.7e16);
 
-        // 3. Donoghue vs Plancherel & Goroff-Sagnotti
+        // 3. Donoghue vs Plancherel & Goroff-Sagnotti (QGC-A04, QGC-A05)
         assert!((rep.donoghue_one_loop_coeff - 1.305_070_53).abs() < 1e-6);
         assert!(rep.donoghue_to_plancherel_ratio > 10.4);
         assert!((rep.goroff_sagnotti_rational - 209.0 / 2880.0).abs() < 1e-15);
 
-        // 4. Model 15/16 pole vs Model 17 pole-free UV factor
+        // 4. Model 15/16 pole vs Model 17 pole-free UV factor (QGC-A04, QGC-A05)
         assert!(rep.model15_envelope_near_pole_7_99 > 799.0);
         assert!((rep.model17_uv_at_0 - 1.0).abs() < 1e-15);
         assert!((rep.model17_finite_diff_slope_at_0 - rep.donoghue_one_loop_coeff).abs() < 1e-6);
         assert!(rep.model17_uv_at_8 > 0.0 && rep.model17_uv_at_8 <= rep.model17_uv_uniform_ceiling_c2_1);
         assert!(rep.model17_uv_at_100 > 0.0 && rep.model17_uv_at_100 < 0.02);
 
-        // 5. BH entropy, first law, Page time, Hayward core, BMV entanglement
+        // 5. BH entropy, first law, Page time, Hayward core, BMV entanglement (QGC-B02, QGC-B03, QGC-A07)
         assert!(rep.solar_bh_entropy_dimless > 1.0e77 && rep.solar_bh_entropy_dimless < 1.1e77);
         assert!((rep.solar_bh_hawking_temp_k - 6.17e-8).abs() / 6.17e-8 < 1e-2);
         assert!(rep.solar_bh_first_law_rel_err < 1e-14);
@@ -4020,7 +4024,7 @@ mod tests {
         assert!((rep.bmv_phase_rad - 0.7911).abs() < 0.002);
         assert!((rep.bmv_concurrence_val - 0.3853).abs() < 0.002);
 
-        // 5b. Sato Polarized Hilbert Space <-> HawkingGrassmannianSynthesisContract bridge
+        // 5b. Sato Polarized Hilbert Space <-> HawkingGrassmannianSynthesisContract bridge (QGC-B02, QGC-C03)
         assert!((rep.sato_bogoliubov_p_at_1 - 0.5).abs() < 1e-15);
         assert!((rep.sato_bogoliubov_h2_at_1 - LN_2).abs() < 1e-15);
         assert!(rep.sato_bogoliubov_h2_at_0_7 > 0.0 && rep.sato_bogoliubov_h2_at_0_7 < LN_2);
@@ -4031,14 +4035,15 @@ mod tests {
         assert_eq!(rep.sato_invariant_dim, 4);
         assert!(rep.sato_segal_wilson_det_vs_tau_err < 1e-14);
 
-        // 6. Exhaustive 21-model sufficiency audit: ZERO currently sufficient
-        assert_eq!(rep.current_model_count, 21);
+        // 6. Exhaustive 23-model sufficiency audit: ZERO currently sufficient (QGC-A01..A07, QGC-B01..B03)
+        assert_eq!(rep.current_model_count, 23);
         assert_eq!(rep.current_sufficient_count, 0);
         assert_eq!(rep.max_current_score, 6);
         assert!(rep.conditional_target_model17.is_sufficient);
         assert_eq!(rep.conditional_target_model17.score, 10);
     }
 
+    // Criteria: QGC-A01, QGC-A04, QGC-A05
     #[test]
     fn test_qg_eng1_eng2_model17_observables_and_reuter_uv() {
         let rep = evaluate_qg_eng1_eng2_audit().expect("eng1_eng2 audit succeeds");
@@ -4054,6 +4059,7 @@ mod tests {
         assert!(rep.as_dimensionless_g_at_10_mp < rep.as_uv_ceiling_1_over_omega);
     }
 
+    // Criteria: QGC-B01, QGC-B02, QGC-C02, QGC-C03
     #[test]
     fn test_qg_eng3_eng4_ashtekar_sato_thermal_logbh_page() {
         let rep = evaluate_qg_eng3_eng4_audit().expect("eng3_eng4 audit succeeds");
@@ -4068,21 +4074,24 @@ mod tests {
         assert!(rep.page_peak_closed_form_err < 1e-14);
     }
 
+    // Criteria: QGC-A07, QGC-B03, QGC-C04
     #[test]
     fn test_qg_eng5_hayward_extremal_cauchy_and_bmv_4branch() {
         let rep = evaluate_qg_eng5_audit().expect("eng5 audit succeeds");
+        // Criteria: QGC-B03, QGC-C04 (Hayward extremal & Cauchy-horizon instability)
         assert!((rep.hayward_r_s_crit_lp - 1.5 * 3.0_f64.sqrt()).abs() < 1e-14);
         assert!(rep.hayward_extremal_lapse.abs() < 1e-14);
         assert!(rep.hayward_extremal_deriv.abs() < 1e-14);
         assert!(rep.hayward_sub_extremal_min_lapse > 0.0);
         assert!(rep.hayward_super_r_minus_lp < rep.hayward_super_r_plus_lp);
         assert!(rep.hayward_poisson_israel_kappa_ratio > 10.0);
+        // Criteria: QGC-A07 (4-branch BMV interferometer purity & entanglement witness)
         assert!(rep.bmv_4branch_net_phase_rad > 0.3);
         assert!(rep.bmv_purity_identity_err < 1e-15);
         assert!(rep.bmv_witness_v1_ideal < rep.bmv_witness_v0_9);
         assert!(rep.bmv_witness_v0_9 < rep.bmv_witness_classical_locc);
 
-        // Bohmian nodal-singularity-free core checks
+        // Criteria: QGC-C04 (Bohmian nodal-singularity-free core checks)
         assert!(rep.bohm_naive_scalar_nodal_blowup_rho1e6 > 9.9e12);
         assert!((rep.bohm_kahler_regularized_at_node - 10.0).abs() < 1e-14);
         assert!(rep.bohm_kahler_regularized_at_w1 > 0.0 && rep.bohm_kahler_regularized_at_w1 <= 10.0);
@@ -4094,9 +4103,11 @@ mod tests {
         assert!((rep.hayward_origin_denom_r_s2_l1 - 2.0).abs() < 1e-15);
     }
 
+    // Criteria: QGC-A02, QGC-A03, QGC-A04, QGC-A07, QGC-B03, QGC-C04, QGC-C05
     #[test]
     fn test_qg_eng5_collapse_pde_operator_bmv_and_real_data_ingestion() {
         let pde = evaluate_qg_eng5_collapse_pde_and_operator_bmv().expect("collapse PDE audit succeeds");
+        // Criteria: QGC-B03, QGC-C04 (Vaidya-Hayward & Inner-Extremal kappa_- = 0 collapse)
         assert!(pde.vaidya_continuity_max_rel_err < 1e-9);
         assert!(pde.vaidya_hayward_origin_density_max_err < 1e-14);
         // Standard Hayward suffers exponential Poisson-Israel mass inflation (> 10^5x by v = 20)
@@ -4109,14 +4120,14 @@ mod tests {
         assert!(pde.inner_extremal_origin_deriv.abs() < 1e-15);
         assert!(pde.inner_extremal_origin_kretschmann > 0.0 && pde.inner_extremal_origin_kretschmann.is_finite());
         assert!((pde.inner_extremal_poisson_israel_final_mass_ratio - 1.0).abs() < 1e-14);
-        // Full 4x4 operator BMV checks
+        // Criteria: QGC-A07, QGC-A04 (Full 4x4 operator BMV & Donoghue 1-loop phase shift)
         assert!((pde.bmv_op_4x4_trace - 1.0).abs() < 1e-15);
         assert!(pde.bmv_op_4x4_purity < 1.0);
         assert!(pde.bmv_op_4x4_von_neumann_entropy_bits > 0.0);
         assert!(pde.bmv_op_concurrence_analytic_err < 1e-14);
         assert!(pde.bmv_op_donoghue_1loop_rel_phase_shift > 0.0);
 
-        // Real downloaded primary data ingestion
+        // Criteria: QGC-A02 (ALPHA-g), QGC-A03 & QGC-C05 (LVK GWTC-5.0), QGC-A07 (lab gates)
         let data_dir = format!("{}/../data/experiments/quantum_gravity", env!("CARGO_MANIFEST_DIR"));
         let ing = ingest_experimental_qg_datasets(&data_dir).expect("experimental ingestion succeeds");
         assert_eq!(ing.alpha_g_table1_bias_points, 13);
@@ -4131,25 +4142,32 @@ mod tests {
         assert!(!ing.crossed_laser_eta_act_gate_closed);
     }
 
+    // Criteria: QGC-B01, QGC-C01, QGC-C02, QGC-C03, QGC-C04
     #[test]
     fn test_qg_sections_10_to_13_tri_language_parity() {
         let rep = evaluate_qg_sections_10_to_13_audit();
+        // Criteria: QGC-C01 (Kerr r_+, Kottler-dS, EHT shadow)
         assert!((rep.kerr_r_plus_a08_over_rs - 0.8).abs() < 1e-15);
         assert!(rep.kottler_sds_lapse_deficit > 0.0);
         assert!((rep.eht_shadow_bc_over_rs - 2.598076211353316).abs() < 1e-12);
+        // Criteria: QGC-C02 (Hayward, Reuter RG, & Wald Gauss-Bonnet first-law entropies)
         assert!(rep.hayward_first_law_entropy_rp10 > PI * 100.0);
         assert!(rep.reuter_rg_entropy_rp10 > PI * 100.0);
         assert!((rep.wald_gb_shift_chi2 - 8.0 * PI).abs() < 1e-14);
+        // Criteria: QGC-C03 (Sato 4-party multipartite cross-cut entropy & I_3 < 0)
         assert!((rep.sato_4party_cross_cut_entropy - 0.832991).abs() < 1e-5);
         assert!(rep.sato_4party_cross_cut_entropy > LN_2);
         assert!((rep.sato_4party_tripartite_info_i3 - (-0.109789)).abs() < 1e-5);
         assert!(rep.sato_4party_tripartite_info_i3 < 0.0);
+        // Criteria: QGC-B01 (superluminal vs subluminal dispersion & LHAASO LIV hierarchy)
         assert!((rep.superluminal_vg_sq_at_half - 1.8).abs() < 1e-14);
         assert!((rep.subluminal_vg_sq_at_half - 1.0 / 3.0).abs() < 1e-14);
         assert!(rep.subluminal_turning_point_vg_sq.abs() < 1e-15);
         assert!(rep.lhaaso_quadratic_liv_ep < 1.0 && 1.0 < rep.lhaaso_linear_liv_ep);
+        // Criteria: QGC-C01 (quasi-dS slow-roll n_s & Laniakea anisotropic Hubble bias)
         assert!((rep.slow_roll_ns_quasi_ds - 0.965).abs() < 1e-15);
         assert!(rep.laniakea_h_loc_km_s_mpc > 67.4);
+        // Criteria: QGC-C04 (Kantowski-Sachs vs local dS core & Hayward O(r^5) residual), QGC-C02 (Sakharov match)
         assert!(rep.kantowski_sachs_interior_lapse < 0.0);
         assert!((rep.local_ds_core_lapse - 0.75).abs() < 1e-15);
         let expected_hay_diff = 0.5_f64.powi(5) / (1.0_f64.powi(2) * (0.5_f64.powi(3) + 2.0 * 1.0));
@@ -4157,14 +4175,18 @@ mod tests {
         assert!((rep.superfluid_sakharov_c_sf_match - 0.25).abs() < 1e-15);
     }
 
+    // Criteria: QGC-A02, QGC-A03, QGC-A05, QGC-A07, QGC-B01, QGC-B03,
+    //           QGC-C03, QGC-C04, QGC-C05, QGC-D01, QGC-D02, QGC-D03, QGC-D04
     #[test]
     fn test_qg_eng_phase2_superposition_aretakis_echo_and_2coupling_rg() {
+        // Criteria: QGC-C03 (Sato multi-point non-Gaussian superposition)
         let (ov, occ, cov, viol) = evaluate_sato_multipoint_nongaussian_audit(1.0);
         assert!(ov.abs() < 1e-15);
         assert!((occ - 0.5).abs() < 1e-15);
         assert!((cov - 0.25).abs() < 1e-15);
         assert!(viol);
 
+        // Criteria: QGC-C04 (Inner-Extremal triple-root Aretakis suppression)
         let (f_rm, df_rm, f3_rm, d2_g, d3_v) =
             evaluate_inner_extremal_aretakis_audit(1.0, 10.0, 0.2, 1.0, 10.0);
         assert!(f_rm.abs() < 1e-15 && df_rm.abs() < 1e-15);
@@ -4172,12 +4194,14 @@ mod tests {
         assert!(d2_g.abs() < 1e-15);
         assert!(d3_v > 0.0);
 
+        // Criteria: QGC-C04 (horizonless Hayward light-ring & GW echo threshold)
         let (f_min_20, n_lr_20, _, _) = evaluate_horizonless_light_ring_echo_audit(2.0, 1.0, 4000);
         assert!(f_min_20 > 0.16 && n_lr_20 == 0);
         let (f_min_25, n_lr_25, _, echo_25) =
             evaluate_horizonless_light_ring_echo_audit(2.5, 1.0, 4000);
         assert!(f_min_25 > 0.0 && n_lr_25 == 2 && echo_25 > 60.0);
 
+        // Criteria: QGC-A05 (2-coupling Goroff-Sagnotti + Weinberg-Reuter RG)
         let b1 = 22.0 / (3.0 * PI);
         let b2 = 1.0 / (6.0 * PI);
         let (g_star, gc3_star, g_mp, gc3_mp, pos) =
@@ -4186,6 +4210,7 @@ mod tests {
         assert!(gc3_star > 3.0e-7 && gc3_star < 3.4e-7);
         assert!(g_mp > 0.0 && gc3_mp > 0.0 && pos);
 
+        // Criteria: QGC-A02, QGC-A05, QGC-A07, QGC-B01, QGC-C04, QGC-C05 (3-coupling RG, custodial, lab forecasts)
         let (g3, gc3_3, cust_r, max_vl, bmv_phi, laser_th, lab_closed) =
             evaluate_qg_open_gates_3coupling_nonspherical_lab_audit();
         assert!((g3 - 0.7 * 6.0 * PI / 23.0).abs() < 1e-14);
@@ -4196,6 +4221,7 @@ mod tests {
         assert!(laser_th > 0.0 && laser_th < 1e-25);
         assert!(!lab_closed);
 
+        // Criteria: QGC-A03, QGC-A05, QGC-B01, QGC-D04 (Model 17a ghost-free nonlocal UV & Dirac closure)
         let (min_ff, peak_x3, uv_err, beta_tot, skew_err) =
             evaluate_model17a_ghost_free_uv_and_dirac_audit(1.5, 0.42);
         assert!(min_ff > 0.0);
@@ -4204,6 +4230,7 @@ mod tests {
         assert!((beta_tot - 1.0).abs() < 1e-15);
         assert!(skew_err < 1e-15);
 
+        // Criteria: QGC-A02, QGC-B01 (Model 17b custodial percolation mechanisms)
         let (susy_s, gamma_c, weak_s, strong_s, biref) =
             evaluate_model17b_custodial_mechanisms_audit();
         assert!(susy_s <= 3e-15);
@@ -4212,6 +4239,7 @@ mod tests {
         assert!(strong_s <= 3e-15);
         assert!(biref.abs() < 1e-15);
 
+        // Criteria: QGC-A03, QGC-B01, QGC-D04 (Model 17a Kugo-Ojima BRST unitarity & optical theorem)
         let (q2, ginv, sunit, opt_err, min_im) =
             evaluate_model17a_brst_unitarity_and_optical_audit();
         assert!(q2 < 1e-15);
@@ -4220,6 +4248,7 @@ mod tests {
         assert!(opt_err < 1e-14);
         assert!(min_im > 0.0);
 
+        // Criteria: QGC-A02, QGC-B01 (Model 17b superfluid custodial substrate)
         let (lsplit, csplit, cratio, perr) =
             evaluate_model17b_superfluid_custodial_substrate_audit(2e-15);
         assert!(lsplit.abs() < 1e-15);
@@ -4227,24 +4256,28 @@ mod tests {
         assert!(cratio <= 3e-15);
         assert!(perr < 1e-15);
 
+        // Criteria: QGC-B03, QGC-C04 (3+1D nonlinear collapse backreaction stability)
         let (hay_m, ie_m, ie_ceil, bondi_m, b_mono) =
             evaluate_3p1d_nonlinear_collapse_backreaction_audit(10.0, 0.2, 2.5, 20.0);
         assert!(hay_m > 1e6);
         assert!(ie_m >= 10.0 && ie_m <= ie_ceil + 1e-12);
         assert!(bondi_m < 10.0 && bondi_m > 9.0 && b_mono);
 
+        // Criteria: QGC-A05, QGC-D01 (4D Wetterich-Litim FRG)
         let (ir_err, uv_val, tratio, contr) = evaluate_4d_wetterich_litim_frg_audit(2.0, 0.15, 2.0);
         assert!(ir_err < 1e-15);
         assert!(uv_val.abs() < 1e-15);
         assert!((tratio - 3.0).abs() < 1e-14);
         assert!((contr - 0.01).abs() < 1e-15);
 
+        // Criteria: QGC-D02, QGC-D03 (4D OS reflection positivity & continuum limit)
         let (os_n, g05, g20, rich_e, mono) =
             evaluate_4d_os_reflection_and_continuum_limit_audit();
         assert!(os_n > 0.0);
         assert!(g20 > 0.0 && g20 < g05 && mono);
         assert!(rich_e < 1e-6);
 
+        // Criteria: QGC-D01, QGC-D02 (4D Euclidean measure GHP conformal mode & Bochner-Minlos)
         let (cyl_e, ghp_e, ghp_w, zj, z_even_e) =
             evaluate_4d_euclidean_measure_ghp_minlos_audit();
         assert!(cyl_e < 1e-15);
@@ -4253,12 +4286,14 @@ mod tests {
         assert!(zj > 0.0 && zj < 1.0);
         assert!(z_even_e < 1e-15);
 
+        // Criteria: QGC-D02, QGC-D03 (4D non-Gaussian OS measure U_4 != 0)
         let (u4_g, u4_int, u4_3pt, os_int) = evaluate_4d_nongaussian_os_measure_u4_audit();
         assert!(u4_g.abs() < 1e-12);
         assert!(u4_int < -0.05);
         assert!((u4_3pt - (-2.0 / 3.0)).abs() < 1e-15);
         assert!(os_int > 1.0);
 
+        // Criteria: QGC-B01, QGC-D04 (4D continuum quantum Dirac [H(N_1), H(N_2)] closure)
         let (skew_e, const_v, jac_e, anom_r) = evaluate_4d_continuum_quantum_dirac_hh_audit();
         assert!(skew_e < 1e-15);
         assert!(const_v.abs() < 1e-15);
@@ -4266,8 +4301,11 @@ mod tests {
         assert!(anom_r < 1e-15);
     }
 
+    // Criteria: QGC-A02, QGC-A03, QGC-A05, QGC-A07, QGC-B01, QGC-B02, QGC-B03,
+    //           QGC-C03, QGC-C04, QGC-C05, QGC-D01, QGC-D02, QGC-D03, QGC-D04
     #[test]
     fn test_qg_eng7_to_eng13_open_gate_closure_audits() {
+        // QG-ENG-7 — Criteria: QGC-A03, QGC-A05, QGC-D01, QGC-D02, QGC-D03
         let (d6, d8, os_cs, u4_c, l3_err, ghost_r) =
             evaluate_qg_eng7_frg_ladder_os_nontriviality_and_stelle_vs_nonlocal_audit();
         assert!(d8 < d6 && d6 > 0.0);
@@ -4276,9 +4314,11 @@ mod tests {
         assert!(l3_err < 1e-6);
         assert!((ghost_r - (-1.0)).abs() < 1e-15);
 
+        // QG-ENG-8 — Criteria: QGC-A03, QGC-B01, QGC-D04
         let (we, te, de, ke, le) = evaluate_qg_eng8_holonomy_flux_dense_dirac_brst_audit();
         assert!(we < 1e-15 && te < 1e-14 && de < 1e-7 && ke < 1e-15 && le < 1e-15);
 
+        // QG-ENG-9 — Criteria: QGC-A02, QGC-B01 (analog custodial percolation & PPN bounds)
         let (w2, s2, a1, a2, ng, indep) = evaluate_qg_eng9_model17b_multiloop_ppn_nogo_audit();
         assert!(w2 > 1e11 * 3e-15);
         assert!(s2 <= 3e-15);
@@ -4286,6 +4326,7 @@ mod tests {
         assert!(ng > 6e-15);
         assert!(indep);
 
+        // QG-ENG-10 — Criteria: QGC-B02, QGC-C03
         let (cov4, ot0, ot_star, bi_err, qes_err, det_ratio) =
             evaluate_qg_eng10_sato_kpoint_otoc_untuned_qes_audit();
         assert!(cov4 > 0.0);
@@ -4295,6 +4336,7 @@ mod tests {
         assert!(qes_err < 1e-4);
         assert!(det_ratio <= 1.0);
 
+        // QG-ENG-11 — Criteria: QGC-B03, QGC-C04
         let e11 = evaluate_qg_eng11_3p1d_pde_evolution_audit();
         assert!(e11.bssn_kret_max.is_finite() && e11.bssn_kret_max > 0.0 && e11.bssn_kret_max < 100.0);
         assert!(e11.bssn_min_lapse > 0.5 && e11.bssn_min_lapse <= 1.0);
@@ -4310,6 +4352,7 @@ mod tests {
         assert!(e11.min_kahler_denom >= 1.0);
         assert!(e11.min_qfim_cushion >= 5.0);
 
+        // QG-ENG-12 — Criteria: QGC-A02, QGC-A07, QGC-C05
         let (chi2, mgap, vth, bec_t, bec_inv, s_ratio, lab_ok) =
             evaluate_qg_eng12_lab_telemetry_forecasts_and_qgc05_audit();
         assert!(chi2 > 1.0 && chi2 < 2.0);
@@ -4319,6 +4362,7 @@ mod tests {
         assert!((s_ratio - 0.5).abs() < 1e-15);
         assert!(!lab_ok);
 
+        // QG-ENG-13 — Criteria: QGC-A01..A07, QGC-B01..B03, QGC-C01..C05, QGC-D01..D04 (promotion governance)
         let (p17_l, p17_c, p17_d, pr_l, pr_c, pr_d, b17_a, b17_l, bhi) =
             evaluate_qg_eng13_promotion_protocol_audit();
         assert_eq!((p17_l, p17_c, p17_d), (5, 3, 0));
@@ -4327,6 +4371,7 @@ mod tests {
         assert!(!bhi);
     }
 
+    // Criteria: QGC-B03, QGC-C04 (QG-ENG-11f 3+1D G-SHP-OSID nonsingular collapse benchmark)
     #[test]
     fn test_g_shp_osid_3p1d_collapse_benchmark() {
         let rep = benchmark_g_shp_osid_3p1d_collapse(

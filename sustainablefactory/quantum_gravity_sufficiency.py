@@ -491,8 +491,8 @@ def run_pyo3_and_mpmath_qg_sufficiency_audit() -> dict[str, object]:
     for key, err in checks.items():
         assert err < 1e-13, f"mpmath vs Rust mismatch on {key}: {err}"
 
-    # Verify exact 21-model sufficiency verdict
-    assert rep["current_model_count"] == 21
+    # Verify exact 23-model sufficiency verdict
+    assert rep["current_model_count"] == 23
     assert rep["current_sufficient_count"] == 0
     assert rep["max_current_score"] == 6
     assert rep["conditional_target_model17"]["is_sufficient"] is True

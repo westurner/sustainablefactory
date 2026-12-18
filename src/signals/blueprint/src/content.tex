@@ -372,6 +372,36 @@ restoration;
 \inputleanmodule{Signals.QuantumCausalInference}
 \inputleanmodule{Signals.DFT}
 
+\section{Turner Models 17a and 17b: Formal Logical Argument for Quantum Gravity Sufficiency}
+
+These modules organize the formal logical argument for candidate \textbf{Turner Model~17a}
+(covariant, background-independent, no-DDF) and \textbf{Turner Model~17b} (preferred-frame
+DDF superfluid analog) directly inside the Lean~4 blueprint dependency graph:
+(1)~the shared pole-free Donoghue-matched UV transfer factor $\mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2)$
+and 21-model sufficiency audit (\texttt{Signals.QuantumGravitySufficiency});
+(2)~the bifurcation between SD/ASD Schwinger 2-cocycle cancellation for Model~17a and the
+Collins et al.\ (2004) radiative percolation barrier ($\alpha/\pi > 10^{11}\times 3\times 10^{-15}$)
+for Model~17b (\texttt{Signals.QuantumGravity.TwistorAnomalySplit});
+(3)~Ostrogradsky ghost-free nonlocal exponential UV completion $F(z)=\exp(\gamma z)$ and off-shell
+SD/ASD Dirac closure (\texttt{Signals.QuantumGravity.Model17aCovariantClosure});
+(4)~Kugo--Ojima symmetric/Krein BRST cohomology, single- and multi-channel S-matrix optical
+unitarity, and anomaly-free operator closure (\texttt{Signals.QuantumGravity.Model17aBrstUnitarity});
+(5)~continuum smeared Dirac closure, cylindrical holonomy--flux Weyl $C^*$-algebra, and
+dense-domain $\varepsilon \to 0^+$ regulator removal (\texttt{Signals.QuantumGravity.ContinuumDiracClosure});
+and (6)~Model~17b macroscopic custodial suppression (SUSY, emergent-Lorentz RG vs.\ weak-QED no-go,
+universal acoustic metric) and two-component superfluid microphysics ($\mathbb{Z}_2$ locking,
+no-cancellation, parity protection, PPN $\alpha_1,\alpha_2$, and GW170817 no-go obstruction)
+(\texttt{Signals.QuantumGravity.Model17bCustodialSuppression},
+\texttt{Signals.QuantumGravity.Model17bSuperfluidCustodial}).
+
+\inputleanmodule{Signals.QuantumGravitySufficiency}
+\inputleanmodule{Signals.QuantumGravity.TwistorAnomalySplit}
+\inputleanmodule{Signals.QuantumGravity.Model17aCovariantClosure}
+\inputleanmodule{Signals.QuantumGravity.Model17aBrstUnitarity}
+\inputleanmodule{Signals.QuantumGravity.ContinuumDiracClosure}
+\inputleanmodule{Signals.QuantumGravity.Model17bCustodialSuppression}
+\inputleanmodule{Signals.QuantumGravity.Model17bSuperfluidCustodial}
+
 \section{Existing model, Pending wakefield/propulsion, and propagation nodes}
 
 The Pending nodes enforce momentum conservation across unclosed dual-spacetime

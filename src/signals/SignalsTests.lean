@@ -9977,12 +9977,15 @@ example {N : ℕ} (k_amps δ : Fin N → ℝ) (k3 δ3 : Fin 3 → ℝ)
   exact ⟨hkn.1, (hkdv.1 x y t).1, hkdv.2 (x : ℂ) (y : ℂ) (t : ℂ), h3⟩
 
 example :
-    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 21 ∧
+    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 23 ∧
       (∀ m ∈ Signals.QuantumGravitySufficiency.allCurrentTabledModels,
         m.isSufficient = false ∧ m.score < 10) ∧
+      Signals.QuantumGravitySufficiency.turner17aProfile.score = 6 ∧
+      Signals.QuantumGravitySufficiency.turner17bProfile.score = 5 ∧
       Signals.QuantumGravitySufficiency.turner17TargetConditionalProfile.isSufficient = true := by
   have h := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg
-  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 example (alpha_qg c2 : ℝ) (ha : 0 ≤ alpha_qg) (hc2 : 0 < c2) :
     10 * Signals.QuantumGravitySufficiency.plancherelBareM1 <

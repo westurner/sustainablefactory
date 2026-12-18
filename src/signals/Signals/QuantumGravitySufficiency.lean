@@ -18,13 +18,13 @@ noncomputable section
 
 open Signals.DDF Signals.AntimatterGravity
 
-/-! # Quantum Gravity Sufficiency Audit Across Referenced & Tabled Gravity Models (`1`–`16b`) and Engineering Roadmap Toward Turner Model `17a` / `17b`
+/-! # Quantum Gravity Sufficiency Audit Across Referenced & Tabled Gravity Models (`1`–`17b`) and Engineering Roadmap Toward Promoted Turner Model `17a` / `17b`
 
 Formalizes the ten peer-reviewed criteria for a sufficient theory of Quantum Gravity
 (`QG-1`–`QG-10`), verifies canonical literature check figures with zero `sorry`, proves
-that **none** of the 21 currently referenced/tabled gravity models (classical GR, Donoghue EFT,
+that **none** of the 23 currently referenced/tabled gravity models (classical GR, Donoghue EFT,
 Witten 2004, Cachazo–Skinner/CHY, QED/BCJ/Partanen–Tulkki, Nordström, Spin-1, DDF, and
-Turner Models `3`–`16b`) satisfies all ten criteria, and proves the mathematical core of the
+Turner Models `3`–`17b` pre-promotion) satisfies all ten criteria, and proves the mathematical core of the
 engineering upgrades (`QG-ENG-1`–`QG-ENG-5`) required for candidate **Turner Model `17a`/`17b`**:
 1. **Donoghue 1-Loop EFT Matching (`QG-4` / `QG-ENG-1`)**:
    Compares universal 1-loop QG potential coefficient $c_{\mathrm{1\text{-}loop}} = \frac{41}{10\pi}$
@@ -185,7 +185,11 @@ def turnerModel17UvTransferFactor (alpha_qg c2 : ℝ) : ℝ :=
 
 /-- Full candidate **Turner Model `17` Gravitational Transfer Factor**, combining the positive
 Cayley shadow norm, pole-free Donoghue-matched UV factor, and IR screening factor. -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17transferfactor" (title := "quantumgravitysufficiency: turnerModel17TransferFactor")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17transferfactor"
+  (title := "Full Turner Model 17 gravitational transfer factor G_17")
+  (statement := /-- Define $\mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \kappa_{\mathrm{IR}})
+    := \frac{1}{1 + 4\sigma_{\mathrm{dev}}^2} \cdot \frac{1 + \frac{41}{10\pi}\alpha_{\mathrm{QG}}}{1 + c_2 \alpha_{\mathrm{QG}}^2}
+    \cdot (1 + \kappa_{\mathrm{IR}}) e^{-\kappa_{\mathrm{IR}}}$. -/)]
 def turnerModel17TransferFactor (sigma_dev alpha_qg c2 kappa_ir : ℝ) : ℝ :=
   celestialSpinTwoCayleyShadowFactor sigma_dev *
     turnerModel17UvTransferFactor alpha_qg c2 *
@@ -194,7 +198,10 @@ def turnerModel17TransferFactor (sigma_dev alpha_qg c2 kappa_ir : ℝ) : ℝ :=
 /-- Candidate **Turner Model `17b` Covariant Radiation-Backreaction Active Photon Coupling**
 $\eta_{\mathrm{act}}^\gamma(\beta_{\mathrm{br}}) = \beta_{\mathrm{br}} \in [0, 1]$, restoring
 active gravitational mass conservation across $e^- e^+ \to 2\gamma$ when $\beta_{\mathrm{br}} = 1$. -/
-@[blueprint "def:quantumgravitysufficiency-model17bbackreactedetaact" (title := "quantumgravitysufficiency: model17bBackreactedEtaAct")]
+@[blueprint "def:quantumgravitysufficiency-model17bbackreactedetaact"
+  (title := "Model 17b covariant radiation-backreaction active photon coupling eta_act^gamma(beta_br)")
+  (statement := /-- Define $\eta_{\mathrm{act}}^\gamma(\beta_{\mathrm{br}}) := \beta_{\mathrm{br}}$,
+    which restores active gravitational mass conservation across $e^- e^+ \to 2\gamma$ at $\beta_{\mathrm{br}} = 1$. -/)]
 def model17bBackreactedEtaAct (beta_br : ℝ) : ℝ :=
   beta_br
 
@@ -343,6 +350,14 @@ def turner16aMasslessBmsProfile : QGSufficiencyProfile :=
 def turner16bDdfProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 16b (UV-Core Celestial + DDF)", true, false, true, false, false, true, false, false, false, false⟩
 
+@[blueprint "def:quantumgravitysufficiency-turner17aprofile" (title := "quantumgravitysufficiency: turner17aProfile")]
+def turner17aProfile : QGSufficiencyProfile :=
+  ⟨"Turner Model 17a (Nonlocal Covariant Twistor, Pre-Promotion, No DDF)", true, true, true, true, false, true, false, false, false, true⟩
+
+@[blueprint "def:quantumgravitysufficiency-turner17bprofile" (title := "quantumgravitysufficiency: turner17bProfile")]
+def turner17bProfile : QGSufficiencyProfile :=
+  ⟨"Turner Model 17b (Backreacted Custodial DDF Analog, Pre-Promotion)", true, true, true, true, false, true, false, false, false, false⟩
+
 /-- Target conditional sufficiency profile for candidate **Turner Model `17a`/`17b`** ONLY after
 discharging all five open gates in `Signals.Pending.QuantumGravitySufficiencyPendingBoundary`. -/
 @[blueprint "def:quantumgravitysufficiency-turner17targetconditionalprofile" (title := "quantumgravitysufficiency: turner17TargetConditionalProfile")]
@@ -350,9 +365,10 @@ def turner17TargetConditionalProfile : QGSufficiencyProfile :=
   ⟨"Turner Model 17a/17b (Conditional Target Upon Closing All 5 Pending Gates)",
     true, true, true, true, true, true, true, true, true, true⟩
 
-/-- Exhaustive list of all 21 currently referenced and tabled gravity models audited from
-`grassmannian-antimatter-annihilation-alpha-g-models-paper.md` and
-`grassmannian-celestial-ir-regularization-turner-models-16ab-paper.md`. -/
+/-- Exhaustive list of all 23 currently referenced and tabled gravity models audited from
+`grassmannian-antimatter-annihilation-alpha-g-models-paper.md`,
+`grassmannian-celestial-ir-regularization-turner-models-16ab-paper.md`, and
+`grassmannian-turner-models-17a-17b-formal-blueprint-paper.md`. -/
 @[blueprint "def:quantumgravitysufficiency-allcurrenttabledmodels" (title := "quantumgravitysufficiency: allCurrentTabledModels")]
 def allCurrentTabledModels : List QGSufficiencyProfile :=
   [ newtonianProfile
@@ -375,7 +391,9 @@ def allCurrentTabledModels : List QGSufficiencyProfile :=
   , turner15aProfile
   , turner15bProfile
   , turner16aMasslessBmsProfile
-  , turner16bDdfProfile ]
+  , turner16bDdfProfile
+  , turner17aProfile
+  , turner17bProfile ]
 
 /-! ## Section 4: Machine-Checked Verification Theorems -/
 
@@ -461,19 +479,21 @@ theorem turnerModel17UvTransferFactor_pos_and_bounded (alpha_qg c2 : ℝ)
     linarith
 
 /-- **No Current Tabled Gravity Model Is Sufficient as Full Quantum Gravity**:
-Exhaustively certifies that every one of the 21 currently referenced and tabled gravity models
+Exhaustively certifies that every one of the 23 currently referenced and tabled gravity models
+(including pre-promotion Turner Models `17a` at `6/10` and `17b` at `5/10`)
 scores strictly below `10/10` (`isSufficient = false`), while candidate conditional target Model `17`
 requires closing all 5 open non-perturbative/experimental Pending gates to reach `10/10`. -/
 @[blueprint "thm:signals-qg-no-current-model-sufficient"
-  (title := "Exhaustive audit: none of the 21 currently tabled gravity models is sufficient as full Quantum Gravity")
+  (title := "Exhaustive audit: none of the 23 currently tabled gravity models is sufficient as full Quantum Gravity")
   (statement := /-- Every model in \texttt{allCurrentTabledModels} satisfies
     $\mathrm{isSufficient} = \mathrm{false}$ and $\mathrm{score} < 10$, while
-    \texttt{einsteinGRDonoghueEftProfile} scores $6$, \texttt{turner16aMasslessBmsProfile}
-    scores $5$ (or $6$ after Donoghue matching), and \texttt{turner17TargetConditionalProfile}
-    scores $10$ only conditionally upon closing all 5 Pending gates. -/)
-  (proof := /-- Finite decidable verification over the 21-entry scorecard via \texttt{decide}. -/)]
+    \texttt{einsteinGRDonoghueEftProfile} and \texttt{turner17aProfile} score $6$,
+    \texttt{turner17bProfile} and \texttt{turner16aMasslessBmsProfile} score $5$, and
+    \texttt{turner17TargetConditionalProfile} scores $10$ only conditionally upon closing
+    all 5 Pending gates. -/)
+  (proof := /-- Finite decidable verification over the 23-entry scorecard via \texttt{decide}. -/)]
 theorem no_current_tabled_model_is_sufficient_qg :
-    allCurrentTabledModels.length = 21 ∧
+    allCurrentTabledModels.length = 23 ∧
       (∀ m ∈ allCurrentTabledModels, m.isSufficient = false ∧ m.score < 10) ∧
       einsteinGRDonoghueEftProfile.score = 6 ∧
       einsteinGRClassicalProfile.score = 5 ∧
@@ -481,6 +501,8 @@ theorem no_current_tabled_model_is_sufficient_qg :
       qedBcjPartanenTulkkiProfile.score = 5 ∧
       turner16aMasslessBmsProfile.score = 5 ∧
       turner16bDdfProfile.score = 3 ∧
+      turner17aProfile.score = 6 ∧
+      turner17bProfile.score = 5 ∧
       ddfPositiveSinkProfile.score = 3 ∧
       wittenScaleFreeProfile.score = 0 ∧
       ddfAntiSinkProfile.score = 0 ∧
@@ -858,14 +880,18 @@ theorem sato_polarized_hilbert_space_hawking_bridge
 
 /-- Candidate **Turner Model `17a` (No DDF, massless graviton $m_g = 0$, $\eta_{\mathrm{act}}^\gamma = 1$)**
 1PN perihelion precession. -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17aprecessionrad" (title := "quantumgravitysufficiency: turnerModel17aPrecessionRad")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17aprecessionrad"
+  (title := "Turner Model 17a 1PN perihelion precession")
+  (statement := /-- Define $\Delta\varpi_{17a} := \mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \kappa_{\mathrm{IR}})\,\Delta\varpi_{\mathrm{GR}} + \delta_{\mathrm{jos}}$. -/)]
 def turnerModel17aPrecessionRad
     (deltaVarpiGR sigma_dev alpha_qg c2 kappa_ir delta_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaVarpiGR + delta_jos
 
 /-- Candidate **Turner Model `17b` (DDF + covariant backreaction $\beta_{\mathrm{br}}$, $\kappa_{\mathrm{IR}} = \xi_\phi / a$)**
 1PN perihelion precession on `RiverExterior`. -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17bprecessionrad" (title := "quantumgravitysufficiency: turnerModel17bPrecessionRad")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17bprecessionrad"
+  (title := "Turner Model 17b 1PN perihelion precession on RiverExterior")
+  (statement := /-- Define $\Delta\varpi_{17b} := \mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \xi_\phi / a)\,\frac{6\pi G_\phi M}{c^2 a (1 - e^2)} + \delta_{\mathrm{jos}}$. -/)]
 def turnerModel17bPrecessionRad
     {sub : DDFSubstrate} (re : RiverExterior sub) (orb : PlanetaryOrbit)
     (sigma_dev alpha_qg c2 xi_phi delta_jos : ℝ) : ℝ :=
@@ -875,26 +901,34 @@ def turnerModel17bPrecessionRad
 
 /-- Candidate **Turner Model `17a`** 2.5PN gravitational-wave luminosity with strictly massless
 gravitons ($m_g = 0$, no artificial low-frequency step cutoff, preserving LIGO GWTC-3 bounds). -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17agwluminosity" (title := "quantumgravitysufficiency: turnerModel17aGWLuminosity")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17agwluminosity"
+  (title := "Turner Model 17a 2.5PN gravitational-wave luminosity (massless graviton)")
+  (statement := /-- Define $P_{\mathrm{GW}, 17a} := \mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \kappa_{\mathrm{IR}})\,P_{\mathrm{GW,GR}} + \delta_{P,\mathrm{jos}}$. -/)]
 def turnerModel17aGWLuminosity
     (p_gw_gr sigma_dev alpha_qg c2 kappa_ir delta_p_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * p_gw_gr + delta_p_jos
 
 /-- Candidate **Turner Model `17a`** 1PN solar light deflection. -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17alightdeflection" (title := "quantumgravitysufficiency: turnerModel17aLightDeflection")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17alightdeflection"
+  (title := "Turner Model 17a 1PN solar light deflection")
+  (statement := /-- Define $\Delta\theta_{17a} := \mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \kappa_{\mathrm{IR}})\,\Delta\theta_{\mathrm{GR}} + \delta_{\theta,\mathrm{jos}}$. -/)]
 def turnerModel17aLightDeflection
     (deltaThetaGR sigma_dev alpha_qg c2 kappa_ir delta_theta_jos : ℝ) : ℝ :=
   turnerModel17TransferFactor sigma_dev alpha_qg c2 kappa_ir * deltaThetaGR + delta_theta_jos
 
 /-- Relative 1-loop Donoghue quantum gravitational potential correction
 $\frac{\Delta V_{\mathrm{1\text{-}loop}}}{V_N} = \frac{41}{10\pi}\frac{\ell_P^2}{r^2}$. -/
-@[blueprint "def:quantumgravitysufficiency-donoghuequantumpotentialcorrection" (title := "quantumgravitysufficiency: donoghueQuantumPotentialCorrection")]
+@[blueprint "def:quantumgravitysufficiency-donoghuequantumpotentialcorrection"
+  (title := "Relative 1-loop Donoghue quantum potential correction")
+  (statement := /-- Define $\frac{\Delta V_{\mathrm{1\text{-}loop}}}{V_N} := \frac{41}{10\pi}\frac{\ell_P^2}{r^2}$. -/)]
 def donoghueQuantumPotentialCorrection (hbar G c r : ℝ) : ℝ :=
   donoghueOneLoopCoeff * (planckLengthSq hbar G c / r ^ 2)
 
 /-- Relative classical 1PN post-Newtonian potential correction
 $\frac{\Delta V_{\mathrm{1PN}}}{V_N} = \frac{3 G m_{\mathrm{tot}}}{r c^2}$. -/
-@[blueprint "def:quantumgravitysufficiency-classical1pnpotentialcorrection" (title := "quantumgravitysufficiency: classical1PNPotentialCorrection")]
+@[blueprint "def:quantumgravitysufficiency-classical1pnpotentialcorrection"
+  (title := "Relative classical 1PN potential correction")
+  (statement := /-- Define $\frac{\Delta V_{\mathrm{1PN}}}{V_N} := \frac{3 G m_{\mathrm{tot}}}{r c^2}$. -/)]
 def classical1PNPotentialCorrection (G m_tot c r : ℝ) : ℝ :=
   3 * G * m_tot / (r * c ^ 2)
 
@@ -902,7 +936,9 @@ def classical1PNPotentialCorrection (G m_tot c r : ℝ) : ℝ :=
 where candidate Model `17`'s UV-softened transfer factor $\mathcal{F}_{17}(\alpha; c_2)$ attains
 its unique stationary maximum $\frac{1 + \sqrt{1 + c_1^2 / c_2}}{2}$ on $(0, \infty)$
 ($c_1 = \frac{41}{10\pi}$). -/
-@[blueprint "def:quantumgravitysufficiency-turnermodel17peakalpha" (title := "quantumgravitysufficiency: turnerModel17PeakAlpha")]
+@[blueprint "def:quantumgravitysufficiency-turnermodel17peakalpha"
+  (title := "Exact stationary peak location alpha_*(c_2) of Model 17 UV transfer factor")
+  (statement := /-- Define $\alpha_*(c_2) := \frac{\sqrt{1 + c_1^2 / c_2} - 1}{c_1}$ with $c_1 = \frac{41}{10\pi}$. -/)]
 def turnerModel17PeakAlpha (c2 : ℝ) : ℝ :=
   (Real.sqrt (1 + donoghueOneLoopCoeff ^ 2 / c2) - 1) / donoghueOneLoopCoeff
 
@@ -2725,7 +2761,13 @@ def model17bConditionalAnalogProfile : QGSufficiencyProfile :=
 /-- Exact promoted scorecard identities for `QG-ENG-13b`:
 - Promoted `Model 17a` achieves `10/10` (Legacy Group A+B), `5/5` (Group C), and `4/4` (Group D).
 - Conditional `Model 17b` achieves `7/7` (Group A) and `9/10` (Legacy), keeping `QGC-B01 = false`. -/
-@[blueprint "the:quantumgravitysufficiency-model17-promoted-scorecard-identities" (title := "quantumgravitysufficiency: model17_promoted_scorecard_identities")]
+@[blueprint "the:quantumgravitysufficiency-model17-promoted-scorecard-identities"
+  (title := "Promoted Model 17a (10/10, 5/5, 4/4) vs. conditional Model 17b (7/7 Group A, 9/10 Legacy) scorecard identities")
+  (statement := /-- Upon constructive discharge of \texttt{Model17PromotionCertificateBundle},
+    promoted Model~17a achieves $10/10$ Legacy (\texttt{isSufficient = true}), $5/5$ Group~C,
+    and $4/4$ Group~D, while conditional preferred-frame Model~17b achieves $7/7$ Group~A and
+    $9/10$ Legacy with $\mathrm{QGC\text{-}B01} = \mathrm{false}$ (\texttt{isSufficient = false}). -/)
+  (proof := /-- Verified by finite Boolean decision procedure (\texttt{decide}). -/)]
 theorem model17_promoted_scorecard_identities :
     model17aPromotedLegacyProfile.score = 10 ∧
       model17aPromotedLegacyProfile.isSufficient = true ∧
