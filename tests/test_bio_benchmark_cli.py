@@ -56,6 +56,6 @@ def test_benchmark_cli_dream3_and_kgc_suites(tmp_path):
     kgc_json = tmp_path / "kgc.json"
     assert main(["--suite", "kgc", "--data-root", str(DREAM_ROOT), "--json-out", str(kgc_json)]) == 0
     kgc_data = json.loads(kgc_json.read_text(encoding="utf-8"))["kgc"]
-    assert kgc_data["Bundle-QCI-GraphRAG"]["mrr_filtered"] > kgc_data["Cosine-RAG"]["mrr_filtered"]
+    assert kgc_data["QCI-GraphRAG-Bundle"]["mrr_filtered"] > kgc_data["Cosine-RAG"]["mrr_filtered"]
     md = format_markdown_summary({"streamline": run_streamline_summary(), "kgc": kgc_data})
     assert "### BEELINE-KGC" in md

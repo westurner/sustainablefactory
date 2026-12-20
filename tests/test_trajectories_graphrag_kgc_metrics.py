@@ -87,9 +87,9 @@ def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
 
     kgc = run_beeline_kgc_benchmark_on_dream4(d4, test_frac=0.20, seed=42)
     qci_g = kgc["QCI-GraphRAG"]
-    bnd_g = kgc["Bundle-QCI-GraphRAG"]
+    bnd_g = kgc["QCI-GraphRAG-Bundle"]
     qci_e = kgc["QCI-GraphRAG+Expr"]
-    bnd_e = kgc["Bundle-QCI-GraphRAG+Expr"]
+    bnd_e = kgc["QCI-GraphRAG-Bundle+Expr"]
     cos = kgc["Cosine-RAG"]
     dm = kgc["DistMult"]
     ppr = kgc["PPR"]

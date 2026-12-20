@@ -147,7 +147,7 @@ def test_benchmark_cli_all_format_and_dispatch_branches(tmp_path, capsys):
         },
         "dream5": {"mean_auroc": 0.6793, "mean_aupr": 0.1460},
         "kgc": {
-            "Bundle-QCI-GraphRAG": {
+            "QCI-GraphRAG-Bundle": {
                 "mrr_filtered": 0.1914,
                 "hits_at_1": 0.1139,
                 "hits_at_10": 0.3498,

@@ -308,11 +308,11 @@ Connecting [Three-Channel Plücker–Madelung–QFIM Quantum Trajectories](grass
 | **`DistMult`** (symmetric bilinear) | `0.1314` | `0.0472` | `0.1468` | `0.2667` | `0.1210` | `0.1540` | `0.4595` |
 | **`PPR`** (un-deconfounded PageRank) | `0.1053` | `0.0476` | `0.0936` | `0.1665` | `0.0569` | `0.1995` | `0.3331` |
 | **`QCI-GraphRAG` (Graph-Only, Ours)** | `0.1815` | `0.1099` | `0.1793` | `0.3001` | `0.1340` | `0.2821` | **`0.6137`** |
-| **`Bundle-QCI-GraphRAG` (Tautological Bundle $\mathcal{T} \to \mathrm{Gr}(k, n)$, Graph-Only, Ours)** | **`0.1914`** | **`0.1139`** | **`0.1885`** | **`0.3498`** | **`0.1496`** | **`0.2833`** | `0.5794` |
+| **`QCI-GraphRAG-Bundle` (Tautological Bundle $\mathcal{T} \to \mathrm{Gr}(k, n)$, Graph-Only, Ours)** | **`0.1914`** | **`0.1139`** | **`0.1885`** | **`0.3498`** | **`0.1496`** | **`0.2833`** | `0.5794` |
 | **`QCI-GraphRAG + Expr` (Hybrid Fiber Seed, Ours)** | **`0.4156`** | **`0.3158`** | **`0.4219`** | `0.6693` | `0.4320` | **`0.3889`** | **`0.9278`** |
-| **`Bundle-QCI-GraphRAG + Expr` (Hybrid Tautological Bundle, Ours)** | `0.4136` | `0.3064` | `0.4185` | **`0.6736`** | **`0.4359`** | `0.3747` | `0.9220` |
+| **`QCI-GraphRAG-Bundle + Expr` (Hybrid Tautological Bundle, Ours)** | `0.4136` | `0.3064` | `0.4185` | **`0.6736`** | **`0.4359`** | `0.3747` | `0.9220` |
 
-Even using **graph topology alone**, lifting `QCI-GraphRAG` onto the **Tautological Vector Bundle** (`Bundle-QCI-GraphRAG`, `TautologicalBundleKgcRanker`) boosts filtered `MRR` from `0.1815 -> 0.1914` (**`+69.4%`** over `Cosine-RAG`), `Hits@1` to **`0.1139`** (**`3.27×`** `Cosine-RAG`), `Hits@10` from `0.3001 -> 0.3498` (**`+16.6%` relative jump** from bounded chordal concept similarity $e^{-d_{\mathrm{chord}}^2/\sigma}$), and low-degree non-hub `MRR` from `0.1340 -> 0.1496` (`+11.6%`), while hybrid `Bundle-QCI-GraphRAG + Expr` sets new highs in `Hits@10` (`0.6736`) and non-hub `MRR` (`0.4359`).
+Even using **graph topology alone**, lifting `QCI-GraphRAG` onto the **Tautological Vector Bundle** (`QCI-GraphRAG-Bundle`, `TautologicalBundleKgcRanker`) boosts filtered `MRR` from `0.1815 -> 0.1914` (**`+69.4%`** over `Cosine-RAG`), `Hits@1` to **`0.1139`** (**`3.27×`** `Cosine-RAG`), `Hits@10` from `0.3001 -> 0.3498` (**`+16.6%` relative jump** from bounded chordal concept similarity $e^{-d_{\mathrm{chord}}^2/\sigma}$), and low-degree non-hub `MRR` from `0.1340 -> 0.1496` (`+11.6%`), while hybrid `QCI-GraphRAG-Bundle + Expr` sets new highs in `Hits@10` (`0.6736`) and non-hub `MRR` (`0.4359`).
 
 ### 8.4 Mapping the Five Provable Advantages of the Tautological Bundle $\pi : \mathcal{T} \to \mathrm{Gr}(k, n)$ to `BIO-QCI` Research Targets
 

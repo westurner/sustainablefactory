@@ -196,7 +196,7 @@ To validate `QCI-NCM-MLGRU` end-to-end across language, reasoning, knowledge gra
 3. **Knowledge Graph Completion & Semantic GraphRAG**:
    - **Standard KGC**: Filtered `MRR` and `Hits@1/3/10` on `FB15k-237` and `WN18RR`.
    - **Repository `CausalBench` + `BEELINE` + `BEELINE-KGC` (`DREAM4` & Synthetic Causal Graphs)**:
-     - Verified live in `tests/test_trajectories_graphrag_kgc_metrics.py` (`3 passed`): `DREAM4` `CausalBench` (1D Wasserstein-1 $W_1 > 0.25$, Mean Interventional Effect `MIE`, interventional $F_1 > 0.40$), `BEELINE` (`EPR = 21.64x`, `AUPR_ratio > 18.0`), `STREAMLINE` ($\tau = 0.9617$, $16\times$ tighter $|\Delta t_{\mathrm{bif}}| = 0.0125$), and `BEELINE-KGC` (`Bundle-QCI-GraphRAG` `MRR = 0.1914`, `+69.4%` vs. `Cosine-RAG`, `Hits@10 = 0.3498`; hybrid `Bundle-QCI-GraphRAG+Expr` `Hits@10 = 0.6736`).
+     - Verified live in `tests/test_trajectories_graphrag_kgc_metrics.py` (`3 passed`): `DREAM4` `CausalBench` (1D Wasserstein-1 $W_1 > 0.25$, Mean Interventional Effect `MIE`, interventional $F_1 > 0.40$), `BEELINE` (`EPR = 21.64x`, `AUPR_ratio > 18.0`), `STREAMLINE` ($\tau = 0.9617$, $16\times$ tighter $|\Delta t_{\mathrm{bif}}| = 0.0125$), and `BEELINE-KGC` (`QCI-GraphRAG-Bundle` `MRR = 0.1914`, `+69.4%` vs. `Cosine-RAG`, `Hits@10 = 0.3498`; hybrid `QCI-GraphRAG-Bundle+Expr` `Hits@10 = 0.6736`).
      - Verified in `tests/test_mlgru_qci_ncm_sympy_pyo3.py` (`benchmark_mlgru_hosting_and_causalbench`): scoring directed causal graphs with `py_mlgru_qci_ncm_graphrag_and_kgc` and destructive `VRC` exclusion ($w_B = -w_A$) on reversed edges achieves exact `BEELINE` `AUROC = 1.0`, `BEELINE-KGC` filtered `MRR = 1.0`, `Hits@1 = 1.0`, and `Directionality Flip Accuracy = 1.0`.
 
 ---
@@ -241,7 +241,7 @@ pytest -v tests/test_mlgru_qci_ncm_sympy_pyo3.py
 # Fast analytical CausalBench / BEELINE / STREAMLINE / BEELINE-KGC checks
 pytest -v tests/test_trajectories_graphrag_kgc_metrics.py -k "not dream4"
 
-# Full DREAM4 CausalBench + BEELINE + Bundle-QCI-GraphRAG BEELINE-KGC validation
+# Full DREAM4 CausalBench + BEELINE + QCI-GraphRAG-Bundle BEELINE-KGC validation
 pytest -v tests/test_trajectories_graphrag_kgc_metrics.py
 ```
 

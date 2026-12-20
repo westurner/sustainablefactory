@@ -12,7 +12,7 @@ description: "Phased plan (QTG-1 through QTG-5) to implement CausalBench, BEELIN
   - [Riemann Spectral Bridges Plan (Sec. 2: Lehmer–Mpemba–Trajectory Synthesis)](riemann-spectral-bridges-plan.md)
   - [TSB & BIO-QCI Complexity and Performance Paper](grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md)
 - **Benchmark Citations:** `BEELINE` ({cite:p}`pratapa2020beeline`), `CausalBench` ({cite:p}`chevalley2022causalbench`), `DREAM4`/`DREAM5` ({cite:p}`marbach2010revealing,marbach2012wisdom`).
-- **Status:** Implemented & Verified (`QTG-1`–`QTG-8`: `STREAMLINE` 3-ch & 6-ch Dual-Schubert `tau=0.9617`, `16×` tighter `|dt_bif|=0.0125`; `BEELINE` `EPR=21.64×`; `BEELINE-KGC` `Bundle-QCI-GraphRAG` `MRR=0.1914` (`+69.4%` vs `Cosine-RAG`, `Hits@10=0.3498`, `+16.6%` over bare `QCI-GraphRAG`) and hybrid `Bundle-QCI-GraphRAG+Expr` `Hits@10=0.6736`, `MRR_low=0.4359`; `3/3` `pytest` passing)
+- **Status:** Implemented & Verified (`QTG-1`–`QTG-8`: `STREAMLINE` 3-ch & 6-ch Dual-Schubert `tau=0.9617`, `16×` tighter `|dt_bif|=0.0125`; `BEELINE` `EPR=21.64×`; `BEELINE-KGC` `QCI-GraphRAG-Bundle` `MRR=0.1914` (`+69.4%` vs `Cosine-RAG`, `Hits@10=0.3498`, `+16.6%` over bare `QCI-GraphRAG`) and hybrid `QCI-GraphRAG-Bundle+Expr` `Hits@10=0.6736`, `MRR_low=0.4359`; `3/3` `pytest` passing)
 
 ---
 

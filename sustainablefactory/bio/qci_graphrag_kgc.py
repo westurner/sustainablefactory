@@ -230,9 +230,9 @@ def run_beeline_kgc_benchmark_on_dream4(
         "DistMult",
         "PPR",
         "QCI-GraphRAG",
-        "Bundle-QCI-GraphRAG",
+        "QCI-GraphRAG-Bundle",
         "QCI-GraphRAG+Expr",
-        "Bundle-QCI-GraphRAG+Expr",
+        "QCI-GraphRAG-Bundle+Expr",
     ]
     per_method: dict[str, list[BeelineKgcReport]] = {m: [] for m in methods}
 
@@ -267,9 +267,9 @@ def run_beeline_kgc_benchmark_on_dream4(
             "DistMult": baseline_distmult_score(train_adj),
             "PPR": baseline_ppr_score(train_adj),
             "QCI-GraphRAG": ranker.score_matrix(train_adj, expr_prior=None),
-            "Bundle-QCI-GraphRAG": bundle_ranker.score_matrix(train_adj, expr_prior=None),
+            "QCI-GraphRAG-Bundle": bundle_ranker.score_matrix(train_adj, expr_prior=None),
             "QCI-GraphRAG+Expr": ranker.score_matrix(train_adj, expr_prior=expr_prior),
-            "Bundle-QCI-GraphRAG+Expr": bundle_ranker.score_matrix(train_adj, expr_prior=expr_prior),
+            "QCI-GraphRAG-Bundle+Expr": bundle_ranker.score_matrix(train_adj, expr_prior=expr_prior),
         }
         for name, smat in scores.items():
             per_method[name].append(
