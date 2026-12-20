@@ -6,6 +6,10 @@ description: "Formal Lean 4, Rust/PyO3, SymPy, and tauri-web + wgpu + oxideav im
 (grassmannian-atsc-rtl-sdr-tvtuner-paper)=
 # Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, `wgpu`, `oxideav`, and `signals-tvtuner`: Mechanics and Computational Complexity
 
+```{note}
+**Implementation Status (Alpha-Quality Software):** `signals-tvtuner` is **alpha-quality software**. Over-the-air hardware testing to date has been conducted with **only a single-stick RTL-SDR** (`Nooelec NESDR SMart v5`, `0bda:2838`, `3.2 MS/s` max USB rate). The **only end-to-end verified over-the-air decoders so far are Wideband FM (+ RBDS/RDS) and NOAA WX Radio**. Single-stick `3.2 MS/s` ATSC 1.0 (`8-VSB`) achieves RF pilot/spectral lock and passes synthetic/folded-channel unit tests, while live over-the-air ATSC 1.0/3.0 `videoLock` and other international/digital modes (`AM`, `HD Radio`, `DVB-T/T2`, `DAB/DAB+`, `ISDB-T`, `DTMB`) remain unverified on live hardware or require dual-stick coherent / wideband SDR hardware and higher RF SNR.
+```
+
 ## 1. Introduction & Provenance
 
 Commodity RTL-SDR dongles sample at $2.4\text{--}3.2\text{ MS/s}$, below the $6\text{ MHz}$ ATSC 1.0 (8-VSB) and ATSC 3.0 (COFDM) channel bandwidth. Bridging this gap without an $O(L)$-tap time-domain LMS decision-feedback equalizer ($L \approx 256$) or $O(N^3)$ subspace SVD requires exploiting the projective geometry of the Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ and the Klein quadric $\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})$.

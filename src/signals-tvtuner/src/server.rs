@@ -13,12 +13,13 @@ use crate::logging::{clear_logs, get_logs, LogEntry};
 use crate::station_db::{RegionFilter, StationRecord};
 use crate::tauri_cmds::{
     cmd_auto_scan_channels, cmd_capture_iq_fixture, cmd_connect_local_sdr, cmd_connect_webusb,
-    cmd_disconnect_local_sdr, cmd_export_dvbv5_conf, cmd_export_gqrx_csv,
-    cmd_export_stations_csv, cmd_get_tuner_state, cmd_ingest_webusb_cu8, cmd_list_stations,
-    cmd_probe_local_sdr, cmd_scan_channels, cmd_scan_rds, cmd_set_region, cmd_set_tuner_params,
-    cmd_set_volume, cmd_step_tuner_frame, cmd_toggle_mute, cmd_tune_channel, cmd_upsert_station,
-    AutoScanRequest, AutoScanResponse, CaptureFixtureResponse, RdsScanParams, SharedTunerApp,
-    TuneChannelRequest, VolumeRequest, VolumeResponse, WebUsbConnectRequest,
+    cmd_disconnect_local_sdr, cmd_disconnect_webusb, cmd_drain_audio_pcm, cmd_export_dvbv5_conf,
+    cmd_export_gqrx_csv, cmd_export_stations_csv, cmd_get_tuner_state, cmd_ingest_webusb_cu8,
+    cmd_list_stations, cmd_probe_local_sdr, cmd_scan_channels, cmd_scan_rds, cmd_set_region,
+    cmd_set_tuner_params, cmd_set_volume, cmd_step_tuner_frame, cmd_toggle_mute, cmd_tune_channel,
+    cmd_upsert_station, maybe_retune_local_sdr, AudioPcmResponse, AutoScanRequest,
+    AutoScanResponse, CaptureFixtureResponse, RdsScanParams, SharedTunerApp, TuneChannelRequest,
+    VolumeRequest, VolumeResponse, WebUsbConnectRequest,
 };
 use crate::terminal::{execute_slash_command, TerminalRequest, TerminalResponse};
 use crate::tuner::{RdsScanEntry, TunerParams, TunerState};
@@ -40,9 +41,11 @@ pub fn build_tauri_web_router(app: Arc<SharedTunerApp>) -> Router {
         .route("/api/scan/rds", post(handle_scan_rds))
         .route("/api/volume", post(handle_volume))
         .route("/api/mute", post(handle_mute))
+        .route("/api/audio/pcm", get(handle_drain_audio_pcm))
         .route("/api/step", post(handle_step))
         .route("/api/iq/cu8", post(handle_webusb_cu8))
         .route("/api/webusb/connect", post(handle_webusb_connect))
+        .route("/api/webusb/disconnect", post(handle_webusb_disconnect))
         .route("/api/local-sdr/probe", get(handle_local_sdr_probe))
         .route("/api/local-sdr/connect", post(handle_local_sdr_connect))
         .route("/api/local-sdr/disconnect", post(handle_local_sdr_disconnect))
@@ -77,14 +80,38 @@ async fn handle_set_params(
     State(app): State<Arc<SharedTunerApp>>,
     Json(params): Json<TunerParams>,
 ) -> Json<TunerState> {
-    Json(cmd_set_tuner_params(&app, params).await)
+    let (pf, pfs, pg) = {
+        let eng = app.engine.lock().await;
+        (
+            eng.state.params.center_freq_hz,
+            eng.state.params.sample_rate_hz,
+            eng.state.params.rf_gain_db,
+        )
+    };
+    let st = cmd_set_tuner_params(&app, params).await;
+    if let Some(retuned) = maybe_retune_local_sdr(&app, pf, pfs, pg).await {
+        return Json(retuned);
+    }
+    Json(st)
 }
 
 async fn handle_tune(
     State(app): State<Arc<SharedTunerApp>>,
     Json(req): Json<TuneChannelRequest>,
 ) -> Json<TunerState> {
-    Json(cmd_tune_channel(&app, req).await)
+    let (pf, pfs, pg) = {
+        let eng = app.engine.lock().await;
+        (
+            eng.state.params.center_freq_hz,
+            eng.state.params.sample_rate_hz,
+            eng.state.params.rf_gain_db,
+        )
+    };
+    let st = cmd_tune_channel(&app, req).await;
+    if let Some(retuned) = maybe_retune_local_sdr(&app, pf, pfs, pg).await {
+        return Json(retuned);
+    }
+    Json(st)
 }
 
 async fn handle_scan(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState> {
@@ -107,6 +134,10 @@ async fn handle_volume(
 
 async fn handle_mute(State(app): State<Arc<SharedTunerApp>>) -> Json<VolumeResponse> {
     Json(cmd_toggle_mute(&app).await)
+}
+
+async fn handle_drain_audio_pcm(State(app): State<Arc<SharedTunerApp>>) -> Json<AudioPcmResponse> {
+    Json(cmd_drain_audio_pcm(&app).await)
 }
 
 async fn handle_step(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState> {
@@ -136,6 +167,10 @@ async fn handle_local_sdr_connect(
     Json(req): Json<LocalSdrConnectRequest>,
 ) -> Json<TunerState> {
     Json(cmd_connect_local_sdr(&app, req).await)
+}
+
+async fn handle_webusb_disconnect(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState> {
+    Json(cmd_disconnect_webusb(&app).await)
 }
 
 async fn handle_local_sdr_disconnect(State(app): State<Arc<SharedTunerApp>>) -> Json<TunerState> {

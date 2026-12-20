@@ -96,6 +96,7 @@ pub fn probe_local_sdr_tools() -> LocalSdrProbe {
 #[derive(Default)]
 pub struct LocalUsbStreamer {
     stop_flag: Option<Arc<AtomicBool>>,
+    done_flag: Option<Arc<AtomicBool>>,
     child: Option<Arc<std::sync::Mutex<Option<Child>>>>,
 }
 
@@ -116,6 +117,12 @@ impl LocalUsbStreamer {
                     let _ = child.kill();
                     let _ = child.wait();
                 }
+            }
+        }
+        if let Some(done) = self.done_flag.take() {
+            let deadline = std::time::Instant::now() + std::time::Duration::from_millis(300);
+            while !done.load(Ordering::SeqCst) && std::time::Instant::now() < deadline {
+                std::thread::sleep(std::time::Duration::from_millis(10));
             }
         }
     }
@@ -201,36 +208,48 @@ pub async fn start_local_sdr_stream(
     match backend {
         LocalSdrBackend::NativeUsb | LocalSdrBackend::Auto => {
             let dev_idx = req.device_index.unwrap_or(0) as usize;
-            let rtl = Rtl2832uNativeDevice::open(dev_idx, freq_hz, fs_hz, gain_db)?;
+            let rtl = match Rtl2832uNativeDevice::open(dev_idx, freq_hz, fs_hz, gain_db) {
+                Ok(dev) => dev,
+                Err(err) if err.contains("busy") || err.contains("errno 16") => {
+                    tokio::time::sleep(std::time::Duration::from_millis(150)).await;
+                    Rtl2832uNativeDevice::open(dev_idx, freq_hz, fs_hz, gain_db)?
+                }
+                Err(err) => return Err(err),
+            };
             let label = rtl.label.clone();
             let vid = rtl.vendor_id;
             let pid = rtl.product_id;
             let mut reader = rtl.into_reader()?;
 
             let stop_flag = Arc::new(AtomicBool::new(false));
+            let done_flag = Arc::new(AtomicBool::new(false));
+            let app_clone = Arc::clone(app);
+            let stop_clone = stop_flag.clone();
+            let done_clone = done_flag.clone();
+            let (tx, mut rx) = tokio::sync::mpsc::channel::<Vec<u8>>(8);
+            std::thread::spawn(move || {
+                let mut buf = vec![0u8; 16_384];
+                while !stop_clone.load(Ordering::SeqCst) {
+                    match reader.read(&mut buf) {
+                        Ok(0) => break,
+                        Ok(n) => {
+                            if tx.blocking_send(buf[..n].to_vec()).is_err() {
+                                break;
+                            }
+                        }
+                        Err(_) => break,
+                    }
+                }
+                drop(reader);
+                done_clone.store(true, Ordering::SeqCst);
+            });
             {
                 let mut s = streamer.lock().await;
                 s.stop_flag = Some(stop_flag.clone());
+                s.done_flag = Some(done_flag);
                 s.child = None;
             }
-            let app_clone = Arc::clone(app);
-            let stop_clone = stop_flag.clone();
             tokio::spawn(async move {
-                let (tx, mut rx) = tokio::sync::mpsc::channel::<Vec<u8>>(8);
-                std::thread::spawn(move || {
-                    let mut buf = vec![0u8; 16_384];
-                    while !stop_clone.load(Ordering::SeqCst) {
-                        match reader.read(&mut buf) {
-                            Ok(0) => break,
-                            Ok(n) => {
-                                if tx.blocking_send(buf[..n].to_vec()).is_err() {
-                                    break;
-                                }
-                            }
-                            Err(_) => break,
-                        }
-                    }
-                });
                 while let Some(chunk) = rx.recv().await {
                     if stop_flag.load(Ordering::SeqCst) {
                         break;

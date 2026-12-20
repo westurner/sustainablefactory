@@ -9,8 +9,8 @@ use crate::hd_radio::{decode_hd_radio_frame, synth_iboc_iq, HdRadioMode, HdRadio
 use crate::isdbt::{decode_isdbt_frame, isdbt_uhf_channel_freq_hz, synth_isdbt_iq, IsdbTMetadata, IsdbTParams};
 use crate::radio::{
     decimate_iq_lowpass, demodulate_am_envelope, demodulate_fm_mpx_raw, demodulate_fm_quadrature,
-    detect_am_signal_lock, detect_fm_signal_lock, synth_am_iq, synth_fm_iq, AmDemodParams,
-    FmDemodParams,
+    detect_am_signal_lock, detect_fm_signal_lock, synth_am_iq, synth_fm_iq, AmAudioDemodulator,
+    AmDemodParams, FmAudioDemodulator, FmDemodParams, StereoMode,
 };
 use crate::rds::{encode_rds_block, RdsDecoder, RdsMetadata, RdsOffset};
 use crate::wx::{
@@ -80,6 +80,8 @@ pub enum VideoDisplayMode {
     VideoFeed,
     Bt709ColorBars,
     RawByteRasterizer,
+    AudioWaveform,
+    VuMeter,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -107,6 +109,12 @@ pub struct TunerParams {
     pub hd_params: HdRadioParams,
     #[serde(default = "default_true")]
     pub rds_enabled: bool,
+    #[serde(default = "default_true")]
+    pub audio_passthrough: bool,
+    #[serde(default = "default_true")]
+    pub audio_require_lock: bool,
+    #[serde(default)]
+    pub stereo_mode: StereoMode,
     #[serde(default)]
     pub dvb_params: DvbParams,
     #[serde(default)]
@@ -143,6 +151,9 @@ impl Default for TunerParams {
             fm_params: FmDemodParams::default(),
             hd_params: HdRadioParams::default(),
             rds_enabled: true,
+            audio_passthrough: true,
+            audio_require_lock: true,
+            stereo_mode: StereoMode::Auto,
             dvb_params: DvbParams::default(),
             dab_params: DabParams::default(),
             isdbt_params: IsdbTParams::default(),
@@ -293,6 +304,7 @@ pub struct TunerTelemetry {
     pub gpu_accelerated: bool,
     pub signal_lock: bool,
     pub video_lock: bool,
+    pub audio_lock: bool,
     pub rds: Option<RdsMetadata>,
     pub hd_station: Option<HdStationMetadata>,
     pub dvb_meta: Option<DvbMetadata>,
@@ -301,6 +313,10 @@ pub struct TunerTelemetry {
     pub dtmb_meta: Option<DtmbMetadata>,
     pub wx_meta: Option<WxMetadata>,
     pub spectral: SpectralSnapshot,
+    pub audio_pcm: Vec<f32>,
+    pub audio_pcm_r: Vec<f32>,
+    pub audio_sample_rate_hz: u32,
+    pub audio_stereo: bool,
     pub video_frame: Option<DecodedVideoFrame>,
 }
 
@@ -521,7 +537,14 @@ pub struct TvTunerEngine {
     ts_demux: TsDemuxer,
     ts_scratch: Vec<u8>,
     rds_decoder: RdsDecoder,
+    fm_demod: FmAudioDemodulator,
+    wx_demod: FmAudioDemodulator,
+    am_demod: AmAudioDemodulator,
     pub iq_capture_ring: Vec<u8>,
+    pub audio_ring: Vec<f32>,
+    pub audio_ring_r: Vec<f32>,
+    pub audio_ring_rate_hz: u32,
+    pub audio_ring_stereo: bool,
 }
 
 impl Default for TvTunerEngine {
@@ -555,7 +578,14 @@ impl TvTunerEngine {
             ts_demux: TsDemuxer::new(),
             ts_scratch: Vec::with_capacity(188),
             rds_decoder: RdsDecoder::new(true),
+            fm_demod: FmAudioDemodulator::new(),
+            wx_demod: FmAudioDemodulator::new(),
+            am_demod: AmAudioDemodulator::new(),
             iq_capture_ring: Vec::new(),
+            audio_ring: Vec::with_capacity(48_000),
+            audio_ring_r: Vec::with_capacity(48_000),
+            audio_ring_rate_hz: 0,
+            audio_ring_stereo: false,
         }
     }
 
@@ -565,7 +595,13 @@ impl TvTunerEngine {
             || clamped.mode != self.state.params.mode
         {
             self.rds_decoder = RdsDecoder::new(true);
+            self.fm_demod.reset();
+            self.wx_demod.reset();
+            self.am_demod.reset();
+            self.audio_ring.clear();
+            self.audio_ring_r.clear();
             self.state.telemetry.rds = None;
+            self.state.telemetry.audio_stereo = false;
         }
         self.state.params = clamped;
         self.single_stick.config.sample_rate_hz = self.state.params.sample_rate_hz;
@@ -657,10 +693,24 @@ impl TvTunerEngine {
             });
         self.state.params.center_freq_hz = found.center_freq_hz;
         self.state.params.mode = found.mode;
+        self.state.params.sample_rate_hz = match found.mode {
+            AtscMode::Atsc18Vsb
+            | AtscMode::Atsc3Cofdm
+            | AtscMode::DvbT
+            | AtscMode::DvbT2
+            | AtscMode::IsdbT
+            | AtscMode::Dtmb => 3_200_000,
+            _ => 1_024_000,
+        };
         self.state.active_channel = found;
         self.fec.on_field_sync();
         self.single_stick.on_field_sync();
         self.rds_decoder = RdsDecoder::new(true);
+        self.fm_demod.reset();
+        self.wx_demod.reset();
+        self.am_demod.reset();
+        self.audio_ring.clear();
+        self.audio_ring_r.clear();
         self.state.clone()
     }
 
@@ -942,16 +992,18 @@ impl TvTunerEngine {
 
         match self.state.params.mode {
             AtscMode::AmRadio => {
-                let (decim, _fs_dec) = if fs >= 512_000.0 {
-                    (decimate_iq_lowpass(&iq, 16), fs / 16.0)
+                let (decim, fs_dec) = if fs >= 512_000.0 {
+                    (self.am_demod.decimate_16x(&iq), fs / 16.0)
                 } else {
                     (iq.clone(), fs)
                 };
-                let _pcm = demodulate_am_envelope(&decim, &self.state.params.am_params);
+                let pcm = self.am_demod.process(&decim, fs_dec, &self.state.params.am_params);
                 let (am_lock, _cnr, _depth) =
                     detect_am_signal_lock(&decim, &self.state.params.am_params);
                 self.state.telemetry.signal_lock = am_lock;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = am_lock && !pcm.is_empty();
+                self.patch_audio_pcm(&pcm, 48_000);
                 self.state.telemetry.rds = None;
                 self.state.telemetry.wx_meta = None;
             }
@@ -959,12 +1011,12 @@ impl TvTunerEngine {
                 if let Some(ch) = crate::wx::wx_channel_from_freq_hz(self.state.params.center_freq_hz) {
                     self.state.params.wx_params.wx_channel = ch;
                 }
-                let (decim, fs_dec, lock_iq, lock_fs) = if fs >= 512_000.0 {
-                    let d1 = decimate_iq_lowpass(&iq, 16);
+                let (decim, fs_dec, lock_iq) = if fs >= 512_000.0 {
+                    let d1 = self.wx_demod.decimate_16x(&iq);
                     let d2 = decimate_iq_lowpass(&d1, 2);
-                    (d1, fs / 16.0, d2, fs / 32.0)
+                    (d1, fs / 16.0, d2)
                 } else {
-                    (iq.clone(), fs, iq.clone(), fs)
+                    (iq.clone(), fs, iq.clone())
                 };
                 let gain = self.state.volume.effective_gain().max(0.1);
                 let meta = decode_wx_frame(&decim, fs_dec, &self.state.params.wx_params, gain);
@@ -973,15 +1025,20 @@ impl TvTunerEngine {
                     max_audio_freq_hz: 3_000.0,
                     deemphasis_us: 75.0,
                 };
-                let pcm = demodulate_fm_quadrature(&lock_iq, lock_fs, &fm_p);
-                let (wx_lock, _snr) = detect_wx_signal_lock(&lock_iq, &pcm);
-                self.state.telemetry.signal_lock = wx_lock || meta.alert_tone_1050hz || meta.same_alert.is_some();
+                let (wx_pcm, _, _) =
+                    self.wx_demod
+                        .process(&decim, fs_dec, &fm_p, StereoMode::Mono);
+                let (wx_lock, _snr) = detect_wx_signal_lock(&lock_iq, &wx_pcm);
+                let sig = wx_lock || meta.alert_tone_1050hz || meta.same_alert.is_some();
+                self.state.telemetry.signal_lock = sig;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = sig && meta.audio_rms > 0.0;
+                self.patch_audio_pcm(&wx_pcm, 48_000);
                 self.state.telemetry.wx_meta = Some(meta);
             }
             AtscMode::FmRadio => {
                 let (decim, fs_dec) = if fs >= 800_000.0 {
-                    (decimate_iq_lowpass(&iq, 4), fs / 4.0)
+                    (self.fm_demod.decimate_4x(&iq), fs / 4.0)
                 } else {
                     (iq.clone(), fs)
                 };
@@ -989,6 +1046,14 @@ impl TvTunerEngine {
                 let (fm_lock, _) = detect_fm_signal_lock(&decim, &mpx_raw, fs_dec);
                 self.state.telemetry.signal_lock = fm_lock;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = fm_lock && !mpx_raw.is_empty();
+                let (pcm_l, pcm_r, is_stereo) = self.fm_demod.process(
+                    &decim,
+                    fs_dec,
+                    &self.state.params.fm_params,
+                    self.state.params.stereo_mode,
+                );
+                self.patch_stereo_pcm(&pcm_l, &pcm_r, 48_000, is_stereo);
                 if self.state.params.rds_enabled {
                     self.rds_decoder.push_mpx(&mpx_raw, fs_dec);
                     if self.rds_decoder.meta.groups_decoded > 0 {
@@ -1013,6 +1078,7 @@ impl TvTunerEngine {
                 );
                 self.state.telemetry.signal_lock = hd_meta.digital_lock;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = hd_meta.digital_lock;
                 self.state.telemetry.hd_station = Some(hd_meta);
             }
             AtscMode::DvbT | AtscMode::DvbT2 => {
@@ -1025,6 +1091,7 @@ impl TvTunerEngine {
                 let meta = decode_dvbt_frame(&iq, fs, &p);
                 self.state.telemetry.signal_lock = meta.locked;
                 self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.audio_lock = self.state.telemetry.video_lock;
                 self.state.telemetry.dvb_meta = Some(meta);
             }
             AtscMode::Dab | AtscMode::DabPlus => {
@@ -1037,18 +1104,21 @@ impl TvTunerEngine {
                 let meta = decode_dab_frame(&iq, &p, &self.state.active_channel.callsign);
                 self.state.telemetry.signal_lock = meta.locked;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = meta.locked;
                 self.state.telemetry.dab_meta = Some(meta);
             }
             AtscMode::IsdbT => {
                 let meta = decode_isdbt_frame(&iq, &self.state.params.isdbt_params);
                 self.state.telemetry.signal_lock = meta.locked;
                 self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.audio_lock = self.state.telemetry.video_lock;
                 self.state.telemetry.isdbt_meta = Some(meta);
             }
             AtscMode::Dtmb => {
                 let meta = decode_dtmb_frame(&iq, &self.state.params.dtmb_params);
                 self.state.telemetry.signal_lock = meta.locked;
                 self.state.telemetry.video_lock = meta.locked && self.ts_demux.is_pat_pmt_locked();
+                self.state.telemetry.audio_lock = self.state.telemetry.video_lock;
                 self.state.telemetry.dtmb_meta = Some(meta);
             }
             AtscMode::Atsc18Vsb | AtscMode::Atsc3Cofdm => {
@@ -1061,6 +1131,7 @@ impl TvTunerEngine {
                 self.state.telemetry.video_lock = self.state.telemetry.signal_lock
                     && self.ts_demux.is_pat_pmt_locked()
                     && self.state.telemetry.video_frame.is_some();
+                self.state.telemetry.audio_lock = self.state.telemetry.video_lock;
             }
         }
 
@@ -1079,6 +1150,78 @@ impl TvTunerEngine {
             ts_sync_ok: res.ts_sync_ok,
         };
         (resp, video_au)
+    }
+
+    fn patch_audio_pcm(&mut self, pcm: &[f32], fs_hz: u32) {
+        self.patch_stereo_pcm(pcm, &[], fs_hz, false);
+    }
+
+    fn patch_stereo_pcm(&mut self, pcm_l: &[f32], pcm_r: &[f32], fs_hz: u32, is_stereo: bool) {
+        let gate_ok = self.state.telemetry.audio_lock || !self.state.params.audio_require_lock;
+        if self.state.params.audio_passthrough
+            && gate_ok
+            && !pcm_l.is_empty()
+            && fs_hz > 0
+        {
+            let step = (fs_hz / 48_000).max(1) as usize;
+            let gain = self.state.volume.effective_gain();
+            let downsample = |src: &[f32]| -> Vec<f32> {
+                if step > 1 {
+                    src.chunks(step)
+                        .map(|c| {
+                            let avg = c.iter().sum::<f32>() / (c.len() as f32);
+                            (avg * gain).clamp(-1.0, 1.0)
+                        })
+                        .collect()
+                } else {
+                    src.iter().map(|&s| (s * gain).clamp(-1.0, 1.0)).collect()
+                }
+            };
+            let dl = downsample(pcm_l);
+            let dr = if is_stereo && !pcm_r.is_empty() {
+                downsample(pcm_r)
+            } else {
+                Vec::new()
+            };
+            let out_rate = (fs_hz / (step as u32)).max(8_000);
+            self.audio_ring.extend_from_slice(&dl);
+            if self.audio_ring.len() > 48_000 {
+                let excess = self.audio_ring.len() - 48_000;
+                self.audio_ring.drain(..excess);
+            }
+            if is_stereo && !dr.is_empty() {
+                self.audio_ring_r.extend_from_slice(&dr);
+                if self.audio_ring_r.len() > 48_000 {
+                    let excess = self.audio_ring_r.len() - 48_000;
+                    self.audio_ring_r.drain(..excess);
+                }
+            } else {
+                self.audio_ring_r.clear();
+            }
+            self.audio_ring_rate_hz = out_rate;
+            self.audio_ring_stereo = is_stereo;
+            let tail_start = dl.len().saturating_sub(1024);
+            self.state.telemetry.audio_pcm = dl[tail_start..].to_vec();
+            self.state.telemetry.audio_pcm_r = if is_stereo && !dr.is_empty() {
+                let r_start = dr.len().saturating_sub(1024);
+                dr[r_start..].to_vec()
+            } else {
+                Vec::new()
+            };
+            self.state.telemetry.audio_sample_rate_hz = out_rate;
+            self.state.telemetry.audio_stereo = is_stereo;
+        } else {
+            self.state.telemetry.audio_pcm.clear();
+            self.state.telemetry.audio_pcm_r.clear();
+            self.state.telemetry.audio_sample_rate_hz = 0;
+            self.state.telemetry.audio_stereo = false;
+        }
+    }
+
+    pub fn drain_audio_ring(&mut self) -> (Vec<f32>, Vec<f32>, u32, bool) {
+        let pcm = std::mem::take(&mut self.audio_ring);
+        let pcm_r = std::mem::take(&mut self.audio_ring_r);
+        (pcm, pcm_r, self.audio_ring_rate_hz, self.audio_ring_stereo)
     }
 
     pub fn push_demuxed_ts_packet(&mut self, pkt: &[u8]) -> Option<(u8, Vec<u8>)> {
@@ -1165,6 +1308,7 @@ impl TvTunerEngine {
                 let meta = decode_dab_frame(&iq, &p, &self.state.active_channel.callsign);
                 self.state.telemetry.signal_lock = meta.locked;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = meta.locked;
                 self.state.telemetry.dab_meta = Some(meta);
                 self.state.telemetry.dvb_meta = None;
                 self.state.telemetry.frames_processed += 1;
@@ -1181,6 +1325,8 @@ impl TvTunerEngine {
                 }
                 self.state.telemetry.signal_lock = !pcm.is_empty();
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = !pcm.is_empty();
+                self.patch_audio_pcm(&pcm, 48_000);
                 self.state.telemetry.rds = None;
                 self.state.telemetry.hd_station = None;
                 self.state.telemetry.frames_processed += 1;
@@ -1198,6 +1344,8 @@ impl TvTunerEngine {
                 }
                 self.state.telemetry.signal_lock = fm_lock;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = fm_lock && !pcm.is_empty();
+                self.patch_audio_pcm(&pcm, 48_000);
                 if self.state.params.rds_enabled {
                     let mut rds = RdsDecoder::new(true);
                     let g0 = [
@@ -1221,8 +1369,10 @@ impl TvTunerEngine {
                 let iq = synth_wx_iq(2_048, fs, &self.state.params.wx_params);
                 let gain = self.state.volume.effective_gain();
                 let meta = decode_wx_frame(&iq, fs, &self.state.params.wx_params, gain);
-                self.state.telemetry.signal_lock = meta.audio_rms > 0.01 || meta.alert_tone_1050hz;
+                let sig = meta.audio_rms > 0.01 || meta.alert_tone_1050hz;
+                self.state.telemetry.signal_lock = sig;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = sig;
                 self.state.telemetry.wx_meta = Some(meta);
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;
@@ -1243,6 +1393,7 @@ impl TvTunerEngine {
                 let hd_meta = decode_hd_radio_frame(&iq, fs, &hd_params, &self.state.active_channel.callsign);
                 self.state.telemetry.signal_lock = hd_meta.digital_lock;
                 self.state.telemetry.video_lock = false;
+                self.state.telemetry.audio_lock = hd_meta.digital_lock;
                 self.state.telemetry.hd_station = Some(hd_meta);
                 self.state.telemetry.frames_processed += 1;
                 self.state.telemetry.gpu_accelerated = gpu_accelerated;

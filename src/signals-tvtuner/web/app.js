@@ -187,6 +187,29 @@ export async function refreshTuner() {
   }
   renderWgpuVideoFeed(state);
   renderSpectralAnalyzer(state.telemetry?.spectral, deviceConnected);
+  const vuSamples = state.telemetry?.audioPcm?.length
+    ? state.telemetry.audioPcm
+    : state.telemetry?.spectral?.waveform || [];
+  renderSegmentedVolumeMeter(
+    "segmented-vu-meter",
+    "segmented-vu-readout",
+    vuSamples,
+    deviceConnected,
+    Boolean(state.telemetry?.audioStereo)
+  );
+  const stSel = document.getElementById("stereo-mode-select");
+  if (stSel && state.params?.stereoMode) {
+    stSel.value = state.params.stereoMode;
+  }
+  patchAudioPcm(state);
+  const apChk = document.getElementById("audio-passthrough-chk");
+  if (apChk && typeof state.params?.audioPassthrough === "boolean") {
+    apChk.checked = state.params.audioPassthrough;
+  }
+  const sqChk = document.getElementById("audio-squelch-chk");
+  if (sqChk && typeof state.params?.audioRequireLock === "boolean") {
+    sqChk.checked = state.params.audioRequireLock;
+  }
   renderSdrDeviceBox(state.sdrDevice);
   syncDeviceDependentControls(deviceConnected);
   await refreshLogs();
@@ -227,9 +250,165 @@ function renderSdrDeviceBox(sdr) {
   }
 }
 
+let audioCtx = null;
+let audioNextTime = 0;
+let audioPumpTimer = null;
+let audioPollInFlight = false;
+let vuPeakHoldDb = -60.0;
+
+function ensureAudioContext() {
+  if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new Ctx();
+    audioNextTime = 0;
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    void audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function scheduleAudioBuffer(pcm, pcmR, fs, stereo) {
+  if (!pcm?.length || fs <= 0) return;
+  const ctx = ensureAudioContext();
+  if (!ctx || ctx.state !== "running") return;
+  const isStereo = Boolean(stereo && pcmR?.length === pcm.length);
+  const buf = ctx.createBuffer(isStereo ? 2 : 1, pcm.length, fs);
+  buf.getChannelData(0).set(pcm);
+  if (isStereo) {
+    buf.getChannelData(1).set(pcmR);
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(ctx.destination);
+  const now = ctx.currentTime;
+  if (audioNextTime < now + 0.005) {
+    audioNextTime = now + 0.06;
+  } else if (audioNextTime > now + 0.6) {
+    return;
+  }
+  src.start(audioNextTime);
+  audioNextTime += buf.duration;
+}
+
+function computeAudioDb(samples) {
+  if (!samples?.length) return { rmsDb: -60.0, peakDb: -60.0 };
+  let sumSq = 0;
+  let peak = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.abs(samples[i]);
+    sumSq += s * s;
+    if (s > peak) peak = s;
+  }
+  const rms = Math.sqrt(sumSq / samples.length);
+  const rmsDb = Math.max(-60, Math.min(0, 20 * Math.log10(rms + 1e-6)));
+  const peakDb = Math.max(-60, Math.min(0, 20 * Math.log10(peak + 1e-6)));
+  if (peakDb > vuPeakHoldDb) vuPeakHoldDb = peakDb;
+  else vuPeakHoldDb = Math.max(-60, vuPeakHoldDb - 0.6);
+  return { rmsDb, peakDb };
+}
+
+function renderSegmentedVolumeMeter(containerId, readoutId, samples, deviceConnected, isStereo = false) {
+  const stereoBadge = document.getElementById("vu-stereo-badge");
+  if (stereoBadge) {
+    if (!deviceConnected) {
+      stereoBadge.textContent = "MONO";
+      stereoBadge.style.background = "#334155";
+    } else if (isStereo) {
+      stereoBadge.textContent = "STEREO";
+      stereoBadge.style.background = "#14532d";
+    } else {
+      stereoBadge.textContent = "MONO";
+      stereoBadge.style.background = "#1e293b";
+    }
+  }
+  const container = document.getElementById(containerId);
+  const readout = document.getElementById(readoutId);
+  if (!container) return;
+  const totalSegs = 24;
+  if (container.childElementCount !== totalSegs) {
+    container.innerHTML = Array.from({ length: totalSegs }, () =>
+      `<span style="flex:1;height:100%;border-radius:2px;background:#1e293b;"></span>`
+    ).join("");
+  }
+  const { rmsDb, peakDb } = deviceConnected ? computeAudioDb(samples) : { rmsDb: -60, peakDb: -60 };
+  const litCount = deviceConnected ? Math.round(((rmsDb + 60) / 60) * totalSegs) : 0;
+  const peakIdx = deviceConnected ? Math.min(totalSegs - 1, Math.max(0, Math.round(((vuPeakHoldDb + 60) / 60) * (totalSegs - 1)))) : -1;
+  Array.from(container.children).forEach((seg, idx) => {
+    const active = idx < litCount || idx === peakIdx;
+    if (!active) {
+      seg.style.background = "#1e293b";
+    } else if (idx >= 21) {
+      seg.style.background = "#ef4444";
+    } else if (idx >= 16) {
+      seg.style.background = "#f59e0b";
+    } else {
+      seg.style.background = "#22c55e";
+    }
+  });
+  if (readout) {
+    readout.textContent = deviceConnected
+      ? `${rmsDb.toFixed(1)} dBFS (pk ${peakDb.toFixed(1)})`
+      : "-60.0 dBFS";
+  }
+}
+
+async function pollAudioPcmOnce() {
+  if (audioPollInFlight || !cachedState?.sdrDevice?.connected || cachedState?.params?.audioPassthrough === false) return;
+  audioPollInFlight = true;
+  try {
+    const res = await api("/api/audio/pcm");
+    const gateOk = res.audioLock || !res.audioRequireLock;
+    if (res.audioPassthrough && gateOk && !res.muted && res.pcm?.length && res.sampleRateHz > 0) {
+      scheduleAudioBuffer(res.pcm, res.pcmR, res.sampleRateHz, res.stereo);
+      renderSegmentedVolumeMeter("segmented-vu-meter", "segmented-vu-readout", res.pcm, true, res.stereo);
+    }
+  } catch {
+    // ignore transient poll errors
+  } finally {
+    audioPollInFlight = false;
+  }
+}
+
+function startAudioPump() {
+  if (audioPumpTimer) return;
+  audioPumpTimer = setInterval(() => void pollAudioPcmOnce(), 60);
+}
+
+function patchAudioPcm(state) {
+  const statusEl = document.getElementById("audio-patch-status");
+  const passthrough = state.params?.audioPassthrough !== false;
+  const requireLock = state.params?.audioRequireLock !== false;
+  const audLock = Boolean(state.telemetry?.audioLock);
+  const gateOk = audLock || !requireLock;
+  const muted = Boolean(state.volume?.muted);
+  const fs = state.telemetry?.audioSampleRateHz || 0;
+
+  if (statusEl) {
+    if (!passthrough) {
+      statusEl.textContent = "Audio Passthrough: OFF";
+      statusEl.style.color = "#94a3b8";
+    } else if (!gateOk) {
+      statusEl.textContent = "SQUELCHED (No Audio Lock)";
+      statusEl.style.color = "#94a3b8";
+    } else if (muted) {
+      statusEl.textContent = "AUDIO PATCHED (Muted)";
+      statusEl.style.color = "#f59e0b";
+    } else if (!audLock) {
+      statusEl.textContent = `PATCHED THROUGH (No Lock / Monitor, ${(fs / 1000).toFixed(1)} kHz)`;
+      statusEl.style.color = "#38bdf8";
+    } else {
+      statusEl.textContent = `PATCHED THROUGH (${(fs / 1000).toFixed(1)} kHz)`;
+      statusEl.style.color = "#4ade80";
+    }
+  }
+  startAudioPump();
+}
+
 function updateLockBadges(tel, deviceConnected) {
   const sigEl = document.getElementById("badge-signal-lock");
   const vidEl = document.getElementById("badge-video-lock");
+  const audEl = document.getElementById("badge-audio-lock");
   if (!deviceConnected) {
     if (sigEl) {
       sigEl.textContent = "Signal Lock: NO DEVICE";
@@ -239,10 +418,15 @@ function updateLockBadges(tel, deviceConnected) {
       vidEl.textContent = "Video Lock: NO DEVICE";
       vidEl.style.background = "#334155";
     }
+    if (audEl) {
+      audEl.textContent = "Audio Lock: NO DEVICE";
+      audEl.style.background = "#334155";
+    }
     return;
   }
   const sig = Boolean(tel?.signalLock);
   const vid = Boolean(tel?.videoLock);
+  const aud = Boolean(tel?.audioLock);
   if (sigEl) {
     sigEl.textContent = `Signal Lock: ${sig ? "LOCKED" : "NO"}`;
     sigEl.style.background = sig ? "#14532d" : "#7f1d1d";
@@ -250,6 +434,10 @@ function updateLockBadges(tel, deviceConnected) {
   if (vidEl) {
     vidEl.textContent = `Video Lock: ${vid ? "LOCKED" : "NO"}`;
     vidEl.style.background = vid ? "#14532d" : "#7f1d1d";
+  }
+  if (audEl) {
+    audEl.textContent = `Audio Lock: ${aud ? "LOCKED" : "NO"}`;
+    audEl.style.background = aud ? "#14532d" : "#7f1d1d";
   }
 }
 
@@ -266,11 +454,103 @@ function renderWgpuVideoFeed(state) {
   ctx.fillRect(0, 0, w, h);
 
   const vf = state.telemetry?.videoFrame;
+  const displayMode = state.params?.videoDisplayMode || "video_feed";
   if (!deviceConnected) {
     ctx.fillStyle = "#94a3b8";
     ctx.font = "13px monospace";
     ctx.fillText("No SDR device connected —", 16, h / 2 - 10);
     ctx.fillText("connect WebUSB or local SDR for live video feed", 16, h / 2 + 12);
+  } else if (displayMode === "vu_meter") {
+    const waveL =
+      state.telemetry?.audioPcm?.length
+        ? state.telemetry.audioPcm
+        : state.telemetry?.spectral?.waveform || [];
+    const waveR = state.telemetry?.audioPcmR || [];
+    const isStereo = Boolean(state.telemetry?.audioStereo);
+    const { rmsDb, peakDb } = computeAudioDb(waveL);
+    const { rmsDb: rmsDbR } = isStereo && waveR.length ? computeAudioDb(waveR) : { rmsDb: rmsDb };
+    const pad = { l: 24, r: 24, t: 44, b: 36 };
+    const barW = w - pad.l - pad.r;
+    const segs = 30;
+    const segW = (barW - (segs - 1) * 3) / segs;
+    const drawBar = (y, barH, dbVal, label) => {
+      const lit = Math.round(((dbVal + 60) / 60) * segs);
+      const pkSeg = Math.min(segs - 1, Math.max(0, Math.round(((vuPeakHoldDb + 60) / 60) * (segs - 1))));
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px monospace";
+      ctx.fillText(label, 6, y + barH * 0.7);
+      for (let i = 0; i < segs; i++) {
+        const x = pad.l + i * (segW + 3);
+        const active = i < lit || i === pkSeg;
+        ctx.fillStyle = !active
+          ? "#1e293b"
+          : i >= 26
+            ? "#ef4444"
+            : i >= 20
+              ? "#f59e0b"
+              : "#22c55e";
+        ctx.fillRect(x, y, segW, barH);
+      }
+    };
+    if (isStereo) {
+      drawBar(pad.t, 20, rmsDb, "L");
+      drawBar(pad.t + 26, 20, rmsDbR, "R");
+    } else {
+      drawBar(pad.t + 6, 36, rmsDb, "M");
+    }
+    // Labeled STEREO / MONO segment badge
+    ctx.fillStyle = isStereo ? "#14532d" : "#334155";
+    ctx.fillRect(pad.l, pad.t + 56, 68, 20);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "bold 11px monospace";
+    ctx.fillText(isStereo ? "STEREO" : "MONO", pad.l + 10, pad.t + 70);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "11px monospace";
+    [-60, -40, -20, -10, -3, 0].forEach((db) => {
+      const x = pad.l + ((db + 60) / 60) * barW;
+      ctx.fillText(`${db}`, x - 8, pad.t + 92);
+    });
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "12px monospace";
+    ctx.fillText(
+      `VU RMS: ${rmsDb.toFixed(1)} dBFS | Peak: ${peakDb.toFixed(1)} dBFS | Hold: ${vuPeakHoldDb.toFixed(1)} dBFS`,
+      pad.l + 78,
+      pad.t + 70
+    );
+  } else if (displayMode === "audio_waveform") {
+    const wave =
+      state.telemetry?.audioPcm?.length
+        ? state.telemetry.audioPcm
+        : state.telemetry?.spectral?.waveform || [];
+    const pad = { l: 38, r: 8, t: 32, b: 18 };
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1;
+    const midY = pad.t + (h - pad.t - pad.b) / 2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, midY);
+    ctx.lineTo(w - pad.r, midY);
+    ctx.stroke();
+    if (wave.length > 1) {
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < wave.length; i++) {
+        const x = pad.l + (i / (wave.length - 1)) * (w - pad.l - pad.r);
+        const y = midY - Math.max(-1, Math.min(1, wave[i])) * ((h - pad.t - pad.b) * 0.45);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      const rms = Math.sqrt(wave.reduce((a, b) => a + b * b, 0) / wave.length);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px monospace";
+      ctx.fillText(`Audio/Baseband RMS: ${rms.toFixed(4)} | N=${wave.length}`, pad.l, h - 5);
+    } else {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "13px monospace";
+      ctx.fillText("Waiting for live audio/baseband waveform samples...", 16, h / 2);
+    }
   } else if (vf && vf.pixelsRgba && vf.pixelsRgba.length === vf.width * vf.height * 4) {
     const off = document.createElement("canvas");
     off.width = vf.width;
@@ -439,6 +719,13 @@ function renderStationDb(stations, scannedChannels) {
       const lockBadge = (scanned || s.snrDb != null)
         ? `<span class="lock-pill" style="background:${locked ? "#14532d" : "#7f1d1d"};">${locked ? "LOCKED" : "NO"}</span>`
         : `<span class="lock-pill" style="background:#334155;">UNTESTED</span>`;
+      const isRadio = ["am_radio", "wx_radio", "fm_radio", "hd_radio_fm", "hd_radio_am", "dab", "dab_plus"].includes(s.mode);
+      const audioLocked = isRadio && locked;
+      const audioBadge = isRadio
+        ? ((scanned || s.snrDb != null)
+          ? `<span class="lock-pill" style="background:${audioLocked ? "#14532d" : "#7f1d1d"};">${audioLocked ? "AUDIO LOCK" : "NO"}</span>`
+          : `<span class="lock-pill" style="background:#334155;">UNTESTED</span>`)
+        : `<span class="lock-pill" style="background:#1e293b;color:#94a3b8;">TV</span>`;
       const [maj, min] = String(s.channel).includes(".")
         ? String(s.channel).split(".").map(Number)
         : [Math.round(s.freqHz / 1e6), 0];
@@ -451,6 +738,7 @@ function renderStationDb(stations, scannedChannels) {
         <td>${escapeHtml(s.mode)}</td>
         <td>${snr}</td>
         <td>${lockBadge}</td>
+        <td>${audioBadge}</td>
         <td>${escapeHtml((s.labels || []).join(", "))}</td>
         <td><button class="db-tune-btn" data-rf="${rf}" data-maj="${maj || rf}" data-min="${min || 0}">Tune</button></td>
       </tr>`;
@@ -484,6 +772,12 @@ async function applyUiParams() {
   p.mode = document.getElementById("mod-mode-select")?.value || p.mode;
   p.captureMode = document.getElementById("capture-mode-select")?.value || p.captureMode;
   p.videoDisplayMode = document.getElementById("video-display-select")?.value || p.videoDisplayMode;
+  const apChk = document.getElementById("audio-passthrough-chk");
+  if (apChk) p.audioPassthrough = apChk.checked;
+  const sqChk = document.getElementById("audio-squelch-chk");
+  if (sqChk) p.audioRequireLock = sqChk.checked;
+  const stSel = document.getElementById("stereo-mode-select");
+  if (stSel) p.stereoMode = stSel.value;
   p.rfGainDb = Number(document.getElementById("gain-slider")?.value ?? p.rfGainDb);
   p.qciThreshold = Number(document.getElementById("qci-slider")?.value ?? p.qciThreshold);
   p.gshpEta = Number(document.getElementById("eta-slider")?.value ?? p.gshpEta);
@@ -510,8 +804,54 @@ async function runTerminalCommand(cmd) {
   await refreshTuner();
 }
 
+let activeWebUsbDevice = null;
+let activeWebUsbIface = null;
+
+async function disconnectLocalSdr() {
+  const statusEl = document.getElementById("webusb-status");
+  try {
+    await api("/api/local-sdr/disconnect", {});
+    audioNextTime = 0;
+    if (statusEl) statusEl.textContent = "Disconnected Local USB SDR.";
+    await refreshTuner();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `LocalUSB disconnect error: ${err?.message || err}`;
+  }
+}
+
+async function disconnectWebUsb() {
+  const statusEl = document.getElementById("webusb-status");
+  try {
+    if (activeWebUsbDevice) {
+      if (activeWebUsbIface !== null) {
+        try {
+          await activeWebUsbDevice.releaseInterface(activeWebUsbIface);
+        } catch {
+          // ignore if already released
+        }
+      }
+      try {
+        await activeWebUsbDevice.close();
+      } catch {
+        // ignore if already closed
+      }
+      activeWebUsbDevice = null;
+      activeWebUsbIface = null;
+    }
+    await api("/api/webusb/disconnect", {});
+    audioNextTime = 0;
+    if (statusEl) statusEl.textContent = "Disconnected WebUSB SDR.";
+    await refreshTuner();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `WebUSB disconnect error: ${err?.message || err}`;
+  }
+}
+
 async function connectLocalSdr() {
   const statusEl = document.getElementById("webusb-status");
+  if (activeWebUsbDevice) {
+    await disconnectWebUsb();
+  }
   if (statusEl) statusEl.textContent = "Probing local USB SDR (rtl_sdr / rtl_tcp / SoapySDR)...";
   try {
     const probe = await fetch("/api/local-sdr/probe").then((r) => r.json());
@@ -534,6 +874,9 @@ async function connectWebUsb() {
   if (!navUsb) {
     if (statusEl) statusEl.textContent = "WebUSB not supported in this browser.";
     return;
+  }
+  if (cachedState?.sdrDevice?.transport === "LocalUSB") {
+    await disconnectLocalSdr();
   }
   try {
     if (statusEl) statusEl.textContent = "Requesting WebUSB SDR device...";
@@ -591,6 +934,8 @@ async function connectWebUsb() {
       claimErrMsg = "No claimable interface with a bulk-in IQ endpoint (interface 0 may still be bound by dvb_usb_rtl28xxu)";
     }
     const isClaimed = claimedIface !== null && bulkInEndpoint !== null;
+    activeWebUsbDevice = device;
+    activeWebUsbIface = claimedIface;
     await api("/api/webusb/connect", {
       vendorId: device.vendorId,
       productId: device.productId,
@@ -676,6 +1021,19 @@ window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("mod-mode-select")?.addEventListener("change", () => void applyUiParams());
   document.getElementById("capture-mode-select")?.addEventListener("change", () => void applyUiParams());
   document.getElementById("video-display-select")?.addEventListener("change", () => void applyUiParams());
+  document.getElementById("audio-passthrough-chk")?.addEventListener("change", () => {
+    ensureAudioContext();
+    void applyUiParams();
+  });
+  document.getElementById("audio-squelch-chk")?.addEventListener("change", () => {
+    ensureAudioContext();
+    void applyUiParams();
+  });
+  document.getElementById("stereo-mode-select")?.addEventListener("change", () => {
+    ensureAudioContext();
+    void applyUiParams();
+  });
+  document.addEventListener("click", () => ensureAudioContext(), { once: true });
   document.getElementById("video-channel-select")?.addEventListener("change", async (ev) => {
     const [rf, maj, min] = ev.target.value.split(":").map(Number);
     await api("/api/tune", { rfChannel: rf, virtualMajor: maj, virtualMinor: min });
@@ -690,7 +1048,9 @@ window.addEventListener("DOMContentLoaded", () => {
     await refreshLogs();
   });
   document.getElementById("local-sdr-btn")?.addEventListener("click", () => void connectLocalSdr());
+  document.getElementById("local-sdr-disconnect-btn")?.addEventListener("click", () => void disconnectLocalSdr());
   document.getElementById("webusb-btn")?.addEventListener("click", () => void connectWebUsb());
+  document.getElementById("webusb-disconnect-btn")?.addEventListener("click", () => void disconnectWebUsb());
   document.getElementById("log-refresh-btn")?.addEventListener("click", () => void refreshLogs());
   document.getElementById("log-clear-btn")?.addEventListener("click", async () => {
     await api("/api/logs/clear", {});
@@ -698,6 +1058,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("log-filter")?.addEventListener("change", () => void refreshLogs());
   let specTimer = null;
+  let specPollInFlight = false;
   const resetSpecTimer = () => {
     if (specTimer !== null) {
       clearInterval(specTimer);
@@ -707,8 +1068,16 @@ window.addEventListener("DOMContentLoaded", () => {
     const ms = Math.max(50, Number(document.getElementById("spec-interval-input")?.value) || 250);
     if (chk?.checked) {
       specTimer = setInterval(async () => {
-        const st = await api("/api/step", {});
-        renderSpectralAnalyzer(st.telemetry?.spectral, Boolean(st.sdrDevice?.connected));
+        if (specPollInFlight) return;
+        specPollInFlight = true;
+        try {
+          const endpoint = cachedState?.sdrDevice?.connected ? "/api/state" : "/api/step";
+          const st = await api(endpoint, endpoint === "/api/step" ? {} : undefined);
+          cachedState = st;
+          renderSpectralAnalyzer(st.telemetry?.spectral, Boolean(st.sdrDevice?.connected));
+        } finally {
+          specPollInFlight = false;
+        }
       }, ms);
     }
   };
@@ -721,6 +1090,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   let videoTimer = null;
+  let videoPollInFlight = false;
   const resetVideoTimer = () => {
     if (videoTimer !== null) {
       clearInterval(videoTimer);
@@ -730,10 +1100,28 @@ window.addEventListener("DOMContentLoaded", () => {
     const ms = Math.max(50, Number(document.getElementById("video-interval-input")?.value) || 250);
     if (chk?.checked) {
       videoTimer = setInterval(async () => {
-        const st = await api("/api/step", {});
-        renderWgpuVideoFeed(st);
-        const tel = document.getElementById("telemetry");
-        if (tel) tel.textContent = JSON.stringify(st.telemetry, null, 2);
+        if (videoPollInFlight) return;
+        videoPollInFlight = true;
+        try {
+          const endpoint = cachedState?.sdrDevice?.connected ? "/api/state" : "/api/step";
+          const st = await api(endpoint, endpoint === "/api/step" ? {} : undefined);
+          cachedState = st;
+          renderWgpuVideoFeed(st);
+          const vuSamples = st.telemetry?.audioPcm?.length
+            ? st.telemetry.audioPcm
+            : st.telemetry?.spectral?.waveform || [];
+          renderSegmentedVolumeMeter(
+            "segmented-vu-meter",
+            "segmented-vu-readout",
+            vuSamples,
+            Boolean(st.sdrDevice?.connected),
+            Boolean(st.telemetry?.audioStereo)
+          );
+          const tel = document.getElementById("telemetry");
+          if (tel) tel.textContent = JSON.stringify(st.telemetry, null, 2);
+        } finally {
+          videoPollInFlight = false;
+        }
       }, ms);
     }
   };

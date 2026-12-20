@@ -65,7 +65,9 @@
         <button id="step-btn">Step Grassmannian Frame</button>
         <button id="capture-iq-btn">Capture IQ Fixture</button>
         <button id="local-sdr-btn">Connect Local USB SDR</button>
+        <button id="local-sdr-disconnect-btn" type="button">Disconnect Local USB</button>
         <button id="webusb-btn">Connect WebUSB SDR</button>
+        <button id="webusb-disconnect-btn" type="button">Disconnect WebUSB</button>
       </div>
       <p id="webusb-status"></p>
       <div id="sdr-device-box" style="display:none;margin-top:0.5rem;padding:0.5rem;background:#0f172a;border:1px solid #334155;border-radius:6px;">
@@ -85,17 +87,26 @@
       <div class="row" style="margin-bottom:0.4rem;">
         <span id="lock-badges-wrap">
           <span id="badge-signal-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.4rem;">Signal Lock: NO</span>
-          <span id="badge-video-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.6rem;">Video Lock: NO</span>
+          <span id="badge-video-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.4rem;">Video Lock: NO</span>
+          <span id="badge-audio-lock" class="lock-pill" style="background:#7f1d1d;margin-right:0.6rem;">Audio Lock: NO</span>
         </span>
         <label style="display:inline;margin-right:0.6rem;"><input id="video-auto-chk" type="checkbox" /> Video Auto-Update</label>
         <label style="display:inline;margin-right:0.6rem;">Interval (ms): <input id="video-interval-input" type="number" min="1" max="5000" step="50" value="250" /></label>
         <label style="display:inline;">Display:
           <select id="video-display-select">
             <option value="video_feed" selected>Video Feed</option>
+            <option value="audio_waveform">Audio Waveform</option>
+            <option value="vu_meter">VU Meter</option>
             <option value="bt709_color_bars">ITU-R BT.709+</option>
             <option value="raw_byte_rasterizer">Raw Byte Rasterizer</option>
           </select>
         </label>
+      </div>
+      <div class="row" style="margin-bottom:0.4rem;align-items:center;gap:0.5rem;">
+        <span id="vu-stereo-badge" class="lock-pill" style="background:#334155;font-size:0.72rem;padding:2px 6px;">MONO</span>
+        <span style="font-size:0.8rem;color:#94a3b8;">VU:</span>
+        <div id="segmented-vu-meter" style="display:flex;gap:2px;flex:1;align-items:center;height:14px;background:#0f172a;padding:2px 4px;border-radius:4px;border:1px solid #334155;"></div>
+        <span id="segmented-vu-readout" style="font-size:0.78rem;font-family:monospace;color:#94a3b8;min-width:96px;text-align:right;">-60.0 dBFS</span>
       </div>
       <canvas id="wgpu-video-canvas" width="460" height="220" style="width:100%;background:#020617;border-radius:6px;border:1px solid #334155;"></canvas>
       <label>Channel: <select id="video-channel-select"></select></label>
@@ -119,7 +130,19 @@
     <section class="card">
       <h2>Volume &amp; Audio (oxideav)</h2>
       <label>Volume: <input id="vol-slider" type="range" min="0" max="1" step="0.01" value="0.75" /> <span id="vol-val">75%</span></label>
-      <button id="mute-btn">Mute / Unmute</button>
+      <div class="row">
+        <button id="mute-btn">Mute / Unmute</button>
+        <label style="display:inline;margin-left:0.6rem;"><input id="audio-passthrough-chk" type="checkbox" checked /> Patch Audio Through</label>
+        <label style="display:inline;margin-left:0.6rem;"><input id="audio-squelch-chk" type="checkbox" checked /> Squelch without Audio Lock</label>
+        <label style="display:inline;margin-left:0.6rem;">Audio:
+          <select id="stereo-mode-select">
+            <option value="auto" selected>Auto (Stereo)</option>
+            <option value="stereo">Force Stereo</option>
+            <option value="mono">Mono</option>
+          </select>
+        </label>
+        <span id="audio-patch-status" style="margin-left:0.5rem;font-size:0.85rem;color:#94a3b8;"></span>
+      </div>
       <p id="vol-readout"></p>
     </section>
 
@@ -159,7 +182,7 @@
       <div id="ch-scan-controls"></div>
       <table>
         <thead>
-          <tr><th>Ch</th><th>Freq</th><th>Callsign</th><th>Name</th><th>Mode</th><th>SNR</th><th>Signal Lock</th><th>Labels</th><th>Action</th></tr>
+          <tr><th>Ch</th><th>Freq</th><th>Callsign</th><th>Name</th><th>Mode</th><th>SNR</th><th>Signal Lock</th><th>Audio Lock</th><th>Labels</th><th>Action</th></tr>
         </thead>
         <tbody id="station-db-tbody"></tbody>
       </table>

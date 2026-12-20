@@ -55,6 +55,48 @@ pub struct VolumeResponse {
     pub effective_gain: f32,
 }
 
+pub async fn maybe_retune_local_sdr(
+    app: &Arc<SharedTunerApp>,
+    prev_freq: u64,
+    prev_fs: u32,
+    prev_gain: f32,
+) -> Option<TunerState> {
+    let running = app.local_streamer.lock().await.is_running();
+    if !running {
+        return None;
+    }
+    let (freq, fs, gain, is_local_usb) = {
+        let eng = app.engine.lock().await;
+        (
+            eng.state.params.center_freq_hz,
+            eng.state.params.sample_rate_hz,
+            eng.state.params.rf_gain_db,
+            matches!(
+                eng.state.params.iq_source,
+                crate::tuner::IqSourceKind::LocalUsb { .. }
+            ),
+        )
+    };
+    if !is_local_usb || (freq == prev_freq && fs == prev_fs && (gain - prev_gain).abs() < 0.05) {
+        return None;
+    }
+    Some(
+        cmd_connect_local_sdr(
+            app,
+            LocalSdrConnectRequest {
+                backend: crate::local_sdr::LocalSdrBackend::Auto,
+                device_index: Some(0),
+                driver_args: None,
+                tcp_addr: None,
+                center_freq_hz: Some(freq),
+                sample_rate_hz: Some(fs),
+                rf_gain_db: Some(gain),
+            },
+        )
+        .await,
+    )
+}
+
 pub async fn cmd_get_tuner_state(app: &SharedTunerApp) -> TunerState {
     app.engine.lock().await.state.clone()
 }
@@ -62,7 +104,7 @@ pub async fn cmd_get_tuner_state(app: &SharedTunerApp) -> TunerState {
 pub async fn cmd_set_tuner_params(app: &SharedTunerApp, params: TunerParams) -> TunerState {
     let st = app.engine.lock().await.set_params(params);
     tuner_log!(
-        LogLevel::Debug,
+        LogLevel::Info,
         "set_params mode={:?} capture={:?} freq={}Hz fs={}Hz if_bw={}Hz gain={:.1}dB qci={:.2} eta={:.4} src={:?}",
         st.params.mode,
         st.params.capture_mode,
@@ -84,7 +126,7 @@ pub async fn cmd_tune_channel(app: &SharedTunerApp, req: TuneChannelRequest) -> 
         .await
         .tune_channel(req.rf_channel, req.virtual_major, req.virtual_minor);
     tuner_log!(
-        LogLevel::Debug,
+        LogLevel::Info,
         "tune_channel rf={} virtual={}.{} callsign={} freq={}Hz mode={:?} snr={:.1}dB",
         st.active_channel.rf_channel,
         st.active_channel.virtual_major,
@@ -342,7 +384,29 @@ pub async fn cmd_disconnect_local_sdr(app: &SharedTunerApp) -> TunerState {
     let mut eng = app.engine.lock().await;
     eng.state.sdr_device = None;
     eng.state.params.iq_source = crate::tuner::IqSourceKind::Synthetic;
+    eng.audio_ring.clear();
+    eng.audio_ring_r.clear();
+    eng.state.telemetry.audio_pcm.clear();
+    eng.state.telemetry.audio_pcm_r.clear();
+    eng.state.telemetry.signal_lock = false;
+    eng.state.telemetry.video_lock = false;
+    eng.state.telemetry.audio_lock = false;
     tuner_log!(LogLevel::Info, "LocalUSB SDR disconnected");
+    eng.state.clone()
+}
+
+pub async fn cmd_disconnect_webusb(app: &SharedTunerApp) -> TunerState {
+    let mut eng = app.engine.lock().await;
+    eng.state.sdr_device = None;
+    eng.state.params.iq_source = crate::tuner::IqSourceKind::Synthetic;
+    eng.audio_ring.clear();
+    eng.audio_ring_r.clear();
+    eng.state.telemetry.audio_pcm.clear();
+    eng.state.telemetry.audio_pcm_r.clear();
+    eng.state.telemetry.signal_lock = false;
+    eng.state.telemetry.video_lock = false;
+    eng.state.telemetry.audio_lock = false;
+    tuner_log!(LogLevel::Info, "WebUSB SDR disconnected");
     eng.state.clone()
 }
 
@@ -419,6 +483,34 @@ pub async fn cmd_capture_iq_fixture(app: &SharedTunerApp) -> CaptureFixtureRespo
     }
 }
 
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioPcmResponse {
+    pub pcm: Vec<f32>,
+    pub pcm_r: Vec<f32>,
+    pub sample_rate_hz: u32,
+    pub stereo: bool,
+    pub audio_lock: bool,
+    pub audio_passthrough: bool,
+    pub audio_require_lock: bool,
+    pub muted: bool,
+}
+
+pub async fn cmd_drain_audio_pcm(app: &SharedTunerApp) -> AudioPcmResponse {
+    let mut eng = app.engine.lock().await;
+    let (pcm, pcm_r, sample_rate_hz, stereo) = eng.drain_audio_ring();
+    AudioPcmResponse {
+        pcm,
+        pcm_r,
+        sample_rate_hz,
+        stereo,
+        audio_lock: eng.state.telemetry.audio_lock,
+        audio_passthrough: eng.state.params.audio_passthrough,
+        audio_require_lock: eng.state.params.audio_require_lock,
+        muted: eng.state.volume.muted,
+    }
+}
+
 pub async fn cmd_list_stations(app: &SharedTunerApp) -> Vec<StationRecord> {
     app.engine.lock().await.state.station_db.stations.clone()
 }
@@ -454,6 +546,7 @@ pub struct AutoScanChannelResult {
     pub snr_db: f32,
     pub signal_lock: bool,
     pub video_lock: bool,
+    pub audio_lock: bool,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -520,7 +613,7 @@ pub async fn cmd_auto_scan_channels(
             eng.state.telemetry.video_frame = None;
         }
 
-        let (snr_db, signal_lock, video_lock, rds_text) = if has_native_usb {
+        let (snr_db, signal_lock, video_lock, audio_lock, rds_text) = if has_native_usb {
             let conn_req = LocalSdrConnectRequest {
                 backend: LocalSdrBackend::NativeUsb,
                 device_index: Some(0),
@@ -569,6 +662,7 @@ pub async fn cmd_auto_scan_channels(
                     snr,
                     eng.state.telemetry.signal_lock,
                     eng.state.telemetry.video_lock,
+                    eng.state.telemetry.audio_lock,
                     rds.filter(|t| !t.is_empty()),
                 )
             } else {
@@ -582,7 +676,13 @@ pub async fn cmd_auto_scan_channels(
                 } else {
                     2.0f32
                 };
-                (snr, st.telemetry.signal_lock, st.telemetry.video_lock, None)
+                (
+                    snr,
+                    st.telemetry.signal_lock,
+                    st.telemetry.video_lock,
+                    st.telemetry.audio_lock,
+                    None,
+                )
             }
         } else {
             let st = cmd_step_tuner_frame(app).await;
@@ -596,6 +696,7 @@ pub async fn cmd_auto_scan_channels(
                 snr,
                 st.telemetry.signal_lock,
                 st.telemetry.video_lock,
+                st.telemetry.audio_lock,
                 st.telemetry
                     .rds
                     .as_ref()
@@ -626,6 +727,7 @@ pub async fn cmd_auto_scan_channels(
             snr_db,
             signal_lock,
             video_lock,
+            audio_lock,
         });
     }
 

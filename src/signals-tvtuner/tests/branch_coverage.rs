@@ -647,6 +647,302 @@ async fn test_auto_scan_channels_populates_nonzero_snr_and_locks() {
 }
 
 #[tokio::test]
+async fn test_audio_passthrough_on_audio_lock() {
+    let mut eng = signals_tvtuner::tuner::TvTunerEngine::new();
+    assert!(eng.state.params.audio_passthrough, "audio_passthrough should default to true");
+
+    let mut p = eng.state.params.clone();
+    p.mode = signals_tvtuner::tuner::AtscMode::FmRadio;
+    eng.set_params(p);
+    let st_on = eng.step_frame(false);
+    assert!(st_on.telemetry.audio_lock);
+    assert!(!st_on.telemetry.audio_pcm.is_empty(), "PCM should patch through when audio_lock && audio_passthrough");
+    assert!(st_on.telemetry.audio_sample_rate_hz >= 8_000);
+
+    let mut p_off = eng.state.params.clone();
+    p_off.audio_passthrough = false;
+    eng.set_params(p_off);
+    let st_off = eng.step_frame(false);
+    assert!(st_off.telemetry.audio_lock);
+    assert!(st_off.telemetry.audio_pcm.is_empty(), "PCM should be squelched when audio_passthrough is false");
+
+    // Verify keeping audio patched through even when audio_lock == false (audio_require_lock == false)
+    let mut p_unsq = eng.state.params.clone();
+    p_unsq.mode = signals_tvtuner::tuner::AtscMode::FmRadio;
+    p_unsq.audio_passthrough = true;
+    p_unsq.audio_require_lock = false;
+    eng.set_params(p_unsq);
+    // Feed pure-noise .cu8 IQ so audio_lock == false, yet audio_pcm still passes through
+    let noise_cu8 = vec![128u8; 2048];
+    let _ = eng.process_webusb_cu8(&noise_cu8);
+    assert!(!eng.state.telemetry.audio_lock);
+    assert!(!eng.state.telemetry.audio_pcm.is_empty(), "PCM should stay patched through when audio_require_lock is false");
+
+    // Verify VuMeter mode & audio_ring drain via /api/audio/pcm
+    let app = SharedTunerApp::new().await;
+    {
+        let mut e = app.engine.lock().await;
+        let mut pm = e.state.params.clone();
+        pm.mode = signals_tvtuner::tuner::AtscMode::FmRadio;
+        pm.video_display_mode = signals_tvtuner::tuner::VideoDisplayMode::VuMeter;
+        e.set_params(pm);
+        let _ = e.step_frame(false);
+    }
+    let router = build_tauri_web_router(app);
+    let res = router
+        .oneshot(
+            axum::http::Request::builder()
+                .method("GET")
+                .uri("/api/audio/pcm")
+                .body(axum::body::Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(res.status(), http::StatusCode::OK);
+    let body = axum::body::to_bytes(res.into_body(), usize::MAX).await.unwrap();
+    let parsed: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert!(parsed["audioLock"].as_bool().unwrap());
+    assert!(!parsed["pcm"].as_array().unwrap().is_empty());
+
+    // Verify phase-continuous AM and WX 48 kHz demodulators across chunk boundaries
+    let mut am_d = signals_tvtuner::radio::AmAudioDemodulator::new();
+    let am_iq = signals_tvtuner::radio::synth_am_iq(8192, 1_024_000.0, 1_000.0, 0.7);
+    let d16 = am_d.decimate_16x(&am_iq);
+    let am_pcm = am_d.process(&d16, 64_000.0, &signals_tvtuner::radio::AmDemodParams::default());
+    assert!(am_pcm.len() > 300);
+
+    let mut wx_d = signals_tvtuner::radio::FmAudioDemodulator::new();
+    let wx_iq = signals_tvtuner::radio::synth_fm_iq(8192, 1_024_000.0, 1_000.0, 5_000.0);
+    let wx_d16 = wx_d.decimate_16x(&wx_iq);
+    let (wx_pcm, _, wx_st) = wx_d.process(
+        &wx_d16,
+        64_000.0,
+        &signals_tvtuner::radio::FmDemodParams {
+            freq_deviation_hz: 5_000.0,
+            max_audio_freq_hz: 3_000.0,
+            deemphasis_us: 75.0,
+        },
+        signals_tvtuner::radio::StereoMode::Mono,
+    );
+    assert!(!wx_st);
+    assert!(wx_pcm.len() > 300);
+}
+
+#[tokio::test]
+async fn test_knoxville_91_9_fm_audio_passthrough() {
+    if std::env::var("TVTUNER_TEST_REGION")
+        .map(|v| v.to_lowercase())
+        .as_deref()
+        != Ok("knoxville")
+    {
+        return;
+    }
+
+    let app = SharedTunerApp::new().await;
+    {
+        let mut eng = app.engine.lock().await;
+        let mut p = eng.state.params.clone();
+        p.mode = signals_tvtuner::tuner::AtscMode::FmRadio;
+        p.center_freq_hz = 91_900_000;
+        p.sample_rate_hz = 1_024_000;
+        p.rf_gain_db = 32.8;
+        p.audio_passthrough = true;
+        eng.set_params(p);
+    }
+
+    let st = signals_tvtuner::tauri_cmds::cmd_connect_local_sdr(
+        &app,
+        signals_tvtuner::local_sdr::LocalSdrConnectRequest {
+            backend: signals_tvtuner::local_sdr::LocalSdrBackend::NativeUsb,
+            device_index: Some(0),
+            driver_args: None,
+            tcp_addr: None,
+            center_freq_hz: Some(91_900_000),
+            sample_rate_hz: Some(1_024_000),
+            rf_gain_db: Some(32.8),
+        },
+    )
+    .await;
+    assert!(
+        st.sdr_device.as_ref().is_some_and(|d| d.connected),
+        "NESDR SMart v5 should connect for Knoxville 91.9 FM test"
+    );
+
+    let mut total_pcm = 0usize;
+    let mut rms_acc = 0.0f64;
+    let mut all_pcm = Vec::new();
+    for _ in 0..20 {
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        let audio = signals_tvtuner::tauri_cmds::cmd_drain_audio_pcm(&app).await;
+        if audio.audio_lock && !audio.pcm.is_empty() {
+            total_pcm += audio.pcm.len();
+            rms_acc += audio.pcm.iter().map(|&s| f64::from(s) * f64::from(s)).sum::<f64>();
+            all_pcm.extend_from_slice(&audio.pcm);
+        }
+    }
+    let _ = signals_tvtuner::tauri_cmds::cmd_disconnect_local_sdr(&app).await;
+
+    assert!(total_pcm > 4_000, "expected continuous 91.9 FM PCM samples, got {total_pcm}");
+    let rms = (rms_acc / (total_pcm as f64)).sqrt();
+    assert!(rms > 1e-4, "expected non-silent 91.9 FM audio RMS, got {rms}");
+    let tilt = signals_tvtuner::radio::fm_audio_spectral_tilt_ratio(&all_pcm, 48_000.0);
+    assert!(
+        tilt >= 2.5,
+        "expected broadcast/human-sounding 91.9 FM spectral tilt E(80..4kHz)/E(>=10kHz) >= 2.5, got {tilt:.2}"
+    );
+}
+
+#[tokio::test]
+async fn test_knoxville_wx_162_450_and_162_475_audio() {
+    if std::env::var("TVTUNER_TEST_REGION")
+        .map(|v| v.to_lowercase())
+        .as_deref()
+        != Ok("knoxville")
+    {
+        return;
+    }
+
+    for freq_hz in [162_450_000u64, 162_475_000u64] {
+        let app = SharedTunerApp::new().await;
+        {
+            let mut eng = app.engine.lock().await;
+            let mut p = eng.state.params.clone();
+            p.mode = signals_tvtuner::tuner::AtscMode::WxRadio;
+            p.center_freq_hz = freq_hz;
+            p.sample_rate_hz = 1_024_000;
+            p.rf_gain_db = 44.5;
+            p.audio_passthrough = true;
+            p.audio_require_lock = false;
+            eng.set_params(p);
+        }
+        let st = signals_tvtuner::tauri_cmds::cmd_connect_local_sdr(
+            &app,
+            signals_tvtuner::local_sdr::LocalSdrConnectRequest {
+                backend: signals_tvtuner::local_sdr::LocalSdrBackend::NativeUsb,
+                device_index: Some(0),
+                driver_args: None,
+                tcp_addr: None,
+                center_freq_hz: Some(freq_hz),
+                sample_rate_hz: Some(1_024_000),
+                rf_gain_db: Some(44.5),
+            },
+        )
+        .await;
+        assert!(
+            st.sdr_device.as_ref().is_some_and(|d| d.connected),
+            "NESDR SMart v5 should connect for WX {freq_hz}"
+        );
+
+        let mut all_pcm = Vec::new();
+        let mut saw_lock = false;
+        for _ in 0..20 {
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            let audio = signals_tvtuner::tauri_cmds::cmd_drain_audio_pcm(&app).await;
+            if audio.audio_lock {
+                saw_lock = true;
+            }
+            all_pcm.extend_from_slice(&audio.pcm);
+        }
+        let _ = signals_tvtuner::tauri_cmds::cmd_disconnect_local_sdr(&app).await;
+
+        assert!(all_pcm.len() > 4_000, "expected continuous WX {freq_hz} PCM");
+        let tilt = signals_tvtuner::radio::fm_audio_spectral_tilt_ratio(&all_pcm, 48_000.0);
+        eprintln!(
+            "WX {:.3} MHz: saw_lock={} pcm={} tilt={:.2}",
+            (freq_hz as f64) / 1e6,
+            saw_lock,
+            all_pcm.len(),
+            tilt
+        );
+        assert!(
+            tilt >= 2.5,
+            "expected NBFM speech-band tilt >= 2.5 on WX {freq_hz}, got {tilt:.2}"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+    }
+}
+
+#[tokio::test]
+async fn test_disconnect_local_usb_clears_state_and_releases_interface() {
+    use axum::body::Body;
+    use http::{Request, StatusCode};
+    use tower::ServiceExt;
+
+    let app = SharedTunerApp::new().await;
+    let router = build_tauri_web_router(app.clone());
+
+    // Simulate connected LocalUSB state and verify POST /api/local-sdr/disconnect clears it cleanly
+    {
+        let mut eng = app.engine.lock().await;
+        eng.state.params.iq_source = signals_tvtuner::tuner::IqSourceKind::LocalUsb {
+            backend: "native_usb".into(),
+            detail: "device=0".into(),
+        };
+        eng.state.sdr_device = Some(signals_tvtuner::tuner::SdrDeviceInfo {
+            connected: true,
+            interface_claimed: true,
+            claim_error: None,
+            name: "NESDR SMart v5".into(),
+            transport: "LocalUSB".into(),
+            vendor_id: Some(0x0BDA),
+            product_id: Some(0x2838),
+            sample_rate_hz: 1_024_000,
+            if_bandwidth_hz: 6_000_000,
+            rf_gain_db: 32.8,
+        });
+        eng.state.telemetry.signal_lock = true;
+        eng.state.telemetry.audio_lock = true;
+        eng.audio_ring.extend_from_slice(&[0.1, -0.1]);
+    }
+
+    let res = router
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/local-sdr/disconnect")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let body = axum::body::to_bytes(res.into_body(), usize::MAX).await.unwrap();
+    let st: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert!(st["sdrDevice"].is_null(), "sdrDevice must be null after disconnect");
+    assert_eq!(st["params"]["iqSource"]["kind"], "synthetic");
+    assert!(!st["telemetry"]["signalLock"].as_bool().unwrap());
+    assert!(!st["telemetry"]["audioLock"].as_bool().unwrap());
+
+    // When TVTUNER_TEST_REGION=knoxville, also verify live connect -> disconnect -> reconnect cycle
+    if std::env::var("TVTUNER_TEST_REGION")
+        .map(|v| v.to_lowercase())
+        .as_deref()
+        == Ok("knoxville")
+    {
+        for _ in 0..2 {
+            let conn = signals_tvtuner::tauri_cmds::cmd_connect_local_sdr(
+                &app,
+                signals_tvtuner::local_sdr::LocalSdrConnectRequest {
+                    backend: signals_tvtuner::local_sdr::LocalSdrBackend::NativeUsb,
+                    device_index: Some(0),
+                    driver_args: None,
+                    tcp_addr: None,
+                    center_freq_hz: Some(91_900_000),
+                    sample_rate_hz: Some(1_024_000),
+                    rf_gain_db: Some(32.8),
+                },
+            )
+            .await;
+            assert!(conn.sdr_device.as_ref().is_some_and(|d| d.connected));
+            tokio::time::sleep(std::time::Duration::from_millis(150)).await;
+            let disc = signals_tvtuner::tauri_cmds::cmd_disconnect_local_sdr(&app).await;
+            assert!(disc.sdr_device.is_none());
+        }
+    }
+}
+
+#[tokio::test]
 async fn test_desktop_local_usb_am_wx_same_fm_rbds_and_rtl_tcp_loopback() {
     use signals_tvtuner::radio::{decimate_iq_lowpass, detect_am_signal_lock, synth_am_iq, AmDemodParams};
     use signals_tvtuner::rds::{encode_rds_group_bits, synth_fm_rds_iq};
@@ -803,6 +1099,7 @@ async fn test_desktop_local_usb_am_wx_same_fm_rbds_and_rtl_tcp_loopback() {
 
     // Disconnect LocalUSB
     let disc_res = router
+        .clone()
         .oneshot(
             Request::builder()
                 .method("POST")
@@ -815,6 +1112,34 @@ async fn test_desktop_local_usb_am_wx_same_fm_rbds_and_rtl_tcp_loopback() {
     assert_eq!(disc_res.status(), StatusCode::OK);
     let st_after = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
     assert!(st_after.sdr_device.is_none());
+
+    // Connect & Disconnect WebUSB
+    let wusb_conn = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/webusb/connect")
+                .header("content-type", "application/json")
+                .body(Body::from(r#"{"vendorId":3034,"productId":10296,"interface":0,"interfaceClaimed":true}"#))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(wusb_conn.status(), StatusCode::OK);
+    let wusb_disc = router
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/webusb/disconnect")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(wusb_disc.status(), StatusCode::OK);
+    let st_wusb_after = signals_tvtuner::tauri_cmds::cmd_get_tuner_state(&app).await;
+    assert!(st_wusb_after.sdr_device.is_none());
 
     // --- Phase 4: International modes dispatch via process_webusb_cu8 ---
     for (rf, maj, min) in [

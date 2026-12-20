@@ -134,7 +134,7 @@ impl Rtl2832uNativeDevice {
             tuner_i2c_addr: R820T_I2C_ADDR,
             r820t_regs,
         };
-        rtl.init_baseband()?;
+        rtl.init_baseband(sample_rate_hz >= 3_000_000)?;
         rtl.set_sample_rate(sample_rate_hz)?;
         rtl.set_i2c_repeater(true)?;
         rtl.detect_r82xx_i2c_addr()?;
@@ -281,7 +281,7 @@ impl Rtl2832uNativeDevice {
         self.r82xx_write_reg(reg, next)
     }
 
-    fn init_baseband(&self) -> Result<(), String> {
+    fn init_baseband(&self, wideband_fold: bool) -> Result<(), String> {
         self.write_reg(USBB, USB_SYSCTL, 0x09, 1)?;
         self.write_reg(USBB, USB_EPA_MAXPKT, 0x0002, 2)?;
         self.write_reg(USBB, USB_EPA_CTL, 0x1002, 2)?;
@@ -294,12 +294,18 @@ impl Rtl2832uNativeDevice {
         for i in 0..6 {
             self.demod_write_reg(1, 0x16 + i, 0x00, 1)?;
         }
-        // Standard 16-tap RTL2832U FIR coefficients
-        const FIR: [u8; 20] = [
+        // Standard 16-tap RTL2832U anti-alias FIR vs. wideband all-pass delta FIR for 3.2 MS/s
+        // intentional 2-fold spectral aliasing of 6 MHz ATSC 1.0 channels.
+        const STD_FIR: [u8; 20] = [
             0xCA, 0xDC, 0xD7, 0xD8, 0xE0, 0xF2, 0x0E, 0x35, 0x06, 0x50, 0x9C, 0x0D, 0x71, 0x11,
             0x14, 0x71, 0x74, 0x19, 0x41, 0xA5,
         ];
-        for (i, &c) in FIR.iter().enumerate() {
+        const WIDEBAND_FOLD_FIR: [u8; 20] = [
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00, 0x40, 0x00,
+        ];
+        let fir = if wideband_fold { &WIDEBAND_FOLD_FIR } else { &STD_FIR };
+        for (i, &c) in fir.iter().enumerate() {
             self.demod_write_reg(1, 0x1C + i as u16, u16::from(c), 1)?;
         }
         // Zero-IF / R820T2 3.57 MHz IF mode + spectrum inversion
