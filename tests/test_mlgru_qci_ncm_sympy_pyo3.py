@@ -19,7 +19,7 @@ from sustainablefactory.mlgru_qci_ncm import (
 
 def test_symbolic_mlgru_qci_ncm_identities() -> None:
     sym_res = verify_symbolic_mlgru_qci_ncm_identities()
-    assert len(sym_res) == 7
+    assert len(sym_res) == 8
     assert all(sym_res.values()), f"Failed symbolic checks: {sym_res}"
 
 
@@ -124,3 +124,23 @@ def test_mlgru_qci_ncm_literature_check_figures_high_precision() -> None:
     assert b["nature_headline_energy_ratio"] == 28.0
     assert math.isclose(b["mlgru_ncm_vs_dlm_op_ratio"], 32768.0 / 15.0, rel_tol=0.0, abs_tol=1e-10)
     assert b["mlgru_ncm_vs_dlm_active_op_ratio"] > 3360.0
+
+
+@pytest.mark.parametrize(
+    "x,f_seq,c_seq,h_0",
+    [
+        ([1.0, -2.0, 0.5, 4.0], [0.8, 0.5, 0.9, 0.2], [0.2, -0.4, 0.7, 0.1], 0.3),
+        ([0.1, 0.1, 0.1, 0.1], [0.95, 0.95, 0.95], [1.0, 1.0, 1.0], 0.0),
+        ([-3.0, 1.5, -0.25], [0.1, 0.6, 0.4], [-0.5, 0.8, -0.2], 0.75),
+    ],
+)
+def test_mlgru_rmsnorm_bitlinear_and_parallel_scan_equivalence(
+    x: list[float],
+    f_seq: list[float],
+    c_seq: list[float],
+    h_0: float,
+) -> None:
+    res = sna.py_mlgru_rmsnorm_and_parallel_scan(x, f_seq, c_seq, h_0)
+    assert len(res["x_quantized"]) == len(x)
+    assert len(res["scan_h"]) == len(f_seq)
+    assert res["max_scan_seq_err"] < 1e-14

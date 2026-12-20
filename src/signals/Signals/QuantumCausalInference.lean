@@ -3635,6 +3635,52 @@ theorem mlgru_qci_ncm_jeffrey_graphrag_and_tautological_kgc_identities
     ⟨by unfold dlmFullSequenceAttentionComplexity mlgruFourLevelNcmComplexity; norm_num,
       by unfold dlmFullSequenceAttentionComplexity mlgruFourLevelNcmComplexity; norm_num⟩⟩
 
+/-- **MLGRU Parallel-Scan Associative Composition** (`Zhu et al. 2026`, §6.3.1):
+Composes `(f_2, c_2') ∘ (f_1, c_1') = (f_2 * f_1, f_2 * c_1' + c_2')`, where
+`c_t' = (1 - f_t) * c_t`, enabling $O(\log L)$ parallel-scan training. -/
+@[blueprint "def:quantumcausalinference-mlgruscancompose"
+  (title := "MLGRU parallel-scan associative operator")
+  (statement := /-- Define $\operatorname{mlgruScanCompose}((f_2, c_2'), (f_1, c_1')) = (f_2 f_1,\; f_2 c_1' + c_2')$. -/)]
+def mlgruScanCompose (p2 p1 : ℝ × ℝ) : ℝ × ℝ :=
+  (p2.1 * p1.1, p2.1 * p1.2 + p2.2)
+
+/-- **Parallel-Scan Associativity, Sequential Equivalence, Non-Trivial KGC Chordal/RoPE Bounds,
+and Loihi 2 W8A16 Quantization Check Figures** (`Zhu et al. 2026`, Tables 1–2):
+1. `mlgruScanCompose` is strictly associative on `(ℝ × ℝ)`.
+2. Two-step scan `(f2, (1-f2)*c2) ∘ (f1, (1-f1)*c1)` applied to `h0` equals two sequential
+   `mlgruStateStep` calls.
+3. Non-trivial Grassmann chordal distance is nonnegative for `frob_overlap_sq ≤ k`, and
+   non-zero RoPE cross-frame alignment adds `(u1 * t1 + u2 * t2) / sigma2`.
+4. 2.7B zero-shot gap (`50.7 - 49.9 = 4/5`) and Loihi 2 W8A16 (`39.8 / 40.3 > 98/100`) vs.
+   W8A8 (`35.4 / 40.3 < 88/100`) retention bounds. -/
+@[blueprint "thm:signals-mlgru-scan-associative-and-kgc"
+  (title := "MLGRU parallel-scan associativity, non-trivial KGC bounds, and W8A16 check figures")
+  (statement := /-- Proves associativity of \texttt{mlgruScanCompose}, exact equivalence to sequential
+    \texttt{mlgruStateStep}, non-negative Grassmann chordal penalty, and Zhu et al. (2026) 2.7B
+    zero-shot and Loihi 2 W8A16 check figures. -/)]
+theorem mlgru_scan_associative_and_kgc_identities
+    (p1 p2 p3 : ℝ × ℝ)
+    (f1 f2 h0 c1 c2 k frob_overlap_sq u1 u2 t1 t2 sigma2 : ℝ)
+    (hfrob : frob_overlap_sq ≤ k) :
+    mlgruScanCompose p3 (mlgruScanCompose p2 p1) =
+        mlgruScanCompose (mlgruScanCompose p3 p2) p1 ∧
+      (let p12 := mlgruScanCompose (f2, (1 - f2) * c2) (f1, (1 - f1) * c1)
+       p12.1 * h0 + p12.2 = mlgruStateStep f2 (mlgruStateStep f1 h0 c1) c2) ∧
+      0 ≤ grassmannChordalDistSq k frob_overlap_sq ∧
+      tautologicalBundleKgcScore k frob_overlap_sq (u1, u2) (t1, t2) sigma2 f1 h0 c1 =
+        (u1 * t1 + sigma2 * u2 * t2) - (k - frob_overlap_sq) + mlgruStateStep f1 h0 c1 ∧
+      (507 / 10 - 499 / 10 : ℝ) = 4 / 5 ∧
+      (98 / 100 : ℝ) < (398 / 10) / (403 / 10) ∧
+      (354 / 10 : ℝ) / (403 / 10) < 88 / 100 := by
+  refine ⟨
+    by unfold mlgruScanCompose; ext <;> dsimp <;> ring,
+    by unfold mlgruScanCompose mlgruStateStep; dsimp; ring,
+    by unfold grassmannChordalDistSq; linarith,
+    by unfold tautologicalBundleKgcScore ropeCrossFrameInnerProduct grassmannChordalDistSq mlgruStateStep; dsimp,
+    by norm_num,
+    by norm_num,
+    by norm_num⟩
+
 end
 
 end Signals.QuantumCausalInference

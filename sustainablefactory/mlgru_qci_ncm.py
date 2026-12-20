@@ -60,6 +60,18 @@ def verify_symbolic_mlgru_qci_ncm_identities() -> dict[str, bool]:
     mlgru_ops = (sp.Integer(16) + 32 + 64 + 128) * (4 * sp.Integer(64))
     ratio_ok = sp.Rational(dlm_ops, mlgru_ops) == sp.Rational(32768, 15)
 
+    # 7. Parallel-scan associative composition: p3 o (p2 o p1) == (p3 o p2) o p1
+    f1, c1p, f2, c2p, f3, c3p = sp.symbols("f1 c1p f2 c2p f3 c3p", real=True)
+
+    def scan_comp(b, a):
+        return (b[0] * a[0], b[0] * a[1] + b[1])
+
+    lhs = scan_comp((f3, c3p), scan_comp((f2, c2p), (f1, c1p)))
+    rhs = scan_comp(scan_comp((f3, c3p), (f2, c2p)), (f1, c1p))
+    scan_assoc_ok = (
+        sp.simplify(lhs[0] - rhs[0]) == 0 and sp.simplify(lhs[1] - rhs[1]) == 0
+    )
+
     return {
         "mlgru_jeffrey_innovation_ok": innovation_ok,
         "mlgru_jeffrey_idempotent_ok": idempotent_ok,
@@ -68,6 +80,7 @@ def verify_symbolic_mlgru_qci_ncm_identities() -> dict[str, bool]:
         "kgc_chordal_match_ok": kgc_match_ok,
         "vrc_destructive_kgc_exclusion_ok": vrc_destructive_ok,
         "mlgru_ncm_4level_dlm_ratio_ok": ratio_ok,
+        "mlgru_parallel_scan_assoc_ok": scan_assoc_ok,
     }
 
 

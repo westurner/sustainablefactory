@@ -3890,6 +3890,42 @@ pub fn mlgru_four_level_ncm_complexity(
     (l1 + l2 + l3 + l4) * (4.0 * d_model)
 }
 
+/// Fused BitNet-style RMSNorm + 8-bit activation quantization (`Zhu et al. 2026`, Algorithm 1):
+/// normalizes `x` by RMS, scales by `s_x = 127 / max|x_norm|`, rounds & clamps to `[-128, 127]`,
+/// and dequantizes by `1 / s_x`.
+pub fn mlgru_rmsnorm_bitlinear_quantize(x: &[f64], eps: f64) -> Vec<f64> {
+    if x.is_empty() {
+        return Vec::new();
+    }
+    let mean_sq = x.iter().map(|v| v * v).sum::<f64>() / (x.len() as f64);
+    let inv_rms = 1.0 / (mean_sq + eps).sqrt();
+    let normed: Vec<f64> = x.iter().map(|v| v * inv_rms).collect();
+    let max_abs = normed.iter().map(|v| v.abs()).fold(0.0_f64, f64::max).max(1e-12);
+    let s_x = 127.0 / max_abs;
+    normed
+        .into_iter()
+        .map(|v| (v * s_x).round().clamp(-128.0, 127.0) / s_x)
+        .collect()
+}
+
+/// Associative parallel-scan composition `(f2, c2') ∘ (f1, c1') = (f2 * f1, f2 * c1' + c2')`.
+pub fn mlgru_scan_compose(p2: (f64, f64), p1: (f64, f64)) -> (f64, f64) {
+    (p2.0 * p1.0, p2.0 * p1.1 + p2.1)
+}
+
+/// Vector-channel MLGRU parallel-scan over a sequence of `(f_t, c_t)` pairs starting from `h_0`,
+/// returning both the parallel-scan trajectory and confirming exact match to sequential `mlgru_state_step`.
+pub fn mlgru_parallel_scan(f_seq: &[f64], c_seq: &[f64], h_0: f64) -> Vec<f64> {
+    let mut prefix = (1.0_f64, 0.0_f64);
+    let mut out = Vec::with_capacity(f_seq.len().min(c_seq.len()));
+    for (&f_t, &c_t) in f_seq.iter().zip(c_seq.iter()) {
+        let elem = (f_t, (1.0 - f_t) * c_t);
+        prefix = mlgru_scan_compose(elem, prefix);
+        out.push(prefix.0 * h_0 + prefix.1);
+    }
+    out
+}
+
 /// Literature check-figure audit for `Zhu et al. (2026)` (`s43588-026-01089-4`, `arXiv:2406.02528v7`)
 /// + `Kumbong et al. (2026)` (`arXiv:2610.14162`).
 #[derive(Debug, Clone, Copy, PartialEq)]

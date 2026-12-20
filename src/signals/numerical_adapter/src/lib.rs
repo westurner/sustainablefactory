@@ -1914,6 +1914,35 @@ fn py_mlgru_qci_ncm_graphrag_and_kgc<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_mlgru_rmsnorm_and_parallel_scan<'py>(
+    py: Python<'py>,
+    x: Vec<f64>,
+    f_seq: Vec<f64>,
+    c_seq: Vec<f64>,
+    h_0: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let x_q = quantum_causal_inference::mlgru_rmsnorm_bitlinear_quantize(&x, 1e-6);
+    let scan_h = quantum_causal_inference::mlgru_parallel_scan(&f_seq, &c_seq, h_0);
+    let mut seq_h = Vec::with_capacity(scan_h.len());
+    let mut h_cur = h_0;
+    for (&f_t, &c_t) in f_seq.iter().zip(c_seq.iter()) {
+        h_cur = quantum_causal_inference::mlgru_state_step(f_t, h_cur, c_t);
+        seq_h.push(h_cur);
+    }
+    let max_scan_seq_err = scan_h
+        .iter()
+        .zip(seq_h.iter())
+        .map(|(a, b)| (a - b).abs())
+        .fold(0.0_f64, f64::max);
+    let d = PyDict::new(py);
+    d.set_item("x_quantized", x_q)?;
+    d.set_item("scan_h", scan_h)?;
+    d.set_item("max_scan_seq_err", max_scan_seq_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -4507,6 +4536,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_audit_mlgru_qci_ncm_benchmarks, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_full_cell_step, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_qci_ncm_graphrag_and_kgc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_rmsnorm_and_parallel_scan, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
