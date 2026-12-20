@@ -165,3 +165,12 @@ def test_mlgru_hosting_conversion_benchmarks_and_beeline_kgc(
     assert math.isclose(rep["kgc_mrr"], 1.0, abs_tol=1e-12)
     assert math.isclose(rep["kgc_hits1"], 1.0, abs_tol=1e-12)
     assert math.isclose(rep["kgc_dir_acc"], 1.0, abs_tol=1e-12)
+
+
+@pytest.mark.parametrize("d_model", [64, 256, 1024])
+def test_mlgru_arch_x86_64_simd_accuracy_and_speedup(d_model: int) -> None:
+    r = sna.py_benchmark_mlgru_qci_ncm_arch(d_model, 2000)
+    assert r["max_arch_vs_scalar_err"] < 1e-12
+    assert abs(r["vrc_destructive_residual"]) < 1e-15
+    assert r["arch_simd_vs_dense_speedup"] > 1.5
+    assert r["qci_ncm_mlgru_vs_ncm_attn_speedup"] > 10.0

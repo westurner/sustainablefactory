@@ -19,6 +19,7 @@ pub mod fusion_reactor_3d;
 pub mod layer_groups;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
+pub mod mlgru_arch;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod multipartite_entanglement;
@@ -1975,6 +1976,34 @@ fn py_mlgru_quantize_and_benchmark_alternatives<'py>(
     d.set_item("mlgru_ternary_ops", b.mlgru_ternary_ops)?;
     d.set_item("mlgru_qci_ncm_ternary_ops", b.mlgru_qci_ncm_ternary_ops)?;
     d.set_item("mlgru_qci_ncm_vs_dlm_op_ratio", b.mlgru_qci_ncm_vs_dlm_op_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_benchmark_mlgru_qci_ncm_arch<'py>(
+    py: Python<'py>,
+    d_model: usize,
+    iters: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = mlgru_arch::run_mlgru_qci_ncm_arch_benchmark(d_model, iters);
+    let d = PyDict::new(py);
+    d.set_item("arch_name", r.arch_name)?;
+    d.set_item("d_model", r.d_model)?;
+    d.set_item("iters", r.iters)?;
+    d.set_item("dense_fp64_matmul_us", r.dense_fp64_matmul_us)?;
+    d.set_item("scalar_ternary_us", r.scalar_ternary_us)?;
+    d.set_item("arch_simd_ternary_us", r.arch_simd_ternary_us)?;
+    d.set_item("arch_simd_vs_dense_speedup", r.arch_simd_vs_dense_speedup)?;
+    d.set_item("arch_simd_vs_scalar_speedup", r.arch_simd_vs_scalar_speedup)?;
+    d.set_item("qci_ncm_mlgru_4level_us", r.qci_ncm_mlgru_4level_us)?;
+    d.set_item("ncm_quadratic_attn_4level_us", r.ncm_quadratic_attn_4level_us)?;
+    d.set_item(
+        "qci_ncm_mlgru_vs_ncm_attn_speedup",
+        r.qci_ncm_mlgru_vs_ncm_attn_speedup,
+    )?;
+    d.set_item("max_arch_vs_scalar_err", r.max_arch_vs_scalar_err)?;
+    d.set_item("vrc_destructive_residual", r.vrc_destructive_residual)?;
     Ok(d)
 }
 
@@ -4578,6 +4607,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_mlgru_quantize_and_benchmark_alternatives,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_benchmark_mlgru_qci_ncm_arch, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
