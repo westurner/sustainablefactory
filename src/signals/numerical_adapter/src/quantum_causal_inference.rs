@@ -3832,7 +3832,7 @@ pub fn mlgru_quantum_jeffrey_plucker_update(
     mlgru_state_step(f_t, h_prev, c_t) + gamma_coh * (x1 * x2)
 }
 
-/// MLGRU-QCI Semantic GraphRAG score (`mlgruQciGraphRAGScore`).
+/// QCI-MLGRU Semantic GraphRAG score (`mlgruQciGraphRAGScore`).
 pub fn mlgru_qci_graphrag_score(
     s_taut: f64,
     f_t: f64,

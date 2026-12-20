@@ -126,7 +126,7 @@ In `Signals.QuantumCausalInference` Section 17 (`mlgru_qci_ncm_jeffrey_graphrag_
 
 ## 4. Quantum Causal Semantic GraphRAG & Tautological-Bundle `KGC`
 
-1. **MLGRU-QCI Semantic GraphRAG (`mlgruQciGraphRAGScore`)**: Modulates the Quantum Jeffrey-`MLGRU` update over Pearl $\operatorname{do}$-deconfounded GraphRAG evidence $c_{\mathrm{do}}$ by the tautological bundle alignment $s_{\mathrm{taut}}$:
+1. **QCI-MLGRU Semantic GraphRAG (`mlgruQciGraphRAGScore`)**: Modulates the Quantum Jeffrey-`MLGRU` update over Pearl $\operatorname{do}$-deconfounded GraphRAG evidence $c_{\mathrm{do}}$ by the tautological bundle alignment $s_{\mathrm{taut}}$:
 
    $$
    S_{\mathrm{GraphRAG}}^{\mathrm{MLGRU}} = s_{\mathrm{taut}} \cdot \bigl(f_t h_{t-1} + (1 - f_t) c_{\mathrm{do}} + \gamma_{\mathrm{coh}} x_1 x_2\bigr).
@@ -242,7 +242,7 @@ cd src/signals && lake build Signals.QuantumCausalInference
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --target aarch64-unknown-linux-gnu
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --target riscv64gc-unknown-linux-gnu
 
-# Run release-mode Rust tests for mlgru_arch and MLGRU-QCI-NCM on x86-64
+# Run release-mode Rust tests for mlgru_arch and QCI-NCM-MLGRU on x86-64
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --release --lib mlgru_arch::tests
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml \
   --lib quantum_causal_inference::tests::mlgru_qci_ncm
@@ -275,10 +275,10 @@ pytest -v tests/test_trajectories_graphrag_kgc_metrics.py
 ```bash
 # Audit table math pipes and display-math spacing (0 findings expected)
 python3 tools/fix_markdown_table_math_pipes.py \
-  --root docs --file docs/grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper.md \
+  --root docs --file docs/grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md \
   --report .tmp/mlgru-table-math-pipes.json
 python3 tools/fix_markdown_display_math_spacing.py \
-  --root docs --file docs/grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper.md \
+  --root docs --file docs/grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md \
   --report .tmp/mlgru-display-math-spacing.json
 
 # Whitespace / conflict-marker hygiene and Sphinx HTML build

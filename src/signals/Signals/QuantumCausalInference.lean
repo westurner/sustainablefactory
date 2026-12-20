@@ -3506,11 +3506,11 @@ def mlgruQuantumJeffreyPluckerUpdate
     (f_t h_prev c_t gamma_coh x1 x2 : ℝ) : ℝ :=
   mlgruStateStep f_t h_prev c_t + gamma_coh * (x1 * x2)
 
-/-- **MLGRU-QCI Semantic GraphRAG Score**:
+/-- **QCI-MLGRU Semantic GraphRAG Score**:
 Modulates the Quantum Jeffrey-MLGRU kinematic update by the tautological bundle alignment
 $s_{\mathrm{taut}}$ over Pearl $\operatorname{do}$-deconfounded GraphRAG evidence $c_{\mathrm{do}}$. -/
 @[blueprint "def:quantumcausalinference-mlgruqcigraphragscore"
-  (title := "MLGRU-QCI Semantic GraphRAG score")
+  (title := "QCI-MLGRU Semantic GraphRAG score")
   (statement := /-- Define $\operatorname{mlgruQciGraphRAGScore}(s_{\mathrm{taut}}, f_t, h_{t-1}, c_{\mathrm{do}}, \gamma_{\mathrm{coh}}, x_1, x_2) = s_{\mathrm{taut}} \cdot \operatorname{mlgruQuantumJeffreyPluckerUpdate}(f_t, h_{t-1}, c_{\mathrm{do}}, \gamma_{\mathrm{coh}}, x_1, x_2)$. -/)]
 def mlgruQciGraphRAGScore
     (s_taut f_t h_prev c_do gamma_coh x1 x2 : ℝ) : ℝ :=

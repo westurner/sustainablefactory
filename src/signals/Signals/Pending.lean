@@ -13452,7 +13452,7 @@ structure MlgruQciNcmPendingBoundary where
   ternaryMlgruNcmConvergenceVerified : Prop
   /-- Multi-chip neuromorphic (Loihi 2) energy & throughput measured on $K$-level coarse-to-fine NCM workloads. -/
   neuromorphicMlgruNcmEnergyMeasured : Prop
-  /-- Empirical `MLGRU-QCI` Semantic GraphRAG & Tautological-Bundle `KGC` MRR/Hits@k benchmarked. -/
+  /-- Empirical `QCI-MLGRU` Semantic GraphRAG & Tautological-Bundle `KGC` MRR/Hits@k benchmarked. -/
   graphRagAndTautologicalKgcBenchmarked : Prop
   /-- Physical `LHAT` + Loihi 2 / `N-LIG`/`B-LIG` OAM steering hardware calibration verified. -/
   lhatNeuromorphicHybridCalibrated : Prop
