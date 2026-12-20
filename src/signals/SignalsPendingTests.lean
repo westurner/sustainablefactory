@@ -8091,4 +8091,9 @@ example (c : Signals.Pending.QuantumCausalMpembaSynthesisContract) :
         c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules :=
   (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.2.2.2 c
 
+example (b : Signals.Pending.MlgruQciNcmPendingBoundary)
+    (h : ¬ b.ternaryMlgruNcmConvergenceVerified) :
+    ¬ b.allGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
 end SignalsPendingTests

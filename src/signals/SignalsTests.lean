@@ -11101,6 +11101,22 @@ example (N : ℕ) (X : Fin (2 * N) → ℂ) (Y : Fin N → ℂ) :
       ∑ m : Fin (2 * N), X m * aliasFold2Adjoint N Y m :=
   aliasFold2_bilinear_adjoint N X Y
 
+example (f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
+    kgc_base wA_re wA_im : ℝ)
+    (ha_h : a ≤ h_prev) (hh_b : h_prev ≤ b)
+    (ha_c : a ≤ c_t) (hc_b : c_t ≤ b)
+    (hf0 : 0 ≤ f_t) (hf1 : f_t ≤ 1)
+    (h_unit : cos_t ^ 2 + sin_t ^ 2 = 1) :
+    Signals.QuantumCausalInference.mlgruStateStep f_t h_prev c_t - h_prev =
+        (1 - f_t) * (c_t - h_prev) ∧
+      Signals.QuantumCausalInference.mlgruQciNcmCoherentKgcScore
+        kgc_base wA_re wA_im (-wA_re) (-wA_im) = 0 := by
+  have h :=
+    Signals.QuantumCausalInference.mlgru_qci_ncm_jeffrey_graphrag_and_tautological_kgc_identities
+      f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
+      kgc_base wA_re wA_im ha_h hh_b ha_c hc_b hf0 hf1 h_unit
+  exact ⟨h.1, h.2.2.2.2.2.2.2.2.1⟩
+
 end ATSCTests
 
 end SignalsTests

@@ -3743,6 +3743,206 @@ pub fn audit_osid_sato_kp2_kdv_akns_solitons() -> OsidSatoPdeIntegrationAudit {
     }
 }
 
+// ---------------------------------------------------------------------------
+// 12. MatMul-Free Linear Gated Recurrent Unit (`MLGRU`) + `QCI-NCM` +
+//     Quantum Jeffrey Kinematics + Semantic GraphRAG + Tautological-Bundle
+//     KGC (`Nature Computational Science`, 2026, `s43588-026-01089-4`)
+// ---------------------------------------------------------------------------
+
+/// Ternary BitLinear accumulation `x ⊛ W` for `w_j in {-1, 0, +1}` with zero
+/// floating-point multiplications (`Zhu et al. 2026`, §6.1).
+pub fn mlgru_ternary_accumulate(x: &[f64], w: &[i8]) -> f64 {
+    let mut acc = 0.0_f64;
+    for (&xj, &wj) in x.iter().zip(w.iter()) {
+        match wj {
+            1 => acc += xj,
+            -1 => acc -= xj,
+            _ => {}
+        }
+    }
+    acc
+}
+
+/// Logistic sigmoid `σ(x) = 1 / (1 + exp(-x))`.
+pub fn mlgru_sigmoid(x: f64) -> f64 {
+    1.0 / (1.0 + (-x).exp())
+}
+
+/// SiLU activation `τ(x) = x * σ(x)`.
+pub fn mlgru_silu(x: f64) -> f64 {
+    x * mlgru_sigmoid(x)
+}
+
+/// MLGRU diagonal linear state recurrence (`mlgruStateStep`):
+/// `h_t = f_t * h_prev + (1 - f_t) * c_t` (isomorphic to Jeffrey's probability kinematics).
+pub fn mlgru_state_step(f_t: f64, h_prev: f64, c_t: f64) -> f64 {
+    f_t * h_prev + (1.0 - f_t) * c_t
+}
+
+/// Single-channel MLGRU cell step (`Zhu et al. 2026`, §6.3.1):
+/// computes `(f_t, c_t, h_t, o_t)` using ternary accumulation without MatMul.
+pub fn mlgru_full_cell_step(
+    x: &[f64],
+    w_f: &[i8],
+    b_f: f64,
+    w_c: &[i8],
+    b_c: f64,
+    w_g: &[i8],
+    b_g: f64,
+    w_o: i8,
+    b_o: f64,
+    h_prev: f64,
+) -> (f64, f64, f64, f64) {
+    let f_t = mlgru_sigmoid(mlgru_ternary_accumulate(x, w_f) + b_f);
+    let c_t = mlgru_silu(mlgru_ternary_accumulate(x, w_c) + b_c);
+    let h_t = mlgru_state_step(f_t, h_prev, c_t);
+    let g_t = mlgru_ternary_accumulate(x, w_g) + b_g;
+    let o_prime = g_t * mlgru_sigmoid(h_t);
+    let o_t = match w_o {
+        1 => o_prime + b_o,
+        -1 => -o_prime + b_o,
+        _ => b_o,
+    };
+    (f_t, c_t, h_t, o_t)
+}
+
+/// MatMul-free GLU channel mixer (`Zhu et al. 2026`, §6.3.2):
+/// `d_t = (τ(x ⊛ W_g) * (x ⊛ W_u)) * w_d`.
+pub fn mlgru_glu_channel_mixer(x: &[f64], w_g: &[i8], w_u: &[i8], w_d: i8) -> f64 {
+    let g_t = mlgru_ternary_accumulate(x, w_g);
+    let u_t = mlgru_ternary_accumulate(x, w_u);
+    let p_t = mlgru_silu(g_t) * u_t;
+    match w_d {
+        1 => p_t,
+        -1 => -p_t,
+        _ => 0.0,
+    }
+}
+
+/// Quantum Jeffrey-MLGRU Plücker kinematic update (`mlgruQuantumJeffreyPluckerUpdate`):
+/// `h_t^QCI = f_t * h_prev + (1 - f_t) * c_t + gamma_coh * x1 * x2`.
+pub fn mlgru_quantum_jeffrey_plucker_update(
+    f_t: f64,
+    h_prev: f64,
+    c_t: f64,
+    gamma_coh: f64,
+    x1: f64,
+    x2: f64,
+) -> f64 {
+    mlgru_state_step(f_t, h_prev, c_t) + gamma_coh * (x1 * x2)
+}
+
+/// MLGRU-QCI Semantic GraphRAG score (`mlgruQciGraphRAGScore`).
+pub fn mlgru_qci_graphrag_score(
+    s_taut: f64,
+    f_t: f64,
+    h_prev: f64,
+    c_do: f64,
+    gamma_coh: f64,
+    x1: f64,
+    x2: f64,
+) -> f64 {
+    s_taut * mlgru_quantum_jeffrey_plucker_update(f_t, h_prev, c_do, gamma_coh, x1, x2)
+}
+
+/// Tautological-Bundle Knowledge Graph Completion (`KGC`) score (`De Clercq 2026` + `MLGRU`).
+pub fn tautological_bundle_kgc_score(
+    k: f64,
+    frob_overlap_sq: f64,
+    u_h: [f64; 2],
+    cos_r: f64,
+    sin_r: f64,
+    u_t: [f64; 2],
+    sigma2: f64,
+    f_hop: f64,
+    h_prev: f64,
+    c_hop: f64,
+) -> f64 {
+    let u_h_rot = rope_fiber_rotate(cos_r, sin_r, u_h[0], u_h[1]);
+    rope_cross_frame_inner_product(u_h_rot, u_t, sigma2)
+        - grassmann_chordal_dist_sq(k, frob_overlap_sq)
+        + mlgru_state_step(f_hop, h_prev, c_hop)
+}
+
+/// Coherent VRC-filtered Tautological-Bundle KGC score (`mlgruQciNcmCoherentKgcScore`).
+pub fn mlgru_qci_ncm_coherent_kgc_score(
+    kgc_base: f64,
+    w_a_re: f64,
+    w_a_im: f64,
+    w_b_re: f64,
+    w_b_im: f64,
+) -> f64 {
+    let coh_prob = (w_a_re * w_a_re + w_a_im * w_a_im)
+        + (w_b_re * w_b_re + w_b_im * w_b_im)
+        + 2.0 * (w_a_re * w_b_re + w_a_im * w_b_im);
+    kgc_base * coh_prob
+}
+
+/// 4-level MLGRU-NCM linear ternary operation complexity (`mlgruFourLevelNcmComplexity`):
+/// `(l1 + l2 + l3 + l4) * (4 * d_model)`.
+pub fn mlgru_four_level_ncm_complexity(
+    l1: f64,
+    l2: f64,
+    l3: f64,
+    l4: f64,
+    d_model: f64,
+) -> f64 {
+    (l1 + l2 + l3 + l4) * (4.0 * d_model)
+}
+
+/// Literature check-figure audit for `Zhu et al. (2026)` (`s43588-026-01089-4`, `arXiv:2406.02528v7`)
+/// + `Kumbong et al. (2026)` (`arXiv:2610.14162`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct MlgruQciNcmLiteratureAudit {
+    pub ternary_bits_per_weight: f64,
+    pub gpu_1_3b_train_mem_reduction_frac: f64,
+    pub bitblas_13b_inf_mem_ratio: f64,
+    pub bitblas_13b_latency_speedup: f64,
+    pub loihi2_1chip_vs_qwen2_throughput_ratio: f64,
+    pub loihi2_1chip_vs_qwen2_energy_ratio: f64,
+    pub loihi2_multichip_vs_1chip_throughput_ratio: f64,
+    pub nature_headline_throughput_ratio: f64,
+    pub nature_headline_energy_ratio: f64,
+    pub dlm_128_full_attn_ops: f64,
+    pub mlgru_ncm_4level_ternary_ops: f64,
+    pub mlgru_ncm_4level_active_ops_at_35pct_sparsity: f64,
+    pub mlgru_ncm_vs_dlm_op_ratio: f64,
+    pub mlgru_ncm_vs_dlm_active_op_ratio: f64,
+}
+
+pub fn audit_mlgru_qci_ncm_literature_benchmarks() -> MlgruQciNcmLiteratureAudit {
+    let ternary_bits_per_weight = 3.0_f64.log2();
+    let gpu_1_3b_train_mem_reduction_frac = (82.0 - 32.0) / 82.0;
+    let bitblas_13b_inf_mem_ratio = 48.5 / 4.19;
+    let bitblas_13b_latency_speedup = 3183.0 / 695.0;
+    let loihi2_1chip_vs_qwen2_throughput_ratio = 71.3 / 13.4;
+    let loihi2_1chip_vs_qwen2_energy_ratio = 791.0 / 59.0;
+    let loihi2_multichip_vs_1chip_throughput_ratio = 59.4 / 71.3;
+    let dlm_128_full_attn_ops = 128.0 * 128.0 * 128.0 * 64.0;
+    let mlgru_ncm_4level_ternary_ops = mlgru_four_level_ncm_complexity(16.0, 32.0, 64.0, 128.0, 64.0);
+    let mlgru_ncm_4level_active_ops_at_35pct_sparsity =
+        mlgru_ncm_4level_ternary_ops * (1.0 - 0.35);
+    let mlgru_ncm_vs_dlm_op_ratio = dlm_128_full_attn_ops / mlgru_ncm_4level_ternary_ops;
+    let mlgru_ncm_vs_dlm_active_op_ratio =
+        dlm_128_full_attn_ops / mlgru_ncm_4level_active_ops_at_35pct_sparsity;
+    MlgruQciNcmLiteratureAudit {
+        ternary_bits_per_weight,
+        gpu_1_3b_train_mem_reduction_frac,
+        bitblas_13b_inf_mem_ratio,
+        bitblas_13b_latency_speedup,
+        loihi2_1chip_vs_qwen2_throughput_ratio,
+        loihi2_1chip_vs_qwen2_energy_ratio,
+        loihi2_multichip_vs_1chip_throughput_ratio,
+        nature_headline_throughput_ratio: 5.0,
+        nature_headline_energy_ratio: 28.0,
+        dlm_128_full_attn_ops,
+        mlgru_ncm_4level_ternary_ops,
+        mlgru_ncm_4level_active_ops_at_35pct_sparsity,
+        mlgru_ncm_vs_dlm_op_ratio,
+        mlgru_ncm_vs_dlm_active_op_ratio,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -4622,5 +4822,46 @@ mod tests {
 
         assert!(s.qfim_six_channel_total > s.qfim_forward_only);
         assert!(s.qcrb_six_channel_1shot < s.qcrb_forward_only_1shot);
+    }
+
+    #[test]
+    fn mlgru_qci_ncm_jeffrey_graphrag_kgc_and_check_figures_hold() {
+        let x = [1.5, -0.5, 2.0, 0.75];
+        let w_f = [1, 0, -1, 1];
+        let w_c = [1, 1, 0, -1];
+        let w_g = [0, -1, 1, 1];
+        let (f_t, c_t, h_t, o_t) =
+            mlgru_full_cell_step(&x, &w_f, 0.1, &w_c, -0.2, &w_g, 0.0, 1, 0.05, 0.4);
+        assert!(f_t > 0.0 && f_t < 1.0);
+        // Innovation residual identity: h_t - h_prev = (1 - f_t) * (c_t - h_prev)
+        assert!(((h_t - 0.4) - (1.0 - f_t) * (c_t - 0.4)).abs() < 1e-14);
+        assert!(o_t.is_finite());
+
+        // Destructive VRC constraint exclusion in Tautological-Bundle KGC
+        let kgc_base = tautological_bundle_kgc_score(
+            2.0,
+            2.0,
+            [0.6, 0.8],
+            0.6,
+            0.8,
+            [0.3, 0.4],
+            1.0,
+            f_t,
+            0.4,
+            c_t,
+        );
+        assert!(kgc_base > 0.0);
+        assert!(mlgru_qci_ncm_coherent_kgc_score(kgc_base, 0.7, -0.2, -0.7, 0.2).abs() < 1e-15);
+
+        // Literature check figures
+        let a = audit_mlgru_qci_ncm_literature_benchmarks();
+        assert!((a.ternary_bits_per_weight - 1.5849625007).abs() < 1e-8);
+        assert!(a.gpu_1_3b_train_mem_reduction_frac > 0.60);
+        assert!(a.bitblas_13b_inf_mem_ratio > 11.5);
+        assert!(a.bitblas_13b_latency_speedup > 4.5);
+        assert!(a.loihi2_1chip_vs_qwen2_throughput_ratio > 5.0);
+        assert!(a.loihi2_1chip_vs_qwen2_energy_ratio > 13.0);
+        assert!((a.mlgru_ncm_vs_dlm_op_ratio - 32768.0 / 15.0).abs() < 1e-10);
+        assert!(a.mlgru_ncm_vs_dlm_active_op_ratio > 3360.0);
     }
 }

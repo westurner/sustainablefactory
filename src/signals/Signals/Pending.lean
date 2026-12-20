@@ -13440,4 +13440,49 @@ theorem PenroseZeldovichEnergyPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h4
   · exact hr h5
 
+/-- Explicit epistemic boundary for the `MLGRU` + `QCI-NCM` + `Quantum Jeffrey` +
+`Semantic GraphRAG` + `Tautological-Bundle KGC` synthesis (`Zhu et al. 2026`, `s43588-026-01089-4`;
+`Kumbong et al. 2026`, `arXiv:2610.14162`). Isolates empirical neuromorphic Loihi 2
+energy/throughput on coarse-to-fine NCM workloads, ternary-NCM convergence without
+activation-outlier collapse, empirical GraphRAG/KGC benchmark accuracy, and physical
+`LHAT`/Loihi 2 hybrid hardware calibration as open experimental gates. -/
+@[blueprint "def:pending-mlgruqcincmpendingboundary" (title := "pending: MlgruQciNcmPendingBoundary")]
+structure MlgruQciNcmPendingBoundary where
+  /-- Ternary BitLinear `MLGRU-NCM` convergence verified on LM1B / OWT / Sudoku without outlier collapse. -/
+  ternaryMlgruNcmConvergenceVerified : Prop
+  /-- Multi-chip neuromorphic (Loihi 2) energy & throughput measured on $K$-level coarse-to-fine NCM workloads. -/
+  neuromorphicMlgruNcmEnergyMeasured : Prop
+  /-- Empirical `MLGRU-QCI` Semantic GraphRAG & Tautological-Bundle `KGC` MRR/Hits@k benchmarked. -/
+  graphRagAndTautologicalKgcBenchmarked : Prop
+  /-- Physical `LHAT` + Loihi 2 / `N-LIG`/`B-LIG` OAM steering hardware calibration verified. -/
+  lhatNeuromorphicHybridCalibrated : Prop
+
+/-- Predicate asserting all four `MLGRU-QCI-NCM` empirical/hardware gates are closed. -/
+@[blueprint "def:pending-mlgruqcincmpendingboundary-allgatesclosed" (title := "pending: MlgruQciNcmPendingBoundary.allGatesClosed")]
+def MlgruQciNcmPendingBoundary.allGatesClosed
+    (b : MlgruQciNcmPendingBoundary) : Prop :=
+  b.ternaryMlgruNcmConvergenceVerified ∧
+    b.neuromorphicMlgruNcmEnergyMeasured ∧
+    b.graphRagAndTautologicalKgcBenchmarked ∧
+    b.lhatNeuromorphicHybridCalibrated
+
+/-- Falsifiability of `MlgruQciNcmPendingBoundary`: refuting any single gate rules out `allGatesClosed`. -/
+@[blueprint "thm:pending-mlgru-qci-ncm-falsifiable"
+  (title := "Falsifiability of MlgruQciNcmPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{MlgruQciNcmPendingBoundary} rules out closure. -/)]
+theorem MlgruQciNcmPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : MlgruQciNcmPendingBoundary)
+    (h_refuted : ¬ b.ternaryMlgruNcmConvergenceVerified ∨
+      ¬ b.neuromorphicMlgruNcmEnergyMeasured ∨
+      ¬ b.graphRagAndTautologicalKgcBenchmarked ∨
+      ¬ b.lhatNeuromorphicHybridCalibrated) :
+    ¬ b.allGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4⟩
+  rcases h_refuted with hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+
 end Signals.Pending

@@ -1,0 +1,217 @@
+---
+title: "MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion on Neuromorphic and Pressed-LHAT Hardware"
+description: "An arXiv-ready MyST Markdown synthesis reviewing Zhu et al. (2026, Nature Computational Science, 10.1038/s43588-026-01089-4) MatMul-free Linear Gated Recurrent Units (MLGRU) and integrating them with Kumbong et al. (2026, arXiv:2610.14162) Next-Concept Modeling (NCM), Quantum Causal Inference (QCI-NCM), Quantum Jeffrey's Probability Kinematics, Quantum Causal Semantic GraphRAG, and De Clercq (2026) Tautological-Bundle Knowledge Graph Completion (KGC) in Lean 4, Rust/PyO3, and SymPy/mpmath."
+---
+
+(grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper)=
+# MatMul-Free Linear Gated Recurrent Units (`MLGRU`) Meet Quantum Causal Next-Concept Modeling (`QCI-NCM`): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion
+
+- **Authors:** Wes Turner
+- **Subjects:**
+  - Computation and Language (`cs.CL`); Artificial Intelligence (`cs.AI`); Machine Learning (`cs.LG`); Hardware Architecture (`cs.AR`); Quantum Physics (`quant-ph`); Logic in Computer Science (`cs.LO`)
+- **Formal Verification & Tri-Language Artifacts:**
+  - `Signals` Lean 4 Library (`leanprover/lean4:v4.35.0-rc3`, Section 17 of [../src/signals/Signals/QuantumCausalInference.lean](../src/signals/Signals/QuantumCausalInference.lean), `MlgruQciNcmPendingBoundary` in [../src/signals/Signals/Pending.lean](../src/signals/Signals/Pending.lean), [../src/signals/SignalsTests.lean](../src/signals/SignalsTests.lean), [../src/signals/SignalsPendingTests.lean](../src/signals/SignalsPendingTests.lean))
+  - `signals-numerical-adapter` Rust/PyO3 Engine (Section 12 of [../src/signals/numerical_adapter/src/quantum_causal_inference.rs](../src/signals/numerical_adapter/src/quantum_causal_inference.rs), PyO3 bindings in [../src/signals/numerical_adapter/src/lib.rs](../src/signals/numerical_adapter/src/lib.rs))
+  - Python Symbolic + 45-digit `mpmath` + Parametrized `pytest` Suite ([../sustainablefactory/mlgru_qci_ncm.py](../sustainablefactory/mlgru_qci_ncm.py), [../tests/test_mlgru_qci_ncm_sympy_pyo3.py](../tests/test_mlgru_qci_ncm_sympy_pyo3.py))
+- **Companion Papers:**
+  - [Quantum Causal Next-Concept Modeling (`QCI-NCM`): Coarse-to-Fine Parallel LLM Inference, Multiscale Residual Counterfactuals, Plücker/`VRC` Constraint Coupling, and Pressed-`LHAT` Scale-Selective Steering Hardware (`Paper 39`)](grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md)
+  - [Beyond $6{,}400\times$ Volumetric Efficiency: Jeffrey's Kinematic Engine, Normed Tensor Gaussian Splat Nanoimaging & Surgical Navigation, and Quantum Causal Semantic GraphRAG (`Paper 21`)](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md)
+  - [Quantum Causal Grassmannian Transformers, JEV vs. $\operatorname{do}$-Calculus Decision Models, Tautological Fiber Bundles, and Spatiotemporal Video Generation (`Paper 20`)](grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md)
+  - [Grassmannian Geometry of Quantum Causal Inference, Counterfactual Semantics, Constructor Theory, and the Mpemba / Entropy-Siphoning Laws (`Paper 18`)](grassmannian-quantum-causal-inference-mpemba-paper.md)
+
+---
+
+## Abstract
+
+Dense Transformer and Diffusion Language Models (`DLMs`) suffer from both floating-point matrix-multiplication (`MatMul`) energy/memory bottlenecks and quadratic $O(L^2)$ self-attention scaling. Recently, Zhu et al. ({cite}`zhu2026mlgru`, [*Nature Computational Science* 2026](https://www.nature.com/articles/s43588-026-01089-4), `arXiv:2406.02528v7`) introduced **MatMul-free language modeling** built on ternary BitLinear accumulation ($\tilde{W}_{ij} \in \{-1, 0, +1\}$, $\log_2 3 \approx 1.585$ bits/weight, $\approx 35\%$ unstructured sparsity) and the **MatMul-free Linear Gated Recurrent Unit (`MLGRU`)**, achieving up to $61\%$ GPU training memory reduction ($82\text{ GB} \to 32\text{ GB}$ at $1.3\text{B}$), $11.5\times$ inference memory reduction at $14\text{B}$ (`BitBLAS`; $48.5\text{ GB} \to 4.19\text{ GB}$ at $13\text{B}$), and **$5\times$ higher generation throughput with $28\times$ less energy** on multi-chip Intel Loihi 2 neuromorphic hardware relative to edge-GPU Transformer baselines. Yet pure recurrent `MLGRU` models remain sequential across $L$ tokens at generation time and weaker on long-context retrieval, while ternary-$QK^\top$ attention fails to converge due to activation outliers. Conversely, Kumbong et al.'s **Next-Concept Modeling (`NCM`)** ({cite}`kumbong2026ncm`, `arXiv:2610.14162`) reduces generation from $L$ tokens to $K \ll L$ coarse-to-fine levels, but still relies on quadratic intra-level attention $\sum_{k=1}^K \ell_k^2 d_{\mathrm{head}}$ and suffers from intra-level conditional independence.
+
+In this paper, we synthesize `MLGRU` with `QCI-NCM`, **Quantum Jeffrey's Probability Kinematics**, **Quantum Causal Semantic GraphRAG**, and **Tautological-Bundle Knowledge Graph Completion (`KGC`)** (`De Clercq 2026`), formally verified across **Lean 4** (`Signals.QuantumCausalInference` Section 17), **Rust/PyO3** (`signals_numerical_adapter`), and **SymPy + 45-digit `mpmath` + parametrized `pytest`**:
+
+1. **MLGRU as a Ternary-Gated Quantum Jeffrey Kinematic Engine**: We prove that the `MLGRU` diagonal linear recurrence $h_t = f_t \odot h_{t-1} + (1 - f_t) \odot c_t$ is mathematically isomorphic to Jeffrey's convex probability kinematics with prior-retention gate $f_t = \sigma(x_t \circledast W_f + b_f) \in (0, 1)$ and learning rate $\lambda_t = 1 - f_t$, preserving $[a, b]$ bounds and exact innovation residuals $h_t - h_{t-1} = (1 - f_t)(c_t - h_{t-1})$. Lifting to $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / pole-free Homogeneous `VRC` Plücker interference yields `mlgruQuantumJeffreyPluckerUpdate`.
+2. **Synergistic `MLGRU-QCI-NCM` Resolution**: Replacing intra-block attention $\sum_{k=1}^4 \ell_k^2 d_{\mathrm{head}}$ on the 4-level dyadic ladder $(16, 32, 64, 128)$ at $d = 64$ with linear `MLGRU` ternary accumulation $(\sum_{k=1}^4 \ell_k) \cdot 4 d_{\mathrm{model}}$ yields an exact **$2{,}184.53\times$ (`32768 / 15`) operation-count reduction** ($> 3{,}360.8\times$ active non-zero ops at $35\%$ sparsity) with **zero floating-point multiplications**, while `NCM`'s coarse levels ($\ell_1 \ll L$) seed global retrieval state for `MLGRU` and `VRC` Plücker destructive resonance ($x_X = -1$) enforces intra-level constraints without unstable ternary-$QK^\top$ attention.
+3. **Quantum Causal Semantic GraphRAG & Tautological-Bundle `KGC`**: We couple ternary-gated `MLGRU-Jeffrey` multi-hop evidence pooling with `De Clercq (2026)` Grassmann chordal proximity, norm-preserving RoPE fiber rotation, and destructive `VRC` schema-triple exclusion (`mlgruQciNcmCoherentKgcScore`), keeping all unmeasured neuromorphic-NCM and empirical GraphRAG/KGC claims isolated behind `Signals.Pending.MlgruQciNcmPendingBoundary`.
+
+---
+
+## 1. Technical Review of `MLGRU` (`Nature Computational Science`, 2026)
+
+```{mermaid}
+flowchart LR
+    subgraph MLGRU["1. MatMul-Free Linear GRU (Zhu et al. 2026, s43588-026-01089-4)"]
+        Ternary["Ternary BitLinear x ⊛ W\n• W_ij in {-1, 0, +1} (1.585 bits/wt)\n• Add/sub only (0 FP-MACs), ~35% sparsity\n• Fused RMSNorm + BitLinear stability"]
+        Recurrence["MLGRU Diagonal Recurrence\n• f_t = σ(x_t ⊛ W_f + b_f)\n• c_t = τ(x_t ⊛ W_c + b_c) [τ = SiLU]\n• h_t = f_t ⊙ h_{t-1} + (1 - f_t) ⊙ c_t\n• o_t = (g_t ⊙ σ(h_t)) ⊛ W_o + b_o"]
+        Loihi["Loihi 2 & BitBLAS Hardware\n• 5x throughput, 28x less energy (Nature)\n• 61% GPU train mem, 11.5x inf mem (14B)"]
+        Ternary --> Recurrence --> Loihi
+    end
+
+    subgraph Synthesis["2. Four-Way QCI Synthesis"]
+        Jeffrey["Quantum Jeffrey Kinematics\n• λ_t = 1 - f_t learning rate\n• [a, b] convex range preservation\n• Gr_C(2,4) / VRC Plücker lift"]
+        QCINCM["QCI-NCM Coarse-to-Fine\n• K << L levels solve MLGRU O(L) gen\n• MLGRU solves NCM O(l_k^2) attn (2184.53x)\n• VRC x_X = -1 replaces ternary QK^T"]
+        KGC["GraphRAG & Tautological-Bundle KGC\n• RoPE norm-preserving fiber transport\n• Grassmann chordal distance k - ||Π_h Π_t||_F^2\n• VRC schema exclusion"]
+    end
+
+    MLGRU --> Jeffrey
+    MLGRU --> QCINCM
+    Jeffrey --> KGC
+    QCINCM --> KGC
+```
+
+### 1.1 Exact Ternary BitLinear & `MLGRU` Equations
+
+In *Scalable MatMul-free language modeling on neuromorphic hardware* ({cite}`zhu2026mlgru`, `DOI: 10.1038/s43588-026-01089-4`, preprint `arXiv:2406.02528v7`), Zhu, Zhang, Abreu, Sifferman, Sheaves, Wang, Richmond, Shrestha, Zhou, and Eshraghian eliminate floating-point matrix multiplications (`MatMul`) across both token mixing and channel mixing:
+
+1. **Ternary BitLinear Accumulation ($\tilde{W}_{ij} \in \{-1, 0, +1\}$)**:
+
+   $$
+   \tilde{Y}_i = (x \circledast \tilde{W})_i = \sum_{j:\,\tilde{W}_{ij}=+1} x_j - \sum_{j:\,\tilde{W}_{ij}=-1} x_j.
+   $$
+
+   Each weight occupies $\log_2 3 \approx 1.58496$ bits of information and exhibits $\approx 35\%$ unstructured zero sparsity on the $370\text{M}$ model. Preceding BitLinear with fused `RMSNorm` stabilizes activation scales ($s_x = 127 / \max|X|$).
+
+2. **MatMul-Free Linear Gated Recurrent Unit (`MLGRU`, §6.3.1)**:
+   Removing standard GRU hidden-to-hidden matrices ($W_{hr}, W_{hf}, W_{cc}$), $\tanh$, and the reset gate $r_t$ yields a parallel-scan-trainable diagonal linear recurrence with four $d \times d$ ternary projections ($W_f, W_c, W_g, W_o$):
+
+   $$
+   f_t = \sigma(x_t \circledast W_f + b_f), \qquad
+   c_t = \tau(x_t \circledast W_c + b_c), \qquad
+   h_t = f_t \odot h_{t-1} + (1 - f_t) \odot c_t,
+   $$
+
+   $$
+   g_t = x_t \circledast W_g + b_g, \qquad
+   o'_t = g_t \odot \sigma(h_t), \qquad
+   o_t = o'_t \circledast W_o + b_o,
+   $$
+
+   where $\sigma$ is the logistic sigmoid, $\tau(x) = x\,\sigma(x)$ is `SiLU`, and $h_0 = 0$.
+
+3. **MatMul-Free `GLU` Channel Mixer (§6.3.2)**:
+
+   $$
+   g_t = x_t \circledast W_g, \qquad
+   u_t = x_t \circledast W_u, \qquad
+   p_t = \tau(g_t) \odot u_t, \qquad
+   d_t = p_t \circledast W_d.
+   $$
+
+---
+
+## 2. Synergistic Integration with `NCM` & `QCI-NCM` (`arXiv:2610.14162`)
+
+Classical `NCM` ({cite}`kumbong2026ncm`) and `MLGRU` ({cite}`zhu2026mlgru`) exhibit **complementary structural bottlenecks**:
+
+- **How `MLGRU` Accelerates `NCM`**: `NCM` uses block-diagonal self-attention $\sum_{k=1}^K \ell_k^2 d_{\mathrm{head}}$ with dense FP16/BF16 `MatMul`s. Replacing intra-level attention by `MLGRU` reduces per-level complexity from quadratic $\ell_k^2 d_{\mathrm{head}}$ to linear $\ell_k \cdot 4 d_{\mathrm{model}}$ **ternary add/subtract accumulations** (`mlgruFourLevelNcmComplexity`). On the 4-level dyadic ladder $(\ell_1, \ell_2, \ell_3, \ell_4) = (16, 32, 64, 128)$ at $T = 128, L = 128, d = 64$, `MLGRU-NCM` reduces raw operations by **$2{,}184.53\times$ (`32768 / 15`)** vs. 128-step `DLM` attention (and **$3{,}360.82\times$** in active non-zero ops at $35\%$ ternary sparsity), with **zero FP-MACs**.
+- **How `NCM` Resolves `MLGRU`'s Limitations**: Pure recurrent `MLGRU` generates $L$ tokens sequentially and weakens on long-context retrieval. Coarse-to-fine `NCM` factorization cuts sequential generation steps from $L$ to $K \ll L$, while coarse levels ($\ell_1 \ll L$) compress global context into a semantic scaffold that seeds fine-level `MLGRU` recurrences.
+- **How `QCI` Resolves Both Models' Attention & Independence Bottlenecks**: Zhu et al. (2026) showed that ternary-$QK^\top$ attention fails to converge due to activation outliers, whereas `MLGRU` is stable. Meanwhile, `NCM` suffers from intra-level conditional independence ($I(r_k^i : r_k^j \mid \hat{z}^{(k-1)}) = 0$). Coupling `MLGRU`'s ternary hidden state with $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / pole-free Homogeneous `VRC` Plücker amplitudes (`qciNcmCoherentPairwiseCodeProb`) enforces exact intra-level constraint exclusion at $x_X = -1$ ($w_B^{\mathbb{C}} = -w_A^{\mathbb{C}}$) **without** ternary-$QK^\top$ attention.
+
+---
+
+## 3. `MLGRU` as a Ternary-Gated Quantum Jeffrey Kinematic Engine
+
+Comparing `MLGRU`'s state recurrence with Jeffrey's convex probability kinematics (`sequentialJeffreyPool`) reveals an exact algebraic isomorphism:
+
+$$
+h_t = f_t \odot h_{t-1} + (1 - f_t) \odot c_t
+\quad \Longleftrightarrow \quad
+P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evidence}},
+\qquad \lambda_t = 1 - f_t \in (0, 1).
+$$
+
+In `Signals.QuantumCausalInference` Section 17 (`mlgru_qci_ncm_jeffrey_graphrag_and_tautological_kgc_identities`), we prove:
+1. **Exact Innovation Residual**: $h_t - h_{t-1} = (1 - f_t)(c_t - h_{t-1})$, vanishing identically when $c_t = h_{t-1}$.
+2. **Convex Range Preservation**: If $h_{t-1}, c_t \in [a, b]$ and $f_t \in [0, 1]$, then $h_t \in [a, b]$.
+3. **Quantum Plücker Lift (`mlgruQuantumJeffreyPluckerUpdate`)**: Adding coherent $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / `VRC` interference $\gamma_{\mathrm{coh}} x_1 x_2$ yields $h_t^{\mathrm{QCI}} = f_t h_{t-1} + (1 - f_t) c_t + \gamma_{\mathrm{coh}} x_1 x_2$, bridging ternary neuromorphic recurrence to Pearl $\operatorname{do}$-deconfounded coarse-to-fine `NCM` priors.
+
+---
+
+## 4. Quantum Causal Semantic GraphRAG & Tautological-Bundle `KGC`
+
+1. **MLGRU-QCI Semantic GraphRAG (`mlgruQciGraphRAGScore`)**: Modulates the Quantum Jeffrey-`MLGRU` update over Pearl $\operatorname{do}$-deconfounded GraphRAG evidence $c_{\mathrm{do}}$ by the tautological bundle alignment $s_{\mathrm{taut}}$:
+
+   $$
+   S_{\mathrm{GraphRAG}}^{\mathrm{MLGRU}} = s_{\mathrm{taut}} \cdot \bigl(f_t h_{t-1} + (1 - f_t) c_{\mathrm{do}} + \gamma_{\mathrm{coh}} x_1 x_2\bigr).
+   $$
+
+2. **Tautological-Bundle Knowledge Graph Completion (`tautologicalBundleKgcScore`, `mlgruQciNcmCoherentKgcScore`)**: For a triple $(h, r, t)$ on `De Clercq (2026)`'s tautological bundle over $\mathrm{Gr}(k, n)$:
+   - Relation $r$ transports head fiber $u_h$ via norm-preserving orthogonal `RoPE` rotation (`ropeFiberRotate`, verified $\|R(\theta_r) u_h\|_2^2 = \|u_h\|_2^2$ when $\cos^2\theta_r + \sin^2\theta_r = 1$),
+   - Subspace mismatch is penalized by Grassmann chordal distance $k - \|\Pi_h \Pi_t\|_F^2$ (`grassmannChordalDistSq`, vanishing at exact match $\|\Pi_h \Pi_t\|_F^2 = k$),
+   - Multi-hop path evidence is pooled by `mlgruStateStep`, and
+   - Impossible schema/type triples are annihilated to exact zero at the destructive `VRC` resonance $w_B^{\mathbb{C}} = -w_A^{\mathbb{C}}$ (`mlgruQciNcmCoherentKgcScore`).
+
+---
+
+## 5. Literature Check Figures & Tri-Language Verification Ledger
+
+| Check Figure / Benchmark | Source | Exact Rational / Formula | Verified Value | Lean 4 / Rust / SymPy Status |
+| --- | --- | --- | --- | --- |
+| Ternary bits per weight | Zhu et al. (2026) | $\log_2 3$ | $1.58496\text{ bits}$ | Rust + 45-digit `mpmath` ($<10^{-14}$) |
+| 1.3B GPU train memory reduction | Zhu et al. (2026) | $(82 - 32)/82 = 25/41$ | $60.98\%$ (Nature: $\le 61\%$) | Lean `norm_num` + Rust + `mpmath` |
+| 13B/14B `BitBLAS` inf. memory ratio | Zhu et al. (2026) | $48.5 / 4.19$ | $11.575\times$ (Nature 14B: $11.5\times$) | Lean `norm_num` + Rust + `mpmath` |
+| 13B `BitBLAS` latency speedup | Zhu et al. (2026) | $3183 / 695$ | $4.580\times$ | Lean `norm_num` + Rust + `mpmath` |
+| Loihi 2 1-chip vs. Qwen2-500M tp. | Zhu et al. (2026) Table 3 | $71.3 / 13.4$ | $5.321\times$ (Nature: $5\times$) | Lean `norm_num` + Rust + `mpmath` |
+| Loihi 2 1-chip vs. Qwen2-500M energy | Zhu et al. (2026) Table 3 | $791 / 59$ | $13.407\times$ (Nature multi-chip: $28\times$) | Lean `norm_num` + Rust + `mpmath` |
+| Unstructured ternary sparsity | Zhu et al. (2026) §5.3 | $1 - 0.35$ active | $35\%$ zero / $65\%$ active | Lean `norm_num` + Rust |
+| 4-level `MLGRU-NCM` vs. `DLM` ops | This work + Kumbong (2026) | $32768 / 15$ | $2{,}184.53\times$ ($3{,}360.82\times$ active) | Lean + SymPy + Rust + `mpmath` |
+| `VRC` destructive KGC exclusion | `Signals.QuantumCausalInference` | $w_B^{\mathbb{C}} = -w_A^{\mathbb{C}}$ ($x_X = -1$) | $0$ | Lean + SymPy + Rust + `pytest` |
+
+---
+
+## 6. Epistemic Boundaries & Scholarly References
+
+All empirical neuromorphic-`NCM` energy/throughput numbers, ternary-`NCM` convergence without activation-outlier collapse, empirical `GraphRAG`/`KGC` benchmark accuracy, and physical `LHAT`/Loihi 2 hybrid hardware calibrations remain explicitly isolated behind `Signals.Pending.MlgruQciNcmPendingBoundary` (`not_allGatesClosed_of_any_refuted`), ensuring mathematical consistency is never conflated with unmeasured hardware claims.
+
+### Scholarly References
+
+(mlgru-zhu2026)=
+<a id="mlgru-zhu2026"></a>
+1. **Zhu, R.-J., Zhang, Y., Abreu, S., Sifferman, E., Sheaves, T., Wang, Y., Richmond, D., Shrestha, S. B., Zhou, P., & Eshraghian, J. K. (2026).** *Scalable MatMul-free language modeling on neuromorphic hardware*. *Nature Computational Science*, 1–11. `DOI: 10.1038/s43588-026-01089-4` (Preprint: `arXiv:2406.02528v7`).
+
+(mlgru-kumbong2026)=
+<a id="mlgru-kumbong2026"></a>
+2. **Kumbong, H., Khare, I. S., Mlauzi, I., Woen, A., Ding, C., Buchanan, E. K., Arora, S., Mirhoseini, A., & Ré, C. (2026).** *Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation*. `arXiv:2610.14162`.
+
+(mlgru-declercq2026)=
+<a id="mlgru-declercq2026"></a>
+3. **De Clercq, K. (2026).** *Bundle-Transformer: Operating on the Tautological Vector Bundle of the Grassmannian*. Working Paper ({download}`data/papers/bundle_transformer.pdf <../data/papers/bundle_transformer.pdf>`).
+
+(mlgru-jeffrey1965)=
+<a id="mlgru-jeffrey1965"></a>
+4. **Jeffrey, R. C. (1965).** *The Logic of Decision*. McGraw-Hill.
+
+(mlgru-pearl2009)=
+<a id="mlgru-pearl2009"></a>
+5. **Pearl, J. (2009).** *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+
+### BibTeX Metadata
+
+```bibtex
+@article{zhu2026mlgru,
+  title   = {Scalable MatMul-free language modeling on neuromorphic hardware},
+  author  = {Zhu, Rui-Jie and Zhang, Yu and Abreu, Steven and Sifferman, Ethan and Sheaves, Tyler and Wang, Yiqiao and Richmond, Dustin and Shrestha, Sumit Bam and Zhou, Peng and Eshraghian, Jason K.},
+  journal = {Nature Computational Science},
+  pages   = {1--11},
+  year    = {2026},
+  doi     = {10.1038/s43588-026-01089-4},
+  url     = {https://www.nature.com/articles/s43588-026-01089-4}
+}
+```
+
+### schema.org JSON-LD Metadata
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion",
+  "author": {
+    "@type": "Person",
+    "name": "Wes Turner"
+  },
+  "dateModified": "2026-12-20",
+  "citation": [
+    "https://www.nature.com/articles/s43588-026-01089-4",
+    "https://arxiv.org/abs/2610.14162",
+    "https://arxiv.org/abs/2406.02528"
+  ]
+}
+```

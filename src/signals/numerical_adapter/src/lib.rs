@@ -1795,6 +1795,125 @@ fn py_audit_qci_one_shot_sysid_sato_pdes<'py>(py: Python<'py>) -> PyResult<Bound
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_audit_mlgru_qci_ncm_benchmarks<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = quantum_causal_inference::audit_mlgru_qci_ncm_literature_benchmarks();
+    let d = PyDict::new(py);
+    d.set_item("ternary_bits_per_weight", a.ternary_bits_per_weight)?;
+    d.set_item(
+        "gpu_1_3b_train_mem_reduction_frac",
+        a.gpu_1_3b_train_mem_reduction_frac,
+    )?;
+    d.set_item("bitblas_13b_inf_mem_ratio", a.bitblas_13b_inf_mem_ratio)?;
+    d.set_item("bitblas_13b_latency_speedup", a.bitblas_13b_latency_speedup)?;
+    d.set_item(
+        "loihi2_1chip_vs_qwen2_throughput_ratio",
+        a.loihi2_1chip_vs_qwen2_throughput_ratio,
+    )?;
+    d.set_item(
+        "loihi2_1chip_vs_qwen2_energy_ratio",
+        a.loihi2_1chip_vs_qwen2_energy_ratio,
+    )?;
+    d.set_item(
+        "loihi2_multichip_vs_1chip_throughput_ratio",
+        a.loihi2_multichip_vs_1chip_throughput_ratio,
+    )?;
+    d.set_item(
+        "nature_headline_throughput_ratio",
+        a.nature_headline_throughput_ratio,
+    )?;
+    d.set_item("nature_headline_energy_ratio", a.nature_headline_energy_ratio)?;
+    d.set_item("dlm_128_full_attn_ops", a.dlm_128_full_attn_ops)?;
+    d.set_item("mlgru_ncm_4level_ternary_ops", a.mlgru_ncm_4level_ternary_ops)?;
+    d.set_item(
+        "mlgru_ncm_4level_active_ops_at_35pct_sparsity",
+        a.mlgru_ncm_4level_active_ops_at_35pct_sparsity,
+    )?;
+    d.set_item("mlgru_ncm_vs_dlm_op_ratio", a.mlgru_ncm_vs_dlm_op_ratio)?;
+    d.set_item(
+        "mlgru_ncm_vs_dlm_active_op_ratio",
+        a.mlgru_ncm_vs_dlm_active_op_ratio,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mlgru_full_cell_step<'py>(
+    py: Python<'py>,
+    x: Vec<f64>,
+    w_f: Vec<i8>,
+    b_f: f64,
+    w_c: Vec<i8>,
+    b_c: f64,
+    w_g: Vec<i8>,
+    b_g: f64,
+    w_o: i8,
+    b_o: f64,
+    h_prev: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_t, c_t, h_t, o_t) = quantum_causal_inference::mlgru_full_cell_step(
+        &x, &w_f, b_f, &w_c, b_c, &w_g, b_g, w_o, b_o, h_prev,
+    );
+    let d = PyDict::new(py);
+    d.set_item("f_t", f_t)?;
+    d.set_item("c_t", c_t)?;
+    d.set_item("h_t", h_t)?;
+    d.set_item("o_t", o_t)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mlgru_qci_ncm_graphrag_and_kgc<'py>(
+    py: Python<'py>,
+    s_taut: f64,
+    f_t: f64,
+    h_prev: f64,
+    c_do: f64,
+    gamma_coh: f64,
+    x1: f64,
+    x2: f64,
+    k: f64,
+    frob_overlap_sq: f64,
+    u_h: (f64, f64),
+    cos_r: f64,
+    sin_r: f64,
+    u_t: (f64, f64),
+    sigma2: f64,
+    w_a_re: f64,
+    w_a_im: f64,
+    w_b_re: f64,
+    w_b_im: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let graphrag_score = quantum_causal_inference::mlgru_qci_graphrag_score(
+        s_taut, f_t, h_prev, c_do, gamma_coh, x1, x2,
+    );
+    let kgc_base = quantum_causal_inference::tautological_bundle_kgc_score(
+        k,
+        frob_overlap_sq,
+        [u_h.0, u_h.1],
+        cos_r,
+        sin_r,
+        [u_t.0, u_t.1],
+        sigma2,
+        f_t,
+        h_prev,
+        c_do,
+    );
+    let kgc_coherent = quantum_causal_inference::mlgru_qci_ncm_coherent_kgc_score(
+        kgc_base, w_a_re, w_a_im, w_b_re, w_b_im,
+    );
+    let d = PyDict::new(py);
+    d.set_item("graphrag_score", graphrag_score)?;
+    d.set_item("kgc_base", kgc_base)?;
+    d.set_item("kgc_coherent", kgc_coherent)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -4385,6 +4504,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_qci_one_shot_sysid_sato_pdes,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_mlgru_qci_ncm_benchmarks, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_full_cell_step, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_qci_ncm_graphrag_and_kgc, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
