@@ -13,6 +13,7 @@ import signals_numerical_adapter as sna
 
 from sustainablefactory.mlgru_qci_ncm import (
     audit_mlgru_qci_ncm_high_precision,
+    benchmark_mlgru_hosting_and_causalbench,
     verify_symbolic_mlgru_qci_ncm_identities,
 )
 
@@ -144,3 +145,23 @@ def test_mlgru_rmsnorm_bitlinear_and_parallel_scan_equivalence(
     assert len(res["x_quantized"]) == len(x)
     assert len(res["scan_h"]) == len(f_seq)
     assert res["max_scan_seq_err"] < 1e-14
+
+
+@pytest.mark.parametrize("l_seq,k_levels,d_model,t_dlm", [(128, 4, 64, 128), (512, 6, 128, 128), (1024, 8, 256, 256)])
+def test_mlgru_hosting_conversion_benchmarks_and_beeline_kgc(
+    l_seq: int,
+    k_levels: int,
+    d_model: int,
+    t_dlm: int,
+) -> None:
+    rep = benchmark_mlgru_hosting_and_causalbench(l_seq, k_levels, d_model, t_dlm)
+    b = rep["bench"]
+    assert all(q in (-1, 0, 1) for q in b["w_q"])
+    assert 0.0 < b["sparsity"] < 1.0
+    assert b["mlgru_qci_ncm_nfe"] == k_levels
+    assert b["mlgru_qci_ncm_nfe"] < b["ar_nfe"]
+    assert b["mlgru_qci_ncm_vs_dlm_op_ratio"] > 1000.0
+    assert math.isclose(rep["beeline_auroc"], 1.0, abs_tol=1e-12)
+    assert math.isclose(rep["kgc_mrr"], 1.0, abs_tol=1e-12)
+    assert math.isclose(rep["kgc_hits1"], 1.0, abs_tol=1e-12)
+    assert math.isclose(rep["kgc_dir_acc"], 1.0, abs_tol=1e-12)

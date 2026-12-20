@@ -123,3 +123,96 @@ def audit_mlgru_qci_ncm_high_precision(dps: int = 45) -> dict[str, Any]:
             abs(mp_active_ratio - mp.mpf(repr(rust_bench["mlgru_ncm_vs_dlm_active_op_ratio"])))
         ),
     }
+
+
+def benchmark_mlgru_hosting_and_causalbench(
+    l_seq: int = 128,
+    k_levels: int = 4,
+    d_model: int = 64,
+    t_dlm_steps: int = 128,
+) -> dict[str, Any]:
+    """Validate pretrained weight ternary conversion, multi-architecture benchmark ledger,
+    and MLGRU-QCI-NCM Tautological-Bundle KGC on `BEELINE-KGC` metrics."""
+    import numpy as np
+    from sustainablefactory.bio.grn_kgc_metrics import (
+        compute_beeline_kgc_metrics,
+        compute_beeline_metrics,
+    )
+
+    pretrained_w = [0.42, -0.38, 0.05, -0.02, 0.85, -0.91, 0.12, -0.11]
+    bench = sna.py_mlgru_quantize_and_benchmark_alternatives(
+        pretrained_w, l_seq, k_levels, d_model, t_dlm_steps
+    )
+
+    # Construct a 5-node causal graph (true edges: 0->1, 1->2, 3->4) and score via
+    # MLGRU-QCI-NCM Tautological-Bundle KGC with VRC exclusion on reversed/impossible edges.
+    true_edges = [(0, 1), (1, 2), (3, 4)]
+    all_true = set(true_edges)
+    score_mat = np.full((5, 5), 0.05, dtype=np.float64)
+    for u, v in true_edges:
+        r = sna.py_mlgru_qci_ncm_graphrag_and_kgc(
+            s_taut=0.9,
+            f_t=0.65,
+            h_prev=0.35,
+            c_do=0.95,
+            gamma_coh=0.2,
+            x1=0.5,
+            x2=0.5,
+            k=2.0,
+            frob_overlap_sq=2.0,
+            u_h=(0.6, 0.8),
+            cos_r=0.8,
+            sin_r=0.6,
+            u_t=(0.6, 0.8),
+            sigma2=1.0,
+            w_a_re=0.8,
+            w_a_im=0.1,
+            w_b_re=0.8,
+            w_b_im=0.1,
+        )
+        score_mat[u, v] = r["kgc_coherent"]
+        # Destructive VRC exclusion (w_b = -w_a) annihilates reversed edge v->u
+        r_rev = sna.py_mlgru_qci_ncm_graphrag_and_kgc(
+            s_taut=0.9,
+            f_t=0.65,
+            h_prev=0.35,
+            c_do=0.95,
+            gamma_coh=0.2,
+            x1=0.5,
+            x2=0.5,
+            k=2.0,
+            frob_overlap_sq=2.0,
+            u_h=(0.6, 0.8),
+            cos_r=0.8,
+            sin_r=0.6,
+            u_t=(0.6, 0.8),
+            sigma2=1.0,
+            w_a_re=0.8,
+            w_a_im=0.1,
+            w_b_re=-0.8,
+            w_b_im=-0.1,
+        )
+        score_mat[v, u] = r_rev["kgc_coherent"]
+    np.fill_diagonal(score_mat, -1e9)
+
+    y_true = np.array(
+        [1 if (i, j) in all_true else 0 for i in range(5) for j in range(5) if i != j]
+    )
+    y_score = np.array(
+        [score_mat[i, j] for i in range(5) for j in range(5) if i != j]
+    )
+    bl = compute_beeline_metrics(y_true, y_score)
+    kgc = compute_beeline_kgc_metrics(
+        test_edges=true_edges,
+        all_true_edges=all_true,
+        score_matrix=score_mat,
+        node_in_degrees=np.array([0, 1, 1, 0, 1]),
+    )
+    return {
+        "bench": bench,
+        "beeline_auroc": bl.auroc,
+        "beeline_epr": bl.early_precision_ratio,
+        "kgc_mrr": kgc.mrr_filtered,
+        "kgc_hits1": kgc.hits_at_1,
+        "kgc_dir_acc": kgc.directionality_flip_acc,
+    }

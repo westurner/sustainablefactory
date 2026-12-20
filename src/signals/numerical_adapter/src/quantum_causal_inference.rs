@@ -3926,6 +3926,90 @@ pub fn mlgru_parallel_scan(f_seq: &[f64], c_seq: &[f64], h_0: f64) -> Vec<f64> {
     out
 }
 
+/// BitNet / MLGRU ternary weight quantization (`Zhu et al. 2026`, Algorithm 1) for converting
+/// existing pretrained FP16/BF16 weights into ternary `{-1, 0, +1}` BitLinear weights:
+/// `s_w = 1 / mean|W|`, `w_q = round_clamp(s_w * w, [-1, 1])`.
+/// Returns `(s_w, w_q, sparsity_frac, relative_l2_err)`.
+pub fn mlgru_bitlinear_weight_quantize(w: &[f64]) -> (f64, Vec<i8>, f64, f64) {
+    if w.is_empty() {
+        return (1.0, Vec::new(), 0.0, 0.0);
+    }
+    let mean_abs = w.iter().map(|v| v.abs()).sum::<f64>() / (w.len() as f64);
+    let s_w = 1.0 / mean_abs.max(1e-12);
+    let mut w_q = Vec::with_capacity(w.len());
+    let mut zero_count = 0usize;
+    let mut err_sq = 0.0_f64;
+    let mut norm_sq = 0.0_f64;
+    for &wi in w {
+        let q = (wi * s_w).round().clamp(-1.0, 1.0) as i8;
+        if q == 0 {
+            zero_count += 1;
+        }
+        let deq = (q as f64) / s_w;
+        err_sq += (wi - deq) * (wi - deq);
+        norm_sq += wi * wi;
+        w_q.push(q);
+    }
+    let sparsity = (zero_count as f64) / (w.len() as f64);
+    let rel_err = (err_sq / norm_sq.max(1e-24)).sqrt();
+    (s_w, w_q, sparsity, rel_err)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct MlgruNcmAlternativeBenchmark {
+    pub ar_nfe: usize,
+    pub dlm_nfe: usize,
+    pub ncm_nfe: usize,
+    pub mlgru_nfe: usize,
+    pub mlgru_qci_ncm_nfe: usize,
+    pub ar_attn_fp_ops: f64,
+    pub dlm_attn_fp_ops: f64,
+    pub ncm_attn_fp_ops: f64,
+    pub mlgru_ternary_ops: f64,
+    pub mlgru_qci_ncm_ternary_ops: f64,
+    pub mlgru_qci_ncm_vs_dlm_op_ratio: f64,
+}
+
+/// Computes head-to-head NFE and operation-count benchmarks across `AR`, `DLM`, `NCM`,
+/// `MLGRU`, and `MLGRU-QCI-NCM` for sequence length `l_seq`, `k_levels` dyadic NCM levels,
+/// hidden dimension `d_model`, and `t_dlm_steps` diffusion steps.
+pub fn benchmark_mlgru_qci_ncm_vs_alternatives(
+    l_seq: usize,
+    k_levels: usize,
+    d_model: usize,
+    t_dlm_steps: usize,
+) -> MlgruNcmAlternativeBenchmark {
+    let l_f = l_seq as f64;
+    let d_f = d_model as f64;
+    let t_f = t_dlm_steps as f64;
+    // Dyadic level lengths ending at l_seq: sum_{j=0}^{k-1} l_seq / 2^j
+    let mut sum_l = 0.0_f64;
+    let mut sum_l_sq = 0.0_f64;
+    for j in 0..k_levels {
+        let lk = (l_f / (1usize << j) as f64).max(1.0);
+        sum_l += lk;
+        sum_l_sq += lk * lk;
+    }
+    let ar_attn_fp_ops = l_f * l_f * d_f;
+    let dlm_attn_fp_ops = t_f * l_f * l_f * d_f;
+    let ncm_attn_fp_ops = sum_l_sq * d_f;
+    let mlgru_ternary_ops = l_f * 4.0 * d_f;
+    let mlgru_qci_ncm_ternary_ops = sum_l * 4.0 * d_f;
+    MlgruNcmAlternativeBenchmark {
+        ar_nfe: l_seq,
+        dlm_nfe: t_dlm_steps,
+        ncm_nfe: k_levels,
+        mlgru_nfe: l_seq,
+        mlgru_qci_ncm_nfe: k_levels,
+        ar_attn_fp_ops,
+        dlm_attn_fp_ops,
+        ncm_attn_fp_ops,
+        mlgru_ternary_ops,
+        mlgru_qci_ncm_ternary_ops,
+        mlgru_qci_ncm_vs_dlm_op_ratio: dlm_attn_fp_ops / mlgru_qci_ncm_ternary_ops.max(1.0),
+    }
+}
+
 /// Literature check-figure audit for `Zhu et al. (2026)` (`s43588-026-01089-4`, `arXiv:2406.02528v7`)
 /// + `Kumbong et al. (2026)` (`arXiv:2610.14162`).
 #[derive(Debug, Clone, Copy, PartialEq)]

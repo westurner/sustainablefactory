@@ -1943,6 +1943,43 @@ fn py_mlgru_rmsnorm_and_parallel_scan<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_mlgru_quantize_and_benchmark_alternatives<'py>(
+    py: Python<'py>,
+    w: Vec<f64>,
+    l_seq: usize,
+    k_levels: usize,
+    d_model: usize,
+    t_dlm_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (s_w, w_q, sparsity, rel_err) =
+        quantum_causal_inference::mlgru_bitlinear_weight_quantize(&w);
+    let b = quantum_causal_inference::benchmark_mlgru_qci_ncm_vs_alternatives(
+        l_seq,
+        k_levels,
+        d_model,
+        t_dlm_steps,
+    );
+    let d = PyDict::new(py);
+    d.set_item("s_w", s_w)?;
+    d.set_item("w_q", w_q)?;
+    d.set_item("sparsity", sparsity)?;
+    d.set_item("rel_l2_err", rel_err)?;
+    d.set_item("ar_nfe", b.ar_nfe)?;
+    d.set_item("dlm_nfe", b.dlm_nfe)?;
+    d.set_item("ncm_nfe", b.ncm_nfe)?;
+    d.set_item("mlgru_nfe", b.mlgru_nfe)?;
+    d.set_item("mlgru_qci_ncm_nfe", b.mlgru_qci_ncm_nfe)?;
+    d.set_item("ar_attn_fp_ops", b.ar_attn_fp_ops)?;
+    d.set_item("dlm_attn_fp_ops", b.dlm_attn_fp_ops)?;
+    d.set_item("ncm_attn_fp_ops", b.ncm_attn_fp_ops)?;
+    d.set_item("mlgru_ternary_ops", b.mlgru_ternary_ops)?;
+    d.set_item("mlgru_qci_ncm_ternary_ops", b.mlgru_qci_ncm_ternary_ops)?;
+    d.set_item("mlgru_qci_ncm_vs_dlm_op_ratio", b.mlgru_qci_ncm_vs_dlm_op_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -4537,6 +4574,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_mlgru_full_cell_step, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_qci_ncm_graphrag_and_kgc, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_rmsnorm_and_parallel_scan, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_mlgru_quantize_and_benchmark_alternatives,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
