@@ -18,6 +18,7 @@ from sustainablefactory.bio.grn_kgc_metrics import (
     compute_beeline_metrics,
 )
 from sustainablefactory.bio.qci_graphrag_kgc import (
+    MlgruTautologicalBundleKgcRanker,
     TautologicalBundleKgcRanker,
     run_beeline_kgc_benchmark_on_dream4,
 )
@@ -88,19 +89,24 @@ def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
     kgc = run_beeline_kgc_benchmark_on_dream4(d4, test_frac=0.20, seed=42)
     qci_g = kgc["QCI-GraphRAG"]
     bnd_g = kgc["QCI-GraphRAG-Bundle"]
+    mlg_g = kgc["QCI-Bundle-MLGRU"]
     qci_e = kgc["QCI-GraphRAG+Expr"]
     bnd_e = kgc["QCI-GraphRAG-Bundle+Expr"]
+    mlg_e = kgc["QCI-Bundle-MLGRU+Expr"]
     cos = kgc["Cosine-RAG"]
     dm = kgc["DistMult"]
     ppr = kgc["PPR"]
 
-    # Graph-only QCI-GraphRAG strictly beats Cosine-RAG, DistMult, and PPR on MRR, Hits@1/3/10, and DirAcc
+    # Graph-only QCI-GraphRAG and QCI-Bundle-MLGRU strictly beat Cosine-RAG, DistMult, and PPR
     for base in (cos, dm, ppr):
         assert qci_g.mrr_filtered > base.mrr_filtered
         assert qci_g.hits_at_1 > base.hits_at_1
         assert qci_g.hits_at_3 > base.hits_at_3
         assert qci_g.hits_at_10 > base.hits_at_10
         assert qci_g.directionality_flip_acc > base.directionality_flip_acc
+        assert mlg_g.mrr_filtered > base.mrr_filtered
+        assert mlg_g.hits_at_10 > base.hits_at_10
+        assert mlg_g.directionality_flip_acc > base.directionality_flip_acc
 
     # Bundle improves aggregate and top-k ranking; Hits@1 may vary by a couple
     # of triples across BLAS/LAPACK implementations because its cutoff is discrete.
@@ -123,4 +129,13 @@ def test_dream4_causalbench_beeline_and_beeline_kgc_qci_graphrag():
     assert qci_e.mrr_filtered > 0.40
     assert bnd_e.hits_at_10 > 0.67
     assert bnd_e.mrr_low_degree > 0.43
+    assert mlg_e.mrr_filtered > 0.40
+    assert mlg_e.mrr_low_degree > 0.43
+
+    # Verify MlgruTautologicalBundleKgcRanker incidence, chordal bound, and ternary sparsity
+    mbr = MlgruTautologicalBundleKgcRanker(embed_dim=8, fiber_rank=2, sigma=1.0)
+    _ = mbr.score_matrix(adj_small)
+    assert mbr.last_max_incidence_err < 1e-12
+    assert 0.0 <= mbr.last_max_chordal_sq <= 2.0 + 1e-9
+    assert 0.0 < mbr.last_ternary_sparsity < 1.0
     assert qci_e.directionality_flip_acc > 0.90

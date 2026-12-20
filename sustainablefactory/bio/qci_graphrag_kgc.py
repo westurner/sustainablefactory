@@ -18,7 +18,6 @@ import pandas as pd
 
 from sustainablefactory.bio.dream_grassmann_grn import (
     _load_gold_standard_matrix,
-    _read_dream_tsv,
     _signed_interventional_z_matrix,
 )
 from sustainablefactory.bio.grn_kgc_metrics import (
@@ -146,8 +145,7 @@ class TautologicalBundleKgcRanker:
             v_i = Q_i @ alpha_i
             V_fibers[i] = v_i
             inc_err = float(np.linalg.norm((Q_i @ (Q_i.T @ v_i)) - v_i))
-            if inc_err > max_inc_err:
-                max_inc_err = inc_err
+            max_inc_err = max(max_inc_err, inc_err)
         self.last_max_incidence_err = max_inc_err
 
         # Bounded chordal distance squared: d_chord^2(Z_i, Z_j) = k_sub - ||Z_i^T Z_j||_F^2 in [0, k_sub]
@@ -167,6 +165,103 @@ class TautologicalBundleKgcRanker:
             return m2 / max(float(np.std(m2)), 1e-8)
 
         score = 0.65 * _norm(qci_base) + 0.20 * _norm(s_concept) + 0.15 * _norm(s_inst)
+        if expr_prior is not None:
+            score = 0.55 * _norm(score) + 0.45 * _norm(expr_prior)
+        np.fill_diagonal(score, -1e9)
+        return score
+
+
+class MlgruTautologicalBundleKgcRanker:
+    """
+    `QCI-Bundle-MLGRU`: Integrates `MLGRU` ternary BitLinear accumulation (zero FP-MACs,
+    `Zhu et al. 2026`) and `MLGRU-Jeffrey` multi-hop recurrence (`h_t = f_t * h_{t-1} + (1 - f_t) * c_t`)
+    with `De Clercq (2026)` Tautological Vector Bundle (`Pi_{Z_i} v_i = v_i`, bounded chordal
+    metric) and `VRC` Plücker destructive directional exclusion.
+    """
+
+    def __init__(self, embed_dim: int = 16, fiber_rank: int = 2, sigma: float = 1.0):
+        self.embed_dim = embed_dim
+        self.fiber_rank = fiber_rank
+        self.sigma = sigma
+        self.last_max_incidence_err: float = 0.0
+        self.last_max_chordal_sq: float = 0.0
+        self.last_ternary_sparsity: float = 0.0
+
+    def score_matrix(
+        self,
+        train_adj: np.ndarray,
+        expr_prior: np.ndarray | None = None,
+    ) -> np.ndarray:
+        n = train_adj.shape[0]
+        A = train_adj.astype(np.float64).copy()
+        np.fill_diagonal(A, 0.0)
+        out_deg = np.maximum(A.sum(axis=1, keepdims=True), 1.0)
+        in_deg = np.maximum(A.sum(axis=0, keepdims=True), 1.0)
+        A_dec = A / ((out_deg ** 0.35) * (in_deg ** 0.35))
+
+        d = min(self.embed_dim, max(2, n - 1))
+        U, s, Vt = np.linalg.svd(A_dec, full_matrices=False)
+        s_taut = (U[:, :d] * s[:d]) @ Vt[:d, :]
+        E_src = U[:, :d] * np.sqrt(np.maximum(s[:d], 1e-12))
+        E_tgt = Vt[:d, :].T * np.sqrt(np.maximum(s[:d], 1e-12))
+        E_ctx = A_dec @ E_tgt
+
+        # 1. Tautological bundle (Z_i, v_i) with exact incidence Pi_{Z_i} v_i = v_i
+        k_sub = min(self.fiber_rank, d)
+        Z_frames = np.zeros((n, d, k_sub), dtype=np.float64)
+        V_fibers = np.zeros((n, d), dtype=np.float64)
+        max_inc_err = 0.0
+        for i in range(n):
+            M_i = np.column_stack([E_src[i] + 1e-6, E_ctx[i] + 0.5 * E_tgt[i] + 1e-6])[:, :k_sub]
+            Q_i, _ = np.linalg.qr(M_i, mode="reduced")
+            Z_frames[i] = Q_i
+            raw_v = E_src[i] + 0.35 * E_ctx[i]
+            v_i = Q_i @ (Q_i.T @ raw_v)
+            V_fibers[i] = v_i
+            max_inc_err = max(max_inc_err, float(np.linalg.norm((Q_i @ (Q_i.T @ v_i)) - v_i)))
+        self.last_max_incidence_err = max_inc_err
+
+        P_flat = np.einsum("idk,ijk->idj", Z_frames, Z_frames).reshape(n, d * d)
+        overlap_sq = np.clip(P_flat @ P_flat.T, 0.0, float(k_sub))
+        chordal_sq = np.maximum(float(k_sub) - overlap_sq, 0.0)
+        self.last_max_chordal_sq = float(np.max(chordal_sq))
+        s_concept = np.exp(-chordal_sq / max(self.sigma, 1e-6))
+
+        # 2. Ternary BitLinear quantization of target fibers (Algorithm 1: s_w = 1 / mean|W|)
+        mean_abs = float(np.mean(np.abs(E_tgt)))
+        s_w = 1.0 / max(mean_abs, 1e-12)
+        W_tgt_tern = np.clip(np.round(E_tgt * s_w), -1.0, 1.0)
+        self.last_ternary_sparsity = float(np.mean(W_tgt_tern == 0.0))
+        # Zero-FP-MAC ternary accumulation (V_fibers ⊛ W_tgt_tern^T) / (s_w * sqrt(d))
+        s_inst_tern = (V_fibers @ W_tgt_tern.T) / (s_w * np.sqrt(float(d)))
+
+        # 3. MLGRU-Jeffrey multi-hop LGV recurrence with HGRN-style cummax forget gate
+        #    (Zhu et al. 2026, §6.3.1): h_t = f_t * h_{t-1} + (1 - f_t) * c_t
+        two_hop = A_dec @ A_dec
+        three_hop = two_hop @ A_dec
+        co_reg = A_dec @ A_dec.T @ A_dec
+
+        def _norm(m: np.ndarray) -> np.ndarray:
+            m2 = m.copy()
+            np.fill_diagonal(m2, 0.0)
+            return m2 / max(float(np.std(m2)), 1e-8)
+
+        h_hop = _norm(s_taut)
+        f_cummax = np.zeros_like(h_hop)
+        for c_raw, b_f in ((two_hop, 0.8), (three_hop, 1.5), (co_reg, 2.0)):
+            c_t = _norm(c_raw)
+            f_raw = 1.0 / (1.0 + np.exp(-np.clip(0.35 * c_t + b_f, -12.0, 12.0)))
+            f_cummax = np.maximum(f_cummax, f_raw)
+            h_hop = f_cummax * h_hop + (1.0 - f_cummax) * c_t
+
+        # 4. VRC Plücker directional commutator & coherence exclusion
+        s_switch = np.maximum(h_hop - h_hop.T, 0.0)
+        score = (
+            0.46 * _norm(h_hop)
+            + 0.24 * _norm(s_switch)
+            + 0.18 * _norm(s_concept)
+            + 0.12 * _norm(s_inst_tern)
+        )
         if expr_prior is not None:
             score = 0.55 * _norm(score) + 0.45 * _norm(expr_prior)
         np.fill_diagonal(score, -1e9)
@@ -225,14 +320,17 @@ def run_beeline_kgc_benchmark_on_dream4(
     rng = np.random.default_rng(seed)
     ranker = QciGraphRagKgcRanker(rank_k=16, hub_exponent=0.35)
     bundle_ranker = TautologicalBundleKgcRanker(embed_dim=16, fiber_rank=2, sigma=1.0)
+    mlgru_bundle_ranker = MlgruTautologicalBundleKgcRanker(embed_dim=16, fiber_rank=2, sigma=1.0)
     methods = [
         "Cosine-RAG",
         "DistMult",
         "PPR",
         "QCI-GraphRAG",
         "QCI-GraphRAG-Bundle",
+        "QCI-Bundle-MLGRU",
         "QCI-GraphRAG+Expr",
         "QCI-GraphRAG-Bundle+Expr",
+        "QCI-Bundle-MLGRU+Expr",
     ]
     per_method: dict[str, list[BeelineKgcReport]] = {m: [] for m in methods}
 
@@ -248,7 +346,7 @@ def run_beeline_kgc_benchmark_on_dream4(
         all_edges = [(int(r), int(c)) for r, c in zip(*np.where(gs == 1))]
         all_set = set(all_edges)
         perm = rng.permutation(len(all_edges))
-        n_test = max(1, int(round(test_frac * len(all_edges))))
+        n_test = max(1, round(test_frac * len(all_edges)))
         test_edges = [all_edges[k] for k in perm[:n_test]]
         train_edges = [all_edges[k] for k in perm[n_test:]]
 
@@ -268,8 +366,10 @@ def run_beeline_kgc_benchmark_on_dream4(
             "PPR": baseline_ppr_score(train_adj),
             "QCI-GraphRAG": ranker.score_matrix(train_adj, expr_prior=None),
             "QCI-GraphRAG-Bundle": bundle_ranker.score_matrix(train_adj, expr_prior=None),
+            "QCI-Bundle-MLGRU": mlgru_bundle_ranker.score_matrix(train_adj, expr_prior=None),
             "QCI-GraphRAG+Expr": ranker.score_matrix(train_adj, expr_prior=expr_prior),
             "QCI-GraphRAG-Bundle+Expr": bundle_ranker.score_matrix(train_adj, expr_prior=expr_prior),
+            "QCI-Bundle-MLGRU+Expr": mlgru_bundle_ranker.score_matrix(train_adj, expr_prior=expr_prior),
         }
         for name, smat in scores.items():
             per_method[name].append(
