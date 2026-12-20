@@ -201,7 +201,69 @@ To validate `QCI-NCM-MLGRU` end-to-end across language, reasoning, knowledge gra
 
 ---
 
-## 9. Epistemic Boundaries & Scholarly References
+## 9. Reproducible Validation Commands
+
+All formal theorems, numerical check figures, PyO3 kernels, `CausalBench`/`BEELINE-KGC` metrics, and Markdown hygiene invariants reported in this paper can be reproduced from the repository root (`/workspaces/sustainablefactory`) using the commands below:
+
+### 9.1 Lean 4 Formal Verification (`Signals.QuantumCausalInference`, `Signals.Pending`, & Tests)
+
+```bash
+# Full Signals + Pending + Lean test build (3,893 jobs)
+cd src/signals && lake build Signals SignalsPending SignalsTests SignalsPendingTests
+
+# Targeted rebuild of the owning module
+cd src/signals && lake build Signals.QuantumCausalInference
+```
+
+### 9.2 Rust Unit Tests & PyO3 (`maturin`) Extension Build
+
+```bash
+# Run Rust unit tests for MLGRU-QCI-NCM
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml \
+  --lib quantum_causal_inference::tests::mlgru_qci_ncm
+
+# Build and install the release PyO3 extension module into the active Python venv
+cd src/signals/numerical_adapter && \
+  TMPDIR=/workspaces/sustainablefactory/.tmp \
+  maturin develop --release --features extension-module
+```
+
+### 9.3 Python + SymPy + 45-Digit `mpmath` + Parametrized `pytest` Suite
+
+```bash
+# Run the 16-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite
+pytest -v tests/test_mlgru_qci_ncm_sympy_pyo3.py
+```
+
+### 9.4 `CausalBench`, `BEELINE`, `STREAMLINE`, & `BEELINE-KGC` (`DREAM4`) Suite
+
+```bash
+# Fast analytical CausalBench / BEELINE / STREAMLINE / BEELINE-KGC checks
+pytest -v tests/test_trajectories_graphrag_kgc_metrics.py -k "not dream4"
+
+# Full DREAM4 CausalBench + BEELINE + Bundle-QCI-GraphRAG BEELINE-KGC validation
+pytest -v tests/test_trajectories_graphrag_kgc_metrics.py
+```
+
+### 9.5 Markdown Math/Table Hygiene & Documentation Build
+
+```bash
+# Audit table math pipes and display-math spacing (0 findings expected)
+python3 tools/fix_markdown_table_math_pipes.py \
+  --root docs --file docs/grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper.md \
+  --report .tmp/mlgru-table-math-pipes.json
+python3 tools/fix_markdown_display_math_spacing.py \
+  --root docs --file docs/grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper.md \
+  --report .tmp/mlgru-display-math-spacing.json
+
+# Whitespace / conflict-marker hygiene and Sphinx HTML build
+git diff --check
+make -C docs html > .tmp/docs-html.log 2>&1 && tail -n 20 .tmp/docs-html.log
+```
+
+---
+
+## 10. Epistemic Boundaries & Scholarly References
 
 All empirical neuromorphic-`NCM` energy/throughput numbers, ternary-`NCM` convergence without activation-outlier collapse, empirical `GraphRAG`/`KGC` benchmark accuracy, and physical `LHAT`/Loihi 2 hybrid hardware calibrations remain explicitly isolated behind `Signals.Pending.MlgruQciNcmPendingBoundary` (`not_allGatesClosed_of_any_refuted`), ensuring mathematical consistency is never conflated with unmeasured hardware claims.
 
