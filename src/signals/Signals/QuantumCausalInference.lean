@@ -3567,8 +3567,8 @@ Simultaneously establishes:
    - 13B BitBLAS latency speedup (`3183 -> 695 ms`): `3183 / 695 > 4.5`,
    - Loihi 2 1-chip vs. Qwen2-500M: throughput `71.3 / 13.4 > 5` ($5.32\times$), energy `791 / 59 > 13` ($13.41\times$),
    - 4-level `MLGRU-NCM` vs. 128-step `DLM` op ratio on `(16, 32, 64, 128)` at $d = 64$: `32768 / 15 > 2184` ($2{,}184.53\times$). -/
-@[blueprint "thm:signals-mlgru-qci-ncm-jeffrey-graphrag-kgc"
-  (title := "MLGRU-QCI-NCM, Quantum Jeffrey Kinematics, Semantic GraphRAG, Tautological-Bundle KGC, and Literature Check Figures")
+@[blueprint "thm:signals-qci-ncm-mlgru-jeffrey-graphrag-kgc"
+  (title := "QCI-NCM-MLGRU, Quantum Jeffrey Kinematics, Semantic GraphRAG, Tautological-Bundle KGC, and Literature Check Figures")
   (statement := /-- Establishes the MLGRU--Jeffrey convex kinematic isomorphism, ternary BitLinear
     zero-FP-MAC laws, Tautological-Bundle KGC RoPE/chordal/VRC invariants, and Zhu et al. (2026)
     neuromorphic hardware and complexity check figures. -/)

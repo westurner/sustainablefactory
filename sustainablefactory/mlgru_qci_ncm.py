@@ -2,7 +2,7 @@
 Tri-language verification module (SymPy + 45-digit mpmath + Rust/PyO3 `signals_numerical_adapter`)
 for `Signals.QuantumCausalInference` Section 17 (`MLGRU` + `QCI-NCM` + Quantum Jeffrey Kinematics +
 Semantic GraphRAG + Tautological-Bundle KGC), `Signals.Pending.MlgruQciNcmPendingBoundary`, and
-`docs/grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper.md`.
+`docs/grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md`.
 """
 
 from __future__ import annotations
@@ -132,7 +132,7 @@ def benchmark_mlgru_hosting_and_causalbench(
     t_dlm_steps: int = 128,
 ) -> dict[str, Any]:
     """Validate pretrained weight ternary conversion, multi-architecture benchmark ledger,
-    and MLGRU-QCI-NCM Tautological-Bundle KGC on `BEELINE-KGC` metrics."""
+    and QCI-NCM-MLGRU Tautological-Bundle KGC on `BEELINE-KGC` metrics."""
     import numpy as np
     from sustainablefactory.bio.grn_kgc_metrics import (
         compute_beeline_kgc_metrics,
@@ -145,7 +145,7 @@ def benchmark_mlgru_hosting_and_causalbench(
     )
 
     # Construct a 5-node causal graph (true edges: 0->1, 1->2, 3->4) and score via
-    # MLGRU-QCI-NCM Tautological-Bundle KGC with VRC exclusion on reversed/impossible edges.
+    # QCI-NCM-MLGRU Tautological-Bundle KGC with VRC exclusion on reversed/impossible edges.
     true_edges = [(0, 1), (1, 2), (3, 4)]
     all_true = set(true_edges)
     score_mat = np.full((5, 5), 0.05, dtype=np.float64)

@@ -3,7 +3,7 @@ title: "MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Nex
 description: "An arXiv-ready MyST Markdown synthesis reviewing Zhu et al. (2026, Nature Computational Science, 10.1038/s43588-026-01089-4) MatMul-free Linear Gated Recurrent Units (MLGRU) and integrating them with Kumbong et al. (2026, arXiv:2610.14162) Next-Concept Modeling (NCM), Quantum Causal Inference (QCI-NCM), Quantum Jeffrey's Probability Kinematics, Quantum Causal Semantic GraphRAG, and De Clercq (2026) Tautological-Bundle Knowledge Graph Completion (KGC) in Lean 4, Rust/PyO3, and SymPy/mpmath."
 ---
 
-(grassmannian-mlgru-qci-ncm-jeffrey-graphrag-kgc-paper)=
+(grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper)=
 # MatMul-Free Linear Gated Recurrent Units (`MLGRU`) Meet Quantum Causal Next-Concept Modeling (`QCI-NCM`): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion
 
 - **Authors:** Wes Turner
@@ -28,7 +28,7 @@ Dense Transformer and Diffusion Language Models (`DLMs`) suffer from both floati
 In this paper, we synthesize `MLGRU` with `QCI-NCM`, **Quantum Jeffrey's Probability Kinematics**, **Quantum Causal Semantic GraphRAG**, and **Tautological-Bundle Knowledge Graph Completion (`KGC`)** (`De Clercq 2026`), formally verified across **Lean 4** (`Signals.QuantumCausalInference` Section 17), **Rust/PyO3** (`signals_numerical_adapter`), and **SymPy + 45-digit `mpmath` + parametrized `pytest`**:
 
 1. **MLGRU as a Ternary-Gated Quantum Jeffrey Kinematic Engine**: We prove that the `MLGRU` diagonal linear recurrence $h_t = f_t \odot h_{t-1} + (1 - f_t) \odot c_t$ is mathematically isomorphic to Jeffrey's convex probability kinematics with prior-retention gate $f_t = \sigma(x_t \circledast W_f + b_f) \in (0, 1)$ and learning rate $\lambda_t = 1 - f_t$, preserving $[a, b]$ bounds and exact innovation residuals $h_t - h_{t-1} = (1 - f_t)(c_t - h_{t-1})$. Lifting to $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / pole-free Homogeneous `VRC` Plücker interference yields `mlgruQuantumJeffreyPluckerUpdate`.
-2. **Synergistic `MLGRU-QCI-NCM` Resolution**: Replacing intra-block attention $\sum_{k=1}^4 \ell_k^2 d_{\mathrm{head}}$ on the 4-level dyadic ladder $(16, 32, 64, 128)$ at $d = 64$ with linear `MLGRU` ternary accumulation $(\sum_{k=1}^4 \ell_k) \cdot 4 d_{\mathrm{model}}$ yields an exact **$2{,}184.53\times$ (`32768 / 15`) operation-count reduction** ($> 3{,}360.8\times$ active non-zero ops at $35\%$ sparsity) with **zero floating-point multiplications**, while `NCM`'s coarse levels ($\ell_1 \ll L$) seed global retrieval state for `MLGRU` and `VRC` Plücker destructive resonance ($x_X = -1$) enforces intra-level constraints without unstable ternary-$QK^\top$ attention.
+2. **Synergistic `QCI-NCM-MLGRU` Resolution**: Replacing intra-block attention $\sum_{k=1}^4 \ell_k^2 d_{\mathrm{head}}$ on the 4-level dyadic ladder $(16, 32, 64, 128)$ at $d = 64$ with linear `MLGRU` ternary accumulation $(\sum_{k=1}^4 \ell_k) \cdot 4 d_{\mathrm{model}}$ yields an exact **$2{,}184.53\times$ (`32768 / 15`) operation-count reduction** ($> 3{,}360.8\times$ active non-zero ops at $35\%$ sparsity) with **zero floating-point multiplications**, while `NCM`'s coarse levels ($\ell_1 \ll L$) seed global retrieval state for `MLGRU` and `VRC` Plücker destructive resonance ($x_X = -1$) enforces intra-level constraints without unstable ternary-$QK^\top$ attention.
 3. **Quantum Causal Semantic GraphRAG & Tautological-Bundle `KGC`**: We couple ternary-gated `MLGRU-Jeffrey` multi-hop evidence pooling with `De Clercq (2026)` Grassmann chordal proximity, norm-preserving RoPE fiber rotation, and destructive `VRC` schema-triple exclusion (`mlgruQciNcmCoherentKgcScore`), keeping all unmeasured neuromorphic-NCM and empirical GraphRAG/KGC claims isolated behind `Signals.Pending.MlgruQciNcmPendingBoundary`.
 
 ---
@@ -156,9 +156,9 @@ In `Signals.QuantumCausalInference` Section 17 (`mlgru_qci_ncm_jeffrey_graphrag_
 
 ---
 
-## 6. Benchmarking `MLGRU-QCI-NCM` Against Alternatives
+## 6. Benchmarking `QCI-NCM-MLGRU` Against Alternatives
 
-To evaluate `MLGRU-QCI-NCM` fairly against existing language-modeling and graph-reasoning paradigms, we compare five architectures across **Function Evaluations (`NFE`)**, **asymptotic attention / token-mixing operations**, **floating-point MACs**, **weight memory**, and **neuromorphic / edge energy**:
+To evaluate `QCI-NCM-MLGRU` fairly against existing language-modeling and graph-reasoning paradigms, we compare five architectures across **Function Evaluations (`NFE`)**, **asymptotic attention / token-mixing operations**, **floating-point MACs**, **weight memory**, and **neuromorphic / edge energy**:
 
 | Architecture | Sequential `NFE` ($L=1024$) | Token-Mixer Ops / Seq | FP-MACs in Mixer | Weight Bits | Target Hardware Fit |
 | --- | --- | --- | --- | --- | --- |
@@ -166,15 +166,15 @@ To evaluate `MLGRU-QCI-NCM` fairly against existing language-modeling and graph-
 | `DLM` (`MDLM`/`DUO`) | $T = 128\text{--}1024$ | $T L^2 d$ | $T L^2 d$ | $16$ (`BF16`) | High-NFE GPU |
 | `NCM` (`arXiv:2610.14162`) | $K = 8\text{--}32$ | $(\sum_{k=1}^K \ell_k^2) d$ | $(\sum_{k=1}^K \ell_k^2) d$ | $16$ (`BF16`) | Parallel GPU |
 | `MLGRU` (`s43588-026-01089-4`) | $L = 1024$ | $L \cdot 4d$ (ternary) | $0$ | $\log_2 3 \approx 1.585$ | Loihi 2 / `BitBLAS` |
-| **`MLGRU-QCI-NCM`** (this work) | **$K = 8\text{--}32$** | **$(\sum_{k=1}^K \ell_k) \cdot 4d$ (ternary)** | **$0$** | **$1.585$ + Bragg** | **Loihi 2 + Pressed-`LHAT`** |
+| **`QCI-NCM-MLGRU`** (this work) | **$K = 8\text{--}32$** | **$(\sum_{k=1}^K \ell_k) \cdot 4d$ (ternary)** | **$0$** | **$1.585$ + Bragg** | **Loihi 2 + Pressed-`LHAT`** |
 
-On the verified 4-level dyadic ladder $(16, 32, 64, 128)$ at $T = 128, L = 128, d = 64$ (`py_mlgru_quantize_and_benchmark_alternatives`), `MLGRU-QCI-NCM` achieves a **$2{,}184.53\times$ (`32768 / 15`)** operation-count reduction over 128-step `DLM` attention ($3{,}360.82\times$ in active non-zero operations at $35\%$ ternary sparsity) with **zero FP-MACs**. Across $L \in \{128, 512, 1024\}$ with $K \in \{4, 6, 8\}$ dyadic levels, `MLGRU-QCI-NCM` keeps `NFE = K << L` while eliminating quadratic intra-block attention.
+On the verified 4-level dyadic ladder $(16, 32, 64, 128)$ at $T = 128, L = 128, d = 64$ (`py_mlgru_quantize_and_benchmark_alternatives`), `QCI-NCM-MLGRU` achieves a **$2{,}184.53\times$ (`32768 / 15`)** operation-count reduction over 128-step `DLM` attention ($3{,}360.82\times$ in active non-zero operations at $35\%$ ternary sparsity) with **zero FP-MACs**. Across $L \in \{128, 512, 1024\}$ with $K \in \{4, 6, 8\}$ dyadic levels, `QCI-NCM-MLGRU` keeps `NFE = K << L` while eliminating quadratic intra-block attention.
 
 ---
 
-## 7. Hosting Existing Pretrained Models on `MLGRU-QCI-NCM` & Neuromorphic / Pressed-`LHAT` Hardware
+## 7. Hosting Existing Pretrained Models on `QCI-NCM-MLGRU` & Neuromorphic / Pressed-`LHAT` Hardware
 
-Existing pretrained dense Transformers (e.g., `Llama`, `Qwen`, `Mistral`) can be hosted on `MLGRU-QCI-NCM` without training from scratch via a **4-stage conversion pipeline**:
+Existing pretrained dense Transformers (e.g., `Llama`, `Qwen`, `Mistral`) can be hosted on `QCI-NCM-MLGRU` without training from scratch via a **4-stage conversion pipeline**:
 
 1. **Stage 1 — Multiscale Residual `VQ-VAE` Latent Distillation**: Freeze the pretrained teacher's token embeddings / hidden states $z = E_{\mathrm{teacher}}(x)$ and train the $K$-level multiscale residual `VQ-VAE` ($\ell_1 < \cdots < \ell_K = L$) with nested dropout (`arXiv:2610.14162`, §3.2) to reconstruct teacher logits $p_\psi(x \mid \hat{z}^{(k)})$.
 2. **Stage 2 — `BitNet b1.58` / `MLGRU` Ternary Weight Quantization (`mlgru_bitlinear_weight_quantize`)**: Convert dense FP16/BF16 projection matrices $W$ into ternary weights $\tilde{W} \in \{-1, 0, +1\}$ using per-tensor scale $s_w = 1 / \mathrm{mean}|W|$ and `round_clamp(s_w * W, [-1, 1])` (`Zhu et al. 2026`, Algorithm 1), preceded by fused `RMSNorm` + 8-bit activation quantization (`mlgru_rmsnorm_bitlinear_quantize`, `s_x = 127 / max|X_norm|`). For Loihi 2 deployment, maintain **W8A16** precision (`39.8` vs. `40.3` FP16 zero-shot average at $370\text{M}$, avoiding the `35.4` W8A8 drop).
@@ -185,7 +185,7 @@ Existing pretrained dense Transformers (e.g., `Llama`, `Qwen`, `Mistral`) can be
 
 ## 8. Training & Industry-Standard Benchmark Validation (Including Repository `CausalBench` & `BEELINE-KGC`)
 
-To validate `MLGRU-QCI-NCM` end-to-end across language, reasoning, knowledge graphs, and causal inference, we pair standard NLP/reasoning suites with our repository's existing **`CausalBench`**, **`BEELINE`**, **`STREAMLINE`**, and **`BEELINE-KGC`** validation framework ([`sustainablefactory/bio/grn_kgc_metrics.py`](../sustainablefactory/bio/grn_kgc_metrics.py), [`sustainablefactory/bio/qci_graphrag_kgc.py`](../sustainablefactory/bio/qci_graphrag_kgc.py), [`tests/test_trajectories_graphrag_kgc_metrics.py`](../tests/test_trajectories_graphrag_kgc_metrics.py)):
+To validate `QCI-NCM-MLGRU` end-to-end across language, reasoning, knowledge graphs, and causal inference, we pair standard NLP/reasoning suites with our repository's existing **`CausalBench`**, **`BEELINE`**, **`STREAMLINE`**, and **`BEELINE-KGC`** validation framework ([`sustainablefactory/bio/grn_kgc_metrics.py`](../sustainablefactory/bio/grn_kgc_metrics.py), [`sustainablefactory/bio/qci_graphrag_kgc.py`](../sustainablefactory/bio/qci_graphrag_kgc.py), [`tests/test_trajectories_graphrag_kgc_metrics.py`](../tests/test_trajectories_graphrag_kgc_metrics.py)):
 
 1. **Language Modeling & Conditional Generation (`arXiv:2610.14162`)**:
    - **Perplexity & Speed**: `LM1B` ($21\times$ faster than DLM, $4.94\times$ fewer training tokens: $13.36\text{B}$ vs. $66\text{B}$), `OpenWebText` ($10\times$ faster, $32\times$ fewer NFE: $32$ vs. $1024$).

@@ -13457,7 +13457,7 @@ structure MlgruQciNcmPendingBoundary where
   /-- Physical `LHAT` + Loihi 2 / `N-LIG`/`B-LIG` OAM steering hardware calibration verified. -/
   lhatNeuromorphicHybridCalibrated : Prop
 
-/-- Predicate asserting all four `MLGRU-QCI-NCM` empirical/hardware gates are closed. -/
+/-- Predicate asserting all four `QCI-NCM-MLGRU` empirical/hardware gates are closed. -/
 @[blueprint "def:pending-mlgruqcincmpendingboundary-allgatesclosed" (title := "pending: MlgruQciNcmPendingBoundary.allGatesClosed")]
 def MlgruQciNcmPendingBoundary.allGatesClosed
     (b : MlgruQciNcmPendingBoundary) : Prop :=
@@ -13467,7 +13467,7 @@ def MlgruQciNcmPendingBoundary.allGatesClosed
     b.lhatNeuromorphicHybridCalibrated
 
 /-- Falsifiability of `MlgruQciNcmPendingBoundary`: refuting any single gate rules out `allGatesClosed`. -/
-@[blueprint "thm:pending-mlgru-qci-ncm-falsifiable"
+@[blueprint "thm:pending-qci-ncm-mlgru-falsifiable"
   (title := "Falsifiability of MlgruQciNcmPendingBoundary")
   (statement := /-- Refuting any single gate of \texttt{MlgruQciNcmPendingBoundary} rules out closure. -/)]
 theorem MlgruQciNcmPendingBoundary.not_allGatesClosed_of_any_refuted

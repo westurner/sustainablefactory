@@ -3971,7 +3971,7 @@ pub struct MlgruNcmAlternativeBenchmark {
 }
 
 /// Computes head-to-head NFE and operation-count benchmarks across `AR`, `DLM`, `NCM`,
-/// `MLGRU`, and `MLGRU-QCI-NCM` for sequence length `l_seq`, `k_levels` dyadic NCM levels,
+/// `MLGRU`, and `QCI-NCM-MLGRU` for sequence length `l_seq`, `k_levels` dyadic NCM levels,
 /// hidden dimension `d_model`, and `t_dlm_steps` diffusion steps.
 pub fn benchmark_mlgru_qci_ncm_vs_alternatives(
     l_seq: usize,
