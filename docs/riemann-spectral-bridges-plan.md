@@ -322,3 +322,14 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **58** | `AutomorphicGLNWeil.lean` | Low-order (`n = 1, 2`) Li identities, unconditional strip positivity, triangle bounds & off-line divergence: `gln_li_summand_one`, `gln_li_summand_one_re`, `gln_li_summand_one_re_pos_of_re_pos`, `gln_li_sum_one_pos_of_strip`, `gln_li_pair_one_re_eq`, `gln_li_pair_one_re_pos_of_strip`, `gln_li_summand_one_on_critical_line`, `gln_li_summand_two`, `abs_gln_li_summand_re_le`, `abs_gln_li_sum_le`, `abs_gln_li_sum_le_two_mul_weight_sum_of_witness`, `gln_quartet_offline_tendsto_atTop` |
 | **59** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 56–58; verify full `make signals_build`, `git diff --check`, and Markdown math/table audits |
 
+### 8.5 Cycles 60–65 Progress Log (Unconditional Baby Steps)
+
+| Cycle | Module | Delivered Definitions & Zero-`sorry` Theorems |
+| :--- | :--- | :--- |
+| **60** | `ConnesProlateOperator.lean` | Two-sided basis Rayleigh diagonal sandwiches (even & odd): `prolateInfOp_basis_diag_bounds`, `prolateOddInfOp_basis_diag_bounds` |
+| **61** | `ConnesProlateOperator.lean` | Full-parity basis Rayleigh expectations & two-sided sandwiches: `prolateFullOp_even_basis_inner_eq_diag`, `prolateFullOp_odd_basis_inner_eq_diag`, `prolateFullOp_even_basis_diag_bounds`, `prolateFullOp_odd_basis_diag_bounds` |
+| **62** | `AdelicRenormalization.lean` | Finite-cutoff `det₁`/`det₂`/`det₃` conjugation equivariance & modulus invariance: `finset_det1_conj`, `finset_det2_conj`, `finset_det3_conj`, `norm_finset_det3_conj` |
+| **63** | `AdelicRenormalization.lean` | Real-axis `det₃` reality & Euler-product log-modulus shell laws: `finset_det3_im_eq_zero_of_real`, `log_norm_finset_euler_union_disjoint`, `log_norm_finset_euler_sdiff_eq_sub`, `abs_log_norm_finset_euler_sdiff_sub_det3_le` |
+| **64** | `AutomorphicGLNWeil.lean` | `n = 2` real part, unconditional `n = 1` quartet positivity & weight monotonicity: `gln_li_summand_two_re`, `gln_quadruple_li_summand_one_eq`, `gln_quadruple_li_summand_one_pos_of_strip`, `gln_li_sum_one_mono_weights_of_strip` |
+| **65** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 60–64; verify full `make signals_build`, `git diff --check`, and Markdown math/table audits |
+
