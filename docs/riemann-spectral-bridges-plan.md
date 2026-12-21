@@ -280,4 +280,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **26** | `AdelicRenormalization.lean` | Finite-cutoff `det₂` nonvanishing & product modulus laws: `norm_finset_det3_eq_norm_det2_mul_exp`, `norm_finset_euler_prod_eq_norm_det2_mul_exp`, `finset_det2_ne_zero_of_re_pos` |
 | **27** | `AdelicRenormalization.lean` | Inverse `det₁`/`det₂`/`det₃` finite-cutoff identities: `finset_det1_eq_euler_prod`, `finset_det2_eq_det3_mul_neg_sq`, `finset_det1_eq_det3_mul_counterterm` |
 | **28** | `AutomorphicGLNWeil.lean` | Critical-line quartet collapse & off-line dichotomy: `gln_one_sub_eq_conj_of_re_eq_half`, `gln_quadruple_li_summand_eq_four_re_of_re_eq_half`, `gln_quartet_has_member_gt_one_of_re_ne_half` |
+| **29** | `AutomorphicGLNWeil.lean` | Zero-order vanishing & sharp `[0, 2]` / `[0, 4]` Li bounds: `gln_li_summand_zero_order`, `gln_li_summand_re_le_two_of_re_ge_half`, `gln_li_pair_re_bounds_of_re_ge_half` |
 

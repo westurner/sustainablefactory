@@ -299,4 +299,49 @@ theorem gln_quartet_has_member_gt_one_of_re_ne_half {ρ : ℂ}
     have h1_lt : ((1 : ℂ) - ρ).re < 1 / 2 := by simp; linarith
     exact gln_offline_cayley_norm_gt_one h1_ne0 h1_lt
 
+/-! ### Cycle 29: Zero-Order Vanishing & Sharp `[0, 2]` Li Summand Bounds -/
+
+/-- The zeroth Lagarias Li summand vanishes identically for every `ρ : ℂ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-zero-order" (title := "satograssmannian-automorphicglnweil: gln_li_summand_zero_order")]
+theorem gln_li_summand_zero_order (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 0) = 0 := by
+  simp
+
+/-- **Sharp Upper Bound on Li Summand (`Re(ρ) ≥ 1/2`):**
+For every `ρ ≠ 0` with `Re(ρ) ≥ 1/2` and every `n : ℕ`,
+`Re(1 - (1 - 1/ρ)ⁿ) ≤ 2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-re-le-two-of-re-ge-half" (title := "satograssmannian-automorphicglnweil: gln_li_summand_re_le_two_of_re_ge_half")]
+theorem gln_li_summand_re_le_two_of_re_ge_half {ρ : ℂ} (hne : ρ ≠ 0)
+    (hge : 1 / 2 ≤ ρ.re) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ≤ 2 := by
+  have hnorm : ‖(glnCayleyTransform ρ) ^ n‖ ≤ 1 :=
+    gln_cayley_pow_norm_le_one_of_re_ge_half hne hge n
+  have hre_ge : -1 ≤ ((glnCayleyTransform ρ) ^ n).re := by
+    have habs : |((glnCayleyTransform ρ) ^ n).re| ≤ ‖(glnCayleyTransform ρ) ^ n‖ :=
+      Complex.abs_re_le_norm _
+    linarith [abs_le.mp (habs.trans hnorm)]
+  simp only [Complex.sub_re, Complex.one_re]
+  linarith
+
+/-- **Sharp Two-Sided Bound for Every Conjugate Pair (`Re(ρ) ≥ 1/2`):**
+`0 ≤ Re((1 - w(ρ)ⁿ) + (1 - w(conj ρ)ⁿ)) ≤ 4`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-pair-re-bounds-of-re-ge-half" (title := "satograssmannian-automorphicglnweil: gln_li_pair_re_bounds_of_re_ge_half")]
+theorem gln_li_pair_re_bounds_of_re_ge_half {ρ : ℂ} (hne : ρ ≠ 0)
+    (hge : 1 / 2 ≤ ρ.re) (n : ℕ) :
+    0 ≤ (((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+          ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n)).re ∧
+    (((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+          ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n)).re ≤ 4 := by
+  rw [gln_conjugate_pair_li_summand_eq]
+  simp only [Complex.ofReal_re]
+  have hnorm : ‖(glnCayleyTransform ρ) ^ n‖ ≤ 1 :=
+    gln_cayley_pow_norm_le_one_of_re_ge_half hne hge n
+  have hhi : ((glnCayleyTransform ρ) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+  have hlo : -1 ≤ ((glnCayleyTransform ρ) ^ n).re := by
+    have habs : |((glnCayleyTransform ρ) ^ n).re| ≤ ‖(glnCayleyTransform ρ) ^ n‖ :=
+      Complex.abs_re_le_norm _
+    linarith [abs_le.mp (habs.trans hnorm)]
+  simp only [Complex.sub_re, Complex.one_re]
+  constructor <;> linarith
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
