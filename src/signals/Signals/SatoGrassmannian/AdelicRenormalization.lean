@@ -203,4 +203,37 @@ theorem finset_det3_eq_det2_mul_exp_sq (S : Finset ℕ) (s : ℂ) :
     rwa [hsq] at h
   rw [Finset.prod_congr rfl hterm, Finset.prod_mul_distrib, ← Complex.exp_sum]
 
+/-! ### Cycle 10: Critical-Line Modulus Ratio & Prime-Shell Multiplicativity -/
+
+/-- Exact modulus ratio between order-3 and order-2 Weierstrass–Carleman factors:
+`‖E₃(z)‖ = ‖E₂(z)‖ · exp(Re(z²) / 2)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse3-eq-norm-e2-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE3_eq_norm_E2_mul_exp")]
+theorem norm_weierstrassE3_eq_norm_E2_mul_exp (z : ℂ) :
+    ‖weierstrassE3 z‖ = ‖weierstrassE2 z‖ * Real.exp (((1 / 2 : ℂ) * z ^ 2).re) := by
+  rw [weierstrassE3_eq_weierstrassE2_mul_exp, norm_mul, Complex.norm_exp]
+
+/-- Exact modulus factorization of a disjoint prime-shell extension `S₁ ∪ S₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-euler-prod-union-disjoint" (title := "satograssmannian-adelicrenormalization: norm_finset_euler_prod_union_disjoint")]
+theorem norm_finset_euler_prod_union_disjoint
+    {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
+    ‖∏ p ∈ S₁ ∪ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+      ‖∏ p ∈ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ *
+        ‖∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ := by
+  rw [Finset.prod_union hDisj, norm_mul]
+
+/-- Exact nested-cutoff factorization `S₁ ⊆ S₂`: extending `S₁` to `S₂` multiplies
+both `det₃` and the counterterm exponential by the exact shell `S₂ \ S₁`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-euler-prod-subset-factor" (title := "satograssmannian-adelicrenormalization: finset_euler_prod_subset_factor")]
+theorem finset_euler_prod_subset_factor
+    {S₁ S₂ : Finset ℕ} (hSub : S₁ ⊆ S₂) (s : ℂ) :
+    (∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))) =
+      ((∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂ \ S₁, weierstrassE3 (-((p : ℂ) ^ (-s))))) *
+        (Complex.exp (-∑ p ∈ S₁, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) *
+          Complex.exp (-∑ p ∈ S₂ \ S₁, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2))) := by
+  have hunion : S₁ ∪ (S₂ \ S₁) = S₂ := Finset.union_sdiff_of_subset hSub
+  have h := finset_euler_prod_union_disjoint_det3_defect
+    (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right s
+  rwa [hunion] at h
+
 end Signals.SatoGrassmannian.AdelicRenormalization
