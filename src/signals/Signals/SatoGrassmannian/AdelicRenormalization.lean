@@ -506,4 +506,32 @@ theorem norm_finset_det_pos_of_re_pos (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ 
    norm_pos_iff.mpr (finset_det2_ne_zero_of_re_pos S hS hs),
    norm_pos_iff.mpr (finset_det3_ne_zero_of_re_pos S hS hs)⟩
 
+/-! ### Cycle 47: Exact Log-Modulus Counterterm Differences on `Re(s) > 0` -/
+
+/-- Exact real log-modulus shift from `det₁` to `det₂` on `Re(s) > 0`:
+`log ‖det₂(S, s)‖ - log ‖det₁(S, s)‖ = Re(∑_{p ∈ S} p^{-s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det2-sub-det1" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det2_sub_det1")]
+theorem log_norm_finset_det2_sub_det1 (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ =
+      (∑ p ∈ S, (p : ℂ) ^ (-s)).re := by
+  have hpos1 := (norm_finset_det_pos_of_re_pos S hS hs).1
+  rw [norm_finset_det2_eq_norm_det1_mul_exp,
+    Real.log_mul (ne_of_gt hpos1) (ne_of_gt (Real.exp_pos _)), Real.log_exp]
+  ring
+
+/-- Exact real log-modulus shift from `det₂` to `det₃` on `Re(s) > 0`:
+`log ‖det₃(S, s)‖ - log ‖det₂(S, s)‖ = Re(½ ∑_{p ∈ S} p^{-2s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det3-sub-det2" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det3_sub_det2")]
+theorem log_norm_finset_det3_sub_det2 (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ =
+      (∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2).re := by
+  have hpos2 := (norm_finset_det_pos_of_re_pos S hS hs).2.1
+  rw [norm_finset_det3_eq_norm_det2_mul_exp,
+    Real.log_mul (ne_of_gt hpos2) (ne_of_gt (Real.exp_pos _)), Real.log_exp]
+  ring
+
 end Signals.SatoGrassmannian.AdelicRenormalization
