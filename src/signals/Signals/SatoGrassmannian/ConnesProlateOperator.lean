@@ -4588,6 +4588,62 @@ theorem prolateOddOp_eigenvalue_real_and_pos (c : ℝ) {N : ℕ}
   have hnorm_pos : 0 < ‖vx‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
   nlinarith
 
+/-! ### Cycle 68: Sharp Lower Bound `2 ≤ λ` on Odd-Parity Finite-Section Eigenvalues -/
+
+/-- Every odd-parity finite-section quadratic form satisfies `2 ∑_{k < N} x_k² ≤ Q_{c,odd}^(N)(x)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddquadform-ge-two-mul-sum-sq" (title := "satograssmannian-connesprolateoperator: prolateOddQuadForm_ge_two_mul_sum_sq")]
+theorem prolateOddQuadForm_ge_two_mul_sum_sq (c : ℝ) (N : ℕ) (x : ℕ → ℝ) (hxN : x N = 0) :
+    2 * ∑ k ∈ Finset.range N, (x k) ^ 2 ≤ prolateOddQuadForm c N x := by
+  rw [prolateOddQuadForm_eq_kinetic_add_gram c N x hxN]
+  have hkin : 2 * ∑ k ∈ Finset.range N, (x k) ^ 2 ≤
+      ∑ k ∈ Finset.range N, (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2) * (x k) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun k _ => ?_
+    have hcoef : (2 : ℝ) ≤ (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2) := by
+      have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+      nlinarith
+    exact mul_le_mul_of_nonneg_right hcoef (sq_nonneg (x k))
+  have hgram_nn : 0 ≤ c ^ 2 * ((legendreShiftCoeff 0 * x 0) ^ 2 +
+      ∑ j ∈ Finset.range N,
+        (legendreShiftCoeff (2 * j + 1) * x j +
+          legendreShiftCoeff (2 * j + 2) * x (j + 1)) ^ 2) := by
+    positivity
+  linarith
+
+/-- **Sharp Spectral Floor for `prolateOddOp c N`:**
+For every `c : ℝ` and every nonzero eigenvector `x` of `prolateOddOp c N`, `2 ≤ lam.re`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddop-eigenvalue-ge-two" (title := "satograssmannian-connesprolateoperator: prolateOddOp_eigenvalue_ge_two")]
+theorem prolateOddOp_eigenvalue_ge_two (c : ℝ) {N : ℕ}
+    {lam : ℂ} {x : (prolateOddOp c N).dom}
+    (hx : (x : EuclideanSpace ℂ (Fin N)) ≠ 0)
+    (heig : (prolateOddOp c N).op x = lam • (x : EuclideanSpace ℂ (Fin N))) :
+    2 ≤ lam.re := by
+  have him : lam.im = 0 := (prolateOddOp c N).eigenvalue_im_eq_zero hx heig
+  let vx : EuclideanSpace ℂ (Fin N) := x
+  let xr : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).re else 0
+  let xi : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).im else 0
+  have hq_r := prolateOddQuadForm_ge_two_mul_sum_sq c N xr (by simp [xr])
+  have hq_i := prolateOddQuadForm_ge_two_mul_sum_sq c N xi (by simp [xi])
+  have hsum_eq : (∑ k ∈ Finset.range N, (xr k) ^ 2) + (∑ k ∈ Finset.range N, (xi k) ^ 2) = ‖vx‖ ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq, ← Finset.sum_add_distrib]
+    refine Finset.sum_bij (fun k hk => (⟨k, Finset.mem_range.mp hk⟩ : Fin N)) ?_ ?_ ?_ ?_
+    · intro k _; exact Finset.mem_univ _
+    · intro k₁ _ k₂ _ hEq; exact congrArg Fin.val hEq
+    · intro j _; exact ⟨j.1, Finset.mem_range.mpr j.isLt, Fin.ext rfl⟩
+    · intro k hk
+      have hk_lt : k < N := Finset.mem_range.mp hk
+      simp only [xr, xi, hk_lt, ↓reduceDIte]
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+      ring
+  have hquad_eq := prolateOddOp_inner_re_eq_quadForm c N x
+  have hinner_lam : (⟪(prolateOddOp c N).op x, vx⟫_ℂ).re = lam.re * ‖vx‖ ^ 2 := by
+    rw [heig, inner_smul_left, inner_self_eq_norm_sq_to_K]
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, him, neg_zero, zero_mul, sub_zero]
+    have hnorm_re : ((‖vx‖ : ℂ) ^ 2).re = ‖vx‖ ^ 2 := by norm_cast
+    exact congrArg (lam.re * ·) hnorm_re
+  have hnorm_pos : 0 < ‖vx‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
+  nlinarith
+
 end InfiniteDimensionalProlate
 
 end
