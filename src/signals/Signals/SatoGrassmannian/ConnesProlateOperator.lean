@@ -3347,6 +3347,63 @@ theorem prolateOddInfOp_basis_diag_mono {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c�
   have hd : 0 ≤ legendreU2Diag (2 * m + 1) := (legendreU2Diag_pos (2 * m + 1)).le
   nlinarith
 
+/-! ### Cycle 31: Even-Parity Basis Complex-Shift Residual Norm Squared -/
+
+/-- **Exact Complex-Shift Weyl Residual Norm Squared for Every Even Mode `e_m`:**
+For any `c ∈ ℝ`, `m : ℕ`, and complex spectral parameter `z : ℂ`,
+`‖P_c e_m - z e_m‖² = ‖prolateDiagEntry c (2m) - z‖² + prolateEvenOffDiag c m ^ 2
+  + (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-shift-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_shift_residual_norm_sq")]
+theorem prolateInfOp_basis_shift_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) :
+    ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ - z • prolateBasis m‖ ^ 2 =
+      ‖((prolateDiagEntry c (2 * m) : ℝ) : ℂ) - z‖ ^ 2 +
+      prolateEvenOffDiag c m ^ 2 +
+      (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0) := by
+  rw [prolateL2_norm_sq_eq_tsum]
+  have hterm : ∀ k : ℕ,
+      ‖((prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ - z • prolateBasis m) k‖ ^ 2 =
+      (if k = m then ‖((prolateDiagEntry c (2 * m) : ℝ) : ℂ) - z‖ ^ 2 else 0) +
+      (if k = m + 1 then prolateEvenOffDiag c m ^ 2 else 0) +
+      (if 0 < m ∧ k = m - 1 then prolateEvenOffDiag c (m - 1) ^ 2 else 0) := by
+    intro k
+    simp only [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+      prolateInfOp_basis_apply]
+    unfold prolateBasis
+    by_cases hkm : k = m
+    · subst hkm
+      have hne2 : ¬ (0 < k ∧ k = k - 1) := by omega
+      simp [lp.single_apply, hne2]
+    · by_cases hk1 : k = m + 1
+      · subst hk1
+        have hne2 : ¬ (0 < m ∧ m + 1 = m - 1) := by omega
+        have hnn : 0 ≤ prolateEvenOffDiag c m := by
+          unfold prolateEvenOffDiag legendreU2Off; positivity
+        simp [lp.single_apply, hne2, Complex.norm_real, Real.norm_of_nonneg hnn]
+      · by_cases hk2 : 0 < m ∧ k = m - 1
+        · obtain ⟨hmpos, hk_eq⟩ := hk2
+          subst hk_eq
+          have hne_m : ¬ (m - 1 = m) := by omega
+          have hnn : 0 ≤ prolateEvenOffDiag c (m - 1) := by
+            unfold prolateEvenOffDiag legendreU2Off; positivity
+          simp [lp.single_apply, hmpos, hne_m, Complex.norm_real, Real.norm_of_nonneg hnn]
+        · simp [lp.single_apply, hkm, hk1, hk2]
+  rw [tsum_congr hterm]
+  have hs0 : Summable (fun k : ℕ =>
+      if k = m then ‖((prolateDiagEntry c (2 * m) : ℝ) : ℂ) - z‖ ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m}) fun k hk => by simp [show k ≠ m by simpa using hk]
+  have hs1 : Summable (fun k : ℕ =>
+      if k = m + 1 then prolateEvenOffDiag c m ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m + 1}) fun k hk => by simp [show k ≠ m + 1 by simpa using hk]
+  have hs2 : Summable (fun k : ℕ =>
+      if 0 < m ∧ k = m - 1 then prolateEvenOffDiag c (m - 1) ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m - 1}) fun k hk => by
+      simp [show k ≠ m - 1 by simpa using hk]
+  rw [(hs0.add hs1).tsum_add hs2, hs0.tsum_add hs1, tsum_ite_eq, tsum_ite_eq]
+  congr 1
+  by_cases hm : 0 < m
+  · simp [hm, tsum_ite_eq]
+  · simp [hm]
+
 end InfiniteDimensionalProlate
 
 end

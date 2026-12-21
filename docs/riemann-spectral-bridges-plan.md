@@ -282,4 +282,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **28** | `AutomorphicGLNWeil.lean` | Critical-line quartet collapse & off-line dichotomy: `gln_one_sub_eq_conj_of_re_eq_half`, `gln_quadruple_li_summand_eq_four_re_of_re_eq_half`, `gln_quartet_has_member_gt_one_of_re_ne_half` |
 | **29** | `AutomorphicGLNWeil.lean` | Zero-order vanishing & sharp `[0, 2]` / `[0, 4]` Li bounds: `gln_li_summand_zero_order`, `gln_li_summand_re_le_two_of_re_ge_half`, `gln_li_pair_re_bounds_of_re_ge_half` |
 | **30** | `AutomorphicGLNWeil.lean` | Weighted finite Li sum sandwich: `gln_li_sum_le_two_mul_weight_sum_of_witness`, `gln_li_sum_sandwich_of_witness` |
+| **31** | `ConnesProlateOperator.lean` | Even-parity basis complex-shift Weyl residual norm squared: `prolateInfOp_basis_shift_residual_norm_sq` |
 
