@@ -759,4 +759,35 @@ theorem gln_quadruple_li_summand_eq_two_mul_pair (ρ : ℂ) (n : ℕ) :
   rw [h1, h2]
   ring
 
+/-! ### Cycle 81: Critical-Line `n = 2` Lagarias–Li Bounds -/
+
+/-- On the critical line `Re(ρ) = 1/2`, the `n = 2` Lagarias–Li summand has real part in `[0, 2]`,
+with exact formula `1 / |ρ|² - Re(ρ⁻¹²)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-two-on-critical-line" (title := "satograssmannian-automorphicglnweil: gln_li_summand_two_on_critical_line")]
+theorem gln_li_summand_two_on_critical_line {ρ : ℂ} (hre : ρ.re = 1 / 2) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re =
+        1 / Complex.normSq ρ - ((ρ⁻¹) ^ 2).re ∧
+      0 ≤ ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re ∧
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re ≤ 2 := by
+  have heq : ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re =
+      1 / Complex.normSq ρ - ((ρ⁻¹) ^ 2).re := by
+    rw [gln_li_summand_two_re, hre]
+    ring
+  have hnorm : ‖glnCayleyTransform ρ‖ = 1 :=
+    (gln_cayley_norm_eq_one_iff_re_eq_half (by intro h; rw [h] at hre; norm_num at hre)).mpr hre
+  have hpow_le : ((glnCayleyTransform ρ) ^ 2).re ≤ 1 := by
+    calc ((glnCayleyTransform ρ) ^ 2).re
+        ≤ |((glnCayleyTransform ρ) ^ 2).re| := le_abs_self _
+      _ ≤ ‖(glnCayleyTransform ρ) ^ 2‖ := Complex.abs_re_le_norm _
+      _ = ‖glnCayleyTransform ρ‖ ^ 2 := norm_pow _ _
+      _ = 1 := by rw [hnorm]; norm_num
+  have hpow_ge : -1 ≤ ((glnCayleyTransform ρ) ^ 2).re := by
+    have h := Complex.abs_re_le_norm ((glnCayleyTransform ρ) ^ 2)
+    rw [norm_pow, hnorm] at h
+    norm_num at h
+    exact (abs_le.mp h).1
+  refine ⟨heq, ?_, ?_⟩
+  · rw [Complex.sub_re, Complex.one_re]; linarith
+  · rw [Complex.sub_re, Complex.one_re]; linarith
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
