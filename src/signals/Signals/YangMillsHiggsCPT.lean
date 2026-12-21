@@ -1027,7 +1027,9 @@ theorem osReflectionPositivity_and_clustering_of_spectral_weights
     refine Finset.sum_congr rfl fun k _ => ?_
     congr 1
     set z : ℂ := ∑ i : Fin r, fTest i * (Real.exp (-energies k * times i) : ℂ)
-    apply Complex.ext <;> (simp [Complex.normSq_apply]; try ring)
+    apply Complex.ext
+    · simp [Complex.normSq_apply]
+    · simp [Complex.normSq_apply]; ring
   have h_im : (finiteOSReflectionForm weights energies times fTest).im = 0 := by
     rw [h_factor]
     change Complex.imLm (∑ k : Fin m, (weights k : ℂ) *

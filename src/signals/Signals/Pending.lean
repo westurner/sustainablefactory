@@ -12363,6 +12363,7 @@ theorem post_alpoge_and_lidskii_reduce_open_obligations
     Nonempty Model17TwistorGovernanceGate :=
   ⟨⟨lidskii⟩, ⟨rhPost⟩, ⟨twistor17⟩⟩
 
+set_option linter.concreteInstances false in
 /-- **RH-OPEN-1 Constructive Builder:** Any `[TraceIdealNorm hardyPolarization.HPlus]`
 containing `TraceClassIdeal` constructively builds a complete `LidskiiFredholmDetCertificate`
 via `LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm`. -/

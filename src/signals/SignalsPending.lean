@@ -2883,6 +2883,7 @@ lemma pending_post_alpoge_and_model17_governance
       Nonempty Model17TwistorGovernanceGate :=
   post_alpoge_and_lidskii_reduce_open_obligations lidskii rhPost twistor17
 
+set_option linter.concreteInstances false in
 @[blueprint "lem:signals-pending-lidskii-of-trace-ideal-norm"
   (title := "Constructive LidskiiFredholmDetCertificate from TraceIdealNorm on Hardy H+")
   (statement := /-- Any \texttt{TraceIdealNorm} on $H_+$ containing \texttt{TraceClassIdeal}

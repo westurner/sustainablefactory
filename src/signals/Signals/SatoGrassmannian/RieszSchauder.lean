@@ -660,7 +660,7 @@ theorem exists_finiteRank_parametrix {T : E →L[𝕜] F} (hT : IsFredholm T) :
   have : FiniteDimensional 𝕜 N :=
     LinearEquiv.finiteDimensional
       (Submodule.quotientEquivOfIsCompl (LinearMap.range T.toLinearMap) N hN)
-  have : CompleteSpace N := FiniteDimensional.complete 𝕜 N
+  have : CompleteSpace N := FiniteDimensional.completeSpace 𝕜 N
   let Ψ : (E₀ × N) →L[𝕜] F :=
     (T.comp E₀.subtypeL).comp (ContinuousLinearMap.fst 𝕜 E₀ N) +
     N.subtypeL.comp (ContinuousLinearMap.snd 𝕜 E₀ N)

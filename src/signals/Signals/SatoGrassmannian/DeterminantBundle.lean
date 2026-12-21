@@ -415,7 +415,7 @@ theorem TraceClassIdeal.of_finiteDimensional_range {P : PolarizedHilbertSpace �
     (T : P.HPlus →L[ℂ] P.HPlus) [FiniteDimensional ℂ (LinearMap.range T.toLinearMap)] :
     T ∈ TraceClassIdeal P eP eM := by
   let R := LinearMap.range T.toLinearMap
-  have : CompleteSpace R := (Submodule.closed_of_finiteDimensional R).completeSpace_coe
+  have : CompleteSpace R := (Submodule.isClosed_of_finiteDimensional R).completeSpace_coe
   let PR : P.HPlus →L[ℂ] P.HPlus := R.subtypeL.comp R.orthogonalProjectionOnto
   have hPR_range : LinearMap.range PR.toLinearMap ≤ R := by
     rintro _ ⟨x, rfl⟩; exact (R.orthogonalProjectionOnto x).2
@@ -2308,7 +2308,7 @@ theorem finiteRankDet_ne_zero_iff (A : FiniteRankMonoid E) :
   classical
   let F := A.1 - ContinuousLinearMap.id ℂ E
   let S := canonicalInvSubspace F A.2
-  have hScl : IsClosed (S.V : Set E) := Submodule.closed_of_finiteDimensional S.V
+  have hScl : IsClosed (S.V : Set E) := Submodule.isClosed_of_finiteDimensional S.V
   have _ : CompleteSpace S.V := hScl.completeSpace_coe
   have hcompl := S.V.isCompl_orthogonal
   let eqv : (S.V × S.Vᗮ) ≃ₗ[ℂ] E := Submodule.prodEquivOfIsCompl S.V S.Vᗮ hcompl

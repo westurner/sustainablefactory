@@ -164,7 +164,7 @@ lemma truncSubspace_isClosed (U : Submodule ℂ C4) :
   rw [heq]
   refine (isClosed_iInter fun n => isClosed_iInter fun _ =>
     isClosed_singleton.preimage (innerSL ℂ (eBasis n)).continuous).inter ?_
-  exact (Submodule.closed_of_finiteDimensional U).preimage windowEval.continuous
+  exact (Submodule.isClosed_of_finiteDimensional U).preimage windowEval.continuous
 
 @[blueprint "lem:satograssmannian-gr24truncation-projminus-truncsubspace-iscompact" (title := "satograssmannian-gr24truncation: projMinus_truncSubspace_isCompact")]
 lemma projMinus_truncSubspace_isCompact (U : Submodule ℂ C4) :

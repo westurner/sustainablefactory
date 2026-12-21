@@ -1183,6 +1183,7 @@ private lemma segalWilson_gr24_op_eq_blockLower2
   exact segalWilson_gr24_det_poly p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ hp23
     (kleinQuadric_relation v w)
 
+set_option linter.concreteInstances false in
 /-- **Theorem 2.4 (Segal–Wilson `det_Fr` = Finite `Gr_ℂ(2, 4)` Schur `τ`-Function):**
 On the big cell (`p₂₃ ≠ 0`), the infinite-dimensional Segal–Wilson Fredholm determinant
 `det_Fr(1 + g(t)₊₋ T_U g(t)₊₊⁻¹)` from `segalWilson_tau_bigCell` reduces identically to

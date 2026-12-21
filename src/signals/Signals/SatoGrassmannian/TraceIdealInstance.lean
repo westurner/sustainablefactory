@@ -274,7 +274,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
         rw [he0Eig, inner_smul_right, inner_self_eq_norm_sq_to_K, he0Norm]; norm_num
       let L : Submodule ℂ V := Submodule.span ℂ {e0}
       let U : Submodule ℂ V := Lᗮ
-      have : CompleteSpace V := FiniteDimensional.complete ℂ V
+      have : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
       have hLU : IsCompl L U := L.isCompl_orthogonal
       have hDimL : Module.finrank ℂ L = 1 := finrank_span_singleton he0Ne
       have hDimSum := Submodule.finrank_add_eq_of_isCompl hLU
@@ -776,7 +776,7 @@ lemma endTraceClass_of_finiteRank [CompleteSpace E] (eE : HilbertBasis ι ℂ E)
     (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap)) :
     IsEndTraceClass eE F := by
   let R := LinearMap.range F.toLinearMap
-  have : CompleteSpace R := (Submodule.closed_of_finiteDimensional R).completeSpace_coe
+  have : CompleteSpace R := (Submodule.isClosed_of_finiteDimensional R).completeSpace_coe
   let PR : E →L[ℂ] E := R.subtypeL.comp R.orthogonalProjectionOnto
   have hPR_range : LinearMap.range PR.toLinearMap ≤ R := by
     rintro _ ⟨x, rfl⟩; exact (R.orthogonalProjectionOnto x).2

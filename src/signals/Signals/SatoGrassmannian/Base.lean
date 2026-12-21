@@ -95,7 +95,7 @@ theorem closedRange_of_finiteDimensional_coker [CompleteSpace E] [CompleteSpace 
   have : FiniteDimensional 𝕜 N :=
     LinearEquiv.finiteDimensional
       (Submodule.quotientEquivOfIsCompl (LinearMap.range A.toLinearMap) N hN)
-  have : CompleteSpace N := FiniteDimensional.complete 𝕜 N
+  have : CompleteSpace N := FiniteDimensional.completeSpace 𝕜 N
   let qA : (E ⧸ LinearMap.ker A.toLinearMap) →L[𝕜] F :=
     { toLinearMap := (LinearMap.ker A.toLinearMap).liftQ A.toLinearMap le_rfl
       cont := isQuotientMap_quotient_mk'.continuous_iff.mpr A.continuous }

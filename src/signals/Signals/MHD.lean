@@ -917,7 +917,7 @@ surface-area measure `μ`. -/
     surface with respect to surface measure $\mu$ yields the total moment proxy vector. -/)]
 noncomputable def totalAerodynamicMoment
     (ρ_fluid : ℝ) (V_wake n : Vec3 → Vec3) (hullSurface : Set Vec3) (CM : Vec3)
-    [MeasurableSpace Vec3] (μ : Measure Vec3) : Vec3 :=
+    (μ : Measure Vec3) : Vec3 :=
   fun i => ∫ x in hullSurface, differentialAerodynamicMoment ρ_fluid V_wake n CM x i ∂μ
 
 /-- The differential aerodynamic torque vector at any hull point `x` is orthogonal
@@ -1069,7 +1069,7 @@ noncomputable def bernoulliAerodynamicMoment
     surface with respect to surface measure $\mu$ yields the total static-Bernoulli aerodynamic moment. -/)]
 noncomputable def totalBernoulliAerodynamicMoment
     (p_stagnation ρ_fluid : ℝ) (V_flow n : Vec3 → Vec3) (hullSurface : Set Vec3) (CM : Vec3)
-    [MeasurableSpace Vec3] (μ : Measure Vec3) : Vec3 :=
+    (μ : Measure Vec3) : Vec3 :=
   fun i => ∫ x in hullSurface, bernoulliAerodynamicMoment p_stagnation ρ_fluid V_flow n CM x i ∂μ
 
 /-- The differential static-Bernoulli aerodynamic moment at any hull point `x` is
