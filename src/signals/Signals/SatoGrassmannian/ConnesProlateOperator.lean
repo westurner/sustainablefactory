@@ -4430,6 +4430,111 @@ theorem prolateFullOp_odd_basis_diag_bounds (c : ℝ) (m : ℕ) :
   have h := prolateOddInfOp_basis_diag_bounds c m
   rwa [prolateOddInfOp_basis_inner_eq_diag] at h
 
+/-! ### Cycle 66: Odd-Parity Finite-Section Quadratic Form Identity -/
+
+/-- Exact identity relating the real part of the finite-section odd-parity Rayleigh inner
+product `Re⟪(prolateOddOp c N).op x, x⟫_ℂ` to `prolateOddQuadForm c N` on its real and
+imaginary parts. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddop-inner-re-eq-quadform" (title := "satograssmannian-connesprolateoperator: prolateOddOp_inner_re_eq_quadForm")]
+theorem prolateOddOp_inner_re_eq_quadForm (c : ℝ) (N : ℕ)
+    (x : (prolateOddOp c N).dom) :
+    (⟪(prolateOddOp c N).op x, (x : EuclideanSpace ℂ (Fin N))⟫_ℂ).re =
+      prolateOddQuadForm c N (fun k => if h : k < N then ((x : EuclideanSpace ℂ (Fin N)) ⟨k, h⟩).re else 0) +
+      prolateOddQuadForm c N (fun k => if h : k < N then ((x : EuclideanSpace ℂ (Fin N)) ⟨k, h⟩).im else 0) := by
+  let vx : EuclideanSpace ℂ (Fin N) := x
+  let xr : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).re else 0
+  let xi : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).im else 0
+  have hxr_val : ∀ k : Fin N, xr (k : ℕ) = (vx k).re := fun k => by simp [xr, k.isLt]
+  have hxi_val : ∀ k : Fin N, xi (k : ℕ) = (vx k).im := fun k => by simp [xi, k.isLt]
+  have hoff_real :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateOddOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) =
+      (∑ k ∈ Finset.range (N - 1), prolateOddOffDiag c k * xr k * xr (k + 1)) +
+        (∑ k ∈ Finset.range (N - 1), prolateOddOffDiag c k * xi k * xi (k + 1)) := by
+    rw [← Finset.sum_add_distrib]
+    have hfilt :
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+            prolateOddOffDiag c (k : ℕ) *
+              ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+          else 0) =
+        ∑ k ∈ Finset.univ.filter (fun k : Fin N => (k : ℕ) + 1 < N),
+          if h : (k : ℕ) + 1 < N then
+            prolateOddOffDiag c (k : ℕ) *
+              ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+          else 0 := by
+      rw [Finset.sum_filter]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      split_ifs <;> rfl
+    rw [hfilt]
+    refine Finset.sum_bij (fun k _ => (k : ℕ)) ?_ ?_ ?_ ?_
+    · intro k hk
+      have hlt : (k : ℕ) + 1 < N := (Finset.mem_filter.mp hk).2
+      exact Finset.mem_range.mpr (by omega)
+    · intro k₁ _ k₂ _ hEq; exact Fin.ext hEq
+    · intro m hm
+      have hm_lt : m < N - 1 := Finset.mem_range.mp hm
+      exact ⟨⟨m, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩, rfl⟩
+    · intro k hk
+      have hlt : (k : ℕ) + 1 < N := (Finset.mem_filter.mp hk).2
+      simp only [hlt, ↓reduceDIte, xr, xi, k.isLt]
+      ring
+  have hdiag_real :
+      (∑ k : Fin N, prolateOddDiagEntry c (k : ℕ) * ((vx k).re ^ 2 + (vx k).im ^ 2)) =
+      (∑ k ∈ Finset.range N, prolateOddDiagEntry c k * (xr k) ^ 2) +
+        (∑ k ∈ Finset.range N, prolateOddDiagEntry c k * (xi k) ^ 2) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_bij (fun k _ => (k : ℕ)) ?_ ?_ ?_ ?_
+    · intro k _; exact Finset.mem_range.mpr k.isLt
+    · intro k₁ _ k₂ _ hEq; exact Fin.ext hEq
+    · intro m hm; exact ⟨⟨m, Finset.mem_range.mp hm⟩, Finset.mem_univ _, rfl⟩
+    · intro k _
+      simp only [hxr_val k, hxi_val k]
+      ring
+  have hinner_expand :
+      (⟪(prolateOddOp c N).op x, vx⟫_ℂ).re =
+      (∑ k : Fin N, prolateOddDiagEntry c (k : ℕ) * ((vx k).re ^ 2 + (vx k).im ^ 2)) +
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateOddOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) +
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          prolateOddOffDiag c ((j : ℕ) - 1) *
+            ((vx ⟨(j : ℕ) - 1, by omega⟩).re * (vx j).re +
+              (vx ⟨(j : ℕ) - 1, by omega⟩).im * (vx j).im)
+        else 0) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Complex.re_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have hmul : (vx.ofLp k * star ((prolateOddOp c N).op x).ofLp k).re =
+        (vx.ofLp k * (starRingEnd ℂ) (prolateOddFinCoord c N vx k)).re := rfl
+    rw [hmul]
+    unfold prolateOddFinCoord
+    split_ifs <;> simp [Complex.mul_re, sq] <;> ring
+  have hswap :
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          prolateOddOffDiag c ((j : ℕ) - 1) *
+            ((vx ⟨(j : ℕ) - 1, by omega⟩).re * (vx j).re +
+              (vx ⟨(j : ℕ) - 1, by omega⟩).im * (vx j).im)
+        else 0) =
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateOddOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      prolateOddOffDiag c (k : ℕ) *
+        ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  rw [hinner_expand, hswap, hdiag_real, hoff_real]
+  unfold prolateOddQuadForm
+  dsimp only [xr, xi, vx]
+  ring
+
 end InfiniteDimensionalProlate
 
 end
