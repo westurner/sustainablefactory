@@ -272,3 +272,12 @@ def test_mlgru_qwen35_0_8b_gguf_live_if_cached() -> None:
 
     rep_mt = sna.py_host_gguf_mlgru(str(qwen_gguf), max_layers=12, n_threads=8)
     assert rep_mt["steady_state_tok_per_s"] > rep["steady_state_tok_per_s"]
+
+    audit = sna.py_audit_mlgru_ptq_base3_and_sparse(str(qwen_gguf), max_layers=12)
+    assert audit["per_row_opt_1stage_cos_sim"] > audit["uniform_1stage_cos_sim"]
+    assert audit["residual_2stage_cos_sim"] > 0.96
+    assert audit["base3_savings_vs_2bit_pct"] > 19.0
+    assert audit["base3_compression_vs_bf16"] > 9.9
+    assert audit["ctz_sparse_vs_dense_err"] < 1e-5
+    assert audit["base3_vs_ref_err"] < 1e-5
+    assert audit["avx2_i8_vpmaddubsw_us"] < audit["packed_2bit_avx2_us"]

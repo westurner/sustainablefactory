@@ -565,6 +565,261 @@ fn bench_resident_steady_state(
     1.0 / (per_pass_s * scale).max(1e-12)
 }
 
+#[derive(Debug, Clone)]
+pub struct PtqBase3SparseAudit {
+    pub n_layers: usize,
+    pub uniform_1stage_cos_sim: f64,
+    pub per_row_opt_1stage_cos_sim: f64,
+    pub residual_2stage_cos_sim: f64,
+    pub packed_2bit_bytes: usize,
+    pub packed_base3_bytes: usize,
+    pub base3_savings_vs_2bit_pct: f64,
+    pub base3_compression_vs_bf16: f64,
+    pub csr_sparse_bytes_at_75pct: usize,
+    pub ctz_sparse_vs_dense_err: f64,
+    pub base3_vs_ref_err: f64,
+    pub avx2_i8_vpmaddubsw_us: f64,
+    pub packed_2bit_avx2_us: f64,
+}
+
+/// Evaluates all 4 trade-off solutions on a real `.gguf` file (`Qwen3.5-0.8B-Q4_0.gguf`):
+/// 1. PTQ cosine similarity: Uniform (`~0.857`) -> Per-Row Optimal (`s_r`, `Delta_r`) -> 2-Stage Residual (`T_1 + alpha_2 T_2`).
+/// 2. Base-3 `5-trits-per-byte` (`1.60` bits/wt) vs 2-bit (`2.00` bits/wt) and `BF16` (`16.0` bits/wt).
+/// 3. Optional sparse `ctz` bit-skipping + `CSR` `SparseTernaryMatrix` (`s = 75%` pruned regime).
+/// 4. `AVX2` `vpmaddubsw` (`32` weights/instr) vs `2-bit` `vpsllvd` (`16` weights/instr).
+pub fn audit_gguf_ptq_base3_and_sparse(
+    path: &Path,
+    max_layers: Option<usize>,
+) -> Result<PtqBase3SparseAudit, String> {
+    use crate::mlgru_arch::{
+        PackedBase3TritMatrix, SparseTernaryMatrix, matvec_w_i8_x_f32_avx2_int8,
+    };
+
+    let mut f = File::open(path).map_err(|e| format!("Failed to open {}: {e}", path.display()))?;
+    let mut magic = [0u8; 4];
+    f.read_exact(&mut magic).map_err(|e| e.to_string())?;
+    if &magic != b"GGUF" {
+        return Err("Invalid GGUF magic".to_string());
+    }
+    let _version = read_u32(&mut f)?;
+    let tensor_count = read_u64(&mut f)? as usize;
+    let kv_count = read_u64(&mut f)? as usize;
+    let mut alignment: u64 = 32;
+    for _ in 0..kv_count {
+        let key = read_gguf_str(&mut f)?;
+        let vtype = read_u32(&mut f)?;
+        let val = read_gguf_val(&mut f, vtype)?;
+        if key == "general.alignment" {
+            match val {
+                GgufVal::U32(a) => alignment = a as u64,
+                GgufVal::U64(a) => alignment = a,
+                _ => {}
+            }
+        }
+    }
+    let mut tensors = Vec::with_capacity(tensor_count);
+    for _ in 0..tensor_count {
+        let name = read_gguf_str(&mut f)?;
+        let n_dims = read_u32(&mut f)? as usize;
+        let mut dims = Vec::with_capacity(n_dims);
+        for _ in 0..n_dims {
+            dims.push(read_u64(&mut f)? as usize);
+        }
+        let ggml_type = read_u32(&mut f)?;
+        let offset = read_u64(&mut f)?;
+        tensors.push(GgufTensorInfo {
+            name,
+            dims,
+            ggml_type,
+            offset,
+        });
+    }
+    let cur = f.stream_position().map_err(|e| e.to_string())?;
+    let data_offset = cur.div_ceil(alignment) * alignment;
+
+    let candidates: Vec<&GgufTensorInfo> = tensors
+        .iter()
+        .filter(|t| {
+            t.dims.len() == 2
+                && is_target_projection_name(&t.name)
+                && ggml_tensor_byte_size(t.ggml_type, t.dims[0] * t.dims[1]).is_some()
+        })
+        .collect();
+    let limit = max_layers.unwrap_or(candidates.len()).min(candidates.len());
+
+    let mut sum_u_cos = 0.0_f64;
+    let mut sum_r_cos = 0.0_f64;
+    let mut sum_res2_cos = 0.0_f64;
+    let mut tot_bf16 = 0usize;
+    let mut tot_2bit = 0usize;
+    let mut tot_base3 = 0usize;
+    let mut tot_csr_75 = 0usize;
+    let mut max_ctz_err = 0.0_f64;
+    let mut max_b3_err = 0.0_f64;
+    let mut tot_vpmadd_us = 0.0_f64;
+    let mut tot_2bit_us = 0.0_f64;
+
+    for t in candidates.into_iter().take(limit) {
+        let cols = t.dims[0];
+        let rows = t.dims[1];
+        let n = rows * cols;
+        let n_bytes = ggml_tensor_byte_size(t.ggml_type, n).unwrap();
+        f.seek(SeekFrom::Start(data_offset + t.offset))
+            .map_err(|e| e.to_string())?;
+        let mut raw = vec![0u8; n_bytes];
+        f.read_exact(&mut raw).map_err(|e| e.to_string())?;
+        let w_f32 = dequantize_gguf_tensor(&raw, t.ggml_type, n)?;
+
+        // 1a. Uniform 1-stage ternary
+        let mean_abs = w_f32.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (n.max(1) as f64);
+        let s_u = (1.0 / mean_abs.max(1e-12)) as f32;
+        let mut w_q_u = vec![0i8; n];
+        let (mut dot_u, mut n_o, mut n_u) = (0.0_f64, 0.0_f64, 0.0_f64);
+        for i in 0..n {
+            let q = (w_f32[i] * s_u).round().clamp(-1.0, 1.0) as i8;
+            w_q_u[i] = q;
+            let d = (q as f64) / (s_u as f64);
+            let w64 = w_f32[i] as f64;
+            dot_u += w64 * d;
+            n_o += w64 * w64;
+            n_u += d * d;
+        }
+        sum_u_cos += dot_u / (n_o.sqrt() * n_u.sqrt()).max(1e-12);
+
+        // 1b. Per-row optimal-threshold 1-stage & 2-stage residual ternary (T1 + alpha2 * T2)
+        let (mut dot_r, mut n_r, mut dot_2, mut n_2) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
+        let mut w_q_75 = vec![0i8; n];
+        for r in 0..rows {
+            let row = &w_f32[r * cols..(r + 1) * cols];
+            let r_mean = row.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (cols.max(1) as f64);
+            let delta1 = (0.70 * r_mean) as f32;
+            let (mut sum_nz, mut cnt_nz) = (0.0_f64, 0usize);
+            for &v in row {
+                if v.abs() > delta1 {
+                    sum_nz += v.abs() as f64;
+                    cnt_nz += 1;
+                }
+            }
+            let alpha1 = if cnt_nz > 0 {
+                sum_nz / (cnt_nz as f64)
+            } else {
+                r_mean
+            };
+
+            // Stage 2 residual on R1 = W - alpha1 * T1
+            let mut r1 = vec![0.0_f32; cols];
+            for c in 0..cols {
+                let t1 = if row[c] > delta1 {
+                    1.0
+                } else if row[c] < -delta1 {
+                    -1.0
+                } else {
+                    0.0
+                };
+                let d1 = t1 * alpha1;
+                let w64 = row[c] as f64;
+                dot_r += w64 * d1;
+                n_r += d1 * d1;
+                r1[c] = (w64 - d1) as f32;
+            }
+            let r1_mean = r1.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (cols.max(1) as f64);
+            let delta2 = (0.70 * r1_mean) as f32;
+            let (mut sum_nz2, mut cnt_nz2) = (0.0_f64, 0usize);
+            for &v in &r1 {
+                if v.abs() > delta2 {
+                    sum_nz2 += v.abs() as f64;
+                    cnt_nz2 += 1;
+                }
+            }
+            let alpha2 = if cnt_nz2 > 0 {
+                sum_nz2 / (cnt_nz2 as f64)
+            } else {
+                r1_mean
+            };
+            let delta_75 = (1.15 * r_mean) as f32; // ~75% sparsity threshold
+            for c in 0..cols {
+                let t1 = if row[c] > delta1 {
+                    1.0
+                } else if row[c] < -delta1 {
+                    -1.0
+                } else {
+                    0.0
+                };
+                let t2 = if r1[c] > delta2 {
+                    1.0
+                } else if r1[c] < -delta2 {
+                    -1.0
+                } else {
+                    0.0
+                };
+                let d2 = t1 * alpha1 + t2 * alpha2;
+                let w64 = row[c] as f64;
+                dot_2 += w64 * d2;
+                n_2 += d2 * d2;
+                w_q_75[r * cols + c] = if row[c] > delta_75 {
+                    1
+                } else if row[c] < -delta_75 {
+                    -1
+                } else {
+                    0
+                };
+            }
+        }
+        sum_r_cos += dot_r / (n_o.sqrt() * n_r.sqrt()).max(1e-12);
+        sum_res2_cos += dot_2 / (n_o.sqrt() * n_2.sqrt()).max(1e-12);
+
+        // 2 & 3. Pack 2-bit, Base-3 (1.60-bit), and CSR Sparse
+        let inv_s = 1.0_f32 / s_u;
+        let p2 = PackedTernaryMatrix::from_i8(&w_q_u, rows, cols, inv_s);
+        let pb3 = PackedBase3TritMatrix::from_i8(&w_q_u, rows, cols, inv_s);
+        let csr = SparseTernaryMatrix::from_i8(&w_q_75, rows, cols, inv_s);
+        tot_bf16 += n * 2;
+        tot_2bit += p2.memory_bytes();
+        tot_base3 += pb3.memory_bytes();
+        tot_csr_75 += csr.memory_bytes();
+
+        let x: Vec<f32> = (0..cols).map(|j| ((j % 17) as f32) * 0.07 - 0.5).collect();
+        let mut out_dense = vec![0.0_f32; rows];
+        let mut out_ctz = vec![0.0_f32; rows];
+        let mut out_b3 = vec![0.0_f32; rows];
+        let mut out_i8 = vec![0.0_f32; rows];
+
+        let t0 = Instant::now();
+        p2.matvec_f32(&x, &mut out_dense);
+        tot_2bit_us += t0.elapsed().as_secs_f64() * 1e6;
+
+        p2.matvec_f32_sparse_ctz(&x, &mut out_ctz);
+        pb3.matvec_f32(&x, &mut out_b3);
+
+        let t1 = Instant::now();
+        matvec_w_i8_x_f32_avx2_int8(&w_q_u, rows, cols, inv_s, &x, &mut out_i8);
+        tot_vpmadd_us += t1.elapsed().as_secs_f64() * 1e6;
+
+        for r in 0..rows {
+            max_ctz_err = max_ctz_err.max(((out_dense[r] - out_ctz[r]).abs()) as f64);
+            max_b3_err = max_b3_err.max(((out_dense[r] - out_b3[r]).abs()) as f64);
+        }
+    }
+
+    let nl = limit.max(1) as f64;
+    let savings_pct = (1.0 - (tot_base3 as f64) / (tot_2bit.max(1) as f64)) * 100.0;
+    Ok(PtqBase3SparseAudit {
+        n_layers: limit,
+        uniform_1stage_cos_sim: sum_u_cos / nl,
+        per_row_opt_1stage_cos_sim: sum_r_cos / nl,
+        residual_2stage_cos_sim: sum_res2_cos / nl,
+        packed_2bit_bytes: tot_2bit,
+        packed_base3_bytes: tot_base3,
+        base3_savings_vs_2bit_pct: savings_pct,
+        base3_compression_vs_bf16: (tot_bf16 as f64) / (tot_base3.max(1) as f64),
+        csr_sparse_bytes_at_75pct: tot_csr_75,
+        ctz_sparse_vs_dense_err: max_ctz_err,
+        base3_vs_ref_err: max_b3_err,
+        avx2_i8_vpmaddubsw_us: tot_vpmadd_us,
+        packed_2bit_avx2_us: tot_2bit_us,
+    })
+}
+
 // ---------------------------------------------------------------------------
 // 2. Pure-Rust Safetensors Parser (`F32`, `F16`, `BF16`)
 // ---------------------------------------------------------------------------
