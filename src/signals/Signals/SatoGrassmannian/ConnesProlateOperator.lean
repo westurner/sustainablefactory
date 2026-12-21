@@ -309,6 +309,50 @@ theorem prolateEvenQuadForm_pos {c : ℝ} (hc : c ≠ 0) {N : ℕ} (hN : 1 ≤ N
           (fun j _ => sq_nonneg _) h0_mem)
     nlinarith
 
+/-- **Variational Ground-State Trial Energy (`RH-OPEN-3`):** Evaluating the finite
+even-parity Connes prolate quadratic form on the unit constant mode `e₀ = (1, 0, ...)`
+gives `c² / 3` identically for every truncation depth `N ≥ 1`, certifying the uniform
+Rayleigh–Ritz upper bound `λ₀^(N)(c) ≤ c² / 3` independent of `N`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenquadform-unit-zero" (title := "satograssmannian-connesprolateoperator: prolateEvenQuadForm_unit_zero")]
+theorem prolateEvenQuadForm_unit_zero (c : ℝ) {N : ℕ} (hN : 1 ≤ N) :
+    prolateEvenQuadForm c N (fun k => if k = 0 then 1 else 0) = c ^ 2 / 3 := by
+  have hxN : (if N = 0 then (1 : ℝ) else 0) = 0 := by
+    have : N ≠ 0 := by omega
+    simp [this]
+  rw [prolateEvenQuadForm_eq_kinetic_add_gram c N _ hxN]
+  have hkin :
+      ∑ k ∈ Finset.range N,
+        (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (if k = 0 then (1 : ℝ) else 0) ^ 2 = 0 :=
+    Finset.sum_eq_zero fun k _ => by by_cases hk : k = 0 <;> simp [hk]
+  have hgram :
+      ∑ j ∈ Finset.range N,
+        (legendreShiftCoeff (2 * j) * (if j = 0 then (1 : ℝ) else 0) +
+          legendreShiftCoeff (2 * j + 1) * (if j + 1 = 0 then (1 : ℝ) else 0)) ^ 2 =
+        legendreShiftCoeff 0 ^ 2 := by
+    rw [Finset.sum_eq_single 0]
+    · simp
+    · intro j _ hj; simp [hj]
+    · intro h0; exact absurd (Finset.mem_range.mpr (by omega)) h0
+  rw [hkin, hgram, zero_add]
+  unfold legendreShiftCoeff
+  norm_num
+  ring
+
+/-- **Cutoff-Parameter Monotonicity (`RH-OPEN-3`):** For any two cutoff parameters
+`c₁² ≤ c₂²` and any vector `x` with `x N = 0`, the finite-section even-parity Connes
+prolate quadratic form is monotone nondecreasing in `c²` (a direct finite-section
+shadow of the min–max monotonicity of `P_c = -∂_u((1 - u²) ∂_u) + c² u²`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenquadform-mono-c-sq" (title := "satograssmannian-connesprolateoperator: prolateEvenQuadForm_mono_c_sq")]
+theorem prolateEvenQuadForm_mono_c_sq {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ ^ 2)
+    (N : ℕ) (x : ℕ → ℝ) (hxN : x N = 0) :
+    prolateEvenQuadForm c₁ N x ≤ prolateEvenQuadForm c₂ N x := by
+  rw [prolateEvenQuadForm_eq_kinetic_add_gram c₁ N x hxN,
+    prolateEvenQuadForm_eq_kinetic_add_gram c₂ N x hxN]
+  have hgram_nn : 0 ≤ ∑ j ∈ Finset.range N,
+      (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 :=
+    Finset.sum_nonneg fun j _ => sq_nonneg _
+  nlinarith
+
 end
 
 end Signals.SatoGrassmannian.ConnesProlateOperator

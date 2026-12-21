@@ -4,6 +4,7 @@ public import Architect
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Tactic
+public import Signals.SatoGrassmannian.CarlemanWeierstrass
 
 @[expose] public section
 
@@ -118,5 +119,44 @@ theorem finset_euler_prod_ne_zero_of_re_pos
     (∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))) ≠ 0 := by
   rw [finset_euler_prod_eq_det3_mul_counterterm]
   exact mul_ne_zero (finset_det3_ne_zero_of_re_pos S hGe2 hs) (Complex.exp_ne_zero _)
+
+/-- **Exact Bridge to `CarlemanWeierstrass`:** `weierstrassE3 z` equals the general
+order-3 Weierstrass–Carleman factor `CarlemanWeierstrass.weierstrassFactor 3 z` on `ℂ`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse3-eq-weierstrassfactor-three" (title := "satograssmannian-adelicrenormalization: weierstrassE3_eq_weierstrassFactor_three")]
+theorem weierstrassE3_eq_weierstrassFactor_three (z : ℂ) :
+    weierstrassE3 z = Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor 3 z := by
+  unfold weierstrassE3
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassPoly
+  have hIco : Finset.Ico 1 3 = {1, 2} := by decide
+  rw [hIco, Complex.exp_eq_exp_ℂ]
+  simp only [Finset.sum_pair (by decide : (1 : ℕ) ≠ 2), smul_eq_mul]
+  congr 2
+  ring
+
+/-- **Unified Critical-Line `det₃` Renormalization Bridge (`RH-OPEN-3`):**
+For every `t : ℝ` on the critical line `s = 1/2 + it`, this theorem combines:
+1. Global `X → ∞` absolute convergence and nonvanishing of the `det₃` prime product
+   (`CarlemanWeierstrass.det3_eulerPrimes_critical_line`), and
+2. Exact finite-cutoff counterterm factorization for every `S : Finset ℕ` in terms of
+   the exact same `weierstrassFactor 3` factors. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-det3-critical-line-global-and-finite-bridge" (title := "satograssmannian-adelicrenormalization: det3_critical_line_global_and_finite_bridge")]
+theorem det3_critical_line_global_and_finite_bridge (t : ℝ) :
+    let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
+    let lam : Nat.Primes → ℂ := fun p => -(((p : ℕ) : ℂ) ^ (-s))
+    Multipliable (fun p : Nat.Primes =>
+        Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor 3 (lam p)) ∧
+      Signals.SatoGrassmannian.CarlemanWeierstrass.detKDiag 3 lam ≠ 0 ∧
+      (∀ S : Finset ℕ,
+        (∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))) =
+          (∏ p ∈ S, Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor 3
+              (-((p : ℂ) ^ (-s)))) *
+            Complex.exp (-∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2))) := by
+  intro s lam
+  obtain ⟨hMult, hNe⟩ := Signals.SatoGrassmannian.CarlemanWeierstrass.det3_eulerPrimes_critical_line t
+  refine ⟨hMult, hNe, fun S => ?_⟩
+  rw [finset_euler_prod_eq_det3_mul_counterterm]
+  congr 1
+  exact Finset.prod_congr rfl fun p _ => weierstrassE3_eq_weierstrassFactor_three _
 
 end Signals.SatoGrassmannian.AdelicRenormalization
