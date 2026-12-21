@@ -311,13 +311,13 @@ Evaluating the exact HuggingFace `config.json` dimensions of four frontier `24B`
 
 Downloading and benchmarking all 5 variants sequentially (`28` sampled layers / `14` PTQ audit layers, `n_threads=16` on `Intel Core i9-13900H`) yields:
 
-| Downloaded Variant | Orig Size | `2`-Bit / `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | `8.00x` / **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
-| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | `8.00x` / **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
-| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | `8.00x` / **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
-| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | `8.00x` / — | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
-| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | `8.00x` / **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
+| Downloaded Variant | Orig Size | `2`-Bit / `Base-3` Size | `2`-Bit / `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | **$5.59$ / $4.47\text{ GiB}$** | `8.00x` / **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
+| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | **$6.64$ / $5.32\text{ GiB}$** | `8.00x` / **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
+| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | **$7.18$ / $5.75\text{ GiB}$** | `8.00x` / **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
+| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | **$7.28$ / $5.83\text{ GiB}$** | `8.00x` / `9.99x` | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
+| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | **$7.74$ / $6.19\text{ GiB}$** | `8.00x` / **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
 
 *(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via `@pytest.mark.skipif(CI or GITHUB_ACTIONS or ...)` in [`tests/test_mlgru_qci_ncm_sympy_pyo3.py`](../tests/test_mlgru_qci_ncm_sympy_pyo3.py) and requires **`63 GB`** of free disk when run sequentially with automatic cleanup, or **`128 GB`** if `--keep` is passed.)*
 
