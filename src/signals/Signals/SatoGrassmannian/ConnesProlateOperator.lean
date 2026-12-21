@@ -2090,6 +2090,47 @@ theorem prolateInfOp_sub_norm_le (c₁ c₂ : ℝ) (x : prolateInfKineticDom) :
   rw [zero_mul, zero_add, hd_sq] at hpot
   exact hpot
 
+/-! ### Cycle 6: Odd-Parity Legendre Block Matrix Elements & Positivity -/
+
+/-- Diagonal entry `(k, k)` of the odd-parity (`m = 2k + 1`) tridiagonal block of `P_c`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateodddiagentry" (title := "satograssmannian-connesprolateoperator: prolateOddDiagEntry")]
+def prolateOddDiagEntry (c : ℝ) (k : ℕ) : ℝ :=
+  prolateDiagEntry c (2 * k + 1)
+
+/-- Off-diagonal entry `(k, k+1)` of the odd-parity (`m = 2k + 1`) tridiagonal block of `P_c`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddoffdiag" (title := "satograssmannian-connesprolateoperator: prolateOddOffDiag")]
+noncomputable def prolateOddOffDiag (c : ℝ) (k : ℕ) : ℝ :=
+  c ^ 2 * legendreU2Off (2 * k + 1)
+
+/-- Strict positivity of every odd-parity diagonal entry (even at `c = 0`, since `(2k+1)(2k+2) ≥ 2`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateodddiagentry-pos" (title := "satograssmannian-connesprolateoperator: prolateOddDiagEntry_pos")]
+theorem prolateOddDiagEntry_pos (c : ℝ) (k : ℕ) :
+    0 < prolateOddDiagEntry c k := by
+  unfold prolateOddDiagEntry prolateDiagEntry
+  have h1 : 0 < ((2 * k + 1 : ℕ) : ℝ) * (((2 * k + 1 : ℕ) : ℝ) + 1) := by positivity
+  have h2 : 0 ≤ c ^ 2 * legendreU2Diag (2 * k + 1) :=
+    mul_nonneg (sq_nonneg c) (legendreU2Diag_pos (2 * k + 1)).le
+  linarith
+
+/-- Strict positivity of every odd-parity off-diagonal entry for `c ≠ 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddoffdiag-pos" (title := "satograssmannian-connesprolateoperator: prolateOddOffDiag_pos")]
+theorem prolateOddOffDiag_pos {c : ℝ} (hc : c ≠ 0) (k : ℕ) :
+    0 < prolateOddOffDiag c k := by
+  unfold prolateOddOffDiag legendreU2Off
+  have hc2 : 0 < c ^ 2 := sq_pos_of_ne_zero hc
+  have hden2 : 0 < Real.sqrt ((2 * ((2 * k + 1 : ℕ) : ℝ) + 1) * (2 * ((2 * k + 1 : ℕ) : ℝ) + 5)) :=
+    Real.sqrt_pos.mpr (by positivity)
+  exact mul_pos hc2 (div_pos (by positivity) (mul_pos (by positivity) hden2))
+
+/-- Exact odd-parity diagonal shift recurrence: `α_{2k}² + α_{2k+1}² = ⟨P̂_{2k+1}, u² P̂_{2k+1}⟩`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreshiftcoeff-odd-sq-add-prev" (title := "satograssmannian-connesprolateoperator: legendreShiftCoeff_odd_sq_add_prev")]
+theorem legendreShiftCoeff_odd_sq_add_prev (k : ℕ) :
+    legendreShiftCoeff (2 * k) ^ 2 + legendreShiftCoeff (2 * k + 1) ^ 2 =
+      legendreU2Diag (2 * k + 1) := by
+  have h := legendreShiftCoeff_sq_add_prev (2 * k + 1) (by omega)
+  simp only [Nat.add_sub_cancel] at h
+  linarith
+
 end InfiniteDimensionalProlate
 
 end
