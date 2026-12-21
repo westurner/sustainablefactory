@@ -285,4 +285,38 @@ theorem finset_det3_eq_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
   rw [finset_det3_eq_det2_mul_exp_sq, finset_det2_eq_det1_mul_exp, mul_assoc,
     ← Complex.exp_add, ← Finset.sum_add_distrib]
 
+/-! ### Cycle 25: Open-Unit-Disk Nonvanishing & `‖E₂‖/‖E₁‖` Modulus Ratio -/
+
+/-- Exact modulus ratio between order-2 and order-1 Weierstrass–Carleman factors:
+`‖E₂(z)‖ = ‖E₁(z)‖ · exp(-Re(z))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse2-eq-norm-e1-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE2_eq_norm_E1_mul_exp")]
+theorem norm_weierstrassE2_eq_norm_E1_mul_exp (z : ℂ) :
+    ‖weierstrassE2 z‖ = ‖weierstrassE1 z‖ * Real.exp (-z.re) := by
+  rw [weierstrassE2_eq_weierstrassE1_mul_exp, norm_mul, Complex.norm_exp, Complex.neg_re]
+
+/-- Nonvanishing of `E₁(z) = 1 + z` on the open unit disk `‖z‖ < 1`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse1-ne-zero-of-norm-lt-one" (title := "satograssmannian-adelicrenormalization: weierstrassE1_ne_zero_of_norm_lt_one")]
+theorem weierstrassE1_ne_zero_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
+    weierstrassE1 z ≠ 0 := by
+  intro h0
+  unfold weierstrassE1 at h0
+  have heq : z = -1 := eq_neg_of_add_eq_zero_right h0
+  rw [heq, norm_neg, norm_one] at hz
+  linarith
+
+/-- Nonvanishing of `E₂(z)` on the open unit disk `‖z‖ < 1`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse2-ne-zero-of-norm-lt-one" (title := "satograssmannian-adelicrenormalization: weierstrassE2_ne_zero_of_norm_lt_one")]
+theorem weierstrassE2_ne_zero_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) :
+    weierstrassE2 z ≠ 0 := by
+  rw [weierstrassE2_eq_weierstrassE1_mul_exp]
+  exact mul_ne_zero (weierstrassE1_ne_zero_of_norm_lt_one hz) (Complex.exp_ne_zero _)
+
+/-- Direct modulus ratio between order-3 and order-1 Weierstrass–Carleman factors:
+`‖E₃(z)‖ = ‖E₁(z)‖ · exp(-Re(z) + Re(z²) / 2)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse3-eq-norm-e1-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE3_eq_norm_E1_mul_exp")]
+theorem norm_weierstrassE3_eq_norm_E1_mul_exp (z : ℂ) :
+    ‖weierstrassE3 z‖ = ‖weierstrassE1 z‖ * Real.exp (-z.re + ((1 / 2 : ℂ) * z ^ 2).re) := by
+  rw [norm_weierstrassE3_eq_norm_E2_mul_exp, norm_weierstrassE2_eq_norm_E1_mul_exp,
+    mul_assoc, ← Real.exp_add]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
