@@ -214,12 +214,34 @@ theorem bandLimitOp_inner_eq (lam : ℝ) (f g : RealL2) :
       (contFourierUnitary.symm (timeLimitOp lam (contFourierUnitary g)))
   rw [h1, timeLimitOp_inner_eq, h2]
 
+/-- Contraction bound `‖Q_λ f‖ ≤ ‖f‖`. -/
+theorem bandLimitOp_norm_le (lam : ℝ) (f : RealL2) :
+    ‖bandLimitOp lam f‖ ≤ ‖f‖ := by
+  unfold bandLimitOp
+  simp only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+    LinearIsometryEquiv.coe_toLinearIsometry, contFourierUnitary.symm.norm_map]
+  calc ‖timeLimitOp lam (contFourierUnitary f)‖
+      ≤ ‖contFourierUnitary f‖ := timeLimitOp_norm_le lam _
+    _ = ‖f‖ := contFourierUnitary.norm_map f
+
 /-- Continuous time–band-limiting prolate integral operator `T_λ = P_λ Q_λ P_λ` on `L²(ℝ)`. -/
 @[blueprint "def:satograssmannian-wave1-continuousprolateop"
   (title := "Continuous time--band-limiting prolate operator $T_\\lambda = P_\\lambda Q_\\lambda P_\\lambda$")
   (statement := /-- $T_\lambda := P_\lambda \circ Q_\lambda \circ P_\lambda : L^2(\mathbb{R}) \to L^2(\mathbb{R})$. -/)]
 noncomputable def continuousProlateOp (lam : ℝ) : RealL2 →L[ℂ] RealL2 :=
   (timeLimitOp lam).comp ((bandLimitOp lam).comp (timeLimitOp lam))
+
+/-- `T_λ` maps `L²(ℝ)` into the time-limited subspace (`P_λ (T_λ f) = T_λ f`). -/
+theorem continuousProlateOp_range_timeLimited (lam : ℝ) (f : RealL2) :
+    timeLimitOp lam (continuousProlateOp lam f) = continuousProlateOp lam f := by
+  unfold continuousProlateOp
+  simp only [ContinuousLinearMap.comp_apply, timeLimitOp_idem]
+
+/-- `T_λ` factors through `P_λ` on the right (`T_λ (P_λ f) = T_λ f`). -/
+theorem continuousProlateOp_comp_timeLimitOp (lam : ℝ) (f : RealL2) :
+    continuousProlateOp lam (timeLimitOp lam f) = continuousProlateOp lam f := by
+  unfold continuousProlateOp
+  simp only [ContinuousLinearMap.comp_apply, timeLimitOp_idem]
 
 /-- Exact Gram inner-product formula `⟪T_λ f, f⟫ = ‖P_λ (ℱ (P_λ f))‖²`. -/
 @[blueprint "the:satograssmannian-wave1-prolate-gram"
@@ -431,6 +453,41 @@ theorem riemannPsi_modular_eq {x : ℝ} (hx : 0 < x) :
       jacobiTheta ((x : ℂ) * Complex.I) := by ring
   rw [h1, h2]
   exact jacobiTheta_imag_inv hx
+
+/-- Strict positivity `(riemannPsi x).re > 0` and reality `(riemannPsi x).im = 0` for `x > 0`. -/
+@[blueprint "the:satograssmannian-wave1-riemannpsi-real-pos"
+  (title := "Reality and strict positivity of $\\psi(x)$ for $x > 0$")
+  (statement := /-- For every $x > 0$, $\operatorname{Im}\psi(x) = 0$ and
+    $\operatorname{Re}\psi(x) > 0$. -/)]
+theorem riemannPsi_im_zero_and_re_pos {x : ℝ} (hx : 0 < x) :
+    (riemannPsi x).im = 0 ∧ 0 < (riemannPsi x).re := by
+  rw [riemannPsi_eq_tsum hx]
+  have hterm : ∀ n : ℕ,
+      Complex.exp (-(π * ((n + 1 : ℕ) : ℂ) ^ 2 * (x : ℂ))) =
+        ((Real.exp (-(π * ((n + 1 : ℕ) : ℝ) ^ 2 * x)) : ℝ) : ℂ) := by
+    intro n
+    rw [Complex.ofReal_exp]
+    push_cast
+    rfl
+  have hsummR : Summable (fun n : ℕ => Real.exp (-(π * ((n + 1 : ℕ) : ℝ) ^ 2 * x))) := by
+    have hgeom : Summable (fun n : ℕ => (Real.exp (-π * x)) ^ (n + 1)) := by
+      refine (summable_geometric_of_lt_one (Real.exp_pos _).le ?_).comp_injective
+        (fun _ _ h => Nat.succ.inj h)
+      exact Real.exp_lt_one_iff.mpr (by nlinarith [Real.pi_pos])
+    refine Summable.of_nonneg_of_le (fun n => (Real.exp_pos _).le) (fun n => ?_) hgeom
+    rw [← Real.exp_nat_mul]
+    refine Real.exp_le_exp.mpr ?_
+    have hsq : ((n + 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) ^ 2 := by
+      have h1 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos n
+      nlinarith
+    have hpx : 0 < π * x := mul_pos Real.pi_pos hx
+    nlinarith
+  have hsum_eq : (∑' n : ℕ, Complex.exp (-(π * ((n + 1 : ℕ) : ℂ) ^ 2 * (x : ℂ)))) =
+      ((∑' n : ℕ, Real.exp (-(π * ((n + 1 : ℕ) : ℝ) ^ 2 * x)) : ℝ) : ℂ) := by
+    simp_rw [hterm]
+    exact (Complex.ofRealCLM.map_tsum hsummR).symm
+  rw [hsum_eq, Complex.ofReal_im, Complex.ofReal_re]
+  refine ⟨rfl, (Real.exp_pos _).trans_le (hsummR.le_tsum 0 fun k _ => (Real.exp_pos _).le)⟩
 
 /-- Explicit exponential decay bound `‖ψ(x)‖ ≤ exp(-π x) / (1 - exp(-π x))` for `x > 0`. -/
 @[blueprint "the:satograssmannian-wave1-riemannpsi-decay"

@@ -217,8 +217,8 @@ theorem hadamardBoxProduct_differentiable (S : Finset ℂ) :
 
 /-! ## RH-INF-2 (Deep): Jensen Bound on `N(T)` & Riemann–von Mangoldt Main Term -/
 
-/-- For `T ≥ 0`, `riemannXiZerosInBox T` is contained in `closedBall 0 (1 + T)`. -/
-theorem riemannXiZerosInBox_subset_closedBall {T : ℝ} (_hT : 0 ≤ T) :
+/-- For every `T : ℝ`, `riemannXiZerosInBox T` is contained in `closedBall 0 (1 + T)`. -/
+theorem riemannXiZerosInBox_subset_closedBall (T : ℝ) :
     riemannXiZerosInBox T ⊆ closedBall (0 : ℂ) (1 + T) := by
   rintro s ⟨hsZ, hsIm⟩
   obtain ⟨h0, h1⟩ := riemannXiZeros_subset_strip hsZ
@@ -228,10 +228,10 @@ theorem riemannXiZerosInBox_subset_closedBall {T : ℝ} (_hT : 0 ≤ T) :
     _ ≤ 1 + T := add_le_add hre hsIm
 
 /-- Every zero of `riemannXi` inside `closedBall 0 (1 + T)` has analytic divisor at least `1`. -/
-private lemma one_le_divisor_riemannXi_of_mem_box {T : ℝ} (hT : 0 ≤ T) {u : ℂ}
+private lemma one_le_divisor_riemannXi_of_mem_box {T : ℝ} (_hT : 0 ≤ T) {u : ℂ}
     (hu : u ∈ riemannXiZerosInBox T) :
     (1 : ℤ) ≤ divisor riemannXi (closedBall (0 : ℂ) (1 + T)) u := by
-  have hmem : u ∈ closedBall (0 : ℂ) (1 + T) := riemannXiZerosInBox_subset_closedBall hT hu
+  have hmem : u ∈ closedBall (0 : ℂ) (1 + T) := riemannXiZerosInBox_subset_closedBall T hu
   have han : AnalyticOnNhd ℂ riemannXi (closedBall (0 : ℂ) (1 + T)) :=
     analyticOnNhd_riemannXi.mono (Set.subset_univ _)
   rw [han.divisor_apply hmem]
@@ -401,12 +401,12 @@ theorem logDeriv_riemannZeta_eq_neg_LSeries_vonMangoldt {s : ℂ} (hs : 1 < s.re
   rw [h, neg_div, neg_neg]
 
 /-- **Exact Logarithmic-Derivative Antisymmetry of `riemannXi`:**
-`logDeriv riemannXi (1 - s) = -logDeriv riemannXi s` whenever `riemannXi s ≠ 0`. -/
+`logDeriv riemannXi (1 - s) = -logDeriv riemannXi s` unconditionally for all `s : ℂ`. -/
 @[blueprint "the:satograssmannian-rhlayer1deep-logderiv-xi-one-sub"
   (title := "Logarithmic-derivative antisymmetry of $\\xi(s)$")
-  (statement := /-- For every $s \in \mathbb{C}$ with $\xi(s) \neq 0$,
+  (statement := /-- For every $s \in \mathbb{C}$,
     $\frac{\xi'}{\xi}(1 - s) = -\frac{\xi'}{\xi}(s)$. -/)]
-theorem logDeriv_riemannXi_one_sub {s : ℂ} (_hs : riemannXi s ≠ 0) :
+theorem logDeriv_riemannXi_one_sub (s : ℂ) :
     logDeriv riemannXi (1 - s) = -logDeriv riemannXi s := by
   have hcomp : riemannXi = riemannXi ∘ (fun z : ℂ => 1 - z) := by
     funext z
@@ -423,12 +423,12 @@ theorem logDeriv_riemannXi_one_sub {s : ℂ} (_hs : riemannXi s ≠ 0) :
   rw [logDeriv_apply, logDeriv_apply, riemannXi_one_sub s, heq_deriv, neg_div, neg_neg]
 
 /-- **Exact Logarithmic-Derivative Oddness of `riemannXiSpectral`:**
-`logDeriv riemannXiSpectral (-z) = -logDeriv riemannXiSpectral z`. -/
+`logDeriv riemannXiSpectral (-z) = -logDeriv riemannXiSpectral z` unconditionally for all `z : ℂ`. -/
 @[blueprint "the:satograssmannian-rhlayer1deep-logderiv-xispectral-neg"
   (title := "Logarithmic-derivative oddness of $\\Xi(z)$")
-  (statement := /-- For every $z \in \mathbb{C}$ with $\Xi(z) \neq 0$,
+  (statement := /-- For every $z \in \mathbb{C}$,
     $\frac{\Xi'}{\Xi}(-z) = -\frac{\Xi'}{\Xi}(z)$. -/)]
-theorem logDeriv_riemannXiSpectral_neg {z : ℂ} (_hz : riemannXiSpectral z ≠ 0) :
+theorem logDeriv_riemannXiSpectral_neg (z : ℂ) :
     logDeriv riemannXiSpectral (-z) = -logDeriv riemannXiSpectral z := by
   have hcomp : riemannXiSpectral = riemannXiSpectral ∘ (fun w : ℂ => -w) := by
     funext w
@@ -507,6 +507,25 @@ theorem concrete_weil_explicit_formula_implies_riemannHypothesis
   have hge := hpos δ P
   rw [C.explicit_eq δ P] at hge
   linarith
+
+/-- **Forward Direction: `_root_.RiemannHypothesis` ⇒ Arithmetic Weil Positivity:**
+Under `_root_.RiemannHypothesis`, every enumerated zero `C.z n` of `riemannXiSpectral` is real,
+so `C.W_arith δ P` is real and nonnegative for every shifted-Gaussian test function `(δ, P)`. -/
+@[blueprint "the:satograssmannian-rhlayer1deep-rh-implies-weil-arith-nonneg"
+  (title := "RH implies arithmetic Weil positivity on shifted Gaussians")
+  (statement := /-- Given a \texttt{ConcreteWeilExplicitFormulaContract} $C$,
+    $\texttt{RiemannHypothesis} \implies \forall (\delta, P),\;
+    \operatorname{Re}(W_{\mathrm{arith}}(\delta, P)) \ge 0 \land
+    \operatorname{Im}(W_{\mathrm{arith}}(\delta, P)) = 0$. -/)]
+theorem riemannHypothesis_implies_concrete_weil_arith_nonneg
+    (C : ConcreteWeilExplicitFormulaContract) (hRH : _root_.RiemannHypothesis)
+    (δ : ℝ) (P : Polynomial ℂ) :
+    0 ≤ (C.W_arith δ P).re ∧ (C.W_arith δ P).im = 0 := by
+  have hAll : AllRealZeros riemannXiSpectral :=
+    allRealZeros_riemannXiSpectral_iff_RiemannHypothesis.mpr hRH
+  have hReal : ∀ n : ℕ, (C.z n).im = 0 := fun n => hAll (C.z n) (C.hz_zero n)
+  rw [C.explicit_eq δ P]
+  exact weilInfiniteSum_gaussianCombo_nonneg_of_allRealZeros C.z C.m hReal C.hsumm δ P
 
 /-! ## RH-INF-4 (Deep): Full Hurwitz's Theorem for `AllRealZeros` & Concrete `dbnPhi` Kernel -/
 

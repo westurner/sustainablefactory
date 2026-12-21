@@ -167,6 +167,51 @@ theorem logDeriv_Gammaℝ_one :
   rw [logDeriv_Gammaℝ_eq_digamma h1, Complex.digamma_one_half]
   ring
 
+/-- **Exact Combined Logarithmic Derivative of `completedRiemannZeta` on `Re(s) > 1`:**
+Combines `logDeriv_Gammaℝ_eq_digamma` and `logDeriv_riemannZeta_eq_neg_LSeries_vonMangoldt`
+via `completedRiemannZeta = Gammaℝ * riemannZeta` on `Re(s) > 1`:
+`Λ'/Λ(s) = -(1/2) log π + (1/2) ψ(s/2) - L(Λ, s)`. -/
+@[blueprint "the:satograssmannian-wave2-logderiv-completed-zeta"
+  (title := "Exact logarithmic derivative of $\\Lambda(s)$ on $\\operatorname{Re}(s) > 1$")
+  (statement := /-- For every $s \in \mathbb{C}$ with $\operatorname{Re}(s) > 1$,
+    $\frac{\Lambda'}{\Lambda}(s) = -\tfrac{1}{2}\log\pi + \tfrac{1}{2}\psi(s/2)
+    - \sum_{n=1}^{\infty} \Lambda(n)\,n^{-s}$. -/)]
+theorem logDeriv_completedRiemannZeta_eq_digamma_sub_vonMangoldt {s : ℂ} (hs : 1 < s.re) :
+    logDeriv completedRiemannZeta s =
+      -(1 / 2 : ℂ) * Complex.log (π : ℂ) + (1 / 2 : ℂ) * Complex.digamma (s / 2) -
+        LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s := by
+  have hs0 : s ≠ 0 := by intro h; rw [h] at hs; simp at hs; linarith
+  have hs1 : s ≠ 1 := by intro h; rw [h] at hs; simp at hs
+  have hs2 : ∀ m : ℕ, s / 2 ≠ -(m : ℂ) := by
+    intro m h
+    have hre := congrArg Complex.re h
+    simp only [div_ofNat_re, neg_re, natCast_re] at hre
+    linarith [Nat.cast_nonneg (α := ℝ) m]
+  have hGne : Complex.Gammaℝ s ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos (by linarith)
+  have hZne : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_lt_re hs
+  have hGdiff : DifferentiableAt ℂ Complex.Gammaℝ s := by
+    have heq : Complex.Gammaℝ = fun z => (π : ℂ) ^ (-z / 2) * Complex.Gamma (z / 2) := by
+      funext z; exact Complex.Gammaℝ_def z
+    rw [heq]
+    have hpi : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+    have h1 : DifferentiableAt ℂ (fun z : ℂ => (π : ℂ) ^ (-z / 2)) s :=
+      ((differentiableAt_id.neg).div_const 2).const_cpow (Or.inl hpi)
+    have h2 : DifferentiableAt ℂ (fun z : ℂ => Complex.Gamma (z / 2)) s :=
+      (Complex.differentiableAt_Gamma _ hs2).comp s (differentiableAt_id.div_const 2)
+    exact h1.mul h2
+  have hZdiff : DifferentiableAt ℂ riemannZeta s := differentiableAt_riemannZeta hs1
+  have hev : completedRiemannZeta =ᶠ[𝓝 s] fun z => Complex.Gammaℝ z * riemannZeta z := by
+    have hopen : IsOpen { z : ℂ | 0 < z.re } := isOpen_lt continuous_const Complex.continuous_re
+    filter_upwards [hopen.mem_nhds (show (0 : ℝ) < s.re by linarith)] with z hz
+    have hz0 : z ≠ 0 := by intro h; rw [h] at hz; simp at hz
+    have hGz : Complex.Gammaℝ z ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos hz
+    rw [riemannZeta_def_of_ne_zero hz0, mul_div_cancel₀ _ hGz]
+  rw [(logDeriv_congr_nhds hev).eq_of_nhds,
+    logDeriv_fun_mul (x := s) hGne hZne hGdiff hZdiff,
+    logDeriv_Gammaℝ_eq_digamma hs2,
+    logDeriv_riemannZeta_eq_neg_LSeries_vonMangoldt hs]
+  ring
+
 /-! ## Part 3 (`RH-INF-1` & `RH-INF-2`): Nevanlinna Logarithmic Zero-Counting for `riemannXi` -/
 
 /-- Because `riemannXi` is entire, its Nevanlinna pole-counting function
@@ -223,6 +268,30 @@ theorem riemannXi_logCounting_zero_eq_circleAverage {R : ℝ} (hR : R ≠ 0) :
   rw [riemannXi_logCounting_top_eq_zero R, sub_zero, htrail] at hJ
   have hnorm : ‖(1 / 2 : ℂ)‖ = (1 / 2 : ℝ) := by norm_num
   simpa [hnorm] using hJ
+
+/-- **Nevanlinna Zero-Counting Modulus Bound for `riemannXi`:**
+If `R > 0`, `M ≥ 1`, and `‖riemannXi z‖ ≤ M` on `sphere 0 R`, then
+`ValueDistribution.logCounting riemannXi 0 R ≤ Real.log (2 * M)`. -/
+@[blueprint "the:satograssmannian-wave2-nevanlinna-le-log-2m"
+  (title := "Modulus upper bound on the Nevanlinna zero-counting function of $\\xi(s)$")
+  (statement := /-- If $R > 0$, $M \ge 1$, and $\|\xi(z)\| \le M$ on $\|z\| = R$, then
+    $N(R, 0; \xi) \le \log(2M)$. -/)]
+theorem riemannXi_logCounting_zero_le_of_norm_bound {R M : ℝ} (hR : 0 < R) (hM : 1 ≤ M)
+    (hbound : ∀ z ∈ sphere (0 : ℂ) R, ‖riemannXi z‖ ≤ M) :
+    ValueDistribution.logCounting riemannXi 0 R ≤ Real.log (2 * M) := by
+  rw [riemannXi_logCounting_zero_eq_circleAverage hR.ne']
+  have havg : circleAverage (fun z => Real.log ‖riemannXi z‖) 0 R ≤ Real.log M := by
+    refine Real.circleAverage_mono_on_of_le_circle ?_ ?_
+    · exact ((analyticOnNhd_riemannXi.mono (Set.subset_univ _)).mono
+        sphere_subset_closedBall).meromorphicOn.circleIntegrable_log_norm
+    · intro z hz
+      rw [abs_of_pos hR] at hz
+      rcases eq_or_ne (riemannXi z) 0 with h0 | hne
+      · simp [h0, Real.log_nonneg hM]
+      · exact Real.log_le_log (norm_pos_iff.mpr hne) (hbound z hz)
+  have hlog2M : Real.log (2 * M) = Real.log M - Real.log (1 / 2) := by
+    rw [one_div, Real.log_inv, sub_neg_eq_add, Real.log_mul (by norm_num) (by linarith), add_comm]
+  linarith
 
 /-! ## Part 4 (`Stage RH-5` Mathlib Bridges — Strictly Unaxiomatized) -/
 
