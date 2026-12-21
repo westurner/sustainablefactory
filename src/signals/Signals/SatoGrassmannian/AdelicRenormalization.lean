@@ -938,4 +938,36 @@ theorem log_norm_finset_det1_sdiff_eq_sub {S₁ S₂ : Finset ℕ}
   rw [Finset.union_sdiff_of_subset hSub] at h
   linarith
 
+/-! ### Cycle 76: Log-Modulus Shell Laws for Finite-Cutoff `det₂` on `Re(s) > 0` -/
+
+/-- Disjoint-union additivity of `log ‖det₂(S, s)‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det2-union-disjoint" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det2_union_disjoint")]
+theorem log_norm_finset_det2_union_disjoint {S₁ S₂ : Finset ℕ}
+    (hDisj : Disjoint S₁ S₂) (hS₁ : ∀ p ∈ S₁, 2 ≤ p) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₁ ∪ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ =
+      Real.log ‖∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ +
+        Real.log ‖∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ := by
+  have hpos1 : 0 < ‖∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ :=
+    norm_pos_iff.mpr (finset_det2_ne_zero_of_re_pos S₁ hS₁ hs)
+  have hpos2 : 0 < ‖∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ :=
+    norm_pos_iff.mpr (finset_det2_ne_zero_of_re_pos S₂ hS₂ hs)
+  rw [finset_det2_union_disjoint hDisj s, norm_mul,
+    Real.log_mul (ne_of_gt hpos1) (ne_of_gt hpos2)]
+
+/-- Nested-cutoff shell difference identity for `log ‖det₂(S, s)‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det2-sdiff-eq-sub" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det2_sdiff_eq_sub")]
+theorem log_norm_finset_det2_sdiff_eq_sub {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₂ \ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ =
+      Real.log ‖∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ := by
+  have h := log_norm_finset_det2_union_disjoint
+    (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right
+    (fun p hp => hS₂ p (hSub hp))
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
+  rw [Finset.union_sdiff_of_subset hSub] at h
+  linarith
+
 end Signals.SatoGrassmannian.AdelicRenormalization
