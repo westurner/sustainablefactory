@@ -365,4 +365,35 @@ theorem finset_det2_ne_zero_of_re_pos (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ 
     exact Real.rpow_lt_one_of_one_lt_of_neg (by linarith) (by linarith)
   exact weierstrassE2_ne_zero_of_norm_lt_one hnorm
 
+/-! ### Cycle 27: Inverse `det₁` / `det₂` / `det₃` Finite-Cutoff Identities -/
+
+/-- Exact identification of the finite-cutoff `det₁` product with the Euler product:
+`∏_{p ∈ S} E₁(-p^{-s}) = ∏_{p ∈ S} (1 - p^{-s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-eq-euler-prod" (title := "satograssmannian-adelicrenormalization: finset_det1_eq_euler_prod")]
+theorem finset_det1_eq_euler_prod (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) =
+      ∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s)) := by
+  refine Finset.prod_congr rfl fun p _ => ?_
+  unfold weierstrassE1
+  ring
+
+/-- Inverse `det₃` to `det₂` factorization:
+`∏_{p ∈ S} E₂(-p^{-s}) = (∏_{p ∈ S} E₃(-p^{-s})) · exp(-½ ∑_{p ∈ S} p^{-2s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-eq-det3-mul-neg-sq" (title := "satograssmannian-adelicrenormalization: finset_det2_eq_det3_mul_neg_sq")]
+theorem finset_det2_eq_det3_mul_neg_sq (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (-∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2) := by
+  rw [finset_det3_eq_det2_mul_exp_sq, mul_assoc, ← Complex.exp_add, add_neg_cancel,
+    Complex.exp_zero, mul_one]
+
+/-- Combined inverse `det₃` to `det₁` factorization:
+`∏_{p ∈ S} E₁(-p^{-s}) = (∏_{p ∈ S} E₃(-p^{-s})) · exp(-∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-eq-det3-mul-counterterm" (title := "satograssmannian-adelicrenormalization: finset_det1_eq_det3_mul_counterterm")]
+theorem finset_det1_eq_det3_mul_counterterm (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (-∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) := by
+  rw [finset_det1_eq_euler_prod, finset_euler_prod_eq_det3_mul_counterterm]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
