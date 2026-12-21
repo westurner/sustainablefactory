@@ -59,6 +59,8 @@ def added_docs(repo_root: Path, hide_commit: bool = False) -> list[AddedDoc]:
         header = GIT_HEADER.fullmatch(line)
         if header:
             date, commit = header.groups()
+            if date.endswith("Z"):
+                date = f"{date[:-1]}+00:00"
         elif not date:
             raise ValueError(f"Unexpected git log output: {line!r}")
         else:

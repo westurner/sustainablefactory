@@ -178,3 +178,24 @@ def test_main_writes_report_and_overwrites_toc(monkeypatch, tmp_path, capsys):
         "  - file: stale\n"
         "- file: references\n"
     )
+
+
+def test_added_docs_normalizes_utc_z_suffix(monkeypatch, tmp_path):
+    def fake_run(*_args, **_kwargs):
+        return subprocess.CompletedProcess(
+            args=["git", "log"],
+            returncode=0,
+            stdout="2024-01-01T00:00:00Z\ta00fccd\ndocs/first.md\n",
+            stderr="",
+        )
+
+    monkeypatch.setattr(git_list.subprocess, "run", fake_run)
+
+    docs = git_list.added_docs(tmp_path)
+
+    assert [doc.report_line() for doc in docs] == [
+        "2024-01-01T00:00:00+00:00 a00fccd docs/first.md"
+    ]
+    assert docs[0].report_line(hide_commit=True) == (
+        "2024-01-01T00:00:00+00:00 docs/first.md"
+    )
