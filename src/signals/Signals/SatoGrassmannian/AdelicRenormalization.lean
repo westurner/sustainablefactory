@@ -813,4 +813,61 @@ theorem norm_finset_det3_conj (S : Finset ℕ) (s : ℂ) :
       ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ := by
   rw [← finset_det3_conj, Complex.norm_conj]
 
+/-! ### Cycle 63: Real-Axis Reality & Euler-Product Log-Modulus Shell Laws on `Re(s) > 0` -/
+
+/-- For real `s`, the finite-cutoff `det₃(S, s)` product is purely real (`Im = 0`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-im-zero-of-real" (title := "satograssmannian-adelicrenormalization: finset_det3_im_eq_zero_of_real")]
+theorem finset_det3_im_eq_zero_of_real (S : Finset ℕ) {s : ℂ} (him : s.im = 0) :
+    (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))).im = 0 := by
+  have hconj : starRingEnd ℂ s = s := Complex.ext rfl (by simp [him])
+  have h := finset_det3_conj S s
+  rw [hconj] at h
+  exact Complex.conj_eq_iff_im.mp h
+
+/-- Disjoint-union additivity of `log ‖∏_{p ∈ S} (1 - p^{-s})‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-euler-union-disjoint" (title := "satograssmannian-adelicrenormalization: log_norm_finset_euler_union_disjoint")]
+theorem log_norm_finset_euler_union_disjoint {S₁ S₂ : Finset ℕ}
+    (hDisj : Disjoint S₁ S₂) (hS₁ : ∀ p ∈ S₁, 2 ≤ p) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₁ ∪ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+      Real.log ‖∏ p ∈ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ +
+        Real.log ‖∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ := by
+  have hpos1 : 0 < ‖∏ p ∈ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ :=
+    norm_pos_iff.mpr (finset_euler_prod_ne_zero_of_re_pos S₁ hS₁ hs)
+  have hpos2 : 0 < ‖∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ :=
+    norm_pos_iff.mpr (finset_euler_prod_ne_zero_of_re_pos S₂ hS₂ hs)
+  rw [norm_finset_euler_prod_union_disjoint hDisj s,
+    Real.log_mul (ne_of_gt hpos1) (ne_of_gt hpos2)]
+
+/-- Nested-cutoff shell difference identity for `log ‖∏_{p ∈ S} (1 - p^{-s})‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-euler-sdiff-eq-sub" (title := "satograssmannian-adelicrenormalization: log_norm_finset_euler_sdiff_eq_sub")]
+theorem log_norm_finset_euler_sdiff_eq_sub {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₂ \ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+      Real.log ‖∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ -
+        Real.log ‖∏ p ∈ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ := by
+  have h := log_norm_finset_euler_union_disjoint
+    (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right
+    (fun p hp => hS₂ p (hSub hp))
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
+  rw [Finset.union_sdiff_of_subset hSub] at h
+  linarith
+
+/-- Quantitative shell counterterm defect bound between nested cutoffs `S₁ ⊆ S₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-euler-sdiff-sub-det3-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_euler_sdiff_sub_det3_le")]
+theorem abs_log_norm_finset_euler_sdiff_sub_det3_le {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |(Real.log ‖∏ p ∈ S₂, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ -
+        Real.log ‖∏ p ∈ S₁, ((1 : ℂ) - (p : ℂ) ^ (-s))‖) -
+      (Real.log ‖∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))‖)| ≤
+      (∑ p ∈ S₂ \ S₁, (p : ℝ) ^ (-s.re)) +
+        (1 / 2 : ℝ) * ∑ p ∈ S₂ \ S₁, (p : ℝ) ^ (-(2 * s.re)) := by
+  rw [← log_norm_finset_euler_sdiff_eq_sub hSub hS₂ hs,
+    ← log_norm_finset_det3_sdiff_eq_sub hSub hS₂ hs]
+  exact abs_log_norm_finset_euler_sub_det3_le (S₂ \ S₁)
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
+
 end Signals.SatoGrassmannian.AdelicRenormalization
