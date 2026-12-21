@@ -736,4 +736,27 @@ theorem gln_li_sum_one_mono_weights_of_strip (S : Finset ℂ) (m₁ m₂ : ℂ �
     mul_le_mul_of_nonneg_right (hm ρ hρ)
       (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
 
+/-! ### Cycle 80: General-`n` Quartet Real-Part Collapse -/
+
+/-- For every `n : ℕ` and `ρ : ℂ`, the real part of the `n`-th Lagarias–Li sum over the
+functional-equation/conjugate quartet `{ρ, conj(ρ), 1 - ρ, 1 - conj(ρ)}` collapses to
+twice the `{ρ, 1 - ρ}` pair. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-eq-two-mul-pair" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_eq_two_mul_pair")]
+theorem gln_quadruple_li_summand_eq_two_mul_pair (ρ : ℂ) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ n).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ n).re =
+      2 * (((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ n).re) := by
+  have h1 : ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+    rw [gln_li_summand_conj ρ n, Complex.conj_re]
+  have h2 : ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ n).re =
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ n).re := by
+    have hconj : (1 : ℂ) - starRingEnd ℂ ρ = starRingEnd ℂ ((1 : ℂ) - ρ) := by simp
+    rw [hconj, gln_li_summand_conj (1 - ρ) n, Complex.conj_re]
+  rw [h1, h2]
+  ring
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
