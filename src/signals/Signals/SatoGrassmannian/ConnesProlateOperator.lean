@@ -1386,6 +1386,147 @@ theorem prolateInf_limit_spectral_realization
     exact ⟨x, hx, tendsto_nhds_unique htP htz⟩
   exact ⟨hSpec, Signals.SatoGrassmannian.RemainingGaps.allRealZeros_of_spectral_realization hSpec⟩
 
+/-! ### Baby Steps Toward Approximate Eigenvectors & Weyl Sequences -/
+
+/-- Standard orthonormal basis vector `e_m ∈ ProlateL2 = ℓ²(ℕ, ℂ)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatebasis" (title := "satograssmannian-connesprolateoperator: prolateBasis")]
+noncomputable def prolateBasis (m : ℕ) : ProlateL2 :=
+  lp.single 2 m (1 : ℂ)
+
+/-- Every standard basis vector `e_m` has unit norm in `ProlateL2`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatebasis-norm" (title := "satograssmannian-connesprolateoperator: prolateBasis_norm")]
+theorem prolateBasis_norm (m : ℕ) : ‖prolateBasis m‖ = 1 := by
+  unfold prolateBasis
+  rw [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_one]
+
+/-- Every standard basis vector `e_m` lies in `prolateInfKineticDom` (so `dom(prolateInfOp c)`
+contains all finitely supported sequences). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatebasis-mem-dom" (title := "satograssmannian-connesprolateoperator: prolateBasis_mem_dom")]
+theorem prolateBasis_mem_dom (m : ℕ) : prolateBasis m ∈ prolateInfKineticDom := by
+  refine summable_of_ne_finset_zero (s := {m}) fun k hk => ?_
+  have hne : k ≠ m := by simpa using hk
+  simp [prolateBasis, lp.single_apply, hne]
+
+/-- **Exact Tridiagonal Action on the Ground-State Mode `e₀`:**
+`P_c e₀ = (c² / 3) e₀ + (c² · legendreU2Off 0) e₁`, with all coordinates `k ≥ 2` zero. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-zero-apply" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_zero_apply")]
+theorem prolateInfOp_basis_zero_apply (c : ℝ) (k : ℕ) :
+    ((prolateInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_dom 0⟩) k =
+      if k = 0 then ((c ^ 2 / 3 : ℝ) : ℂ)
+      else if k = 1 then ((c ^ 2 * legendreU2Off 0 : ℝ) : ℂ)
+      else 0 := by
+  change ((prolateKinWeight k : ℝ) : ℂ) * (prolateBasis 0) k +
+      prolateInfPotentialCoord c (fun j => (prolateBasis 0) j) k = _
+  unfold prolateKinWeight prolateInfPotentialCoord prolateBasis legendreU2Diag
+  cases k with
+  | zero =>
+      simp [lp.single_apply]
+      ring
+  | succ j =>
+      cases j with
+      | zero =>
+          simp [lp.single_apply]
+      | succ r =>
+          simp [lp.single_apply]
+
+/-- **Exact Weyl Residual Norm of `e₀`:**
+`‖P_c e₀ - (c² / 3) e₀‖ = c² · legendreU2Off 0` identically on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-zero-residual-norm" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_zero_residual_norm")]
+theorem prolateInfOp_basis_zero_residual_norm (c : ℝ) :
+    ‖(prolateInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_dom 0⟩ -
+        ((c ^ 2 / 3 : ℝ) : ℂ) • prolateBasis 0‖ =
+      c ^ 2 * legendreU2Off 0 := by
+  have heq : (prolateInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_dom 0⟩ -
+        ((c ^ 2 / 3 : ℝ) : ℂ) • prolateBasis 0 =
+      lp.single 2 1 ((c ^ 2 * legendreU2Off 0 : ℝ) : ℂ) := by
+    ext k
+    simp only [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+      prolateInfOp_basis_zero_apply]
+    unfold prolateBasis
+    cases k with
+    | zero =>
+        simp [lp.single_apply]
+    | succ j =>
+        cases j with
+        | zero =>
+            simp [lp.single_apply]
+        | succ r =>
+            simp [lp.single_apply]
+  rw [heq, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), Complex.norm_real]
+  have hnn : 0 ≤ c ^ 2 * legendreU2Off 0 := by
+    unfold legendreU2Off
+    positivity
+  exact Real.norm_of_nonneg hnn
+
+/-- **Fundamental Symmetric Residual Lower Bound (Weyl Inequality):**
+For any symmetric operator `D` on a complex Hilbert space `H`, any `z : ℂ`, and any
+`x ∈ dom(D)`, `|z.im| * ‖x‖ ≤ ‖D x - z • x‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-symmetricop-abs-im-mul-norm-le-residual" (title := "satograssmannian-connesprolateoperator: symmetricOp_abs_im_mul_norm_le_residual")]
+theorem symmetricOp_abs_im_mul_norm_le_residual {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D : SymmetricOp H) (z : ℂ) (x : D.dom) :
+    |z.im| * ‖(x : H)‖ ≤ ‖D.op x - z • (x : H)‖ := by
+  let Dshift : SymmetricOp H :=
+    { dom := D.dom
+      op := D.op - (z.re : ℂ) • D.dom.subtype
+      symm := fun u v => by
+        simp only [LinearMap.sub_apply, LinearMap.smul_apply, Submodule.coe_subtype,
+          inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+          Complex.conj_ofReal]
+        rw [D.symm u v] }
+  have hdecomp : D.op x - z • (x : H) =
+      Dshift.op x + (((-z.im : ℝ) : ℂ) * Complex.I) • (x : H) := by
+    have hz : z = (z.re : ℂ) + (z.im : ℂ) * Complex.I := (Complex.re_add_im z).symm
+    change D.op x - z • (x : H) =
+      (D.op x - (z.re : ℂ) • (x : H)) + (((-z.im : ℝ) : ℂ) * Complex.I) • (x : H)
+    nth_rw 1 [hz]
+    rw [add_smul, sub_add_eq_sub_sub, Complex.ofReal_neg, neg_mul, neg_smul, sub_eq_add_neg]
+  have hpyth := Dshift.norm_sq_add_smul_I (-z.im) x
+  rw [← hdecomp] at hpyth
+  have hsq : (|z.im| * ‖(x : H)‖) ^ 2 ≤ ‖D.op x - z • (x : H)‖ ^ 2 := by
+    rw [mul_pow, sq_abs, hpyth]
+    have hnn : 0 ≤ ‖Dshift.op x‖ ^ 2 := sq_nonneg _
+    nlinarith
+  nlinarith [mul_nonneg (abs_nonneg z.im) (norm_nonneg (x : H)),
+    norm_nonneg (D.op x - z • (x : H))]
+
+/-- **General Weyl-Sequence Reality Theorem (`P_inf`-Free):**
+If a sequence of symmetric operators `P_n` admits unit approximate eigenvectors
+`x_n ∈ dom(P_n)` with `‖P_n x_n - z • x_n‖ → 0`, then `z.im = 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-im-eq-zero-of-residual-tendsto-zero" (title := "satograssmannian-connesprolateoperator: weyl_im_eq_zero_of_residual_tendsto_zero")]
+theorem weyl_im_eq_zero_of_residual_tendsto_zero {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (P : ℕ → SymmetricOp H) (z : ℂ)
+    (x : ∀ n : ℕ, (P n).dom)
+    (hunit : ∀ n : ℕ, ‖((x n : (P n).dom) : H)‖ = 1)
+    (hres : Filter.Tendsto (fun n : ℕ => ‖(P n).op (x n) - z • ((x n : (P n).dom) : H)‖)
+      Filter.atTop (nhds 0)) :
+    z.im = 0 := by
+  have hle : ∀ n : ℕ, |z.im| ≤ ‖(P n).op (x n) - z • ((x n : (P n).dom) : H)‖ := by
+    intro n
+    have h := symmetricOp_abs_im_mul_norm_le_residual (P n) z (x n)
+    rwa [hunit n, mul_one] at h
+  have habs_le : |z.im| ≤ 0 := ge_of_tendsto hres (Filter.Eventually.of_forall hle)
+  exact abs_nonpos_iff.mp habs_le
+
+/-- **`P_inf`-Free Weyl-Sequence Route to `AllRealZeros Ξ`:**
+You do not even need to construct a limiting operator `P_inf` to prove `AllRealZeros Ξ`
+(RH): if every zero `z` of `Ξ` admits a cutoff sequence `c : ℕ → ℝ` and unit vectors
+`x_n ∈ prolateInfKineticDom` with `‖(prolateInfOp (c n)).op x_n - z • x_n‖ → 0`,
+then `AllRealZeros Ξ` holds immediately. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-allrealzeros-of-prolateinf-weyl-sequence" (title := "satograssmannian-connesprolateoperator: weyl_allRealZeros_of_prolateInf_weyl_sequence")]
+theorem weyl_allRealZeros_of_prolateInf_weyl_sequence (Ξ : ℂ → ℂ)
+    (hWeyl : ∀ z : ℂ, Ξ z = 0 →
+      ∃ (c : ℕ → ℝ) (x : ∀ n : ℕ, (prolateInfOp (c n)).dom),
+        (∀ n : ℕ, ‖((x n : (prolateInfOp (c n)).dom) : ProlateL2)‖ = 1) ∧
+        Filter.Tendsto (fun n : ℕ =>
+          ‖(prolateInfOp (c n)).op (x n) - z • ((x n : (prolateInfOp (c n)).dom) : ProlateL2)‖)
+          Filter.atTop (nhds 0)) :
+    AllRealZeros Ξ := by
+  intro z hz
+  obtain ⟨c, x, hunit, hres⟩ := hWeyl z hz
+  exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateInfOp (c n)) z x hunit hres
+
 end InfiniteDimensionalProlate
 
 end
