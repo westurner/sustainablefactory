@@ -826,4 +826,31 @@ theorem gln_li_sum_one_strict_growth_of_strip {S₁ S₂ : Finset ℂ} (hSub : S
           (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ (Finset.sdiff_subset hρ))).le) hmem)
   linarith
 
+/-! ### Cycle 84: `n = 1` Conjugate-Pair Symmetry & Nonnegativity on `Re(ρ) > 0` -/
+
+/-- Conjugate invariance of the `n = 1` functional-equation pair real part. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-pair-one-re-conj" (title := "satograssmannian-automorphicglnweil: gln_li_pair_one_re_conj")]
+theorem gln_li_pair_one_re_conj (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 1).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re := by
+  have h1 : ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 1).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re := by
+    rw [gln_li_summand_conj ρ 1, Complex.conj_re]
+  have h2 : ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 1).re =
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re := by
+    have hconj : (1 : ℂ) - starRingEnd ℂ ρ = starRingEnd ℂ ((1 : ℂ) - ρ) := by simp
+    rw [hconj, gln_li_summand_conj (1 - ρ) 1, Complex.conj_re]
+  rw [h1, h2]
+
+/-- Unconditional nonnegativity of the `n = 1` Lagarias–Li sum for nonnegative weights on
+`Re(ρ) > 0` without assuming GRH. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-nonneg-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_nonneg_of_strip")]
+theorem gln_li_sum_one_nonneg_of_strip (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ) (hStrip : ∀ ρ ∈ S, 0 < ρ.re) :
+    0 ≤ ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re :=
+  Finset.sum_nonneg fun ρ hρ =>
+    mul_nonneg (hm ρ hρ) (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
