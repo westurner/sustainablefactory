@@ -495,4 +495,37 @@ theorem gln_li_sum_pos_of_exists_gt_half
     (Finset.single_le_sum (f := fun ρ => m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re)
       hterm_nn hρ₀)
 
+/-! ### Cycle 53: Disjoint-Union Additivity & Subset Monotonicity of Li Sums -/
+
+/-- Exact disjoint-union additivity of weighted finite Lagarias Li sums. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-union-disjoint" (title := "satograssmannian-automorphicglnweil: gln_li_sum_union_disjoint")]
+theorem gln_li_sum_union_disjoint {S₁ S₂ : Finset ℂ} (hDisj : Disjoint S₁ S₂)
+    (m : ℂ → ℝ) (n : ℕ) :
+    (∑ ρ ∈ S₁ ∪ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) =
+      (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) +
+        (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) :=
+  Finset.sum_union hDisj
+
+/-- **Subset Monotonicity of Finite Li Sums (`RH-OPEN-2`):**
+Under an `AutomorphicGLNWitness`, enlarging a finite zero set `S₁ ⊆ S₂` can only
+increase every nonnegative-weighted Lagarias Li sum. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-subset-le" (title := "satograssmannian-automorphicglnweil: gln_li_sum_subset_le_of_witness")]
+theorem gln_li_sum_subset_le_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S₂, 0 ≤ m ρ)
+    (hZ : ∀ ρ ∈ S₂, NonTrivialLZero ρ) (n : ℕ) :
+    (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) ≤
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) := by
+  have hunion : S₁ ∪ (S₂ \ S₁) = S₂ := Finset.union_sdiff_of_subset hSub
+  have hadd := gln_li_sum_union_disjoint (S₁ := S₁) (S₂ := S₂ \ S₁)
+    disjoint_sdiff_self_right m n
+  rw [hunion] at hadd
+  have hdiff_nn : 0 ≤ ∑ ρ ∈ S₂ \ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re :=
+    gln_li_sum_nonneg_of_witness W (S₂ \ S₁) m
+      (fun ρ hρ => hm ρ (Finset.sdiff_subset hρ))
+      (fun ρ hρ => hZ ρ (Finset.sdiff_subset hρ)) n
+  linarith
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil

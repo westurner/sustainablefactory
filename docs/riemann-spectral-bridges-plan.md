@@ -309,4 +309,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **50** | `AutomorphicGLNWeil.lean` | Conjugation equivariance & real-zero reality: `gln_cayley_conj`, `gln_li_summand_conj`, `gln_li_summand_im_eq_zero_of_real` |
 | **51** | `AutomorphicGLNWeil.lean` | Critical-line unitarity & zero-order sum vanishing: `gln_critical_line_cayley_inv_eq_conj`, `gln_li_sum_zero_order` |
 | **52** | `AutomorphicGLNWeil.lean` | Weight monotonicity & strict right-half-plane sum positivity: `gln_li_sum_mono_weights_of_witness`, `gln_li_sum_pos_of_exists_gt_half` |
+| **53** | `AutomorphicGLNWeil.lean` | Disjoint-union additivity & subset monotonicity: `gln_li_sum_union_disjoint`, `gln_li_sum_subset_le_of_witness` |
 
