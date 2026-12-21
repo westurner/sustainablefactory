@@ -3837,6 +3837,104 @@ theorem prolateFullOp_pair_residual_norm_sq (c : ℝ) (z : ℂ)
   rw [prolateFullL2_norm_sq]
   rfl
 
+/-! ### Cycle 41: Sector-to-Full Weyl Lift & Uniform Even-Mode Basis Residual Bound -/
+
+/-- **Uniform Even-Parity Basis Residual Upper Bound (`≤ √2 c² / 3`):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-residual-norm-le-sqrt2" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_residual_norm_le_sqrt2")]
+theorem prolateInfOp_basis_residual_norm_le_sqrt2 (c : ℝ) (m : ℕ) :
+    ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+        ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m‖ ≤
+      Real.sqrt 2 * (c ^ 2 / 3) := by
+  have hsq := prolateInfOp_basis_shift_residual_norm_sq c m
+    ((prolateDiagEntry c (2 * m) : ℝ) : ℂ)
+  simp only [sub_self, norm_zero, zero_pow two_ne_zero, zero_add] at hsq
+  have hoff_le : ∀ j : ℕ, prolateEvenOffDiag c j ^ 2 ≤ (c ^ 2 / 3) ^ 2 := by
+    intro j
+    have hnn : 0 ≤ prolateEvenOffDiag c j := by
+      unfold prolateEvenOffDiag legendreU2Off; positivity
+    have hle : prolateEvenOffDiag c j ≤ c ^ 2 / 3 := by
+      unfold prolateEvenOffDiag
+      have h1 := legendreU2Off_le_one_third (2 * j)
+      nlinarith [sq_nonneg c]
+    exact pow_le_pow_left₀ hnn hle 2
+  have hRHS_sq : (Real.sqrt 2 * (c ^ 2 / 3)) ^ 2 = 2 * (c ^ 2 / 3) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num)]
+  have hle_sq : ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+      ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m‖ ^ 2 ≤
+      (Real.sqrt 2 * (c ^ 2 / 3)) ^ 2 := by
+    rw [hsq, hRHS_sq]
+    have h1 := hoff_le m
+    by_cases hm : 0 < m
+    · simp only [hm, ↓reduceIte]
+      have h2 := hoff_le (m - 1)
+      linarith
+    · simp only [hm, ↓reduceIte, add_zero]
+      nlinarith [sq_nonneg (c ^ 2 / 3)]
+  have hRHS_nn : 0 ≤ Real.sqrt 2 * (c ^ 2 / 3) := by positivity
+  nlinarith [norm_nonneg ((prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+    ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m)]
+
+/-- **Parity-Complete Weyl Lift:** if `xe_n` is a unit Weyl sequence for `prolateInfOp (c n)`
+and `xo_n` is a unit Weyl sequence for `prolateOddInfOp (c n)` at the same `z : ℂ`, then
+`p_n = (1 / √2) (xe_n, xo_n)` is a unit Weyl sequence for `prolateFullOp (c n)` and `z.im = 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-im-eq-zero-of-both-sectors" (title := "satograssmannian-connesprolateoperator: weyl_im_eq_zero_of_both_sectors")]
+theorem weyl_im_eq_zero_of_both_sectors
+    (c : ℕ → ℝ) (z : ℂ)
+    (xe : ∀ n : ℕ, (prolateInfOp (c n)).dom)
+    (xo : ∀ n : ℕ, (prolateOddInfOp (c n)).dom)
+    (hunit_e : ∀ n : ℕ, ‖((xe n : (prolateInfOp (c n)).dom) : ProlateL2)‖ = 1)
+    (hunit_o : ∀ n : ℕ, ‖((xo n : (prolateOddInfOp (c n)).dom) : ProlateL2)‖ = 1)
+    (hres_e : Filter.Tendsto (fun n : ℕ =>
+      ‖(prolateInfOp (c n)).op (xe n) - z • ((xe n : (prolateInfOp (c n)).dom) : ProlateL2)‖)
+      Filter.atTop (nhds 0))
+    (hres_o : Filter.Tendsto (fun n : ℕ =>
+      ‖(prolateOddInfOp (c n)).op (xo n) - z • ((xo n : (prolateOddInfOp (c n)).dom) : ProlateL2)‖)
+      Filter.atTop (nhds 0)) :
+    z.im = 0 := by
+  let p : ∀ n : ℕ, (prolateFullOp (c n)).dom := fun n =>
+    ⟨prolateFullPair (xe n).1 (xo n).1, ⟨(xe n).2, (xo n).2⟩⟩
+  have hne : ∀ n : ℕ, ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2) ≠ 0 := by
+    intro n h0
+    have hsq : ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ ^ 2 = 2 := by
+      rw [prolateFullL2_norm_sq]
+      change ‖(xe n).1‖ ^ 2 + ‖(xo n).1‖ ^ 2 = 2
+      rw [hunit_e n, hunit_o n]
+      norm_num
+    rw [h0, norm_zero, zero_pow two_ne_zero] at hsq
+    norm_num at hsq
+  have hnorm_p : ∀ n : ℕ, ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ = Real.sqrt 2 := by
+    intro n
+    have hsq : ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ ^ 2 = 2 := by
+      rw [prolateFullL2_norm_sq]
+      change ‖(xe n).1‖ ^ 2 + ‖(xo n).1‖ ^ 2 = 2
+      rw [hunit_e n, hunit_o n]
+      norm_num
+    rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
+  have hres_sq : Filter.Tendsto (fun n : ℕ =>
+      ‖(prolateFullOp (c n)).op (p n) -
+        z • ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ ^ 2)
+      Filter.atTop (nhds 0) := by
+    have hsum : Filter.Tendsto (fun n : ℕ =>
+        ‖(prolateInfOp (c n)).op (xe n) - z • (xe n).1‖ ^ 2 +
+          ‖(prolateOddInfOp (c n)).op (xo n) - z • (xo n).1‖ ^ 2)
+        Filter.atTop (nhds 0) := by
+      have h := (hres_e.pow 2).add (hres_o.pow 2)
+      rw [zero_pow two_ne_zero, add_zero] at h
+      exact h
+    exact hsum.congr fun n => (prolateFullOp_pair_residual_norm_sq (c n) z (xe n) (xo n)).symm
+  have hres_p : Filter.Tendsto (fun n : ℕ =>
+      ‖(prolateFullOp (c n)).op (p n) -
+        z • ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ /
+        ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖)
+      Filter.atTop (nhds 0) := by
+    have hsqrt := hres_sq.sqrt
+    rw [Real.sqrt_zero] at hsqrt
+    have hdiv := hsqrt.div_const (Real.sqrt 2)
+    rw [zero_div] at hdiv
+    refine hdiv.congr fun n => ?_
+    rw [Real.sqrt_sq (norm_nonneg _), hnorm_p n]
+  exact weyl_im_eq_zero_of_prolateFull_relative_residual c z p hne hres_p
+
 end InfiniteDimensionalProlate
 
 end
