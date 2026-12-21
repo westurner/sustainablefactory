@@ -4644,6 +4644,50 @@ theorem prolateOddOp_eigenvalue_ge_two (c : ℝ) {N : ℕ}
   have hnorm_pos : 0 < ‖vx‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
   nlinarith
 
+/-! ### Cycle 69: Odd-Parity Finite-Section Imaginary-Shift Resolvent Bijectivity -/
+
+/-- **Unconditional Finite-Section Resolvent Bijectivity for `prolateOddOp c N`:**
+For every `c : ℝ`, `N : ℕ`, and nonzero `μ ∈ ℝ`, the map `x ↦ (prolateOddOp c N).op x + iμ x`
+is bijective on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddop-shift-bijective" (title := "satograssmannian-connesprolateoperator: prolateOddOp_shift_bijective")]
+theorem prolateOddOp_shift_bijective (c : ℝ) (N : ℕ) {μ : ℝ} (hμ : μ ≠ 0) :
+    Function.Bijective (fun x : (prolateOddOp c N).dom =>
+      (prolateOddOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N))) := by
+  let L : (prolateOddOp c N).dom →ₗ[ℂ] (prolateOddOp c N).dom :=
+    { toFun := fun x => ⟨(prolateOddOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N)),
+        Submodule.mem_top⟩
+      map_add' := fun x y => by
+        apply Subtype.ext
+        change (prolateOddOp c N).op (x + y) + ((μ : ℂ) * Complex.I) • ((x : EuclideanSpace ℂ (Fin N)) + y) =
+          ((prolateOddOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N))) +
+          ((prolateOddOp c N).op y + ((μ : ℂ) * Complex.I) • (y : EuclideanSpace ℂ (Fin N)))
+        rw [map_add, smul_add]; abel
+      map_smul' := fun r x => by
+        apply Subtype.ext
+        change (prolateOddOp c N).op (r • x) + ((μ : ℂ) * Complex.I) • (r • (x : EuclideanSpace ℂ (Fin N))) =
+          r • ((prolateOddOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N)))
+        rw [map_smul, smul_add, smul_comm] }
+  have hL_inj : Function.Injective L := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    have hval : (prolateOddOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N)) = 0 :=
+      congrArg Subtype.val hx
+    by_contra hxne
+    have hvxne : (x : EuclideanSpace ℂ (Fin N)) ≠ 0 := fun h0 => hxne (Subtype.ext h0)
+    have heig : (prolateOddOp c N).op x = (-((μ : ℂ) * Complex.I)) • (x : EuclideanSpace ℂ (Fin N)) := by
+      rw [neg_smul]
+      exact eq_neg_of_add_eq_zero_left hval
+    have him := (prolateOddOp c N).eigenvalue_im_eq_zero hvxne heig
+    simp [hμ] at him
+  have hL_bij : Function.Bijective L :=
+    ⟨hL_inj, LinearMap.injective_iff_surjective.mp hL_inj⟩
+  constructor
+  · intro x y hxy
+    exact hL_bij.1 (Subtype.ext hxy)
+  · intro y
+    obtain ⟨x, hx⟩ := hL_bij.2 ⟨y, Submodule.mem_top⟩
+    exact ⟨x, congrArg Subtype.val hx⟩
+
 end InfiniteDimensionalProlate
 
 end
