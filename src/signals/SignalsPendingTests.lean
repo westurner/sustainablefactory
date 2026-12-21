@@ -8303,4 +8303,16 @@ example {R : ℝ} (hR : R ≠ 0) :
         0 R - Real.log (1 / 2) :=
   Signals.SatoGrassmannian.RHMathlibWave2.riemannXi_logCounting_zero_eq_circleAverage hR
 
+example (n : ℕ) (u : ℝ) :
+    Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhiTerm n u =
+      (Real.exp (4 * u)) ^ ((5 : ℝ) / 4) *
+        (2 * Real.exp (4 * u) *
+            deriv (deriv (Signals.SatoGrassmannian.RHMathlibWave1.psiTerm n)) (Real.exp (4 * u)) +
+          3 * deriv (Signals.SatoGrassmannian.RHMathlibWave1.psiTerm n) (Real.exp (4 * u))) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.dbnPhiTerm_eq_psiTerm_deriv n u
+
+noncomputable example (lam : ℝ) :
+    Signals.SatoGrassmannian.RHGaps.SymmetricOp Signals.SatoGrassmannian.RHMathlibWave1.RealL2 :=
+  Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateSymmetricOp lam
+
 end SignalsPendingTests

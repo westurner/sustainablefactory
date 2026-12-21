@@ -100,6 +100,18 @@ theorem pnt_chebyshev_theta_tendsto_one :
     Tendsto (fun x : ℝ => θ x / x) atTop (𝓝 1) :=
   tendsto_theta_div_atTop
 
+/-- **Unconditional Prime Number Theorem in Arithmetic Progressions (von Mangoldt form):**
+Directly wraps Mathlib's `ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop`. -/
+@[blueprint "the:satograssmannian-wave2-pnt-ap-vonmangoldt"
+  (title := "Prime Number Theorem in arithmetic progressions (von Mangoldt form)")
+  (statement := /-- For $q \ge 1$ and $\gcd(a, q) = 1$,
+    $\frac{1}{N}\sum_{n < N,\; n \equiv a \pmod q} \Lambda(n) \to \frac{1}{\varphi(q)}$. -/)]
+theorem pnt_vonMangoldt_modEq_tendsto {q a : ℕ} [NeZero q] (ha : a.Coprime q) :
+    Tendsto (fun x : ℝ => (∑ n ∈ (Finset.Icc 0 ⌊x⌋₊).filter (· ≡ a [MOD q]),
+        ArithmeticFunction.vonMangoldt n) / x)
+      atTop (𝓝 ((q.totient : ℝ)⁻¹)) :=
+  ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop ha
+
 /-- **Exact Archimedean Logarithmic Derivative of `Gammaℝ`:**
 For any `s : ℂ` with `s / 2 ∉ -ℕ` (in particular all `Re(s) > 0`),
 `logDeriv Complex.Gammaℝ s = -(1/2) * Complex.log π + (1/2) * Complex.digamma (s / 2)`. -/

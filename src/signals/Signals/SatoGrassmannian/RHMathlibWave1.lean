@@ -190,6 +190,30 @@ noncomputable def bandLimitOp (lam : ℝ) : RealL2 →L[ℂ] RealL2 :=
   contFourierUnitary.symm.toLinearIsometry.toContinuousLinearMap.comp
     ((timeLimitOp lam).comp contFourierUnitary.toLinearIsometry.toContinuousLinearMap)
 
+/-- Idempotency `Q_λ (Q_λ f) = Q_λ f` on `L²(ℝ)`. -/
+theorem bandLimitOp_idem (lam : ℝ) (f : RealL2) :
+    bandLimitOp lam (bandLimitOp lam f) = bandLimitOp lam f := by
+  unfold bandLimitOp
+  simp only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+    LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometryEquiv.apply_symm_apply,
+    timeLimitOp_idem]
+
+/-- Self-adjointness `⟪Q_λ f, g⟫ = ⟪f, Q_λ g⟫` on `L²(ℝ)`. -/
+theorem bandLimitOp_inner_eq (lam : ℝ) (f g : RealL2) :
+    ⟪bandLimitOp lam f, g⟫_ℂ = ⟪f, bandLimitOp lam g⟫_ℂ := by
+  unfold bandLimitOp
+  simp only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+    LinearIsometryEquiv.coe_toLinearIsometry]
+  have h1 : ⟪contFourierUnitary.symm (timeLimitOp lam (contFourierUnitary f)), g⟫_ℂ =
+      ⟪timeLimitOp lam (contFourierUnitary f), contFourierUnitary g⟫_ℂ := by
+    simpa using (contFourierUnitary.inner_map_map
+      (contFourierUnitary.symm (timeLimitOp lam (contFourierUnitary f))) g).symm
+  have h2 : ⟪contFourierUnitary f, timeLimitOp lam (contFourierUnitary g)⟫_ℂ =
+      ⟪f, contFourierUnitary.symm (timeLimitOp lam (contFourierUnitary g))⟫_ℂ := by
+    simpa using contFourierUnitary.inner_map_map f
+      (contFourierUnitary.symm (timeLimitOp lam (contFourierUnitary g)))
+  rw [h1, timeLimitOp_inner_eq, h2]
+
 /-- Continuous time–band-limiting prolate integral operator `T_λ = P_λ Q_λ P_λ` on `L²(ℝ)`. -/
 @[blueprint "def:satograssmannian-wave1-continuousprolateop"
   (title := "Continuous time--band-limiting prolate operator $T_\\lambda = P_\\lambda Q_\\lambda P_\\lambda$")
@@ -313,6 +337,16 @@ theorem continuousProlateOp_eigenvalue_in_Icc (lam : ℝ) {f : RealL2} (hf : f �
     exact le_of_mul_le_mul_right h2 hfnorm_pos
   exact ⟨him, hge0, hle1⟩
 
+/-- Packages `continuousProlateOp lam` as a `Signals.SatoGrassmannian.RHGaps.SymmetricOp RealL2`. -/
+@[blueprint "def:satograssmannian-wave1-prolate-symmetricop"
+  (title := "SymmetricOp instance for the continuous $L^2(\\mathbb{R})$ prolate operator")
+  (statement := /-- Bundles $T_\lambda = P_\lambda Q_\lambda P_\lambda$ as a
+    \texttt{SymmetricOp RealL2} with everywhere-defined domain. -/)]
+noncomputable def continuousProlateSymmetricOp (lam : ℝ) : SymmetricOp RealL2 where
+  dom := ⊤
+  op := (continuousProlateOp lam).toLinearMap.comp (Submodule.subtype ⊤)
+  symm := fun x y => continuousProlateOp_inner_eq lam x.1 y.1
+
 /-- **Stage RH-5 (Path 2) Continuous `L²(ℝ)` Bridge:**
 Any symmetric operator `P_∞ : SymmetricOp RealL2` satisfying
 `SpectralRealization P_∞ riemannXiSpectral` proves `_root_.RiemannHypothesis` unconditionally. -/
@@ -416,6 +450,56 @@ theorem norm_riemannPsi_le {x : ℝ} (hx : 0 < x) :
         div_le_div_of_nonneg_right h (by norm_num)
     _ = Real.exp (-π * x) / (1 - Real.exp (-π * x)) := by ring
 
+/-- Single exponential term `g_n(x) = exp(-π n² x)` of `riemannPsi`. -/
+noncomputable def psiTerm (n : ℕ) (x : ℝ) : ℝ :=
+  Real.exp (-(π * (n : ℝ) ^ 2 * x))
+
+/-- **Exact Differential-Operator Bridge Between `riemannPsi` and `dbnPhi`:**
+At `x = exp(4u)`, the Jacobi-theta kernel summand `dbnPhiTerm n u` equals
+`x^(5/4) * (2 x g_n''(x) + 3 g_n'(x))` for `g_n(x) = exp(-π n² x)`. -/
+@[blueprint "the:satograssmannian-wave1-dbnphiterm-eq-psiterm-deriv"
+  (title := "Exact differential-operator bridge from $\\psi(x)$ to $\\Phi(u)$")
+  (statement := /-- For $g_n(x) = e^{-\pi n^2 x}$ and $x = e^{4u}$,
+    $\Phi_n(u) = x^{5/4}\bigl(2 x g_n''(x) + 3 g_n'(x)\bigr)$. -/)]
+theorem dbnPhiTerm_eq_psiTerm_deriv (n : ℕ) (u : ℝ) :
+    dbnPhiTerm n u =
+      (Real.exp (4 * u)) ^ ((5 : ℝ) / 4) *
+        (2 * Real.exp (4 * u) * deriv (deriv (psiTerm n)) (Real.exp (4 * u)) +
+          3 * deriv (psiTerm n) (Real.exp (4 * u))) := by
+  have hd1 : ∀ x : ℝ, HasDerivAt (psiTerm n) (-(π * (n : ℝ) ^ 2) * Real.exp (-(π * (n : ℝ) ^ 2 * x))) x := by
+    intro x
+    unfold psiTerm
+    have hlin : HasDerivAt (fun t : ℝ => -(π * (n : ℝ) ^ 2 * t)) (-(π * (n : ℝ) ^ 2)) x := by
+      have h1 : HasDerivAt (fun t : ℝ => (π * (n : ℝ) ^ 2) * t) (π * (n : ℝ) ^ 2) x := by
+        simpa using (hasDerivAt_id x).const_mul (π * (n : ℝ) ^ 2)
+      exact h1.fun_neg
+    simpa [mul_comm] using hlin.exp
+  have hderiv1 : deriv (psiTerm n) = fun x => -(π * (n : ℝ) ^ 2) * Real.exp (-(π * (n : ℝ) ^ 2 * x)) := by
+    funext x
+    exact (hd1 x).deriv
+  have hd2 : ∀ x : ℝ, HasDerivAt (deriv (psiTerm n))
+      ((π * (n : ℝ) ^ 2) ^ 2 * Real.exp (-(π * (n : ℝ) ^ 2 * x))) x := by
+    intro x
+    rw [hderiv1]
+    have hlin : HasDerivAt (fun t : ℝ => -(π * (n : ℝ) ^ 2 * t)) (-(π * (n : ℝ) ^ 2)) x := by
+      have h1 : HasDerivAt (fun t : ℝ => (π * (n : ℝ) ^ 2) * t) (π * (n : ℝ) ^ 2) x := by
+        simpa using (hasDerivAt_id x).const_mul (π * (n : ℝ) ^ 2)
+      exact h1.fun_neg
+    have hexp := hlin.exp
+    have hmul := hexp.const_mul (-(π * (n : ℝ) ^ 2))
+    convert hmul using 1
+    ring
+  rw [(hd2 (Real.exp (4 * u))).deriv, (hd1 (Real.exp (4 * u))).deriv]
+  have h54 : (Real.exp (4 * u)) ^ ((5 : ℝ) / 4) = Real.exp (5 * u) := by
+    rw [← Real.exp_mul]
+    congr 1; ring
+  have h9 : Real.exp (5 * u) * Real.exp (4 * u) = Real.exp (9 * u) := by
+    rw [← Real.exp_add]; congr 1; ring
+  rw [h54]
+  unfold dbnPhiTerm
+  rw [← h9]
+  ring
+
 /-! ## Part 3 (`RH-INF-1`, `RH-INF-2`, `RH-INF-6`, & `Path 3`): Borel–Carathéodory, Three-Lines, & Stirling -/
 
 /-- **Borel–Carathéodory Bound for `riemannXi`:**
@@ -494,5 +578,34 @@ theorem stirling_log_gamma_nat_lower {n : ℕ} (hn : n ≠ 0) :
   have hsqrt : Real.log (Real.sqrt (2 * π * n)) = Real.log (2 * π) / 2 + Real.log n / 2 := by
     rw [Real.log_sqrt (by positivity), Real.log_mul (by positivity) (Nat.cast_ne_zero.mpr hn), add_div]
   linarith
+
+/-- **Phragmén–Lindelöf Vertical-Strip Principle on the Critical Strip `0 ≤ Re(s) ≤ 1`:**
+Wraps Mathlib's `PhragmenLindelof.vertical_strip` directly for critical-strip growth bounds. -/
+@[blueprint "the:satograssmannian-wave1-phragmen-lindelof-strip"
+  (title := "Phragmén--Lindelöf vertical-strip bound on $0 \\le \\operatorname{Re}(s) \\le 1$")
+  (statement := /-- Any holomorphic $f$ on $0 < \operatorname{Re}(s) < 1$ continuous on the closed
+    strip with sub-double-exponential growth and $\|f\| \le C$ on $\operatorname{Re}(s) \in \{0, 1\}$
+    satisfies $\|f(s)\| \le C$ throughout $0 \le \operatorname{Re}(s) \le 1$. -/)]
+theorem phragmen_lindelof_critical_strip {f : ℂ → ℂ} {C : ℝ}
+    (hd : DiffContOnCl ℂ f (Complex.re ⁻¹' Set.Ioo 0 1))
+    (hgrowth : ∃ c < Real.pi / (1 - 0), ∃ B : ℝ,
+      f =O[Filter.comap (fun z : ℂ => |z.im|) atTop ⊓ Filter.principal (Complex.re ⁻¹' Set.Ioo 0 1)]
+        fun z => Real.exp (B * Real.exp (c * |z.im|)))
+    (h0 : ∀ z : ℂ, z.re = 0 → ‖f z‖ ≤ C)
+    (h1 : ∀ z : ℂ, z.re = 1 → ‖f z‖ ≤ C)
+    {s : ℂ} (hs0 : 0 ≤ s.re) (hs1 : s.re ≤ 1) :
+    ‖f s‖ ≤ C :=
+  PhragmenLindelof.vertical_strip hd hgrowth h0 h1 hs0 hs1
+
+/-- **Asymptotic Stirling Equivalence for `Real.Gamma (n + 1)`:**
+Directly wraps `Stirling.factorial_isEquivalent_stirling`. -/
+@[blueprint "the:satograssmannian-wave1-stirling-gamma-equiv"
+  (title := "Asymptotic Stirling equivalence for $\\Gamma(n + 1)$")
+  (statement := /-- $\Gamma(n + 1) \sim \sqrt{2\pi n}\,(n/e)^n$ as $n \to \infty$. -/)]
+theorem stirling_gamma_nat_isEquivalent :
+    Asymptotics.IsEquivalent atTop (fun n : ℕ => Real.Gamma (n + 1))
+      (fun n : ℕ => Real.sqrt (2 * n * π) * ((n : ℝ) / Real.exp 1) ^ n) :=
+  Stirling.factorial_isEquivalent_stirling.congr_left
+    (Filter.Eventually.of_forall fun n => (Real.Gamma_nat_eq_factorial n).symm)
 
 end Signals.SatoGrassmannian.RHMathlibWave1
