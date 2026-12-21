@@ -437,3 +437,44 @@ To maximize verified progress while keeping every Millennium-level boundary stri
    - Scoped Markdown math-pipe and display-math spacing audits (`tools/fix_markdown_table_math_pipes.py`, `tools/fix_markdown_display_math_spacing.py`) + `pytest -q tests/test_markdown_display_math_spacing.py tests/test_markdown_table_math_pipes.py` + `git diff --check`.
    - Never axiomatize Stages **A5**, **B5**, or **C5**; keep `RHConstructiveSpectralBoundaries` and `AlpogeRHWitness` strictly conditional in `Signals.Pending`.
 
+---
+
+## 10. Sub-Stage Decomposition & Exact Reduction Plan for Stages A5, B5, and C5
+
+With all twelve unconditional intermediate stages (**A1–A4**, **B1–B4**, **C1–C4**) now machine-verified (`7,977/7,977` Lake jobs, zero `sorry`, zero warnings), only the three Millennium-level global closure gates remain open:
+- **Stage A5:** Unconditional $\mathrm{GL}_N$ GRH / Weil–Lagarias positivity for all cuspidal unitary $\pi$ on $\mathrm{GL}_N(\mathbb{A}_{\mathbb{Q}})$ (`RH-OPEN-2`).
+- **Stage B5:** Global $\lambda \to \infty, S \nearrow \mathcal{P} \cup \{\infty\}$ vanishing-residual Weyl sequence / `SpectralRealization` for every zero of $\Xi(z) = \xi(\tfrac{1}{2} + iz)$ (`RH-OPEN-3a` / `SelfAdjointSpectralOperatorCertificate`).
+- **Stage C5:** Non-circular global $X \to \infty$ adelic trace-norm limit recovering $\xi(s)$ across $0 < \operatorname{Re}(s) < 1$ (`RH-OPEN-3b` / `AdelicSatoTraceLimitCertificate`).
+
+Because **A5-Core** and **B5-Core** are mathematically equivalent to (or strictly stronger than) the unsolved Riemann Hypothesis and **C5-Core** requires a non-circular global adelic counterterm cancellation across the critical strip, **no Lean code may axiomatize or falsely claim to close these cores**. Instead, this plan decomposes each Stage-5 gate into:
+1. **Executable Reduction Theorems (`A5-Red`, `B5-Red`, `C5-Red`, and a unified `Pending.lean` assembly constructor)** — immediately formalizable in Lean 4 with zero `sorry` and zero axioms, reducing each gate to its smallest possible non-redundant mathematical obligation; and
+2. **Exact Open Pure-Mathematics Cores (`A5-Core`, `B5-Core`, `C5-Core`)** — explicitly isolated in `Signals.Pending`.
+
+### 10.1 Stage A5 Decomposition (`AutomorphicGLNWeil.lean`)
+
+| Sub-Stage | Role | Concrete Lean 4 Deliverable | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **A5-Red.1** | Pairwise Li-to-GRH Reduction | Formalize `AutomorphicA5PairPositivityWitness` and prove `gln_a5_grh_of_pair_li_nonneg`: for any `AutomorphicLData N`, if every nontrivial zero $\rho$ satisfies $\forall n, 0 \le \mathrm{glnPairLiSummand}\;\rho\;n$, then `AutomorphicGLNWitness N L.NonTrivialLZero` holds unconditionally (via `gln_pair_li_all_nonneg_iff_re_eq_half`) | **Executable Now (Zero `sorry`)** |
+| **A5-Red.2** | Automorphic Weil Quadratic Form Bridge | Formalize `AutomorphicWeilQuadraticForm` (zero-spectral Hermitian sum $\sum_k m_k \|\hat{f}(\rho_k)\|^2$ with $m_k \ge 0$) and prove `gln_a5_weil_form_nonneg_of_grh` (GRH $\implies$ Weil quadratic form nonnegativity) plus `gln_a5_explicit_split_nonneg_of_pair_positivity` | **Executable Now (Zero `sorry`)** |
+| **A5-Core** | Unconditional $\mathrm{GL}_N$ GRH / Weil Positivity | Supply an unconditional proof of $\forall \pi \in \mathcal{A}_{\mathrm{cusp}}(\mathrm{GL}_N), \forall n \ge 1, \operatorname{Re}\lambda_n(\pi) \ge 0$ (or $W_\pi(f * \tilde{f}) \ge 0$) | **Open Pure-Mathematics Core (Unaxiomatized)** |
+
+### 10.2 Stage B5 Decomposition (`ConnesProlateOperator.lean`)
+
+| Sub-Stage | Role | Concrete Lean 4 Deliverable | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **B5-Red.1** | Global Semilocal Weyl Witness $\implies$ `AllRealZeros Ξ` | Formalize `ProlateB5SemilocalWeylWitness Ξ` bundling a `SemilocalAdelicProlateFamily` and, for every zero $z$ of $\Xi$, finite-section vectors `(ve m, vo m)` with uniform norm floor $\delta > 0$, vanishing finite-section residual, and vanishing boundary leakage; prove `prolate_b5_allRealZeros_of_semilocal_weyl_witness : AllRealZeros Ξ` | **Executable Now (Zero `sorry`)** |
+| **B5-Red.2** | Semilocal Weyl Witness $\implies$ `Λ_dBN = 0 ∧ AllRealZeros Ξ` | Prove `prolate_b5_dbn_eq_zero_and_rh_of_semilocal_weyl_witness`: combining `ProlateB5SemilocalWeylWitness Ξ` with Pólya forward-heat preservation (`hInit`, `hForward`, `hRT`, `hBdd`) yields `dBNConstant Flow = 0 ∧ AllRealZeros Ξ` directly via `RHGaps.dBN_eq_zero_and_RH` | **Executable Now (Zero `sorry`)** |
+| **B5-Core** | Unconditional Global $\lambda \to \infty, S \nearrow \mathcal{P} \cup \{\infty\}$ Weyl Construction | Construct an explicit unconditional inhabitant of `ProlateB5SemilocalWeylWitness Ξ` (or `SpectralRealization P_∞ Ξ`) for $\Xi(z) = \xi(\tfrac{1}{2} + iz)$ | **Open Pure-Mathematics Core (Unaxiomatized)** |
+
+### 10.3 Stage C5 Decomposition (`AdelicRenormalization.lean`)
+
+| Sub-Stage | Role | Concrete Lean 4 Deliverable | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **C5-Red.1** | Critical-Strip Zero Criterion via Renormalized Counterterm | Formalize `AdelicC5RenormalizedLimitWitness archFactor xi` on $\operatorname{Re}(s) > \tfrac{1}{3}$ and prove `adelic_c5_zero_iff_renormalized_counterterm_tendsto_zero`: since `∏' n, E₃(adelicPrimeEigenval s n) ≠ 0` and `archFactor s ≠ 0`, `xi s = 0` holds iff the renormalized counterterm factor `C_X(s) * exp(-∑_{p ∈ S_X}(p^{-s} + ½ p^{-2s})) → 0` | **Executable Now (Zero `sorry`)** |
+| **C5-Red.2** | Critical-Line Divergence Criterion (`Re ∑(p^{-s} + ½ p^{-2s}) → +∞`) | Prove `adelic_c5_critical_line_zero_of_counterterm_tendsto_atTop`: on $s = \tfrac{1}{2} + it$, if the real counterterm `Re ∑_{p ∈ S_X}(p^{-s} + ½ p^{-2s}) → +∞`, then `‖completedEulerApprox archFactor S_X s‖ → 0` unconditionally (using `adelic_det3_finset_range_tendsto_tprod`) | **Executable Now (Zero `sorry`)** |
+| **C5-Core** | Non-Circular Global $X \to \infty$ Adelic Trace-Norm Recovery of $\xi(s)$ | Construct a single non-circular renormalized adelic/Sato Grassmannian operator family whose $X \to \infty$ determinant recovers $\xi(s)$ across $0 < \operatorname{Re}(s) < 1$ | **Open Pure-Mathematics Core (Unaxiomatized)** |
+
+### 10.4 Unified Stage-5 Assembly Bridge (`Pending.lean`)
+
+- Formalize `RHConstructiveSpectralBoundaries.ofStage5Witnesses` in `src/signals/Signals/Pending.lean`, showing that supplying an `AdelicSatoTraceLimitCertificate H`, a `SelfAdjointSpectralOperatorCertificate H`, and an `AutomorphicA5PairPositivityWitness` (or direct `automorphicGLNWeilPositivity` proof) discharges `RHConstructiveSpectralBoundaries H` with zero extra glue, leaving **A5-Core**, **B5-Core**, and **C5-Core** as the exact, minimal unaxiomatized frontier.
+
