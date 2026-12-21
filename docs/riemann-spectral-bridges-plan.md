@@ -269,4 +269,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **15** | `ConnesProlateOperator.lean` | Infinite-dimensional odd-parity potential `V_c^odd = c² u²` on `ℓ²(ℕ, ℂ)`: `prolateOddInfPotentialCoord`, `prolateOddInfPotentialLin`, `prolateOddInfPotential_symm`, `prolateOddInfPotential_norm_le` (`a = 0, b = 2c²`) |
 | **16** | `ConnesProlateOperator.lean` | Infinite-dimensional odd-parity operator & Kato–Rellich closure: `prolateOddInfOp`, `prolateOddInfOp_katoRellich_bijective`, `prolateOddInfOp_eigenvalue_im_eq_zero`, `prolateOddInfOp_spectral_bridge` |
 | **17** | `ConnesProlateOperator.lean` | Odd-parity basis domain, `e₀` action/residual & Weyl theorem: `prolateBasis_mem_odd_dom`, `prolateOddInfOp_basis_zero_apply`, `prolateOddInfOp_basis_zero_residual_norm`, `weyl_allRealZeros_of_prolateOddInf_weyl_sequence` |
+| **18** | `ConnesProlateOperator.lean` | Odd-parity exact `c = 0` spectrum, gap `≥ 2`, resolvent & `c²`-continuity: `prolateOddInfOp_zero_basis_exact_eigenpair`, `prolateOddInfOp_zero_eigenvalue_ge_two`, `prolateOddInfOp_resolvent_norm_le`, `prolateOddInfOp_sub_norm_le` |
 

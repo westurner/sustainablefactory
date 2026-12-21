@@ -2817,6 +2817,129 @@ theorem weyl_allRealZeros_of_prolateOddInf_weyl_sequence (Ξ : ℂ → ℂ)
   obtain ⟨c, x, hunit, hres⟩ := hWeyl z hz
   exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateOddInfOp (c n)) z x hunit hres
 
+/-! ### Cycle 18: Odd-Parity Exact `c = 0` Spectrum, Resolvent & `c²`-Continuity Bounds -/
+
+/-- **Exact `c = 0` Odd-Parity Spectrum on `ℓ²(ℕ, ℂ)`:**
+At `c = 0`, every basis vector `e_m` is an exact eigenvector of `prolateOddInfOp 0` with
+eigenvalue `(2m+1)(2m+2)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-zero-basis-exact-eigenpair" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_zero_basis_exact_eigenpair")]
+theorem prolateOddInfOp_zero_basis_exact_eigenpair (m : ℕ) :
+    (prolateOddInfOp 0).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ =
+      ((prolateOddKinWeight m : ℝ) : ℂ) • prolateBasis m := by
+  ext k
+  change ((prolateOddKinWeight k : ℝ) : ℂ) * (prolateBasis m) k +
+      prolateOddInfPotentialCoord 0 (fun j => (prolateBasis m) j) k =
+    ((prolateOddKinWeight m : ℝ) : ℂ) * (prolateBasis m) k
+  unfold prolateOddInfPotentialCoord prolateBasis
+  by_cases hkm : k = m
+  · subst hkm; simp [lp.single_apply]
+  · simp [lp.single_apply, hkm]
+
+/-- **Uniform Odd-Parity Spectral Gap at `c = 0`:**
+Every eigenvalue `λ` of `prolateOddInfOp 0` satisfies `2 ≤ λ.re` (and `λ.im = 0`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-zero-eigenvalue-ge-two" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_zero_eigenvalue_ge_two")]
+theorem prolateOddInfOp_zero_eigenvalue_ge_two {lam : ℂ} {x : (prolateOddInfOp 0).dom}
+    (hx : (x : ProlateL2) ≠ 0) (heig : (prolateOddInfOp 0).op x = lam • (x : ProlateL2)) :
+    2 ≤ lam.re := by
+  have hinner := congr_arg (fun y : ProlateL2 => (⟪(x : ProlateL2), y⟫_ℂ).re) heig
+  have hR : (⟪(x : ProlateL2), lam • (x : ProlateL2)⟫_ℂ).re = lam.re * ‖(x : ProlateL2)‖ ^ 2 := by
+    rw [inner_smul_right, inner_self_eq_norm_sq_to_K]
+    simp [Complex.mul_re, ← Complex.ofReal_pow]
+  have hL : (⟪(x : ProlateL2), (prolateOddInfOp 0).op x⟫_ℂ).re =
+      ∑' k : ℕ, prolateOddKinWeight k * ‖(x : ProlateL2) k‖ ^ 2 := by
+    rw [lp.inner_eq_tsum]
+    have hsumm : Summable (fun k : ℕ => ⟪(x : ProlateL2) k, ((prolateOddInfOp 0).op x) k⟫_ℂ) :=
+      lp.summable_inner (𝕜 := ℂ) (x : ProlateL2) ((prolateOddInfOp 0).op x)
+    rw [Complex.re_tsum hsumm]
+    refine tsum_congr fun k => ?_
+    change (⟪(x : ProlateL2) k, ((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+        prolateOddInfPotentialCoord 0 (fun j => (x : ProlateL2) j) k⟫_ℂ).re = _
+    unfold prolateOddInfPotentialCoord
+    simp only [zero_pow two_ne_zero, Complex.ofReal_zero, zero_mul, add_zero,
+      RCLike.inner_apply, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      starRingEnd_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp [Complex.mul_im]
+    ring
+  rw [hL, hR] at hinner
+  have hdom_summ : Summable (fun k : ℕ => prolateOddKinWeight k * ‖(x : ProlateL2) k‖ ^ 2) := by
+    have hsumm := lp.summable_inner (𝕜 := ℂ) (x : ProlateL2) ((prolateOddInfOp 0).op x)
+    have hre := Complex.reCLM.summable hsumm
+    refine hre.congr fun k => ?_
+    change (⟪(x : ProlateL2) k, ((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+        prolateOddInfPotentialCoord 0 (fun j => (x : ProlateL2) j) k⟫_ℂ).re = _
+    unfold prolateOddInfPotentialCoord
+    simp only [zero_pow two_ne_zero, Complex.ofReal_zero, zero_mul, add_zero,
+      RCLike.inner_apply, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      starRingEnd_apply]
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp [Complex.mul_im]
+    ring
+  have hx_summ := prolateL2_summable_norm_sq (x : ProlateL2)
+  have hge : 2 * ‖(x : ProlateL2)‖ ^ 2 ≤
+      ∑' k : ℕ, prolateOddKinWeight k * ‖(x : ProlateL2) k‖ ^ 2 := by
+    rw [prolateL2_norm_sq_eq_tsum, ← tsum_mul_left]
+    exact Summable.tsum_le_tsum
+      (fun k => mul_le_mul_of_nonneg_right (prolateOddKinWeight_ge_two k) (sq_nonneg _))
+      (hx_summ.mul_left 2) hdom_summ
+  have hnorm_pos : 0 < ‖(x : ProlateL2)‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
+  nlinarith
+
+/-- **Resolvent Norm Bound for `prolateOddInfOp c`:**
+`‖x‖ ≤ ‖(P_c^odd + i μ I) x‖ / |μ|` for every `μ ≠ 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-resolvent-norm-le" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_resolvent_norm_le")]
+theorem prolateOddInfOp_resolvent_norm_le (c : ℝ) {μ : ℝ} (hμ : μ ≠ 0)
+    (x : (prolateOddInfOp c).dom) :
+    ‖(x : ProlateL2)‖ ≤
+      ‖(prolateOddInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2)‖ / |μ| := by
+  have hpyth := (prolateOddInfOp c).norm_sq_add_smul_I μ x
+  have hμ_pos : 0 < |μ| := abs_pos.mpr hμ
+  rw [le_div_iff₀ hμ_pos]
+  have hsq : (‖(x : ProlateL2)‖ * |μ|) ^ 2 ≤
+      ‖(prolateOddInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2)‖ ^ 2 := by
+    rw [mul_pow, sq_abs, hpyth]
+    nlinarith [sq_nonneg ‖(prolateOddInfOp c).op x‖]
+  nlinarith [mul_nonneg (norm_nonneg (x : ProlateL2)) (abs_nonneg μ),
+    norm_nonneg ((prolateOddInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2))]
+
+/-- **Cutoff-Parameter Continuity of `prolateOddInfOp c`:**
+`‖P_{c₁}^odd x - P_{c₂}^odd x‖ ≤ 2 |c₁² - c₂²| ‖x‖` for every `x ∈ prolateOddKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-sub-norm-le" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_sub_norm_le")]
+theorem prolateOddInfOp_sub_norm_le (c₁ c₂ : ℝ) (x : prolateOddKineticDom) :
+    ‖(prolateOddInfOp c₁).op x - (prolateOddInfOp c₂).op x‖ ≤
+      2 * |c₁ ^ 2 - c₂ ^ 2| * ‖(x : ProlateL2)‖ := by
+  let d : ℝ := Real.sqrt |c₁ ^ 2 - c₂ ^ 2|
+  have hd_sq : d ^ 2 = |c₁ ^ 2 - c₂ ^ 2| := Real.sq_sqrt (abs_nonneg _)
+  have hrel : (prolateOddInfOp c₁).op x - (prolateOddInfOp c₂).op x =
+      (if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1) • prolateOddInfPotentialLin d x := by
+    ext k
+    change (((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+          prolateOddInfPotentialCoord c₁ (fun j => (x : ProlateL2) j) k) -
+        (((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+          prolateOddInfPotentialCoord c₂ (fun j => (x : ProlateL2) j) k) =
+      (if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1) *
+        prolateOddInfPotentialCoord d (fun j => (x : ProlateL2) j) k
+    unfold prolateOddInfPotentialCoord
+    by_cases hle : c₂ ^ 2 ≤ c₁ ^ 2
+    · have habs : d ^ 2 = c₁ ^ 2 - c₂ ^ 2 := by rw [hd_sq, abs_of_nonneg (by linarith)]
+      have habsC : ((d ^ 2 : ℝ) : ℂ) = ((c₁ ^ 2 : ℝ) : ℂ) - ((c₂ ^ 2 : ℝ) : ℂ) := by
+        exact_mod_cast habs
+      simp only [hle, ↓reduceIte, one_mul, habsC]
+      split_ifs <;> ring
+    · have habs : d ^ 2 = -(c₁ ^ 2 - c₂ ^ 2) := by
+        rw [hd_sq, abs_of_neg (by linarith)]
+      have habsC : ((d ^ 2 : ℝ) : ℂ) = -(((c₁ ^ 2 : ℝ) : ℂ) - ((c₂ ^ 2 : ℝ) : ℂ)) := by
+        exact_mod_cast habs
+      simp only [hle, ↓reduceIte, neg_mul, one_mul, habsC]
+      split_ifs <;> ring
+  rw [hrel, norm_smul]
+  have hunit : ‖if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1‖ = 1 := by
+    split_ifs <;> simp
+  rw [hunit, one_mul]
+  have hpot := prolateOddInfPotential_norm_le d x
+  rw [zero_mul, zero_add, hd_sq] at hpot
+  exact hpot
+
 end InfiniteDimensionalProlate
 
 end
