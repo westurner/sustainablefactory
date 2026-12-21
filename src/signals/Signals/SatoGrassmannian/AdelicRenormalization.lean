@@ -485,4 +485,25 @@ theorem finset_det3_sdiff_eq_div {S₁ S₂ : Finset ℕ} (hSub : S₁ ⊆ S₂)
     finset_det3_ne_zero_of_re_pos S₁ hS₁ hs
   rw [eq_div_iff hne, mul_comm, ← finset_det3_subset_factor hSub s]
 
+/-! ### Cycle 46: Empty-Cutoff Normalizations & Strict Modulus Positivity -/
+
+/-- Normalization of `det₁`, `det₂`, and `det₃` on the empty prime set. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det-empty" (title := "satograssmannian-adelicrenormalization: finset_det_empty")]
+theorem finset_det_empty (s : ℂ) :
+    (∏ p ∈ (∅ : Finset ℕ), weierstrassE1 (-((p : ℂ) ^ (-s)))) = 1 ∧
+    (∏ p ∈ (∅ : Finset ℕ), weierstrassE2 (-((p : ℂ) ^ (-s)))) = 1 ∧
+    (∏ p ∈ (∅ : Finset ℕ), weierstrassE3 (-((p : ℂ) ^ (-s)))) = 1 :=
+  ⟨by simp, by simp, by simp⟩
+
+/-- **Strict Modulus Positivity of Finite `det₁`, `det₂`, `det₃` Products on `Re(s) > 0`:** -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det-pos-of-re-pos" (title := "satograssmannian-adelicrenormalization: norm_finset_det_pos_of_re_pos")]
+theorem norm_finset_det_pos_of_re_pos (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    0 < ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ ∧
+    0 < ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ ∧
+    0 < ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ :=
+  ⟨norm_pos_iff.mpr (finset_det1_ne_zero_of_re_pos S hS hs),
+   norm_pos_iff.mpr (finset_det2_ne_zero_of_re_pos S hS hs),
+   norm_pos_iff.mpr (finset_det3_ne_zero_of_re_pos S hS hs)⟩
+
 end Signals.SatoGrassmannian.AdelicRenormalization
