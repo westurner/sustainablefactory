@@ -560,4 +560,207 @@ theorem log_norm_finset_euler_eq_det3_sub_counterterm (S : Finset ℕ) (hS : ∀
   rw [← finset_det1_eq_euler_prod]
   linarith [log_norm_finset_det3_sub_det1 S hS hs]
 
+/-! ### Cycle 57: Quantitative Counterterm Bounds, Shell Additivity, Critical-Line Envelopes & Conjugation Symmetry -/
+
+/-- Exact modulus of a prime-power Dirichlet term `p^{-s}` for `p ≥ 1`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-nat-cpow-neg" (title := "satograssmannian-adelicrenormalization: norm_nat_cpow_neg")]
+theorem norm_nat_cpow_neg {p : ℕ} (hp : 0 < p) (s : ℂ) :
+    ‖(p : ℂ) ^ (-s)‖ = (p : ℝ) ^ (-s.re) := by
+  have hpr : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp
+  have h := Complex.norm_cpow_eq_rpow_re_of_pos hpr (-s)
+  simpa using h
+
+/-- Exact squared modulus of `p^{-s}` for `p ≥ 1`: `‖(p^{-s})²‖ = p^{-2 Re(s)}`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-nat-cpow-neg-sq" (title := "satograssmannian-adelicrenormalization: norm_nat_cpow_neg_sq")]
+theorem norm_nat_cpow_neg_sq {p : ℕ} (hp : 0 < p) (s : ℂ) :
+    ‖((p : ℂ) ^ (-s)) ^ 2‖ = (p : ℝ) ^ (-(2 * s.re)) := by
+  have hpr : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp
+  rw [norm_pow, norm_nat_cpow_neg hp s, ← Real.rpow_natCast ((p : ℝ) ^ (-s.re)) 2,
+    ← Real.rpow_mul hpr.le]
+  congr 1; ring
+
+/-- Quantitative upper bound on the real log-modulus shift from `det₁` to `det₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det2-sub-det1-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det2_sub_det1_le")]
+theorem abs_log_norm_finset_det2_sub_det1_le (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖| ≤
+      ∑ p ∈ S, (p : ℝ) ^ (-s.re) := by
+  rw [log_norm_finset_det2_sub_det1 S hS hs]
+  calc |(∑ p ∈ S, (p : ℂ) ^ (-s)).re|
+      ≤ ‖∑ p ∈ S, (p : ℂ) ^ (-s)‖ := Complex.abs_re_le_norm _
+    _ ≤ ∑ p ∈ S, ‖(p : ℂ) ^ (-s)‖ := norm_sum_le _ _
+    _ = ∑ p ∈ S, (p : ℝ) ^ (-s.re) :=
+        Finset.sum_congr rfl fun p hp => norm_nat_cpow_neg (by linarith [hS p hp]) s
+
+/-- Quantitative upper bound on the real log-modulus shift from `det₂` to `det₃`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det3-sub-det2-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det3_sub_det2_le")]
+theorem abs_log_norm_finset_det3_sub_det2_le (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖| ≤
+      (1 / 2 : ℝ) * ∑ p ∈ S, (p : ℝ) ^ (-(2 * s.re)) := by
+  rw [log_norm_finset_det3_sub_det2 S hS hs]
+  calc |(∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2).re|
+      ≤ ‖∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2‖ := Complex.abs_re_le_norm _
+    _ ≤ ∑ p ∈ S, ‖(1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2‖ := norm_sum_le _ _
+    _ = ∑ p ∈ S, (1 / 2 : ℝ) * (p : ℝ) ^ (-(2 * s.re)) := by
+        refine Finset.sum_congr rfl fun p hp => ?_
+        rw [norm_mul, norm_nat_cpow_neg_sq (by linarith [hS p hp]) s]
+        norm_num
+    _ = (1 / 2 : ℝ) * ∑ p ∈ S, (p : ℝ) ^ (-(2 * s.re)) := (Finset.mul_sum ..).symm
+
+/-- Quantitative upper bound on the telescoping `det₃ − det₁` log-modulus shift. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det3-sub-det1-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det3_sub_det1_le")]
+theorem abs_log_norm_finset_det3_sub_det1_le (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖| ≤
+      (∑ p ∈ S, (p : ℝ) ^ (-s.re)) + (1 / 2 : ℝ) * ∑ p ∈ S, (p : ℝ) ^ (-(2 * s.re)) := by
+  have h12 := abs_log_norm_finset_det2_sub_det1_le S hS hs
+  have h23 := abs_log_norm_finset_det3_sub_det2_le S hS hs
+  set a := Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖
+  set b := Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖
+  set c := Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖
+  have htri : |a - c| ≤ |a - b| + |b - c| := by
+    have := abs_add_le (a - b) (b - c)
+    simpa [sub_add_sub_cancel] using this
+  linarith
+
+/-- Quantitative upper bound on the Euler-product vs. `det₃` log-modulus counterterm defect. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-euler-sub-det3-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_euler_sub_det3_le")]
+theorem abs_log_norm_finset_euler_sub_det3_le (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |Real.log ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖| ≤
+      (∑ p ∈ S, (p : ℝ) ^ (-s.re)) + (1 / 2 : ℝ) * ∑ p ∈ S, (p : ℝ) ^ (-(2 * s.re)) := by
+  rw [← finset_det1_eq_euler_prod, abs_sub_comm]
+  exact abs_log_norm_finset_det3_sub_det1_le S hS hs
+
+/-- Critical-line (`Re(s) = 1/2`) `det₃ − det₂` log-modulus shift bounded by the
+Mertens-logarithmic harmonic sum `½ ∑_{p ∈ S} p⁻¹`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det3-sub-det2-crit-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det3_sub_det2_critical_line_le")]
+theorem abs_log_norm_finset_det3_sub_det2_critical_line_le (S : Finset ℕ)
+    (hS : ∀ p ∈ S, 2 ≤ p) (t : ℝ) :
+    |Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖| ≤
+      (1 / 2 : ℝ) * ∑ p ∈ S, (p : ℝ)⁻¹ := by
+  have hs : 0 < ((1 / 2 : ℂ) + (t : ℂ) * Complex.I).re := by simp
+  have hre : ((1 / 2 : ℂ) + (t : ℂ) * Complex.I).re = 1 / 2 := by simp
+  have h := abs_log_norm_finset_det3_sub_det2_le S hS hs
+  rw [hre] at h
+  have hsum : (∑ p ∈ S, (p : ℝ) ^ (-(2 * (1 / 2 : ℝ)))) = ∑ p ∈ S, (p : ℝ)⁻¹ := by
+    refine Finset.sum_congr rfl fun p _ => ?_
+    norm_num
+    rw [Real.rpow_neg_one]
+  rwa [hsum] at h
+
+/-- Critical-line (`Re(s) = 1/2`) `det₂ − det₁` log-modulus shift bounded by `∑_{p ∈ S} p^{-1/2}`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det2-sub-det1-crit-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det2_sub_det1_critical_line_le")]
+theorem abs_log_norm_finset_det2_sub_det1_critical_line_le (S : Finset ℕ)
+    (hS : ∀ p ∈ S, 2 ≤ p) (t : ℝ) :
+    |Real.log ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖| ≤
+      ∑ p ∈ S, (p : ℝ) ^ (-(1 / 2 : ℝ)) := by
+  have hs : 0 < ((1 / 2 : ℂ) + (t : ℂ) * Complex.I).re := by simp
+  have hre : ((1 / 2 : ℂ) + (t : ℂ) * Complex.I).re = 1 / 2 := by simp
+  have h := abs_log_norm_finset_det2_sub_det1_le S hS hs
+  rwa [hre] at h
+
+/-- Disjoint-union additivity of `log ‖det₃(S, s)‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det3-union-disjoint" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det3_union_disjoint")]
+theorem log_norm_finset_det3_union_disjoint {S₁ S₂ : Finset ℕ}
+    (hDisj : Disjoint S₁ S₂) (hS₁ : ∀ p ∈ S₁, 2 ≤ p) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₁ ∪ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ =
+      Real.log ‖∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ +
+        Real.log ‖∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ := by
+  have hpos1 := (norm_finset_det_pos_of_re_pos S₁ hS₁ hs).2.2
+  have hpos2 := (norm_finset_det_pos_of_re_pos S₂ hS₂ hs).2.2
+  rw [finset_det3_union_disjoint hDisj s, norm_mul,
+    Real.log_mul (ne_of_gt hpos1) (ne_of_gt hpos2)]
+
+/-- Nested-cutoff shell difference identity for `log ‖det₃(S, s)‖` on `Re(s) > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det3-sdiff-eq-sub" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det3_sdiff_eq_sub")]
+theorem log_norm_finset_det3_sdiff_eq_sub {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S₂ \ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ =
+      Real.log ‖∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ := by
+  have h := log_norm_finset_det3_union_disjoint
+    (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right
+    (fun p hp => hS₂ p (hSub hp))
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
+  rw [Finset.union_sdiff_of_subset hSub] at h
+  linarith
+
+/-- Global modulus envelope for `E₁(z) = 1 + z`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-e1-le" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE1_le")]
+theorem norm_weierstrassE1_le (z : ℂ) : ‖weierstrassE1 z‖ ≤ 1 + ‖z‖ := by
+  unfold weierstrassE1
+  simpa using norm_add_le (1 : ℂ) z
+
+/-- Global modulus envelope for `E₂(z) = (1 + z) exp(-z)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-e2-le" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE2_le")]
+theorem norm_weierstrassE2_le (z : ℂ) :
+    ‖weierstrassE2 z‖ ≤ (1 + ‖z‖) * Real.exp ‖z‖ := by
+  rw [norm_weierstrassE2_eq_norm_E1_mul_exp]
+  refine mul_le_mul (norm_weierstrassE1_le z) ?_ (Real.exp_pos _).le (by positivity)
+  apply Real.exp_le_exp.mpr
+  calc (-z).re ≤ |(-z).re| := le_abs_self _
+    _ ≤ ‖-z‖ := Complex.abs_re_le_norm _
+    _ = ‖z‖ := norm_neg z
+
+/-- Global modulus envelope for `E₃(z) = (1 + z) exp(-z + z²/2)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-e3-le" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE3_le")]
+theorem norm_weierstrassE3_le (z : ℂ) :
+    ‖weierstrassE3 z‖ ≤ (1 + ‖z‖) * Real.exp (‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2) := by
+  rw [norm_weierstrassE3_eq_norm_E1_mul_exp]
+  refine mul_le_mul (norm_weierstrassE1_le z) ?_ (Real.exp_pos _).le (by positivity)
+  apply Real.exp_le_exp.mpr
+  calc (-z + (1 / 2 : ℂ) * z ^ 2).re
+      ≤ |(-z + (1 / 2 : ℂ) * z ^ 2).re| := le_abs_self _
+    _ ≤ ‖-z + (1 / 2 : ℂ) * z ^ 2‖ := Complex.abs_re_le_norm _
+    _ ≤ ‖-z‖ + ‖(1 / 2 : ℂ) * z ^ 2‖ := norm_add_le _ _
+    _ = ‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2 := by
+        rw [norm_neg, norm_mul, norm_pow]; norm_num
+
+/-- Finite-cutoff product envelope bound for `det₃(S, s)` on any finite set `S` of integers `≥ 2`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det3-le-envelope" (title := "satograssmannian-adelicrenormalization: norm_finset_det3_le_prod_envelope")]
+theorem norm_finset_det3_le_prod_envelope (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ ≤
+      ∏ p ∈ S, (1 + (p : ℝ) ^ (-s.re)) *
+        Real.exp ((p : ℝ) ^ (-s.re) + (1 / 2 : ℝ) * (p : ℝ) ^ (-(2 * s.re))) := by
+  rw [norm_prod]
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert p T hpT ih =>
+    rw [Finset.prod_insert hpT, Finset.prod_insert hpT]
+    have hp_mem : p ∈ insert p T := Finset.mem_insert_self p T
+    have hp_pos : 0 < p := by linarith [hS p hp_mem]
+    have hstep := norm_weierstrassE3_le (-((p : ℂ) ^ (-s)))
+    rw [norm_neg, norm_nat_cpow_neg hp_pos s] at hstep
+    have hsq : ((p : ℝ) ^ (-s.re)) ^ 2 = (p : ℝ) ^ (-(2 * s.re)) := by
+      have hpr : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp_pos
+      rw [← Real.rpow_natCast ((p : ℝ) ^ (-s.re)) 2, ← Real.rpow_mul hpr.le]
+      congr 1; ring
+    rw [hsq] at hstep
+    exact mul_le_mul hstep (ih fun q hq => hS q (Finset.mem_insert_of_mem hq))
+      (Finset.prod_nonneg fun _ _ => norm_nonneg _) (by positivity)
+
+/-- Complex conjugation equivariance of `weierstrassE1`, `weierstrassE2`, and `weierstrassE3`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrass-conj" (title := "satograssmannian-adelicrenormalization: weierstrassE_conj")]
+theorem weierstrassE_conj (z : ℂ) :
+    starRingEnd ℂ (weierstrassE1 z) = weierstrassE1 (starRingEnd ℂ z) ∧
+    starRingEnd ℂ (weierstrassE2 z) = weierstrassE2 (starRingEnd ℂ z) ∧
+    starRingEnd ℂ (weierstrassE3 z) = weierstrassE3 (starRingEnd ℂ z) := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold weierstrassE1; simp
+  · unfold weierstrassE2
+    rw [map_mul, map_add, map_one, ← Complex.exp_conj, map_neg]
+  · unfold weierstrassE3
+    rw [map_mul, map_add, map_one, ← Complex.exp_conj, map_add, map_neg, map_mul, map_pow]
+    simp [map_ofNat]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
