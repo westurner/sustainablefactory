@@ -3228,6 +3228,44 @@ theorem prolateOddInfOp_eq_of_trunc_eq (c : ℝ) (f : prolateOddKineticDom → P
     htend.congr fun N => hagree N
   exact tendsto_nhds_unique htend' hP_tend
 
+/-! ### Cycle 22: Even-Parity Basis Rayleigh Expectation & `c²`-Monotonicity -/
+
+/-- **Exact Even-Parity Basis Rayleigh Expectation:**
+`⟨e_m, P_c e_m⟩ = prolateDiagEntry c (2m)` identically on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-inner-eq-diag" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_inner_eq_diag")]
+theorem prolateInfOp_basis_inner_eq_diag (c : ℝ) (m : ℕ) :
+    ⟪prolateBasis m, (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ =
+      ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) := by
+  rw [lp.inner_eq_tsum, tsum_eq_single m]
+  · rw [prolateInfOp_basis_apply]
+    simp [prolateBasis, lp.single_apply, RCLike.inner_apply]
+  · intro k hk
+    simp [prolateBasis, lp.single_apply, hk]
+
+/-- **Even-Parity Diagonal `c²`-Monotonicity:**
+If `c₁² ≤ c₂²`, then `Re⟨e_m, P_{c₁} e_m⟩ ≤ Re⟨e_m, P_{c₂} e_m⟩` for every mode `m`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-diag-mono" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_diag_mono")]
+theorem prolateInfOp_basis_diag_mono {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ ^ 2) (m : ℕ) :
+    (⟪prolateBasis m, (prolateInfOp c₁).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ).re ≤
+      (⟪prolateBasis m, (prolateInfOp c₂).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ).re := by
+  rw [prolateInfOp_basis_inner_eq_diag, prolateInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateDiagEntry
+  have hd : 0 ≤ legendreU2Diag (2 * m) := (legendreU2Diag_pos (2 * m)).le
+  nlinarith
+
+/-- **Even-Parity Diagonal Nonnegativity (Strictly Positive for `m ≥ 1`):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-diag-nonneg" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_diag_nonneg")]
+theorem prolateInfOp_basis_diag_nonneg (c : ℝ) (m : ℕ) :
+    0 ≤ (⟪prolateBasis m, (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ).re := by
+  rw [prolateInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateDiagEntry
+  have hkin : 0 ≤ ((2 * m : ℕ) : ℝ) * (((2 * m : ℕ) : ℝ) + 1) := by positivity
+  have hpot : 0 ≤ c ^ 2 * legendreU2Diag (2 * m) :=
+    mul_nonneg (sq_nonneg c) (legendreU2Diag_pos (2 * m)).le
+  linarith
+
 end InfiniteDimensionalProlate
 
 end

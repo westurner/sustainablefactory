@@ -273,4 +273,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **19** | `ConnesProlateOperator.lean` | Full parity-decomposed operator on `ℓ² ⊕₂ ℓ²`: `ProlateFullL2`, `prolateFullKineticOp_isSelfAdjoint`, `prolateFullPotentialLin`, `prolateFullPotential_symm`, `prolateFullOp`, `prolateFullOp_eigenvalue_im_eq_zero` |
 | **20** | `ConnesProlateOperator.lean` | Full parity-decomposed Kato–Rellich closure & Weyl theorem: `prolateFullPotential_norm_le`, `prolateFullOp_katoRellich_bijective`, `prolateFullOp_spectral_bridge`, `weyl_allRealZeros_of_prolateFull_weyl_sequence` |
 | **21** | `ConnesProlateOperator.lean` | Odd-parity operator-core graph-norm convergence & uniqueness: `prolateTrunc_mem_odd_dom`, `prolateOddInfOp_trunc_tendsto`, `prolateOddInfOp_eq_of_trunc_eq` |
+| **22** | `ConnesProlateOperator.lean` | Even-parity basis Rayleigh expectation & `c²`-monotonicity: `prolateInfOp_basis_inner_eq_diag`, `prolateInfOp_basis_diag_mono`, `prolateInfOp_basis_diag_nonneg` |
 
