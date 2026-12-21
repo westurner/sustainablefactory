@@ -987,4 +987,21 @@ theorem abs_log_norm_finset_det2_sdiff_sub_det1_le {S₁ S₂ : Finset ℕ}
   exact abs_log_norm_finset_det2_sub_det1_le (S₂ \ S₁)
     (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
 
+/-! ### Cycle 78: Shell Counterterm Defect Bound (`det₃` vs `det₂`) -/
+
+/-- Quantitative nested-cutoff shell counterterm shift bound between `det₃` and `det₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det3-sdiff-sub-det2-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det3_sdiff_sub_det2_le")]
+theorem abs_log_norm_finset_det3_sdiff_sub_det2_le {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    |(Real.log ‖∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))‖) -
+      (Real.log ‖∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))‖)| ≤
+      (1 / 2 : ℝ) * ∑ p ∈ S₂ \ S₁, (p : ℝ) ^ (-(2 * s.re)) := by
+  rw [← log_norm_finset_det3_sdiff_eq_sub hSub hS₂ hs,
+    ← log_norm_finset_det2_sdiff_eq_sub hSub hS₂ hs]
+  exact abs_log_norm_finset_det3_sub_det2_le (S₂ \ S₁)
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
+
 end Signals.SatoGrassmannian.AdelicRenormalization
