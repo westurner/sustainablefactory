@@ -528,4 +528,33 @@ theorem gln_li_sum_subset_le_of_witness
       (fun ρ hρ => hZ ρ (Finset.sdiff_subset hρ)) n
   linarith
 
+/-! ### Cycle 54: Shell-Difference Identity & Strict Growth on `S₁ ⊆ S₂` -/
+
+/-- Exact shell-difference identity for weighted finite Lagarias Li sums over `S₁ ⊆ S₂`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-sdiff-eq-sub" (title := "satograssmannian-automorphicglnweil: gln_li_sum_sdiff_eq_sub")]
+theorem gln_li_sum_sdiff_eq_sub {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂)
+    (m : ℂ → ℝ) (n : ℕ) :
+    (∑ ρ ∈ S₂ \ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) =
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) -
+        (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) := by
+  have hunion : S₁ ∪ (S₂ \ S₁) = S₂ := Finset.union_sdiff_of_subset hSub
+  have hadd := gln_li_sum_union_disjoint (S₁ := S₁) (S₂ := S₂ \ S₁)
+    disjoint_sdiff_self_right m n
+  rw [hunion] at hadd
+  linarith
+
+/-- **Strict Shell Growth for Right-Half-Plane Zeros:**
+If every `ρ ∈ S₂ \ S₁` satisfies `ρ ≠ 0`, `Re(ρ) ≥ 1/2`, `m(ρ) ≥ 0`, and some
+`ρ₀ ∈ S₂ \ S₁` satisfies `Re(ρ₀) > 1/2` and `m(ρ₀) > 0`, then the weighted Li sum
+strictly increases from `S₁` to `S₂` for every `n ≥ 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-subset-lt" (title := "satograssmannian-automorphicglnweil: gln_li_sum_subset_lt_of_exists_gt_half")]
+theorem gln_li_sum_subset_lt_of_exists_gt_half {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂)
+    (m : ℂ → ℝ) {n : ℕ} (hn : 1 ≤ n)
+    (hDiff : ∀ ρ ∈ S₂ \ S₁, ρ ≠ 0 ∧ 1 / 2 ≤ ρ.re ∧ 0 ≤ m ρ)
+    {ρ₀ : ℂ} (hρ₀ : ρ₀ ∈ S₂ \ S₁) (hgt : 1 / 2 < ρ₀.re) (hm₀ : 0 < m ρ₀) :
+    (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) <
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) := by
+  have hpos := gln_li_sum_pos_of_exists_gt_half (S₂ \ S₁) m hn hDiff hρ₀ hgt hm₀
+  linarith [gln_li_sum_sdiff_eq_sub hSub m n]
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
