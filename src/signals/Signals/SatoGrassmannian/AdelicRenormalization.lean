@@ -870,4 +870,20 @@ theorem abs_log_norm_finset_euler_sdiff_sub_det3_le {S₁ S₂ : Finset ℕ}
   exact abs_log_norm_finset_euler_sub_det3_le (S₂ \ S₁)
     (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
 
+/-! ### Cycle 73: Finite-Cutoff `det₁`/`det₂` Modulus Conjugation Invariance -/
+
+/-- Modulus conjugation invariance of finite-cutoff `det₁(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det1-conj" (title := "satograssmannian-adelicrenormalization: norm_finset_det1_conj")]
+theorem norm_finset_det1_conj (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-(starRingEnd ℂ s))))‖ =
+      ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ := by
+  rw [← finset_det1_conj, Complex.norm_conj]
+
+/-- Modulus conjugation invariance of finite-cutoff `det₂(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det2-conj" (title := "satograssmannian-adelicrenormalization: norm_finset_det2_conj")]
+theorem norm_finset_det2_conj (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-(starRingEnd ℂ s))))‖ =
+      ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ := by
+  rw [← finset_det2_conj, Complex.norm_conj]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
