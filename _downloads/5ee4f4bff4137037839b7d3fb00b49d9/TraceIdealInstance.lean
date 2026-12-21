@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Matrix.Block
-import Signals.SatoGrassmannian.SchurPolarTraceBound
-import Signals.SatoGrassmannian.TraceClassFredholmDet
-import Signals.SatoGrassmannian.SegalWilsonGr24
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Signals.SatoGrassmannian.SchurPolarTraceBound
+public import Signals.SatoGrassmannian.TraceClassFredholmDet
+public import Signals.SatoGrassmannian.SegalWilsonGr24
+
+@[expose] public section
 
 /-!
 # QG-ENG-10d: Concrete `[TraceIdealNorm E]` Instance & Unconditional Hardy `H₊` Discharge
@@ -29,7 +33,7 @@ open Signals.SatoGrassmannian.SegalWilsonGr24 Signals.SatoGrassmannian.TraceClas
 section HilbertSchmidtNorm
 
 variable {ι : Type*} {E : Type*}
-  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- Squared Hilbert–Schmidt norm `‖T‖₂² = ∑' i, ‖T (e i)‖²`. -/
 @[blueprint "def:satograssmannian-traceidealinstance-hsnormsq" (title := "satograssmannian-traceidealinstance: hsNormSq")]
@@ -122,7 +126,7 @@ lemma hsNorm_comp_left_le (eE : HilbertBasis ι ℂ E) (B T : E →L[ℂ] E) (hT
     _ = ‖B‖ * Real.sqrt (hsNormSq eE T) := by
         rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (norm_nonneg B)]
 
-lemma hsNorm_comp_right_le (eE : HilbertBasis ι ℂ E) (T B : E →L[ℂ] E) (hT : IsHS eE T) :
+lemma hsNorm_comp_right_le [CompleteSpace E] (eE : HilbertBasis ι ℂ E) (T B : E →L[ℂ] E) (hT : IsHS eE T) :
     hsNorm eE (T.comp B) ≤ hsNorm eE T * ‖B‖ := by
   unfold hsNorm
   calc Real.sqrt (hsNormSq eE (T.comp B))
@@ -132,7 +136,7 @@ lemma hsNorm_comp_right_le (eE : HilbertBasis ι ℂ E) (T B : E →L[ℂ] E) (h
         rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (norm_nonneg B)]
     _ = Real.sqrt (hsNormSq eE T) * ‖B‖ := mul_comm _ _
 
-lemma hsNorm_adjoint (eE : HilbertBasis ι ℂ E) (T : E →L[ℂ] E) (hT : IsHS eE T) :
+lemma hsNorm_adjoint [CompleteSpace E] (eE : HilbertBasis ι ℂ E) (T : E →L[ℂ] E) (hT : IsHS eE T) :
     hsNorm eE (ContinuousLinearMap.adjoint T) = hsNorm eE T := by
   unfold hsNorm hsNormSq
   rw [tsum_norm_sq_adjoint eE T hT]
@@ -157,7 +161,8 @@ lemma finite_bessel_le {d : ℕ} (u : Fin d → E) (hu : Orthonormal ℂ u) (y :
         rw [Finset.sum_eq_single j]
         · rw [inner_smul_right, inner_self_eq_norm_sq_to_K, hu.1 j]; norm_num
         · intro k _ hkj
-          rw [inner_smul_right, orthonormal_iff_ite.mp hu j k, if_neg hkj.symm, mul_zero]
+          rw [inner_smul_right, orthonormal_iff_ite.mp hu j k,
+            ite_eq_right_iff.mpr (fun h => absurd h hkj.symm), mul_zero]
         · intro h; exact absurd (Finset.mem_univ j) h
       rw [hterm, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
     rw [h1, h2, sub_self]
@@ -183,7 +188,8 @@ lemma finite_bessel_le {d : ℕ} (u : Fin d → E) (hu : Orthonormal ℂ u) (y :
         rw [Finset.sum_eq_single j]
         · rw [inner_smul_right, inner_self_eq_norm_sq_to_K, hu.1 j]; norm_num
         · intro k _ hkj
-          rw [inner_smul_right, orthonormal_iff_ite.mp hu j k, if_neg hkj.symm, mul_zero]
+          rw [inner_smul_right, orthonormal_iff_ite.mp hu j k,
+            ite_eq_right_iff.mpr (fun h => absurd h hkj.symm), mul_zero]
         · intro h; exact absurd (Finset.mem_univ j) h
       rw [hterm, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq])
     rw [inner_self_eq_norm_sq_to_K, Complex.re_sum] at hre
@@ -192,7 +198,7 @@ lemma finite_bessel_le {d : ℕ} (u : Fin d → E) (hu : Orthonormal ℂ u) (y :
 
 /-- For any finite orthonormal family `u : Fin d → E` and `T ∈ ℐ₂(E)`,
 `∑ j, ‖T (u j)‖² ≤ ‖T‖₂²`. -/
-lemma bessel_hs_sum_le (eE : HilbertBasis ι ℂ E) {d : ℕ} (u : Fin d → E) (hu : Orthonormal ℂ u)
+lemma bessel_hs_sum_le [CompleteSpace E] (eE : HilbertBasis ι ℂ E) {d : ℕ} (u : Fin d → E) (hu : Orthonormal ℂ u)
     (T : E →L[ℂ] E) (hT : IsHS eE T) :
     ∑ j : Fin d, ‖T (u j)‖ ^ 2 ≤ hsNormSq eE T := by
   have hAdjHS : IsHS eE (ContinuousLinearMap.adjoint T) := hT.adjoint (eF := eE)
@@ -239,7 +245,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
   induction d with
   | zero =>
       intro V _ _ _ hd T
-      haveI : Subsingleton V := Module.finrank_zero_iff.mp hd
+      have : Subsingleton V := Module.finrank_zero_iff.mp hd
       refine ⟨Fin.elim0, ?_, ?_⟩
       · constructor
         · intro j; exact Fin.elim0 j
@@ -268,7 +274,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
         rw [he0Eig, inner_smul_right, inner_self_eq_norm_sq_to_K, he0Norm]; norm_num
       let L : Submodule ℂ V := Submodule.span ℂ {e0}
       let U : Submodule ℂ V := Lᗮ
-      have : CompleteSpace V := FiniteDimensional.complete ℂ V
+      have : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
       have hLU : IsCompl L U := L.isCompl_orthogonal
       have hDimL : Module.finrank ℂ L = 1 := finrank_span_singleton he0Ne
       have hDimSum := Submodule.finrank_add_eq_of_isCompl hLU
@@ -278,7 +284,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
       obtain ⟨uU, huU, hDetU⟩ := ih U hDimU TU
       by_cases hd0 : d = 0
       · subst hd0
-        haveI : Subsingleton U := Module.finrank_zero_iff.mp hDimU
+        have : Subsingleton U := Module.finrank_zero_iff.mp hDimU
         have hTopL : L = ⊤ := by
           rw [eq_top_iff]
           intro x _
@@ -387,7 +393,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
                 have hTU_repr : (TU (uU j) : V) = ∑ k : Fin d, bU.repr (TU (uU j)) k • (uU k : V) := by
                   have := bU.sum_repr (TU (uU j))
                   conv_lhs => rw [← this]
-                  simp [Submodule.coe_sum, hbU]
+                  simp [hbU]
                 rw [hEqSum, map_add, map_smul, bSum.repr_self, Finsupp.smul_single,
                   Finsupp.add_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
                 have h0 : bSum.repr (TU (uU j) : V) (Sum.inl 0) = 0 := by
@@ -424,7 +430,7 @@ lemma exists_orthonormal_schur_det (d : ℕ) :
           have hOrth : ⟪(uU j : V), T (uU j : V) - (TU (uU j) : V)⟫_ℂ = 0 := by
             change ⟪(uU j : V), T (uU j : V) - (U.orthogonalProjectionOnto (T (uU j : V)) : V)⟫_ℂ = 0
             rw [← inner_conj_symm]
-            simpa using hOrth'
+            simp
           rw [inner_sub_right] at hOrth
           exact (sub_eq_zero.mp hOrth).symm
         let e : Fin 1 ⊕ Fin d ≃ Fin (d + 1) := finSumFinEquiv.trans (finCongr (by omega))
@@ -446,7 +452,7 @@ end FiniteDimSchur
 section ProjectiveTraceIdealInstance
 
 variable {ι : Type*} {E : Type*}
-  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- Sum of `A_k ∘ B_k` for a finite list `L` of operator pairs. -/
 noncomputable def listCompSum (L : List ((E →L[ℂ] E) × (E →L[ℂ] E))) : E →L[ℂ] E :=
@@ -606,7 +612,7 @@ lemma listTraceCost_map_comp_left (eE : HilbertBasis ι ℂ E) (B : E →L[ℂ] 
         mul_le_mul_of_nonneg_right (hsNorm_comp_left_le eE B p.1 hp.1) (hsNorm_nonneg eE p.2)
       linarith
 
-lemma listTraceCost_map_comp_right (eE : HilbertBasis ι ℂ E) (B : E →L[ℂ] E)
+lemma listTraceCost_map_comp_right [CompleteSpace E] (eE : HilbertBasis ι ℂ E) (B : E →L[ℂ] E)
     (L : List ((E →L[ℂ] E) × (E →L[ℂ] E))) (hL : ∀ p ∈ L, IsHS eE p.1 ∧ IsHS eE p.2) :
     listTraceCost eE (L.map (fun p => (p.1, p.2.comp B))) ≤ listTraceCost eE L * ‖B‖ := by
   induction L with
@@ -642,7 +648,7 @@ lemma endTraceClass_comp_left {eE : HilbertBasis ι ℂ E} (B : E →L[ℂ] E) {
   obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hq
   exact ⟨(hL p hp).1.comp_left B, (hL p hp).2⟩
 
-lemma endTraceClass_comp_right {eE : HilbertBasis ι ℂ E} {A : E →L[ℂ] E} (B : E →L[ℂ] E)
+lemma endTraceClass_comp_right [CompleteSpace E] {eE : HilbertBasis ι ℂ E} {A : E →L[ℂ] E} (B : E →L[ℂ] E)
     (hA : IsEndTraceClass eE A) :
     IsEndTraceClass eE (A.comp B) := by
   rcases hA with ⟨L, hL, rfl⟩
@@ -743,7 +749,7 @@ lemma endTraceNorm_comp_left_le {eE : HilbertBasis ι ℂ E} (B : E →L[ℂ] E)
   rw [div_le_iff₀ hBN] at hInf
   linarith
 
-lemma endTraceNorm_comp_right_le {eE : HilbertBasis ι ℂ E} {A : E →L[ℂ] E} (B : E →L[ℂ] E)
+lemma endTraceNorm_comp_right_le [CompleteSpace E] {eE : HilbertBasis ι ℂ E} {A : E →L[ℂ] E} (B : E →L[ℂ] E)
     (hA : IsEndTraceClass eE A) :
     endTraceNorm eE (A.comp B) ≤ endTraceNorm eE A * ‖B‖ := by
   by_cases hB : B = 0
@@ -766,11 +772,11 @@ lemma endTraceNorm_comp_right_le {eE : HilbertBasis ι ℂ E} {A : E →L[ℂ] E
     le_csInf (traceSet_nonempty_of_isEndTraceClass hA) hLe
   exact (div_le_iff₀ hBN).mp hInf
 
-lemma endTraceClass_of_finiteRank (eE : HilbertBasis ι ℂ E) {F : E →L[ℂ] E}
+lemma endTraceClass_of_finiteRank [CompleteSpace E] (eE : HilbertBasis ι ℂ E) {F : E →L[ℂ] E}
     (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap)) :
     IsEndTraceClass eE F := by
   let R := LinearMap.range F.toLinearMap
-  have : CompleteSpace R := (Submodule.closed_of_finiteDimensional R).completeSpace_coe
+  have : CompleteSpace R := (Submodule.isClosed_of_finiteDimensional R).completeSpace_coe
   let PR : E →L[ℂ] E := R.subtypeL.comp R.orthogonalProjectionOnto
   have hPR_range : LinearMap.range PR.toLinearMap ≤ R := by
     rintro _ ⟨x, rfl⟩; exact (R.orthogonalProjectionOnto x).2
@@ -816,7 +822,7 @@ lemma finiteRankProj_sub_isHS_and_normSq (eE : HilbertBasis ι ℂ E)
   classical
   have hQdiff_basis : ∀ i : ι, (Q - finiteRankProj eE Q s) (eE i) = if i ∈ s then 0 else Q (eE i) := by
     intro i
-    simp only [ContinuousLinearMap.sub_apply, finiteRankProj, sum_apply,
+    simp only [sub_apply, finiteRankProj, sum_apply,
       ContinuousLinearMap.smulRight_apply, innerSL_apply_apply]
     by_cases hi : i ∈ s
     · simp only [hi, ↓reduceIte]
@@ -915,7 +921,7 @@ lemma single_comp_exists_finiteRank_approx (eE : HilbertBasis ι ℂ E)
   have hHalfLt : (hsNorm eE P + 1) * η < δ := by rw [hEqHalf]; exact half_lt_self hδ
   exact ⟨P.comp (finiteRankProj eE Q s), hFFin, lt_of_le_of_lt hTraceLe (lt_trans hStrict hHalfLt)⟩
 
-lemma endTraceClass_exists_finiteRank_approx_list (eE : HilbertBasis ι ℂ E) :
+lemma endTraceClass_exists_finiteRank_approx_list [CompleteSpace E] (eE : HilbertBasis ι ℂ E) :
     ∀ (L : List ((E →L[ℂ] E) × (E →L[ℂ] E))),
       (∀ p ∈ L, IsHS eE p.1 ∧ IsHS eE p.2) →
       ∀ ε : ℝ, 0 < ε →
@@ -957,14 +963,14 @@ lemma endTraceClass_exists_finiteRank_approx_list (eE : HilbertBasis ι ℂ E) :
         linarith
 
 /-- Finite-rank approximation in projective HS trace norm (`‖A - F‖₁ < ε`). -/
-lemma endTraceClass_exists_finiteRank_approx (eE : HilbertBasis ι ℂ E) {A : E →L[ℂ] E}
+lemma endTraceClass_exists_finiteRank_approx [CompleteSpace E] (eE : HilbertBasis ι ℂ E) {A : E →L[ℂ] E}
     (hA : IsEndTraceClass eE A) (ε : ℝ) (hε : 0 < ε) :
     ∃ F : E →L[ℂ] E, FiniteDimensional ℂ (LinearMap.range F.toLinearMap) ∧
       endTraceNorm eE (A - F) < ε := by
   rcases hA with ⟨L, hL, rfl⟩
   exact endTraceClass_exists_finiteRank_approx_list eE L hL ε hε
 
-lemma norm_inner_listCompSum_le (x : E) (L : List ((E →L[ℂ] E) × (E →L[ℂ] E))) :
+lemma norm_inner_listCompSum_le [CompleteSpace E] (x : E) (L : List ((E →L[ℂ] E) × (E →L[ℂ] E))) :
     ‖⟪x, listCompSum L x⟫_ℂ‖ ≤
       (L.map (fun p => ‖⟪ContinuousLinearMap.adjoint p.1 x, p.2 x⟫_ℂ‖)).sum := by
   induction L with
@@ -992,7 +998,7 @@ lemma sum_list_map_swap {α : Type*} {d : ℕ} (L : List α) (f : α → Fin d �
 
 /-- **Schur + Bessel Exponential Determinant Bound (`‖finiteRankDet(I + F)‖ ≤ exp(‖F‖₁)`):**
 Discharges `TraceIdealNorm.norm_finiteRankDet_le_exp_traceNorm` without Weyl's inequality. -/
-lemma norm_finiteRankDet_le_exp_endTraceNorm (eE : HilbertBasis ι ℂ E)
+lemma norm_finiteRankDet_le_exp_endTraceNorm [CompleteSpace E] (eE : HilbertBasis ι ℂ E)
     (F : E →L[ℂ] E) (hF : FiniteDimensional ℂ (LinearMap.range F.toLinearMap)) :
     ‖finiteRankDet ⟨idAdd F, idAdd_mem_finiteRankMonoid hF⟩‖ ≤ Real.exp (endTraceNorm eE F) := by
   let S : FiniteRankInvSubspace F := canonicalInvSubspace F hF
@@ -1081,7 +1087,7 @@ lemma norm_finiteRankDet_le_exp_endTraceNorm (eE : HilbertBasis ι ℂ E)
 Given any orthonormal `HilbertBasis ι ℂ E`, constructs a complete `TraceIdealNorm E`
 instance with zero `sorry`s and zero external axioms. -/
 @[instance_reducible, blueprint "def:satograssmannian-traceidealinstance-insttraceidealnormofhilbertbasis" (title := "satograssmannian-traceidealinstance: instTraceIdealNormOfHilbertBasis")]
-noncomputable def instTraceIdealNormOfHilbertBasis (eE : HilbertBasis ι ℂ E) :
+noncomputable def instTraceIdealNormOfHilbertBasis [CompleteSpace E] (eE : HilbertBasis ι ℂ E) :
     TraceIdealNorm E where
   IsTraceClass := IsEndTraceClass eE
   traceNorm := endTraceNorm eE

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav, and signals-tvtuner: Mechanics and Computational Complexity &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>, and <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>: Mechanics and Computational Complexity</a><ul>
+<li><a class="reference internal" href="#introduction-provenance">1. Introduction &amp; Provenance</a></li>
+<li><a class="reference internal" href="#implemented-mechanics">2. Implemented Mechanics</a><ul>
+<li><a class="reference internal" href="#coherent-dual-stick-stitching-sato-hardy-projection-p-h">2.1 Coherent Dual-Stick Stitching &amp; Sato Hardy Projection (<span class="math notranslate nohighlight">\(P_{H+}\)</span>)</a></li>
+<li><a class="reference internal" href="#mathrm-gr-mathbb-c-2-4-plucker-mathcal-q-4-newtoncayley-projection">2.2 <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plücker <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span> Newton–Cayley Projection</a></li>
+<li><a class="reference internal" href="#g-shp-osid-mcweeny-3p-2-2p-3-equalizer-plabic-square-moves">2.3 G-SHP-OSID McWeeny <span class="math notranslate nohighlight">\(3P^2 - 2P^3\)</span> Equalizer &amp; Plabic Square Moves</a></li>
+<li><a class="reference internal" href="#segment-rate-qci-causal-asymmetry-fec-erasure-doubling">2.4 Segment-Rate QCI Causal Asymmetry &amp; FEC Erasure Doubling</a></li>
+<li><a class="reference internal" href="#atsc-3-0-zadoffchu-cazac-mathrm-gf-2-m-bch-frobenius-squaring">2.5 ATSC 3.0 Zadoff–Chu CAZAC &amp; <span class="math notranslate nohighlight">\(\mathrm{GF}(2^m)\)</span> BCH Frobenius Squaring</a></li>
+<li><a class="reference internal" href="#signals-tvtuner-tauri-web-wgpu-oxideav-3d-bistatic-solver">2.6 <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>) &amp; 3D Bistatic Solver</a></li>
+<li><a class="reference internal" href="#single-stick-aliased-capture-implementation-limitations">2.7 Single-Stick Aliased Capture: Implementation &amp; Limitations</a></li>
+<li><a class="reference internal" href="#hardware-agnostic-soapysdr-wideband-frontend">2.8 Hardware-Agnostic <code class="docutils literal notranslate"><span class="pre">SoapySDR</span></code> &amp; Wideband Frontend</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#computational-complexity-advantages">3. Computational Complexity Advantages</a></li>
+<li><a class="reference internal" href="#verification-summary">4. Verification Summary</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-atsc-rtl-sdr-tvtuner-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>, and <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>: Mechanics and Computational Complexity</a><ul>
+<li><a class="reference internal" href="#introduction-provenance">1. Introduction &amp; Provenance</a></li>
+<li><a class="reference internal" href="#implemented-mechanics">2. Implemented Mechanics</a><ul>
+<li><a class="reference internal" href="#coherent-dual-stick-stitching-sato-hardy-projection-p-h">2.1 Coherent Dual-Stick Stitching &amp; Sato Hardy Projection (<span class="math notranslate nohighlight">\(P_{H+}\)</span>)</a></li>
+<li><a class="reference internal" href="#mathrm-gr-mathbb-c-2-4-plucker-mathcal-q-4-newtoncayley-projection">2.2 <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plücker <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span> Newton–Cayley Projection</a></li>
+<li><a class="reference internal" href="#g-shp-osid-mcweeny-3p-2-2p-3-equalizer-plabic-square-moves">2.3 G-SHP-OSID McWeeny <span class="math notranslate nohighlight">\(3P^2 - 2P^3\)</span> Equalizer &amp; Plabic Square Moves</a></li>
+<li><a class="reference internal" href="#segment-rate-qci-causal-asymmetry-fec-erasure-doubling">2.4 Segment-Rate QCI Causal Asymmetry &amp; FEC Erasure Doubling</a></li>
+<li><a class="reference internal" href="#atsc-3-0-zadoffchu-cazac-mathrm-gf-2-m-bch-frobenius-squaring">2.5 ATSC 3.0 Zadoff–Chu CAZAC &amp; <span class="math notranslate nohighlight">\(\mathrm{GF}(2^m)\)</span> BCH Frobenius Squaring</a></li>
+<li><a class="reference internal" href="#signals-tvtuner-tauri-web-wgpu-oxideav-3d-bistatic-solver">2.6 <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>) &amp; 3D Bistatic Solver</a></li>
+<li><a class="reference internal" href="#single-stick-aliased-capture-implementation-limitations">2.7 Single-Stick Aliased Capture: Implementation &amp; Limitations</a></li>
+<li><a class="reference internal" href="#hardware-agnostic-soapysdr-wideband-frontend">2.8 Hardware-Agnostic <code class="docutils literal notranslate"><span class="pre">SoapySDR</span></code> &amp; Wideband Frontend</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#computational-complexity-advantages">3. Computational Complexity Advantages</a></li>
+<li><a class="reference internal" href="#verification-summary">4. Verification Summary</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-atsc-rtl-sdr-tvtuner-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-atsc-rtl-sdr-tvtuner-paper">
+<span id="grassmannian-atsc-1-0-3-0-decoding-with-rtl-sdr-wgpu-oxideav-and-signals-tvtuner-mechanics-and-computational-complexity"></span><span id="grassmannian-atsc-1030-decoding-with-rtl-sdr-wgpu-oxideav-and-signals-tvtuner-mechanics-and-computational-complexity"></span><h1>Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>, and <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>: Mechanics and Computational Complexity<a class="headerlink" href="#grassmannian-atsc-rtl-sdr-tvtuner-paper" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Implementation Status (Alpha-Quality Software):</strong> <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> is <strong>alpha-quality software</strong>. Over-the-air hardware testing to date has been conducted with <strong>only a single-stick RTL-SDR</strong> (<code class="docutils literal notranslate"><span class="pre">Nooelec</span> <span class="pre">NESDR</span> <span class="pre">SMart</span> <span class="pre">v5</span></code>, <code class="docutils literal notranslate"><span class="pre">0bda:2838</span></code>, <code class="docutils literal notranslate"><span class="pre">3.2</span> <span class="pre">MS/s</span></code> max USB rate). The <strong>only end-to-end verified over-the-air decoders so far are Wideband FM (+ RBDS/RDS) and NOAA WX Radio</strong>. Single-stick <code class="docutils literal notranslate"><span class="pre">3.2</span> <span class="pre">MS/s</span></code> ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">8-VSB</span></code>) achieves RF pilot/spectral lock and passes synthetic/folded-channel unit tests, while live over-the-air ATSC 1.0/3.0 <code class="docutils literal notranslate"><span class="pre">videoLock</span></code> and other international/digital modes (<code class="docutils literal notranslate"><span class="pre">AM</span></code>, <code class="docutils literal notranslate"><span class="pre">HD</span> <span class="pre">Radio</span></code>, <code class="docutils literal notranslate"><span class="pre">DVB-T/T2</span></code>, <code class="docutils literal notranslate"><span class="pre">DAB/DAB+</span></code>, <code class="docutils literal notranslate"><span class="pre">ISDB-T</span></code>, <code class="docutils literal notranslate"><span class="pre">DTMB</span></code>) remain unverified on live hardware or require dual-stick coherent / wideband SDR hardware and higher RF SNR.</p>
+</div>
+<section id="introduction-provenance">
+<span id="1-introduction--provenance"></span><h2>1. Introduction &amp; Provenance<a class="headerlink" href="#introduction-provenance" title="Link to this heading">¶</a></h2>
+<p>Commodity RTL-SDR dongles sample at <span class="math notranslate nohighlight">\(2.4\text{--}3.2\text{ MS/s}\)</span>, below the <span class="math notranslate nohighlight">\(6\text{ MHz}\)</span> ATSC 1.0 (8-VSB) and ATSC 3.0 (COFDM) channel bandwidth. Bridging this gap without an <span class="math notranslate nohighlight">\(O(L)\)</span>-tap time-domain LMS decision-feedback equalizer (<span class="math notranslate nohighlight">\(L \approx 256\)</span>) or <span class="math notranslate nohighlight">\(O(N^3)\)</span> subspace SVD requires exploiting the projective geometry of the Complex Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> and the Klein quadric <span class="math notranslate nohighlight">\(\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})\)</span>.</p>
+<p>This paper documents the end-to-end mechanics and computational complexity advantages implemented across:</p>
+<ul class="simple">
+<li><p><strong>Lean 4 Formal Verification:</strong> <code class="docutils literal notranslate"><span class="pre">Signals.ATSC</span></code> (<code class="docutils literal notranslate"><span class="pre">KleinQuadric</span></code>, <code class="docutils literal notranslate"><span class="pre">McWeenyQCI</span></code>, <code class="docutils literal notranslate"><span class="pre">PlabicEqualizer</span></code>, reusing <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT.mcweenyPurificationPoly</span></code>, and <code class="docutils literal notranslate"><span class="pre">Signals.Plabic.gr24HomogeneousVRC</span></code>) and <code class="docutils literal notranslate"><span class="pre">Signals.ATSC3</span></code> (<code class="docutils literal notranslate"><span class="pre">ZadoffChuQCI</span></code>, <code class="docutils literal notranslate"><span class="pre">BCHSyndrome</span></code>).</p></li>
+<li><p><strong>Rust &amp; PyO3 Numerical Core:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/atsc/</span></code> (<code class="docutils literal notranslate"><span class="pre">stitch</span></code>, <code class="docutils literal notranslate"><span class="pre">bench</span></code>, <code class="docutils literal notranslate"><span class="pre">fec</span></code>, <code class="docutils literal notranslate"><span class="pre">bch</span></code>, <code class="docutils literal notranslate"><span class="pre">cmaf_demux</span></code>, <code class="docutils literal notranslate"><span class="pre">occlusion_solver</span></code>).</p></li>
+<li><p><strong>SymPy &amp; PyO3 Verification:</strong> <code class="docutils literal notranslate"><span class="pre">sustainablefactory/atsc.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/test_atsc_sympy_pyo3.py</span></code>.</p></li>
+<li><p><strong>TV Tuner Application Crate:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>) implementing tuner parameters, ATSC channel scanning/tuning, and PCM volume/mute audio control.</p></li>
+<li><p><strong>Chat Source Provenance:</strong> Derived from <code class="docutils literal notranslate"><span class="pre">data/chats/Decoding-ATSC-with-RTL-SDR.md</span></code> (lines <code class="docutils literal notranslate"><span class="pre">154–233</span></code>, <code class="docutils literal notranslate"><span class="pre">495–565</span></code>, <code class="docutils literal notranslate"><span class="pre">726–843</span></code>, <code class="docutils literal notranslate"><span class="pre">927–1295</span></code>, <code class="docutils literal notranslate"><span class="pre">2713–3051</span></code>, <code class="docutils literal notranslate"><span class="pre">3763–4214</span></code>, <code class="docutils literal notranslate"><span class="pre">5279–6600</span></code>).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="implemented-mechanics">
+<span id="2-implemented-mechanics"></span><h2>2. Implemented Mechanics<a class="headerlink" href="#implemented-mechanics" title="Link to this heading">¶</a></h2>
+<section id="coherent-dual-stick-stitching-sato-hardy-projection-p-h">
+<span id="21-coherent-dual-stick-stitching--sato-hardy-projection-"></span><h3>2.1 Coherent Dual-Stick Stitching &amp; Sato Hardy Projection (<span class="math notranslate nohighlight">\(P_{H+}\)</span>)<a class="headerlink" href="#coherent-dual-stick-stitching-sato-hardy-projection-p-h" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">CoherentStitcher</span></code> (<code class="docutils literal notranslate"><span class="pre">atsc/stitch.rs</span></code>), two RTL-SDR IQ streams are transformed via radix-2 FFT, aligned in phase offset and fractional delay from their overlap cross-spectrum, fused into an <span class="math notranslate nohighlight">\(N_{\mathrm{out}}\)</span>-bin spectrum, and multiplied by the Sato Hardy mask <code class="docutils literal notranslate"><span class="pre">hardyMask</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.ATSC.SchubertQFIM</span></code> / <code class="docutils literal notranslate"><span class="pre">KleinQuadric</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}H_+(k) = \begin{cases} 1, &amp; k = 0 \text{ or } 2k = N, \\ 2, &amp; 0 &lt; 2k &lt; N, \\ 0, &amp; 2k &gt; N. \end{cases}\end{split}\]</div>
+<p>This produces the 8-VSB analytic signal directly in the frequency domain without a time-domain Hilbert FIR filter.</p>
+</section>
+<section id="mathrm-gr-mathbb-c-2-4-plucker-mathcal-q-4-newtoncayley-projection">
+<span id="22--plücker--newtoncayley-projection"></span><h3>2.2 <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plücker <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span> Newton–Cayley Projection<a class="headerlink" href="#mathrm-gr-mathbb-c-2-4-plucker-mathcal-q-4-newtoncayley-projection" title="Link to this heading">¶</a></h3>
+<p>Reusing <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM.Plucker6</span></code> (<code class="docutils literal notranslate"><span class="pre">EuclideanSpace</span> <span class="pre">ℂ</span> <span class="pre">(Fin</span> <span class="pre">6)</span></code>), the Klein quadric residual is</p>
+<div class="math notranslate nohighlight">
+\[Q_4(p) = p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23}.\]</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">projectQ4</span></code> (Lean 4 <code class="docutils literal notranslate"><span class="pre">KleinQuadric.lean</span></code>, Rust <code class="docutils literal notranslate"><span class="pre">atsc/bench.rs</span></code>, and WGSL <code class="docutils literal notranslate"><span class="pre">grassmann_tuner.wgsl</span></code>), an empirical bivector <span class="math notranslate nohighlight">\(p\)</span> perturbed by AWGN or 2-to-1 spectral aliasing is projected onto <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span> in <span class="math notranslate nohighlight">\(O(1)\)</span> operations along <span class="math notranslate nohighlight">\(\nabla Q_4(p)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \frac{Q_4(p)}{\|p\|_2^2}, \qquad p' = p - \alpha \overline{\nabla Q_4(p)}.\]</div>
+<p>Global carrier phase rotations <span class="math notranslate nohighlight">\(e^{i\theta}\)</span> scale all Plücker coordinates by <span class="math notranslate nohighlight">\(e^{2i\theta}\)</span>, leaving <span class="math notranslate nohighlight">\(Q_4(p) = 0\)</span> identically invariant (<code class="docutils literal notranslate"><span class="pre">kleinQuadric_phase_invariant</span></code>).</p>
+</section>
+<section id="g-shp-osid-mcweeny-3p-2-2p-3-equalizer-plabic-square-moves">
+<span id="23-g-shp-osid-mcweeny--equalizer--plabic-square-moves"></span><h3>2.3 G-SHP-OSID McWeeny <span class="math notranslate nohighlight">\(3P^2 - 2P^3\)</span> Equalizer &amp; Plabic Square Moves<a class="headerlink" href="#g-shp-osid-mcweeny-3p-2-2p-3-equalizer-plabic-square-moves" title="Link to this heading">¶</a></h3>
+<p>Instead of updating <span class="math notranslate nohighlight">\(L = 256\)</span> LMS-DFE taps every symbol, <code class="docutils literal notranslate"><span class="pre">run_gshp_osid_qci</span></code> tracks a rank-<span class="math notranslate nohighlight">\(2\)</span> projector <span class="math notranslate nohighlight">\(P \in \mathbb{C}^{4\times 4}\)</span> on the Hardy-lifted spinor <span class="math notranslate nohighlight">\((z_+, z_-)\)</span> and restores idempotency every 12 symbols via the single-pass McWeeny polynomial (<code class="docutils literal notranslate"><span class="pre">Signals.DFT.mcweenyPurificationPoly</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.ATSC.mcWeeny</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[M(P) = 3 P^2 - 2 P^3.\]</div>
+<p>Near eigenvalues <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(0\)</span>, McWeeny contracts errors quadratically:</p>
+<div class="math notranslate nohighlight">
+\[1 - M(1 - \varepsilon) = \varepsilon^2 (3 - 2\varepsilon), \qquad M(\varepsilon) = \varepsilon^2 (3 - 2\varepsilon).\]</div>
+<p>When a multipath echo crosses a pre/post-echo chart boundary, the Plabic cluster mutation <code class="docutils literal notranslate"><span class="pre">plabicSquareMove</span></code> (<code class="docutils literal notranslate"><span class="pre">PlabicEqualizer.lean</span></code>, bridged to <code class="docutils literal notranslate"><span class="pre">Signals.Plabic.gr24HomogeneousVRC</span></code>) re-charts <span class="math notranslate nohighlight">\((f_1, f_2, f_3, f_4)\)</span> in <span class="math notranslate nohighlight">\(O(1)\)</span> while preserving <span class="math notranslate nohighlight">\(Q_4 = 0\)</span> identically (<code class="docutils literal notranslate"><span class="pre">plabicSquareMove_preserves_Q4</span></code>, <code class="docutils literal notranslate"><span class="pre">plabic_vrc_klein_quadric_bridge</span></code>).</p>
+</section>
+<section id="segment-rate-qci-causal-asymmetry-fec-erasure-doubling">
+<span id="24-segment-rate-qci-causal-asymmetry--fec-erasure-doubling"></span><h3>2.4 Segment-Rate QCI Causal Asymmetry &amp; FEC Erasure Doubling<a class="headerlink" href="#segment-rate-qci-causal-asymmetry-fec-erasure-doubling" title="Link to this heading">¶</a></h3>
+<p>For Hardy-split components <span class="math notranslate nohighlight">\(z_+\)</span> (<span class="math notranslate nohighlight">\(H^+\)</span>) and <span class="math notranslate nohighlight">\(z_-\)</span> (<span class="math notranslate nohighlight">\(H^-\)</span>) over an 832-symbol segment, <code class="docutils literal notranslate"><span class="pre">qciCausalAsymmetry</span></code> computes</p>
+<div class="math notranslate nohighlight">
+\[A_{\mathrm{QCI}} = \sum_{t} \operatorname{Im}\!\left(z_+(t)\overline{z_-(t - \Delta)} - z_-(t)\overline{z_+(t - \Delta)}\right).\]</div>
+<p>Swapping <span class="math notranslate nohighlight">\(H^+\)</span> and <span class="math notranslate nohighlight">\(H^-\)</span> negates <span class="math notranslate nohighlight">\(A_{\mathrm{QCI}}\)</span> (<code class="docutils literal notranslate"><span class="pre">qciCausalAsymmetry_swap_neg</span></code>). In ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">AtscFecPipeline</span></code>), symbols failing the QCI reliability gate are flagged as erasures before the 52-branch Ramsey deinterleaver and <code class="docutils literal notranslate"><span class="pre">Rs207_187</span></code> Reed–Solomon decoder, doubling error-correction capacity from <span class="math notranslate nohighlight">\(t = 10\)</span> unknown byte errors to <span class="math notranslate nohighlight">\(s = 20\)</span> erasures (<span class="math notranslate nohighlight">\(2e + s \le 20\)</span>). In ATSC 3.0 (<code class="docutils literal notranslate"><span class="pre">Signals.ATSC3</span></code>), <code class="docutils literal notranslate"><span class="pre">qciGatedLLR</span></code> contracts variable-node LLR magnitudes by <span class="math notranslate nohighlight">\(w_{\mathrm{QCI}} \in (0, 1]\)</span> without flipping hard-decision signs (<code class="docutils literal notranslate"><span class="pre">qciGatedLLR_sign_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">qciGatedLLR_abs_le</span></code>).</p>
+</section>
+<section id="atsc-3-0-zadoffchu-cazac-mathrm-gf-2-m-bch-frobenius-squaring">
+<span id="25-atsc-30-zadoffchu-cazac---bch-frobenius-squaring"></span><h3>2.5 ATSC 3.0 Zadoff–Chu CAZAC &amp; <span class="math notranslate nohighlight">\(\mathrm{GF}(2^m)\)</span> BCH Frobenius Squaring<a class="headerlink" href="#atsc-3-0-zadoffchu-cazac-mathrm-gf-2-m-bch-frobenius-squaring" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Signals.ATSC3.ZadoffChuQCI</span></code> proves unit modulus (<code class="docutils literal notranslate"><span class="pre">zadoffChu_normSq_eq_one</span></code>) and exact zero-lag autocorrelation <span class="math notranslate nohighlight">\(N\)</span> (<code class="docutils literal notranslate"><span class="pre">zadoffChu_zero_lag_autocorr</span></code>) for the ATSC 3.0 bootstrap. <code class="docutils literal notranslate"><span class="pre">Signals.ATSC3.BCHSyndrome</span></code> proves the characteristic-2 Frobenius identity</p>
+<div class="math notranslate nohighlight">
+\[S_{2j} = S_j^2 \quad \text{over } \mathrm{GF}(2^m),\]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">bchSyndrome_even_eq_sq</span></code>), justifying evaluating only the <span class="math notranslate nohighlight">\(t = 12\)</span> odd syndromes <span class="math notranslate nohighlight">\(S_1, S_3, \dots, S_{23}\)</span> in <code class="docutils literal notranslate"><span class="pre">Atsc3BchDecoder</span></code> (<code class="docutils literal notranslate"><span class="pre">atsc/bch.rs</span></code>).</p>
+</section>
+<section id="signals-tvtuner-tauri-web-wgpu-oxideav-3d-bistatic-solver">
+<span id="26-signals-tvtuner-tauri-web--wgpu--oxideav--3d-bistatic-solver"></span><h3>2.6 <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>) &amp; 3D Bistatic Solver<a class="headerlink" href="#signals-tvtuner-tauri-web-wgpu-oxideav-3d-bistatic-solver" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code> exposes the full TV tuner interface over both <code class="docutils literal notranslate"><span class="pre">axum</span></code> HTTP/JSON (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code>) and optional <code class="docutils literal notranslate"><span class="pre">tauri</span></code> desktop IPC:</p>
+<ul class="simple">
+<li><p><strong>Params (<code class="docutils literal notranslate"><span class="pre">TunerParams</span></code>):</strong> ATSC 1.0/3.0 mode, RF center frequency, bandwidth, RF gain (<code class="docutils literal notranslate"><span class="pre">0..49.6</span></code> dB), QCI threshold, G-SHP step <span class="math notranslate nohighlight">\(\eta\)</span>, McWeeny interval, subspace rank, and IQ source.</p></li>
+<li><p><strong>Channels (<code class="docutils literal notranslate"><span class="pre">ChannelEntry</span></code>):</strong> ATSC RF/virtual channel table (<code class="docutils literal notranslate"><span class="pre">7.1</span></code>, <code class="docutils literal notranslate"><span class="pre">19.1</span></code>, <code class="docutils literal notranslate"><span class="pre">19.2</span></code>, <code class="docutils literal notranslate"><span class="pre">27.1</span></code>, <code class="docutils literal notranslate"><span class="pre">36.1</span></code>), channel scan, and instant retuning with FEC field-sync reset.</p></li>
+<li><p><strong>Volume &amp; Media (<code class="docutils literal notranslate"><span class="pre">VolumeState</span></code>, <code class="docutils literal notranslate"><span class="pre">OxideAvTunerSink</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">oxideav::RuntimeContext</span></code> + <code class="docutils literal notranslate"><span class="pre">OxideAvMediaSink</span></code> CMAF HEVC/AC-4 demuxing (<code class="docutils literal notranslate"><span class="pre">demux_cmaf_to_oxideav</span></code>) with clamped <code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">1.0]</span></code> volume and mute gain scaling.</p></li>
+<li><p><strong>GPU Compute (<code class="docutils literal notranslate"><span class="pre">WgpuPluckerPipeline</span></code>):</strong> WGSL compute shader <code class="docutils literal notranslate"><span class="pre">grassmann_tuner.wgsl</span></code> (<code class="docutils literal notranslate"><span class="pre">project_q4_main</span></code>) with deterministic CPU fallback.</p></li>
+<li><p><strong>3D Bistatic Occlusion (<code class="docutils literal notranslate"><span class="pre">solve_occlusion_3d</span></code>):</strong> <span class="math notranslate nohighlight">\(6\times 6\)</span> Schubert-QFIM weighted Gauss–Newton solver recovering 3D target position and velocity from bistatic delay-Doppler splats.</p></li>
+</ul>
+</section>
+<section id="single-stick-aliased-capture-implementation-limitations">
+<span id="27-single-stick-aliased-capture-implementation--limitations"></span><h3>2.7 Single-Stick Aliased Capture: Implementation &amp; Limitations<a class="headerlink" href="#single-stick-aliased-capture-implementation-limitations" title="Link to this heading">¶</a></h3>
+<p>For single-dongle operation (<code class="docutils literal notranslate"><span class="pre">CaptureMode::SingleStickAliased</span></code>), one RTL-SDR v3/v4 samples at <span class="math notranslate nohighlight">\(3.2\text{ MS/s}\)</span> while the R820T2 analog IF filter is widened to <span class="math notranslate nohighlight">\(6\text{ MHz}\)</span> (<code class="docutils literal notranslate"><span class="pre">R820T2SingleStickConfig</span></code> in <code class="docutils literal notranslate"><span class="pre">atsc/single_stick.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">data/chats/Decoding-ATSC-with-RTL-SDR.md</span></code> lines <code class="docutils literal notranslate"><span class="pre">73–74</span></code>, <code class="docutils literal notranslate"><span class="pre">106</span></code>, <code class="docutils literal notranslate"><span class="pre">444–454</span></code>).</p>
+<p><strong>Implementation:</strong></p>
+<ul class="simple">
+<li><p><strong>2-Fold Alias Operator (<code class="docutils literal notranslate"><span class="pre">Signals.ATSC.SingleStickAlias</span></code> / <code class="docutils literal notranslate"><span class="pre">alias_fold_2x</span></code>):</strong> Models the <span class="math notranslate nohighlight">\(6\text{ MHz} \to 3.2\text{ MS/s}\)</span> Nyquist folding <span class="math notranslate nohighlight">\(A: \mathbb{C}^{2N} \to \mathbb{C}^N\)</span>, <span class="math notranslate nohighlight">\((AX)_k = X_k + X_{k+N}\)</span>, with Lean-verified bilinear adjoint <code class="docutils literal notranslate"><span class="pre">aliasFold2Adjoint</span></code> (<code class="docutils literal notranslate"><span class="pre">aliasFold2_bilinear_adjoint</span></code>).</p></li>
+<li><p><strong>4D Lifting &amp; Unmixing (<code class="docutils literal notranslate"><span class="pre">lift_single_stick_4d</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">SingleStickAliasedDecoder</span></code>):</strong> Decodes raw <code class="docutils literal notranslate"><span class="pre">.cu8</span></code> IQ bytes (<code class="docutils literal notranslate"><span class="pre">decode_cu8_iq</span></code>), computes the frequency-domain Sato <span class="math notranslate nohighlight">\(P_{H+}\)</span> Hilbert quadrature <span class="math notranslate nohighlight">\(\mathcal{H}\{z\}(t)\)</span>, forms the 4D observation vector <span class="math notranslate nohighlight">\([z(t), z^*(t), \mathcal{H}\{z\}(t), z(t-\Delta)]^T\)</span>, applies <code class="docutils literal notranslate"><span class="pre">project_q4</span></code> + G-SHP-OSID McWeeny <span class="math notranslate nohighlight">\(3P^2 - 2P^3\)</span> unmixing, and flags QCI-gated erasures into <code class="docutils literal notranslate"><span class="pre">AtscFecPipeline</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> Integration:</strong> <code class="docutils literal notranslate"><span class="pre">TunerParams::capture_mode</span> <span class="pre">=</span> <span class="pre">CaptureMode::SingleStickAliased</span></code> enforces <code class="docutils literal notranslate"><span class="pre">r820t2_if_bw_hz</span> <span class="pre">&gt;=</span> <span class="pre">6_000_000</span></code> and routes <code class="docutils literal notranslate"><span class="pre">step_frame()</span></code> through <code class="docutils literal notranslate"><span class="pre">SingleStickAliasedDecoder</span></code>.</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ol class="arabic simple">
+<li><p><strong><span class="math notranslate nohighlight">\(\ge 3\text{ dB}\)</span> Noise-Folding SNR Penalty:</strong> Widening the analog IF filter to <span class="math notranslate nohighlight">\(6\text{ MHz}\)</span> while sampling at <span class="math notranslate nohighlight">\(3.2\text{ MS/s}\)</span> folds out-of-band thermal noise into <span class="math notranslate nohighlight">\([-1.6, 1.6]\text{ MHz}\)</span>, degrading pre-equalization SNR by at least <span class="math notranslate nohighlight">\(3\text{ dB}\)</span> even in pure AWGN.</p></li>
+<li><p><strong>Adjacent-Channel Interference (ACI) Vulnerability:</strong> A <span class="math notranslate nohighlight">\(6\text{ MHz}\)</span> analog IF filter admits adjacent-channel energy that can violate the rank-<span class="math notranslate nohighlight">\(2\)</span> <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> subspace assumption when strong neighboring RF transmitters are present.</p></li>
+<li><p><strong>Spectral-Inversion Degeneracy at <span class="math notranslate nohighlight">\(\Delta f \approx 0\)</span>:</strong> When the folded image lands symmetrically on its own conjugate without sufficient Hilbert/multipath asymmetry, second-order covariance cannot separate them; segment-rate QCI causal asymmetry (<span class="math notranslate nohighlight">\(S = 832\)</span>) is required and degrades under severe flat fading.</p></li>
+<li><p><strong>Hardware Register &amp; USB 2.0 Constraints:</strong> Widening the R820T2 IF filter requires vendor-specific register overrides (<code class="docutils literal notranslate"><span class="pre">0x0A</span></code>/<code class="docutils literal notranslate"><span class="pre">0x0B</span></code>), and sustained <span class="math notranslate nohighlight">\(3.2\text{ MS/s}\)</span> bulk transfers can drop USB 2.0 packets on congested host controllers (requiring fallback to <span class="math notranslate nohighlight">\(2.56\text{ MS/s}\)</span> with a higher alias fold ratio).</p></li>
+</ol>
+</section>
+<section id="hardware-agnostic-soapysdr-wideband-frontend">
+<span id="28-hardware-agnostic-soapysdr--wideband-frontend"></span><h3>2.8 Hardware-Agnostic <code class="docutils literal notranslate"><span class="pre">SoapySDR</span></code> &amp; Wideband Frontend<a class="headerlink" href="#hardware-agnostic-soapysdr-wideband-frontend" title="Link to this heading">¶</a></h3>
+<p>To decouple the tuner from RTL2832U/R820T2 hardware (<code class="docutils literal notranslate"><span class="pre">data/chats/Decoding-ATSC-with-RTL-SDR.md</span></code> lines <code class="docutils literal notranslate"><span class="pre">4481–4652</span></code>), <code class="docutils literal notranslate"><span class="pre">atsc/sdr.rs</span></code> defines the unified <code class="docutils literal notranslate"><span class="pre">IqSource</span></code> trait with:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SoapySdrSource</span></code> (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">soapy</span></code>):</strong> Opens any SoapySDR device (<code class="docutils literal notranslate"><span class="pre">driver=hackrf</span></code>, <code class="docutils literal notranslate"><span class="pre">driver=airspy</span></code>, <code class="docutils literal notranslate"><span class="pre">driver=lime</span></code>, <code class="docutils literal notranslate"><span class="pre">driver=plutosdr,uri=...</span></code>, <code class="docutils literal notranslate"><span class="pre">driver=rtlsdr,serial=...</span></code>) via <code class="docutils literal notranslate"><span class="pre">soapysdr</span> <span class="pre">=</span> <span class="pre">&quot;0.4&quot;</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">FileIqSource</span></code>:</strong> Reads offline <code class="docutils literal notranslate"><span class="pre">.cu8</span></code> (RTL-SDR 8-bit), <code class="docutils literal notranslate"><span class="pre">.cs16</span></code> (HackRF/BladeRF/USRP 16-bit), and <code class="docutils literal notranslate"><span class="pre">.cf32</span></code> (GNU Radio 32-bit float) IQ captures.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CaptureMode::Wideband</span></code>:</strong> For wideband radios (<span class="math notranslate nohighlight">\(\ge 6.144\text{ MS/s}\)</span>), <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> automatically selects the driver’s recommended wideband sample rate (e.g., <span class="math notranslate nohighlight">\(10\text{ MS/s}\)</span> for Airspy, <span class="math notranslate nohighlight">\(8\text{ MS/s}\)</span> for HackRF/LimeSDR/USRP) and bypasses both 2-fold aliasing and 2-stick stitching.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="computational-complexity-advantages">
+<span id="3-computational-complexity-advantages"></span><h2>3. Computational Complexity Advantages<a class="headerlink" href="#computational-complexity-advantages" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pipeline Stage</p></th>
+<th class="head"><p>Conventional Baseline</p></th>
+<th class="head"><p>Grassmannian / Algebraic Implementation</p></th>
+<th class="head"><p>Asymptotic &amp; Practical Advantage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Analytic Signal &amp; Stitching</strong></p></td>
+<td><p>Time-domain Hilbert FIR: <span class="math notranslate nohighlight">\(O(N \cdot K_{\mathrm{FIR}})\)</span></p></td>
+<td><p>Frequency-domain Sato <span class="math notranslate nohighlight">\(P_{H+}\)</span> mask + radix-2 FFT: <span class="math notranslate nohighlight">\(O(N \log N)\)</span></p></td>
+<td><p>Eliminates FIR group-delay ripple and <span class="math notranslate nohighlight">\(K_{\mathrm{FIR}}\)</span> MACs/sample</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Manifold Projection</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(4\times 4\)</span> SVD re-orthogonalization: <span class="math notranslate nohighlight">\(O(4^3)\)</span> iterative</p></td>
+<td><p>Closed-form Newton–Cayley <span class="math notranslate nohighlight">\(Q_4\)</span> step: <span class="math notranslate nohighlight">\(O(1)\)</span> (<span class="math notranslate nohighlight">\(18\)</span> complex MACs)</p></td>
+<td><p>Zero matrix factorizations; branch-free WGSL SIMD execution</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multipath &amp; Alias Equalization</strong></p></td>
+<td><p>256-tap LMS-DFE: <span class="math notranslate nohighlight">\(O(L)\)</span> per symbol (<span class="math notranslate nohighlight">\(L = 256\)</span>)</p></td>
+<td><p>G-SHP-OSID <span class="math notranslate nohighlight">\(4\times 4\)</span> McWeeny: <span class="math notranslate nohighlight">\(O(r^2)\)</span> (<span class="math notranslate nohighlight">\(r=2\)</span>), <span class="math notranslate nohighlight">\(1/12\)</span> rate</p></td>
+<td><p><span class="math notranslate nohighlight">\(&gt;10\times\)</span> fewer MACs/symbol; verified faster in <code class="docutils literal notranslate"><span class="pre">bench_lms_vs_gshp_osid</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Chart Switching Across Echoes</strong></p></td>
+<td><p>Full covariance matrix reset / re-inversion</p></td>
+<td><p>Plabic square move <code class="docutils literal notranslate"><span class="pre">plabicSquareMove</span></code>: <span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+<td><p>Exact <span class="math notranslate nohighlight">\(Q_4 = 0\)</span> preservation with 4 scalar ops</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RS(207, 187) Error Recovery</strong></p></td>
+<td><p>Hard-decision Berlekamp–Massey: <span class="math notranslate nohighlight">\(t \le 10\)</span> errors</p></td>
+<td><p>QCI erasure-gated RS: <span class="math notranslate nohighlight">\(2e + s \le 20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\times\)</span> burst/alias tolerance at <span class="math notranslate nohighlight">\(O(S)\)</span> segment cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ATSC 3.0 BCH Syndromes</strong></p></td>
+<td><p>Evaluate all <span class="math notranslate nohighlight">\(2t = 24\)</span> syndromes</p></td>
+<td><p>Frobenius squaring <span class="math notranslate nohighlight">\(S_{2j} = S_j^2\)</span>: <span class="math notranslate nohighlight">\(t = 12\)</span> odd syndromes</p></td>
+<td><p><span class="math notranslate nohighlight">\(2\times\)</span> reduction in syndrome Horner evaluations</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3D Bistatic Occlusion</strong></p></td>
+<td><p>Volumetric grid search: <span class="math notranslate nohighlight">\(O(N_x N_y N_z N_v)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6\times 6\)</span> Schubert-QFIM Gauss–Newton: <span class="math notranslate nohighlight">\(O(K \cdot 36)\)</span> (<span class="math notranslate nohighlight">\(K \le 25\)</span>)</p></td>
+<td><p>Sub-millisecond convergence to <span class="math notranslate nohighlight">\(&lt; 1\text{ m}\)</span> / <span class="math notranslate nohighlight">\(&lt; 0.2\text{ m/s}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="verification-summary">
+<span id="4-verification-summary"></span><h2>4. Verification Summary<a class="headerlink" href="#verification-summary" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Lean 4:</strong> <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">src/signals</span> <span class="pre">&amp;&amp;</span> <span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals</span> <span class="pre">SignalsTests</span></code> (<code class="docutils literal notranslate"><span class="pre">3888</span></code> jobs, <code class="docutils literal notranslate"><span class="pre">0</span></code> errors).</p></li>
+<li><p><strong>Rust (<code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">atsc</span></code> (<code class="docutils literal notranslate"><span class="pre">23</span> <span class="pre">passed;</span> <span class="pre">0</span> <span class="pre">failed</span></code>).</p></li>
+<li><p><strong>Rust (<code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code> (<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">passed;</span> <span class="pre">0</span> <span class="pre">failed</span></code>).</p></li>
+<li><p><strong>Python + SymPy + PyO3:</strong> <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_atsc_sympy_pyo3.py</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">passed</span></code>).</p></li>
+</ul>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

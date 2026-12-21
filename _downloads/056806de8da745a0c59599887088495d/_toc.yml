@@ -42,10 +42,14 @@ chapters:
 - file: wiki
   sections:
 
+  - file: syntax-lean-blueprint
+  - file: howto-blueprint-annotations
+
   - file: chat-physics-catalog
 
   - file: paper
   - file: paper-model-review
+
   - file: soliton-bus
   - file: dispersive-homodyne-plan
 
@@ -112,6 +116,7 @@ chapters:
   - file: grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper
   - file: grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper
   - file: grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper
+  - file: grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper
   - file: grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper
   - file: grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper
   - file: grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper
@@ -178,6 +183,7 @@ chapters:
   - file: grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper
   - file: grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper
   - file: grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper
+  - file: grassmannian-turner-models-17a-17b-formal-blueprint-paper
 
 - file: references
 

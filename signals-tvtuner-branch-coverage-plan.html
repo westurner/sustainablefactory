@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Written Plan: 100% Branch Coverage for signals-tvtuner &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Written Plan: 100% Branch Coverage for <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code></a><ul>
+<li><a class="reference internal" href="#tooling-measurement-setup">1. Tooling &amp; Measurement Setup</a></li>
+<li><a class="reference internal" href="#structural-testability-refactors-zero-behavior-change">2. Structural Testability Refactors (Zero Behavior Change)</a></li>
+<li><a class="reference internal" href="#module-by-module-branch-inventory-test-matrix">3. Module-by-Module Branch Inventory &amp; Test Matrix</a></li>
+<li><a class="reference internal" href="#execution-phases">4. Execution Phases</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/signals-tvtuner-branch-coverage-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Written Plan: 100% Branch Coverage for <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code></a><ul>
+<li><a class="reference internal" href="#tooling-measurement-setup">1. Tooling &amp; Measurement Setup</a></li>
+<li><a class="reference internal" href="#structural-testability-refactors-zero-behavior-change">2. Structural Testability Refactors (Zero Behavior Change)</a></li>
+<li><a class="reference internal" href="#module-by-module-branch-inventory-test-matrix">3. Module-by-Module Branch Inventory &amp; Test Matrix</a></li>
+<li><a class="reference internal" href="#execution-phases">4. Execution Phases</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/signals-tvtuner-branch-coverage-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="signals-tvtuner-branch-coverage-plan">
+<span id="written-plan-100-branch-coverage-for-signals-tvtuner"></span><h1>Written Plan: 100% Branch Coverage for <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code><a class="headerlink" href="#signals-tvtuner-branch-coverage-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Target Crate:</strong> <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code> (<code class="docutils literal notranslate"><span class="pre">2,419</span></code> LOC across <code class="docutils literal notranslate"><span class="pre">14</span></code> Rust source files)</p></li>
+<li><p><strong>Current Baseline:</strong> <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">passed;</span> <span class="pre">0</span> <span class="pre">failed</span></code> unit/integration tests (<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span></code>), <code class="docutils literal notranslate"><span class="pre">cargo-llvm-cov</span></code> not yet installed in container.</p></li>
+<li><p><strong>Goal:</strong> Achieve <strong>100% MC/DC-style branch coverage</strong> (<code class="docutils literal notranslate"><span class="pre">--branch</span></code>) across all library modules in <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/src/</span></code>.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="tooling-measurement-setup">
+<span id="1-tooling--measurement-setup"></span><h2>1. Tooling &amp; Measurement Setup<a class="headerlink" href="#tooling-measurement-setup" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Install Nightly + <code class="docutils literal notranslate"><span class="pre">cargo-llvm-cov</span></code> + <code class="docutils literal notranslate"><span class="pre">llvm-tools-preview</span></code>:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rustup<span class="w"> </span>toolchain<span class="w"> </span>install<span class="w"> </span>nightly<span class="w"> </span>--component<span class="w"> </span>llvm-tools-preview
+cargo<span class="w"> </span>install<span class="w"> </span>cargo-llvm-cov
+</pre></div>
+</div>
+</li>
+<li><p><strong>Run Branch Coverage Locally &amp; in CI:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span>+nightly<span class="w"> </span>llvm-cov<span class="w"> </span>--branch<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals-tvtuner/Cargo.toml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--lcov<span class="w"> </span>--output-path<span class="w"> </span>.tmp/signals-tvtuner-branch.lcov<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fail-under-branches<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Software Vulkan (<code class="docutils literal notranslate"><span class="pre">lavapipe</span></code> / <code class="docutils literal notranslate"><span class="pre">mesa-vulkan-drivers</span></code>) in CI:</strong>
+In headless Linux containers without a hardware GPU, <code class="docutils literal notranslate"><span class="pre">WgpuPluckerPipeline::new_headless()</span></code> falls back to <code class="docutils literal notranslate"><span class="pre">device:</span> <span class="pre">None</span></code>. Installing <code class="docutils literal notranslate"><span class="pre">mesa-vulkan-drivers</span></code> (or setting <code class="docutils literal notranslate"><span class="pre">VK_ICD_FILENAMES</span></code> to <code class="docutils literal notranslate"><span class="pre">lvp_icd.x86_64.json</span></code> + <code class="docutils literal notranslate"><span class="pre">force_fallback_adapter:</span> <span class="pre">true</span></code> test helper) exercises both the <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> GPU compute/readback branch and the deterministic CPU fallback branch.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="structural-testability-refactors-zero-behavior-change">
+<span id="2-structural-testability-refactors-zero-behavior-change"></span><h2>2. Structural Testability Refactors (Zero Behavior Change)<a class="headerlink" href="#structural-testability-refactors-zero-behavior-change" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">tuner.rs</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">unreachable!()</span></code> arms in <code class="docutils literal notranslate"><span class="pre">step_frame()</span></code> nested <code class="docutils literal notranslate"><span class="pre">match</span></code> blocks with direct exhaustive <code class="docutils literal notranslate"><span class="pre">match</span></code> or <code class="docutils literal notranslate"><span class="pre">let</span></code> bindings so the compiler/coverage tool does not emit dead unreachable branch edges.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">wgpu_pipeline.rs</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">pub</span> <span class="pre">async</span> <span class="pre">fn</span> <span class="pre">new_with_fallback(force_fallback:</span> <span class="pre">bool)</span> <span class="pre">-&gt;</span> <span class="pre">Self</span></code> (called by <code class="docutils literal notranslate"><span class="pre">new_headless()</span></code> with <code class="docutils literal notranslate"><span class="pre">false</span></code>) so tests can deterministically exercise both <code class="docutils literal notranslate"><span class="pre">adapter</span> <span class="pre">=</span> <span class="pre">None</span></code> (CPU fallback) and software-adapter GPU execution when available.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">server.rs</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">tower::ServiceExt::oneshot</span></code> dev-dependency in <code class="docutils literal notranslate"><span class="pre">Cargo.toml</span></code> (<code class="docutils literal notranslate"><span class="pre">[dev-dependencies]</span> <span class="pre">tower</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">version</span> <span class="pre">=</span> <span class="pre">&quot;0.5&quot;,</span> <span class="pre">features</span> <span class="pre">=</span> <span class="pre">[&quot;util&quot;]</span> <span class="pre">}</span></code>) to test all 8 <code class="docutils literal notranslate"><span class="pre">axum</span></code> routes (<code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/params</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/tune</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/scan</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/volume</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/mute</span></code>, <code class="docutils literal notranslate"><span class="pre">/api/step</span></code>) directly in-process without binding a TCP port.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">main.rs</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">main.rs</span></code> as a thin 10-line entrypoint delegating to <code class="docutils literal notranslate"><span class="pre">build_tauri_web_router</span></code>, or mark <code class="docutils literal notranslate"><span class="pre">main</span></code> with <code class="docutils literal notranslate"><span class="pre">#[cfg_attr(coverage_nightly,</span> <span class="pre">coverage(off))]</span></code> if excluded from library branch gates.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="module-by-module-branch-inventory-test-matrix">
+<span id="3-module-by-module-branch-inventory--test-matrix"></span><h2>3. Module-by-Module Branch Inventory &amp; Test Matrix<a class="headerlink" href="#module-by-module-branch-inventory-test-matrix" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Branch Sites</p></th>
+<th class="head"><p>Required Test Cases to Hit 100% of True/False &amp; Match Arms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tuner.rs</span></code></p></td>
+<td><p>31</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atsc_rf_channel_freq_hz</span></code> for <code class="docutils literal notranslate"><span class="pre">2..=4</span></code>, <code class="docutils literal notranslate"><span class="pre">5..=6</span></code>, <code class="docutils literal notranslate"><span class="pre">7..=13</span></code>, <code class="docutils literal notranslate"><span class="pre">14..=36</span></code>, and fallback <code class="docutils literal notranslate"><span class="pre">_</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">99</span></code>); <code class="docutils literal notranslate"><span class="pre">TunerParams::clamped</span></code> with <code class="docutils literal notranslate"><span class="pre">bandwidth_hz</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">SingleStickAliased</span></code> (<code class="docutils literal notranslate"><span class="pre">sample_rate_hz</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">r820t2_if_bw_hz</span> <span class="pre">&lt;</span> <span class="pre">6M</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">6M</span></code>), <code class="docutils literal notranslate"><span class="pre">Wideband</span></code> (<code class="docutils literal notranslate"><span class="pre">SoapySdr</span></code>, non-<code class="docutils literal notranslate"><span class="pre">SoapySdr</span></code>, and <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">6.144M</span></code>); <code class="docutils literal notranslate"><span class="pre">tune_channel</span></code> hit vs unknown RF miss; <code class="docutils literal notranslate"><span class="pre">scan_channels</span></code> with <code class="docutils literal notranslate"><span class="pre">snr_db</span> <span class="pre">&lt;</span> <span class="pre">15.0</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">15.0</span></code>; <code class="docutils literal notranslate"><span class="pre">set_audio_track</span></code>; <code class="docutils literal notranslate"><span class="pre">step_frame</span></code> across all 10 <code class="docutils literal notranslate"><span class="pre">AtscMode</span></code> variants, <code class="docutils literal notranslate"><span class="pre">rds_enabled</span> <span class="pre">=</span> <span class="pre">false</span></code>, and <code class="docutils literal notranslate"><span class="pre">virtual_minor</span> <span class="pre">=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rds.rs</span></code></p></td>
+<td><p>21</p></td>
+<td><p>All 5 <code class="docutils literal notranslate"><span class="pre">RdsOffset</span></code> variants (<code class="docutils literal notranslate"><span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C,</span> <span class="pre">Cp,</span> <span class="pre">D</span></code>); <code class="docutils literal notranslate"><span class="pre">decode_rds_block</span></code> pass vs fail; <code class="docutils literal notranslate"><span class="pre">rbds_callsign_from_pi</span></code> for <code class="docutils literal notranslate"><span class="pre">K...</span></code> (<code class="docutils literal notranslate"><span class="pre">0x1000..=0x54A7</span></code>), <code class="docutils literal notranslate"><span class="pre">W...</span></code> (<code class="docutils literal notranslate"><span class="pre">0x54A8..=0x994F</span></code>), out-of-range (<code class="docutils literal notranslate"><span class="pre">0x0001</span></code>), and <code class="docutils literal notranslate"><span class="pre">c1</span> <span class="pre">&gt;=</span> <span class="pre">26</span></code> boundary; <code class="docutils literal notranslate"><span class="pre">process_group</span></code> failing on block 1/2/3/4, Group 0A, Group 2A (<code class="docutils literal notranslate"><span class="pre">version_b</span> <span class="pre">=</span> <span class="pre">false</span></code>), Group 2B (<code class="docutils literal notranslate"><span class="pre">version_b</span> <span class="pre">=</span> <span class="pre">true</span></code>), and unknown group (<code class="docutils literal notranslate"><span class="pre">group_type</span> <span class="pre">=</span> <span class="pre">5</span></code>); <code class="docutils literal notranslate"><span class="pre">demodulate_57khz_subcarrier</span></code> with empty slice, <code class="docutils literal notranslate"><span class="pre">fs_hz</span> <span class="pre">&lt;=</span> <span class="pre">2*57k</span></code>, short trailing chunk, and alternating positive/negative BPSK symbols</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dab.rs</span></code></p></td>
+<td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dab_band3_freq_hz</span></code> for all 10 named blocks (<code class="docutils literal notranslate"><span class="pre">5A..12D</span></code>) + <code class="docutils literal notranslate"><span class="pre">_</span></code> default; <code class="docutils literal notranslate"><span class="pre">detect_dab_null_symbol</span></code> for short buffer / <code class="docutils literal notranslate"><span class="pre">null_len</span> <span class="pre">==</span> <span class="pre">0</span></code>, all-zero buffer (<code class="docutils literal notranslate"><span class="pre">avg_pwr</span> <span class="pre">&lt;=</span> <span class="pre">1e-9</span></code>), flat non-zero buffer (no dip <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.2</span> <span class="pre">*</span> <span class="pre">avg_pwr</span></code>), dip at <code class="docutils literal notranslate"><span class="pre">idx</span> <span class="pre">=</span> <span class="pre">0</span></code>, and dip at <code class="docutils literal notranslate"><span class="pre">idx</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">demodulate_dqpsk_symbol</span></code> hitting all 4 <code class="docutils literal notranslate"><span class="pre">(re</span> <span class="pre">&lt;</span> <span class="pre">0,</span> <span class="pre">im</span> <span class="pre">&lt;</span> <span class="pre">0)</span></code> sign combinations; <code class="docutils literal notranslate"><span class="pre">decode_dab_frame</span></code> with <code class="docutils literal notranslate"><span class="pre">DabMp2</span></code> vs <code class="docutils literal notranslate"><span class="pre">DabPlusHeAac</span></code> and <code class="docutils literal notranslate"><span class="pre">sym_len</span> <span class="pre">&lt;</span> <span class="pre">8</span></code> vs <code class="docutils literal notranslate"><span class="pre">sym_len</span> <span class="pre">&gt;=</span> <span class="pre">8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dtmb.rs</span></code></p></td>
+<td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DtmbPnMode::{Pn420,</span> <span class="pre">Pn595,</span> <span class="pre">Pn945}</span></code>; <code class="docutils literal notranslate"><span class="pre">dtmb_uhf_channel_freq_hz</span></code> in-band (<code class="docutils literal notranslate"><span class="pre">13..=56</span></code>) and out-of-band (<code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">99</span></code>); <code class="docutils literal notranslate"><span class="pre">detect_dtmb_pn_header</span></code> with empty/short <code class="docutils literal notranslate"><span class="pre">iq</span></code>, empty/zero <code class="docutils literal notranslate"><span class="pre">pn</span></code>, noise-only (<code class="docutils literal notranslate"><span class="pre">best_rho</span> <span class="pre">&lt;</span> <span class="pre">0.7</span></code>), and matched PN at <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">decode_dtmb_frame</span></code> locked and unlocked</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isdbt.rs</span></code></p></td>
+<td><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IsdbTMode::{Mode1,</span> <span class="pre">Mode2,</span> <span class="pre">Mode3}</span></code>; <code class="docutils literal notranslate"><span class="pre">IsdbTLayer::{LayerA,</span> <span class="pre">LayerB,</span> <span class="pre">LayerC}</span></code>; <code class="docutils literal notranslate"><span class="pre">isdbt_uhf_channel_freq_hz</span></code> in-band (<code class="docutils literal notranslate"><span class="pre">13..=52</span></code>) and out-of-band; <code class="docutils literal notranslate"><span class="pre">one_seg_only</span> <span class="pre">=</span> <span class="pre">true</span></code> vs <code class="docutils literal notranslate"><span class="pre">false</span></code>; <code class="docutils literal notranslate"><span class="pre">decode_isdbt_frame</span></code> across all 3 SNR branches (<code class="docutils literal notranslate"><span class="pre">rho</span> <span class="pre">&lt;=</span> <span class="pre">0.01</span></code>, <code class="docutils literal notranslate"><span class="pre">0.01</span> <span class="pre">&lt;</span> <span class="pre">rho</span> <span class="pre">&lt;</span> <span class="pre">0.999</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span> <span class="pre">&gt;=</span> <span class="pre">0.999</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dvbt.rs</span></code></p></td>
+<td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DvbStandard::{DvbT,</span> <span class="pre">DvbT2}</span></code>; <code class="docutils literal notranslate"><span class="pre">DvbFftSize::{Fft2k,</span> <span class="pre">Fft4k,</span> <span class="pre">Fft8k,</span> <span class="pre">Fft16k,</span> <span class="pre">Fft32k}</span></code>; <code class="docutils literal notranslate"><span class="pre">dvbt_uhf_channel_freq_hz</span></code> in-band vs out-of-band; <code class="docutils literal notranslate"><span class="pre">detect_ofdm_cyclic_prefix_lock</span></code> short/zero vs valid; <code class="docutils literal notranslate"><span class="pre">decode_dvbt_frame</span></code> across all 3 SNR branches</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hd_radio.rs</span></code></p></td>
+<td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HdRadioMode::{FmIboc,</span> <span class="pre">AmIboc}</span></code>; <code class="docutils literal notranslate"><span class="pre">measure_iboc_sidebands</span></code> covering lower, upper, center, and out-of-band bins; <code class="docutils literal notranslate"><span class="pre">decode_hd_radio_frame</span></code> with <code class="docutils literal notranslate"><span class="pre">digital_lock</span> <span class="pre">=</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code> (zero IQ)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wgpu_pipeline.rs</span></code></p></td>
+<td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">project_batch(&amp;mut</span> <span class="pre">[])</span></code> (empty early return); <code class="docutils literal notranslate"><span class="pre">project_batch</span></code> via software Vulkan (<code class="docutils literal notranslate"><span class="pre">lavapipe</span></code>) GPU compute + readback; <code class="docutils literal notranslate"><span class="pre">project_batch</span></code> via CPU fallback (<code class="docutils literal notranslate"><span class="pre">device:</span> <span class="pre">None</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radio.rs</span></code></p></td>
+<td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">demodulate_am_envelope</span></code> empty input, <code class="docutils literal notranslate"><span class="pre">mag</span> <span class="pre">&gt;</span> <span class="pre">crystal_threshold</span></code>, and <code class="docutils literal notranslate"><span class="pre">mag</span> <span class="pre">&lt;=</span> <span class="pre">crystal_threshold</span></code>; <code class="docutils literal notranslate"><span class="pre">demodulate_fm_quadrature</span></code> <code class="docutils literal notranslate"><span class="pre">len</span> <span class="pre">&lt;</span> <span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">len</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">oxideav_sink.rs</span></code></p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">on_ac4_frame(&amp;[])</span></code> (empty) and <code class="docutils literal notranslate"><span class="pre">on_ac4_frame(&amp;[0xAC,</span> <span class="pre">0x40,</span> <span class="pre">...])</span></code> (non-empty)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">server.rs</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">tauri_cmds.rs</span></code></p></td>
+<td><p>—</p></td>
+<td><p>In-process <code class="docutils literal notranslate"><span class="pre">oneshot</span></code> HTTP tests for all 8 <code class="docutils literal notranslate"><span class="pre">axum</span></code> routes + <code class="docutils literal notranslate"><span class="pre">cmd_scan_channels</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="execution-phases">
+<span id="4-execution-phases"></span><h2>4. Execution Phases<a class="headerlink" href="#execution-phases" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Phase 1 — Refactor Dead <code class="docutils literal notranslate"><span class="pre">unreachable!()</span></code> &amp; Expose Test Hooks:</strong> Clean up <code class="docutils literal notranslate"><span class="pre">tuner.rs</span></code> nested matches, add <code class="docutils literal notranslate"><span class="pre">WgpuPluckerPipeline::new_with_fallback</span></code>, and add <code class="docutils literal notranslate"><span class="pre">tower</span></code> (<code class="docutils literal notranslate"><span class="pre">util</span></code>) dev-dependency.</p></li>
+<li><p><strong>Phase 2 — Add Exhaustive Unit &amp; Route Tests:</strong> Implement the test matrix in <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/tests/branch_coverage.rs</span></code> (or module <code class="docutils literal notranslate"><span class="pre">#[cfg(test)]</span></code> blocks).</p></li>
+<li><p><strong>Phase 3 — Measure &amp; Gate:</strong> Run <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">+nightly</span> <span class="pre">llvm-cov</span> <span class="pre">--branch</span> <span class="pre">--fail-under-branches</span> <span class="pre">100</span></code> in CI and archive <code class="docutils literal notranslate"><span class="pre">.tmp/signals-tvtuner-branch.lcov</span></code>.</p></li>
+</ol>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

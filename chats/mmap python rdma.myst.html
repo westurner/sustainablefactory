@@ -47,10 +47,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" integrity="sha384-gGjtxVgDHXNkiGlimXoE1U2KO+tIe/mpaaIxznXepXy7hm8LTer5tRPzum8OBXAg"  />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
   
-  <link rel="stylesheet" href="../_static/css/local.css" type="text/css" integrity="sha384-O6JzzYAaN9L1lXGrrm/JeSQEmn8+J0Wl7Gl05eY908q2FOhc1hDwsM+oxBG7UMLo"  />
-  <link rel="stylesheet" href="../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+  <link rel="stylesheet" href="../_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="../_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
 
   
     
@@ -77,8 +77,8 @@
       <script src="../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
     
   
-  <script src="../_static/js/local.js" integrity="sha384-/1llXAnAMEkqA+ZTq1a/KYC6MitAmpvuQyied5a7GQ7VVmFbU64AKlm4puktdtDa" ></script>
-  <script src="../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+  <script src="../_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="../_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
  
   </head>
   <body role="document">
@@ -219,26 +219,26 @@
 <section class="tex2jax_ignore mathjax_ignore" id="google-search-ai-overview">
 <span id="id2"></span><h1>Google Search AI Overview:<a class="headerlink" href="#google-search-ai-overview" title="Link to this heading">¶</a></h1>
 <p>The</p>
-<p><code class="docutils literal notranslate"><span class="pre">mmap</span></code> module in Python can be used with RDMA by registering the memory-mapped regions with the RDMA stack, typically via the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> library. This allows RDMA operations to directly access data in the memory-mapped buffer, bypassing extra data copies between the application and the OS kernel, which is a key benefit of RDMA.</p>
-<p>Key Components</p>
+<p><code class="docutils literal notranslate"><span class="pre">mmap</span></code> module in Python can be used with RDMA by registering the memory-mapped regions with the RDMA stack, typically via the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> library. This allows RDMA operations to directly access data in the memory-mapped buffer, bypassing extra data copies between the application and the OS kernel, which is a key benefit of RDMA. </p>
+<p>Key Components </p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">mmap</span></code> Module</strong>: The built-in <a class="reference external" href="https://docs.python.org/3/library/mmap.html">Python <code class="docutils literal notranslate"><span class="pre">mmap</span></code> module</a> provides an interface to the operating system’s <code class="docutils literal notranslate"><span class="pre">mmap</span></code> system call, which maps a file or anonymous memory into a process’s virtual address space.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> Library</strong>: This third-party library provides a Python API for the Linux RDMA stack (libibverbs, etc.). It allows you to manage RDMA resources like Protection Domains (PD), Memory Regions (MR), and Queue Pairs (QP).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> Library</strong>: This third-party library provides a Python API for the Linux RDMA stack (libibverbs, etc.). It allows you to manage RDMA resources like Protection Domains (PD), Memory Regions (MR), and Queue Pairs (QP). </p></li>
 </ul>
-<p>How it Works</p>
-<p>To use <code class="docutils literal notranslate"><span class="pre">mmap</span></code> memory with RDMA in Python, the general process involves:</p>
+<p>How it Works </p>
+<p>To use <code class="docutils literal notranslate"><span class="pre">mmap</span></code> memory with RDMA in Python, the general process involves: </p>
 <ol class="arabic simple">
 <li><p><strong>Allocate Memory with <code class="docutils literal notranslate"><span class="pre">mmap</span></code></strong>: Use the Python <code class="docutils literal notranslate"><span class="pre">mmap</span></code> module to create a memory buffer, either backed by a file or as anonymous memory for inter-process communication (IPC).</p></li>
 <li><p><strong>Register as an RDMA Memory Region (MR)</strong>: The virtual memory address obtained from <code class="docutils literal notranslate"><span class="pre">mmap</span></code> must be registered with the RDMA device through the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> library’s APIs. This registration process involves “pinning” the memory pages in physical RAM so they are not swapped out, which is necessary for the NIC (Network Interface Card) to perform direct memory access.</p></li>
-<li><p><strong>Perform RDMA Operations</strong>: Once the memory region is registered, the buffer can be used as the target or source for zero-copy RDMA operations (e.g., RDMA Read, Write, Send). The NIC then translates the virtual addresses to physical addresses and transfers data directly.</p></li>
+<li><p><strong>Perform RDMA Operations</strong>: Once the memory region is registered, the buffer can be used as the target or source for zero-copy RDMA operations (e.g., RDMA Read, Write, Send). The NIC then translates the virtual addresses to physical addresses and transfers data directly. </p></li>
 </ol>
-<p>Benefits</p>
+<p>Benefits </p>
 <ul class="simple">
 <li><p><strong>Zero-Copy Networking</strong>: The primary advantage is eliminating unnecessary data copies between the application’s buffer and the kernel’s network buffers, leading to higher performance and lower latency.</p></li>
-<li><p><strong>Efficient I/O</strong>: <code class="docutils literal notranslate"><span class="pre">mmap</span></code> itself is an efficient way to handle large files or shared memory, and combining it with RDMA leverages this efficiency for network operations.</p></li>
+<li><p><strong>Efficient I/O</strong>: <code class="docutils literal notranslate"><span class="pre">mmap</span></code> itself is an efficient way to handle large files or shared memory, and combining it with RDMA leverages this efficiency for network operations. </p></li>
 </ul>
-<p>Example (Conceptual)</p>
-<p>While specific implementation details depend on the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> version, the core idea is to obtain the memory buffer from the <code class="docutils literal notranslate"><span class="pre">mmap</span></code> object and use the library’s <code class="docutils literal notranslate"><span class="pre">register_mr</span></code> (Memory Region) equivalent function.</p>
+<p>Example (Conceptual) </p>
+<p>While specific implementation details depend on the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> version, the core idea is to obtain the memory buffer from the <code class="docutils literal notranslate"><span class="pre">mmap</span></code> object and use the library’s <code class="docutils literal notranslate"><span class="pre">register_mr</span></code> (Memory Region) equivalent function. </p>
 <p>python</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>import mmap
 import rdma  # This requires the python-rdma library
@@ -284,7 +284,7 @@ with open("large_data.bin", "r+b") as f:
 </pre></div>
 </div>
 <p>Copied to clipboard</p>
-<p>For official documentation and usage examples of the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> library, refer to its <a class="reference external" href="https://github.com/jgunthorpe/python-rdma">GitHub repository</a>.</p>
+<p>For official documentation and usage examples of the <code class="docutils literal notranslate"><span class="pre">python-rdma</span></code> library, refer to its <a class="reference external" href="https://github.com/jgunthorpe/python-rdma">GitHub repository</a>. </p>
 <ul>
 <li><p><a class="reference external" href="https://github.com/jgunthorpe/python-rdma#:~:text=This%20package%20contains%20the%20Python,code%20is%20available%20on%20GitHub."></a></p>
 <p>jgunthorpe/python-rdma - GitHub</p>

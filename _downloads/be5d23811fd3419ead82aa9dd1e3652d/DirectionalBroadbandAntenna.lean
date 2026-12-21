@@ -1,6 +1,10 @@
-import Architect
-import Signals.Propagation
-import Signals.Units
+module
+
+public import Architect
+public import Signals.Propagation
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.Antennas
 

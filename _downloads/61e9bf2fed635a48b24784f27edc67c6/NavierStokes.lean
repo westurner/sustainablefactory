@@ -1,6 +1,10 @@
-import Signals.NavierStokes.PluckerFrame
-import Signals.NavierStokes.Incompressible
-import Signals.NavierStokes.Compressible
+module
+
+public import Signals.NavierStokes.PluckerFrame
+public import Signals.NavierStokes.Incompressible
+public import Signals.NavierStokes.Compressible
+
+@[expose] public section
 
 /-!
 # Compressible & Incompressible Navier–Stokes via Dual-Schubert QFIM (`F_μν = 4 g_FS_μν`)

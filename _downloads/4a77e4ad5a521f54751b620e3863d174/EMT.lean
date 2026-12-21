@@ -1,5 +1,10 @@
-import Architect
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Tactic
+
+@[expose] public section
+
 namespace Signals
 
 /-! Shared effective-medium and loss-regularized ENZ definitions. -/

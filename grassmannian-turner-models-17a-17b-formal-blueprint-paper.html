@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a &amp; 17b &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems" href="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#global-architecture-of-the-formal-logical-argument">1. Global Architecture of the Formal Logical Argument</a></li>
+<li><a class="reference internal" href="#shared-premises-p0p1-the-twistoranomalysplit-bifurcation-b0">2. Shared Premises (<code class="docutils literal notranslate"><span class="pre">P0</span></code>–<code class="docutils literal notranslate"><span class="pre">P1</span></code>) &amp; The <code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code> Bifurcation (<code class="docutils literal notranslate"><span class="pre">B0</span></code>)</a><ul>
+<li><a class="reference internal" href="#premise-p0-quantitative-failures-of-turner-models-15a-b-and-16a-b">2.1 Premise <code class="docutils literal notranslate"><span class="pre">P0</span></code>: Quantitative Failures of Turner Models <code class="docutils literal notranslate"><span class="pre">15a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">16a/b</span></code></a></li>
+<li><a class="reference internal" href="#premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor">2.2 Premise <code class="docutils literal notranslate"><span class="pre">P1</span></code>: Unified Pole-Free, Donoghue-Matched Model <code class="docutils literal notranslate"><span class="pre">17</span></code> Transfer Factor</a></li>
+<li><a class="reference internal" href="#bifurcation-b0-opposite-chirality-sd-asd-cancellation-17a-vs-collins-percolation-17b">2.3 Bifurcation <code class="docutils literal notranslate"><span class="pre">B0</span></code>: Opposite-Chirality SD/ASD Cancellation (<code class="docutils literal notranslate"><span class="pre">17a</span></code>) vs. Collins Percolation (<code class="docutils literal notranslate"><span class="pre">17b</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf">3. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> (Covariant, Background-Independent, No-DDF)</a><ul>
+<li><a class="reference internal" href="#step-17a-1-ostrogradsky-ghost-free-nonlocal-uv-form-factor">3.1 Step <code class="docutils literal notranslate"><span class="pre">17a.1</span></code>: Ostrogradsky Ghost-Free Nonlocal UV Form Factor</a></li>
+<li><a class="reference internal" href="#step-17a-2-off-shell-sd-asd-dirac-hypersurface-deformation-closure">3.2 Step <code class="docutils literal notranslate"><span class="pre">17a.2</span></code>: Off-Shell SD/ASD Dirac Hypersurface-Deformation Closure</a></li>
+<li><a class="reference internal" href="#step-17a-3-kugoojima-krein-brst-cohomology-s-matrix-optical-unitarity">3.3 Step <code class="docutils literal notranslate"><span class="pre">17a.3</span></code>: Kugo–Ojima Krein-BRST Cohomology &amp; <span class="math notranslate nohighlight">\(S\)</span>-Matrix Optical Unitarity</a></li>
+<li><a class="reference internal" href="#step-17a-4-continuum-smeared-dirac-holonomyflux-weyl-algebra-dense-domain-limit">3.4 Step <code class="docutils literal notranslate"><span class="pre">17a.4</span></code>: Continuum Smeared Dirac, Holonomy–Flux Weyl Algebra, &amp; Dense-Domain Limit</a></li>
+<li><a class="reference internal" href="#step-17a-5-promoted-scorecard-verdict-for-model-17a">3.5 Step <code class="docutils literal notranslate"><span class="pre">17a.5</span></code>: Promoted Scorecard Verdict for Model <code class="docutils literal notranslate"><span class="pre">17a</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog">4. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17b</span></code> (Preferred-Frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> Superfluid Analog)</a><ul>
+<li><a class="reference internal" href="#step-17b-1-covariant-backreaction-repair-quadratic-custodial-scale-bound">4.1 Step <code class="docutils literal notranslate"><span class="pre">17b.1</span></code>: Covariant Backreaction Repair &amp; Quadratic Custodial Scale Bound</a></li>
+<li><a class="reference internal" href="#step-17b-2-three-macroscopic-custodial-mechanisms-weak-qed-no-go">4.2 Step <code class="docutils literal notranslate"><span class="pre">17b.2</span></code>: Three Macroscopic Custodial Mechanisms &amp; Weak-QED No-Go</a></li>
+<li><a class="reference internal" href="#step-17b-3-two-component-superfluid-microphysics-parity-ppn-no-go-obstruction">4.3 Step <code class="docutils literal notranslate"><span class="pre">17b.3</span></code>: Two-Component Superfluid Microphysics, Parity, PPN, &amp; No-Go Obstruction</a></li>
+<li><a class="reference internal" href="#step-17b-4-conditional-scorecard-ceiling-for-model-17b">4.4 Step <code class="docutils literal notranslate"><span class="pre">17b.4</span></code>: Conditional Scorecard Ceiling for Model <code class="docutils literal notranslate"><span class="pre">17b</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#master-lean-4-blueprint-cross-reference-matrix">5. Master Lean 4 Blueprint Cross-Reference Matrix</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-reproducible-verification">6. Epistemic Boundaries &amp; Reproducible Verification</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html" title="Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems" accesskey="P">previous </a></li>
+              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-turner-models-17a-17b-formal-blueprint-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#global-architecture-of-the-formal-logical-argument">1. Global Architecture of the Formal Logical Argument</a></li>
+<li><a class="reference internal" href="#shared-premises-p0p1-the-twistoranomalysplit-bifurcation-b0">2. Shared Premises (<code class="docutils literal notranslate"><span class="pre">P0</span></code>–<code class="docutils literal notranslate"><span class="pre">P1</span></code>) &amp; The <code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code> Bifurcation (<code class="docutils literal notranslate"><span class="pre">B0</span></code>)</a><ul>
+<li><a class="reference internal" href="#premise-p0-quantitative-failures-of-turner-models-15a-b-and-16a-b">2.1 Premise <code class="docutils literal notranslate"><span class="pre">P0</span></code>: Quantitative Failures of Turner Models <code class="docutils literal notranslate"><span class="pre">15a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">16a/b</span></code></a></li>
+<li><a class="reference internal" href="#premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor">2.2 Premise <code class="docutils literal notranslate"><span class="pre">P1</span></code>: Unified Pole-Free, Donoghue-Matched Model <code class="docutils literal notranslate"><span class="pre">17</span></code> Transfer Factor</a></li>
+<li><a class="reference internal" href="#bifurcation-b0-opposite-chirality-sd-asd-cancellation-17a-vs-collins-percolation-17b">2.3 Bifurcation <code class="docutils literal notranslate"><span class="pre">B0</span></code>: Opposite-Chirality SD/ASD Cancellation (<code class="docutils literal notranslate"><span class="pre">17a</span></code>) vs. Collins Percolation (<code class="docutils literal notranslate"><span class="pre">17b</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf">3. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> (Covariant, Background-Independent, No-DDF)</a><ul>
+<li><a class="reference internal" href="#step-17a-1-ostrogradsky-ghost-free-nonlocal-uv-form-factor">3.1 Step <code class="docutils literal notranslate"><span class="pre">17a.1</span></code>: Ostrogradsky Ghost-Free Nonlocal UV Form Factor</a></li>
+<li><a class="reference internal" href="#step-17a-2-off-shell-sd-asd-dirac-hypersurface-deformation-closure">3.2 Step <code class="docutils literal notranslate"><span class="pre">17a.2</span></code>: Off-Shell SD/ASD Dirac Hypersurface-Deformation Closure</a></li>
+<li><a class="reference internal" href="#step-17a-3-kugoojima-krein-brst-cohomology-s-matrix-optical-unitarity">3.3 Step <code class="docutils literal notranslate"><span class="pre">17a.3</span></code>: Kugo–Ojima Krein-BRST Cohomology &amp; <span class="math notranslate nohighlight">\(S\)</span>-Matrix Optical Unitarity</a></li>
+<li><a class="reference internal" href="#step-17a-4-continuum-smeared-dirac-holonomyflux-weyl-algebra-dense-domain-limit">3.4 Step <code class="docutils literal notranslate"><span class="pre">17a.4</span></code>: Continuum Smeared Dirac, Holonomy–Flux Weyl Algebra, &amp; Dense-Domain Limit</a></li>
+<li><a class="reference internal" href="#step-17a-5-promoted-scorecard-verdict-for-model-17a">3.5 Step <code class="docutils literal notranslate"><span class="pre">17a.5</span></code>: Promoted Scorecard Verdict for Model <code class="docutils literal notranslate"><span class="pre">17a</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog">4. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17b</span></code> (Preferred-Frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> Superfluid Analog)</a><ul>
+<li><a class="reference internal" href="#step-17b-1-covariant-backreaction-repair-quadratic-custodial-scale-bound">4.1 Step <code class="docutils literal notranslate"><span class="pre">17b.1</span></code>: Covariant Backreaction Repair &amp; Quadratic Custodial Scale Bound</a></li>
+<li><a class="reference internal" href="#step-17b-2-three-macroscopic-custodial-mechanisms-weak-qed-no-go">4.2 Step <code class="docutils literal notranslate"><span class="pre">17b.2</span></code>: Three Macroscopic Custodial Mechanisms &amp; Weak-QED No-Go</a></li>
+<li><a class="reference internal" href="#step-17b-3-two-component-superfluid-microphysics-parity-ppn-no-go-obstruction">4.3 Step <code class="docutils literal notranslate"><span class="pre">17b.3</span></code>: Two-Component Superfluid Microphysics, Parity, PPN, &amp; No-Go Obstruction</a></li>
+<li><a class="reference internal" href="#step-17b-4-conditional-scorecard-ceiling-for-model-17b">4.4 Step <code class="docutils literal notranslate"><span class="pre">17b.4</span></code>: Conditional Scorecard Ceiling for Model <code class="docutils literal notranslate"><span class="pre">17b</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#master-lean-4-blueprint-cross-reference-matrix">5. Master Lean 4 Blueprint Cross-Reference Matrix</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-reproducible-verification">6. Epistemic Boundaries &amp; Reproducible Verification</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html"
+                          title="previous chapter">Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code>, and Dissipative Systems</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="references.html"
+                          title="next chapter">References</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-turner-models-17a-17b-formal-blueprint-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-turner-models-17a-17b-formal-blueprint-paper">
+<span id="formal-logical-argument-and-lean-4-blueprint-architecture-for-integrated-turner-models-17a-17b"></span><span id="formal-logical-argument-and-lean-4-blueprint-architecture-for-integrated-turner-models-17a--17b"></span><h1>Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code><a class="headerlink" href="#grassmannian-turner-models-17a-17b-formal-blueprint-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>General Relativity and Quantum Cosmology (<code class="docutils literal notranslate"><span class="pre">gr-qc</span></code>); High Energy Physics - Theory (<code class="docutils literal notranslate"><span class="pre">hep-th</span></code>); Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Status &amp; Scope Declaration:</strong></p>
+<ul>
+<li><p><strong>Machine-Checked Formal Argument (<code class="docutils literal notranslate"><span class="pre">Lean</span> <span class="pre">4</span></code> + <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Blueprint):</strong> Every algebraic, analytic, operator-theoretic, and decision-procedure step of the <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code></strong> (covariant, background-independent, no-DDF) and <strong>Turner Model <code class="docutils literal notranslate"><span class="pre">17b</span></code></strong> (preferred-frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> superfluid analog) logical argument is proved with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code> axioms across seven modules wired directly into <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/content.tex</span></code>:</p>
+<ul>
+<li><p><a class="reference download internal" download="" href="_downloads/dd242ec7d95bc915888ec7d96adf01ef/QuantumGravitySufficiency.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/5319ebbef2e6940158c49b0b8259b2b1/TwistorAnomalySplit.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.TwistorAnomalySplit</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/5b81de015fd3fba514575f3d2f51120d/Model17aCovariantClosure.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17aCovariantClosure</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/4616f9f2c0b8059cb9f6153755980186/Model17aBrstUnitarity.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17aBrstUnitarity</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/81e71f822f7a1f571f27ef1532d9f9d3/ContinuumDiracClosure.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.ContinuumDiracClosure</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/01dbb79fccc9792c0aa3959a9634609a/Model17bCustodialSuppression.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17bCustodialSuppression</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/dad07a86c0502336ba841a353b0cab2d/Model17bSuperfluidCustodial.lean"><code class="xref download docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17bSuperfluidCustodial</span></code></a></p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Quarantine (<code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>):</strong> Machine-checked theorems prove exact logical consequences of their stated hypotheses; they do <strong>not</strong> claim physical realization. Remaining open non-perturbative 4D continuum measure (<span class="math notranslate nohighlight">\(a \to 0\)</span>, <span class="math notranslate nohighlight">\(U_4^{\mathrm{cont}} \ne 0\)</span>), infinite-dimensional 4D quantum <span class="math notranslate nohighlight">\(H(N)\)</span> operator construction, physical <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">17b</span></code> superfluid substrate realization (<span class="math notranslate nohighlight">\(\|g\|/c_0^2 \le 3\times 10^{-15}\)</span>), dynamical 4D twistor derivation of <span class="math notranslate nohighlight">\(d_{\mathrm{Pl}}\)</span>, and the three unmeasured laboratory gates (sub-<span class="math notranslate nohighlight">\(1\%\)</span> <code class="docutils literal notranslate"><span class="pre">ALPHA-g</span></code>, mesoscopic <code class="docutils literal notranslate"><span class="pre">BMV</span></code> entanglement, and crossed-laser active photon sourcing <span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma\)</span>) remain explicitly isolated in <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/Pending.lean</span></code></a> (<code class="docutils literal notranslate"><span class="pre">QuantumGravitySufficiencyPendingBoundary</span></code>, <code class="docutils literal notranslate"><span class="pre">Model17PromotionCertificateBundle</span></code>, and <code class="docutils literal notranslate"><span class="pre">Model17bCollinsCustodialGate</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Companion Documentation &amp; Blueprint References:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="syntax-lean-blueprint.html"><span class="std std-doc">Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference</span></a></p></li>
+<li><p><a class="reference internal" href="howto-blueprint-annotations.html"><span class="std std-doc">How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="signals-blueprint.html"><span class="std std-doc">Signals Lean Blueprint Overview</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-celestial-ir-regularization-turner-models-16ab-paper.html"><span class="std std-doc">Integrated Turner Models <code class="docutils literal notranslate"><span class="pre">16a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">16b</span></code> (Celestial IR Regularization)</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-gravity-sufficiency-turner-models-paper.html"><span class="std std-doc">Quantum Gravity Sufficiency Audit Across Models <code class="docutils literal notranslate"><span class="pre">1</span></code>–<code class="docutils literal notranslate"><span class="pre">16b</span></code> &amp; Engineering Plan (<code class="docutils literal notranslate"><span class="pre">QG-ENG-1</span></code>–<code class="docutils literal notranslate"><span class="pre">QG-ENG-13</span></code>)</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>In our companion sufficiency audit of 21 gravity models (<code class="docutils literal notranslate"><span class="pre">1</span></code>–<code class="docutils literal notranslate"><span class="pre">16b</span></code>), we proved that <strong>zero (<code class="docutils literal notranslate"><span class="pre">0/21</span></code>)</strong> currently tabled models satisfy all ten Legacy Quantum Gravity criteria (<code class="docutils literal notranslate"><span class="pre">QGC-A01</span></code>–<code class="docutils literal notranslate"><span class="pre">QGC-A07</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">QGC-B01</span></code>–<code class="docutils literal notranslate"><span class="pre">QGC-B03</span></code>): Turner Models <code class="docutils literal notranslate"><span class="pre">15a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">16a/b</span></code> miss Donoghue’s universal 1-loop coefficient <span class="math notranslate nohighlight">\(\frac{41}{10\pi}\)</span> by a factor of <span class="math notranslate nohighlight">\(10.44\times\)</span>, hit a Landau-like pole at <span class="math notranslate nohighlight">\(\alpha_{\mathrm{QG}} = 8\)</span>, leave the 2-loop Goroff–Sagnotti counterterm <span class="math notranslate nohighlight">\(209/2880\)</span> uncanceled, and—on the <code class="docutils literal notranslate"><span class="pre">DDF</span></code> branch (<span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma = 0\)</span>)—violate active gravitational mass conservation across <span class="math notranslate nohighlight">\(e^- e^+ \to 2\gamma\)</span>.</p>
+<p>This paper presents <strong>Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> and <code class="docutils literal notranslate"><span class="pre">17b</span></code></strong> as a single, self-contained <strong>formal logical argument</strong> mirrored 1-to-1 in our <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> blueprint graph. Starting from a shared pole-free, Donoghue-matched gravitational transfer factor <span class="math notranslate nohighlight">\(\mathcal{G}_{17}\)</span>, the argument bifurcates cleanly at <code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>Branch <code class="docutils literal notranslate"><span class="pre">17a</span></code> (Covariant, Background-Independent, No-DDF):</strong> Opposite-chirality Sato Grassmannian pairing <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee\)</span> cancels the chiral Schwinger 2-cocycle and off-shell Dirac anomaly (<span class="math notranslate nohighlight">\(\beta_{\mathrm{tot}} = 1\)</span>); an entire nonlocal exponential form factor <span class="math notranslate nohighlight">\(F_\gamma(z) = \exp(\gamma z)\)</span> eliminates Ostrogradsky ghost poles while damping the 2-loop Goroff–Sagnotti <span class="math notranslate nohighlight">\(C^3\)</span> integrand as <span class="math notranslate nohighlight">\(x^3 e^{-\gamma x} \le (3/\gamma)^3\)</span>; Kugo–Ojima Krein-BRST cohomology and multi-channel <span class="math notranslate nohighlight">\(S\)</span>-matrix optical unitarity (<span class="math notranslate nohighlight">\(2\operatorname{Im} T_{\alpha\alpha} = \sum_\beta |T_{\beta\alpha}|^2 \ge 0\)</span>) guarantee positive-definite physical norms; and cylindrical holonomy–flux Weyl algebra plus dense-domain regulator removal (<span class="math notranslate nohighlight">\(\varepsilon \to 0^+\)</span>) close the continuum smeared Dirac algebra. Upon discharge of <code class="docutils literal notranslate"><span class="pre">Model17PromotionCertificateBundle</span></code>, promoted Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> achieves <strong><code class="docutils literal notranslate"><span class="pre">10/10</span></code> Legacy, <code class="docutils literal notranslate"><span class="pre">5/5</span></code> Group C, and <code class="docutils literal notranslate"><span class="pre">4/4</span></code> Group D</strong>.</p></li>
+<li><p><strong>Branch <code class="docutils literal notranslate"><span class="pre">17b</span></code> (Preferred-Frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> Superfluid Analog):</strong> Restoring active gravitational mass conservation (<span class="math notranslate nohighlight">\(\beta_{\mathrm{br}} = 1\)</span>) triggers the Collins et al. (2004) radiative percolation obstruction (<span class="math notranslate nohighlight">\(\alpha/\pi &gt; 10^{11} \times 3\times 10^{-15}\)</span>), which we bound sharply from both above and below across softly broken SUSY (<span class="math notranslate nohighlight">\(r \le 10^{-6}\)</span>), 1- and 2-loop emergent-Lorentz RG running (<span class="math notranslate nohighlight">\(\gamma_1 + \gamma_2 \ge 0.55\)</span> vs. weak-QED no-go <span class="math notranslate nohighlight">\(\gamma_1 + \gamma_2 \le 2.4\times 10^{-3}\)</span>), and two-component <span class="math notranslate nohighlight">\((\varphi, \phi)\)</span> superfluid microphysics (<span class="math notranslate nohighlight">\(c_+^2 - c_-^2 \ge \max(|c_1^2 - c_2^2|, 2|g|)\)</span>, spatial parity <span class="math notranslate nohighlight">\(\eta_1 = 0\)</span>, PPN <span class="math notranslate nohighlight">\(\alpha_1, \alpha_2\)</span>, and the GW170817 no-go obstruction). Even when <code class="docutils literal notranslate"><span class="pre">Model17bCollinsCustodialGate</span></code> is discharged, Model <code class="docutils literal notranslate"><span class="pre">17b</span></code> reaches <strong><code class="docutils literal notranslate"><span class="pre">7/7</span></code> Group A and <code class="docutils literal notranslate"><span class="pre">9/10</span></code> Legacy</strong>, keeping <code class="docutils literal notranslate"><span class="pre">QGC-B01</span> <span class="pre">=</span> <span class="pre">false</span></code> (<code class="docutils literal notranslate"><span class="pre">isSufficient</span> <span class="pre">=</span> <span class="pre">false</span></code>) because preferred-frame hydrodynamics is emergent rather than fundamentally diffeomorphism-invariant.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="global-architecture-of-the-formal-logical-argument">
+<span id="1-global-architecture-of-the-formal-logical-argument"></span><h2>1. Global Architecture of the Formal Logical Argument<a class="headerlink" href="#global-architecture-of-the-formal-logical-argument" title="Link to this heading">¶</a></h2>
+<p>The diagram below mirrors the exact <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> dependency graph compiled from <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/content.tex</span></code>. Every node carries a verified Lean 4 proof term (<code class="docutils literal notranslate"><span class="pre">\leanok</span></code>) with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code> axioms.</p>
+<pre  class="mermaid">
+        flowchart TB
+    P0[&quot;Premise P0: Insufficiency of Models 1-16b&lt;br/&gt;• 0/21 sufficient; Donoghue 10.44x gap; alpha_QG = 8 pole&lt;br/&gt;• thm:signals-qg-sufficiency-and-model17-engineering-master&quot;]
+    P1[&quot;Premise P1: Shared Model 17 Transfer Factor G_17&lt;br/&gt;• Pole-free Donoghue-matched F_17(alpha; c_2)&lt;br/&gt;• def:signals-qg-turner-model17-uv-transfer&lt;br/&gt;• def:quantumgravitysufficiency-turnermodel17transferfactor&quot;]
+    B0[&quot;Bifurcation B0: TwistorAnomalySplit&lt;br/&gt;• SD/ASD cocycle cancellation (17a) vs.&lt;br/&gt;  Collins alpha/pi &gt; 10^11 x 3e-15 barrier (17b)&quot;]
+
+    A1[&quot;17a.1: Ghost-Free Nonlocal UV Form Factor&lt;br/&gt;• F(z) = exp(gamma z) != 0, F(0) = 1&lt;br/&gt;• x^3 exp(-gamma x) &lt;= (3/gamma)^3, all-loop summable&lt;br/&gt;• Model17aCovariantClosure&quot;]
+    A2[&quot;17a.2: Off-Shell SD/ASD Dirac Closure&lt;br/&gt;• beta_tot = ((1+a)+(1-a))/2 = 1 =&gt; A_Dirac = 0&lt;br/&gt;• Model17aCovariantClosure&quot;]
+    A3[&quot;17a.3: Krein-BRST &amp; S-Matrix Optical Unitarity&lt;br/&gt;• ||psi + Q chi||_eta^2 = ||psi||^2 &gt;= 0&lt;br/&gt;• 2 Im(T_aa) = sum_b |T_ba|^2 &gt;= 0 vs. Stelle ghost&lt;br/&gt;• Model17aBrstUnitarity&quot;]
+    A4[&quot;17a.4: Continuum Dirac, Holonomy-Flux, &amp; eps -&gt; 0+&lt;br/&gt;• S(N_1,N_2) skew/additive, Jacobi, Weyl shift&lt;br/&gt;• DenseDomainDiracSystem strong limit&lt;br/&gt;• ContinuumDiracClosure&quot;]
+    A5[&quot;17a.5: Promoted Model 17a Verdict&lt;br/&gt;• 10/10 Legacy, 5/5 Group C, 4/4 Group D&lt;br/&gt;  (conditional on Model17PromotionCertificateBundle)&lt;br/&gt;• the:quantumgravitysufficiency-model17-promoted-scorecard-identities&quot;]
+
+    B1[&quot;17b.1: Backreacted Active Mass &amp; Collins Barrier&lt;br/&gt;• beta_br = 1 =&gt; Delta M_act = 0&lt;br/&gt;• eps_cust &lt; 1.3e-12, Lambda_IR/M_P &lt; 1.15e-6&lt;br/&gt;• TwistorAnomalySplit&quot;]
+    B2[&quot;17b.2: Macroscopic Custodial Mechanisms&lt;br/&gt;• SUSY r &lt;= 1e-6; Strong RG gamma &gt;= 0.55&lt;br/&gt;• Weak QED/2-loop SM NO-GO (&gt; 10^11x violation)&lt;br/&gt;• Model17bCustodialSuppression&quot;]
+    B3[&quot;17b.3: Two-Component Superfluid Microphysics&lt;br/&gt;• c_+^2 - c_-^2 &gt;= max(|c_1^2-c_2^2|, 2|g|) (No-Cancel)&lt;br/&gt;• Parity =&gt; eta_1 = 0; PPN alpha_1, alpha_2; GW170817 No-Go&lt;br/&gt;• Model17bSuperfluidCustodial&quot;]
+    B4[&quot;17b.4: Conditional Model 17b Verdict&lt;br/&gt;• 7/7 Group A, 9/10 Legacy, QGC-B01 = false&lt;br/&gt;  (isSufficient = false)&lt;br/&gt;• the:quantumgravitysufficiency-model17-promoted-scorecard-identities&quot;]
+
+    Q0[&quot;Epistemic Quarantine (Signals.Pending)&lt;br/&gt;• 4D a-&gt;0 measure, inf-dim H(N), physical 17b substrate,&lt;br/&gt;  4D twistor d_Pl, &amp; 3 lab gates (ALPHA-g, BMV, eta_act^gamma)&quot;]
+
+    P0 --&gt; P1 --&gt; B0
+    B0 --&gt; A1 --&gt; A2 --&gt; A3 --&gt; A4 --&gt; A5
+    B0 --&gt; B1 --&gt; B2 --&gt; B3 --&gt; B4
+    A5 -.-&gt; Q0
+    B4 -.-&gt; Q0
+    </pre></section>
+<hr class="docutils" />
+<section id="shared-premises-p0p1-the-twistoranomalysplit-bifurcation-b0">
+<span id="2-shared-premises-p0p1--the-twistoranomalysplit-bifurcation-b0"></span><h2>2. Shared Premises (<code class="docutils literal notranslate"><span class="pre">P0</span></code>–<code class="docutils literal notranslate"><span class="pre">P1</span></code>) &amp; The <code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code> Bifurcation (<code class="docutils literal notranslate"><span class="pre">B0</span></code>)<a class="headerlink" href="#shared-premises-p0p1-the-twistoranomalysplit-bifurcation-b0" title="Link to this heading">¶</a></h2>
+<section id="premise-p0-quantitative-failures-of-turner-models-15a-b-and-16a-b">
+<span id="21-premise-p0-quantitative-failures-of-turner-models-15ab-and-16ab"></span><h3>2.1 Premise <code class="docutils literal notranslate"><span class="pre">P0</span></code>: Quantitative Failures of Turner Models <code class="docutils literal notranslate"><span class="pre">15a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">16a/b</span></code><a class="headerlink" href="#premise-p0-quantitative-failures-of-turner-models-15a-b-and-16a-b" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code> (<code class="docutils literal notranslate"><span class="pre">thm:signals-qg-sufficiency-and-model17-engineering-master</span></code>), three quantitative obstructions prevent Models <code class="docutils literal notranslate"><span class="pre">15a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">16a/b</span></code> from attaining Quantum Gravity sufficiency:</p>
+<ol class="arabic simple">
+<li><p><strong>Donoghue 1-Loop Coefficient Mismatch (<code class="docutils literal notranslate"><span class="pre">10.44x</span></code>):</strong> The bare Plancherel–Unruh 1-loop weight <span class="math notranslate nohighlight">\(M_1 = \tfrac{1}{8} = 0.125\)</span> falls short of Donoghue’s universal 1-loop quantum gravitational potential coefficient by more than an order of magnitude:</p></li>
+</ol>
+<div class="math notranslate nohighlight" id="equation-eq-p0-donoghue-mismatch">
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-p0-donoghue-mismatch" title="Link to this equation">¶</a></span>\[c_{\mathrm{1\text{-}loop}}^{\mathrm{QG}} = \frac{41}{10\pi} \approx 1.30507 &gt; 10 \cdot M_1 = \frac{5}{4}\]</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Landau-Like Pole at <span class="math notranslate nohighlight">\(\alpha_{\mathrm{QG}} = 8\)</span>:</strong> The Model <code class="docutils literal notranslate"><span class="pre">15</span></code>/<code class="docutils literal notranslate"><span class="pre">16</span></code> geometric resummed envelope <span class="math notranslate nohighlight">\(\frac{8}{8 - \alpha_{\mathrm{QG}}}\)</span> diverges at <span class="math notranslate nohighlight">\(\alpha_{\mathrm{QG}} = 8\)</span> (<span class="math notranslate nohighlight">\(E = \sqrt{8}\,M_P\)</span>), while the 4D superficial degree of divergence <span class="math notranslate nohighlight">\(D_L = 2L + 2\)</span> grows strictly with loop order (<span class="math notranslate nohighlight">\(D_2 = 6\)</span>, Goroff–Sagnotti counterterm <span class="math notranslate nohighlight">\(c_{\mathrm{GS}} = \frac{209}{2880}\)</span>).</p></li>
+<li><p><strong>Active-Mass Deficit on the Unbackreacted <code class="docutils literal notranslate"><span class="pre">DDF</span></code> Branch:</strong> Setting <span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma = 0\)</span> yields a nonzero active-mass deficit <span class="math notranslate nohighlight">\(\Delta M_{\mathrm{act}}(m_e, 0) = 2 m_e &gt; 0\)</span> across <span class="math notranslate nohighlight">\(e^- e^+ \to 2\gamma\)</span>.</p></li>
+</ol>
+</section>
+<section id="premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor">
+<span id="22-premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor"></span><h3>2.2 Premise <code class="docutils literal notranslate"><span class="pre">P1</span></code>: Unified Pole-Free, Donoghue-Matched Model <code class="docutils literal notranslate"><span class="pre">17</span></code> Transfer Factor<a class="headerlink" href="#premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor" title="Link to this heading">¶</a></h3>
+<p>To repair <a class="reference internal" href="#equation-eq-p0-donoghue-mismatch">(1)</a> and eliminate the <span class="math notranslate nohighlight">\(\alpha_{\mathrm{QG}} = 8\)</span> pole simultaneously, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code> defines the rational UV-softened transfer factor (<code class="docutils literal notranslate"><span class="pre">def:signals-qg-turner-model17-uv-transfer</span></code>) with stiffness <span class="math notranslate nohighlight">\(c_2 &gt; 0\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-p1-f17-uv">
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-p1-f17-uv" title="Link to this equation">¶</a></span>\[\mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) := \frac{1 + \frac{41}{10\pi}\alpha_{\mathrm{QG}}}{1 + c_2\,\alpha_{\mathrm{QG}}^2}\]</div>
+<p>which satisfies exact infrared normalization <span class="math notranslate nohighlight">\(\mathcal{F}_{17}(0; c_2) = 1\)</span>, exact 1-loop Donoghue slope <span class="math notranslate nohighlight">\(\mathcal{F}_{17}'(0; c_2) = \frac{41}{10\pi}\)</span>, and the global pole-free positivity and upper-bound certificate for all <span class="math notranslate nohighlight">\(\alpha_{\mathrm{QG}} \ge 0\)</span> (<code class="docutils literal notranslate"><span class="pre">thm:signals-qg-sufficiency-and-model17-engineering-master</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-p1-f17-bound">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-p1-f17-bound" title="Link to this equation">¶</a></span>\[0 &lt; \mathcal{F}_{17}(\alpha_{\mathrm{QG}}; c_2) \le 1 + \frac{41}{20\pi\sqrt{c_2}}, \qquad \alpha_*(c_2) = \frac{\sqrt{1 + c_1^2 / c_2} - 1}{c_1} \quad \left(c_1 = \frac{41}{10\pi}\right)\]</div>
+<p>Composing <a class="reference internal" href="#equation-eq-p1-f17-uv">(2)</a> with the positive Cayley shadow norm <span class="math notranslate nohighlight">\(\mathcal{W}_{\mathrm{grav}}^{\mathrm{Cayley}}(\sigma_{\mathrm{dev}}) = (1 + 4\sigma_{\mathrm{dev}}^2)^{-1}\)</span> and the quadratic-onset IR screening factor <span class="math notranslate nohighlight">\(\mathcal{S}_{\mathrm{IR}}(\kappa_{\mathrm{IR}}) = (1 + \kappa_{\mathrm{IR}}) e^{-\kappa_{\mathrm{IR}}}\)</span> yields the full Model <code class="docutils literal notranslate"><span class="pre">17</span></code> gravitational transfer factor (<code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17transferfactor</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-p1-g17-full">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-p1-g17-full" title="Link to this equation">¶</a></span>\[\mathcal{G}_{17}(\sigma_{\mathrm{dev}}, \alpha_{\mathrm{QG}}, c_2, \kappa_{\mathrm{IR}}) := \frac{1}{1 + 4\sigma_{\mathrm{dev}}^2} \cdot \frac{1 + \frac{41}{10\pi}\alpha_{\mathrm{QG}}}{1 + c_2\,\alpha_{\mathrm{QG}}^2} \cdot (1 + \kappa_{\mathrm{IR}})\,e^{-\kappa_{\mathrm{IR}}} &gt; 0\]</div>
+<p>All shared weak-field and strong-field observables inherit <a class="reference internal" href="#equation-eq-p1-g17-full">(4)</a> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17aprecessionrad</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17bprecessionrad</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17agwluminosity</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17alightdeflection</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-p1-observables">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-p1-observables" title="Link to this equation">¶</a></span>\[\Delta\varpi_{17a} = \mathcal{G}_{17}\,\Delta\varpi_{\mathrm{GR}} + \delta_{\mathrm{jos}}, \qquad P_{\mathrm{GW},17a} = \mathcal{G}_{17}\,P_{\mathrm{GW,GR}} + \delta_{P,\mathrm{jos}}, \qquad \Delta\theta_{17a} = \mathcal{G}_{17}\,\Delta\theta_{\mathrm{GR}} + \delta_{\theta,\mathrm{jos}}\]</div>
+<p>with strictly massless gravitons (<span class="math notranslate nohighlight">\(m_g = 0\)</span>) on Branch <code class="docutils literal notranslate"><span class="pre">17a</span></code> (preserving LIGO GWTC-3 <span class="math notranslate nohighlight">\(m_g &lt; 1.27\times 10^{-23}\text{ eV}/c^2\)</span>) and <span class="math notranslate nohighlight">\(\kappa_{\mathrm{IR}} = \xi_\phi / a\)</span> on Branch <code class="docutils literal notranslate"><span class="pre">17b</span></code>.</p>
+</section>
+<section id="bifurcation-b0-opposite-chirality-sd-asd-cancellation-17a-vs-collins-percolation-17b">
+<span id="23-bifurcation-b0-opposite-chirality-sdasd-cancellation-17a-vs-collins-percolation-17b"></span><h3>2.3 Bifurcation <code class="docutils literal notranslate"><span class="pre">B0</span></code>: Opposite-Chirality SD/ASD Cancellation (<code class="docutils literal notranslate"><span class="pre">17a</span></code>) vs. Collins Percolation (<code class="docutils literal notranslate"><span class="pre">17b</span></code>)<a class="headerlink" href="#bifurcation-b0-opposite-chirality-sd-asd-cancellation-17a-vs-collins-percolation-17b" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.TwistorAnomalySplit</span></code>, pairing opposite-chirality Sato Grassmannian sectors <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee\)</span> defines the paired 2-cocycle (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-twistoranomalysplit-pairedsdasdcocycle</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-b0-paired-cocycle">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-b0-paired-cocycle" title="Link to this equation">¶</a></span>\[\omega_{\mathrm{tot}}\bigl((X_1, X_2), (Y_1, Y_2)\bigr) := \omega(X_1, Y_1) - \omega(X_2, Y_2)\]</div>
+<p>On the concrete Hardy polarization <span class="math notranslate nohighlight">\(L^2(S^1) = H_+ \oplus H_-\)</span>, each chiral sector carries a nontrivial Schwinger 2-cocycle <span class="math notranslate nohighlight">\(\omega(M_{z^{-1}}, M_z) = -1 \ne 0\)</span>, yet the diagonal parity-symmetric sector cancels identically (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-sd-asd-cocycle-cancels-on-diagonal</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-hardy-shift-sd-asd-cocycle-cancels-while-chiral-nonzero</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-b0-hardy-cancel">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-b0-hardy-cancel" title="Link to this equation">¶</a></span>\[\omega(M_{z^{-1}}, M_z) = -1 \ne 0 \quad \wedge \quad \omega_{\mathrm{tot}}\bigl((M_{z^{-1}}, M_{z^{-1}}), (M_z, M_z)\bigr) = 0\]</div>
+<p>Conversely, choosing a preferred-frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> superfluid background (<code class="docutils literal notranslate"><span class="pre">17b</span></code>) avoids twistor chirality but encounters the Collins et al. (2004) 1-loop radiative Lorentz-violation percolation shift <span class="math notranslate nohighlight">\(\Delta c_{\mathrm{rad}} = \alpha/\pi\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-twistoranomalysplit-collinspercolationshift</span></code>) against the GW170817 speed ceiling <span class="math notranslate nohighlight">\(\delta c_{\mathrm{GW170817}} = 3\times 10^{-15}\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-twistoranomalysplit-gw170817speedbound</span></code>), proved in <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-unscreened-collins-percolation-violates-gw170817</span></code> and <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-model17b-custodial-suppression-upper-bound</span></code>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-b0-collins-barrier">
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-b0-collins-barrier" title="Link to this equation">¶</a></span>\[10^{11}\,\delta c_{\mathrm{GW170817}} &lt; \frac{1}{137\pi}, \qquad \varepsilon_{\mathrm{cust}}\,\frac{1}{137\pi} \le 3\times 10^{-15} \implies \varepsilon_{\mathrm{cust}} &lt; 1.3\times 10^{-12}\]</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf">
+<span id="3-formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf"></span><h2>3. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> (Covariant, Background-Independent, No-DDF)<a class="headerlink" href="#formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf" title="Link to this heading">¶</a></h2>
+<section id="step-17a-1-ostrogradsky-ghost-free-nonlocal-uv-form-factor">
+<span id="31-step-17a1-ostrogradsky-ghost-free-nonlocal-uv-form-factor"></span><h3>3.1 Step <code class="docutils literal notranslate"><span class="pre">17a.1</span></code>: Ostrogradsky Ghost-Free Nonlocal UV Form Factor<a class="headerlink" href="#step-17a-1-ostrogradsky-ghost-free-nonlocal-uv-form-factor" title="Link to this heading">¶</a></h3>
+<p>Local higher-derivative polynomial regulators of the Stelle/Witten form suffer from negative-residue Ostrogradsky ghost poles (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-stelle-ghost-negative-residue-vs-graviton</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a1-stelle-ghost">
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-17a1-stelle-ghost" title="Link to this equation">¶</a></span>\[\frac{1}{q^2(q^2 - m_{\mathrm{gh}}^2)} = \frac{1}{m_{\mathrm{gh}}^2}\left(\frac{1}{q^2 - m_{\mathrm{gh}}^2} - \frac{1}{q^2}\right)\]</div>
+<p>Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> replaces <a class="reference internal" href="#equation-eq-17a1-stelle-ghost">(9)</a> with the Tomboulis–Modesto–Biswas entire exponential form factor (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17acovariantclosure-nonlocalexpformfactor</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a1-entire-exp">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-17a1-entire-exp" title="Link to this equation">¶</a></span>\[F_\gamma(z) := \exp(\gamma z) \ne 0 \quad (\forall\, z \in \mathbb{C}), \qquad F_\gamma(0) = 1\]</div>
+<p>By <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-no-extra-poles</span></code> and <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-unit-graviton-residue</span></code>, <a class="reference internal" href="#equation-eq-17a1-entire-exp">(10)</a> introduces <strong>zero extra finite poles</strong> beyond the massless graviton at <span class="math notranslate nohighlight">\(k^2 = 0\)</span> and preserves exact infrared GR / Donoghue EFT at <span class="math notranslate nohighlight">\(z = 0\)</span>. On the Euclidean momentum axis <span class="math notranslate nohighlight">\(x = k_E^2 / M_*^2 \ge 0\)</span> with <span class="math notranslate nohighlight">\(w_\gamma(x) = \exp(-\gamma x)\)</span> (<span class="math notranslate nohighlight">\(\gamma &gt; 0\)</span>), <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-uv-damping-cubic</span></code> and <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-allloop-uv-majorant-summable</span></code> prove uniform 2-loop Goroff–Sagnotti <span class="math notranslate nohighlight">\(C^3\)</span> integrand damping and all-loop geometric majorant summability:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a1-uv-damping">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-17a1-uv-damping" title="Link to this equation">¶</a></span>\[0 &lt; w_\gamma(x) \le 1, \qquad x^3 e^{-\gamma x} \le \left(\frac{3}{\gamma}\right)^3, \qquad \sum_{L=0}^{\infty} C_0 r^L &lt; \infty \quad (0 \le r &lt; 1)\]</div>
+</section>
+<section id="step-17a-2-off-shell-sd-asd-dirac-hypersurface-deformation-closure">
+<span id="32-step-17a2-off-shell-sdasd-dirac-hypersurface-deformation-closure"></span><h3>3.2 Step <code class="docutils literal notranslate"><span class="pre">17a.2</span></code>: Off-Shell SD/ASD Dirac Hypersurface-Deformation Closure<a class="headerlink" href="#step-17a-2-off-shell-sd-asd-dirac-hypersurface-deformation-closure" title="Link to this heading">¶</a></h3>
+<p>For the classical Dirac hypersurface-deformation shift vector <span class="math notranslate nohighlight">\(S(N_1, N_2) = q^{-1}(N_1 \partial N_2 - N_2 \partial N_1)\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17acovariantclosure-diracshiftfield</span></code>), <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-diracshiftfield-skew</span></code> and <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-diracshiftfield-self-zero</span></code> verify <span class="math notranslate nohighlight">\(S(N_1, N_2) = -S(N_2, N_1)\)</span> and <span class="math notranslate nohighlight">\(S(N, N) = 0\)</span>. Defining the deformation anomaly <span class="math notranslate nohighlight">\(\mathcal{A}_{\mathrm{Dirac}}(\beta_{\mathrm{def}}) := \beta_{\mathrm{def}} - 1\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-twistoranomalysplit-dirachypersurfaceanomaly</span></code>), pairing opposite-chirality self-dual and anti-self-dual twistor sectors (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-sd-asd-paired-dirac-closure-exact</span></code>) cancels any chiral deformation <span class="math notranslate nohighlight">\(\alpha_{\mathrm{ch}} \in \mathbb{R}\)</span> identically:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a2-sd-asd-dirac">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-17a2-sd-asd-dirac" title="Link to this equation">¶</a></span>\[\beta_{\mathrm{SD}} = 1 + \alpha_{\mathrm{ch}}, \qquad \beta_{\mathrm{ASD}} = 1 - \alpha_{\mathrm{ch}} \implies \beta_{\mathrm{tot}} = \frac{\beta_{\mathrm{SD}} + \beta_{\mathrm{ASD}}}{2} = 1 \;\wedge\; \mathcal{A}_{\mathrm{Dirac}}(\beta_{\mathrm{tot}}) = 0\]</div>
+</section>
+<section id="step-17a-3-kugoojima-krein-brst-cohomology-s-matrix-optical-unitarity">
+<span id="33-step-17a3-kugoojima-krein-brst-cohomology---matrix-optical-unitarity"></span><h3>3.3 Step <code class="docutils literal notranslate"><span class="pre">17a.3</span></code>: Kugo–Ojima Krein-BRST Cohomology &amp; <span class="math notranslate nohighlight">\(S\)</span>-Matrix Optical Unitarity<a class="headerlink" href="#step-17a-3-kugoojima-krein-brst-cohomology-s-matrix-optical-unitarity" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17aBrstUnitarity</span></code>, a nilpotent Krein-symmetric BRST charge <span class="math notranslate nohighlight">\((Q, \eta)\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17abrstunitarity-kreinbrstcharge</span></code>, satisfying <span class="math notranslate nohighlight">\(Q^2 = 0\)</span> and <span class="math notranslate nohighlight">\(\langle Q u, \eta v \rangle = \langle u, \eta Q v \rangle\)</span>) guarantees exact BRST gauge invariance (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-krein-brst-physical-inner-gauge-invariant</span></code>) and positive-definite physical norms on transverse-traceless representatives <span class="math notranslate nohighlight">\(\psi \in \ker Q\)</span> with <span class="math notranslate nohighlight">\(\eta\psi = \psi\)</span> (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-krein-brst-physical-positivity</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a3-krein-brst">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-17a3-krein-brst" title="Link to this equation">¶</a></span>\[Q\psi = 0 \;\wedge\; \eta\psi = \psi \implies \operatorname{Re}\langle \psi + Q\chi, \eta(\psi + Q\chi) \rangle = \|\psi\|^2 \ge 0 \qquad (\forall\, \chi \in V)\]</div>
+<p>Independently, for any <span class="math notranslate nohighlight">\(n \times n\)</span> unitary scattering matrix <span class="math notranslate nohighlight">\(S = I + i T\)</span> (<span class="math notranslate nohighlight">\(S^\dagger S = I\)</span>), <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-optical-theorem-multi-channel</span></code> proves the exact multi-channel optical theorem forbidding negative-residue ghost cuts (in sharp contrast to <a class="reference internal" href="#equation-eq-17a1-stelle-ghost">(9)</a>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a3-optical-theorem">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-17a3-optical-theorem" title="Link to this equation">¶</a></span>\[(I + iT)^\dagger(I + iT) = I \implies 2\operatorname{Im}(T_{\alpha\alpha}) = \sum_{\beta=1}^{n} |T_{\beta\alpha}|^2 \ge 0\]</div>
+<p>And whenever <span class="math notranslate nohighlight">\([H(N_1), H(N_2)] = D_S + A\)</span> with vanishing quantum anomaly <span class="math notranslate nohighlight">\(A = 0\)</span>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-operator-dirac-closure-on-constraint-surface</span></code> proves exact preservation of the physical constraint kernel <span class="math notranslate nohighlight">\(\ker D_S\)</span>.</p>
+</section>
+<section id="step-17a-4-continuum-smeared-dirac-holonomyflux-weyl-algebra-dense-domain-limit">
+<span id="34-step-17a4-continuum-smeared-dirac-holonomyflux-weyl-algebra--dense-domain-limit"></span><h3>3.4 Step <code class="docutils literal notranslate"><span class="pre">17a.4</span></code>: Continuum Smeared Dirac, Holonomy–Flux Weyl Algebra, &amp; Dense-Domain Limit<a class="headerlink" href="#step-17a-4-continuum-smeared-dirac-holonomyflux-weyl-algebra-dense-domain-limit" title="Link to this heading">¶</a></h3>
+<p>Lifting <a class="reference internal" href="#equation-eq-17a2-sd-asd-dirac">(12)</a> to differentiable lapses <span class="math notranslate nohighlight">\(N_1, N_2 : \mathbb{R} \to \mathbb{R}\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-continuumdiracclosure-continuumdiracshift</span></code>), <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.ContinuumDiracClosure</span></code> proves pointwise skew-symmetry, constant-lapse commutativity, left-additivity, the 1D diffeomorphism Lie-bracket Jacobi identity (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-continuumdiracclosure-diffeo-lie-bracket-jacobi</span></code>), and SD/ASD operator cancellation (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-continuumdiracclosure-continuum-quantum-dirac-sd-asd-closure</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a4-continuum-shift">
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-17a4-continuum-shift" title="Link to this equation">¶</a></span>\[S(N_1, N_2)(x) := q^{-1}(x)\bigl(N_1(x) N_2'(x) - N_2(x) N_1'(x)\bigr), \qquad A_{\mathrm{SD}} = A_{\mathrm{ASD}} \implies [H(N_1), H(N_2)] = D_{\mathrm{tot}}\]</div>
+<p>On a cylindrical spin-network Hilbert space <span class="math notranslate nohighlight">\(\mathcal{H}\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-continuumdiracclosure-holonomyfluxalgebra</span></code>), unitary holonomies <span class="math notranslate nohighlight">\(U(\gamma)\)</span> and bounded flux operators <span class="math notranslate nohighlight">\(E(S)\)</span> obey the Weyl commutation relation, yielding an exact flux-eigenvalue shift (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-continuumdiracclosure-holonomy-flux-weyl-shift-and-gauge</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a4-holonomy-flux">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-17a4-holonomy-flux" title="Link to this equation">¶</a></span>\[U(\gamma) E(S) U(\gamma)^{-1} = E(S) + \hbar\,\iota(\gamma, S)\,I \;\wedge\; E(S)\psi = \lambda\psi \implies E(S)\bigl(U(\gamma)\psi\bigr) = \bigl(\lambda - \hbar\,\iota(\gamma, S)\bigr)\,U(\gamma)\psi\]</div>
+<p>Finally, for any invariant dense-domain system <code class="docutils literal notranslate"><span class="pre">DenseDomainDiracSystem</span></code> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-continuumdiracclosure-densedomaindiracsystem</span></code>), <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-continuumdiracclosure-dense-domain-dirac-regulator-limit-closure</span></code> proves strong regulator-removal convergence:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a4-dense-limit">
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq-17a4-dense-limit" title="Link to this equation">¶</a></span>\[\lim_{\varepsilon \to 0^+} \bigl(A_{\mathrm{SD}}(\varepsilon) - A_{\mathrm{ASD}}(\varepsilon)\bigr)v = 0 \quad (\forall\, v \in \mathcal{D}) \implies \lim_{\varepsilon \to 0^+} [H_\varepsilon(N_1), H_\varepsilon(N_2)]v = D_{\mathrm{tot}}(N_1, N_2)v\]</div>
+</section>
+<section id="step-17a-5-promoted-scorecard-verdict-for-model-17a">
+<span id="35-step-17a5-promoted-scorecard-verdict-for-model-17a"></span><h3>3.5 Step <code class="docutils literal notranslate"><span class="pre">17a.5</span></code>: Promoted Scorecard Verdict for Model <code class="docutils literal notranslate"><span class="pre">17a</span></code><a class="headerlink" href="#step-17a-5-promoted-scorecard-verdict-for-model-17a" title="Link to this heading">¶</a></h3>
+<p>Combining Steps <code class="docutils literal notranslate"><span class="pre">17a.1</span></code>–<code class="docutils literal notranslate"><span class="pre">17a.4</span></code> with the unconditionally discharged Hardy <span class="math notranslate nohighlight">\(H_+\)</span> Lidskii Fredholm determinant (<code class="docutils literal notranslate"><span class="pre">LidskiiFredholmDetCertificate.unconditionalHardy</span></code>) and 3+1D triaxial nonsingular collapse PDE (<code class="docutils literal notranslate"><span class="pre">NonsingularDynamicCollapseCertificate.unconditional3p1dTriaxialPde</span></code>), constructive discharge of <code class="docutils literal notranslate"><span class="pre">Model17PromotionCertificateBundle</span></code> (<code class="docutils literal notranslate"><span class="pre">def:pending-model17promotioncertificatebundle-ofmodel17acovariantunconditionalhardyandcollapse</span></code>) promotes Model <code class="docutils literal notranslate"><span class="pre">17a</span></code> (<code class="docutils literal notranslate"><span class="pre">the:quantumgravitysufficiency-model17-promoted-scorecard-identities</span></code>) to:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17a5-verdict">
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-17a5-verdict" title="Link to this equation">¶</a></span>\[\operatorname{score}_{\mathrm{Legacy}}(\text{Model } 17a) = 10/10, \qquad \operatorname{score}_{\mathrm{Group\,C}}(\text{Model } 17a) = 5/5, \qquad \operatorname{score}_{\mathrm{Group\,D}}(\text{Model } 17a) = 4/4\]</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog">
+<span id="4-formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog"></span><h2>4. Formal Logical Argument for Turner Model <code class="docutils literal notranslate"><span class="pre">17b</span></code> (Preferred-Frame <code class="docutils literal notranslate"><span class="pre">DDF</span></code> Superfluid Analog)<a class="headerlink" href="#formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog" title="Link to this heading">¶</a></h2>
+<section id="step-17b-1-covariant-backreaction-repair-quadratic-custodial-scale-bound">
+<span id="41-step-17b1-covariant-backreaction-repair--quadratic-custodial-scale-bound"></span><h3>4.1 Step <code class="docutils literal notranslate"><span class="pre">17b.1</span></code>: Covariant Backreaction Repair &amp; Quadratic Custodial Scale Bound<a class="headerlink" href="#step-17b-1-covariant-backreaction-repair-quadratic-custodial-scale-bound" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-model17bbackreactedetaact</span></code>), covariant radiation backreaction sets <span class="math notranslate nohighlight">\(\eta_{\mathrm{act}}^\gamma(\beta_{\mathrm{br}}) = \beta_{\mathrm{br}}\)</span>, restoring active gravitational mass conservation at <span class="math notranslate nohighlight">\(\beta_{\mathrm{br}} = 1\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b1-active-mass">
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-17b1-active-mass" title="Link to this equation">¶</a></span>\[\Delta M_{\mathrm{act}}\bigl(m_e, \eta_{\mathrm{act}}^\gamma(1)\bigr) = 0\]</div>
+<p>However, by <a class="reference internal" href="#equation-eq-b0-collins-barrier">(8)</a>, any preferred-frame <code class="docutils literal notranslate"><span class="pre">Model</span> <span class="pre">17b</span></code> realization whose custodial symmetry suppresses Collins percolation quadratically as <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{cust}} = r^2 = (\Lambda_{\mathrm{IR}} / M_P)^2\)</span> must obey the sharp necessary upper bound (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-model17b-quadratic-custodial-scale-bound</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b1-quad-scale">
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq-17b1-quad-scale" title="Link to this equation">¶</a></span>\[r \ge 0 \;\wedge\; r^2 \cdot \frac{1}{137\pi} \le 3\times 10^{-15} \implies r = \frac{\Lambda_{\mathrm{IR}}}{M_P} &lt; 1.15 \times 10^{-6}\]</div>
+</section>
+<section id="step-17b-2-three-macroscopic-custodial-mechanisms-weak-qed-no-go">
+<span id="42-step-17b2-three-macroscopic-custodial-mechanisms--weak-qed-no-go"></span><h3>4.2 Step <code class="docutils literal notranslate"><span class="pre">17b.2</span></code>: Three Macroscopic Custodial Mechanisms &amp; Weak-QED No-Go<a class="headerlink" href="#step-17b-2-three-macroscopic-custodial-mechanisms-weak-qed-no-go" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravity.Model17bCustodialSuppression</span></code> evaluates three macroscopic mechanisms against GW170817:</p>
+<ol class="arabic simple">
+<li><p><strong>Mechanism 1 — Softly Broken SUSY Sufficiency (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-susy-custodial-satisfies-gw170817</span></code>):</strong></p></li>
+</ol>
+<div class="math notranslate nohighlight" id="equation-eq-17b2-susy">
+<span class="eqno">(21)<a class="headerlink" href="#equation-eq-17b2-susy" title="Link to this equation">¶</a></span>\[0 \le r = \frac{m_{\mathrm{SUSY}}}{M_P} \le 10^{-6} \implies r^2 \cdot \frac{1}{137\pi} \le 3\times 10^{-15}\]</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Mechanism 2 — Emergent Lorentz RG Dichotomy (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17bcustodialsuppression-rgsuppressedpercolation</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17bcustodialsuppression-twolooprgpercolation</span></code>):</strong> Over <span class="math notranslate nohighlight">\(N = 51.5 \approx \ln(M_P / m_e)\)</span> e-folds, weak perturbative QED/SM running fails by more than <span class="math notranslate nohighlight">\(10^{11}\times\)</span> (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-weak-qed-rg-violates-gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-weak-qed-violates-gw170817</span></code>), whereas a strong-coupling emergent-Lorentz UV fixed point with <span class="math notranslate nohighlight">\(\gamma_1 + \gamma_2 \ge 0.55\)</span> succeeds (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-strong-rg-emergent-lorentz-satisfies-gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-two-loop-strong-rg-stable</span></code>):</p></li>
+</ol>
+<div class="math notranslate nohighlight" id="equation-eq-17b2-rg-dichotomy">
+<span class="eqno">(22)<a class="headerlink" href="#equation-eq-17b2-rg-dichotomy" title="Link to this equation">¶</a></span>\[\begin{split}\Delta c_{\mathrm{RG}}^{(2)}(\gamma_1, \gamma_2, 51.5) = \frac{1}{137\pi}\,e^{-51.5(\gamma_1 + \gamma_2)} \begin{cases} &gt; 10^{11}\,\delta c_{\mathrm{GW170817}} &amp; \text{if } \gamma_1 \le 2.3\times 10^{-3},\ \gamma_2 \le 10^{-4}, \\ \le \delta c_{\mathrm{GW170817}} &amp; \text{if } \gamma_1 + \gamma_2 \ge 0.55 \end{cases}\end{split}\]</div>
+<ol class="arabic simple" start="3">
+<li><p><strong>Mechanism 3 — Universal Acoustic Metric (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-universal-acoustic-coupling-zero-birefringence</span></code>):</strong> Species-independent coupling <span class="math notranslate nohighlight">\(c_i = c_j = c_0\)</span> gives <span class="math notranslate nohighlight">\(\delta_{\mathrm{biref}}(c_0; c_0, c_0) = |c_0 - c_0|/c_0 = 0\)</span>.</p></li>
+</ol>
+</section>
+<section id="step-17b-3-two-component-superfluid-microphysics-parity-ppn-no-go-obstruction">
+<span id="43-step-17b3-two-component-superfluid-microphysics-parity-ppn--no-go-obstruction"></span><h3>4.3 Step <code class="docutils literal notranslate"><span class="pre">17b.3</span></code>: Two-Component Superfluid Microphysics, Parity, PPN, &amp; No-Go Obstruction<a class="headerlink" href="#step-17b-3-two-component-superfluid-microphysics-parity-ppn-no-go-obstruction" title="Link to this heading">¶</a></h3>
+<p>For a coupled two-component <span class="math notranslate nohighlight">\((\varphi, \phi)\)</span> superfluid with squared-speed matrix <span class="math notranslate nohighlight">\(\begin{pmatrix} c_1^2 &amp; g \\ g &amp; c_2^2 \end{pmatrix}\)</span> (<code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17bsuperfluidcustodial-superfluideigenspeedsqplus</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17bsuperfluidcustodial-superfluideigenspeedsqminus</span></code>), the acoustic branch eigenvalues are:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b3-eigenspeeds">
+<span class="eqno">(23)<a class="headerlink" href="#equation-eq-17b3-eigenspeeds" title="Link to this equation">¶</a></span>\[c_{\pm}^2(c_1^2, c_2^2, g) := \frac{c_1^2 + c_2^2}{2} \pm \sqrt{\left(\frac{c_1^2 - c_2^2}{2}\right)^2 + g^2}\]</div>
+<p>Under <span class="math notranslate nohighlight">\(\mathbb{Z}_2\)</span> exchange symmetry (<span class="math notranslate nohighlight">\(c_1^2 = c_2^2 = c_0^2\)</span>), <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-z2-symmetric-coupling-splitting-exact</span></code> and <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-z2-coupling-tolerance-of-gw170817</span></code> prove exact splitting <span class="math notranslate nohighlight">\(c_+^2 - c_-^2 = 2|g|\)</span> and enforce the microphysical mixing tolerance <span class="math notranslate nohighlight">\(|g|/c_0^2 \le 3\times 10^{-15}\)</span>. For arbitrary <span class="math notranslate nohighlight">\((c_1^2, c_2^2, g)\)</span>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-general-two-component-splitting-ge-both</span></code> proves the <strong>No-Cancellation Theorem</strong>, which immediately yields the <strong>Formal Two-Component No-Go Obstruction</strong> (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-model17b-two-component-no-go-obstruction</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b3-nogo">
+<span class="eqno">(24)<a class="headerlink" href="#equation-eq-17b3-nogo" title="Link to this equation">¶</a></span>\[c_+^2 - c_-^2 \ge \max\bigl(|c_1^2 - c_2^2|,\; 2|g|\bigr), \qquad \left(\frac{|c_1^2 - c_2^2|}{c_0^2} &gt; 6\times 10^{-15} \;\vee\; \frac{|g|}{c_0^2} &gt; 3\times 10^{-15}\right) \implies \frac{c_+^2 - c_-^2}{c_0^2} &gt; 6\times 10^{-15}\]</div>
+<p>In addition, spatial parity invariance <span class="math notranslate nohighlight">\(\omega^2(-k) = \omega^2(k)\)</span> of the quartic Bogoliubov dispersion <code class="docutils literal notranslate"><span class="pre">def:quantumgravity-model17bsuperfluidcustodial-livdispersionsq</span></code> forces <span class="math notranslate nohighlight">\(\eta_1 = 0\)</span> identically (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-parity-invariance-kills-linear-liv</span></code>), while any <span class="math notranslate nohighlight">\(\mathbb{Z}_2\)</span>-locked substrate satisfying <span class="math notranslate nohighlight">\(|g|/c_0^2 \le 3\times 10^{-15}\)</span> automatically satisfies preferred-frame PPN bounds (<code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-z2-superfluid-ppn-alpha12-bounds</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b3-parity-ppn">
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq-17b3-parity-ppn" title="Link to this equation">¶</a></span>\[\omega^2(-k) = \omega^2(k) \implies \eta_1 = 0, \qquad \frac{|g|}{c_0^2} \le 3\times 10^{-15} \implies \alpha_1 &lt; 4\times 10^{-5} \;\wedge\; \alpha_2 &lt; 2\times 10^{-9}\]</div>
+</section>
+<section id="step-17b-4-conditional-scorecard-ceiling-for-model-17b">
+<span id="44-step-17b4-conditional-scorecard-ceiling-for-model-17b"></span><h3>4.4 Step <code class="docutils literal notranslate"><span class="pre">17b.4</span></code>: Conditional Scorecard Ceiling for Model <code class="docutils literal notranslate"><span class="pre">17b</span></code><a class="headerlink" href="#step-17b-4-conditional-scorecard-ceiling-for-model-17b" title="Link to this heading">¶</a></h3>
+<p>Even when <code class="docutils literal notranslate"><span class="pre">Model17bCollinsCustodialGate.ofSusyScale</span></code> (<code class="docutils literal notranslate"><span class="pre">def:pending-model17bcollinscustodialgate-ofsusyscale</span></code>) is discharged via <a class="reference internal" href="#equation-eq-17b2-susy">(21)</a>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravitysufficiency-model17-promoted-scorecard-identities</span></code> proves that the conditional preferred-frame analog branch remains bounded strictly below full Legacy sufficiency because <code class="docutils literal notranslate"><span class="pre">QGC-B01</span></code> (fundamental background/diffeomorphism independence) remains <code class="docutils literal notranslate"><span class="pre">false</span></code>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-17b4-verdict">
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-17b4-verdict" title="Link to this equation">¶</a></span>\[\operatorname{score}_{\mathrm{Group\,A}}(\text{Model } 17b) = 7/7, \qquad \operatorname{score}_{\mathrm{Legacy}}(\text{Model } 17b) = 9/10, \qquad \mathrm{QGC\text{-}B01}(\text{Model } 17b) = \mathrm{false}\]</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="master-lean-4-blueprint-cross-reference-matrix">
+<span id="5-master-lean-4-blueprint-cross-reference-matrix"></span><h2>5. Master Lean 4 Blueprint Cross-Reference Matrix<a class="headerlink" href="#master-lean-4-blueprint-cross-reference-matrix" title="Link to this heading">¶</a></h2>
+<p>Every step in Sections 2–4 corresponds 1-to-1 to a compiled <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> node exported into <code class="docutils literal notranslate"><span class="pre">.lake/build/blueprint/</span></code> and included in <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/content.tex</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Logical Step</p></th>
+<th class="head text-center"><p>Paper Equation</p></th>
+<th class="head text-left"><p>Lean Blueprint Label</p></th>
+<th class="head text-left"><p>Lean Symbol &amp; Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">P0</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-p0-donoghue-mismatch">(1)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">thm:signals-qg-sufficiency-and-model17-engineering-master</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantum_gravity_sufficiency_audit_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">QuantumGravitySufficiency</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">P1</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-p1-f17-uv">(2)</a>–<a class="reference internal" href="#equation-eq-p1-g17-full">(4)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">def:signals-qg-turner-model17-uv-transfer</span></code>, <code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17transferfactor</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">turnerModel17UvTransferFactor</span></code>, <code class="docutils literal notranslate"><span class="pre">turnerModel17TransferFactor</span></code> (<code class="docutils literal notranslate"><span class="pre">QuantumGravitySufficiency</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">P1</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-p1-observables">(5)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-turnermodel17aprecessionrad</span></code>, <code class="docutils literal notranslate"><span class="pre">...17agwluminosity</span></code>, <code class="docutils literal notranslate"><span class="pre">...17alightdeflection</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">turnerModel17aPrecessionRad</span></code>, <code class="docutils literal notranslate"><span class="pre">turnerModel17aGWLuminosity</span></code>, <code class="docutils literal notranslate"><span class="pre">turnerModel17aLightDeflection</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">B0</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-b0-paired-cocycle">(6)</a>–<a class="reference internal" href="#equation-eq-b0-hardy-cancel">(7)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">def:quantumgravity-twistoranomalysplit-pairedsdasdcocycle</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-hardy-shift-sd-asd-cocycle-cancels-while-chiral-nonzero</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pairedSdAsdCocycle</span></code>, <code class="docutils literal notranslate"><span class="pre">hardy_shift_sd_asd_cocycle_cancels_while_chiral_nonzero</span></code> (<code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">B0</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-b0-collins-barrier">(8)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-unscreened-collins-percolation-violates-gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-model17b-custodial-suppression-upper-bound</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">unscreened_collins_percolation_violates_gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">model17b_custodial_suppression_upper_bound</span></code> (<code class="docutils literal notranslate"><span class="pre">TwistorAnomalySplit</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.1</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a1-stelle-ghost">(9)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-stelle-ghost-negative-residue-vs-graviton</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">stelle_ghost_negative_residue_vs_graviton</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17aBrstUnitarity</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.1</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a1-entire-exp">(10)</a>–<a class="reference internal" href="#equation-eq-17a1-uv-damping">(11)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-no-extra-poles</span></code>, <code class="docutils literal notranslate"><span class="pre">...uv-damping-cubic</span></code>, <code class="docutils literal notranslate"><span class="pre">...allloop-uv-majorant-summable</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">entire_exp_formFactor_no_extra_poles</span></code>, <code class="docutils literal notranslate"><span class="pre">entire_exp_formFactor_uv_damping_cubic</span></code>, <code class="docutils literal notranslate"><span class="pre">allLoop_uv_majorant_summable</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17aCovariantClosure</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.2</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a2-sd-asd-dirac">(12)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17acovariantclosure-sd-asd-paired-dirac-closure-exact</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sd_asd_paired_dirac_closure_exact</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17aCovariantClosure</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.3</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a3-krein-brst">(13)</a>–<a class="reference internal" href="#equation-eq-17a3-optical-theorem">(14)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17abrstunitarity-krein-brst-physical-positivity</span></code>, <code class="docutils literal notranslate"><span class="pre">...optical-theorem-multi-channel</span></code>, <code class="docutils literal notranslate"><span class="pre">...operator-dirac-closure-on-constraint-surface</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">krein_brst_physical_positivity</span></code>, <code class="docutils literal notranslate"><span class="pre">optical_theorem_multi_channel</span></code>, <code class="docutils literal notranslate"><span class="pre">operator_dirac_closure_on_constraint_surface</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17aBrstUnitarity</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.4</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a4-continuum-shift">(15)</a>–<a class="reference internal" href="#equation-eq-17a4-dense-limit">(17)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-continuumdiracclosure-continuum-quantum-dirac-sd-asd-closure</span></code>, <code class="docutils literal notranslate"><span class="pre">...holonomy-flux-weyl-shift-and-gauge</span></code>, <code class="docutils literal notranslate"><span class="pre">...dense-domain-dirac-regulator-limit-closure</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">continuum_quantum_dirac_sd_asd_closure</span></code>, <code class="docutils literal notranslate"><span class="pre">holonomy_flux_weyl_shift_and_gauge</span></code>, <code class="docutils literal notranslate"><span class="pre">dense_domain_dirac_regulator_limit_closure</span></code> (<code class="docutils literal notranslate"><span class="pre">ContinuumDiracClosure</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17b.1</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17b1-active-mass">(19)</a>–<a class="reference internal" href="#equation-eq-17b1-quad-scale">(20)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">def:quantumgravitysufficiency-model17bbackreactedetaact</span></code>, <code class="docutils literal notranslate"><span class="pre">the:quantumgravity-twistoranomalysplit-model17b-quadratic-custodial-scale-bound</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">model17bBackreactedEtaAct</span></code>, <code class="docutils literal notranslate"><span class="pre">model17b_quadratic_custodial_scale_bound</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17b.2</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17b2-susy">(21)</a>–<a class="reference internal" href="#equation-eq-17b2-rg-dichotomy">(22)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bcustodialsuppression-model17b-susy-custodial-satisfies-gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">...two-loop-weak-qed-violates-gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">...two-loop-strong-rg-stable</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">model17b_susy_custodial_satisfies_gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">model17b_two_loop_weak_qed_violates_gw170817</span></code>, <code class="docutils literal notranslate"><span class="pre">model17b_two_loop_strong_rg_stable</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17bCustodialSuppression</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17b.3</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17b3-eigenspeeds">(23)</a>–<a class="reference internal" href="#equation-eq-17b3-parity-ppn">(25)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravity-model17bsuperfluidcustodial-general-two-component-splitting-ge-both</span></code>, <code class="docutils literal notranslate"><span class="pre">...parity-invariance-kills-linear-liv</span></code>, <code class="docutils literal notranslate"><span class="pre">...z2-superfluid-ppn-alpha12-bounds</span></code>, <code class="docutils literal notranslate"><span class="pre">...model17b-two-component-no-go-obstruction</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">general_two_component_splitting_ge_both</span></code>, <code class="docutils literal notranslate"><span class="pre">parity_invariance_kills_linear_liv</span></code>, <code class="docutils literal notranslate"><span class="pre">z2_superfluid_ppn_alpha12_bounds</span></code>, <code class="docutils literal notranslate"><span class="pre">model17b_two_component_no_go_obstruction</span></code> (<code class="docutils literal notranslate"><span class="pre">Model17bSuperfluidCustodial</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">17a.5</span></code> / <code class="docutils literal notranslate"><span class="pre">17b.4</span></code></strong></p></td>
+<td class="text-center"><p><a class="reference internal" href="#equation-eq-17a5-verdict">(18)</a>, <a class="reference internal" href="#equation-eq-17b4-verdict">(26)</a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">the:quantumgravitysufficiency-model17-promoted-scorecard-identities</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">model17_promoted_scorecard_identities</span></code> (<code class="docutils literal notranslate"><span class="pre">QuantumGravitySufficiency</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundaries-reproducible-verification">
+<span id="6-epistemic-boundaries--reproducible-verification"></span><h2>6. Epistemic Boundaries &amp; Reproducible Verification<a class="headerlink" href="#epistemic-boundaries-reproducible-verification" title="Link to this heading">¶</a></h2>
+<p>Per our project discipline (<code class="docutils literal notranslate"><span class="pre">Signals.Pending.qg_sufficiency_identities_do_not_close_pending_gates</span></code>), the formal argument above establishes <strong>internal mathematical consistency, sharp no-go obstructions, and conditional promotion governance</strong>, not physical validation. To reproduce all Lean 4 proofs, blueprint <code class="docutils literal notranslate"><span class="pre">.tex</span></code>/HTML extraction, and Sphinx documentation from the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Verify all Model 17a/17b Lean 4 modules</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals<span class="w"> </span>Signals.Pending
+
+<span class="c1"># 2. Extract LeanArchitect blueprint .tex artifacts (including all 7 Model 17a/17b modules)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>:blueprint
+
+<span class="c1"># 3. Build Sphinx HTML documentation with MathJax labeled equations</span>
+make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>html
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.html" title="Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, G-DDF-TEM, Turner Models 17a/17b, and Dissipative Systems" >previous</a></li>
+        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

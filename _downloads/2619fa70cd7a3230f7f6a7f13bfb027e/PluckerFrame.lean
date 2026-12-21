@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Data.Matrix.Basic
-import Signals.SatoGrassmannian.SchubertQFIM
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Data.Matrix.Basic
+public import Signals.SatoGrassmannian.SchubertQFIM
+
+@[expose] public section
 
 open scoped InnerProductSpace Matrix
 

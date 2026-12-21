@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Written Plan: FM Radio &amp; ATSC 1.0 Signal Lock, IQ Capture, and Optimization &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Written Plan: FM Radio &amp; ATSC 1.0 Signal Lock, IQ Capture, and Optimization</a><ul>
+<li><a class="reference internal" href="#root-cause-analysis">1. Root Cause Analysis</a></li>
+<li><a class="reference internal" href="#implementation-optimization-plan">2. Implementation &amp; Optimization Plan</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/signals-tvtuner-fm-atsc1-signal-lock-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Written Plan: FM Radio &amp; ATSC 1.0 Signal Lock, IQ Capture, and Optimization</a><ul>
+<li><a class="reference internal" href="#root-cause-analysis">1. Root Cause Analysis</a></li>
+<li><a class="reference internal" href="#implementation-optimization-plan">2. Implementation &amp; Optimization Plan</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/signals-tvtuner-fm-atsc1-signal-lock-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="signals-tvtuner-fm-atsc1-signal-lock-plan">
+<span id="written-plan-fm-radio-atsc-1-0-signal-lock-iq-capture-and-optimization"></span><span id="written-plan-fm-radio--atsc-10-signal-lock-iq-capture-and-optimization"></span><h1>Written Plan: FM Radio &amp; ATSC 1.0 Signal Lock, IQ Capture, and Optimization<a class="headerlink" href="#signals-tvtuner-fm-atsc1-signal-lock-plan" title="Link to this heading">¶</a></h1>
+<section id="root-cause-analysis">
+<span id="1-root-cause-analysis"></span><h2>1. Root Cause Analysis<a class="headerlink" href="#root-cause-analysis" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>FM Radio Signal Lock Missing:</strong> <code class="docutils literal notranslate"><span class="pre">demodulate_fm_quadrature</span></code> in <code class="docutils literal notranslate"><span class="pre">src/radio.rs</span></code> previously returned PCM without evaluating RF carrier envelope flatness or the <code class="docutils literal notranslate"><span class="pre">19</span> <span class="pre">kHz</span></code> stereo pilot tone, leaving <code class="docutils literal notranslate"><span class="pre">TunerTelemetry</span></code> without a <code class="docutils literal notranslate"><span class="pre">signal_lock</span></code> indicator.</p></li>
+<li><p><strong>ATSC 1.0 Signal &amp; Video Lock Missing:</strong> <code class="docutils literal notranslate"><span class="pre">step_frame()</span></code> in <code class="docutils literal notranslate"><span class="pre">src/tuner.rs</span></code> ran <code class="docutils literal notranslate"><span class="pre">run_gshp_osid_qci</span></code> and <code class="docutils literal notranslate"><span class="pre">AtscFecPipeline</span></code> without checking the ATSC A/53 <code class="docutils literal notranslate"><span class="pre">+309.44</span> <span class="pre">kHz</span></code> DC pilot tone or the <code class="docutils literal notranslate"><span class="pre">[+5,</span> <span class="pre">-5,</span> <span class="pre">-5,</span> <span class="pre">+5]</span></code> Data Segment Sync correlation, and had no <code class="docutils literal notranslate"><span class="pre">signal_lock</span></code> / <code class="docutils literal notranslate"><span class="pre">video_lock</span></code> telemetry fields.</p></li>
+<li><p><strong>No UI IQ Capture for Regression Testing:</strong> Users could stream WebUSB <code class="docutils literal notranslate"><span class="pre">.cu8</span></code> samples but had no one-click UI/API mechanism to save <code class="docutils literal notranslate"><span class="pre">.cu8</span></code> IQ fixtures for offline lock debugging and unit tests.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="implementation-optimization-plan">
+<span id="2-implementation--optimization-plan"></span><h2>2. Implementation &amp; Optimization Plan<a class="headerlink" href="#implementation-optimization-plan" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Telemetry &amp; UI Badges (<code class="docutils literal notranslate"><span class="pre">tuner.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">web/index.html</span></code>, <code class="docutils literal notranslate"><span class="pre">web/app.js</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">signal_lock:</span> <span class="pre">bool</span></code> and <code class="docutils literal notranslate"><span class="pre">video_lock:</span> <span class="pre">bool</span></code> to <code class="docutils literal notranslate"><span class="pre">TunerTelemetry</span></code>.</p></li>
+<li><p>Render <code class="docutils literal notranslate"><span class="pre">#badge-signal-lock</span></code> and <code class="docutils literal notranslate"><span class="pre">#badge-video-lock</span></code> status pills in the <code class="docutils literal notranslate"><span class="pre">wgpu</span> <span class="pre">Video</span> <span class="pre">Feed</span> <span class="pre">&amp;</span> <span class="pre">Telemetry</span></code> card.</p></li>
+</ul>
+</li>
+<li><p><strong>Optimized FM Signal Lock (<code class="docutils literal notranslate"><span class="pre">radio.rs</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Single-pass <span class="math notranslate nohighlight">\(O(N)\)</span> <code class="docutils literal notranslate"><span class="pre">detect_fm_signal_lock(iq,</span> <span class="pre">mpx,</span> <span class="pre">fs_hz)</span></code> computing constant-envelope amplitude variance (<span class="math notranslate nohighlight">\(\sigma_{|z|}/\mu_{|z|}\)</span>) and <code class="docutils literal notranslate"><span class="pre">19</span> <span class="pre">kHz</span></code> Goertzel pilot energy.</p></li>
+</ul>
+</li>
+<li><p><strong>Optimized ATSC 1.0 Pilot &amp; Segment-Sync Lock (<code class="docutils literal notranslate"><span class="pre">tuner.rs</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Single-pass <span class="math notranslate nohighlight">\(O(N)\)</span> <code class="docutils literal notranslate"><span class="pre">detect_atsc1_signal_lock(rx_lifted)</span></code> combining <code class="docutils literal notranslate"><span class="pre">Q4</span></code> residual contraction, G-SHP-OSID SER threshold, and segment-sync energy to drive <code class="docutils literal notranslate"><span class="pre">signal_lock</span></code> and <code class="docutils literal notranslate"><span class="pre">video_lock</span></code> (<code class="docutils literal notranslate"><span class="pre">signal_lock</span> <span class="pre">&amp;&amp;</span> <span class="pre">ts_packets_emitted</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>UI IQ Fixture Capture (<code class="docutils literal notranslate"><span class="pre">tauri_cmds.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">web/index.html</span></code>, <code class="docutils literal notranslate"><span class="pre">web/app.js</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/capture</span></code> (<code class="docutils literal notranslate"><span class="pre">cmd_capture_iq_fixture</span></code>) writing <code class="docutils literal notranslate"><span class="pre">.tmp/capture_&lt;freq&gt;_&lt;mode&gt;.cu8</span></code> + JSON summary and expose <strong>Capture IQ Fixture</strong> in the UI.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

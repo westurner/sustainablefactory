@@ -6,6 +6,7 @@ use std::fmt;
 
 pub mod antimatter_gravity;
 pub mod arc_dsl;
+pub mod atsc;
 pub mod bio;
 pub mod cannon_mask_cad;
 pub mod carbon_qc_tc;
@@ -18,6 +19,7 @@ pub mod fusion_reactor_3d;
 pub mod layer_groups;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
+pub mod mlgru_arch;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod multipartite_entanglement;
@@ -1789,6 +1791,219 @@ fn py_audit_qci_one_shot_sysid_sato_pdes<'py>(py: Python<'py>) -> PyResult<Bound
     d.set_item("qfim_six_channel_total", s.qfim_six_channel_total)?;
     d.set_item("qcrb_forward_only_1shot", s.qcrb_forward_only_1shot)?;
     d.set_item("qcrb_six_channel_1shot", s.qcrb_six_channel_1shot)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_mlgru_qci_ncm_benchmarks<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = quantum_causal_inference::audit_mlgru_qci_ncm_literature_benchmarks();
+    let d = PyDict::new(py);
+    d.set_item("ternary_bits_per_weight", a.ternary_bits_per_weight)?;
+    d.set_item(
+        "gpu_1_3b_train_mem_reduction_frac",
+        a.gpu_1_3b_train_mem_reduction_frac,
+    )?;
+    d.set_item("bitblas_13b_inf_mem_ratio", a.bitblas_13b_inf_mem_ratio)?;
+    d.set_item("bitblas_13b_latency_speedup", a.bitblas_13b_latency_speedup)?;
+    d.set_item(
+        "loihi2_1chip_vs_qwen2_throughput_ratio",
+        a.loihi2_1chip_vs_qwen2_throughput_ratio,
+    )?;
+    d.set_item(
+        "loihi2_1chip_vs_qwen2_energy_ratio",
+        a.loihi2_1chip_vs_qwen2_energy_ratio,
+    )?;
+    d.set_item(
+        "loihi2_multichip_vs_1chip_throughput_ratio",
+        a.loihi2_multichip_vs_1chip_throughput_ratio,
+    )?;
+    d.set_item(
+        "nature_headline_throughput_ratio",
+        a.nature_headline_throughput_ratio,
+    )?;
+    d.set_item("nature_headline_energy_ratio", a.nature_headline_energy_ratio)?;
+    d.set_item("dlm_128_full_attn_ops", a.dlm_128_full_attn_ops)?;
+    d.set_item("mlgru_ncm_4level_ternary_ops", a.mlgru_ncm_4level_ternary_ops)?;
+    d.set_item(
+        "mlgru_ncm_4level_active_ops_at_35pct_sparsity",
+        a.mlgru_ncm_4level_active_ops_at_35pct_sparsity,
+    )?;
+    d.set_item("mlgru_ncm_vs_dlm_op_ratio", a.mlgru_ncm_vs_dlm_op_ratio)?;
+    d.set_item(
+        "mlgru_ncm_vs_dlm_active_op_ratio",
+        a.mlgru_ncm_vs_dlm_active_op_ratio,
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mlgru_full_cell_step<'py>(
+    py: Python<'py>,
+    x: Vec<f64>,
+    w_f: Vec<i8>,
+    b_f: f64,
+    w_c: Vec<i8>,
+    b_c: f64,
+    w_g: Vec<i8>,
+    b_g: f64,
+    w_o: i8,
+    b_o: f64,
+    h_prev: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (f_t, c_t, h_t, o_t) = quantum_causal_inference::mlgru_full_cell_step(
+        &x, &w_f, b_f, &w_c, b_c, &w_g, b_g, w_o, b_o, h_prev,
+    );
+    let d = PyDict::new(py);
+    d.set_item("f_t", f_t)?;
+    d.set_item("c_t", c_t)?;
+    d.set_item("h_t", h_t)?;
+    d.set_item("o_t", o_t)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mlgru_qci_ncm_graphrag_and_kgc<'py>(
+    py: Python<'py>,
+    s_taut: f64,
+    f_t: f64,
+    h_prev: f64,
+    c_do: f64,
+    gamma_coh: f64,
+    x1: f64,
+    x2: f64,
+    k: f64,
+    frob_overlap_sq: f64,
+    u_h: (f64, f64),
+    cos_r: f64,
+    sin_r: f64,
+    u_t: (f64, f64),
+    sigma2: f64,
+    w_a_re: f64,
+    w_a_im: f64,
+    w_b_re: f64,
+    w_b_im: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let graphrag_score = quantum_causal_inference::mlgru_qci_graphrag_score(
+        s_taut, f_t, h_prev, c_do, gamma_coh, x1, x2,
+    );
+    let kgc_base = quantum_causal_inference::tautological_bundle_kgc_score(
+        k,
+        frob_overlap_sq,
+        [u_h.0, u_h.1],
+        cos_r,
+        sin_r,
+        [u_t.0, u_t.1],
+        sigma2,
+        f_t,
+        h_prev,
+        c_do,
+    );
+    let kgc_coherent = quantum_causal_inference::mlgru_qci_ncm_coherent_kgc_score(
+        kgc_base, w_a_re, w_a_im, w_b_re, w_b_im,
+    );
+    let d = PyDict::new(py);
+    d.set_item("graphrag_score", graphrag_score)?;
+    d.set_item("kgc_base", kgc_base)?;
+    d.set_item("kgc_coherent", kgc_coherent)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mlgru_rmsnorm_and_parallel_scan<'py>(
+    py: Python<'py>,
+    x: Vec<f64>,
+    f_seq: Vec<f64>,
+    c_seq: Vec<f64>,
+    h_0: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let x_q = quantum_causal_inference::mlgru_rmsnorm_bitlinear_quantize(&x, 1e-6);
+    let scan_h = quantum_causal_inference::mlgru_parallel_scan(&f_seq, &c_seq, h_0);
+    let mut seq_h = Vec::with_capacity(scan_h.len());
+    let mut h_cur = h_0;
+    for (&f_t, &c_t) in f_seq.iter().zip(c_seq.iter()) {
+        h_cur = quantum_causal_inference::mlgru_state_step(f_t, h_cur, c_t);
+        seq_h.push(h_cur);
+    }
+    let max_scan_seq_err = scan_h
+        .iter()
+        .zip(seq_h.iter())
+        .map(|(a, b)| (a - b).abs())
+        .fold(0.0_f64, f64::max);
+    let d = PyDict::new(py);
+    d.set_item("x_quantized", x_q)?;
+    d.set_item("scan_h", scan_h)?;
+    d.set_item("max_scan_seq_err", max_scan_seq_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mlgru_quantize_and_benchmark_alternatives<'py>(
+    py: Python<'py>,
+    w: Vec<f64>,
+    l_seq: usize,
+    k_levels: usize,
+    d_model: usize,
+    t_dlm_steps: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (s_w, w_q, sparsity, rel_err) =
+        quantum_causal_inference::mlgru_bitlinear_weight_quantize(&w);
+    let b = quantum_causal_inference::benchmark_mlgru_qci_ncm_vs_alternatives(
+        l_seq,
+        k_levels,
+        d_model,
+        t_dlm_steps,
+    );
+    let d = PyDict::new(py);
+    d.set_item("s_w", s_w)?;
+    d.set_item("w_q", w_q)?;
+    d.set_item("sparsity", sparsity)?;
+    d.set_item("rel_l2_err", rel_err)?;
+    d.set_item("ar_nfe", b.ar_nfe)?;
+    d.set_item("dlm_nfe", b.dlm_nfe)?;
+    d.set_item("ncm_nfe", b.ncm_nfe)?;
+    d.set_item("mlgru_nfe", b.mlgru_nfe)?;
+    d.set_item("mlgru_qci_ncm_nfe", b.mlgru_qci_ncm_nfe)?;
+    d.set_item("ar_attn_fp_ops", b.ar_attn_fp_ops)?;
+    d.set_item("dlm_attn_fp_ops", b.dlm_attn_fp_ops)?;
+    d.set_item("ncm_attn_fp_ops", b.ncm_attn_fp_ops)?;
+    d.set_item("mlgru_ternary_ops", b.mlgru_ternary_ops)?;
+    d.set_item("mlgru_qci_ncm_ternary_ops", b.mlgru_qci_ncm_ternary_ops)?;
+    d.set_item("mlgru_qci_ncm_vs_dlm_op_ratio", b.mlgru_qci_ncm_vs_dlm_op_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_benchmark_mlgru_qci_ncm_arch<'py>(
+    py: Python<'py>,
+    d_model: usize,
+    iters: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = mlgru_arch::run_mlgru_qci_ncm_arch_benchmark(d_model, iters);
+    let d = PyDict::new(py);
+    d.set_item("arch_name", r.arch_name)?;
+    d.set_item("d_model", r.d_model)?;
+    d.set_item("iters", r.iters)?;
+    d.set_item("dense_fp64_matmul_us", r.dense_fp64_matmul_us)?;
+    d.set_item("scalar_ternary_us", r.scalar_ternary_us)?;
+    d.set_item("arch_simd_ternary_us", r.arch_simd_ternary_us)?;
+    d.set_item("arch_simd_vs_dense_speedup", r.arch_simd_vs_dense_speedup)?;
+    d.set_item("arch_simd_vs_scalar_speedup", r.arch_simd_vs_scalar_speedup)?;
+    d.set_item("qci_ncm_mlgru_4level_us", r.qci_ncm_mlgru_4level_us)?;
+    d.set_item("ncm_quadratic_attn_4level_us", r.ncm_quadratic_attn_4level_us)?;
+    d.set_item(
+        "qci_ncm_mlgru_vs_ncm_attn_speedup",
+        r.qci_ncm_mlgru_vs_ncm_attn_speedup,
+    )?;
+    d.set_item("max_arch_vs_scalar_err", r.max_arch_vs_scalar_err)?;
+    d.set_item("vrc_destructive_residual", r.vrc_destructive_residual)?;
     Ok(d)
 }
 
@@ -4008,6 +4223,228 @@ fn py_audit_frc_kp2_soliton_fusion<'py>(py: Python<'py>) -> PyResult<Bound<'py, 
 }
 
 #[cfg(feature = "python")]
+#[pyclass(name = "AtscFecPipeline")]
+pub struct PyAtscFecPipeline {
+    inner: atsc::fec::AtscFecPipeline,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscFecPipeline {
+    #[new]
+    fn new() -> Self {
+        Self {
+            inner: atsc::fec::AtscFecPipeline::new(),
+        }
+    }
+
+    fn on_field_sync(&mut self) {
+        self.inner.on_field_sync();
+    }
+
+    fn process_segment(&mut self, wgsl_dibits: Vec<u32>) -> PyResult<(Vec<u8>, Option<usize>)> {
+        let arr: [u32; 828] = wgsl_dibits
+            .try_into()
+            .map_err(|_| PyValueError::new_err("wgsl_dibits must have length 828"))?;
+        let mut ts_out = Vec::with_capacity(188);
+        let rs_res = self
+            .inner
+            .process_segment(&arr, &mut ts_out)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok((ts_out, rs_res.ok()))
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n_syms=50000, alias_amp=0.35, noise_std=0.20))]
+fn py_bench_atsc_gshp_vs_lms(
+    n_syms: usize,
+    alias_amp: f32,
+    noise_std: f32,
+) -> (f64, f64, f64, f64) {
+    let (tx, rx) = atsc::bench::synth_atsc_channel(n_syms, alias_amp, noise_std);
+    let (ser_lms, ms_lms) = atsc::bench::run_lms_dfe(&rx, &tx, 1e-4);
+    let (ser_gshp, ms_gshp) = atsc::bench::run_gshp_osid_qci(&rx, &tx, 0.02);
+    (ser_lms, ms_lms, ser_gshp, ms_gshp)
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscTransmitterNode")]
+#[derive(Clone)]
+pub struct PyAtscTransmitterNode {
+    #[pyo3(get, set)]
+    pub pos_m: [f64; 3],
+    #[pyo3(get, set)]
+    pub carrier_hz: f64,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscTransmitterNode {
+    #[new]
+    fn new(pos_m: [f64; 3], carrier_hz: f64) -> Self {
+        Self { pos_m, carrier_hz }
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscBistaticObservation")]
+#[derive(Clone)]
+pub struct PyAtscBistaticObservation {
+    #[pyo3(get, set)]
+    pub tx_idx: usize,
+    #[pyo3(get, set)]
+    pub tau_s: f64,
+    #[pyo3(get, set)]
+    pub nu_hz: f64,
+    #[pyo3(get, set)]
+    pub sigma_tau: f64,
+    #[pyo3(get, set)]
+    pub sigma_nu: f64,
+    #[pyo3(get, set)]
+    pub aoa_rad: Option<f64>,
+}
+
+#[cfg(feature = "python")]
+#[pymethods]
+impl PyAtscBistaticObservation {
+    #[new]
+    #[pyo3(signature = (tx_idx, tau_s, nu_hz, sigma_tau=5e-8, sigma_nu=0.5, aoa_rad=None))]
+    fn new(
+        tx_idx: usize,
+        tau_s: f64,
+        nu_hz: f64,
+        sigma_tau: f64,
+        sigma_nu: f64,
+        aoa_rad: Option<f64>,
+    ) -> Self {
+        Self {
+            tx_idx,
+            tau_s,
+            nu_hz,
+            sigma_tau,
+            sigma_nu,
+            aoa_rad,
+        }
+    }
+}
+
+#[cfg(feature = "python")]
+#[pyclass(name = "AtscOcclusionState")]
+pub struct PyAtscOcclusionState {
+    #[pyo3(get)]
+    pub pos_m: [f64; 3],
+    #[pyo3(get)]
+    pub vel_mps: [f64; 3],
+    #[pyo3(get)]
+    pub residual_norm: f64,
+    #[pyo3(get)]
+    pub iterations: usize,
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (rx_pos_m, transmitters, obs, init_pos_m=[0.0, 0.0, 100.0], init_vel_mps=[0.0, 0.0, 0.0], max_iters=25))]
+fn py_solve_atsc_occlusion_3d(
+    rx_pos_m: [f64; 3],
+    transmitters: Vec<PyAtscTransmitterNode>,
+    obs: Vec<PyAtscBistaticObservation>,
+    init_pos_m: [f64; 3],
+    init_vel_mps: [f64; 3],
+    max_iters: usize,
+) -> PyResult<Option<PyAtscOcclusionState>> {
+    let txs: Vec<atsc::occlusion_solver::TransmitterNode> = transmitters
+        .into_iter()
+        .map(|t| atsc::occlusion_solver::TransmitterNode {
+            pos_m: t.pos_m,
+            carrier_hz: t.carrier_hz,
+        })
+        .collect();
+    let observations: Vec<atsc::occlusion_solver::BistaticObservation> = obs
+        .into_iter()
+        .map(|o| atsc::occlusion_solver::BistaticObservation {
+            tx_idx: o.tx_idx,
+            tau_s: o.tau_s,
+            nu_hz: o.nu_hz,
+            sigma_tau: o.sigma_tau,
+            sigma_nu: o.sigma_nu,
+            aoa_rad: o.aoa_rad,
+        })
+        .collect();
+    Ok(atsc::occlusion_solver::solve_occlusion_3d(
+        rx_pos_m,
+        &txs,
+        &observations,
+        init_pos_m,
+        init_vel_mps,
+        max_iters,
+    )
+    .map(|s| PyAtscOcclusionState {
+        pos_m: s.pos_m,
+        vel_mps: s.vel_mps,
+        residual_norm: s.residual_norm,
+        iterations: s.iterations,
+    }))
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_project_q4(coords: [[f64; 2]; 6]) -> ([[f64; 2]; 6], f64, f64) {
+    let p = atsc::bench::Plucker6 {
+        p12: coords[0],
+        p13: coords[1],
+        p14: coords[2],
+        p23: coords[3],
+        p24: coords[4],
+        p34: coords[5],
+    };
+    let rb = atsc::bench::klein_quadric_residual(p);
+    let r_before = (rb[0] * rb[0] + rb[1] * rb[1]).sqrt();
+    let q = atsc::bench::project_q4(p);
+    let ra = atsc::bench::klein_quadric_residual(q);
+    let r_after = (ra[0] * ra[0] + ra[1] * ra[1]).sqrt();
+    (
+        [q.p12, q.p13, q.p14, q.p23, q.p24, q.p34],
+        r_before,
+        r_after,
+    )
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_qci_causal_asymmetry(
+    z_plus: Vec<[f64; 2]>,
+    z_minus: Vec<[f64; 2]>,
+    lag: usize,
+) -> f64 {
+    atsc::bench::qci_causal_asymmetry(&z_plus, &z_minus, lag)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_alias_fold_2x(spectrum: Vec<[f32; 2]>) -> Vec<[f32; 2]> {
+    atsc::single_stick::alias_fold_2x(&spectrum)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_atsc_single_stick_decode_cu8(raw_cu8: Vec<u8>) -> (Vec<u8>, f64, f64, f64, usize) {
+    let iq = atsc::single_stick::decode_cu8_iq(&raw_cu8);
+    let mut dec = atsc::single_stick::SingleStickAliasedDecoder::default();
+    dec.on_field_sync();
+    let mut ts_out = Vec::with_capacity(188);
+    let res = dec.decode_segment(&iq, &mut ts_out);
+    (
+        ts_out,
+        res.q4_residual_before,
+        res.q4_residual_after,
+        res.qci_asymmetry,
+        res.erasures_flagged,
+    )
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -4162,6 +4599,15 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_audit_qci_one_shot_sysid_sato_pdes,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_audit_mlgru_qci_ncm_benchmarks, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_full_cell_step, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_qci_ncm_graphrag_and_kgc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_rmsnorm_and_parallel_scan, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_mlgru_quantize_and_benchmark_alternatives,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_benchmark_mlgru_qci_ncm_arch, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
@@ -4317,6 +4763,16 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_benchmark_dissipative_symplectic_systems,
         m
     )?)?;
+    m.add_class::<PyAtscFecPipeline>()?;
+    m.add_class::<PyAtscTransmitterNode>()?;
+    m.add_class::<PyAtscBistaticObservation>()?;
+    m.add_class::<PyAtscOcclusionState>()?;
+    m.add_function(wrap_pyfunction!(py_bench_atsc_gshp_vs_lms, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_atsc_occlusion_3d, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_project_q4, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_qci_causal_asymmetry, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_alias_fold_2x, m)?)?;
+    m.add_function(wrap_pyfunction!(py_atsc_single_stick_decode_cu8, m)?)?;
     Ok(())
 }
 

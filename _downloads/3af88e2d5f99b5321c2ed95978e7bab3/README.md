@@ -4,6 +4,9 @@ Modeling sustainable processes, products, and mechanics
 with Lean, Rust, Python, Typescript, WASM,
 MyST Markdown, LaTex for math and physics, and Linked Data.
 
+- Web: https://westurner.github.io/sustainablefactory/
+- Src: https://github.com/westurner/sustainablefactory
+
 ## Research and Evidence Workflow
 
 Chat-derived physics and engineering work follows an explicit evidence

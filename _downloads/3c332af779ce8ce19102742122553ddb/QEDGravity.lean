@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.Geometry
-import Signals.Huygens
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.Geometry
+public import Signals.Huygens
+
+@[expose] public section
 
 namespace Signals.QEDGravity
 

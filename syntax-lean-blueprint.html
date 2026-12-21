@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lean Blueprint &amp; LeanArchitect Docstring Syntax Reference &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals" href="howto-blueprint-annotations.html" />
+    <link rel="prev" title="Wiki" href="wiki.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference</a><ul>
+<li><a class="reference internal" href="#architecture-four-documentation-channels-in-a-lean-4-file">1. Architecture: Four Documentation Channels in a Lean 4 File</a></li>
+<li><a class="reference internal" href="#exact-blueprint-attribute-grammar">2. Exact <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Attribute Grammar</a><ul>
+<li><a class="reference internal" href="#option-reference">Option Reference</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#inline-proof-docstrings-tacticdoccomment">3. Inline Proof Docstrings (<code class="docutils literal notranslate"><span class="pre">tacticDocComment</span></code>)</a><ul>
+<li><a class="reference internal" href="#rules-and-edge-cases-for-inline-proof-docstrings">Rules and Edge Cases for Inline Proof Docstrings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-narrative-comments-blueprint-comment">4. Module Narrative Comments (<code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code>)</a></li>
+<li><a class="reference internal" href="#dependency-inference-blueprint-using-and-sorry-using">5. Dependency Inference, <code class="docutils literal notranslate"><span class="pre">blueprint_using</span></code>, and <code class="docutils literal notranslate"><span class="pre">sorry_using</span></code></a><ul>
+<li><a class="reference internal" href="#automatic-inference-architect-collectused-lean">Automatic Inference (<code class="docutils literal notranslate"><span class="pre">Architect/CollectUsed.lean</span></code>)</a></li>
+<li><a class="reference internal" href="#manual-dependency-overrides">Manual Dependency Overrides</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#multi-declaration-nodes-upstreamed-mathlib-results">6. Multi-Declaration Nodes &amp; Upstreamed Mathlib Results</a><ul>
+<li><a class="reference internal" href="#merging-multiple-lean-declarations-into-one-blueprint-node">Merging Multiple Lean Declarations into One Blueprint Node</a></li>
+<li><a class="reference internal" href="#tagging-imported-or-upstreamed-constants">Tagging Imported or Upstreamed Constants</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#interactive-inspection-commands">7. Interactive Inspection Commands</a></li>
+<li><a class="reference internal" href="#lean-4-latex-authoring-rules-checklist">8. Lean 4 &amp; LaTeX Authoring Rules (Checklist)</a></li>
+<li><a class="reference internal" href="#cross-referencing-blueprint-nodes-from-myst-markdown-papers">9. Cross-Referencing Blueprint Nodes from MyST Markdown Papers</a></li>
+<li><a class="reference internal" href="#build-verification-commands-src-signals">10. Build &amp; Verification Commands (<code class="docutils literal notranslate"><span class="pre">src/signals/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="wiki.html" title="Wiki" accesskey="P">previous </a></li>
+              <li><a href="howto-blueprint-annotations.html" title="How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/syntax-lean-blueprint.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference</a><ul>
+<li><a class="reference internal" href="#architecture-four-documentation-channels-in-a-lean-4-file">1. Architecture: Four Documentation Channels in a Lean 4 File</a></li>
+<li><a class="reference internal" href="#exact-blueprint-attribute-grammar">2. Exact <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Attribute Grammar</a><ul>
+<li><a class="reference internal" href="#option-reference">Option Reference</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#inline-proof-docstrings-tacticdoccomment">3. Inline Proof Docstrings (<code class="docutils literal notranslate"><span class="pre">tacticDocComment</span></code>)</a><ul>
+<li><a class="reference internal" href="#rules-and-edge-cases-for-inline-proof-docstrings">Rules and Edge Cases for Inline Proof Docstrings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-narrative-comments-blueprint-comment">4. Module Narrative Comments (<code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code>)</a></li>
+<li><a class="reference internal" href="#dependency-inference-blueprint-using-and-sorry-using">5. Dependency Inference, <code class="docutils literal notranslate"><span class="pre">blueprint_using</span></code>, and <code class="docutils literal notranslate"><span class="pre">sorry_using</span></code></a><ul>
+<li><a class="reference internal" href="#automatic-inference-architect-collectused-lean">Automatic Inference (<code class="docutils literal notranslate"><span class="pre">Architect/CollectUsed.lean</span></code>)</a></li>
+<li><a class="reference internal" href="#manual-dependency-overrides">Manual Dependency Overrides</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#multi-declaration-nodes-upstreamed-mathlib-results">6. Multi-Declaration Nodes &amp; Upstreamed Mathlib Results</a><ul>
+<li><a class="reference internal" href="#merging-multiple-lean-declarations-into-one-blueprint-node">Merging Multiple Lean Declarations into One Blueprint Node</a></li>
+<li><a class="reference internal" href="#tagging-imported-or-upstreamed-constants">Tagging Imported or Upstreamed Constants</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#interactive-inspection-commands">7. Interactive Inspection Commands</a></li>
+<li><a class="reference internal" href="#lean-4-latex-authoring-rules-checklist">8. Lean 4 &amp; LaTeX Authoring Rules (Checklist)</a></li>
+<li><a class="reference internal" href="#cross-referencing-blueprint-nodes-from-myst-markdown-papers">9. Cross-Referencing Blueprint Nodes from MyST Markdown Papers</a></li>
+<li><a class="reference internal" href="#build-verification-commands-src-signals">10. Build &amp; Verification Commands (<code class="docutils literal notranslate"><span class="pre">src/signals/</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="wiki.html"
+                          title="previous chapter">Wiki</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="howto-blueprint-annotations.html"
+                          title="next chapter">How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/syntax-lean-blueprint.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="syntax-lean-blueprint">
+<span id="lean-blueprint-leanarchitect-docstring-syntax-reference"></span><span id="lean-blueprint--leanarchitect-docstring-syntax-reference"></span><h1>Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference<a class="headerlink" href="#syntax-lean-blueprint" title="Link to this heading">¶</a></h1>
+<p>This wiki page documents the exact Lean 4 syntax implemented by <a class="reference external" href="https://github.com/hanwenzhu/LeanArchitect"><code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code></a> (<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">Architect</span></code>) as installed in <code class="docutils literal notranslate"><span class="pre">src/signals/.lake/packages/LeanArchitect/Architect/</span></code> and consumed by <code class="docutils literal notranslate"><span class="pre">leanblueprint</span></code> (<code class="docutils literal notranslate"><span class="pre">plastex</span></code>) and <code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">:blueprint</span></code> in <code class="docutils literal notranslate"><span class="pre">src/signals/</span></code>.</p>
+<p>For high-level curation policy (when to annotate vs. skip, and how to separate <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> API docstrings from <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> statements), see the companion guide <a class="reference internal" href="howto-blueprint-annotations.html"><span class="std std-doc">How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code></span></a>.</p>
+<hr class="docutils" />
+<section id="architecture-four-documentation-channels-in-a-lean-4-file">
+<span id="1-architecture-four-documentation-channels-in-a-lean-4-file"></span><h2>1. Architecture: Four Documentation Channels in a Lean 4 File<a class="headerlink" href="#architecture-four-documentation-channels-in-a-lean-4-file" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> distinguishes four distinct documentation channels inside a <code class="docutils literal notranslate"><span class="pre">.lean</span></code> module:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Channel</p></th>
+<th class="head text-left"><p>Lean 4 Syntax</p></th>
+<th class="head text-left"><p>Stored In</p></th>
+<th class="head text-left"><p>Rendered By</p></th>
+<th class="head text-left"><p>Markup Dialect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>1. API Docstring</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> directly above <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code></p></td>
+<td class="text-left"><p>Lean <code class="docutils literal notranslate"><span class="pre">docStringExt</span></code></p></td>
+<td class="text-left"><p>IDE hover, <code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code> (<code class="docutils literal notranslate"><span class="pre">signals-api</span></code>)</p></td>
+<td class="text-left"><p>Markdown + <code class="docutils literal notranslate"><span class="pre">$...$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2. Blueprint Node Attribute</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">&quot;label&quot;</span> <span class="pre">(title</span> <span class="pre">:=</span> <span class="pre">...)</span> <span class="pre">(statement</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span> <span class="pre">...]</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Architect.blueprintExt</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">:blueprint</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">.tex</span></code> / <code class="docutils literal notranslate"><span class="pre">plastex</span></code> HTML &amp; PDF / <code class="docutils literal notranslate"><span class="pre">:blueprintJson</span></code></p></td>
+<td class="text-left"><p><strong>LaTeX</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3. Inline Proof Docstring</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> immediately before a tactic inside <code class="docutils literal notranslate"><span class="pre">by</span> <span class="pre">...</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Architect.proofDocStringExt</span></code></p></td>
+<td class="text-left"><p>Default <code class="docutils literal notranslate"><span class="pre">\begin{proof}...\end{proof}</span></code> body when <code class="docutils literal notranslate"><span class="pre">(proof</span> <span class="pre">:=</span> <span class="pre">...)</span></code> is omitted</p></td>
+<td class="text-left"><p><strong>LaTeX</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>4. Module Narrative Comment</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">blueprint_comment</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> (top-level command)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Architect.moduleBlueprintDocExt</span></code></p></td>
+<td class="text-left"><p>Emitted verbatim in declaration-range order by <code class="docutils literal notranslate"><span class="pre">\inputleanmodule{Module}</span></code></p></td>
+<td class="text-left"><p><strong>LaTeX</strong></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Important:</strong> Standard Lean API docstrings (<code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> above a declaration) do <strong>not</strong> populate the blueprint statement. Blueprint statements, titles, and proof text come exclusively from <code class="docutils literal notranslate"><span class="pre">(statement</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code>, <code class="docutils literal notranslate"><span class="pre">(title</span> <span class="pre">:=</span> <span class="pre">...)</span></code>, <code class="docutils literal notranslate"><span class="pre">(proof</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code>, inline tactic proof docstrings, and <code class="docutils literal notranslate"><span class="pre">blueprint_comment</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code>.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="exact-blueprint-attribute-grammar">
+<span id="2-exact-blueprint-attribute-grammar"></span><h2>2. Exact <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Attribute Grammar<a class="headerlink" href="#exact-blueprint-attribute-grammar" title="Link to this heading">¶</a></h2>
+<p>From <code class="docutils literal notranslate"><span class="pre">Architect/Attribute.lean</span></code>, the complete grammar of the <code class="docutils literal notranslate"><span class="pre">blueprint</span></code> attribute is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>blueprint_attr    ::= "blueprint" "?"? (str)? (blueprint_option)*
+blueprint_option  ::= "(" (
+      "statement"   " := " plainDocComment
+    | "hasProof"    " := " ("true" | "false")
+    | "proof"       " := " plainDocComment
+    | "uses"        " := " blueprint_uses
+    | "proofUses"   " := " blueprint_uses
+    | "title"       " := " (plainDocComment | str)
+    | "notReady"    " := " ("true" | "false")
+    | "discussion"  " := " num
+    | "latexEnv"    " := " str
+    | "latexLabel"  " := " str
+  ) ")"
+blueprint_uses    ::= "[" ( "-"? (ident | str) ),* "]"
+</pre></div>
+</div>
+<section id="option-reference">
+<h3>Option Reference<a class="headerlink" href="#option-reference" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Option</p></th>
+<th class="head text-left"><p>Type / Syntax</p></th>
+<th class="head text-left"><p>Default</p></th>
+<th class="head text-left"><p>Semantics &amp; Emitted LaTeX</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Positional <code class="docutils literal notranslate"><span class="pre">&quot;label&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">(latexLabel</span> <span class="pre">:=</span> <span class="pre">&quot;...&quot;)</span></code></p></td>
+<td class="text-left"><p>String literal</p></td>
+<td class="text-left"><p>Lean declaration name (<code class="docutils literal notranslate"><span class="pre">Name.toString</span></code>)</p></td>
+<td class="text-left"><p>Sets <code class="docutils literal notranslate"><span class="pre">\label{...}</span></code> and artifact filename <code class="docutils literal notranslate"><span class="pre">&lt;label&gt;.tex</span></code>. Multiple declarations sharing the same label are merged into one node with <code class="docutils literal notranslate"><span class="pre">\lean{decl1,decl2}</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(title</span> <span class="pre">:=</span> <span class="pre">&quot;...&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">(title</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code></p></td>
+<td class="text-left"><p>String literal or <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td class="text-left"><p>Optional theorem/definition title: <code class="docutils literal notranslate"><span class="pre">\begin{&lt;env&gt;}[&lt;title&gt;]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(statement</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plainDocComment</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td class="text-left"><p>Body of the statement environment (<code class="docutils literal notranslate"><span class="pre">\begin{theorem}...\end{theorem}</span></code> or <code class="docutils literal notranslate"><span class="pre">\begin{definition}...\end{definition}</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(hasProof</span> <span class="pre">:=</span> <span class="pre">true</span> <span class="pre">|</span> <span class="pre">false)</span></code></p></td>
+<td class="text-left"><p>Boolean</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">proof.isSome</span> <span class="pre">||</span> <span class="pre">wasOriginallyTheorem</span></code></p></td>
+<td class="text-left"><p>Controls whether a separate <code class="docutils literal notranslate"><span class="pre">\begin{proof}...\end{proof}</span></code> block is emitted. Theorems default to <code class="docutils literal notranslate"><span class="pre">true</span></code>; <code class="docutils literal notranslate"><span class="pre">def</span></code>/<code class="docutils literal notranslate"><span class="pre">structure</span></code>/<code class="docutils literal notranslate"><span class="pre">inductive</span></code> default to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(proof</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plainDocComment</span></code></p></td>
+<td class="text-left"><p>Concatenated inline proof docstrings</p></td>
+<td class="text-left"><p>Explicit LaTeX proof body. Overrides any inline tactic proof docstrings on that declaration.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(uses</span> <span class="pre">:=</span> <span class="pre">[...])</span></code></p></td>
+<td class="text-left"><p>List of <code class="docutils literal notranslate"><span class="pre">ident</span></code>, <code class="docutils literal notranslate"><span class="pre">-ident</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;label&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">-&quot;label&quot;</span></code></p></td>
+<td class="text-left"><p>Inferred from declaration type</p></td>
+<td class="text-left"><p>Adds or subtracts (<code class="docutils literal notranslate"><span class="pre">-</span></code>) statement-level <code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> dependencies.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(proofUses</span> <span class="pre">:=</span> <span class="pre">[...])</span></code></p></td>
+<td class="text-left"><p>List of <code class="docutils literal notranslate"><span class="pre">ident</span></code>, <code class="docutils literal notranslate"><span class="pre">-ident</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;label&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">-&quot;label&quot;</span></code></p></td>
+<td class="text-left"><p>Inferred from declaration value</p></td>
+<td class="text-left"><p>Adds or subtracts (<code class="docutils literal notranslate"><span class="pre">-</span></code>) proof-level <code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> dependencies.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(latexEnv</span> <span class="pre">:=</span> <span class="pre">&quot;...&quot;)</span></code></p></td>
+<td class="text-left"><p>String literal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&quot;theorem&quot;</span></code> if <code class="docutils literal notranslate"><span class="pre">hasProof</span></code>, else <code class="docutils literal notranslate"><span class="pre">&quot;definition&quot;</span></code></p></td>
+<td class="text-left"><p>LaTeX environment name (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;lemma&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;proposition&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;corollary&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;remark&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;definition&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;theorem&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(notReady</span> <span class="pre">:=</span> <span class="pre">true</span> <span class="pre">|</span> <span class="pre">false)</span></code></p></td>
+<td class="text-left"><p>Boolean</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td class="text-left"><p>Emits <code class="docutils literal notranslate"><span class="pre">\notready</span></code> into the node, marking it as not ready for formalization in the dependency graph.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">(discussion</span> <span class="pre">:=</span> <span class="pre">123)</span></code></p></td>
+<td class="text-left"><p>Natural number</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td class="text-left"><p>Emits <code class="docutils literal notranslate"><span class="pre">\discussion{123}</span></code> linking to a GitHub issue number.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&#64;[blueprint?</span> <span class="pre">...]</span></code></p></td>
+<td class="text-left"><p>Attribute macro</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">trace</span> <span class="pre">:=</span> <span class="pre">false</span></code></p></td>
+<td class="text-left"><p>Enables <code class="docutils literal notranslate"><span class="pre">trace.blueprint</span></code> debug logging showing the elaborated <code class="docutils literal notranslate"><span class="pre">Architect.Node</span></code> structure in Lean’s infoview.</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Global-only constraint:</strong> <code class="docutils literal notranslate"><span class="pre">blueprint</span></code> must be a global attribute (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>, never <code class="docutils literal notranslate"><span class="pre">&#64;[local</span> <span class="pre">blueprint</span> <span class="pre">...]</span></code>), and runs at <code class="docutils literal notranslate"><span class="pre">.afterCompilation</span></code>.</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="inline-proof-docstrings-tacticdoccomment">
+<span id="3-inline-proof-docstrings-tacticdoccomment"></span><h2>3. Inline Proof Docstrings (<code class="docutils literal notranslate"><span class="pre">tacticDocComment</span></code>)<a class="headerlink" href="#inline-proof-docstrings-tacticdoccomment" title="Link to this heading">¶</a></h2>
+<p>Implemented in <code class="docutils literal notranslate"><span class="pre">Architect/Tactic.lean</span></code>, any <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> placed immediately before a tactic inside a <code class="docutils literal notranslate"><span class="pre">by</span></code> proof block is captured into <code class="docutils literal notranslate"><span class="pre">proofDocStringExt</span></code>:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:example-add-comm"</span>
+<span class="w">  </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Commutativity of addition"</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">statement</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="sd">/-- For all $a, b \in \mathbb{N}$, $a + b = b + a$. -/</span><span class="o">)</span><span class="kd">]</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">add_comm_example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="sd">/-- The base case follows directly from $a + 0 = a$ and $0 + a = a$. -/</span>
+<span class="w">    </span><span class="n">simp</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="sd">/-- The inductive step applies the induction hypothesis and associativity. -/</span>
+<span class="w">    </span><span class="n">omega</span>
+</pre></div>
+</div>
+<section id="rules-and-edge-cases-for-inline-proof-docstrings">
+<h3>Rules and Edge Cases for Inline Proof Docstrings<a class="headerlink" href="#rules-and-edge-cases-for-inline-proof-docstrings" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Concatenation:</strong> Multiple inline proof docstrings inside the same proof are joined in elaboration order with <code class="docutils literal notranslate"><span class="pre">&quot;\n\n&quot;</span></code>.</p></li>
+<li><p><strong>Precedence:</strong> If the attribute explicitly supplies <code class="docutils literal notranslate"><span class="pre">(proof</span> <span class="pre">:=</span> <span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/)</span></code>, that explicit proof text takes precedence over inline proof docstrings.</p></li>
+<li><p><strong>Must precede a tactic:</strong> The syntax is <code class="docutils literal notranslate"><span class="pre">docComment:plainDocComment</span> <span class="pre">t:tactic</span></code>. A trailing <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> with no tactic after it is a syntax error (this design prevents Mathlib’s <code class="docutils literal notranslate"><span class="pre">unusedTactic</span></code> linter from flagging proof docstrings).</p></li>
+<li><p><strong>No private declarations:</strong> <code class="docutils literal notranslate"><span class="pre">Architect/Tactic.lean</span></code> throws <code class="docutils literal notranslate"><span class="pre">&quot;cannot</span> <span class="pre">have</span> <span class="pre">proof</span> <span class="pre">docstrings</span> <span class="pre">in</span> <span class="pre">private</span> <span class="pre">names&quot;</span></code> if used inside a <code class="docutils literal notranslate"><span class="pre">private</span> <span class="pre">theorem</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="module-narrative-comments-blueprint-comment">
+<span id="4-module-narrative-comments-blueprint_comment"></span><h2>4. Module Narrative Comments (<code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code>)<a class="headerlink" href="#module-narrative-comments-blueprint-comment" title="Link to this heading">¶</a></h2>
+<p>Implemented in <code class="docutils literal notranslate"><span class="pre">Architect/Command.lean</span></code> and ordered by <code class="docutils literal notranslate"><span class="pre">Architect/Content.lean</span></code>:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="n">blueprint_comment</span><span class="w"> </span><span class="sd">/--</span>
+<span class="sd">\subsection{Step 1: Anomaly Cancellation on the Diagonal Sector}</span>
+<span class="sd">We pair opposite-chirality Sato Grassmannian sectors $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$</span>
+<span class="sd">so that the chiral Schwinger 2-cocycle cancels identically on the diagonal.</span>
+<span class="sd">-/</span>
+</pre></div>
+</div>
+<p>When a LaTeX blueprint document includes an entire module via <code class="docutils literal notranslate"><span class="pre">\inputleanmodule{Signals.QuantumGravity.TwistorAnomalySplit}</span></code>, <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> sorts all <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> nodes and <code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code> blocks by source declaration position (<code class="docutils literal notranslate"><span class="pre">BlueprintContent.order</span></code>) and emits them in exact top-to-bottom file order. This allows a Lean file to read as a self-contained <strong>formal logical argument</strong> with narrative transitions between definitions, lemmas, and theorems.</p>
+</section>
+<hr class="docutils" />
+<section id="dependency-inference-blueprint-using-and-sorry-using">
+<span id="5-dependency-inference-blueprint_using-and-sorry_using"></span><h2>5. Dependency Inference, <code class="docutils literal notranslate"><span class="pre">blueprint_using</span></code>, and <code class="docutils literal notranslate"><span class="pre">sorry_using</span></code><a class="headerlink" href="#dependency-inference-blueprint-using-and-sorry-using" title="Link to this heading">¶</a></h2>
+<section id="automatic-inference-architect-collectused-lean">
+<span id="automatic-inference-architectcollectusedlean"></span><h3>Automatic Inference (<code class="docutils literal notranslate"><span class="pre">Architect/CollectUsed.lean</span></code>)<a class="headerlink" href="#automatic-inference-architect-collectused-lean" title="Link to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">:blueprint</span></code> runs, <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> traverses the elaborated type and proof term of each tagged constant (similar to <code class="docutils literal notranslate"><span class="pre">collectAxioms</span></code>):</p>
+<ul class="simple">
+<li><p><strong>Statement dependencies (<code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> in the statement environment):</strong> All <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>-tagged constants transitively referenced by the declaration’s <strong>type</strong>.</p></li>
+<li><p><strong>Proof dependencies (<code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> in the proof environment):</strong> All <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>-tagged constants transitively referenced by the declaration’s <strong>value/proof</strong>, minus those already in the statement uses (except <code class="docutils literal notranslate"><span class="pre">sorryAx</span></code>).</p></li>
+<li><p><strong>Readiness (<code class="docutils literal notranslate"><span class="pre">\leanok</span></code>):</strong> Emitted automatically whenever <code class="docutils literal notranslate"><span class="pre">sorryAx</span></code> does <strong>not</strong> appear in the collected constants for that part.</p></li>
+<li><p><strong>Mathlib status (<code class="docutils literal notranslate"><span class="pre">\mathlibok</span></code>):</strong> Emitted automatically whenever every declaration attached to a label resides in a module prefixed by <code class="docutils literal notranslate"><span class="pre">Init</span></code>, <code class="docutils literal notranslate"><span class="pre">Lean</span></code>, <code class="docutils literal notranslate"><span class="pre">Std</span></code>, <code class="docutils literal notranslate"><span class="pre">Batteries</span></code>, or <code class="docutils literal notranslate"><span class="pre">Mathlib</span></code>.</p></li>
+</ul>
+</section>
+<section id="manual-dependency-overrides">
+<h3>Manual Dependency Overrides<a class="headerlink" href="#manual-dependency-overrides" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Add or exclude via attribute options:</strong></p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:b"</span>
+<span class="w">  </span><span class="o">(</span><span class="n">uses</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">[</span><span class="n">def_a</span><span class="o">,</span><span class="w"> </span><span class="s2">"external:label"</span><span class="o">,</span><span class="w"> </span><span class="bp">-</span><span class="n">helper_to_hide</span><span class="kd">]</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">proofUses</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">[</span><span class="n">lem_x</span><span class="o">,</span><span class="w"> </span><span class="bp">-</span><span class="n">trivial_lem</span><span class="o">])]</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">...</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Declare dependencies inside a tactic proof (<code class="docutils literal notranslate"><span class="pre">Architect/Tactic.lean</span></code>):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blueprint_using</span> <span class="pre">[a,</span> <span class="pre">b]</span></code> injects <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> into the proof term so they appear in <code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> without changing the goal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sorry_using</span> <span class="pre">[a,</span> <span class="pre">b]</span></code> (usable as either a tactic or term) acts like <code class="docutils literal notranslate"><span class="pre">sorry</span></code> while recording <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> as proof dependencies so the blueprint dependency graph remains complete before a proof is finished.</p></li>
+</ul>
+</li>
+<li><p><strong>Suppressing unknown constant errors:</strong> If <code class="docutils literal notranslate"><span class="pre">uses</span></code> or <code class="docutils literal notranslate"><span class="pre">proofUses</span></code> references a constant not yet imported, <code class="docutils literal notranslate"><span class="pre">set_option</span> <span class="pre">blueprint.ignoreUnknownConstants</span> <span class="pre">true</span></code> turns the error off.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="multi-declaration-nodes-upstreamed-mathlib-results">
+<span id="6-multi-declaration-nodes--upstreamed-mathlib-results"></span><h2>6. Multi-Declaration Nodes &amp; Upstreamed Mathlib Results<a class="headerlink" href="#multi-declaration-nodes-upstreamed-mathlib-results" title="Link to this heading">¶</a></h2>
+<section id="merging-multiple-lean-declarations-into-one-blueprint-node">
+<h3>Merging Multiple Lean Declarations into One Blueprint Node<a class="headerlink" href="#merging-multiple-lean-declarations-into-one-blueprint-node" title="Link to this heading">¶</a></h3>
+<p>Assign the exact same <code class="docutils literal notranslate"><span class="pre">&quot;latex-label&quot;</span></code> to multiple declarations:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:pair"</span><span class="w"> </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Paired theorem"</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">statement</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="sd">/-- Both parts hold. -/</span><span class="o">)</span><span class="kd">]</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">part_one</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">...</span>
+
+<span class="kd">@[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:pair"</span><span class="kd">]</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">part_two</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">...</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> emits a single artifact file with <code class="docutils literal notranslate"><span class="pre">\lean{part_one,part_two}</span></code>, merges their <code class="docutils literal notranslate"><span class="pre">\uses{...}</span></code> sets, and emits <code class="docutils literal notranslate"><span class="pre">\leanok</span></code> only if <strong>all</strong> merged declarations are sorry-free. For <code class="docutils literal notranslate"><span class="pre">&#64;[to_additive]</span></code>, use <code class="docutils literal notranslate"><span class="pre">&#64;[to_additive</span> <span class="pre">(attr</span> <span class="pre">:=</span> <span class="pre">blueprint</span> <span class="pre">&quot;thm:b&quot;)]</span></code>.</p>
+</section>
+<section id="tagging-imported-or-upstreamed-constants">
+<h3>Tagging Imported or Upstreamed Constants<a class="headerlink" href="#tagging-imported-or-upstreamed-constants" title="Link to this heading">¶</a></h3>
+<p>Use Lean’s standalone <code class="docutils literal notranslate"><span class="pre">attribute</span></code> command:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">attribute</span><span class="w"> </span><span class="o">[</span><span class="n">blueprint</span><span class="w"> </span><span class="s2">"thm:my-upstream-result"</span>
+<span class="w">  </span><span class="o">(</span><span class="n">title</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s2">"Upstreamed result"</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">statement</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="sd">/-- Statement in LaTeX. -/</span><span class="o">)]</span><span class="w"> </span><span class="n">Mathlib.Path.To.my_result</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="interactive-inspection-commands">
+<span id="7-interactive-inspection-commands"></span><h2>7. Interactive Inspection Commands<a class="headerlink" href="#interactive-inspection-commands" title="Link to this heading">¶</a></h2>
+<p>From <code class="docutils literal notranslate"><span class="pre">Architect/Output.lean</span></code>, inspect generated LaTeX or JSON directly inside any <code class="docutils literal notranslate"><span class="pre">.lean</span></code> file (e.g., during authoring in VS Code):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Command</p></th>
+<th class="head text-left"><p>Output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint</span></code></p></td>
+<td class="text-left"><p>Logs the generated LaTeX for every node and the module header in the current file</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint</span> <span class="pre">my_theorem</span></code></p></td>
+<td class="text-left"><p>Logs the generated LaTeX for the Lean constant <code class="docutils literal notranslate"><span class="pre">my_theorem</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint</span> <span class="pre">&quot;thm:my-label&quot;</span></code></p></td>
+<td class="text-left"><p>Logs the generated LaTeX for all declarations sharing <code class="docutils literal notranslate"><span class="pre">&quot;thm:my-label&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint_json</span></code></p></td>
+<td class="text-left"><p>Logs the JSON array for the entire current module</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint_json</span> <span class="pre">my_theorem</span></code></p></td>
+<td class="text-left"><p>Logs the JSON object for <code class="docutils literal notranslate"><span class="pre">my_theorem</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">#show_blueprint_json</span> <span class="pre">&quot;thm:my-label&quot;</span></code></p></td>
+<td class="text-left"><p>Logs the JSON object(s) for <code class="docutils literal notranslate"><span class="pre">&quot;thm:my-label&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="lean-4-latex-authoring-rules-checklist">
+<span id="8-lean-4--latex-authoring-rules-checklist"></span><h2>8. Lean 4 &amp; LaTeX Authoring Rules (Checklist)<a class="headerlink" href="#lean-4-latex-authoring-rules-checklist" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Docstring before attributes:</strong> Always place <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> <em>above</em> <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>.</p></li>
+<li><p><strong>Single attribute bracket for combined attributes:</strong> Write <code class="docutils literal notranslate"><span class="pre">&#64;[simp,</span> <span class="pre">blueprint</span> <span class="pre">&quot;lem:...&quot;]</span></code>, never stacked <code class="docutils literal notranslate"><span class="pre">&#64;[simp]</span></code> / <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> on separate lines.</p></li>
+<li><p><strong>LaTeX-only inside <code class="docutils literal notranslate"><span class="pre">statement</span></code>, <code class="docutils literal notranslate"><span class="pre">proof</span></code>, <code class="docutils literal notranslate"><span class="pre">title</span></code>, and <code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">$...$</span></code> for inline math and <code class="docutils literal notranslate"><span class="pre">\[</span> <span class="pre">...</span> <span class="pre">\]</span></code> or <code class="docutils literal notranslate"><span class="pre">\begin{equation*}</span> <span class="pre">...</span> <span class="pre">\end{equation*}</span></code> for display math.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">\texttt{my\_symbol}</span></code> (escaped underscores) rather than Markdown backticks <code class="docutils literal notranslate"><span class="pre">`my_symbol`</span></code>.</p></li>
+<li><p>Escape literal <code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">#</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, and <code class="docutils literal notranslate"><span class="pre">_</span></code> in prose (<code class="docutils literal notranslate"><span class="pre">\%</span></code>, <code class="docutils literal notranslate"><span class="pre">\#</span></code>, <code class="docutils literal notranslate"><span class="pre">\&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">\_</span></code>).</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">\cref{label}</span></code> or <code class="docutils literal notranslate"><span class="pre">\ref{label}</span></code> to cross-reference other blueprint nodes inside LaTeX statements/proofs.</p></li>
+</ul>
+</li>
+<li><p><strong>VS Code syntax-highlighting quirk:</strong> Avoid <code class="docutils literal notranslate"><span class="pre">&lt;a</span></code> (without a space) inside <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> LaTeX comments (e.g., write <code class="docutils literal notranslate"><span class="pre">$x</span> <span class="pre">&lt;</span> <span class="pre">a$</span></code> instead of <code class="docutils literal notranslate"><span class="pre">$x&lt;a$</span></code>), as VS Code’s TextMate grammar may misparse <code class="docutils literal notranslate"><span class="pre">&lt;a</span></code> as an HTML tag.</p></li>
+<li><p><strong>Including nodes in <code class="docutils literal notranslate"><span class="pre">src/signals/blueprint/src/content.tex</span></code>:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">\inputleanmodule{Signals.QuantumGravity.Model17aCovariantClosure}</span></code> emits all nodes and <code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code> blocks in file order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\inputleannode{the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-no-extra-poles}</span></code> emits a single node at a custom location.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="cross-referencing-blueprint-nodes-from-myst-markdown-papers">
+<span id="9-cross-referencing-blueprint-nodes-from-myst-markdown-papers"></span><h2>9. Cross-Referencing Blueprint Nodes from MyST Markdown Papers<a class="headerlink" href="#cross-referencing-blueprint-nodes-from-myst-markdown-papers" title="Link to this heading">¶</a></h2>
+<p>In MyST Markdown papers under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> (with <code class="docutils literal notranslate"><span class="pre">dollarmath</span></code> and <code class="docutils literal notranslate"><span class="pre">amsmath</span></code> enabled in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>), pair <strong>dollar math with trailing equation labels</strong> and explicit Lean blueprint label references:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>$$
+F(z) = \exp(\gamma z) \ne 0 \qquad \forall\, z \in \mathbb{C}
+$$ (eq-model17a-nonlocal-form-factor)
+
+By {eq}`eq-model17a-nonlocal-form-factor` (Lean blueprint node
+<span class="sb">`the:quantumgravity-model17acovariantclosure-entire-exp-formfactor-no-extra-poles`</span>,
+symbol <span class="sb">`Signals.QuantumGravity.Model17aCovariantClosure.entire_exp_formFactor_no_extra_poles`</span>),
+the nonlocal spin-2 propagator introduces zero extra finite poles.
+</pre></div>
+</div>
+<p>Always leave a blank line before <code class="docutils literal notranslate"><span class="pre">$$</span></code> and after <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">(eq-...)</span></code> so both <code class="docutils literal notranslate"><span class="pre">myst-parser</span></code> and the repository’s display-math hygiene checks parse every equation cleanly.</p>
+</section>
+<hr class="docutils" />
+<section id="build-verification-commands-src-signals">
+<span id="10-build--verification-commands-srcsignals"></span><h2>10. Build &amp; Verification Commands (<code class="docutils literal notranslate"><span class="pre">src/signals/</span></code>)<a class="headerlink" href="#build-verification-commands-src-signals" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Typecheck Lean modules and @[blueprint] attributes</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals<span class="w"> </span>Signals.Pending
+
+<span class="c1"># 2. Extract .tex blueprint artifacts (.lake/build/blueprint/module/... and library/...)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>:blueprint
+
+<span class="c1"># 3. Extract machine-readable JSON blueprint metadata</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>:blueprintJson
+
+<span class="c1"># 4. Build full plastex HTML blueprint + Signals API docs (SHA-256 cached)</span>
+make<span class="w"> </span>-C<span class="w"> </span>src/signals<span class="w"> </span>blueprint
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="wiki.html" title="Wiki" >previous</a></li>
+        <li><a href="howto-blueprint-annotations.html" title="How-To Guide: Lean 4 Blueprint Annotations (@[blueprint]) vs. Docstrings in Signals" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

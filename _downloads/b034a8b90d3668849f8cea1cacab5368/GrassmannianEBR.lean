@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Proca
-import Signals.Units
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Proca
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.GrassmannianEBR
 

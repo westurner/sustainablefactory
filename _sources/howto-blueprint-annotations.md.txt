@@ -6,7 +6,7 @@ description: "Practical guide explaining the advantages of LeanArchitect @[bluep
 (howto-blueprint-annotations)=
 # How-To Guide: Lean 4 Blueprint Annotations (`@[blueprint]`) vs. Docstrings in `Signals`
 
-This guide explains **why** `Signals` uses `LeanArchitect` (`@[blueprint ...]`), **when** annotations are worth adding vs. skipping, **what** belongs in `/-- ... -/` Lean docstrings vs. `@[blueprint ...]` metadata, and the exact syntax conventions verified in this repository.
+This guide explains **why** `Signals` uses `LeanArchitect` (`@[blueprint ...]`), **when** annotations are worth adding vs. skipping, **what** belongs in `/-- ... -/` Lean docstrings vs. `@[blueprint ...]` metadata, and the exact syntax conventions verified in this repository. For the complete `LeanArchitect` attribute grammar, inline proof docstrings, `blueprint_comment`, `blueprint_using`/`sorry_using`, and `#show_blueprint` commands, see [Lean Blueprint & `LeanArchitect` Docstring Syntax Reference](syntax-lean-blueprint.md).
 
 ---
 

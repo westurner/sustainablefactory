@@ -1,19 +1,23 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.DFT
-import Signals.NavierStokes.Incompressible
-import Signals.NavierStokes.PluckerFrame
-import Signals.Pending
-import Signals.QuantumCausalInference
-import Signals.QuantumGravity.GShpOsidCollapse
-import Signals.QuantumGravitySufficiency
-import Signals.SatoGrassmannian.SchubertQFIM
-import Signals.SatoNavierStokesYoshida
-import Signals.Scattering
-import Signals.WakefieldReactor
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.NavierStokes.Incompressible
+public import Signals.NavierStokes.PluckerFrame
+public import Signals.Pending
+public import Signals.QuantumCausalInference
+public import Signals.QuantumGravity.GShpOsidCollapse
+public import Signals.QuantumGravitySufficiency
+public import Signals.SatoGrassmannian.SchubertQFIM
+public import Signals.SatoNavierStokesYoshida
+public import Signals.Scattering
+public import Signals.WakefieldReactor
+
+@[expose] public section
 
 /-!
 # Unconditionally Stable Symplectic & Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, and Dissipative Systems

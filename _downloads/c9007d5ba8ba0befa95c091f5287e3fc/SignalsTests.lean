@@ -1,6 +1,10 @@
-import Mathlib.Tactic
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Signals
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Signals
+
+@[expose] public section
 
 namespace SignalsTests
 
@@ -3766,16 +3770,16 @@ example : landauGrowthRate 2 3 4 (-1) < 0 := by
 /-- Checked Gaussian Maxwellian derivative at v = 1 is negative: -exp(-1/2). -/
 example : HasDerivAt (fun velocity : ℝ => Real.exp (-(velocity ^ 2) / 2))
     (-Real.exp (-(1 / 2 : ℝ))) 1 := by
-  convert (Real.hasDerivAt_exp (- ((1 : ℝ) ^ 2) / 2)).comp 1
-    (((hasDerivAt_id (1 : ℝ)).pow 2).neg.div_const 2) using 1 <;>
-    norm_num [Function.comp_def]
+  have h := gaussian_maxwellian_hasDerivAt 1
+  rwa [show (-(1 : ℝ) * Real.exp (-((1 : ℝ) ^ 2) / 2) : ℝ) = -Real.exp (-(1 / 2 : ℝ)) by
+    norm_num] at h
 
 /-- Checked Gaussian Maxwellian derivative at v = -1 is positive: +exp(-1/2). -/
 example : HasDerivAt (fun velocity : ℝ => Real.exp (-(velocity ^ 2) / 2))
     (Real.exp (-(1 / 2 : ℝ))) (-1) := by
-  convert (Real.hasDerivAt_exp (- ((-1 : ℝ) ^ 2) / 2)).comp (-1)
-    (((hasDerivAt_id (-1 : ℝ)).pow 2).neg.div_const 2) using 1 <;>
-    norm_num [Function.comp_def]
+  have h := gaussian_maxwellian_hasDerivAt (-1)
+  rwa [show (-(-1 : ℝ) * Real.exp (-((-1 : ℝ) ^ 2) / 2) : ℝ) = Real.exp (-(1 / 2 : ℝ)) by
+    norm_num] at h
 
 /-- Forward wave (k = 1) in a Gaussian thermal Maxwellian damps (γ < 0). -/
 example : landauGrowthRate 1 1 1 (-Real.exp (-(1 / 2 : ℝ))) < 0 :=
@@ -9977,12 +9981,15 @@ example {N : ℕ} (k_amps δ : Fin N → ℝ) (k3 δ3 : Fin 3 → ℝ)
   exact ⟨hkn.1, (hkdv.1 x y t).1, hkdv.2 (x : ℂ) (y : ℂ) (t : ℂ), h3⟩
 
 example :
-    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 21 ∧
+    Signals.QuantumGravitySufficiency.allCurrentTabledModels.length = 23 ∧
       (∀ m ∈ Signals.QuantumGravitySufficiency.allCurrentTabledModels,
         m.isSufficient = false ∧ m.score < 10) ∧
+      Signals.QuantumGravitySufficiency.turner17aProfile.score = 6 ∧
+      Signals.QuantumGravitySufficiency.turner17bProfile.score = 5 ∧
       Signals.QuantumGravitySufficiency.turner17TargetConditionalProfile.isSufficient = true := by
   have h := Signals.QuantumGravitySufficiency.no_current_tabled_model_is_sufficient_qg
-  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+  exact ⟨h.1, h.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 example (alpha_qg c2 : ℝ) (ha : 0 ≤ alpha_qg) (hc2 : 0 < c2) :
     10 * Signals.QuantumGravitySufficiency.plancherelBareM1 <
@@ -11045,5 +11052,75 @@ example (x0 x1 : ℝ) :
   exact ⟨h.1.2, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
 
 end DissipativeSymplecticTests
+
+section ATSCTests
+
+open Signals.ATSC
+open Signals.ATSC3
+
+example (w : PlabicFaceWeights) :
+    Signals.ATSC.OnKleinQuadric (pluckerFromFaces (plabicSquareMove w)) :=
+  plabicSquareMove_preserves_Q4 w
+
+example (w : PlabicFaceWeights) (θ : ℝ) :
+    Signals.ATSC.OnKleinQuadric (Complex.exp (Complex.I * (2 * θ)) • pluckerFromFaces w) :=
+  kleinQuadric_phase_invariant (pluckerFromFaces w) θ (pluckerFromFaces_on_Q4 w)
+
+example (ε : ℝ) :
+    Signals.DFT.mcweenyPurificationPoly (1 - ε) = 1 - 3 * ε ^ 2 + 2 * ε ^ 3 :=
+  mcWeeny_scalar_near_one ε
+
+example (x1 x2 xX : ℂ) :
+    let vrc := Signals.Plabic.gr24HomogeneousVRC x1 x2 xX
+    let B := vrc.boundaryMatrix
+    Signals.ATSC.OnKleinQuadric (mkPlucker6
+      (Signals.Plabic.plucker2x4Minor B 0 1)
+      (Signals.Plabic.plucker2x4Minor B 0 2)
+      (Signals.Plabic.plucker2x4Minor B 0 3)
+      (Signals.Plabic.plucker2x4Minor B 1 2)
+      (Signals.Plabic.plucker2x4Minor B 1 3)
+      (Signals.Plabic.plucker2x4Minor B 2 3)) :=
+  plabic_vrc_klein_quadric_bridge x1 x2 xX
+
+example {S : ℕ} (zPlus zMinus zPlusLag zMinusLag : Fin S → ℂ) :
+    qciCausalAsymmetry zMinus zPlus zMinusLag zPlusLag =
+      -qciCausalAsymmetry zPlus zMinus zPlusLag zMinusLag :=
+  qciCausalAsymmetry_swap_neg zPlus zMinus zPlusLag zMinusLag
+
+example (N u : ℕ) :
+    ∑ n : Fin N, zadoffChu N u n * starRingEnd ℂ (zadoffChu N u n) = (N : ℂ) :=
+  zadoffChu_zero_lag_autocorr N u
+
+example {w_qci llr_raw : ℝ} (hw0 : 0 ≤ w_qci) (hw1 : w_qci ≤ 1) :
+    |qciGatedLLR w_qci llr_raw| ≤ |llr_raw| :=
+  qciGatedLLR_abs_le hw0 hw1
+
+example {R : Type*} [CommRing R] [CharP R 2] {n : ℕ}
+    (c : Fin n → Bool) (α : R) (j : ℕ) :
+    bchSyndrome c α (2 * j) = (bchSyndrome c α j) ^ 2 :=
+  bchSyndrome_even_eq_sq c α j
+
+example (N : ℕ) (X : Fin (2 * N) → ℂ) (Y : Fin N → ℂ) :
+    ∑ k : Fin N, aliasFold2 N X k * Y k =
+      ∑ m : Fin (2 * N), X m * aliasFold2Adjoint N Y m :=
+  aliasFold2_bilinear_adjoint N X Y
+
+example (f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
+    kgc_base wA_re wA_im : ℝ)
+    (ha_h : a ≤ h_prev) (hh_b : h_prev ≤ b)
+    (ha_c : a ≤ c_t) (hc_b : c_t ≤ b)
+    (hf0 : 0 ≤ f_t) (hf1 : f_t ≤ 1)
+    (h_unit : cos_t ^ 2 + sin_t ^ 2 = 1) :
+    Signals.QuantumCausalInference.mlgruStateStep f_t h_prev c_t - h_prev =
+        (1 - f_t) * (c_t - h_prev) ∧
+      Signals.QuantumCausalInference.mlgruQciNcmCoherentKgcScore
+        kgc_base wA_re wA_im (-wA_re) (-wA_im) = 0 := by
+  have h :=
+    Signals.QuantumCausalInference.mlgru_qci_ncm_jeffrey_graphrag_and_tautological_kgc_identities
+      f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
+      kgc_base wA_re wA_im ha_h hh_b ha_c hc_b hf0 hf1 h_unit
+  exact ⟨h.1, h.2.2.2.2.2.2.2.2.1⟩
+
+end ATSCTests
 
 end SignalsTests

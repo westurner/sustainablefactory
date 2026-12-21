@@ -70,6 +70,7 @@
       "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
       "grassmannian-polariton-spp-mechanics-paper",
       "grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper",
+      "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper",
       "grassmannian-qfim-fubini-study-kahler-madelung-unification-paper",
       "grassmannian-qism-bethe-ansatz-paper",
       "grassmannian-quantum-causal-inference-mpemba-paper",
@@ -106,11 +107,13 @@
       "grassmannian-thermo-electro-magnetics-lord-shulman-paper",
       "grassmannian-time-crystals-optical-time-reflection-paper",
       "grassmannian-tuning-materials-with-light-paper",
+      "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
       "grassmannian-unification-applications-roadmap-paper",
       "grassmannian-vectorial-longitudinal-polarization-paper",
       "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
       "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",
       "holographic-vectorial-laser-processing-magnetics-metals-plan",
+      "howto-blueprint-annotations",
       "huygens-grassmannian-amplituhedron-plan",
       "interfacial-electrical-properties-plan",
       "interfacial-heat-transport-plan",
@@ -141,11 +144,11 @@
       "standard-model-applied-frc-fusion-breeder-research-plan",
       "superradiance-zeldovich-cosmology-cw-lasers-plan",
       "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
+      "syntax-lean-blueprint",
       "tools",
       "trajectories-graphrag-kgc-metrics-plan",
       "tuning-materials-with-light-plan",
       "unified-pending-closure-roadmap-plan",
-      "visualization",
       "wakefield-plasma-reactor-simulator-plan",
       "water",
       "wiki",
@@ -213217,6 +213220,122 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-atsc-rtl-sdr-tvtuner-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-atsc-rtl-sdr-tvtuner-paper",
+              "grassmannian-atsc-1-0-3-0-decoding-with-rtl-sdr-wgpu-oxideav-and-signals-tvtuner-mechanics-and-computational-complexity",
+              "grassmannian-atsc-1030-decoding-with-rtl-sdr-wgpu-oxideav-and-signals-tvtuner-mechanics-and-computational-complexity"
+            ],
+            "level": 1,
+            "title": "Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav, and signals-tvtuner: Mechanics and Computational Complexity"
+          },
+          {
+            "ids": [
+              "introduction-provenance",
+              "1-introduction--provenance"
+            ],
+            "level": 2,
+            "title": "1. Introduction & Provenance"
+          },
+          {
+            "ids": [
+              "implemented-mechanics",
+              "2-implemented-mechanics"
+            ],
+            "level": 2,
+            "title": "2. Implemented Mechanics"
+          },
+          {
+            "ids": [
+              "coherent-dual-stick-stitching-sato-hardy-projection-p-h",
+              "21-coherent-dual-stick-stitching--sato-hardy-projection-"
+            ],
+            "level": 3,
+            "title": "2.1 Coherent Dual-Stick Stitching & Sato Hardy Projection (P_{H+})"
+          },
+          {
+            "ids": [
+              "mathrm-gr-mathbb-c-2-4-plucker-mathcal-q-4-newtoncayley-projection",
+              "22--pl\u00fccker--newtoncayley-projection"
+            ],
+            "level": 3,
+            "title": "2.2 \\mathrm{Gr}_{\\mathbb{C}}(2,4) Pl\u00fccker \\mathcal{Q}_4 Newton\u2013Cayley Projection"
+          },
+          {
+            "ids": [
+              "g-shp-osid-mcweeny-3p-2-2p-3-equalizer-plabic-square-moves",
+              "23-g-shp-osid-mcweeny--equalizer--plabic-square-moves"
+            ],
+            "level": 3,
+            "title": "2.3 G-SHP-OSID McWeeny 3P^2 - 2P^3 Equalizer & Plabic Square Moves"
+          },
+          {
+            "ids": [
+              "segment-rate-qci-causal-asymmetry-fec-erasure-doubling",
+              "24-segment-rate-qci-causal-asymmetry--fec-erasure-doubling"
+            ],
+            "level": 3,
+            "title": "2.4 Segment-Rate QCI Causal Asymmetry & FEC Erasure Doubling"
+          },
+          {
+            "ids": [
+              "atsc-3-0-zadoffchu-cazac-mathrm-gf-2-m-bch-frobenius-squaring",
+              "25-atsc-30-zadoffchu-cazac---bch-frobenius-squaring"
+            ],
+            "level": 3,
+            "title": "2.5 ATSC 3.0 Zadoff\u2013Chu CAZAC & \\mathrm{GF}(2^m) BCH Frobenius Squaring"
+          },
+          {
+            "ids": [
+              "signals-tvtuner-tauri-web-wgpu-oxideav-3d-bistatic-solver",
+              "26-signals-tvtuner-tauri-web--wgpu--oxideav--3d-bistatic-solver"
+            ],
+            "level": 3,
+            "title": "2.6 signals-tvtuner (tauri-web + wgpu + oxideav) & 3D Bistatic Solver"
+          },
+          {
+            "ids": [
+              "single-stick-aliased-capture-implementation-limitations",
+              "27-single-stick-aliased-capture-implementation--limitations"
+            ],
+            "level": 3,
+            "title": "2.7 Single-Stick Aliased Capture: Implementation & Limitations"
+          },
+          {
+            "ids": [
+              "hardware-agnostic-soapysdr-wideband-frontend",
+              "28-hardware-agnostic-soapysdr--wideband-frontend"
+            ],
+            "level": 3,
+            "title": "2.8 Hardware-Agnostic SoapySDR & Wideband Frontend"
+          },
+          {
+            "ids": [
+              "computational-complexity-advantages",
+              "3-computational-complexity-advantages"
+            ],
+            "level": 2,
+            "title": "3. Computational Complexity Advantages"
+          },
+          {
+            "ids": [
+              "verification-summary",
+              "4-verification-summary"
+            ],
+            "level": 2,
+            "title": "4. Verification Summary"
+          }
+        ]
+      },
+      "source": "grassmannian-atsc-rtl-sdr-tvtuner-paper.md",
+      "title": "Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav, and signals-tvtuner: Mechanics and Computational Complexity",
+      "url": "grassmannian-atsc-rtl-sdr-tvtuner-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-celestial-holography-graviton-turner-riemann-paper",
       "doctree": {
         "headings": [
@@ -219231,6 +219350,198 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper",
+              "matmul-free-linear-gated-recurrent-units-mlgru-meet-quantum-causal-next-concept-modeling-qci-ncm-ternary-gated-quantum-jeffrey-kinematics-semantic-graphrag-and-tautological-bundle-knowledge-graph-completion"
+            ],
+            "level": 1,
+            "title": "MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "technical-review-of-mlgru-nature-computational-science-2026",
+              "1-technical-review-of-mlgru-nature-computational-science-2026"
+            ],
+            "level": 2,
+            "title": "1. Technical Review of MLGRU (Nature Computational Science, 2026)"
+          },
+          {
+            "ids": [
+              "exact-ternary-bitlinear-mlgru-equations",
+              "11-exact-ternary-bitlinear--mlgru-equations"
+            ],
+            "level": 3,
+            "title": "1.1 Exact Ternary BitLinear & MLGRU Equations"
+          },
+          {
+            "ids": [
+              "synergistic-integration-with-ncm-qci-ncm-arxiv-2610-14162",
+              "2-synergistic-integration-with-ncm--qci-ncm-arxiv261014162"
+            ],
+            "level": 2,
+            "title": "2. Synergistic Integration with NCM & QCI-NCM (arXiv:2610.14162)"
+          },
+          {
+            "ids": [
+              "mlgru-as-a-ternary-gated-quantum-jeffrey-kinematic-engine",
+              "3-mlgru-as-a-ternary-gated-quantum-jeffrey-kinematic-engine"
+            ],
+            "level": 2,
+            "title": "3. MLGRU as a Ternary-Gated Quantum Jeffrey Kinematic Engine"
+          },
+          {
+            "ids": [
+              "quantum-causal-semantic-graphrag-tautological-bundle-kgc",
+              "4-quantum-causal-semantic-graphrag--tautological-bundle-kgc"
+            ],
+            "level": 2,
+            "title": "4. Quantum Causal Semantic GraphRAG & Tautological-Bundle KGC"
+          },
+          {
+            "ids": [
+              "literature-check-figures-tri-language-verification-ledger",
+              "5-literature-check-figures--tri-language-verification-ledger"
+            ],
+            "level": 2,
+            "title": "5. Literature Check Figures & Tri-Language Verification Ledger"
+          },
+          {
+            "ids": [
+              "benchmarking-qci-ncm-mlgru-against-alternatives",
+              "6-benchmarking-qci-ncm-mlgru-against-alternatives"
+            ],
+            "level": 2,
+            "title": "6. Benchmarking QCI-NCM-MLGRU Against Alternatives"
+          },
+          {
+            "ids": [
+              "hosting-existing-pretrained-models-on-qci-ncm-mlgru-neuromorphic-pressed-lhat-hardware",
+              "7-hosting-existing-pretrained-models-on-qci-ncm-mlgru--neuromorphic--pressed-lhat-hardware"
+            ],
+            "level": 2,
+            "title": "7. Hosting Existing Pretrained Models on QCI-NCM-MLGRU & Neuromorphic / Pressed-LHAT Hardware"
+          },
+          {
+            "ids": [
+              "training-industry-standard-benchmark-validation-including-repository-causalbench-beeline-kgc",
+              "8-training--industry-standard-benchmark-validation-including-repository-causalbench--beeline-kgc"
+            ],
+            "level": 2,
+            "title": "8. Training & Industry-Standard Benchmark Validation (Including Repository CausalBench & BEELINE-KGC)"
+          },
+          {
+            "ids": [
+              "multi-architecture-x86-64-arm-risc-v-implementation-x86-64-avx2-benchmarks",
+              "9-multi-architecture-x86-64-arm-risc-v-implementation--x86-64-avx2-benchmarks"
+            ],
+            "level": 2,
+            "title": "9. Multi-Architecture (x86-64, ARM, RISC-V) Implementation & x86-64 AVX2 Benchmarks"
+          },
+          {
+            "ids": [
+              "measured-x86-64-avx2-wall-clock-benchmarks-13th-gen-intel-core-i9-13900h",
+              "91-measured-x86-64-avx2-wall-clock-benchmarks-13th-gen-intel-core-i9-13900h"
+            ],
+            "level": 3,
+            "title": "9.1 Measured x86-64 (AVX2) Wall-Clock Benchmarks (13th Gen Intel Core i9-13900H)"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "10-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "10. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "lean-4-formal-verification-signals-quantumcausalinference-signals-pending-tests",
+              "101-lean-4-formal-verification-signalsquantumcausalinference-signalspending--tests"
+            ],
+            "level": 3,
+            "title": "10.1 Lean 4 Formal Verification (Signals.QuantumCausalInference, Signals.Pending, & Tests)"
+          },
+          {
+            "ids": [
+              "rust-multi-arch-checks-unit-tests-pyo3-maturin-extension-build",
+              "102-rust-multi-arch-checks-unit-tests--pyo3-maturin-extension-build"
+            ],
+            "level": 3,
+            "title": "10.2 Rust Multi-Arch Checks, Unit Tests, & PyO3 (maturin) Extension Build"
+          },
+          {
+            "ids": [
+              "python-sympy-45-digit-mpmath-parametrized-pytest-suite",
+              "103-python--sympy--45-digit-mpmath--parametrized-pytest-suite"
+            ],
+            "level": 3,
+            "title": "10.3 Python + SymPy + 45-Digit mpmath + Parametrized pytest Suite"
+          },
+          {
+            "ids": [
+              "causalbench-beeline-streamline-beeline-kgc-dream4-suite",
+              "104-causalbench-beeline-streamline--beeline-kgc-dream4-suite"
+            ],
+            "level": 3,
+            "title": "10.4 CausalBench, BEELINE, STREAMLINE, & BEELINE-KGC (DREAM4) Suite"
+          },
+          {
+            "ids": [
+              "markdown-math-table-hygiene-documentation-build",
+              "105-markdown-mathtable-hygiene--documentation-build"
+            ],
+            "level": 3,
+            "title": "10.5 Markdown Math/Table Hygiene & Documentation Build"
+          },
+          {
+            "ids": [
+              "epistemic-boundaries-scholarly-references",
+              "11-epistemic-boundaries--scholarly-references"
+            ],
+            "level": 2,
+            "title": "11. Epistemic Boundaries & Scholarly References"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex-metadata"
+            ],
+            "level": 3,
+            "title": "BibTeX Metadata"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld-metadata",
+              "schemaorg-json-ld-metadata"
+            ],
+            "level": 3,
+            "title": "schema.org JSON-LD Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md",
+      "title": "MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion",
+      "url": "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-qfim-fubini-study-kahler-madelung-unification-paper",
       "doctree": {
         "headings": [
@@ -220514,11 +220825,11 @@
           },
           {
             "ids": [
-              "exhaustive-audit-of-all-21-referenced-and-tabled-gravity-models-116b",
-              "3-exhaustive-audit-of-all-21-referenced-and-tabled-gravity-models-116b"
+              "exhaustive-audit-of-all-23-referenced-and-tabled-gravity-models-117b",
+              "3-exhaustive-audit-of-all-23-referenced-and-tabled-gravity-models-117b"
             ],
             "level": 2,
-            "title": "3. Exhaustive Audit of All 21 Referenced and Tabled Gravity Models (1\u201316b)"
+            "title": "3. Exhaustive Audit of All 23 Referenced and Tabled Gravity Models (1\u201317b)"
           },
           {
             "ids": [
@@ -224813,6 +225124,177 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
+              "formal-logical-argument-and-lean-4-blueprint-architecture-for-integrated-turner-models-17a-17b",
+              "formal-logical-argument-and-lean-4-blueprint-architecture-for-integrated-turner-models-17a--17b"
+            ],
+            "level": 1,
+            "title": "Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a & 17b"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "global-architecture-of-the-formal-logical-argument",
+              "1-global-architecture-of-the-formal-logical-argument"
+            ],
+            "level": 2,
+            "title": "1. Global Architecture of the Formal Logical Argument"
+          },
+          {
+            "ids": [
+              "shared-premises-p0p1-the-twistoranomalysplit-bifurcation-b0",
+              "2-shared-premises-p0p1--the-twistoranomalysplit-bifurcation-b0"
+            ],
+            "level": 2,
+            "title": "2. Shared Premises (P0\u2013P1) & The TwistorAnomalySplit Bifurcation (B0)"
+          },
+          {
+            "ids": [
+              "premise-p0-quantitative-failures-of-turner-models-15a-b-and-16a-b",
+              "21-premise-p0-quantitative-failures-of-turner-models-15ab-and-16ab"
+            ],
+            "level": 3,
+            "title": "2.1 Premise P0: Quantitative Failures of Turner Models 15a/b and 16a/b"
+          },
+          {
+            "ids": [
+              "premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor",
+              "22-premise-p1-unified-pole-free-donoghue-matched-model-17-transfer-factor"
+            ],
+            "level": 3,
+            "title": "2.2 Premise P1: Unified Pole-Free, Donoghue-Matched Model 17 Transfer Factor"
+          },
+          {
+            "ids": [
+              "bifurcation-b0-opposite-chirality-sd-asd-cancellation-17a-vs-collins-percolation-17b",
+              "23-bifurcation-b0-opposite-chirality-sdasd-cancellation-17a-vs-collins-percolation-17b"
+            ],
+            "level": 3,
+            "title": "2.3 Bifurcation B0: Opposite-Chirality SD/ASD Cancellation (17a) vs. Collins Percolation (17b)"
+          },
+          {
+            "ids": [
+              "formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf",
+              "3-formal-logical-argument-for-turner-model-17a-covariant-background-independent-no-ddf"
+            ],
+            "level": 2,
+            "title": "3. Formal Logical Argument for Turner Model 17a (Covariant, Background-Independent, No-DDF)"
+          },
+          {
+            "ids": [
+              "step-17a-1-ostrogradsky-ghost-free-nonlocal-uv-form-factor",
+              "31-step-17a1-ostrogradsky-ghost-free-nonlocal-uv-form-factor"
+            ],
+            "level": 3,
+            "title": "3.1 Step 17a.1: Ostrogradsky Ghost-Free Nonlocal UV Form Factor"
+          },
+          {
+            "ids": [
+              "step-17a-2-off-shell-sd-asd-dirac-hypersurface-deformation-closure",
+              "32-step-17a2-off-shell-sdasd-dirac-hypersurface-deformation-closure"
+            ],
+            "level": 3,
+            "title": "3.2 Step 17a.2: Off-Shell SD/ASD Dirac Hypersurface-Deformation Closure"
+          },
+          {
+            "ids": [
+              "step-17a-3-kugoojima-krein-brst-cohomology-s-matrix-optical-unitarity",
+              "33-step-17a3-kugoojima-krein-brst-cohomology---matrix-optical-unitarity"
+            ],
+            "level": 3,
+            "title": "3.3 Step 17a.3: Kugo\u2013Ojima Krein-BRST Cohomology & S-Matrix Optical Unitarity"
+          },
+          {
+            "ids": [
+              "step-17a-4-continuum-smeared-dirac-holonomyflux-weyl-algebra-dense-domain-limit",
+              "34-step-17a4-continuum-smeared-dirac-holonomyflux-weyl-algebra--dense-domain-limit"
+            ],
+            "level": 3,
+            "title": "3.4 Step 17a.4: Continuum Smeared Dirac, Holonomy\u2013Flux Weyl Algebra, & Dense-Domain Limit"
+          },
+          {
+            "ids": [
+              "step-17a-5-promoted-scorecard-verdict-for-model-17a",
+              "35-step-17a5-promoted-scorecard-verdict-for-model-17a"
+            ],
+            "level": 3,
+            "title": "3.5 Step 17a.5: Promoted Scorecard Verdict for Model 17a"
+          },
+          {
+            "ids": [
+              "formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog",
+              "4-formal-logical-argument-for-turner-model-17b-preferred-frame-ddf-superfluid-analog"
+            ],
+            "level": 2,
+            "title": "4. Formal Logical Argument for Turner Model 17b (Preferred-Frame DDF Superfluid Analog)"
+          },
+          {
+            "ids": [
+              "step-17b-1-covariant-backreaction-repair-quadratic-custodial-scale-bound",
+              "41-step-17b1-covariant-backreaction-repair--quadratic-custodial-scale-bound"
+            ],
+            "level": 3,
+            "title": "4.1 Step 17b.1: Covariant Backreaction Repair & Quadratic Custodial Scale Bound"
+          },
+          {
+            "ids": [
+              "step-17b-2-three-macroscopic-custodial-mechanisms-weak-qed-no-go",
+              "42-step-17b2-three-macroscopic-custodial-mechanisms--weak-qed-no-go"
+            ],
+            "level": 3,
+            "title": "4.2 Step 17b.2: Three Macroscopic Custodial Mechanisms & Weak-QED No-Go"
+          },
+          {
+            "ids": [
+              "step-17b-3-two-component-superfluid-microphysics-parity-ppn-no-go-obstruction",
+              "43-step-17b3-two-component-superfluid-microphysics-parity-ppn--no-go-obstruction"
+            ],
+            "level": 3,
+            "title": "4.3 Step 17b.3: Two-Component Superfluid Microphysics, Parity, PPN, & No-Go Obstruction"
+          },
+          {
+            "ids": [
+              "step-17b-4-conditional-scorecard-ceiling-for-model-17b",
+              "44-step-17b4-conditional-scorecard-ceiling-for-model-17b"
+            ],
+            "level": 3,
+            "title": "4.4 Step 17b.4: Conditional Scorecard Ceiling for Model 17b"
+          },
+          {
+            "ids": [
+              "master-lean-4-blueprint-cross-reference-matrix",
+              "5-master-lean-4-blueprint-cross-reference-matrix"
+            ],
+            "level": 2,
+            "title": "5. Master Lean 4 Blueprint Cross-Reference Matrix"
+          },
+          {
+            "ids": [
+              "epistemic-boundaries-reproducible-verification",
+              "6-epistemic-boundaries--reproducible-verification"
+            ],
+            "level": 2,
+            "title": "6. Epistemic Boundaries & Reproducible Verification"
+          }
+        ]
+      },
+      "source": "grassmannian-turner-models-17a-17b-formal-blueprint-paper.md",
+      "title": "Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a & 17b",
+      "url": "grassmannian-turner-models-17a-17b-formal-blueprint-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-unification-applications-roadmap-paper",
       "doctree": {
         "headings": [
@@ -226143,6 +226625,7 @@
         "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
         "grassmannian-polariton-spp-mechanics-paper",
         "grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper",
+        "grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper",
         "grassmannian-qfim-fubini-study-kahler-madelung-unification-paper",
         "grassmannian-qism-bethe-ansatz-paper",
         "grassmannian-quantum-causal-inference-mpemba-paper",
@@ -226179,11 +226662,13 @@
         "grassmannian-thermo-electro-magnetics-lord-shulman-paper",
         "grassmannian-time-crystals-optical-time-reflection-paper",
         "grassmannian-tuning-materials-with-light-paper",
+        "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
         "grassmannian-unification-applications-roadmap-paper",
         "grassmannian-vectorial-longitudinal-polarization-paper",
         "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
         "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",
         "holographic-vectorial-laser-processing-magnetics-metals-plan",
+        "howto-blueprint-annotations",
         "huygens-grassmannian-amplituhedron-plan",
         "interfacial-electrical-properties-plan",
         "interfacial-heat-transport-plan",
@@ -226214,11 +226699,11 @@
         "standard-model-applied-frc-fusion-breeder-research-plan",
         "superradiance-zeldovich-cosmology-cw-lasers-plan",
         "superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan",
+        "syntax-lean-blueprint",
         "tools",
         "trajectories-graphrag-kgc-metrics-plan",
         "tuning-materials-with-light-plan",
         "unified-pending-closure-roadmap-plan",
-        "visualization",
         "wakefield-plasma-reactor-simulator-plan",
         "water",
         "wiki",
@@ -227465,15 +227950,15 @@
         "headings": [
           {
             "ids": [
-              "sustainablefactory-papers"
+              "papers"
             ],
             "level": 1,
-            "title": "sustainablefactory papers"
+            "title": "Papers"
           }
         ]
       },
       "source": "papers.md",
-      "title": "sustainablefactory papers",
+      "title": "Papers",
       "url": "papers.html"
     },
     {
@@ -228768,6 +229253,190 @@
             ],
             "level": 3,
             "title": "8.1 Verified Implementation Status vs. Genuinely Open Pure-Mathematics Frontier"
+          },
+          {
+            "ids": [
+              "cycles-1434-progress-log-unconditional-baby-steps",
+              "82-cycles-1434-progress-log-unconditional-baby-steps"
+            ],
+            "level": 3,
+            "title": "8.2 Cycles 14\u201334 Progress Log (Unconditional Baby Steps)"
+          },
+          {
+            "ids": [
+              "cycles-3555-progress-log-unconditional-baby-steps",
+              "83-cycles-3555-progress-log-unconditional-baby-steps"
+            ],
+            "level": 3,
+            "title": "8.3 Cycles 35\u201355 Progress Log (Unconditional Baby Steps)"
+          },
+          {
+            "ids": [
+              "cycles-5659-progress-log-broader-unconditional-suites",
+              "84-cycles-5659-progress-log-broader-unconditional-suites"
+            ],
+            "level": 3,
+            "title": "8.4 Cycles 56\u201359 Progress Log (Broader Unconditional Suites)"
+          },
+          {
+            "ids": [
+              "cycles-6065-progress-log-unconditional-baby-steps",
+              "85-cycles-6065-progress-log-unconditional-baby-steps"
+            ],
+            "level": 3,
+            "title": "8.5 Cycles 60\u201365 Progress Log (Unconditional Baby Steps)"
+          },
+          {
+            "ids": [
+              "cycles-6686-progress-log-zero-warning-lean-cleanup-21-unconditional-baby-steps",
+              "86-cycles-6686-progress-log-zero-warning-lean-cleanup--21-unconditional-baby-steps"
+            ],
+            "level": 3,
+            "title": "8.6 Cycles 66\u201386 Progress Log (Zero-Warning Lean Cleanup & 21 Unconditional Baby Steps)"
+          },
+          {
+            "ids": [
+              "detailed-closure-plan-for-the-three-remaining-open-tracks-rh-open-2-global-lambda-to-infty-spectralrealization-and-global-x-to-infty-adelic-trace-norm-convergence",
+              "9-detailed-closure-plan-for-the-three-remaining-open-tracks-rh-open-2-global--spectralrealization-and-global--adelic-trace-norm-convergence"
+            ],
+            "level": 2,
+            "title": "9. Detailed Closure Plan for the Three Remaining Open Tracks (RH-OPEN-2, Global \\lambda \\to \\infty SpectralRealization, and Global X \\to \\infty Adelic Trace-Norm Convergence)"
+          },
+          {
+            "ids": [
+              "track-a-unconditional-mathrm-gl-n-grh-lagarias-li-positivity-rh-open-2",
+              "91-track-a-unconditional--grh--lagarias-li-positivity-rh-open-2"
+            ],
+            "level": 3,
+            "title": "9.1 Track A: Unconditional \\mathrm{GL}_N GRH / Lagarias Li Positivity (RH-OPEN-2)"
+          },
+          {
+            "ids": [
+              "track-b-global-lambda-to-infty-spectralrealization-rh-open-3a-selfadjointspectraloperatorcertificate",
+              "92-track-b-global--spectralrealization-rh-open-3a--selfadjointspectraloperatorcertificate"
+            ],
+            "level": 3,
+            "title": "9.2 Track B: Global \\lambda \\to \\infty SpectralRealization (RH-OPEN-3a / SelfAdjointSpectralOperatorCertificate)"
+          },
+          {
+            "ids": [
+              "track-c-global-x-to-infty-adelic-trace-norm-convergence-rh-open-3b-adelicsatotracelimitcertificate",
+              "93-track-c-global--adelic-trace-norm-convergence-rh-open-3b--adelicsatotracelimitcertificate"
+            ],
+            "level": 3,
+            "title": "9.3 Track C: Global X \\to \\infty Adelic Trace-Norm Convergence (RH-OPEN-3b / AdelicSatoTraceLimitCertificate)"
+          },
+          {
+            "ids": [
+              "unified-execution-order-verification-gates",
+              "94-unified-execution-order--verification-gates"
+            ],
+            "level": 3,
+            "title": "9.4 Unified Execution Order & Verification Gates"
+          },
+          {
+            "ids": [
+              "sub-stage-decomposition-exact-reduction-plan-for-stages-a5-b5-and-c5",
+              "10-sub-stage-decomposition--exact-reduction-plan-for-stages-a5-b5-and-c5"
+            ],
+            "level": 2,
+            "title": "10. Sub-Stage Decomposition & Exact Reduction Plan for Stages A5, B5, and C5"
+          },
+          {
+            "ids": [
+              "stage-a5-decomposition-automorphicglnweil-lean",
+              "101-stage-a5-decomposition-automorphicglnweillean"
+            ],
+            "level": 3,
+            "title": "10.1 Stage A5 Decomposition (AutomorphicGLNWeil.lean)"
+          },
+          {
+            "ids": [
+              "stage-b5-decomposition-connesprolateoperator-lean",
+              "102-stage-b5-decomposition-connesprolateoperatorlean"
+            ],
+            "level": 3,
+            "title": "10.2 Stage B5 Decomposition (ConnesProlateOperator.lean)"
+          },
+          {
+            "ids": [
+              "stage-c5-decomposition-adelicrenormalization-lean",
+              "103-stage-c5-decomposition-adelicrenormalizationlean"
+            ],
+            "level": 3,
+            "title": "10.3 Stage C5 Decomposition (AdelicRenormalization.lean)"
+          },
+          {
+            "ids": [
+              "unified-stage-5-assembly-bridge-pending-lean",
+              "104-unified-stage-5-assembly-bridge-pendinglean"
+            ],
+            "level": 3,
+            "title": "10.4 Unified Stage-5 Assembly Bridge (Pending.lean)"
+          },
+          {
+            "ids": [
+              "unified-classical-rh-bridge-concrete-mathlib-riemannzeta-closure-plan-rh-open-4-stage-5-cores",
+              "11-unified-classical-rh-bridge--concrete-mathlib-riemannzeta-closure-plan-rh-open-4--stage-5-cores"
+            ],
+            "level": 2,
+            "title": "11. Unified Classical RH Bridge & Concrete Mathlib riemannZeta Closure Plan (RH-OPEN-4 + Stage-5 Cores)"
+          },
+          {
+            "ids": [
+              "verification-epistemic-boundary-rules",
+              "111-verification--epistemic-boundary-rules"
+            ],
+            "level": 3,
+            "title": "11.1 Verification & Epistemic Boundary Rules"
+          },
+          {
+            "ids": [
+              "what-else-is-needed-to-prove-rh-in-lean-4-missing-mathlib-infrastructure-vs-open-mathematical-breakthrough",
+              "12-what-else-is-needed-to-prove-rh-in-lean-4-missing-mathlib-infrastructure-vs-open-mathematical-breakthrough"
+            ],
+            "level": 2,
+            "title": "12. What Else Is Needed to Prove RH in Lean 4 (Missing Mathlib Infrastructure vs. Open Mathematical Breakthrough)"
+          },
+          {
+            "ids": [
+              "layer-1-missing-classical-analytic-number-theory-operator-infrastructure-unconditionally-formalizable-today",
+              "121-layer-1-missing-classical-analytic-number-theory--operator-infrastructure-unconditionally-formalizable-today"
+            ],
+            "level": 3,
+            "title": "12.1 Layer 1: Missing Classical Analytic Number Theory & Operator Infrastructure (Unconditionally Formalizable Today)"
+          },
+          {
+            "ids": [
+              "layer-2-the-genuinely-open-mathematical-breakthrough-stage-rh-5",
+              "122-layer-2-the-genuinely-open-mathematical-breakthrough-stage-rh-5"
+            ],
+            "level": 3,
+            "title": "12.2 Layer 2: The Genuinely Open Mathematical Breakthrough (Stage RH-5)"
+          },
+          {
+            "ids": [
+              "recommended-next-implementation-order",
+              "123-recommended-next-implementation-order"
+            ],
+            "level": 3,
+            "title": "12.3 Recommended Next Implementation Order"
+          },
+          {
+            "ids": [
+              "untapped-mathlib-v4-36-0-module-to-stage-matrix",
+              "124-untapped-mathlib-v4360-module-to-stage-matrix"
+            ],
+            "level": 3,
+            "title": "12.4 Untapped Mathlib v4.36.0 Module-to-Stage Matrix"
+          },
+          {
+            "ids": [
+              "post-wave-2-rhclassicalgaps-rhclassicalgapsdeep-audit-what-else-needs-to-be-done-to-prove-rh-in-lean-4",
+              "125-post-wave-2--rhclassicalgaps--rhclassicalgapsdeep-audit-what-else-needs-to-be-done-to-prove-rh-in-lean-4"
+            ],
+            "level": 3,
+            "title": "12.5 Post-Wave-2 & RHClassicalGaps / RHClassicalGapsDeep Audit: What Else Needs to Be Done to Prove RH in Lean 4"
           }
         ]
       },
@@ -229072,6 +229741,288 @@
       "source": "signals-blueprint.md",
       "title": "Signals Lean Blueprint",
       "url": "signals-blueprint.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-tvtuner-branch-coverage-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-tvtuner-branch-coverage-plan",
+              "written-plan-100-branch-coverage-for-signals-tvtuner"
+            ],
+            "level": 1,
+            "title": "Written Plan: 100% Branch Coverage for signals-tvtuner"
+          },
+          {
+            "ids": [
+              "tooling-measurement-setup",
+              "1-tooling--measurement-setup"
+            ],
+            "level": 2,
+            "title": "1. Tooling & Measurement Setup"
+          },
+          {
+            "ids": [
+              "structural-testability-refactors-zero-behavior-change",
+              "2-structural-testability-refactors-zero-behavior-change"
+            ],
+            "level": 2,
+            "title": "2. Structural Testability Refactors (Zero Behavior Change)"
+          },
+          {
+            "ids": [
+              "module-by-module-branch-inventory-test-matrix",
+              "3-module-by-module-branch-inventory--test-matrix"
+            ],
+            "level": 2,
+            "title": "3. Module-by-Module Branch Inventory & Test Matrix"
+          },
+          {
+            "ids": [
+              "execution-phases",
+              "4-execution-phases"
+            ],
+            "level": 2,
+            "title": "4. Execution Phases"
+          }
+        ]
+      },
+      "source": "signals-tvtuner-branch-coverage-plan.md",
+      "title": "Written Plan: 100% Branch Coverage for signals-tvtuner",
+      "url": "signals-tvtuner-branch-coverage-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-tvtuner-desktop-usb-signal-lock-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-tvtuner-desktop-usb-signal-lock-plan",
+              "written-plan-native-desktop-local-usb-sdr-execution-and-real-rf-signal-lock"
+            ],
+            "level": 1,
+            "title": "Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock"
+          },
+          {
+            "ids": [
+              "why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop-local-backend",
+              "1-why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop--local-backend"
+            ],
+            "level": 2,
+            "title": "1. Why Move from Browser WebUSB to Local USB Device (signals-tvtuner Desktop / Local Backend)"
+          },
+          {
+            "ids": [
+              "phased-implementation-plan",
+              "2-phased-implementation-plan"
+            ],
+            "level": 2,
+            "title": "2. Phased Implementation Plan"
+          },
+          {
+            "ids": [
+              "phase-1-local-usb-iq-streamer-desktop-launch-src-signals-tvtuner",
+              "phase-1--local-usb-iq-streamer--desktop-launch-srcsignals-tvtuner"
+            ],
+            "level": 3,
+            "title": "Phase 1 \u2014 Local USB IQ Streamer & Desktop Launch (src/signals-tvtuner)"
+          },
+          {
+            "ids": [
+              "phase-2-solve-signal-lock-on-am-noaa-wx-radio-162-400162-550-mhz-5301700-khz",
+              "phase-2--solve-signal-lock-on-am--noaa-wx-radio-162400162550-mhz-5301700-khz"
+            ],
+            "level": 3,
+            "title": "Phase 2 \u2014 Solve Signal Lock on AM & NOAA WX Radio (162.400\u2013162.550 MHz, 530\u20131700 kHz)"
+          },
+          {
+            "ids": [
+              "phase-3-solve-signal-lock-on-wideband-fm-rbds-rds-88-1107-9-mhz",
+              "phase-3--solve-signal-lock-on-wideband-fm--rbdsrds-8811079-mhz"
+            ],
+            "level": 3,
+            "title": "Phase 3 \u2014 Solve Signal Lock on Wideband FM & RBDS/RDS (88.1\u2013107.9 MHz)"
+          },
+          {
+            "ids": [
+              "phase-4-solve-signal-lock-video-decode-on-atsc-1-0-545-569-mhz-atsc-3-0-international-modes",
+              "phase-4--solve-signal-lock--video-decode-on-atsc-10-545--569-mhz-atsc-30--international-modes"
+            ],
+            "level": 3,
+            "title": "Phase 4 \u2014 Solve Signal Lock & Video Decode on ATSC 1.0 (545 / 569 MHz), ATSC 3.0, & International Modes"
+          }
+        ]
+      },
+      "source": "signals-tvtuner-desktop-usb-signal-lock-plan.md",
+      "title": "Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock",
+      "url": "signals-tvtuner-desktop-usb-signal-lock-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-tvtuner-fm-atsc1-signal-lock-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-tvtuner-fm-atsc1-signal-lock-plan",
+              "written-plan-fm-radio-atsc-1-0-signal-lock-iq-capture-and-optimization",
+              "written-plan-fm-radio--atsc-10-signal-lock-iq-capture-and-optimization"
+            ],
+            "level": 1,
+            "title": "Written Plan: FM Radio & ATSC 1.0 Signal Lock, IQ Capture, and Optimization"
+          },
+          {
+            "ids": [
+              "root-cause-analysis",
+              "1-root-cause-analysis"
+            ],
+            "level": 2,
+            "title": "1. Root Cause Analysis"
+          },
+          {
+            "ids": [
+              "implementation-optimization-plan",
+              "2-implementation--optimization-plan"
+            ],
+            "level": 2,
+            "title": "2. Implementation & Optimization Plan"
+          }
+        ]
+      },
+      "source": "signals-tvtuner-fm-atsc1-signal-lock-plan.md",
+      "title": "Written Plan: FM Radio & ATSC 1.0 Signal Lock, IQ Capture, and Optimization",
+      "url": "signals-tvtuner-fm-atsc1-signal-lock-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-tvtuner-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-tvtuner-plan",
+              "written-plan-signals-tvtuner-tauri-web-wgpu-oxideav-atsc-1-0-3-0-tv-tuner-crate",
+              "written-plan-signals-tvtuner-tauri-web--wgpu--oxideav-atsc-1030-tv-tuner-crate"
+            ],
+            "level": 1,
+            "title": "Written Plan: signals-tvtuner (tauri-web + wgpu + oxideav) ATSC 1.0/3.0 TV Tuner Crate"
+          },
+          {
+            "ids": [
+              "objectives-architecture",
+              "1-objectives--architecture"
+            ],
+            "level": 2,
+            "title": "1. Objectives & Architecture"
+          },
+          {
+            "ids": [
+              "tv-tuner-interface-specification",
+              "2-tv-tuner-interface-specification"
+            ],
+            "level": 2,
+            "title": "2. TV Tuner Interface Specification"
+          },
+          {
+            "ids": [
+              "tuner-parameters-tunerparams",
+              "21-tuner-parameters-tunerparams"
+            ],
+            "level": 3,
+            "title": "2.1 Tuner Parameters (TunerParams)"
+          },
+          {
+            "ids": [
+              "channels-channelentry-channelmap",
+              "22-channels-channelentry--channelmap"
+            ],
+            "level": 3,
+            "title": "2.2 Channels (ChannelEntry & ChannelMap)"
+          },
+          {
+            "ids": [
+              "volume-audio-volumestate-oxideavtunersink",
+              "23-volume--audio-volumestate--oxideavtunersink"
+            ],
+            "level": 3,
+            "title": "2.3 Volume & Audio (VolumeState & OxideAvTunerSink)"
+          },
+          {
+            "ids": [
+              "verification-plan",
+              "3-verification-plan"
+            ],
+            "level": 2,
+            "title": "3. Verification Plan"
+          }
+        ]
+      },
+      "source": "signals-tvtuner-plan.md",
+      "title": "Written Plan: signals-tvtuner (tauri-web + wgpu + oxideav) ATSC 1.0/3.0 TV Tuner Crate",
+      "url": "signals-tvtuner-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-tvtuner-video-decode-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-tvtuner-video-decode-plan",
+              "written-plan-real-mpeg-2-ts-cmaf-video-decoding-display-via-oxideav-and-wgpu",
+              "written-plan-real-mpeg-2-ts--cmaf-video-decoding--display-via-oxideav-and-wgpu"
+            ],
+            "level": 1,
+            "title": "Written Plan: Real MPEG-2 TS / CMAF Video Decoding & Display via oxideav and wgpu"
+          },
+          {
+            "ids": [
+              "current-state-why-real-video-is-not-displayed-yet",
+              "1-current-state--why-real-video-is-not-displayed-yet"
+            ],
+            "level": 2,
+            "title": "1. Current State & Why Real Video Is Not Displayed Yet"
+          },
+          {
+            "ids": [
+              "implementation-plan",
+              "2-implementation-plan"
+            ],
+            "level": 2,
+            "title": "2. Implementation Plan"
+          },
+          {
+            "ids": [
+              "phase-1-atsc-1-0-mpeg-2-ts-demuxer-ts-demux-rs",
+              "phase-1--atsc-10-mpeg-2-ts-demuxer-ts_demuxrs"
+            ],
+            "level": 3,
+            "title": "Phase 1 \u2014 ATSC 1.0 MPEG-2 TS Demuxer (ts_demux.rs)"
+          },
+          {
+            "ids": [
+              "phase-2-oxideav-codec-registration-frame-extraction-oxideav-sink-rs",
+              "phase-2--oxideav-codec-registration--frame-extraction-oxideav_sinkrs"
+            ],
+            "level": 3,
+            "title": "Phase 2 \u2014 oxideav Codec Registration & Frame Extraction (oxideav_sink.rs)"
+          },
+          {
+            "ids": [
+              "phase-3-honest-video-lock-gating-web-display-tuner-rs-web-app-js",
+              "phase-3--honest-video_lock-gating--web-display-tunerrs-webappjs"
+            ],
+            "level": 3,
+            "title": "Phase 3 \u2014 Honest video_lock Gating & Web Display (tuner.rs, web/app.js)"
+          }
+        ]
+      },
+      "source": "signals-tvtuner-video-decode-plan.md",
+      "title": "Written Plan: Real MPEG-2 TS / CMAF Video Decoding & Display via oxideav and wgpu",
+      "url": "signals-tvtuner-video-decode-plan.html"
     },
     {
       "children": [],
@@ -229772,6 +230723,149 @@
     },
     {
       "children": [],
+      "docname": "syntax-lean-blueprint",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "syntax-lean-blueprint",
+              "lean-blueprint-leanarchitect-docstring-syntax-reference",
+              "lean-blueprint--leanarchitect-docstring-syntax-reference"
+            ],
+            "level": 1,
+            "title": "Lean Blueprint & LeanArchitect Docstring Syntax Reference"
+          },
+          {
+            "ids": [
+              "architecture-four-documentation-channels-in-a-lean-4-file",
+              "1-architecture-four-documentation-channels-in-a-lean-4-file"
+            ],
+            "level": 2,
+            "title": "1. Architecture: Four Documentation Channels in a Lean 4 File"
+          },
+          {
+            "ids": [
+              "exact-blueprint-attribute-grammar",
+              "2-exact-blueprint-attribute-grammar"
+            ],
+            "level": 2,
+            "title": "2. Exact @[blueprint] Attribute Grammar"
+          },
+          {
+            "ids": [
+              "option-reference"
+            ],
+            "level": 3,
+            "title": "Option Reference"
+          },
+          {
+            "ids": [
+              "inline-proof-docstrings-tacticdoccomment",
+              "3-inline-proof-docstrings-tacticdoccomment"
+            ],
+            "level": 2,
+            "title": "3. Inline Proof Docstrings (tacticDocComment)"
+          },
+          {
+            "ids": [
+              "rules-and-edge-cases-for-inline-proof-docstrings"
+            ],
+            "level": 3,
+            "title": "Rules and Edge Cases for Inline Proof Docstrings"
+          },
+          {
+            "ids": [
+              "module-narrative-comments-blueprint-comment",
+              "4-module-narrative-comments-blueprint_comment"
+            ],
+            "level": 2,
+            "title": "4. Module Narrative Comments (blueprint_comment)"
+          },
+          {
+            "ids": [
+              "dependency-inference-blueprint-using-and-sorry-using",
+              "5-dependency-inference-blueprint_using-and-sorry_using"
+            ],
+            "level": 2,
+            "title": "5. Dependency Inference, blueprint_using, and sorry_using"
+          },
+          {
+            "ids": [
+              "automatic-inference-architect-collectused-lean",
+              "automatic-inference-architectcollectusedlean"
+            ],
+            "level": 3,
+            "title": "Automatic Inference (Architect/CollectUsed.lean)"
+          },
+          {
+            "ids": [
+              "manual-dependency-overrides"
+            ],
+            "level": 3,
+            "title": "Manual Dependency Overrides"
+          },
+          {
+            "ids": [
+              "multi-declaration-nodes-upstreamed-mathlib-results",
+              "6-multi-declaration-nodes--upstreamed-mathlib-results"
+            ],
+            "level": 2,
+            "title": "6. Multi-Declaration Nodes & Upstreamed Mathlib Results"
+          },
+          {
+            "ids": [
+              "merging-multiple-lean-declarations-into-one-blueprint-node"
+            ],
+            "level": 3,
+            "title": "Merging Multiple Lean Declarations into One Blueprint Node"
+          },
+          {
+            "ids": [
+              "tagging-imported-or-upstreamed-constants"
+            ],
+            "level": 3,
+            "title": "Tagging Imported or Upstreamed Constants"
+          },
+          {
+            "ids": [
+              "interactive-inspection-commands",
+              "7-interactive-inspection-commands"
+            ],
+            "level": 2,
+            "title": "7. Interactive Inspection Commands"
+          },
+          {
+            "ids": [
+              "lean-4-latex-authoring-rules-checklist",
+              "8-lean-4--latex-authoring-rules-checklist"
+            ],
+            "level": 2,
+            "title": "8. Lean 4 & LaTeX Authoring Rules (Checklist)"
+          },
+          {
+            "ids": [
+              "cross-referencing-blueprint-nodes-from-myst-markdown-papers",
+              "9-cross-referencing-blueprint-nodes-from-myst-markdown-papers"
+            ],
+            "level": 2,
+            "title": "9. Cross-Referencing Blueprint Nodes from MyST Markdown Papers"
+          },
+          {
+            "ids": [
+              "build-verification-commands-src-signals",
+              "10-build--verification-commands-srcsignals"
+            ],
+            "level": 2,
+            "title": "10. Build & Verification Commands (src/signals/)"
+          }
+        ]
+      },
+      "source": "syntax-lean-blueprint.md",
+      "title": "Lean Blueprint & LeanArchitect Docstring Syntax Reference",
+      "url": "syntax-lean-blueprint.html"
+    },
+    {
+      "children": [],
       "docname": "titles",
       "doctree": {
         "headings": [
@@ -230087,80 +231181,6 @@
       "source": "unified-pending-closure-roadmap-plan.md",
       "title": "Unified Pending Boundary Closure Plan: Cross-Domain Certificate Architecture Across All Seven PendingBoundary Gates",
       "url": "unified-pending-closure-roadmap-plan.html"
-    },
-    {
-      "children": [],
-      "docname": "visualization",
-      "doctree": {
-        "headings": [
-          {
-            "ids": [
-              "data-visualization"
-            ],
-            "level": 1,
-            "title": "Data Visualization"
-          },
-          {
-            "ids": [
-              "integrated-process-flows"
-            ],
-            "level": 2,
-            "title": "Integrated Process Flows"
-          },
-          {
-            "ids": [
-              "example-phase-1-flow"
-            ],
-            "level": 3,
-            "title": "Example: Phase 1 Flow"
-          },
-          {
-            "ids": [
-              "exploring-turtle-star-data"
-            ],
-            "level": 2,
-            "title": "Exploring Turtle-star Data"
-          },
-          {
-            "ids": [
-              "turtle-snippet"
-            ],
-            "level": 3,
-            "title": "Turtle Snippet"
-          },
-          {
-            "ids": [
-              "large-scale-visualization"
-            ],
-            "level": 2,
-            "title": "Large Scale Visualization"
-          },
-          {
-            "ids": [
-              "schema-local-process-ontology"
-            ],
-            "level": 2,
-            "title": "Schema: Local Process Ontology"
-          },
-          {
-            "ids": [
-              "schema-industrial-ontologies-foundry-iof-core"
-            ],
-            "level": 2,
-            "title": "Schema: Industrial Ontologies Foundry (IOF) Core"
-          },
-          {
-            "ids": [
-              "schema-dependency-hierarchy"
-            ],
-            "level": 2,
-            "title": "Schema Dependency Hierarchy"
-          }
-        ]
-      },
-      "source": "visualization.md",
-      "title": "Data Visualization",
-      "url": "visualization.html"
     },
     {
       "children": [],

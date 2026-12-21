@@ -42,15 +42,17 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Chat Physics Catalog" href="chat-physics-catalog.html" />
+    <link rel="prev" title="Lean Blueprint &amp; LeanArchitect Docstring Syntax Reference" href="syntax-lean-blueprint.html" />
   
     
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-gGjtxVgDHXNkiGlimXoE1U2KO+tIe/mpaaIxznXepXy7hm8LTer5tRPzum8OBXAg"  />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
   
-  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-O6JzzYAaN9L1lXGrrm/JeSQEmn8+J0Wl7Gl05eY908q2FOhc1hDwsM+oxBG7UMLo"  />
-  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
 
   
     
@@ -77,8 +79,8 @@
       <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
     
   
-  <script src="_static/js/local.js" integrity="sha384-/1llXAnAMEkqA+ZTq1a/KYC6MitAmpvuQyied5a7GQ7VVmFbU64AKlm4puktdtDa" ></script>
-  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
  
   </head>
   <body role="document">
@@ -116,6 +118,8 @@
               </li>
 
             
+              <li><a href="syntax-lean-blueprint.html" title="Lean Blueprint &amp; LeanArchitect Docstring Syntax Reference" accesskey="P">previous </a></li>
+              <li><a href="chat-physics-catalog.html" title="Chat Physics Catalog" accesskey="N">next </a></li>
               <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
             
             <li class="visible-xs"><a href="_sources/howto-blueprint-annotations.md.txt" rel="nofollow">Show Source</a></li>
@@ -167,6 +171,16 @@
 </ul>
 
   </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="syntax-lean-blueprint.html"
+                          title="previous chapter">Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="chat-physics-catalog.html"
+                          title="next chapter">Chat Physics Catalog</a></p>
+  </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
     <ul class="this-page-menu">
@@ -202,7 +216,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="howto-blueprint-annotations">
 <span id="how-to-guide-lean-4-blueprint-annotations-blueprint-vs-docstrings-in-signals"></span><h1>How-To Guide: Lean 4 Blueprint Annotations (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code>) vs. Docstrings in <code class="docutils literal notranslate"><span class="pre">Signals</span></code><a class="headerlink" href="#howto-blueprint-annotations" title="Link to this heading">¶</a></h1>
-<p>This guide explains <strong>why</strong> <code class="docutils literal notranslate"><span class="pre">Signals</span></code> uses <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>), <strong>when</strong> annotations are worth adding vs. skipping, <strong>what</strong> belongs in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Lean docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code> metadata, and the exact syntax conventions verified in this repository.</p>
+<p>This guide explains <strong>why</strong> <code class="docutils literal notranslate"><span class="pre">Signals</span></code> uses <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code>), <strong>when</strong> annotations are worth adding vs. skipping, <strong>what</strong> belongs in <code class="docutils literal notranslate"><span class="pre">/--</span> <span class="pre">...</span> <span class="pre">-/</span></code> Lean docstrings vs. <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint</span> <span class="pre">...]</span></code> metadata, and the exact syntax conventions verified in this repository. For the complete <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> attribute grammar, inline proof docstrings, <code class="docutils literal notranslate"><span class="pre">blueprint_comment</span></code>, <code class="docutils literal notranslate"><span class="pre">blueprint_using</span></code>/<code class="docutils literal notranslate"><span class="pre">sorry_using</span></code>, and <code class="docutils literal notranslate"><span class="pre">#show_blueprint</span></code> commands, see <a class="reference internal" href="syntax-lean-blueprint.html"><span class="std std-doc">Lean Blueprint &amp; <code class="docutils literal notranslate"><span class="pre">LeanArchitect</span></code> Docstring Syntax Reference</span></a>.</p>
 <hr class="docutils" />
 <section id="what-are-the-advantages-of-blueprint-annotations">
 <span id="1-what-are-the-advantages-of-blueprint-annotations"></span><h2>1. What Are the Advantages of <code class="docutils literal notranslate"><span class="pre">&#64;[blueprint]</span></code> Annotations?<a class="headerlink" href="#what-are-the-advantages-of-blueprint-annotations" title="Link to this heading">¶</a></h2>
@@ -366,6 +380,8 @@ make<span class="w"> </span>-C<span class="w"> </span>src/signals<span class="w"
     </ul>
 <ul class="nav navbar-nav text-center">
       
+        <li><a href="syntax-lean-blueprint.html" title="Lean Blueprint &amp; LeanArchitect Docstring Syntax Reference" >previous</a></li>
+        <li><a href="chat-physics-catalog.html" title="Chat Physics Catalog" >next</a></li>
         <li><a href="genindex.html" title="General Index" >index</a></li>
         <li><a href="#">top</a></li> 
       

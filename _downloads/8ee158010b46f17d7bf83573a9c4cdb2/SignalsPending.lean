@@ -1,10 +1,14 @@
-import Architect
-import Signals.Pending
-import Signals.PaperModels
-import Signals.QuantumGravity.GShpOsidCollapse
-import Signals.SatoGrassmannian.MetaplecticTautochrone
-import Signals.SatoNavierStokesYoshida
-import Signals.DissipativeSymplectic
+module
+
+public import Architect
+public import Signals.Pending
+public import Signals.PaperModels
+public import Signals.QuantumGravity.GShpOsidCollapse
+public import Signals.SatoGrassmannian.MetaplecticTautochrone
+public import Signals.SatoNavierStokesYoshida
+public import Signals.DissipativeSymplectic
+
+@[expose] public section
 
 namespace SignalsPending
 
@@ -2879,6 +2883,7 @@ lemma pending_post_alpoge_and_model17_governance
       Nonempty Model17TwistorGovernanceGate :=
   post_alpoge_and_lidskii_reduce_open_obligations lidskii rhPost twistor17
 
+set_option linter.concreteInstances false in
 @[blueprint "lem:signals-pending-lidskii-of-trace-ideal-norm"
   (title := "Constructive LidskiiFredholmDetCertificate from TraceIdealNorm on Hardy H+")
   (statement := /-- Any \texttt{TraceIdealNorm} on $H_+$ containing \texttt{TraceClassIdeal}

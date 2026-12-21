@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
-import Signals.DFT
-import Signals.MHD
-import Signals.NuclearFusion
-import Signals.Photoelectric
-import Signals.QuantumGravity.Model17aCovariantClosure
-import Signals.QuantumGravity.Model17bSuperfluidCustodial
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+public import Signals.DFT
+public import Signals.MHD
+public import Signals.NuclearFusion
+public import Signals.Photoelectric
+public import Signals.QuantumGravity.Model17aCovariantClosure
+public import Signals.QuantumGravity.Model17bSuperfluidCustodial
+
+@[expose] public section
 
 namespace Signals.MagneticsAndMetals
 

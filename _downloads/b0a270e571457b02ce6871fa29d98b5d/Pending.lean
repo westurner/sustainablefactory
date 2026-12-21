@@ -1,49 +1,53 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Acoustics
-import Signals.ActiveOptics
-import Signals.AntimatterGravity
-import Signals.Applications
-import Signals.Bio
-import Signals.CavityQED
-import Signals.DDF
-import Signals.DFT
-import Signals.ProtocolZ8
-import Signals.QuditQEC
-import Signals.SemiDirac
-import Signals.LaserProcesses
-import Signals.LaserReferences
-import Signals.Geometry
-import Signals.DirectionalBroadbandAntenna
-import Signals.HawkingRadiation
-import Signals.Homodyne
-import Signals.Huygens
-import Signals.LayerCodes
-import Signals.LayerGroups
-import Signals.QECReferences
-import Signals.Maxwell
-import Signals.MHD
-import Signals.MultiArrayImaging
-import Signals.NavierStokes
-import Signals.NonDestructive
-import Signals.OAM
-import Signals.PaperModels
-import Signals.Photoelectric
-import Signals.Proca
-import Signals.Propagation
-import Signals.QuantumCausalInference
-import Signals.QuantumGravity.Model17bCustodialSuppression
-import Signals.QuantumGravity.NonlinearCollapseStability
-import Signals.QuantumGravitySufficiency
-import Signals.QuantumTrajectories
-import Signals.RiemannSpectral
-import Signals.SatoGrassmannian
-import Signals.SolitonBus
-import Signals.Units
-import Signals.YangMillsHiggsCPT
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Acoustics
+public import Signals.ActiveOptics
+public import Signals.AntimatterGravity
+public import Signals.Applications
+public import Signals.Bio
+public import Signals.CavityQED
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.ProtocolZ8
+public import Signals.QuditQEC
+public import Signals.SemiDirac
+public import Signals.LaserProcesses
+public import Signals.LaserReferences
+public import Signals.Geometry
+public import Signals.DirectionalBroadbandAntenna
+public import Signals.HawkingRadiation
+public import Signals.Homodyne
+public import Signals.Huygens
+public import Signals.LayerCodes
+public import Signals.LayerGroups
+public import Signals.QECReferences
+public import Signals.Maxwell
+public import Signals.MHD
+public import Signals.MultiArrayImaging
+public import Signals.NavierStokes
+public import Signals.NonDestructive
+public import Signals.OAM
+public import Signals.PaperModels
+public import Signals.Photoelectric
+public import Signals.Proca
+public import Signals.Propagation
+public import Signals.QuantumCausalInference
+public import Signals.QuantumGravity.Model17bCustodialSuppression
+public import Signals.QuantumGravity.NonlinearCollapseStability
+public import Signals.QuantumGravitySufficiency
+public import Signals.QuantumTrajectories
+public import Signals.RiemannSpectral
+public import Signals.SatoGrassmannian
+public import Signals.SolitonBus
+public import Signals.Units
+public import Signals.YangMillsHiggsCPT
+
+@[expose] public section
 
 namespace Signals.Pending
 
@@ -11840,9 +11844,9 @@ required for full `10/10` sufficiency:
 5. Laboratory observation of gravitationally induced entanglement (`BMV`) & active photon sourcing ($\eta_{\mathrm{act}}^\gamma \in \{0, 1\}$) (`bmvEntanglementAndActivePhotonLabClosed`). -/
 @[blueprint "def:pending-quantumgravitysufficiencypendingboundary" (title := "pending: QuantumGravitySufficiencyPendingBoundary")]
 structure QuantumGravitySufficiencyPendingBoundary where
-  /-- Number of currently tabled gravity models audited (`21`). -/
+  /-- Number of currently tabled gravity models audited (`23`). -/
   auditedModelCount : Nat
-  auditedModelCount_eq : auditedModelCount = 21
+  auditedModelCount_eq : auditedModelCount = 23
   /-- UV softening stiffness $c_2 > 0$ in candidate Model `17` transfer factor. -/
   uvStiffnessC2 : ℝ
   uvStiffnessC2_pos : 0 < uvStiffnessC2
@@ -11886,7 +11890,7 @@ theorem QuantumGravitySufficiencyPendingBoundary.not_allQgGatesClosed_of_any_ref
   · exact hr h5
 
 /-- Verified Donoghue EFT matching, pole-free Model `17` UV transfer, Hayward core algebra,
-and 21-model audit checks do **not** close the five non-perturbative QG sufficiency gates
+and 23-model audit checks do **not** close the five non-perturbative QG sufficiency gates
 when external mathematical and experimental witnesses are absent. -/
 theorem qg_sufficiency_identities_do_not_close_pending_gates
     (c2 : ℝ) (hc2 : 0 < c2) :
@@ -11900,7 +11904,7 @@ theorem qg_sufficiency_identities_do_not_close_pending_gates
         microscopicBHMicrostatesPageClosed := False
         nonsingularDynamicCollapseClosed := False
         bmvEntanglementAndActivePhotonLabClosed := False }
-    b.auditedModelCount = 21 ∧
+    b.auditedModelCount = 23 ∧
       0 < b.uvStiffnessC2 ∧
       ¬ b.allQgGatesClosed := by
   dsimp only
@@ -12337,6 +12341,23 @@ structure RHConstructiveSpectralBoundaries (H : Type)
   automorphicGLNWeilPositivity : Prop
   proof_gln : automorphicGLNWeilPositivity
 
+/-- **Unified Stage-5 Assembly Bridge (`Section 10.4`):**
+Assembles `RHConstructiveSpectralBoundaries H` directly from the Stage-5 certificates
+and an `AutomorphicA5PairPositivityWitness N` (via `gln_a5_grh_of_pair_li_nonneg`),
+leaving `A5-Core`, `B5-Core`, and `C5-Core` as the exact minimal unaxiomatized frontier. -/
+@[blueprint "def:pending-rhconstructivespectralboundaries-ofstage5witnesses" (title := "pending: RHConstructiveSpectralBoundaries.ofStage5Witnesses")]
+def RHConstructiveSpectralBoundaries.ofStage5Witnesses {H : Type}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (adelic : AdelicSatoTraceLimitCertificate H)
+    (connes : SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    RHConstructiveSpectralBoundaries H where
+  adelicSatoTraceLimit := adelic
+  canonicalConnesOperator := connes
+  automorphicGLNWeilPositivity := ∀ ρ : ℂ, gln.L.NonTrivialLZero ρ → ρ.re = 1 / 2
+  proof_gln := (Signals.SatoGrassmannian.AutomorphicGLNWeil.gln_a5_grh_of_pair_li_nonneg gln).critical_line
+
 /-- Factored RH pending boundary separating conditional truth-value corollaries
 (`RH-ENG-1`, `RH-ENG-3`) from genuinely open constructive infinite-dimensional &
 `GL_N` gates (`RH-ENG-2`, `RH-ENG-4`). -/
@@ -12345,6 +12366,48 @@ structure PostAlpogeRHPendingBoundary (H : Type)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   truthCorollaries : RHTruthValueCorollaries
   constructiveBridges : RHConstructiveSpectralBoundaries H
+
+/-- **Track-Agnostic Classical RH Truth-Value Constructor:**
+Any proof of Mathlib's `_root_.RiemannHypothesis` (whether via Stage `A5` at `GL₁`,
+Stage `B5` semilocal prolate Weyl sequences, Stage `C5` counterterm nonvanishing, or an
+external `AlpogeRHWitness`) discharges `RHTruthValueCorollaries` with concrete pairwise
+Li positivity on `NonTrivialRiemannZetaZero`. -/
+@[blueprint "def:pending-rhtruthvaluecorollaries-ofclassicalrh" (title := "pending: RHTruthValueCorollaries.ofClassicalRH")]
+def RHTruthValueCorollaries.ofClassicalRH
+    (dbnUpper : DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : StripGaussianWeilCertificate)
+    (hRH : _root_.RiemannHypothesis) :
+    RHTruthValueCorollaries where
+  dbnUpper := dbnUpper
+  stripGaussianWeil := stripGaussianWeil
+  globalLiPositivity :=
+    ∀ ρ : ℂ,
+      Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
+      ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n
+  proof_li :=
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg.mp hRH
+
+/-- **Unified Classical RH + Stage-5 Assembly Bridge (`Section 11 / RH-4`):**
+Assembles `PostAlpogeRHPendingBoundary H` directly from a Stage-B5 semilocal prolate Weyl
+witness for Mathlib's concrete `riemannXiSpectral`, the Stage-5 constructive certificates,
+and `dbnUpper` / `stripGaussianWeil` certificates. -/
+@[blueprint "def:pending-postalpogerhpendingboundary-ofclassicalstage5witnesses" (title := "pending: PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses")]
+def PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses {H : Type}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (dbnUpper : DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : StripGaussianWeilCertificate)
+    (b5 : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral)
+    (adelic : AdelicSatoTraceLimitCertificate H)
+    (connes : SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    PostAlpogeRHPendingBoundary H where
+  truthCorollaries :=
+    RHTruthValueCorollaries.ofClassicalRH dbnUpper stripGaussianWeil
+      (Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness b5)
+  constructiveBridges :=
+    RHConstructiveSpectralBoundaries.ofStage5Witnesses adelic connes gln
 
 /-- Governance witness certifying that supplying the trace-class Lidskii bundle,
 factored RH boundary, and Model `17a`/`17b` twistor governance gate witnesses all
@@ -12359,6 +12422,7 @@ theorem post_alpoge_and_lidskii_reduce_open_obligations
     Nonempty Model17TwistorGovernanceGate :=
   ⟨⟨lidskii⟩, ⟨rhPost⟩, ⟨twistor17⟩⟩
 
+set_option linter.concreteInstances false in
 /-- **RH-OPEN-1 Constructive Builder:** Any `[TraceIdealNorm hardyPolarization.HPlus]`
 containing `TraceClassIdeal` constructively builds a complete `LidskiiFredholmDetCertificate`
 via `LidskiiInstanceBridge.instFredholmDetTheoryOfTraceIdealNorm`. -/
@@ -13439,5 +13503,50 @@ theorem PenroseZeldovichEnergyPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h3
   · exact hr h4
   · exact hr h5
+
+/-- Explicit epistemic boundary for the `MLGRU` + `QCI-NCM` + `Quantum Jeffrey` +
+`Semantic GraphRAG` + `Tautological-Bundle KGC` synthesis (`Zhu et al. 2026`, `s43588-026-01089-4`;
+`Kumbong et al. 2026`, `arXiv:2610.14162`). Isolates empirical neuromorphic Loihi 2
+energy/throughput on coarse-to-fine NCM workloads, ternary-NCM convergence without
+activation-outlier collapse, empirical GraphRAG/KGC benchmark accuracy, and physical
+`LHAT`/Loihi 2 hybrid hardware calibration as open experimental gates. -/
+@[blueprint "def:pending-mlgruqcincmpendingboundary" (title := "pending: MlgruQciNcmPendingBoundary")]
+structure MlgruQciNcmPendingBoundary where
+  /-- Ternary BitLinear `MLGRU-NCM` convergence verified on LM1B / OWT / Sudoku without outlier collapse. -/
+  ternaryMlgruNcmConvergenceVerified : Prop
+  /-- Multi-chip neuromorphic (Loihi 2) energy & throughput measured on $K$-level coarse-to-fine NCM workloads. -/
+  neuromorphicMlgruNcmEnergyMeasured : Prop
+  /-- Empirical `QCI-MLGRU` Semantic GraphRAG & Tautological-Bundle `KGC` MRR/Hits@k benchmarked. -/
+  graphRagAndTautologicalKgcBenchmarked : Prop
+  /-- Physical `LHAT` + Loihi 2 / `N-LIG`/`B-LIG` OAM steering hardware calibration verified. -/
+  lhatNeuromorphicHybridCalibrated : Prop
+
+/-- Predicate asserting all four `QCI-NCM-MLGRU` empirical/hardware gates are closed. -/
+@[blueprint "def:pending-mlgruqcincmpendingboundary-allgatesclosed" (title := "pending: MlgruQciNcmPendingBoundary.allGatesClosed")]
+def MlgruQciNcmPendingBoundary.allGatesClosed
+    (b : MlgruQciNcmPendingBoundary) : Prop :=
+  b.ternaryMlgruNcmConvergenceVerified ∧
+    b.neuromorphicMlgruNcmEnergyMeasured ∧
+    b.graphRagAndTautologicalKgcBenchmarked ∧
+    b.lhatNeuromorphicHybridCalibrated
+
+/-- Falsifiability of `MlgruQciNcmPendingBoundary`: refuting any single gate rules out `allGatesClosed`. -/
+@[blueprint "thm:pending-qci-ncm-mlgru-falsifiable"
+  (title := "Falsifiability of MlgruQciNcmPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{MlgruQciNcmPendingBoundary} rules out closure. -/)]
+theorem MlgruQciNcmPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : MlgruQciNcmPendingBoundary)
+    (h_refuted : ¬ b.ternaryMlgruNcmConvergenceVerified ∨
+      ¬ b.neuromorphicMlgruNcmEnergyMeasured ∨
+      ¬ b.graphRagAndTautologicalKgcBenchmarked ∨
+      ¬ b.lhatNeuromorphicHybridCalibrated) :
+    ¬ b.allGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4⟩
+  rcases h_refuted with hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
 
 end Signals.Pending

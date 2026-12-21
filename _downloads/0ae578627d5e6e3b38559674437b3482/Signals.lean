@@ -1,73 +1,77 @@
-import Signals.Acoustics
-import Signals.AntiFireCannon
-import Signals.AntimatterGravity
-import Signals.Applications
-import Signals.Bio
-import Signals.CanonicalForms
-import Signals.CarbonMaterialsQCTC
-import Signals.Coherence
-import Signals.Contracts
-import Signals.DDF
-import Signals.DFT
-import Signals.DirectionalBroadbandAntenna
-import Signals.DissipativeSymplectic
-import Signals.EMT
-import Signals.Fabrication
-import Signals.FireSuppression
-import Signals.Geometry
-import Signals.GrassmannianEBR
-import Signals.HawkingRadiation
-import Signals.Homodyne
-import Signals.Huygens
-import Signals.IQ
-import Signals.Lasers
-import Signals.LayerGroups
-import Signals.MHD
-import Signals.MagneticsAndMetals
-import Signals.Maxwell
-import Signals.MultiArrayImaging
-import Signals.MultipartiteEntanglement
-import Signals.Nanolithography
-import Signals.NavierStokes
-import Signals.NonDestructive
-import Signals.NuclearFusion
-import Signals.OAM
-import Signals.PenroseZeldovichQ
-import Signals.Photoelectric
-import Signals.Physlib
-import Signals.Plabic
-import Signals.Proca
-import Signals.Propagation
-import Signals.QEDGravity
-import Signals.QISM
-import Signals.Quadrature
-import Signals.QuantumCausalInference
-import Signals.QuantumCooling
-import Signals.QuantumGravity.ContinuumDiracClosure
-import Signals.QuantumGravity.ContinuumOSReflection
-import Signals.QuantumGravity.EuclideanMeasureConstruction
-import Signals.QuantumGravity.GShpOsidCollapse
-import Signals.QuantumGravity.GoroffSagnottiRG
-import Signals.QuantumGravity.Model17aBrstUnitarity
-import Signals.QuantumGravity.Model17aCovariantClosure
-import Signals.QuantumGravity.Model17bCustodialSuppression
-import Signals.QuantumGravity.Model17bSuperfluidCustodial
-import Signals.QuantumGravity.NonGaussianOSMeasure
-import Signals.QuantumGravity.NonlinearCollapseStability
-import Signals.QuantumGravity.TwistorAnomalySplit
-import Signals.QuantumGravity.WetterichFRG
-import Signals.QuantumGravitySufficiency
-import Signals.QuantumTrajectories
-import Signals.RadioBasics
-import Signals.RiemannSpectral
-import Signals.Sampling
-import Signals.Saser
-import Signals.SatoGrassmannian
-import Signals.SatoNavierStokesYoshida
-import Signals.Scattering
-import Signals.SolitonBus
-import Signals.Superradiance
-import Signals.TimeCrystals
-import Signals.Units
-import Signals.WakefieldReactor
-import Signals.YangMillsHiggsCPT
+module
+
+public import Signals.Acoustics
+public import Signals.ATSC
+public import Signals.ATSC3
+public import Signals.AntiFireCannon
+public import Signals.AntimatterGravity
+public import Signals.Applications
+public import Signals.Bio
+public import Signals.CanonicalForms
+public import Signals.CarbonMaterialsQCTC
+public import Signals.Coherence
+public import Signals.Contracts
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.DirectionalBroadbandAntenna
+public import Signals.DissipativeSymplectic
+public import Signals.EMT
+public import Signals.Fabrication
+public import Signals.FireSuppression
+public import Signals.Geometry
+public import Signals.GrassmannianEBR
+public import Signals.HawkingRadiation
+public import Signals.Homodyne
+public import Signals.Huygens
+public import Signals.IQ
+public import Signals.Lasers
+public import Signals.LayerGroups
+public import Signals.MHD
+public import Signals.MagneticsAndMetals
+public import Signals.Maxwell
+public import Signals.MultiArrayImaging
+public import Signals.MultipartiteEntanglement
+public import Signals.Nanolithography
+public import Signals.NavierStokes
+public import Signals.NonDestructive
+public import Signals.NuclearFusion
+public import Signals.OAM
+public import Signals.PenroseZeldovichQ
+public import Signals.Photoelectric
+public import Signals.Physlib
+public import Signals.Plabic
+public import Signals.Proca
+public import Signals.Propagation
+public import Signals.QEDGravity
+public import Signals.QISM
+public import Signals.Quadrature
+public import Signals.QuantumCausalInference
+public import Signals.QuantumCooling
+public import Signals.QuantumGravity.ContinuumDiracClosure
+public import Signals.QuantumGravity.ContinuumOSReflection
+public import Signals.QuantumGravity.EuclideanMeasureConstruction
+public import Signals.QuantumGravity.GShpOsidCollapse
+public import Signals.QuantumGravity.GoroffSagnottiRG
+public import Signals.QuantumGravity.Model17aBrstUnitarity
+public import Signals.QuantumGravity.Model17aCovariantClosure
+public import Signals.QuantumGravity.Model17bCustodialSuppression
+public import Signals.QuantumGravity.Model17bSuperfluidCustodial
+public import Signals.QuantumGravity.NonGaussianOSMeasure
+public import Signals.QuantumGravity.NonlinearCollapseStability
+public import Signals.QuantumGravity.TwistorAnomalySplit
+public import Signals.QuantumGravity.WetterichFRG
+public import Signals.QuantumGravitySufficiency
+public import Signals.QuantumTrajectories
+public import Signals.RadioBasics
+public import Signals.RiemannSpectral
+public import Signals.Sampling
+public import Signals.Saser
+public import Signals.SatoGrassmannian
+public import Signals.SatoNavierStokesYoshida
+public import Signals.Scattering
+public import Signals.SolitonBus
+public import Signals.Superradiance
+public import Signals.TimeCrystals
+public import Signals.Units
+public import Signals.WakefieldReactor
+public import Signals.YangMillsHiggsCPT

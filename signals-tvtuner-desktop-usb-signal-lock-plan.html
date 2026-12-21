@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-R8z61DJ5rax+qTGJUZPfVOVt9M9xF6ztHc6TunqjM8fUCxUCCt6rhZBlky+YeOnZ"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-wd+/OmnPepyLvseo5r0j7dQrP8KAFOyimSMzlZ0bm8O6OQ33DR136JBrS21gODVD"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-n7qJeX6Wtb8aHmNaCabUPN7ohXObrRSdapgjpuTOLr80ZJSWUh+Xb1QrufVHqgSJ"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-37nZjg22T1WK8sXgji+IDtidQEaRpSYewr6OayTm1kY2l4gQdKvYtwmsAxjtSsEI" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-4sdPurWoQPNG4yw3hHuU9z0WWOxI5ZWYvzWTxk0Z93xrKa4ig1QQQmwiAA62lKCP" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock</a><ul>
+<li><a class="reference internal" href="#why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop-local-backend">1. Why Move from Browser WebUSB to Local USB Device (<code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> Desktop / Local Backend)</a></li>
+<li><a class="reference internal" href="#phased-implementation-plan">2. Phased Implementation Plan</a><ul>
+<li><a class="reference internal" href="#phase-1-local-usb-iq-streamer-desktop-launch-src-signals-tvtuner">Phase 1 — Local USB IQ Streamer &amp; Desktop Launch (<code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-solve-signal-lock-on-am-noaa-wx-radio-162-400162-550-mhz-5301700-khz">Phase 2 — Solve Signal Lock on AM &amp; NOAA WX Radio (<code class="docutils literal notranslate"><span class="pre">162.400–162.550</span> <span class="pre">MHz</span></code>, <code class="docutils literal notranslate"><span class="pre">530–1700</span> <span class="pre">kHz</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-3-solve-signal-lock-on-wideband-fm-rbds-rds-88-1107-9-mhz">Phase 3 — Solve Signal Lock on Wideband FM &amp; RBDS/RDS (<code class="docutils literal notranslate"><span class="pre">88.1–107.9</span> <span class="pre">MHz</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-4-solve-signal-lock-video-decode-on-atsc-1-0-545-569-mhz-atsc-3-0-international-modes">Phase 4 — Solve Signal Lock &amp; Video Decode on ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">545</span> <span class="pre">/</span> <span class="pre">569</span> <span class="pre">MHz</span></code>), ATSC 3.0, &amp; International Modes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/signals-tvtuner-desktop-usb-signal-lock-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock</a><ul>
+<li><a class="reference internal" href="#why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop-local-backend">1. Why Move from Browser WebUSB to Local USB Device (<code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> Desktop / Local Backend)</a></li>
+<li><a class="reference internal" href="#phased-implementation-plan">2. Phased Implementation Plan</a><ul>
+<li><a class="reference internal" href="#phase-1-local-usb-iq-streamer-desktop-launch-src-signals-tvtuner">Phase 1 — Local USB IQ Streamer &amp; Desktop Launch (<code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-2-solve-signal-lock-on-am-noaa-wx-radio-162-400162-550-mhz-5301700-khz">Phase 2 — Solve Signal Lock on AM &amp; NOAA WX Radio (<code class="docutils literal notranslate"><span class="pre">162.400–162.550</span> <span class="pre">MHz</span></code>, <code class="docutils literal notranslate"><span class="pre">530–1700</span> <span class="pre">kHz</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-3-solve-signal-lock-on-wideband-fm-rbds-rds-88-1107-9-mhz">Phase 3 — Solve Signal Lock on Wideband FM &amp; RBDS/RDS (<code class="docutils literal notranslate"><span class="pre">88.1–107.9</span> <span class="pre">MHz</span></code>)</a></li>
+<li><a class="reference internal" href="#phase-4-solve-signal-lock-video-decode-on-atsc-1-0-545-569-mhz-atsc-3-0-international-modes">Phase 4 — Solve Signal Lock &amp; Video Decode on ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">545</span> <span class="pre">/</span> <span class="pre">569</span> <span class="pre">MHz</span></code>), ATSC 3.0, &amp; International Modes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/signals-tvtuner-desktop-usb-signal-lock-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="signals-tvtuner-desktop-usb-signal-lock-plan">
+<span id="written-plan-native-desktop-local-usb-sdr-execution-and-real-rf-signal-lock"></span><h1>Written Plan: Native Desktop Local-USB SDR Execution and Real RF Signal Lock<a class="headerlink" href="#signals-tvtuner-desktop-usb-signal-lock-plan" title="Link to this heading">¶</a></h1>
+<section id="why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop-local-backend">
+<span id="1-why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop--local-backend"></span><h2>1. Why Move from Browser WebUSB to Local USB Device (<code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> Desktop / Local Backend)<a class="headerlink" href="#why-move-from-browser-webusb-to-local-usb-device-signals-tvtuner-desktop-local-backend" title="Link to this heading">¶</a></h2>
+<p>Browser WebUSB (<code class="docutils literal notranslate"><span class="pre">navigator.usb</span></code>) on Linux/Windows faces two structural blockers for RTL-SDR (<code class="docutils literal notranslate"><span class="pre">0bda:2838</span></code> <code class="docutils literal notranslate"><span class="pre">NESDR</span> <span class="pre">SMart</span> <span class="pre">v5</span></code>):</p>
+<ol class="arabic simple">
+<li><p><strong>Kernel Driver Contention:</strong> On Linux, <code class="docutils literal notranslate"><span class="pre">dvb_usb_rtl28xxu</span></code> binds Interface 0 at plug-in, causing <code class="docutils literal notranslate"><span class="pre">claimInterface(0)</span></code> to fail with <code class="docutils literal notranslate"><span class="pre">Unable</span> <span class="pre">to</span> <span class="pre">claim</span> <span class="pre">interface</span></code>.</p></li>
+<li><p><strong>Missing Tuner Initialization in JS:</strong> Even after claiming Interface 0, RTL2832U/R820T2 requires ~40+ USB vendor control transfers (<code class="docutils literal notranslate"><span class="pre">controlTransferOut</span></code>) to power on the demodulator, set the 28.8 MHz crystal, configure R820T2 PLL frequency, set IF gain, and set sample rate before <code class="docutils literal notranslate"><span class="pre">transferIn</span></code> streams valid IQ.</p></li>
+</ol>
+<p>Running <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> with a <strong>local USB backend</strong> (<code class="docutils literal notranslate"><span class="pre">SoapySDR</span></code> <code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">soapy</span></code>, <code class="docutils literal notranslate"><span class="pre">librtlsdr</span></code>, or <code class="docutils literal notranslate"><span class="pre">rtl_sdr</span></code> / <code class="docutils literal notranslate"><span class="pre">rtl_tcp</span></code> subprocess stream) in the Rust process solves both immediately: <code class="docutils literal notranslate"><span class="pre">librtlsdr</span></code> / <code class="docutils literal notranslate"><span class="pre">SoapySDR</span></code> automatically detaches <code class="docutils literal notranslate"><span class="pre">dvb_usb_rtl28xxu</span></code> (<code class="docutils literal notranslate"><span class="pre">libusb_detach_kernel_driver</span></code>) and runs full R820T2 register initialization.</p>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-plan">
+<span id="2-phased-implementation-plan"></span><h2>2. Phased Implementation Plan<a class="headerlink" href="#phased-implementation-plan" title="Link to this heading">¶</a></h2>
+<section id="phase-1-local-usb-iq-streamer-desktop-launch-src-signals-tvtuner">
+<span id="phase-1--local-usb-iq-streamer--desktop-launch-srcsignals-tvtuner"></span><h3>Phase 1 — Local USB IQ Streamer &amp; Desktop Launch (<code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner</span></code>)<a class="headerlink" href="#phase-1-local-usb-iq-streamer-desktop-launch-src-signals-tvtuner" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Local USB Source (<code class="docutils literal notranslate"><span class="pre">local_sdr.rs</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">LocalUsbStreamer</span></code> supporting:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">SoapySdrSource</span></code> (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">soapy</span></code>, any SoapySDR device: RTL-SDR, Airspy, HackRF, LimeSDR, PlutoSDR).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rtl_sdr</span></code> / <code class="docutils literal notranslate"><span class="pre">rtl_tcp</span></code> fallback (<code class="docutils literal notranslate"><span class="pre">rtl_sdr</span> <span class="pre">-f</span> <span class="pre">&lt;freq&gt;</span> <span class="pre">-s</span> <span class="pre">&lt;fs&gt;</span> <span class="pre">-g</span> <span class="pre">&lt;gain&gt;</span> <span class="pre">-</span></code> piped into <code class="docutils literal notranslate"><span class="pre">iq_capture_ring</span></code> at <code class="docutils literal notranslate"><span class="pre">1.024–3.2</span> <span class="pre">MS/s</span></code>, zero extra C-link deps required!).</p></li>
+</ul>
+</li>
+<li><p>Expose <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/local-sdr/connect</span></code> and UI <strong>“Connect Local USB SDR”</strong> button alongside WebUSB, setting <code class="docutils literal notranslate"><span class="pre">SdrDeviceInfo</span> <span class="pre">{</span> <span class="pre">transport:</span> <span class="pre">&quot;LocalUSB&quot;,</span> <span class="pre">interface_claimed:</span> <span class="pre">true</span> <span class="pre">}</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Tauri Desktop / Local Web Launch:</strong></p>
+<ul class="simple">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">run</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals-tvtuner/Cargo.toml</span> <span class="pre">--</span> <span class="pre">--addr</span> <span class="pre">127.0.0.1:3889</span> <span class="pre">--log-level</span> <span class="pre">debug</span></code> (or <code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">tauri-desktop</span></code> when WebKitGTK is installed) so the Rust process owns the USB dongle directly.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-2-solve-signal-lock-on-am-noaa-wx-radio-162-400162-550-mhz-5301700-khz">
+<span id="phase-2--solve-signal-lock-on-am--noaa-wx-radio-162400162550-mhz-5301700-khz"></span><h3>Phase 2 — Solve Signal Lock on AM &amp; NOAA WX Radio (<code class="docutils literal notranslate"><span class="pre">162.400–162.550</span> <span class="pre">MHz</span></code>, <code class="docutils literal notranslate"><span class="pre">530–1700</span> <span class="pre">kHz</span></code>)<a class="headerlink" href="#phase-2-solve-signal-lock-on-am-noaa-wx-radio-162-400162-550-mhz-5301700-khz" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Why WX / AM First:</strong> Narrowband signals (<code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">kHz</span></code> NBFM for WX, <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">kHz</span></code> for AM) fit cleanly inside <code class="docutils literal notranslate"><span class="pre">256</span> <span class="pre">kS/s</span></code>–<code class="docutils literal notranslate"><span class="pre">1.024</span> <span class="pre">MS/s</span></code> with zero aliasing and &gt;15 dB processing gain after decimation.</p></li>
+<li><p><strong>Signal Lock Criteria:</strong></p>
+<ul class="simple">
+<li><p>Capture at <code class="docutils literal notranslate"><span class="pre">fs</span> <span class="pre">=</span> <span class="pre">1.024</span> <span class="pre">MS/s</span></code>, low-pass + decimate by <code class="docutils literal notranslate"><span class="pre">16×</span></code> to <code class="docutils literal notranslate"><span class="pre">64</span> <span class="pre">kS/s</span></code> (or <code class="docutils literal notranslate"><span class="pre">48</span> <span class="pre">kS/s</span></code>).</p></li>
+<li><p><strong>AM Lock:</strong> Carrier-to-noise ratio <code class="docutils literal notranslate"><span class="pre">CNR</span> <span class="pre">&gt;=</span> <span class="pre">10</span> <span class="pre">dB</span></code> at DC bin + envelope modulation depth <code class="docutils literal notranslate"><span class="pre">0.05..=1.0</span></code>.</p></li>
+<li><p><strong>WX Lock:</strong> Constant-envelope NBFM (<code class="docutils literal notranslate"><span class="pre">cv</span> <span class="pre">&lt;</span> <span class="pre">0.35</span></code>, <code class="docutils literal notranslate"><span class="pre">SNR</span> <span class="pre">&gt;=</span> <span class="pre">10</span> <span class="pre">dB</span></code> at <code class="docutils literal notranslate"><span class="pre">162.475</span> <span class="pre">MHz</span></code> <code class="docutils literal notranslate"><span class="pre">WXK46</span></code> or local WX1–WX7) + <code class="docutils literal notranslate"><span class="pre">detect_wx_1050hz_tone</span></code> + <code class="docutils literal notranslate"><span class="pre">520.83</span> <span class="pre">bps</span></code> AFSK SAME (<code class="docutils literal notranslate"><span class="pre">2083.3</span> <span class="pre">Hz</span></code> / <code class="docutils literal notranslate"><span class="pre">1562.5</span> <span class="pre">Hz</span></code>) preamble <code class="docutils literal notranslate"><span class="pre">0xAB</span></code> sync -&gt; <code class="docutils literal notranslate"><span class="pre">parse_same_header</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Verification:</strong> Record a <code class="docutils literal notranslate"><span class="pre">.cu8</span></code> WX fixture via <strong>Capture IQ Fixture</strong>, verify <code class="docutils literal notranslate"><span class="pre">signal_lock</span> <span class="pre">==</span> <span class="pre">true</span></code> and real audio demodulation.</p></li>
+</ol>
+</section>
+<section id="phase-3-solve-signal-lock-on-wideband-fm-rbds-rds-88-1107-9-mhz">
+<span id="phase-3--solve-signal-lock-on-wideband-fm--rbdsrds-8811079-mhz"></span><h3>Phase 3 — Solve Signal Lock on Wideband FM &amp; RBDS/RDS (<code class="docutils literal notranslate"><span class="pre">88.1–107.9</span> <span class="pre">MHz</span></code>)<a class="headerlink" href="#phase-3-solve-signal-lock-on-wideband-fm-rbds-rds-88-1107-9-mhz" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Decimation &amp; Channelization:</strong> Capture at <code class="docutils literal notranslate"><span class="pre">1.024</span> <span class="pre">MS/s</span></code> (or <code class="docutils literal notranslate"><span class="pre">2.4</span> <span class="pre">MS/s</span></code>), low-pass + decimate by <code class="docutils literal notranslate"><span class="pre">4×</span></code> to <code class="docutils literal notranslate"><span class="pre">256</span> <span class="pre">kS/s</span></code> (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">200</span> <span class="pre">kHz</span></code> FM channel bandwidth).</p></li>
+<li><p><strong>Signal Lock &amp; Stereo Pilot:</strong></p>
+<ul class="simple">
+<li><p>Polar quadrature discriminator -&gt; MPX baseband (<code class="docutils literal notranslate"><span class="pre">0–100</span> <span class="pre">kHz</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">detect_fm_signal_lock</span></code> verifies constant-envelope <code class="docutils literal notranslate"><span class="pre">cv</span> <span class="pre">&lt;</span> <span class="pre">0.35</span></code> AND <code class="docutils literal notranslate"><span class="pre">19</span> <span class="pre">kHz</span></code> Goertzel stereo pilot (<code class="docutils literal notranslate"><span class="pre">detect_fm_19khz_pilot</span> <span class="pre">&gt;=</span> <span class="pre">0.02</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Live RBDS/RDS Bit-Sync &amp; Group Framing:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">57</span> <span class="pre">kHz</span></code> BPSK coherent/Costas mix -&gt; <code class="docutils literal notranslate"><span class="pre">1187.5</span> <span class="pre">bps</span></code> symbol timing recovery -&gt; differential decoding -&gt; 26-bit sliding-window CRC-10 (<code class="docutils literal notranslate"><span class="pre">rds_crc10</span></code>) syndrome lock on offset words <code class="docutils literal notranslate"><span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">C/C',</span> <span class="pre">D</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">RdsDecoder::process_group</span></code> populating live <code class="docutils literal notranslate"><span class="pre">PI</span></code>, <code class="docutils literal notranslate"><span class="pre">Callsign</span></code>, <code class="docutils literal notranslate"><span class="pre">PS</span></code>, <code class="docutils literal notranslate"><span class="pre">PTY</span></code>, and 64-char <code class="docutils literal notranslate"><span class="pre">RadioText</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-4-solve-signal-lock-video-decode-on-atsc-1-0-545-569-mhz-atsc-3-0-international-modes">
+<span id="phase-4--solve-signal-lock--video-decode-on-atsc-10-545--569-mhz-atsc-30--international-modes"></span><h3>Phase 4 — Solve Signal Lock &amp; Video Decode on ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">545</span> <span class="pre">/</span> <span class="pre">569</span> <span class="pre">MHz</span></code>), ATSC 3.0, &amp; International Modes<a class="headerlink" href="#phase-4-solve-signal-lock-video-decode-on-atsc-1-0-545-569-mhz-atsc-3-0-international-modes" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>ATSC 1.0 (<code class="docutils literal notranslate"><span class="pre">8-VSB</span></code>, Single-Stick <code class="docutils literal notranslate"><span class="pre">3.2</span> <span class="pre">MS/s</span></code> w/ R820T2 <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">MHz</span></code> IF or Dual-Stick <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">MS/s</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Lock <code class="docutils literal notranslate"><span class="pre">+309.44</span> <span class="pre">kHz</span></code> DC pilot via FPLL -&gt; resample <code class="docutils literal notranslate"><span class="pre">3.2</span> <span class="pre">MS/s</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">10.762238</span> <span class="pre">Mbaud</span></code> (<code class="docutils literal notranslate"><span class="pre">AtscSyncResampler</span></code>) -&gt; correlate <code class="docutils literal notranslate"><span class="pre">[+5,</span> <span class="pre">-5,</span> <span class="pre">-5,</span> <span class="pre">+5]</span></code> Segment Sync every <code class="docutils literal notranslate"><span class="pre">832</span></code> symbols &amp; <code class="docutils literal notranslate"><span class="pre">PN511</span></code> Field Sync every <code class="docutils literal notranslate"><span class="pre">313</span></code> segments.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">project_q4</span></code> + G-SHP-OSID McWeeny equalizer + QCI erasure gating -&gt; 12-way Viterbi + 52-branch Ramsey + <code class="docutils literal notranslate"><span class="pre">Rs207_187</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">TsDemuxer</span></code> PAT/PMT/PES -&gt; <code class="docutils literal notranslate"><span class="pre">OxideAvTunerSink</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">video_lock</span> <span class="pre">=</span> <span class="pre">true</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>ATSC 3.0 / DVB-T / DVB-T2 / DAB+ / ISDB-T / DTMB:</strong> Reuse <code class="docutils literal notranslate"><span class="pre">IqSource</span></code> + mode-specific sync (<code class="docutils literal notranslate"><span class="pre">zadoffChu</span></code>, CP autocorrelation, DAB Null symbol, DTMB PN420/595/945).</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

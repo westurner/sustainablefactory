@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic
-import Signals.Geometry
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic
+public import Signals.Geometry
+
+@[expose] public section
 
 /-!
 # Quantum Inverse Scattering Method (QISM) and Grassmannian Geometry

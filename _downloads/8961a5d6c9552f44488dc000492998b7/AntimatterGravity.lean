@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.DFT
-import Signals.Huygens
-import Signals.QEDGravity
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.Huygens
+public import Signals.QEDGravity
+
+@[expose] public section
 
 namespace Signals.AntimatterGravity
 

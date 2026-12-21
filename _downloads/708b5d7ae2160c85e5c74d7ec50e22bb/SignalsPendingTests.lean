@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import SignalsPending
+module
+
+public import Mathlib.Tactic
+public import SignalsPending
+
+@[expose] public section
 
 namespace SignalsPendingTests
 
@@ -8090,5 +8094,288 @@ example (c : Signals.Pending.QuantumCausalMpembaSynthesisContract) :
       Signals.QuantumCausalInference.closedLoopErasureAndMemoryResetHeat
         c.thermalScaleJoules c.bellFidelity c.opticalAndMemoryOverheadJoules :=
   (SignalsPending.pending_dissipative_symplectic_epistemic_synthesis).2.2.2.2 c
+
+example (b : Signals.Pending.MlgruQciNcmPendingBoundary)
+    (h : ¬ b.ternaryMlgruNcmConvergenceVerified) :
+    ¬ b.allGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inl h)
+
+/-! ### Stage-5 & Classical Mathlib RH Bridge Regression Tests (`RH-1`–`RH-4`) -/
+
+example :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 0 = (1 / 2 : ℂ) ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 1 = (1 / 2 : ℂ) ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData.conductor = 1 ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData.isSelfDual = true := by
+  refine ⟨Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_zero,
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_one, rfl, rfl⟩
+
+example (z : ℂ) (t : ℝ) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (-z) =
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral z ∧
+    (Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (t : ℂ)).im = 0 ∧
+    Differentiable ℂ Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral :=
+  ⟨Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_neg z,
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_im_eq_zero_of_real t,
+    Signals.SatoGrassmannian.ClassicalRHBridge.differentiable_riemannXiSpectral⟩
+
+example
+    (W : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness 1)
+    (hL : W.L = Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_a5_pair_li_nonneg W hL
+
+example {archFactor : ℂ → ℂ}
+    (W : Signals.SatoGrassmannian.AdelicRenormalization.AdelicC5RenormalizedLimitWitness
+      archFactor Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi) :
+    _root_.RiemannHypothesis ↔
+      ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
+        ¬ Filter.Tendsto
+          (fun X : ℕ =>
+            Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
+              ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s)
+          Filter.atTop (nhds 0) :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half W
+
+example :
+    (_root_.RiemannHypothesis ↔
+      Nonempty (Signals.SatoGrassmannian.AlpogeRHBridge.AlpogeRHWitness
+        Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero)) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHGaps.AllRealZeros
+        Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ ρ : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
+        ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n) :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.classical_rh_master_equivalences
+
+example
+    (W : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness W
+
+example {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (dbnUpper : Signals.Pending.DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : Signals.Pending.StripGaussianWeilCertificate)
+    (b5 : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral)
+    (adelic : Signals.Pending.AdelicSatoTraceLimitCertificate H)
+    (connes : Signals.Pending.SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    Nonempty (Signals.Pending.PostAlpogeRHPendingBoundary H) :=
+  ⟨Signals.Pending.PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses
+    dbnUpper stripGaussianWeil b5 adelic connes gln⟩
+
+/-! ## Layer 1 Classical RH Infrastructure (`RH-INF-1`–`RH-INF-6`) Regression Checks -/
+
+example :
+    IsClosed Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros ∧
+    IsDiscrete Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros ∧
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros.Countable ∧
+    (∀ T : ℝ, (Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZerosInBox T).Finite) ∧
+    (∀ T : ℝ,
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountOffReal T =
+        2 * Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T) ∧
+    (∀ t : ℝ, hardyZ t = 0 ↔
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (t : ℂ) = 0) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ T₀ : ℝ, Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀) :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.rh_layer1_infrastructure_summary
+
+example (ρ s : ℂ) :
+    Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE1 (-(s / ρ)) *
+      Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE1 (-(s / (1 - ρ))) =
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.hadamardPairFactor ρ s :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.weierstrassE1_prod_pair_eq_hadamardPairFactor ρ s
+
+example {a b : ℝ} (hab : a ≤ b) (hsign : hardyZ a * hardyZ b < 0) :
+    ∃ t ∈ Set.Icc a b,
+      Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero
+        (1 / 2 + (t : ℂ) * Complex.I) :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.exists_critical_line_zeta_zero_of_hardyZ_mul_neg
+    hab hsign
+
+example {s : ℂ} (hs : 1 ≤ s.re) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s ≠ 0 :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXi_ne_zero_of_re_ge_one hs
+
+example {s : ℂ} (hs : s.re ≤ 0) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s ≠ 0 :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXi_ne_zero_of_re_le_zero hs
+
+/-! ## Layer 2 Frontier Contracts (`Stage RH-5`, Paths 1–4) Regression Checks -/
+
+example
+    (h : Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path2B5SpectralWeylFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path3C5CountertermFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path4DirectRHFrontier) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.riemannHypothesis_of_any_layer2_path h
+
+example :
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path4DirectRHFrontier) ∧
+    (_root_.RiemannHypothesis ↔
+      Nonempty (Signals.SatoGrassmannian.AlpogeRHBridge.AlpogeRHWitness
+        Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero)) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHGaps.AllRealZeros
+        Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ T₀ : ℝ, Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀) :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.layer2_cross_path_equivalences
+
+example (hnot : ¬ _root_.RiemannHypothesis) :
+    ∃ ρ ∈ Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros,
+      1 / 2 < ρ.re ∧ ρ.re < 1 :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.exists_right_half_xi_zero_of_not_RiemannHypothesis hnot
+
+/-! ## Layer 1 Deep Analysis (`RH-INF-1`, `RH-INF-2`, `RH-INF-3`, `RH-INF-4`, `RH-INF-6`) Checks -/
+
+example : Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert 0 :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.finiteHeightCriticalLineCert_zero
+
+example (u : ℝ) (hu : 0 ≤ u) :
+    0 < Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhi u :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhi_pos hu
+
+example {s : ℂ} (hs : 1 < s.re) :
+    logDeriv riemannZeta s =
+      -LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.logDeriv_riemannZeta_eq_neg_LSeries_vonMangoldt hs
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    1 ≤ ‖riemannZeta (1 + (x : ℂ)) ^ 3 *
+      riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ)) ^ 4 *
+      riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))‖ :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.riemannZeta_mertens_341_product_ge_one hx y
+
+example {ι : Type*} {p : Filter ι} [p.NeBot] {F : ι → ℂ → ℂ} {f : ℂ → ℂ}
+    (hF_diff : ∀ᶠ n in p, Differentiable ℂ (F n))
+    (hF_real : ∀ᶠ n in p, Signals.SatoGrassmannian.RHGaps.AllRealZeros (F n))
+    (hlim : TendstoLocallyUniformlyOn F f p Set.univ)
+    (hf_nz : ∃ w : ℂ, f w ≠ 0) :
+    Differentiable ℂ f ∧ Signals.SatoGrassmannian.RHGaps.AllRealZeros f :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.hurwitz_allRealZeros_of_tendstoLocallyUniformlyOn
+    hF_diff hF_real hlim hf_nz
+
+/-! ## Wave 1 & Wave 2 Mathlib v4.36.0 Integration Checks (`RHMathlibWave1`, `RHMathlibWave2`) -/
+
+example (lam : ℝ) {f : Signals.SatoGrassmannian.RHMathlibWave1.RealL2} (hf : f ≠ 0) {μ : ℂ}
+    (heig : Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateOp lam f = μ • f) :
+    μ.im = 0 ∧ 0 ≤ μ.re ∧ μ.re ≤ 1 :=
+  Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateOp_eigenvalue_in_Icc lam hf heig
+
+example {x : ℝ} (hx : 0 < x) :
+    1 + 2 * Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi x⁻¹ =
+      ((Real.sqrt x : ℝ) : ℂ) *
+        (1 + 2 * Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi x) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi_modular_eq hx
+
+example (n : ℕ) :
+    Real.sqrt (2 * Real.pi * n) * ((n : ℝ) / Real.exp 1) ^ n ≤ Real.Gamma (n + 1) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.stirling_gamma_nat_lower n
+
+example :
+    Filter.Tendsto (fun x : ℝ => Chebyshev.psi x / x) Filter.atTop (nhds 1) ∧
+      (Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier ↔
+        _root_.RiemannHypothesis) :=
+  Signals.SatoGrassmannian.RHMathlibWave2.path1_and_pnt_bridge
+
+example
+    (h : Signals.SatoGrassmannian.RHLayer2Frontier.Path2B5SpectralWeylFrontier ∨
+      ∃ P_inf : Signals.SatoGrassmannian.RHGaps.SymmetricOp
+          Signals.SatoGrassmannian.RHMathlibWave1.RealL2,
+        Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf
+          Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.RHMathlibWave2.riemannHypothesis_of_path2_or_realL2_spectral h
+
+example {R : ℝ} (hR : R ≠ 0) :
+    ValueDistribution.logCounting Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 0 R =
+      Real.circleAverage
+        (fun z => Real.log ‖Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi z‖)
+        0 R - Real.log (1 / 2) :=
+  Signals.SatoGrassmannian.RHMathlibWave2.riemannXi_logCounting_zero_eq_circleAverage hR
+
+example (n : ℕ) (u : ℝ) :
+    Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhiTerm n u =
+      (Real.exp (4 * u)) ^ ((5 : ℝ) / 4) *
+        (2 * Real.exp (4 * u) *
+            deriv (deriv (Signals.SatoGrassmannian.RHMathlibWave1.psiTerm n)) (Real.exp (4 * u)) +
+          3 * deriv (Signals.SatoGrassmannian.RHMathlibWave1.psiTerm n) (Real.exp (4 * u))) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.dbnPhiTerm_eq_psiTerm_deriv n u
+
+noncomputable example (lam : ℝ) :
+    Signals.SatoGrassmannian.RHGaps.SymmetricOp Signals.SatoGrassmannian.RHMathlibWave1.RealL2 :=
+  Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateSymmetricOp lam
+
+/-! ## Classical Gap Closures (`GAP-1`–`GAP-5`, `RHClassicalGaps`) Checks -/
+
+example {s : ℂ} (hs : 0 < s.re) : ‖Complex.Gamma s‖ ≤ Real.Gamma s.re :=
+  Signals.SatoGrassmannian.RHClassicalGaps.norm_Gamma_le_Gamma_re hs
+
+example {ρ : ℂ} (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) (s : ℂ) :
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.hadamardPairFactor ρ s - 1 =
+      s * (s - 1) / (ρ * (1 - ρ)) :=
+  Signals.SatoGrassmannian.RHClassicalGaps.hadamardPairFactor_sub_one_eq h0 h1 s
+
+example {s : ℂ} (hs : 1 < s.re) :
+    logDeriv Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      s⁻¹ + (s - 1)⁻¹ - (1 / 2 : ℂ) * Complex.log (Real.pi : ℂ) +
+        (1 / 2 : ℂ) * Complex.digamma (s / 2) -
+        LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s :=
+  Signals.SatoGrassmannian.RHClassicalGaps.logDeriv_riemannXi_eq_on_re_gt_one hs
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    0 ≤ 3 * Real.log ‖riemannZeta (1 + (x : ℂ))‖ +
+      4 * Real.log ‖riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ))‖ +
+      Real.log ‖riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))‖ :=
+  Signals.SatoGrassmannian.RHClassicalGaps.riemannZeta_mertens_341_log_nonneg hx y
+
+example {T₀ : ℝ} {N : ℕ} (a b : Fin N → ℝ)
+    (hpos : ∀ k, 0 < a k) (hle : ∀ k, a k ≤ b k) (hT : ∀ k, b k ≤ T₀)
+    (hdisj : Pairwise fun i j => Disjoint (Set.Icc (a i) (b i)) (Set.Icc (a j) (b j)))
+    (hsign : ∀ k, hardyZ (a k) * hardyZ (b k) < 0)
+    (hcount : Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T₀ ≤ N) :
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀ :=
+  Signals.SatoGrassmannian.RHClassicalGaps.finiteHeightCriticalLineCert_of_sign_changes_eq_count
+    a b hpos hle hT hdisj hsign hcount
+
+/-! ## Deeper Classical Gap Closures (`GAP-1`, `GAP-2`, `GAP-4`, `GAP-5`, `RHClassicalGapsDeep`) Checks -/
+
+example :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℂ,
+      ‖Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s‖ ≤
+        C * Real.exp (2 * (‖s‖ + 2) * Real.log (‖s‖ + 2)) :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.norm_riemannXi_global_order_one_bound
+
+example :
+    ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 2 ≤ T →
+      (Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T : ℝ) ≤
+        C * T * Real.log T :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.riemannZetaZeroCountUp_le_const_mul_T_log_T
+
+example (t : ℝ) (z : ℂ) :
+    deriv (fun s : ℝ => Signals.SatoGrassmannian.RHClassicalGaps.dbnIntegralFlow s z) t +
+      deriv (deriv (Signals.SatoGrassmannian.RHClassicalGaps.dbnIntegralFlow t)) z = 0 :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.dbnIntegralFlow_backward_heat_eq t z
+
+example :
+    ∃ T₀ : ℝ, 0 < T₀ ∧
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T₀ = 0 ∧
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀ :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.exists_pos_finiteHeightCriticalLineCert
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    0 ≤ 3 * (-(logDeriv riemannZeta (1 + (x : ℂ))).re) +
+      4 * (-(logDeriv riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ))).re) +
+      (-(logDeriv riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))).re) :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.neg_re_logDeriv_riemannZeta_mertens_341_nonneg hx y
 
 end SignalsPendingTests

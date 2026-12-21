@@ -1,22 +1,26 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.NavierStokes.Compressible
-import Signals.NavierStokes.Incompressible
-import Signals.NavierStokes.PluckerFrame
-import Signals.Pending
-import Signals.QuantumCausalInference
-import Signals.QuantumGravity.GShpOsidCollapse
-import Signals.SatoGrassmannian.AKNS
-import Signals.SatoGrassmannian.PDESolver
-import Signals.WakefieldReactor
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.NavierStokes.Compressible
+public import Signals.NavierStokes.Incompressible
+public import Signals.NavierStokes.PluckerFrame
+public import Signals.Pending
+public import Signals.QuantumCausalInference
+public import Signals.QuantumGravity.GShpOsidCollapse
+public import Signals.SatoGrassmannian.AKNS
+public import Signals.SatoGrassmannian.PDESolver
+public import Signals.WakefieldReactor
+
+@[expose] public section
 
 /-!
 # Integrated Sato KP-II / KdV / AKNS, Dual-Schubert Navier–Stokes, 4th-Order Yoshida, & `NormedTensorGaussianSplat3D` `G-SHP-OSID` Acceleration
