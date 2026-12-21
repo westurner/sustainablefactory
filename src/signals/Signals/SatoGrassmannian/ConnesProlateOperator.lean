@@ -2339,6 +2339,124 @@ theorem prolateOddQuadForm_unit_zero (c : ℝ) {N : ℕ} (hN : 1 ≤ N) :
   norm_num
   ring
 
+/-! ### Cycle 14: Infinite-Dimensional Odd-Parity Kinetic Operator on `ℓ²(ℕ, ℂ)` -/
+
+/-- Kinetic diagonal weight `λ_k^odd = (2k+1)(2k+2)` for odd-parity Legendre modes. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddkinweight" (title := "satograssmannian-connesprolateoperator: prolateOddKinWeight")]
+def prolateOddKinWeight (k : ℕ) : ℝ :=
+  (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2)
+
+/-- Uniform spectral gap `2 ≤ (2k+1)(2k+2)` for every odd-parity mode `k : ℕ`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddkinweight-ge-two" (title := "satograssmannian-connesprolateoperator: prolateOddKinWeight_ge_two")]
+theorem prolateOddKinWeight_ge_two (k : ℕ) : 2 ≤ prolateOddKinWeight k := by
+  unfold prolateOddKinWeight
+  have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+  nlinarith
+
+/-- Maximal odd-parity Sobolev/Legendre domain
+`dom(D_kin^odd) = { x ∈ ℓ²(ℕ) | ∑ |(2k+1)(2k+2) x_k|² < ∞ }`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddkineticdom" (title := "satograssmannian-connesprolateoperator: prolateOddKineticDom")]
+def prolateOddKineticDom : Submodule ℂ ProlateL2 where
+  carrier := { x : ProlateL2 | Summable (fun k : ℕ => ‖((prolateOddKinWeight k : ℝ) : ℂ) * x k‖ ^ 2) }
+  zero_mem' := by
+    simp only [Set.mem_ofPred_eq, lp.coeFn_zero, Pi.zero_apply, mul_zero, norm_zero,
+      ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+    exact summable_zero
+  add_mem' := by
+    intro x y hx hy
+    refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_)
+      ((hx.add hy).mul_left 2)
+    have hadd : ((prolateOddKinWeight k : ℝ) : ℂ) * (x + y) k =
+        ((prolateOddKinWeight k : ℝ) : ℂ) * x k + ((prolateOddKinWeight k : ℝ) : ℂ) * y k := by
+      simp [mul_add]
+    rw [hadd]
+    have h1 := norm_add_le (((prolateOddKinWeight k : ℝ) : ℂ) * x k)
+      (((prolateOddKinWeight k : ℝ) : ℂ) * y k)
+    have h2 : ‖((prolateOddKinWeight k : ℝ) : ℂ) * x k + ((prolateOddKinWeight k : ℝ) : ℂ) * y k‖ ^ 2 ≤
+        (‖((prolateOddKinWeight k : ℝ) : ℂ) * x k‖ + ‖((prolateOddKinWeight k : ℝ) : ℂ) * y k‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) h1 2
+    nlinarith [sq_nonneg (‖((prolateOddKinWeight k : ℝ) : ℂ) * x k‖ -
+      ‖((prolateOddKinWeight k : ℝ) : ℂ) * y k‖)]
+  smul_mem' := by
+    intro r x hx
+    refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_)
+      (hx.mul_left (‖r‖ ^ 2))
+    have hsm : ((prolateOddKinWeight k : ℝ) : ℂ) * (r • x) k =
+        r * (((prolateOddKinWeight k : ℝ) : ℂ) * x k) := by
+      simp [mul_left_comm]
+    rw [hsm, norm_mul, mul_pow]
+
+/-- Infinite-dimensional odd-parity diagonal Legendre Laplacian
+`D_kin^odd = diag((2k+1)(2k+2))` on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddkineticop" (title := "satograssmannian-connesprolateoperator: prolateOddKineticOp")]
+noncomputable def prolateOddKineticOp : SymmetricOp ProlateL2 where
+  dom := prolateOddKineticDom
+  op :=
+    { toFun := fun x =>
+        ⟨fun k : ℕ => ((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k,
+          memℓp_two_of_summable_norm_sq x.2⟩
+      map_add' := fun x y => by
+        ext k
+        simp only [lp.coeFn_add, Pi.add_apply, Submodule.coe_add, mul_add]
+      map_smul' := fun r x => by
+        ext k
+        simp [mul_left_comm] }
+  symm := fun x y => by
+    rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+    refine tsum_congr fun k => ?_
+    simp [RCLike.inner_apply, map_mul, Complex.conj_ofReal]
+    ring
+
+/-- **Self-Adjointness of `D_kin^odd` on `ℓ²(ℕ, ℂ)` (Cycle 14):**
+For every `μ ≠ 0` and `y ∈ ℓ²(ℕ, ℂ)`, `x_k = y_k / ((2k+1)(2k+2) + iμ)` belongs to
+`prolateOddKineticDom` and satisfies `(D_kin^odd + i μ I) x = y`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddkineticop-isselfadjoint" (title := "satograssmannian-connesprolateoperator: prolateOddKineticOp_isSelfAdjoint")]
+theorem prolateOddKineticOp_isSelfAdjoint :
+    prolateOddKineticOp.IsSelfAdjoint := by
+  intro μ hμ y
+  let denom : ℕ → ℂ := fun k => ((prolateOddKinWeight k : ℝ) : ℂ) + (μ : ℂ) * Complex.I
+  have hden_sq : ∀ k : ℕ, ‖denom k‖ ^ 2 = prolateOddKinWeight k ^ 2 + μ ^ 2 := by
+    intro k
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp only [denom, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re,
+      Complex.ofReal_im, Complex.I_im, mul_zero, mul_one, sub_zero, add_zero,
+      Complex.add_im, Complex.mul_im, zero_add]
+    ring
+  have hμ2_pos : 0 < μ ^ 2 := sq_pos_of_ne_zero hμ
+  have hden_pos : ∀ k : ℕ, 0 < ‖denom k‖ ^ 2 := fun k => by
+    rw [hden_sq k]; nlinarith [sq_nonneg (prolateOddKinWeight k)]
+  have hden_ne : ∀ k : ℕ, denom k ≠ 0 := fun k h0 => by
+    have := hden_pos k; rw [h0, norm_zero, zero_pow two_ne_zero] at this; linarith
+  have hSumm_y := prolateL2_summable_norm_sq y
+  have hx_mem : Memℓp (fun k : ℕ => y k / denom k) 2 := by
+    refine memℓp_two_of_summable_norm_sq
+      (Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_) (hSumm_y.mul_left ((μ ^ 2)⁻¹)))
+    rw [norm_div, div_pow]
+    have hge : μ ^ 2 ≤ ‖denom k‖ ^ 2 := by
+      rw [hden_sq k]; nlinarith [sq_nonneg (prolateOddKinWeight k)]
+    calc ‖y k‖ ^ 2 / ‖denom k‖ ^ 2
+        ≤ ‖y k‖ ^ 2 / μ ^ 2 := div_le_div_of_nonneg_left (sq_nonneg _) hμ2_pos hge
+      _ = (μ ^ 2)⁻¹ * ‖y k‖ ^ 2 := by ring
+  let xL2 : ProlateL2 := ⟨fun k => y k / denom k, hx_mem⟩
+  have hx_dom : xL2 ∈ prolateOddKineticDom := by
+    refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_) hSumm_y
+    change ‖((prolateOddKinWeight k : ℝ) : ℂ) * (y k / denom k)‖ ^ 2 ≤ ‖y k‖ ^ 2
+    rw [norm_mul, norm_div, Complex.norm_real, mul_pow, div_pow,
+      show ‖prolateOddKinWeight k‖ ^ 2 = prolateOddKinWeight k ^ 2 by rw [Real.norm_eq_abs, sq_abs]]
+    have hle : prolateOddKinWeight k ^ 2 ≤ ‖denom k‖ ^ 2 := by
+      rw [hden_sq k]; nlinarith
+    calc prolateOddKinWeight k ^ 2 * (‖y k‖ ^ 2 / ‖denom k‖ ^ 2)
+        = (prolateOddKinWeight k ^ 2 / ‖denom k‖ ^ 2) * ‖y k‖ ^ 2 := by ring
+      _ ≤ 1 * ‖y k‖ ^ 2 :=
+          mul_le_mul_of_nonneg_right ((div_le_one (hden_pos k)).mpr hle) (sq_nonneg _)
+      _ = ‖y k‖ ^ 2 := one_mul _
+  refine ⟨⟨xL2, hx_dom⟩, ?_⟩
+  ext k
+  change ((prolateOddKinWeight k : ℝ) : ℂ) * (y k / denom k) +
+      ((μ : ℂ) * Complex.I) * (y k / denom k) = y k
+  rw [← add_mul]
+  exact mul_div_cancel₀ (y k) (hden_ne k)
+
 end InfiniteDimensionalProlate
 
 end
