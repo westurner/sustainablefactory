@@ -75,6 +75,7 @@ pub struct HostedModelSummary {
     pub compression_vs_orig: f64,
     pub total_avx2_us: f64,
     pub projected_tok_per_s: f64,
+    pub steady_state_tok_per_s: f64,
     pub max_abs_err_vs_ref: f64,
     pub layers: Vec<HostedLayerSummary>,
 }
@@ -109,8 +110,9 @@ fn quantize_and_bench_layer(
     rows: usize,
     cols: usize,
     orig_bytes: usize,
+    n_threads: usize,
     x_cache: &mut HashMap<usize, Vec<f32>>,
-) -> HostedLayerSummary {
+) -> (HostedLayerSummary, PackedTernaryMatrix) {
     let n = rows * cols;
     let sum_abs: f64 = w_f32.iter().map(|v| (*v as f64).abs()).sum();
     let mean_abs = sum_abs / (n.max(1) as f64);
@@ -153,9 +155,9 @@ fn quantize_and_bench_layer(
 
     let mut out = vec![0.0_f32; rows];
     // Warmup
-    packed.matvec_f32(&x, &mut out);
+    packed.matvec_f32_parallel(&x, &mut out, n_threads);
     let t0 = Instant::now();
-    packed.matvec_f32(std::hint::black_box(&x), &mut out);
+    packed.matvec_f32_parallel(std::hint::black_box(&x), &mut out, n_threads);
     let avx2_us = t0.elapsed().as_secs_f64() * 1e6;
 
     let mut max_err = 0.0_f64;
@@ -169,19 +171,22 @@ fn quantize_and_bench_layer(
         max_err = max_err.max(((out[r] - ref_val).abs()) as f64);
     }
 
-    HostedLayerSummary {
-        name,
-        rows,
-        cols,
-        scale: s_w,
-        sparsity,
-        cosine_sim,
-        orig_bytes,
-        bf16_bytes: n * 2,
-        packed_2bit_bytes: packed_bytes,
-        avx2_matvec_us: avx2_us,
-        max_abs_err_vs_ref: max_err,
-    }
+    (
+        HostedLayerSummary {
+            name,
+            rows,
+            cols,
+            scale: s_w,
+            sparsity,
+            cosine_sim,
+            orig_bytes,
+            bf16_bytes: n * 2,
+            packed_2bit_bytes: packed_bytes,
+            avx2_matvec_us: avx2_us,
+            max_abs_err_vs_ref: max_err,
+        },
+        packed,
+    )
 }
 
 fn summarize_layers(
@@ -191,6 +196,7 @@ fn summarize_layers(
     num_hidden_layers: usize,
     total_model_proj_layers: usize,
     layers: Vec<HostedLayerSummary>,
+    steady_state_tok_per_s: f64,
 ) -> HostedModelSummary {
     let n = layers.len();
     let total_orig: usize = layers.iter().map(|l| l.orig_bytes).sum();
@@ -238,6 +244,7 @@ fn summarize_layers(
         compression_vs_orig: (total_orig as f64) / (total_2bit.max(1) as f64),
         total_avx2_us: total_us,
         projected_tok_per_s,
+        steady_state_tok_per_s,
         max_abs_err_vs_ref: max_abs_err,
         layers,
     }
@@ -415,7 +422,11 @@ fn ggml_tensor_byte_size(ggml_type: u32, n_elems: usize) -> Option<usize> {
 /// Hosts a `.gguf` file (`F32`, `F16`, `BF16`, `Q4_0`, `Q8_0`) in pure Rust, quantizes its 2D
 /// linear projection layers into 2-bit packed ternary `PackedTernaryMatrix`, and benchmarks
 /// `x86-64 AVX2` zero-FP-MAC MatVec execution.
-pub fn host_gguf_file(path: &Path, max_layers: Option<usize>) -> Result<HostedModelSummary, String> {
+pub fn host_gguf_file(
+    path: &Path,
+    max_layers: Option<usize>,
+    n_threads: usize,
+) -> Result<HostedModelSummary, String> {
     let mut f = File::open(path).map_err(|e| format!("Failed to open {}: {e}", path.display()))?;
     let mut magic = [0u8; 4];
     f.read_exact(&mut magic).map_err(|e| e.to_string())?;
@@ -484,6 +495,7 @@ pub fn host_gguf_file(path: &Path, max_layers: Option<usize>) -> Result<HostedMo
 
     let mut x_cache = HashMap::new();
     let mut layers = Vec::with_capacity(limit);
+    let mut packed_layers = Vec::with_capacity(limit);
 
     for t in candidates.into_iter().take(limit) {
         // In GGUF, dims[0] is columns (in_features) and dims[1] is rows (out_features).
@@ -496,15 +508,21 @@ pub fn host_gguf_file(path: &Path, max_layers: Option<usize>) -> Result<HostedMo
         let mut raw = vec![0u8; n_bytes];
         f.read_exact(&mut raw).map_err(|e| e.to_string())?;
         let w_f32 = dequantize_gguf_tensor(&raw, t.ggml_type, n_elems)?;
-        layers.push(quantize_and_bench_layer(
+        let (summary, packed) = quantize_and_bench_layer(
             t.name.clone(),
             &w_f32,
             rows,
             cols,
             n_bytes,
+            n_threads,
             &mut x_cache,
-        ));
+        );
+        layers.push(summary);
+        packed_layers.push(packed);
     }
+
+    let steady_tok_s =
+        bench_resident_steady_state(&packed_layers, &x_cache, n_threads, total_proj);
 
     Ok(summarize_layers(
         "gguf",
@@ -513,7 +531,38 @@ pub fn host_gguf_file(path: &Path, max_layers: Option<usize>) -> Result<HostedMo
         num_hidden_layers,
         total_proj,
         layers,
+        steady_tok_s,
     ))
+}
+
+fn bench_resident_steady_state(
+    packed_layers: &[PackedTernaryMatrix],
+    x_cache: &HashMap<usize, Vec<f32>>,
+    n_threads: usize,
+    total_model_proj_layers: usize,
+) -> f64 {
+    if packed_layers.is_empty() {
+        return 0.0;
+    }
+    let max_rows = packed_layers.iter().map(|p| p.rows).max().unwrap_or(1);
+    let mut out = vec![0.0_f32; max_rows];
+    let n_tokens = 8usize;
+    // Warmup 1 full pass
+    for p in packed_layers {
+        let x = &x_cache[&p.cols];
+        p.matvec_f32_parallel(x, &mut out[..p.rows], n_threads);
+    }
+    let t0 = Instant::now();
+    for _ in 0..n_tokens {
+        for p in packed_layers {
+            let x = &x_cache[&p.cols];
+            p.matvec_f32_parallel(std::hint::black_box(x), &mut out[..p.rows], n_threads);
+        }
+    }
+    let per_pass_s = t0.elapsed().as_secs_f64() / (n_tokens as f64);
+    let scale = (total_model_proj_layers.max(packed_layers.len()) as f64)
+        / (packed_layers.len() as f64);
+    1.0 / (per_pass_s * scale).max(1e-12)
 }
 
 // ---------------------------------------------------------------------------
@@ -619,6 +668,7 @@ fn extract_json_usize_array(s: &str, key: &str) -> Vec<usize> {
 pub fn host_safetensors_dir(
     model_dir: &Path,
     max_layers: Option<usize>,
+    n_threads: usize,
 ) -> Result<HostedModelSummary, String> {
     let cfg_str = std::fs::read_to_string(model_dir.join("config.json"))
         .map_err(|e| format!("Failed to read config.json: {e}"))?;
@@ -646,6 +696,7 @@ pub fn host_safetensors_dir(
 
     let mut x_cache = HashMap::new();
     let mut layers = Vec::with_capacity(limit);
+    let mut packed_layers = Vec::with_capacity(limit);
 
     for e in candidates.into_iter().take(limit) {
         let rows = e.shape[0];
@@ -662,15 +713,21 @@ pub fn host_safetensors_dir(
             "BF16" => dequantize_gguf_tensor(&raw, 30, n_elems)?,
             other => return Err(format!("Unsupported safetensors dtype: {other}")),
         };
-        layers.push(quantize_and_bench_layer(
+        let (summary, packed) = quantize_and_bench_layer(
             e.name.clone(),
             &w_f32,
             rows,
             cols,
             n_bytes,
+            n_threads,
             &mut x_cache,
-        ));
+        );
+        layers.push(summary);
+        packed_layers.push(packed);
     }
+
+    let steady_tok_s =
+        bench_resident_steady_state(&packed_layers, &x_cache, n_threads, total_proj);
 
     Ok(summarize_layers(
         "safetensors",
@@ -679,6 +736,7 @@ pub fn host_safetensors_dir(
         num_hidden_layers,
         total_proj,
         layers,
+        steady_tok_s,
     ))
 }
 

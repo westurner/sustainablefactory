@@ -175,20 +175,65 @@ impl PackedTernaryMatrix {
     }
 
     pub fn matvec_f32(&self, x: &[f32], out: &mut [f32]) {
+        self.matvec_f32_parallel(x, out, 1);
+    }
+
+    /// Multi-threaded 4-row register-blocked `matvec_f32` (`n_threads = 1` runs single-threaded).
+    pub fn matvec_f32_parallel(&self, x: &[f32], out: &mut [f32], n_threads: usize) {
+        let total_rows = self.rows.min(out.len());
+        if n_threads <= 1 || total_rows < 64 {
+            self.matvec_f32_range(x, &mut out[..total_rows], 0, total_rows);
+            return;
+        }
+        #[cfg(feature = "python")]
+        {
+            use rayon::prelude::*;
+            let chunk_rows = ((total_rows.div_ceil(n_threads)).div_ceil(4) * 4).max(4);
+            out[..total_rows]
+                .par_chunks_mut(chunk_rows)
+                .enumerate()
+                .for_each(|(idx, out_chunk)| {
+                    let r0 = idx * chunk_rows;
+                    let r1 = r0 + out_chunk.len();
+                    self.matvec_f32_range(x, out_chunk, r0, r1);
+                });
+            return;
+        }
+        #[cfg(not(feature = "python"))]
+        {
+            let chunk_rows = ((total_rows.div_ceil(n_threads)).div_ceil(4) * 4).max(4);
+            std::thread::scope(|s| {
+                for (idx, out_chunk) in out[..total_rows].chunks_mut(chunk_rows).enumerate() {
+                    let r0 = idx * chunk_rows;
+                    let r1 = r0 + out_chunk.len();
+                    s.spawn(move || {
+                        self.matvec_f32_range(x, out_chunk, r0, r1);
+                    });
+                }
+            });
+        }
+    }
+
+    fn matvec_f32_range(&self, x: &[f32], out_slice: &mut [f32], r_start: usize, r_end: usize) {
         #[cfg(target_arch = "x86_64")]
         {
             if std::is_x86_feature_detected!("avx2") {
-                unsafe { self.matvec_f32_avx2(x, out) };
+                unsafe { self.matvec_f32_avx2_4row(x, out_slice, r_start, r_end) };
                 return;
             }
         }
-        self.matvec_f32_scalar(x, out);
+        self.matvec_f32_scalar_range(x, out_slice, r_start, r_end);
     }
 
     pub fn matvec_f32_scalar(&self, x: &[f32], out: &mut [f32]) {
+        let total_rows = self.rows.min(out.len());
+        self.matvec_f32_scalar_range(x, &mut out[..total_rows], 0, total_rows);
+    }
+
+    fn matvec_f32_scalar_range(&self, x: &[f32], out_slice: &mut [f32], r_start: usize, r_end: usize) {
         let n = self.cols.min(x.len());
         let scale = self.scale;
-        for r in 0..self.rows.min(out.len()) {
+        for (local_r, r) in (r_start..r_end).enumerate() {
             let base = r * self.words_per_row;
             let mut acc = 0.0_f32;
             for c in 0..n {
@@ -206,69 +251,126 @@ impl PackedTernaryMatrix {
                 };
                 acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
             }
-            out[r] = acc * scale;
+            out_slice[local_r] = acc * scale;
         }
     }
 
+    /// 4-row register-blocked `x86_64` AVX2 ternary MatVec using `vpsllvd` + `vpsrad` unpack:
+    /// loads `x[c..c+16]` once in YMM registers and reuses it across 4 rows simultaneously.
     #[cfg(target_arch = "x86_64")]
     #[target_feature(enable = "avx2")]
-    unsafe fn matvec_f32_avx2(&self, x: &[f32], out: &mut [f32]) {
+    unsafe fn matvec_f32_avx2_4row(
+        &self,
+        x: &[f32],
+        out_slice: &mut [f32],
+        r_start: usize,
+        r_end: usize,
+    ) {
         use std::arch::x86_64::*;
 
         let n = self.cols.min(x.len());
         let full_chunks16 = n / 16;
-        let bit_mask_8 = _mm256_set_epi32(128, 64, 32, 16, 8, 4, 2, 1);
+        let shifts_lo = _mm256_set_epi32(24, 25, 26, 27, 28, 29, 30, 31);
+        let shifts_hi = _mm256_set_epi32(16, 17, 18, 19, 20, 21, 22, 23);
         let sign_bit_8 = _mm256_set1_epi32(i32::MIN);
-        let zero_8 = _mm256_setzero_si256();
         let scale = self.scale;
 
-        for r in 0..self.rows.min(out.len()) {
+        let mut r = r_start;
+        while r + 4 <= r_end {
+            let b0 = r * self.words_per_row;
+            let b1 = (r + 1) * self.words_per_row;
+            let b2 = (r + 2) * self.words_per_row;
+            let b3 = (r + 3) * self.words_per_row;
+
+            let mut s0 = _mm256_setzero_ps();
+            let mut s1 = _mm256_setzero_ps();
+            let mut s2 = _mm256_setzero_ps();
+            let mut s3 = _mm256_setzero_ps();
+
+            for w_idx in 0..full_chunks16 {
+                let vx0 = _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16)) });
+                let vx1 =
+                    _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16 + 8)) });
+
+                macro_rules! accum_row_16 {
+                    ($b:expr, $sum:expr) => {{
+                        let act_v = _mm256_set1_epi32(self.active_bits[$b + w_idx] as i32);
+                        let sgn_v = _mm256_set1_epi32(self.sign_bits[$b + w_idx] as i32);
+
+                        let va0 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_lo), 31);
+                        let vs0 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_lo), sign_bit_8);
+                        let vm0 = _mm256_xor_si256(_mm256_and_si256(vx0, va0), vs0);
+                        $sum = _mm256_add_ps($sum, _mm256_castsi256_ps(vm0));
+
+                        let va1 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_hi), 31);
+                        let vs1 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_hi), sign_bit_8);
+                        let vm1 = _mm256_xor_si256(_mm256_and_si256(vx1, va1), vs1);
+                        $sum = _mm256_add_ps($sum, _mm256_castsi256_ps(vm1));
+                    }};
+                }
+
+                accum_row_16!(b0, s0);
+                accum_row_16!(b1, s1);
+                accum_row_16!(b2, s2);
+                accum_row_16!(b3, s3);
+            }
+
+            let mut tmp = [0.0_f32; 8];
+            let sums = [s0, s1, s2, s3];
+            let bases = [b0, b1, b2, b3];
+            for k in 0..4 {
+                unsafe { _mm256_storeu_ps(tmp.as_mut_ptr(), sums[k]) };
+                let mut acc =
+                    (tmp[0] + tmp[1] + tmp[2] + tmp[3]) + (tmp[4] + tmp[5] + tmp[6] + tmp[7]);
+                let mut c = full_chunks16 * 16;
+                while c < n {
+                    let w_idx = bases[k] + (c >> 4);
+                    let bit = 1u16 << (c & 15);
+                    let act = if (self.active_bits[w_idx] & bit) != 0 {
+                        u32::MAX
+                    } else {
+                        0
+                    };
+                    let sgn = if (self.sign_bits[w_idx] & bit) != 0 {
+                        1u32 << 31
+                    } else {
+                        0
+                    };
+                    acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
+                    c += 1;
+                }
+                out_slice[(r - r_start) + k] = acc * scale;
+            }
+            r += 4;
+        }
+
+        while r < r_end {
             let base = r * self.words_per_row;
             let mut vsum0 = _mm256_setzero_ps();
             let mut vsum1 = _mm256_setzero_ps();
-
             for w_idx in 0..full_chunks16 {
-                let act16 = self.active_bits[base + w_idx] as i32;
-                let sgn16 = self.sign_bits[base + w_idx] as i32;
-
-                // Lower 8 weights
-                let va0 = _mm256_cmpgt_epi32(
-                    _mm256_and_si256(_mm256_set1_epi32(act16 & 0xFF), bit_mask_8),
-                    zero_8,
+                let act_v = _mm256_set1_epi32(self.active_bits[base + w_idx] as i32);
+                let sgn_v = _mm256_set1_epi32(self.sign_bits[base + w_idx] as i32);
+                let vx0 = _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16)) });
+                let vx1 =
+                    _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16 + 8)) });
+                let va0 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_lo), 31);
+                let vs0 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_lo), sign_bit_8);
+                vsum0 = _mm256_add_ps(
+                    vsum0,
+                    _mm256_castsi256_ps(_mm256_xor_si256(_mm256_and_si256(vx0, va0), vs0)),
                 );
-                let vs0 = _mm256_and_si256(
-                    _mm256_cmpgt_epi32(
-                        _mm256_and_si256(_mm256_set1_epi32(sgn16 & 0xFF), bit_mask_8),
-                        zero_8,
-                    ),
-                    sign_bit_8,
+                let va1 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_hi), 31);
+                let vs1 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_hi), sign_bit_8);
+                vsum1 = _mm256_add_ps(
+                    vsum1,
+                    _mm256_castsi256_ps(_mm256_xor_si256(_mm256_and_si256(vx1, va1), vs1)),
                 );
-                let vx0 = unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16)) };
-                let vm0 = _mm256_xor_si256(_mm256_and_si256(_mm256_castps_si256(vx0), va0), vs0);
-                vsum0 = _mm256_add_ps(vsum0, _mm256_castsi256_ps(vm0));
-
-                // Upper 8 weights
-                let va1 = _mm256_cmpgt_epi32(
-                    _mm256_and_si256(_mm256_set1_epi32((act16 >> 8) & 0xFF), bit_mask_8),
-                    zero_8,
-                );
-                let vs1 = _mm256_and_si256(
-                    _mm256_cmpgt_epi32(
-                        _mm256_and_si256(_mm256_set1_epi32((sgn16 >> 8) & 0xFF), bit_mask_8),
-                        zero_8,
-                    ),
-                    sign_bit_8,
-                );
-                let vx1 = unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16 + 8)) };
-                let vm1 = _mm256_xor_si256(_mm256_and_si256(_mm256_castps_si256(vx1), va1), vs1);
-                vsum1 = _mm256_add_ps(vsum1, _mm256_castsi256_ps(vm1));
             }
-
             let vsum = _mm256_add_ps(vsum0, vsum1);
             let mut tmp = [0.0_f32; 8];
             unsafe { _mm256_storeu_ps(tmp.as_mut_ptr(), vsum) };
             let mut acc = (tmp[0] + tmp[1] + tmp[2] + tmp[3]) + (tmp[4] + tmp[5] + tmp[6] + tmp[7]);
-
             let mut c = full_chunks16 * 16;
             while c < n {
                 let w_idx = base + (c >> 4);
@@ -286,7 +388,8 @@ impl PackedTernaryMatrix {
                 acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
                 c += 1;
             }
-            out[r] = acc * scale;
+            out_slice[r - r_start] = acc * scale;
+            r += 1;
         }
     }
 }

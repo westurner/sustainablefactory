@@ -258,7 +258,7 @@ def test_mlgru_qwen35_0_8b_gguf_live_if_cached() -> None:
     qwen_gguf = Path(".tmp/models/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_0.gguf")
     if not qwen_gguf.exists():
         pytest.skip("Qwen3.5-0.8B-Q4_0.gguf not cached in .tmp/models")
-    rep = sna.py_host_gguf_mlgru(str(qwen_gguf), max_layers=12)
+    rep = sna.py_host_gguf_mlgru(str(qwen_gguf), max_layers=12, n_threads=1)
     assert rep["format"] == "gguf"
     assert rep["architecture"] == "qwen35"
     assert rep["hidden_size"] == 1024
@@ -269,3 +269,6 @@ def test_mlgru_qwen35_0_8b_gguf_live_if_cached() -> None:
     assert 0.30 < rep["mean_sparsity"] < 0.40
     assert rep["mean_cosine_sim"] > 0.80
     assert rep["max_abs_err_vs_ref"] < 1e-5
+
+    rep_mt = sna.py_host_gguf_mlgru(str(qwen_gguf), max_layers=12, n_threads=8)
+    assert rep_mt["steady_state_tok_per_s"] > rep["steady_state_tok_per_s"]

@@ -2084,6 +2084,7 @@ fn hosted_summary_to_pydict<'py>(
     d.set_item("compression_vs_orig", rep.compression_vs_orig)?;
     d.set_item("total_avx2_us", rep.total_avx2_us)?;
     d.set_item("projected_tok_per_s", rep.projected_tok_per_s)?;
+    d.set_item("steady_state_tok_per_s", rep.steady_state_tok_per_s)?;
     d.set_item("max_abs_err_vs_ref", rep.max_abs_err_vs_ref)?;
     let layers = PyList::empty(py);
     for l in rep.layers {
@@ -2107,26 +2108,29 @@ fn hosted_summary_to_pydict<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
-#[pyo3(signature = (model_dir, max_layers=None))]
+#[pyo3(signature = (model_dir, max_layers=None, n_threads=1))]
 fn py_host_safetensors_mlgru<'py>(
     py: Python<'py>,
     model_dir: String,
     max_layers: Option<usize>,
+    n_threads: usize,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let rep = mlgru_host::host_safetensors_dir(std::path::Path::new(&model_dir), max_layers)
-        .map_err(PyValueError::new_err)?;
+    let rep =
+        mlgru_host::host_safetensors_dir(std::path::Path::new(&model_dir), max_layers, n_threads)
+            .map_err(PyValueError::new_err)?;
     hosted_summary_to_pydict(py, rep)
 }
 
 #[cfg(feature = "python")]
 #[pyfunction]
-#[pyo3(signature = (gguf_path, max_layers=None))]
+#[pyo3(signature = (gguf_path, max_layers=None, n_threads=1))]
 fn py_host_gguf_mlgru<'py>(
     py: Python<'py>,
     gguf_path: String,
     max_layers: Option<usize>,
+    n_threads: usize,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let rep = mlgru_host::host_gguf_file(std::path::Path::new(&gguf_path), max_layers)
+    let rep = mlgru_host::host_gguf_file(std::path::Path::new(&gguf_path), max_layers, n_threads)
         .map_err(PyValueError::new_err)?;
     hosted_summary_to_pydict(py, rep)
 }
