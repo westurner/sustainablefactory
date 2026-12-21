@@ -3778,6 +3778,33 @@ theorem weyl_im_eq_zero_of_prolateFull_relative_residual
     z.im = 0 :=
   weyl_im_eq_zero_of_relative_residual_tendsto_zero (fun n => prolateFullOp (c n)) z p hne hres
 
+/-! ### Cycle 39: Even/Odd Sector Orthogonality & Direct-Sum Pythagorean Law -/
+
+/-- **Exact Orthogonality of Even and Odd Parity Sectors in `ProlateFullL2`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpair-even-odd-inner-eq-zero" (title := "satograssmannian-connesprolateoperator: prolateFullPair_even_odd_inner_eq_zero")]
+theorem prolateFullPair_even_odd_inner_eq_zero (xe xo : ProlateL2) :
+    ⟪prolateFullPair xe 0, prolateFullPair 0 xo⟫_ℂ = 0 := by
+  rw [prolateFullL2_inner]
+  simp
+
+/-- **Pythagorean Norm Decomposition in `ProlateFullL2`:**
+`‖(xe, xo)‖² = ‖(xe, 0)‖² + ‖(0, xo)‖²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpair-norm-sq-split" (title := "satograssmannian-connesprolateoperator: prolateFullPair_norm_sq_split")]
+theorem prolateFullPair_norm_sq_split (xe xo : ProlateL2) :
+    ‖prolateFullPair xe xo‖ ^ 2 =
+      ‖prolateFullPair xe 0‖ ^ 2 + ‖prolateFullPair 0 xo‖ ^ 2 := by
+  simp only [prolateFullL2_norm_sq, prolateFullPair_false, prolateFullPair_true,
+    norm_zero, zero_pow two_ne_zero, add_zero, zero_add]
+
+/-- **Invariant-Sector Action of `prolateFullOp c`:**
+`prolateFullOp c` preserves the orthogonal even/odd splitting identically:
+`P_c (xe, xo) = (P_c^even xe, P_c^odd xo)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-apply-pair" (title := "satograssmannian-connesprolateoperator: prolateFullOp_apply_pair")]
+theorem prolateFullOp_apply_pair (c : ℝ) (xe : prolateInfKineticDom) (xo : prolateOddKineticDom) :
+    (prolateFullOp c).op ⟨prolateFullPair xe.1 xo.1, ⟨xe.2, xo.2⟩⟩ =
+      prolateFullPair ((prolateInfOp c).op xe) ((prolateOddInfOp c).op xo) := by
+  apply lp.ext; funext b; cases b <;> rfl
+
 end InfiniteDimensionalProlate
 
 end
