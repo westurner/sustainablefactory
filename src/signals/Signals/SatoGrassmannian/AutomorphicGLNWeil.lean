@@ -682,4 +682,58 @@ theorem gln_quartet_offline_tendsto_atTop {ρ₀ : ℂ}
   · exact ⟨ρ₀, by simp, tendsto_pow_atTop_atTop_of_one_lt h1⟩
   · exact ⟨1 - ρ₀, by simp, tendsto_pow_atTop_atTop_of_one_lt h2⟩
 
+/-! ### Cycle 64: `n = 2` Real Part, Unconditional `n = 1` Quartet Positivity & Weight Monotonicity -/
+
+/-- Exact real part of the `n = 2` Lagarias–Li summand:
+`Re(1 - w(ρ)²) = 2 Re(ρ) / |ρ|² - Re(ρ⁻¹²)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-two-re" (title := "satograssmannian-automorphicglnweil: gln_li_summand_two_re")]
+theorem gln_li_summand_two_re (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re =
+      2 * (ρ.re / Complex.normSq ρ) - ((ρ⁻¹) ^ 2).re := by
+  rw [gln_li_summand_two, Complex.sub_re]
+  simp [Complex.mul_re, Complex.inv_re]
+
+/-- Exact `n = 1` quartet sum formula (purely real):
+equals `2 * (Re(ρ)/|ρ|² + (1 - Re(ρ))/|1 - ρ|²)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-one-eq" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_one_eq")]
+theorem gln_quadruple_li_summand_one_eq (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 1).re =
+      2 * (ρ.re / Complex.normSq ρ + (1 - ρ.re) / Complex.normSq (1 - ρ)) := by
+  have h1 := gln_li_summand_conj ρ 1
+  have h2 := gln_li_summand_conj (1 - ρ) 1
+  have h1re : ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 1).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re := by
+    rw [h1, Complex.conj_re]
+  have h2re : ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 1).re =
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re := by
+    have hconj : (1 : ℂ) - starRingEnd ℂ ρ = starRingEnd ℂ ((1 : ℂ) - ρ) := by simp
+    rw [hconj, h2, Complex.conj_re]
+  rw [h1re, h2re]
+  linarith [gln_li_pair_one_re_eq ρ]
+
+/-- **Unconditional `n = 1` Quartet Positivity on the Critical Strip (`0 < Re(ρ) < 1`):** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-one-pos-of-strip" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_one_pos_of_strip")]
+theorem gln_quadruple_li_summand_one_pos_of_strip {ρ : ℂ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
+    0 < ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 1).re := by
+  rw [gln_quadruple_li_summand_one_eq]
+  have hp := gln_li_pair_one_re_pos_of_strip h0 h1
+  rw [gln_li_pair_one_re_eq] at hp
+  linarith
+
+/-- **Unconditional `n = 1` Weight Monotonicity on `Re(ρ) > 0`:** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-mono-weights-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_mono_weights_of_strip")]
+theorem gln_li_sum_one_mono_weights_of_strip (S : Finset ℂ) (m₁ m₂ : ℂ → ℝ)
+    (hStrip : ∀ ρ ∈ S, 0 < ρ.re) (hm : ∀ ρ ∈ S, m₁ ρ ≤ m₂ ρ) :
+    (∑ ρ ∈ S, m₁ ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) ≤
+      (∑ ρ ∈ S, m₂ ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) :=
+  Finset.sum_le_sum fun ρ hρ =>
+    mul_le_mul_of_nonneg_right (hm ρ hρ)
+      (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
