@@ -3493,6 +3493,84 @@ theorem prolateOddInfOp_basis_residual_norm_le (c : ℝ) (m : ℕ) :
   nlinarith [norm_nonneg ((prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ -
     ((prolateOddDiagEntry c m : ℝ) : ℂ) • prolateBasis m)]
 
+/-! ### Cycle 33: Full-Parity Exact `c = 0` Spectrum, Resolvent & `c²`-Continuity -/
+
+/-- **Full-Parity Exact `c = 0` Even Eigenpairs:**
+`(e_m, 0)` is an exact eigenvector of `prolateFullOp 0` with eigenvalue `2m(2m+1)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-zero-even-eigenpair" (title := "satograssmannian-connesprolateoperator: prolateFullOp_zero_even_eigenpair")]
+theorem prolateFullOp_zero_even_eigenpair (m : ℕ) :
+    (prolateFullOp 0).op
+      ⟨prolateFullPair (prolateBasis m) 0,
+        ⟨prolateBasis_mem_dom m, prolateOddKineticDom.zero_mem⟩⟩ =
+      ((prolateKinWeight m : ℝ) : ℂ) • prolateFullPair (prolateBasis m) 0 := by
+  apply lp.ext; funext b; cases b
+  · change (prolateInfOp 0).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ =
+      ((prolateKinWeight m : ℝ) : ℂ) • prolateBasis m
+    exact prolateInfOp_zero_basis_exact_eigenpair m
+  · change (prolateOddInfOp 0).op ⟨0, prolateOddKineticDom.zero_mem⟩ =
+      ((prolateKinWeight m : ℝ) : ℂ) • (0 : ProlateL2)
+    rw [smul_zero]
+    exact (prolateOddInfOp 0).op.map_zero
+
+/-- **Full-Parity Exact `c = 0` Odd Eigenpairs:**
+`(0, e_m)` is an exact eigenvector of `prolateFullOp 0` with eigenvalue `(2m+1)(2m+2)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-zero-odd-eigenpair" (title := "satograssmannian-connesprolateoperator: prolateFullOp_zero_odd_eigenpair")]
+theorem prolateFullOp_zero_odd_eigenpair (m : ℕ) :
+    (prolateFullOp 0).op
+      ⟨prolateFullPair 0 (prolateBasis m),
+        ⟨prolateInfKineticDom.zero_mem, prolateBasis_mem_odd_dom m⟩⟩ =
+      ((prolateOddKinWeight m : ℝ) : ℂ) • prolateFullPair 0 (prolateBasis m) := by
+  apply lp.ext; funext b; cases b
+  · change (prolateInfOp 0).op ⟨0, prolateInfKineticDom.zero_mem⟩ =
+      ((prolateOddKinWeight m : ℝ) : ℂ) • (0 : ProlateL2)
+    rw [smul_zero]
+    exact (prolateInfOp 0).op.map_zero
+  · change (prolateOddInfOp 0).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ =
+      ((prolateOddKinWeight m : ℝ) : ℂ) • prolateBasis m
+    exact prolateOddInfOp_zero_basis_exact_eigenpair m
+
+/-- **Resolvent Norm Bound for `prolateFullOp c` on `ℓ² ⊕₂ ℓ²`:**
+`‖p‖ ≤ ‖(P_c + i μ I) p‖ / |μ|` for every `μ ≠ 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-resolvent-norm-le" (title := "satograssmannian-connesprolateoperator: prolateFullOp_resolvent_norm_le")]
+theorem prolateFullOp_resolvent_norm_le (c : ℝ) {μ : ℝ} (hμ : μ ≠ 0)
+    (p : (prolateFullOp c).dom) :
+    ‖(p : ProlateFullL2)‖ ≤
+      ‖(prolateFullOp c).op p + ((μ : ℂ) * Complex.I) • (p : ProlateFullL2)‖ / |μ| := by
+  have hpyth := (prolateFullOp c).norm_sq_add_smul_I μ p
+  have hμ_pos : 0 < |μ| := abs_pos.mpr hμ
+  rw [le_div_iff₀ hμ_pos]
+  have hsq : (‖(p : ProlateFullL2)‖ * |μ|) ^ 2 ≤
+      ‖(prolateFullOp c).op p + ((μ : ℂ) * Complex.I) • (p : ProlateFullL2)‖ ^ 2 := by
+    rw [mul_pow, sq_abs, hpyth]
+    nlinarith [sq_nonneg ‖(prolateFullOp c).op p‖]
+  nlinarith [mul_nonneg (norm_nonneg (p : ProlateFullL2)) (abs_nonneg μ),
+    norm_nonneg ((prolateFullOp c).op p + ((μ : ℂ) * Complex.I) • (p : ProlateFullL2))]
+
+/-- **Cutoff-Parameter Continuity of `prolateFullOp c` on `ℓ² ⊕₂ ℓ²`:**
+`‖P_{c₁} p - P_{c₂} p‖ ≤ 2 |c₁² - c₂²| ‖p‖` for every `p ∈ prolateFullKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-sub-norm-le" (title := "satograssmannian-connesprolateoperator: prolateFullOp_sub_norm_le")]
+theorem prolateFullOp_sub_norm_le (c₁ c₂ : ℝ) (p : prolateFullKineticDom) :
+    ‖(prolateFullOp c₁).op p - (prolateFullOp c₂).op p‖ ≤
+      2 * |c₁ ^ 2 - c₂ ^ 2| * ‖(p : ProlateFullL2)‖ := by
+  have he := prolateInfOp_sub_norm_le c₁ c₂ ⟨p.1 false, p.2.1⟩
+  have ho := prolateOddInfOp_sub_norm_le c₁ c₂ ⟨p.1 true, p.2.2⟩
+  have hsq : ‖(prolateFullOp c₁).op p - (prolateFullOp c₂).op p‖ ^ 2 ≤
+      (2 * |c₁ ^ 2 - c₂ ^ 2| * ‖(p : ProlateFullL2)‖) ^ 2 := by
+    rw [prolateFullL2_norm_sq, mul_pow, prolateFullL2_norm_sq]
+    change ‖(prolateInfOp c₁).op ⟨p.1 false, p.2.1⟩ - (prolateInfOp c₂).op ⟨p.1 false, p.2.1⟩‖ ^ 2 +
+        ‖(prolateOddInfOp c₁).op ⟨p.1 true, p.2.2⟩ - (prolateOddInfOp c₂).op ⟨p.1 true, p.2.2⟩‖ ^ 2 ≤
+      (2 * |c₁ ^ 2 - c₂ ^ 2|) ^ 2 * (‖p.1 false‖ ^ 2 + ‖p.1 true‖ ^ 2)
+    have h1 : ‖(prolateInfOp c₁).op ⟨p.1 false, p.2.1⟩ - (prolateInfOp c₂).op ⟨p.1 false, p.2.1⟩‖ ^ 2 ≤
+        (2 * |c₁ ^ 2 - c₂ ^ 2| * ‖p.1 false‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) he 2
+    have h2 : ‖(prolateOddInfOp c₁).op ⟨p.1 true, p.2.2⟩ - (prolateOddInfOp c₂).op ⟨p.1 true, p.2.2⟩‖ ^ 2 ≤
+        (2 * |c₁ ^ 2 - c₂ ^ 2| * ‖p.1 true‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) ho 2
+    rw [mul_pow] at h1 h2
+    linarith
+  nlinarith [norm_nonneg ((prolateFullOp c₁).op p - (prolateFullOp c₂).op p),
+    mul_nonneg (show 0 ≤ 2 * |c₁ ^ 2 - c₂ ^ 2| by positivity) (norm_nonneg (p : ProlateFullL2))]
+
 end InfiniteDimensionalProlate
 
 end
