@@ -344,4 +344,43 @@ theorem gln_li_pair_re_bounds_of_re_ge_half {ρ : ℂ} (hne : ρ ≠ 0)
   simp only [Complex.sub_re, Complex.one_re]
   constructor <;> linarith
 
+/-! ### Cycle 30: Weighted Finite Li Sum Upper Bound & Two-Sided Sandwich -/
+
+/-- **Weighted Finite Li Sum Upper Bound (`RH-OPEN-2`):**
+Under an `AutomorphicGLNWitness`, any nonnegative-weighted finite sum of
+Lagarias Li summands satisfies `∑_{ρ ∈ S} m(ρ) Re(1 - w(ρ)ⁿ) ≤ 2 ∑_{ρ ∈ S} m(ρ)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-le-two-mul-weight-sum" (title := "satograssmannian-automorphicglnweil: gln_li_sum_le_two_mul_weight_sum_of_witness")]
+theorem gln_li_sum_le_two_mul_weight_sum_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ)
+    (hZ : ∀ ρ ∈ S, NonTrivialLZero ρ) (n : ℕ) :
+    ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ≤
+      2 * ∑ ρ ∈ S, m ρ := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun ρ hρ => ?_
+  have hz := hZ ρ hρ
+  have hne : ρ ≠ 0 := W.nonzero ρ hz
+  have hge : 1 / 2 ≤ ρ.re := (W.critical_line ρ hz).ge
+  have hle := gln_li_summand_re_le_two_of_re_ge_half hne hge n
+  have hmw : 0 ≤ m ρ := hm ρ hρ
+  nlinarith
+
+/-- **Two-Sided Weighted Finite Li Sum Sandwich (`RH-OPEN-2`):**
+Under an `AutomorphicGLNWitness`,
+`0 ≤ ∑_{ρ ∈ S} m(ρ) Re(1 - w(ρ)ⁿ) ≤ 2 ∑_{ρ ∈ S} m(ρ)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-sandwich" (title := "satograssmannian-automorphicglnweil: gln_li_sum_sandwich_of_witness")]
+theorem gln_li_sum_sandwich_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ)
+    (hZ : ∀ ρ ∈ S, NonTrivialLZero ρ) (n : ℕ) :
+    0 ≤ ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ∧
+    ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ≤
+      2 * ∑ ρ ∈ S, m ρ :=
+  ⟨gln_li_sum_nonneg_of_witness W S m hm hZ n,
+   gln_li_sum_le_two_mul_weight_sum_of_witness W S m hm hZ n⟩
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
