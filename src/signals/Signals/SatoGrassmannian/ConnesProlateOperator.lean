@@ -5174,6 +5174,60 @@ theorem semilocal_prolate_weyl_im_eq_zero_of_finite_and_leakage_tendsto_zero
   have habs : |z.im| ≤ 0 := nonpos_of_mul_nonpos_left hzero hδ
   exact abs_eq_zero.mp (le_antisymm habs (abs_nonneg z.im))
 
+/-! ### Stage B5 Reductions (`B5-Red.1` & `B5-Red.2`): Global Semilocal Weyl Witness `⇒` RH & `Λ_dBN = 0` -/
+
+/-- **Stage B5 Global Semilocal Weyl Witness (`B5-Red.1`):**
+Bundles a `SemilocalAdelicProlateFamily` together with, for every zero `z` of `Ξ`,
+finite-section approximate eigenvectors `(ve m, vo m)` satisfying a uniform norm floor `δ > 0`,
+vanishing finite-section residual, and vanishing boundary-mode leakage.
+Inhabiting this structure for `Ξ(z) = ξ(1/2 + i z)` is the open pure-mathematics core `B5-Core`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateb5semilocalweylwitness" (title := "satograssmannian-connesprolateoperator: ProlateB5SemilocalWeylWitness")]
+structure ProlateB5SemilocalWeylWitness (Ξ : ℂ → ℂ) where
+  family : SemilocalAdelicProlateFamily
+  exists_seq : ∀ z : ℂ, Ξ z = 0 →
+    ∃ (ve vo : (m : ℕ) → EuclideanSpace ℂ (Fin (family.cutoff m))) (δ : ℝ),
+      0 < δ ∧
+      (∀ m : ℕ, δ ≤ ‖prolateFullEmbed (family.cutoff m) (ve m) (vo m)‖) ∧
+      Filter.Tendsto
+        (fun m => ‖prolateFullEmbed (family.cutoff m)
+          ((prolateEvenOp (family.cParam m) (family.cutoff m)).op ⟨ve m, Submodule.mem_top⟩ - z • ve m)
+          ((prolateOddOp (family.cParam m) (family.cutoff m)).op ⟨vo m, Submodule.mem_top⟩ - z • vo m)‖)
+        Filter.atTop (nhds 0) ∧
+      Filter.Tendsto
+        (fun m => Real.sqrt (
+          ((family.cParam m) ^ 2 * legendreU2Off (2 * (family.cutoff m - 1)) *
+            ‖ve m ⟨family.cutoff m - 1, by have := family.cutoff_pos m; omega⟩‖) ^ 2 +
+          (prolateOddOffDiag (family.cParam m) (family.cutoff m - 1) *
+            ‖vo m ⟨family.cutoff m - 1, by have := family.cutoff_pos m; omega⟩‖) ^ 2))
+        Filter.atTop (nhds 0)
+
+/-- **`B5-Red.1` (Global Semilocal Weyl Witness `⇒` `AllRealZeros Ξ`):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolate-b5-allrealzeros" (title := "satograssmannian-connesprolateoperator: prolate_b5_allRealZeros_of_semilocal_weyl_witness")]
+theorem prolate_b5_allRealZeros_of_semilocal_weyl_witness {Ξ : ℂ → ℂ}
+    (W : ProlateB5SemilocalWeylWitness Ξ) :
+    RHGaps.AllRealZeros Ξ := by
+  intro z hz
+  obtain ⟨ve, vo, δ, hδ, hnorm, hfin, hleak⟩ := W.exists_seq z hz
+  exact semilocal_prolate_weyl_im_eq_zero_of_finite_and_leakage_tendsto_zero
+    W.family ve vo hδ hnorm hfin hleak
+
+/-- **`B5-Red.2` (Global Semilocal Weyl Witness + Pólya Heat Preservation `⇒` `Λ_dBN = 0 ∧ AllRealZeros Ξ`):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolate-b5-dbn-eq-zero-and-rh" (title := "satograssmannian-connesprolateoperator: prolate_b5_dbn_eq_zero_and_rh_of_semilocal_weyl_witness")]
+theorem prolate_b5_dbn_eq_zero_and_rh_of_semilocal_weyl_witness {Ξ : ℂ → ℂ}
+    {Flow : ℝ → ℂ → ℂ}
+    (W : ProlateB5SemilocalWeylWitness Ξ)
+    (hInit : Flow 0 = Ξ)
+    (hForward : RHGaps.AllRealZeros (Flow 0) → ∀ s : ℝ, 0 ≤ s → RHGaps.AllRealZeros (Flow s))
+    (hRT : 0 ≤ RHGaps.dBNConstant Flow)
+    (hBdd : BddBelow { t : ℝ | ∀ s : ℝ, t ≤ s → RHGaps.AllRealZeros (Flow s) }) :
+    RHGaps.dBNConstant Flow = 0 ∧ RHGaps.AllRealZeros (Flow 0) := by
+  have hAll : RHGaps.AllRealZeros (Flow 0) := by
+    rw [hInit]
+    exact prolate_b5_allRealZeros_of_semilocal_weyl_witness W
+  have hUpper : RHGaps.dBNConstant Flow ≤ 0 :=
+    csInf_le hBdd (hForward hAll)
+  exact ⟨le_antisymm hUpper hRT, hAll⟩
+
 end InfiniteDimensionalProlate
 
 end

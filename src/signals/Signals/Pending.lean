@@ -12341,6 +12341,23 @@ structure RHConstructiveSpectralBoundaries (H : Type)
   automorphicGLNWeilPositivity : Prop
   proof_gln : automorphicGLNWeilPositivity
 
+/-- **Unified Stage-5 Assembly Bridge (`Section 10.4`):**
+Assembles `RHConstructiveSpectralBoundaries H` directly from the Stage-5 certificates
+and an `AutomorphicA5PairPositivityWitness N` (via `gln_a5_grh_of_pair_li_nonneg`),
+leaving `A5-Core`, `B5-Core`, and `C5-Core` as the exact minimal unaxiomatized frontier. -/
+@[blueprint "def:pending-rhconstructivespectralboundaries-ofstage5witnesses" (title := "pending: RHConstructiveSpectralBoundaries.ofStage5Witnesses")]
+def RHConstructiveSpectralBoundaries.ofStage5Witnesses {H : Type}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (adelic : AdelicSatoTraceLimitCertificate H)
+    (connes : SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    RHConstructiveSpectralBoundaries H where
+  adelicSatoTraceLimit := adelic
+  canonicalConnesOperator := connes
+  automorphicGLNWeilPositivity := ∀ ρ : ℂ, gln.L.NonTrivialLZero ρ → ρ.re = 1 / 2
+  proof_gln := (Signals.SatoGrassmannian.AutomorphicGLNWeil.gln_a5_grh_of_pair_li_nonneg gln).critical_line
+
 /-- Factored RH pending boundary separating conditional truth-value corollaries
 (`RH-ENG-1`, `RH-ENG-3`) from genuinely open constructive infinite-dimensional &
 `GL_N` gates (`RH-ENG-2`, `RH-ENG-4`). -/

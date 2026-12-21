@@ -1383,4 +1383,115 @@ theorem log_norm_completedEulerApprox_critical_line_split
     log_norm_finset_euler_eq_det3_sub_counterterm S hS hs]
   ring
 
+/-! ### Stage C5 Reductions (`C5-Red.1` & `C5-Red.2`): Renormalized Counterterm Zero Criterion -/
+
+/-- **Stage C5 Renormalized Adelic Limit Witness (`C5-Red.1`):**
+Bundles an archimedean factor `archFactor`, a target completed function `xi`, and a
+renormalization sequence `renorm X s` such that along `S_X = (Finset.range X).filter Nat.Prime`,
+`completedEulerApprox archFactor S_X s * renorm X s → xi s` on `Re(s) > 1/3`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-adelicc5renormalizedlimitwitness" (title := "satograssmannian-adelicrenormalization: AdelicC5RenormalizedLimitWitness")]
+structure AdelicC5RenormalizedLimitWitness (archFactor xi : ℂ → ℂ) where
+  renorm : ℕ → ℂ → ℂ
+  arch_ne_zero : ∀ s : ℂ, (1 : ℝ) / 3 < s.re → archFactor s ≠ 0
+  tendsto_xi : ∀ s : ℂ, (1 : ℝ) / 3 < s.re →
+    Filter.Tendsto
+      (fun X : ℕ => completedEulerApprox archFactor ((Finset.range X).filter Nat.Prime) s * renorm X s)
+      Filter.atTop (nhds (xi s))
+
+/-- **`C5-Red.1` (Zero Criterion via Renormalized Counterterm on `Re(s) > 1/3`):**
+Because `archFactor s ≠ 0` and the global `det₃(s) = ∏' n, E₃(adelicPrimeEigenval s n)` is
+unconditionally nonzero on `Re(s) > 1/3`, `xi s = 0` holds if and only if the renormalized
+counterterm factor `exp(-∑_{p ∈ S_X} (p^{-s} + ½ p^{-2s})) * renorm X s` converges to `0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-adelic-c5-zero-iff-counterterm-zero" (title := "satograssmannian-adelicrenormalization: adelic_c5_zero_iff_renormalized_counterterm_tendsto_zero")]
+theorem adelic_c5_zero_iff_renormalized_counterterm_tendsto_zero
+    {archFactor xi : ℂ → ℂ} (W : AdelicC5RenormalizedLimitWitness archFactor xi)
+    {s : ℂ} (hs : (1 : ℝ) / 3 < s.re) :
+    xi s = 0 ↔
+      Filter.Tendsto
+        (fun X : ℕ =>
+          Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
+            ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s)
+        Filter.atTop (nhds 0) := by
+  let D : ℂ := ∏' n : ℕ, weierstrassE3 (adelicPrimeEigenval s n)
+  have hD_ne : D ≠ 0 := (det3_adelic_multipliable_and_ne_zero_of_re_gt_one_third hs).2
+  have hA_ne : archFactor s ≠ 0 := W.arch_ne_zero s hs
+  have hAD_ne : archFactor s * D ≠ 0 := mul_ne_zero hA_ne hD_ne
+  have hdet_lim : Filter.Tendsto
+      (fun X : ℕ => ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s))))
+      Filter.atTop (nhds D) :=
+    adelic_det3_finset_range_tendsto_tprod hs
+  have hAD_lim : Filter.Tendsto
+      (fun X : ℕ => archFactor s *
+        ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s))))
+      Filter.atTop (nhds (archFactor s * D)) :=
+    (tendsto_const_nhds (x := archFactor s)).mul hdet_lim
+  have hxi_lim := W.tendsto_xi s hs
+  have hfac : ∀ X : ℕ,
+      completedEulerApprox archFactor ((Finset.range X).filter Nat.Prime) s * W.renorm X s =
+      (archFactor s * ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+      (Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
+        ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s) := fun X => by
+    rw [completedEulerApprox_eq_arch_mul_det3_mul_counterterm, mul_assoc]
+  constructor
+  · intro hxi0
+    have hdiv := hxi_lim.div hAD_lim hAD_ne
+    rw [hxi0, zero_div] at hdiv
+    have hdet_ne : ∀ X : ℕ,
+        archFactor s * ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s))) ≠ 0 :=
+      fun X => mul_ne_zero hA_ne
+        (finset_det3_ne_zero_of_re_pos _ (fun p hp => (Finset.mem_filter.mp hp).2.two_le) (by linarith))
+    refine hdiv.congr fun X => ?_
+    simp only [Pi.div_apply]
+    rw [hfac X, mul_div_cancel_left₀ _ (hdet_ne X)]
+  · intro hct0
+    have hprod : Filter.Tendsto
+        (fun X : ℕ =>
+          completedEulerApprox archFactor ((Finset.range X).filter Nat.Prime) s * W.renorm X s)
+        Filter.atTop (nhds ((archFactor s * D) * 0)) := by
+      simpa only [← hfac] using hAD_lim.mul hct0
+    rw [mul_zero] at hprod
+    exact tendsto_nhds_unique hxi_lim hprod
+
+/-- **`C5-Red.2` (Critical-Line Counterterm Divergence `⇒` `‖completedEulerApprox‖ → 0`):**
+On the critical line `s = 1/2 + i t`, if the real counterterm
+`Re ∑_{p < X, p prime} (p^{-s} + ½ p^{-2s}) → +∞`, then `‖completedEulerApprox‖ → 0`
+unconditionally as `X → ∞`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-adelic-c5-crit-zero-of-counterterm" (title := "satograssmannian-adelicrenormalization: adelic_c5_critical_line_zero_of_counterterm_tendsto_atTop")]
+theorem adelic_c5_critical_line_zero_of_counterterm_tendsto_atTop
+    (archFactor : ℂ → ℂ) (t : ℝ)
+    (hct : Filter.Tendsto
+      (fun X : ℕ =>
+        (∑ p ∈ (Finset.range X).filter Nat.Prime,
+          ((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)) +
+            (1 / 2 : ℂ) * ((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))) ^ 2)).re)
+      Filter.atTop Filter.atTop) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        ‖completedEulerApprox archFactor ((Finset.range X).filter Nat.Prime)
+          ((1 / 2 : ℂ) + (t : ℂ) * Complex.I)‖)
+      Filter.atTop (nhds 0) := by
+  let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
+  have hs : (1 : ℝ) / 3 < s.re := by simp [s]; norm_num
+  have hdet_norm : Filter.Tendsto
+      (fun X : ℕ => ‖∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s)))‖)
+      Filter.atTop (nhds ‖∏' n : ℕ, weierstrassE3 (adelicPrimeEigenval s n)‖) :=
+    (adelic_det3_finset_range_tendsto_tprod hs).norm
+  have hexp_zero : Filter.Tendsto
+      (fun X : ℕ => Real.exp (-(∑ p ∈ (Finset.range X).filter Nat.Prime,
+        ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re))
+      Filter.atTop (nhds 0) :=
+    Real.tendsto_exp_atBot.comp (Filter.tendsto_neg_atTop_atBot.comp hct)
+  have hmul : Filter.Tendsto
+      (fun X : ℕ =>
+        ‖archFactor s‖ *
+          ‖∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ *
+          Real.exp (-(∑ p ∈ (Finset.range X).filter Nat.Prime,
+            ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re))
+      Filter.atTop (nhds (‖archFactor s‖ * ‖∏' n : ℕ, weierstrassE3 (adelicPrimeEigenval s n)‖ * 0)) :=
+    ((tendsto_const_nhds (x := ‖archFactor s‖)).mul hdet_norm).mul hexp_zero
+  rw [mul_zero] at hmul
+  refine hmul.congr fun X => ?_
+  rw [completedEulerApprox_eq_arch_mul_det3_mul_counterterm, norm_mul, norm_mul,
+    Complex.norm_exp, Complex.neg_re]
+
 end Signals.SatoGrassmannian.AdelicRenormalization

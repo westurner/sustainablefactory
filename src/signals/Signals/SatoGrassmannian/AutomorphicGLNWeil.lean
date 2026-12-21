@@ -1306,4 +1306,55 @@ theorem gln_offline_generating_radius_lt_one {ρ₀ : ℂ}
     nlinarith
   exact ⟨r, hr_pos, hr_lt, w, hwmem, tendsto_pow_atTop_atTop_of_one_lt hprod⟩
 
+/-! ### Stage A5 Reductions (`A5-Red.1` & `A5-Red.2`): Pairwise Li-to-GRH & Automorphic Weil Form Bridge -/
+
+/-- **Stage A5 Pairwise Li Positivity Witness (`A5-Red.1`):**
+Bundles an `AutomorphicLData N` with nonnegativity of the unitary reflection pair summand
+`glnPairLiSummand ρ n` for every nontrivial zero `ρ` and every `n : ℕ`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-automorpha5pairpositivitywitness" (title := "satograssmannian-automorphicglnweil: AutomorphicA5PairPositivityWitness")]
+structure AutomorphicA5PairPositivityWitness (N : ℕ) where
+  L : AutomorphicLData N
+  pair_li_nonneg : ∀ ρ : ℂ, L.NonTrivialLZero ρ → ∀ n : ℕ, 0 ≤ glnPairLiSummand ρ n
+
+/-- **`A5-Red.1` (Pairwise Li Positivity `⇒` Conditional `GL_N` GRH Witness):**
+For any `AutomorphicLData N`, supplying pairwise unitary Li positivity discharges
+`AutomorphicGLNWitness N L.NonTrivialLZero` unconditionally via
+`gln_pair_li_all_nonneg_iff_re_eq_half`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-a5-grh-of-pair-li-nonneg" (title := "satograssmannian-automorphicglnweil: gln_a5_grh_of_pair_li_nonneg")]
+theorem gln_a5_grh_of_pair_li_nonneg {N : ℕ}
+    (W : AutomorphicA5PairPositivityWitness N) :
+    AutomorphicGLNWitness N W.L.NonTrivialLZero :=
+  W.L.toGLNWitness_of_grh fun ρ hρ => by
+    obtain ⟨h0, h1⟩ := W.L.in_strip ρ hρ
+    exact (gln_pair_li_all_nonneg_iff_re_eq_half h0 h1).mp (W.pair_li_nonneg ρ hρ)
+
+/-- Zero-spectral Hermitian automorphic Weil quadratic form
+`W(f̂) = ∑_{ρ ∈ S} m(ρ) ‖f̂(ρ)‖²` on a finite zero support `S`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-automorphicweilquadraticform" (title := "satograssmannian-automorphicglnweil: AutomorphicWeilQuadraticForm")]
+noncomputable def AutomorphicWeilQuadraticForm
+    (S : Finset ℂ) (m : ℂ → ℝ) (fHat : ℂ → ℂ) : ℝ :=
+  ∑ ρ ∈ S, m ρ * ‖fHat ρ‖ ^ 2
+
+/-- **`A5-Red.2a` (Nonnegativity of the Zero-Spectral Automorphic Weil Form):**
+For any nonnegative multiplicity function `m ≥ 0` on `S`, the Hermitian Weil quadratic form
+is unconditionally nonnegative on all test transforms `fHat`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-a5-weil-form-nonneg" (title := "satograssmannian-automorphicglnweil: gln_a5_weil_form_nonneg")]
+theorem gln_a5_weil_form_nonneg (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ) (fHat : ℂ → ℂ) :
+    0 ≤ AutomorphicWeilQuadraticForm S m fHat :=
+  Finset.sum_nonneg fun ρ hρ => mul_nonneg (hm ρ hρ) (sq_nonneg _)
+
+/-- **`A5-Red.2b` (Explicit-Formula Positivity from Pairwise `A5` Witness):**
+If every zero `E.zeros k` of a `LagariasExplicitSplit N` belongs to an
+`AutomorphicA5PairPositivityWitness N`, then `0 ≤ E.archCoeff n + E.finCoeff n`
+holds for every `n : ℕ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-a5-explicit-split-nonneg" (title := "satograssmannian-automorphicglnweil: gln_a5_explicit_split_nonneg_of_pair_positivity")]
+theorem gln_a5_explicit_split_nonneg_of_pair_positivity {N : ℕ}
+    (W : AutomorphicA5PairPositivityWitness N)
+    (E : LagariasExplicitSplit N)
+    (hZ : ∀ k : ℕ, W.L.NonTrivialLZero (E.zeros k)) (n : ℕ) :
+    0 ≤ E.archCoeff n + E.finCoeff n := by
+  have hW := gln_a5_grh_of_pair_li_nonneg W
+  exact E.arch_add_fin_nonneg_of_grh (fun k => hW.critical_line (E.zeros k) (hZ k)) n
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
