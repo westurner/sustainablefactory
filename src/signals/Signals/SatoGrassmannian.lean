@@ -38,14 +38,17 @@ public import Signals.SatoGrassmannian.MetaplecticTautochrone
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps
 
-Umbrella module importing the complete 21-module `Signals.SatoGrassmannian` stack:
+Umbrella module importing the complete 32-module `Signals.SatoGrassmannian` stack:
 - **Core Hilbert-space Grassmannian**: `Base`, `RieszSchauder`, `CircleL2`, `Gr24Truncation`,
   `KPFlow`, `HirotaKP`, `KP2Nonlinear`.
 - **Integrable PDE Solver, Lax Pair, AKNS, & Dual-Schubert QFIM**: `PDESolver`, `LaxPair`,
-  `AKNS`, `SchubertQFIM`.
+  `AKNS`, `SchubertQFIM`, `MultiPointSuperposition`, `MetaplecticTautochrone`.
 - **Adelic Carleman–Weierstrass, Schwinger Cocycle, Determinant Bundle, Segal–Wilson $\tau$,
-  Weil `L¹` Positivity, & RH Gaps**: `RHGaps`, `RemainingGaps`,
+  Trace-Class Fredholm Det, Weil `L¹` Positivity, & RH Gaps**: `RHGaps`, `RemainingGaps`,
   `CarlemanWeierstrass`, `SchwingerCocycle`, `DeterminantBundle`, `BigCellCocycle`,
-  `SegalWilsonGr24`, `WeilPositivity`, `WeilGaussianL1`.
-- **Bridge to `Signals.RiemannSpectral`**: `RiemannSpectralBridge`.
+  `SegalWilsonGr24`, `WeilPositivity`, `WeilGaussianL1`, `SchurPolarTraceBound`,
+  `TraceClassFredholmDet`, `TraceIdealInstance`, `LidskiiInstanceBridge`.
+- **Stage-5 & Concrete Mathlib Classical RH Bridges**: `RiemannSpectralBridge`,
+  `AlpogeRHBridge`, `AutomorphicGLNWeil`, `ConnesProlateOperator`, `AdelicRenormalization`,
+  `ClassicalRHBridge`.
 -/

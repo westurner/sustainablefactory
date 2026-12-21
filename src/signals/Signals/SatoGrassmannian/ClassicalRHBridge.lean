@@ -132,6 +132,25 @@ theorem riemannXi_one_sub (s : ℂ) : riemannXi (1 - s) = riemannXi s := by
   rw [completedRiemannZeta₀_one_sub s]
   ring
 
+/-- Schwarz reflection / complex conjugation symmetry `ξ(conj s) = conj (ξ s)` for all `s : ℂ`. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-riemannxi-conj" (title := "satograssmannian-classicalrhbridge: riemannXi_conj")]
+theorem riemannXi_conj (s : ℂ) : riemannXi (starRingEnd ℂ s) = starRingEnd ℂ (riemannXi s) := by
+  by_cases hs0 : s = 0
+  · subst hs0; simp [map_ofNat]
+  · by_cases hs1 : s = 1
+    · subst hs1; simp [map_ofNat]
+    · have hcs0 : starRingEnd ℂ s ≠ 0 := by
+        intro h; exact hs0 ((map_eq_zero (starRingEnd ℂ)).mp h)
+      have hcs1 : starRingEnd ℂ s ≠ 1 := by
+        intro h
+        apply hs1
+        have := congrArg (starRingEnd ℂ) h
+        simpa using this
+      rw [riemannXi_eq_mul_completedRiemannZeta hcs0 hcs1,
+        riemannXi_eq_mul_completedRiemannZeta hs0 hs1,
+        completedRiemannZeta_conj s]
+      simp [map_mul, map_sub, map_ofNat]
+
 /-- **Exact Global Zero Equivalence (`ξ(s) = 0 ↔ NonTrivialRiemannZetaZero s`):**
 Every zero of the entire function `riemannXi` lies in the open critical strip `0 < Re(s) < 1`
 and coincides with a nontrivial zero of Mathlib's `riemannZeta`. -/
@@ -234,6 +253,13 @@ noncomputable def riemannZetaAutomorphicData : AutomorphicLData 1 where
 noncomputable def riemannXiSpectral (z : ℂ) : ℂ :=
   riemannXi ((1 / 2 : ℂ) + Complex.I * z)
 
+/-- `riemannXiSpectral` is entire on `ℂ`. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-differentiable-riemannxispectral" (title := "satograssmannian-classicalrhbridge: differentiable_riemannXiSpectral")]
+theorem differentiable_riemannXiSpectral : Differentiable ℂ riemannXiSpectral := by
+  unfold riemannXiSpectral
+  exact differentiable_riemannXi.comp
+    ((differentiable_const (1 / 2 : ℂ)).add ((differentiable_const Complex.I).mul differentiable_id))
+
 /-- Evenness `Ξ(-z) = Ξ(z)` from `ξ(1 - s) = ξ(s)`. -/
 @[blueprint "the:satograssmannian-classicalrhbridge-riemannxispectral-neg" (title := "satograssmannian-classicalrhbridge: riemannXiSpectral_neg")]
 theorem riemannXiSpectral_neg (z : ℂ) :
@@ -241,6 +267,29 @@ theorem riemannXiSpectral_neg (z : ℂ) :
   unfold riemannXiSpectral
   have h1 : (1 / 2 : ℂ) + Complex.I * (-z) = (1 : ℂ) - ((1 / 2 : ℂ) + Complex.I * z) := by ring
   rw [h1, riemannXi_one_sub]
+
+/-- Schwarz reflection `Ξ(conj z) = conj (Ξ z)` combining `ξ(1 - s) = ξ(s)` and
+`ξ(conj s) = conj (ξ s)`. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-riemannxispectral-conj" (title := "satograssmannian-classicalrhbridge: riemannXiSpectral_conj")]
+theorem riemannXiSpectral_conj (z : ℂ) :
+    riemannXiSpectral (starRingEnd ℂ z) = starRingEnd ℂ (riemannXiSpectral z) := by
+  unfold riemannXiSpectral
+  have h1 : (1 / 2 : ℂ) + Complex.I * starRingEnd ℂ z =
+      (1 : ℂ) - starRingEnd ℂ ((1 / 2 : ℂ) + Complex.I * z) := by
+    simp [map_add, map_mul, map_ofNat]
+    ring
+  rw [h1, riemannXi_one_sub, riemannXi_conj]
+
+/-- **Critical-Line Reality of `Ξ(t)`:** For every real `t : ℝ`, `Ξ(t) ∈ ℝ` (`(Ξ t).im = 0`),
+the foundational prerequisite for Laguerre–Pólya / de Bruijn–Newman real-rootedness flows. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-riemannxispectral-real" (title := "satograssmannian-classicalrhbridge: riemannXiSpectral_im_eq_zero_of_real")]
+theorem riemannXiSpectral_im_eq_zero_of_real (t : ℝ) :
+    (riemannXiSpectral (t : ℂ)).im = 0 := by
+  have h := riemannXiSpectral_conj (t : ℂ)
+  rw [Complex.conj_ofReal] at h
+  have him := congrArg Complex.im h
+  simp only [Complex.conj_im] at him
+  linarith
 
 /-- **Exact Equivalence (`AllRealZeros Ξ ↔ _root_.RiemannHypothesis`):**
 All zeros of `riemannXiSpectral` lie on `ℝ` if and only if Mathlib's classical
@@ -379,6 +428,32 @@ theorem riemannZeta_inv_eq_tprod_weierstrassE1_of_re_gt_one {s : ℂ} (hs : 1 < 
   rw [← hfun]
   exact hhas.tprod_eq
 
+/-- **Finite-Range `completedEulerApprox` Convergence on `Re(s) > 1`:**
+Along `S_X = (Finset.range X).filter Nat.Prime`, the unrenormalized completed Euler product
+converges unconditionally to `archFactor s * (riemannZeta s)⁻¹` on `Re(s) > 1`, isolating
+the nontrivial Stage-`C5` counterterm cancellation problem strictly to `0 < Re(s) ≤ 1`. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-completedeulerapprox-tendsto-re-gt-one" (title := "satograssmannian-classicalrhbridge: completedEulerApprox_tendsto_arch_mul_zeta_inv_of_re_gt_one")]
+theorem completedEulerApprox_tendsto_arch_mul_zeta_inv_of_re_gt_one
+    (archFactor : ℂ → ℂ) {s : ℂ} (hs : 1 < s.re) :
+    Filter.Tendsto
+      (fun X : ℕ => completedEulerApprox archFactor ((Finset.range X).filter Nat.Prime) s)
+      Filter.atTop (nhds (archFactor s * (riemannZeta s)⁻¹)) := by
+  have hne : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_le_re hs.le
+  have hinv : Filter.Tendsto
+      (fun X : ℕ => (∏ p ∈ Nat.primesBelow X, (1 - (p : ℂ) ^ (-s))⁻¹)⁻¹)
+      Filter.atTop (nhds (riemannZeta s)⁻¹) :=
+    (riemannZeta_eulerProduct hs).inv₀ hne
+  have hmul : Filter.Tendsto
+      (fun X : ℕ => archFactor s * (∏ p ∈ Nat.primesBelow X, (1 - (p : ℂ) ^ (-s))⁻¹)⁻¹)
+      Filter.atTop (nhds (archFactor s * (riemannZeta s)⁻¹)) :=
+    tendsto_const_nhds.mul hinv
+  refine hmul.congr fun X => ?_
+  unfold completedEulerApprox
+  congr 1
+  rw [← Finset.prod_inv_distrib, Nat.primesBelow]
+  refine Finset.prod_congr rfl fun p _ => ?_
+  rw [inv_inv]
+
 /-- **Concrete Stage `C5` Critical-Strip Zero Criterion for `riemannXi` (`Re(s) > 1/3`):** -/
 @[blueprint "the:satograssmannian-classicalrhbridge-xi-zero-iff-c5-counterterm" (title := "satograssmannian-classicalrhbridge: riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero")]
 theorem riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero
@@ -392,11 +467,46 @@ theorem riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero
         Filter.atTop (nhds 0) :=
   adelic_c5_zero_iff_renormalized_counterterm_tendsto_zero W hs
 
-/-- **Stage `C5` Right-Half-Strip Counterterm Nonvanishing `⇒` Classical `_root_.RiemannHypothesis`:**
-If an `AdelicC5RenormalizedLimitWitness` for `riemannXi` has a renormalized counterterm
-that does not tend to `0` on `1/2 < Re(s) < 1`, then `riemannXi` has no zeros on
-`1/2 < Re(s) < 1`, hence by `ξ(1 - s) = ξ(s)` none on `0 < Re(s) < 1/2`, proving
-Mathlib's `_root_.RiemannHypothesis`. -/
+/-- **Exact Stage `C5` Equivalence (`_root_.RiemannHypothesis ↔` Right-Half-Strip Counterterm Nonvanishing):**
+Given any `AdelicC5RenormalizedLimitWitness` for `riemannXi`, Mathlib's `_root_.RiemannHypothesis`
+holds if and only if the renormalized counterterm does not tend to `0` on `1/2 < Re(s) < 1`. -/
+@[blueprint "the:satograssmannian-classicalrhbridge-rh-iff-c5-right-half" (title := "satograssmannian-classicalrhbridge: riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half")]
+theorem riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half
+    {archFactor : ℂ → ℂ} (W : AdelicC5RenormalizedLimitWitness archFactor riemannXi) :
+    _root_.RiemannHypothesis ↔
+      ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
+        ¬ Filter.Tendsto
+          (fun X : ℕ =>
+            Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
+              ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s)
+          Filter.atTop (nhds 0) := by
+  constructor
+  · intro hRH s hgt hlt hTend
+    have hs_third : (1 : ℝ) / 3 < s.re := by linarith
+    have hxi : riemannXi s = 0 :=
+      (riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero W hs_third).mpr hTend
+    have hns : NonTrivialRiemannZetaZero s :=
+      (riemannXi_eq_zero_iff_nonTrivialRiemannZetaZero s).mp hxi
+    have hre : s.re = 1 / 2 := hRH s hns.1 hns.2.1 hns.2.2
+    linarith
+  · intro hNoZeroRight s hzeta hnotriv hne1
+    have hns : NonTrivialRiemannZetaZero s := ⟨hzeta, hnotriv, hne1⟩
+    obtain ⟨h0, h1⟩ := nonTrivialRiemannZetaZero_in_strip hns
+    have hxi : riemannXi s = 0 :=
+      (riemannXi_eq_zero_iff_nonTrivialRiemannZetaZero s).mpr hns
+    by_contra hne_half
+    rcases lt_or_gt_of_ne hne_half with hlt | hgt
+    · have h1s_gt : 1 / 2 < (1 - s).re := by simp [Complex.sub_re]; linarith
+      have h1s_lt : (1 - s).re < 1 := by simp [Complex.sub_re]; linarith
+      have h1s_third : (1 : ℝ) / 3 < (1 - s).re := by linarith
+      have hxi1 : riemannXi (1 - s) = 0 := by rw [riemannXi_one_sub]; exact hxi
+      exact hNoZeroRight (1 - s) h1s_gt h1s_lt
+        ((riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero W h1s_third).mp hxi1)
+    · have hs_third : (1 : ℝ) / 3 < s.re := by linarith
+      exact hNoZeroRight s hgt h1
+        ((riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero W hs_third).mp hxi)
+
+/-- **Stage `C5` Right-Half-Strip Counterterm Nonvanishing `⇒` Classical `_root_.RiemannHypothesis`:** -/
 @[blueprint "the:satograssmannian-classicalrhbridge-rh-of-c5-right-half" (title := "satograssmannian-classicalrhbridge: riemannHypothesis_of_c5_counterterm_nonvanishing_right_half")]
 theorem riemannHypothesis_of_c5_counterterm_nonvanishing_right_half
     {archFactor : ℂ → ℂ} (W : AdelicC5RenormalizedLimitWitness archFactor riemannXi)
@@ -406,23 +516,8 @@ theorem riemannHypothesis_of_c5_counterterm_nonvanishing_right_half
           Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
             ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s)
         Filter.atTop (nhds 0)) :
-    _root_.RiemannHypothesis := by
-  intro s hzeta hnotriv hne1
-  have hns : NonTrivialRiemannZetaZero s := ⟨hzeta, hnotriv, hne1⟩
-  obtain ⟨h0, h1⟩ := nonTrivialRiemannZetaZero_in_strip hns
-  have hxi : riemannXi s = 0 :=
-    (riemannXi_eq_zero_iff_nonTrivialRiemannZetaZero s).mpr hns
-  by_contra hne_half
-  rcases lt_or_gt_of_ne hne_half with hlt | hgt
-  · have h1s_gt : 1 / 2 < (1 - s).re := by simp [Complex.sub_re]; linarith
-    have h1s_lt : (1 - s).re < 1 := by simp [Complex.sub_re]; linarith
-    have h1s_third : (1 : ℝ) / 3 < (1 - s).re := by linarith
-    have hxi1 : riemannXi (1 - s) = 0 := by rw [riemannXi_one_sub]; exact hxi
-    exact hNoZeroRight (1 - s) h1s_gt h1s_lt
-      ((riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero W h1s_third).mp hxi1)
-  · have hs_third : (1 : ℝ) / 3 < s.re := by linarith
-    exact hNoZeroRight s hgt h1
-      ((riemannXi_eq_zero_iff_c5_counterterm_tendsto_zero W hs_third).mp hxi)
+    _root_.RiemannHypothesis :=
+  (riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half W).mpr hNoZeroRight
 
 /-- **Unified Master Equivalence Theorem for Classical RH (`RH-1`–`RH-4`):**
 Collects the exact unconditional equivalences between Mathlib's `_root_.RiemannHypothesis`,

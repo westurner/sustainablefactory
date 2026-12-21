@@ -12367,13 +12367,30 @@ structure PostAlpogeRHPendingBoundary (H : Type)
   truthCorollaries : RHTruthValueCorollaries
   constructiveBridges : RHConstructiveSpectralBoundaries H
 
+/-- **Track-Agnostic Classical RH Truth-Value Constructor:**
+Any proof of Mathlib's `_root_.RiemannHypothesis` (whether via Stage `A5` at `GL₁`,
+Stage `B5` semilocal prolate Weyl sequences, Stage `C5` counterterm nonvanishing, or an
+external `AlpogeRHWitness`) discharges `RHTruthValueCorollaries` with concrete pairwise
+Li positivity on `NonTrivialRiemannZetaZero`. -/
+@[blueprint "def:pending-rhtruthvaluecorollaries-ofclassicalrh" (title := "pending: RHTruthValueCorollaries.ofClassicalRH")]
+def RHTruthValueCorollaries.ofClassicalRH
+    (dbnUpper : DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : StripGaussianWeilCertificate)
+    (hRH : _root_.RiemannHypothesis) :
+    RHTruthValueCorollaries where
+  dbnUpper := dbnUpper
+  stripGaussianWeil := stripGaussianWeil
+  globalLiPositivity :=
+    ∀ ρ : ℂ,
+      Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
+      ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n
+  proof_li :=
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg.mp hRH
+
 /-- **Unified Classical RH + Stage-5 Assembly Bridge (`Section 11 / RH-4`):**
 Assembles `PostAlpogeRHPendingBoundary H` directly from a Stage-B5 semilocal prolate Weyl
 witness for Mathlib's concrete `riemannXiSpectral`, the Stage-5 constructive certificates,
-and `dbnUpper` / `stripGaussianWeil` certificates, automatically discharging global Li
-positivity on Mathlib's `NonTrivialRiemannZetaZero` via
-`ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness` and
-`ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg`. -/
+and `dbnUpper` / `stripGaussianWeil` certificates. -/
 @[blueprint "def:pending-postalpogerhpendingboundary-ofclassicalstage5witnesses" (title := "pending: PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses")]
 def PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses {H : Type}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -12387,15 +12404,8 @@ def PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses {H : Type}
     (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
     PostAlpogeRHPendingBoundary H where
   truthCorollaries :=
-    { dbnUpper := dbnUpper
-      stripGaussianWeil := stripGaussianWeil
-      globalLiPositivity :=
-        ∀ ρ : ℂ,
-          Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
-          ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n
-      proof_li :=
-        Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg.mp
-          (Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness b5) }
+    RHTruthValueCorollaries.ofClassicalRH dbnUpper stripGaussianWeil
+      (Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness b5)
   constructiveBridges :=
     RHConstructiveSpectralBoundaries.ofStage5Witnesses adelic connes gln
 

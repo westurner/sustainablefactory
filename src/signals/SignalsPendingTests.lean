@@ -8110,10 +8110,32 @@ example :
   refine ⟨Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_zero,
     Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_one, rfl, rfl⟩
 
-example (z : ℂ) :
+example (z : ℂ) (t : ℝ) :
     Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (-z) =
-      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral z :=
-  Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_neg z
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral z ∧
+    (Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (t : ℂ)).im = 0 ∧
+    Differentiable ℂ Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral :=
+  ⟨Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_neg z,
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_im_eq_zero_of_real t,
+    Signals.SatoGrassmannian.ClassicalRHBridge.differentiable_riemannXiSpectral⟩
+
+example
+    (W : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness 1)
+    (hL : W.L = Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_a5_pair_li_nonneg W hL
+
+example {archFactor : ℂ → ℂ}
+    (W : Signals.SatoGrassmannian.AdelicRenormalization.AdelicC5RenormalizedLimitWitness
+      archFactor Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi) :
+    _root_.RiemannHypothesis ↔
+      ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
+        ¬ Filter.Tendsto
+          (fun X : ℕ =>
+            Complex.exp (-∑ p ∈ (Finset.range X).filter Nat.Prime,
+              ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) * W.renorm X s)
+          Filter.atTop (nhds 0) :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half W
 
 example :
     (_root_.RiemannHypothesis ↔
