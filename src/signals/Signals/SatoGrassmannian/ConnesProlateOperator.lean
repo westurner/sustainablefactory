@@ -1814,6 +1814,136 @@ theorem prolateInfOp_embed_eigenpair_residual_le (c : ℝ) {N : ℕ} (hN : 1 ≤
   have hnn : 0 ≤ c ^ 2 * ‖v ⟨N - 1, by omega⟩‖ := by positivity
   nlinarith
 
+/-! ### Cycle 3: Operator Core — Graph-Norm Convergence of Finite Truncations -/
+
+/-- Orthogonal projection `T_N : ProlateL2 → ProlateL2` truncating to modes `k < N`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatetrunc" (title := "satograssmannian-connesprolateoperator: prolateTrunc")]
+noncomputable def prolateTrunc (N : ℕ) (x : ProlateL2) : ProlateL2 :=
+  ⟨fun k : ℕ => if k < N then x k else 0, by
+    refine memℓp_two_of_summable_norm_sq
+      (summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_)
+    have hnot : ¬ k < N := by simpa using hk
+    simp [hnot]⟩
+
+/-- Every finite truncation `prolateTrunc N x` belongs to `prolateInfKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatetrunc-mem-dom" (title := "satograssmannian-connesprolateoperator: prolateTrunc_mem_dom")]
+theorem prolateTrunc_mem_dom (N : ℕ) (x : ProlateL2) :
+    prolateTrunc N x ∈ prolateInfKineticDom := by
+  refine summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_
+  have hnot : ¬ k < N := by simpa using hk
+  change ‖((prolateKinWeight k : ℝ) : ℂ) * (if k < N then x k else 0)‖ ^ 2 = 0
+  simp [hnot]
+
+/-- Generic `ℓ²` tail convergence helper: if `Summable f` with `f ≥ 0`, then
+`∑' k, (if k < N then 0 else f k) → 0` as `N → ∞`. -/
+lemma tsum_tail_tendsto_zero {f : ℕ → ℝ} (hf : Summable f) (hnn : ∀ k, 0 ≤ f k) :
+    Filter.Tendsto (fun N : ℕ => ∑' k : ℕ, if k < N then (0 : ℝ) else f k)
+      Filter.atTop (nhds 0) := by
+  have hEq : ∀ N : ℕ, (∑' k : ℕ, if k < N then (0 : ℝ) else f k) =
+      (∑' k : ℕ, f k) - ∑ k ∈ Finset.range N, f k := by
+    intro N
+    have hsum := hf.sum_add_tsum_nat_add N
+    have htail : (∑' k : ℕ, if k < N then (0 : ℝ) else f k) = ∑' k : ℕ, f (k + N) := by
+      have hs : Summable (fun k : ℕ => if k < N then (0 : ℝ) else f k) :=
+        Summable.of_nonneg_of_le (fun k => by split_ifs <;> [exact le_rfl; exact hnn k])
+          (fun k => by split_ifs <;> [exact hnn k; exact le_rfl]) hf
+      have hsplit := hs.sum_add_tsum_nat_add N
+      have hhead : ∑ k ∈ Finset.range N, (if k < N then (0 : ℝ) else f k) = 0 :=
+        Finset.sum_eq_zero fun k hk => by simp [Finset.mem_range.mp hk]
+      have hrest : (∑' k : ℕ, if k + N < N then (0 : ℝ) else f (k + N)) = ∑' k : ℕ, f (k + N) :=
+        tsum_congr fun k => by simp [show ¬ k + N < N by omega]
+      rw [hhead, zero_add, hrest] at hsplit
+      exact hsplit.symm
+    rw [htail]
+    linarith
+  have hTend := hf.hasSum.tendsto_sum_nat
+  have hSub := hTend.const_sub (∑' k : ℕ, f k)
+  rw [sub_self] at hSub
+  exact hSub.congr (fun N => (hEq N).symm)
+
+/-- **`ℓ²` Norm Convergence of Finite Truncations:**
+For every `x ∈ ProlateL2`, `‖x - prolateTrunc N x‖ → 0` as `N → ∞`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatetrunc-norm-sub-tendsto-zero" (title := "satograssmannian-connesprolateoperator: prolateTrunc_norm_sub_tendsto_zero")]
+theorem prolateTrunc_norm_sub_tendsto_zero (x : ProlateL2) :
+    Filter.Tendsto (fun N : ℕ => ‖x - prolateTrunc N x‖) Filter.atTop (nhds 0) := by
+  have hsq : Filter.Tendsto (fun N : ℕ => ‖x - prolateTrunc N x‖ ^ 2) Filter.atTop (nhds 0) := by
+    have hEq : ∀ N : ℕ, ‖x - prolateTrunc N x‖ ^ 2 =
+        ∑' k : ℕ, if k < N then (0 : ℝ) else ‖x k‖ ^ 2 := by
+      intro N
+      rw [prolateL2_norm_sq_eq_tsum]
+      refine tsum_congr fun k => ?_
+      change ‖x k - (if k < N then x k else 0)‖ ^ 2 = _
+      split_ifs <;> simp
+    exact (tsum_tail_tendsto_zero (prolateL2_summable_norm_sq x) (fun _ => sq_nonneg _)).congr
+      (fun N => (hEq N).symm)
+  have hsqrt := hsq.sqrt
+  rw [Real.sqrt_zero] at hsqrt
+  exact hsqrt.congr (fun N => Real.sqrt_sq (norm_nonneg _))
+
+/-- **Operator-Core Graph-Norm Convergence for `prolateInfOp c` (`RH-OPEN-3` Cycle 3):**
+For every cutoff `c ∈ ℝ` and every `x ∈ prolateInfKineticDom`, the finite truncations
+`prolateTrunc N x` satisfy both `‖x - T_N x‖ → 0` and `‖P_c x - P_c (T_N x)‖ → 0` as
+`N → ∞`, proving unconditionally that the finitely supported sequences form an
+**operator core** for `prolateInfOp c` on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-trunc-tendsto" (title := "satograssmannian-connesprolateoperator: prolateInfOp_trunc_tendsto")]
+theorem prolateInfOp_trunc_tendsto (c : ℝ) (x : prolateInfKineticDom) :
+    Filter.Tendsto (fun N : ℕ => ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖)
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun N : ℕ =>
+      ‖(prolateInfOp c).op x -
+        (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_dom N (x : ProlateL2)⟩‖)
+      Filter.atTop (nhds 0) := by
+  have hx_tend := prolateTrunc_norm_sub_tendsto_zero (x : ProlateL2)
+  refine ⟨hx_tend, ?_⟩
+  let dx : ℕ → prolateInfKineticDom := fun N =>
+    ⟨(x : ProlateL2) - prolateTrunc N (x : ProlateL2),
+      prolateInfKineticDom.sub_mem x.2 (prolateTrunc_mem_dom N (x : ProlateL2))⟩
+  have hkin_tend : Filter.Tendsto (fun N : ℕ => ‖prolateInfKineticOp.op (dx N)‖)
+      Filter.atTop (nhds 0) := by
+    have hsq : Filter.Tendsto (fun N : ℕ => ‖prolateInfKineticOp.op (dx N)‖ ^ 2)
+        Filter.atTop (nhds 0) := by
+      have hEq : ∀ N : ℕ, ‖prolateInfKineticOp.op (dx N)‖ ^ 2 =
+          ∑' k : ℕ, if k < N then (0 : ℝ) else ‖((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k‖ ^ 2 := by
+        intro N
+        rw [prolateL2_norm_sq_eq_tsum]
+        refine tsum_congr fun k => ?_
+        change ‖((prolateKinWeight k : ℝ) : ℂ) *
+            ((x : ProlateL2) k - (if k < N then (x : ProlateL2) k else 0))‖ ^ 2 = _
+        split_ifs <;> simp
+      exact (tsum_tail_tendsto_zero x.2 (fun _ => sq_nonneg _)).congr (fun N => (hEq N).symm)
+    have hsqrt := hsq.sqrt
+    rw [Real.sqrt_zero] at hsqrt
+    exact hsqrt.congr (fun N => Real.sqrt_sq (norm_nonneg _))
+  have hbound : ∀ N : ℕ,
+      ‖(prolateInfOp c).op x -
+        (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_dom N (x : ProlateL2)⟩‖ ≤
+      ‖prolateInfKineticOp.op (dx N)‖ + (2 * c ^ 2) * ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖ := by
+    intro N
+    have hsub : (prolateInfOp c).op x -
+        (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_dom N (x : ProlateL2)⟩ =
+        prolateInfKineticOp.op (dx N) + prolateInfPotentialLin c (dx N) := by
+      ext k
+      change (((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+            prolateInfPotentialCoord c (fun j => (x : ProlateL2) j) k) -
+          (((prolateKinWeight k : ℝ) : ℂ) * (prolateTrunc N (x : ProlateL2)) k +
+            prolateInfPotentialCoord c (fun j => (prolateTrunc N (x : ProlateL2)) j) k) =
+        ((prolateKinWeight k : ℝ) : ℂ) * ((x : ProlateL2) k - (prolateTrunc N (x : ProlateL2)) k) +
+          prolateInfPotentialCoord c (fun j => (x : ProlateL2) j - (prolateTrunc N (x : ProlateL2)) j) k
+      unfold prolateInfPotentialCoord
+      split_ifs <;> ring
+    rw [hsub]
+    have hpot := prolateInfPotential_norm_le c (dx N)
+    rw [zero_mul, zero_add] at hpot
+    exact (norm_add_le _ _).trans (add_le_add_right hpot _)
+  have hRHS_tend : Filter.Tendsto (fun N : ℕ =>
+      ‖prolateInfKineticOp.op (dx N)‖ + (2 * c ^ 2) * ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖)
+      Filter.atTop (nhds 0) := by
+    simpa using hkin_tend.add (hx_tend.const_mul (2 * c ^ 2))
+  exact squeeze_zero (fun _ => norm_nonneg _) hbound hRHS_tend
+
 end InfiniteDimensionalProlate
 
 end
