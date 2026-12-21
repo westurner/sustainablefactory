@@ -333,3 +333,30 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **64** | `AutomorphicGLNWeil.lean` | `n = 2` real part, unconditional `n = 1` quartet positivity & weight monotonicity: `gln_li_summand_two_re`, `gln_quadruple_li_summand_one_eq`, `gln_quadruple_li_summand_one_pos_of_strip`, `gln_li_sum_one_mono_weights_of_strip` |
 | **65** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 60–64; verify full `make signals_build`, `git diff --check`, and Markdown math/table audits |
 
+### 8.6 Cycles 66–86 Progress Log (Zero-Warning Lean Cleanup & 21 Unconditional Baby Steps)
+
+| Cycle | Module | Delivered Definitions & Zero-`sorry` Theorems |
+| :--- | :--- | :--- |
+| **REF** | 10 Signals modules | Clear all 13 compiler/linter warnings (`lake build`: `7,977/7,977` jobs, `0` errors, `0` warnings) |
+| **66** | `ConnesProlateOperator.lean` | Odd-parity finite-section quadratic form identity: `prolateOddOp_inner_re_eq_quadForm` |
+| **67** | `ConnesProlateOperator.lean` | Odd-parity finite-section eigenvalue reality & strict positivity: `prolateOddOp_eigenvalue_real_and_pos` |
+| **68** | `ConnesProlateOperator.lean` | Sharp spectral floor `2 ≤ lam.re` for odd-parity truncations: `prolateOddQuadForm_ge_two_mul_sum_sq`, `prolateOddOp_eigenvalue_ge_two` |
+| **69** | `ConnesProlateOperator.lean` | Unconditional odd-parity finite-section resolvent bijectivity (`μ ≠ 0`): `prolateOddOp_shift_bijective` |
+| **70** | `ConnesProlateOperator.lean` | Unconditional even-parity finite-section resolvent bijectivity (`μ ≠ 0`): `prolateEvenOp_shift_bijective` |
+| **71** | `ConnesProlateOperator.lean` | Orthogonality of odd-parity finite-section eigenvectors: `prolateOddOp_eigenvectors_orthogonal` |
+| **72** | `ConnesProlateOperator.lean` | Orthogonality of even-parity finite-section eigenvectors: `prolateEvenOp_eigenvectors_orthogonal` |
+| **73** | `AdelicRenormalization.lean` | Finite-cutoff `det₁`/`det₂` modulus conjugation invariance: `norm_finset_det1_conj`, `norm_finset_det2_conj` |
+| **74** | `AdelicRenormalization.lean` | Real-axis reality of finite-cutoff `det₁` and `det₂`: `finset_det1_im_eq_zero_of_real`, `finset_det2_im_eq_zero_of_real` |
+| **75** | `AdelicRenormalization.lean` | Log-modulus shell laws for `det₁` on `Re(s) > 0`: `log_norm_finset_det1_union_disjoint`, `log_norm_finset_det1_sdiff_eq_sub` |
+| **76** | `AdelicRenormalization.lean` | Log-modulus shell laws for `det₂` on `Re(s) > 0`: `log_norm_finset_det2_union_disjoint`, `log_norm_finset_det2_sdiff_eq_sub` |
+| **77** | `AdelicRenormalization.lean` | Shell counterterm defect bound (`det₂` vs `det₁`): `abs_log_norm_finset_det2_sdiff_sub_det1_le` |
+| **78** | `AdelicRenormalization.lean` | Shell counterterm defect bound (`det₃` vs `det₂`): `abs_log_norm_finset_det3_sdiff_sub_det2_le` |
+| **79** | `AdelicRenormalization.lean` | Critical-line `det₃` vs `det₂` shell counterterm bound: `abs_log_norm_finset_det3_sdiff_sub_det2_critical_line_le` |
+| **80** | `AutomorphicGLNWeil.lean` | General-`n` quartet real-part collapse: `gln_quadruple_li_summand_eq_two_mul_pair` |
+| **81** | `AutomorphicGLNWeil.lean` | Critical-line `n = 2` formula & sharp `[0, 2]` bounds: `gln_li_summand_two_on_critical_line` |
+| **82** | `AutomorphicGLNWeil.lean` | Unconditional `n = 1` subset monotonicity on `Re(ρ) > 0`: `gln_li_sum_one_subset_mono_of_strip` |
+| **83** | `AutomorphicGLNWeil.lean` | Unconditional `n = 1` strict shell growth on `Re(ρ) > 0`: `gln_li_sum_one_strict_growth_of_strip` |
+| **84** | `AutomorphicGLNWeil.lean` | `n = 1` conjugate-pair symmetry & nonnegativity on `Re(ρ) > 0`: `gln_li_pair_one_re_conj`, `gln_li_sum_one_nonneg_of_strip` |
+| **85** | `AutomorphicGLNWeil.lean` | General-`n` conjugate real-part invariance & critical-line quartet `[0, 8]` bounds: `gln_li_summand_conj_re_eq`, `gln_quadruple_li_summand_bounds_of_critical_line` |
+| **86** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 66–85; verify full `make signals_build` (`0` errors, `0` warnings), `git diff --check`, and Markdown math/table audits |
+
