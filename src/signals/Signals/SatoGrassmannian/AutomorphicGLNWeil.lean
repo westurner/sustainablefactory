@@ -802,4 +802,28 @@ theorem gln_li_sum_one_subset_mono_of_strip {S₁ S₂ : Finset ℂ} (hSub : S�
   Finset.sum_le_sum_of_subset_of_nonneg hSub fun ρ hρ _ =>
     mul_nonneg (hm ρ hρ) (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
 
+/-! ### Cycle 83: Unconditional `n = 1` Strict Shell Growth on `Re(ρ) > 0` -/
+
+/-- If `S₁ ⊆ S₂` lie in `Re(ρ) > 0`, weights are nonnegative on `S₂`, and some shell point
+`ρ₀ ∈ S₂ \ S₁` has strictly positive weight `m ρ₀ > 0`, then the `n = 1` Lagarias–Li sum
+strictly increases from `S₁` to `S₂` without assuming GRH. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-strict-growth-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_strict_growth_of_strip")]
+theorem gln_li_sum_one_strict_growth_of_strip {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S₂, 0 ≤ m ρ) (hStrip : ∀ ρ ∈ S₂, 0 < ρ.re)
+    {ρ₀ : ℂ} (hmem : ρ₀ ∈ S₂ \ S₁) (hpos : 0 < m ρ₀) :
+    (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) <
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) := by
+  have hsplit : (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) =
+      (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) +
+      (∑ ρ ∈ S₂ \ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) := by
+    rw [← Finset.sum_union disjoint_sdiff_self_right, Finset.union_sdiff_of_subset hSub]
+  have hterm : 0 < m ρ₀ * ((1 : ℂ) - (glnCayleyTransform ρ₀) ^ 1).re :=
+    mul_pos hpos (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ₀ (Finset.sdiff_subset hmem)))
+  have hshell : 0 < ∑ ρ ∈ S₂ \ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re :=
+    lt_of_lt_of_le hterm
+      (Finset.single_le_sum
+        (fun ρ hρ => mul_nonneg (hm ρ (Finset.sdiff_subset hρ))
+          (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ (Finset.sdiff_subset hρ))).le) hmem)
+  linarith
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
