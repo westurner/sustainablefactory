@@ -527,7 +527,31 @@ Even with all of **RH-INF-1**–**RH-INF-6** formalized, proving `_root_.Riemann
 
 ### 12.3 Recommended Next Implementation Order
 
-1. **Near-Term (Unconditional, High Leverage):** Execute **RH-INF-1** (order-1 growth + Hadamard product for `riemannXi`) and **RH-INF-2** (Riemann–von Mangoldt $N(T)$), followed by **RH-INF-3** (concrete Weil explicit formula for `WeilGaussianL1` on Mathlib's `riemannZeta`).
-2. **Medium-Term (Unconditional, Operator/Heat Flow):** Execute **RH-INF-4** (concrete $H_t(z)$ + Hurwitz's theorem) and **RH-INF-5** ($L^2(\mathbb{R})$ continuous Fourier–prolate instantiation).
+1. **Wave 1 (Highest-Value Untapped Mathlib v4.36.0 Integrations — `RHMathlibWave1.lean`):**
+   - **RH-INF-5 (Continuous $L^2(\mathbb{R})$ Fourier–Prolate):** Wire `MeasureTheory.Lp.fourierTransformₗᵢ` (`Mathlib.Analysis.Fourier.LpSpace`) to define the actual continuous $L^2(\mathbb{R})$ time-limiting projection $P_\lambda$, band-limiting projection $Q_\lambda = \mathcal{F}^{-1} P_\lambda \mathcal{F}$, and self-adjoint positive-semidefinite time–band-limiting prolate operator $T_\lambda = P_\lambda Q_\lambda P_\lambda$ on `Lp ℂ 2 (volume : Measure ℝ)`, proving norm contraction, symmetry, nonnegativity, and `SpectralRealization` $\implies$ `_root_.RiemannHypothesis`.
+   - **RH-INF-4 (Jacobi-Theta Modular Symmetry for `dbnPhi`):** Wire `jacobiTheta` and `jacobiTheta_S_smul` (`Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable`) to connect $\psi(x) = \sum_{n=1}^\infty e^{-\pi n^2 x} = \frac{1}{2}(\theta(ix) - 1)$ directly to the modular transformation $\theta(-1/\tau) = (-i\tau)^{1/2}\theta(\tau)$ and the exact Mellin–Jacobi representation of `completedRiemannZeta` and `dbnPhi`.
+   - **RH-INF-1 / RH-INF-6 (Borel–Carathéodory, Hadamard Three-Lines, Phragmén–Lindelöf, & Stirling):** Wire `Complex.borelCaratheodory` (`Mathlib.Analysis.Complex.BorelCaratheodory`), `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip` (`Mathlib.Analysis.Complex.Hadamard`), `PhragmenLindelof.vertical_strip` (`Mathlib.Analysis.Complex.PhragmenLindelof`), and `Stirling.le_factorial_stirling` / `Stirling.factorial_isEquivalent_stirling` (`Mathlib.Analysis.SpecialFunctions.Stirling`) to provide concrete strip-convexity, logarithmic-derivative, and factorial/Gamma growth bounds for `riemannXi`.
+2. **Wave 2 (Remaining Untapped Mathlib v4.36.0 Modules & Stage RH-5 Bridges — `RHMathlibWave2.lean`):**
+   - **RH-INF-3 / RH-INF-6 (Mellin Inversion, Weak PNT, Poisson Summation, Digamma, & Nevanlinna):** Wire `mellin_inversion` (`Mathlib.Analysis.MellinInversion`), `ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop` (`Mathlib.NumberTheory.LSeries.WeakPNT`), `Real.tsum_eq_tsum_fourierIntegral` (`Mathlib.Analysis.Fourier.PoissonSummation`), `Complex.digamma` (`Mathlib.Analysis.SpecialFunctions.Gamma.Digamma`), and `ValueDistribution` (`Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic`) directly into the `riemannXi` / Weil explicit-formula stack.
+   - **Stage RH-5 Mathlib Bridges (Strictly Unaxiomatized):** Strengthen the four open-frontier reductions of `RHLayer2Frontier.lean` with Mathlib's concrete machinery:
+     - *Path 1 (`A5-Core`):* Pair `WeakPNT` ($\psi(x) \sim x$) and `PoissonSummation` with `Path1A5PairLiFrontier` and `ConcreteWeilExplicitFormulaContract`.
+     - *Path 2 (`B5-Core`):* Connect the continuous $L^2(\mathbb{R})$ Fourier–Prolate operator $T_\lambda$ (via `Lp.fourierTransformₗᵢ`) directly to `Path2B5SpectralWeylFrontier` and `_root_.RiemannHypothesis`.
+     - *Path 3 (`C5-Core`):* Connect `Complex.HadamardThreeLines` / `Complex.borelCaratheodory` strip bounds and `Path3C5CountertermFrontier` to nonvanishing on $\frac{1}{2} < \operatorname{Re}(s) < 1$.
+     - *Path 4 (`RH-OPEN-4`):* Connect `ValueDistribution.logCounting` / `JensenFormula` zero-free strip certificates and `FiniteHeightCriticalLineCert` directly to `Path4DirectRHFrontier`.
 3. **Epistemic Invariant:** Never axiomatize **Stage RH-5** (`A5-Core`, `B5-Core`, `C5-Core`, or `_root_.RiemannHypothesis`). Every unconditional theorem must compile with `make signals_build` (`0` errors, `0` warnings, `0` `sorry`).
+
+### 12.4 Untapped Mathlib v4.36.0 Module-to-Stage Matrix
+
+| Wave | Mathlib v4.36.0 Module | Key Mathlib Symbols | Target RH Stage(s) | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Wave 1** | `Mathlib.Analysis.Fourier.LpSpace` | `MeasureTheory.Lp.fourierTransformₗᵢ` | **RH-INF-5**, **RH-5 (Path 2)** | Planned |
+| **Wave 1** | `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable` | `jacobiTheta`, `jacobiTheta_S_smul` | **RH-INF-4** | Planned |
+| **Wave 1** | `Mathlib.Analysis.Complex.BorelCaratheodory` | `Complex.borelCaratheodory`, `borelCaratheodory_zero` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | Planned |
+| **Wave 1** | `Mathlib.Analysis.Complex.Hadamard` & `PhragmenLindelof` | `norm_le_interp_of_mem_verticalClosedStrip`, `vertical_strip` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | Planned |
+| **Wave 1** | `Mathlib.Analysis.SpecialFunctions.Stirling` | `Stirling.le_factorial_stirling`, `factorial_isEquivalent_stirling` | **RH-INF-1**, **RH-INF-2** | Planned |
+| **Wave 2** | `Mathlib.Analysis.MellinInversion` & `MellinTransform` | `mellin`, `mellin_inversion` | **RH-INF-3**, **RH-5 (Path 1)** | Planned |
+| **Wave 2** | `Mathlib.NumberTheory.LSeries.WeakPNT` | `vonMangoldt.tendsto_sum_modEq_div_atTop` | **RH-INF-3**, **RH-INF-6**, **RH-5 (Path 1)** | Planned |
+| **Wave 2** | `Mathlib.Analysis.Fourier.PoissonSummation` | `Real.tsum_eq_tsum_fourierIntegral` | **RH-INF-3**, **RH-INF-4**, **RH-5 (Path 1)** | Planned |
+| **Wave 2** | `Mathlib.Analysis.SpecialFunctions.Gamma.Digamma` | `Complex.digamma`, `Complex.digamma_add_one` | **RH-INF-2**, **RH-INF-3** | Planned |
+| **Wave 2** | `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` | `ValueDistribution.logCounting` | **RH-INF-1**, **RH-INF-2**, **RH-5 (Path 4)** | Planned |
 
