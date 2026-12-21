@@ -1527,6 +1527,160 @@ theorem weyl_allRealZeros_of_prolateInf_weyl_sequence (Ξ : ℂ → ℂ)
   obtain ⟨c, x, hunit, hres⟩ := hWeyl z hz
   exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateInfOp (c n)) z x hunit hres
 
+/-- **Exact Tridiagonal Action on Every Basis Mode `e_m`:**
+`P_c e_m = prolateDiagEntry c (2m) e_m + prolateEvenOffDiag c m e_{m+1}
+  + (if 0 < m then prolateEvenOffDiag c (m - 1) e_{m-1} else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-apply" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_apply")]
+theorem prolateInfOp_basis_apply (c : ℝ) (m k : ℕ) :
+    ((prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩) k =
+      if k = m then ((prolateDiagEntry c (2 * m) : ℝ) : ℂ)
+      else if k = m + 1 then ((prolateEvenOffDiag c m : ℝ) : ℂ)
+      else if 0 < m ∧ k = m - 1 then ((prolateEvenOffDiag c (m - 1) : ℝ) : ℂ)
+      else 0 := by
+  change ((prolateKinWeight k : ℝ) : ℂ) * (prolateBasis m) k +
+      prolateInfPotentialCoord c (fun j => (prolateBasis m) j) k = _
+  unfold prolateKinWeight prolateInfPotentialCoord prolateBasis prolateDiagEntry prolateEvenOffDiag
+  by_cases hkm : k = m
+  · subst hkm
+    by_cases hpos : 0 < k
+    · have h2 : ¬ (k - 1 = k) := by omega
+      simp [lp.single_apply, hpos, h2]
+    · simp [lp.single_apply, hpos]
+  · by_cases hk1 : k = m + 1
+    · subst hk1
+      have h2 : ¬ (m + 1 + 1 = m) := by omega
+      have hpos : 0 < m + 1 := by omega
+      simp [lp.single_apply, h2, hpos]
+    · by_cases hk2 : 0 < m ∧ k = m - 1
+      · obtain ⟨hmpos, hk_eq⟩ := hk2
+        subst hk_eq
+        have h1 : ¬ (m - 1 = m) := by omega
+        have h2 : m - 1 + 1 = m := by omega
+        by_cases hkpos : 0 < m - 1
+        · have h3 : ¬ (m - 1 - 1 = m) := by omega
+          simp [lp.single_apply, hmpos, h1, h2, hkpos, h3]
+        · simp [lp.single_apply, hmpos, h1, h2, hkpos]
+      · have h1 : ¬ (k + 1 = m) := by omega
+        by_cases hkpos : 0 < k
+        · have h2 : ¬ (k - 1 = m) := by omega
+          simp [lp.single_apply, hkm, hk1, hk2, h1, hkpos, h2]
+        · simp [lp.single_apply, hkm, hk1, hk2, h1, hkpos]
+
+/-- **Exact Squared Weyl Residual Norm for Every Mode `e_m`:**
+`‖P_c e_m - prolateDiagEntry c (2m) e_m‖²
+  = prolateEvenOffDiag c m ^ 2 + (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_residual_norm_sq")]
+theorem prolateInfOp_basis_residual_norm_sq (c : ℝ) (m : ℕ) :
+    ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+        ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m‖ ^ 2 =
+      prolateEvenOffDiag c m ^ 2 +
+        (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0) := by
+  let r : ProlateL2 := (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+    ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m
+  change ‖r‖ ^ 2 = _
+  rw [prolateL2_norm_sq_eq_tsum r]
+  have hterm : ∀ k : ℕ, ‖r k‖ ^ 2 =
+      if k = m + 1 then prolateEvenOffDiag c m ^ 2
+      else if 0 < m ∧ k = m - 1 then prolateEvenOffDiag c (m - 1) ^ 2
+      else 0 := by
+    intro k
+    have hrk : r k = ((prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩) k -
+        ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) * (prolateBasis m) k := rfl
+    rw [hrk, prolateInfOp_basis_apply]
+    unfold prolateBasis
+    by_cases hkm : k = m
+    · subst hkm
+      have h2 : ¬ (0 < k ∧ k = k - 1) := by omega
+      simp [lp.single_apply, h2]
+    · by_cases hk1 : k = m + 1
+      · subst hk1
+        simp [lp.single_apply, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+      · by_cases hk2 : 0 < m ∧ k = m - 1
+        · obtain ⟨hmpos, hk_eq⟩ := hk2
+          subst hk_eq
+          have h1 : ¬ (m - 1 = m) := by omega
+          have h2 : ¬ (m - 1 = m + 1) := by omega
+          simp [lp.single_apply, hmpos, h1, h2, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+        · simp [lp.single_apply, hkm, hk1, hk2]
+  rw [tsum_congr hterm]
+  have hsum_fin : (∑' k : ℕ,
+      if k = m + 1 then prolateEvenOffDiag c m ^ 2
+      else if 0 < m ∧ k = m - 1 then prolateEvenOffDiag c (m - 1) ^ 2
+      else 0) =
+      ∑ k ∈ ({m + 1, m - 1} : Finset ℕ),
+        if k = m + 1 then prolateEvenOffDiag c m ^ 2
+        else if 0 < m ∧ k = m - 1 then prolateEvenOffDiag c (m - 1) ^ 2
+        else 0 := by
+    refine tsum_eq_sum fun k hk => ?_
+    have h1 : k ≠ m + 1 := fun h => hk (by simp [h])
+    have h2 : k ≠ m - 1 := fun h => hk (by simp [h])
+    simp [h1, h2]
+  rw [hsum_fin, Finset.sum_pair (by omega : m + 1 ≠ m - 1)]
+  by_cases hpos : 0 < m
+  · have hne : ¬ (m - 1 = m + 1) := by omega
+    simp [hpos, hne]
+  · simp [hpos]
+
+/-- **Uniform Mode-Independent Weyl Residual Bound:**
+For every cutoff `c ∈ ℝ` and every mode `m : ℕ`,
+`‖P_c e_m - prolateDiagEntry c (2m) e_m‖ ≤ c²`. In particular, at `c = 0`, every
+basis vector `e_m` is an exact unit eigenpair of `P_0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-residual-norm-le" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_residual_norm_le")]
+theorem prolateInfOp_basis_residual_norm_le (c : ℝ) (m : ℕ) :
+    ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+        ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m‖ ≤ c ^ 2 := by
+  have hsq : ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+        ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m‖ ^ 2 ≤ (c ^ 2) ^ 2 := by
+    rw [prolateInfOp_basis_residual_norm_sq c m]
+    have hoff_sq : ∀ k : ℕ, prolateEvenOffDiag c k ^ 2 ≤ (1 / 9 : ℝ) * c ^ 4 := by
+      intro k
+      unfold prolateEvenOffDiag
+      have ho0 : 0 ≤ legendreU2Off (2 * k) := by unfold legendreU2Off; positivity
+      have ho1 := legendreU2Off_le_one_third (2 * k)
+      have hosq : legendreU2Off (2 * k) ^ 2 ≤ (1 / 9 : ℝ) := by nlinarith
+      rw [mul_pow, show (c ^ 2) ^ 2 = c ^ 4 by ring]
+      nlinarith [show 0 ≤ c ^ 4 by positivity]
+    have h1 := hoff_sq m
+    split_ifs with hpos
+    · have h2 := hoff_sq (m - 1)
+      nlinarith [show 0 ≤ c ^ 4 by positivity]
+    · nlinarith [show 0 ≤ c ^ 4 by positivity]
+  nlinarith [norm_nonneg ((prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ -
+    ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) • prolateBasis m), sq_nonneg c]
+
+/-- **Normalization Lemma for Weyl Sequences:**
+If a sequence of nonzero trial vectors `y_n ∈ dom(P_n)` satisfies vanishing relative
+residual `‖P_n y_n - z y_n‖ / ‖y_n‖ → 0`, then normalizing `x_n = ‖y_n‖⁻¹ • y_n`
+produces a unit Weyl sequence and forces `z.im = 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-im-eq-zero-of-relative-residual-tendsto-zero" (title := "satograssmannian-connesprolateoperator: weyl_im_eq_zero_of_relative_residual_tendsto_zero")]
+theorem weyl_im_eq_zero_of_relative_residual_tendsto_zero {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (P : ℕ → SymmetricOp H) (z : ℂ)
+    (y : ∀ n : ℕ, (P n).dom)
+    (hne : ∀ n : ℕ, ((y n : (P n).dom) : H) ≠ 0)
+    (hrel : Filter.Tendsto (fun n : ℕ =>
+      ‖(P n).op (y n) - z • ((y n : (P n).dom) : H)‖ / ‖((y n : (P n).dom) : H)‖)
+      Filter.atTop (nhds 0)) :
+    z.im = 0 := by
+  let x : ∀ n : ℕ, (P n).dom := fun n =>
+    ((‖((y n : (P n).dom) : H)‖⁻¹ : ℝ) : ℂ) • y n
+  have hunit : ∀ n : ℕ, ‖((x n : (P n).dom) : H)‖ = 1 := by
+    intro n
+    have hpos : 0 < ‖((y n : (P n).dom) : H)‖ := norm_pos_iff.mpr (hne n)
+    change ‖((‖((y n : (P n).dom) : H)‖⁻¹ : ℝ) : ℂ) • ((y n : (P n).dom) : H)‖ = 1
+    rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr hpos.le),
+      inv_mul_cancel₀ hpos.ne']
+  have hres : Filter.Tendsto (fun n : ℕ =>
+      ‖(P n).op (x n) - z • ((x n : (P n).dom) : H)‖) Filter.atTop (nhds 0) := by
+    refine hrel.congr fun n => ?_
+    have hpos : 0 < ‖((y n : (P n).dom) : H)‖ := norm_pos_iff.mpr (hne n)
+    change ‖(P n).op (y n) - z • ((y n : (P n).dom) : H)‖ / ‖((y n : (P n).dom) : H)‖ =
+      ‖(P n).op (((‖((y n : (P n).dom) : H)‖⁻¹ : ℝ) : ℂ) • y n) -
+        z • (((‖((y n : (P n).dom) : H)‖⁻¹ : ℝ) : ℂ) • ((y n : (P n).dom) : H))‖
+    rw [map_smul, smul_comm z, ← smul_sub, norm_smul, Complex.norm_real,
+      Real.norm_of_nonneg (inv_nonneg.mpr hpos.le), div_eq_inv_mul]
+  exact weyl_im_eq_zero_of_residual_tendsto_zero P z x hunit hres
+
 end InfiniteDimensionalProlate
 
 end
