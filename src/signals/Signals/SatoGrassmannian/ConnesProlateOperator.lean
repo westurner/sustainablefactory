@@ -3658,6 +3658,48 @@ theorem prolateFullOp_eq_of_trunc_eq (c : ℝ) (f : prolateFullKineticDom → Pr
     exact h2.congr fun N => by rw [norm_sub_rev]
   exact tendsto_nhds_unique (htend.congr hagree) hP_tend
 
+/-! ### Cycle 36: Full-Parity `c = 0` Nonnegativity & `λ → ∞` Strong-Limit Bridge -/
+
+/-- **Nonnegativity of the Full-Parity Spectrum at `c = 0`:**
+Every eigenvalue `λ` of `prolateFullOp 0` on `ℓ² ⊕₂ ℓ²` satisfies `0 ≤ λ.re`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-zero-eigenvalue-nonneg" (title := "satograssmannian-connesprolateoperator: prolateFullOp_zero_eigenvalue_nonneg")]
+theorem prolateFullOp_zero_eigenvalue_nonneg {lam : ℂ} {p : (prolateFullOp 0).dom}
+    (hp : (p : ProlateFullL2) ≠ 0) (heig : (prolateFullOp 0).op p = lam • (p : ProlateFullL2)) :
+    0 ≤ lam.re := by
+  have he : (prolateInfOp 0).op ⟨p.1 false, p.2.1⟩ = lam • (p.1 false) :=
+    congr_fun (congr_arg Subtype.val heig) false
+  have ho : (prolateOddInfOp 0).op ⟨p.1 true, p.2.2⟩ = lam • (p.1 true) :=
+    congr_fun (congr_arg Subtype.val heig) true
+  by_cases hfe : p.1 false = 0
+  · have hfo : p.1 true ≠ 0 := by
+      intro h0
+      apply hp
+      apply lp.ext; funext b; cases b
+      · exact hfe
+      · exact h0
+    linarith [prolateOddInfOp_zero_eigenvalue_ge_two hfo ho]
+  · exact (prolateInfOp_zero_eigenvalue_nonneg hfe he).2
+
+/-- **Exact `λ → ∞` Strong-Limit `SpectralRealization` Criterion for `prolateFullOp`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefull-limit-spectral-realization" (title := "satograssmannian-connesprolateoperator: prolateFull_limit_spectral_realization")]
+theorem prolateFull_limit_spectral_realization
+    (c : ℕ → ℝ) (P_inf : SymmetricOp ProlateFullL2) (Ξ : ℂ → ℂ)
+    (hLimit : ∀ z : ℂ, Ξ z = 0 →
+      ∃ p : P_inf.dom,
+        (p : ProlateFullL2) ≠ 0 ∧
+        ∃ hdom : ∀ n : ℕ, (p : ProlateFullL2) ∈ (prolateFullOp (c n)).dom,
+          Filter.Tendsto (fun n : ℕ => (prolateFullOp (c n)).op ⟨(p : ProlateFullL2), hdom n⟩)
+            Filter.atTop (nhds (P_inf.op p)) ∧
+          Filter.Tendsto (fun n : ℕ => (prolateFullOp (c n)).op ⟨(p : ProlateFullL2), hdom n⟩)
+            Filter.atTop (nhds (z • (p : ProlateFullL2)))) :
+    Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf Ξ ∧
+    AllRealZeros Ξ := by
+  have hSpec : Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf Ξ := by
+    intro z hz
+    obtain ⟨p, hp, hdom, htP, htz⟩ := hLimit z hz
+    exact ⟨p, hp, tendsto_nhds_unique htP htz⟩
+  exact ⟨hSpec, Signals.SatoGrassmannian.RemainingGaps.allRealZeros_of_spectral_realization hSpec⟩
+
 end InfiniteDimensionalProlate
 
 end
