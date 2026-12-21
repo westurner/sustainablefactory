@@ -272,4 +272,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **18** | `ConnesProlateOperator.lean` | Odd-parity exact `c = 0` spectrum, gap `≥ 2`, resolvent & `c²`-continuity: `prolateOddInfOp_zero_basis_exact_eigenpair`, `prolateOddInfOp_zero_eigenvalue_ge_two`, `prolateOddInfOp_resolvent_norm_le`, `prolateOddInfOp_sub_norm_le` |
 | **19** | `ConnesProlateOperator.lean` | Full parity-decomposed operator on `ℓ² ⊕₂ ℓ²`: `ProlateFullL2`, `prolateFullKineticOp_isSelfAdjoint`, `prolateFullPotentialLin`, `prolateFullPotential_symm`, `prolateFullOp`, `prolateFullOp_eigenvalue_im_eq_zero` |
 | **20** | `ConnesProlateOperator.lean` | Full parity-decomposed Kato–Rellich closure & Weyl theorem: `prolateFullPotential_norm_le`, `prolateFullOp_katoRellich_bijective`, `prolateFullOp_spectral_bridge`, `weyl_allRealZeros_of_prolateFull_weyl_sequence` |
+| **21** | `ConnesProlateOperator.lean` | Odd-parity operator-core graph-norm convergence & uniqueness: `prolateTrunc_mem_odd_dom`, `prolateOddInfOp_trunc_tendsto`, `prolateOddInfOp_eq_of_trunc_eq` |
 

@@ -3124,6 +3124,110 @@ theorem weyl_allRealZeros_of_prolateFull_weyl_sequence (Ξ : ℂ → ℂ)
   obtain ⟨c, p, hunit, hres⟩ := hWeyl z hz
   exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateFullOp (c n)) z p hunit hres
 
+/-! ### Cycle 21: Odd-Parity Operator-Core Graph-Norm Convergence & Uniqueness -/
+
+/-- Every finite truncation `prolateTrunc N x` belongs to `prolateOddKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatetrunc-mem-odd-dom" (title := "satograssmannian-connesprolateoperator: prolateTrunc_mem_odd_dom")]
+theorem prolateTrunc_mem_odd_dom (N : ℕ) (x : ProlateL2) :
+    prolateTrunc N x ∈ prolateOddKineticDom := by
+  refine summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_
+  have hge : ¬ k < N := by simpa [Finset.mem_range] using hk
+  change ‖((prolateOddKinWeight k : ℝ) : ℂ) * (if k < N then x k else 0)‖ ^ 2 = 0
+  simp [hge]
+
+/-- **Odd-Parity Operator-Core Graph-Norm Convergence:**
+For every `c ∈ ℝ` and `x ∈ prolateOddKineticDom`, both
+`‖x - prolateTrunc N x‖ → 0` and `‖P_c^odd x - P_c^odd (prolateTrunc N x)‖ → 0`
+as `N → ∞`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-trunc-tendsto" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_trunc_tendsto")]
+theorem prolateOddInfOp_trunc_tendsto (c : ℝ) (x : prolateOddKineticDom) :
+    Filter.Tendsto (fun N : ℕ => ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖)
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun N : ℕ =>
+      ‖(prolateOddInfOp c).op x -
+        (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩‖)
+      Filter.atTop (nhds 0) := by
+  have hx_tend := prolateTrunc_norm_sub_tendsto_zero (x : ProlateL2)
+  refine ⟨hx_tend, ?_⟩
+  let dx : ℕ → prolateOddKineticDom := fun N =>
+    ⟨(x : ProlateL2) - prolateTrunc N (x : ProlateL2),
+      prolateOddKineticDom.sub_mem x.2 (prolateTrunc_mem_odd_dom N (x : ProlateL2))⟩
+  have hkin_tend : Filter.Tendsto (fun N : ℕ => ‖prolateOddKineticOp.op (dx N)‖)
+      Filter.atTop (nhds 0) := by
+    have hsq : Filter.Tendsto (fun N : ℕ => ‖prolateOddKineticOp.op (dx N)‖ ^ 2)
+        Filter.atTop (nhds 0) := by
+      have hEq : ∀ N : ℕ, ‖prolateOddKineticOp.op (dx N)‖ ^ 2 =
+          ∑' k : ℕ, if k < N then (0 : ℝ) else ‖((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k‖ ^ 2 := by
+        intro N
+        rw [prolateL2_norm_sq_eq_tsum]
+        refine tsum_congr fun k => ?_
+        change ‖((prolateOddKinWeight k : ℝ) : ℂ) *
+            ((x : ProlateL2) k - (if k < N then (x : ProlateL2) k else 0))‖ ^ 2 = _
+        split_ifs <;> simp
+      exact (tsum_tail_tendsto_zero x.2 (fun _ => sq_nonneg _)).congr (fun N => (hEq N).symm)
+    have hsqrt := hsq.sqrt
+    rw [Real.sqrt_zero] at hsqrt
+    exact hsqrt.congr (fun N => Real.sqrt_sq (norm_nonneg _))
+  have hbound : ∀ N : ℕ,
+      ‖(prolateOddInfOp c).op x -
+        (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩‖ ≤
+      ‖prolateOddKineticOp.op (dx N)‖ +
+        (2 * c ^ 2) * ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖ := by
+    intro N
+    have hsub : (prolateOddInfOp c).op x -
+        (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩ =
+        prolateOddKineticOp.op (dx N) + prolateOddInfPotentialLin c (dx N) := by
+      ext k
+      change (((prolateOddKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+            prolateOddInfPotentialCoord c (fun j => (x : ProlateL2) j) k) -
+          (((prolateOddKinWeight k : ℝ) : ℂ) * (prolateTrunc N (x : ProlateL2)) k +
+            prolateOddInfPotentialCoord c (fun j => (prolateTrunc N (x : ProlateL2)) j) k) =
+        ((prolateOddKinWeight k : ℝ) : ℂ) * ((x : ProlateL2) k - (prolateTrunc N (x : ProlateL2)) k) +
+          prolateOddInfPotentialCoord c (fun j => (x : ProlateL2) j - (prolateTrunc N (x : ProlateL2)) j) k
+      unfold prolateOddInfPotentialCoord
+      split_ifs <;> ring
+    rw [hsub]
+    have hpot := prolateOddInfPotential_norm_le c (dx N)
+    rw [zero_mul, zero_add] at hpot
+    exact (norm_add_le _ _).trans (add_le_add_right hpot _)
+  have hsum_tend : Filter.Tendsto (fun N : ℕ =>
+      ‖prolateOddKineticOp.op (dx N)‖ +
+        (2 * c ^ 2) * ‖(x : ProlateL2) - prolateTrunc N (x : ProlateL2)‖)
+      Filter.atTop (nhds 0) := by
+    have h := hkin_tend.add (hx_tend.const_mul (2 * c ^ 2))
+    simpa using h
+  exact squeeze_zero (fun _ => norm_nonneg _) hbound hsum_tend
+
+/-- **Odd-Parity Core Uniqueness:** any map agreeing with `prolateOddInfOp c` on all
+finite truncations `prolateTrunc N x` and converging to `f x` must equal `prolateOddInfOp c x`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-eq-of-trunc-eq" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_eq_of_trunc_eq")]
+theorem prolateOddInfOp_eq_of_trunc_eq (c : ℝ) (f : prolateOddKineticDom → ProlateL2)
+    (x : prolateOddKineticDom)
+    (hagree : ∀ N : ℕ,
+      f ⟨prolateTrunc N (x : ProlateL2), prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩ =
+        (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩)
+    (htend : Filter.Tendsto (fun N : ℕ =>
+      f ⟨prolateTrunc N (x : ProlateL2), prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds (f x))) :
+    f x = (prolateOddInfOp c).op x := by
+  have hP_tend : Filter.Tendsto (fun N : ℕ =>
+      (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+        prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds ((prolateOddInfOp c).op x)) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have h2 := (prolateOddInfOp_trunc_tendsto c x).2
+    exact h2.congr fun N => by rw [norm_sub_rev]
+  have htend' : Filter.Tendsto (fun N : ℕ =>
+      (prolateOddInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+        prolateTrunc_mem_odd_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds (f x)) :=
+    htend.congr fun N => hagree N
+  exact tendsto_nhds_unique htend' hP_tend
+
 end InfiniteDimensionalProlate
 
 end
