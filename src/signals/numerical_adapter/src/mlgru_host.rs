@@ -686,25 +686,28 @@ pub fn audit_gguf_ptq_base3_and_sparse(
         }
         sum_u_cos += dot_u / (n_o.sqrt() * n_u.sqrt()).max(1e-12);
 
-        // 1b. Per-row optimal-threshold 1-stage & 2-stage residual ternary (T1 + alpha2 * T2)
+        // 1b. Per-row 3-iter alternating Lloyd-Max optimal-threshold 1-stage & 2-stage residual ternary
         let (mut dot_r, mut n_r, mut dot_2, mut n_2) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
         let mut w_q_75 = vec![0i8; n];
         for r in 0..rows {
             let row = &w_f32[r * cols..(r + 1) * cols];
             let r_mean = row.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (cols.max(1) as f64);
-            let delta1 = (0.70 * r_mean) as f32;
-            let (mut sum_nz, mut cnt_nz) = (0.0_f64, 0usize);
-            for &v in row {
-                if v.abs() > delta1 {
-                    sum_nz += v.abs() as f64;
-                    cnt_nz += 1;
+            // 3-iteration Lloyd-Max: Delta = alpha / 2 <-> alpha = E[|w| | |w| > Delta]
+            let mut alpha1 = r_mean * 1.4;
+            for _ in 0..3 {
+                let delta = (0.5 * alpha1) as f32;
+                let (mut sum_nz, mut cnt_nz) = (0.0_f64, 0usize);
+                for &v in row {
+                    if v.abs() > delta {
+                        sum_nz += v.abs() as f64;
+                        cnt_nz += 1;
+                    }
+                }
+                if cnt_nz > 0 {
+                    alpha1 = sum_nz / (cnt_nz as f64);
                 }
             }
-            let alpha1 = if cnt_nz > 0 {
-                sum_nz / (cnt_nz as f64)
-            } else {
-                r_mean
-            };
+            let delta1 = (0.5 * alpha1) as f32;
 
             // Stage 2 residual on R1 = W - alpha1 * T1
             let mut r1 = vec![0.0_f32; cols];
@@ -723,19 +726,21 @@ pub fn audit_gguf_ptq_base3_and_sparse(
                 r1[c] = (w64 - d1) as f32;
             }
             let r1_mean = r1.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (cols.max(1) as f64);
-            let delta2 = (0.70 * r1_mean) as f32;
-            let (mut sum_nz2, mut cnt_nz2) = (0.0_f64, 0usize);
-            for &v in &r1 {
-                if v.abs() > delta2 {
-                    sum_nz2 += v.abs() as f64;
-                    cnt_nz2 += 1;
+            let mut alpha2 = r1_mean * 1.4;
+            for _ in 0..3 {
+                let delta = (0.5 * alpha2) as f32;
+                let (mut sum_nz2, mut cnt_nz2) = (0.0_f64, 0usize);
+                for &v in &r1 {
+                    if v.abs() > delta {
+                        sum_nz2 += v.abs() as f64;
+                        cnt_nz2 += 1;
+                    }
+                }
+                if cnt_nz2 > 0 {
+                    alpha2 = sum_nz2 / (cnt_nz2 as f64);
                 }
             }
-            let alpha2 = if cnt_nz2 > 0 {
-                sum_nz2 / (cnt_nz2 as f64)
-            } else {
-                r1_mean
-            };
+            let delta2 = (0.5 * alpha2) as f32;
             let delta_75 = (1.15 * r_mean) as f32; // ~75% sparsity threshold
             for c in 0..cols {
                 let t1 = if row[c] > delta1 {

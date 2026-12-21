@@ -6,8 +6,9 @@ use cubecl_runtime::runtime::Runtime;
 /// Optimized `CubeCL` 2-bit packed ternary BitLinear MatVec kernel:
 /// - **Coalesced `[w_idx * rows + r]` weight layout**: adjacent `r` threads in a warp read
 ///   contiguous `u32` words (100% coalesced 128-byte VRAM transactions).
-/// - **`K_SPLIT = 8` `SharedMemory` parallel reduction**: 256 threads/workgroup = 32 rows x 8 k-splits,
-///   saturating all SMs and cutting serial loop depth by 8x (`0` FP-MACs).
+/// - **`K_SPLIT = 16` `Shared` parallel reduction**: 256 threads/workgroup = 16 rows x 16 k-splits,
+///   doubling SM occupancy and cutting serial loop depth by `16x` (`0` FP-MACs).
+/// - **Branchless `u32::cast_from` / bitwise `(x_bits & act_mask) ^ sgn_mask` + `4x` unroll**.
 #[cube(launch_unchecked)]
 fn mlgru_packed_ternary_matvec_coalesced_kernel(
     active_bits_t: &[u32],
