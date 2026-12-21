@@ -4753,6 +4753,27 @@ theorem prolateOddOp_eigenvectors_orthogonal (c : ℝ) (N : ℕ)
       linear_combination hsym
     exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hne)
 
+/-! ### Cycle 72: Orthogonality of Even-Parity Finite-Section Eigenvectors -/
+
+/-- Distinct eigenvalues of `prolateEvenOp c N` have orthogonal eigenvectors. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenop-eigenvectors-orthogonal" (title := "satograssmannian-connesprolateoperator: prolateEvenOp_eigenvectors_orthogonal")]
+theorem prolateEvenOp_eigenvectors_orthogonal (c : ℝ) (N : ℕ)
+    {lam₁ lam₂ : ℂ} {x₁ x₂ : (prolateEvenOp c N).dom}
+    (h1 : (prolateEvenOp c N).op x₁ = lam₁ • (x₁ : EuclideanSpace ℂ (Fin N)))
+    (h2 : (prolateEvenOp c N).op x₂ = lam₂ • (x₂ : EuclideanSpace ℂ (Fin N)))
+    (hne : lam₁ ≠ lam₂) :
+    ⟪(x₁ : EuclideanSpace ℂ (Fin N)), (x₂ : EuclideanSpace ℂ (Fin N))⟫_ℂ = 0 := by
+  by_cases hx1 : (x₁ : EuclideanSpace ℂ (Fin N)) = 0
+  · rw [hx1, inner_zero_left]
+  · have hsym := (prolateEvenOp c N).symm x₁ x₂
+    rw [h1, h2, inner_smul_left, inner_smul_right] at hsym
+    have him1 : lam₁.im = 0 := (prolateEvenOp c N).eigenvalue_im_eq_zero hx1 h1
+    have hconj1 : starRingEnd ℂ lam₁ = lam₁ := Complex.conj_eq_iff_im.mpr him1
+    rw [hconj1] at hsym
+    have hmul : (lam₁ - lam₂) * ⟪(x₁ : EuclideanSpace ℂ (Fin N)), (x₂ : EuclideanSpace ℂ (Fin N))⟫_ℂ = 0 := by
+      linear_combination hsym
+    exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hne)
+
 end InfiniteDimensionalProlate
 
 end
