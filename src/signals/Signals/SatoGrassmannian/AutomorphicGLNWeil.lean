@@ -452,4 +452,47 @@ theorem gln_li_sum_zero_order (S : Finset ℂ) (m : ℂ → ℝ) :
     (∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 0).re) = 0 := by
   simp
 
+/-! ### Cycle 52: Weight Monotonicity & Strict Right-Half-Plane Sum Positivity -/
+
+/-- **Weight Monotonicity of Finite Li Sums (`RH-OPEN-2`):**
+Under an `AutomorphicGLNWitness`, increasing nonnegative weights increases
+every finite Lagarias Li sum. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-mono-weights" (title := "satograssmannian-automorphicglnweil: gln_li_sum_mono_weights_of_witness")]
+theorem gln_li_sum_mono_weights_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    (S : Finset ℂ) (m₁ m₂ : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, m₁ ρ ≤ m₂ ρ)
+    (hZ : ∀ ρ ∈ S, NonTrivialLZero ρ) (n : ℕ) :
+    ∑ ρ ∈ S, m₁ ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ≤
+      ∑ ρ ∈ S, m₂ ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+  refine Finset.sum_le_sum fun ρ hρ => ?_
+  have hz := hZ ρ hρ
+  have hnn : 0 ≤ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re :=
+    gln_li_summand_re_nonneg_of_witness W hz n
+  exact mul_le_mul_of_nonneg_right (hm ρ hρ) hnn
+
+/-- **Strict Right-Half-Plane Weighted Li Sum Positivity:**
+If every `ρ ∈ S` satisfies `ρ ≠ 0`, `Re(ρ) ≥ 1/2`, `m(ρ) ≥ 0`, and some `ρ₀ ∈ S` has
+`Re(ρ₀) > 1/2` and `m(ρ₀) > 0`, then `∑_{ρ ∈ S} m(ρ) Re(1 - w(ρ)ⁿ) > 0` for all `n ≥ 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-pos-of-exists-gt-half" (title := "satograssmannian-automorphicglnweil: gln_li_sum_pos_of_exists_gt_half")]
+theorem gln_li_sum_pos_of_exists_gt_half
+    (S : Finset ℂ) (m : ℂ → ℝ) {n : ℕ} (hn : 1 ≤ n)
+    (hAll : ∀ ρ ∈ S, ρ ≠ 0 ∧ 1 / 2 ≤ ρ.re ∧ 0 ≤ m ρ)
+    {ρ₀ : ℂ} (hρ₀ : ρ₀ ∈ S) (hgt : 1 / 2 < ρ₀.re) (hm₀ : 0 < m ρ₀) :
+    0 < ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+  have hterm_nn : ∀ ρ ∈ S, 0 ≤ m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+    intro ρ hρ
+    obtain ⟨hne, hge, hm_nn⟩ := hAll ρ hρ
+    have hnorm := gln_cayley_pow_norm_le_one_of_re_ge_half hne hge n
+    have hre_le : ((glnCayleyTransform ρ) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+    have hli_nn : 0 ≤ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+      simp only [Complex.sub_re, Complex.one_re]; linarith
+    exact mul_nonneg hm_nn hli_nn
+  have hpos₀ : 0 < m ρ₀ * ((1 : ℂ) - (glnCayleyTransform ρ₀) ^ n).re :=
+    mul_pos hm₀ (gln_li_summand_re_pos_of_re_gt_half (hAll ρ₀ hρ₀).1 hgt hn)
+  exact lt_of_lt_of_le hpos₀
+    (Finset.single_le_sum (f := fun ρ => m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re)
+      hterm_nn hρ₀)
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
