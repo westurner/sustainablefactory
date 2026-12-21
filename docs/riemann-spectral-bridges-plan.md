@@ -311,4 +311,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **52** | `AutomorphicGLNWeil.lean` | Weight monotonicity & strict right-half-plane sum positivity: `gln_li_sum_mono_weights_of_witness`, `gln_li_sum_pos_of_exists_gt_half` |
 | **53** | `AutomorphicGLNWeil.lean` | Disjoint-union additivity & subset monotonicity: `gln_li_sum_union_disjoint`, `gln_li_sum_subset_le_of_witness` |
 | **54** | `AutomorphicGLNWeil.lean` | Shell-difference identity & strict subset growth: `gln_li_sum_sdiff_eq_sub`, `gln_li_sum_subset_lt_of_exists_gt_half` |
+| **55** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 35–54; verify full `make signals_build`, `git diff --check`, and Markdown math/table audits |
 
