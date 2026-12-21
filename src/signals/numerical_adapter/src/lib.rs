@@ -20,6 +20,7 @@ pub mod layer_groups;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod mlgru_arch;
+pub mod mlgru_host;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod multipartite_entanglement;
@@ -2061,6 +2062,73 @@ fn py_mlgru_packed_matvec_f32(
     let mut out = vec![0.0_f32; rows];
     packed.matvec_f32(&x, &mut out);
     Ok(out)
+}
+
+#[cfg(feature = "python")]
+fn hosted_summary_to_pydict<'py>(
+    py: Python<'py>,
+    rep: mlgru_host::HostedModelSummary,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item("format", rep.format)?;
+    d.set_item("architecture", rep.architecture)?;
+    d.set_item("hidden_size", rep.hidden_size)?;
+    d.set_item("num_hidden_layers", rep.num_hidden_layers)?;
+    d.set_item("n_layers_benchmarked", rep.n_layers_benchmarked)?;
+    d.set_item("mean_sparsity", rep.mean_sparsity)?;
+    d.set_item("mean_cosine_sim", rep.mean_cosine_sim)?;
+    d.set_item("total_orig_bytes", rep.total_orig_bytes)?;
+    d.set_item("total_bf16_bytes", rep.total_bf16_bytes)?;
+    d.set_item("total_packed_2bit_bytes", rep.total_packed_2bit_bytes)?;
+    d.set_item("compression_vs_bf16", rep.compression_vs_bf16)?;
+    d.set_item("compression_vs_orig", rep.compression_vs_orig)?;
+    d.set_item("total_avx2_us", rep.total_avx2_us)?;
+    d.set_item("projected_tok_per_s", rep.projected_tok_per_s)?;
+    d.set_item("max_abs_err_vs_ref", rep.max_abs_err_vs_ref)?;
+    let layers = PyList::empty(py);
+    for l in rep.layers {
+        let ld = PyDict::new(py);
+        ld.set_item("name", l.name)?;
+        ld.set_item("rows", l.rows)?;
+        ld.set_item("cols", l.cols)?;
+        ld.set_item("scale", l.scale)?;
+        ld.set_item("sparsity", l.sparsity)?;
+        ld.set_item("cosine_sim", l.cosine_sim)?;
+        ld.set_item("orig_bytes", l.orig_bytes)?;
+        ld.set_item("bf16_bytes", l.bf16_bytes)?;
+        ld.set_item("packed_2bit_bytes", l.packed_2bit_bytes)?;
+        ld.set_item("avx2_matvec_us", l.avx2_matvec_us)?;
+        ld.set_item("max_abs_err_vs_ref", l.max_abs_err_vs_ref)?;
+        layers.append(ld)?;
+    }
+    d.set_item("layers", layers)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (model_dir, max_layers=None))]
+fn py_host_safetensors_mlgru<'py>(
+    py: Python<'py>,
+    model_dir: String,
+    max_layers: Option<usize>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = mlgru_host::host_safetensors_dir(std::path::Path::new(&model_dir), max_layers)
+        .map_err(PyValueError::new_err)?;
+    hosted_summary_to_pydict(py, rep)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (gguf_path, max_layers=None))]
+fn py_host_gguf_mlgru<'py>(
+    py: Python<'py>,
+    gguf_path: String,
+    max_layers: Option<usize>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = mlgru_host::host_gguf_file(std::path::Path::new(&gguf_path), max_layers)
+        .map_err(PyValueError::new_err)?;
+    hosted_summary_to_pydict(py, rep)
 }
 
 #[cfg(feature = "python")]
@@ -4666,6 +4734,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_benchmark_mlgru_qci_ncm_arch, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_ternary_matmul_f64, m)?)?;
     m.add_function(wrap_pyfunction!(py_mlgru_packed_matvec_f32, m)?)?;
+    m.add_function(wrap_pyfunction!(py_host_safetensors_mlgru, m)?)?;
+    m.add_function(wrap_pyfunction!(py_host_gguf_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m

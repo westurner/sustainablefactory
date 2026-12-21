@@ -181,15 +181,20 @@ Existing pretrained dense Transformers (e.g., `SmolLM2`, `Qwen2.5`, `Llama`) can
 3. **Stage 3 — Attention-to-`MLGRU` Parallel-Scan Distillation**: Replace quadratic self-attention blocks with `MLGRU` diagonal linear recurrences initialized with `HGRN`-style `cummax` forget-gate lower bounds (`Zhu et al. 2026`, §6.3.1), trained in $O(\log L)$ parallel depth via `mlgruScanCompose` against teacher hidden states under `NCM` conditioning corruption ($p_{\mathrm{corr}} > 0$) to sever teacher-forcing backdoor confounding.
 4. **Stage 4 — `x86-64` `AVX2` Execution & Pressed-`LHAT` Bragg-Depth Steering**: Execute packed 2-bit layers on `x86-64` via `py_mlgru_packed_matvec_f32` (zero FP-MACs) or store frozen codebooks $\mathcal{V}_1, \dots, \mathcal{V}_K$ in $K$ consecutive Bragg depth layers on `LHAT` tape (or neurocore SRAM on Loihi 2) with scale-selective `N-LIG`/`B-LIG` active LoRA steering (`ncmPressedTwoScaleSteeredLatent`) and `OAM`-parallel `MBR` decoding.
 
-### 7.1 Recommended Test Models & Live `x86-64` Hosting Benchmark (`HuggingFaceTB/SmolLM2-135M`)
+### 7.1 Recommended Test Models & Live `x86-64` Hosting Benchmarks (`SmolLM2-135M` & `Qwen3.5-0.8B` `GGUF` vs. `llama.cpp`)
 
-For `x86-64` CPU validation, **`HuggingFaceTB/SmolLM2-135M`** ($270\text{ MB}$ `BF16` $\to 34\text{ MB}$ 2-bit packed, $d = 576$, $30$ layers) is ideal for rapid end-to-end conversion and latency verification, while **`Qwen/Qwen2.5-0.5B`** ($494\text{M}$, $d = 896$) provides the direct $500\text{M}$-class comparison to `Qwen2-500M` in Zhu et al. (2026, Table 3). Running `host_safetensors_on_x86_mlgru` live on the real `BF16` weights of **`HuggingFaceTB/SmolLM2-135M`** (14 projection layers across 2 full Transformer blocks) yields:
+All `safetensors` (`F32`/`F16`/`BF16`) and `GGUF` v2/v3 (`F32`/`F16`/`BF16`/`Q4_0`/`Q8_0`) ingestion, 2-bit packed ternary quantization, and `x86-64` `AVX2` MatVec execution are implemented directly in **pure Rust + PyO3** ([`src/signals/numerical_adapter/src/mlgru_host.rs`](../src/signals/numerical_adapter/src/mlgru_host.rs): `py_host_safetensors_mlgru`, `py_host_gguf_mlgru`).
 
-| Model / Layer Subset | `BF16` Size | 2-Bit Packed Size | Compression | Mean Ternary Sparsity | Mean Cosine Sim vs. `BF16` | `x86-64 AVX2` Max Abs Err |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`HuggingFaceTB/SmolLM2-135M`** (14 `BF16` proj. layers) | $14{,}155{,}776\text{ B}$ | **$1{,}769{,}472\text{ B}$** | **$8.00\times$** | **$34.43\%$** | **$0.8575$** | **$4.29 \times 10^{-6}$** |
+For `x86-64` CPU validation, **`HuggingFaceTB/SmolLM2-135M`** ($270\text{ MB}$ `BF16` $\to 34\text{ MB}$ 2-bit packed, $d = 576$, $30$ layers) provides rapid `safetensors` verification, while **`ggml-org/Qwen3.5-0.8B-GGUF`** (`Qwen3.5-0.8B-Q4_0.gguf`, `qwen35`, $752.39\text{M}$ params, $d = 1024$, $24$ layers, $150$ projection tensors) enables a direct head-to-head comparison against **`llama.cpp`** (`llama-bench`, commit `d106dbe`, `-march=native`) on the same `13th Gen Intel(R) Core(TM) i9-13900H`:
 
-Notably, the measured **$34.43\%$** post-training ternary sparsity on real `SmolLM2-135M` `BF16` weights closely matches the $\approx 35\%$ unstructured sparsity reported by Zhu et al. (2026) on trained `370M` `MLGRU` models.
+| Model / Engine | Format / Precision | Projection / Model Size | Compression vs. `BF16` | Mean Ternary Sparsity | Cosine Sim | Throughput (`x86-64`) | Max Abs Err |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`HuggingFaceTB/SmolLM2-135M`** (14 layers, Rust/PyO3 `AVX2`) | `safetensors` (`BF16` $\to$ 2-bit) | $14.16\text{ MB} \to$ **$1.77\text{ MB}$** | **$8.00\times$** | **$34.43\%$** | **$0.8575$** | — | $4.29 \times 10^{-6}$ |
+| **`Qwen3.5-0.8B`** (`llama.cpp` `llama-bench`, `1` thread) | `GGUF` (`Q4_0`) | $526.50\text{ MiB}$ ($266.6\text{ MiB}$ proj.) | $3.56\times$ | — | — | **$21.31 \pm 0.19\text{ tok/s}$** (`tg64`), `93.89` (`pp128`) | — |
+| **`Qwen3.5-0.8B`** (`llama.cpp` `llama-bench`, `16` threads) | `GGUF` (`Q4_0`) | $526.50\text{ MiB}$ | $3.56\times$ | — | — | **$32.20 \pm 0.30\text{ tok/s}$** (`tg64`), `396.43` (`pp128`) | — |
+| **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 `AVX2`, `1` thread) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** ($2.25\times$ $<$ `Q4_0`) | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$10.35\text{ tok/s}$** ($96.66\text{ ms}$, `0` FP-MACs) | **$8.79 \times 10^{-7}$** |
+
+**Engineering Trade-Off vs. `llama.cpp`**: `llama.cpp`'s multi-row register-blocked `Q4_0` `AVX-VNNI` (`vpdpbusd`) microkernel is $\sim 2.06\times$ faster per single-token pass (`21.31` vs. `10.35 tok/s` at 1 thread) than our single-row `cmpgt + and + xor` `PackedTernaryMatrix::matvec_f32_avx2` kernel. Conversely, our 2-bit packed `MLGRU` host reduces projection memory by **$2.25\times$** below `Q4_0` (**$8.00\times$** below `BF16`), eliminates all floating-point multiplications (`0` FP-MACs), and under `QCI-NCM` coarse-to-fine generation cuts sequential `NFE` from $L$ tokens to $K \ll L$ levels.
 
 ---
 
@@ -265,8 +270,9 @@ cd src/signals && lake build Signals.QuantumCausalInference
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --target aarch64-unknown-linux-gnu
 cargo check --manifest-path src/signals/numerical_adapter/Cargo.toml --lib --target riscv64gc-unknown-linux-gnu
 
-# Run release-mode Rust tests for mlgru_arch and QCI-NCM-MLGRU on x86-64
+# Run release-mode Rust tests for mlgru_arch, mlgru_host (GGUF), and QCI-NCM-MLGRU on x86-64
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --release --lib mlgru_arch::tests
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --release --lib mlgru_host::tests
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml \
   --lib quantum_causal_inference::tests::mlgru_qci_ncm
 

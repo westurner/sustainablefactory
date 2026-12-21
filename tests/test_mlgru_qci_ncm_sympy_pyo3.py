@@ -202,3 +202,70 @@ def test_mlgru_safetensors_x86_hosting_roundtrip(tmp_path) -> None:
     assert 0.25 < rep["mean_sparsity"] < 0.45
     assert rep["mean_cosine_sim"] > 0.75
     assert rep["max_abs_err_vs_ref"] < 1e-4
+
+    # Also verify pure-Rust/PyO3 safetensors host on the same directory
+    rep_rust = sna.py_host_safetensors_mlgru(str(tmp_path))
+    assert rep_rust["format"] == "safetensors"
+    assert rep_rust["n_layers_benchmarked"] == 3
+    assert math.isclose(rep_rust["compression_vs_bf16"], 8.0, rel_tol=0.0, abs_tol=1e-12)
+    assert rep_rust["max_abs_err_vs_ref"] < 1e-5
+
+
+def test_mlgru_gguf_v3_rust_host_q8_0_roundtrip(tmp_path) -> None:
+    import struct
+
+    # Build a minimal valid GGUF v3 file with one Q8_0 2D projection tensor (32 x 32)
+    gguf_path = tmp_path / "mini_qwen35.gguf"
+    name = b"blk.0.ffn_gate.weight"
+    arch_key = b"general.architecture"
+    arch_val = b"qwen35"
+    # 32 rows * 32 cols = 1024 elements = 32 Q8_0 blocks (34 bytes each = 1088 bytes)
+    tensor_data = bytearray()
+    for blk_idx in range(32):
+        tensor_data += struct.pack("<H", 0x3C00)  # f16 scale = 1.0
+        for j in range(32):
+            val = [1, -1, 0, 2][(blk_idx + j) % 4]
+            tensor_data += struct.pack("<b", val)
+
+    buf = bytearray()
+    buf += b"GGUF"
+    buf += struct.pack("<IQQ", 3, 1, 1)  # version=3, tensor_count=1, kv_count=1
+    # KV 0: general.architecture = "qwen35" (type 8 = STRING)
+    buf += struct.pack("<Q", len(arch_key)) + arch_key
+    buf += struct.pack("<I", 8)
+    buf += struct.pack("<Q", len(arch_val)) + arch_val
+    # Tensor 0: blk.0.ffn_gate.weight, dims=[32, 32], type=8 (Q8_0), offset=0
+    buf += struct.pack("<Q", len(name)) + name
+    buf += struct.pack("<IQQ", 2, 32, 32)
+    buf += struct.pack("<IQ", 8, 0)
+    # Pad to 32-byte alignment
+    while len(buf) % 32 != 0:
+        buf.append(0)
+    buf += tensor_data
+    gguf_path.write_bytes(bytes(buf))
+
+    rep = sna.py_host_gguf_mlgru(str(gguf_path))
+    assert rep["format"] == "gguf"
+    assert rep["architecture"] == "qwen35"
+    assert rep["n_layers_benchmarked"] == 1
+    assert math.isclose(rep["compression_vs_bf16"], 8.0, rel_tol=0.0, abs_tol=1e-12)
+    assert rep["max_abs_err_vs_ref"] < 1e-5
+
+
+def test_mlgru_qwen35_0_8b_gguf_live_if_cached() -> None:
+    from pathlib import Path
+
+    qwen_gguf = Path(".tmp/models/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_0.gguf")
+    if not qwen_gguf.exists():
+        pytest.skip("Qwen3.5-0.8B-Q4_0.gguf not cached in .tmp/models")
+    rep = sna.py_host_gguf_mlgru(str(qwen_gguf), max_layers=12)
+    assert rep["format"] == "gguf"
+    assert rep["architecture"] == "qwen35"
+    assert rep["hidden_size"] == 1024
+    assert rep["num_hidden_layers"] == 24
+    assert rep["n_layers_benchmarked"] == 12
+    assert math.isclose(rep["compression_vs_bf16"], 8.0, rel_tol=0.0, abs_tol=1e-12)
+    assert math.isclose(rep["compression_vs_orig"], 2.25, rel_tol=0.0, abs_tol=1e-12)
+    assert 0.30 < rep["mean_sparsity"] < 0.40
+    assert rep["mean_cosine_sim"] > 0.80
+    assert rep["max_abs_err_vs_ref"] < 1e-5
