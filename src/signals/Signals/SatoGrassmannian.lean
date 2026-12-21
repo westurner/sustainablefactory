@@ -30,6 +30,7 @@ public import Signals.SatoGrassmannian.AlpogeRHBridge
 public import Signals.SatoGrassmannian.AutomorphicGLNWeil
 public import Signals.SatoGrassmannian.ConnesProlateOperator
 public import Signals.SatoGrassmannian.AdelicRenormalization
+public import Signals.SatoGrassmannian.ClassicalRHBridge
 public import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 @[expose] public section

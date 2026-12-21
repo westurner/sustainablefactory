@@ -12367,6 +12367,38 @@ structure PostAlpogeRHPendingBoundary (H : Type)
   truthCorollaries : RHTruthValueCorollaries
   constructiveBridges : RHConstructiveSpectralBoundaries H
 
+/-- **Unified Classical RH + Stage-5 Assembly Bridge (`Section 11 / RH-4`):**
+Assembles `PostAlpogeRHPendingBoundary H` directly from a Stage-B5 semilocal prolate Weyl
+witness for Mathlib's concrete `riemannXiSpectral`, the Stage-5 constructive certificates,
+and `dbnUpper` / `stripGaussianWeil` certificates, automatically discharging global Li
+positivity on Mathlib's `NonTrivialRiemannZetaZero` via
+`ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness` and
+`ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg`. -/
+@[blueprint "def:pending-postalpogerhpendingboundary-ofclassicalstage5witnesses" (title := "pending: PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses")]
+def PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses {H : Type}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (dbnUpper : DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : StripGaussianWeilCertificate)
+    (b5 : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral)
+    (adelic : AdelicSatoTraceLimitCertificate H)
+    (connes : SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    PostAlpogeRHPendingBoundary H where
+  truthCorollaries :=
+    { dbnUpper := dbnUpper
+      stripGaussianWeil := stripGaussianWeil
+      globalLiPositivity :=
+        ∀ ρ : ℂ,
+          Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
+          ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n
+      proof_li :=
+        Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_iff_pair_li_nonneg.mp
+          (Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness b5) }
+  constructiveBridges :=
+    RHConstructiveSpectralBoundaries.ofStage5Witnesses adelic connes gln
+
 /-- Governance witness certifying that supplying the trace-class Lidskii bundle,
 factored RH boundary, and Model `17a`/`17b` twistor governance gate witnesses all
 three open obligations without asserting them unconditionally. -/

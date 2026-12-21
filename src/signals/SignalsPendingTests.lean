@@ -8100,4 +8100,50 @@ example (b : Signals.Pending.MlgruQciNcmPendingBoundary)
     ¬ b.allGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inl h)
 
+/-! ### Stage-5 & Classical Mathlib RH Bridge Regression Tests (`RH-1`–`RH-4`) -/
+
+example :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 0 = (1 / 2 : ℂ) ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 1 = (1 / 2 : ℂ) ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData.conductor = 1 ∧
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannZetaAutomorphicData.isSelfDual = true := by
+  refine ⟨Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_zero,
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi_one, rfl, rfl⟩
+
+example (z : ℂ) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (-z) =
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral z :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral_neg z
+
+example :
+    (_root_.RiemannHypothesis ↔
+      Nonempty (Signals.SatoGrassmannian.AlpogeRHBridge.AlpogeRHWitness
+        Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero)) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHGaps.AllRealZeros
+        Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ ρ : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero ρ →
+        ∀ n : ℕ, 0 ≤ Signals.SatoGrassmannian.AutomorphicGLNWeil.glnPairLiSummand ρ n) :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.classical_rh_master_equivalences
+
+example
+    (W : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.ClassicalRHBridge.riemannHypothesis_of_b5_semilocal_weyl_witness W
+
+example {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N : ℕ}
+    (dbnUpper : Signals.Pending.DeBruijnNewmanUpperCertificate)
+    (stripGaussianWeil : Signals.Pending.StripGaussianWeilCertificate)
+    (b5 : Signals.SatoGrassmannian.ConnesProlateOperator.ProlateB5SemilocalWeylWitness
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral)
+    (adelic : Signals.Pending.AdelicSatoTraceLimitCertificate H)
+    (connes : Signals.Pending.SelfAdjointSpectralOperatorCertificate H)
+    (gln : Signals.SatoGrassmannian.AutomorphicGLNWeil.AutomorphicA5PairPositivityWitness N) :
+    Nonempty (Signals.Pending.PostAlpogeRHPendingBoundary H) :=
+  ⟨Signals.Pending.PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses
+    dbnUpper stripGaussianWeil b5 adelic connes gln⟩
+
 end SignalsPendingTests
