@@ -4535,6 +4535,59 @@ theorem prolateOddOp_inner_re_eq_quadForm (c : ℝ) (N : ℕ)
   dsimp only [xr, xi, vx]
   ring
 
+/-! ### Cycle 67: Odd-Parity Finite-Section Eigenvalue Reality & Strict Positivity -/
+
+/-- **Real & Strictly Positive Spectrum of `prolateOddOp c N`:**
+For every `c : ℝ` (including `c = 0`), `N ≥ 1`, and nonzero eigenvector `x` with
+`prolateOddOp c N x = lam • x`, the eigenvalue `lam` is purely real and strictly positive
+(`lam.im = 0 ∧ 0 < lam.re`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddop-eigenvalue-real-and-pos" (title := "satograssmannian-connesprolateoperator: prolateOddOp_eigenvalue_real_and_pos")]
+theorem prolateOddOp_eigenvalue_real_and_pos (c : ℝ) {N : ℕ}
+    {lam : ℂ} {x : (prolateOddOp c N).dom}
+    (hx : (x : EuclideanSpace ℂ (Fin N)) ≠ 0)
+    (heig : (prolateOddOp c N).op x = lam • (x : EuclideanSpace ℂ (Fin N))) :
+    lam.im = 0 ∧ 0 < lam.re := by
+  have him : lam.im = 0 := (prolateOddOp c N).eigenvalue_im_eq_zero hx heig
+  refine ⟨him, ?_⟩
+  let vx : EuclideanSpace ℂ (Fin N) := x
+  let xr : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).re else 0
+  let xi : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).im else 0
+  have hxrN : xr N = 0 := by simp [xr]
+  have hxiN : xi N = 0 := by simp [xi]
+  have hquad_eq : (⟪(prolateOddOp c N).op x, vx⟫_ℂ).re =
+      prolateOddQuadForm c N xr + prolateOddQuadForm c N xi :=
+    prolateOddOp_inner_re_eq_quadForm c N x
+  have hquad_nn : ∀ y : ℕ → ℝ, y N = 0 → 0 ≤ prolateOddQuadForm c N y := by
+    intro y hyN
+    by_cases hy : ∃ k < N, y k ≠ 0
+    · exact (prolateOddQuadForm_pos c y hyN hy).le
+    · push Not at hy
+      rw [prolateOddQuadForm_eq_kinetic_add_gram c N y hyN]
+      positivity
+  have hsome : ∃ k : Fin N, vx k ≠ 0 := by
+    by_contra hall
+    push Not at hall
+    exact hx (by ext k; exact hall k)
+  obtain ⟨k₀, hk₀⟩ := hsome
+  have hquad_pos : 0 < prolateOddQuadForm c N xr + prolateOddQuadForm c N xi := by
+    by_cases hre : (vx k₀).re ≠ 0
+    · have hp : 0 < prolateOddQuadForm c N xr :=
+        prolateOddQuadForm_pos c xr hxrN ⟨k₀.1, k₀.isLt, by simp [xr, k₀.isLt, hre]⟩
+      linarith [hquad_nn xi hxiN]
+    · push Not at hre
+      have him_ne : (vx k₀).im ≠ 0 := by
+        intro hi; exact hk₀ (Complex.ext hre hi)
+      have hp : 0 < prolateOddQuadForm c N xi :=
+        prolateOddQuadForm_pos c xi hxiN ⟨k₀.1, k₀.isLt, by simp [xi, k₀.isLt, him_ne]⟩
+      linarith [hquad_nn xr hxrN]
+  have hinner_lam : (⟪(prolateOddOp c N).op x, vx⟫_ℂ).re = lam.re * ‖vx‖ ^ 2 := by
+    rw [heig, inner_smul_left, inner_self_eq_norm_sq_to_K]
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, him, neg_zero, zero_mul, sub_zero]
+    have hnorm_re : ((‖vx‖ : ℂ) ^ 2).re = ‖vx‖ ^ 2 := by norm_cast
+    exact congrArg (lam.re * ·) hnorm_re
+  have hnorm_pos : 0 < ‖vx‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
+  nlinarith
+
 end InfiniteDimensionalProlate
 
 end
