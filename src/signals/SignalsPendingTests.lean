@@ -8264,4 +8264,43 @@ example {ι : Type*} {p : Filter ι} [p.NeBot] {F : ι → ℂ → ℂ} {f : ℂ
   Signals.SatoGrassmannian.RHLayer1DeepAnalysis.hurwitz_allRealZeros_of_tendstoLocallyUniformlyOn
     hF_diff hF_real hlim hf_nz
 
+/-! ## Wave 1 & Wave 2 Mathlib v4.36.0 Integration Checks (`RHMathlibWave1`, `RHMathlibWave2`) -/
+
+example (lam : ℝ) {f : Signals.SatoGrassmannian.RHMathlibWave1.RealL2} (hf : f ≠ 0) {μ : ℂ}
+    (heig : Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateOp lam f = μ • f) :
+    μ.im = 0 ∧ 0 ≤ μ.re ∧ μ.re ≤ 1 :=
+  Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateOp_eigenvalue_in_Icc lam hf heig
+
+example {x : ℝ} (hx : 0 < x) :
+    1 + 2 * Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi x⁻¹ =
+      ((Real.sqrt x : ℝ) : ℂ) *
+        (1 + 2 * Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi x) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.riemannPsi_modular_eq hx
+
+example (n : ℕ) :
+    Real.sqrt (2 * Real.pi * n) * ((n : ℝ) / Real.exp 1) ^ n ≤ Real.Gamma (n + 1) :=
+  Signals.SatoGrassmannian.RHMathlibWave1.stirling_gamma_nat_lower n
+
+example :
+    Filter.Tendsto (fun x : ℝ => Chebyshev.psi x / x) Filter.atTop (nhds 1) ∧
+      (Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier ↔
+        _root_.RiemannHypothesis) :=
+  Signals.SatoGrassmannian.RHMathlibWave2.path1_and_pnt_bridge
+
+example
+    (h : Signals.SatoGrassmannian.RHLayer2Frontier.Path2B5SpectralWeylFrontier ∨
+      ∃ P_inf : Signals.SatoGrassmannian.RHGaps.SymmetricOp
+          Signals.SatoGrassmannian.RHMathlibWave1.RealL2,
+        Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf
+          Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.RHMathlibWave2.riemannHypothesis_of_path2_or_realL2_spectral h
+
+example {R : ℝ} (hR : R ≠ 0) :
+    ValueDistribution.logCounting Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi 0 R =
+      Real.circleAverage
+        (fun z => Real.log ‖Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi z‖)
+        0 R - Real.log (1 / 2) :=
+  Signals.SatoGrassmannian.RHMathlibWave2.riemannXi_logCounting_zero_eq_circleAverage hR
+
 end SignalsPendingTests

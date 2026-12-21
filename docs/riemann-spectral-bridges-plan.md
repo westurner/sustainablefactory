@@ -544,14 +544,14 @@ Even with all of **RH-INF-1**–**RH-INF-6** formalized, proving `_root_.Riemann
 
 | Wave | Mathlib v4.36.0 Module | Key Mathlib Symbols | Target RH Stage(s) | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Wave 1** | `Mathlib.Analysis.Fourier.LpSpace` | `MeasureTheory.Lp.fourierTransformₗᵢ` | **RH-INF-5**, **RH-5 (Path 2)** | Planned |
-| **Wave 1** | `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable` | `jacobiTheta`, `jacobiTheta_S_smul` | **RH-INF-4** | Planned |
-| **Wave 1** | `Mathlib.Analysis.Complex.BorelCaratheodory` | `Complex.borelCaratheodory`, `borelCaratheodory_zero` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | Planned |
-| **Wave 1** | `Mathlib.Analysis.Complex.Hadamard` & `PhragmenLindelof` | `norm_le_interp_of_mem_verticalClosedStrip`, `vertical_strip` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | Planned |
-| **Wave 1** | `Mathlib.Analysis.SpecialFunctions.Stirling` | `Stirling.le_factorial_stirling`, `factorial_isEquivalent_stirling` | **RH-INF-1**, **RH-INF-2** | Planned |
-| **Wave 2** | `Mathlib.Analysis.MellinInversion` & `MellinTransform` | `mellin`, `mellin_inversion` | **RH-INF-3**, **RH-5 (Path 1)** | Planned |
-| **Wave 2** | `Mathlib.NumberTheory.LSeries.WeakPNT` | `vonMangoldt.tendsto_sum_modEq_div_atTop` | **RH-INF-3**, **RH-INF-6**, **RH-5 (Path 1)** | Planned |
-| **Wave 2** | `Mathlib.Analysis.Fourier.PoissonSummation` | `Real.tsum_eq_tsum_fourierIntegral` | **RH-INF-3**, **RH-INF-4**, **RH-5 (Path 1)** | Planned |
-| **Wave 2** | `Mathlib.Analysis.SpecialFunctions.Gamma.Digamma` | `Complex.digamma`, `Complex.digamma_add_one` | **RH-INF-2**, **RH-INF-3** | Planned |
-| **Wave 2** | `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` | `ValueDistribution.logCounting` | **RH-INF-1**, **RH-INF-2**, **RH-5 (Path 4)** | Planned |
+| **Wave 1** | `Mathlib.Analysis.Fourier.LpSpace` | `MeasureTheory.Lp.fourierTransformₗᵢ` | **RH-INF-5**, **RH-5 (Path 2)** | **Machine-Verified** (`RHMathlibWave1.lean`) |
+| **Wave 1** | `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable` | `jacobiTheta`, `jacobiTheta_S_smul` | **RH-INF-4** | **Machine-Verified** (`RHMathlibWave1.lean`) |
+| **Wave 1** | `Mathlib.Analysis.Complex.BorelCaratheodory` | `Complex.borelCaratheodory`, `borelCaratheodory_zero` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | **Machine-Verified** (`RHMathlibWave1.lean`) |
+| **Wave 1** | `Mathlib.Analysis.Complex.Hadamard` & `PhragmenLindelof` | `norm_le_interp_of_mem_verticalClosedStrip'`, `vertical_strip` | **RH-INF-1**, **RH-INF-6**, **RH-5 (Path 3)** | **Machine-Verified** (`RHMathlibWave1.lean`) |
+| **Wave 1** | `Mathlib.Analysis.SpecialFunctions.Stirling` | `Stirling.le_factorial_stirling`, `le_log_factorial_stirling` | **RH-INF-1**, **RH-INF-2** | **Machine-Verified** (`RHMathlibWave1.lean`) |
+| **Wave 2** | `Mathlib.Analysis.MellinInversion` & `MellinTransform` | `mellin`, `mellinInv_mellin_eq` | **RH-INF-3**, **RH-5 (Path 1)** | **Machine-Verified** (`RHMathlibWave2.lean`) |
+| **Wave 2** | `Mathlib.NumberTheory.LSeries.WeakPNT` | `tendsto_psi_div_atTop`, `tendsto_theta_div_atTop` | **RH-INF-3**, **RH-INF-6**, **RH-5 (Path 1)** | **Machine-Verified** (`RHMathlibWave2.lean`) |
+| **Wave 2** | `Mathlib.Analysis.Fourier.PoissonSummation` | `SchwartzMap.tsum_eq_tsum_fourier` | **RH-INF-3**, **RH-INF-4**, **RH-5 (Path 1)** | **Machine-Verified** (`RHMathlibWave2.lean`) |
+| **Wave 2** | `Mathlib.Analysis.SpecialFunctions.Gamma.Digamma` | `Complex.digamma`, `Complex.digamma_one_half` | **RH-INF-2**, **RH-INF-3** | **Machine-Verified** (`RHMathlibWave2.lean`) |
+| **Wave 2** | `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` | `ValueDistribution.logCounting` | **RH-INF-1**, **RH-INF-2**, **RH-5 (Path 4)** | **Machine-Verified** (`RHMathlibWave2.lean`) |
 
