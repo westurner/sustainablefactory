@@ -2940,6 +2940,116 @@ theorem prolateOddInfOp_sub_norm_le (c₁ c₂ : ℝ) (x : prolateOddKineticDom)
   rw [zero_mul, zero_add, hd_sq] at hpot
   exact hpot
 
+/-! ### Cycle 19: Full Parity-Decomposed Connes Prolate Operator on `ℓ² ⊕₂ ℓ²` -/
+
+/-- Full parity-decomposed Hilbert space `ℓ²(ℕ, ℂ) ⊕₂ ℓ²(ℕ, ℂ)` realized as
+`lp (fun _ : Bool => ProlateL2) 2` (`false` = even sector, `true` = odd sector). -/
+abbrev ProlateFullL2 := lp (fun _ : Bool => ProlateL2) 2
+
+/-- Pair constructor into `ProlateFullL2`. -/
+noncomputable def prolateFullPair (xe xo : ProlateL2) : ProlateFullL2 :=
+  ⟨fun b => bif b then xo else xe, Memℓp.all _⟩
+
+@[simp] lemma prolateFullPair_false (xe xo : ProlateL2) : prolateFullPair xe xo false = xe := rfl
+@[simp] lemma prolateFullPair_true (xe xo : ProlateL2) : prolateFullPair xe xo true = xo := rfl
+
+lemma prolateFullL2_inner (p q : ProlateFullL2) :
+    ⟪p, q⟫_ℂ = ⟪p false, q false⟫_ℂ + ⟪p true, q true⟫_ℂ := by
+  rw [lp.inner_eq_tsum, tsum_fintype, Fintype.sum_bool, add_comm]
+
+lemma prolateFullL2_norm_sq (p : ProlateFullL2) :
+    ‖p‖ ^ 2 = ‖p false‖ ^ 2 + ‖p true‖ ^ 2 := by
+  have h := lp.norm_rpow_eq_tsum (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal) p
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two] at h
+  rw [h, tsum_fintype, Fintype.sum_bool, add_comm]
+
+/-- Domain of the full parity-decomposed kinetic operator `D_kin^even ⊕ D_kin^odd`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefullkineticdom" (title := "satograssmannian-connesprolateoperator: prolateFullKineticDom")]
+def prolateFullKineticDom : Submodule ℂ ProlateFullL2 where
+  carrier := { p : ProlateFullL2 |
+    p false ∈ prolateInfKineticDom ∧ p true ∈ prolateOddKineticDom }
+  zero_mem' := ⟨prolateInfKineticDom.zero_mem, prolateOddKineticDom.zero_mem⟩
+  add_mem' := fun hp hq =>
+    ⟨prolateInfKineticDom.add_mem hp.1 hq.1, prolateOddKineticDom.add_mem hp.2 hq.2⟩
+  smul_mem' := fun r _ hp =>
+    ⟨prolateInfKineticDom.smul_mem r hp.1, prolateOddKineticDom.smul_mem r hp.2⟩
+
+/-- Full parity-decomposed diagonal Legendre Laplacian `D_kin^even ⊕ D_kin^odd`
+on `ProlateFullL2`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefullkineticop" (title := "satograssmannian-connesprolateoperator: prolateFullKineticOp")]
+noncomputable def prolateFullKineticOp : SymmetricOp ProlateFullL2 where
+  dom := prolateFullKineticDom
+  op :=
+    { toFun := fun p =>
+        prolateFullPair (prolateInfKineticOp.op ⟨p.1 false, p.2.1⟩)
+          (prolateOddKineticOp.op ⟨p.1 true, p.2.2⟩)
+      map_add' := fun p q => by
+        apply lp.ext; funext b; cases b
+        · exact prolateInfKineticOp.op.map_add ⟨p.1 false, p.2.1⟩ ⟨q.1 false, q.2.1⟩
+        · exact prolateOddKineticOp.op.map_add ⟨p.1 true, p.2.2⟩ ⟨q.1 true, q.2.2⟩
+      map_smul' := fun r p => by
+        apply lp.ext; funext b; cases b
+        · exact prolateInfKineticOp.op.map_smul r ⟨p.1 false, p.2.1⟩
+        · exact prolateOddKineticOp.op.map_smul r ⟨p.1 true, p.2.2⟩ }
+  symm := fun p q => by
+    rw [prolateFullL2_inner, prolateFullL2_inner]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, prolateFullPair_false, prolateFullPair_true]
+    rw [prolateInfKineticOp.symm ⟨p.1 false, p.2.1⟩ ⟨q.1 false, q.2.1⟩,
+      prolateOddKineticOp.symm ⟨p.1 true, p.2.2⟩ ⟨q.1 true, q.2.2⟩]
+
+/-- **Self-Adjointness of the Full Parity-Decomposed Kinetic Operator `D_kin^even ⊕ D_kin^odd`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullkineticop-isselfadjoint" (title := "satograssmannian-connesprolateoperator: prolateFullKineticOp_isSelfAdjoint")]
+theorem prolateFullKineticOp_isSelfAdjoint :
+    prolateFullKineticOp.IsSelfAdjoint := by
+  intro μ hμ y
+  obtain ⟨xe, hxe⟩ := prolateInfKineticOp_isSelfAdjoint μ hμ (y false)
+  obtain ⟨xo, hxo⟩ := prolateOddKineticOp_isSelfAdjoint μ hμ (y true)
+  refine ⟨⟨prolateFullPair xe.1 xo.1, ⟨xe.2, xo.2⟩⟩, ?_⟩
+  apply lp.ext; funext b; cases b
+  · exact hxe
+  · exact hxo
+
+/-- Full parity-decomposed bounded symmetric potential `V_c^even ⊕ V_c^odd`
+on `ProlateFullL2`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefullpotentiallin" (title := "satograssmannian-connesprolateoperator: prolateFullPotentialLin")]
+noncomputable def prolateFullPotentialLin (c : ℝ) :
+    prolateFullKineticOp.dom →ₗ[ℂ] ProlateFullL2 where
+  toFun p :=
+    prolateFullPair (prolateInfPotentialLin c ⟨p.1 false, p.2.1⟩)
+      (prolateOddInfPotentialLin c ⟨p.1 true, p.2.2⟩)
+  map_add' p q := by
+    apply lp.ext; funext b; cases b
+    · exact (prolateInfPotentialLin c).map_add ⟨p.1 false, p.2.1⟩ ⟨q.1 false, q.2.1⟩
+    · exact (prolateOddInfPotentialLin c).map_add ⟨p.1 true, p.2.2⟩ ⟨q.1 true, q.2.2⟩
+  map_smul' r p := by
+    apply lp.ext; funext b; cases b
+    · exact (prolateInfPotentialLin c).map_smul r ⟨p.1 false, p.2.1⟩
+    · exact (prolateOddInfPotentialLin c).map_smul r ⟨p.1 true, p.2.2⟩
+
+/-- **Symmetry of `V_c^even ⊕ V_c^odd` on `ProlateFullL2`.** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpotential-symm" (title := "satograssmannian-connesprolateoperator: prolateFullPotential_symm")]
+theorem prolateFullPotential_symm (c : ℝ) (p q : prolateFullKineticOp.dom) :
+    ⟪prolateFullPotentialLin c p, (q : ProlateFullL2)⟫_ℂ =
+      ⟪(p : ProlateFullL2), prolateFullPotentialLin c q⟫_ℂ := by
+  rw [prolateFullL2_inner, prolateFullL2_inner]
+  simp only [prolateFullPotentialLin, LinearMap.coe_mk, AddHom.coe_mk,
+    prolateFullPair_false, prolateFullPair_true]
+  rw [prolateInfPotential_symm c ⟨p.1 false, p.2.1⟩ ⟨q.1 false, q.2.1⟩,
+    prolateOddInfPotential_symm c ⟨p.1 true, p.2.2⟩ ⟨q.1 true, q.2.2⟩]
+
+/-- **Full Parity-Decomposed Connes Prolate Operator `P_c = P_c^even ⊕ P_c^odd`
+on `ℓ²(ℕ, ℂ) ⊕₂ ℓ²(ℕ, ℂ)` (Cycle 19).** -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefullop" (title := "satograssmannian-connesprolateoperator: prolateFullOp")]
+noncomputable def prolateFullOp (c : ℝ) : SymmetricOp ProlateFullL2 :=
+  prolateFullKineticOp.addCoupling (prolateFullPotentialLin c) (prolateFullPotential_symm c)
+
+/-- Every eigenvalue of `prolateFullOp c` on `ℓ² ⊕₂ ℓ²` is purely real. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-eigenvalue-im-eq-zero" (title := "satograssmannian-connesprolateoperator: prolateFullOp_eigenvalue_im_eq_zero")]
+theorem prolateFullOp_eigenvalue_im_eq_zero (c : ℝ) {lam : ℂ} {p : (prolateFullOp c).dom}
+    (hp : (p : ProlateFullL2) ≠ 0) (heig : (prolateFullOp c).op p = lam • (p : ProlateFullL2)) :
+    lam.im = 0 :=
+  (prolateFullOp c).eigenvalue_im_eq_zero hp heig
+
 end InfiniteDimensionalProlate
 
 end
