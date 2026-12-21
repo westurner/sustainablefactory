@@ -2031,6 +2031,65 @@ theorem prolateInfOp_eq_of_trunc_eq (c : ℝ) (f : prolateInfKineticDom → Prol
     htend.congr fun N => hagree N
   exact tendsto_nhds_unique htend' hP_tend
 
+/-! ### Cycle 5: Resolvent Norm Bound & Continuity in `c²` -/
+
+/-- **Infinite-Dimensional Resolvent Lower Bound:**
+For every cutoff `c ∈ ℝ`, every `μ ≠ 0`, and every `x ∈ dom(prolateInfOp c)`,
+`‖x‖ ≤ ‖(P_c + i μ I) x‖ / |μ|`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-resolvent-norm-le" (title := "satograssmannian-connesprolateoperator: prolateInfOp_resolvent_norm_le")]
+theorem prolateInfOp_resolvent_norm_le (c : ℝ) {μ : ℝ} (hμ : μ ≠ 0)
+    (x : (prolateInfOp c).dom) :
+    ‖(x : ProlateL2)‖ ≤
+      ‖(prolateInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2)‖ / |μ| := by
+  have hpyth := (prolateInfOp c).norm_sq_add_smul_I μ x
+  have hμ_pos : 0 < |μ| := abs_pos.mpr hμ
+  rw [le_div_iff₀ hμ_pos]
+  have hsq : (‖(x : ProlateL2)‖ * |μ|) ^ 2 ≤
+      ‖(prolateInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2)‖ ^ 2 := by
+    rw [mul_pow, sq_abs, hpyth]
+    nlinarith [sq_nonneg ‖(prolateInfOp c).op x‖]
+  nlinarith [mul_nonneg (norm_nonneg (x : ProlateL2)) (abs_nonneg μ),
+    norm_nonneg ((prolateInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2))]
+
+/-- **Cutoff-Parameter Continuity of `prolateInfOp c`:**
+For any two cutoffs `c₁, c₂ ∈ ℝ` and any `x ∈ prolateInfKineticDom`,
+`‖P_{c₁} x - P_{c₂} x‖ ≤ 2 |c₁² - c₂²| ‖x‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-sub-norm-le" (title := "satograssmannian-connesprolateoperator: prolateInfOp_sub_norm_le")]
+theorem prolateInfOp_sub_norm_le (c₁ c₂ : ℝ) (x : prolateInfKineticDom) :
+    ‖(prolateInfOp c₁).op x - (prolateInfOp c₂).op x‖ ≤
+      2 * |c₁ ^ 2 - c₂ ^ 2| * ‖(x : ProlateL2)‖ := by
+  let d : ℝ := Real.sqrt |c₁ ^ 2 - c₂ ^ 2|
+  have hd_sq : d ^ 2 = |c₁ ^ 2 - c₂ ^ 2| := Real.sq_sqrt (abs_nonneg _)
+  have hrel : (prolateInfOp c₁).op x - (prolateInfOp c₂).op x =
+      (if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1) • prolateInfPotentialLin d x := by
+    ext k
+    change (((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+          prolateInfPotentialCoord c₁ (fun j => (x : ProlateL2) j) k) -
+        (((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+          prolateInfPotentialCoord c₂ (fun j => (x : ProlateL2) j) k) =
+      (if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1) *
+        prolateInfPotentialCoord d (fun j => (x : ProlateL2) j) k
+    unfold prolateInfPotentialCoord
+    by_cases hle : c₂ ^ 2 ≤ c₁ ^ 2
+    · have habs : d ^ 2 = c₁ ^ 2 - c₂ ^ 2 := by rw [hd_sq, abs_of_nonneg (by linarith)]
+      have habsC : ((d ^ 2 : ℝ) : ℂ) = ((c₁ ^ 2 : ℝ) : ℂ) - ((c₂ ^ 2 : ℝ) : ℂ) := by
+        exact_mod_cast habs
+      simp only [hle, ↓reduceIte, one_mul, habsC]
+      split_ifs <;> ring
+    · have habs : d ^ 2 = -(c₁ ^ 2 - c₂ ^ 2) := by
+        rw [hd_sq, abs_of_neg (by linarith)]
+      have habsC : ((d ^ 2 : ℝ) : ℂ) = -(((c₁ ^ 2 : ℝ) : ℂ) - ((c₂ ^ 2 : ℝ) : ℂ)) := by
+        exact_mod_cast habs
+      simp only [hle, ↓reduceIte, neg_mul, one_mul, habsC]
+      split_ifs <;> ring
+  rw [hrel, norm_smul]
+  have hunit : ‖if c₂ ^ 2 ≤ c₁ ^ 2 then (1 : ℂ) else -1‖ = 1 := by
+    split_ifs <;> simp
+  rw [hunit, one_mul]
+  have hpot := prolateInfPotential_norm_le d x
+  rw [zero_mul, zero_add, hd_sq] at hpot
+  exact hpot
+
 end InfiniteDimensionalProlate
 
 end
