@@ -299,4 +299,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **40** | `ConnesProlateOperator.lean` | Exact parity decoupling of eigenpairs & Weyl residuals: `prolateFullOp_eigenpair_iff`, `prolateFullOp_pair_residual_norm_sq` |
 | **41** | `ConnesProlateOperator.lean` | Uniform even-mode basis bound & two-sector Weyl lift: `prolateInfOp_basis_residual_norm_le_sqrt2`, `weyl_im_eq_zero_of_both_sectors` |
 | **42** | `ConnesProlateOperator.lean` | Odd-parity finite-to-infinite boundary leakage: `prolateEmbed_mem_odd_dom`, `prolateOddInfOp_embed_tail`, `prolateOddInfOp_embed_tail_norm` |
+| **43** | `AdelicRenormalization.lean` | Finite-cutoff `det₁` nonvanishing & direct modulus ratios: `finset_det1_ne_zero_of_re_pos`, `norm_finset_det2_eq_norm_det1_mul_exp`, `norm_finset_det3_eq_norm_det1_mul_exp` |
 

@@ -396,4 +396,33 @@ theorem finset_det1_eq_det3_mul_counterterm (S : Finset ℕ) (s : ℂ) :
         Complex.exp (-∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) := by
   rw [finset_det1_eq_euler_prod, finset_euler_prod_eq_det3_mul_counterterm]
 
+/-! ### Cycle 43: Finite-Cutoff `det₁` Nonvanishing & Direct Modulus Ratios -/
+
+/-- Nonvanishing of every finite-cutoff `det₁` product for `Re(s) > 0`
+(assuming all `p ∈ S` satisfy `2 ≤ p`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-ne-zero-of-re-pos" (title := "satograssmannian-adelicrenormalization: finset_det1_ne_zero_of_re_pos")]
+theorem finset_det1_ne_zero_of_re_pos (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) ≠ 0 := by
+  rw [finset_det1_eq_euler_prod]
+  exact finset_euler_prod_ne_zero_of_re_pos S hS hs
+
+/-- Exact modulus ratio between finite `det₂` and `det₁` products:
+`‖∏_{p ∈ S} E₂(-p^{-s})‖ = ‖∏_{p ∈ S} E₁(-p^{-s})‖ · exp(Re(∑_{p ∈ S} p^{-s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det2-eq-norm-det1-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_finset_det2_eq_norm_det1_mul_exp")]
+theorem norm_finset_det2_eq_norm_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ =
+      ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ *
+        Real.exp ((∑ p ∈ S, (p : ℂ) ^ (-s)).re) := by
+  rw [finset_det2_eq_det1_mul_exp, norm_mul, Complex.norm_exp]
+
+/-- Direct modulus ratio between finite `det₃` and `det₁` products:
+`‖∏_{p ∈ S} E₃(-p^{-s})‖ = ‖∏_{p ∈ S} E₁(-p^{-s})‖ · exp(Re(∑_{p ∈ S} (p^{-s} + ½ p^{-2s})))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det3-eq-norm-det1-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_finset_det3_eq_norm_det1_mul_exp")]
+theorem norm_finset_det3_eq_norm_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ =
+      ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ *
+        Real.exp ((∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re) := by
+  rw [finset_det3_eq_det1_mul_exp, norm_mul, Complex.norm_exp]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
