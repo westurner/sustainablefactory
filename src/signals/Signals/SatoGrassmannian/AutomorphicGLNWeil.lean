@@ -853,4 +853,45 @@ theorem gln_li_sum_one_nonneg_of_strip (S : Finset ℂ) (m : ℂ → ℝ)
   Finset.sum_nonneg fun ρ hρ =>
     mul_nonneg (hm ρ hρ) (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
 
+/-! ### Cycle 85: General-`n` Conjugate Real-Part Invariance & Critical-Line Quartet Nonnegativity -/
+
+/-- General-`n` conjugate invariance of the Lagarias–Li summand real part. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-conj-re-eq" (title := "satograssmannian-automorphicglnweil: gln_li_summand_conj_re_eq")]
+theorem gln_li_summand_conj_re_eq (ρ : ℂ) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+  rw [gln_li_summand_conj ρ n, Complex.conj_re]
+
+/-- For every `n : ℕ` and critical-line point `ρ` (`Re(ρ) = 1/2`), the real part of the
+`n`-th Lagarias–Li quartet sum `{ρ, conj(ρ), 1 - ρ, 1 - conj(ρ)}` lies in `[0, 8]`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-bounds-crit" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_bounds_of_critical_line")]
+theorem gln_quadruple_li_summand_bounds_of_critical_line {ρ : ℂ} (hre : ρ.re = 1 / 2) (n : ℕ) :
+    0 ≤ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ n).re ∧
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ n).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ n).re ≤ 8 := by
+  rw [gln_quadruple_li_summand_eq_two_mul_pair]
+  have h1_re : (1 - ρ).re = 1 / 2 := by simp [hre]; norm_num
+  have hbound : ∀ z : ℂ, z.re = 1 / 2 →
+      0 ≤ ((1 : ℂ) - (glnCayleyTransform z) ^ n).re ∧
+      ((1 : ℂ) - (glnCayleyTransform z) ^ n).re ≤ 2 := by
+    intro z hz
+    have hnorm : ‖glnCayleyTransform z‖ = 1 :=
+      (gln_cayley_norm_eq_one_iff_re_eq_half (by intro h; rw [h] at hz; norm_num at hz)).mpr hz
+    have habs : |((glnCayleyTransform z) ^ n).re| ≤ 1 := by
+      calc |((glnCayleyTransform z) ^ n).re|
+          ≤ ‖(glnCayleyTransform z) ^ n‖ := Complex.abs_re_le_norm _
+        _ = ‖glnCayleyTransform z‖ ^ n := norm_pow _ _
+        _ = 1 := by rw [hnorm]; simp
+    have ⟨hlo, hhi⟩ := abs_le.mp habs
+    rw [Complex.sub_re, Complex.one_re]
+    exact ⟨by linarith, by linarith⟩
+  have ⟨a0, a2⟩ := hbound ρ hre
+  have ⟨b0, b2⟩ := hbound (1 - ρ) h1_re
+  exact ⟨by linarith, by linarith⟩
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
