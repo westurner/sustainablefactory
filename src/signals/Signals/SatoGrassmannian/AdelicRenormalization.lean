@@ -159,4 +159,48 @@ theorem det3_critical_line_global_and_finite_bridge (t : ℝ) :
   congr 1
   exact Finset.prod_congr rfl fun p _ => weierstrassE3_eq_weierstrassFactor_three _
 
+/-! ### Cycle 9: Exact Order-2 vs. Order-3 Weierstrass–Carleman Bridge -/
+
+/-- Order-2 Weierstrass–Carleman primary factor `E₂(z) = (1 + z) exp(-z)`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-weierstrasse2" (title := "satograssmannian-adelicrenormalization: weierstrassE2")]
+noncomputable def weierstrassE2 (z : ℂ) : ℂ :=
+  ((1 : ℂ) + z) * Complex.exp (-z)
+
+/-- Exact identity `weierstrassE2 z = CarlemanWeierstrass.weierstrassFactor 2 z`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse2-eq-weierstrassfactor-two" (title := "satograssmannian-adelicrenormalization: weierstrassE2_eq_weierstrassFactor_two")]
+theorem weierstrassE2_eq_weierstrassFactor_two (z : ℂ) :
+    weierstrassE2 z = Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor 2 z := by
+  unfold weierstrassE2
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassPoly
+  have hIco : Finset.Ico 1 2 = {1} := by decide
+  rw [hIco, Complex.exp_eq_exp_ℂ]
+  simp only [Finset.sum_singleton, smul_eq_mul]
+  congr 2
+  ring
+
+/-- Single-factor step relation `E₃(z) = E₂(z) · exp(½ z²)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse3-eq-weierstrasse2-mul-exp" (title := "satograssmannian-adelicrenormalization: weierstrassE3_eq_weierstrassE2_mul_exp")]
+theorem weierstrassE3_eq_weierstrassE2_mul_exp (z : ℂ) :
+    weierstrassE3 z = weierstrassE2 z * Complex.exp ((1 / 2 : ℂ) * z ^ 2) := by
+  unfold weierstrassE3 weierstrassE2
+  rw [mul_assoc, ← Complex.exp_add]
+
+/-- Finite-cutoff product relation connecting `det₃` and `det₂`:
+`∏_{p ∈ S} E₃(-p^{-s}) = (∏_{p ∈ S} E₂(-p^{-s})) · exp(½ ∑_{p ∈ S} p^{-2s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-eq-det2-mul-exp-sq" (title := "satograssmannian-adelicrenormalization: finset_det3_eq_det2_mul_exp_sq")]
+theorem finset_det3_eq_det2_mul_exp_sq (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2) := by
+  have hterm : ∀ p ∈ S,
+      weierstrassE3 (-((p : ℂ) ^ (-s))) =
+        weierstrassE2 (-((p : ℂ) ^ (-s))) *
+          Complex.exp ((1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2) := by
+    intro p _
+    have h := weierstrassE3_eq_weierstrassE2_mul_exp (-((p : ℂ) ^ (-s)))
+    have hsq : (-((p : ℂ) ^ (-s))) ^ 2 = ((p : ℂ) ^ (-s)) ^ 2 := by ring
+    rwa [hsq] at h
+  rw [Finset.prod_congr rfl hterm, Finset.prod_mul_distrib, ← Complex.exp_sum]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
