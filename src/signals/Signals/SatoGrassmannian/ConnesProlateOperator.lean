@@ -2742,6 +2742,81 @@ theorem prolateOddInfOp_spectral_bridge (c : ℝ) {Ξ : ℂ → ℂ} {Flow : ℝ
     (prolateOddInfPotential_norm_le c) hSpec hInit hForward hRT hBdd
   exact ⟨fun _ hμ => prolateOddInfOp_katoRellich_bijective c hμ, h.2⟩
 
+/-! ### Cycle 17: Odd-Parity Basis Action, `e₀` Residual & Weyl-Sequence Theorem -/
+
+/-- Every standard basis vector `e_m` lies in `prolateOddKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatebasis-mem-odd-dom" (title := "satograssmannian-connesprolateoperator: prolateBasis_mem_odd_dom")]
+theorem prolateBasis_mem_odd_dom (m : ℕ) : prolateBasis m ∈ prolateOddKineticDom := by
+  refine summable_of_ne_finset_zero (s := {m}) fun k hk => ?_
+  have hne : k ≠ m := by simpa using hk
+  simp [prolateBasis, lp.single_apply, hne]
+
+/-- **Exact Odd-Parity Tridiagonal Action on `e₀`:**
+`P_c^odd e₀ = (2 + (3 / 5) c²) e₀ + prolateOddOffDiag c 0 e₁`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-zero-apply" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_zero_apply")]
+theorem prolateOddInfOp_basis_zero_apply (c : ℝ) (k : ℕ) :
+    ((prolateOddInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_odd_dom 0⟩) k =
+      if k = 0 then ((2 + (3 / 5 : ℝ) * c ^ 2 : ℝ) : ℂ)
+      else if k = 1 then ((prolateOddOffDiag c 0 : ℝ) : ℂ)
+      else 0 := by
+  change ((prolateOddKinWeight k : ℝ) : ℂ) * (prolateBasis 0) k +
+      prolateOddInfPotentialCoord c (fun j => (prolateBasis 0) j) k = _
+  unfold prolateOddKinWeight prolateOddInfPotentialCoord prolateBasis prolateOddOffDiag legendreU2Diag
+  cases k with
+  | zero =>
+      simp [lp.single_apply]
+      norm_num
+      ring
+  | succ j =>
+      cases j with
+      | zero =>
+          simp [lp.single_apply]
+      | succ r =>
+          simp [lp.single_apply]
+
+/-- **Exact Odd-Parity Weyl Residual Norm of `e₀`:**
+`‖P_c^odd e₀ - (2 + (3 / 5) c²) e₀‖ = prolateOddOffDiag c 0` identically on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-zero-residual-norm" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_zero_residual_norm")]
+theorem prolateOddInfOp_basis_zero_residual_norm (c : ℝ) :
+    ‖(prolateOddInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_odd_dom 0⟩ -
+        ((2 + (3 / 5 : ℝ) * c ^ 2 : ℝ) : ℂ) • prolateBasis 0‖ =
+      prolateOddOffDiag c 0 := by
+  have heq : (prolateOddInfOp c).op ⟨prolateBasis 0, prolateBasis_mem_odd_dom 0⟩ -
+        ((2 + (3 / 5 : ℝ) * c ^ 2 : ℝ) : ℂ) • prolateBasis 0 =
+      lp.single 2 1 ((prolateOddOffDiag c 0 : ℝ) : ℂ) := by
+    ext k
+    simp only [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+      prolateOddInfOp_basis_zero_apply]
+    unfold prolateBasis
+    cases k with
+    | zero =>
+        simp [lp.single_apply]
+    | succ j =>
+        cases j with
+        | zero =>
+            simp [lp.single_apply]
+        | succ r =>
+            simp [lp.single_apply]
+  rw [heq, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), Complex.norm_real]
+  have hnn : 0 ≤ prolateOddOffDiag c 0 := by
+    unfold prolateOddOffDiag legendreU2Off
+    positivity
+  exact Real.norm_of_nonneg hnn
+
+/-- **`P_inf`-Free Odd-Parity Weyl-Sequence Route to `AllRealZeros Ξ`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-allrealzeros-of-prolateoddinf-weyl-sequence" (title := "satograssmannian-connesprolateoperator: weyl_allRealZeros_of_prolateOddInf_weyl_sequence")]
+theorem weyl_allRealZeros_of_prolateOddInf_weyl_sequence (Ξ : ℂ → ℂ)
+    (hWeyl : ∀ z : ℂ, Ξ z = 0 →
+      ∃ (c : ℕ → ℝ) (x : ∀ n : ℕ, (prolateOddInfOp (c n)).dom),
+        (∀ n : ℕ, ‖((x n : (prolateOddInfOp (c n)).dom) : ProlateL2)‖ = 1) ∧
+        Filter.Tendsto (fun n : ℕ =>
+          ‖(prolateOddInfOp (c n)).op (x n) - z • ((x n : (prolateOddInfOp (c n)).dom) : ProlateL2)‖)
+          Filter.atTop (nhds 0)) :
+    AllRealZeros Ξ := by
+  intro z hz
+  obtain ⟨c, x, hunit, hres⟩ := hWeyl z hz
+  exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateOddInfOp (c n)) z x hunit hres
+
 end InfiniteDimensionalProlate
 
 end
