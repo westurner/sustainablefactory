@@ -1,0 +1,19 @@
+[package]
+name = "mlgru-cubecl-bench"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "CubeCL (CPU, Vulkan, CUDA) and WebGPU (wgpu) benchmarks for QCI-NCM-MLGRU 2-bit packed ternary MatVec"
+
+[features]
+default = ["wgpu-vulkan"]
+wgpu-vulkan = ["cubecl/wgpu", "cubecl/vulkan", "cubecl/wgpu-spirv"]
+cpu = ["cubecl/cpu"]
+cuda = ["cubecl/cuda"]
+
+[dependencies]
+cubecl = { version = "0.11.4", default-features = false, features = ["std"] }
+cubecl-runtime = "0.11.4"
+wgpu = "24"
+pollster = "0.4"
+bytemuck = { version = "1.21", features = ["derive"] }

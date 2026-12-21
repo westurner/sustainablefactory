@@ -249,6 +249,18 @@ Unrolling `ternary_accumulate_avx2_unrolled` across two 256-bit `vaddpd` accumul
 | $256$ | $4{,}769.5\text{ }\mu\text{s}$ | **$704.5\text{ }\mu\text{s}$** | **$6.77\times$** | $13{,}259.8\text{ }\mu\text{s}$ | **$3{,}596.7\text{ }\mu\text{s}$** | **$3.69\times$** | $4096\text{ B} / 32768\text{ B}$ ($8\times$) | $32.73\text{ }\mu\text{s}$ vs. $4{,}705.7\text{ }\mu\text{s}$ (**$143.77\times$**) |
 | $1024$ | $16{,}515.7\text{ }\mu\text{s}$ | **$3{,}438.6\text{ }\mu\text{s}$** | **$4.80\times$** | $52{,}671.5\text{ }\mu\text{s}$ | **$15{,}237.8\text{ }\mu\text{s}$** | **$3.46\times$** | $16384\text{ B} / 131072\text{ B}$ ($8\times$) | $126.09\text{ }\mu\text{s}$ vs. $16{,}758.3\text{ }\mu\text{s}$ (**$132.91\times$**) |
 
+### 9.2 `CubeCL` (`Vulkan` / `CUDA` / `CPU`) & WebGPU (`wgpu` `WGSL`) GPU Benchmarks (`RTX 4060`)
+
+We implement the same 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`), benchmarked on `NVIDIA GeForce RTX 4060 Laptop GPU` (`3584 x 1024` `Qwen3.5-0.8B` FFN projection dimensions, `150` iterations) alongside our `13th Gen Intel Core i9-13900H` CPU kernels:
+
+| Backend / Runtime | Device | Kernel / Precision | Latency (`3584x1024`) | `Qwen3.5-0.8B` Throughput | Max Abs Err | Status |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** (all 150 proj.) | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL` Compute)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$57.99\text{ }\mu\text{s}$** | **$114.96\text{ tok/s}$** (proj.) | **$0.00$** | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$39.97\text{ }\mu\text{s}$** | **$166.79\text{ tok/s}$** (proj.) | **$0.00$** | **Measured Live** |
+| **`CubeCL` CPU (`CpuRuntime`) / CUDA (`CudaRuntime`)** | `i9-13900H` / `RTX 4060` | `--features cpu` / `--features cuda` | — | — | — | Requires LLVM/`libnvrtc` headers in container |
+
 ---
 
 ## 10. Reproducible Validation Commands
@@ -277,6 +289,10 @@ cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --release --
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --release --lib mlgru_host::tests
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml \
   --lib quantum_causal_inference::tests::mlgru_qci_ncm
+
+# Run CubeCL (GPU Vulkan SPIR-V) and WebGPU/wgpu (WGSL) benchmarks & tests on RTX 4060
+cargo test --manifest-path src/signals/mlgru_cubecl_bench/Cargo.toml --release
+cargo run --manifest-path src/signals/mlgru_cubecl_bench/Cargo.toml --release
 
 # Build and install the release PyO3 extension module into the active Python venv
 cd src/signals/numerical_adapter && \
