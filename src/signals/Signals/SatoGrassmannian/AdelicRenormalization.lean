@@ -92,4 +92,31 @@ theorem finset_euler_prod_union_disjoint_det3_defect
   rw [finset_euler_prod_eq_det3_mul_counterterm, Finset.prod_union hDisj,
     Finset.sum_union hDisj, neg_add, Complex.exp_add]
 
+/-- **RH-OPEN-3 Finite-Cutoff Critical-Line Nonvanishing:** For any finite set of integers
+`p ≥ 2` and any `s : ℂ` with `Re(s) > 0`, every prime factor satisfies `‖-p^{-s}‖ < 1`, so
+the truncated `det₃` Euler product never vanishes. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-ne-zero-of-re-pos" (title := "satograssmannian-adelicrenormalization: finset_det3_ne_zero_of_re_pos")]
+theorem finset_det3_ne_zero_of_re_pos
+    (S : Finset ℕ) (hGe2 : ∀ p ∈ S, 2 ≤ p) {s : ℂ} (hs : 0 < s.re) :
+    (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) ≠ 0 := by
+  refine Finset.prod_ne_zero_iff.mpr fun p hp => ?_
+  apply weierstrassE3_ne_zero_of_norm_lt_one
+  rw [norm_neg]
+  have hp_pos : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (by have := hGe2 p hp; omega : 0 < p)
+  have hp_gt1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by have := hGe2 p hp; omega : 1 < p)
+  have hcast : ((p : ℂ) ^ (-s)) = (((p : ℝ) : ℂ) ^ (-s)) := by simp
+  rw [hcast, Complex.norm_cpow_eq_rpow_re_of_pos hp_pos, Complex.neg_re]
+  exact Real.rpow_lt_one_of_one_lt_of_neg hp_gt1 (by linarith)
+
+/-- **RH-OPEN-3 Finite-Cutoff Euler Product Nonvanishing:** Combining
+`finset_euler_prod_eq_det3_mul_counterterm` with `finset_det3_ne_zero_of_re_pos`, no finite
+prime cutoff can vanish for `Re(s) > 0` (in particular on the critical line `Re(s) = 1/2`),
+proving formally that zeros of `ζ(1/2 + it)` can only emerge in the global `X → ∞` limit. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-euler-prod-ne-zero-of-re-pos" (title := "satograssmannian-adelicrenormalization: finset_euler_prod_ne_zero_of_re_pos")]
+theorem finset_euler_prod_ne_zero_of_re_pos
+    (S : Finset ℕ) (hGe2 : ∀ p ∈ S, 2 ≤ p) {s : ℂ} (hs : 0 < s.re) :
+    (∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))) ≠ 0 := by
+  rw [finset_euler_prod_eq_det3_mul_counterterm]
+  exact mul_ne_zero (finset_det3_ne_zero_of_re_pos S hGe2 hs) (Complex.exp_ne_zero _)
+
 end Signals.SatoGrassmannian.AdelicRenormalization

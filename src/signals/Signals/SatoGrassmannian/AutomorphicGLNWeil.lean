@@ -112,4 +112,50 @@ theorem gln_functional_eq_partner_offline_cayley_gt_one {ρ : ℂ}
     linarith
   exact gln_offline_cayley_norm_gt_one hne' hre'
 
+/-- **Conjugate-Pair Reality of Generalized Li Summands (`RH-OPEN-2`):**
+For any `ρ : ℂ` and `n : ℕ`, the sum of the Li summands at `ρ` and `conj ρ` is purely real
+and equals `2 * Re(1 - (1 - 1/ρ)ⁿ)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-conjugate-pair-li-summand-eq" (title := "satograssmannian-automorphicglnweil: gln_conjugate_pair_li_summand_eq")]
+theorem gln_conjugate_pair_li_summand_eq (ρ : ℂ) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n) =
+      ((2 * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re : ℝ) : ℂ) := by
+  have hconj : glnCayleyTransform (starRingEnd ℂ ρ) = starRingEnd ℂ (glnCayleyTransform ρ) := by
+    unfold glnCayleyTransform
+    simp
+  rw [hconj, ← map_pow]
+  have hpair :
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+        ((1 : ℂ) - starRingEnd ℂ ((glnCayleyTransform ρ) ^ n)) =
+        ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+          starRingEnd ℂ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) := by
+    simp
+  rw [hpair, Complex.add_conj]
+
+/-- **Weighted Finite `GL_N` Generalized Li Sum Positivity (`RH-OPEN-2`):**
+Under `AutomorphicGLNWitness N`, any finitely supported nonnegatively weighted sum
+of Lagarias Li summands over nontrivial zeros of `L(s, π)` is nonnegative for all `n`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-nonneg-of-witness" (title := "satograssmannian-automorphicglnweil: gln_li_sum_nonneg_of_witness")]
+theorem gln_li_sum_nonneg_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ)
+    (hZ : ∀ ρ ∈ S, NonTrivialLZero ρ) (n : ℕ) :
+    0 ≤ ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re :=
+  Finset.sum_nonneg fun ρ hρ =>
+    mul_nonneg (hm ρ hρ) (gln_li_summand_re_nonneg_of_witness W (hZ ρ hρ) n)
+
+/-- **Two-Sided Functional-Equation Off-Line Dichotomy (`RH-OPEN-2`):**
+For any `ρ ≠ 0` whose functional-equation partner `1 - conj ρ` is also nonzero,
+if `Re(ρ) ≠ 1/2`, then at least one member of `{ρ, 1 - conj ρ}` maps strictly outside
+the closed unit disk under `w(ρ) = 1 - 1/ρ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-offline-cayley-gt-one-of-re-ne-half" (title := "satograssmannian-automorphicglnweil: gln_pair_offline_cayley_gt_one_of_re_ne_half")]
+theorem gln_pair_offline_cayley_gt_one_of_re_ne_half {ρ : ℂ}
+    (hne : ρ ≠ 0) (hne' : (1 : ℂ) - starRingEnd ℂ ρ ≠ 0) (hre : ρ.re ≠ 1 / 2) :
+    1 < ‖glnCayleyTransform ρ‖ ∨ 1 < ‖glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)‖ := by
+  rcases lt_or_gt_of_ne hre with hlt | hgt
+  · exact Or.inl (gln_offline_cayley_norm_gt_one hne hlt)
+  · exact Or.inr (gln_functional_eq_partner_offline_cayley_gt_one hgt hne')
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil

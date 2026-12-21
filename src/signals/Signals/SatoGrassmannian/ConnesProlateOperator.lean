@@ -111,6 +111,204 @@ theorem prolateEvenOffDiag_pos {c : ℝ} (hc : c ≠ 0) (k : ℕ) :
     Real.sqrt_pos.mpr (by positivity)
   exact mul_pos hc2 (div_pos (mul_pos hnum hnum2) (mul_pos hden1 hden2))
 
+/-- Exact factorization `α_m * α_{m+1} = ⟨P̂_{m+2}, u² P̂_m⟩` relating the bidiagonal
+multiplication-by-`u` shift to the off-diagonal coupling of `u²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreshiftcoeff-mul-succ" (title := "satograssmannian-connesprolateoperator: legendreShiftCoeff_mul_succ")]
+theorem legendreShiftCoeff_mul_succ (m : ℕ) :
+    legendreShiftCoeff m * legendreShiftCoeff (m + 1) = legendreU2Off m := by
+  unfold legendreShiftCoeff legendreU2Off
+  push_cast
+  have h1 : 0 ≤ 2 * (m : ℝ) + 1 := by positivity
+  have h3 : 0 ≤ 2 * (m : ℝ) + 3 := by positivity
+  have h5 : 0 ≤ 2 * (m : ℝ) + 5 := by positivity
+  have h3_ne : Real.sqrt (2 * (m : ℝ) + 3) ≠ 0 := by
+    exact ne_of_gt (Real.sqrt_pos.mpr (by positivity))
+  have hs1 : Real.sqrt ((2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 3)) =
+      Real.sqrt (2 * (m : ℝ) + 1) * Real.sqrt (2 * (m : ℝ) + 3) :=
+    Real.sqrt_mul h1 _
+  have hs2 : Real.sqrt ((2 * ((m : ℝ) + 1) + 1) * (2 * ((m : ℝ) + 1) + 3)) =
+      Real.sqrt (2 * (m : ℝ) + 3) * Real.sqrt (2 * (m : ℝ) + 5) := by
+    have : (2 * ((m : ℝ) + 1) + 1) * (2 * ((m : ℝ) + 1) + 3) =
+        (2 * (m : ℝ) + 3) * (2 * (m : ℝ) + 5) := by ring
+    rw [this, Real.sqrt_mul h3]
+  have hs3 : Real.sqrt ((2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 5)) =
+      Real.sqrt (2 * (m : ℝ) + 1) * Real.sqrt (2 * (m : ℝ) + 5) :=
+    Real.sqrt_mul h1 _
+  have hsq3 : Real.sqrt (2 * (m : ℝ) + 3) * Real.sqrt (2 * (m : ℝ) + 3) =
+      2 * (m : ℝ) + 3 := Real.mul_self_sqrt h3
+  rw [hs1, hs2, hs3, div_mul_div_comm]
+  congr 1
+  · ring
+  · calc
+      Real.sqrt (2 * (m : ℝ) + 1) * Real.sqrt (2 * (m : ℝ) + 3) *
+          (Real.sqrt (2 * (m : ℝ) + 3) * Real.sqrt (2 * (m : ℝ) + 5))
+          = (Real.sqrt (2 * (m : ℝ) + 3) * Real.sqrt (2 * (m : ℝ) + 3)) *
+              (Real.sqrt (2 * (m : ℝ) + 1) * Real.sqrt (2 * (m : ℝ) + 5)) := by ring
+      _ = (2 * (m : ℝ) + 3) *
+              (Real.sqrt (2 * (m : ℝ) + 1) * Real.sqrt (2 * (m : ℝ) + 5)) := by rw [hsq3]
+
+/-- Exact finite-section quadratic form of the even-parity Legendre truncation of
+`P_c = -∂_u((1 - u²) ∂_u) + c² u²` for vector `x : ℕ → ℝ` supported on `k < N`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateevenquadform" (title := "satograssmannian-connesprolateoperator: prolateEvenQuadForm")]
+noncomputable def prolateEvenQuadForm (c : ℝ) (N : ℕ) (x : ℕ → ℝ) : ℝ :=
+  (∑ k ∈ Finset.range N, prolateDiagEntry c (2 * k) * (x k) ^ 2) +
+    2 * ∑ k ∈ Finset.range (N - 1), prolateEvenOffDiag c k * x k * x (k + 1)
+
+/-- **Exact Gram Factorization of the Even-Parity `u²` Block:**
+For every cutoff `N ≥ 1` and coefficient vector `x` with `x N = 0`, the finite-section
+quadratic form of `P_c` decomposes identically into the nonnegative Legendre kinetic sum
+plus `c²` times a sum of squares. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenquadform-eq-kinetic-add-gram" (title := "satograssmannian-connesprolateoperator: prolateEvenQuadForm_eq_kinetic_add_gram")]
+theorem prolateEvenQuadForm_eq_kinetic_add_gram (c : ℝ) :
+    ∀ (N : ℕ) (x : ℕ → ℝ), x N = 0 →
+      prolateEvenQuadForm c N x =
+        (∑ k ∈ Finset.range N, (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (x k) ^ 2) +
+          c ^ 2 * ∑ j ∈ Finset.range N,
+            (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 := by
+  intro N
+  induction N with
+  | zero =>
+      intro x _
+      simp [prolateEvenQuadForm]
+  | succ n ih =>
+      intro x hx
+      cases n with
+      | zero =>
+          unfold prolateEvenQuadForm prolateDiagEntry legendreU2Diag legendreShiftCoeff
+          simp [hx]
+          norm_num
+          rw [mul_pow, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+          ring
+      | succ m =>
+          let x' : ℕ → ℝ := fun k => if k = m + 1 then 0 else x k
+          have hx'_top : x' (m + 1) = 0 := by simp [x']
+          have ih' := ih x' hx'_top
+          have hdiag_split :
+              ∑ k ∈ Finset.range (m + 2), prolateDiagEntry c (2 * k) * (x k) ^ 2 =
+                (∑ k ∈ Finset.range (m + 1), prolateDiagEntry c (2 * k) * (x' k) ^ 2) +
+                  prolateDiagEntry c (2 * (m + 1)) * (x (m + 1)) ^ 2 := by
+            rw [Finset.sum_range_succ]
+            congr 1
+            refine Finset.sum_congr rfl fun k hk => ?_
+            have hne : k ≠ m + 1 := Nat.ne_of_lt (Finset.mem_range.mp hk)
+            simp [x', hne]
+          have hoff_split :
+              ∑ k ∈ Finset.range (m + 1), prolateEvenOffDiag c k * x k * x (k + 1) =
+                (∑ k ∈ Finset.range m, prolateEvenOffDiag c k * x' k * x' (k + 1)) +
+                  prolateEvenOffDiag c m * x m * x (m + 1) := by
+            rw [Finset.sum_range_succ]
+            congr 1
+            refine Finset.sum_congr rfl fun k hk => ?_
+            have hk_lt : k < m := Finset.mem_range.mp hk
+            have hne1 : k ≠ m + 1 := by omega
+            have hne2 : k ≠ m := by omega
+            simp [x', hne1, hne2]
+          have hkin_split :
+              ∑ k ∈ Finset.range (m + 2), (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (x k) ^ 2 =
+                (∑ k ∈ Finset.range (m + 1), (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (x' k) ^ 2) +
+                  (2 * ((m + 1 : ℕ) : ℝ)) * (2 * ((m + 1 : ℕ) : ℝ) + 1) * (x (m + 1)) ^ 2 := by
+            rw [Finset.sum_range_succ]
+            congr 1
+            refine Finset.sum_congr rfl fun k hk => ?_
+            have hne : k ≠ m + 1 := Nat.ne_of_lt (Finset.mem_range.mp hk)
+            simp [x', hne]
+          have hgram_split :
+              ∑ j ∈ Finset.range (m + 2),
+                (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 =
+                (∑ j ∈ Finset.range (m + 1),
+                  (legendreShiftCoeff (2 * j) * x' j + legendreShiftCoeff (2 * j + 1) * x' (j + 1)) ^ 2) +
+                (2 * legendreShiftCoeff (2 * m) * legendreShiftCoeff (2 * m + 1) * x m * x (m + 1) +
+                  (legendreShiftCoeff (2 * m + 1) ^ 2 + legendreShiftCoeff (2 * (m + 1)) ^ 2) *
+                    (x (m + 1)) ^ 2) := by
+            rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ]
+            have hprefix :
+                ∑ j ∈ Finset.range m,
+                  (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 =
+                ∑ j ∈ Finset.range m,
+                  (legendreShiftCoeff (2 * j) * x' j + legendreShiftCoeff (2 * j + 1) * x' (j + 1)) ^ 2 := by
+              refine Finset.sum_congr rfl fun j hj => ?_
+              have hj_lt : j < m := Finset.mem_range.mp hj
+              have hne1 : j ≠ m + 1 := by omega
+              have hne2 : j ≠ m := by omega
+              simp [x', hne1, hne2]
+            have hxm : x' m = x m := by simp [x']
+            rw [hprefix, hxm, hx'_top, hx]
+            ring
+          unfold prolateEvenQuadForm at ih' ⊢
+          simp only [Nat.add_sub_cancel] at ih' ⊢
+          rw [hdiag_split, hoff_split, hkin_split, hgram_split]
+          have hdiag_m1 :
+              legendreShiftCoeff (2 * m + 1) ^ 2 + legendreShiftCoeff (2 * (m + 1)) ^ 2 =
+                legendreU2Diag (2 * (m + 1)) := by
+            have h1 := legendreShiftCoeff_sq_add_prev (2 * (m + 1)) (by omega)
+            have hsub : 2 * (m + 1) - 1 = 2 * m + 1 := by omega
+            rw [hsub] at h1
+            linarith
+          have hoff_m :
+              2 * legendreShiftCoeff (2 * m) * legendreShiftCoeff (2 * m + 1) * x m * x (m + 1) =
+                2 * legendreU2Off (2 * m) * x m * x (m + 1) := by
+            have hm := legendreShiftCoeff_mul_succ (2 * m)
+            calc 2 * legendreShiftCoeff (2 * m) * legendreShiftCoeff (2 * m + 1) * x m * x (m + 1)
+                = 2 * (legendreShiftCoeff (2 * m) * legendreShiftCoeff (2 * m + 1)) * x m * x (m + 1) := by ring
+              _ = 2 * legendreU2Off (2 * m) * x m * x (m + 1) := by rw [hm]
+          rw [hdiag_m1, hoff_m]
+          unfold prolateDiagEntry prolateEvenOffDiag at ih' ⊢
+          push_cast at ih' ⊢
+          linarith
+
+/-- **Strict Positive Definiteness of Every Finite Even-Parity Connes Prolate Truncation (`RH-OPEN-3`):**
+For every `c ≠ 0`, `N ≥ 1`, and nonzero vector `x` supported on `k < N`,
+`prolateEvenQuadForm c N x > 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenquadform-pos" (title := "satograssmannian-connesprolateoperator: prolateEvenQuadForm_pos")]
+theorem prolateEvenQuadForm_pos {c : ℝ} (hc : c ≠ 0) {N : ℕ} (hN : 1 ≤ N)
+    (x : ℕ → ℝ) (hxN : x N = 0) (hxne : ∃ k < N, x k ≠ 0) :
+    0 < prolateEvenQuadForm c N x := by
+  rw [prolateEvenQuadForm_eq_kinetic_add_gram c N x hxN]
+  have hkin_nn : 0 ≤ ∑ k ∈ Finset.range N, (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (x k) ^ 2 :=
+    Finset.sum_nonneg fun k _ => by positivity
+  have hgram_nn : 0 ≤ ∑ j ∈ Finset.range N,
+      (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 :=
+    Finset.sum_nonneg fun j _ => sq_nonneg _
+  have hc2 : 0 < c ^ 2 := sq_pos_of_ne_zero hc
+  by_cases hhigh : ∃ k, 1 ≤ k ∧ k < N ∧ x k ≠ 0
+  · obtain ⟨k, hk1, hkN, hxk⟩ := hhigh
+    have hk_pos : 0 < (2 * (k : ℝ)) * (2 * (k : ℝ) + 1) * (x k) ^ 2 := by
+      have hk_r : (0 : ℝ) < (k : ℝ) := by exact_mod_cast (by omega : 0 < k)
+      have hx2 : 0 < (x k) ^ 2 := sq_pos_of_ne_zero hxk
+      positivity
+    have hkin_pos : 0 < ∑ j ∈ Finset.range N, (2 * (j : ℝ)) * (2 * (j : ℝ) + 1) * (x j) ^ 2 :=
+      lt_of_lt_of_le hk_pos
+        (Finset.single_le_sum (f := fun j : ℕ => (2 * (j : ℝ)) * (2 * (j : ℝ) + 1) * (x j) ^ 2)
+          (fun j _ => by positivity) (Finset.mem_range.mpr hkN))
+    nlinarith
+  · push Not at hhigh
+    obtain ⟨k, hkN, hxk⟩ := hxne
+    have hk0 : k = 0 := by
+      by_contra hne
+      exact hxk (hhigh k (by omega) hkN)
+    subst hk0
+    have hx1 : x 1 = 0 := by
+      by_cases h1N : 1 < N
+      · exact hhigh 1 (le_refl 1) h1N
+      · have hNeq1 : N = 1 := by omega
+        rw [← hNeq1]; exact hxN
+    have h0_mem : 0 ∈ Finset.range N := Finset.mem_range.mpr (by omega)
+    have hα0_pos : 0 < legendreShiftCoeff 0 := by
+      unfold legendreShiftCoeff
+      positivity
+    have hterm0_pos :
+        0 < (legendreShiftCoeff (2 * 0) * x 0 + legendreShiftCoeff (2 * 0 + 1) * x (0 + 1)) ^ 2 := by
+      simp [hx1]
+      exact sq_pos_of_ne_zero (mul_ne_zero (ne_of_gt hα0_pos) hxk)
+    have hgram_pos : 0 < ∑ j ∈ Finset.range N,
+        (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 :=
+      lt_of_lt_of_le hterm0_pos
+        (Finset.single_le_sum
+          (f := fun j : ℕ =>
+            (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2)
+          (fun j _ => sq_nonneg _) h0_mem)
+    nlinarith
+
 end
 
 end Signals.SatoGrassmannian.ConnesProlateOperator
