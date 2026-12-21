@@ -158,4 +158,57 @@ theorem gln_pair_offline_cayley_gt_one_of_re_ne_half {ρ : ℂ}
   · exact Or.inl (gln_offline_cayley_norm_gt_one hne hlt)
   · exact Or.inr (gln_functional_eq_partner_offline_cayley_gt_one hgt hne')
 
+/-! ### Cycle 11: Exact Cayley Half-Plane Dichotomy & Strict `Re(ρ) > 1/2` Positivity -/
+
+/-- **Open-Disk Equivalence (`RH-OPEN-2`):** For `ρ ≠ 0`, `‖1 - 1/ρ‖ < 1 ↔ Re(ρ) > 1/2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-norm-lt-one-iff-re-gt-half" (title := "satograssmannian-automorphicglnweil: gln_cayley_norm_lt_one_iff_re_gt_half")]
+theorem gln_cayley_norm_lt_one_iff_re_gt_half {ρ : ℂ} (hne : ρ ≠ 0) :
+    ‖glnCayleyTransform ρ‖ < 1 ↔ 1 / 2 < ρ.re := by
+  have hsub : glnCayleyTransform ρ = (ρ - 1) / ρ := by
+    unfold glnCayleyTransform
+    field_simp [hne]
+  rw [hsub, norm_div]
+  have hρpos : 0 < ‖ρ‖ := norm_pos_iff.mpr hne
+  rw [div_lt_one hρpos]
+  have hdiff := normSq_sub_one_sub_normSq ρ
+  constructor
+  · intro h
+    have hsq : ‖ρ - 1‖ ^ 2 < ‖ρ‖ ^ 2 := by nlinarith [norm_nonneg (ρ - 1), norm_nonneg ρ]
+    have hsq2 : Complex.normSq (ρ - 1) < Complex.normSq ρ := by
+      simpa [Complex.sq_norm] using hsq
+    linarith
+  · intro hgt
+    have hsq : Complex.normSq (ρ - 1) < Complex.normSq ρ := by linarith
+    have hsq2 : ‖ρ - 1‖ ^ 2 < ‖ρ‖ ^ 2 := by simpa [Complex.sq_norm] using hsq
+    nlinarith [norm_nonneg (ρ - 1), norm_nonneg ρ]
+
+/-- **Closed-Disk Power Bound (`RH-OPEN-2`):** For `ρ ≠ 0` with `Re(ρ) ≥ 1/2`,
+`‖(1 - 1/ρ)ⁿ‖ ≤ 1` for every `n : ℕ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-pow-norm-le-one-of-re-ge-half" (title := "satograssmannian-automorphicglnweil: gln_cayley_pow_norm_le_one_of_re_ge_half")]
+theorem gln_cayley_pow_norm_le_one_of_re_ge_half {ρ : ℂ} (hne : ρ ≠ 0)
+    (hge : 1 / 2 ≤ ρ.re) (n : ℕ) :
+    ‖(glnCayleyTransform ρ) ^ n‖ ≤ 1 := by
+  rw [norm_pow]
+  have hle : ‖glnCayleyTransform ρ‖ ≤ 1 := by
+    rcases eq_or_lt_of_le hge with heq | hlt
+    · exact le_of_eq ((gln_cayley_norm_eq_one_iff_re_eq_half hne).2 heq.symm)
+    · exact le_of_lt ((gln_cayley_norm_lt_one_iff_re_gt_half hne).2 hlt)
+  exact pow_le_one₀ (norm_nonneg _) hle
+
+/-- **Strict Right-Half-Plane Li Summand Positivity (`RH-OPEN-2`):**
+For `ρ ≠ 0` with `Re(ρ) > 1/2`, `Re(1 - (1 - 1/ρ)ⁿ) > 0` for every `n ≥ 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-re-pos-of-re-gt-half" (title := "satograssmannian-automorphicglnweil: gln_li_summand_re_pos_of_re_gt_half")]
+theorem gln_li_summand_re_pos_of_re_gt_half {ρ : ℂ} (hne : ρ ≠ 0)
+    (hgt : 1 / 2 < ρ.re) {n : ℕ} (hn : 1 ≤ n) :
+    0 < ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+  have hlt1 : ‖glnCayleyTransform ρ‖ < 1 :=
+    (gln_cayley_norm_lt_one_iff_re_gt_half hne).2 hgt
+  have hpow : ‖(glnCayleyTransform ρ) ^ n‖ < 1 := by
+    rw [norm_pow]
+    exact pow_lt_one₀ (norm_nonneg _) hlt1 (by omega)
+  have hre : ((glnCayleyTransform ρ) ^ n).re < 1 :=
+    (Complex.re_le_norm _).trans_lt hpow
+  simp only [Complex.sub_re, Complex.one_re]
+  linarith
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
