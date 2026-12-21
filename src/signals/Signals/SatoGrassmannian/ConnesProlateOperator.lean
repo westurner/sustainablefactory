@@ -2306,6 +2306,39 @@ theorem prolateOddQuadForm_mono_c_sq {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ ^
     add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
   nlinarith
 
+/-! ### Cycle 13: Odd-Parity Ground-State Variational Sandwich `2 ≤ λ₀^odd(c) ≤ 2 + 3/5 c²` -/
+
+/-- **Exact Odd-Parity Ground-State Trial Energy:**
+Evaluating `prolateOddQuadForm c N` on the unit vector `e₀ = (1, 0, ...)` yields
+`2 + (3 / 5) * c²` identically for every truncation depth `N ≥ 1`, completing the
+two-sided sandwich `2 ≤ λ₀^odd(c) ≤ 2 + (3 / 5) * c²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddquadform-unit-zero" (title := "satograssmannian-connesprolateoperator: prolateOddQuadForm_unit_zero")]
+theorem prolateOddQuadForm_unit_zero (c : ℝ) {N : ℕ} (hN : 1 ≤ N) :
+    prolateOddQuadForm c N (fun k => if k = 0 then 1 else 0) = 2 + (3 / 5 : ℝ) * c ^ 2 := by
+  have hxN : (if N = 0 then (1 : ℝ) else 0) = 0 := by simp [show N ≠ 0 by omega]
+  rw [prolateOddQuadForm_eq_kinetic_add_gram c N _ hxN]
+  have hkin : ∑ k ∈ Finset.range N,
+      (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2) * (if k = 0 then (1 : ℝ) else 0) ^ 2 = 2 := by
+    rw [Finset.sum_eq_single 0]
+    · norm_num
+    · intro k _ hk; simp [hk]
+    · intro h0; exact absurd (Finset.mem_range.mpr (by omega)) h0
+  have hgram : ∑ j ∈ Finset.range N,
+      (legendreShiftCoeff (2 * j + 1) * (if j = 0 then (1 : ℝ) else 0) +
+        legendreShiftCoeff (2 * j + 2) * (if j + 1 = 0 then (1 : ℝ) else 0)) ^ 2 =
+      legendreShiftCoeff 1 ^ 2 := by
+    rw [Finset.sum_eq_single 0]
+    · simp
+    · intro j _ hj; simp [hj]
+    · intro h0; exact absurd (Finset.mem_range.mpr (by omega)) h0
+  rw [hkin, hgram]
+  simp only [↓reduceIte, mul_one]
+  have hdiag := legendreShiftCoeff_odd_sq_add_prev 0
+  rw [hdiag]
+  unfold legendreU2Diag
+  norm_num
+  ring
+
 end InfiniteDimensionalProlate
 
 end
