@@ -414,6 +414,270 @@ fn bench_native_wgpu_wgsl(rows: usize, cols: usize, iters: usize) {
     );
 }
 
+fn bench_cubecl_qwen35_150_layers<R: Runtime>(
+    label: &str,
+    device: &R::Device,
+    iters: usize,
+) -> (f64, f64, f32) {
+    let shapes: &[(usize, usize, usize)] = &[
+        (3584, 1024, 48),
+        (1024, 3584, 24),
+        (1024, 2048, 24),
+        (2048, 1024, 18),
+        (6144, 1024, 18),
+        (512, 1024, 12),
+        (4096, 1024, 6),
+    ];
+    let client = R::client(device);
+    let scale = 0.25_f32;
+    let mut total_us_per_token = 0.0_f64;
+    let mut max_err_all = 0.0_f32;
+
+    for &(rows, cols, count) in shapes {
+        let (packed, x, ref_out) = pack_ternary_u32(rows, cols);
+        let act_handle = client.create_from_slice(u32::as_bytes(&packed.active_bits));
+        let sgn_handle = client.create_from_slice(u32::as_bytes(&packed.sign_bits));
+        let x_handle = client.create_from_slice(f32::as_bytes(&x));
+        let out_handle = client.empty(rows * std::mem::size_of::<f32>());
+        let cube_dim = CubeDim::new_1d(64);
+        let cube_count = CubeCount::Static((rows as u32).div_ceil(64), 1, 1);
+
+        unsafe {
+            mlgru_packed_ternary_matvec_kernel::launch_unchecked(
+                &client,
+                cube_count.clone(),
+                cube_dim,
+                BufferArg::from_raw_parts(act_handle.clone(), packed.active_bits.len()),
+                BufferArg::from_raw_parts(sgn_handle.clone(), packed.sign_bits.len()),
+                BufferArg::from_raw_parts(x_handle.clone(), x.len()),
+                BufferArg::from_raw_parts(out_handle.clone(), rows),
+                packed.words_per_row,
+                rows,
+                scale,
+            );
+        }
+        let bytes = client.read_one(out_handle.clone()).expect("read_one");
+        max_err_all = max_err_all.max(max_err(f32::from_bytes(&bytes), &ref_out));
+
+        let t0 = Instant::now();
+        for _ in 0..iters {
+            unsafe {
+                mlgru_packed_ternary_matvec_kernel::launch_unchecked(
+                    &client,
+                    cube_count.clone(),
+                    cube_dim,
+                    BufferArg::from_raw_parts(act_handle.clone(), packed.active_bits.len()),
+                    BufferArg::from_raw_parts(sgn_handle.clone(), packed.sign_bits.len()),
+                    BufferArg::from_raw_parts(x_handle.clone(), x.len()),
+                    BufferArg::from_raw_parts(out_handle.clone(), rows),
+                    packed.words_per_row,
+                    rows,
+                    scale,
+                );
+            }
+        }
+        let _sync = client.read_one(out_handle);
+        let per_call_us = (t0.elapsed().as_secs_f64() * 1e6) / (iters as f64);
+        total_us_per_token += per_call_us * (count as f64);
+    }
+    let tok_s = 1e6 / total_us_per_token.max(1e-9);
+    println!(
+        "{label:32} | 150-layer Qwen3.5 | {total_us_per_token:8.2} us/tok | measured={tok_s:7.2} tok/s | err={max_err_all:.2e}"
+    );
+    (total_us_per_token, tok_s, max_err_all)
+}
+
+fn bench_native_wgpu_qwen35_150_layers(iters: usize) {
+    use wgpu::util::DeviceExt;
+
+    let shapes: &[(usize, usize, usize)] = &[
+        (3584, 1024, 48),
+        (1024, 3584, 24),
+        (1024, 2048, 24),
+        (2048, 1024, 18),
+        (6144, 1024, 18),
+        (512, 1024, 12),
+        (4096, 1024, 6),
+    ];
+    let instance = wgpu::Instance::default();
+    let Some(adapter) = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
+        power_preference: wgpu::PowerPreference::HighPerformance,
+        compatible_surface: None,
+        force_fallback_adapter: false,
+    })) else {
+        return;
+    };
+    let info = adapter.get_info();
+    let (device, queue) = pollster::block_on(adapter.request_device(
+        &wgpu::DeviceDescriptor {
+            label: Some("mlgru-wgpu-150"),
+            ..Default::default()
+        },
+        None,
+    ))
+    .expect("request_device");
+    let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+        label: Some("mlgru_wgsl"),
+        source: wgpu::ShaderSource::Wgsl(MLGRU_WGSL.into()),
+    });
+    let bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+        label: Some("bgl"),
+        entries: &[
+            wgpu::BindGroupLayoutEntry {
+                binding: 0,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Storage { read_only: true },
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 1,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Storage { read_only: true },
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 2,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Storage { read_only: true },
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 3,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Storage { read_only: false },
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 4,
+                visibility: wgpu::ShaderStages::COMPUTE,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Uniform,
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+        ],
+    });
+    let pl = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+        label: Some("pl"),
+        bind_group_layouts: &[&bgl],
+        push_constant_ranges: &[],
+    });
+    let pipeline = device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
+        label: Some("pipe"),
+        layout: Some(&pl),
+        module: &shader,
+        entry_point: Some("main"),
+        compilation_options: Default::default(),
+        cache: None,
+    });
+
+    let mut total_us_per_token = 0.0_f64;
+    let mut max_err_all = 0.0_f32;
+    for &(rows, cols, count) in shapes {
+        let (packed, x, ref_out) = pack_ternary_u32(rows, cols);
+        let act_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: None,
+            contents: bytemuck::cast_slice(&packed.active_bits),
+            usage: wgpu::BufferUsages::STORAGE,
+        });
+        let sgn_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: None,
+            contents: bytemuck::cast_slice(&packed.sign_bits),
+            usage: wgpu::BufferUsages::STORAGE,
+        });
+        let x_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: None,
+            contents: bytemuck::cast_slice(&x),
+            usage: wgpu::BufferUsages::STORAGE,
+        });
+        let out_buf = device.create_buffer(&wgpu::BufferDescriptor {
+            label: None,
+            size: (rows * 4) as u64,
+            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
+            mapped_at_creation: false,
+        });
+        let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
+            label: None,
+            size: (rows * 4) as u64,
+            usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let params = WgpuParams {
+            rows: rows as u32,
+            words_per_row: packed.words_per_row as u32,
+            scale: 0.25,
+            _pad: 0,
+        };
+        let param_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: None,
+            contents: bytemuck::bytes_of(&params),
+            usage: wgpu::BufferUsages::UNIFORM,
+        });
+        let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: None,
+            layout: &bgl,
+            entries: &[
+                wgpu::BindGroupEntry { binding: 0, resource: act_buf.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 1, resource: sgn_buf.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 2, resource: x_buf.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 4, resource: param_buf.as_entire_binding() },
+            ],
+        });
+        let dispatch = |copy_back: bool| {
+            let mut enc = device.create_command_encoder(&Default::default());
+            {
+                let mut pass = enc.begin_compute_pass(&Default::default());
+                pass.set_pipeline(&pipeline);
+                pass.set_bind_group(0, &bg, &[]);
+                pass.dispatch_workgroups((rows as u32).div_ceil(64), 1, 1);
+            }
+            if copy_back {
+                enc.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, (rows * 4) as u64);
+            }
+            queue.submit(Some(enc.finish()));
+        };
+        dispatch(true);
+        let slice = read_buf.slice(..);
+        slice.map_async(wgpu::MapMode::Read, |_| {});
+        device.poll(wgpu::Maintain::Wait);
+        let got: Vec<f32> = bytemuck::cast_slice(&slice.get_mapped_range()).to_vec();
+        read_buf.unmap();
+        max_err_all = max_err_all.max(max_err(&got, &ref_out));
+
+        let t0 = Instant::now();
+        for _ in 0..iters {
+            dispatch(false);
+        }
+        device.poll(wgpu::Maintain::Wait);
+        let per_call_us = (t0.elapsed().as_secs_f64() * 1e6) / (iters as f64);
+        total_us_per_token += per_call_us * (count as f64);
+    }
+    let tok_s = 1e6 / total_us_per_token.max(1e-9);
+    println!(
+        "WebGPU/wgpu WGSL ({:?} {:?}) | 150-layer Qwen3.5 | {total_us_per_token:8.2} us/tok | measured={tok_s:7.2} tok/s | err={max_err_all:.2e}",
+        info.backend, info.name
+    );
+}
+
 fn main() {
     let rows = 3584usize;
     let cols = 1024usize;
@@ -435,6 +699,11 @@ fn main() {
             cols,
             iters,
         );
+        bench_cubecl_qwen35_150_layers::<cubecl::wgpu::WgpuRuntime>(
+            "CubeCL GPU Vulkan (WgpuRuntime)",
+            &dev,
+            50,
+        );
     }
 
     #[cfg(feature = "cuda")]
@@ -447,9 +716,15 @@ fn main() {
             cols,
             iters,
         );
+        bench_cubecl_qwen35_150_layers::<cubecl::cuda::CudaRuntime>(
+            "CubeCL GPU CUDA (CudaRuntime)",
+            &dev,
+            50,
+        );
     }
 
     bench_native_wgpu_wgsl(rows, cols, iters);
+    bench_native_wgpu_qwen35_150_layers(50);
 }
 
 #[cfg(test)]

@@ -251,15 +251,15 @@ Unrolling `ternary_accumulate_avx2_unrolled` across two 256-bit `vaddpd` accumul
 
 ### 9.2 `CubeCL` (`Vulkan` / `CUDA` / `CPU`) & WebGPU (`wgpu` `WGSL`) GPU Benchmarks (`RTX 4060`)
 
-We implement the same 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`), benchmarked on `NVIDIA GeForce RTX 4060 Laptop GPU` (`3584 x 1024` `Qwen3.5-0.8B` FFN projection dimensions, `150` iterations) alongside our `13th Gen Intel Core i9-13900H` CPU kernels:
+We implement the same 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`), benchmarked on `NVIDIA GeForce RTX 4060 Laptop GPU` across both a single `3584 x 1024` FFN layer and the **full 150-layer `Qwen3.5-0.8B` architecture** (weighted across all 7 exact layer shapes: $48\times 3584\times 1024$, $24\times 1024\times 3584$, $24\times 1024\times 2048$, $18\times 2048\times 1024$, $18\times 6144\times 1024$, $12\times 512\times 1024$, $6\times 4096\times 1024$):
 
-| Backend / Runtime | Device | Kernel / Precision | Latency (`3584x1024`) | `Qwen3.5-0.8B` Throughput | Max Abs Err | Status |
+| Backend / Runtime | Device | Kernel / Precision | `3584x1024` Latency | Measured 150-Layer `Qwen3.5-0.8B` | Max Abs Err | Status |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** (all 150 proj.) | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
 | **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL` Compute)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$57.99\text{ }\mu\text{s}$** | **$114.96\text{ tok/s}$** (proj.) | **$0.00$** | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$39.97\text{ }\mu\text{s}$** | **$166.79\text{ tok/s}$** (proj.) | **$0.00$** | **Measured Live** |
-| **`CubeCL` CPU (`CpuRuntime`) / CUDA (`CudaRuntime`)** | `i9-13900H` / `RTX 4060` | `--features cpu` / `--features cuda` | — | — | — | Requires LLVM/`libnvrtc` headers in container |
+| **WebGPU / `wgpu` (`WGSL` Compute)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$51.32\text{ }\mu\text{s}$** | **$94.39\text{ tok/s}$** (`10.59 ms/tok`) | **$0.00$** | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$40.07\text{ }\mu\text{s}$** | **$111.18\text{ tok/s}$** (`8.99 ms/tok`) | **$0.00$** | **Measured Live** |
+| **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
 
 ---
 
@@ -293,6 +293,9 @@ cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml \
 # Run CubeCL (GPU Vulkan SPIR-V) and WebGPU/wgpu (WGSL) benchmarks & tests on RTX 4060
 cargo test --manifest-path src/signals/mlgru_cubecl_bench/Cargo.toml --release
 cargo run --manifest-path src/signals/mlgru_cubecl_bench/Cargo.toml --release
+
+# Unified multi-backend benchmark runner (set ENABLE_CUBECL_CPU=1 / ENABLE_CUBECL_CUDA=1 when LLVM 23/CUDA headers are installed)
+./tools/bench_mlgru_all_backends.sh
 
 # Build and install the release PyO3 extension module into the active Python venv
 cd src/signals/numerical_adapter && \
