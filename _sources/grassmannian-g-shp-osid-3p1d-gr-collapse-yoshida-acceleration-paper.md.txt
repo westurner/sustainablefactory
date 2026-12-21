@@ -85,7 +85,7 @@ Pairing this exact exponential BSSN update and exact exponential damping $\Pi \l
 *Scope note:* `G-SHP` Symp. advances the full coupled non-integrable $\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30} + \mathrm{BSSN}$ lattice in $1$ stencil sweep/step (`4.00×` fewer stencils than `RK4`), while `Splat3D` Bulk evaluates `NormedTensorGaussianSplat3D::eval_3d` on the integrable triaxial + BSSN sector in $O(N^3)$ with zero time-stepping (see Table 5 for the non-integrable $\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3$ `NormedTensorGaussianSplat3D` Galerkin-Yoshida4 solver).
 <!-- BENCHMARK_TABLE_1_END -->
 
-### 2.3 `NormedTensorGaussianSplat3D` Bulk Representation & 6-Mode Nonlinear Galerkin–Yoshida4 (`\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30}`)
+### 2.3 `NormedTensorGaussianSplat3D` Bulk Representation & 6-Mode Nonlinear Galerkin–Yoshida4 ($\lambda_{\mathrm{nl}}\Phi_{\mathrm{nl}}^3 + Y_{30}$)
 
 Using `NormedTensorGaussianSplat3D` (`Signals.DDF` & {download}`orbital_splat.rs <../src/signals/numerical_adapter/src/orbital_splat.rs>`), any 3D Gaussian packet with widths $(\sigma_1, \sigma_2, \sigma_3)$ and $L^1(\mathbb{R}^3)$ normalization $\mathcal{N}_{\mathrm{3D}} = ((2\pi)^{3/2}\sigma_1\sigma_2\sigma_3)^{-1}$ satisfies the closed-form 3D Laplacian identity
 

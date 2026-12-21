@@ -215251,7 +215251,7 @@
           {
             "ids": [
               "normedtensorgaussiansplat3d-bulk-representation-6-mode-nonlinear-galerkinyoshida4-lambda-mathrm-nl-phi-mathrm-nl-3-y-30",
-              "23-normedtensorgaussiansplat3d-bulk-representation--6-mode-nonlinear-galerkinyoshida4-lambda_mathrmnlphi_mathrmnl3--y_30"
+              "23-normedtensorgaussiansplat3d-bulk-representation--6-mode-nonlinear-galerkinyoshida4-"
             ],
             "level": 3,
             "title": "2.3 NormedTensorGaussianSplat3D Bulk Representation & 6-Mode Nonlinear Galerkin\u2013Yoshida4 (\\lambda_{\\mathrm{nl}}\\Phi_{\\mathrm{nl}}^3 + Y_{30})"

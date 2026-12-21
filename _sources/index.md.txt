@@ -8,7 +8,7 @@ Welcome to the Sustainable Factory project documentation.
 search
 ```
 
-{doc}`Search <search>`
+<!-- {doc}`Search <search>` -->
 
 ## Sustainable Factory Project
 ```{toctreeyaml}

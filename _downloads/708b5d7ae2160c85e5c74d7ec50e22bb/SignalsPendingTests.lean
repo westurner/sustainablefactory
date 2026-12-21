@@ -8378,4 +8378,15 @@ example {x : ℝ} (hx : 0 < x) (y : ℝ) :
       (-(logDeriv riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))).re) :=
   Signals.SatoGrassmannian.RHClassicalGapsDeep.neg_re_logDeriv_riemannZeta_mertens_341_nonneg hx y
 
+example {ρ : ℕ → ℂ} {g : ℂ → ℂ}
+    (hfac : ∀ s : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      Signals.SatoGrassmannian.RHClassicalGaps.hadamardInfinitePairProduct ρ s * Complex.exp (g s))
+    (hg : Differentiable ℂ g) (hsymm : ∀ s : ℂ, g (1 - s) = g s)
+    {A α : ℝ} (hA : 0 ≤ A) (hα : α < 2)
+    (hre : ∀ᶠ R : ℝ in Filter.atTop, ∀ z ∈ Metric.closedBall (0 : ℂ) R, (g z).re ≤ A * R ^ α) :
+    ∀ s : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      Signals.SatoGrassmannian.RHClassicalGaps.hadamardInfinitePairProduct ρ s :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.riemannXi_eq_hadamardInfinitePairProduct_of_exp_quotient
+    hfac hg hsymm hA hα hre
+
 end SignalsPendingTests
