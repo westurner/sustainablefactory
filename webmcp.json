@@ -219426,11 +219426,19 @@
           },
           {
             "ids": [
-              "hosting-existing-pretrained-models-on-qci-ncm-mlgru-neuromorphic-pressed-lhat-hardware",
-              "7-hosting-existing-pretrained-models-on-qci-ncm-mlgru--neuromorphic--pressed-lhat-hardware"
+              "hosting-existing-pretrained-models-on-qci-ncm-mlgru-x86-64-neuromorphic-pressed-lhat-hardware",
+              "7-hosting-existing-pretrained-models-on-qci-ncm-mlgru-x86-64--neuromorphic--pressed-lhat-hardware"
             ],
             "level": 2,
-            "title": "7. Hosting Existing Pretrained Models on QCI-NCM-MLGRU & Neuromorphic / Pressed-LHAT Hardware"
+            "title": "7. Hosting Existing Pretrained Models on QCI-NCM-MLGRU (x86-64 & Neuromorphic / Pressed-LHAT Hardware)"
+          },
+          {
+            "ids": [
+              "recommended-test-models-live-x86-64-hosting-benchmarks-smollm2-135m-qwen3-5-0-8b-gguf-vs-llama-cpp",
+              "71-recommended-test-models--live-x86-64-hosting-benchmarks-smollm2-135m--qwen35-08b-gguf-vs-llamacpp"
+            ],
+            "level": 3,
+            "title": "7.1 Recommended Test Models & Live x86-64 Hosting Benchmarks (SmolLM2-135M & Qwen3.5-0.8B GGUF vs. llama.cpp)"
           },
           {
             "ids": [
@@ -219439,6 +219447,22 @@
             ],
             "level": 2,
             "title": "8. Training & Industry-Standard Benchmark Validation (Including Repository CausalBench & BEELINE-KGC)"
+          },
+          {
+            "ids": [
+              "published-literature-baselines-vs-target-benchmarks-not-yet-measured-on-qci-ncm-mlgru",
+              "81-published-literature-baselines-vs-target-benchmarks-not-yet-measured-on-qci-ncm-mlgru"
+            ],
+            "level": 3,
+            "title": "8.1 Published Literature Baselines vs. Target Benchmarks (Not Yet Measured on QCI-NCM-MLGRU)"
+          },
+          {
+            "ids": [
+              "live-verified-repository-benchmarks-causalbench-beeline-streamline-beeline-kgc",
+              "82-live-verified-repository-benchmarks-causalbench-beeline-streamline--beeline-kgc"
+            ],
+            "level": 3,
+            "title": "8.2 Live Verified Repository Benchmarks (CausalBench, BEELINE, STREAMLINE, & BEELINE-KGC)"
           },
           {
             "ids": [
@@ -219455,6 +219479,14 @@
             ],
             "level": 3,
             "title": "9.1 Measured x86-64 (AVX2) Wall-Clock Benchmarks (13th Gen Intel Core i9-13900H)"
+          },
+          {
+            "ids": [
+              "cubecl-vulkan-cuda-cpu-webgpu-wgpu-wgsl-gpu-benchmarks-rtx-4060",
+              "92-cubecl-vulkan--cuda--cpu--webgpu-wgpu-wgsl-gpu-benchmarks-rtx-4060"
+            ],
+            "level": 3,
+            "title": "9.2 CubeCL (Vulkan / CUDA / CPU) & WebGPU (wgpu WGSL) GPU Benchmarks (RTX 4060)"
           },
           {
             "ids": [

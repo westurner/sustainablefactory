@@ -86,36 +86,329 @@ pub fn ternary_accumulate_scalar(x: &[f64], row: &TernaryMaskRow) -> f64 {
     acc
 }
 
-/// `x86_64` AVX2 ternary accumulation: 4 `f64`s per cycle using `_mm256_and_si256` /
-/// `_mm256_xor_si256` + `_mm256_add_pd` with zero `vmulpd` instructions.
+/// `x86_64` AVX2 2-way unrolled `f64` ternary accumulation (breaks `vaddpd` latency chain).
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx2")]
-unsafe fn ternary_accumulate_avx2(x: &[f64], row: &TernaryMaskRow) -> f64 {
+unsafe fn ternary_accumulate_avx2_unrolled(x: &[f64], row: &TernaryMaskRow) -> f64 {
     use std::arch::x86_64::*;
 
     let n = x.len().min(row.active_masks.len());
     let mut i = 0usize;
-    let mut vsum = _mm256_setzero_pd();
+    let mut vsum0 = _mm256_setzero_pd();
+    let mut vsum1 = _mm256_setzero_pd();
 
-    while i + 4 <= n {
-        let vx = unsafe { _mm256_loadu_pd(x.as_ptr().add(i)) };
-        let vact = unsafe { _mm256_loadu_si256(row.active_masks.as_ptr().add(i) as *const __m256i) };
-        let vsgn = unsafe { _mm256_loadu_si256(row.sign_masks.as_ptr().add(i) as *const __m256i) };
-        let vbits = _mm256_castpd_si256(vx);
-        let vmasked = _mm256_xor_si256(_mm256_and_si256(vbits, vact), vsgn);
-        vsum = _mm256_add_pd(vsum, _mm256_castsi256_pd(vmasked));
-        i += 4;
+    while i + 8 <= n {
+        let vx0 = unsafe { _mm256_loadu_pd(x.as_ptr().add(i)) };
+        let vact0 =
+            unsafe { _mm256_loadu_si256(row.active_masks.as_ptr().add(i) as *const __m256i) };
+        let vsgn0 =
+            unsafe { _mm256_loadu_si256(row.sign_masks.as_ptr().add(i) as *const __m256i) };
+        let vm0 = _mm256_xor_si256(_mm256_and_si256(_mm256_castpd_si256(vx0), vact0), vsgn0);
+        vsum0 = _mm256_add_pd(vsum0, _mm256_castsi256_pd(vm0));
+
+        let vx1 = unsafe { _mm256_loadu_pd(x.as_ptr().add(i + 4)) };
+        let vact1 = unsafe {
+            _mm256_loadu_si256(row.active_masks.as_ptr().add(i + 4) as *const __m256i)
+        };
+        let vsgn1 =
+            unsafe { _mm256_loadu_si256(row.sign_masks.as_ptr().add(i + 4) as *const __m256i) };
+        let vm1 = _mm256_xor_si256(_mm256_and_si256(_mm256_castpd_si256(vx1), vact1), vsgn1);
+        vsum1 = _mm256_add_pd(vsum1, _mm256_castsi256_pd(vm1));
+        i += 8;
     }
 
+    let vsum = _mm256_add_pd(vsum0, vsum1);
     let mut tmp = [0.0_f64; 4];
     unsafe { _mm256_storeu_pd(tmp.as_mut_ptr(), vsum) };
     let mut acc = (tmp[0] + tmp[1]) + (tmp[2] + tmp[3]);
     while i < n {
-        let masked = f64::from_bits((x[i].to_bits() & row.active_masks[i]) ^ row.sign_masks[i]);
-        acc += masked;
+        acc += f64::from_bits((x[i].to_bits() & row.active_masks[i]) ^ row.sign_masks[i]);
         i += 1;
     }
     acc
+}
+
+/// 2-bit packed ternary matrix (`rows x cols`), storing 4 weights per byte (`00`=0, `01`=+1, `11`=-1).
+/// Reduces weight memory by `64x` vs `TernaryMaskRow` (`u64` active + `u64` sign) and `8x` vs `BF16`.
+#[derive(Debug, Clone)]
+pub struct PackedTernaryMatrix {
+    pub rows: usize,
+    pub cols: usize,
+    pub words_per_row: usize,
+    /// Two 16-weight bitplanes per 16 columns: `active_bits[r * words_per_row + w]` and `sign_bits[...]`.
+    pub active_bits: Vec<u16>,
+    pub sign_bits: Vec<u16>,
+    pub scale: f32,
+}
+
+impl PackedTernaryMatrix {
+    pub fn from_i8(weights: &[i8], rows: usize, cols: usize, scale: f32) -> Self {
+        let words_per_row = cols.div_ceil(16);
+        let total_words = rows * words_per_row;
+        let mut active_bits = vec![0u16; total_words];
+        let mut sign_bits = vec![0u16; total_words];
+        for r in 0..rows {
+            let row_slice = &weights[r * cols..(r + 1) * cols];
+            for (c, &w) in row_slice.iter().enumerate() {
+                let word_idx = r * words_per_row + (c >> 4);
+                let bit = 1u16 << (c & 15);
+                if w == 1 {
+                    active_bits[word_idx] |= bit;
+                } else if w == -1 {
+                    active_bits[word_idx] |= bit;
+                    sign_bits[word_idx] |= bit;
+                }
+            }
+        }
+        Self {
+            rows,
+            cols,
+            words_per_row,
+            active_bits,
+            sign_bits,
+            scale,
+        }
+    }
+
+    pub fn memory_bytes(&self) -> usize {
+        (self.active_bits.len() + self.sign_bits.len()) * std::mem::size_of::<u16>()
+    }
+
+    pub fn matvec_f32(&self, x: &[f32], out: &mut [f32]) {
+        self.matvec_f32_parallel(x, out, 1);
+    }
+
+    /// Multi-threaded 4-row register-blocked `matvec_f32` (`n_threads = 1` runs single-threaded).
+    pub fn matvec_f32_parallel(&self, x: &[f32], out: &mut [f32], n_threads: usize) {
+        let total_rows = self.rows.min(out.len());
+        if n_threads <= 1 || total_rows < 64 {
+            self.matvec_f32_range(x, &mut out[..total_rows], 0, total_rows);
+            return;
+        }
+        #[cfg(feature = "python")]
+        {
+            use rayon::prelude::*;
+            let chunk_rows = ((total_rows.div_ceil(n_threads)).div_ceil(4) * 4).max(4);
+            out[..total_rows]
+                .par_chunks_mut(chunk_rows)
+                .enumerate()
+                .for_each(|(idx, out_chunk)| {
+                    let r0 = idx * chunk_rows;
+                    let r1 = r0 + out_chunk.len();
+                    self.matvec_f32_range(x, out_chunk, r0, r1);
+                });
+            return;
+        }
+        #[cfg(not(feature = "python"))]
+        {
+            let chunk_rows = ((total_rows.div_ceil(n_threads)).div_ceil(4) * 4).max(4);
+            std::thread::scope(|s| {
+                for (idx, out_chunk) in out[..total_rows].chunks_mut(chunk_rows).enumerate() {
+                    let r0 = idx * chunk_rows;
+                    let r1 = r0 + out_chunk.len();
+                    s.spawn(move || {
+                        self.matvec_f32_range(x, out_chunk, r0, r1);
+                    });
+                }
+            });
+        }
+    }
+
+    fn matvec_f32_range(&self, x: &[f32], out_slice: &mut [f32], r_start: usize, r_end: usize) {
+        #[cfg(target_arch = "x86_64")]
+        {
+            if std::is_x86_feature_detected!("avx2") {
+                unsafe { self.matvec_f32_avx2_4row(x, out_slice, r_start, r_end) };
+                return;
+            }
+        }
+        self.matvec_f32_scalar_range(x, out_slice, r_start, r_end);
+    }
+
+    pub fn matvec_f32_scalar(&self, x: &[f32], out: &mut [f32]) {
+        let total_rows = self.rows.min(out.len());
+        self.matvec_f32_scalar_range(x, &mut out[..total_rows], 0, total_rows);
+    }
+
+    fn matvec_f32_scalar_range(&self, x: &[f32], out_slice: &mut [f32], r_start: usize, r_end: usize) {
+        let n = self.cols.min(x.len());
+        let scale = self.scale;
+        for (local_r, r) in (r_start..r_end).enumerate() {
+            let base = r * self.words_per_row;
+            let mut acc = 0.0_f32;
+            for c in 0..n {
+                let w_idx = base + (c >> 4);
+                let bit = 1u16 << (c & 15);
+                let act = if (self.active_bits[w_idx] & bit) != 0 {
+                    u32::MAX
+                } else {
+                    0
+                };
+                let sgn = if (self.sign_bits[w_idx] & bit) != 0 {
+                    1u32 << 31
+                } else {
+                    0
+                };
+                acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
+            }
+            out_slice[local_r] = acc * scale;
+        }
+    }
+
+    /// 4-row register-blocked `x86_64` AVX2 ternary MatVec using `vpsllvd` + `vpsrad` unpack:
+    /// loads `x[c..c+16]` once in YMM registers and reuses it across 4 rows simultaneously.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn matvec_f32_avx2_4row(
+        &self,
+        x: &[f32],
+        out_slice: &mut [f32],
+        r_start: usize,
+        r_end: usize,
+    ) {
+        use std::arch::x86_64::*;
+
+        let n = self.cols.min(x.len());
+        let full_chunks16 = n / 16;
+        let shifts_lo = _mm256_set_epi32(24, 25, 26, 27, 28, 29, 30, 31);
+        let shifts_hi = _mm256_set_epi32(16, 17, 18, 19, 20, 21, 22, 23);
+        let sign_bit_8 = _mm256_set1_epi32(i32::MIN);
+        let scale = self.scale;
+
+        let mut r = r_start;
+        while r + 4 <= r_end {
+            let b0 = r * self.words_per_row;
+            let b1 = (r + 1) * self.words_per_row;
+            let b2 = (r + 2) * self.words_per_row;
+            let b3 = (r + 3) * self.words_per_row;
+
+            let mut s0 = _mm256_setzero_ps();
+            let mut s1 = _mm256_setzero_ps();
+            let mut s2 = _mm256_setzero_ps();
+            let mut s3 = _mm256_setzero_ps();
+
+            for w_idx in 0..full_chunks16 {
+                let vx0 = _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16)) });
+                let vx1 =
+                    _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16 + 8)) });
+
+                macro_rules! accum_row_16 {
+                    ($b:expr, $sum:expr) => {{
+                        let act_v = _mm256_set1_epi32(self.active_bits[$b + w_idx] as i32);
+                        let sgn_v = _mm256_set1_epi32(self.sign_bits[$b + w_idx] as i32);
+
+                        let va0 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_lo), 31);
+                        let vs0 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_lo), sign_bit_8);
+                        let vm0 = _mm256_xor_si256(_mm256_and_si256(vx0, va0), vs0);
+                        $sum = _mm256_add_ps($sum, _mm256_castsi256_ps(vm0));
+
+                        let va1 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_hi), 31);
+                        let vs1 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_hi), sign_bit_8);
+                        let vm1 = _mm256_xor_si256(_mm256_and_si256(vx1, va1), vs1);
+                        $sum = _mm256_add_ps($sum, _mm256_castsi256_ps(vm1));
+                    }};
+                }
+
+                accum_row_16!(b0, s0);
+                accum_row_16!(b1, s1);
+                accum_row_16!(b2, s2);
+                accum_row_16!(b3, s3);
+            }
+
+            let mut tmp = [0.0_f32; 8];
+            let sums = [s0, s1, s2, s3];
+            let bases = [b0, b1, b2, b3];
+            for k in 0..4 {
+                unsafe { _mm256_storeu_ps(tmp.as_mut_ptr(), sums[k]) };
+                let mut acc =
+                    (tmp[0] + tmp[1] + tmp[2] + tmp[3]) + (tmp[4] + tmp[5] + tmp[6] + tmp[7]);
+                let mut c = full_chunks16 * 16;
+                while c < n {
+                    let w_idx = bases[k] + (c >> 4);
+                    let bit = 1u16 << (c & 15);
+                    let act = if (self.active_bits[w_idx] & bit) != 0 {
+                        u32::MAX
+                    } else {
+                        0
+                    };
+                    let sgn = if (self.sign_bits[w_idx] & bit) != 0 {
+                        1u32 << 31
+                    } else {
+                        0
+                    };
+                    acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
+                    c += 1;
+                }
+                out_slice[(r - r_start) + k] = acc * scale;
+            }
+            r += 4;
+        }
+
+        while r < r_end {
+            let base = r * self.words_per_row;
+            let mut vsum0 = _mm256_setzero_ps();
+            let mut vsum1 = _mm256_setzero_ps();
+            for w_idx in 0..full_chunks16 {
+                let act_v = _mm256_set1_epi32(self.active_bits[base + w_idx] as i32);
+                let sgn_v = _mm256_set1_epi32(self.sign_bits[base + w_idx] as i32);
+                let vx0 = _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16)) });
+                let vx1 =
+                    _mm256_castps_si256(unsafe { _mm256_loadu_ps(x.as_ptr().add(w_idx * 16 + 8)) });
+                let va0 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_lo), 31);
+                let vs0 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_lo), sign_bit_8);
+                vsum0 = _mm256_add_ps(
+                    vsum0,
+                    _mm256_castsi256_ps(_mm256_xor_si256(_mm256_and_si256(vx0, va0), vs0)),
+                );
+                let va1 = _mm256_srai_epi32(_mm256_sllv_epi32(act_v, shifts_hi), 31);
+                let vs1 = _mm256_and_si256(_mm256_sllv_epi32(sgn_v, shifts_hi), sign_bit_8);
+                vsum1 = _mm256_add_ps(
+                    vsum1,
+                    _mm256_castsi256_ps(_mm256_xor_si256(_mm256_and_si256(vx1, va1), vs1)),
+                );
+            }
+            let vsum = _mm256_add_ps(vsum0, vsum1);
+            let mut tmp = [0.0_f32; 8];
+            unsafe { _mm256_storeu_ps(tmp.as_mut_ptr(), vsum) };
+            let mut acc = (tmp[0] + tmp[1] + tmp[2] + tmp[3]) + (tmp[4] + tmp[5] + tmp[6] + tmp[7]);
+            let mut c = full_chunks16 * 16;
+            while c < n {
+                let w_idx = base + (c >> 4);
+                let bit = 1u16 << (c & 15);
+                let act = if (self.active_bits[w_idx] & bit) != 0 {
+                    u32::MAX
+                } else {
+                    0
+                };
+                let sgn = if (self.sign_bits[w_idx] & bit) != 0 {
+                    1u32 << 31
+                } else {
+                    0
+                };
+                acc += f32::from_bits((x[c].to_bits() & act) ^ sgn);
+                c += 1;
+            }
+            out_slice[r - r_start] = acc * scale;
+            r += 1;
+        }
+    }
+}
+
+/// Batched zero-FP-MAC ternary matrix multiplication `C[m x n] = A[m x k] @ W_i8[n x k]^T`
+/// using the active architecture's SIMD backend (`x86_64` AVX2 unrolled, `aarch64` NEON, `riscv64`).
+/// Used by `QCI-Bundle-MGLGRU` (`MlgruTautologicalBundleKgcRanker`) to accelerate `V_fibers @ W_tgt_tern^T`.
+pub fn ternary_matmul_f64_arch(a: &[f64], w_i8: &[i8], m: usize, k: usize, n: usize) -> Vec<f64> {
+    let rows: Vec<TernaryMaskRow> = (0..n)
+        .map(|col| TernaryMaskRow::from_i8(&w_i8[col * k..(col + 1) * k]))
+        .collect();
+    let mut out = vec![0.0_f64; m * n];
+    for r in 0..m {
+        let a_row = &a[r * k..(r + 1) * k];
+        for c in 0..n {
+            out[r * n + c] = ternary_accumulate_arch(a_row, &rows[c]);
+        }
+    }
+    out
 }
 
 /// `aarch64` ARM NEON ternary accumulation: 2 `f64`s per 128-bit lane using
@@ -181,7 +474,7 @@ pub fn ternary_accumulate_arch(x: &[f64], row: &TernaryMaskRow) -> f64 {
     #[cfg(target_arch = "x86_64")]
     {
         if std::is_x86_feature_detected!("avx2") {
-            return unsafe { ternary_accumulate_avx2(x, row) };
+            return unsafe { ternary_accumulate_avx2_unrolled(x, row) };
         }
         return ternary_accumulate_scalar(x, row);
     }
@@ -250,6 +543,11 @@ pub struct MlgruX86BenchmarkReport {
     pub dense_fp64_matmul_us: f64,
     pub scalar_ternary_us: f64,
     pub arch_simd_ternary_us: f64,
+    pub packed_2bit_f32_avx2_matvec_us: f64,
+    pub dense_f32_matvec_us: f64,
+    pub packed_2bit_vs_dense_matvec_speedup: f64,
+    pub packed_2bit_mem_bytes: usize,
+    pub bf16_mem_bytes: usize,
     pub arch_simd_vs_dense_speedup: f64,
     pub arch_simd_vs_scalar_speedup: f64,
     pub qci_ncm_mlgru_4level_us: f64,
@@ -341,6 +639,39 @@ pub fn run_mlgru_qci_ncm_arch_benchmark(d_model: usize, iters: usize) -> MlgruX8
     let (_h, vrc_destructive_residual, max_arch_vs_scalar_err) =
         verify_qci_ncm_mlgru_arch_pass(d_model);
 
+    // 6. Full d_model x d_model 2-bit packed f32 AVX2 MatVec vs dense f32 MatVec (64 rows batch)
+    let mat_rows = 64usize;
+    let x_f32: Vec<f32> = x.iter().map(|&v| v as f32).collect();
+    let w_mat_i8: Vec<i8> = (0..mat_rows * d_model)
+        .map(|j| [1, 0, -1, 1][j % 4])
+        .collect();
+    let w_mat_f32: Vec<f32> = w_mat_i8.iter().map(|&v| v as f32).collect();
+    let packed = PackedTernaryMatrix::from_i8(&w_mat_i8, mat_rows, d_model, 1.0);
+    let mut out_packed = vec![0.0_f32; mat_rows];
+    let mut out_dense_f32 = vec![0.0_f32; mat_rows];
+    let mat_iters = (iters / 20).max(100);
+
+    let t5 = Instant::now();
+    for _ in 0..mat_iters {
+        packed.matvec_f32(std::hint::black_box(&x_f32), &mut out_packed);
+    }
+    std::hint::black_box(&out_packed);
+    let packed_2bit_f32_avx2_matvec_us = t5.elapsed().as_secs_f64() * 1e6;
+
+    let t6 = Instant::now();
+    for _ in 0..mat_iters {
+        for r in 0..mat_rows {
+            let row_w = &w_mat_f32[r * d_model..(r + 1) * d_model];
+            let mut s = 0.0_f32;
+            for j in 0..d_model {
+                s += std::hint::black_box(x_f32[j]) * std::hint::black_box(row_w[j]);
+            }
+            out_dense_f32[r] = s;
+        }
+    }
+    std::hint::black_box(&out_dense_f32);
+    let dense_f32_matvec_us = t6.elapsed().as_secs_f64() * 1e6;
+
     MlgruX86BenchmarkReport {
         arch_name: active_arch_name().to_string(),
         d_model,
@@ -348,6 +679,12 @@ pub fn run_mlgru_qci_ncm_arch_benchmark(d_model: usize, iters: usize) -> MlgruX8
         dense_fp64_matmul_us,
         scalar_ternary_us,
         arch_simd_ternary_us,
+        packed_2bit_f32_avx2_matvec_us,
+        dense_f32_matvec_us,
+        packed_2bit_vs_dense_matvec_speedup: dense_f32_matvec_us
+            / packed_2bit_f32_avx2_matvec_us.max(1e-9),
+        packed_2bit_mem_bytes: packed.memory_bytes(),
+        bf16_mem_bytes: mat_rows * d_model * 2,
         arch_simd_vs_dense_speedup: dense_fp64_matmul_us / arch_simd_ternary_us.max(1e-9),
         arch_simd_vs_scalar_speedup: scalar_ternary_us / arch_simd_ternary_us.max(1e-9),
         qci_ncm_mlgru_4level_us,
