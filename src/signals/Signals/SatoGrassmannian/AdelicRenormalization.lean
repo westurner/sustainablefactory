@@ -451,4 +451,38 @@ theorem finset_det3_union_disjoint {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S�
         (∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))) :=
   Finset.prod_union hDisj
 
+/-! ### Cycle 45: Nested-Cutoff `S₁ ⊆ S₂` `det₂`/`det₃` Shell Factorizations -/
+
+/-- Exact nested-cutoff factorization of `det₂` over `S₁ ⊆ S₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-subset-factor" (title := "satograssmannian-adelicrenormalization: finset_det2_subset_factor")]
+theorem finset_det2_subset_factor {S₁ S₂ : Finset ℕ} (hSub : S₁ ⊆ S₂) (s : ℂ) :
+    (∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂ \ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))) := by
+  have hunion : S₁ ∪ (S₂ \ S₁) = S₂ := Finset.union_sdiff_of_subset hSub
+  have h := finset_det2_union_disjoint (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right s
+  rwa [hunion] at h
+
+/-- Exact nested-cutoff factorization of `det₃` over `S₁ ⊆ S₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-subset-factor" (title := "satograssmannian-adelicrenormalization: finset_det3_subset_factor")]
+theorem finset_det3_subset_factor {S₁ S₂ : Finset ℕ} (hSub : S₁ ⊆ S₂) (s : ℂ) :
+    (∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂ \ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) := by
+  have hunion : S₁ ∪ (S₂ \ S₁) = S₂ := Finset.union_sdiff_of_subset hSub
+  have h := finset_det3_union_disjoint (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right s
+  rwa [hunion] at h
+
+/-- Exact shell quotient formula for `det₃` on `Re(s) > 0`:
+`det₃(S₂ \ S₁) = det₃(S₂) / det₃(S₁)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-sdiff-eq-div" (title := "satograssmannian-adelicrenormalization: finset_det3_sdiff_eq_div")]
+theorem finset_det3_sdiff_eq_div {S₁ S₂ : Finset ℕ} (hSub : S₁ ⊆ S₂)
+    (hS₁ : ∀ p ∈ S₁, 2 ≤ p) {s : ℂ} (hs : 0 < s.re) :
+    (∏ p ∈ S₂ \ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))) /
+        (∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) := by
+  have hne : (∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) ≠ 0 :=
+    finset_det3_ne_zero_of_re_pos S₁ hS₁ hs
+  rw [eq_div_iff hne, mul_comm, ← finset_det3_subset_factor hSub s]
+
 end Signals.SatoGrassmannian.AdelicRenormalization

@@ -301,4 +301,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **42** | `ConnesProlateOperator.lean` | Odd-parity finite-to-infinite boundary leakage: `prolateEmbed_mem_odd_dom`, `prolateOddInfOp_embed_tail`, `prolateOddInfOp_embed_tail_norm` |
 | **43** | `AdelicRenormalization.lean` | Finite-cutoff `det₁` nonvanishing & direct modulus ratios: `finset_det1_ne_zero_of_re_pos`, `norm_finset_det2_eq_norm_det1_mul_exp`, `norm_finset_det3_eq_norm_det1_mul_exp` |
 | **44** | `AdelicRenormalization.lean` | Disjoint prime-shell multiplicativity: `finset_det1_union_disjoint`, `finset_det2_union_disjoint`, `finset_det3_union_disjoint` |
+| **45** | `AdelicRenormalization.lean` | Nested-cutoff `S₁ ⊆ S₂` shell factorizations: `finset_det2_subset_factor`, `finset_det3_subset_factor`, `finset_det3_sdiff_eq_div` |
 
