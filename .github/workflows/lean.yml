@@ -33,8 +33,8 @@ jobs:
       - name: Check out compatible Physlib
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: westurner/physlib
-          ref: f6d7fe3d32f1849a153147f2868d6db2d9daf40a
+          repository: leanprover-community/physlib
+          ref: 7d983883c51c3b2519026b9fff4a1d9d6bc44ad2 # v4.36.0
           path: src/physlib
           persist-credentials: false
 
