@@ -1994,6 +1994,17 @@ fn py_benchmark_mlgru_qci_ncm_arch<'py>(
     d.set_item("dense_fp64_matmul_us", r.dense_fp64_matmul_us)?;
     d.set_item("scalar_ternary_us", r.scalar_ternary_us)?;
     d.set_item("arch_simd_ternary_us", r.arch_simd_ternary_us)?;
+    d.set_item(
+        "packed_2bit_f32_avx2_matvec_us",
+        r.packed_2bit_f32_avx2_matvec_us,
+    )?;
+    d.set_item("dense_f32_matvec_us", r.dense_f32_matvec_us)?;
+    d.set_item(
+        "packed_2bit_vs_dense_matvec_speedup",
+        r.packed_2bit_vs_dense_matvec_speedup,
+    )?;
+    d.set_item("packed_2bit_mem_bytes", r.packed_2bit_mem_bytes)?;
+    d.set_item("bf16_mem_bytes", r.bf16_mem_bytes)?;
     d.set_item("arch_simd_vs_dense_speedup", r.arch_simd_vs_dense_speedup)?;
     d.set_item("arch_simd_vs_scalar_speedup", r.arch_simd_vs_scalar_speedup)?;
     d.set_item("qci_ncm_mlgru_4level_us", r.qci_ncm_mlgru_4level_us)?;
@@ -2005,6 +2016,51 @@ fn py_benchmark_mlgru_qci_ncm_arch<'py>(
     d.set_item("max_arch_vs_scalar_err", r.max_arch_vs_scalar_err)?;
     d.set_item("vrc_destructive_residual", r.vrc_destructive_residual)?;
     Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mlgru_ternary_matmul_f64(
+    a: Vec<f64>,
+    w_i8: Vec<i8>,
+    m: usize,
+    k: usize,
+    n: usize,
+) -> PyResult<Vec<f64>> {
+    if a.len() != m * k || w_i8.len() != n * k {
+        return Err(PyValueError::new_err(format!(
+            "Shape mismatch: a.len()={}, expected {}, w_i8.len()={}, expected {}",
+            a.len(),
+            m * k,
+            w_i8.len(),
+            n * k
+        )));
+    }
+    Ok(mlgru_arch::ternary_matmul_f64_arch(&a, &w_i8, m, k, n))
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mlgru_packed_matvec_f32(
+    w_i8: Vec<i8>,
+    rows: usize,
+    cols: usize,
+    scale: f32,
+    x: Vec<f32>,
+) -> PyResult<Vec<f32>> {
+    if w_i8.len() != rows * cols || x.len() != cols {
+        return Err(PyValueError::new_err(format!(
+            "Shape mismatch: w_i8.len()={}, expected {}, x.len()={}, expected {}",
+            w_i8.len(),
+            rows * cols,
+            x.len(),
+            cols
+        )));
+    }
+    let packed = mlgru_arch::PackedTernaryMatrix::from_i8(&w_i8, rows, cols, scale);
+    let mut out = vec![0.0_f32; rows];
+    packed.matvec_f32(&x, &mut out);
+    Ok(out)
 }
 
 #[cfg(feature = "python")]
@@ -4608,6 +4664,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(py_benchmark_mlgru_qci_ncm_arch, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_ternary_matmul_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mlgru_packed_matvec_f32, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m

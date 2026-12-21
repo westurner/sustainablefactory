@@ -232,8 +232,19 @@ class MlgruTautologicalBundleKgcRanker:
         s_w = 1.0 / max(mean_abs, 1e-12)
         W_tgt_tern = np.clip(np.round(E_tgt * s_w), -1.0, 1.0)
         self.last_ternary_sparsity = float(np.mean(W_tgt_tern == 0.0))
-        # Zero-FP-MAC ternary accumulation (V_fibers ⊛ W_tgt_tern^T) / (s_w * sqrt(d))
-        s_inst_tern = (V_fibers @ W_tgt_tern.T) / (s_w * np.sqrt(float(d)))
+        # Zero-FP-MAC SIMD ternary accumulation (V_fibers ⊛ W_tgt_tern^T) / (s_w * sqrt(d))
+        import signals_numerical_adapter as sna
+
+        s_inst_flat = sna.py_mlgru_ternary_matmul_f64(
+            V_fibers.ravel().tolist(),
+            W_tgt_tern.astype(np.int8).ravel().tolist(),
+            n,
+            d,
+            n,
+        )
+        s_inst_tern = np.asarray(s_inst_flat, dtype=np.float64).reshape(n, n) / (
+            s_w * np.sqrt(float(d))
+        )
 
         # 3. MLGRU-Jeffrey multi-hop LGV recurrence with HGRN-style cummax forget gate
         #    (Zhu et al. 2026, §6.3.1): h_t = f_t * h_{t-1} + (1 - f_t) * c_t

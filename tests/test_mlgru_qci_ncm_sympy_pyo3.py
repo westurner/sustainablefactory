@@ -173,4 +173,32 @@ def test_mlgru_arch_x86_64_simd_accuracy_and_speedup(d_model: int) -> None:
     assert r["max_arch_vs_scalar_err"] < 1e-12
     assert abs(r["vrc_destructive_residual"]) < 1e-15
     assert r["arch_simd_vs_dense_speedup"] > 1.5
+    assert r["packed_2bit_vs_dense_matvec_speedup"] > 1.5
+    assert r["packed_2bit_mem_bytes"] * 8 == r["bf16_mem_bytes"]
     assert r["qci_ncm_mlgru_vs_ncm_attn_speedup"] > 10.0
+
+
+def test_mlgru_safetensors_x86_hosting_roundtrip(tmp_path) -> None:
+    import numpy as np
+    from sustainablefactory.mlgru_host import (
+        host_safetensors_on_x86_mlgru,
+        write_minimal_safetensors,
+    )
+
+    rng = np.random.default_rng(123)
+    tensors = {
+        "model.layers.0.self_attn.q_proj.weight": rng.normal(0.0, 0.05, (64, 64)).astype(np.float32),
+        "model.layers.0.mlp.gate_proj.weight": rng.normal(0.0, 0.05, (128, 64)).astype(np.float32),
+        "model.layers.0.mlp.down_proj.weight": rng.normal(0.0, 0.05, (64, 128)).astype(np.float32),
+    }
+    (tmp_path / "config.json").write_text(
+        '{"model_type": "llama", "hidden_size": 64, "num_hidden_layers": 1}',
+        encoding="utf-8",
+    )
+    write_minimal_safetensors(tmp_path / "model.safetensors", tensors)
+    rep = host_safetensors_on_x86_mlgru(tmp_path)
+    assert rep["n_layers_benchmarked"] == 3
+    assert math.isclose(rep["compression_ratio"], 8.0, rel_tol=0.0, abs_tol=1e-12)
+    assert 0.25 < rep["mean_sparsity"] < 0.45
+    assert rep["mean_cosine_sim"] > 0.75
+    assert rep["max_abs_err_vs_ref"] < 1e-4
