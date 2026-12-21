@@ -311,13 +311,13 @@ Evaluating the exact HuggingFace `config.json` dimensions of four frontier `24B`
 
 Downloading and benchmarking all 5 variants sequentially (`28` sampled layers / `14` PTQ audit layers, `n_threads=16` on `Intel Core i9-13900H`) yields:
 
-| Downloaded Variant | Orig Size | `2`-Bit / `Base-3` Size | `2`-Bit / `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | **$5.59$ / $4.47\text{ GiB}$** | `8.00x` / **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
-| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | **$6.64$ / $5.32\text{ GiB}$** | `8.00x` / **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
-| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | **$7.18$ / $5.75\text{ GiB}$** | `8.00x` / **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
-| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | **$7.28$ / $5.83\text{ GiB}$** | `8.00x` / `9.99x` | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
-| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | **$7.74$ / $6.19\text{ GiB}$** | `8.00x` / **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
+| Downloaded Variant | Orig Size | `2`-Bit Size | `Base-3` Size | `2`-Bit vs. `BF16` | `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | **$5.59\text{ GiB}$** | **$4.47\text{ GiB}$** | `8.00x` | **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
+| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | **$6.64\text{ GiB}$** | **$5.32\text{ GiB}$** | `8.00x` | **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
+| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | **$7.18\text{ GiB}$** | **$5.75\text{ GiB}$** | `8.00x` | **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
+| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | **$7.28\text{ GiB}$** | **$5.83\text{ GiB}$** | `8.00x` | **`9.99x`** | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
+| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | **$7.74\text{ GiB}$** | **$6.19\text{ GiB}$** | `8.00x` | **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
 
 *(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via `@pytest.mark.skipif(CI or GITHUB_ACTIONS or ...)` in [`tests/test_mlgru_qci_ncm_sympy_pyo3.py`](../tests/test_mlgru_qci_ncm_sympy_pyo3.py) and requires **`63 GB`** of free disk when run sequentially with automatic cleanup, or **`128 GB`** if `--keep` is passed.)*
 
@@ -462,4 +462,322 @@ All empirical neuromorphic-`NCM` energy/throughput numbers, ternary-`NCM` conver
     "https://arxiv.org/abs/2406.02528"
   ]
 }
+```
+
+---
+
+## 12. Glossary of Acronyms
+
+```{glossary}
+ALU
+   Arithmetic Logic Unit — digital processor circuitry executing integer
+   arithmetic and bitwise logic operations (`add`, `sub`, `and`, `xor`,
+   `ctz`), used exclusively in ternary `MLGRU` accumulation without
+   floating-point multipliers.
+
+AR
+   Autoregressive — sequential token-by-token language modeling paradigm
+   (e.g., `AR Transformer++`) requiring $L$ forward passes to generate $L$
+   tokens.
+
+ARC
+   AI2 Reasoning Challenge (`ARC-Easy`, `ARC-Challenge`) — multiple-choice
+   grade-school science benchmark used in `MLGRU` zero-shot evaluations.
+
+ARM64
+   64-bit Advanced RISC Machine (`aarch64`) instruction set architecture
+   supporting 128-bit `NEON` SIMD vector instructions.
+
+AUPR
+   Area Under the Precision-Recall Curve (`AUPR_ratio`) — gene regulatory
+   network edge-recovery metric in `BEELINE`.
+
+AUROC
+   Area Under the Receiver Operating Characteristic Curve — threshold-free
+   binary classification metric for causal graph and `KGC` evaluation.
+
+AVX2
+   Advanced Vector Extensions 2 — 256-bit `x86-64` `SIMD` instruction set
+   used by `mlgru_arch.rs` (`_mm256_and_si256`, `_mm256_xor_si256`,
+   `_mm256_add_pd`, `vpsllvd`, `vpsrad`, `vpmaddubsw`).
+
+AVX-VNNI
+   Advanced Vector Extensions Vector Neural Network Instructions (`vpdpbusd`)
+   — `x86-64` dot-product instructions used by `llama.cpp` `Q4_0` kernels.
+
+BEELINE
+   Benchmarking Evaluation of Gene Regulatory Network Inference Algorithms —
+   standard GRN evaluation suite (`DREAM4`) extended here to `BEELINE-KGC`
+   for Knowledge Graph Completion.
+
+BF16
+   Brain Floating-Point 16-bit (`bfloat16`) — 16-bit floating-point format
+   (1 sign, 8 exponent, 7 mantissa bits) used as the dense LLM baseline.
+
+BitBLAS
+   Bit-level Basic Linear Algebra Subprograms — low-bit/ternary GPU matrix
+   kernel library used in Zhu et al. (2026) for 13B/14B `MLGRU` inference.
+
+B-LIG
+   Boron-doped Laser-Induced Graphene — scale-selective active steering
+   layer in `Pressed-LHAT` optical-storage hardware.
+
+CausalBench
+   Causal Gene Regulatory Network Benchmark — interventional distribution
+   shift ($W_1$) and interventional $F_1$ suite over `DREAM4`.
+
+CI
+   Continuous Integration — automated build and test workflows (e.g., GitHub
+   Actions) where large `24B`–`32B` model downloads are skipped via `skipif`.
+
+CSR
+   Compressed Sparse Row — sparse matrix storage format (`SparseTernaryMatrix`
+   with `u16` column indices) for high-sparsity ternary weights.
+
+ctz
+   Count Trailing Zeros (`u32::trailing_zeros`) — hardware bit-scan
+   instruction used to skip zero entries in-place on 2-bit bitplanes.
+
+CUDA
+   Compute Unified Device Architecture — NVIDIA GPU parallel computing
+   platform (`CubeCL` `CudaRuntime`).
+
+DirAcc
+   Directional Accuracy — fraction of causal edges whose parent-to-child
+   orientation is recovered correctly.
+
+DLM
+   Diffusion Language Model (e.g., `MDLM`, `DUO`) — iterative discrete
+   denoising language model requiring $T$ `NFE` steps with $O(L^2)$ attention.
+
+DRAM
+   Dynamic Random-Access Memory — main system or GPU memory whose bandwidth
+   (e.g., `256 GB/s` on `RTX 4060`) bounds autoregressive `MatVec` decode.
+
+DREAM4
+   Dialogue on Reverse Engineering Assessment and Methods 4 — 5-network,
+   100-gene in-silico GRN benchmark used for `CausalBench`, `BEELINE`, and
+   `BEELINE-KGC`.
+
+DUO
+   Discrete Uniform-state Diffusion Language Model — continuous-time discrete
+   diffusion baseline compared against `NCM`.
+
+EPR
+   Early Precision Ratio — top-$k$ edge precision relative to random chance
+   in `BEELINE`.
+
+F16
+   IEEE 754 Half-Precision 16-bit Floating-Point (`FP16`) format.
+
+F32
+   IEEE 754 Single-Precision 32-bit Floating-Point (`FP32`) format.
+
+F64
+   IEEE 754 Double-Precision 64-bit Floating-Point (`FP64`) format.
+
+FFN
+   Feed-Forward Network — channel-mixing MLP/GLU block in Transformer and
+   `MLGRU` layers.
+
+FP-MAC
+   Floating-Point Multiply-Accumulate — floating-point $a \times b + c$
+   operation eliminated from `MLGRU` ternary BitLinear mixers.
+
+GGUF
+   GGML Universal File — binary container format (v2/v3) for quantized LLM
+   weights (`F32`, `F16`, `BF16`, `Q4_0`, `Q8_0`) parsed natively by
+   `mlgru_host.rs`.
+
+GLU
+   Gated Linear Unit — MatMul-free channel-mixing block using ternary
+   projections and elementwise `SiLU` gating.
+
+GPU
+   Graphics Processing Unit — massively parallel accelerator (`RTX 4060`
+   Laptop GPU with `8,188 MiB` VRAM).
+
+GraphRAG
+   Graph-based Retrieval-Augmented Generation — multi-hop knowledge-graph
+   evidence retrieval coupled with Quantum Jeffrey kinematics in `QCI-NCM`.
+
+HAL
+   Hardware Abstraction Layer — low-level graphics/compute driver interface
+   (e.g., `wgpu` running over the Vulkan HAL).
+
+HBM
+   High Bandwidth Memory — stacked GPU memory used in datacenter accelerators.
+
+HGRN
+   Hierarchically Gated Recurrent Neural Network — linear RNN architecture
+   whose `cummax` forget-gate lower-bound initialization is adopted by
+   `MLGRU`.
+
+KGC
+   Knowledge Graph Completion — link prediction over $(h, r, t)$ triples
+   scored via `De Clercq (2026)` tautological bundles and `VRC` exclusion.
+
+KV
+   Key-Value Cache — attention state buffer growing linearly with context
+   length in Transformer models.
+
+LHAT
+   Lignin-Vitrimer Holographic Archival Tape (`Pressed-LHAT`) — Bragg-depth
+   photonic storage medium hosting frozen `NCM` codebooks and active `N-LIG`/
+   `B-LIG` LoRA steering layers.
+
+LLM
+   Large Language Model.
+
+LM1B
+   One Billion Word Language Modeling Benchmark.
+
+LoRA
+   Low-Rank Adaptation — parameter-efficient fine-tuning and scale-selective
+   steering adapter.
+
+LUT
+   Look-Up Table — L1-resident decoding table (e.g., `1.2 KB` `TRIT5_LUT`
+   unpacking 5 Base-3 trits per byte).
+
+MAC
+   Multiply-Accumulate operation.
+
+MatMul
+   Matrix Multiplication.
+
+MatVec
+   Matrix-Vector Multiplication — dominant memory-bound kernel in token-by-token
+   autoregressive decoding.
+
+MBR
+   Minimum Bayes Risk — parallel candidate-selection decoding strategy
+   accelerated by `OAM` channels.
+
+MDLM
+   Masked Diffusion Language Model.
+
+MLGRU
+   MatMul-free Linear Gated Recurrent Unit — diagonal linear recurrence with
+   ternary BitLinear projections (`Zhu et al. 2026`, `s43588-026-01089-4`).
+
+MRR
+   Mean Reciprocal Rank — standard `KGC` ranking metric (`MRR`, `MRR_low`).
+
+NCM
+   Next-Concept Modeling (`Kumbong et al. 2026`, `arXiv:2610.14162`) —
+   coarse-to-fine parallel generation over $K \ll L$ semantic levels.
+
+NEON
+   ARM Advanced `SIMD` 128-bit vector instruction set (`aarch64`).
+
+NFE
+   Number of Function Evaluations — count of sequential denoising or
+   coarse-to-fine generation steps.
+
+ngl
+   Number of GPU Layers (`-ngl`) — `llama.cpp`-style static layer-split
+   parameter assigning blocks `0..ngl-1` to GPU VRAM and remaining blocks to
+   host RAM.
+
+N-LIG
+   Nitrogen-doped Laser-Induced Graphene — scale-selective active steering
+   layer in `Pressed-LHAT` hardware.
+
+OAM
+   Orbital Angular Momentum — spatial optical multiplexing mode supporting
+   parallel `MBR` decoding.
+
+OWT
+   OpenWebText — open-source English pretraining corpus.
+
+PCIe
+   Peripheral Component Interconnect Express — host-to-GPU interconnect bus.
+
+PIQA
+   Physical Interaction Question Answering — zero-shot commonsense benchmark.
+
+PTQ
+   Post-Training Quantization — converting pretrained `BF16`/`Q4_0` weights
+   to ternary `2.0`-bit or `1.60`-bit Base-3 representations without
+   retraining (`Uniform`, `Lloyd-Max`, `2-Stage Residual`).
+
+PyO3
+   Rust-to-Python FFI binding framework built via `maturin`.
+
+Q4_0
+   4-bit block-32 integer quantization format (`4.5` bits/weight including
+   per-block `FP16` scale).
+
+Q8_0
+   8-bit block-32 integer quantization format (`Q8` embeddings in host RAM).
+
+QAT
+   Quantization-Aware Training.
+
+QCI
+   Quantum Causal Inference (`QCI-NCM`) — Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$
+   / `VRC` Plücker causal modeling coupled with Pearl $\operatorname{do}$-calculus
+   and Quantum Jeffrey kinematics.
+
+RISC-V
+   Reduced Instruction Set Computer V (`riscv64gc`) — open-standard 64-bit
+   ISA targeted by `ternary_accumulate_riscv64`.
+
+RMSNorm
+   Root Mean Square Layer Normalization — activation normalization preceding
+   BitLinear ternary accumulation.
+
+RoPE
+   Rotary Position Embedding — norm-preserving orthogonal fiber rotation
+   $R(\theta_r)$ used for relation transport on tautological bundles.
+
+SIMD
+   Single Instruction, Multiple Data — vector execution model (`AVX2`, `NEON`).
+
+SiLU
+   Sigmoid Linear Unit ($\tau(x) = x\,\sigma(x)$) — smooth activation used in
+   `MLGRU` candidate state $c_t$ and `GLU` gating.
+
+SPIR-V
+   Standard Portable Intermediate Representation - Vulkan — GPU shader
+   intermediate bytecode emitted by `CubeCL` `WgpuRuntime`.
+
+SRAM
+   Static Random-Access Memory — on-chip neurocore memory on Intel Loihi 2.
+
+STREAMLINE
+   Trajectory and bifurcation-time evaluation benchmark (Kendall $\tau$,
+   $|\Delta t_{\mathrm{bif}}|$).
+
+VQ-VAE
+   Vector-Quantized Variational Autoencoder — multiscale residual discrete
+   codebook encoder used in `NCM` Stage 1 distillation.
+
+VRAM
+   Video Random-Access Memory — dedicated GPU memory (`8,188 MiB` on
+   `RTX 4060` Laptop GPU).
+
+VRC
+   Vector-Relation Configuration — homogeneous Plücker Grassmannian
+   amplitude enforcing exact destructive interference at $x_X = -1$ without
+   division or ternary-$QK^\top$ attention.
+
+W8A8
+   8-bit Weights and 8-bit Activations quantization regime.
+
+W8A16
+   8-bit Weights and 16-bit Activations quantization regime (preserves Loihi 2
+   `MLGRU` accuracy).
+
+wgpu
+   Rust WebGPU implementation (`wgpu 24`) executing `WGSL` compute shaders
+   over Vulkan HAL.
+
+WGSL
+   WebGPU Shading Language — portable GPU compute shader language used by
+   `MLGRU_WGSL`.
+
+x86-64
+   64-bit x86 instruction set architecture (`x86_64-unknown-linux-gnu`).
 ```
