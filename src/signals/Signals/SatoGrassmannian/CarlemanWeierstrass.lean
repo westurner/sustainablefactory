@@ -1,18 +1,22 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Group
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.RemainingGaps
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Group
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.RemainingGaps
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -570,6 +574,7 @@ end OperatorSchattenAndAdelic
 
 section ComplexInfiniteProducts
 
+set_option maxHeartbeats 800000 in
 /-- **Elementary Log Bound:** For `‖w‖ ≤ 1/2`, `‖Complex.log (1 + w)‖ ≤ 2 ‖w‖`. -/
 @[blueprint "lem:satograssmannian-carlemanweierstrass-norm-log-one-add-le" (title := "satograssmannian-carlemanweierstrass: norm_log_one_add_le")]
 lemma norm_log_one_add_le {w : ℂ} (hw : ‖w‖ ≤ 1 / 2) :
@@ -599,10 +604,7 @@ lemma norm_log_one_add_le {w : ℂ} (hw : ‖w‖ ≤ 1 / 2) :
     · ring
   have hInt : IntervalIntegrable (fun t : ℝ => w / (1 + (t : ℂ) * w)) MeasureTheory.volume 0 1 := by
     refine ContinuousOn.intervalIntegrable ?_
-    refine continuousOn_const.div
-      ((continuous_const.add (Complex.continuous_ofReal.mul continuous_const)).continuousOn) ?_
-    intro t ht
-    exact norm_ne_zero_iff.mp (by linarith [hnorm_ge t ht])
+    fun_prop (disch := intro t ht; exact norm_ne_zero_iff.mp (by linarith [hnorm_ge t ht]))
   have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hInt
   simp only [Complex.ofReal_one, one_mul, Complex.ofReal_zero, zero_mul, add_zero,
     Complex.log_one, sub_zero] at hFTC

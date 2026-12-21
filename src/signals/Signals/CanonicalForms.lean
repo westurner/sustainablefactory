@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.CanonicalForms
 

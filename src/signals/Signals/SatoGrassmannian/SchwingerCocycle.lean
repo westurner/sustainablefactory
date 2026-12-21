@@ -1,12 +1,16 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Algebra.Lie.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Signals.SatoGrassmannian.Base
-import Signals.SatoGrassmannian.CircleL2
-import Signals.SatoGrassmannian.RemainingGaps
-import Signals.SatoGrassmannian.CarlemanWeierstrass
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Signals.SatoGrassmannian.Base
+public import Signals.SatoGrassmannian.CircleL2
+public import Signals.SatoGrassmannian.RemainingGaps
+public import Signals.SatoGrassmannian.CarlemanWeierstrass
+
+@[expose] public section
 
 open scoped InnerProductSpace BigOperators
 

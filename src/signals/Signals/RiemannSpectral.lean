@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic
-import Signals.GrassmannianEBR
-import Signals.Plabic
-import Signals.QuantumCausalInference
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic
+public import Signals.GrassmannianEBR
+public import Signals.Plabic
+public import Signals.QuantumCausalInference
+
+@[expose] public section
 
 namespace Signals.RiemannSpectral
 

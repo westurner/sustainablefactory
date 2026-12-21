@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Signals.SatoGrassmannian.TraceClassFredholmDet
-import Signals.SatoGrassmannian.SchurPolarTraceBound
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Signals.SatoGrassmannian.TraceClassFredholmDet
+public import Signals.SatoGrassmannian.SchurPolarTraceBound
+
+@[expose] public section
 
 /-!
 # RH-ENG-0 & QG-ENG-4 Final Glue: `FredholmDetTheory` Bundle & Discrete `QES` Page Turnover

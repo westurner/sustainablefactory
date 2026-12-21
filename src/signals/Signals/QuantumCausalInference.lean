@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.Geometry
-import Signals.Huygens
-import Signals.LayerCodes
-import Signals.Plabic
-import Signals.SolitonBus
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.Geometry
+public import Signals.Huygens
+public import Signals.LayerCodes
+public import Signals.Plabic
+public import Signals.SolitonBus
+
+@[expose] public section
 
 /-!
 # Grassmannian Geometry of Quantum Causal Inference, Counterfactual Semantics, Constructor Theory, and the Mpemba / Entropy-Siphoning Laws

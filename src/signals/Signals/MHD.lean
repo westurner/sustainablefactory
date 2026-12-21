@@ -1,19 +1,23 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic
-import Signals.Acoustics
-import Signals.Applications
-import Signals.Propagation
-import Signals.Units
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic
+public import Signals.Acoustics
+public import Signals.Applications
+public import Signals.Propagation
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.MHD
 
@@ -1474,6 +1478,19 @@ lemma quasilinear_plateau_saturation (ω_p k n_0 : ℝ) :
     landauGrowthRate ω_p k n_0 0 = 0 := by
   unfold landauGrowthRate
   ring
+
+/-- Derivative of the normalized Gaussian Maxwellian `v ↦ exp(-v² / 2)` is `-v * exp(-v² / 2)`. -/
+lemma gaussian_maxwellian_hasDerivAt (v : ℝ) :
+    HasDerivAt (fun velocity : ℝ => Real.exp (-(velocity ^ 2) / 2))
+      (-v * Real.exp (-(v ^ 2) / 2)) v := by
+  have h1 : HasDerivAt (fun velocity : ℝ => -(velocity ^ 2) / 2) (-v) v := by
+    have h := ((hasDerivAt_pow 2 v).neg.div_const 2)
+    convert h using 1
+    push_cast
+    ring
+  have h2 := (Real.hasDerivAt_exp (-(v ^ 2) / 2)).comp v h1
+  rw [mul_comm] at h2
+  exact h2
 
 /-- Resonant wave-particle power conservation: the electrostatic energy growth rate
 `2 * γ * U_wave` plus the resonant beam kinetic-energy loss rate `-(2 * γ * U_wave)` sums to zero. -/

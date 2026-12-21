@@ -1,5 +1,9 @@
-import Architect
-import Physlib.Electromagnetism.Dynamics.Basic
+module
+
+public import Architect
+public import Physlib.Electromagnetism.Dynamics.Basic
+
+@[expose] public section
 
 namespace Signals.Physlib
 

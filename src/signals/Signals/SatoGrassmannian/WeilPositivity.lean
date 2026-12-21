@@ -1,12 +1,16 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Signals.SatoGrassmannian.RHGaps
-import Signals.SatoGrassmannian.RemainingGaps
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Signals.SatoGrassmannian.RHGaps
+public import Signals.SatoGrassmannian.RemainingGaps
+
+@[expose] public section
 
 /-!
 # Weil Positivity Criterion & Explicit-Formula Spectral Bridge
@@ -163,6 +167,7 @@ theorem weilQuadForm_im_eq_zero {Z : Finset ℂ} {m : ℂ → ℕ}
   simp only [Complex.conj_im] at him
   linarith
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 3.3 (Weil Positivity Criterion — Full Bidirectional Equivalence):**
 For any finite conjugation-invariant zero set `Z` with positive symmetric multiplicities `m`,
 every zero in `Z` is real (RH) **if and only if** `Re Q_W(P) ≥ 0` for all complex polynomials `P`. -/

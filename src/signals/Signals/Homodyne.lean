@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.IQ
-import Signals.NonDestructive
-import Signals.Propagation
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+public import Signals.NonDestructive
+public import Signals.Propagation
+
+@[expose] public section
 
 namespace Signals.Homodyne
 

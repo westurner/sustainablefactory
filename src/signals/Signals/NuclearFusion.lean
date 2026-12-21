@@ -1,14 +1,18 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
-import Signals.MHD
-import Signals.QuantumCausalInference
-import Signals.QuantumTrajectories
-import Signals.SatoGrassmannian.SchubertQFIM
-import Signals.SatoGrassmannian.PDESolver
-import Signals.Scattering
-import Signals.YangMillsHiggsCPT
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+public import Signals.MHD
+public import Signals.QuantumCausalInference
+public import Signals.QuantumTrajectories
+public import Signals.SatoGrassmannian.SchubertQFIM
+public import Signals.SatoGrassmannian.PDESolver
+public import Signals.Scattering
+public import Signals.YangMillsHiggsCPT
+
+@[expose] public section
 
 namespace Signals.NuclearFusion
 

@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # RH-ENG-1 & RH-ENG-3: `AlpogeRHWitness` Bridge to Global Li, Strip-Gaussian Weil, & dBN ≤ 0

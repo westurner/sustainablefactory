@@ -1,7 +1,11 @@
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.ATSC3
 

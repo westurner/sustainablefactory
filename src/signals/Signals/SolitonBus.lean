@@ -1,16 +1,20 @@
-import Architect
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Fin.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
-import Signals.Coherence
-import Signals.Geometry
-import Signals.Huygens
-import Signals.Lasers
-import Signals.OAM
-import Signals.Propagation
-import Signals.QISM
-import Signals.Units
+module
+
+public import Architect
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic
+public import Signals.Coherence
+public import Signals.Geometry
+public import Signals.Huygens
+public import Signals.Lasers
+public import Signals.OAM
+public import Signals.Propagation
+public import Signals.QISM
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.SolitonBus
 

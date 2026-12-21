@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Signals.SatoGrassmannian.Gr24Truncation
-import Signals.SatoGrassmannian.KPFlow
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Signals.SatoGrassmannian.Gr24Truncation
+public import Signals.SatoGrassmannian.KPFlow
+
+@[expose] public section
 
 namespace Signals.SatoGrassmannian.HirotaKP
 

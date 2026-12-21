@@ -1,6 +1,10 @@
-import Mathlib.Tactic
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Signals
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Signals
+
+@[expose] public section
 
 namespace SignalsTests
 
@@ -3766,16 +3770,16 @@ example : landauGrowthRate 2 3 4 (-1) < 0 := by
 /-- Checked Gaussian Maxwellian derivative at v = 1 is negative: -exp(-1/2). -/
 example : HasDerivAt (fun velocity : ℝ => Real.exp (-(velocity ^ 2) / 2))
     (-Real.exp (-(1 / 2 : ℝ))) 1 := by
-  convert (Real.hasDerivAt_exp (- ((1 : ℝ) ^ 2) / 2)).comp 1
-    (((hasDerivAt_id (1 : ℝ)).pow 2).neg.div_const 2) using 1 <;>
-    norm_num [Function.comp_def]
+  have h := gaussian_maxwellian_hasDerivAt 1
+  rwa [show (-(1 : ℝ) * Real.exp (-((1 : ℝ) ^ 2) / 2) : ℝ) = -Real.exp (-(1 / 2 : ℝ)) by
+    norm_num] at h
 
 /-- Checked Gaussian Maxwellian derivative at v = -1 is positive: +exp(-1/2). -/
 example : HasDerivAt (fun velocity : ℝ => Real.exp (-(velocity ^ 2) / 2))
     (Real.exp (-(1 / 2 : ℝ))) (-1) := by
-  convert (Real.hasDerivAt_exp (- ((-1 : ℝ) ^ 2) / 2)).comp (-1)
-    (((hasDerivAt_id (-1 : ℝ)).pow 2).neg.div_const 2) using 1 <;>
-    norm_num [Function.comp_def]
+  have h := gaussian_maxwellian_hasDerivAt (-1)
+  rwa [show (-(-1 : ℝ) * Real.exp (-((-1 : ℝ) ^ 2) / 2) : ℝ) = Real.exp (-(1 / 2 : ℝ)) by
+    norm_num] at h
 
 /-- Forward wave (k = 1) in a Gaussian thermal Maxwellian damps (γ < 0). -/
 example : landauGrowthRate 1 1 1 (-Real.exp (-(1 / 2 : ℝ))) < 0 :=

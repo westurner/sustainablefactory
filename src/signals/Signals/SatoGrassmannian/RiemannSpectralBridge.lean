@@ -1,15 +1,19 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Signals.RiemannSpectral
-import Signals.SatoGrassmannian.Gr24Truncation
-import Signals.SatoGrassmannian.HirotaKP
-import Signals.SatoGrassmannian.RHGaps
-import Signals.SatoGrassmannian.RemainingGaps
-import Signals.SatoGrassmannian.CarlemanWeierstrass
-import Signals.SatoGrassmannian.WeilPositivity
-import Signals.SatoGrassmannian.WeilGaussianL1
-import Signals.SatoGrassmannian.SegalWilsonGr24
-import Signals.SatoGrassmannian.SchubertQFIM
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Signals.RiemannSpectral
+public import Signals.SatoGrassmannian.Gr24Truncation
+public import Signals.SatoGrassmannian.HirotaKP
+public import Signals.SatoGrassmannian.RHGaps
+public import Signals.SatoGrassmannian.RemainingGaps
+public import Signals.SatoGrassmannian.CarlemanWeierstrass
+public import Signals.SatoGrassmannian.WeilPositivity
+public import Signals.SatoGrassmannian.WeilGaussianL1
+public import Signals.SatoGrassmannian.SegalWilsonGr24
+public import Signals.SatoGrassmannian.SchubertQFIM
+
+@[expose] public section
 
 /-!
 # Formal Bridge Between `Signals.RiemannSpectral` and `Signals.SatoGrassmannian`

@@ -1,16 +1,20 @@
-import Architect
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.AntimatterGravity
-import Signals.DDF
-import Signals.DFT
-import Signals.QuantumTrajectories
-import Signals.RiemannSpectral
-import Signals.SatoGrassmannian.SegalWilsonGr24
+module
+
+public import Architect
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.AntimatterGravity
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.QuantumTrajectories
+public import Signals.RiemannSpectral
+public import Signals.SatoGrassmannian.SegalWilsonGr24
+
+@[expose] public section
 
 namespace Signals.QuantumGravitySufficiency
 

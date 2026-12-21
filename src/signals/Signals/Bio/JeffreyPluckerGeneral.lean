@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Architect
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Generalized Lüders–Jeffrey Plücker Preservation on `Gr_ℂ(k, n)` (`Signals.Bio.JeffreyPluckerGeneral`)

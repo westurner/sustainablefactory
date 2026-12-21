@@ -1,16 +1,20 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Signals.SatoGrassmannian.Base
-import Signals.SatoGrassmannian.RieszSchauder
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.SchwingerCocycle
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Signals.SatoGrassmannian.Base
+public import Signals.SatoGrassmannian.RieszSchauder
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.SchwingerCocycle
+
+@[expose] public section
 
 /-!
 # Trace-Class Ideal, Pressley–Segal Central Extension `GL̂_(2)⁰(H)` & Determinant Line Bundle `Det*`
@@ -1910,7 +1914,7 @@ omit [CompleteSpace E] in
 private lemma isClosed_ker_clm (F : E →L[ℂ] E) : IsClosed (LinearMap.ker F.toLinearMap : Set E) :=
   isClosed_singleton.preimage F.continuous
 
-private lemma mem_ker_of_mem_orth_orth (F : E →L[ℂ] E) {y : E}
+lemma mem_ker_of_mem_orth_orth (F : E →L[ℂ] E) {y : E}
     (hy : y ∈ (LinearMap.ker F.toLinearMap)ᗮᗮ) :
     F y = 0 := by
   let K := LinearMap.ker F.toLinearMap

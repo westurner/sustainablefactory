@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Ring.Units
-import Signals.SatoGrassmannian.DeterminantBundle
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Signals.SatoGrassmannian.DeterminantBundle
+
+@[expose] public section
 
 /-!
 # Trace-Class (ℐ₁) Extension of `finiteRankDet` for `LidskiiFredholmDetCertificate`
@@ -358,13 +362,13 @@ theorem finiteRankDet_lipschitz_simon
     simpa [C] using hMVT
 
 /-- Canonical finite-rank approximating sequence `F_n → A` in `‖·‖₁` with `‖A - F_n‖₁ < 1/(n+1)`. -/
-private noncomputable def approxSeq (A : TraceClassPerturb E) (n : ℕ) :
+noncomputable def approxSeq (A : TraceClassPerturb E) (n : ℕ) :
     { F : E →L[ℂ] E // FiniteDimensional ℂ (LinearMap.range F.toLinearMap) ∧
       TraceIdealNorm.traceNorm (A.op - F) < 1 / (n + 1 : ℝ) } :=
   let h := TraceIdealNorm.exists_finiteRank_approx A.isTraceClass (1 / (n + 1 : ℝ)) (by positivity)
   ⟨h.choose, h.choose_spec⟩
 
-private lemma approxSeq_det_cauchy (A : TraceClassPerturb E) :
+lemma approxSeq_det_cauchy (A : TraceClassPerturb E) :
     CauchySeq (fun n =>
       finiteRankDet ⟨idAdd (approxSeq A n).1, idAdd_mem_finiteRankMonoid (approxSeq A n).2.1⟩) := by
   rw [Metric.cauchySeq_iff]

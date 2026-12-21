@@ -16,8 +16,12 @@ Based on the principle that erasing information entangled with an observer (nega
 
 -/
 
-import Architect
-import Mathlib.Basic.Real.Basic
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Signals.QuantumCooling
 

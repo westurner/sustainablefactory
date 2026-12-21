@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
-import Signals.DFT
-import Signals.EMT
-import Signals.Nanolithography
-import Signals.QuantumCausalInference
-import Signals.SolitonBus
-import Signals.Superradiance
-import Signals.TimeCrystals
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+public import Signals.DFT
+public import Signals.EMT
+public import Signals.Nanolithography
+public import Signals.QuantumCausalInference
+public import Signals.SolitonBus
+public import Signals.Superradiance
+public import Signals.TimeCrystals
+
+@[expose] public section
 
 namespace Signals.CarbonMaterialsQCTC
 

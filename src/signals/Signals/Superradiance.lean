@@ -1,14 +1,18 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic
-import Signals.EMT
-import Signals.Nanolithography
-import Signals.Scattering
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic
+public import Signals.EMT
+public import Signals.Nanolithography
+public import Signals.Scattering
+
+@[expose] public section
 
 namespace Signals.Superradiance
 

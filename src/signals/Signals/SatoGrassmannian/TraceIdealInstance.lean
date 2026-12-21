@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Matrix.Block
-import Signals.SatoGrassmannian.SchurPolarTraceBound
-import Signals.SatoGrassmannian.TraceClassFredholmDet
-import Signals.SatoGrassmannian.SegalWilsonGr24
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Signals.SatoGrassmannian.SchurPolarTraceBound
+public import Signals.SatoGrassmannian.TraceClassFredholmDet
+public import Signals.SatoGrassmannian.SegalWilsonGr24
+
+@[expose] public section
 
 /-!
 # QG-ENG-10d: Concrete `[TraceIdealNorm E]` Instance & Unconditional Hardy `H₊` Discharge

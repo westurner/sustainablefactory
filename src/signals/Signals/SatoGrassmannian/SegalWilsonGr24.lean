@@ -1,12 +1,16 @@
-import Architect
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Signals.SatoGrassmannian.CircleL2
-import Signals.SatoGrassmannian.Gr24Truncation
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.HirotaKP
-import Signals.SatoGrassmannian.SchwingerCocycle
-import Signals.SatoGrassmannian.DeterminantBundle
+module
+
+public import Architect
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Signals.SatoGrassmannian.CircleL2
+public import Signals.SatoGrassmannian.Gr24Truncation
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.HirotaKP
+public import Signals.SatoGrassmannian.SchwingerCocycle
+public import Signals.SatoGrassmannian.DeterminantBundle
+
+@[expose] public section
 
 /-!
 # Segal–Wilson `det_Fr` = Finite `Gr_ℂ(2, 4)` Schur `τ`-Function

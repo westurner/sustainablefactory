@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Dynamics.PeriodicPts.Lemmas
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.Plabic
 

@@ -1,20 +1,24 @@
-import Architect
-import Signals.EMT
-import Signals.AntiFireCannon
-import Signals.FireSuppression
-import Signals.Nanolithography
-import Signals.QEDGravity
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Basic.Real.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic
-import Signals.Geometry
-import Signals.Huygens
-import Signals.Scattering
+module
+
+public import Architect
+public import Signals.EMT
+public import Signals.AntiFireCannon
+public import Signals.FireSuppression
+public import Signals.Nanolithography
+public import Signals.QEDGravity
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic
+public import Signals.Geometry
+public import Signals.Huygens
+public import Signals.Scattering
+
+@[expose] public section
 
 namespace Signals.DDF
 
@@ -5361,8 +5365,8 @@ theorem schur_plucker_inversion_free_and_twistor_vane_identities
     ring
   have hSigma33 : Sigma4 3 3 = 1 + turbulence ^ 2 := by
     dsimp [Sigma4, J, impellerShear4x4]
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_four, Fin.isValue]
-    dsimp [Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.mul_apply, Fin.sum_univ_four, Fin.isValue]
+    dsimp [Function.swap, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_three, Matrix.vecHead, Matrix.vecTail]
     ring
   have h1_tau_ne : 1 + turbulence ^ 2 ≠ 0 := by positivity

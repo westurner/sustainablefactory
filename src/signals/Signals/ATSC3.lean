@@ -1,2 +1,4 @@
-import Signals.ATSC3.ZadoffChuQCI
-import Signals.ATSC3.BCHSyndrome
+module
+
+public import Signals.ATSC3.ZadoffChuQCI
+public import Signals.ATSC3.BCHSyndrome

@@ -1,5 +1,9 @@
-import Mathlib.Basic.Complex.Basic
-import Signals.SatoGrassmannian.SchubertQFIM
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Signals.SatoGrassmannian.SchubertQFIM
+
+@[expose] public section
 
 namespace Signals.ATSC
 

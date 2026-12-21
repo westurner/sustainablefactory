@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Units
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.Pending
 

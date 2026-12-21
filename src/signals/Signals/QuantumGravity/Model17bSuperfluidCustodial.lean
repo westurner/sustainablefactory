@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Model `17b`: Superfluid Substrate Custodial Microphysics (`ℤ₂` Locking & Parity-Protected LIV)

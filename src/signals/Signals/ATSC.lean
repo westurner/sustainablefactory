@@ -1,4 +1,6 @@
-import Signals.ATSC.KleinQuadric
-import Signals.ATSC.McWeenyQCI
-import Signals.ATSC.PlabicEqualizer
-import Signals.ATSC.SingleStickAlias
+module
+
+public import Signals.ATSC.KleinQuadric
+public import Signals.ATSC.McWeenyQCI
+public import Signals.ATSC.PlabicEqualizer
+public import Signals.ATSC.SingleStickAlias

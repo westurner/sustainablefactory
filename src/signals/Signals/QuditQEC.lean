@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
-import Signals.OAM
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+public import Signals.OAM
+
+@[expose] public section
 
 namespace Signals.Pending
 

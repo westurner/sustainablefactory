@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Signals.SatoGrassmannian.DeterminantBundle
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.SegalWilsonGr24
-import Signals.SolitonBus
+module
+
+public import Architect
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Signals.SatoGrassmannian.DeterminantBundle
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.SegalWilsonGr24
+public import Signals.SolitonBus
+
+@[expose] public section
 
 /-!
 # Metaplectic Quantum Tautochrone Operator on `Signals.SatoGrassmannian`

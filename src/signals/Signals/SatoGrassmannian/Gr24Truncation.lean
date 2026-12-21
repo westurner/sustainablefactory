@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Signals.SatoGrassmannian.Base
-import Signals.SatoGrassmannian.RieszSchauder
-import Signals.SatoGrassmannian.CircleL2
+module
+
+public import Architect
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Signals.SatoGrassmannian.Base
+public import Signals.SatoGrassmannian.RieszSchauder
+public import Signals.SatoGrassmannian.CircleL2
+
+@[expose] public section
 
 open scoped InnerProductSpace
 

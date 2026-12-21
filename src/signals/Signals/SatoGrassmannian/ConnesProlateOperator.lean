@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # RH-ENG-4 (Tier B): Semilocal Connes–Consani–Moscovici Prolate Operator in Legendre Basis

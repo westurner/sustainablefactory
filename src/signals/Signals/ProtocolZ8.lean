@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Data.Nat.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.Pending
 

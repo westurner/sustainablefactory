@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Contracts
-import Signals.Propagation
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Contracts
+public import Signals.Propagation
+
+@[expose] public section
 
 namespace Signals.Acoustics
 

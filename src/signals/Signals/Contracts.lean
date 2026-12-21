@@ -1,5 +1,9 @@
-import Architect
-import Mathlib.Basic.Real.Basic
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Signals.Contracts
 

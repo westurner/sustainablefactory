@@ -1,12 +1,16 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
-import Signals.AntimatterGravity
-import Signals.DDF
-import Signals.RiemannSpectral
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic
+public import Signals.AntimatterGravity
+public import Signals.DDF
+public import Signals.RiemannSpectral
+
+@[expose] public section
 
 namespace Signals.YangMillsHiggsCPT
 

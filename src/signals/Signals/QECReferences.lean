@@ -1,4 +1,9 @@
-import Architect
+module
+
+public import Architect
+
+@[expose] public section
+
 namespace Signals.Pending
 
 /-! # Reference-only quantum error-correction registry

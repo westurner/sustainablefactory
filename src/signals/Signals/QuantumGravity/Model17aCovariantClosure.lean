@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic
-import Signals.QuantumGravity.TwistorAnomalySplit
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic
+public import Signals.QuantumGravity.TwistorAnomalySplit
+
+@[expose] public section
 
 /-!
 # Model `17a` (Covariant, No-DDF): Ghost-Free Nonlocal UV Form Factor & SD/ASD Dirac Closure

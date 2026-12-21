@@ -1,7 +1,12 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
-import Signals.EMT
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic
+public import Signals.EMT
+
+@[expose] public section
+
 namespace Signals
 
 /-! Exact algebraic audits for the proposed 3-zone SFG cannon model. -/

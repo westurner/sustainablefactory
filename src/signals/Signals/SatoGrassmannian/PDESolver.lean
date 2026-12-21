@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.HirotaKP
-import Signals.SatoGrassmannian.KP2Nonlinear
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.HirotaKP
+public import Signals.SatoGrassmannian.KP2Nonlinear
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -405,6 +409,7 @@ theorem solitonTau_pos_of_totallyNonneg (κ v w : Fin 4 → ℝ)
 ## Section 4: Exponential Gauge Invariance, KdV 2-Soliton & Exact `sech²` KdV PDE
 ============================================================================ -/
 
+set_option maxHeartbeats 800000 in
 /-- **Theorem 4.1 (Exponential Gauge Invariance of `u = 2 ∂₁² log τ`):**
 Multiplying `τ` by `exp(a t₁ + b t₂ + c t₃)` leaves the KP potential `kpU τ` unchanged. -/
 @[blueprint "the:sato-pdesolver-kpu-mul-cexp-linear" (title := "sato-pdesolver: kpU_mul_cexp_linear")]

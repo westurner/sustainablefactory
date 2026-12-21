@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Contracts
-import Signals.IQ
-import Signals.Propagation
-import Signals.QISM
+module
+
+public import Architect
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Contracts
+public import Signals.IQ
+public import Signals.Propagation
+public import Signals.QISM
+
+@[expose] public section
 
 namespace Signals.Scattering
 

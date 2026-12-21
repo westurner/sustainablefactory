@@ -1,5 +1,9 @@
-import Architect
-import Signals.DDF
+module
+
+public import Architect
+public import Signals.DDF
+
+@[expose] public section
 
 namespace Signals.HawkingRadiation
 

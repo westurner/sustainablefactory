@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Tactic
-import Signals.DFT
-import Signals.NonDestructive
-import Signals.QuantumCausalInference
-import Signals.QuantumTrajectories
+module
+
+public import Architect
+public import Mathlib.Tactic
+public import Signals.DFT
+public import Signals.NonDestructive
+public import Signals.QuantumCausalInference
+public import Signals.QuantumTrajectories
+
+@[expose] public section
 
 namespace Signals.MultipartiteEntanglement
 

@@ -1,49 +1,53 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Acoustics
-import Signals.ActiveOptics
-import Signals.AntimatterGravity
-import Signals.Applications
-import Signals.Bio
-import Signals.CavityQED
-import Signals.DDF
-import Signals.DFT
-import Signals.ProtocolZ8
-import Signals.QuditQEC
-import Signals.SemiDirac
-import Signals.LaserProcesses
-import Signals.LaserReferences
-import Signals.Geometry
-import Signals.DirectionalBroadbandAntenna
-import Signals.HawkingRadiation
-import Signals.Homodyne
-import Signals.Huygens
-import Signals.LayerCodes
-import Signals.LayerGroups
-import Signals.QECReferences
-import Signals.Maxwell
-import Signals.MHD
-import Signals.MultiArrayImaging
-import Signals.NavierStokes
-import Signals.NonDestructive
-import Signals.OAM
-import Signals.PaperModels
-import Signals.Photoelectric
-import Signals.Proca
-import Signals.Propagation
-import Signals.QuantumCausalInference
-import Signals.QuantumGravity.Model17bCustodialSuppression
-import Signals.QuantumGravity.NonlinearCollapseStability
-import Signals.QuantumGravitySufficiency
-import Signals.QuantumTrajectories
-import Signals.RiemannSpectral
-import Signals.SatoGrassmannian
-import Signals.SolitonBus
-import Signals.Units
-import Signals.YangMillsHiggsCPT
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Acoustics
+public import Signals.ActiveOptics
+public import Signals.AntimatterGravity
+public import Signals.Applications
+public import Signals.Bio
+public import Signals.CavityQED
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.ProtocolZ8
+public import Signals.QuditQEC
+public import Signals.SemiDirac
+public import Signals.LaserProcesses
+public import Signals.LaserReferences
+public import Signals.Geometry
+public import Signals.DirectionalBroadbandAntenna
+public import Signals.HawkingRadiation
+public import Signals.Homodyne
+public import Signals.Huygens
+public import Signals.LayerCodes
+public import Signals.LayerGroups
+public import Signals.QECReferences
+public import Signals.Maxwell
+public import Signals.MHD
+public import Signals.MultiArrayImaging
+public import Signals.NavierStokes
+public import Signals.NonDestructive
+public import Signals.OAM
+public import Signals.PaperModels
+public import Signals.Photoelectric
+public import Signals.Proca
+public import Signals.Propagation
+public import Signals.QuantumCausalInference
+public import Signals.QuantumGravity.Model17bCustodialSuppression
+public import Signals.QuantumGravity.NonlinearCollapseStability
+public import Signals.QuantumGravitySufficiency
+public import Signals.QuantumTrajectories
+public import Signals.RiemannSpectral
+public import Signals.SatoGrassmannian
+public import Signals.SolitonBus
+public import Signals.Units
+public import Signals.YangMillsHiggsCPT
+
+@[expose] public section
 
 namespace Signals.Pending
 

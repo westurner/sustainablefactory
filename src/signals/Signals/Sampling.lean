@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.IQ
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+
+@[expose] public section
 
 namespace Signals.Sampling
 
@@ -88,19 +92,15 @@ lemma toneSample_aliased (amplitude frequency phase : ℝ) (rate : SamplingRate)
       toneSample amplitude frequency rate.hz phase index := by
   unfold toneSample
   rw [sampleAngle_aliased frequency phase rate aliasIndex index]
-  congr 1
-  ·
-    exact congrArg (fun value : ℝ => amplitude * value)
-      (by
-        simpa [Int.cast_mul, mul_assoc] using
-          (Real.cos_add_int_mul_two_pi (sampleAngle frequency rate.hz phase index)
-            (aliasIndex * (index : ℤ))))
-  ·
-    exact congrArg (fun value : ℝ => amplitude * value)
-      (by
-        simpa [Int.cast_mul, mul_assoc] using
-          (Real.sin_add_int_mul_two_pi (sampleAngle frequency rate.hz phase index)
-            (aliasIndex * (index : ℤ))))
+  refine congrArg₂ Sample.mk ?_ ?_
+  · refine congrArg (fun value : ℝ => amplitude * value) ?_
+    simpa [Int.cast_mul, mul_assoc] using
+      (Real.cos_add_int_mul_two_pi (sampleAngle frequency rate.hz phase index)
+        (aliasIndex * (index : ℤ)))
+  · refine congrArg (fun value : ℝ => amplitude * value) ?_
+    simpa [Int.cast_mul, mul_assoc] using
+      (Real.sin_add_int_mul_two_pi (sampleAngle frequency rate.hz phase index)
+        (aliasIndex * (index : ℤ)))
 
 /-- A finite sampled tone is unchanged by a whole-rate frequency alias. -/
 @[blueprint "lem:sampling-sampletone-aliased" (title := "sampling: sampleTone_aliased")]
@@ -109,7 +109,7 @@ lemma sampleTone_aliased (sampleCount : ℕ) (amplitude frequency phase : ℝ)
   sampleTone sampleCount amplitude (aliasedFrequency frequency rate aliasIndex) rate.hz phase =
       sampleTone sampleCount amplitude frequency rate.hz phase := by
   unfold sampleTone
-  congr
+  refine congrArg SampledSignal.mk ?_
   funext index
   exact toneSample_aliased amplitude frequency phase rate aliasIndex index.val
 

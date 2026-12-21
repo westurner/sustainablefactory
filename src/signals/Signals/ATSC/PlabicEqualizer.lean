@@ -1,6 +1,10 @@
-import Mathlib.Basic.Complex.Basic
-import Signals.Plabic
-import Signals.ATSC.KleinQuadric
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Signals.Plabic
+public import Signals.ATSC.KleinQuadric
+
+@[expose] public section
 
 namespace Signals.ATSC
 

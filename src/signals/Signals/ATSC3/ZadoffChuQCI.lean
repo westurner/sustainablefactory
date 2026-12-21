@@ -1,7 +1,11 @@
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.ATSC3
 

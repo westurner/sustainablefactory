@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.DFT
-import Signals.Huygens
-import Signals.SatoGrassmannian.SchubertQFIM
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.Huygens
+public import Signals.SatoGrassmannian.SchubertQFIM
+
+@[expose] public section
 
 namespace Signals.QuantumTrajectories
 

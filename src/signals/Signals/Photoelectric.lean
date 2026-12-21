@@ -1,15 +1,19 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.DDF
-import Signals.DFT
-import Signals.Huygens
-import Signals.QuantumTrajectories
-import Signals.SatoGrassmannian.AKNS
-import Signals.SatoGrassmannian.SchubertQFIM
-import Signals.SatoGrassmannian.HirotaKP
-import Signals.Scattering
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.DDF
+public import Signals.DFT
+public import Signals.Huygens
+public import Signals.QuantumTrajectories
+public import Signals.SatoGrassmannian.AKNS
+public import Signals.SatoGrassmannian.SchubertQFIM
+public import Signals.SatoGrassmannian.HirotaKP
+public import Signals.Scattering
+
+@[expose] public section
 
 open scoped InnerProductSpace
 

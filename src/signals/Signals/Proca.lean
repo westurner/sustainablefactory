@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.IQ
-import Signals.Maxwell
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+public import Signals.Maxwell
+
+@[expose] public section
 
 namespace Signals.Proca
 

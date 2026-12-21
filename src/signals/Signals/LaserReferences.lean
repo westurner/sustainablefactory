@@ -1,5 +1,9 @@
-import Architect
-import Signals.LaserProcesses
+module
+
+public import Architect
+public import Signals.LaserProcesses
+
+@[expose] public section
 
 namespace Signals.Pending
 

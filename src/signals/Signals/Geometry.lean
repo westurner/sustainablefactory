@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Basic.Complex.Basic
-import Signals.Plabic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Basic.Complex.Basic
+public import Signals.Plabic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Finite geometric representatives

@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.QuantumGravity.TwistorAnomalySplit
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.QuantumGravity.TwistorAnomalySplit
+
+@[expose] public section
 
 /-!
 # Model `17b` (Preferred-Frame `DDF` Analog): Custodial Percolation Suppression Mechanisms

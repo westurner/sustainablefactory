@@ -1,5 +1,5 @@
 LEAN ?= lake
-LEAN_TOOLCHAIN ?= leanprover/lean4:v4.35.0-rc3
+LEAN_TOOLCHAIN ?= leanprover/lean4:v4.36.0
 LAKE_FLAGS ?=
 PROFILE ?= 0
 DOCGEN_PROFILE ?= 0

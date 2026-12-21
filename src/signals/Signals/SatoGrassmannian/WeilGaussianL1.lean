@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.MeasureTheory.Group.Integral
-import Signals.SatoGrassmannian.WeilPositivity
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.MeasureTheory.Group.Integral
+public import Signals.SatoGrassmannian.WeilPositivity
+
+@[expose] public section
 
 /-!
 # Upgraded Weil Positivity Criterion on Genuine `L¹(ℝ)` Shifted-Gaussian Test Functions

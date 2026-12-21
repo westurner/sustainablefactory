@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.Normed.Operator.Banach
-import Signals.SatoGrassmannian.DeterminantBundle
+module
+
+public import Architect
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Signals.SatoGrassmannian.DeterminantBundle
+
+@[expose] public section
 
 /-!
 # Explicit Group-Level 2-Cocycle on the Sato Big Cell

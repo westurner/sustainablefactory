@@ -1,10 +1,14 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Signals.Propagation
-import Signals.Proca
-import Signals.Units
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Signals.Propagation
+public import Signals.Proca
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.Applications
 

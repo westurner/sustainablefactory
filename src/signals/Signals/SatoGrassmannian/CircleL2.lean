@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Signals.SatoGrassmannian.Base
-import Signals.SatoGrassmannian.RieszSchauder
+module
+
+public import Architect
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Signals.SatoGrassmannian.Base
+public import Signals.SatoGrassmannian.RieszSchauder
+
+@[expose] public section
 
 open scoped InnerProductSpace
 open MeasureTheory

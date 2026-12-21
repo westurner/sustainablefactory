@@ -1,6 +1,10 @@
-import Signals.Bio.JeffreyKleinQuadric
-import Signals.Bio.JeffreyPluckerGeneral
-import Signals.Bio.SuperradiantBio
+module
+
+public import Signals.Bio.JeffreyKleinQuadric
+public import Signals.Bio.JeffreyPluckerGeneral
+public import Signals.Bio.SuperradiantBio
+
+@[expose] public section
 
 /-!
 # Quantum Biological Simulation (`Signals.Bio`)

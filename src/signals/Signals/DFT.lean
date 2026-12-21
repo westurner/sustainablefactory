@@ -1,14 +1,18 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic
-import Signals.MultiArrayImaging
-import Signals.NonDestructive
-import Signals.Plabic
-import Signals.QuantumCausalInference
-import Signals.Scattering
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic
+public import Signals.MultiArrayImaging
+public import Signals.NonDestructive
+public import Signals.Plabic
+public import Signals.QuantumCausalInference
+public import Signals.Scattering
+
+@[expose] public section
 
 namespace Signals.DFT
 

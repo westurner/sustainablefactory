@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Architect
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Lüders–Jeffrey Subspace Conditioning on `Gr_ℂ(2, 4)` (`Signals.Bio.JeffreyKleinQuadric`)

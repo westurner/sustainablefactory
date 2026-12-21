@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Signals.DDF
-import Signals.SatoGrassmannian.SchubertQFIM
-import Signals.NavierStokes.PluckerFrame
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Signals.DDF
+public import Signals.SatoGrassmannian.SchubertQFIM
+public import Signals.NavierStokes.PluckerFrame
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
@@ -231,6 +235,7 @@ theorem coleHopf_heat_implies_viscous_burgers
 noncomputable def burgersTanhShock (c a ν x t : ℝ) : ℝ :=
   c - a * Real.tanh ((a / (2 * ν)) * (x - c * t))
 
+set_option maxHeartbeats 400000 in
 /-- **Theorem 4.2 (Exact Moving Viscous Burgers Tanh Shock PDE — Full Calculus Proof):**
 For `ν ≠ 0` and all `(c, a, x, t) ∈ ℝ⁴`, `burgersTanhShock` satisfies the exact nonlinear
 viscous Burgers equation `∂_t v + v ∂_x v = ν ∂_x² v` identically via `deriv` and `iteratedDeriv 2`. -/

@@ -1,14 +1,18 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic
-import Signals.QuantumGravity.NonlinearCollapseStability
-import Signals.QuantumCausalInference
-import Signals.WakefieldReactor
-import Signals.Pending
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic
+public import Signals.QuantumGravity.NonlinearCollapseStability
+public import Signals.QuantumCausalInference
+public import Signals.WakefieldReactor
+public import Signals.Pending
+
+@[expose] public section
 
 /-!
 # Sub-RK4 `G-SHP` & `G-SHP-OSID` Computational Advantage for 3+1D Collapse PDEs & Nonlinear Systems
@@ -461,7 +465,7 @@ theorem normedSplat3d_triaxial_bssn_bohm_and_pruning_identities
     let S0 := splat3dIsotropic 1 sigma0 (by norm_num) hs0
     let wPhi := a0 * Real.exp (-(gammaNl * t)) / S0.normFactor
     let hwPhi : 0 ≤ wPhi := div_nonneg (mul_nonneg ha0 (Real.exp_nonneg _))
-      (by unfold NormedTensorGaussianSplat3D.normFactor; positivity)
+      (by dsimp only [S0, splat3dIsotropic]; unfold NormedTensorGaussianSplat3D.normFactor; positivity)
     let SPhi := splat3dIsotropic wPhi sigma0 hwPhi hs0
     let STheta := splat3dIsotropic wTheta sigma0 hwTheta hs0
     let SHarm := splat3dIsotropic 1 (sigma0 / Real.sqrt 3) (by norm_num) (by positivity)

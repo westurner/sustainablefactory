@@ -1,7 +1,11 @@
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Signals.DFT
-import Signals.SatoGrassmannian
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Signals.DFT
+public import Signals.SatoGrassmannian
+
+@[expose] public section
 
 namespace Signals.ATSC
 

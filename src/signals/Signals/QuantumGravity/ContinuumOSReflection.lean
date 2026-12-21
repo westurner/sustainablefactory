@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Continuum 4D Non-Perturbative QG: Osterwalder–Schrader Reflection Positivity & Continuum-Limit Cauchy Bridge

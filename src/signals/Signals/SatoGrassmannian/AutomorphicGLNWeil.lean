@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # RH-OPEN-2: Automorphic `GL_N` Lagarias Generalized Li Positivity Bridge

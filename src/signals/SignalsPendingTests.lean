@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import SignalsPending
+module
+
+public import Mathlib.Tactic
+public import SignalsPending
+
+@[expose] public section
 
 namespace SignalsPendingTests
 

@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # RH-ENG-2: Finite-Cutoff `det₃` Counterterm Renormalization on the Critical Line

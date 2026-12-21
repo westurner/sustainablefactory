@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # QG-ENG-2: Coupled `(g, g_C3)` Weinberg–Reuter + Goroff–Sagnotti RG Audit

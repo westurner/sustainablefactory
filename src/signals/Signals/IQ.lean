@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Basic.Complex.Basic
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Basic.Complex.Basic
+
+@[expose] public section
 
 namespace Signals.IQ
 

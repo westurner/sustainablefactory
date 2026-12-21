@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Model `17a`: Quantum BRST Cohomology, Optical Theorem Unitarity, & Operator Dirac Closure

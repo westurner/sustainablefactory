@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Physlib.ClassicalMechanics.RigidBody.Basic
+module
+
+public import Architect
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Physlib.ClassicalMechanics.RigidBody.Basic
+
+@[expose] public section
 
 namespace Signals.Coherence
 

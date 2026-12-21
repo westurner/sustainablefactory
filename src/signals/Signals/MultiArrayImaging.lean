@@ -1,8 +1,12 @@
-import Architect
-import Signals.Acoustics
-import Signals.DDF
-import Signals.Homodyne
-import Signals.NonDestructive
+module
+
+public import Architect
+public import Signals.Acoustics
+public import Signals.DDF
+public import Signals.Homodyne
+public import Signals.NonDestructive
+
+@[expose] public section
 
 namespace Signals.MultiArrayImaging
 

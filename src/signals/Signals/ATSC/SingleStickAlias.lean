@@ -1,7 +1,11 @@
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
-import Signals.ATSC.KleinQuadric
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic
+public import Signals.ATSC.KleinQuadric
+
+@[expose] public section
 
 namespace Signals.ATSC
 

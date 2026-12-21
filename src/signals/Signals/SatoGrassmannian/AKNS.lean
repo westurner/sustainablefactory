@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Data.Matrix.Basic
-import Signals.SatoGrassmannian.KPFlow
-import Signals.SatoGrassmannian.LaxPair
+module
+
+public import Architect
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Data.Matrix.Basic
+public import Signals.SatoGrassmannian.KPFlow
+public import Signals.SatoGrassmannian.LaxPair
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
@@ -21,7 +25,7 @@ open Signals.SatoGrassmannian.KPFlow Signals.SatoGrassmannian.LaxPair
 /-- Two-component loop Hilbert space `H⁽²⁾ = L²(S¹, ℂ) ⊕ L²(S¹, ℂ)` (`WithLp 2`). -/
 noncomputable abbrev HCircle2 := WithLp 2 (HCircle × HCircle)
 
-private noncomputable def toProdCLE : HCircle2 ≃L[ℂ] (HCircle × HCircle) :=
+noncomputable def toProdCLE : HCircle2 ≃L[ℂ] (HCircle × HCircle) :=
   WithLp.prodContinuousLinearEquiv 2 ℂ HCircle HCircle
 
 /-- Positive Hardy subspace `H₊⁽²⁾ = H₊ × H₊ ≤ H⁽²⁾`. -/

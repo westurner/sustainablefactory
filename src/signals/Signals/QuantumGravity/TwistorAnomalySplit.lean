@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic
-import Signals.SatoGrassmannian.SchwingerCocycle
+module
+
+public import Architect
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic
+public import Signals.SatoGrassmannian.SchwingerCocycle
+
+@[expose] public section
 
 /-!
 # QG-ENG-3: SD/ASD Schwinger Cocycle Cancellation (`17a`) & Collins Percolation Bound (`17b`)

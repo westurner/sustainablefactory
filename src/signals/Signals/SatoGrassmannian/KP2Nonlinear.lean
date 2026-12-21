@@ -1,11 +1,15 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Signals.SatoGrassmannian.Gr24Truncation
-import Signals.SatoGrassmannian.HirotaKP
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Signals.SatoGrassmannian.Gr24Truncation
+public import Signals.SatoGrassmannian.HirotaKP
+
+@[expose] public section
 
 namespace Signals.SatoGrassmannian.KP2Nonlinear
 
@@ -38,15 +42,15 @@ noncomputable section SchurPotential
 
 variable (p01 p02 p03 p12 p13 p23 : ℂ)
 
-private abbrev τS (t₁ t₂ t₃ : ℂ) : ℂ := schurTau p01 p02 p03 p12 p13 p23 t₁ t₂ t₃
-private abbrev τ₁ (t₁ t₂ t₃ : ℂ) : ℂ := d1Tau p01 p02 p03 p12 p13 t₁ t₂ t₃
-private abbrev τ₁₁ (t₁ : ℂ) : ℂ := d11Tau p01 p02 p03 p12 t₁
-private abbrev τ₁₁₁ (t₁ : ℂ) : ℂ := d111Tau p01 p02 t₁
-private abbrev τ₁₁₁₁ : ℂ := d1111Tau p01
-private abbrev τ₂ (t₂ : ℂ) : ℂ := d2Tau p01 p03 p12 t₂
-private abbrev τ₂₂ : ℂ := d22Tau p01
-private abbrev τ₃ (t₁ : ℂ) : ℂ := d3Tau p01 p02 t₁
-private abbrev τ₁₃ : ℂ := d13Tau p01
+abbrev τS (t₁ t₂ t₃ : ℂ) : ℂ := schurTau p01 p02 p03 p12 p13 p23 t₁ t₂ t₃
+abbrev τ₁ (t₁ t₂ t₃ : ℂ) : ℂ := d1Tau p01 p02 p03 p12 p13 t₁ t₂ t₃
+abbrev τ₁₁ (t₁ : ℂ) : ℂ := d11Tau p01 p02 p03 p12 t₁
+abbrev τ₁₁₁ (t₁ : ℂ) : ℂ := d111Tau p01 p02 t₁
+abbrev τ₁₁₁₁ : ℂ := d1111Tau p01
+abbrev τ₂ (t₂ : ℂ) : ℂ := d2Tau p01 p03 p12 t₂
+abbrev τ₂₂ : ℂ := d22Tau p01
+abbrev τ₃ (t₁ : ℂ) : ℂ := d3Tau p01 p02 t₁
+abbrev τ₁₃ : ℂ := d13Tau p01
 
 /-- Explicit rational expressions for `u`, `u₁`, `u₁₁`, `u₂`, `u₂₂`, `u₃`, and `w₁₃, w₂₂`. -/
 @[blueprint "def:satograssmannian-kp2nonlinear-uf" (title := "satograssmannian-kp2nonlinear: uF")]
@@ -155,10 +159,7 @@ lemma differentiableAt_u11F_t1 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12
   have h2 := (hasDerivAt_d11Tau p01 p02 p03 p12 t₁).differentiableAt
   have h3 := (hasDerivAt_d111Tau p01 p02 t₁).differentiableAt
   unfold u11F
-  refine DifferentiableAt.div ?_ (h0.pow 4) (pow_ne_zero 4 hτ)
-  exact (((((h0.pow 3).mul_const _).sub (((h0.pow 2).const_mul 4 |>.mul h1).mul h3)).sub
-    (((h0.pow 2).const_mul 3).mul (h2.pow 2))).add
-    (((h0.const_mul 12).mul (h1.pow 2)).mul h2)).sub ((h1.pow 4).const_mul 6) |>.const_mul 2
+  fun_prop (disch := exact pow_ne_zero 4 hτ)
 
 @[blueprint "lem:satograssmannian-kp2nonlinear-hasderivat-uf-t2" (title := "satograssmannian-kp2nonlinear: hasDerivAt_uF_t2")]
 lemma hasDerivAt_uF_t2 {t₁ t₂ t₃ : ℂ} (hτ : τS p01 p02 p03 p12 p13 p23 t₁ t₂ t₃ ≠ 0) :

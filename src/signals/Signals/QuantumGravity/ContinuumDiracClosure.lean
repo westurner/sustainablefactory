@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Continuum 4D Quantum `[H(N₁), H(N₂)]` Dirac Hypersurface-Deformation Closure

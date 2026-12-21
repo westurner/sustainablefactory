@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic
+module
+
+public import Architect
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Signals.OAM
 

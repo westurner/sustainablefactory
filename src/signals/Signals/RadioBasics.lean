@@ -1,18 +1,22 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.IQ
-import Signals.Units
+module
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.IQ
-import Signals.Units
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+public import Signals.Units
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
-import Signals.IQ
-import Signals.Units
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+public import Signals.Units
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic
+public import Signals.IQ
+public import Signals.Units
+
+@[expose] public section
 
 namespace Signals.Radio
 

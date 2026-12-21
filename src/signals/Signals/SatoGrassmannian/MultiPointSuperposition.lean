@@ -1,8 +1,12 @@
-import Architect
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Signals.SatoGrassmannian.DeterminantBundle
+module
+
+public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Signals.SatoGrassmannian.DeterminantBundle
+
+@[expose] public section
 
 /-!
 # Multi-Point Sato Superpositions (`QGC-C03`) & Triple-Root Aretakis Suppression (`QGC-C04`)

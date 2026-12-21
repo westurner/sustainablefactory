@@ -1,6 +1,10 @@
-import Architect
-import Signals.Huygens
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Architect
+public import Signals.Huygens
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 /-!
 # Measure-derived finite quadrature

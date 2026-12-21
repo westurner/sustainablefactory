@@ -1,13 +1,17 @@
-import Architect
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Signals.SatoGrassmannian.Base
-import Signals.SatoGrassmannian.RieszSchauder
-import Signals.SatoGrassmannian.CircleL2
-import Signals.SatoGrassmannian.Gr24Truncation
+module
+
+public import Architect
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Signals.SatoGrassmannian.Base
+public import Signals.SatoGrassmannian.RieszSchauder
+public import Signals.SatoGrassmannian.CircleL2
+public import Signals.SatoGrassmannian.Gr24Truncation
+
+@[expose] public section
 
 open scoped InnerProductSpace
 

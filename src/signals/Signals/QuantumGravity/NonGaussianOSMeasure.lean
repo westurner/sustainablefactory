@@ -1,7 +1,11 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.QuantumGravity.ContinuumOSReflection
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.QuantumGravity.ContinuumOSReflection
+
+@[expose] public section
 
 /-!
 # Non-Gaussian Interacting OS Reflection-Positive Measure & Connected 4-Point Ursell Cumulant (`U₄ ≠ 0`)

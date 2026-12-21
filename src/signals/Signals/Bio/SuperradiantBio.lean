@@ -1,6 +1,10 @@
-import Architect
-import Mathlib.Tactic
-import Signals.Superradiance
+module
+
+public import Architect
+public import Mathlib.Tactic
+public import Signals.Superradiance
+
+@[expose] public section
 
 /-!
 # Superradiant, Superabsorptive, ENZ Maxwell–Bloch, & Zel'dovich OAM Bridges (`Signals.Bio.SuperradiantBio`)

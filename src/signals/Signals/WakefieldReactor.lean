@@ -1,9 +1,13 @@
-import Architect
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
-import Signals.MHD
-import Signals.MagneticsAndMetals
-import Signals.NuclearFusion
+module
+
+public import Architect
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic
+public import Signals.MHD
+public import Signals.MagneticsAndMetals
+public import Signals.NuclearFusion
+
+@[expose] public section
 
 namespace Signals.WakefieldReactor
 
