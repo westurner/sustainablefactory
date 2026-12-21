@@ -211,4 +211,41 @@ theorem gln_li_summand_re_pos_of_re_gt_half {ρ : ℂ} (hne : ρ ≠ 0)
   simp only [Complex.sub_re, Complex.one_re]
   linarith
 
+/-! ### Cycle 12: Functional-Equation Quartet Reality & Symmetry -/
+
+/-- Exact functional-equation reflection of the Cayley–Li transform:
+`w(1 - ρ) = w(ρ)⁻¹` for `ρ ≠ 0` and `ρ ≠ 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-one-sub-eq-inv" (title := "satograssmannian-automorphicglnweil: gln_cayley_one_sub_eq_inv")]
+theorem gln_cayley_one_sub_eq_inv {ρ : ℂ} (hne0 : ρ ≠ 0) (hne1 : ρ ≠ 1) :
+    glnCayleyTransform ((1 : ℂ) - ρ) = (glnCayleyTransform ρ)⁻¹ := by
+  unfold glnCayleyTransform
+  have h1 : (1 : ℂ) - ρ ≠ 0 := sub_ne_zero.mpr (Ne.symm hne1)
+  have h2 : ρ - 1 ≠ 0 := sub_ne_zero.mpr hne1
+  field_simp [hne0, h1, h2]
+  ring
+
+/-- **Functional-Equation Quartet Reality (`RH-OPEN-2`):**
+For any zero quartet `{ρ, conj ρ, 1 - ρ, 1 - conj ρ}` and any `n : ℕ`, the summed
+Lagarias Li contribution is purely real and equals
+`2 Re(1 - w(ρ)ⁿ) + 2 Re(1 - w(1 - ρ)ⁿ)`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-eq" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_eq")]
+theorem gln_quadruple_li_summand_eq (ρ : ℂ) (n : ℕ) :
+    (((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n)) +
+    (((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - ρ)) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)) ^ n)) =
+    ((2 * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+      2 * ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - ρ)) ^ n).re : ℝ) : ℂ) := by
+  have h1 := gln_conjugate_pair_li_summand_eq ρ n
+  have hconj : (1 : ℂ) - starRingEnd ℂ ρ = starRingEnd ℂ ((1 : ℂ) - ρ) := by
+    simp
+  have h2 : ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - ρ)) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)) ^ n) =
+      ((2 * ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - ρ)) ^ n).re : ℝ) : ℂ) := by
+    rw [hconj]
+    exact gln_conjugate_pair_li_summand_eq ((1 : ℂ) - ρ) n
+  rw [h1, h2]
+  push_cast
+  ring
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
