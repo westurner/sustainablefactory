@@ -886,4 +886,24 @@ theorem norm_finset_det2_conj (S : Finset ℕ) (s : ℂ) :
       ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ := by
   rw [← finset_det2_conj, Complex.norm_conj]
 
+/-! ### Cycle 74: Real-Axis Reality of Finite-Cutoff `det₁` and `det₂` -/
+
+/-- For real `s`, the finite-cutoff `det₁(S, s)` product is purely real (`Im = 0`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-im-zero-of-real" (title := "satograssmannian-adelicrenormalization: finset_det1_im_eq_zero_of_real")]
+theorem finset_det1_im_eq_zero_of_real (S : Finset ℕ) {s : ℂ} (him : s.im = 0) :
+    (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))).im = 0 := by
+  have hconj : starRingEnd ℂ s = s := Complex.ext rfl (by simp [him])
+  have h := finset_det1_conj S s
+  rw [hconj] at h
+  exact Complex.conj_eq_iff_im.mp h
+
+/-- For real `s`, the finite-cutoff `det₂(S, s)` product is purely real (`Im = 0`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-im-zero-of-real" (title := "satograssmannian-adelicrenormalization: finset_det2_im_eq_zero_of_real")]
+theorem finset_det2_im_eq_zero_of_real (S : Finset ℕ) {s : ℂ} (him : s.im = 0) :
+    (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))).im = 0 := by
+  have hconj : starRingEnd ℂ s = s := Complex.ext rfl (by simp [him])
+  have h := finset_det2_conj S s
+  rw [hconj] at h
+  exact Complex.conj_eq_iff_im.mp h
+
 end Signals.SatoGrassmannian.AdelicRenormalization
