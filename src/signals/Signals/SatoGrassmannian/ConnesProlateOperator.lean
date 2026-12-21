@@ -4323,6 +4323,47 @@ theorem prolateFullOp_embed_eigenpair_residual_le (c : ℝ) {N : ℕ} (hN : 1 �
       ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
       lam • prolateFullEmbed N ve vo)]
 
+/-! ### Cycle 60: Two-Sided Basis Rayleigh Diagonal Sandwiches (Even & Odd) -/
+
+/-- **Even-Parity Basis Rayleigh Diagonal Two-Sided Sandwich:**
+For every `c : ℝ` and mode `m : ℕ`,
+`prolateKinWeight m ≤ Re⟨e_m, P_c e_m⟩ ≤ prolateKinWeight m + c²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-basis-diag-bounds" (title := "satograssmannian-connesprolateoperator: prolateInfOp_basis_diag_bounds")]
+theorem prolateInfOp_basis_diag_bounds (c : ℝ) (m : ℕ) :
+    prolateKinWeight m ≤
+        (⟪prolateBasis m, (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ).re ∧
+      (⟪prolateBasis m, (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ).re ≤
+        prolateKinWeight m + c ^ 2 := by
+  rw [prolateInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateDiagEntry prolateKinWeight
+  have hd0 : 0 ≤ legendreU2Diag (2 * m) := (legendreU2Diag_pos (2 * m)).le
+  have hd1 : legendreU2Diag (2 * m) ≤ 1 := legendreU2Diag_le_one (2 * m)
+  have hkin : ((2 * m : ℕ) : ℝ) * (((2 * m : ℕ) : ℝ) + 1) = (2 * (m : ℝ)) * (2 * (m : ℝ) + 1) := by
+    push_cast; ring
+  rw [hkin]
+  exact ⟨by nlinarith [sq_nonneg c], by nlinarith [sq_nonneg c]⟩
+
+/-- **Odd-Parity Basis Rayleigh Diagonal Two-Sided Sandwich:**
+For every `c : ℝ` and mode `m : ℕ`,
+`prolateOddKinWeight m ≤ Re⟨e_m, P_c^odd e_m⟩ ≤ prolateOddKinWeight m + c²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-diag-bounds" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_diag_bounds")]
+theorem prolateOddInfOp_basis_diag_bounds (c : ℝ) (m : ℕ) :
+    prolateOddKinWeight m ≤
+        (⟪prolateBasis m, (prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ).re ∧
+      (⟪prolateBasis m, (prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ).re ≤
+        prolateOddKinWeight m + c ^ 2 := by
+  rw [prolateOddInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateOddDiagEntry prolateDiagEntry prolateOddKinWeight
+  have hd0 : 0 ≤ legendreU2Diag (2 * m + 1) := (legendreU2Diag_pos (2 * m + 1)).le
+  have hd1 : legendreU2Diag (2 * m + 1) ≤ 1 := legendreU2Diag_le_one (2 * m + 1)
+  have hkin : ((2 * m + 1 : ℕ) : ℝ) * (((2 * m + 1 : ℕ) : ℝ) + 1) =
+      (2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 2) := by
+    push_cast; ring
+  rw [hkin]
+  exact ⟨by nlinarith [sq_nonneg c], by nlinarith [sq_nonneg c]⟩
+
 end InfiniteDimensionalProlate
 
 end
