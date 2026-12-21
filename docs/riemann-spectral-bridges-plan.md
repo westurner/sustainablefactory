@@ -267,4 +267,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | :--- | :--- | :--- |
 | **14** | `ConnesProlateOperator.lean` | Infinite-dimensional odd-parity kinetic operator on `ℓ²(ℕ, ℂ)`: `prolateOddKinWeight`, `prolateOddKinWeight_ge_two`, `prolateOddKineticDom`, `prolateOddKineticOp`, `prolateOddKineticOp_isSelfAdjoint` |
 | **15** | `ConnesProlateOperator.lean` | Infinite-dimensional odd-parity potential `V_c^odd = c² u²` on `ℓ²(ℕ, ℂ)`: `prolateOddInfPotentialCoord`, `prolateOddInfPotentialLin`, `prolateOddInfPotential_symm`, `prolateOddInfPotential_norm_le` (`a = 0, b = 2c²`) |
+| **16** | `ConnesProlateOperator.lean` | Infinite-dimensional odd-parity operator & Kato–Rellich closure: `prolateOddInfOp`, `prolateOddInfOp_katoRellich_bijective`, `prolateOddInfOp_eigenvalue_im_eq_zero`, `prolateOddInfOp_spectral_bridge` |
 

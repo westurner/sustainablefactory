@@ -2692,6 +2692,56 @@ theorem prolateOddInfPotential_norm_le (c : ℝ) (x : prolateOddKineticOp.dom) :
           nlinarith [show 0 ≤ c ^ 4 by positivity]
   nlinarith [norm_nonneg (prolateOddInfPotentialLin c x)]
 
+/-! ### Cycle 16: Infinite-Dimensional Odd-Parity Prolate Operator & Kato–Rellich Closure -/
+
+/-- **Infinite-Dimensional Odd-Parity Connes Prolate Operator `P_c^odd = D_kin^odd + V_c^odd`
+on `ℓ²(ℕ, ℂ)` (Cycle 16).** -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddinfop" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp")]
+noncomputable def prolateOddInfOp (c : ℝ) : SymmetricOp ProlateL2 :=
+  prolateOddKineticOp.addCoupling (prolateOddInfPotentialLin c) (prolateOddInfPotential_symm c)
+
+/-- **Kato–Rellich Self-Adjoint Closure for `prolateOddInfOp c` on `ℓ²(ℕ, ℂ)`:**
+For every finite cutoff `c ∈ ℝ`, `P_c^odd + i μ I : dom(D_kin^odd) → ℓ²(ℕ, ℂ)` is
+bijective for all `|μ| > 2 c²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-katorellich-bijective" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_katoRellich_bijective")]
+theorem prolateOddInfOp_katoRellich_bijective (c : ℝ) {μ : ℝ} (hμ : 2 * c ^ 2 < |μ|) :
+    Function.Bijective (fun x : (prolateOddInfOp c).dom =>
+      (prolateOddInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2)) :=
+  katoRellich_closure prolateOddKineticOp prolateOddKineticOp_isSelfAdjoint
+    (prolateOddInfPotentialLin c) (prolateOddInfPotential_symm c)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateOddInfPotential_norm_le c) (by simpa using hμ)
+
+/-- Every eigenvalue of `prolateOddInfOp c` on `ℓ²(ℕ, ℂ)` is purely real. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-eigenvalue-im-eq-zero" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_eigenvalue_im_eq_zero")]
+theorem prolateOddInfOp_eigenvalue_im_eq_zero (c : ℝ) {lam : ℂ} {x : (prolateOddInfOp c).dom}
+    (hx : (x : ProlateL2) ≠ 0) (heig : (prolateOddInfOp c).op x = lam • (x : ProlateL2)) :
+    lam.im = 0 :=
+  (prolateOddInfOp c).eigenvalue_im_eq_zero hx heig
+
+/-- **Minimal Conditional Spectral Bridge for `prolateOddInfOp c`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-spectral-bridge" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_spectral_bridge")]
+theorem prolateOddInfOp_spectral_bridge (c : ℝ) {Ξ : ℂ → ℂ} {Flow : ℝ → ℂ → ℂ}
+    (hSpec : Signals.SatoGrassmannian.RemainingGaps.SpectralRealization (prolateOddInfOp c) Ξ)
+    (hInit : Flow 0 = Ξ)
+    (hForward : AllRealZeros (Flow 0) → ∀ s : ℝ, 0 ≤ s → AllRealZeros (Flow s))
+    (hRT : 0 ≤ dBNConstant Flow)
+    (hBdd : BddBelow { t : ℝ | ∀ s : ℝ, t ≤ s → AllRealZeros (Flow s) }) :
+    (∀ μ : ℝ, 2 * c ^ 2 < |μ| →
+      Function.Bijective (fun x : (prolateOddInfOp c).dom =>
+        (prolateOddInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2))) ∧
+    AllRealZeros Ξ ∧
+    dBNConstant Flow = 0 ∧
+    (∀ (S : Finset ℂ) (n : ℕ),
+      (∀ ρ ∈ S, ρ ≠ 0 ∧ Ξ (-Complex.I * (ρ - (1 / 2 : ℂ))) = 0) →
+      0 ≤ ∑ ρ ∈ S, liSummand ρ n) := by
+  have h := Signals.SatoGrassmannian.RemainingGaps.katoRellich_spectral_bridge
+    prolateOddKineticOp prolateOddKineticOp_isSelfAdjoint
+    (prolateOddInfPotentialLin c) (prolateOddInfPotential_symm c)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateOddInfPotential_norm_le c) hSpec hInit hForward hRT hBdd
+  exact ⟨fun _ hμ => prolateOddInfOp_katoRellich_bijective c hμ, h.2⟩
+
 end InfiniteDimensionalProlate
 
 end
