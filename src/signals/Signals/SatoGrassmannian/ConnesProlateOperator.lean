@@ -1,8 +1,10 @@
 module
 
 public import Architect
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic
+public import Signals.SatoGrassmannian.RHGaps
 
 @[expose] public section
 
@@ -352,6 +354,559 @@ theorem prolateEvenQuadForm_mono_c_sq {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ 
       (legendreShiftCoeff (2 * j) * x j + legendreShiftCoeff (2 * j + 1) * x (j + 1)) ^ 2 :=
     Finset.sum_nonneg fun j _ => sq_nonneg _
   nlinarith
+
+/-! ============================================================================
+## Finite-Section Operator on `EuclideanSpace ℂ (Fin N)` & Kato–Rellich Split
+============================================================================ -/
+
+section FiniteSectionKatoRellich
+
+open scoped InnerProductSpace BigOperators
+open Signals.SatoGrassmannian.RHGaps
+
+/-- Uniform bound `legendreU2Diag m ≤ 1` for all `m : ℕ` (shadow of `0 ≤ u² ≤ 1` on `[-1, 1]`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreu2diag-le-one" (title := "satograssmannian-connesprolateoperator: legendreU2Diag_le_one")]
+theorem legendreU2Diag_le_one (m : ℕ) : legendreU2Diag m ≤ 1 := by
+  unfold legendreU2Diag
+  cases m with
+  | zero =>
+      norm_num
+  | succ k =>
+      simp only [Nat.cast_succ]
+      have hden : 0 < (2 * ((k : ℝ) + 1) - 1) * (2 * ((k : ℝ) + 1) + 3) := by nlinarith
+      rw [div_le_one hden]
+      nlinarith
+
+/-- Uniform bound `legendreShiftCoeff m ^ 2 ≤ 1 / 3` for all `m : ℕ`. -/
+lemma legendreShiftCoeff_sq_le_one_third (m : ℕ) : legendreShiftCoeff m ^ 2 ≤ 1 / 3 := by
+  unfold legendreShiftCoeff
+  have hden_nn : 0 ≤ (2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 3) := by positivity
+  rw [div_pow, Real.sq_sqrt hden_nn]
+  have hden_pos : 0 < (2 * (m : ℝ) + 1) * (2 * (m : ℝ) + 3) := by positivity
+  rw [div_le_div_iff₀ hden_pos (by norm_num : (0 : ℝ) < 3)]
+  have hm : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+  nlinarith
+
+/-- Uniform bound `legendreU2Off m ≤ 1 / 3` for all `m : ℕ`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-legendreu2off-le-one-third" (title := "satograssmannian-connesprolateoperator: legendreU2Off_le_one_third")]
+theorem legendreU2Off_le_one_third (m : ℕ) : legendreU2Off m ≤ 1 / 3 := by
+  rw [← legendreShiftCoeff_mul_succ m]
+  have ha : 0 ≤ legendreShiftCoeff m := by unfold legendreShiftCoeff; positivity
+  have hb : 0 ≤ legendreShiftCoeff (m + 1) := by unfold legendreShiftCoeff; positivity
+  have h1 := legendreShiftCoeff_sq_le_one_third m
+  have h2 := legendreShiftCoeff_sq_le_one_third (m + 1)
+  nlinarith [sq_nonneg (legendreShiftCoeff m - legendreShiftCoeff (m + 1))]
+
+/-- Diagonal kinetic operator `D_kin = diag(2k(2k+1))` on `EuclideanSpace ℂ (Fin N)`
+for the even-parity Legendre modes. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateevenkineticop" (title := "satograssmannian-connesprolateoperator: prolateEvenKineticOp")]
+def prolateEvenKineticOp (N : ℕ) : SymmetricOp (EuclideanSpace ℂ (Fin N)) where
+  dom := ⊤
+  op :=
+    { toFun := fun x =>
+        WithLp.toLp 2 fun k : Fin N =>
+          (((2 * (k : ℕ) : ℝ) * (2 * (k : ℕ) + 1) : ℝ) : ℂ) * (x : EuclideanSpace ℂ (Fin N)) k
+      map_add' := fun x y => by
+        ext k
+        simp [mul_add]
+      map_smul' := fun r x => by
+        ext k
+        simp [mul_left_comm] }
+  symm := fun x y => by
+    simp only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp [LinearMap.coe_mk, AddHom.coe_mk]
+    ring
+
+/-- The diagonal kinetic Legendre operator `prolateEvenKineticOp N` is self-adjoint
+in the sense of `RHGaps.SymmetricOp.IsSelfAdjoint`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenkineticop-isselfadjoint" (title := "satograssmannian-connesprolateoperator: prolateEvenKineticOp_isSelfAdjoint")]
+theorem prolateEvenKineticOp_isSelfAdjoint (N : ℕ) :
+    (prolateEvenKineticOp N).IsSelfAdjoint := by
+  intro μ hμ y
+  let denom : Fin N → ℂ := fun k =>
+    (((2 * (k : ℕ) : ℝ) * (2 * (k : ℕ) + 1) : ℝ) : ℂ) + (μ : ℂ) * Complex.I
+  have hden_ne : ∀ k : Fin N, denom k ≠ 0 := by
+    intro k h0
+    have him := congrArg Complex.im h0
+    simp only [denom, Complex.add_im, Complex.ofReal_im, Complex.mul_im,
+      Complex.ofReal_re, Complex.I_im, mul_one, Complex.I_re, mul_zero,
+      add_zero, zero_add, Complex.zero_im] at him
+    exact hμ him
+  let x : (prolateEvenKineticOp N).dom :=
+    ⟨WithLp.toLp 2 fun k : Fin N => y k / denom k, Submodule.mem_top⟩
+  refine ⟨x, ?_⟩
+  ext k
+  have hk := hden_ne k
+  simp only [prolateEvenKineticOp, x, denom, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  change ((((2 * (k : ℕ) : ℝ) * (2 * (k : ℕ) + 1) : ℝ) : ℂ) * (y k / denom k)) +
+      ((μ : ℂ) * Complex.I) * (y k / denom k) = y k
+  rw [← add_mul]
+  exact mul_div_cancel₀ (y k) hk
+
+/-- Raw coordinate formula for the symmetric tridiagonal `c² u²` potential coupling
+on `EuclideanSpace ℂ (Fin N)`. -/
+noncomputable def prolateEvenPotentialCoord (c : ℝ) (N : ℕ)
+    (v : EuclideanSpace ℂ (Fin N)) (k : Fin N) : ℂ :=
+  ((c ^ 2 : ℝ) : ℂ) *
+    (((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * v k +
+      (if h : (k : ℕ) + 1 < N then
+        ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * v ⟨(k : ℕ) + 1, h⟩
+      else 0) +
+      (if h : 0 < (k : ℕ) then
+        ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * v ⟨(k : ℕ) - 1, by omega⟩
+      else 0))
+
+/-- Linear operator `V_c = c² u²` defined on `(prolateEvenKineticOp N).dom = ⊤`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateevenpotentiallin" (title := "satograssmannian-connesprolateoperator: prolateEvenPotentialLin")]
+noncomputable def prolateEvenPotentialLin (c : ℝ) (N : ℕ) :
+    (prolateEvenKineticOp N).dom →ₗ[ℂ] EuclideanSpace ℂ (Fin N) where
+  toFun x := WithLp.toLp 2 (prolateEvenPotentialCoord c N (x : EuclideanSpace ℂ (Fin N)))
+  map_add' x y := by
+    ext k
+    simp only [PiLp.add_apply, prolateEvenPotentialCoord, Submodule.coe_add]
+    split_ifs <;> ring
+  map_smul' r x := by
+    ext k
+    simp only [PiLp.smul_apply, smul_eq_mul, RingHom.id_apply,
+      prolateEvenPotentialCoord, SetLike.val_smul]
+    split_ifs <;> ring
+
+/-- Generic index-shift identity on `Fin N`: summing `f k` over `k + 1 < N` equals
+summing `f (j - 1)` over `0 < j`. -/
+lemma sum_fin_shift_up_eq_down {α : Type*} [AddCommMonoid α] (N : ℕ)
+    (f : (k : Fin N) → (k : ℕ) + 1 < N → α) :
+    (∑ k : Fin N, if h : (k : ℕ) + 1 < N then f k h else 0) =
+    (∑ j : Fin N, if h : 0 < (j : ℕ) then f ⟨(j : ℕ) - 1, by omega⟩ (by dsimp; omega) else 0) := by
+  let S : Finset (Fin N) := Finset.univ.filter fun k : Fin N => (k : ℕ) + 1 < N
+  let T : Finset (Fin N) := Finset.univ.filter fun j : Fin N => 0 < (j : ℕ)
+  have h1 : (∑ k : Fin N, if h : (k : ℕ) + 1 < N then f k h else 0) =
+      ∑ k ∈ S, if h : (k : ℕ) + 1 < N then f k h else 0 := by
+    symm
+    refine Finset.sum_subset (Finset.subset_univ S) fun k _ hk => ?_
+    have hnot : ¬ (k : ℕ) + 1 < N := by
+      intro hlt; exact hk (Finset.mem_filter.mpr ⟨Finset.mem_univ k, hlt⟩)
+    simp [hnot]
+  have h2 : (∑ j : Fin N, if h : 0 < (j : ℕ) then f ⟨(j : ℕ) - 1, by omega⟩ (by dsimp; omega) else 0) =
+      ∑ j ∈ T, if h : 0 < (j : ℕ) then f ⟨(j : ℕ) - 1, by omega⟩ (by dsimp; omega) else 0 := by
+    symm
+    refine Finset.sum_subset (Finset.subset_univ T) fun j _ hj => ?_
+    have hnot : ¬ 0 < (j : ℕ) := by
+      intro hlt; exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hlt⟩)
+    simp [hnot]
+  rw [h1, h2]
+  refine Finset.sum_bij (fun k hk => ⟨(k : ℕ) + 1, (Finset.mem_filter.mp hk).2⟩) ?_ ?_ ?_ ?_
+  · intro k hk
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩
+  · intro k₁ _ k₂ _ hEq
+    have hval := congrArg Fin.val hEq
+    dsimp at hval
+    exact Fin.ext (by omega)
+  · intro j hj
+    have hpos : 0 < (j : ℕ) := (Finset.mem_filter.mp hj).2
+    refine ⟨⟨(j : ℕ) - 1, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩, ?_⟩
+    exact Fin.ext (by dsimp; omega)
+  · intro k hk
+    have hlt : (k : ℕ) + 1 < N := (Finset.mem_filter.mp hk).2
+    have hpos : 0 < (k : ℕ) + 1 := by omega
+    simp only [hlt, hpos, ↓reduceDIte, Nat.add_sub_cancel, Fin.eta]
+
+/-- **Symmetry of `V_c = c² u²`:** `⟪V_c x, y⟫_ℂ = ⟪x, V_c y⟫_ℂ` on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenpotential-symm" (title := "satograssmannian-connesprolateoperator: prolateEvenPotential_symm")]
+theorem prolateEvenPotential_symm (c : ℝ) (N : ℕ)
+    (x y : (prolateEvenKineticOp N).dom) :
+    ⟪prolateEvenPotentialLin c N x, (y : EuclideanSpace ℂ (Fin N))⟫_ℂ =
+      ⟪(x : EuclideanSpace ℂ (Fin N)), prolateEvenPotentialLin c N y⟫_ℂ := by
+  let vx : EuclideanSpace ℂ (Fin N) := x
+  let vy : EuclideanSpace ℂ (Fin N) := y
+  have hoff1 :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          ((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * star (vx j) * vy ⟨(j : ℕ) - 1, by omega⟩
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k)]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  have hoff2 :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩)
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          star (vx ⟨(j : ℕ) - 1, by omega⟩) * (((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * vy j)
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  simp only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, prolateEvenPotentialLin,
+    LinearMap.coe_mk, AddHom.coe_mk]
+  have hLHS :
+      (∑ k : Fin N, vy k * (starRingEnd ℂ) (prolateEvenPotentialCoord c N vx k)) =
+      ((c ^ 2 : ℝ) : ℂ) * (
+        (∑ k : Fin N, ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k else 0) +
+        (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k else 0)) := by
+    have hcongr : ∀ k : Fin N,
+        vy k * (starRingEnd ℂ) (prolateEvenPotentialCoord c N vx k) =
+        ((c ^ 2 : ℝ) : ℂ) * (
+          ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k +
+          (if h : (k : ℕ) + 1 < N then
+            ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k else 0) +
+          (if h : 0 < (k : ℕ) then
+            ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k else 0)) := by
+      intro k
+      unfold prolateEvenPotentialCoord
+      split_ifs <;> simp [Complex.conj_ofReal] <;> ring
+    rw [Finset.sum_congr rfl fun k _ => hcongr k, ← Finset.mul_sum,
+      Finset.sum_add_distrib, Finset.sum_add_distrib]
+  have hRHS :
+      (∑ k : Fin N, prolateEvenPotentialCoord c N vy k * (starRingEnd ℂ) (vx k)) =
+      ((c ^ 2 : ℝ) : ℂ) * (
+        (∑ k : Fin N, ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0) +
+        (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          star (vx k) * (((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * vy ⟨(k : ℕ) - 1, by omega⟩) else 0)) := by
+    have hcongr : ∀ k : Fin N,
+        prolateEvenPotentialCoord c N vy k * (starRingEnd ℂ) (vx k) =
+        ((c ^ 2 : ℝ) : ℂ) * (
+          ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k +
+          (if h : (k : ℕ) + 1 < N then
+            star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0) +
+          (if h : 0 < (k : ℕ) then
+            star (vx k) * (((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * vy ⟨(k : ℕ) - 1, by omega⟩) else 0)) := by
+      intro k
+      unfold prolateEvenPotentialCoord
+      split_ifs <;> simp <;> ring
+    rw [Finset.sum_congr rfl fun k _ => hcongr k, ← Finset.mul_sum,
+      Finset.sum_add_distrib, Finset.sum_add_distrib]
+  have hclean :
+      (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k
+        else 0) =
+      (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          star (vx ⟨(k : ℕ) - 1, by omega⟩) * (((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * vy k)
+        else 0) :=
+    Finset.sum_congr rfl fun k _ => by split_ifs <;> ring
+  have hclean2 :
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          ((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * star (vx j) * vy ⟨(j : ℕ) - 1, by omega⟩
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          star (vx j) * (((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * vy ⟨(j : ℕ) - 1, by omega⟩)
+        else 0) :=
+    Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+  calc
+    (∑ k : Fin N, vy k * (starRingEnd ℂ) (prolateEvenPotentialCoord c N vx k))
+        = ((c ^ 2 : ℝ) : ℂ) * (
+            (∑ k : Fin N, ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k) +
+            (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+              ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k else 0) +
+            (∑ k : Fin N, if h : 0 < (k : ℕ) then
+              ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k else 0)) := hLHS
+    _ = ((c ^ 2 : ℝ) : ℂ) * (
+            (∑ k : Fin N, ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k) +
+            (∑ j : Fin N, if h : 0 < (j : ℕ) then
+              star (vx j) * (((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * vy ⟨(j : ℕ) - 1, by omega⟩) else 0) +
+            (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+              star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0)) := by
+          rw [hoff1, hclean2, hclean, ← hoff2]
+    _ = ((c ^ 2 : ℝ) : ℂ) * (
+            (∑ k : Fin N, ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * star (vx k) * vy k) +
+            (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+              star (vx k) * (((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0) +
+            (∑ j : Fin N, if h : 0 < (j : ℕ) then
+              star (vx j) * (((legendreU2Off (2 * ((j : ℕ) - 1)) : ℝ) : ℂ) * vy ⟨(j : ℕ) - 1, by omega⟩) else 0)) := by
+          ring
+    _ = (∑ k : Fin N, prolateEvenPotentialCoord c N vy k * (starRingEnd ℂ) (vx k)) := hRHS.symm
+
+/-- **Finite-Section Even-Parity Connes Prolate Operator `P_c^(N)`** constructed via
+the Kato–Rellich coupling `D_kin + V_c` on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateevenop" (title := "satograssmannian-connesprolateoperator: prolateEvenOp")]
+noncomputable def prolateEvenOp (c : ℝ) (N : ℕ) : SymmetricOp (EuclideanSpace ℂ (Fin N)) :=
+  (prolateEvenKineticOp N).addCoupling (prolateEvenPotentialLin c N) (prolateEvenPotential_symm c N)
+
+/-- **Uniform Boundedness of `V_c = c² u²` (`a = 0 < 1, b = 2 c²`):**
+For every `x`, `‖V_c x‖ ≤ 0 * ‖D_kin x‖ + 2 * c² * ‖x‖`, directly discharging the
+relative-boundedness hypothesis of `RHGaps.katoRellich_closure`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenpotential-norm-le" (title := "satograssmannian-connesprolateoperator: prolateEvenPotential_norm_le")]
+theorem prolateEvenPotential_norm_le (c : ℝ) (N : ℕ)
+    (x : (prolateEvenKineticOp N).dom) :
+    ‖prolateEvenPotentialLin c N x‖ ≤
+      0 * ‖(prolateEvenKineticOp N).op x‖ + (2 * c ^ 2) * ‖(x : EuclideanSpace ℂ (Fin N))‖ := by
+  rw [zero_mul, zero_add]
+  have hRHS_nn : 0 ≤ (2 * c ^ 2) * ‖(x : EuclideanSpace ℂ (Fin N))‖ := by positivity
+  have hsq : ‖prolateEvenPotentialLin c N x‖ ^ 2 ≤
+      ((2 * c ^ 2) * ‖(x : EuclideanSpace ℂ (Fin N))‖) ^ 2 := by
+    let vx : EuclideanSpace ℂ (Fin N) := x
+    have hnorm_sq : ∀ w : EuclideanSpace ℂ (Fin N), ‖w‖ ^ 2 = ∑ k : Fin N, ‖w k‖ ^ 2 := by
+      intro w
+      rw [EuclideanSpace.norm_sq_eq]
+    rw [hnorm_sq, mul_pow, hnorm_sq, Finset.mul_sum]
+    have hpt : ∀ k : Fin N,
+        ‖prolateEvenPotentialCoord c N vx k‖ ^ 2 ≤
+          3 * c ^ 4 * (‖vx k‖ ^ 2 +
+            (if h : (k : ℕ) + 1 < N then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2 else 0) +
+            (if h : 0 < (k : ℕ) then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) - 1, by omega⟩‖ ^ 2 else 0)) := by
+      intro k
+      unfold prolateEvenPotentialCoord
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg c), mul_pow,
+        show (c ^ 2) ^ 2 = c ^ 4 by ring]
+      set t1 : ℂ := ((legendreU2Diag (2 * (k : ℕ)) : ℝ) : ℂ) * vx k
+      set t2 : ℂ := if h : (k : ℕ) + 1 < N then
+        ((legendreU2Off (2 * (k : ℕ)) : ℝ) : ℂ) * vx ⟨(k : ℕ) + 1, h⟩ else 0
+      set t3 : ℂ := if h : 0 < (k : ℕ) then
+        ((legendreU2Off (2 * ((k : ℕ) - 1)) : ℝ) : ℂ) * vx ⟨(k : ℕ) - 1, by omega⟩ else 0
+      have htri : ‖t1 + t2 + t3‖ ^ 2 ≤ 3 * (‖t1‖ ^ 2 + ‖t2‖ ^ 2 + ‖t3‖ ^ 2) := by
+        have h1 : ‖t1 + t2 + t3‖ ≤ ‖t1‖ + ‖t2‖ + ‖t3‖ := by
+          calc ‖t1 + t2 + t3‖ ≤ ‖t1 + t2‖ + ‖t3‖ := norm_add_le _ _
+            _ ≤ (‖t1‖ + ‖t2‖) + ‖t3‖ := by linarith [norm_add_le t1 t2]
+        have h2 : ‖t1 + t2 + t3‖ ^ 2 ≤ (‖t1‖ + ‖t2‖ + ‖t3‖) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h1 2
+        nlinarith [sq_nonneg (‖t1‖ - ‖t2‖), sq_nonneg (‖t2‖ - ‖t3‖), sq_nonneg (‖t1‖ - ‖t3‖)]
+      have ht1 : ‖t1‖ ^ 2 ≤ ‖vx k‖ ^ 2 := by
+        dsimp only [t1]
+        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (legendreU2Diag_pos _).le, mul_pow]
+        have hd1 := legendreU2Diag_le_one (2 * (k : ℕ))
+        have hd0 := (legendreU2Diag_pos (2 * (k : ℕ))).le
+        have hdsq : legendreU2Diag (2 * (k : ℕ)) ^ 2 ≤ 1 := by nlinarith
+        exact mul_le_of_le_one_left (sq_nonneg _) hdsq
+      have ht2 : ‖t2‖ ^ 2 ≤ (if h : (k : ℕ) + 1 < N then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2 else 0) := by
+        dsimp only [t2]
+        split_ifs with h
+        · have ho0 : 0 ≤ legendreU2Off (2 * (k : ℕ)) := by unfold legendreU2Off; positivity
+          have ho1 := legendreU2Off_le_one_third (2 * (k : ℕ))
+          have hosq : legendreU2Off (2 * (k : ℕ)) ^ 2 ≤ (1 / 9 : ℝ) := by nlinarith
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, mul_pow]
+          exact mul_le_mul_of_nonneg_right hosq (sq_nonneg _)
+        · simp
+      have ht3 : ‖t3‖ ^ 2 ≤ (if h : 0 < (k : ℕ) then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) - 1, by omega⟩‖ ^ 2 else 0) := by
+        dsimp only [t3]
+        split_ifs with h
+        · have ho0 : 0 ≤ legendreU2Off (2 * ((k : ℕ) - 1)) := by unfold legendreU2Off; positivity
+          have ho1 := legendreU2Off_le_one_third (2 * ((k : ℕ) - 1))
+          have hosq : legendreU2Off (2 * ((k : ℕ) - 1)) ^ 2 ≤ (1 / 9 : ℝ) := by nlinarith
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, mul_pow]
+          exact mul_le_mul_of_nonneg_right hosq (sq_nonneg _)
+        · simp
+      nlinarith [show 0 ≤ c ^ 4 by positivity]
+    calc ∑ k : Fin N, ‖(prolateEvenPotentialLin c N x) k‖ ^ 2
+        = ∑ k : Fin N, ‖prolateEvenPotentialCoord c N vx k‖ ^ 2 := rfl
+      _ ≤ ∑ k : Fin N, 3 * c ^ 4 * (‖vx k‖ ^ 2 +
+            (if h : (k : ℕ) + 1 < N then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2 else 0) +
+            (if h : 0 < (k : ℕ) then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) - 1, by omega⟩‖ ^ 2 else 0)) :=
+          Finset.sum_le_sum fun k _ => hpt k
+      _ = 3 * c ^ 4 * ((∑ k : Fin N, ‖vx k‖ ^ 2) +
+            (∑ k : Fin N, if h : (k : ℕ) + 1 < N then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2 else 0) +
+            (∑ k : Fin N, if h : 0 < (k : ℕ) then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) - 1, by omega⟩‖ ^ 2 else 0)) := by
+          rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_add_distrib]
+      _ ≤ 3 * c ^ 4 * ((∑ k : Fin N, ‖vx k‖ ^ 2) +
+            (1 / 9 : ℝ) * (∑ k : Fin N, ‖vx k‖ ^ 2) +
+            (1 / 9 : ℝ) * (∑ k : Fin N, ‖vx k‖ ^ 2)) := by
+          have hup : (∑ k : Fin N, if h : (k : ℕ) + 1 < N then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2 else 0) ≤
+              (1 / 9 : ℝ) * ∑ k : Fin N, ‖vx k‖ ^ 2 := by
+            rw [sum_fin_shift_up_eq_down N (fun k h => (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) + 1, h⟩‖ ^ 2),
+              Finset.mul_sum]
+            refine Finset.sum_le_sum fun j _ => ?_
+            split_ifs with h
+            · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+              rw [heq]
+            · positivity
+          have hlo : (∑ k : Fin N, if h : 0 < (k : ℕ) then (1 / 9 : ℝ) * ‖vx ⟨(k : ℕ) - 1, by omega⟩‖ ^ 2 else 0) ≤
+              (1 / 9 : ℝ) * ∑ k : Fin N, ‖vx k‖ ^ 2 := by
+            rw [← sum_fin_shift_up_eq_down N (fun k _ => (1 / 9 : ℝ) * ‖vx k‖ ^ 2),
+              Finset.mul_sum]
+            refine Finset.sum_le_sum fun k _ => ?_
+            split_ifs with h
+            · exact le_rfl
+            · positivity
+          nlinarith [show 0 ≤ c ^ 4 by positivity]
+      _ ≤ ∑ k : Fin N, (2 * c ^ 2) ^ 2 * ‖vx k‖ ^ 2 := by
+          rw [← Finset.mul_sum]
+          have hsum_nn : 0 ≤ ∑ k : Fin N, ‖vx k‖ ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+          nlinarith [show 0 ≤ c ^ 4 by positivity]
+  nlinarith [norm_nonneg (prolateEvenPotentialLin c N x)]
+
+/-- **Kato–Rellich Self-Adjoint Closure of the Finite-Section Connes Prolate Operator:**
+Applying `RHGaps.katoRellich_closure` directly with `a = 0 < 1` and `b = 2 c²`,
+`P_c^(N) + i μ I` is bijective for every `|μ| > 2 c²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenop-katorellich-bijective" (title := "satograssmannian-connesprolateoperator: prolateEvenOp_katoRellich_bijective")]
+theorem prolateEvenOp_katoRellich_bijective (c : ℝ) (N : ℕ) {μ : ℝ} (hμ : 2 * c ^ 2 < |μ|) :
+    Function.Bijective (fun x : (prolateEvenOp c N).dom =>
+      (prolateEvenOp c N).op x + ((μ : ℂ) * Complex.I) • (x : EuclideanSpace ℂ (Fin N))) :=
+  katoRellich_closure (prolateEvenKineticOp N) (prolateEvenKineticOp_isSelfAdjoint N)
+    (prolateEvenPotentialLin c N) (prolateEvenPotential_symm c N)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateEvenPotential_norm_le c N) (by simpa using hμ)
+
+/-- Real-part inner-product bridge: for any `x : (prolateEvenOp c N).dom`,
+`Re ⟪P_c^(N) x, x⟫_ℂ = prolateEvenQuadForm c N (re x) + prolateEvenQuadForm c N (im x)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenop-inner-re-eq-quadform" (title := "satograssmannian-connesprolateoperator: prolateEvenOp_inner_re_eq_quadForm")]
+theorem prolateEvenOp_inner_re_eq_quadForm (c : ℝ) (N : ℕ)
+    (x : (prolateEvenOp c N).dom) :
+    let vx : EuclideanSpace ℂ (Fin N) := x
+    let xr : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).re else 0
+    let xi : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).im else 0
+    (⟪(prolateEvenOp c N).op x, vx⟫_ℂ).re =
+      prolateEvenQuadForm c N xr + prolateEvenQuadForm c N xi := by
+  intro vx xr xi
+  have hxr_val : ∀ k : Fin N, xr (k : ℕ) = (vx k).re := fun k => by simp [xr, k.isLt]
+  have hxi_val : ∀ k : Fin N, xi (k : ℕ) = (vx k).im := fun k => by simp [xi, k.isLt]
+  have hoff_real :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateEvenOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) =
+      ∑ k ∈ Finset.range (N - 1),
+        (prolateEvenOffDiag c k * xr k * xr (k + 1) +
+          prolateEvenOffDiag c k * xi k * xi (k + 1)) := by
+    let S : Finset (Fin N) := Finset.univ.filter fun k : Fin N => (k : ℕ) + 1 < N
+    have h1 :
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+            prolateEvenOffDiag c (k : ℕ) *
+              ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+          else 0) =
+        ∑ k ∈ S, if h : (k : ℕ) + 1 < N then
+            prolateEvenOffDiag c (k : ℕ) *
+              ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+          else 0 := by
+      symm
+      refine Finset.sum_subset (Finset.subset_univ S) fun k _ hk => ?_
+      have hnot : ¬ (k : ℕ) + 1 < N := fun hlt => hk (Finset.mem_filter.mpr ⟨Finset.mem_univ k, hlt⟩)
+      simp [hnot]
+    rw [h1]
+    refine Finset.sum_bij (fun k _ => (k : ℕ)) ?_ ?_ ?_ ?_
+    · intro k hk
+      have hlt : (k : ℕ) + 1 < N := (Finset.mem_filter.mp hk).2
+      exact Finset.mem_range.mpr (by omega)
+    · intro k₁ _ k₂ _ hEq; exact Fin.ext hEq
+    · intro m hm
+      have hm_lt : m < N - 1 := Finset.mem_range.mp hm
+      refine ⟨⟨m, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩, rfl⟩
+    · intro k hk
+      have hlt : (k : ℕ) + 1 < N := (Finset.mem_filter.mp hk).2
+      simp only [hlt, ↓reduceDIte, xr, xi, k.isLt]
+      ring
+  have hdiag_real :
+      (∑ k : Fin N, prolateDiagEntry c (2 * (k : ℕ)) * ((vx k).re ^ 2 + (vx k).im ^ 2)) =
+      (∑ k ∈ Finset.range N, prolateDiagEntry c (2 * k) * (xr k) ^ 2) +
+        (∑ k ∈ Finset.range N, prolateDiagEntry c (2 * k) * (xi k) ^ 2) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_bij (fun k _ => (k : ℕ)) ?_ ?_ ?_ ?_
+    · intro k _; exact Finset.mem_range.mpr k.isLt
+    · intro k₁ _ k₂ _ hEq; exact Fin.ext hEq
+    · intro m hm; exact ⟨⟨m, Finset.mem_range.mp hm⟩, Finset.mem_univ _, rfl⟩
+    · intro k _
+      simp only [hxr_val k, hxi_val k]
+      ring
+  have hinner_expand :
+      (⟪(prolateEvenOp c N).op x, vx⟫_ℂ).re =
+      (∑ k : Fin N, prolateDiagEntry c (2 * (k : ℕ)) * ((vx k).re ^ 2 + (vx k).im ^ 2)) +
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateEvenOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) +
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          prolateEvenOffDiag c ((j : ℕ) - 1) *
+            ((vx ⟨(j : ℕ) - 1, by omega⟩).re * (vx j).re +
+              (vx ⟨(j : ℕ) - 1, by omega⟩).im * (vx j).im)
+        else 0) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Complex.re_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have hop_k : ((prolateEvenOp c N).op x).ofLp k =
+        (((2 * (k : ℕ) : ℝ) * (2 * (k : ℕ) + 1) : ℝ) : ℂ) * vx.ofLp k +
+          prolateEvenPotentialCoord c N vx k := rfl
+    have hmul : (vx.ofLp k * star ((prolateEvenOp c N).op x).ofLp k).re =
+        (vx.ofLp k * (starRingEnd ℂ) ((((2 * (k : ℕ) : ℝ) * (2 * (k : ℕ) + 1) : ℝ) : ℂ) * vx.ofLp k +
+          prolateEvenPotentialCoord c N vx k)).re := by
+      congr 2
+    rw [hmul]
+    unfold prolateEvenPotentialCoord prolateDiagEntry prolateEvenOffDiag
+    split_ifs <;> simp [Complex.mul_re, sq] <;> push_cast <;> ring
+  have hswap :
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          prolateEvenOffDiag c ((j : ℕ) - 1) *
+            ((vx ⟨(j : ℕ) - 1, by omega⟩).re * (vx j).re +
+              (vx ⟨(j : ℕ) - 1, by omega⟩).im * (vx j).im)
+        else 0) =
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          prolateEvenOffDiag c (k : ℕ) *
+            ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im)
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      prolateEvenOffDiag c (k : ℕ) *
+        ((vx k).re * (vx ⟨(k : ℕ) + 1, h⟩).re + (vx k).im * (vx ⟨(k : ℕ) + 1, h⟩).im))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  rw [hinner_expand, hswap, hdiag_real, hoff_real, Finset.sum_add_distrib]
+  unfold prolateEvenQuadForm
+  ring
+
+/-- **Real & Strictly Positive Spectrum of `P_c^(N)`:**
+For every `c ≠ 0`, `N ≥ 1`, and nonzero eigenvector `x` with `P_c^(N) x = lam • x`,
+the eigenvalue `lam` is purely real and strictly positive (`lam.im = 0 ∧ 0 < lam.re`). -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateevenop-eigenvalue-real-and-pos" (title := "satograssmannian-connesprolateoperator: prolateEvenOp_eigenvalue_real_and_pos")]
+theorem prolateEvenOp_eigenvalue_real_and_pos {c : ℝ} (hc : c ≠ 0) {N : ℕ} (hN : 1 ≤ N)
+    {lam : ℂ} {x : (prolateEvenOp c N).dom}
+    (hx : (x : EuclideanSpace ℂ (Fin N)) ≠ 0)
+    (heig : (prolateEvenOp c N).op x = lam • (x : EuclideanSpace ℂ (Fin N))) :
+    lam.im = 0 ∧ 0 < lam.re := by
+  have him : lam.im = 0 := (prolateEvenOp c N).eigenvalue_im_eq_zero hx heig
+  refine ⟨him, ?_⟩
+  let vx : EuclideanSpace ℂ (Fin N) := x
+  let xr : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).re else 0
+  let xi : ℕ → ℝ := fun k => if h : k < N then (vx ⟨k, h⟩).im else 0
+  have hxrN : xr N = 0 := by simp [xr]
+  have hxiN : xi N = 0 := by simp [xi]
+  have hquad_eq : (⟪(prolateEvenOp c N).op x, vx⟫_ℂ).re =
+      prolateEvenQuadForm c N xr + prolateEvenQuadForm c N xi :=
+    prolateEvenOp_inner_re_eq_quadForm c N x
+  have hquad_nn : ∀ y : ℕ → ℝ, y N = 0 → 0 ≤ prolateEvenQuadForm c N y := by
+    intro y hyN
+    by_cases hy : ∃ k < N, y k ≠ 0
+    · exact (prolateEvenQuadForm_pos hc hN y hyN hy).le
+    · push Not at hy
+      rw [prolateEvenQuadForm_eq_kinetic_add_gram c N y hyN]
+      positivity
+  have hsome : ∃ k : Fin N, vx k ≠ 0 := by
+    by_contra hall
+    push Not at hall
+    exact hx (by ext k; exact hall k)
+  obtain ⟨k₀, hk₀⟩ := hsome
+  have hquad_pos : 0 < prolateEvenQuadForm c N xr + prolateEvenQuadForm c N xi := by
+    by_cases hre : (vx k₀).re ≠ 0
+    · have hp : 0 < prolateEvenQuadForm c N xr :=
+        prolateEvenQuadForm_pos hc hN xr hxrN ⟨k₀, k₀.isLt, by simp [xr, k₀.isLt, hre]⟩
+      linarith [hquad_nn xi hxiN]
+    · push Not at hre
+      have him0 : (vx k₀).im ≠ 0 := fun h0 => hk₀ (Complex.ext hre h0)
+      have hp : 0 < prolateEvenQuadForm c N xi :=
+        prolateEvenQuadForm_pos hc hN xi hxiN ⟨k₀, k₀.isLt, by simp [xi, k₀.isLt, him0]⟩
+      linarith [hquad_nn xr hxrN]
+  have hlam_inner : (⟪(prolateEvenOp c N).op x, vx⟫_ℂ).re = lam.re * ‖vx‖ ^ 2 := by
+    rw [heig, inner_smul_left, inner_self_eq_norm_sq_to_K]
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, him, neg_zero, zero_mul, sub_zero]
+    have hnorm_re : ((‖vx‖ : ℂ) ^ 2).re = ‖vx‖ ^ 2 := by norm_cast
+    exact congrArg (lam.re * ·) hnorm_re
+  have hnorm_pos : 0 < ‖vx‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
+  nlinarith
+
+end FiniteSectionKatoRellich
 
 end
 
