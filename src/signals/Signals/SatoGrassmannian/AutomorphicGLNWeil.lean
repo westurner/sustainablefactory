@@ -557,4 +557,129 @@ theorem gln_li_sum_subset_lt_of_exists_gt_half {S₁ S₂ : Finset ℂ} (hSub : 
   have hpos := gln_li_sum_pos_of_exists_gt_half (S₂ \ S₁) m hn hDiff hρ₀ hgt hm₀
   linarith [gln_li_sum_sdiff_eq_sub hSub m n]
 
+/-! ### Cycle 58: Low-Order (`n = 1, 2`) Li Identities, Unconditional Strip Positivity, Triangle Bounds & Off-Line Divergence -/
+
+/-- Exact `n = 1` Lagarias–Li summand identity: `1 - (1 - 1/ρ) = 1/ρ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-one" (title := "satograssmannian-automorphicglnweil: gln_li_summand_one")]
+theorem gln_li_summand_one (ρ : ℂ) :
+    (1 : ℂ) - (glnCayleyTransform ρ) ^ 1 = ρ⁻¹ := by
+  unfold glnCayleyTransform
+  ring
+
+/-- Exact real part of the `n = 1` Lagarias–Li summand:
+`Re(1 - glnCayleyTransform ρ) = Re(ρ) / ‖ρ‖²`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-one-re" (title := "satograssmannian-automorphicglnweil: gln_li_summand_one_re")]
+theorem gln_li_summand_one_re (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re = ρ.re / Complex.normSq ρ := by
+  rw [gln_li_summand_one, Complex.inv_re]
+
+/-- **Unconditional `n = 1` Li Positivity on the Right Half-Plane (`Re(ρ) > 0`):**
+No GRH assumption is required for strict positivity of the `n = 1` summand anywhere
+in the open right half-plane (in particular on the entire critical strip `0 < Re(ρ) < 1`). -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-one-re-pos-of-re-pos" (title := "satograssmannian-automorphicglnweil: gln_li_summand_one_re_pos_of_re_pos")]
+theorem gln_li_summand_one_re_pos_of_re_pos {ρ : ℂ} (hre : 0 < ρ.re) :
+    0 < ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re := by
+  rw [gln_li_summand_one_re]
+  have hne : ρ ≠ 0 := by intro h; simp [h] at hre
+  exact div_pos hre (Complex.normSq_pos.mpr hne)
+
+/-- **Unconditional `n = 1` Weighted Finite Li Sum Positivity on the Critical Strip:** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-pos-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_pos_of_strip")]
+theorem gln_li_sum_one_pos_of_strip (S : Finset ℂ) (m : ℂ → ℝ)
+    (hStrip : ∀ ρ ∈ S, 0 < ρ.re ∧ 0 < m ρ) (hne : S.Nonempty) :
+    0 < ∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re := by
+  obtain ⟨ρ₀, hρ₀⟩ := hne
+  have hterm_nn : ∀ ρ ∈ S, 0 ≤ m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re := fun ρ hρ =>
+    mul_nonneg (hStrip ρ hρ).2.le (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ).1).le
+  have hpos₀ : 0 < m ρ₀ * ((1 : ℂ) - (glnCayleyTransform ρ₀) ^ 1).re :=
+    mul_pos (hStrip ρ₀ hρ₀).2 (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ₀ hρ₀).1)
+  exact lt_of_lt_of_le hpos₀
+    (Finset.single_le_sum (f := fun ρ => m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re)
+      hterm_nn hρ₀)
+
+/-- Exact `n = 1` functional-equation pair real part:
+`Re(1/ρ) + Re(1/(1-ρ)) = Re(ρ)/|ρ|² + (1 - Re(ρ))/|1-ρ|²`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-pair-one-re-eq" (title := "satograssmannian-automorphicglnweil: gln_li_pair_one_re_eq")]
+theorem gln_li_pair_one_re_eq (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re =
+      ρ.re / Complex.normSq ρ + (1 - ρ.re) / Complex.normSq (1 - ρ) := by
+  rw [gln_li_summand_one_re, gln_li_summand_one_re]
+  simp [Complex.sub_re]
+
+/-- Every functional-equation pair `(ρ, 1 - ρ)` in the open critical strip `0 < Re(ρ) < 1`
+contributes strictly positively to the `n = 1` Li coefficient, even if `Re(ρ) ≠ 1/2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-pair-one-re-pos-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_pair_one_re_pos_of_strip")]
+theorem gln_li_pair_one_re_pos_of_strip {ρ : ℂ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
+    0 < ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 1).re := by
+  have h1' : 0 < (1 - ρ).re := by simp [Complex.sub_re]; linarith
+  exact add_pos (gln_li_summand_one_re_pos_of_re_pos h0)
+    (gln_li_summand_one_re_pos_of_re_pos h1')
+
+/-- Exact `n = 1` Li summand on the critical line `ρ = 1/2 + iγ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-one-on-crit" (title := "satograssmannian-automorphicglnweil: gln_li_summand_one_on_critical_line")]
+theorem gln_li_summand_one_on_critical_line {ρ : ℂ} (hre : ρ.re = 1 / 2) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re = (1 / 2 : ℝ) / ((1 / 4 : ℝ) + ρ.im ^ 2) := by
+  rw [gln_li_summand_one_re, Complex.normSq_apply, hre]
+  ring
+
+/-- Exact `n = 2` Lagarias–Li summand expansion: `1 - (1 - 1/ρ)² = 2/ρ - 1/ρ²`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-two" (title := "satograssmannian-automorphicglnweil: gln_li_summand_two")]
+theorem gln_li_summand_two (ρ : ℂ) :
+    (1 : ℂ) - (glnCayleyTransform ρ) ^ 2 = 2 * ρ⁻¹ - (ρ⁻¹) ^ 2 := by
+  unfold glnCayleyTransform
+  ring
+
+/-- Triangle-inequality bound on the real part of every Lagarias–Li summand:
+`|Re(1 - glnCayleyTransform(ρ)^n)| ≤ 1 + ‖glnCayleyTransform(ρ)‖^n`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-abs-gln-li-summand-re-le" (title := "satograssmannian-automorphicglnweil: abs_gln_li_summand_re_le")]
+theorem abs_gln_li_summand_re_le (ρ : ℂ) (n : ℕ) :
+    |((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re| ≤ 1 + ‖glnCayleyTransform ρ‖ ^ n := by
+  calc |((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re|
+      ≤ ‖(1 : ℂ) - (glnCayleyTransform ρ) ^ n‖ := Complex.abs_re_le_norm _
+    _ ≤ ‖(1 : ℂ)‖ + ‖(glnCayleyTransform ρ) ^ n‖ := norm_sub_le _ _
+    _ = 1 + ‖glnCayleyTransform ρ‖ ^ n := by rw [norm_one, norm_pow]
+
+/-- General triangle bound on weighted finite Lagarias–Li sums. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-abs-gln-li-sum-le" (title := "satograssmannian-automorphicglnweil: abs_gln_li_sum_le")]
+theorem abs_gln_li_sum_le (S : Finset ℂ) (m : ℂ → ℝ) (n : ℕ) :
+    |∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re| ≤
+      ∑ ρ ∈ S, |m ρ| * (1 + ‖glnCayleyTransform ρ‖ ^ n) := by
+  calc |∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re|
+      ≤ ∑ ρ ∈ S, |m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ ρ ∈ S, |m ρ| * |((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re| :=
+        Finset.sum_congr rfl fun ρ _ => abs_mul _ _
+    _ ≤ ∑ ρ ∈ S, |m ρ| * (1 + ‖glnCayleyTransform ρ‖ ^ n) :=
+        Finset.sum_le_sum fun ρ _ =>
+          mul_le_mul_of_nonneg_left (abs_gln_li_summand_re_le ρ n) (abs_nonneg _)
+
+/-- **Uniform `n`-Independent Absolute Ceiling Under `AutomorphicGLNWitness`:** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-abs-gln-li-sum-le-two-mul" (title := "satograssmannian-automorphicglnweil: abs_gln_li_sum_le_two_mul_weight_sum_of_witness")]
+theorem abs_gln_li_sum_le_two_mul_weight_sum_of_witness
+    {N : ℕ} {NonTrivialLZero : ℂ → Prop}
+    (W : AutomorphicGLNWitness N NonTrivialLZero)
+    (S : Finset ℂ) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S, 0 ≤ m ρ)
+    (hZ : ∀ ρ ∈ S, NonTrivialLZero ρ) (n : ℕ) :
+    |∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re| ≤ 2 * ∑ ρ ∈ S, m ρ := by
+  obtain ⟨hlo, hhi⟩ := gln_li_sum_sandwich_of_witness W S m hm hZ n
+  have hsum_nn : 0 ≤ ∑ ρ ∈ S, m ρ := Finset.sum_nonneg hm
+  rw [abs_le]
+  exact ⟨by linarith, hhi⟩
+
+/-- **Exponential Divergence of Off-Line Quartet Cayley Powers:**
+If `ρ₀ ≠ 0`, `ρ₀ ≠ 1`, and `Re(ρ₀) ≠ 1/2`, then some member `w` of its
+functional-equation/conjugate quartet `{ρ₀, 1 - ρ₀, conj(ρ₀), 1 - conj(ρ₀)}`
+satisfies `‖glnCayleyTransform w‖^n → +∞` as `n → ∞`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quartet-offline-tendsto-at-top" (title := "satograssmannian-automorphicglnweil: gln_quartet_offline_tendsto_atTop")]
+theorem gln_quartet_offline_tendsto_atTop {ρ₀ : ℂ}
+    (hne0 : ρ₀ ≠ 0) (hne1 : ρ₀ ≠ 1) (hne : ρ₀.re ≠ 1 / 2) :
+    ∃ w ∈ ({ρ₀, 1 - ρ₀, starRingEnd ℂ ρ₀, 1 - starRingEnd ℂ ρ₀} : Finset ℂ),
+      Filter.Tendsto (fun n : ℕ => ‖glnCayleyTransform w‖ ^ n) Filter.atTop Filter.atTop := by
+  rcases gln_quartet_has_member_gt_one_of_re_ne_half hne0 hne1 hne with h1 | h2
+  · exact ⟨ρ₀, by simp, tendsto_pow_atTop_atTop_of_one_lt h1⟩
+  · exact ⟨1 - ρ₀, by simp, tendsto_pow_atTop_atTop_of_one_lt h2⟩
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
