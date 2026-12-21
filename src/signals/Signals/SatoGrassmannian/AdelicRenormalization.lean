@@ -319,4 +319,50 @@ theorem norm_weierstrassE3_eq_norm_E1_mul_exp (z : ℂ) :
   rw [norm_weierstrassE3_eq_norm_E2_mul_exp, norm_weierstrassE2_eq_norm_E1_mul_exp,
     mul_assoc, ← Real.exp_add]
 
+/-! ### Cycle 26: Finite-Cutoff `det₂` Nonvanishing & Product Modulus Laws -/
+
+/-- Exact modulus relation between finite `det₃` and `det₂` products:
+`‖∏_{p ∈ S} E₃(-p^{-s})‖ = ‖∏_{p ∈ S} E₂(-p^{-s})‖ · exp(Re(½ ∑_{p ∈ S} p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det3-eq-norm-det2-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_finset_det3_eq_norm_det2_mul_exp")]
+theorem norm_finset_det3_eq_norm_det2_mul_exp (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ =
+      ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ *
+        Real.exp ((∑ p ∈ S, (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2).re) := by
+  rw [finset_det3_eq_det2_mul_exp_sq, norm_mul, Complex.norm_exp]
+
+/-- Exact modulus factorization between finite Euler product and `det₂` counterterm:
+`‖∏_{p ∈ S} (1 - p^{-s})‖ = ‖∏_{p ∈ S} E₂(-p^{-s})‖ · exp(-Re(∑_{p ∈ S} p^{-s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-euler-prod-eq-norm-det2-mul-exp" (title := "satograssmannian-adelicrenormalization: norm_finset_euler_prod_eq_norm_det2_mul_exp")]
+theorem norm_finset_euler_prod_eq_norm_det2_mul_exp (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+      ‖∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))‖ *
+        Real.exp (-(∑ p ∈ S, (p : ℂ) ^ (-s)).re) := by
+  have h := finset_det2_eq_det1_mul_exp S s
+  have heq : (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) =
+      ∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s)) := by
+    refine Finset.prod_congr rfl fun p _ => ?_
+    unfold weierstrassE1
+    ring
+  rw [heq] at h
+  have hinv : (∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))) =
+      (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (-∑ p ∈ S, (p : ℂ) ^ (-s)) := by
+    rw [h, mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
+  rw [hinv, norm_mul, Complex.norm_exp, Complex.neg_re]
+
+/-- Nonvanishing of every finite-cutoff `det₂` product for `Re(s) > 0`
+(assuming all `p ∈ S` satisfy `2 ≤ p`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-ne-zero-of-re-pos" (title := "satograssmannian-adelicrenormalization: finset_det2_ne_zero_of_re_pos")]
+theorem finset_det2_ne_zero_of_re_pos (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) ≠ 0 := by
+  rw [Finset.prod_ne_zero_iff]
+  intro p hp
+  have hp_nat : 2 ≤ p := hS p hp
+  have hp2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp_nat
+  have hnorm : ‖-((p : ℂ) ^ (-s))‖ < 1 := by
+    rw [norm_neg, Complex.norm_natCast_cpow_of_pos (by omega : 0 < p), Complex.neg_re]
+    exact Real.rpow_lt_one_of_one_lt_of_neg (by linarith) (by linarith)
+  exact weierstrassE2_ne_zero_of_norm_lt_one hnorm
+
 end Signals.SatoGrassmannian.AdelicRenormalization
