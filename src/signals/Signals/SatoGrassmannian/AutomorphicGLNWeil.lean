@@ -790,4 +790,16 @@ theorem gln_li_summand_two_on_critical_line {ρ : ℂ} (hre : ρ.re = 1 / 2) :
   · rw [Complex.sub_re, Complex.one_re]; linarith
   · rw [Complex.sub_re, Complex.one_re]; linarith
 
+/-! ### Cycle 82: Unconditional `n = 1` Subset Monotonicity on `Re(ρ) > 0` -/
+
+/-- For any finite sets `S₁ ⊆ S₂` in `Re(ρ) > 0` and nonnegative weights `m`, the `n = 1`
+Lagarias–Li sum is unconditionally monotone in the cutoff set without assuming GRH. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-subset-mono-of-strip" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_subset_mono_of_strip")]
+theorem gln_li_sum_one_subset_mono_of_strip {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂) (m : ℂ → ℝ)
+    (hm : ∀ ρ ∈ S₂, 0 ≤ m ρ) (hStrip : ∀ ρ ∈ S₂, 0 < ρ.re) :
+    (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) ≤
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) :=
+  Finset.sum_le_sum_of_subset_of_nonneg hSub fun ρ hρ _ =>
+    mul_nonneg (hm ρ hρ) (gln_li_summand_one_re_pos_of_re_pos (hStrip ρ hρ)).le
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
