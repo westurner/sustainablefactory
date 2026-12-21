@@ -261,6 +261,30 @@ We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals
 | **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{ }\mu\text{s}$** | **$418.62\text{ tok/s}$** (`2.39 ms/tok`, **$13.00\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
 
+### 9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact
+
+Our `PackedTernaryMatrix` representation encodes ternary weights $\tilde{W}_{ij} \in \{-1, 0, +1\}$ as two 1-bit-per-weight bitplanes (`active_bits`, `sign_bits`: `00` = $0$, `01` = $+1$, `11` = $-1$), occupying $2.00\text{ bits/weight}$ in memory.
+
+#### Advantages
+1. **$8.00\times$ Memory Reduction vs. `BF16` & $2.25\times$ vs. `Q4_0`**: Verified live on `SmolLM2-135M` ($14.16\text{ MB} \to 1.77\text{ MB}$) and `Qwen3.5-0.8B` ($948.0\text{ MiB BF16} \to 266.6\text{ MiB Q4\_0} \to 118.50\text{ MiB}$ 2-bit packed).
+2. **Zero Floating-Point Weight Multiplications (`0` FP-MACs) & No Per-Block Scale Overhead**: Unlike `Q4_0` (which stores a 16-bit scale every 32 weights and requires per-block dequantization), our bitplane layout applies a single per-matrix `scale` at row end and executes branchless `(x & active) ^ sign` on CPU (`AVX2` `vpsllvd`) or bit-test add/sub on GPU (`CubeCL` / `WGSL`).
+3. **Coalesced Cross-Architecture Portability**: Transposing bitplanes to `[w_idx * rows + r]` yields 100% coalesced 128-byte warp reads on Vulkan/WebGPU (`236.46`–`418.62 tok/s` on `RTX 4060`) while using the exact same semantic layout across `x86-64 AVX2`, `ARM64 NEON`, and `RISC-V 64GC` ($\le 2.29 \times 10^{-5}$ max error).
+
+#### Disadvantages & Engineering Trade-Offs
+1. **One-Shot `PTQ` Fidelity Gap Without `QAT` / Distillation**: Directly quantizing pretrained `BF16`/`Q4_0` models without quantization-aware training (`QAT`) yields $\approx 0.857$ cosine similarity (`0.8575` on `SmolLM2-135M`, `0.8568` on `Qwen3.5-0.8B`), requiring Stage 3 `MLGRU` distillation or native `BitNet b1.58` training to preserve perplexity.
+2. **$26.2\%$ Bit-Packing Overhead vs. Information-Theoretic Minimum**: Storing $2.00\text{ bits/weight}$ instead of base-3 `5`-trits-per-byte packing ($\log_2 3 \approx 1.585\text{ bits/weight}$) trades $\approx 26\%$ extra memory for $O(1)$ bit-shift indexing without integer division.
+3. **Bit-Serial ALU Overhead & Unexploited `~34.5%` Zero Sparsity**: Iterating 32 bits per `u32` word on GPU leaves `wgpu`/`CubeCL` ALU-bound (`418.62 tok/s` vs. `~2,160 tok/s` theoretical `256 GB/s` bandwidth ceiling on `RTX 4060`), and `~34.5%` zero weights are still tested rather than skipped via `ctz` or `AVX-VNNI` (`vpdpbusd`) LUTs.
+
+#### Scaling Impact Across Model Sizes (`0.8B` $\to$ `1T` Parameters)
+
+| Model Scale (Linear Weights) | `BF16` (`16` bit) | `Q4_0` (`4.5` bit) | **2-Bit Packed (`2.0` bit)** | Hardware Footprint & `QCI-NCM` Compound Impact |
+| --- | ---: | ---: | ---: | --- |
+| **`0.8B`** (`Qwen3.5-0.8B` proj.) | $0.95\text{ GiB}$ | $0.27\text{ GiB}$ | **$0.12\text{ GiB}$** | Fits in laptop L3/VRAM; `418.62 tok/s` (`wgpu` `RTX 4060`) |
+| **`7B`** (`Llama`/`Qwen` class) | $14.0\text{ GB}$ | $3.9\text{ GB}$ | **$1.75\text{ GB}$** | Fits on $4\text{ GB}$ edge GPUs / mobile SoCs (`ARM64 NEON`) |
+| **`14B`** (Zhu et al. 2026) | $28.0\text{ GB}$ | $7.9\text{ GB}$ | **$3.50\text{ GB}$** | Fits in $8\text{ GB}$ `RTX 4060` VRAM alongside `KV`/state |
+| **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | Fits on **one** $24\text{ GB}$ consumer GPU or $32\text{ GB}$ laptop |
+| **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
+
 ---
 
 ## 10. Reproducible Validation Commands
