@@ -3266,6 +3266,87 @@ theorem prolateInfOp_basis_diag_nonneg (c : ℝ) (m : ℕ) :
     mul_nonneg (sq_nonneg c) (legendreU2Diag_pos (2 * m)).le
   linarith
 
+/-! ### Cycle 23: Odd-Parity General Basis Action, Rayleigh Gap `≥ 2` & `c²`-Monotonicity -/
+
+/-- **Exact Odd-Parity Tridiagonal Action on Every Basis Mode `e_m`:**
+`P_c^odd e_m = prolateOddDiagEntry c m e_m + prolateOddOffDiag c m e_{m+1}
+  + (if 0 < m then prolateOddOffDiag c (m - 1) e_{m-1} else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-apply" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_apply")]
+theorem prolateOddInfOp_basis_apply (c : ℝ) (m k : ℕ) :
+    ((prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩) k =
+      if k = m then ((prolateOddDiagEntry c m : ℝ) : ℂ)
+      else if k = m + 1 then ((prolateOddOffDiag c m : ℝ) : ℂ)
+      else if 0 < m ∧ k = m - 1 then ((prolateOddOffDiag c (m - 1) : ℝ) : ℂ)
+      else 0 := by
+  change ((prolateOddKinWeight k : ℝ) : ℂ) * (prolateBasis m) k +
+      prolateOddInfPotentialCoord c (fun j => (prolateBasis m) j) k = _
+  unfold prolateOddKinWeight prolateOddInfPotentialCoord prolateBasis prolateOddDiagEntry
+    prolateDiagEntry prolateOddOffDiag
+  by_cases hkm : k = m
+  · subst hkm
+    by_cases hpos : 0 < k
+    · have h2 : ¬ (k - 1 = k) := by omega
+      simp [lp.single_apply, hpos, h2]; left; ring
+    · simp [lp.single_apply, hpos]; left; ring
+  · by_cases hk1 : k = m + 1
+    · subst hk1
+      have h2 : ¬ (m + 1 + 1 = m) := by omega
+      have hpos : 0 < m + 1 := by omega
+      simp [lp.single_apply, h2, hpos]
+    · by_cases hk2 : 0 < m ∧ k = m - 1
+      · obtain ⟨hmpos, hk_eq⟩ := hk2
+        subst hk_eq
+        have h1 : ¬ (m - 1 = m) := by omega
+        have h2 : m - 1 + 1 = m := by omega
+        have hm0 : ¬ (m = 0) := by omega
+        by_cases hkpos : 0 < m - 1
+        · have h3 : ¬ (m - 1 - 1 = m) := by omega
+          simp [lp.single_apply, h1, h2, hkpos, h3, hm0]
+        · simp [lp.single_apply, h1, h2, hkpos, hm0]
+      · have hne1 : ¬ (k + 1 = m) := by omega
+        by_cases hpos : 0 < k
+        · have hne2 : ¬ (k - 1 = m) := by omega
+          simp [lp.single_apply, hkm, hk1, hk2, hne1, hpos, hne2]
+        · simp [lp.single_apply, hkm, hk1, hk2, hne1, hpos]
+
+/-- **Exact Odd-Parity Basis Rayleigh Expectation:**
+`⟨e_m, P_c^odd e_m⟩ = prolateOddDiagEntry c m` identically on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-inner-eq-diag" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_inner_eq_diag")]
+theorem prolateOddInfOp_basis_inner_eq_diag (c : ℝ) (m : ℕ) :
+    ⟪prolateBasis m, (prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ =
+      ((prolateOddDiagEntry c m : ℝ) : ℂ) := by
+  rw [lp.inner_eq_tsum, tsum_eq_single m]
+  · rw [prolateOddInfOp_basis_apply]
+    simp [prolateBasis, lp.single_apply, RCLike.inner_apply]
+  · intro k hk
+    simp [prolateBasis, lp.single_apply, hk]
+
+/-- **Odd-Parity Diagonal Uniform Gap `≥ 2`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-diag-ge-two" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_diag_ge_two")]
+theorem prolateOddInfOp_basis_diag_ge_two (c : ℝ) (m : ℕ) :
+    2 ≤ (⟪prolateBasis m, (prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ).re := by
+  rw [prolateOddInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateOddDiagEntry prolateDiagEntry
+  have hkin : (2 : ℝ) ≤ ((2 * m + 1 : ℕ) : ℝ) * (((2 * m + 1 : ℕ) : ℝ) + 1) := by
+    have hm : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+    push_cast
+    nlinarith
+  have hpot : 0 ≤ c ^ 2 * legendreU2Diag (2 * m + 1) :=
+    mul_nonneg (sq_nonneg c) (legendreU2Diag_pos (2 * m + 1)).le
+  linarith
+
+/-- **Odd-Parity Diagonal `c²`-Monotonicity:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-diag-mono" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_diag_mono")]
+theorem prolateOddInfOp_basis_diag_mono {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ ^ 2) (m : ℕ) :
+    (⟪prolateBasis m, (prolateOddInfOp c₁).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ).re ≤
+      (⟪prolateBasis m, (prolateOddInfOp c₂).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ).re := by
+  rw [prolateOddInfOp_basis_inner_eq_diag, prolateOddInfOp_basis_inner_eq_diag]
+  simp only [Complex.ofReal_re]
+  unfold prolateOddDiagEntry prolateDiagEntry
+  have hd : 0 ≤ legendreU2Diag (2 * m + 1) := (legendreU2Diag_pos (2 * m + 1)).le
+  nlinarith
+
 end InfiniteDimensionalProlate
 
 end
