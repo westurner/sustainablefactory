@@ -425,4 +425,30 @@ theorem norm_finset_det3_eq_norm_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
         Real.exp ((∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re) := by
   rw [finset_det3_eq_det1_mul_exp, norm_mul, Complex.norm_exp]
 
+/-! ### Cycle 44: Disjoint Prime-Shell Multiplicativity for `det₁`, `det₂`, `det₃` -/
+
+/-- Exact disjoint prime-shell multiplicativity of `det₁`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-union-disjoint" (title := "satograssmannian-adelicrenormalization: finset_det1_union_disjoint")]
+theorem finset_det1_union_disjoint {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
+    (∏ p ∈ S₁ ∪ S₂, weierstrassE1 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₁, weierstrassE1 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂, weierstrassE1 (-((p : ℂ) ^ (-s)))) :=
+  Finset.prod_union hDisj
+
+/-- Exact disjoint prime-shell multiplicativity of `det₂`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-union-disjoint" (title := "satograssmannian-adelicrenormalization: finset_det2_union_disjoint")]
+theorem finset_det2_union_disjoint {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
+    (∏ p ∈ S₁ ∪ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-s)))) :=
+  Finset.prod_union hDisj
+
+/-- Exact disjoint prime-shell multiplicativity of `det₃`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-union-disjoint" (title := "satograssmannian-adelicrenormalization: finset_det3_union_disjoint")]
+theorem finset_det3_union_disjoint {S₁ S₂ : Finset ℕ} (hDisj : Disjoint S₁ S₂) (s : ℂ) :
+    (∏ p ∈ S₁ ∪ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        (∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-s)))) :=
+  Finset.prod_union hDisj
+
 end Signals.SatoGrassmannian.AdelicRenormalization

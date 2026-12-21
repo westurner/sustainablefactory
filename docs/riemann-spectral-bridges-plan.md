@@ -300,4 +300,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **41** | `ConnesProlateOperator.lean` | Uniform even-mode basis bound & two-sector Weyl lift: `prolateInfOp_basis_residual_norm_le_sqrt2`, `weyl_im_eq_zero_of_both_sectors` |
 | **42** | `ConnesProlateOperator.lean` | Odd-parity finite-to-infinite boundary leakage: `prolateEmbed_mem_odd_dom`, `prolateOddInfOp_embed_tail`, `prolateOddInfOp_embed_tail_norm` |
 | **43** | `AdelicRenormalization.lean` | Finite-cutoff `det₁` nonvanishing & direct modulus ratios: `finset_det1_ne_zero_of_re_pos`, `norm_finset_det2_eq_norm_det1_mul_exp`, `norm_finset_det3_eq_norm_det1_mul_exp` |
+| **44** | `AdelicRenormalization.lean` | Disjoint prime-shell multiplicativity: `finset_det1_union_disjoint`, `finset_det2_union_disjoint`, `finset_det3_union_disjoint` |
 
