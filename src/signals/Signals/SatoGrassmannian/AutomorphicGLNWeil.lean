@@ -383,4 +383,29 @@ theorem gln_li_sum_sandwich_of_witness
   ⟨gln_li_sum_nonneg_of_witness W S m hm hZ n,
    gln_li_sum_le_two_mul_weight_sum_of_witness W S m hm hZ n⟩
 
+/-! ### Cycle 49: Left-Half-Plane Cayley Equivalence & Power Growth -/
+
+/-- **Left-Half-Plane Cayley Equivalence (`RH-OPEN-2`):**
+For any `ρ ≠ 0`, `‖1 - 1/ρ‖ > 1 ↔ Re(ρ) < 1/2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-norm-gt-one-iff-re-lt-half" (title := "satograssmannian-automorphicglnweil: gln_cayley_norm_gt_one_iff_re_lt_half")]
+theorem gln_cayley_norm_gt_one_iff_re_lt_half {ρ : ℂ} (hne : ρ ≠ 0) :
+    1 < ‖glnCayleyTransform ρ‖ ↔ ρ.re < 1 / 2 := by
+  constructor
+  · intro hgt
+    by_contra hge
+    have hle := gln_cayley_pow_norm_le_one_of_re_ge_half hne (le_of_not_gt hge) 1
+    rw [pow_one] at hle
+    linarith
+  · exact gln_offline_cayley_norm_gt_one hne
+
+/-- **Strict Power Growth in the Left Half-Plane (`RH-OPEN-2`):**
+For `ρ ≠ 0` with `Re(ρ) < 1/2` and any `n ≥ 1`, `‖(1 - 1/ρ)ⁿ‖ > 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-pow-norm-gt-one-of-re-lt-half" (title := "satograssmannian-automorphicglnweil: gln_cayley_pow_norm_gt_one_of_re_lt_half")]
+theorem gln_cayley_pow_norm_gt_one_of_re_lt_half {ρ : ℂ} (hne : ρ ≠ 0)
+    (hlt : ρ.re < 1 / 2) {n : ℕ} (hn : 1 ≤ n) :
+    1 < ‖(glnCayleyTransform ρ) ^ n‖ := by
+  rw [norm_pow]
+  have h1 : 1 < ‖glnCayleyTransform ρ‖ := gln_offline_cayley_norm_gt_one hne hlt
+  exact one_lt_pow₀ h1 (by omega)
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
