@@ -2,6 +2,9 @@ module
 
 public import Architect
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -893,5 +896,414 @@ theorem gln_quadruple_li_summand_bounds_of_critical_line {ρ : ℂ} (hre : ρ.re
   have ⟨a0, a2⟩ := hbound ρ hre
   have ⟨b0, b2⟩ := hbound (1 - ρ) h1_re
   exact ⟨by linarith, by linarith⟩
+
+/-! ### Track A (Stage A1): Completed Automorphic `L`-Function Data & `n = 2` Quartet Controls -/
+
+/-- Completed automorphic `L`-function metadata for a cuspidal unitary representation `π`
+on `GL_N(𝔸_ℚ)`, separating the universal contragredient/functional-equation pairing
+`ρ ↦ 1 - conj ρ` from self-dual conjugation symmetry `ρ ↦ conj ρ`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-automorphicldata" (title := "satograssmannian-automorphicglnweil: AutomorphicLData")]
+structure AutomorphicLData (N : ℕ) where
+  degree_pos : 0 < N
+  conductor : ℕ
+  conductor_pos : 0 < conductor
+  rootNumber : ℂ
+  rootNumber_norm : ‖rootNumber‖ = 1
+  archParams : Fin N → ℂ
+  isSelfDual : Bool
+  NonTrivialLZero : ℂ → Prop
+  in_strip : ∀ ρ : ℂ, NonTrivialLZero ρ → 0 < ρ.re ∧ ρ.re < 1
+  func_eq_closed : ∀ ρ : ℂ, NonTrivialLZero ρ → NonTrivialLZero ((1 : ℂ) - starRingEnd ℂ ρ)
+  self_dual_conj : isSelfDual = true →
+    ∀ ρ : ℂ, NonTrivialLZero ρ → NonTrivialLZero (starRingEnd ℂ ρ)
+
+/-- Every nontrivial zero in `AutomorphicLData` is nonzero. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-automorphicldata-zero-ne-zero" (title := "satograssmannian-automorphicglnweil: AutomorphicLData.zero_ne_zero")]
+theorem AutomorphicLData.zero_ne_zero {N : ℕ} (L : AutomorphicLData N)
+    {ρ : ℂ} (hρ : L.NonTrivialLZero ρ) : ρ ≠ 0 := by
+  intro h
+  have h0 := (L.in_strip ρ hρ).1
+  simp [h] at h0
+
+/-- Every nontrivial zero in `AutomorphicLData` is distinct from `1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-automorphicldata-zero-ne-one" (title := "satograssmannian-automorphicglnweil: AutomorphicLData.zero_ne_one")]
+theorem AutomorphicLData.zero_ne_one {N : ℕ} (L : AutomorphicLData N)
+    {ρ : ℂ} (hρ : L.NonTrivialLZero ρ) : ρ ≠ 1 := by
+  intro h
+  have h1 := (L.in_strip ρ hρ).2
+  simp [h] at h1
+
+/-- Upgrading `AutomorphicLData` with a conditional GRH critical-line witness yields an
+`AutomorphicGLNWitness`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-automorphicldata-toglnwitness" (title := "satograssmannian-automorphicglnweil: AutomorphicLData.toGLNWitness_of_grh")]
+theorem AutomorphicLData.toGLNWitness_of_grh {N : ℕ} (L : AutomorphicLData N)
+    (hGRH : ∀ ρ : ℂ, L.NonTrivialLZero ρ → ρ.re = 1 / 2) :
+    AutomorphicGLNWitness N L.NonTrivialLZero where
+  degree_pos := L.degree_pos
+  critical_line := hGRH
+  nonzero := fun _ hρ => L.zero_ne_zero hρ
+
+/-- For a self-dual automorphic `L`-function (`L.isSelfDual = true`), the full quartet
+`{ρ, conj ρ, 1 - ρ, 1 - conj ρ}` consists of nontrivial zeros. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-automorphicldata-quartet-closed" (title := "satograssmannian-automorphicglnweil: AutomorphicLData.quartet_closed_of_selfDual")]
+theorem AutomorphicLData.quartet_closed_of_selfDual {N : ℕ} (L : AutomorphicLData N)
+    (hsd : L.isSelfDual = true) {ρ : ℂ} (hρ : L.NonTrivialLZero ρ) :
+    L.NonTrivialLZero (starRingEnd ℂ ρ) ∧
+    L.NonTrivialLZero ((1 : ℂ) - ρ) ∧
+    L.NonTrivialLZero ((1 : ℂ) - starRingEnd ℂ ρ) := by
+  have hconj : L.NonTrivialLZero (starRingEnd ℂ ρ) := L.self_dual_conj hsd ρ hρ
+  have h1sub : L.NonTrivialLZero ((1 : ℂ) - ρ) := by
+    have h := L.func_eq_closed (starRingEnd ℂ ρ) hconj
+    simpa using h
+  exact ⟨hconj, h1sub, L.func_eq_closed ρ hρ⟩
+
+/-- Conjugate invariance of the `n = 2` functional-equation pair real part. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-pair-two-re-conj" (title := "satograssmannian-automorphicglnweil: gln_li_pair_two_re_conj")]
+theorem gln_li_pair_two_re_conj (ρ : ℂ) :
+    ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 2).re +
+      ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 2).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re +
+        ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 2).re := by
+  have h1 : ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ 2).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ 2).re := gln_li_summand_conj_re_eq ρ 2
+  have h2 : ((1 : ℂ) - (glnCayleyTransform (1 - starRingEnd ℂ ρ)) ^ 2).re =
+      ((1 : ℂ) - (glnCayleyTransform (1 - ρ)) ^ 2).re := by
+    have hconj : (1 : ℂ) - starRingEnd ℂ ρ = starRingEnd ℂ ((1 : ℂ) - ρ) := by simp
+    rw [hconj, gln_li_summand_conj_re_eq (1 - ρ) 2]
+  rw [h1, h2]
+
+/-- Exact `n = 1` shell-difference identity on `S₁ ⊆ S₂`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-one-sdiff-eq-sub" (title := "satograssmannian-automorphicglnweil: gln_li_sum_one_sdiff_eq_sub")]
+theorem gln_li_sum_one_sdiff_eq_sub {S₁ S₂ : Finset ℂ} (hSub : S₁ ⊆ S₂) (m : ℂ → ℝ) :
+    (∑ ρ ∈ S₂ \ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) =
+      (∑ ρ ∈ S₂, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) -
+        (∑ ρ ∈ S₁, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 1).re) :=
+  gln_li_sum_sdiff_eq_sub hSub m 1
+
+/-! ### Track A (Stage A2): Unitary Critical-Line Pair, Infinite Lagarias Li Sums & Explicit-Formula Split -/
+
+/-- Unitary functional-equation reflection pair `{ρ, 1 - conj ρ}` Lagarias–Li real-part summand,
+valid for both self-dual and non-self-dual cuspidal unitary representations on `GL_N(𝔸_ℚ)`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-glnpairlisummand" (title := "satograssmannian-automorphicglnweil: glnPairLiSummand")]
+noncomputable def glnPairLiSummand (ρ : ℂ) (n : ℕ) : ℝ :=
+  ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re +
+    ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)) ^ n).re
+
+/-- Reflection across the critical line fixes every critical-line point:
+`Re(ρ) = 1/2 → 1 - conj ρ = ρ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-one-sub-conj-eq-self" (title := "satograssmannian-automorphicglnweil: gln_one_sub_conj_eq_self_of_re_eq_half")]
+theorem gln_one_sub_conj_eq_self_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) :
+    (1 : ℂ) - starRingEnd ℂ ρ = ρ := by
+  apply Complex.ext
+  · simp [hre]; norm_num
+  · simp
+
+/-- Involution symmetry of the unitary reflection pair summand:
+`glnPairLiSummand (1 - conj ρ) n = glnPairLiSummand ρ n`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-li-summand-symm" (title := "satograssmannian-automorphicglnweil: glnPairLiSummand_symm")]
+theorem glnPairLiSummand_symm (ρ : ℂ) (n : ℕ) :
+    glnPairLiSummand ((1 : ℂ) - starRingEnd ℂ ρ) n = glnPairLiSummand ρ n := by
+  unfold glnPairLiSummand
+  have hinv : (1 : ℂ) - starRingEnd ℂ ((1 : ℂ) - starRingEnd ℂ ρ) = ρ := by simp
+  rw [hinv, add_comm]
+
+/-- On the critical line `Re(ρ) = 1/2`, the unitary pair summand equals `2 Re(1 - w(ρ)ⁿ)`
+and lies in `[0, 4]`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-li-summand-on-crit" (title := "satograssmannian-automorphicglnweil: glnPairLiSummand_on_critical_line")]
+theorem glnPairLiSummand_on_critical_line {ρ : ℂ} (hre : ρ.re = 1 / 2) (n : ℕ) :
+    glnPairLiSummand ρ n = 2 * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re ∧
+      0 ≤ glnPairLiSummand ρ n ∧ glnPairLiSummand ρ n ≤ 4 := by
+  have heq : glnPairLiSummand ρ n = 2 * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := by
+    unfold glnPairLiSummand
+    rw [gln_one_sub_conj_eq_self_of_re_eq_half hre]
+    ring
+  have hne : ρ ≠ 0 := by intro h; rw [h] at hre; norm_num at hre
+  have hnorm : ‖(glnCayleyTransform ρ) ^ n‖ ≤ 1 :=
+    gln_cayley_pow_norm_le_one_of_re_ge_half hne hre.ge n
+  have hhi : ((glnCayleyTransform ρ) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+  have hlo : -1 ≤ ((glnCayleyTransform ρ) ^ n).re :=
+    (abs_le.mp ((Complex.abs_re_le_norm _).trans hnorm)).1
+  refine ⟨heq, ?_, ?_⟩
+  · rw [heq, Complex.sub_re, Complex.one_re]; linarith
+  · rw [heq, Complex.sub_re, Complex.one_re]; linarith
+
+/-- **Unconditional `n = 1` Unitary-Pair Positivity on the Critical Strip (`0 < Re(ρ) < 1`):** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-li-summand-one-pos" (title := "satograssmannian-automorphicglnweil: glnPairLiSummand_one_pos_of_strip")]
+theorem glnPairLiSummand_one_pos_of_strip {ρ : ℂ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
+    0 < glnPairLiSummand ρ 1 := by
+  unfold glnPairLiSummand
+  have h1' : 0 < ((1 : ℂ) - starRingEnd ℂ ρ).re := by simp [Complex.sub_re]; linarith
+  exact add_pos (gln_li_summand_one_re_pos_of_re_pos h0)
+    (gln_li_summand_one_re_pos_of_re_pos h1')
+
+/-- Infinite-series Lagarias generalized Li coefficient over an indexed zero sequence. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-glninfinitelicoeff" (title := "satograssmannian-automorphicglnweil: glnInfiniteLiCoeff")]
+noncomputable def glnInfiniteLiCoeff (zeros : ℕ → ℂ) (mult : ℕ → ℝ) (n : ℕ) : ℝ :=
+  ∑' k : ℕ, mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re
+
+/-- **Lagarias (2007) Explicit-Formula Split (`λ_n(π) = λ_n^arch(π) + λ_n^fin(π)`):**
+Connects the infinite zero-sum `glnInfiniteLiCoeff` to the archimedean Gamma/digamma
+contribution `archCoeff` and the non-archimedean prime-power Satake contribution `finCoeff`. -/
+@[blueprint "def:satograssmannian-automorphicglnweil-lagariasexplicitsplit" (title := "satograssmannian-automorphicglnweil: LagariasExplicitSplit")]
+structure LagariasExplicitSplit (N : ℕ) where
+  degree_pos : 0 < N
+  zeros : ℕ → ℂ
+  mult : ℕ → ℝ
+  mult_nonneg : ∀ k : ℕ, 0 ≤ mult k
+  archCoeff : ℕ → ℝ
+  finCoeff : ℕ → ℝ
+  explicit_formula : ∀ n : ℕ, glnInfiniteLiCoeff zeros mult n = archCoeff n + finCoeff n
+
+/-- Under GRH (`∀ k, (zeros k).re = 1/2`), every summable infinite Lagarias Li coefficient
+is nonnegative. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-infinite-li-coeff-nonneg-of-grh" (title := "satograssmannian-automorphicglnweil: glnInfiniteLiCoeff_nonneg_of_grh")]
+theorem glnInfiniteLiCoeff_nonneg_of_grh {zeros : ℕ → ℂ} {mult : ℕ → ℝ} {n : ℕ}
+    (hm : ∀ k, 0 ≤ mult k) (hGRH : ∀ k, (zeros k).re = 1 / 2) :
+    0 ≤ glnInfiniteLiCoeff zeros mult n := by
+  unfold glnInfiniteLiCoeff
+  refine tsum_nonneg fun k => ?_
+  have hne : zeros k ≠ 0 := by intro h; have := hGRH k; rw [h] at this; norm_num at this
+  have hnorm := gln_cayley_pow_norm_le_one_of_re_ge_half hne (hGRH k).ge n
+  have hre : ((glnCayleyTransform (zeros k)) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+  have hli : 0 ≤ ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re := by
+    simp only [Complex.sub_re, Complex.one_re]; linarith
+  exact mul_nonneg (hm k) hli
+
+/-- Under GRH and `Summable mult`, the `n`-th Lagarias Li series is automatically summable
+and satisfies the uniform two-sided sandwich `0 ≤ λ_n ≤ 2 ∑' k, mult k`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-infinite-li-sandwich-of-grh" (title := "satograssmannian-automorphicglnweil: glnInfiniteLiCoeff_summable_and_sandwich_of_grh")]
+theorem glnInfiniteLiCoeff_summable_and_sandwich_of_grh {zeros : ℕ → ℂ} {mult : ℕ → ℝ}
+    (hm : ∀ k, 0 ≤ mult k) (hSum : Summable mult) (hGRH : ∀ k, (zeros k).re = 1 / 2) (n : ℕ) :
+    Summable (fun k => mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re) ∧
+      0 ≤ glnInfiniteLiCoeff zeros mult n ∧
+      glnInfiniteLiCoeff zeros mult n ≤ 2 * ∑' k, mult k := by
+  have hterm_bounds : ∀ k,
+      0 ≤ mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re ∧
+      mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re ≤ 2 * mult k := by
+    intro k
+    have hne : zeros k ≠ 0 := by intro h; have := hGRH k; rw [h] at this; norm_num at this
+    have hnorm := gln_cayley_pow_norm_le_one_of_re_ge_half hne (hGRH k).ge n
+    have hhi : ((glnCayleyTransform (zeros k)) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+    have hlo : -1 ≤ ((glnCayleyTransform (zeros k)) ^ n).re :=
+      (abs_le.mp ((Complex.abs_re_le_norm _).trans hnorm)).1
+    have hli0 : 0 ≤ ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re := by
+      simp only [Complex.sub_re, Complex.one_re]; linarith
+    have hli2 : ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re ≤ 2 := by
+      simp only [Complex.sub_re, Complex.one_re]; linarith
+    exact ⟨mul_nonneg (hm k) hli0, by nlinarith [hm k]⟩
+  have hSum2 : Summable (fun k => 2 * mult k) := hSum.mul_left 2
+  have hSumLi : Summable (fun k => mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re) :=
+    Summable.of_nonneg_of_le (fun k => (hterm_bounds k).1) (fun k => (hterm_bounds k).2) hSum2
+  refine ⟨hSumLi, glnInfiniteLiCoeff_nonneg_of_grh hm hGRH, ?_⟩
+  unfold glnInfiniteLiCoeff
+  calc ∑' k, mult k * ((1 : ℂ) - (glnCayleyTransform (zeros k)) ^ n).re
+      ≤ ∑' k, 2 * mult k := hSumLi.tsum_le_tsum (fun k => (hterm_bounds k).2) hSum2
+    _ = 2 * ∑' k, mult k := tsum_mul_left
+
+/-- Under GRH, the archimedean-plus-finite Lagarias explicit-formula sum is nonnegative
+for every `n : ℕ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-lagarias-split-nonneg-of-grh" (title := "satograssmannian-automorphicglnweil: LagariasExplicitSplit.arch_add_fin_nonneg_of_grh")]
+theorem LagariasExplicitSplit.arch_add_fin_nonneg_of_grh {N : ℕ}
+    (E : LagariasExplicitSplit N) (hGRH : ∀ k, (E.zeros k).re = 1 / 2) (n : ℕ) :
+    0 ≤ E.archCoeff n + E.finCoeff n := by
+  rw [← E.explicit_formula n]
+  exact glnInfiniteLiCoeff_nonneg_of_grh E.mult_nonneg hGRH
+
+/-- **Unconditional `n = 1` Positivity of `λ_1^arch(π) + λ_1^fin(π)` on `Re(ρ) > 0`:**
+Without assuming GRH, any summable `n = 1` explicit-formula split with strip zeros and
+at least one strictly positive multiplicity satisfies `0 < archCoeff 1 + finCoeff 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-lagarias-split-one-pos-of-strip" (title := "satograssmannian-automorphicglnweil: LagariasExplicitSplit.arch_add_fin_one_pos_of_strip")]
+theorem LagariasExplicitSplit.arch_add_fin_one_pos_of_strip {N : ℕ}
+    (E : LagariasExplicitSplit N)
+    (hStrip : ∀ k, 0 < (E.zeros k).re)
+    (hSum1 : Summable (fun k => E.mult k * ((1 : ℂ) - (glnCayleyTransform (E.zeros k)) ^ 1).re))
+    {k₀ : ℕ} (hm₀ : 0 < E.mult k₀) :
+    0 < E.archCoeff 1 + E.finCoeff 1 := by
+  rw [← E.explicit_formula 1]
+  unfold glnInfiniteLiCoeff
+  have hnn : ∀ k, 0 ≤ E.mult k * ((1 : ℂ) - (glnCayleyTransform (E.zeros k)) ^ 1).re := fun k =>
+    mul_nonneg (E.mult_nonneg k) (gln_li_summand_one_re_pos_of_re_pos (hStrip k)).le
+  have hpos₀ : 0 < E.mult k₀ * ((1 : ℂ) - (glnCayleyTransform (E.zeros k₀)) ^ 1).re :=
+    mul_pos hm₀ (gln_li_summand_one_re_pos_of_re_pos (hStrip k₀))
+  exact lt_of_lt_of_le hpos₀ (hSum1.le_tsum k₀ (fun k _ => hnn k))
+
+/-! ### Track A (Stage A3): Compactness-on-`S¹` Unconditional Bombieri–Lagarias Equivalence -/
+
+/-- **Unconditional Large-Real-Part Power Lemma (via compactness of `S¹ ⊂ ℂ`):**
+For any `w : ℂ` with `‖w‖ > 1` and any real threshold `M`, there exists `n ≥ 1` such that
+`(w ^ n).re > M`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-exists-pow-re-gt-of-one-lt-norm" (title := "satograssmannian-automorphicglnweil: exists_pow_re_gt_of_one_lt_norm")]
+theorem exists_pow_re_gt_of_one_lt_norm {w : ℂ} (hR : 1 < ‖w‖) (M : ℝ) :
+    ∃ n : ℕ, 1 ≤ n ∧ M < (w ^ n).re := by
+  have hwne : w ≠ 0 := by intro h; rw [h, norm_zero] at hR; linarith
+  have hRpos : 0 < ‖w‖ := by linarith
+  let u : ℂ := w / (‖w‖ : ℂ)
+  have hunorm : ‖u‖ = 1 := by
+    simp [u, Complex.norm_real, ne_of_gt hRpos]
+  have hw_eq : w = (‖w‖ : ℂ) * u := by
+    simp only [u]
+    have hne : (‖w‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hRpos)
+    field_simp [hne]
+  -- Pick N ≥ 1 such that ‖w‖^N > max (2 * M) 2
+  have htend : Filter.Tendsto (fun k : ℕ => ‖w‖ ^ k) Filter.atTop Filter.atTop :=
+    tendsto_pow_atTop_atTop_of_one_lt hR
+  obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp ((Filter.tendsto_atTop.mp htend) (max (2 * M + 1) 2))
+  let N : ℕ := max N₀ 1
+  have hN1 : 1 ≤ N := le_max_right _ _
+  have hRN : max (2 * M + 1) 2 ≤ ‖w‖ ^ N := hN₀ N (le_max_left _ _)
+  -- Compactness of the unit circle S¹ = sphere 0 1 in ℂ gives a convergent subsequence of k ↦ (u^N)^k
+  let v : ℂ := u ^ N
+  have hvnorm : ‖v‖ = 1 := by simp [v, hunorm]
+  have hmem : ∀ k : ℕ, v ^ k ∈ Metric.sphere (0 : ℂ) 1 := by
+    intro k; simp [hvnorm]
+  have hcomp : IsCompact (Metric.sphere (0 : ℂ) 1) := isCompact_sphere (0 : ℂ) 1
+  obtain ⟨a, _, φ, hφ_mono, hφ_lim⟩ := hcomp.isSeqCompact hmem
+  have hcauchy : CauchySeq (fun j => v ^ (φ j)) := hφ_lim.cauchySeq
+  rw [Metric.cauchySeq_iff] at hcauchy
+  obtain ⟨j, hj⟩ := hcauchy (1 / 2) (by norm_num)
+  have hdist : ‖v ^ (φ (j + 1)) - v ^ (φ j)‖ < 1 / 2 := by
+    simpa [dist_eq_norm] using hj (j + 1) (Nat.le_succ j) j le_rfl
+  let d : ℕ := φ (j + 1) - φ j
+  have hd_pos : 1 ≤ d := by
+    have hlt : φ j < φ (j + 1) := hφ_mono (Nat.lt_succ_self j)
+    omega
+  have hφ_eq : φ (j + 1) = φ j + d := by
+    have hlt : φ j < φ (j + 1) := hφ_mono (Nat.lt_succ_self j)
+    omega
+  have hvd_dist : ‖v ^ d - 1‖ < 1 / 2 := by
+    have hfac : v ^ (φ (j + 1)) - v ^ (φ j) = v ^ (φ j) * (v ^ d - 1) := by
+      rw [hφ_eq, pow_add]; ring
+    rw [hfac, norm_mul, norm_pow, hvnorm, one_pow, one_mul] at hdist
+    exact hdist
+  have hvd_re : (1 / 2 : ℝ) < (v ^ d).re := by
+    have h1 : 1 - (v ^ d).re ≤ ‖(1 : ℂ) - v ^ d‖ := by
+      have := Complex.re_le_norm ((1 : ℂ) - v ^ d)
+      simpa [Complex.sub_re] using this
+    rw [norm_sub_rev] at h1
+    linarith
+  refine ⟨N * d, Nat.mul_pos (by omega) (by omega), ?_⟩
+  have hwpow : w ^ (N * d) = ((‖w‖ ^ (N * d) : ℝ) : ℂ) * v ^ d := by
+    calc w ^ (N * d) = ((‖w‖ : ℂ) * u) ^ (N * d) := congrArg (· ^ (N * d)) hw_eq
+      _ = (‖w‖ : ℂ) ^ (N * d) * u ^ (N * d) := mul_pow _ _ _
+      _ = ((‖w‖ ^ (N * d) : ℝ) : ℂ) * v ^ d := by
+        rw [Complex.ofReal_pow, pow_mul u N d]
+  have hwre : (w ^ (N * d)).re = ‖w‖ ^ (N * d) * (v ^ d).re := by
+    rw [hwpow, Complex.re_ofReal_mul]
+  have hRNd : ‖w‖ ^ N ≤ ‖w‖ ^ (N * d) := by
+    have hle : N ≤ N * d := Nat.le_mul_of_pos_right N (by omega)
+    exact pow_le_pow_right₀ hR.le hle
+  have h2M : 2 * M + 1 ≤ ‖w‖ ^ (N * d) := (le_max_left _ _).trans (hRN.trans hRNd)
+  have h2 : (2 : ℝ) ≤ ‖w‖ ^ (N * d) := (le_max_right _ _).trans (hRN.trans hRNd)
+  rw [hwre]
+  nlinarith
+
+/-- **Pointwise Bombieri–Lagarias Equivalence (`RH-OPEN-2`):**
+For any `ρ ≠ 0`, `Re(1 - (1 - 1/ρ)ⁿ) ≥ 0` holds for all `n : ℕ` if and only if `Re(ρ) ≥ 1/2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-all-nonneg-iff-re-ge-half" (title := "satograssmannian-automorphicglnweil: gln_li_summand_all_nonneg_iff_re_ge_half")]
+theorem gln_li_summand_all_nonneg_iff_re_ge_half {ρ : ℂ} (hne : ρ ≠ 0) :
+    (∀ n : ℕ, 0 ≤ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re) ↔ 1 / 2 ≤ ρ.re := by
+  constructor
+  · intro hall
+    by_contra hlt
+    have hR : 1 < ‖glnCayleyTransform ρ‖ := gln_offline_cayley_norm_gt_one hne (lt_of_not_ge hlt)
+    obtain ⟨n, _, hgt⟩ := exists_pow_re_gt_of_one_lt_norm hR 1
+    have hnn := hall n
+    simp only [Complex.sub_re, Complex.one_re] at hnn
+    linarith
+  · intro hge n
+    have hnorm := gln_cayley_pow_norm_le_one_of_re_ge_half hne hge n
+    have hre : ((glnCayleyTransform ρ) ^ n).re ≤ 1 := (Complex.re_le_norm _).trans hnorm
+    simp only [Complex.sub_re, Complex.one_re]
+    linarith
+
+/-- **Exact Unitary-Pair Bombieri–Lagarias Equivalence on the Critical Strip (`RH-OPEN-2`):**
+For any `ρ` in the open critical strip `0 < Re(ρ) < 1`, the unitary functional-equation pair
+`glnPairLiSummand ρ n = Re(1 - w(ρ)ⁿ) + Re(1 - w(1 - conj ρ)ⁿ)` is nonnegative for all `n : ℕ`
+if and only if `ρ` lies on the critical line `Re(ρ) = 1/2`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-li-all-nonneg-iff-re-eq-half" (title := "satograssmannian-automorphicglnweil: gln_pair_li_all_nonneg_iff_re_eq_half")]
+theorem gln_pair_li_all_nonneg_iff_re_eq_half {ρ : ℂ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
+    (∀ n : ℕ, 0 ≤ glnPairLiSummand ρ n) ↔ ρ.re = 1 / 2 := by
+  constructor
+  · intro hall
+    by_contra hne_half
+    -- Helper: if Re(z) < 1/2 and 0 < Re(z) and Re(z) < 1, then some glnPairLiSummand z n < 0
+    have hneg_of_lt : ∀ z : ℂ, 0 < z.re → z.re < 1 / 2 → ∃ n : ℕ, glnPairLiSummand z n < 0 := by
+      intro z hz0 hzlt
+      have hzne : z ≠ 0 := by intro h; simp [h] at hz0
+      have hR : 1 < ‖glnCayleyTransform z‖ := gln_offline_cayley_norm_gt_one hzne hzlt
+      obtain ⟨n, _, hgt⟩ := exists_pow_re_gt_of_one_lt_norm hR 3
+      have hz're : 1 / 2 ≤ ((1 : ℂ) - starRingEnd ℂ z).re := by simp [Complex.sub_re]; linarith
+      have hz'ne : (1 : ℂ) - starRingEnd ℂ z ≠ 0 := by
+        intro h; rw [h] at hz're; norm_num at hz're
+      have hle2 : ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ z)) ^ n).re ≤ 2 :=
+        gln_li_summand_re_le_two_of_re_ge_half hz'ne hz're n
+      refine ⟨n, ?_⟩
+      unfold glnPairLiSummand
+      rw [Complex.sub_re, Complex.one_re]
+      linarith
+    rcases lt_or_gt_of_ne hne_half with hlt | hgt
+    · obtain ⟨n, hneg⟩ := hneg_of_lt ρ h0 hlt
+      linarith [hall n]
+    · have h0' : 0 < ((1 : ℂ) - starRingEnd ℂ ρ).re := by simp [Complex.sub_re]; linarith
+      have hlt' : ((1 : ℂ) - starRingEnd ℂ ρ).re < 1 / 2 := by simp [Complex.sub_re]; linarith
+      obtain ⟨n, hneg⟩ := hneg_of_lt ((1 : ℂ) - starRingEnd ℂ ρ) h0' hlt'
+      rw [glnPairLiSummand_symm] at hneg
+      linarith [hall n]
+  · intro hre n
+    exact (glnPairLiSummand_on_critical_line hre n).2.1
+
+/-! ### Track A (Stage A4): Low-Order Pair Controls & Generating-Function Radius Obstruction -/
+
+/-- **Unconditional `n = 1` Weighted Unitary-Pair Sum Positivity on the Critical Strip:** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-pair-li-sum-one-pos" (title := "satograssmannian-automorphicglnweil: gln_pair_li_sum_one_pos_of_strip")]
+theorem gln_pair_li_sum_one_pos_of_strip (S : Finset ℂ) (m : ℂ → ℝ)
+    (hStrip : ∀ ρ ∈ S, 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < m ρ) (hne : S.Nonempty) :
+    0 < ∑ ρ ∈ S, m ρ * glnPairLiSummand ρ 1 := by
+  obtain ⟨ρ₀, hρ₀⟩ := hne
+  have hnn : ∀ ρ ∈ S, 0 ≤ m ρ * glnPairLiSummand ρ 1 := fun ρ hρ =>
+    mul_nonneg (hStrip ρ hρ).2.2.le
+      (glnPairLiSummand_one_pos_of_strip (hStrip ρ hρ).1 (hStrip ρ hρ).2.1).le
+  have hpos₀ : 0 < m ρ₀ * glnPairLiSummand ρ₀ 1 :=
+    mul_pos (hStrip ρ₀ hρ₀).2.2
+      (glnPairLiSummand_one_pos_of_strip (hStrip ρ₀ hρ₀).1 (hStrip ρ₀ hρ₀).2.1)
+  exact lt_of_lt_of_le hpos₀
+    (Finset.single_le_sum (f := fun ρ => m ρ * glnPairLiSummand ρ 1) hnn hρ₀)
+
+/-- **Generating-Function Radius Obstruction for Off-Line Zeros (`RH-OPEN-2`):**
+For any off-line zero `ρ₀` in the open critical strip (`0 < Re(ρ₀) < 1`, `Re(ρ₀) ≠ 1/2`),
+there exists a radius `r ∈ (0, 1)` and a member `w ∈ {ρ₀, 1 - conj ρ₀}` such that
+`(‖glnCayleyTransform w‖ * r) ^ n → +∞`, preventing convergence of the Lagarias Li
+generating series inside the open unit disk `|z| < 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-offline-generating-radius-lt-one" (title := "satograssmannian-automorphicglnweil: gln_offline_generating_radius_lt_one")]
+theorem gln_offline_generating_radius_lt_one {ρ₀ : ℂ}
+    (h0 : 0 < ρ₀.re) (h1 : ρ₀.re < 1) (hne : ρ₀.re ≠ 1 / 2) :
+    ∃ r : ℝ, 0 < r ∧ r < 1 ∧
+      ∃ w ∈ ({ρ₀, (1 : ℂ) - starRingEnd ℂ ρ₀} : Finset ℂ),
+        Filter.Tendsto (fun n : ℕ => (‖glnCayleyTransform w‖ * r) ^ n)
+          Filter.atTop Filter.atTop := by
+  have hne0 : ρ₀ ≠ 0 := by intro h; simp [h] at h0
+  have hne' : (1 : ℂ) - starRingEnd ℂ ρ₀ ≠ 0 := by
+    intro h
+    have : ((1 : ℂ) - starRingEnd ℂ ρ₀).re = 0 := by simp [h]
+    simp [Complex.sub_re] at this
+    linarith
+  have hgt1 : ∃ w ∈ ({ρ₀, (1 : ℂ) - starRingEnd ℂ ρ₀} : Finset ℂ),
+      1 < ‖glnCayleyTransform w‖ := by
+    rcases gln_pair_offline_cayley_gt_one_of_re_ne_half hne0 hne' hne with hL | hR
+    · exact ⟨ρ₀, by simp, hL⟩
+    · exact ⟨(1 : ℂ) - starRingEnd ℂ ρ₀, by simp, hR⟩
+  obtain ⟨w, hwmem, hR⟩ := hgt1
+  have hRpos : 0 < ‖glnCayleyTransform w‖ := by linarith
+  let r : ℝ := (1 + (‖glnCayleyTransform w‖)⁻¹) / 2
+  have hinv_lt : (‖glnCayleyTransform w‖)⁻¹ < 1 := (inv_lt_one_iff₀).mpr (Or.inr hR)
+  have hinv_pos : 0 < (‖glnCayleyTransform w‖)⁻¹ := inv_pos.mpr hRpos
+  have hr_pos : 0 < r := by dsimp [r]; linarith
+  have hr_lt : r < 1 := by dsimp [r]; linarith
+  have hprod : 1 < ‖glnCayleyTransform w‖ * r := by
+    dsimp [r]
+    have hmul : ‖glnCayleyTransform w‖ * (‖glnCayleyTransform w‖)⁻¹ = 1 :=
+      mul_inv_cancel₀ (ne_of_gt hRpos)
+    nlinarith
+  exact ⟨r, hr_pos, hr_lt, w, hwmem, tendsto_pow_atTop_atTop_of_one_lt hprod⟩
 
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
