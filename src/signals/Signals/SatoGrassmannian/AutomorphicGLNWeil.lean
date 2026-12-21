@@ -408,4 +408,31 @@ theorem gln_cayley_pow_norm_gt_one_of_re_lt_half {ρ : ℂ} (hne : ρ ≠ 0)
   have h1 : 1 < ‖glnCayleyTransform ρ‖ := gln_offline_cayley_norm_gt_one hne hlt
   exact one_lt_pow₀ h1 (by omega)
 
+/-! ### Cycle 50: Conjugation Equivariance & Real-Zero Symmetry -/
+
+/-- Exact complex-conjugation equivariance of the Cayley–Li transform:
+`w(conj ρ) = conj(w(ρ))`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-cayley-conj" (title := "satograssmannian-automorphicglnweil: gln_cayley_conj")]
+theorem gln_cayley_conj (ρ : ℂ) :
+    glnCayleyTransform (starRingEnd ℂ ρ) = starRingEnd ℂ (glnCayleyTransform ρ) := by
+  unfold glnCayleyTransform
+  simp
+
+/-- Exact complex-conjugation equivariance of every Lagarias Li summand. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-conj" (title := "satograssmannian-automorphicglnweil: gln_li_summand_conj")]
+theorem gln_li_summand_conj (ρ : ℂ) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n) =
+      starRingEnd ℂ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) := by
+  rw [gln_cayley_conj]
+  simp
+
+/-- Every real zero (`ρ.im = 0`) contributes a purely real Lagarias Li summand. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-summand-im-eq-zero-of-real" (title := "satograssmannian-automorphicglnweil: gln_li_summand_im_eq_zero_of_real")]
+theorem gln_li_summand_im_eq_zero_of_real {ρ : ℂ} (him : ρ.im = 0) (n : ℕ) :
+    ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).im = 0 := by
+  have hρ : starRingEnd ℂ ρ = ρ := Complex.conj_eq_iff_im.mpr him
+  have h := gln_li_summand_conj ρ n
+  rw [hρ] at h
+  exact Complex.conj_eq_iff_im.mp h.symm
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil

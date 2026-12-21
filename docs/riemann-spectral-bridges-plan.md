@@ -306,4 +306,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **47** | `AdelicRenormalization.lean` | Exact log-modulus counterterm differences on `Re(s) > 0`: `log_norm_finset_det2_sub_det1`, `log_norm_finset_det3_sub_det2` |
 | **48** | `AdelicRenormalization.lean` | Telescoping `det₃ − det₁` log-modulus & Euler recovery: `log_norm_finset_det3_sub_det1`, `log_norm_finset_euler_eq_det3_sub_counterterm` |
 | **49** | `AutomorphicGLNWeil.lean` | Left-half-plane Cayley equivalence & power growth: `gln_cayley_norm_gt_one_iff_re_lt_half`, `gln_cayley_pow_norm_gt_one_of_re_lt_half` |
+| **50** | `AutomorphicGLNWeil.lean` | Conjugation equivariance & real-zero reality: `gln_cayley_conj`, `gln_li_summand_conj`, `gln_li_summand_im_eq_zero_of_real` |
 
