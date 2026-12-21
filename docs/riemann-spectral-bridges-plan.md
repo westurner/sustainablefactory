@@ -287,3 +287,9 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **33** | `ConnesProlateOperator.lean` | Full-parity exact `c = 0` spectrum, resolvent & `c²`-continuity: `prolateFullOp_zero_even_eigenpair`, `prolateFullOp_zero_odd_eigenpair`, `prolateFullOp_resolvent_norm_le`, `prolateFullOp_sub_norm_le` |
 | **34** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 14–33; verify full `make signals_build`, `git diff --check`, and Markdown math/table audits |
 
+### 8.3 Cycles 35–55 Progress Log (Unconditional Baby Steps)
+
+| Cycle | Module | Delivered Definitions & Zero-`sorry` Theorems |
+| :--- | :--- | :--- |
+| **35** | `ConnesProlateOperator.lean` | Full-parity operator-core convergence & uniqueness: `prolateFullTrunc`, `prolateFullTrunc_mem_dom`, `prolateFullOp_trunc_tendsto`, `prolateFullOp_eq_of_trunc_eq` |
+

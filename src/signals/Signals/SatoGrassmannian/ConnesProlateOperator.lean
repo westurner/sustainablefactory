@@ -3571,6 +3571,93 @@ theorem prolateFullOp_sub_norm_le (c₁ c₂ : ℝ) (p : prolateFullKineticDom) 
   nlinarith [norm_nonneg ((prolateFullOp c₁).op p - (prolateFullOp c₂).op p),
     mul_nonneg (show 0 ≤ 2 * |c₁ ^ 2 - c₂ ^ 2| by positivity) (norm_nonneg (p : ProlateFullL2))]
 
+/-! ### Cycle 35: Full-Parity Operator-Core Graph-Norm Convergence & Uniqueness -/
+
+/-- Simultaneous level-`N` truncation of both parity sectors on `ProlateFullL2`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefulltrunc" (title := "satograssmannian-connesprolateoperator: prolateFullTrunc")]
+noncomputable def prolateFullTrunc (N : ℕ) (p : ProlateFullL2) : ProlateFullL2 :=
+  prolateFullPair (prolateTrunc N (p false)) (prolateTrunc N (p true))
+
+/-- Every full-parity truncation `prolateFullTrunc N p` belongs to `prolateFullKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefulltrunc-mem-dom" (title := "satograssmannian-connesprolateoperator: prolateFullTrunc_mem_dom")]
+theorem prolateFullTrunc_mem_dom (N : ℕ) (p : ProlateFullL2) :
+    prolateFullTrunc N p ∈ prolateFullKineticDom :=
+  ⟨prolateTrunc_mem_dom N (p false), prolateTrunc_mem_odd_dom N (p true)⟩
+
+/-- **Full-Parity Operator-Core Graph-Norm Convergence:**
+For every `c ∈ ℝ` and `p ∈ prolateFullKineticDom`, both `‖p - prolateFullTrunc N p‖ → 0`
+and `‖P_c p - P_c (prolateFullTrunc N p)‖ → 0` as `N → ∞`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-trunc-tendsto" (title := "satograssmannian-connesprolateoperator: prolateFullOp_trunc_tendsto")]
+theorem prolateFullOp_trunc_tendsto (c : ℝ) (p : prolateFullKineticDom) :
+    Filter.Tendsto (fun N : ℕ => ‖(p : ProlateFullL2) - prolateFullTrunc N (p : ProlateFullL2)‖)
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun N : ℕ =>
+      ‖(prolateFullOp c).op p -
+        (prolateFullOp c).op ⟨prolateFullTrunc N (p : ProlateFullL2),
+          prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩‖)
+      Filter.atTop (nhds 0) := by
+  have he := prolateInfOp_trunc_tendsto c ⟨p.1 false, p.2.1⟩
+  have ho := prolateOddInfOp_trunc_tendsto c ⟨p.1 true, p.2.2⟩
+  constructor
+  · have hsq : Filter.Tendsto (fun N : ℕ =>
+        ‖(p : ProlateFullL2) - prolateFullTrunc N (p : ProlateFullL2)‖ ^ 2)
+        Filter.atTop (nhds 0) := by
+      have hsum : Filter.Tendsto (fun N : ℕ =>
+          ‖p.1 false - prolateTrunc N (p.1 false)‖ ^ 2 +
+            ‖p.1 true - prolateTrunc N (p.1 true)‖ ^ 2)
+          Filter.atTop (nhds 0) := by
+        simpa using (he.1.pow 2).add (ho.1.pow 2)
+      refine hsum.congr fun N => ?_
+      rw [prolateFullL2_norm_sq]
+      rfl
+    have hsqrt := hsq.sqrt
+    rw [Real.sqrt_zero] at hsqrt
+    exact hsqrt.congr fun N => Real.sqrt_sq (norm_nonneg _)
+  · have hsq : Filter.Tendsto (fun N : ℕ =>
+        ‖(prolateFullOp c).op p -
+          (prolateFullOp c).op ⟨prolateFullTrunc N (p : ProlateFullL2),
+            prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩‖ ^ 2)
+        Filter.atTop (nhds 0) := by
+      have hsum : Filter.Tendsto (fun N : ℕ =>
+          ‖(prolateInfOp c).op ⟨p.1 false, p.2.1⟩ -
+              (prolateInfOp c).op ⟨prolateTrunc N (p.1 false),
+                prolateTrunc_mem_dom N (p.1 false)⟩‖ ^ 2 +
+            ‖(prolateOddInfOp c).op ⟨p.1 true, p.2.2⟩ -
+              (prolateOddInfOp c).op ⟨prolateTrunc N (p.1 true),
+                prolateTrunc_mem_odd_dom N (p.1 true)⟩‖ ^ 2)
+          Filter.atTop (nhds 0) := by
+        have h := (he.2.pow 2).add (ho.2.pow 2)
+        rw [zero_pow two_ne_zero, add_zero] at h
+        exact h
+      refine hsum.congr fun N => ?_
+      rw [prolateFullL2_norm_sq]
+      rfl
+    have hsqrt := hsq.sqrt
+    rw [Real.sqrt_zero] at hsqrt
+    exact hsqrt.congr fun N => Real.sqrt_sq (norm_nonneg _)
+
+/-- **Full-Parity Core Uniqueness:** any map agreeing with `prolateFullOp c` on all
+finite truncations `prolateFullTrunc N p` and converging to `f p` equals `prolateFullOp c p`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-eq-of-trunc-eq" (title := "satograssmannian-connesprolateoperator: prolateFullOp_eq_of_trunc_eq")]
+theorem prolateFullOp_eq_of_trunc_eq (c : ℝ) (f : prolateFullKineticDom → ProlateFullL2)
+    (p : prolateFullKineticDom)
+    (hagree : ∀ N : ℕ,
+      f ⟨prolateFullTrunc N (p : ProlateFullL2), prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩ =
+        (prolateFullOp c).op ⟨prolateFullTrunc N (p : ProlateFullL2),
+          prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩)
+    (htend : Filter.Tendsto (fun N : ℕ =>
+      f ⟨prolateFullTrunc N (p : ProlateFullL2), prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩)
+      Filter.atTop (nhds (f p))) :
+    f p = (prolateFullOp c).op p := by
+  have hP_tend : Filter.Tendsto (fun N : ℕ =>
+      (prolateFullOp c).op ⟨prolateFullTrunc N (p : ProlateFullL2),
+        prolateFullTrunc_mem_dom N (p : ProlateFullL2)⟩)
+      Filter.atTop (nhds ((prolateFullOp c).op p)) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have h2 := (prolateFullOp_trunc_tendsto c p).2
+    exact h2.congr fun N => by rw [norm_sub_rev]
+  exact tendsto_nhds_unique (htend.congr hagree) hP_tend
+
 end InfiniteDimensionalProlate
 
 end
