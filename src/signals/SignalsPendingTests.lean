@@ -8235,4 +8235,33 @@ example (hnot : ¬ _root_.RiemannHypothesis) :
       1 / 2 < ρ.re ∧ ρ.re < 1 :=
   Signals.SatoGrassmannian.RHLayer2Frontier.exists_right_half_xi_zero_of_not_RiemannHypothesis hnot
 
+/-! ## Layer 1 Deep Analysis (`RH-INF-1`, `RH-INF-2`, `RH-INF-3`, `RH-INF-4`, `RH-INF-6`) Checks -/
+
+example : Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert 0 :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.finiteHeightCriticalLineCert_zero
+
+example (u : ℝ) (hu : 0 ≤ u) :
+    0 < Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhi u :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.dbnPhi_pos hu
+
+example {s : ℂ} (hs : 1 < s.re) :
+    logDeriv riemannZeta s =
+      -LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.logDeriv_riemannZeta_eq_neg_LSeries_vonMangoldt hs
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    1 ≤ ‖riemannZeta (1 + (x : ℂ)) ^ 3 *
+      riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ)) ^ 4 *
+      riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))‖ :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.riemannZeta_mertens_341_product_ge_one hx y
+
+example {ι : Type*} {p : Filter ι} [p.NeBot] {F : ι → ℂ → ℂ} {f : ℂ → ℂ}
+    (hF_diff : ∀ᶠ n in p, Differentiable ℂ (F n))
+    (hF_real : ∀ᶠ n in p, Signals.SatoGrassmannian.RHGaps.AllRealZeros (F n))
+    (hlim : TendstoLocallyUniformlyOn F f p Set.univ)
+    (hf_nz : ∃ w : ℂ, f w ≠ 0) :
+    Differentiable ℂ f ∧ Signals.SatoGrassmannian.RHGaps.AllRealZeros f :=
+  Signals.SatoGrassmannian.RHLayer1DeepAnalysis.hurwitz_allRealZeros_of_tendstoLocallyUniformlyOn
+    hF_diff hF_real hlim hf_nz
+
 end SignalsPendingTests
