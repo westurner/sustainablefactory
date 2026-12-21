@@ -296,4 +296,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **37** | `ConnesProlateOperator.lean` | Full-parity basis complex-shift Weyl residuals: `prolateFullOp_even_basis_residual_norm_sq`, `prolateFullOp_odd_basis_residual_norm_sq` |
 | **38** | `ConnesProlateOperator.lean` | Full-parity unit basis norms & relative Weyl reality: `prolateFullPair_even_basis_norm`, `prolateFullPair_odd_basis_norm`, `weyl_im_eq_zero_of_prolateFull_relative_residual` |
 | **39** | `ConnesProlateOperator.lean` | Even/odd sector orthogonality & invariant action: `prolateFullPair_even_odd_inner_eq_zero`, `prolateFullPair_norm_sq_split`, `prolateFullOp_apply_pair` |
+| **40** | `ConnesProlateOperator.lean` | Exact parity decoupling of eigenpairs & Weyl residuals: `prolateFullOp_eigenpair_iff`, `prolateFullOp_pair_residual_norm_sq` |
 

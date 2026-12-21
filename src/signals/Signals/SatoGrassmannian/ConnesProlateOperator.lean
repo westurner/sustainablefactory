@@ -3805,6 +3805,38 @@ theorem prolateFullOp_apply_pair (c : ℝ) (xe : prolateInfKineticDom) (xo : pro
       prolateFullPair ((prolateInfOp c).op xe) ((prolateOddInfOp c).op xo) := by
   apply lp.ext; funext b; cases b <;> rfl
 
+/-! ### Cycle 40: Exact Parity Decoupling of Eigenpairs & Weyl Residuals -/
+
+/-- **Exact Parity Decoupling of Eigenpairs:**
+`(xe, xo)` satisfies `P_c (xe, xo) = λ (xe, xo)` if and only if
+`P_c^even xe = λ xe` and `P_c^odd xo = λ xo`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-eigenpair-iff" (title := "satograssmannian-connesprolateoperator: prolateFullOp_eigenpair_iff")]
+theorem prolateFullOp_eigenpair_iff (c : ℝ) (lam : ℂ)
+    (xe : prolateInfKineticDom) (xo : prolateOddKineticDom) :
+    (prolateFullOp c).op ⟨prolateFullPair xe.1 xo.1, ⟨xe.2, xo.2⟩⟩ =
+        lam • prolateFullPair xe.1 xo.1 ↔
+      ((prolateInfOp c).op xe = lam • xe.1 ∧ (prolateOddInfOp c).op xo = lam • xo.1) := by
+  constructor
+  · intro h
+    exact ⟨congr_fun (congr_arg Subtype.val h) false,
+      congr_fun (congr_arg Subtype.val h) true⟩
+  · rintro ⟨he, ho⟩
+    apply lp.ext; funext b; cases b
+    · exact he
+    · exact ho
+
+/-- **Pythagorean Weyl Residual Decomposition Across Both Parity Sectors:**
+`‖P_c (xe, xo) - z (xe, xo)‖² = ‖P_c^even xe - z xe‖² + ‖P_c^odd xo - z xo‖²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-pair-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateFullOp_pair_residual_norm_sq")]
+theorem prolateFullOp_pair_residual_norm_sq (c : ℝ) (z : ℂ)
+    (xe : prolateInfKineticDom) (xo : prolateOddKineticDom) :
+    ‖(prolateFullOp c).op ⟨prolateFullPair xe.1 xo.1, ⟨xe.2, xo.2⟩⟩ -
+        z • prolateFullPair xe.1 xo.1‖ ^ 2 =
+      ‖(prolateInfOp c).op xe - z • xe.1‖ ^ 2 +
+      ‖(prolateOddInfOp c).op xo - z • xo.1‖ ^ 2 := by
+  rw [prolateFullL2_norm_sq]
+  rfl
+
 end InfiniteDimensionalProlate
 
 end
