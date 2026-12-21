@@ -435,4 +435,21 @@ theorem gln_li_summand_im_eq_zero_of_real {ρ : ℂ} (him : ρ.im = 0) (n : ℕ)
   rw [hρ] at h
   exact Complex.conj_eq_iff_im.mp h.symm
 
+/-! ### Cycle 51: Critical-Line Unitarity & Zero-Order Weighted Li Sum -/
+
+/-- **Critical-Line Unitarity (`RH-OPEN-2`):**
+For `ρ ≠ 0`, `ρ ≠ 1`, and `Re(ρ) = 1/2`, `w(ρ)⁻¹ = conj(w(ρ))`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-critical-line-cayley-inv-eq-conj" (title := "satograssmannian-automorphicglnweil: gln_critical_line_cayley_inv_eq_conj")]
+theorem gln_critical_line_cayley_inv_eq_conj {ρ : ℂ} (hne0 : ρ ≠ 0) (hne1 : ρ ≠ 1)
+    (hre : ρ.re = 1 / 2) :
+    (glnCayleyTransform ρ)⁻¹ = starRingEnd ℂ (glnCayleyTransform ρ) := by
+  rw [← gln_cayley_one_sub_eq_inv hne0 hne1, gln_one_sub_eq_conj_of_re_eq_half hre,
+    gln_cayley_conj]
+
+/-- **Zero-Order Vanishing of Every Weighted Finite Li Sum:** -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-li-sum-zero-order" (title := "satograssmannian-automorphicglnweil: gln_li_sum_zero_order")]
+theorem gln_li_sum_zero_order (S : Finset ℂ) (m : ℂ → ℝ) :
+    (∑ ρ ∈ S, m ρ * ((1 : ℂ) - (glnCayleyTransform ρ) ^ 0).re) = 0 := by
+  simp
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
