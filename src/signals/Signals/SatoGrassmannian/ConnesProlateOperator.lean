@@ -3050,6 +3050,80 @@ theorem prolateFullOp_eigenvalue_im_eq_zero (c : ℝ) {lam : ℂ} {p : (prolateF
     lam.im = 0 :=
   (prolateFullOp c).eigenvalue_im_eq_zero hp heig
 
+/-! ### Cycle 20: Full Parity-Decomposed Kato–Rellich Closure & Weyl-Sequence Theorem -/
+
+/-- **Uniform Boundedness of `V_c^even ⊕ V_c^odd` on `ProlateFullL2` (`a = 0, b = 2c²`).** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpotential-norm-le" (title := "satograssmannian-connesprolateoperator: prolateFullPotential_norm_le")]
+theorem prolateFullPotential_norm_le (c : ℝ) (p : prolateFullKineticOp.dom) :
+    ‖prolateFullPotentialLin c p‖ ≤
+      0 * ‖prolateFullKineticOp.op p‖ + (2 * c ^ 2) * ‖(p : ProlateFullL2)‖ := by
+  rw [zero_mul, zero_add]
+  have he := prolateInfPotential_norm_le c ⟨p.1 false, p.2.1⟩
+  have ho := prolateOddInfPotential_norm_le c ⟨p.1 true, p.2.2⟩
+  rw [zero_mul, zero_add] at he ho
+  have hsq : ‖prolateFullPotentialLin c p‖ ^ 2 ≤ ((2 * c ^ 2) * ‖(p : ProlateFullL2)‖) ^ 2 := by
+    rw [prolateFullL2_norm_sq, mul_pow, prolateFullL2_norm_sq]
+    change ‖prolateInfPotentialLin c ⟨p.1 false, p.2.1⟩‖ ^ 2 +
+        ‖prolateOddInfPotentialLin c ⟨p.1 true, p.2.2⟩‖ ^ 2 ≤
+      (2 * c ^ 2) ^ 2 * (‖p.1 false‖ ^ 2 + ‖p.1 true‖ ^ 2)
+    have h1 : ‖prolateInfPotentialLin c ⟨p.1 false, p.2.1⟩‖ ^ 2 ≤
+        ((2 * c ^ 2) * ‖p.1 false‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) he 2
+    have h2 : ‖prolateOddInfPotentialLin c ⟨p.1 true, p.2.2⟩‖ ^ 2 ≤
+        ((2 * c ^ 2) * ‖p.1 true‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) ho 2
+    rw [mul_pow] at h1 h2
+    linarith
+  nlinarith [norm_nonneg (prolateFullPotentialLin c p),
+    mul_nonneg (show 0 ≤ 2 * c ^ 2 by positivity) (norm_nonneg (p : ProlateFullL2))]
+
+/-- **Kato–Rellich Self-Adjoint Closure for `prolateFullOp c` on `ℓ² ⊕₂ ℓ²` (Cycle 20):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-katorellich-bijective" (title := "satograssmannian-connesprolateoperator: prolateFullOp_katoRellich_bijective")]
+theorem prolateFullOp_katoRellich_bijective (c : ℝ) {μ : ℝ} (hμ : 2 * c ^ 2 < |μ|) :
+    Function.Bijective (fun p : (prolateFullOp c).dom =>
+      (prolateFullOp c).op p + ((μ : ℂ) * Complex.I) • (p : ProlateFullL2)) :=
+  katoRellich_closure prolateFullKineticOp prolateFullKineticOp_isSelfAdjoint
+    (prolateFullPotentialLin c) (prolateFullPotential_symm c)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateFullPotential_norm_le c) (by simpa using hμ)
+
+/-- **Minimal Conditional Spectral Bridge for the Full Parity-Decomposed `prolateFullOp c`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-spectral-bridge" (title := "satograssmannian-connesprolateoperator: prolateFullOp_spectral_bridge")]
+theorem prolateFullOp_spectral_bridge (c : ℝ) {Ξ : ℂ → ℂ} {Flow : ℝ → ℂ → ℂ}
+    (hSpec : Signals.SatoGrassmannian.RemainingGaps.SpectralRealization (prolateFullOp c) Ξ)
+    (hInit : Flow 0 = Ξ)
+    (hForward : AllRealZeros (Flow 0) → ∀ s : ℝ, 0 ≤ s → AllRealZeros (Flow s))
+    (hRT : 0 ≤ dBNConstant Flow)
+    (hBdd : BddBelow { t : ℝ | ∀ s : ℝ, t ≤ s → AllRealZeros (Flow s) }) :
+    (∀ μ : ℝ, 2 * c ^ 2 < |μ| →
+      Function.Bijective (fun p : (prolateFullOp c).dom =>
+        (prolateFullOp c).op p + ((μ : ℂ) * Complex.I) • (p : ProlateFullL2))) ∧
+    AllRealZeros Ξ ∧
+    dBNConstant Flow = 0 ∧
+    (∀ (S : Finset ℂ) (n : ℕ),
+      (∀ ρ ∈ S, ρ ≠ 0 ∧ Ξ (-Complex.I * (ρ - (1 / 2 : ℂ))) = 0) →
+      0 ≤ ∑ ρ ∈ S, liSummand ρ n) := by
+  have h := Signals.SatoGrassmannian.RemainingGaps.katoRellich_spectral_bridge
+    prolateFullKineticOp prolateFullKineticOp_isSelfAdjoint
+    (prolateFullPotentialLin c) (prolateFullPotential_symm c)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateFullPotential_norm_le c) hSpec hInit hForward hRT hBdd
+  exact ⟨fun _ hμ => prolateFullOp_katoRellich_bijective c hμ, h.2⟩
+
+/-- **`P_inf`-Free Full-Parity Weyl-Sequence Route to `AllRealZeros Ξ`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-allrealzeros-of-prolatefull-weyl-sequence" (title := "satograssmannian-connesprolateoperator: weyl_allRealZeros_of_prolateFull_weyl_sequence")]
+theorem weyl_allRealZeros_of_prolateFull_weyl_sequence (Ξ : ℂ → ℂ)
+    (hWeyl : ∀ z : ℂ, Ξ z = 0 →
+      ∃ (c : ℕ → ℝ) (p : ∀ n : ℕ, (prolateFullOp (c n)).dom),
+        (∀ n : ℕ, ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ = 1) ∧
+        Filter.Tendsto (fun n : ℕ =>
+          ‖(prolateFullOp (c n)).op (p n) - z • ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖)
+          Filter.atTop (nhds 0)) :
+    AllRealZeros Ξ := by
+  intro z hz
+  obtain ⟨c, p, hunit, hres⟩ := hWeyl z hz
+  exact weyl_im_eq_zero_of_residual_tendsto_zero (fun n => prolateFullOp (c n)) z p hunit hres
+
 end InfiniteDimensionalProlate
 
 end
