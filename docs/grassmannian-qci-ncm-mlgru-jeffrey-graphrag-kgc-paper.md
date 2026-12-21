@@ -195,6 +195,10 @@ For `x86-64` CPU validation, **`HuggingFaceTB/SmolLM2-135M`** ($270\text{ MB}$ `
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2`, `1` thread) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** ($2.25\times$ $<$ `Q4_0`) | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$15.65\text{ tok/s}$** (`63.86 ms`, `0` FP-MACs) | **$8.79 \times 10^{-7}$** |
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2` + `rayon`, `8` threads) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$29.69\text{ tok/s}$** (steady-state) | **$8.79 \times 10^{-7}$** |
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2` + `rayon`, `16` threads) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$63.05\text{ tok/s}$** (**$1.96\times$** vs. `llama.cpp`) | **$8.79 \times 10^{-7}$** |
+| **`Qwen3.5-0.8B`** (24 proj., **3-Iter Lloyd-Max 1-Stage** PTQ) | `GGUF` (`Q4_0` $\to$ 2-bit) | $18.88\text{ MiB}$ | $8.00\times$ | — | **$0.8941$** | — | — |
+| **`Qwen3.5-0.8B`** (24 proj., **2-Stage Residual** $T_1 + \alpha_2 T_2$ PTQ) | `GGUF` (`Q4_0` $\to$ 2x2-bit) | $37.75\text{ MiB}$ | $4.00\times$ | — | **$0.9761$** | — | — |
+| **`Qwen3.5-0.8B`** (24 proj., **Base-3 `5-Trits/Byte`** `1.60` bit) | `GGUF` (`Q4_0` $\to$ 1.6b) | **$15.11\text{ MiB}$** (`19.93%` $<$ 2-bit) | **$9.99\times$** | $34.48\%$ | $0.8657$ | `ctz` err $= 5.66\times 10^{-7}$ | $5.66 \times 10^{-7}$ |
+| **`Qwen3.5-0.8B`** (24 proj., **`AVX2` `vpmaddubsw`** `i8`, `1` thread) | `GGUF` (`Q4_0` $\to$ `i8`) | — | — | — | — | **$6.17\text{ ms}$** (**$2.02\times\text{--}2.09\times$** vs. `2-bit` `vpsllvd`) | — |
 
 **Engineering Trade-Off vs. `llama.cpp`**: At 1 thread, `llama.cpp`'s `Q4_0` `AVX-VNNI` (`vpdpbusd`) kernel (`21.31 tok/s`) leads our 1-thread `f32` `AVX2` 4-row kernel (`15.65 tok/s`). At 16 threads, our `rayon` row-parallel 2-bit `AVX2` 4-row kernel reaches **`63.05 tok/s`** across all 150 projection matrices (**$1.96\times$** `llama.cpp`'s `32.20 tok/s` full-decode rate; note `llama.cpp` `tg64` also includes attention/RMSNorm/sampling overhead) while cutting projection memory by **$2.25\times$** below `Q4_0` (**$8.00\times$** below `BF16`), using **zero FP-MACs**, and reducing sequential `NFE` from $L$ tokens to $K \ll L$ levels under `QCI-NCM`.
 
@@ -257,8 +261,9 @@ We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
 | **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$15.80\text{ }\mu\text{s}$** | **$236.46\text{ tok/s}$** (`4.23 ms/tok`, **$7.34\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{ }\mu\text{s}$** | **$418.62\text{ tok/s}$** (`2.39 ms/tok`, **$13.00\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, **$10.71\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **`CubeCL` GPU Vulkan Sparse-`ctz` (`u32::trailing_zeros`)** | `RTX 4060` (SPIR-V) | `#[cube]` `ctz` (`0` extra mem) | **$18.55\text{ }\mu\text{s}$** | **$359.30\text{ tok/s}$** (proj. @ 25% sparsity) | $4.77 \times 10^{-7}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, **$13.00\times$** `llama.cpp`) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
 
 ### 9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact
@@ -281,13 +286,13 @@ Our `PackedTernaryMatrix` representation encodes ternary weights $\tilde{W}_{ij}
 
 #### Scaling Impact Across Model Sizes (`0.8B` $\to$ `1T` Parameters)
 
-| Model Scale (Linear Weights) | `BF16` (`16` bit) | `Q4_0` (`4.5` bit) | **2-Bit Packed (`2.0` bit)** | Hardware Footprint & `QCI-NCM` Compound Impact |
-| --- | ---: | ---: | ---: | --- |
-| **`0.8B`** (`Qwen3.5-0.8B` proj.) | $0.95\text{ GiB}$ | $0.27\text{ GiB}$ | **$0.12\text{ GiB}$** | Fits in laptop L3/VRAM; `418.62 tok/s` (`wgpu` `RTX 4060`) |
-| **`7B`** (`Llama`/`Qwen` class) | $14.0\text{ GB}$ | $3.9\text{ GB}$ | **$1.75\text{ GB}$** | Fits on $4\text{ GB}$ edge GPUs / mobile SoCs (`ARM64 NEON`) |
-| **`14B`** (Zhu et al. 2026) | $28.0\text{ GB}$ | $7.9\text{ GB}$ | **$3.50\text{ GB}$** | Fits in $8\text{ GB}$ `RTX 4060` VRAM alongside `KV`/state |
-| **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | Fits on **one** $24\text{ GB}$ consumer GPU or $32\text{ GB}$ laptop |
-| **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
+| Model Scale (Linear Weights) | `BF16` (`16` bit) | `Q4_0` (`4.5` bit) | **2-Bit Packed (`2.0` bit)** | **Base-3 `5-Trit/Byte` (`1.60` bit)** | Hardware Footprint & `QCI-NCM` Compound Impact |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **`0.8B`** (`Qwen3.5-0.8B` proj.) | $0.95\text{ GiB}$ | $0.27\text{ GiB}$ | **$0.12\text{ GiB}$** | **$0.095\text{ GiB}$** | Fits in laptop L3/VRAM; `374–419 tok/s` (`wgpu` `RTX 4060`) |
+| **`7B`** (`Llama`/`Qwen` class) | $14.0\text{ GB}$ | $3.9\text{ GB}$ | **$1.75\text{ GB}$** | **$1.40\text{ GB}$** | Fits on $2\text{--}4\text{ GB}$ edge GPUs / mobile SoCs (`ARM64 NEON`) |
+| **`14B`** (Zhu et al. 2026) | $28.0\text{ GB}$ | $7.9\text{ GB}$ | **$3.50\text{ GB}$** | **$2.80\text{ GB}$** | Fits in $8\text{ GB}$ `RTX 4060` VRAM alongside `KV`/state |
+| **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | **$14.00\text{ GB}$** | Fits on **one** $16\text{--}24\text{ GB}$ consumer GPU |
+| **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | **$200.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
 
 ---
 
