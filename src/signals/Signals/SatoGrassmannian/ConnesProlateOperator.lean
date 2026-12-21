@@ -4364,6 +4364,72 @@ theorem prolateOddInfOp_basis_diag_bounds (c : ℝ) (m : ℕ) :
   rw [hkin]
   exact ⟨by nlinarith [sq_nonneg c], by nlinarith [sq_nonneg c]⟩
 
+/-! ### Cycle 61: Full-Parity Basis Rayleigh Expectations & Two-Sided Sandwiches -/
+
+/-- Exact diagonal Rayleigh expectation of `prolateFullOp c` on the even basis vector `(e_m, 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-even-basis-inner-eq-diag" (title := "satograssmannian-connesprolateoperator: prolateFullOp_even_basis_inner_eq_diag")]
+theorem prolateFullOp_even_basis_inner_eq_diag (c : ℝ) (m : ℕ) :
+    ⟪prolateFullPair (prolateBasis m) 0,
+      (prolateFullOp c).op
+        ⟨prolateFullPair (prolateBasis m) 0,
+          ⟨prolateBasis_mem_dom m, prolateOddKineticDom.zero_mem⟩⟩⟫_ℂ =
+      ((prolateDiagEntry c (2 * m) : ℝ) : ℂ) := by
+  have happ := prolateFullOp_apply_pair c ⟨prolateBasis m, prolateBasis_mem_dom m⟩
+    ⟨0, prolateOddKineticDom.zero_mem⟩
+  rw [happ, prolateFullL2_inner]
+  change ⟪prolateBasis m, (prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩⟫_ℂ +
+      ⟪(0 : ProlateL2), (prolateOddInfOp c).op ⟨0, prolateOddKineticDom.zero_mem⟩⟫_ℂ = _
+  rw [inner_zero_left, add_zero, prolateInfOp_basis_inner_eq_diag]
+
+/-- Exact diagonal Rayleigh expectation of `prolateFullOp c` on the odd basis vector `(0, e_m)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-odd-basis-inner-eq-diag" (title := "satograssmannian-connesprolateoperator: prolateFullOp_odd_basis_inner_eq_diag")]
+theorem prolateFullOp_odd_basis_inner_eq_diag (c : ℝ) (m : ℕ) :
+    ⟪prolateFullPair 0 (prolateBasis m),
+      (prolateFullOp c).op
+        ⟨prolateFullPair 0 (prolateBasis m),
+          ⟨prolateInfKineticDom.zero_mem, prolateBasis_mem_odd_dom m⟩⟩⟫_ℂ =
+      ((prolateOddDiagEntry c m : ℝ) : ℂ) := by
+  have happ := prolateFullOp_apply_pair c ⟨0, prolateInfKineticDom.zero_mem⟩
+    ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩
+  rw [happ, prolateFullL2_inner]
+  change ⟪(0 : ProlateL2), (prolateInfOp c).op ⟨0, prolateInfKineticDom.zero_mem⟩⟫_ℂ +
+      ⟪prolateBasis m, (prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩⟫_ℂ = _
+  rw [inner_zero_left, zero_add, prolateOddInfOp_basis_inner_eq_diag]
+
+/-- Two-sided Rayleigh sandwich for `prolateFullOp c` on every even basis vector `(e_m, 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-even-basis-diag-bounds" (title := "satograssmannian-connesprolateoperator: prolateFullOp_even_basis_diag_bounds")]
+theorem prolateFullOp_even_basis_diag_bounds (c : ℝ) (m : ℕ) :
+    prolateKinWeight m ≤
+        (⟪prolateFullPair (prolateBasis m) 0,
+          (prolateFullOp c).op
+            ⟨prolateFullPair (prolateBasis m) 0,
+              ⟨prolateBasis_mem_dom m, prolateOddKineticDom.zero_mem⟩⟩⟫_ℂ).re ∧
+      (⟪prolateFullPair (prolateBasis m) 0,
+        (prolateFullOp c).op
+          ⟨prolateFullPair (prolateBasis m) 0,
+            ⟨prolateBasis_mem_dom m, prolateOddKineticDom.zero_mem⟩⟩⟫_ℂ).re ≤
+        prolateKinWeight m + c ^ 2 := by
+  rw [prolateFullOp_even_basis_inner_eq_diag]
+  have h := prolateInfOp_basis_diag_bounds c m
+  rwa [prolateInfOp_basis_inner_eq_diag] at h
+
+/-- Two-sided Rayleigh sandwich for `prolateFullOp c` on every odd basis vector `(0, e_m)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-odd-basis-diag-bounds" (title := "satograssmannian-connesprolateoperator: prolateFullOp_odd_basis_diag_bounds")]
+theorem prolateFullOp_odd_basis_diag_bounds (c : ℝ) (m : ℕ) :
+    prolateOddKinWeight m ≤
+        (⟪prolateFullPair 0 (prolateBasis m),
+          (prolateFullOp c).op
+            ⟨prolateFullPair 0 (prolateBasis m),
+              ⟨prolateInfKineticDom.zero_mem, prolateBasis_mem_odd_dom m⟩⟩⟫_ℂ).re ∧
+      (⟪prolateFullPair 0 (prolateBasis m),
+        (prolateFullOp c).op
+          ⟨prolateFullPair 0 (prolateBasis m),
+            ⟨prolateInfKineticDom.zero_mem, prolateBasis_mem_odd_dom m⟩⟩⟫_ℂ).re ≤
+        prolateOddKinWeight m + c ^ 2 := by
+  rw [prolateFullOp_odd_basis_inner_eq_diag]
+  have h := prolateOddInfOp_basis_diag_bounds c m
+  rwa [prolateOddInfOp_basis_inner_eq_diag] at h
+
 end InfiniteDimensionalProlate
 
 end
