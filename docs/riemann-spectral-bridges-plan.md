@@ -275,4 +275,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **21** | `ConnesProlateOperator.lean` | Odd-parity operator-core graph-norm convergence & uniqueness: `prolateTrunc_mem_odd_dom`, `prolateOddInfOp_trunc_tendsto`, `prolateOddInfOp_eq_of_trunc_eq` |
 | **22** | `ConnesProlateOperator.lean` | Even-parity basis Rayleigh expectation & `c²`-monotonicity: `prolateInfOp_basis_inner_eq_diag`, `prolateInfOp_basis_diag_mono`, `prolateInfOp_basis_diag_nonneg` |
 | **23** | `ConnesProlateOperator.lean` | Odd-parity general basis action, Rayleigh gap `≥ 2` & `c²`-monotonicity: `prolateOddInfOp_basis_apply`, `prolateOddInfOp_basis_inner_eq_diag`, `prolateOddInfOp_basis_diag_ge_two`, `prolateOddInfOp_basis_diag_mono` |
+| **24** | `AdelicRenormalization.lean` | `det₁`/`det₂`/`det₃` Weierstrass–Carleman hierarchy: `weierstrassE1`, `weierstrassE1_eq_weierstrassFactor_one`, `weierstrassE2_eq_weierstrassE1_mul_exp`, `finset_det2_eq_det1_mul_exp`, `finset_det3_eq_det1_mul_exp` |
 

@@ -236,4 +236,53 @@ theorem finset_euler_prod_subset_factor
     (S₁ := S₁) (S₂ := S₂ \ S₁) disjoint_sdiff_self_right s
   rwa [hunion] at h
 
+/-! ### Cycle 24: `det₁` / `det₂` / `det₃` Weierstrass–Carleman Hierarchy -/
+
+/-- Order-1 (unregularized) Weierstrass elementary factor `E₁(z) = 1 + z`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-weierstrasse1" (title := "satograssmannian-adelicrenormalization: weierstrassE1")]
+def weierstrassE1 (z : ℂ) : ℂ := (1 : ℂ) + z
+
+/-- Exact bridge `E₁(z) = CarlemanWeierstrass.weierstrassFactor 1 z`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse1-eq-weierstrassfactor-one" (title := "satograssmannian-adelicrenormalization: weierstrassE1_eq_weierstrassFactor_one")]
+theorem weierstrassE1_eq_weierstrassFactor_one (z : ℂ) :
+    weierstrassE1 z = Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor 1 z := by
+  unfold weierstrassE1
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassFactor
+    Signals.SatoGrassmannian.CarlemanWeierstrass.weierstrassPoly
+  have hIco : Finset.Ico 1 1 = ∅ := by decide
+  rw [hIco]
+  simp
+
+/-- Exact order-1 to order-2 identity: `E₂(z) = E₁(z) · exp(-z)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse2-eq-weierstrasse1-mul-exp" (title := "satograssmannian-adelicrenormalization: weierstrassE2_eq_weierstrassE1_mul_exp")]
+theorem weierstrassE2_eq_weierstrassE1_mul_exp (z : ℂ) :
+    weierstrassE2 z = weierstrassE1 z * Complex.exp (-z) := by
+  unfold weierstrassE2 weierstrassE1
+  rfl
+
+/-- Exact finite-cutoff `det₂` to `det₁` factorization:
+`∏_{p ∈ S} E₂(-p^{-s}) = (∏_{p ∈ S} E₁(-p^{-s})) · exp(∑_{p ∈ S} p^{-s})`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-eq-det1-mul-exp" (title := "satograssmannian-adelicrenormalization: finset_det2_eq_det1_mul_exp")]
+theorem finset_det2_eq_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (∑ p ∈ S, (p : ℂ) ^ (-s)) := by
+  have hterm : ∀ p ∈ S,
+      weierstrassE2 (-((p : ℂ) ^ (-s))) =
+        weierstrassE1 (-((p : ℂ) ^ (-s))) * Complex.exp ((p : ℂ) ^ (-s)) := by
+    intro p _
+    have h := weierstrassE2_eq_weierstrassE1_mul_exp (-((p : ℂ) ^ (-s)))
+    simpa using h
+  rw [Finset.prod_congr rfl hterm, Finset.prod_mul_distrib, ← Complex.exp_sum]
+
+/-- Exact finite-cutoff `det₃` to `det₁` factorization:
+`∏_{p ∈ S} E₃(-p^{-s}) = (∏_{p ∈ S} E₁(-p^{-s})) · exp(∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-eq-det1-mul-exp" (title := "satograssmannian-adelicrenormalization: finset_det3_eq_det1_mul_exp")]
+theorem finset_det3_eq_det1_mul_exp (S : Finset ℕ) (s : ℂ) :
+    (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) := by
+  rw [finset_det3_eq_det2_mul_exp_sq, finset_det2_eq_det1_mul_exp, mul_assoc,
+    ← Complex.exp_add, ← Finset.sum_add_distrib]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
