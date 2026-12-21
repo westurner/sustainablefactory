@@ -2457,6 +2457,241 @@ theorem prolateOddKineticOp_isSelfAdjoint :
   rw [← add_mul]
   exact mul_div_cancel₀ (y k) (hden_ne k)
 
+/-! ### Cycle 15: Infinite-Dimensional Odd-Parity Potential `V_c^odd = c² u²` on `ℓ²(ℕ, ℂ)` -/
+
+/-- Infinite tridiagonal odd-parity `c² u²` potential coordinate action on `ℕ → ℂ`. -/
+noncomputable def prolateOddInfPotentialCoord (c : ℝ) (v : ℕ → ℂ) (k : ℕ) : ℂ :=
+  ((c ^ 2 : ℝ) : ℂ) *
+    (((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * v k +
+      ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * v (k + 1) +
+      (if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * v (k - 1) else 0))
+
+/-- Pointwise quadratic bound for `prolateOddInfPotentialCoord`. -/
+lemma prolateOddInfPotentialCoord_norm_sq_le (c : ℝ) (v : ℕ → ℂ) (k : ℕ) :
+    ‖prolateOddInfPotentialCoord c v k‖ ^ 2 ≤
+      3 * c ^ 4 * (‖v k‖ ^ 2 + (1 / 9 : ℝ) * ‖v (k + 1)‖ ^ 2 +
+        (if 0 < k then (1 / 9 : ℝ) * ‖v (k - 1)‖ ^ 2 else 0)) := by
+  unfold prolateOddInfPotentialCoord
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg c), mul_pow,
+    show (c ^ 2) ^ 2 = c ^ 4 by ring]
+  set t1 : ℂ := ((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * v k
+  set t2 : ℂ := ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * v (k + 1)
+  set t3 : ℂ := if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * v (k - 1) else 0
+  have htri : ‖t1 + t2 + t3‖ ^ 2 ≤ 3 * (‖t1‖ ^ 2 + ‖t2‖ ^ 2 + ‖t3‖ ^ 2) := by
+    have h1 : ‖t1 + t2 + t3‖ ≤ ‖t1‖ + ‖t2‖ + ‖t3‖ := by
+      calc ‖t1 + t2 + t3‖ ≤ ‖t1 + t2‖ + ‖t3‖ := norm_add_le _ _
+        _ ≤ (‖t1‖ + ‖t2‖) + ‖t3‖ := by linarith [norm_add_le t1 t2]
+    have h2 : ‖t1 + t2 + t3‖ ^ 2 ≤ (‖t1‖ + ‖t2‖ + ‖t3‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) h1 2
+    nlinarith [sq_nonneg (‖t1‖ - ‖t2‖), sq_nonneg (‖t2‖ - ‖t3‖), sq_nonneg (‖t1‖ - ‖t3‖)]
+  have ht1 : ‖t1‖ ^ 2 ≤ ‖v k‖ ^ 2 := by
+    dsimp only [t1]
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (legendreU2Diag_pos _).le, mul_pow]
+    have hd1 := legendreU2Diag_le_one (2 * k + 1)
+    have hd0 := (legendreU2Diag_pos (2 * k + 1)).le
+    exact mul_le_of_le_one_left (sq_nonneg _) (by nlinarith)
+  have ht2 : ‖t2‖ ^ 2 ≤ (1 / 9 : ℝ) * ‖v (k + 1)‖ ^ 2 := by
+    dsimp only [t2]
+    have ho0 : 0 ≤ legendreU2Off (2 * k + 1) := by unfold legendreU2Off; positivity
+    have ho1 := legendreU2Off_le_one_third (2 * k + 1)
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, mul_pow]
+    exact mul_le_mul_of_nonneg_right (by nlinarith) (sq_nonneg _)
+  have ht3 : ‖t3‖ ^ 2 ≤ (if 0 < k then (1 / 9 : ℝ) * ‖v (k - 1)‖ ^ 2 else 0) := by
+    dsimp only [t3]
+    split_ifs with h
+    · have ho0 : 0 ≤ legendreU2Off (2 * (k - 1) + 1) := by unfold legendreU2Off; positivity
+      have ho1 := legendreU2Off_le_one_third (2 * (k - 1) + 1)
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, mul_pow]
+      exact mul_le_mul_of_nonneg_right (by nlinarith) (sq_nonneg _)
+    · simp
+  nlinarith [show 0 ≤ c ^ 4 by positivity]
+
+/-- Uniform `ℓ²` membership of `prolateOddInfPotentialCoord c v` for any `v ∈ ℓ²(ℕ, ℂ)`. -/
+lemma prolateOddInfPotentialCoord_memℓp (c : ℝ) (v : ProlateL2) :
+    Memℓp (prolateOddInfPotentialCoord c (fun k => v k)) 2 := by
+  have hv := prolateL2_summable_norm_sq v
+  have hup : Summable (fun k : ℕ => (1 / 9 : ℝ) * ‖v (k + 1)‖ ^ 2) :=
+    ((summable_nat_add_iff 1).mpr hv).mul_left (1 / 9)
+  have hlo : Summable (fun k : ℕ => if 0 < k then (1 / 9 : ℝ) * ‖v (k - 1)‖ ^ 2 else 0) :=
+    (summable_and_tsum_shift_down (hv.mul_left (1 / 9))).1
+  have hdom := ((hv.add hup).add hlo).mul_left (3 * c ^ 4)
+  exact memℓp_two_of_summable_norm_sq
+    (Summable.of_nonneg_of_le (fun _ => sq_nonneg _)
+      (prolateOddInfPotentialCoord_norm_sq_le c (fun k => v k)) hdom)
+
+/-- Infinite-dimensional odd-parity bounded symmetric perturbation `V_c^odd = c² u²`
+on `ℓ²(ℕ, ℂ)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddinfpotentiallin" (title := "satograssmannian-connesprolateoperator: prolateOddInfPotentialLin")]
+noncomputable def prolateOddInfPotentialLin (c : ℝ) :
+    prolateOddKineticOp.dom →ₗ[ℂ] ProlateL2 where
+  toFun x := ⟨prolateOddInfPotentialCoord c (fun k => (x : ProlateL2) k),
+    prolateOddInfPotentialCoord_memℓp c (x : ProlateL2)⟩
+  map_add' x y := by
+    ext k
+    change prolateOddInfPotentialCoord c (fun j => (x : ProlateL2) j + (y : ProlateL2) j) k =
+      prolateOddInfPotentialCoord c (fun j => (x : ProlateL2) j) k +
+        prolateOddInfPotentialCoord c (fun j => (y : ProlateL2) j) k
+    unfold prolateOddInfPotentialCoord
+    split_ifs <;> ring
+  map_smul' r x := by
+    ext k
+    change prolateOddInfPotentialCoord c (fun j => r * (x : ProlateL2) j) k =
+      r * prolateOddInfPotentialCoord c (fun j => (x : ProlateL2) j) k
+    unfold prolateOddInfPotentialCoord
+    split_ifs <;> ring
+
+/-- **Symmetry of `V_c^odd = c² u²` on `ℓ²(ℕ, ℂ)` (Cycle 15).** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfpotential-symm" (title := "satograssmannian-connesprolateoperator: prolateOddInfPotential_symm")]
+theorem prolateOddInfPotential_symm (c : ℝ) (x y : prolateOddKineticOp.dom) :
+    ⟪prolateOddInfPotentialLin c x, (y : ProlateL2)⟫_ℂ =
+      ⟪(x : ProlateL2), prolateOddInfPotentialLin c y⟫_ℂ := by
+  let vx : ℕ → ℂ := fun k => (x : ProlateL2) k
+  let vy : ℕ → ℂ := fun k => (y : ProlateL2) k
+  have hx2 := prolateL2_summable_norm_sq (x : ProlateL2)
+  have hy2 := prolateL2_summable_norm_sq (y : ProlateL2)
+  have hdiag_s : Summable (fun k : ℕ =>
+      ((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * star (vx k) * vy k) := by
+    refine Summable.of_norm_bounded ((hx2.add hy2).mul_left (1 / 2)) fun k => ?_
+    rw [norm_mul, norm_mul, Complex.norm_real,
+      Real.norm_of_nonneg (legendreU2Diag_pos _).le, norm_star]
+    have hd1 := legendreU2Diag_le_one (2 * k + 1)
+    have hmul : ‖vx k‖ * ‖vy k‖ ≤ (1 / 2 : ℝ) * (‖vx k‖ ^ 2 + ‖vy k‖ ^ 2) := by
+      nlinarith [sq_nonneg (‖vx k‖ - ‖vy k‖)]
+    nlinarith [mul_nonneg (norm_nonneg (vx k)) (norm_nonneg (vy k))]
+  have hup1_s : Summable (fun k : ℕ =>
+      ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * star (vx (k + 1)) * vy k) := by
+    have hx_sh : Summable (fun k : ℕ => ‖vx (k + 1)‖ ^ 2) := (summable_nat_add_iff 1).mpr hx2
+    refine Summable.of_norm_bounded ((hx_sh.add hy2).mul_left (1 / 2)) fun k => ?_
+    have ho0 : 0 ≤ legendreU2Off (2 * k + 1) := by unfold legendreU2Off; positivity
+    have ho1 := legendreU2Off_le_one_third (2 * k + 1)
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, norm_star]
+    have hmul : ‖vx (k + 1)‖ * ‖vy k‖ ≤ (1 / 2 : ℝ) * (‖vx (k + 1)‖ ^ 2 + ‖vy k‖ ^ 2) := by
+      nlinarith [sq_nonneg (‖vx (k + 1)‖ - ‖vy k‖)]
+    nlinarith [mul_nonneg (norm_nonneg (vx (k + 1))) (norm_nonneg (vy k))]
+  have hup2_s : Summable (fun k : ℕ =>
+      star (vx k) * (((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * vy (k + 1))) := by
+    have hy_sh : Summable (fun k : ℕ => ‖vy (k + 1)‖ ^ 2) := (summable_nat_add_iff 1).mpr hy2
+    refine Summable.of_norm_bounded ((hx2.add hy_sh).mul_left (1 / 2)) fun k => ?_
+    have ho0 : 0 ≤ legendreU2Off (2 * k + 1) := by unfold legendreU2Off; positivity
+    have ho1 := legendreU2Off_le_one_third (2 * k + 1)
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg ho0, norm_star]
+    have hmul : ‖vx k‖ * ‖vy (k + 1)‖ ≤ (1 / 2 : ℝ) * (‖vx k‖ ^ 2 + ‖vy (k + 1)‖ ^ 2) := by
+      nlinarith [sq_nonneg (‖vx k‖ - ‖vy (k + 1)‖)]
+    nlinarith [mul_nonneg (norm_nonneg (vx k)) (norm_nonneg (vy (k + 1)))]
+  have hshift1 := summable_and_tsum_shift_down hup1_s
+  have hshift2 := summable_and_tsum_shift_down hup2_s
+  rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+  have hL : (∑' k : ℕ, ⟪(prolateOddInfPotentialLin c x) k, (y : ProlateL2) k⟫_ℂ) =
+      ((c ^ 2 : ℝ) : ℂ) * (
+        (∑' k : ℕ, ((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑' k : ℕ, ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * star (vx (k + 1)) * vy k) +
+        (∑' k : ℕ, if 0 < k then star (vx (k - 1)) * (((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * vy k) else 0)) := by
+    have hcongr : ∀ k : ℕ,
+        ⟪(prolateOddInfPotentialLin c x) k, (y : ProlateL2) k⟫_ℂ =
+        ((c ^ 2 : ℝ) : ℂ) * (
+          (((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * star (vx k) * vy k +
+            ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * star (vx (k + 1)) * vy k) +
+          (if 0 < k then star (vx (k - 1)) * (((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * vy ((k - 1) + 1)) else 0)) := by
+      intro k
+      simp only [RCLike.inner_apply, prolateOddInfPotentialLin, LinearMap.coe_mk, AddHom.coe_mk,
+        prolateOddInfPotentialCoord, vx, vy]
+      split_ifs with h
+      · rw [Nat.sub_add_cancel h]; simp; ring
+      · simp; ring
+    rw [tsum_congr hcongr, tsum_mul_left]
+    congr 1
+    rw [(hdiag_s.add hup1_s).tsum_add hshift2.1, hdiag_s.tsum_add hup1_s]
+    have h2 : (∑' k : ℕ, if 0 < k then star (vx (k - 1)) * (((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * vy ((k - 1) + 1)) else 0) =
+        ∑' k : ℕ, if 0 < k then star (vx (k - 1)) * (((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * vy k) else 0 := by
+      refine tsum_congr fun k => ?_
+      split_ifs with h
+      · rw [Nat.sub_add_cancel h]
+      · rfl
+    rw [h2]
+  have hR : (∑' k : ℕ, ⟪(x : ProlateL2) k, (prolateOddInfPotentialLin c y) k⟫_ℂ) =
+      ((c ^ 2 : ℝ) : ℂ) * (
+        (∑' k : ℕ, ((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑' k : ℕ, star (vx k) * (((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * vy (k + 1))) +
+        (∑' k : ℕ, if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * star (vx k) * vy (k - 1) else 0)) := by
+    have hcongr : ∀ k : ℕ,
+        ⟪(x : ProlateL2) k, (prolateOddInfPotentialLin c y) k⟫_ℂ =
+        ((c ^ 2 : ℝ) : ℂ) * (
+          (((legendreU2Diag (2 * k + 1) : ℝ) : ℂ) * star (vx k) * vy k +
+            star (vx k) * (((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * vy (k + 1))) +
+          (if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * star (vx ((k - 1) + 1)) * vy (k - 1) else 0)) := by
+      intro k
+      simp only [RCLike.inner_apply, prolateOddInfPotentialLin, LinearMap.coe_mk, AddHom.coe_mk,
+        prolateOddInfPotentialCoord, vx, vy]
+      split_ifs with h
+      · rw [Nat.sub_add_cancel h]; simp; ring
+      · simp; ring
+    rw [tsum_congr hcongr, tsum_mul_left]
+    congr 1
+    rw [(hdiag_s.add hup2_s).tsum_add hshift1.1, hdiag_s.tsum_add hup2_s]
+    have h1 : (∑' k : ℕ, if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * star (vx ((k - 1) + 1)) * vy (k - 1) else 0) =
+        ∑' k : ℕ, if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * star (vx k) * vy (k - 1) else 0 := by
+      refine tsum_congr fun k => ?_
+      split_ifs with h
+      · rw [Nat.sub_add_cancel h]
+      · rfl
+    rw [h1]
+  have hs1 : (∑' k : ℕ, if 0 < k then ((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * star (vx k) * vy (k - 1) else 0) =
+      ∑' k : ℕ, ((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * star (vx (k + 1)) * vy k := by
+    rw [← hshift1.2]
+    refine tsum_congr fun k => ?_
+    split_ifs with h
+    · rw [Nat.sub_add_cancel h]
+    · rfl
+  have hs2 : (∑' k : ℕ, if 0 < k then star (vx (k - 1)) * (((legendreU2Off (2 * (k - 1) + 1) : ℝ) : ℂ) * vy k) else 0) =
+      ∑' k : ℕ, star (vx k) * (((legendreU2Off (2 * k + 1) : ℝ) : ℂ) * vy (k + 1)) := by
+    rw [← hshift2.2]
+    refine tsum_congr fun k => ?_
+    split_ifs with h
+    · rw [Nat.sub_add_cancel h]
+    · rfl
+  rw [hL, hR, hs1, hs2]
+  ring
+
+/-- **Uniform Boundedness of `V_c^odd = c² u²` on `ℓ²(ℕ, ℂ)` (`a = 0 < 1, b = 2 c²`, Cycle 15).** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfpotential-norm-le" (title := "satograssmannian-connesprolateoperator: prolateOddInfPotential_norm_le")]
+theorem prolateOddInfPotential_norm_le (c : ℝ) (x : prolateOddKineticOp.dom) :
+    ‖prolateOddInfPotentialLin c x‖ ≤
+      0 * ‖prolateOddKineticOp.op x‖ + (2 * c ^ 2) * ‖(x : ProlateL2)‖ := by
+  rw [zero_mul, zero_add]
+  have hRHS_nn : 0 ≤ (2 * c ^ 2) * ‖(x : ProlateL2)‖ := by positivity
+  have hsq : ‖prolateOddInfPotentialLin c x‖ ^ 2 ≤ ((2 * c ^ 2) * ‖(x : ProlateL2)‖) ^ 2 := by
+    rw [prolateL2_norm_sq_eq_tsum, mul_pow, prolateL2_norm_sq_eq_tsum]
+    have hv := prolateL2_summable_norm_sq (x : ProlateL2)
+    have hup_s : Summable (fun k : ℕ => (1 / 9 : ℝ) * ‖(x : ProlateL2) (k + 1)‖ ^ 2) :=
+      ((summable_nat_add_iff 1).mpr hv).mul_left (1 / 9)
+    have hlo := summable_and_tsum_shift_down (hv.mul_left (1 / 9))
+    have hdom := ((hv.add hup_s).add hlo.1).mul_left (3 * c ^ 4)
+    have htsum_lhs := prolateL2_summable_norm_sq (prolateOddInfPotentialLin c x)
+    have hup_le : (∑' k : ℕ, (1 / 9 : ℝ) * ‖(x : ProlateL2) (k + 1)‖ ^ 2) ≤
+        (1 / 9 : ℝ) * ∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2 := by
+      have hsplit := (hv.mul_left (1 / 9)).tsum_eq_zero_add
+      rw [tsum_mul_left] at hsplit
+      linarith [show 0 ≤ (1 / 9 : ℝ) * ‖(x : ProlateL2) 0‖ ^ 2 by positivity]
+    have hlo_eq : (∑' k : ℕ, if 0 < k then (1 / 9 : ℝ) * ‖(x : ProlateL2) (k - 1)‖ ^ 2 else 0) =
+        (1 / 9 : ℝ) * ∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2 := by
+      rw [hlo.2, tsum_mul_left]
+    calc ∑' k : ℕ, ‖(prolateOddInfPotentialLin c x) k‖ ^ 2
+        ≤ ∑' k : ℕ, 3 * c ^ 4 * (‖(x : ProlateL2) k‖ ^ 2 +
+            (1 / 9 : ℝ) * ‖(x : ProlateL2) (k + 1)‖ ^ 2 +
+            (if 0 < k then (1 / 9 : ℝ) * ‖(x : ProlateL2) (k - 1)‖ ^ 2 else 0)) :=
+          Summable.tsum_le_tsum
+            (prolateOddInfPotentialCoord_norm_sq_le c (fun k => (x : ProlateL2) k)) htsum_lhs hdom
+      _ = 3 * c ^ 4 * ((∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2) +
+            (∑' k : ℕ, (1 / 9 : ℝ) * ‖(x : ProlateL2) (k + 1)‖ ^ 2) +
+            (∑' k : ℕ, if 0 < k then (1 / 9 : ℝ) * ‖(x : ProlateL2) (k - 1)‖ ^ 2 else 0)) := by
+          rw [tsum_mul_left, (hv.add hup_s).tsum_add hlo.1, hv.tsum_add hup_s]
+      _ ≤ 3 * c ^ 4 * ((1 + 1 / 9 + 1 / 9 : ℝ) * ∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2) := by
+          nlinarith [show 0 ≤ c ^ 4 by positivity]
+      _ ≤ (2 * c ^ 2) ^ 2 * ∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2 := by
+          have hsum_nn : 0 ≤ ∑' k : ℕ, ‖(x : ProlateL2) k‖ ^ 2 := tsum_nonneg fun _ => sq_nonneg _
+          nlinarith [show 0 ≤ c ^ 4 by positivity]
+  nlinarith [norm_nonneg (prolateOddInfPotentialLin c x)]
+
 end InfiniteDimensionalProlate
 
 end
