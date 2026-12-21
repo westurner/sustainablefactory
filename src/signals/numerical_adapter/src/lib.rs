@@ -2164,6 +2164,77 @@ fn py_audit_mlgru_ptq_base3_and_sparse<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_plan_ngl_layer_split<'py>(
+    py: Python<'py>,
+    model_name: String,
+    num_hidden_layers: usize,
+    hidden_size: usize,
+    intermediate_size: usize,
+    vocab_size: usize,
+    bits_per_weight: f64,
+    vram_budget_mib: f64,
+    ram_budget_mib: f64,
+    runtime_overhead_mib: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let p = mlgru_host::plan_ngl_layer_split(
+        &model_name,
+        num_hidden_layers,
+        hidden_size,
+        intermediate_size,
+        vocab_size,
+        bits_per_weight,
+        vram_budget_mib,
+        ram_budget_mib,
+        runtime_overhead_mib,
+    );
+    let d = PyDict::new(py);
+    d.set_item("model_name", p.model_name)?;
+    d.set_item("num_hidden_layers", p.num_hidden_layers)?;
+    d.set_item("ngl_gpu_layers", p.ngl_gpu_layers)?;
+    d.set_item("cpu_layers", p.cpu_layers)?;
+    d.set_item("gpu_vram_used_mib", p.gpu_vram_used_mib)?;
+    d.set_item("cpu_ram_used_mib", p.cpu_ram_used_mib)?;
+    d.set_item("per_block_mib", p.per_block_mib)?;
+    d.set_item("embed_mib", p.embed_mib)?;
+    d.set_item("fits_100pct_in_vram", p.fits_100pct_in_vram)?;
+    d.set_item("works_on_host", p.works_on_host)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (gguf_path, n_gpu_layers, use_base3_cpu=true, n_threads=16))]
+fn py_host_gguf_hybrid_ngl<'py>(
+    py: Python<'py>,
+    gguf_path: String,
+    n_gpu_layers: usize,
+    use_base3_cpu: bool,
+    n_threads: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = mlgru_host::host_gguf_hybrid_ngl(
+        std::path::Path::new(&gguf_path),
+        n_gpu_layers,
+        use_base3_cpu,
+        n_threads,
+    )
+    .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("num_hidden_layers", r.num_hidden_layers)?;
+    d.set_item("ngl_gpu_layers", r.ngl_gpu_layers)?;
+    d.set_item("gpu_tensors", r.gpu_tensors)?;
+    d.set_item("cpu_tensors", r.cpu_tensors)?;
+    d.set_item("gpu_2bit_bytes", r.gpu_2bit_bytes)?;
+    d.set_item("cpu_packed_bytes", r.cpu_packed_bytes)?;
+    d.set_item("boundary_activation_bytes", r.boundary_activation_bytes)?;
+    d.set_item("cpu_uses_base3", r.cpu_uses_base3)?;
+    d.set_item("steady_state_tok_per_s", r.steady_state_tok_per_s)?;
+    d.set_item("max_abs_err_vs_ref", r.max_abs_err_vs_ref)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -4768,6 +4839,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_host_safetensors_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(py_host_gguf_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_mlgru_ptq_base3_and_sparse, m)?)?;
+    m.add_function(wrap_pyfunction!(py_plan_ngl_layer_split, m)?)?;
+    m.add_function(wrap_pyfunction!(py_host_gguf_hybrid_ngl, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m

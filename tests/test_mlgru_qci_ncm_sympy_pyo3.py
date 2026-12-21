@@ -281,3 +281,33 @@ def test_mlgru_qwen35_0_8b_gguf_live_if_cached() -> None:
     assert audit["ctz_sparse_vs_dense_err"] < 1e-5
     assert audit["base3_vs_ref_err"] < 1e-5
     assert audit["avx2_i8_vpmaddubsw_us"] < audit["packed_2bit_avx2_us"]
+
+    # Verify static -ngl hybrid GPU(2-bit) + CPU(1.60-bit Base-3) layer-split
+    r0 = sna.py_host_gguf_hybrid_ngl(str(qwen_gguf), 0, True, 16)
+    r12 = sna.py_host_gguf_hybrid_ngl(str(qwen_gguf), 12, True, 16)
+    r24 = sna.py_host_gguf_hybrid_ngl(str(qwen_gguf), 24, True, 16)
+    assert r0["gpu_tensors"] == 0 and r0["cpu_tensors"] == 150
+    assert r12["gpu_tensors"] == 75 and r12["cpu_tensors"] == 75
+    assert r12["boundary_activation_bytes"] == 1024 * 4
+    assert r24["gpu_tensors"] == 150 and r24["cpu_tensors"] == 0
+    assert r12["max_abs_err_vs_ref"] < 1e-5
+
+
+@pytest.mark.parametrize(
+    "model_name,layers,d_model,ffn,vocab",
+    [
+        ("Mistral-Small-3.2-24B", 40, 5120, 32768, 131072),
+        ("Qwen3.8-27B", 64, 5120, 17408, 248320),
+        ("Gemma-4-31B", 60, 5376, 21504, 262144),
+        ("Qwen3-32B", 64, 5120, 25600, 151936),
+    ],
+)
+def test_mlgru_ngl_24b_to_32b_fits_rtx4060_8gb_plus_ram(
+    model_name: str, layers: int, d_model: int, ffn: int, vocab: int
+) -> None:
+    p_b3 = sna.py_plan_ngl_layer_split(model_name, layers, d_model, ffn, vocab, 1.60, 8188.0, 9523.0, 600.0)
+    p_2b = sna.py_plan_ngl_layer_split(model_name, layers, d_model, ffn, vocab, 2.0, 8188.0, 9523.0, 600.0)
+    assert p_b3["works_on_host"]
+    assert p_b3["ngl_gpu_layers"] == layers
+    assert p_2b["works_on_host"]
+    assert p_2b["ngl_gpu_layers"] >= layers - 1

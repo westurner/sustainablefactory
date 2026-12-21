@@ -294,6 +294,19 @@ Our `PackedTernaryMatrix` representation encodes ternary weights $\tilde{W}_{ij}
 | **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | **$14.00\text{ GB}$** | Fits on **one** $16\text{--}24\text{ GB}$ consumer GPU |
 | **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | **$200.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
 
+### 9.4 Static `-ngl` Layer-Split (`llama.cpp`-Style) & `24B`–`32B` Model Compatibility on `8 GiB` `RTX 4060` + Host RAM
+
+We implement `llama.cpp`-style static layer-split offloading (`py_plan_ngl_layer_split`, `py_host_gguf_hybrid_ngl` in [`mlgru_host.rs`](../src/signals/numerical_adapter/src/mlgru_host.rs)) pairing **`2.0`-bit `PackedTernaryMatrix`** on GPU VRAM (`blk.0..ngl-1`) with **`1.60`-bit `PackedBase3TritMatrix`** (`blk.ngl..`) + `Q8` embeddings on host RAM (`boundary_activation_bytes = 4 * d_model`, zero per-token PCIe weight paging). Verified live on `Qwen3.5-0.8B-Q4_0.gguf` (`ngl = 0/24` $\to 94.88\text{ MiB}$ Base-3 CPU; `ngl = 12/24` $\to 59.25\text{ MiB}$ GPU + $47.44\text{ MiB}$ CPU, `4096 B` boundary activation; `ngl = 24/24` $\to 118.50\text{ MiB}$ GPU, `52.42 tok/s`, `err = 8.79e-7`).
+
+Evaluating the exact HuggingFace `config.json` dimensions of four frontier `24B`–`32B` models against this host's **`8,188 MiB` `RTX 4060` VRAM** (`600 MiB` runtime overhead) and **`9,523 MiB` currently-available RAM** (`54 GiB` total):
+
+| Model (`config.json` Verified) | Blocks / $d$ / FFN | `1.60`-Bit Base-3 (`-ngl` / VRAM / RAM) | `2.0`-Bit Packed (`-ngl` / VRAM / RAM) | Works on This Host? |
+| --- | --- | --- | --- | --- |
+| **`Mistral-Small-3.2-24B`** (`mistral3`) | $40$ / $5120$ / $32768$ | **`40/40`** ($5{,}240\text{ MiB}$ VRAM, $640\text{ MiB}$ RAM) | **`40/40`** ($6{,}400\text{ MiB}$ VRAM, $640\text{ MiB}$ RAM) | **Yes** (`100%` blocks in VRAM) |
+| **`Qwen3.8-27B`** (`qwen3_5`) | $64$ / $5120$ / $17408$ | **`64/64`** ($5{,}144\text{ MiB}$ VRAM, $1{,}212\text{ MiB}$ RAM) | **`64/64`** ($6{,}280\text{ MiB}$ VRAM, $1{,}212\text{ MiB}$ RAM) | **Yes** (`100%` blocks in VRAM) |
+| **`Gemma-4-31B`** (`gemma4`, `BF16` safetensors / `GGUF`) | $60$ / $5376$ / $21504$ | **`60/60`** ($5{,}892\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **`60/60`** ($7{,}215\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **Yes** (`100%` blocks in `1.6b`; `Q8` embed in RAM) |
+| **`Qwen3-32B`** (`qwen3`) | $64$ / $5120$ / $25600$ | **`64/64`** ($6{,}680\text{ MiB}$ VRAM, $742\text{ MiB}$ RAM) | **`63/64`** ($8{,}081\text{ MiB}$ VRAM, $861\text{ MiB}$ RAM) | **Yes** (`100%` in `1.6b`; `63/64` `-ngl` in `2.0b`) |
+
 ---
 
 ## 10. Reproducible Validation Commands

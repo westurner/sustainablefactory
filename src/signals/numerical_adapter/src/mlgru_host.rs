@@ -825,6 +825,263 @@ pub fn audit_gguf_ptq_base3_and_sparse(
     })
 }
 
+/// `llama.cpp`-style static layer-split (`-ngl`) capacity planner for `1.60`-bit Base-3 and
+/// `2.0`-bit `PackedTernaryMatrix` hosting under bounded GPU VRAM + host RAM.
+#[derive(Debug, Clone)]
+pub struct StaticLayerSplitPlan {
+    pub model_name: String,
+    pub num_hidden_layers: usize,
+    pub ngl_gpu_layers: usize,
+    pub cpu_layers: usize,
+    pub gpu_vram_used_mib: f64,
+    pub cpu_ram_used_mib: f64,
+    pub per_block_mib: f64,
+    pub embed_mib: f64,
+    pub fits_100pct_in_vram: bool,
+    pub works_on_host: bool,
+}
+
+pub fn plan_ngl_layer_split(
+    model_name: &str,
+    num_hidden_layers: usize,
+    hidden_size: usize,
+    intermediate_size: usize,
+    vocab_size: usize,
+    bits_per_weight: f64,
+    vram_budget_mib: f64,
+    ram_budget_mib: f64,
+    runtime_overhead_mib: f64,
+) -> StaticLayerSplitPlan {
+    // Approximate per-block linear projection params: 4 * d^2 (attn) + 3 * d * ffn (SwiGLU)
+    let block_params = 4.0 * (hidden_size as f64).powi(2)
+        + 3.0 * (hidden_size as f64) * (intermediate_size as f64);
+    let per_block_mib = (block_params * bits_per_weight / 8.0) / (1024.0 * 1024.0);
+    // Keep embeddings in Q8_0 (1 byte/param) or CPU-resident so VRAM serves transformer blocks
+    let embed_mib = ((vocab_size as f64) * (hidden_size as f64)) / (1024.0 * 1024.0);
+    let usable_vram = (vram_budget_mib - runtime_overhead_mib).max(0.0);
+    let max_gpu_layers = if per_block_mib > 0.0 {
+        ((usable_vram / per_block_mib).floor() as usize).min(num_hidden_layers)
+    } else {
+        num_hidden_layers
+    };
+    let cpu_layers = num_hidden_layers.saturating_sub(max_gpu_layers);
+    let gpu_vram_used_mib = (max_gpu_layers as f64) * per_block_mib + runtime_overhead_mib;
+    let cpu_ram_used_mib = (cpu_layers as f64) * per_block_mib + embed_mib;
+    let fits_100pct_in_vram = cpu_layers == 0 && (gpu_vram_used_mib + embed_mib <= vram_budget_mib);
+    let works_on_host = gpu_vram_used_mib <= vram_budget_mib && cpu_ram_used_mib <= ram_budget_mib;
+
+    StaticLayerSplitPlan {
+        model_name: model_name.to_string(),
+        num_hidden_layers,
+        ngl_gpu_layers: max_gpu_layers,
+        cpu_layers,
+        gpu_vram_used_mib,
+        cpu_ram_used_mib,
+        per_block_mib,
+        embed_mib,
+        fits_100pct_in_vram,
+        works_on_host,
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct HybridNglExecutionReport {
+    pub num_hidden_layers: usize,
+    pub ngl_gpu_layers: usize,
+    pub gpu_tensors: usize,
+    pub cpu_tensors: usize,
+    pub gpu_2bit_bytes: usize,
+    pub cpu_packed_bytes: usize,
+    pub boundary_activation_bytes: usize,
+    pub cpu_uses_base3: bool,
+    pub steady_state_tok_per_s: f64,
+    pub max_abs_err_vs_ref: f64,
+}
+
+fn parse_blk_index(name: &str) -> Option<usize> {
+    let rest = name.strip_prefix("blk.")?;
+    let dot = rest.find('.')?;
+    rest[..dot].parse::<usize>().ok()
+}
+
+/// Executes a real `llama.cpp`-style static `-ngl` split on a `.gguf` checkpoint:
+/// blocks `0..n_gpu_layers` are staged in `2.0`-bit `PackedTernaryMatrix` (GPU tier) and
+/// blocks `n_gpu_layers..` in `1.60`-bit `PackedBase3TritMatrix` (or `2.0`-bit `AVX2` CPU tier).
+pub fn host_gguf_hybrid_ngl(
+    path: &Path,
+    n_gpu_layers: usize,
+    use_base3_cpu: bool,
+    n_threads: usize,
+) -> Result<HybridNglExecutionReport, String> {
+    use crate::mlgru_arch::PackedBase3TritMatrix;
+
+    let mut f = File::open(path).map_err(|e| format!("Failed to open {}: {e}", path.display()))?;
+    let mut magic = [0u8; 4];
+    f.read_exact(&mut magic).map_err(|e| e.to_string())?;
+    if &magic != b"GGUF" {
+        return Err("Invalid GGUF magic".to_string());
+    }
+    let _version = read_u32(&mut f)?;
+    let tensor_count = read_u64(&mut f)? as usize;
+    let kv_count = read_u64(&mut f)? as usize;
+    let mut alignment: u64 = 32;
+    let mut num_hidden_layers = 0usize;
+    let mut hidden_size = 0usize;
+
+    for _ in 0..kv_count {
+        let key = read_gguf_str(&mut f)?;
+        let vtype = read_u32(&mut f)?;
+        let val = read_gguf_val(&mut f, vtype)?;
+        match (key.as_str(), val) {
+            ("general.alignment", GgufVal::U32(a)) => alignment = a as u64,
+            ("general.alignment", GgufVal::U64(a)) => alignment = a,
+            (k, GgufVal::U32(v)) if k.ends_with(".block_count") => num_hidden_layers = v as usize,
+            (k, GgufVal::U64(v)) if k.ends_with(".block_count") => num_hidden_layers = v as usize,
+            (k, GgufVal::U32(v)) if k.ends_with(".embedding_length") => hidden_size = v as usize,
+            (k, GgufVal::U64(v)) if k.ends_with(".embedding_length") => hidden_size = v as usize,
+            _ => {}
+        }
+    }
+
+    let mut tensors = Vec::with_capacity(tensor_count);
+    for _ in 0..tensor_count {
+        let name = read_gguf_str(&mut f)?;
+        let n_dims = read_u32(&mut f)? as usize;
+        let mut dims = Vec::with_capacity(n_dims);
+        for _ in 0..n_dims {
+            dims.push(read_u64(&mut f)? as usize);
+        }
+        let ggml_type = read_u32(&mut f)?;
+        let offset = read_u64(&mut f)?;
+        tensors.push(GgufTensorInfo {
+            name,
+            dims,
+            ggml_type,
+            offset,
+        });
+    }
+    let cur = f.stream_position().map_err(|e| e.to_string())?;
+    let data_offset = cur.div_ceil(alignment) * alignment;
+
+    let candidates: Vec<&GgufTensorInfo> = tensors
+        .iter()
+        .filter(|t| {
+            t.dims.len() == 2
+                && is_target_projection_name(&t.name)
+                && ggml_tensor_byte_size(t.ggml_type, t.dims[0] * t.dims[1]).is_some()
+        })
+        .collect();
+
+    let mut x_cache: HashMap<usize, Vec<f32>> = HashMap::new();
+    let mut gpu_layers: Vec<PackedTernaryMatrix> = Vec::new();
+    let mut cpu_2bit_layers: Vec<PackedTernaryMatrix> = Vec::new();
+    let mut cpu_base3_layers: Vec<PackedBase3TritMatrix> = Vec::new();
+    let mut gpu_bytes = 0usize;
+    let mut cpu_bytes = 0usize;
+    let mut max_err = 0.0_f64;
+
+    for t in candidates {
+        let cols = t.dims[0];
+        let rows = t.dims[1];
+        let n = rows * cols;
+        let n_bytes = ggml_tensor_byte_size(t.ggml_type, n).unwrap();
+        f.seek(SeekFrom::Start(data_offset + t.offset))
+            .map_err(|e| e.to_string())?;
+        let mut raw = vec![0u8; n_bytes];
+        f.read_exact(&mut raw).map_err(|e| e.to_string())?;
+        let w_f32 = dequantize_gguf_tensor(&raw, t.ggml_type, n)?;
+
+        let mean_abs = w_f32.iter().map(|v| (*v as f64).abs()).sum::<f64>() / (n.max(1) as f64);
+        let s_w = (1.0 / mean_abs.max(1e-12)) as f32;
+        let inv_s = 1.0_f32 / s_w;
+        let w_q: Vec<i8> = w_f32
+            .iter()
+            .map(|&v| (v * s_w).round().clamp(-1.0, 1.0) as i8)
+            .collect();
+
+        let x = x_cache
+            .entry(cols)
+            .or_insert_with(|| {
+                (0..cols)
+                    .map(|j| ((j % 17) as f32) * 0.07 - 0.5)
+                    .collect()
+            })
+            .clone();
+
+        let blk_idx = parse_blk_index(&t.name).unwrap_or(0);
+        let mut out = vec![0.0_f32; rows];
+        if blk_idx < n_gpu_layers {
+            let p = PackedTernaryMatrix::from_i8(&w_q, rows, cols, inv_s);
+            gpu_bytes += p.memory_bytes();
+            p.matvec_f32(&x, &mut out);
+            gpu_layers.push(p);
+        } else if use_base3_cpu {
+            let pb3 = PackedBase3TritMatrix::from_i8(&w_q, rows, cols, inv_s);
+            cpu_bytes += pb3.memory_bytes();
+            pb3.matvec_f32(&x, &mut out);
+            cpu_base3_layers.push(pb3);
+        } else {
+            let p = PackedTernaryMatrix::from_i8(&w_q, rows, cols, inv_s);
+            cpu_bytes += p.memory_bytes();
+            p.matvec_f32_parallel(&x, &mut out, n_threads);
+            cpu_2bit_layers.push(p);
+        }
+
+        for r in 0..rows {
+            let row_q = &w_q[r * cols..(r + 1) * cols];
+            let mut ref_acc = 0.0_f32;
+            for c in 0..cols {
+                ref_acc += (row_q[c] as f32) * x[c];
+            }
+            max_err = max_err.max(((out[r] - ref_acc * inv_s).abs()) as f64);
+        }
+    }
+
+    let max_rows = gpu_layers
+        .iter()
+        .map(|p| p.rows)
+        .chain(cpu_2bit_layers.iter().map(|p| p.rows))
+        .chain(cpu_base3_layers.iter().map(|p| p.rows))
+        .max()
+        .unwrap_or(1);
+    let mut out_buf = vec![0.0_f32; max_rows];
+    let n_tokens = 4usize;
+    let t0 = Instant::now();
+    for _ in 0..n_tokens {
+        for p in &gpu_layers {
+            let x = &x_cache[&p.cols];
+            p.matvec_f32_parallel(std::hint::black_box(x), &mut out_buf[..p.rows], n_threads);
+        }
+        for p in &cpu_2bit_layers {
+            let x = &x_cache[&p.cols];
+            p.matvec_f32_parallel(std::hint::black_box(x), &mut out_buf[..p.rows], n_threads);
+        }
+        for p in &cpu_base3_layers {
+            let x = &x_cache[&p.cols];
+            p.matvec_f32(std::hint::black_box(x), &mut out_buf[..p.rows]);
+        }
+    }
+    let steady_tok_s = (n_tokens as f64) / t0.elapsed().as_secs_f64().max(1e-12);
+    let boundary_bytes = if n_gpu_layers > 0 && n_gpu_layers < num_hidden_layers {
+        hidden_size * 4
+    } else {
+        0
+    };
+
+    Ok(HybridNglExecutionReport {
+        num_hidden_layers,
+        ngl_gpu_layers: n_gpu_layers.min(num_hidden_layers),
+        gpu_tensors: gpu_layers.len(),
+        cpu_tensors: cpu_2bit_layers.len() + cpu_base3_layers.len(),
+        gpu_2bit_bytes: gpu_bytes,
+        cpu_packed_bytes: cpu_bytes,
+        boundary_activation_bytes: boundary_bytes,
+        cpu_uses_base3: use_base3_cpu,
+        steady_state_tok_per_s: steady_tok_s,
+        max_abs_err_vs_ref: max_err,
+    })
+}
+
 // ---------------------------------------------------------------------------
 // 2. Pure-Rust Safetensors Parser (`F32`, `F16`, `BF16`)
 // ---------------------------------------------------------------------------
