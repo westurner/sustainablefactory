@@ -1194,53 +1194,78 @@ pub fn host_safetensors_dir(
     let num_hidden_layers =
         extract_json_usize_after_colon(&cfg_str, "\"num_hidden_layers\"").unwrap_or(0);
 
-    let st_path = model_dir.join("model.safetensors");
-    let mut f =
-        File::open(&st_path).map_err(|e| format!("Failed to open {}: {e}", st_path.display()))?;
-    let hlen = read_u64(&mut f)? as usize;
-    let mut hbuf = vec![0u8; hlen];
-    f.read_exact(&mut hbuf).map_err(|e| e.to_string())?;
-    let header_json = String::from_utf8(hbuf).map_err(|e| e.to_string())?;
-    let data_offset = 8 + hlen as u64;
-
-    let entries = parse_safetensors_entries(&header_json);
-    let candidates: Vec<&SafetensorsEntry> = entries
-        .iter()
-        .filter(|e| e.shape.len() == 2 && is_target_projection_name(&e.name))
-        .collect();
-    let total_proj = candidates.len();
-    let limit = max_layers.unwrap_or(total_proj).min(total_proj);
+    let single_path = model_dir.join("model.safetensors");
+    let mut shard_paths = Vec::new();
+    if single_path.exists() {
+        shard_paths.push(single_path);
+    } else {
+        for entry in std::fs::read_dir(model_dir)
+            .map_err(|e| format!("Failed to read {}: {e}", model_dir.display()))?
+        {
+            let p = entry.map_err(|e| e.to_string())?.path();
+            if p.extension().and_then(|s| s.to_str()) == Some("safetensors") {
+                shard_paths.push(p);
+            }
+        }
+        shard_paths.sort();
+    }
+    if shard_paths.is_empty() {
+        return Err(format!("No .safetensors files found in {}", model_dir.display()));
+    }
 
     let mut x_cache = HashMap::new();
-    let mut layers = Vec::with_capacity(limit);
-    let mut packed_layers = Vec::with_capacity(limit);
+    let mut layers = Vec::new();
+    let mut packed_layers = Vec::new();
+    let mut total_proj = 0usize;
 
-    for e in candidates.into_iter().take(limit) {
-        let rows = e.shape[0];
-        let cols = e.shape[1];
-        let n_elems = rows * cols;
-        let n_bytes = e.end - e.start;
-        f.seek(SeekFrom::Start(data_offset + e.start as u64))
-            .map_err(|err| err.to_string())?;
-        let mut raw = vec![0u8; n_bytes];
-        f.read_exact(&mut raw).map_err(|err| err.to_string())?;
-        let w_f32 = match e.dtype.as_str() {
-            "F32" => dequantize_gguf_tensor(&raw, 0, n_elems)?,
-            "F16" => dequantize_gguf_tensor(&raw, 1, n_elems)?,
-            "BF16" => dequantize_gguf_tensor(&raw, 30, n_elems)?,
-            other => return Err(format!("Unsupported safetensors dtype: {other}")),
-        };
-        let (summary, packed) = quantize_and_bench_layer(
-            e.name.clone(),
-            &w_f32,
-            rows,
-            cols,
-            n_bytes,
-            n_threads,
-            &mut x_cache,
-        );
-        layers.push(summary);
-        packed_layers.push(packed);
+    for st_path in shard_paths {
+        let mut f =
+            File::open(&st_path).map_err(|e| format!("Failed to open {}: {e}", st_path.display()))?;
+        let hlen = read_u64(&mut f)? as usize;
+        let mut hbuf = vec![0u8; hlen];
+        f.read_exact(&mut hbuf).map_err(|e| e.to_string())?;
+        let header_json = String::from_utf8(hbuf).map_err(|e| e.to_string())?;
+        let data_offset = 8 + hlen as u64;
+
+        let entries = parse_safetensors_entries(&header_json);
+        let candidates: Vec<&SafetensorsEntry> = entries
+            .iter()
+            .filter(|e| e.shape.len() == 2 && is_target_projection_name(&e.name))
+            .collect();
+        total_proj += candidates.len();
+
+        for e in candidates {
+            if let Some(lim) = max_layers
+                && layers.len() >= lim
+            {
+                continue;
+            }
+            let rows = e.shape[0];
+            let cols = e.shape[1];
+            let n_elems = rows * cols;
+            let n_bytes = e.end - e.start;
+            f.seek(SeekFrom::Start(data_offset + e.start as u64))
+                .map_err(|err| err.to_string())?;
+            let mut raw = vec![0u8; n_bytes];
+            f.read_exact(&mut raw).map_err(|err| err.to_string())?;
+            let w_f32 = match e.dtype.as_str() {
+                "F32" => dequantize_gguf_tensor(&raw, 0, n_elems)?,
+                "F16" => dequantize_gguf_tensor(&raw, 1, n_elems)?,
+                "BF16" => dequantize_gguf_tensor(&raw, 30, n_elems)?,
+                other => return Err(format!("Unsupported safetensors dtype: {other}")),
+            };
+            let (summary, packed) = quantize_and_bench_layer(
+                e.name.clone(),
+                &w_f32,
+                rows,
+                cols,
+                n_bytes,
+                n_threads,
+                &mut x_cache,
+            );
+            layers.push(summary);
+            packed_layers.push(packed);
+        }
     }
 
     let steady_tok_s =

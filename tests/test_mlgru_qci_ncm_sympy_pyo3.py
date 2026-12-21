@@ -8,6 +8,7 @@ Semantic GraphRAG + Tautological-Bundle KGC (`Nature Computational Science`, 202
 from __future__ import annotations
 
 import math
+import os
 import pytest
 import signals_numerical_adapter as sna
 
@@ -311,3 +312,30 @@ def test_mlgru_ngl_24b_to_32b_fits_rtx4060_8gb_plus_ram(
     assert p_b3["ngl_gpu_layers"] == layers
     assert p_2b["works_on_host"]
     assert p_2b["ngl_gpu_layers"] >= layers - 1
+
+
+@pytest.mark.skipif(
+    os.environ.get("CI", "").lower() in ("1", "true")
+    or os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+    or not os.path.exists(".tmp/large_models_bench_report.json"),
+    reason="Large 24B-32B model benchmarks (~63 GB sequential / ~128 GB cached) are excluded from CI unless run locally via tools/bench_large_models_24b_32b.py",
+)
+def test_mlgru_large_24b_to_32b_downloaded_benchmarks() -> None:
+    import json
+    from pathlib import Path
+
+    rep_path = Path(".tmp/large_models_bench_report.json")
+    data = json.loads(rep_path.read_text(encoding="utf-8"))
+    names = {d["name"] for d in data}
+    assert {
+        "Mistral-Small-3.2-24B-Q4_0",
+        "Qwen3.8-27B-Q4_0",
+        "Gemma-4-31B-Q4_0",
+        "Qwen3-32B-Q4_0",
+        "Gemma-4-31B-safetensors",
+    }.issubset(names)
+    for d in data:
+        assert d["compression_vs_bf16"] >= 7.9
+        assert d["steady_state_tok_per_s"] > 0.0
+        if "residual_2stage_cos_sim" in d:
+            assert d["residual_2stage_cos_sim"] > 0.96

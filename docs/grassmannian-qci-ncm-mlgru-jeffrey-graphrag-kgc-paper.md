@@ -307,6 +307,20 @@ Evaluating the exact HuggingFace `config.json` dimensions of four frontier `24B`
 | **`Gemma-4-31B`** (`gemma4`, `BF16` safetensors / `GGUF`) | $60$ / $5376$ / $21504$ | **`60/60`** ($5{,}892\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **`60/60`** ($7{,}215\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **Yes** (`100%` blocks in `1.6b`; `Q8` embed in RAM) |
 | **`Qwen3-32B`** (`qwen3`) | $64$ / $5120$ / $25600$ | **`64/64`** ($6{,}680\text{ MiB}$ VRAM, $742\text{ MiB}$ RAM) | **`63/64`** ($8{,}081\text{ MiB}$ VRAM, $861\text{ MiB}$ RAM) | **Yes** (`100%` in `1.6b`; `63/64` `-ngl` in `2.0b`) |
 
+#### Live Measured `24B`–`32B` Benchmarks (`tools/bench_large_models_24b_32b.py`, `16`-Thread CPU)
+
+Downloading and benchmarking all 5 variants sequentially (`28` sampled layers / `14` PTQ audit layers, `n_threads=16` on `Intel Core i9-13900H`) yields:
+
+| Downloaded Variant | Orig Size | `2`-Bit / `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | `8.00x` / **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
+| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | `8.00x` / **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
+| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | `8.00x` / **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
+| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | `8.00x` / — | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
+| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | `8.00x` / **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
+
+*(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via `@pytest.mark.skipif(CI or GITHUB_ACTIONS or ...)` in [`tests/test_mlgru_qci_ncm_sympy_pyo3.py`](../tests/test_mlgru_qci_ncm_sympy_pyo3.py) and requires **`63 GB`** of free disk when run sequentially with automatic cleanup, or **`128 GB`** if `--keep` is passed.)*
+
 ---
 
 ## 10. Reproducible Validation Commands
@@ -352,8 +366,14 @@ cd src/signals/numerical_adapter && \
 ### 10.3 Python + SymPy + 45-Digit `mpmath` + Parametrized `pytest` Suite
 
 ```bash
-# Run the 16-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite
+# Run the CI-safe 26-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite
+# (Large 24B-32B downloads are automatically skipped when CI=true / GITHUB_ACTIONS=true)
 pytest -v tests/test_mlgru_qci_ncm_sympy_pyo3.py
+
+# Optional: Download & benchmark all 5 large 24B-32B models sequentially
+# (Mistral-Small-3.2-24B, Qwen3.8-27B, Gemma-4-31B GGUF + safetensors, Qwen3-32B)
+# Requires ~63 GB free disk (sequential cleanup) or ~128 GB free disk with --keep
+python3 tools/bench_large_models_24b_32b.py
 ```
 
 ### 10.4 `CausalBench`, `BEELINE`, `STREAMLINE`, & `BEELINE-KGC` (`DREAM4`) Suite
