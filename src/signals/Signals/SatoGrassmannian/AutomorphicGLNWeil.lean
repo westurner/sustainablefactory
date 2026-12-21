@@ -248,4 +248,55 @@ theorem gln_quadruple_li_summand_eq (ρ : ℂ) (n : ℕ) :
   push_cast
   ring
 
+/-! ### Cycle 28: Critical-Line Quartet Collapse & Off-Line Quartet Dichotomy -/
+
+/-- On the critical line `Re(ρ) = 1/2` (`ρ ≠ 0`), functional-equation reflection equals
+complex conjugation: `1 - ρ = conj ρ`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-one-sub-eq-conj-of-re-eq-half" (title := "satograssmannian-automorphicglnweil: gln_one_sub_eq_conj_of_re_eq_half")]
+theorem gln_one_sub_eq_conj_of_re_eq_half {ρ : ℂ} (hre : ρ.re = 1 / 2) :
+    (1 : ℂ) - ρ = starRingEnd ℂ ρ := by
+  apply Complex.ext
+  · simp [hre]; norm_num
+  · simp
+
+/-- **Critical-Line Quartet Collapse (`RH-OPEN-2`):**
+When `Re(ρ) = 1/2`, the functional-equation quartet `{ρ, conj ρ, 1 - ρ, 1 - conj ρ}`
+collapses to `4 Re(1 - w(ρ)ⁿ)` identically. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quadruple-li-summand-eq-four-re" (title := "satograssmannian-automorphicglnweil: gln_quadruple_li_summand_eq_four_re_of_re_eq_half")]
+theorem gln_quadruple_li_summand_eq_four_re_of_re_eq_half {ρ : ℂ}
+    (hre : ρ.re = 1 / 2) (n : ℕ) :
+    (((1 : ℂ) - (glnCayleyTransform ρ) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform (starRingEnd ℂ ρ)) ^ n)) +
+    (((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - ρ)) ^ n) +
+      ((1 : ℂ) - (glnCayleyTransform ((1 : ℂ) - starRingEnd ℂ ρ)) ^ n)) =
+    ((4 * ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re : ℝ) : ℂ) := by
+  rw [gln_quadruple_li_summand_eq, gln_one_sub_eq_conj_of_re_eq_half hre]
+  have hconj : glnCayleyTransform (starRingEnd ℂ ρ) = starRingEnd ℂ (glnCayleyTransform ρ) := by
+    unfold glnCayleyTransform
+    simp
+  rw [hconj, ← map_pow]
+  have h1 : (1 : ℂ) - (starRingEnd ℂ) (glnCayleyTransform ρ ^ n) =
+      starRingEnd ℂ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n) := by simp
+  rw [h1]
+  have hre_eq : (starRingEnd ℂ ((1 : ℂ) - (glnCayleyTransform ρ) ^ n)).re =
+      ((1 : ℂ) - (glnCayleyTransform ρ) ^ n).re := rfl
+  rw [hre_eq]
+  push_cast
+  ring
+
+/-- **Off-Line Quartet Cayley Growth Dichotomy (`RH-OPEN-2`):**
+For any `ρ` with `ρ ≠ 0`, `ρ ≠ 1`, and `Re(ρ) ≠ 1/2`, at least one of `ρ` or `1 - ρ`
+satisfies `‖w(·)‖ > 1`. -/
+@[blueprint "the:satograssmannian-automorphicglnweil-gln-quartet-has-member-gt-one" (title := "satograssmannian-automorphicglnweil: gln_quartet_has_member_gt_one_of_re_ne_half")]
+theorem gln_quartet_has_member_gt_one_of_re_ne_half {ρ : ℂ}
+    (hne0 : ρ ≠ 0) (hne1 : ρ ≠ 1) (hre : ρ.re ≠ 1 / 2) :
+    1 < ‖glnCayleyTransform ρ‖ ∨ 1 < ‖glnCayleyTransform ((1 : ℂ) - ρ)‖ := by
+  rcases lt_or_gt_of_ne hre with hlt | hgt
+  · left
+    exact gln_offline_cayley_norm_gt_one hne0 hlt
+  · right
+    have h1_ne0 : (1 : ℂ) - ρ ≠ 0 := sub_ne_zero.mpr (Ne.symm hne1)
+    have h1_lt : ((1 : ℂ) - ρ).re < 1 / 2 := by simp; linarith
+    exact gln_offline_cayley_norm_gt_one h1_ne0 h1_lt
+
 end Signals.SatoGrassmannian.AutomorphicGLNWeil
