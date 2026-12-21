@@ -360,3 +360,80 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **85** | `AutomorphicGLNWeil.lean` | General-`n` conjugate real-part invariance & critical-line quartet `[0, 8]` bounds: `gln_li_summand_conj_re_eq`, `gln_quadruple_li_summand_bounds_of_critical_line` |
 | **86** | Plan, paper & full build | Sync `docs/riemann-spectral-bridges-plan.md` & `docs/grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md` with Cycles 66–85; verify full `make signals_build` (`0` errors, `0` warnings), `git diff --check`, and Markdown math/table audits |
 
+---
+
+## 9. Detailed Closure Plan for the Three Remaining Open Tracks (`RH-OPEN-2`, Global $\lambda \to \infty$ `SpectralRealization`, and Global $X \to \infty$ Adelic Trace-Norm Convergence)
+
+With Cycles 1–86 complete (`7,977/7,977` Lake jobs, zero `sorry`, zero warnings) and `RH-OPEN-1` (`LidskiiFredholmDetCertificate` on Hardy $H_+$) unconditionally discharged, the constructive frontier in `Signals.Pending.RHConstructiveSpectralBoundaries` consists of three distinct infinite-dimensional / automorphic tracks. This section breaks each track into: (i) its exact Lean target gate, (ii) unconditionally provable intermediate theorems that can be formalized immediately in `Signals`, and (iii) the exact pure-mathematics bottleneck that must remain unaxiomatized until proved.
+
+### 9.1 Track A: Unconditional $\mathrm{GL}_N$ GRH / Lagarias Li Positivity (`RH-OPEN-2`)
+
+- **Target Pending Gate:** `RHConstructiveSpectralBoundaries.automorphicGLNWeilPositivity` in `src/signals/Signals/Pending.lean`, extending `src/signals/Signals/SatoGrassmannian/AutomorphicGLNWeil.lean`.
+- **Current Verified Baseline:** `AutomorphicGLNWitness`, Cayley transform `glnCayleyTransform`, open/closed-disk right- and left-half-plane dichotomies, conjugation equivariance, general-$n$ quartet collapse (`gln_quadruple_li_summand_eq_two_mul_pair`), critical-line `[0, 2]`/`[0, 8]` bounds, unconditional strip positivity for $n = 1$ (`gln_li_sum_one_pos_of_strip`, `gln_quadruple_li_summand_one_pos_of_strip`), subset/weight monotonicity, strict shell growth, and exponential off-line quartet divergence (`gln_quartet_offline_tendsto_atTop`).
+
+| Stage | Objective | Concrete Lean 4 / Rust Deliverables | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **A1** | Completed automorphic $L$-function & functional-equation data | Define `AutomorphicLData (N : ℕ)` carrying conductor $N(\pi) \ge 1$, root number $\|\varepsilon(\pi)\| = 1$, archimedean Langlands parameters $\mu_1, \dots, \mu_N \in \mathbb{C}$, contragredient pairing $\rho \leftrightarrow 1 - \bar{\rho}$ (separating self-dual quartets from non-self-dual pairs), and $n = 2$ quartet symmetry/bounds on the strip in `AutomorphicGLNWeil.lean` | **Immediately Formalizable (Unconditional)** |
+| **A2** | Infinite-sum Lagarias generalized Li coefficients & Weil explicit formula | Lift finite `glnLiSum` to conditionally/absolutely convergent infinite zero sums $\lambda_n(\pi) = \sum_\rho^* \bigl[1 - (1 - 1/\rho)^n\bigr]$ under $\sum_\rho \|\rho\|^{-2} < \infty$ (via symmetric pairing $\rho + (1-\rho)$); formalize the Lagarias (2007) split $\lambda_n(\pi) = \lambda_n^{\mathrm{arch}}(\pi) + \lambda_n^{\mathrm{fin}}(\pi)$ connecting archimedean digamma terms and prime-power Satake traces | **Unconditional Analytic Infrastructure** |
+| **A3** | Full Bombieri–Lagarias equivalence $\bigl(\forall n \ge 1, \operatorname{Re}\lambda_n(\pi) \ge 0\bigr) \iff \mathrm{GRH}(\pi)$ | Extend `gln_quartet_offline_tendsto_atTop` from a single off-line quartet to the infinite-sum generating function $\sum_{n=1}^\infty \lambda_n(\pi) z^n$, proving that any off-line zero $\operatorname{Re}(\rho_0) \neq \tfrac{1}{2}$ forces $\liminf_{n \to \infty} \operatorname{Re}(\lambda_n(\pi)) = -\infty$ (and conversely GRH implies $\operatorname{Re}(\lambda_n(\pi)) \ge 0$ for all $n \ge 1$) | **Unconditional Equivalence Theorem** |
+| **A4** | Unconditional low-order & asymptotic Li controls | Formalize the Bombieri–Lagarias asymptotic $\lambda_n(\pi) = \tfrac{N}{2} n \log n + c_1(\pi) n + O(\sqrt{n}\log n)$ (conditional on GRH for the $O(\sqrt{n}\log n)$ error, unconditional for $n = 1, 2$ positivity on the strip) plus Rust/PyO3 high-precision audits for $\mathrm{GL}_1$ Dirichlet characters, $\mathrm{GL}_2$ Ramanujan $\Delta$, and $\mathrm{GL}_3$ symmetric-square $L$-functions | **Unconditional Finite-$n$ / Numerical Audit** |
+| **A5** | Unconditional Weil–Lagarias positivity for all cuspidal unitary $\pi$ on $\mathrm{GL}_N(\mathbb{A}_{\mathbb{Q}})$ | Prove $W_\pi(f * \tilde{f}) \ge 0$ for all Schwartz–Bruhat test functions $f$ (or $\operatorname{Re}(\lambda_n(\pi)) \ge 0$ for all $n \ge 1$) without assuming GRH | **Open Pure-Mathematics Frontier (Pending)** |
+
+- **Exact Promotion Gate for `RH-OPEN-2`:** Stage **A5** is strictly stronger than classical RH for $\zeta(s)$ and is not required for the $\zeta(s)$ spectral argument. Do not promote `automorphicGLNWeilPositivity` out of `Signals.Pending` without an unconditional proof of Stage **A5** (e.g., via an automorphic trace-formula positivity theorem for all cuspidal unitary $\pi$).
+
+---
+
+### 9.2 Track B: Global $\lambda \to \infty$ `SpectralRealization` (`RH-OPEN-3a` / `SelfAdjointSpectralOperatorCertificate`)
+
+- **Target Pending Gate:** `SelfAdjointSpectralOperatorCertificate` in `src/signals/Signals/Pending.lean` and `RemainingGaps.SpectralRealization` in `src/signals/Signals/SatoGrassmannian/RemainingGaps.lean`, extending `src/signals/Signals/SatoGrassmannian/ConnesProlateOperator.lean`.
+- **Current Verified Baseline:** Complete even (`prolateInfOp`), odd (`prolateOddInfOp`), and full parity-decomposed (`prolateFullOp`) Kato–Rellich self-adjoint closures on $\ell^2(\mathbb{N})$ and `ProlateFullL2` for every $c \in \mathbb{R}$, exact $c = 0$ spectrum `{n(n+1)}`, finite-section spectral reality, positivity, sharp odd floor `2 ≤ lam.re`, unconditional $\mu \neq 0$ resolvent bijectivity, eigenvector orthogonality, operator-core graph-norm convergence, finite-to-infinite boundary-leakage residuals, and `P_inf`-free Weyl-sequence criteria (`weyl_allRealZeros_of_prolateFull_weyl_sequence`).
+
+| Stage | Objective | Concrete Lean 4 / Rust Deliverables | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **B1** | Finite-section spectral completeness & Gershgorin / Rayleigh upper bounds | Prove orthonormal eigenbasis existence for `prolateEvenOp N c` and `prolateOddOp N c` on `EuclideanSpace ℂ (Fin N)`, explicit Gershgorin / Rayleigh spectral-norm upper bounds in terms of $(N, c^2)$, and min-max variational interlacing $\lambda_k^{(N+1)}(c) \le \lambda_k^{(N)}(c)$ | **Immediately Formalizable (Unconditional)** |
+| **B2** | Strong resolvent convergence $P_c^{(N)} \to P_c$ as $N \to \infty$ (fixed $c = 2\pi\lambda^2$) | Combine `prolateFullOp_embed_boundary_leakage_norm_sq` and `prolateFullOp_resolvent_norm_le` to prove $\|(P_c \pm i\mu)^{-1} \iota_N v - \iota_N (P_c^{(N)} \pm i\mu)^{-1} v\| \to 0$ on `ProlateFullL2`, certifying absence of finite-truncation spectral pollution at every fixed scale $\lambda$ | **Unconditional Functional-Analysis Theorem** |
+| **B3** | Continuous $L^2(\mathbb{R})$ prolate operator & Fourier commutation | Formalize the unitary Legendre-to-$L^2([-1,1])$ isomorphism linking `prolateFullOp c` to the continuous differential operator $\mathbf{W}_\lambda = -\partial_x((\lambda^2 - x^2)\partial_x) + (2\pi\lambda x)^2$ and the Slepian–Pollak–Landau commutation $[\mathbf{W}_\lambda, \mathcal{F}_{e_{\mathbb{R}}}] = 0$ (Connes–Consani–Moscovici, 2022–2025) | **Unconditional Semilocal Spectral Bridge** |
+| **B4** | Semilocal $S$-place Weil quadratic form & scale-$\lambda$ Weyl residuals | Model the finite-place semilocal space $L^2(\mathbb{A}_S/\mathbb{Q}^\times)$ for $S = \{\infty, p_1, \dots, p_k\}$, connect the restricted prolate/Sonin subspace to the semilocal Weil form $Q_{W,\lambda,S}$, and bound the Weyl residual $\|(P_{\lambda,S} - z)\psi_{\lambda,S}\| / \|\psi_{\lambda,S}\|$ for each candidate zero $z$ of $\Xi(z) = \xi(\tfrac{1}{2}+iz)$ using `weyl_im_eq_zero_of_prolateFull_relative_residual` | **Constructive Approximation & Error Budget** |
+| **B5** | Global $\lambda \to \infty, S \nearrow \mathcal{P} \cup \{\infty\}$ vanishing-residual Weyl sequence for every zero of $\Xi(z)$ | Construct an explicit sequence $(\lambda_m, S_m, \psi_m)$ (or limiting self-adjoint operator $P_\infty$) such that for *every* $z \in \mathbb{C}$ with $\Xi(z) = 0$, $\|(P_{\lambda_m,S_m} - z)\psi_m\| / \|\psi_m\| \to 0$ with no off-line leakage or missing zeros | **Open Pure-Mathematics Frontier (Pending)** |
+
+- **Exact Promotion Gate for `SelfAdjointSpectralOperatorCertificate`:** By `weyl_allRealZeros_of_prolateFull_weyl_sequence` and `RemainingGaps.allRealZeros_of_spectral_realization`, Stage **B5** is the **minimal open core** of the RH spectral argument (it immediately implies `AllRealZeros Ξ` without needing `RH-OPEN-2`). Until Stage **B5** is proved unconditionally, `SelfAdjointSpectralOperatorCertificate` remains in `Signals.Pending`.
+
+---
+
+### 9.3 Track C: Global $X \to \infty$ Adelic Trace-Norm Convergence (`RH-OPEN-3b` / `AdelicSatoTraceLimitCertificate`)
+
+- **Target Pending Gate:** `AdelicSatoTraceLimitCertificate` in `src/signals/Signals/Pending.lean`, extending `src/signals/Signals/SatoGrassmannian/AdelicRenormalization.lean`, `CarlemanWeierstrass.lean`, and `TraceIdealInstance.lean`.
+- **Current Verified Baseline:** Exact `det₁`/`det₂`/`det₃` Weierstrass–Carleman hierarchy, finite-cutoff counterterm factorization (`finset_euler_prod_eq_det3_mul_counterterm`), disjoint-union and nested-cutoff shell factorizations, nonvanishing and strict modulus positivity on $\operatorname{Re}(s) > 0$, conjugation equivariance, real-axis reality, telescoping log-modulus shifts, and quantitative shell counterterm defect bounds including the critical-line harmonic bound `abs_log_norm_finset_det3_sdiff_sub_det2_critical_line_le` ($\tfrac{1}{2}\sum_{p \in S_2 \setminus S_1} p^{-1}$).
+
+| Stage | Objective | Concrete Lean 4 / Rust Deliverables | Epistemic Status |
+| :--- | :--- | :--- | :--- |
+| **C1** | Local Taylor bounds on $E_2(z) - 1$ and $E_3(z) - 1$ & real-axis sign laws | Prove quantitative bounds $\|E_2(z) - 1\| \le C_2(r) \|z\|^2$ and $\|E_3(z) - 1\| \le C_3(r) \|z\|^3$ for $\|z\| \le r < 1$, plus real-axis positivity of `finset_det1`/`finset_det2`/`finset_det3` for real $s > 0$ in `AdelicRenormalization.lean` | **Immediately Formalizable (Unconditional)** |
+| **C2** | Unconditional infinite-product convergence of $\det_3(I - K(s))$ on $\operatorname{Re}(s) > \tfrac{1}{3}$ | Combine Stage **C1** with $\sum_p p^{-3\sigma} < \infty$ for $\sigma > \tfrac{1}{3}$ to prove that `finset_det3 S s` is Cauchy and converges unconditionally (locally uniformly) to a holomorphic, nonvanishing function on $\operatorname{Re}(s) > \tfrac{1}{3}$, covering the entire critical line $\operatorname{Re}(s) = \tfrac{1}{2}$ | **Unconditional Analytic Theorem** |
+| **C3** | Schatten $\mathcal{I}_3$ / $\mathcal{I}_2$ / $\mathcal{I}_1$ prime-diagonal operator lift on Hardy / $\ell^2(\mathcal{P})$ | Define $K_X(s) = \operatorname{diag}(p^{-s})_{p \le X}$ as bounded operators on $\ell^2(\mathcal{P})$ / $H_+$; prove $K_X(s) \to K(s)$ in $\mathcal{I}_1$ ($\sigma > 1$), $\mathcal{I}_2$ ($\sigma > \tfrac{1}{2}$), and $\mathcal{I}_3$ ($\sigma > \tfrac{1}{3}$), bridging to `TraceIdealInstance.instTraceIdealNormHardyPlus` and Simon's regularized determinant continuity | **Unconditional Operator-Ideal Bridge** |
+| **C4** | Counterterm separation, Mertens $\tfrac{1}{2}\log\log X$ extraction & archimedean completion | Isolate the exact $\mathcal{I}_3$-to-Euler counterterm $\exp\bigl(-\sum_{p \le X}(p^{-s} + \tfrac{1}{2}p^{-2s})\bigr)$ via `log_norm_finset_euler_eq_det3_sub_counterterm`, pair with the archimedean factor $\pi^{-s/2}\Gamma(s/2)$, and verify the Mertens harmonic divergence $\tfrac{1}{2}\sum_{p \le X} p^{-1} \sim \tfrac{1}{2}\log\log X$ against the Rust multi-cutoff audit | **Unconditional Counterterm Accounting** |
+| **C5** | Non-circular global $X \to \infty$ adelic trace-norm limit recovering $\xi(s)$ across $0 < \operatorname{Re}(s) < 1$ | Construct a single renormalized adelic/Sato Grassmannian trace-class (or $\mathcal{I}_3$-regularized) operator family whose $X \to \infty$ determinant limit recovers $\xi(s)$ on the critical strip without circularly assuming the analytic continuation or critical-line convergence of $\sum_p p^{-s}$ | **Open Pure-Mathematics Frontier (Pending)** |
+
+- **Exact Promotion Gate for `AdelicSatoTraceLimitCertificate`:** Stages **C1–C4** are unconditionally provable and rigorously separate the convergent $\mathcal{I}_3$ product on $\operatorname{Re}(s) > \tfrac{1}{3}$ from the divergent counterterm. Promoting `AdelicSatoTraceLimitCertificate` out of `Signals.Pending` requires Stage **C5** (a non-circular global adelic trace-norm cancellation of the counterterm recovering $\xi(s)$).
+
+---
+
+### 9.4 Unified Execution Order & Verification Gates
+
+To maximize verified progress while keeping every Millennium-level boundary strictly unaxiomatized, execute the next implementation waves in the following order:
+
+1. **Wave 1 (Immediate Unconditional Baby Steps — Stages A1, B1, C1):**
+   - `ConnesProlateOperator.lean`: finite-section Gershgorin / Rayleigh upper bounds in terms of $(N, c^2)$ and finite-dimensional orthonormal eigenbasis existence for `prolateEvenOp` and `prolateOddOp`.
+   - `AdelicRenormalization.lean`: local Taylor remainder bounds $\|E_2(z) - 1\| \le C_2 \|z\|^2$ and $\|E_3(z) - 1\| \le C_3 \|z\|^3$ on $\|z\| \le r < 1$, plus real-axis positivity on $s > 0$.
+   - `AutomorphicGLNWeil.lean`: `n = 2` quartet symmetry/bounds on the strip, `n = 1` shell-difference identities, and `AutomorphicLData` functional-equation container.
+2. **Wave 2 (Infinite-Dimensional & Analytic Convergence — Stages A2–A3, B2, C2–C3):**
+   - Strong resolvent convergence $P_c^{(N)} \to P_c$ on `ProlateFullL2` at fixed $c$.
+   - Unconditional Cauchy convergence of `finset_det3` and the Schatten-$\mathcal{I}_3$ prime-diagonal operator $K_X(s)$ on $\operatorname{Re}(s) > \tfrac{1}{3}$.
+   - Infinite-sum Lagarias Li generating-function equivalence $\bigl(\forall n \ge 1, \operatorname{Re}\lambda_n(\pi) \ge 0\bigr) \iff \mathrm{GRH}(\pi)$.
+3. **Wave 3 (Semilocal Adelic & Continuous Prolate Bridges — Stages A4, B3–B4, C4):**
+   - Continuous $L^2([-1,1]) \leftrightarrow \ell^2(\mathbb{N})$ prolate bridge and semilocal $S$-place Weil quadratic form residuals.
+   - Archimedean completion + Mertens counterterm extraction in `AdelicRenormalization.lean` and Rust/PyO3 multi-cutoff verification.
+4. **Verification Gate After Every Wave:**
+   - `make signals_build` (zero `sorry`, zero warnings, zero new axioms).
+   - Scoped Markdown math-pipe and display-math spacing audits (`tools/fix_markdown_table_math_pipes.py`, `tools/fix_markdown_display_math_spacing.py`) + `pytest -q tests/test_markdown_display_math_spacing.py tests/test_markdown_table_math_pipes.py` + `git diff --check`.
+   - Never axiomatize Stages **A5**, **B5**, or **C5**; keep `RHConstructiveSpectralBoundaries` and `AlpogeRHWitness` strictly conditional in `Signals.Pending`.
+
