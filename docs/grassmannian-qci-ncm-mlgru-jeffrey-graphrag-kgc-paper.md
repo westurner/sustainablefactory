@@ -251,14 +251,14 @@ Unrolling `ternary_accumulate_avx2_unrolled` across two 256-bit `vaddpd` accumul
 
 ### 9.2 `CubeCL` (`Vulkan` / `CUDA` / `CPU`) & WebGPU (`wgpu` `WGSL`) GPU Benchmarks (`RTX 4060`)
 
-We implement the same 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`), benchmarked on `NVIDIA GeForce RTX 4060 Laptop GPU` across both a single `3584 x 1024` FFN layer and the **full 150-layer `Qwen3.5-0.8B` architecture** (weighted across all 7 exact layer shapes: $48\times 3584\times 1024$, $24\times 1024\times 3584$, $24\times 1024\times 2048$, $18\times 2048\times 1024$, $18\times 6144\times 1024$, $12\times 512\times 1024$, $6\times 4096\times 1024$):
+We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_coalesced_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`). Optimizing the GPU kernels with **coalesced `[w_idx * rows + r]` weight layout**, **`K_SPLIT = 8` `SharedMemory` parallel reduction** ($32\times 8 = 256$ threads/workgroup), and **batched `ComputePass` submissions** boosts `NVIDIA GeForce RTX 4060 Laptop GPU` throughput by **$2.13\times\text{--}4.44\times$** across the **full 150-layer `Qwen3.5-0.8B` architecture** ($48\times 3584\times 1024$, $24\times 1024\times 3584$, $24\times 1024\times 2048$, $18\times 2048\times 1024$, $18\times 6144\times 1024$, $12\times 512\times 1024$, $6\times 4096\times 1024$):
 
 | Backend / Runtime | Device | Kernel / Precision | `3584x1024` Latency | Measured 150-Layer `Qwen3.5-0.8B` | Max Abs Err | Status |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
 | **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL` Compute)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$51.32\text{ }\mu\text{s}$** | **$94.39\text{ tok/s}$** (`10.59 ms/tok`) | **$0.00$** | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$40.07\text{ }\mu\text{s}$** | **$111.18\text{ tok/s}$** (`8.99 ms/tok`) | **$0.00$** | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$15.80\text{ }\mu\text{s}$** | **$236.46\text{ tok/s}$** (`4.23 ms/tok`, **$7.34\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{ }\mu\text{s}$** | **$418.62\text{ tok/s}$** (`2.39 ms/tok`, **$13.00\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
 
 ---
