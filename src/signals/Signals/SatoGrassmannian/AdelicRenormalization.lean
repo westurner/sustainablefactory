@@ -763,4 +763,54 @@ theorem weierstrassE_conj (z : ℂ) :
     rw [map_mul, map_add, map_one, ← Complex.exp_conj, map_add, map_neg, map_mul, map_pow]
     simp [map_ofNat]
 
+/-! ### Cycle 62: Finite-Cutoff `det₁`/`det₂`/`det₃` Conjugation Equivariance & Modulus Invariance -/
+
+private lemma conj_nat_cpow_neg (p : ℕ) (s : ℂ) :
+    starRingEnd ℂ ((p : ℂ) ^ (-s)) = (p : ℂ) ^ (-(starRingEnd ℂ s)) := by
+  by_cases hp : p = 0
+  · subst hp
+    by_cases hs : s = 0
+    · simp [hs]
+    · simp [hs]
+  · have hpr : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hp)
+    rw [show (p : ℂ) = ((p : ℝ) : ℂ) by norm_cast,
+      Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hpr.ne'),
+      Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hpr.ne'),
+      ← Complex.exp_conj, map_mul, map_neg, ← Complex.ofReal_log hpr.le,
+      Complex.conj_ofReal]
+
+/-- Complex conjugation equivariance of finite-cutoff `det₁(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det1-conj" (title := "satograssmannian-adelicrenormalization: finset_det1_conj")]
+theorem finset_det1_conj (S : Finset ℕ) (s : ℂ) :
+    starRingEnd ℂ (∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))) =
+      ∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-(starRingEnd ℂ s)))) := by
+  rw [map_prod]
+  refine Finset.prod_congr rfl fun p _ => ?_
+  rw [(weierstrassE_conj _).1, map_neg, conj_nat_cpow_neg]
+
+/-- Complex conjugation equivariance of finite-cutoff `det₂(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det2-conj" (title := "satograssmannian-adelicrenormalization: finset_det2_conj")]
+theorem finset_det2_conj (S : Finset ℕ) (s : ℂ) :
+    starRingEnd ℂ (∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-s)))) =
+      ∏ p ∈ S, weierstrassE2 (-((p : ℂ) ^ (-(starRingEnd ℂ s)))) := by
+  rw [map_prod]
+  refine Finset.prod_congr rfl fun p _ => ?_
+  rw [(weierstrassE_conj _).2.1, map_neg, conj_nat_cpow_neg]
+
+/-- Complex conjugation equivariance of finite-cutoff `det₃(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-conj" (title := "satograssmannian-adelicrenormalization: finset_det3_conj")]
+theorem finset_det3_conj (S : Finset ℕ) (s : ℂ) :
+    starRingEnd ℂ (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      ∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-(starRingEnd ℂ s)))) := by
+  rw [map_prod]
+  refine Finset.prod_congr rfl fun p _ => ?_
+  rw [(weierstrassE_conj _).2.2, map_neg, conj_nat_cpow_neg]
+
+/-- Modulus conjugation invariance of finite-cutoff `det₃(S, s)`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-finset-det3-conj" (title := "satograssmannian-adelicrenormalization: norm_finset_det3_conj")]
+theorem norm_finset_det3_conj (S : Finset ℕ) (s : ℂ) :
+    ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-(starRingEnd ℂ s))))‖ =
+      ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ := by
+  rw [← finset_det3_conj, Complex.norm_conj]
+
 end Signals.SatoGrassmannian.AdelicRenormalization
