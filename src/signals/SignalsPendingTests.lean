@@ -8168,4 +8168,41 @@ example {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpa
   ⟨Signals.Pending.PostAlpogeRHPendingBoundary.ofClassicalStage5Witnesses
     dbnUpper stripGaussianWeil b5 adelic connes gln⟩
 
+/-! ## Layer 1 Classical RH Infrastructure (`RH-INF-1`–`RH-INF-6`) Regression Checks -/
+
+example :
+    IsClosed Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros ∧
+    IsDiscrete Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros ∧
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros.Countable ∧
+    (∀ T : ℝ, (Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZerosInBox T).Finite) ∧
+    (∀ T : ℝ,
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountOffReal T =
+        2 * Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T) ∧
+    (∀ t : ℝ, hardyZ t = 0 ↔
+      Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral (t : ℂ) = 0) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ T₀ : ℝ, Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀) :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.rh_layer1_infrastructure_summary
+
+example (ρ s : ℂ) :
+    Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE1 (-(s / ρ)) *
+      Signals.SatoGrassmannian.AdelicRenormalization.weierstrassE1 (-(s / (1 - ρ))) =
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.hadamardPairFactor ρ s :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.weierstrassE1_prod_pair_eq_hadamardPairFactor ρ s
+
+example {a b : ℝ} (hab : a ≤ b) (hsign : hardyZ a * hardyZ b < 0) :
+    ∃ t ∈ Set.Icc a b,
+      Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero
+        (1 / 2 + (t : ℂ) * Complex.I) :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.exists_critical_line_zeta_zero_of_hardyZ_mul_neg
+    hab hsign
+
+example {s : ℂ} (hs : 1 ≤ s.re) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s ≠ 0 :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXi_ne_zero_of_re_ge_one hs
+
+example {s : ℂ} (hs : s.re ≤ 0) :
+    Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s ≠ 0 :=
+  Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXi_ne_zero_of_re_le_zero hs
+
 end SignalsPendingTests
