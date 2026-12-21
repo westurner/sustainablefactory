@@ -3997,6 +3997,332 @@ theorem prolateOddInfOp_embed_tail_norm (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
       · simp [heq]
   rw [tsum_congr hterm, tsum_ite_eq]
 
+/-! ### Cycle 56: Odd-Parity & Full-Parity Finite-to-Infinite Boundary Leakage Suite -/
+
+/-- Coordinate action of the finite-section odd-parity Connes prolate operator
+`P_c^{odd,(N)}` on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddfincoord" (title := "satograssmannian-connesprolateoperator: prolateOddFinCoord")]
+noncomputable def prolateOddFinCoord (c : ℝ) (N : ℕ)
+    (v : EuclideanSpace ℂ (Fin N)) (k : Fin N) : ℂ :=
+  ((prolateOddDiagEntry c (k : ℕ) : ℝ) : ℂ) * v k +
+  (if h : (k : ℕ) + 1 < N then
+    ((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * v ⟨(k : ℕ) + 1, h⟩ else 0) +
+  (if h : 0 < (k : ℕ) then
+    ((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * v ⟨(k : ℕ) - 1, by omega⟩ else 0)
+
+/-- Finite-section odd-parity Connes prolate linear map on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddfinlin" (title := "satograssmannian-connesprolateoperator: prolateOddFinLin")]
+noncomputable def prolateOddFinLin (c : ℝ) (N : ℕ) :
+    (⊤ : Submodule ℂ (EuclideanSpace ℂ (Fin N))) →ₗ[ℂ] EuclideanSpace ℂ (Fin N) where
+  toFun x := WithLp.toLp 2 (prolateOddFinCoord c N x.1)
+  map_add' x y := by
+    ext k
+    change prolateOddFinCoord c N (x.1 + y.1) k =
+      prolateOddFinCoord c N x.1 k + prolateOddFinCoord c N y.1 k
+    unfold prolateOddFinCoord
+    split_ifs <;> simp <;> ring
+  map_smul' a x := by
+    ext k
+    change prolateOddFinCoord c N (a • x.1) k = a * prolateOddFinCoord c N x.1 k
+    unfold prolateOddFinCoord
+    split_ifs <;> simp <;> ring
+
+/-- Symmetry of the finite-section odd-parity Connes prolate operator `P_c^{odd,(N)}`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddfin-symm" (title := "satograssmannian-connesprolateoperator: prolateOddFin_symm")]
+theorem prolateOddFin_symm (c : ℝ) (N : ℕ)
+    (x y : (⊤ : Submodule ℂ (EuclideanSpace ℂ (Fin N)))) :
+    @inner ℂ _ _ (prolateOddFinLin c N x) y.1 =
+      @inner ℂ _ _ x.1 (prolateOddFinLin c N y) := by
+  let vx : EuclideanSpace ℂ (Fin N) := x.1
+  let vy : EuclideanSpace ℂ (Fin N) := y.1
+  have hoff1 :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          ((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          ((prolateOddOffDiag c ((j : ℕ) - 1) : ℝ) : ℂ) * star (vx j) * vy ⟨(j : ℕ) - 1, by omega⟩
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      ((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k)]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  have hoff2 :
+      (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          star (vx k) * (((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩)
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          star (vx ⟨(j : ℕ) - 1, by omega⟩) * (((prolateOddOffDiag c ((j : ℕ) - 1) : ℝ) : ℂ) * vy j)
+        else 0) := by
+    rw [sum_fin_shift_up_eq_down N (fun k h =>
+      star (vx k) * (((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs with h
+    · have heq : (⟨(j : ℕ) - 1 + 1, by omega⟩ : Fin N) = j := Fin.ext (by dsimp; omega)
+      rw [heq]
+    · rfl
+  simp only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, prolateOddFinLin,
+    LinearMap.coe_mk, AddHom.coe_mk]
+  have hLHS :
+      (∑ k : Fin N, vy k * (starRingEnd ℂ) (prolateOddFinCoord c N vx k)) =
+        (∑ k : Fin N, ((prolateOddDiagEntry c (k : ℕ) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          ((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) + 1, h⟩) * vy k else 0) +
+        (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          ((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k else 0) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    unfold prolateOddFinCoord
+    split_ifs <;> simp <;> ring
+  have hRHS :
+      (∑ k : Fin N, prolateOddFinCoord c N vy k * (starRingEnd ℂ) (vx k)) =
+        (∑ k : Fin N, ((prolateOddDiagEntry c (k : ℕ) : ℝ) : ℂ) * star (vx k) * vy k) +
+        (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+          star (vx k) * (((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0) +
+        (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          star (vx k) * (((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * vy ⟨(k : ℕ) - 1, by omega⟩) else 0) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    unfold prolateOddFinCoord
+    split_ifs <;> simp <;> ring
+  have hclean1 :
+      (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          ((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k
+        else 0) =
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          star (vx ⟨(j : ℕ) - 1, by omega⟩) * (((prolateOddOffDiag c ((j : ℕ) - 1) : ℝ) : ℂ) * vy j)
+        else 0) :=
+    Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+  have hclean2 :
+      (∑ j : Fin N, if h : 0 < (j : ℕ) then
+          ((prolateOddOffDiag c ((j : ℕ) - 1) : ℝ) : ℂ) * star (vx j) * vy ⟨(j : ℕ) - 1, by omega⟩
+        else 0) =
+      (∑ k : Fin N, if h : 0 < (k : ℕ) then
+          star (vx k) * (((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * vy ⟨(k : ℕ) - 1, by omega⟩)
+        else 0) :=
+    Finset.sum_congr rfl fun k _ => by split_ifs <;> ring
+  calc
+    (∑ k : Fin N, vy k * (starRingEnd ℂ) (prolateOddFinCoord c N vx k))
+        = (∑ k : Fin N, ((prolateOddDiagEntry c (k : ℕ) : ℝ) : ℂ) * star (vx k) * vy k) +
+          (∑ j : Fin N, if h : 0 < (j : ℕ) then
+            ((prolateOddOffDiag c ((j : ℕ) - 1) : ℝ) : ℂ) * star (vx j) * vy ⟨(j : ℕ) - 1, by omega⟩ else 0) +
+          (∑ k : Fin N, if h : 0 < (k : ℕ) then
+            ((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * star (vx ⟨(k : ℕ) - 1, by omega⟩) * vy k else 0) := by
+          rw [hLHS, hoff1]
+    _ = (∑ k : Fin N, ((prolateOddDiagEntry c (k : ℕ) : ℝ) : ℂ) * star (vx k) * vy k) +
+          (∑ k : Fin N, if h : (k : ℕ) + 1 < N then
+            star (vx k) * (((prolateOddOffDiag c (k : ℕ) : ℝ) : ℂ) * vy ⟨(k : ℕ) + 1, h⟩) else 0) +
+          (∑ k : Fin N, if h : 0 < (k : ℕ) then
+            star (vx k) * (((prolateOddOffDiag c ((k : ℕ) - 1) : ℝ) : ℂ) * vy ⟨(k : ℕ) - 1, by omega⟩) else 0) := by
+          rw [hclean2, hclean1, ← hoff2]; ring
+    _ = (∑ k : Fin N, prolateOddFinCoord c N vy k * (starRingEnd ℂ) (vx k)) := hRHS.symm
+
+/-- **Finite-Section Odd-Parity Connes Prolate Operator `P_c^{odd,(N)}`** as a
+`SymmetricOp` on `EuclideanSpace ℂ (Fin N)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateoddop" (title := "satograssmannian-connesprolateoperator: prolateOddOp")]
+noncomputable def prolateOddOp (c : ℝ) (N : ℕ) : SymmetricOp (EuclideanSpace ℂ (Fin N)) where
+  dom := ⊤
+  op := prolateOddFinLin c N
+  symm := prolateOddFin_symm c N
+
+/-- **Exact Odd-Parity Finite-to-Infinite Discrepancy Operator:**
+For every `N ≥ 1`, `c : ℝ`, and `v ∈ EuclideanSpace ℂ (Fin N)`,
+`P_c^odd (ι_N v) - ι_N (P_c^{odd,(N)} v) = lp.single 2 N (prolateOddOffDiag c (N - 1) * v_{N-1})`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-embed-sub-embed-op" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_embed_sub_embed_op")]
+theorem prolateOddInfOp_embed_sub_embed_op (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) :
+    (prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩ -
+        prolateEmbed N ((prolateOddOp c N).op ⟨v, Submodule.mem_top⟩) =
+      lp.single 2 N (((prolateOddOffDiag c (N - 1) : ℝ) : ℂ) * v ⟨N - 1, by omega⟩) := by
+  ext k
+  rw [lp.single_apply, Pi.single_apply]
+  by_cases hlt : k < N
+  · have hne : k ≠ N := by omega
+    have hprev_lt : k - 1 < N := by omega
+    have hLHS :
+        ((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩ -
+          prolateEmbed N ((prolateOddOp c N).op ⟨v, Submodule.mem_top⟩)) k =
+        ((prolateOddKinWeight k : ℝ) : ℂ) * (if h : k < N then v ⟨k, h⟩ else 0) +
+          prolateOddInfPotentialCoord c (fun j => if h : j < N then v ⟨j, h⟩ else 0) k -
+          (if h : k < N then prolateOddFinCoord c N v ⟨k, h⟩ else 0) := rfl
+    rw [hLHS]
+    simp only [hlt, hne, hprev_lt, ↓reduceDIte, ↓reduceIte, prolateOddKinWeight,
+      prolateOddInfPotentialCoord, prolateOddFinCoord, prolateOddDiagEntry,
+      prolateDiagEntry, prolateOddOffDiag]
+    by_cases h1 : k + 1 < N
+    · by_cases h0 : 0 < k
+      · simp [h1, h0]; ring
+      · simp [h1, h0]; ring
+    · by_cases h0 : 0 < k
+      · simp [h1, h0]; ring
+      · simp [h1, h0]; ring
+  · have hge : N ≤ k := by omega
+    have hsub :
+        ((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩ -
+          prolateEmbed N ((prolateOddOp c N).op ⟨v, Submodule.mem_top⟩)) k =
+        ((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩) k -
+          (if h : k < N then prolateOddFinCoord c N v ⟨k, h⟩ else 0) := rfl
+    rw [hsub]
+    simp only [hlt, ↓reduceDIte, sub_zero]
+    exact prolateOddInfOp_embed_tail c hN v hge
+
+/-- **Exact Odd-Parity Boundary-Leakage Norm:**
+`‖P_c^odd (ι_N v) - ι_N (P_c^{odd,(N)} v)‖ = prolateOddOffDiag c (N - 1) * ‖v_{N-1}‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-embed-boundary-leakage-norm" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_embed_boundary_leakage_norm")]
+theorem prolateOddInfOp_embed_boundary_leakage_norm (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) :
+    ‖(prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩ -
+        prolateEmbed N ((prolateOddOp c N).op ⟨v, Submodule.mem_top⟩)‖ =
+      prolateOddOffDiag c (N - 1) * ‖v ⟨N - 1, by omega⟩‖ := by
+  rw [prolateOddInfOp_embed_sub_embed_op c hN v,
+    lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_mul, Complex.norm_real]
+  have hnn : 0 ≤ prolateOddOffDiag c (N - 1) := by
+    unfold prolateOddOffDiag legendreU2Off; positivity
+  rw [Real.norm_of_nonneg hnn]
+
+/-- **Odd-Parity Finite-Section Eigenpair Weyl Residual Bound:**
+If `v ∈ EuclideanSpace ℂ (Fin N)` is an eigenvector of `prolateOddOp c N` with eigenvalue `lam`,
+then `prolateEmbed N v` is an approximate eigenvector of `prolateOddInfOp c` with residual
+bounded uniformly by `(1 / 3) * c² * ‖v_{N-1}‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-embed-eigenpair-residual-le" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_embed_eigenpair_residual_le")]
+theorem prolateOddInfOp_embed_eigenpair_residual_le (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) (lam : ℂ)
+    (heig : (prolateOddOp c N).op ⟨v, Submodule.mem_top⟩ = lam • v) :
+    ‖(prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩ -
+        lam • prolateEmbed N v‖ ≤
+      (1 / 3 : ℝ) * c ^ 2 * ‖v ⟨N - 1, by omega⟩‖ := by
+  have hsmul : prolateEmbed N ((prolateOddOp c N).op ⟨v, Submodule.mem_top⟩) =
+      lam • prolateEmbed N v := by
+    rw [heig]
+    ext k
+    change (if h : k < N then (lam • v) ⟨k, h⟩ else 0) =
+      lam * (if h : k < N then v ⟨k, h⟩ else 0)
+    split_ifs <;> simp
+  rw [← hsmul, prolateOddInfOp_embed_boundary_leakage_norm c hN v]
+  have ho : prolateOddOffDiag c (N - 1) ≤ (1 / 3 : ℝ) * c ^ 2 := by
+    unfold prolateOddOffDiag
+    have h1 := legendreU2Off_le_one_third (2 * (N - 1) + 1)
+    nlinarith [sq_nonneg c]
+  have hnn : 0 ≤ ‖v ⟨N - 1, by omega⟩‖ := norm_nonneg _
+  exact mul_le_mul_of_nonneg_right ho hnn
+
+/-- Zero-padded embedding of a pair `(ve, vo) ∈ ℂ^N × ℂ^N` into the full parity-decomposed
+Hilbert space `ProlateFullL2`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolatefullembed" (title := "satograssmannian-connesprolateoperator: prolateFullEmbed")]
+noncomputable def prolateFullEmbed (N : ℕ)
+    (ve vo : EuclideanSpace ℂ (Fin N)) : ProlateFullL2 :=
+  prolateFullPair (prolateEmbed N ve) (prolateEmbed N vo)
+
+/-- `prolateFullEmbed N` preserves squared norm: `‖ι_N(ve, vo)‖² = ‖ve‖² + ‖vo‖²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullembed-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateFullEmbed_norm_sq")]
+theorem prolateFullEmbed_norm_sq (N : ℕ)
+    (ve vo : EuclideanSpace ℂ (Fin N)) :
+    ‖prolateFullEmbed N ve vo‖ ^ 2 = ‖ve‖ ^ 2 + ‖vo‖ ^ 2 := by
+  unfold prolateFullEmbed
+  rw [prolateFullL2_norm_sq]
+  change ‖prolateEmbed N ve‖ ^ 2 + ‖prolateEmbed N vo‖ ^ 2 = ‖ve‖ ^ 2 + ‖vo‖ ^ 2
+  rw [prolateEmbed_norm, prolateEmbed_norm]
+
+/-- Every embedded finite pair `(ve, vo)` belongs to `prolateFullKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullembed-mem-dom" (title := "satograssmannian-connesprolateoperator: prolateFullEmbed_mem_dom")]
+theorem prolateFullEmbed_mem_dom (N : ℕ)
+    (ve vo : EuclideanSpace ℂ (Fin N)) :
+    prolateFullEmbed N ve vo ∈ prolateFullKineticDom :=
+  ⟨prolateEmbed_mem_dom N ve, prolateEmbed_mem_odd_dom N vo⟩
+
+/-- **Exact Full-Parity Boundary-Leakage Squared Norm:**
+The squared `ℓ² ⊕₂ ℓ²` discrepancy between applying `prolateFullOp c` to the embedded
+finite pair and embedding the finite-section even and odd operator outputs equals the sum
+of the two boundary-mode leakage squares. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-embed-boundary-leakage-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateFullOp_embed_boundary_leakage_norm_sq")]
+theorem prolateFullOp_embed_boundary_leakage_norm_sq (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (ve vo : EuclideanSpace ℂ (Fin N)) :
+    ‖(prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+        prolateFullEmbed N
+          ((prolateEvenOp c N).op ⟨ve, Submodule.mem_top⟩)
+          ((prolateOddOp c N).op ⟨vo, Submodule.mem_top⟩)‖ ^ 2 =
+      (c ^ 2 * legendreU2Off (2 * (N - 1)) * ‖ve ⟨N - 1, by omega⟩‖) ^ 2 +
+      (prolateOddOffDiag c (N - 1) * ‖vo ⟨N - 1, by omega⟩‖) ^ 2 := by
+  have happ : (prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ =
+      prolateFullPair
+        ((prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩)
+        ((prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩) :=
+    prolateFullOp_apply_pair c ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩
+      ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩
+  have hsub :
+      (prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+        prolateFullEmbed N
+          ((prolateEvenOp c N).op ⟨ve, Submodule.mem_top⟩)
+          ((prolateOddOp c N).op ⟨vo, Submodule.mem_top⟩) =
+      prolateFullPair
+        ((prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩ -
+          prolateEmbed N ((prolateEvenOp c N).op ⟨ve, Submodule.mem_top⟩))
+        ((prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩ -
+          prolateEmbed N ((prolateOddOp c N).op ⟨vo, Submodule.mem_top⟩)) := by
+    rw [happ]
+    apply lp.ext
+    funext b
+    cases b <;> rfl
+  rw [hsub, prolateFullL2_norm_sq]
+  change ‖(prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩ -
+        prolateEmbed N ((prolateEvenOp c N).op ⟨ve, Submodule.mem_top⟩)‖ ^ 2 +
+      ‖(prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩ -
+        prolateEmbed N ((prolateOddOp c N).op ⟨vo, Submodule.mem_top⟩)‖ ^ 2 = _
+  rw [prolateInfOp_embed_boundary_leakage_norm c hN ve,
+    prolateOddInfOp_embed_boundary_leakage_norm c hN vo]
+
+/-- **Full-Parity Finite-Section Eigenpair Weyl Residual Bound:**
+If `(ve, vo)` are finite-section even/odd eigenvectors sharing eigenvalue `lam`, then
+`prolateFullEmbed N ve vo` is an approximate eigenvector of `prolateFullOp c` with
+residual norm bounded uniformly by `(1 / 3) * c² * √(‖ve_{N-1}‖² + ‖vo_{N-1}‖²)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-embed-eigenpair-residual-le" (title := "satograssmannian-connesprolateoperator: prolateFullOp_embed_eigenpair_residual_le")]
+theorem prolateFullOp_embed_eigenpair_residual_le (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (ve vo : EuclideanSpace ℂ (Fin N)) (lam : ℂ)
+    (heige : (prolateEvenOp c N).op ⟨ve, Submodule.mem_top⟩ = lam • ve)
+    (heigo : (prolateOddOp c N).op ⟨vo, Submodule.mem_top⟩ = lam • vo) :
+    ‖(prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+        lam • prolateFullEmbed N ve vo‖ ≤
+      (1 / 3 : ℝ) * c ^ 2 * Real.sqrt (‖ve ⟨N - 1, by omega⟩‖ ^ 2 + ‖vo ⟨N - 1, by omega⟩‖ ^ 2) := by
+  have happ : (prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+        lam • prolateFullEmbed N ve vo =
+      prolateFullPair
+        ((prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩ -
+          lam • prolateEmbed N ve)
+        ((prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩ -
+          lam • prolateEmbed N vo) := by
+    apply lp.ext
+    funext b
+    cases b <;> rfl
+  have hsq :
+      ‖(prolateFullOp c).op ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+          lam • prolateFullEmbed N ve vo‖ ^ 2 ≤
+        ((1 / 3 : ℝ) * c ^ 2 *
+          Real.sqrt (‖ve ⟨N - 1, by omega⟩‖ ^ 2 + ‖vo ⟨N - 1, by omega⟩‖ ^ 2)) ^ 2 := by
+    rw [happ, prolateFullL2_norm_sq, mul_pow,
+      Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
+    change ‖(prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩ -
+          lam • prolateEmbed N ve‖ ^ 2 +
+        ‖(prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩ -
+          lam • prolateEmbed N vo‖ ^ 2 ≤ _
+    have he := prolateInfOp_embed_eigenpair_residual_le c hN ve lam heige
+    have ho := prolateOddInfOp_embed_eigenpair_residual_le c hN vo lam heigo
+    have he_sq : ‖(prolateInfOp c).op ⟨prolateEmbed N ve, prolateEmbed_mem_dom N ve⟩ -
+          lam • prolateEmbed N ve‖ ^ 2 ≤ ((1 / 3 : ℝ) * c ^ 2 * ‖ve ⟨N - 1, by omega⟩‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) he 2
+    have ho_sq : ‖(prolateOddInfOp c).op ⟨prolateEmbed N vo, prolateEmbed_mem_odd_dom N vo⟩ -
+          lam • prolateEmbed N vo‖ ^ 2 ≤ ((1 / 3 : ℝ) * c ^ 2 * ‖vo ⟨N - 1, by omega⟩‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) ho 2
+    nlinarith
+  have hRHS_nn : 0 ≤ (1 / 3 : ℝ) * c ^ 2 *
+      Real.sqrt (‖ve ⟨N - 1, by omega⟩‖ ^ 2 + ‖vo ⟨N - 1, by omega⟩‖ ^ 2) := by positivity
+  nlinarith [sq_nonneg (‖(prolateFullOp c).op
+      ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+      lam • prolateFullEmbed N ve vo‖), norm_nonneg ((prolateFullOp c).op
+      ⟨prolateFullEmbed N ve vo, prolateFullEmbed_mem_dom N ve vo⟩ -
+      lam • prolateFullEmbed N ve vo)]
+
 end InfiniteDimensionalProlate
 
 end
