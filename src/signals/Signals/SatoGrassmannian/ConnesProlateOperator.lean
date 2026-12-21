@@ -2269,6 +2269,43 @@ theorem prolateOddQuadForm_pos (c : ℝ) {N : ℕ}
     mul_nonneg (sq_nonneg c) (add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
   linarith
 
+/-! ### Cycle 8: Odd-Parity Uniform Spectral Gap `≥ 2` & `c²`-Monotonicity -/
+
+/-- **Uniform Odd-Parity Spectral Gap (`λ₀^odd(c) ≥ 2`):**
+For every cutoff `c ∈ ℝ`, every `N : ℕ`, and every vector `x` with `x N = 0`,
+`Q_{c,odd}^(N)(x) ≥ 2 ∑_{k < N} x_k²`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddquadform-ge-two-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateOddQuadForm_ge_two_norm_sq")]
+theorem prolateOddQuadForm_ge_two_norm_sq (c : ℝ) (N : ℕ) (x : ℕ → ℝ) (hxN : x N = 0) :
+    2 * (∑ k ∈ Finset.range N, (x k) ^ 2) ≤ prolateOddQuadForm c N x := by
+  rw [prolateOddQuadForm_eq_kinetic_add_gram c N x hxN]
+  have hkin : 2 * (∑ k ∈ Finset.range N, (x k) ^ 2) ≤
+      ∑ k ∈ Finset.range N, (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2) * (x k) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun k _ => ?_
+    have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+    have hc2 : (2 : ℝ) ≤ (2 * (k : ℝ) + 1) * (2 * (k : ℝ) + 2) := by nlinarith
+    exact mul_le_mul_of_nonneg_right hc2 (sq_nonneg _)
+  have hgram_nn : 0 ≤ c ^ 2 * ((legendreShiftCoeff 0 * x 0) ^ 2 +
+      ∑ j ∈ Finset.range N,
+        (legendreShiftCoeff (2 * j + 1) * x j +
+          legendreShiftCoeff (2 * j + 2) * x (j + 1)) ^ 2) :=
+    mul_nonneg (sq_nonneg c) (add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
+  linarith
+
+/-- **Odd-Parity Cutoff-Parameter Monotonicity in `c²`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddquadform-mono-c-sq" (title := "satograssmannian-connesprolateoperator: prolateOddQuadForm_mono_c_sq")]
+theorem prolateOddQuadForm_mono_c_sq {c₁ c₂ : ℝ} (hc : c₁ ^ 2 ≤ c₂ ^ 2)
+    (N : ℕ) (x : ℕ → ℝ) (hxN : x N = 0) :
+    prolateOddQuadForm c₁ N x ≤ prolateOddQuadForm c₂ N x := by
+  rw [prolateOddQuadForm_eq_kinetic_add_gram c₁ N x hxN,
+    prolateOddQuadForm_eq_kinetic_add_gram c₂ N x hxN]
+  have hgram_nn : 0 ≤ (legendreShiftCoeff 0 * x 0) ^ 2 +
+      ∑ j ∈ Finset.range N,
+        (legendreShiftCoeff (2 * j + 1) * x j +
+          legendreShiftCoeff (2 * j + 2) * x (j + 1)) ^ 2 :=
+    add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  nlinarith
+
 end InfiniteDimensionalProlate
 
 end
