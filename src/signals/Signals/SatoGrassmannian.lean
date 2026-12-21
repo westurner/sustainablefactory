@@ -36,6 +36,7 @@ public import Signals.SatoGrassmannian.RHLayer1DeepAnalysis
 public import Signals.SatoGrassmannian.RHLayer2Frontier
 public import Signals.SatoGrassmannian.RHMathlibWave1
 public import Signals.SatoGrassmannian.RHMathlibWave2
+public import Signals.SatoGrassmannian.RHClassicalGaps
 public import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 @[expose] public section
@@ -43,7 +44,7 @@ public import Signals.SatoGrassmannian.MetaplecticTautochrone
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps
 
-Umbrella module importing the complete 37-module `Signals.SatoGrassmannian` stack:
+Umbrella module importing the complete 38-module `Signals.SatoGrassmannian` stack:
 - **Core Hilbert-space Grassmannian**: `Base`, `RieszSchauder`, `CircleL2`, `Gr24Truncation`,
   `KPFlow`, `HirotaKP`, `KP2Nonlinear`.
 - **Integrable PDE Solver, Lax Pair, AKNS, & Dual-Schubert QFIM**: `PDESolver`, `LaxPair`,
@@ -56,5 +57,5 @@ Umbrella module importing the complete 37-module `Signals.SatoGrassmannian` stac
 - **Stage-5 & Concrete Mathlib Classical RH Bridges**: `RiemannSpectralBridge`,
   `AlpogeRHBridge`, `AutomorphicGLNWeil`, `ConnesProlateOperator`, `AdelicRenormalization`,
   `ClassicalRHBridge`, `RHLayer1Infrastructure`, `RHLayer1DeepAnalysis`, `RHLayer2Frontier`,
-  `RHMathlibWave1`, `RHMathlibWave2`.
+  `RHMathlibWave1`, `RHMathlibWave2`, `RHClassicalGaps`.
 -/

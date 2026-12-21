@@ -8315,4 +8315,36 @@ noncomputable example (lam : ℝ) :
     Signals.SatoGrassmannian.RHGaps.SymmetricOp Signals.SatoGrassmannian.RHMathlibWave1.RealL2 :=
   Signals.SatoGrassmannian.RHMathlibWave1.continuousProlateSymmetricOp lam
 
+/-! ## Classical Gap Closures (`GAP-1`–`GAP-5`, `RHClassicalGaps`) Checks -/
+
+example {s : ℂ} (hs : 0 < s.re) : ‖Complex.Gamma s‖ ≤ Real.Gamma s.re :=
+  Signals.SatoGrassmannian.RHClassicalGaps.norm_Gamma_le_Gamma_re hs
+
+example {ρ : ℂ} (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) (s : ℂ) :
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.hadamardPairFactor ρ s - 1 =
+      s * (s - 1) / (ρ * (1 - ρ)) :=
+  Signals.SatoGrassmannian.RHClassicalGaps.hadamardPairFactor_sub_one_eq h0 h1 s
+
+example {s : ℂ} (hs : 1 < s.re) :
+    logDeriv Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      s⁻¹ + (s - 1)⁻¹ - (1 / 2 : ℂ) * Complex.log (Real.pi : ℂ) +
+        (1 / 2 : ℂ) * Complex.digamma (s / 2) -
+        LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s :=
+  Signals.SatoGrassmannian.RHClassicalGaps.logDeriv_riemannXi_eq_on_re_gt_one hs
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    0 ≤ 3 * Real.log ‖riemannZeta (1 + (x : ℂ))‖ +
+      4 * Real.log ‖riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ))‖ +
+      Real.log ‖riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))‖ :=
+  Signals.SatoGrassmannian.RHClassicalGaps.riemannZeta_mertens_341_log_nonneg hx y
+
+example {T₀ : ℝ} {N : ℕ} (a b : Fin N → ℝ)
+    (hpos : ∀ k, 0 < a k) (hle : ∀ k, a k ≤ b k) (hT : ∀ k, b k ≤ T₀)
+    (hdisj : Pairwise fun i j => Disjoint (Set.Icc (a i) (b i)) (Set.Icc (a j) (b j)))
+    (hsign : ∀ k, hardyZ (a k) * hardyZ (b k) < 0)
+    (hcount : Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T₀ ≤ N) :
+    Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀ :=
+  Signals.SatoGrassmannian.RHClassicalGaps.finiteHeightCriticalLineCert_of_sign_changes_eq_count
+    a b hpos hle hT hdisj hsign hcount
+
 end SignalsPendingTests
