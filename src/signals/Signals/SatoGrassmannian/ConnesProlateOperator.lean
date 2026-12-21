@@ -3700,6 +3700,50 @@ theorem prolateFull_limit_spectral_realization
     exact ⟨p, hp, tendsto_nhds_unique htP htz⟩
   exact ⟨hSpec, Signals.SatoGrassmannian.RemainingGaps.allRealZeros_of_spectral_realization hSpec⟩
 
+/-! ### Cycle 37: Full-Parity Basis Complex-Shift Weyl Residuals -/
+
+/-- **Full-Parity Even-Mode Complex-Shift Residual Norm Squared:**
+`‖P_c (e_m, 0) - z (e_m, 0)‖² = ‖prolateDiagEntry c (2m) - z‖² + prolateEvenOffDiag c m ^ 2
+  + (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-even-basis-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateFullOp_even_basis_residual_norm_sq")]
+theorem prolateFullOp_even_basis_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) :
+    ‖(prolateFullOp c).op
+        ⟨prolateFullPair (prolateBasis m) 0,
+          ⟨prolateBasis_mem_dom m, prolateOddKineticDom.zero_mem⟩⟩ -
+        z • prolateFullPair (prolateBasis m) 0‖ ^ 2 =
+      ‖((prolateDiagEntry c (2 * m) : ℝ) : ℂ) - z‖ ^ 2 +
+      prolateEvenOffDiag c m ^ 2 +
+      (if 0 < m then prolateEvenOffDiag c (m - 1) ^ 2 else 0) := by
+  rw [prolateFullL2_norm_sq]
+  have hzero : (prolateOddInfOp c).op ⟨0, prolateOddKineticDom.zero_mem⟩ - z • (0 : ProlateL2) = 0 := by
+    rw [smul_zero, sub_zero]
+    exact (prolateOddInfOp c).op.map_zero
+  change ‖(prolateInfOp c).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ - z • prolateBasis m‖ ^ 2 +
+      ‖(prolateOddInfOp c).op ⟨0, prolateOddKineticDom.zero_mem⟩ - z • (0 : ProlateL2)‖ ^ 2 = _
+  rw [hzero, norm_zero, zero_pow two_ne_zero, add_zero]
+  exact prolateInfOp_basis_shift_residual_norm_sq c m z
+
+/-- **Full-Parity Odd-Mode Complex-Shift Residual Norm Squared:**
+`‖P_c (0, e_m) - z (0, e_m)‖² = ‖prolateOddDiagEntry c m - z‖² + prolateOddOffDiag c m ^ 2
+  + (if 0 < m then prolateOddOffDiag c (m - 1) ^ 2 else 0)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullop-odd-basis-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateFullOp_odd_basis_residual_norm_sq")]
+theorem prolateFullOp_odd_basis_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) :
+    ‖(prolateFullOp c).op
+        ⟨prolateFullPair 0 (prolateBasis m),
+          ⟨prolateInfKineticDom.zero_mem, prolateBasis_mem_odd_dom m⟩⟩ -
+        z • prolateFullPair 0 (prolateBasis m)‖ ^ 2 =
+      ‖((prolateOddDiagEntry c m : ℝ) : ℂ) - z‖ ^ 2 +
+      prolateOddOffDiag c m ^ 2 +
+      (if 0 < m then prolateOddOffDiag c (m - 1) ^ 2 else 0) := by
+  rw [prolateFullL2_norm_sq]
+  have hzero : (prolateInfOp c).op ⟨0, prolateInfKineticDom.zero_mem⟩ - z • (0 : ProlateL2) = 0 := by
+    rw [smul_zero, sub_zero]
+    exact (prolateInfOp c).op.map_zero
+  change ‖(prolateInfOp c).op ⟨0, prolateInfKineticDom.zero_mem⟩ - z • (0 : ProlateL2)‖ ^ 2 +
+      ‖(prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ - z • prolateBasis m‖ ^ 2 = _
+  rw [hzero, norm_zero, zero_pow two_ne_zero, zero_add]
+  exact prolateOddInfOp_basis_shift_residual_norm_sq c m z
+
 end InfiniteDimensionalProlate
 
 end
