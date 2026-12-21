@@ -8205,4 +8205,34 @@ example {s : ℂ} (hs : s.re ≤ 0) :
     Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s ≠ 0 :=
   Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXi_ne_zero_of_re_le_zero hs
 
+/-! ## Layer 2 Frontier Contracts (`Stage RH-5`, Paths 1–4) Regression Checks -/
+
+example
+    (h : Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path2B5SpectralWeylFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path3C5CountertermFrontier ∨
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path4DirectRHFrontier) :
+    _root_.RiemannHypothesis :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.riemannHypothesis_of_any_layer2_path h
+
+example :
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path1A5PairLiFrontier) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHLayer2Frontier.Path4DirectRHFrontier) ∧
+    (_root_.RiemannHypothesis ↔
+      Nonempty (Signals.SatoGrassmannian.AlpogeRHBridge.AlpogeRHWitness
+        Signals.SatoGrassmannian.ClassicalRHBridge.NonTrivialRiemannZetaZero)) ∧
+    (_root_.RiemannHypothesis ↔
+      Signals.SatoGrassmannian.RHGaps.AllRealZeros
+        Signals.SatoGrassmannian.ClassicalRHBridge.riemannXiSpectral) ∧
+    (_root_.RiemannHypothesis ↔
+      ∀ T₀ : ℝ, Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀) :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.layer2_cross_path_equivalences
+
+example (hnot : ¬ _root_.RiemannHypothesis) :
+    ∃ ρ ∈ Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannXiZeros,
+      1 / 2 < ρ.re ∧ ρ.re < 1 :=
+  Signals.SatoGrassmannian.RHLayer2Frontier.exists_right_half_xi_zero_of_not_RiemannHypothesis hnot
+
 end SignalsPendingTests

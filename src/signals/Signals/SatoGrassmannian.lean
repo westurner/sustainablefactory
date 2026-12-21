@@ -32,6 +32,7 @@ public import Signals.SatoGrassmannian.ConnesProlateOperator
 public import Signals.SatoGrassmannian.AdelicRenormalization
 public import Signals.SatoGrassmannian.ClassicalRHBridge
 public import Signals.SatoGrassmannian.RHLayer1Infrastructure
+public import Signals.SatoGrassmannian.RHLayer2Frontier
 public import Signals.SatoGrassmannian.MetaplecticTautochrone
 
 @[expose] public section
@@ -39,7 +40,7 @@ public import Signals.SatoGrassmannian.MetaplecticTautochrone
 /-!
 # Infinite-Dimensional Sato Grassmannian, Integrable PDEs, and Adelic RH Gaps
 
-Umbrella module importing the complete 33-module `Signals.SatoGrassmannian` stack:
+Umbrella module importing the complete 34-module `Signals.SatoGrassmannian` stack:
 - **Core Hilbert-space Grassmannian**: `Base`, `RieszSchauder`, `CircleL2`, `Gr24Truncation`,
   `KPFlow`, `HirotaKP`, `KP2Nonlinear`.
 - **Integrable PDE Solver, Lax Pair, AKNS, & Dual-Schubert QFIM**: `PDESolver`, `LaxPair`,
@@ -51,5 +52,5 @@ Umbrella module importing the complete 33-module `Signals.SatoGrassmannian` stac
   `TraceClassFredholmDet`, `TraceIdealInstance`, `LidskiiInstanceBridge`.
 - **Stage-5 & Concrete Mathlib Classical RH Bridges**: `RiemannSpectralBridge`,
   `AlpogeRHBridge`, `AutomorphicGLNWeil`, `ConnesProlateOperator`, `AdelicRenormalization`,
-  `ClassicalRHBridge`, `RHLayer1Infrastructure`.
+  `ClassicalRHBridge`, `RHLayer1Infrastructure`, `RHLayer2Frontier`.
 -/
