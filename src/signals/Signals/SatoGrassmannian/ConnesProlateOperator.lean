@@ -1944,6 +1944,93 @@ theorem prolateInfOp_trunc_tendsto (c : ℝ) (x : prolateInfKineticDom) :
     simpa using hkin_tend.add (hx_tend.const_mul (2 * c ^ 2))
   exact squeeze_zero (fun _ => norm_nonneg _) hbound hRHS_tend
 
+/-! ### Cycle 4: Exact `c = 0` Spectrum, Nonnegativity, & Core-Extension Uniqueness -/
+
+/-- **Exact `c = 0` Eigenpairs:** Every standard basis vector `e_m` is an exact unit
+eigenvector of `prolateInfOp 0` with eigenvalue `prolateKinWeight m = 2m(2m+1)`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-zero-basis-exact-eigenpair" (title := "satograssmannian-connesprolateoperator: prolateInfOp_zero_basis_exact_eigenpair")]
+theorem prolateInfOp_zero_basis_exact_eigenpair (m : ℕ) :
+    (prolateInfOp 0).op ⟨prolateBasis m, prolateBasis_mem_dom m⟩ =
+      ((prolateKinWeight m : ℝ) : ℂ) • prolateBasis m := by
+  ext k
+  rw [prolateInfOp_basis_apply]
+  unfold prolateDiagEntry prolateEvenOffDiag prolateBasis prolateKinWeight
+  by_cases hkm : k = m
+  · subst hkm
+    simp [lp.single_apply]
+  · by_cases hk1 : k = m + 1
+    · subst hk1
+      simp [lp.single_apply]
+    · by_cases hk2 : 0 < m ∧ k = m - 1
+      · simp [lp.single_apply, hk2, Pi.single_apply]
+      · simp [lp.single_apply, hk2, hkm, hk1]
+
+/-- **Nonnegativity of Every `c = 0` Eigenvalue:**
+Every eigenvalue `lam` of `prolateInfOp 0` on `ℓ²(ℕ, ℂ)` is real and nonnegative. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-zero-eigenvalue-nonneg" (title := "satograssmannian-connesprolateoperator: prolateInfOp_zero_eigenvalue_nonneg")]
+theorem prolateInfOp_zero_eigenvalue_nonneg {lam : ℂ} {x : (prolateInfOp 0).dom}
+    (hx : (x : ProlateL2) ≠ 0) (heig : (prolateInfOp 0).op x = lam • (x : ProlateL2)) :
+    lam.im = 0 ∧ 0 ≤ lam.re := by
+  have him : lam.im = 0 := prolateInfOp_eigenvalue_im_eq_zero 0 hx heig
+  refine ⟨him, ?_⟩
+  have hinner_eq : (⟪(prolateInfOp 0).op x, (x : ProlateL2)⟫_ℂ).re =
+      ∑' k : ℕ, prolateKinWeight k * ‖(x : ProlateL2) k‖ ^ 2 := by
+    rw [lp.inner_eq_tsum]
+    have hsumm : Summable (fun k : ℕ => ⟪((prolateInfOp 0).op x) k, (x : ProlateL2) k⟫_ℂ) := by
+      refine lp.summable_inner (𝕜 := ℂ) ((prolateInfOp 0).op x) (x : ProlateL2)
+    rw [Complex.re_tsum hsumm]
+    refine tsum_congr fun k => ?_
+    have hop_k : ((prolateInfOp 0).op x) k =
+        ((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k := by
+      change ((prolateKinWeight k : ℝ) : ℂ) * (x : ProlateL2) k +
+        prolateInfPotentialCoord 0 (fun j => (x : ProlateL2) j) k = _
+      simp [prolateInfPotentialCoord]
+    rw [hop_k]
+    simp only [RCLike.inner_apply, map_mul, Complex.conj_ofReal, Complex.mul_re, Complex.mul_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im,
+      zero_mul, sub_zero, add_zero, Complex.sq_norm, Complex.normSq_apply]
+    ring
+  have hinner_nn : 0 ≤ (⟪(prolateInfOp 0).op x, (x : ProlateL2)⟫_ℂ).re := by
+    rw [hinner_eq]
+    exact tsum_nonneg fun k => mul_nonneg (by unfold prolateKinWeight; positivity) (sq_nonneg _)
+  have hlam_inner : (⟪(prolateInfOp 0).op x, (x : ProlateL2)⟫_ℂ).re =
+      lam.re * ‖(x : ProlateL2)‖ ^ 2 := by
+    rw [heig, inner_smul_left, inner_self_eq_norm_sq_to_K]
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, him, neg_zero, zero_mul, sub_zero]
+    have hnorm_re : ((‖(x : ProlateL2)‖ : ℂ) ^ 2).re = ‖(x : ProlateL2)‖ ^ 2 := by norm_cast
+    exact congrArg (lam.re * ·) hnorm_re
+  have hnorm_pos : 0 < ‖(x : ProlateL2)‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hx)
+  nlinarith
+
+/-- **Operator-Core Extension Uniqueness:**
+If a continuous linear map `T : prolateInfKineticDom → ProlateL2` (in graph norm) agrees
+with `prolateInfOp c` on every finite truncation `prolateTrunc N x`, then it agrees on
+every `x ∈ prolateInfKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-eq-of-trunc-eq" (title := "satograssmannian-connesprolateoperator: prolateInfOp_eq_of_trunc_eq")]
+theorem prolateInfOp_eq_of_trunc_eq (c : ℝ) (f : prolateInfKineticDom → ProlateL2)
+    (x : prolateInfKineticDom)
+    (hagree : ∀ N : ℕ,
+      f ⟨prolateTrunc N (x : ProlateL2), prolateTrunc_mem_dom N (x : ProlateL2)⟩ =
+        (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+          prolateTrunc_mem_dom N (x : ProlateL2)⟩)
+    (htend : Filter.Tendsto (fun N : ℕ =>
+      f ⟨prolateTrunc N (x : ProlateL2), prolateTrunc_mem_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds (f x))) :
+    f x = (prolateInfOp c).op x := by
+  have hP_tend : Filter.Tendsto (fun N : ℕ =>
+      (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+        prolateTrunc_mem_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds ((prolateInfOp c).op x)) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have h2 := (prolateInfOp_trunc_tendsto c x).2
+    exact h2.congr fun N => by rw [norm_sub_rev]
+  have htend' : Filter.Tendsto (fun N : ℕ =>
+      (prolateInfOp c).op ⟨prolateTrunc N (x : ProlateL2),
+        prolateTrunc_mem_dom N (x : ProlateL2)⟩)
+      Filter.atTop (nhds (f x)) :=
+    htend.congr fun N => hagree N
+  exact tendsto_nhds_unique htend' hP_tend
+
 end InfiniteDimensionalProlate
 
 end
