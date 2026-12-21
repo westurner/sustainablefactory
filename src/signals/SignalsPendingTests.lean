@@ -8347,4 +8347,46 @@ example {T₀ : ℝ} {N : ℕ} (a b : Fin N → ℝ)
   Signals.SatoGrassmannian.RHClassicalGaps.finiteHeightCriticalLineCert_of_sign_changes_eq_count
     a b hpos hle hT hdisj hsign hcount
 
+/-! ## Deeper Classical Gap Closures (`GAP-1`, `GAP-2`, `GAP-4`, `GAP-5`, `RHClassicalGapsDeep`) Checks -/
+
+example :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℂ,
+      ‖Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s‖ ≤
+        C * Real.exp (2 * (‖s‖ + 2) * Real.log (‖s‖ + 2)) :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.norm_riemannXi_global_order_one_bound
+
+example :
+    ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 2 ≤ T →
+      (Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T : ℝ) ≤
+        C * T * Real.log T :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.riemannZetaZeroCountUp_le_const_mul_T_log_T
+
+example (t : ℝ) (z : ℂ) :
+    deriv (fun s : ℝ => Signals.SatoGrassmannian.RHClassicalGaps.dbnIntegralFlow s z) t +
+      deriv (deriv (Signals.SatoGrassmannian.RHClassicalGaps.dbnIntegralFlow t)) z = 0 :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.dbnIntegralFlow_backward_heat_eq t z
+
+example :
+    ∃ T₀ : ℝ, 0 < T₀ ∧
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.riemannZetaZeroCountUp T₀ = 0 ∧
+      Signals.SatoGrassmannian.RHLayer1Infrastructure.FiniteHeightCriticalLineCert T₀ :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.exists_pos_finiteHeightCriticalLineCert
+
+example {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    0 ≤ 3 * (-(logDeriv riemannZeta (1 + (x : ℂ))).re) +
+      4 * (-(logDeriv riemannZeta (1 + (x : ℂ) + Complex.I * (y : ℂ))).re) +
+      (-(logDeriv riemannZeta (1 + (x : ℂ) + 2 * Complex.I * (y : ℂ))).re) :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.neg_re_logDeriv_riemannZeta_mertens_341_nonneg hx y
+
+example {ρ : ℕ → ℂ} {g : ℂ → ℂ}
+    (hfac : ∀ s : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      Signals.SatoGrassmannian.RHClassicalGaps.hadamardInfinitePairProduct ρ s * Complex.exp (g s))
+    (hg : Differentiable ℂ g) (hsymm : ∀ s : ℂ, g (1 - s) = g s)
+    {A α : ℝ} (hA : 0 ≤ A) (hα : α < 2)
+    (hre : ∀ᶠ R : ℝ in Filter.atTop, ∀ z ∈ Metric.closedBall (0 : ℂ) R, (g z).re ≤ A * R ^ α) :
+    ∀ s : ℂ, Signals.SatoGrassmannian.ClassicalRHBridge.riemannXi s =
+      Signals.SatoGrassmannian.RHClassicalGaps.hadamardInfinitePairProduct ρ s :=
+  Signals.SatoGrassmannian.RHClassicalGapsDeep.riemannXi_eq_hadamardInfinitePairProduct_of_exp_quotient
+    hfac hg hsymm hA hα hre
+
 end SignalsPendingTests
