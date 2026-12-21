@@ -497,3 +497,37 @@ Sections 9–10 proved all twelve unconditional intermediate stages (**A1–A4**
 - Every theorem in **RH-1**–**RH-4** must compile under `make signals_build` with zero `sorry`, zero warnings, and zero custom axioms.
 - **RH-5** (`A5-Core`, `B5-Core`, `C5-Core`, and `_root_.RiemannHypothesis` / `RH-OPEN-4`) remains strictly unaxiomatized in `Signals.Pending`: proving any inhabitant of **RH-5** unconditionally solves the open Riemann Hypothesis and immediately yields `_root_.RiemannHypothesis` via **RH-1**–**RH-4**.
 
+---
+
+## 12. What Else Is Needed to Prove RH in Lean 4 (Missing Mathlib Infrastructure vs. Open Mathematical Breakthrough)
+
+With **RH-1**–**RH-4** machine-verified (`8,181/8,181` Lake jobs, zero `sorry`, zero warnings, including Schwarz reflection `riemannXi_conj` / `riemannXiSpectral_conj`, critical-line reality `riemannXiSpectral_im_eq_zero_of_real`, entireness `differentiable_riemannXiSpectral`, exact `iff` equivalences for Stages **A5** and **C5**, and `RHTruthValueCorollaries.ofClassicalRH`), what remains to prove `_root_.RiemannHypothesis` in Lean 4 splits cleanly into **two distinct layers**:
+
+### 12.1 Layer 1: Missing Classical Analytic Number Theory & Operator Infrastructure (Unconditionally Formalizable Today)
+
+Even before any new proof of RH exists, the following six classical 19th/20th-century ingredients are not yet wired to Mathlib's concrete `riemannZeta` in `Signals`:
+
+| Stage | Missing Ingredient | Concrete Lean 4 Deliverables | Why It Is Needed |
+| :--- | :--- | :--- | :--- |
+| **RH-INF-1** | Hadamard Product & Order-1 Growth of `riemannXi` | Prove `riemannXi` has order 1 (`log ‖ξ(s)‖ = O(|s| log |s|)`), enumerate its zeros in `0 < Re(s) < 1`, and prove the pair-grouped Hadamard product $\xi(s) = \frac{1}{2}\prod_\rho (1 - s/\rho)$ | Connects infinite Li sums `glnInfiniteLiCoeff` and `WeilGaussianL1` directly to the actual zero sequence of Mathlib's `riemannZeta` |
+| **RH-INF-2** | Riemann–von Mangoldt Zero-Counting Formula | Prove $N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + O(\log T)$ (via argument principle on `riemannXi` + Stirling's formula for `Complex.Gamma`) | Discharges the sub-Gaussian strip summability premise (`summable_strip_subgaussian_of_sqrt_growth`) unconditionally for the real zeros of `riemannZeta` |
+| **RH-INF-3** | Concrete Weil Explicit Formula for Mathlib's `riemannZeta` | Prove $\sum_\rho \hat{f}(\gamma_\rho) = \hat{f}(\tfrac{i}{2}) + \hat{f}(-\tfrac{i}{2}) - \sum_{p,m \ge 1} \frac{\log p}{p^{m/2}}(f(m\log p) + f(-m\log p)) - W_\infty(f)$ for `WeilGaussianL1` shifted-Gaussian test functions | Turns `WeilGaussianL1` into a concrete Lean 4 equivalence: `_root_.RiemannHypothesis ↔` positivity of the explicit arithmetic Weil functional $W_{\mathrm{arith}}(f * \tilde{f}) \ge 0$ |
+| **RH-INF-4** | Concrete de Bruijn–Newman Flow $H_t(z)$ & Rodgers–Tao $\Lambda \ge 0$ | Define $H_t(z) = \int_0^\infty e^{t u^2}\Phi(u)\cos(zu)\,du$, prove $H_0 = \frac{1}{8}\Xi$, Pólya forward-heat preservation ($t \ge 0$), Hurwitz's theorem, and Rodgers–Tao $\Lambda_{\mathrm{dBN}} \ge 0$ | Discharges the abstract `hInit`, `hForward`, `hRT`, and `hBdd` hypotheses in `dbn_eq_zero_and_riemannHypothesis_of_b5_semilocal_weyl_witness` for the actual $\Xi$ |
+| **RH-INF-5** | Concrete $L^2(\mathbb{R})$ Continuous Prolate Operator & $S$-Place Weil Form | Instantiate `ProlateFourierCommutationBridge` on actual $L^2(\mathbb{R})$ with the continuous Fourier transform and connect the semilocal $S$-place Weil form $Q_{W,\lambda,S}$ to **RH-INF-3** | Connects the discrete Legendre model `prolateFullOp c` to the continuous Connes–Consani–Moscovici archimedean/semilocal operator |
+| **RH-INF-6** | Classical Zero-Free Regions & Certified Finite-Height Zero Verification | Formalize de la Vallée Poussin $\operatorname{Re}(s) > 1 - \frac{c}{\log(\|t\|+2)}$ and Turing-method interval-arithmetic verification of all zeros up to a finite height $T_0$ | Provides unconditional finite-height benchmarks and sharp quantitative zero-free strips in Lean 4 |
+
+### 12.2 Layer 2: The Genuinely Open Mathematical Breakthrough (`Stage RH-5`)
+
+Even with all of **RH-INF-1**–**RH-INF-6** formalized, proving `_root_.RiemannHypothesis` in Lean 4 without custom axioms requires a **genuinely new mathematical proof of the open Riemann Hypothesis**. Through `ClassicalRHBridge.lean`, any such proof need only inhabit **one** of four minimal frontier targets:
+
+1. **Path 1 (`A5-Core` at $\mathrm{GL}_1$ / Arithmetic Weil Positivity):** Prove unconditionally that $W_{\mathrm{arith}}(f * \tilde{f}) \ge 0$ for all `WeilGaussianL1` shifted-Gaussian test functions, or equivalently $\forall \rho$ nontrivial zero of `riemannZeta`, $\forall n, 0 \le \mathrm{glnPairLiSummand}\;\rho\;n$ (`riemannHypothesis_iff_pair_li_nonneg`).
+2. **Path 2 (`B5-Core` / Global Spectral–Weyl Realization):** Construct an unconditional inhabitant of `ProlateB5SemilocalWeylWitness riemannXiSpectral` (or `SpectralRealization P_∞ riemannXiSpectral`) (`riemannHypothesis_of_b5_semilocal_weyl_witness`).
+3. **Path 3 (`C5-Core` / Adelic Renormalized Counterterm Nonvanishing):** Construct a non-circular `AdelicC5RenormalizedLimitWitness archFactor riemannXi` and prove its renormalized counterterm does not tend to $0$ on $\frac{1}{2} < \operatorname{Re}(s) < 1$ (`riemannHypothesis_iff_c5_counterterm_nonvanishing_right_half`).
+4. **Path 4 (`RH-OPEN-4` / Direct or External Verified Proof):** Supply a direct, peer-reviewed Lean 4 proof of `_root_.RiemannHypothesis` (instantiating `AlpogeRHWitness NonTrivialRiemannZetaZero` and `RHTruthValueCorollaries.ofClassicalRH`).
+
+### 12.3 Recommended Next Implementation Order
+
+1. **Near-Term (Unconditional, High Leverage):** Execute **RH-INF-1** (order-1 growth + Hadamard product for `riemannXi`) and **RH-INF-2** (Riemann–von Mangoldt $N(T)$), followed by **RH-INF-3** (concrete Weil explicit formula for `WeilGaussianL1` on Mathlib's `riemannZeta`).
+2. **Medium-Term (Unconditional, Operator/Heat Flow):** Execute **RH-INF-4** (concrete $H_t(z)$ + Hurwitz's theorem) and **RH-INF-5** ($L^2(\mathbb{R})$ continuous Fourier–prolate instantiation).
+3. **Epistemic Invariant:** Never axiomatize **Stage RH-5** (`A5-Core`, `B5-Core`, `C5-Core`, or `_root_.RiemannHypothesis`). Every unconditional theorem must compile with `make signals_build` (`0` errors, `0` warnings, `0` `sorry`).
+
