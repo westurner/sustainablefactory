@@ -3744,6 +3744,40 @@ theorem prolateFullOp_odd_basis_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) :
   rw [hzero, norm_zero, zero_pow two_ne_zero, zero_add]
   exact prolateOddInfOp_basis_shift_residual_norm_sq c m z
 
+/-! ### Cycle 38: Full-Parity Unit Basis Norms & Relative Weyl Reality Theorem -/
+
+/-- The embedded even basis vector `(e_m, 0)` has unit norm in `ProlateFullL2`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpair-even-basis-norm" (title := "satograssmannian-connesprolateoperator: prolateFullPair_even_basis_norm")]
+theorem prolateFullPair_even_basis_norm (m : ℕ) :
+    ‖prolateFullPair (prolateBasis m) 0‖ = 1 := by
+  have hsq : ‖prolateFullPair (prolateBasis m) 0‖ ^ 2 = 1 := by
+    rw [prolateFullL2_norm_sq]
+    simp [prolateBasis_norm]
+  nlinarith [norm_nonneg (prolateFullPair (prolateBasis m) 0)]
+
+/-- The embedded odd basis vector `(0, e_m)` has unit norm in `ProlateFullL2`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolatefullpair-odd-basis-norm" (title := "satograssmannian-connesprolateoperator: prolateFullPair_odd_basis_norm")]
+theorem prolateFullPair_odd_basis_norm (m : ℕ) :
+    ‖prolateFullPair 0 (prolateBasis m)‖ = 1 := by
+  have hsq : ‖prolateFullPair 0 (prolateBasis m)‖ ^ 2 = 1 := by
+    rw [prolateFullL2_norm_sq]
+    simp [prolateBasis_norm]
+  nlinarith [norm_nonneg (prolateFullPair 0 (prolateBasis m))]
+
+/-- **Normalization-Free Relative Weyl Reality Theorem for `prolateFullOp`:**
+If `p_n ∈ dom(prolateFullOp (c n))` are nonzero and satisfy
+`‖P_{c_n} p_n - z p_n‖ / ‖p_n‖ → 0`, then `z.im = 0`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-weyl-im-eq-zero-of-prolatefull-rel" (title := "satograssmannian-connesprolateoperator: weyl_im_eq_zero_of_prolateFull_relative_residual")]
+theorem weyl_im_eq_zero_of_prolateFull_relative_residual
+    (c : ℕ → ℝ) (z : ℂ) (p : ∀ n : ℕ, (prolateFullOp (c n)).dom)
+    (hne : ∀ n : ℕ, ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2) ≠ 0)
+    (hres : Filter.Tendsto (fun n : ℕ =>
+      ‖(prolateFullOp (c n)).op (p n) - z • ((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖ /
+        ‖((p n : (prolateFullOp (c n)).dom) : ProlateFullL2)‖)
+      Filter.atTop (nhds 0)) :
+    z.im = 0 :=
+  weyl_im_eq_zero_of_relative_residual_tendsto_zero (fun n => prolateFullOp (c n)) z p hne hres
+
 end InfiniteDimensionalProlate
 
 end
