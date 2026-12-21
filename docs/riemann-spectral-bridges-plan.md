@@ -555,3 +555,18 @@ Even with all of **RH-INF-1**–**RH-INF-6** formalized, proving `_root_.Riemann
 | **Wave 2** | `Mathlib.Analysis.SpecialFunctions.Gamma.Digamma` | `Complex.digamma`, `Complex.digamma_one_half` | **RH-INF-2**, **RH-INF-3** | **Machine-Verified** (`RHMathlibWave2.lean`) |
 | **Wave 2** | `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` | `ValueDistribution.logCounting` | **RH-INF-1**, **RH-INF-2**, **RH-5 (Path 4)** | **Machine-Verified** (`RHMathlibWave2.lean`) |
 
+### 12.5 Post-Wave-2 Gap Audit: What Else Needs to Be Done to Prove RH in Lean 4
+
+With the 37-module `Signals.SatoGrassmannian` stack (including `ClassicalRHBridge`, `RHLayer1Infrastructure`, `RHLayer1DeepAnalysis`, `RHLayer2Frontier`, `RHMathlibWave1`, and `RHMathlibWave2`) compiling at `8,591/8,591` Lake jobs (`8,746/8,746` `:blueprint` jobs, zero `sorry`, zero custom axioms), what remains to prove `_root_.RiemannHypothesis` in Lean 4 reduces cleanly to **five remaining unconditional classical-analysis gaps (`GAP-1`–`GAP-5`)** plus **one irreducible open Millennium breakthrough (`Stage RH-5`)**:
+
+| Gap ID | Remaining Obligation | Exact Existing Hooks in `Signals` | Unconditional Today? |
+| :--- | :--- | :--- | :--- |
+| **GAP-1** | Global order-1 growth $\log\|\xi(s)\| = O(\|s\|\log\|s\|)$ and infinite Hadamard product $\xi(s) = \frac{1}{2}\prod_\rho (1 - s/\rho)$ | `stirling_gamma_nat_isEquivalent`, `phragmen_lindelof_critical_strip`, `normalized_logBranch_borelCaratheodory`, `riemannXi_jensen_order1_divisor_bound`, `hadamardBoxProduct` | **Yes (Classical)** |
+| **GAP-2** | Full two-sided Riemann–von Mangoldt asymptotic $N(T) = N_{\mathrm{RvM}}(T) + O(\log T)$ | `two_mul_riemannZetaZeroCountUp_le_divisor_sum`, `riemannZetaZeroCountUp_jensen_le`, `rvmMainTerm`, `riemannXi_logCounting_zero_le_of_norm_bound` | **Yes (Classical)** |
+| **GAP-3** | Contour-integral proof discharging `ConcreteWeilExplicitFormulaContract.explicit_eq` for Mathlib's `riemannZeta` on `WeilGaussianL1.gaussianCombo` | `logDeriv_completedRiemannZeta_eq_digamma_sub_vonMangoldt`, `logDeriv_riemannZeta_pole_isBigO`, `weil_mellin_inversion`, `riemannHypothesis_implies_concrete_weil_arith_nonneg` | **Yes (Classical)** |
+| **GAP-4** | Exact integral identity $H_0(z) = \frac{1}{8}\Xi(z)$, Pólya forward-heat preservation of `AllRealZeros`, and Rodgers–Tao $\Lambda \ge 0$ | `dbnPhiTerm_eq_psiTerm_deriv`, `riemannPsi_modular_eq`, `dbnPhi_pos`, `hurwitz_allRealZeros_of_tendstoLocallyUniformlyOn`, `dbn_sandwich_of_locally_uniform_flow` | **Yes (Classical / 2018)** |
+| **GAP-5** | Quantitative de la Vallée Poussin zero-free strip (`ZeroFreeRegionBound c` for explicit $c > 0$) and certified finite-height `FiniteHeightCriticalLineCert T₀` for explicit $T_0 > 0$ | `riemannZeta_mertens_341_product_ge_one`, `normalized_logBranch_borelCaratheodory`, `finiteHeightCriticalLineCert_zero`, `exists_critical_line_zeta_zero_of_hardyZ_mul_neg` | **Yes (Classical / Interval Arithmetic)** |
+| **Stage RH-5** | **Unconditional proof of any one of Paths 1–4** (`Path1A5PairLiFrontier`, `Path2B5SpectralWeylFrontier` / continuous `RealL2` `SpectralRealization`, `Path3C5CountertermFrontier`, or `Path4DirectRHFrontier`) | `riemannHypothesis_of_any_layer2_path`, `riemannHypothesis_of_path2_or_realL2_spectral`, `path3_and_rh_of_counterterm_pos_lower_bound` | **No — Open Millennium Prize Problem (Strictly Unaxiomatized)** |
+
+**Bottom Line:** Completing **GAP-1**–**GAP-5** is 100% doable in Lean 4 on top of Mathlib v4.36.0 and would make `Signals` a complete classical analytic-number-theory + operator-theory workbench for $\zeta(s)$ and $\xi(s)$. However, closing **Stage RH-5** without axioms or `sorry` is mathematically equivalent to solving the open Riemann Hypothesis itself.
+
