@@ -3935,6 +3935,68 @@ theorem weyl_im_eq_zero_of_both_sectors
     rw [Real.sqrt_sq (norm_nonneg _), hnorm_p n]
   exact weyl_im_eq_zero_of_prolateFull_relative_residual c z p hne hres_p
 
+/-! ### Cycle 42: Odd-Parity Finite-to-Infinite Boundary Leakage -/
+
+/-- Every zero-padded finite vector `prolateEmbed N v` belongs to `prolateOddKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateembed-mem-odd-dom" (title := "satograssmannian-connesprolateoperator: prolateEmbed_mem_odd_dom")]
+theorem prolateEmbed_mem_odd_dom (N : ℕ) (v : EuclideanSpace ℂ (Fin N)) :
+    prolateEmbed N v ∈ prolateOddKineticDom := by
+  refine summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_
+  have hnot : ¬ k < N := by simpa [Finset.mem_range] using hk
+  change ‖((prolateOddKinWeight k : ℝ) : ℂ) * (if h : k < N then v ⟨k, h⟩ else 0)‖ ^ 2 = 0
+  simp [hnot]
+
+/-- **Exact Odd-Parity Boundary Leakage Beyond Mode `N - 1`:**
+For any `N ≥ 1`, `v ∈ ℂ^N`, and `k ≥ N`,
+`(P_c^odd (prolateEmbed N v))_k = prolateOddOffDiag c (N - 1) * v_{N-1}` if `k = N`,
+and `0` for all `k > N`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-embed-tail" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_embed_tail")]
+theorem prolateOddInfOp_embed_tail (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) {k : ℕ} (hk : N ≤ k) :
+    ((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩) k =
+      if k = N then ((prolateOddOffDiag c (N - 1) : ℝ) : ℂ) * v ⟨N - 1, by omega⟩
+      else 0 := by
+  change ((prolateOddKinWeight k : ℝ) : ℂ) * (prolateEmbed N v) k +
+      prolateOddInfPotentialCoord c (fun j => (prolateEmbed N v) j) k = _
+  unfold prolateOddInfPotentialCoord prolateEmbed prolateOddOffDiag
+  have hk_not : ¬ k < N := by omega
+  have hk1_not : ¬ k + 1 < N := by omega
+  have hk_pos : 0 < k := by omega
+  by_cases heq : k = N
+  · subst heq
+    have hprev : k - 1 < k := by omega
+    simp [hk1_not, hk_pos, hprev]; ring
+  · have hprev_not : ¬ k - 1 < N := by omega
+    simp [heq, hk_not, hk1_not, hk_pos, hprev_not]
+
+/-- **Exact Odd-Parity Tail Leakage Norm:**
+The `ℓ²` norm of the tail `(k ≥ N)` of `P_c^odd (prolateEmbed N v)` equals
+`prolateOddOffDiag c (N - 1) * ‖v_{N-1}‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-embed-tail-norm" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_embed_tail_norm")]
+theorem prolateOddInfOp_embed_tail_norm (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) :
+    (∑' k : ℕ, if k < N then (0 : ℝ) else
+      ‖((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩) k‖ ^ 2) =
+      (prolateOddOffDiag c (N - 1) * ‖v ⟨N - 1, by omega⟩‖) ^ 2 := by
+  have hterm : ∀ k : ℕ,
+      (if k < N then (0 : ℝ) else
+        ‖((prolateOddInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_odd_dom N v⟩) k‖ ^ 2) =
+      if k = N then (prolateOddOffDiag c (N - 1) * ‖v ⟨N - 1, by omega⟩‖) ^ 2 else 0 := by
+    intro k
+    by_cases hlt : k < N
+    · have hne : k ≠ N := by omega
+      simp [hlt, hne]
+    · have hge : N ≤ k := by omega
+      simp only [hlt, ↓reduceIte]
+      rw [prolateOddInfOp_embed_tail c hN v hge]
+      by_cases heq : k = N
+      · simp only [heq, ↓reduceIte, norm_mul, Complex.norm_real]
+        have hnn : 0 ≤ prolateOddOffDiag c (N - 1) := by
+          unfold prolateOddOffDiag legendreU2Off; positivity
+        rw [Real.norm_of_nonneg hnn]
+      · simp [heq]
+  rw [tsum_congr hterm, tsum_ite_eq]
+
 end InfiniteDimensionalProlate
 
 end
