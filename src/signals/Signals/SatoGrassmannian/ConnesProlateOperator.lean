@@ -1681,6 +1681,139 @@ theorem weyl_im_eq_zero_of_relative_residual_tendsto_zero {H : Type*}
       Real.norm_of_nonneg (inv_nonneg.mpr hpos.le), div_eq_inv_mul]
   exact weyl_im_eq_zero_of_residual_tendsto_zero P z x hunit hres
 
+/-! ### Cycle 2: Exact Finite-to-Infinite Embedding & Boundary-Leakage Residual -/
+
+/-- Zero-padded embedding of a finite-section vector `v ∈ EuclideanSpace ℂ (Fin N)`
+into the infinite-dimensional Legendre sequence space `ProlateL2 = ℓ²(ℕ, ℂ)`. -/
+@[blueprint "def:satograssmannian-connesprolateoperator-prolateembed" (title := "satograssmannian-connesprolateoperator: prolateEmbed")]
+noncomputable def prolateEmbed (N : ℕ) (v : EuclideanSpace ℂ (Fin N)) : ProlateL2 :=
+  ⟨fun k : ℕ => if h : k < N then v ⟨k, h⟩ else 0, by
+    refine memℓp_two_of_summable_norm_sq
+      (summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_)
+    have hnot : ¬ k < N := by simpa using hk
+    simp [hnot]⟩
+
+/-- Every zero-padded vector `prolateEmbed N v` has finite support and hence lies in
+`prolateInfKineticDom`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateembed-mem-dom" (title := "satograssmannian-connesprolateoperator: prolateEmbed_mem_dom")]
+theorem prolateEmbed_mem_dom (N : ℕ) (v : EuclideanSpace ℂ (Fin N)) :
+    prolateEmbed N v ∈ prolateInfKineticDom := by
+  refine summable_of_ne_finset_zero (s := Finset.range N) fun k hk => ?_
+  have hnot : ¬ k < N := by simpa using hk
+  change ‖((prolateKinWeight k : ℝ) : ℂ) * (if h : k < N then v ⟨k, h⟩ else 0)‖ ^ 2 = 0
+  simp [hnot]
+
+/-- `prolateEmbed N` is an isometric embedding `EuclideanSpace ℂ (Fin N) → ProlateL2`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateembed-norm" (title := "satograssmannian-connesprolateoperator: prolateEmbed_norm")]
+theorem prolateEmbed_norm (N : ℕ) (v : EuclideanSpace ℂ (Fin N)) :
+    ‖prolateEmbed N v‖ = ‖v‖ := by
+  have hsq : ‖prolateEmbed N v‖ ^ 2 = ‖v‖ ^ 2 := by
+    rw [prolateL2_norm_sq_eq_tsum, EuclideanSpace.norm_sq_eq]
+    have hfin : (∑' k : ℕ, ‖(prolateEmbed N v) k‖ ^ 2) =
+        ∑ k ∈ Finset.range N, ‖(prolateEmbed N v) k‖ ^ 2 := by
+      refine tsum_eq_sum fun k hk => ?_
+      have hnot : ¬ k < N := by simpa using hk
+      change ‖if h : k < N then v ⟨k, h⟩ else 0‖ ^ 2 = 0
+      simp [hnot]
+    rw [hfin]
+    refine Finset.sum_bij (fun k hk => ⟨k, Finset.mem_range.mp hk⟩) ?_ ?_ ?_ ?_
+    · intro _ _; exact Finset.mem_univ _
+    · intro _ _ _ _ hEq; exact congrArg Fin.val hEq
+    · intro j _; exact ⟨j.1, Finset.mem_range.mpr j.isLt, Fin.ext rfl⟩
+    · intro k hk
+      have hlt : k < N := Finset.mem_range.mp hk
+      change ‖if h : k < N then v ⟨k, h⟩ else 0‖ ^ 2 = ‖v ⟨k, hlt⟩‖ ^ 2
+      simp [hlt]
+  nlinarith [norm_nonneg (prolateEmbed N v), norm_nonneg v]
+
+/-- **Exact Single-Coordinate Boundary Leakage Identity:**
+For every `N ≥ 1`, `c : ℝ`, and `v ∈ EuclideanSpace ℂ (Fin N)`, the discrepancy between
+applying the infinite-dimensional operator `prolateInfOp c` to the zero-padded vector
+and applying the finite-section operator `prolateEvenOp c N` then zero-padding is supported
+exclusively on coordinate `k = N`:
+`P_c (ι_N v) - ι_N (P_c^(N) v) = lp.single 2 N (c² · legendreU2Off (2(N-1)) · v_{N-1})`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-embed-sub-embed-op" (title := "satograssmannian-connesprolateoperator: prolateInfOp_embed_sub_embed_op")]
+theorem prolateInfOp_embed_sub_embed_op (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) :
+    (prolateInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_dom N v⟩ -
+        prolateEmbed N ((prolateEvenOp c N).op ⟨v, Submodule.mem_top⟩) =
+      lp.single 2 N (((c ^ 2 * legendreU2Off (2 * (N - 1)) : ℝ) : ℂ) * v ⟨N - 1, by omega⟩) := by
+  ext k
+  have hLHS : ((prolateInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_dom N v⟩ -
+        prolateEmbed N ((prolateEvenOp c N).op ⟨v, Submodule.mem_top⟩)) k =
+      ((prolateKinWeight k : ℝ) : ℂ) * (if h : k < N then v ⟨k, h⟩ else 0) +
+        prolateInfPotentialCoord c (fun j => if h : j < N then v ⟨j, h⟩ else 0) k -
+      (if h : k < N then
+        (((2 * (k : ℝ)) * (2 * (k : ℝ) + 1) : ℝ) : ℂ) * v ⟨k, h⟩ +
+          prolateEvenPotentialCoord c N v ⟨k, h⟩
+      else 0) := rfl
+  rw [hLHS, lp.single_apply, Pi.single_apply]
+  by_cases hlt : k < N
+  · have hne : k ≠ N := by omega
+    have hprev_lt : k - 1 < N := by omega
+    simp only [hlt, hne, hprev_lt, ↓reduceDIte, ↓reduceIte, prolateKinWeight,
+      prolateInfPotentialCoord, prolateEvenPotentialCoord]
+    by_cases h1 : k + 1 < N
+    · by_cases h0 : 0 < k
+      · simp [h1, h0]
+      · simp [h1, h0]
+    · by_cases h0 : 0 < k
+      · simp [h1, h0]
+      · simp [h1, h0]
+  · by_cases heq : k = N
+    · subst heq
+      have hpos : 0 < k := by omega
+      have hlt_prev : k - 1 < k := by omega
+      have hnot_succ : ¬ k + 1 < k := by omega
+      simp only [lt_self_iff_false, hnot_succ, hpos, hlt_prev, ↓reduceDIte, ↓reduceIte,
+        prolateInfPotentialCoord, mul_zero, zero_add, add_zero, sub_zero]
+      push_cast
+      ring
+    · have hgt : N < k := by omega
+      have hnot_succ : ¬ k + 1 < N := by omega
+      have hnot_prev : ¬ k - 1 < N := by omega
+      have hpos : 0 < k := by omega
+      simp [hlt, heq, hnot_succ, hnot_prev, hpos, prolateInfPotentialCoord]
+
+/-- **Exact Boundary-Leakage Norm:**
+`‖P_c (ι_N v) - ι_N (P_c^(N) v)‖ = c² · legendreU2Off (2(N-1)) · ‖v_{N-1}‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-embed-boundary-leakage-norm" (title := "satograssmannian-connesprolateoperator: prolateInfOp_embed_boundary_leakage_norm")]
+theorem prolateInfOp_embed_boundary_leakage_norm (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) :
+    ‖(prolateInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_dom N v⟩ -
+        prolateEmbed N ((prolateEvenOp c N).op ⟨v, Submodule.mem_top⟩)‖ =
+      c ^ 2 * legendreU2Off (2 * (N - 1)) * ‖v ⟨N - 1, by omega⟩‖ := by
+  rw [prolateInfOp_embed_sub_embed_op c hN v,
+    lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_mul, Complex.norm_real]
+  have hnn : 0 ≤ c ^ 2 * legendreU2Off (2 * (N - 1)) := by
+    unfold legendreU2Off
+    positivity
+  rw [Real.norm_of_nonneg hnn]
+
+/-- **Finite-Section Eigenpair Weyl Residual Bound:**
+If `v ∈ EuclideanSpace ℂ (Fin N)` is an eigenvector of `prolateEvenOp c N` with
+eigenvalue `lam`, then its zero-padded embedding into `ProlateL2` is an approximate
+eigenvector of `prolateInfOp c` with residual bounded uniformly by
+`(1 / 3) · c² · ‖v_{N-1}‖`. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-embed-eigenpair-residual-le" (title := "satograssmannian-connesprolateoperator: prolateInfOp_embed_eigenpair_residual_le")]
+theorem prolateInfOp_embed_eigenpair_residual_le (c : ℝ) {N : ℕ} (hN : 1 ≤ N)
+    (v : EuclideanSpace ℂ (Fin N)) (lam : ℂ)
+    (heig : (prolateEvenOp c N).op ⟨v, Submodule.mem_top⟩ = lam • v) :
+    ‖(prolateInfOp c).op ⟨prolateEmbed N v, prolateEmbed_mem_dom N v⟩ -
+        lam • prolateEmbed N v‖ ≤
+      (1 / 3 : ℝ) * c ^ 2 * ‖v ⟨N - 1, by omega⟩‖ := by
+  have hsmul : prolateEmbed N ((prolateEvenOp c N).op ⟨v, Submodule.mem_top⟩) =
+      lam • prolateEmbed N v := by
+    rw [heig]
+    ext k
+    change (if h : k < N then (lam • v) ⟨k, h⟩ else 0) =
+      lam * (if h : k < N then v ⟨k, h⟩ else 0)
+    split_ifs <;> simp
+  rw [← hsmul, prolateInfOp_embed_boundary_leakage_norm c hN v]
+  have ho := legendreU2Off_le_one_third (2 * (N - 1))
+  have hnn : 0 ≤ c ^ 2 * ‖v ⟨N - 1, by omega⟩‖ := by positivity
+  nlinarith
+
 end InfiniteDimensionalProlate
 
 end
