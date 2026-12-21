@@ -1022,4 +1022,365 @@ theorem abs_log_norm_finset_det3_sdiff_sub_det2_critical_line_le {S₁ S₂ : Fi
   exact abs_log_norm_finset_det3_sub_det2_critical_line_le (S₂ \ S₁)
     (fun p hp => hS₂ p (Finset.sdiff_subset hp)) t
 
+/-! ### Track C (Stage C1): Local Taylor Remainder Bounds on `E₂ - 1`, `E₃ - 1` & Real-Axis Positivity -/
+
+/-- Local Taylor remainder bound for `E₂(z) - 1`:
+`‖E₂(z) - 1‖ ≤ (1/2) ‖z‖² exp(‖z‖)` for every `z : ℂ`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse2-sub-one-le" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE2_sub_one_le")]
+theorem norm_weierstrassE2_sub_one_le (z : ℂ) :
+    ‖weierstrassE2 z - 1‖ ≤ (1 / 2 : ℝ) * ‖z‖ ^ 2 * Real.exp ‖z‖ := by
+  have h1 : weierstrassE2 z - 1 = CarlemanWeierstrass.weierstrassRemainder 2 z := by
+    rw [weierstrassE2_eq_weierstrassFactor_two]
+    rfl
+  rw [h1]
+  have hrem := CarlemanWeierstrass.norm_weierstrassRemainder_le (A := ℂ) (by simp) (k := 2)
+    (by norm_num) z
+  have hexp : CarlemanWeierstrass.weierstrassExpBound 2 ‖z‖ = ‖z‖ := by
+    unfold CarlemanWeierstrass.weierstrassExpBound
+    have hIco : Finset.Ico 1 2 = {1} := by decide
+    rw [hIco]
+    simp
+  rw [hexp] at hrem
+  simpa using hrem
+
+/-- Local Taylor remainder bound for `E₃(z) - 1`:
+`‖E₃(z) - 1‖ ≤ (1/3) ‖z‖³ exp(‖z‖ + (1/2) ‖z‖²)` for every `z : ℂ`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse3-sub-one-le" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE3_sub_one_le")]
+theorem norm_weierstrassE3_sub_one_le (z : ℂ) :
+    ‖weierstrassE3 z - 1‖ ≤
+      (1 / 3 : ℝ) * ‖z‖ ^ 3 * Real.exp (‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2) := by
+  have h1 : weierstrassE3 z - 1 = CarlemanWeierstrass.weierstrassRemainder 3 z := by
+    rw [weierstrassE3_eq_weierstrassFactor_three]
+    rfl
+  rw [h1]
+  have hrem := CarlemanWeierstrass.norm_weierstrassRemainder_le (A := ℂ) (by simp) (k := 3)
+    (by norm_num) z
+  have hexp : CarlemanWeierstrass.weierstrassExpBound 3 ‖z‖ = ‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2 := by
+    unfold CarlemanWeierstrass.weierstrassExpBound
+    have hIco : Finset.Ico 1 3 = {1, 2} := by decide
+    rw [hIco, Finset.sum_pair (by decide : (1 : ℕ) ≠ 2)]
+    norm_num
+    ring
+  rw [hexp] at hrem
+  simpa using hrem
+
+/-- Uniform unit-disk cubic remainder bound for `E₃(z) - 1`:
+for `‖z‖ ≤ 1`, `‖E₃(z) - 1‖ ≤ (1/3) exp(3/2) ‖z‖³`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-norm-weierstrasse3-sub-one-le-unit-disk" (title := "satograssmannian-adelicrenormalization: norm_weierstrassE3_sub_one_le_on_unit_disk")]
+theorem norm_weierstrassE3_sub_one_le_on_unit_disk {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    ‖weierstrassE3 z - 1‖ ≤ ((1 / 3 : ℝ) * Real.exp (3 / 2 : ℝ)) * ‖z‖ ^ 3 := by
+  have h := norm_weierstrassE3_sub_one_le z
+  have harg : ‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2 ≤ 3 / 2 := by
+    have hsq : ‖z‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg z]
+    linarith
+  have hexp : Real.exp (‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2) ≤ Real.exp (3 / 2 : ℝ) :=
+    Real.exp_le_exp.mpr harg
+  have hcoeff : 0 ≤ (1 / 3 : ℝ) * ‖z‖ ^ 3 := by positivity
+  calc ‖weierstrassE3 z - 1‖
+      ≤ (1 / 3 : ℝ) * ‖z‖ ^ 3 * Real.exp (‖z‖ + (1 / 2 : ℝ) * ‖z‖ ^ 2) := h
+    _ ≤ (1 / 3 : ℝ) * ‖z‖ ^ 3 * Real.exp (3 / 2 : ℝ) :=
+        mul_le_mul_of_nonneg_left hexp hcoeff
+    _ = ((1 / 3 : ℝ) * Real.exp (3 / 2 : ℝ)) * ‖z‖ ^ 3 := by ring
+
+/-- Real-axis strict positivity of `E₁(-p^{-σ}) = 1 - p^{-σ}` for `p ≥ 2` and real `σ > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse1-re-pos-of-real" (title := "satograssmannian-adelicrenormalization: weierstrassE1_re_pos_of_real")]
+theorem weierstrassE1_re_pos_of_real {p : ℕ} (hp : 2 ≤ p) {σ : ℝ} (hσ : 0 < σ) :
+    0 < (weierstrassE1 (-((p : ℂ) ^ (-(σ : ℂ))))).re := by
+  unfold weierstrassE1
+  have hp0 : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 0 < p)
+  have hcpow : ((p : ℂ) ^ (-(σ : ℂ))) = (((p : ℝ) ^ (-σ) : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_natCast, ← Complex.ofReal_neg, Complex.ofReal_cpow hp0.le]
+  rw [hcpow]
+  simp only [Complex.add_re, Complex.one_re, Complex.neg_re, Complex.ofReal_re]
+  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+  have hlt : (p : ℝ) ^ (-σ) < 1 := Real.rpow_lt_one_of_one_lt_of_neg hp1 (neg_lt_zero.mpr hσ)
+  linarith
+
+/-- Real-axis strict positivity of `E₂(-p^{-σ})` for `p ≥ 2` and real `σ > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse2-re-pos-of-real" (title := "satograssmannian-adelicrenormalization: weierstrassE2_re_pos_of_real")]
+theorem weierstrassE2_re_pos_of_real {p : ℕ} (hp : 2 ≤ p) {σ : ℝ} (hσ : 0 < σ) :
+    0 < (weierstrassE2 (-((p : ℂ) ^ (-(σ : ℂ))))).re := by
+  unfold weierstrassE2
+  have hp0 : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 0 < p)
+  have hcpow : ((p : ℂ) ^ (-(σ : ℂ))) = (((p : ℝ) ^ (-σ) : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_natCast, ← Complex.ofReal_neg, Complex.ofReal_cpow hp0.le]
+  rw [hcpow]
+  have hexp : Complex.exp (- -(((p : ℝ) ^ (-σ) : ℝ) : ℂ)) =
+      ((Real.exp ((p : ℝ) ^ (-σ)) : ℝ) : ℂ) := by
+    rw [neg_neg, Complex.ofReal_exp]
+  rw [hexp]
+  have hmul :
+      ((1 : ℂ) + -(((p : ℝ) ^ (-σ) : ℝ) : ℂ)) * ((Real.exp ((p : ℝ) ^ (-σ)) : ℝ) : ℂ) =
+      (((1 - (p : ℝ) ^ (-σ)) * Real.exp ((p : ℝ) ^ (-σ)) : ℝ) : ℂ) := by
+    push_cast; ring
+  rw [hmul, Complex.ofReal_re]
+  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+  have hlt : (p : ℝ) ^ (-σ) < 1 := Real.rpow_lt_one_of_one_lt_of_neg hp1 (neg_lt_zero.mpr hσ)
+  exact mul_pos (by linarith) (Real.exp_pos _)
+
+/-- Real-axis strict positivity of `E₃(-p^{-σ})` for `p ≥ 2` and real `σ > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-weierstrasse3-re-pos-of-real" (title := "satograssmannian-adelicrenormalization: weierstrassE3_re_pos_of_real")]
+theorem weierstrassE3_re_pos_of_real {p : ℕ} (hp : 2 ≤ p) {σ : ℝ} (hσ : 0 < σ) :
+    0 < (weierstrassE3 (-((p : ℂ) ^ (-(σ : ℂ))))).re := by
+  unfold weierstrassE3
+  have hp0 : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 0 < p)
+  have hcpow : ((p : ℂ) ^ (-(σ : ℂ))) = (((p : ℝ) ^ (-σ) : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_natCast, ← Complex.ofReal_neg, Complex.ofReal_cpow hp0.le]
+  rw [hcpow]
+  have hexp :
+      Complex.exp (- -(((p : ℝ) ^ (-σ) : ℝ) : ℂ) +
+        (1 / 2 : ℂ) * (-(((p : ℝ) ^ (-σ) : ℝ) : ℂ)) ^ 2) =
+      ((Real.exp ((p : ℝ) ^ (-σ) + (1 / 2 : ℝ) * ((p : ℝ) ^ (-σ)) ^ 2) : ℝ) : ℂ) := by
+    rw [Complex.ofReal_exp]
+    congr 1
+    push_cast
+    ring
+  rw [hexp]
+  have hmul :
+      ((1 : ℂ) + -(((p : ℝ) ^ (-σ) : ℝ) : ℂ)) *
+        ((Real.exp ((p : ℝ) ^ (-σ) + (1 / 2 : ℝ) * ((p : ℝ) ^ (-σ)) ^ 2) : ℝ) : ℂ) =
+      (((1 - (p : ℝ) ^ (-σ)) *
+        Real.exp ((p : ℝ) ^ (-σ) + (1 / 2 : ℝ) * ((p : ℝ) ^ (-σ)) ^ 2) : ℝ) : ℂ) := by
+    push_cast; ring
+  rw [hmul, Complex.ofReal_re]
+  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (by omega : 1 < p)
+  have hlt : (p : ℝ) ^ (-σ) < 1 := Real.rpow_lt_one_of_one_lt_of_neg hp1 (neg_lt_zero.mpr hσ)
+  exact mul_pos (by linarith) (Real.exp_pos _)
+
+/-- Real-axis strict positivity of finite-cutoff `det₃(S, σ)` for real `σ > 0`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-finset-det3-re-pos-of-real" (title := "satograssmannian-adelicrenormalization: finset_det3_re_pos_of_real")]
+theorem finset_det3_re_pos_of_real (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {σ : ℝ} (hσ : 0 < σ) :
+    0 < (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-(σ : ℂ))))).re := by
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Complex.mul_re]
+      have ha_im : (weierstrassE3 (-((a : ℂ) ^ (-(σ : ℂ))))).im = 0 := by
+        have h := finset_det3_im_eq_zero_of_real {a} (s := (σ : ℂ)) (by simp)
+        simpa using h
+      have hs_im : (∏ p ∈ s, weierstrassE3 (-((p : ℂ) ^ (-(σ : ℂ))))).im = 0 :=
+        finset_det3_im_eq_zero_of_real s (s := (σ : ℂ)) (by simp)
+      rw [ha_im, hs_im, mul_zero, sub_zero]
+      exact mul_pos (weierstrassE3_re_pos_of_real (hS a (Finset.mem_insert_self a s)) hσ)
+        (ih fun p hp => hS p (Finset.mem_insert_of_mem hp))
+
+/-! ### Track C (Stage C2): Unconditional Infinite-Product Convergence & Nonvanishing of `det₃` on `Re(s) > 1/3` -/
+
+/-- Prime-supported diagonal eigenvalue sequence `λ_n(s) = -p^{-s}` if `n = p` is prime,
+and `0` otherwise. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-adelicprimeeigenval" (title := "satograssmannian-adelicrenormalization: adelicPrimeEigenval")]
+noncomputable def adelicPrimeEigenval (s : ℂ) (n : ℕ) : ℂ :=
+  if Nat.Prime n then -((n : ℂ) ^ (-s)) else 0
+
+/-- **Schatten `ℓ^k` Summability of Prime Eigenvalues on `Re(s) > 1/k`:**
+For any `k ≥ 1` and `s : ℂ` with `1 / k < s.re`, `∑_{n : ℕ} ‖adelicPrimeEigenval s n‖^k < ∞`.
+In particular, `k = 3` covers the entire critical line `Re(s) = 1/2`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-summable-norm-adelicprimeeigenval-pow" (title := "satograssmannian-adelicrenormalization: summable_norm_adelicPrimeEigenval_pow")]
+theorem summable_norm_adelicPrimeEigenval_pow {k : ℕ} (hk : 1 ≤ k) {s : ℂ}
+    (hs : (1 : ℝ) / (k : ℝ) < s.re) :
+    Summable (fun n : ℕ => ‖adelicPrimeEigenval s n‖ ^ k) := by
+  have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast (by omega : 0 < k)
+  have hks_gt_one : (1 : ℝ) < (k : ℝ) * s.re := by
+    have := (div_lt_iff₀ hkpos).mp hs
+    linarith
+  have hdom : Summable (fun n : ℕ => ((n : ℝ) ^ ((k : ℝ) * s.re))⁻¹) :=
+    Real.summable_nat_rpow_inv.mpr hks_gt_one
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) hdom
+  unfold adelicPrimeEigenval
+  split_ifs with hp
+  · have hpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hp.pos
+    rw [norm_neg, norm_nat_cpow_neg hp.pos s, ← Real.rpow_natCast, ← Real.rpow_mul hpos.le]
+    have hexp : (-s.re) * (k : ℝ) = -((k : ℝ) * s.re) := by ring
+    rw [hexp, Real.rpow_neg hpos.le]
+  · rw [norm_zero, zero_pow (by omega)]
+    exact inv_nonneg.mpr (Real.rpow_nonneg (Nat.cast_nonneg n) _)
+
+/-- **Unconditional `det₃` Infinite-Product Convergence & Nonvanishing on `Re(s) > 1/3`:**
+Covering the entire critical line `Re(s) = 1/2`, the order-3 Carleman product
+`∏' n, E₃(adelicPrimeEigenval s n)` converges unconditionally and is strictly nonzero. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-det3-adelic-multipliable-ne-zero" (title := "satograssmannian-adelicrenormalization: det3_adelic_multipliable_and_ne_zero_of_re_gt_one_third")]
+theorem det3_adelic_multipliable_and_ne_zero_of_re_gt_one_third {s : ℂ}
+    (hs : (1 : ℝ) / 3 < s.re) :
+    Multipliable (fun n : ℕ => weierstrassE3 (adelicPrimeEigenval s n)) ∧
+      (∏' n : ℕ, weierstrassE3 (adelicPrimeEigenval s n)) ≠ 0 := by
+  have hsum : Summable (fun n : ℕ => ‖adelicPrimeEigenval s n‖ ^ 3) :=
+    summable_norm_adelicPrimeEigenval_pow (k := 3) (by norm_num) (by simpa using hs)
+  have heq : (fun n : ℕ => weierstrassE3 (adelicPrimeEigenval s n)) =
+      (fun n : ℕ => CarlemanWeierstrass.weierstrassFactor 3 (adelicPrimeEigenval s n)) := by
+    funext n
+    exact weierstrassE3_eq_weierstrassFactor_three _
+  rw [heq]
+  refine ⟨CarlemanWeierstrass.multipliable_weierstrassFactor_of_lk (by norm_num) hsum, ?_⟩
+  change CarlemanWeierstrass.detKDiag 3 (adelicPrimeEigenval s) ≠ 0
+  rw [CarlemanWeierstrass.detKDiag_ne_zero_iff (by norm_num) hsum]
+  intro n
+  unfold adelicPrimeEigenval
+  split_ifs with hp
+  · intro hneg1
+    have hnorm1 : ‖-((n : ℂ) ^ (-s))‖ = 1 := by rw [hneg1, norm_neg, norm_one]
+    rw [norm_neg, norm_nat_cpow_neg hp.pos s] at hnorm1
+    have h1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hp.one_lt
+    have hlt : (n : ℝ) ^ (-s.re) < 1 :=
+      Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
+    linarith
+  · norm_num
+
+/-- **Unconditional `det₂` Infinite-Product Convergence & Nonvanishing on `Re(s) > 1/2`:** -/
+@[blueprint "the:satograssmannian-adelicrenormalization-det2-adelic-multipliable-ne-zero" (title := "satograssmannian-adelicrenormalization: det2_adelic_multipliable_and_ne_zero_of_re_gt_half")]
+theorem det2_adelic_multipliable_and_ne_zero_of_re_gt_half {s : ℂ}
+    (hs : (1 : ℝ) / 2 < s.re) :
+    Multipliable (fun n : ℕ => weierstrassE2 (adelicPrimeEigenval s n)) ∧
+      (∏' n : ℕ, weierstrassE2 (adelicPrimeEigenval s n)) ≠ 0 := by
+  have hsum : Summable (fun n : ℕ => ‖adelicPrimeEigenval s n‖ ^ 2) :=
+    summable_norm_adelicPrimeEigenval_pow (k := 2) (by norm_num) (by simpa using hs)
+  have heq : (fun n : ℕ => weierstrassE2 (adelicPrimeEigenval s n)) =
+      (fun n : ℕ => CarlemanWeierstrass.weierstrassFactor 2 (adelicPrimeEigenval s n)) := by
+    funext n
+    exact weierstrassE2_eq_weierstrassFactor_two _
+  rw [heq]
+  refine ⟨CarlemanWeierstrass.multipliable_weierstrassFactor_of_lk (by norm_num) hsum, ?_⟩
+  change CarlemanWeierstrass.detKDiag 2 (adelicPrimeEigenval s) ≠ 0
+  rw [CarlemanWeierstrass.detKDiag_ne_zero_iff (by norm_num) hsum]
+  intro n
+  unfold adelicPrimeEigenval
+  split_ifs with hp
+  · intro hneg1
+    have hnorm1 : ‖-((n : ℂ) ^ (-s))‖ = 1 := by rw [hneg1, norm_neg, norm_one]
+    rw [norm_neg, norm_nat_cpow_neg hp.pos s] at hnorm1
+    have h1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hp.one_lt
+    have hlt : (n : ℝ) ^ (-s.re) < 1 :=
+      Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
+    linarith
+  · norm_num
+
+/-- **Unconditional `det₁` (Euler Product) Convergence & Nonvanishing on `Re(s) > 1`:** -/
+@[blueprint "the:satograssmannian-adelicrenormalization-det1-adelic-multipliable-ne-zero" (title := "satograssmannian-adelicrenormalization: det1_adelic_multipliable_and_ne_zero_of_re_gt_one")]
+theorem det1_adelic_multipliable_and_ne_zero_of_re_gt_one {s : ℂ}
+    (hs : (1 : ℝ) < s.re) :
+    Multipliable (fun n : ℕ => weierstrassE1 (adelicPrimeEigenval s n)) ∧
+      (∏' n : ℕ, weierstrassE1 (adelicPrimeEigenval s n)) ≠ 0 := by
+  have hsum : Summable (fun n : ℕ => ‖adelicPrimeEigenval s n‖ ^ 1) :=
+    summable_norm_adelicPrimeEigenval_pow (k := 1) (by norm_num) (by simpa using hs)
+  have heq : (fun n : ℕ => weierstrassE1 (adelicPrimeEigenval s n)) =
+      (fun n : ℕ => CarlemanWeierstrass.weierstrassFactor 1 (adelicPrimeEigenval s n)) := by
+    funext n
+    exact weierstrassE1_eq_weierstrassFactor_one _
+  rw [heq]
+  refine ⟨CarlemanWeierstrass.multipliable_weierstrassFactor_of_lk (by norm_num) hsum, ?_⟩
+  change CarlemanWeierstrass.detKDiag 1 (adelicPrimeEigenval s) ≠ 0
+  rw [CarlemanWeierstrass.detKDiag_ne_zero_iff (by norm_num) hsum]
+  intro n
+  unfold adelicPrimeEigenval
+  split_ifs with hp
+  · intro hneg1
+    have hnorm1 : ‖-((n : ℂ) ^ (-s))‖ = 1 := by rw [hneg1, norm_neg, norm_one]
+    rw [norm_neg, norm_nat_cpow_neg hp.pos s] at hnorm1
+    have h1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hp.one_lt
+    have hlt : (n : ℝ) ^ (-s.re) < 1 :=
+      Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
+    linarith
+  · norm_num
+
+/-! ### Track C (Stage C3): Schatten `ℐ₁ / ℐ₂ / ℐ₃` Tail Convergence & Finite-Range `det₃` Limit -/
+
+/-- Schatten-`ℐ_k` tail seminorm (raised to the `k`-th power) beyond integer cutoff `X`:
+`∑_{n ≥ X, n prime} ‖n^{-s}‖^k`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-adelicschattentailpow" (title := "satograssmannian-adelicrenormalization: adelicSchattenTailPow")]
+noncomputable def adelicSchattenTailPow (k : ℕ) (X : ℕ) (s : ℂ) : ℝ :=
+  (∑' n : ℕ, ‖adelicPrimeEigenval s n‖ ^ k) -
+    ∑ n ∈ Finset.range X, ‖adelicPrimeEigenval s n‖ ^ k
+
+/-- **Schatten `ℐ_k` Tail Convergence as `X → ∞` on `Re(s) > 1/k`:**
+Unconditionally covers trace-class `ℐ₁` (`Re(s) > 1`), Hilbert–Schmidt `ℐ₂` (`Re(s) > 1/2`),
+and Schatten `ℐ₃` (`Re(s) > 1/3`, including the entire critical line `Re(s) = 1/2`). -/
+@[blueprint "the:satograssmannian-adelicrenormalization-adelicschattentailpow-tendsto-zero" (title := "satograssmannian-adelicrenormalization: adelicSchattenTailPow_tendsto_zero")]
+theorem adelicSchattenTailPow_tendsto_zero {k : ℕ} (hk : 1 ≤ k) {s : ℂ}
+    (hs : (1 : ℝ) / (k : ℝ) < s.re) :
+    Filter.Tendsto (fun X : ℕ => adelicSchattenTailPow k X s) Filter.atTop (nhds 0) := by
+  have hsum : Summable (fun n : ℕ => ‖adelicPrimeEigenval s n‖ ^ k) :=
+    summable_norm_adelicPrimeEigenval_pow hk hs
+  have hlim : Filter.Tendsto
+      (fun X : ℕ => ∑ n ∈ Finset.range X, ‖adelicPrimeEigenval s n‖ ^ k)
+      Filter.atTop (nhds (∑' n : ℕ, ‖adelicPrimeEigenval s n‖ ^ k)) :=
+    hsum.hasSum.tendsto_sum_nat
+  have hsub := (tendsto_const_nhds (x := ∑' n : ℕ, ‖adelicPrimeEigenval s n‖ ^ k)).sub hlim
+  simpa [adelicSchattenTailPow, sub_self] using hsub
+
+/-- **Critical-Line Schatten `ℐ₃` Tail Convergence (`Re(s) = 1/2`):** -/
+@[blueprint "the:satograssmannian-adelicrenormalization-adelic-i3-critical-line-tendsto-zero" (title := "satograssmannian-adelicrenormalization: adelic_I3_tail_tendsto_zero_critical_line")]
+theorem adelic_I3_tail_tendsto_zero_critical_line (t : ℝ) :
+    Filter.Tendsto
+      (fun X : ℕ => adelicSchattenTailPow 3 X ((1 / 2 : ℂ) + (t : ℂ) * Complex.I))
+      Filter.atTop (nhds 0) :=
+  adelicSchattenTailPow_tendsto_zero (k := 3) (by norm_num) (by norm_num)
+
+/-- **Unconditional Finite-Range Convergence of `det₃` to the Global Product on `Re(s) > 1/3`:**
+Along `S_X = (Finset.range X).filter Nat.Prime`,
+`∏_{p ∈ S_X} E₃(-p^{-s}) → ∏' n, E₃(adelicPrimeEigenval s n) ≠ 0` as `X → ∞`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-adelic-det3-finset-range-tendsto-tprod" (title := "satograssmannian-adelicrenormalization: adelic_det3_finset_range_tendsto_tprod")]
+theorem adelic_det3_finset_range_tendsto_tprod {s : ℂ} (hs : (1 : ℝ) / 3 < s.re) :
+    Filter.Tendsto
+      (fun X : ℕ =>
+        ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s))))
+      Filter.atTop
+      (nhds (∏' n : ℕ, weierstrassE3 (adelicPrimeEigenval s n))) := by
+  obtain ⟨hmult, _⟩ := det3_adelic_multipliable_and_ne_zero_of_re_gt_one_third hs
+  have hnat := hmult.hasProd.tendsto_prod_nat
+  have heq : (fun X : ℕ =>
+        ∏ p ∈ (Finset.range X).filter Nat.Prime, weierstrassE3 (-((p : ℂ) ^ (-s)))) =
+      (fun X : ℕ => ∏ n ∈ Finset.range X, weierstrassE3 (adelicPrimeEigenval s n)) := by
+    funext X
+    rw [Finset.prod_filter]
+    refine Finset.prod_congr rfl fun n _ => ?_
+    unfold adelicPrimeEigenval
+    split_ifs with hp
+    · rfl
+    · unfold weierstrassE3; simp
+  rw [heq]
+  exact hnat
+
+/-! ### Track C (Stage C4): Archimedean-Completed Counterterm Separation & Mertens Accounting -/
+
+/-- Archimedean-completed finite-cutoff Euler product `archFactor s * ∏_{p ∈ S} (1 - p^{-s})`. -/
+@[blueprint "def:satograssmannian-adelicrenormalization-completedeulerapprox" (title := "satograssmannian-adelicrenormalization: completedEulerApprox")]
+noncomputable def completedEulerApprox (archFactor : ℂ → ℂ) (S : Finset ℕ) (s : ℂ) : ℂ :=
+  archFactor s * ∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))
+
+/-- **Exact Archimedean-Completed `det₃` Counterterm Factorization (`RH-OPEN-3b`):**
+Separates the archimedean Gamma completion `archFactor s`, the unconditionally convergent
+`ℐ₃` product `∏_{p ∈ S} E₃(-p^{-s})`, and the explicit counterterm
+`exp(-∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-completedeulerapprox-eq-arch-det3-counterterm" (title := "satograssmannian-adelicrenormalization: completedEulerApprox_eq_arch_mul_det3_mul_counterterm")]
+theorem completedEulerApprox_eq_arch_mul_det3_mul_counterterm
+    (archFactor : ℂ → ℂ) (S : Finset ℕ) (s : ℂ) :
+    completedEulerApprox archFactor S s =
+      archFactor s *
+        (∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))) *
+        Complex.exp (-∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)) := by
+  unfold completedEulerApprox
+  rw [finset_euler_prod_eq_det3_mul_counterterm S s, mul_assoc]
+
+/-- **Critical-Line Log-Modulus Split for the Completed Euler Product (`s = 1/2 + i t`):**
+Isolates `log ‖archFactor s‖`, the convergent `log ‖det₃(S, s)‖`, the oscillatory linear sum,
+and the quadratic Mertens harmonic counterterm bounded by `(1/2) ∑_{p ∈ S} p⁻¹`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-completedeulerapprox-crit-split" (title := "satograssmannian-adelicrenormalization: log_norm_completedEulerApprox_critical_line_split")]
+theorem log_norm_completedEulerApprox_critical_line_split
+    (archFactor : ℂ → ℂ) (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p) (t : ℝ)
+    (harch : archFactor ((1 / 2 : ℂ) + (t : ℂ) * Complex.I) ≠ 0) :
+    Real.log ‖completedEulerApprox archFactor S ((1 / 2 : ℂ) + (t : ℂ) * Complex.I)‖ =
+      Real.log ‖archFactor ((1 / 2 : ℂ) + (t : ℂ) * Complex.I)‖ +
+        Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖ -
+        (∑ p ∈ S, ((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)) +
+          (1 / 2 : ℂ) * ((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))) ^ 2)).re := by
+  let s : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
+  have hs : 0 < s.re := by simp [s]
+  have harch_pos : 0 < ‖archFactor s‖ := norm_pos_iff.mpr harch
+  have heuler_pos : 0 < ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ :=
+    norm_pos_iff.mpr (finset_euler_prod_ne_zero_of_re_pos S hS hs)
+  unfold completedEulerApprox
+  rw [norm_mul, Real.log_mul (ne_of_gt harch_pos) (ne_of_gt heuler_pos),
+    log_norm_finset_euler_eq_det3_sub_counterterm S hS hs]
+  ring
+
 end Signals.SatoGrassmannian.AdelicRenormalization
