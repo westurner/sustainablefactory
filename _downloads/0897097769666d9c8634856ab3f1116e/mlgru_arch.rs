@@ -392,6 +392,287 @@ impl PackedTernaryMatrix {
             r += 1;
         }
     }
+
+    /// Zero-skipping `trailing_zeros` (`ctz`) sparse MatVec directly on the 2-bit bitplanes
+    /// (`0` extra memory): skips all zero weights (`~34.5%` in `Qwen3.5-0.8B`) in `O(nnz)` time.
+    pub fn matvec_f32_sparse_ctz(&self, x: &[f32], out: &mut [f32]) {
+        let total_rows = self.rows.min(out.len());
+        let scale = self.scale;
+        for r in 0..total_rows {
+            let base = r * self.words_per_row;
+            let mut acc = 0.0_f32;
+            for w_idx in 0..self.words_per_row {
+                let mut act = self.active_bits[base + w_idx];
+                if act == 0 {
+                    continue;
+                }
+                let sgn = self.sign_bits[base + w_idx];
+                let col_base = w_idx * 16;
+                while act != 0 {
+                    let b = act.trailing_zeros() as usize;
+                    let c = col_base + b;
+                    if c < x.len() {
+                        let xv = x[c];
+                        if ((sgn >> b) & 1) != 0 {
+                            acc -= xv;
+                        } else {
+                            acc += xv;
+                        }
+                    }
+                    act &= act - 1;
+                }
+            }
+            out[r] = acc * scale;
+        }
+    }
+}
+
+/// Optional CSR-packed sparse ternary matrix (`row_offsets` + `u16` `(col: 15b | sign: 1b)`):
+/// stores only non-zero entries, beating 2-bit dense storage when sparsity `s >= 87.5%`
+/// (`< 2.0` bits/wt) and skipping all zeros in `O(nnz)` time.
+#[derive(Debug, Clone)]
+pub struct SparseTernaryMatrix {
+    pub rows: usize,
+    pub cols: usize,
+    pub row_offsets: Vec<u32>,
+    pub nz_col_sign: Vec<u16>,
+    pub scale: f32,
+}
+
+impl SparseTernaryMatrix {
+    pub fn from_i8(weights: &[i8], rows: usize, cols: usize, scale: f32) -> Self {
+        assert!(cols <= 32768, "CSR u16 col index supports cols <= 32768");
+        let mut row_offsets = Vec::with_capacity(rows + 1);
+        let mut nz_col_sign = Vec::new();
+        row_offsets.push(0);
+        for r in 0..rows {
+            let row_slice = &weights[r * cols..(r + 1) * cols];
+            for (c, &w) in row_slice.iter().enumerate() {
+                if w == 1 {
+                    nz_col_sign.push(c as u16);
+                } else if w == -1 {
+                    nz_col_sign.push((c as u16) | 0x8000);
+                }
+            }
+            row_offsets.push(nz_col_sign.len() as u32);
+        }
+        Self {
+            rows,
+            cols,
+            row_offsets,
+            nz_col_sign,
+            scale,
+        }
+    }
+
+    pub fn memory_bytes(&self) -> usize {
+        self.row_offsets.len() * 4 + self.nz_col_sign.len() * 2
+    }
+
+    pub fn nnz(&self) -> usize {
+        self.nz_col_sign.len()
+    }
+
+    pub fn matvec_f32(&self, x: &[f32], out: &mut [f32]) {
+        let total_rows = self.rows.min(out.len());
+        let scale = self.scale;
+        for r in 0..total_rows {
+            let start = self.row_offsets[r] as usize;
+            let end = self.row_offsets[r + 1] as usize;
+            let mut acc = 0.0_f32;
+            for &cs in &self.nz_col_sign[start..end] {
+                let c = (cs & 0x7FFF) as usize;
+                let xv = x[c];
+                if (cs & 0x8000) != 0 {
+                    acc -= xv;
+                } else {
+                    acc += xv;
+                }
+            }
+            out[r] = acc * scale;
+        }
+    }
+}
+
+/// Base-3 `5-trits-per-byte` packed ternary matrix (`1.60 bits/weight` vs. `log2(3) = 1.585`
+/// Shannon limit — eliminating `20%` of 2-bit packing overhead, `10.0x` smaller than `BF16`).
+/// Uses a `243`-entry L1-resident LUT (`1.2 KB`) for `O(1)` division-free decoding.
+#[derive(Debug, Clone)]
+pub struct PackedBase3TritMatrix {
+    pub rows: usize,
+    pub cols: usize,
+    pub bytes_per_row: usize,
+    pub data: Vec<u8>,
+    pub scale: f32,
+}
+
+const fn build_trit5_lut() -> [[i8; 5]; 243] {
+    let mut lut = [[0i8; 5]; 243];
+    let mut b = 0usize;
+    while b < 243 {
+        let mut v = b;
+        let mut k = 0usize;
+        while k < 5 {
+            lut[b][k] = (v % 3) as i8 - 1;
+            v /= 3;
+            k += 1;
+        }
+        b += 1;
+    }
+    lut
+}
+
+const TRIT5_LUT: [[i8; 5]; 243] = build_trit5_lut();
+
+impl PackedBase3TritMatrix {
+    pub fn from_i8(weights: &[i8], rows: usize, cols: usize, scale: f32) -> Self {
+        let bytes_per_row = cols.div_ceil(5);
+        let mut data = vec![0u8; rows * bytes_per_row];
+        for r in 0..rows {
+            let row_slice = &weights[r * cols..(r + 1) * cols];
+            for b_idx in 0..bytes_per_row {
+                let c0 = b_idx * 5;
+                let mut code = 0u8;
+                let mut pow3 = 1u8;
+                for k in 0..5 {
+                    let w = if c0 + k < cols { row_slice[c0 + k] } else { 0 };
+                    let trit = (w + 1).clamp(0, 2) as u8;
+                    code += trit * pow3;
+                    if k < 4 {
+                        pow3 *= 3;
+                    }
+                }
+                data[r * bytes_per_row + b_idx] = code;
+            }
+        }
+        Self {
+            rows,
+            cols,
+            bytes_per_row,
+            data,
+            scale,
+        }
+    }
+
+    pub fn memory_bytes(&self) -> usize {
+        self.data.len()
+    }
+
+    pub fn matvec_f32(&self, x: &[f32], out: &mut [f32]) {
+        let total_rows = self.rows.min(out.len());
+        let scale = self.scale;
+        let full_groups = self.cols / 5;
+        for r in 0..total_rows {
+            let row_bytes = &self.data[r * self.bytes_per_row..(r + 1) * self.bytes_per_row];
+            let mut acc = 0.0_f32;
+            for b_idx in 0..full_groups {
+                let trits = TRIT5_LUT[row_bytes[b_idx] as usize];
+                let c0 = b_idx * 5;
+                for k in 0..5 {
+                    match trits[k] {
+                        1 => acc += x[c0 + k],
+                        -1 => acc -= x[c0 + k],
+                        _ => {}
+                    }
+                }
+            }
+            if full_groups * 5 < self.cols {
+                let trits = TRIT5_LUT[row_bytes[full_groups] as usize];
+                let c0 = full_groups * 5;
+                for k in 0..(self.cols - c0) {
+                    match trits[k] {
+                        1 => acc += x[c0 + k],
+                        -1 => acc -= x[c0 + k],
+                        _ => {}
+                    }
+                }
+            }
+            out[r] = acc * scale;
+        }
+    }
+}
+
+/// 8-bit `AVX2` `vpmaddubsw` (`32` weights/instruction) ternary MatVec (`W8A8` / `i8` activation
+/// quantized via `s_x = 127 / max|x|`): computes `x_u8 * w_i8` (with `x_u8 = (x_i8 + 128)` bias
+/// corrected by `128 * sum_c w_i8`) at `32` weights per cycle on any `x86_64` `AVX2` CPU.
+pub fn matvec_w_i8_x_f32_avx2_int8(
+    w_i8: &[i8],
+    rows: usize,
+    cols: usize,
+    w_scale: f32,
+    x: &[f32],
+    out: &mut [f32],
+) {
+    let max_abs = x.iter().map(|v| v.abs()).fold(0.0_f32, f32::max).max(1e-12);
+    let s_x = 127.0_f32 / max_abs;
+    let inv_scale = w_scale / s_x;
+    let x_u8: Vec<u8> = x
+        .iter()
+        .map(|&v| ((v * s_x).round().clamp(-128.0, 127.0) as i32 + 128) as u8)
+        .collect();
+
+    #[cfg(target_arch = "x86_64")]
+    {
+        if std::is_x86_feature_detected!("avx2") {
+            unsafe {
+                matvec_i8_vpmaddubsw_avx2(w_i8, rows, cols, inv_scale, &x_u8, out);
+            }
+            return;
+        }
+    }
+    for r in 0..rows.min(out.len()) {
+        let row = &w_i8[r * cols..(r + 1) * cols];
+        let mut acc = 0i32;
+        for c in 0..cols.min(x_u8.len()) {
+            acc += ((x_u8[c] as i32) - 128) * (row[c] as i32);
+        }
+        out[r] = (acc as f32) * inv_scale;
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn matvec_i8_vpmaddubsw_avx2(
+    w_i8: &[i8],
+    rows: usize,
+    cols: usize,
+    inv_scale: f32,
+    x_u8: &[u8],
+    out: &mut [f32],
+) {
+    use std::arch::x86_64::*;
+
+    let n = cols.min(x_u8.len());
+    let ones_16 = _mm256_set1_epi16(1);
+    let bias_128 = _mm256_set1_epi8(-128i8);
+
+    for r in 0..rows.min(out.len()) {
+        let row = &w_i8[r * cols..(r + 1) * cols];
+        let mut i = 0usize;
+        let mut vacc = _mm256_setzero_si256();
+        let mut vbias = _mm256_setzero_si256();
+
+        while i + 32 <= n {
+            let vx = unsafe { _mm256_loadu_si256(x_u8.as_ptr().add(i) as *const __m256i) };
+            let vw = unsafe { _mm256_loadu_si256(row.as_ptr().add(i) as *const __m256i) };
+            let prod16 = _mm256_maddubs_epi16(vx, vw);
+            vacc = _mm256_add_epi32(vacc, _mm256_madd_epi16(prod16, ones_16));
+            // Sum w_i8 via vpmaddubsw(128, w_i8) -> 128 * (w_even + w_odd) -> sum via madd_epi16(1)
+            let b16 = _mm256_maddubs_epi16(bias_128, vw);
+            vbias = _mm256_add_epi32(vbias, _mm256_madd_epi16(b16, ones_16));
+            i += 32;
+        }
+
+        let vnet = _mm256_sub_epi32(vacc, vbias);
+        let mut tmp = [0i32; 8];
+        unsafe { _mm256_storeu_si256(tmp.as_mut_ptr() as *mut __m256i, vnet) };
+        let mut acc: i32 = tmp.iter().sum();
+        while i < n {
+            acc += ((x_u8[i] as i32) - 128) * (row[i] as i32);
+            i += 1;
+        }
+        out[r] = (acc as f32) * inv_scale;
+    }
 }
 
 /// Batched zero-FP-MAC ternary matrix multiplication `C[m x n] = A[m x k] @ W_i8[n x k]^T`
@@ -712,5 +993,41 @@ mod tests {
         let rep = run_mlgru_qci_ncm_arch_benchmark(256, 5_000);
         assert!(rep.max_arch_vs_scalar_err < 1e-12);
         assert!(rep.qci_ncm_mlgru_vs_ncm_attn_speedup > 10.0);
+    }
+
+    #[test]
+    fn mlgru_base3_sparse_ctz_csr_and_vpmaddubsw_match_reference() {
+        let rows = 32usize;
+        let cols = 64usize;
+        let w: Vec<i8> = (0..rows * cols)
+            .map(|j| if j % 5 == 0 { 1 } else if j % 7 == 0 { -1 } else { 0 })
+            .collect();
+        let x: Vec<f32> = (0..cols).map(|j| ((j % 11) as f32) * 0.1 - 0.5).collect();
+        let scale = 0.25_f32;
+
+        let p2 = PackedTernaryMatrix::from_i8(&w, rows, cols, scale);
+        let pb3 = PackedBase3TritMatrix::from_i8(&w, rows, cols, scale);
+        let csr = SparseTernaryMatrix::from_i8(&w, rows, cols, scale);
+
+        let (mut out_p2, mut out_ctz, mut out_b3, mut out_csr, mut out_i8) = (
+            vec![0.0_f32; rows],
+            vec![0.0_f32; rows],
+            vec![0.0_f32; rows],
+            vec![0.0_f32; rows],
+            vec![0.0_f32; rows],
+        );
+        p2.matvec_f32(&x, &mut out_p2);
+        p2.matvec_f32_sparse_ctz(&x, &mut out_ctz);
+        pb3.matvec_f32(&x, &mut out_b3);
+        csr.matvec_f32(&x, &mut out_csr);
+        matvec_w_i8_x_f32_avx2_int8(&w, rows, cols, scale, &x, &mut out_i8);
+
+        assert!(pb3.memory_bytes() < p2.memory_bytes());
+        for r in 0..rows {
+            assert!((out_p2[r] - out_ctz[r]).abs() < 1e-5);
+            assert!((out_p2[r] - out_b3[r]).abs() < 1e-5);
+            assert!((out_p2[r] - out_csr[r]).abs() < 1e-5);
+            assert!((out_p2[r] - out_i8[r]).abs() < 0.05);
+        }
     }
 }

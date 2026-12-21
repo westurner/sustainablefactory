@@ -2137,6 +2137,33 @@ fn py_host_gguf_mlgru<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (gguf_path, max_layers=None))]
+fn py_audit_mlgru_ptq_base3_and_sparse<'py>(
+    py: Python<'py>,
+    gguf_path: String,
+    max_layers: Option<usize>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let a = mlgru_host::audit_gguf_ptq_base3_and_sparse(std::path::Path::new(&gguf_path), max_layers)
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("n_layers", a.n_layers)?;
+    d.set_item("uniform_1stage_cos_sim", a.uniform_1stage_cos_sim)?;
+    d.set_item("per_row_opt_1stage_cos_sim", a.per_row_opt_1stage_cos_sim)?;
+    d.set_item("residual_2stage_cos_sim", a.residual_2stage_cos_sim)?;
+    d.set_item("packed_2bit_bytes", a.packed_2bit_bytes)?;
+    d.set_item("packed_base3_bytes", a.packed_base3_bytes)?;
+    d.set_item("base3_savings_vs_2bit_pct", a.base3_savings_vs_2bit_pct)?;
+    d.set_item("base3_compression_vs_bf16", a.base3_compression_vs_bf16)?;
+    d.set_item("csr_sparse_bytes_at_75pct", a.csr_sparse_bytes_at_75pct)?;
+    d.set_item("ctz_sparse_vs_dense_err", a.ctz_sparse_vs_dense_err)?;
+    d.set_item("base3_vs_ref_err", a.base3_vs_ref_err)?;
+    d.set_item("avx2_i8_vpmaddubsw_us", a.avx2_i8_vpmaddubsw_us)?;
+    d.set_item("packed_2bit_avx2_us", a.packed_2bit_avx2_us)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -4740,6 +4767,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_mlgru_packed_matvec_f32, m)?)?;
     m.add_function(wrap_pyfunction!(py_host_safetensors_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(py_host_gguf_mlgru, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_mlgru_ptq_base3_and_sparse, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m

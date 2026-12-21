@@ -219490,6 +219490,37 @@
           },
           {
             "ids": [
+              "analysis-of-the-2-bit-packed-bitplane-approach-advantages-disadvantages-scaling-impact",
+              "93-analysis-of-the-2-bit-packed-bitplane-approach-advantages-disadvantages--scaling-impact"
+            ],
+            "level": 3,
+            "title": "9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact"
+          },
+          {
+            "ids": [
+              "advantages"
+            ],
+            "level": 4,
+            "title": "Advantages"
+          },
+          {
+            "ids": [
+              "disadvantages-engineering-trade-offs-now-solved-in-code-qwen3-5-0-8b-verified",
+              "disadvantages--engineering-trade-offs--now-solved-in-code-qwen35-08b-verified"
+            ],
+            "level": 4,
+            "title": "Disadvantages & Engineering Trade-Offs \u2014 Now Solved in Code (Qwen3.5-0.8B Verified)"
+          },
+          {
+            "ids": [
+              "scaling-impact-across-model-sizes-0-8b-to-1t-parameters",
+              "scaling-impact-across-model-sizes-08b--1t-parameters"
+            ],
+            "level": 4,
+            "title": "Scaling Impact Across Model Sizes (0.8B \\to 1T Parameters)"
+          },
+          {
+            "ids": [
               "reproducible-validation-commands",
               "10-reproducible-validation-commands"
             ],

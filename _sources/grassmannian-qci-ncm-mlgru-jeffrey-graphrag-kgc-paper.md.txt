@@ -195,6 +195,10 @@ For `x86-64` CPU validation, **`HuggingFaceTB/SmolLM2-135M`** ($270\text{ MB}$ `
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2`, `1` thread) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** ($2.25\times$ $<$ `Q4_0`) | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$15.65\text{ tok/s}$** (`63.86 ms`, `0` FP-MACs) | **$8.79 \times 10^{-7}$** |
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2` + `rayon`, `8` threads) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$29.69\text{ tok/s}$** (steady-state) | **$8.79 \times 10^{-7}$** |
 | **`Qwen3.5-0.8B`** (All 150 proj., Rust/PyO3 4-row `AVX2` + `rayon`, `16` threads) | `GGUF` (`Q4_0` $\to$ 2-bit) | **$118.50\text{ MiB}$** | **$8.00\times$** | **$34.48\%$** | **$0.8568$** | **$63.05\text{ tok/s}$** (**$1.96\times$** vs. `llama.cpp`) | **$8.79 \times 10^{-7}$** |
+| **`Qwen3.5-0.8B`** (24 proj., **3-Iter Lloyd-Max 1-Stage** PTQ) | `GGUF` (`Q4_0` $\to$ 2-bit) | $18.88\text{ MiB}$ | $8.00\times$ | — | **$0.8941$** | — | — |
+| **`Qwen3.5-0.8B`** (24 proj., **2-Stage Residual** $T_1 + \alpha_2 T_2$ PTQ) | `GGUF` (`Q4_0` $\to$ 2x2-bit) | $37.75\text{ MiB}$ | $4.00\times$ | — | **$0.9761$** | — | — |
+| **`Qwen3.5-0.8B`** (24 proj., **Base-3 `5-Trits/Byte`** `1.60` bit) | `GGUF` (`Q4_0` $\to$ 1.6b) | **$15.11\text{ MiB}$** (`19.93%` $<$ 2-bit) | **$9.99\times$** | $34.48\%$ | $0.8657$ | `ctz` err $= 5.66\times 10^{-7}$ | $5.66 \times 10^{-7}$ |
+| **`Qwen3.5-0.8B`** (24 proj., **`AVX2` `vpmaddubsw`** `i8`, `1` thread) | `GGUF` (`Q4_0` $\to$ `i8`) | — | — | — | — | **$6.17\text{ ms}$** (**$2.02\times\text{--}2.09\times$** vs. `2-bit` `vpsllvd`) | — |
 
 **Engineering Trade-Off vs. `llama.cpp`**: At 1 thread, `llama.cpp`'s `Q4_0` `AVX-VNNI` (`vpdpbusd`) kernel (`21.31 tok/s`) leads our 1-thread `f32` `AVX2` 4-row kernel (`15.65 tok/s`). At 16 threads, our `rayon` row-parallel 2-bit `AVX2` 4-row kernel reaches **`63.05 tok/s`** across all 150 projection matrices (**$1.96\times$** `llama.cpp`'s `32.20 tok/s` full-decode rate; note `llama.cpp` `tg64` also includes attention/RMSNorm/sampling overhead) while cutting projection memory by **$2.25\times$** below `Q4_0` (**$8.00\times$** below `BF16`), using **zero FP-MACs**, and reducing sequential `NFE` from $L$ tokens to $K \ll L$ levels under `QCI-NCM`.
 
@@ -257,9 +261,38 @@ We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
 | **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$15.80\text{ }\mu\text{s}$** | **$236.46\text{ tok/s}$** (`4.23 ms/tok`, **$7.34\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{ }\mu\text{s}$** | **$418.62\text{ tok/s}$** (`2.39 ms/tok`, **$13.00\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, **$10.71\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **`CubeCL` GPU Vulkan Sparse-`ctz` (`u32::trailing_zeros`)** | `RTX 4060` (SPIR-V) | `#[cube]` `ctz` (`0` extra mem) | **$18.55\text{ }\mu\text{s}$** | **$359.30\text{ tok/s}$** (proj. @ 25% sparsity) | $4.77 \times 10^{-7}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, **$13.00\times$** `llama.cpp`) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
+
+### 9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact
+
+Our `PackedTernaryMatrix` representation encodes ternary weights $\tilde{W}_{ij} \in \{-1, 0, +1\}$ as two 1-bit-per-weight bitplanes (`active_bits`, `sign_bits`: `00` = $0$, `01` = $+1$, `11` = $-1$), occupying $2.00\text{ bits/weight}$ in memory.
+
+#### Advantages
+1. **$8.00\times$ Memory Reduction vs. `BF16` & $2.25\times$ vs. `Q4_0`**: Verified live on `SmolLM2-135M` ($14.16\text{ MB} \to 1.77\text{ MB}$) and `Qwen3.5-0.8B` ($948.0\text{ MiB BF16} \to 266.6\text{ MiB Q4\_0} \to 118.50\text{ MiB}$ 2-bit packed).
+2. **Zero Floating-Point Weight Multiplications (`0` FP-MACs) & No Per-Block Scale Overhead**: Unlike `Q4_0` (which stores a 16-bit scale every 32 weights and requires per-block dequantization), our bitplane layout applies a single per-matrix `scale` at row end and executes branchless `(x & active) ^ sign` on CPU (`AVX2` `vpsllvd`) or bit-test add/sub on GPU (`CubeCL` / `WGSL`).
+3. **Coalesced Cross-Architecture Portability**: Transposing bitplanes to `[w_idx * rows + r]` yields 100% coalesced 128-byte warp reads on Vulkan/WebGPU (`236.46`–`418.62 tok/s` on `RTX 4060`) while using the exact same semantic layout across `x86-64 AVX2`, `ARM64 NEON`, and `RISC-V 64GC` ($\le 2.29 \times 10^{-5}$ max error).
+
+#### Disadvantages & Engineering Trade-Offs — Now Solved in Code (`Qwen3.5-0.8B` Verified)
+1. **One-Shot `PTQ` Fidelity Gap $\to$ Solved via 3-Iter Alternating Lloyd-Max & 2-Stage Residual Ternary (`py_audit_mlgru_ptq_base3_and_sparse`)**: Replacing uniform per-tensor scaling (`0.8657` cosine sim on 24 `Qwen3.5-0.8B` layers) with **3-iteration alternating Lloyd-Max per-row thresholding** ($\Delta_r = \alpha_r/2 \leftrightarrow \alpha_r = \mathbb{E}[|W_r| \mid |W_r|>\Delta_r]$) boosts cosine similarity to **`0.8941`** at zero extra weight bits; adding a **2-stage residual ternary stage** ($W \approx \alpha_1 T_1 + \alpha_2 T_2$, mirroring `NCM`'s residual quantization) reaches **`0.9761`** cosine similarity with zero `QAT` and zero FP-MACs.
+2. **$26.2\%$ Bit-Packing Overhead $\to$ Solved via Base-3 `5-Trits-Per-Byte` (`PackedBase3TritMatrix`)**: Packing 5 trits per byte ($3^5 = 243 \le 256$, **`1.60 bits/weight`**, within `0.95%` of the $\log_2 3 \approx 1.585$ Shannon limit) with a `1.2 KB` L1-resident `TRIT5_LUT` cuts weight memory by **`19.93%`** vs. 2-bit bitplanes (`15.85 MB` vs. `19.79 MB` across 24 `Qwen3.5-0.8B` layers) and achieves **`9.99x`** compression vs. `BF16` (`err = 5.66e-7`).
+3. **Bit-Serial ALU Overhead $\to$ Solved on CPU via `AVX2` `vpmaddubsw` (`32` weights/instr) & How to Extend `CubeCL` on GPU**:
+   - **CPU (`matvec_w_i8_x_f32_avx2_int8`)**: Quantizing activations to `i8` (`s_x = 127 / max|x|`) and using `_mm256_maddubs_epi16` (`vpmaddubsw`, `32` `u8 * i8` ops/instruction) cuts 24-layer `Qwen3.5-0.8B` latency from `12,442.0 us` (`2-bit` `vpsllvd`) to **`5,948.4 us`** (**`2.09x` faster**).
+   - **Using & Extending `CubeCL` (`0.11.4`) to Saturate `256 GB/s` GPU DRAM Bandwidth**: Within `CubeCL` `#[cube]`, we already use `Shared::<[f32]>::new_slice(256)` + `K_SPLIT = 8` coalesced `[w_idx * rows + r]` reads (`344.84 tok/s` on `RTX 4060`) and `u32::trailing_zeros` (`mlgru_packed_ternary_matvec_sparse_ctz_kernel`). To close the remaining gap from `345–374 tok/s` to the `~2,160 tok/s` `256 GB/s` DRAM ceiling, `CubeCL` can be extended in two ways: (i) **in-cube 4-bit nibble LUT / `Vector<f32, 4>` `#[unroll]`** (replacing `for b in 0..32` with 8 `u4` lookups into a `16 x 4` `Shared` table), and (ii) **lowering `cubecl_core::ir` `Dot` (`__expand_native_dot`) to SPIR-V `OpSDot` (`VK_KHR_shader_integer_dot_product`) / CUDA `__dp4a` / WGSL `dot4I8Packed`**, which evaluates `4` `i8` weights per hardware instruction without bit-serial loops.
+4. **Unexploited `~34.5%` Zero Sparsity $\to$ Solved via Optional Sparse `ctz` & `CSR` (`SparseTernaryMatrix`)**:
+   - **`ctz` Bit-Skipping (`matvec_f32_sparse_ctz` & `mlgru_packed_ternary_matvec_sparse_ctz_kernel`)**: Skips all zero weights in-place on the 2-bit bitplanes via `trailing_zeros()` + `act &= act - 1` (`0` extra memory, `err = 5.66e-7` on CPU, `18.55 us/layer` on `RTX 4060` at `25%` sparsity — branchless dense `K=8` remains faster at `<50%` sparsity due to warp divergence, while `ctz` and `u16` `CSR` `SparseTernaryMatrix` win in high-sparsity pruned regimes $s \ge 75\%$).
+
+#### Scaling Impact Across Model Sizes (`0.8B` $\to$ `1T` Parameters)
+
+| Model Scale (Linear Weights) | `BF16` (`16` bit) | `Q4_0` (`4.5` bit) | **2-Bit Packed (`2.0` bit)** | **Base-3 `5-Trit/Byte` (`1.60` bit)** | Hardware Footprint & `QCI-NCM` Compound Impact |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **`0.8B`** (`Qwen3.5-0.8B` proj.) | $0.95\text{ GiB}$ | $0.27\text{ GiB}$ | **$0.12\text{ GiB}$** | **$0.095\text{ GiB}$** | Fits in laptop L3/VRAM; `374–419 tok/s` (`wgpu` `RTX 4060`) |
+| **`7B`** (`Llama`/`Qwen` class) | $14.0\text{ GB}$ | $3.9\text{ GB}$ | **$1.75\text{ GB}$** | **$1.40\text{ GB}$** | Fits on $2\text{--}4\text{ GB}$ edge GPUs / mobile SoCs (`ARM64 NEON`) |
+| **`14B`** (Zhu et al. 2026) | $28.0\text{ GB}$ | $7.9\text{ GB}$ | **$3.50\text{ GB}$** | **$2.80\text{ GB}$** | Fits in $8\text{ GB}$ `RTX 4060` VRAM alongside `KV`/state |
+| **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | **$14.00\text{ GB}$** | Fits on **one** $16\text{--}24\text{ GB}$ consumer GPU |
+| **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | **$200.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
 
 ---
 

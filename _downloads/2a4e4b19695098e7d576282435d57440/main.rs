@@ -6,8 +6,9 @@ use cubecl_runtime::runtime::Runtime;
 /// Optimized `CubeCL` 2-bit packed ternary BitLinear MatVec kernel:
 /// - **Coalesced `[w_idx * rows + r]` weight layout**: adjacent `r` threads in a warp read
 ///   contiguous `u32` words (100% coalesced 128-byte VRAM transactions).
-/// - **`K_SPLIT = 8` `SharedMemory` parallel reduction**: 256 threads/workgroup = 32 rows x 8 k-splits,
-///   saturating all SMs and cutting serial loop depth by 8x (`0` FP-MACs).
+/// - **`K_SPLIT = 16` `Shared` parallel reduction**: 256 threads/workgroup = 16 rows x 16 k-splits,
+///   doubling SM occupancy and cutting serial loop depth by `16x` (`0` FP-MACs).
+/// - **Branchless `u32::cast_from` / bitwise `(x_bits & act_mask) ^ sgn_mask` + `4x` unroll**.
 #[cube(launch_unchecked)]
 fn mlgru_packed_ternary_matvec_coalesced_kernel(
     active_bits_t: &[u32],
@@ -57,6 +58,123 @@ fn mlgru_packed_ternary_matvec_coalesced_kernel(
         out[r] = sum * scale;
     }
 }
+
+/// Optional `CubeCL` sparse `ctz` (`u32::trailing_zeros`) bit-skipping kernel on the exact
+/// same coalesced 2-bit bitplanes (`0` extra memory): skips zero weights (`35%` natural or
+/// `75%` pruned) in `O(nnz)` time.
+#[cube(launch_unchecked)]
+fn mlgru_packed_ternary_matvec_sparse_ctz_kernel(
+    active_bits_t: &[u32],
+    sign_bits_t: &[u32],
+    x: &[f32],
+    out: &mut [f32],
+    words_per_row: usize,
+    rows: usize,
+    scale: f32,
+) {
+    let r = (CUBE_POS_X as usize) * 32usize + (UNIT_POS_X as usize);
+    let k_tid = UNIT_POS_Y as usize;
+    let lane_idx = (UNIT_POS_X as usize) + k_tid * 32usize;
+
+    let mut smem = Shared::<[f32]>::new_slice(256usize);
+
+    let mut acc = 0.0f32;
+    if r < rows {
+        let mut w_idx = k_tid;
+        while w_idx < words_per_row {
+            let offset = w_idx * rows + r;
+            let mut act_w = active_bits_t[offset];
+            if act_w != 0u32 {
+                let sgn_w = sign_bits_t[offset];
+                let col_base = w_idx * 32usize;
+                while act_w != 0u32 {
+                    let b = u32::trailing_zeros(act_w);
+                    let xv = x[col_base + (b as usize)];
+                    if ((sgn_w >> b) & 1u32) != 0u32 {
+                        acc = acc - xv;
+                    } else {
+                        acc = acc + xv;
+                    }
+                    act_w = act_w & (act_w - 1u32);
+                }
+            }
+            w_idx += 8usize;
+        }
+    }
+    smem[lane_idx] = acc;
+    sync_cube();
+
+    if k_tid == 0usize && r < rows {
+        let mut sum = 0.0f32;
+        for ks in 0..8usize {
+            sum = sum + smem[(UNIT_POS_X as usize) + ks * 32usize];
+        }
+        out[r] = sum * scale;
+    }
+}
+
+const MLGRU_WGSL_SPARSE_CTZ: &str = r#"
+struct Params {
+    rows: u32,
+    words_per_row: u32,
+    scale: f32,
+    _pad: u32,
+};
+
+@group(0) @binding(0) var<storage, read> active_bits_t: array<u32>;
+@group(0) @binding(1) var<storage, read> sign_bits_t: array<u32>;
+@group(0) @binding(2) var<storage, read> x_vec: array<f32>;
+@group(0) @binding(3) var<storage, read_write> out_vec: array<f32>;
+@group(0) @binding(4) var<uniform> params: Params;
+
+var<workgroup> smem: array<f32, 256>;
+
+@compute @workgroup_size(32, 8, 1)
+fn main(
+    @builtin(workgroup_id) wgid: vec3<u32>,
+    @builtin(local_invocation_id) lid: vec3<u32>,
+) {
+    let r = wgid.x * 32u + lid.x;
+    let k_tid = lid.y;
+    let lane_idx = lid.x + k_tid * 32u;
+
+    var acc: f32 = 0.0;
+    if (r < params.rows) {
+        var w: u32 = k_tid;
+        loop {
+            if (w >= params.words_per_row) { break; }
+            let offset = w * params.rows + r;
+            var act_w = active_bits_t[offset];
+            if (act_w != 0u) {
+                let sgn_w = sign_bits_t[offset];
+                let col_base = w * 32u;
+                loop {
+                    if (act_w == 0u) { break; }
+                    let b = countTrailingZeros(act_w);
+                    let xv = x_vec[col_base + b];
+                    if (((sgn_w >> b) & 1u) != 0u) {
+                        acc = acc - xv;
+                    } else {
+                        acc = acc + xv;
+                    }
+                    act_w = act_w & (act_w - 1u);
+                }
+            }
+            w = w + 8u;
+        }
+    }
+    smem[lane_idx] = acc;
+    workgroupBarrier();
+
+    if (k_tid == 0u && r < params.rows) {
+        var sum: f32 = 0.0;
+        for (var ks: u32 = 0u; ks < 8u; ks = ks + 1u) {
+            sum = sum + smem[lid.x + ks * 32u];
+        }
+        out_vec[r] = sum * params.scale;
+    }
+}
+"#;
 
 const MLGRU_WGSL: &str = r#"
 struct Params {
@@ -777,6 +895,60 @@ fn main() {
 
     bench_native_wgpu_wgsl(rows, cols, iters);
     bench_native_wgpu_qwen35_150_layers(50);
+
+    // Optional sparse ctz benchmark (CubeCL Vulkan + WGSL at 3584x1024)
+    #[cfg(feature = "wgpu-vulkan")]
+    {
+        let dev = cubecl::wgpu::WgpuDevice::default();
+        let (packed, x, ref_out) = pack_ternary_u32(rows, cols);
+        let client = <cubecl::wgpu::WgpuRuntime as Runtime>::client(&dev);
+        let act_h = client.create_from_slice(u32::as_bytes(&packed.active_bits));
+        let sgn_h = client.create_from_slice(u32::as_bytes(&packed.sign_bits));
+        let x_h = client.create_from_slice(f32::as_bytes(&x));
+        let out_h = client.empty(rows * 4);
+        let cube_dim = CubeDim::new_2d(32, 8);
+        let cube_count = CubeCount::Static((rows as u32).div_ceil(32), 1, 1);
+        unsafe {
+            mlgru_packed_ternary_matvec_sparse_ctz_kernel::launch_unchecked(
+                &client,
+                cube_count.clone(),
+                cube_dim,
+                BufferArg::from_raw_parts(act_h.clone(), packed.active_bits.len()),
+                BufferArg::from_raw_parts(sgn_h.clone(), packed.sign_bits.len()),
+                BufferArg::from_raw_parts(x_h.clone(), x.len()),
+                BufferArg::from_raw_parts(out_h.clone(), rows),
+                packed.words_per_row,
+                rows,
+                0.25f32,
+            );
+        }
+        let bytes = client.read_one(out_h.clone()).expect("read_one");
+        let err = max_err(f32::from_bytes(&bytes), &ref_out);
+        let t0 = Instant::now();
+        for _ in 0..iters {
+            unsafe {
+                mlgru_packed_ternary_matvec_sparse_ctz_kernel::launch_unchecked(
+                    &client,
+                    cube_count.clone(),
+                    cube_dim,
+                    BufferArg::from_raw_parts(act_h.clone(), packed.active_bits.len()),
+                    BufferArg::from_raw_parts(sgn_h.clone(), packed.sign_bits.len()),
+                    BufferArg::from_raw_parts(x_h.clone(), x.len()),
+                    BufferArg::from_raw_parts(out_h.clone(), rows),
+                    packed.words_per_row,
+                    rows,
+                    0.25f32,
+                );
+            }
+        }
+        let _sync = client.read_one(out_h);
+        let per_us = (t0.elapsed().as_secs_f64() * 1e6) / (iters as f64);
+        let proj_tok_s = 1e6 / (per_us * 150.0);
+        println!(
+            "CubeCL GPU Vulkan Sparse-ctz   | {rows}x{cols} | {per_us:8.2} us/layer | proj_qwen35={proj_tok_s:7.2} tok/s | err={err:.2e}"
+        );
+    }
+    let _ = MLGRU_WGSL_SPARSE_CTZ;
 }
 
 #[cfg(test)]
