@@ -3404,6 +3404,95 @@ theorem prolateInfOp_basis_shift_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) 
   · simp [hm, tsum_ite_eq]
   · simp [hm]
 
+/-! ### Cycle 32: Odd-Parity Basis Complex-Shift Residual Norm Squared & Uniform Bound -/
+
+/-- **Exact Complex-Shift Weyl Residual Norm Squared for Every Odd Mode `e_m`:** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-shift-residual-norm-sq" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_shift_residual_norm_sq")]
+theorem prolateOddInfOp_basis_shift_residual_norm_sq (c : ℝ) (m : ℕ) (z : ℂ) :
+    ‖(prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ - z • prolateBasis m‖ ^ 2 =
+      ‖((prolateOddDiagEntry c m : ℝ) : ℂ) - z‖ ^ 2 +
+      prolateOddOffDiag c m ^ 2 +
+      (if 0 < m then prolateOddOffDiag c (m - 1) ^ 2 else 0) := by
+  rw [prolateL2_norm_sq_eq_tsum]
+  have hterm : ∀ k : ℕ,
+      ‖((prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ - z • prolateBasis m) k‖ ^ 2 =
+      (if k = m then ‖((prolateOddDiagEntry c m : ℝ) : ℂ) - z‖ ^ 2 else 0) +
+      (if k = m + 1 then prolateOddOffDiag c m ^ 2 else 0) +
+      (if 0 < m ∧ k = m - 1 then prolateOddOffDiag c (m - 1) ^ 2 else 0) := by
+    intro k
+    simp only [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+      prolateOddInfOp_basis_apply]
+    unfold prolateBasis
+    by_cases hkm : k = m
+    · subst hkm
+      have hne2 : ¬ (0 < k ∧ k = k - 1) := by omega
+      simp [lp.single_apply, hne2]
+    · by_cases hk1 : k = m + 1
+      · subst hk1
+        have hne2 : ¬ (0 < m ∧ m + 1 = m - 1) := by omega
+        have hnn : 0 ≤ prolateOddOffDiag c m := by
+          unfold prolateOddOffDiag legendreU2Off; positivity
+        simp [lp.single_apply, hne2, Complex.norm_real, Real.norm_of_nonneg hnn]
+      · by_cases hk2 : 0 < m ∧ k = m - 1
+        · obtain ⟨hmpos, hk_eq⟩ := hk2
+          subst hk_eq
+          have hne_m : ¬ (m - 1 = m) := by omega
+          have hnn : 0 ≤ prolateOddOffDiag c (m - 1) := by
+            unfold prolateOddOffDiag legendreU2Off; positivity
+          simp [lp.single_apply, hmpos, hne_m, Complex.norm_real, Real.norm_of_nonneg hnn]
+        · simp [lp.single_apply, hkm, hk1, hk2]
+  rw [tsum_congr hterm]
+  have hs0 : Summable (fun k : ℕ =>
+      if k = m then ‖((prolateOddDiagEntry c m : ℝ) : ℂ) - z‖ ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m}) fun k hk => by simp [show k ≠ m by simpa using hk]
+  have hs1 : Summable (fun k : ℕ =>
+      if k = m + 1 then prolateOddOffDiag c m ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m + 1}) fun k hk => by simp [show k ≠ m + 1 by simpa using hk]
+  have hs2 : Summable (fun k : ℕ =>
+      if 0 < m ∧ k = m - 1 then prolateOddOffDiag c (m - 1) ^ 2 else 0) :=
+    summable_of_ne_finset_zero (s := {m - 1}) fun k hk => by
+      simp [show k ≠ m - 1 by simpa using hk]
+  rw [(hs0.add hs1).tsum_add hs2, hs0.tsum_add hs1, tsum_ite_eq, tsum_ite_eq]
+  congr 1
+  by_cases hm : 0 < m
+  · simp [hm, tsum_ite_eq]
+  · simp [hm]
+
+/-- **Uniform Odd-Parity Basis Residual Upper Bound (`≤ √2 c² / 3`):** -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateoddinfop-basis-residual-norm-le" (title := "satograssmannian-connesprolateoperator: prolateOddInfOp_basis_residual_norm_le")]
+theorem prolateOddInfOp_basis_residual_norm_le (c : ℝ) (m : ℕ) :
+    ‖(prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ -
+        ((prolateOddDiagEntry c m : ℝ) : ℂ) • prolateBasis m‖ ≤
+      Real.sqrt 2 * (c ^ 2 / 3) := by
+  have hsq := prolateOddInfOp_basis_shift_residual_norm_sq c m
+    ((prolateOddDiagEntry c m : ℝ) : ℂ)
+  simp only [sub_self, norm_zero, zero_pow two_ne_zero, zero_add] at hsq
+  have hoff_le : ∀ j : ℕ, prolateOddOffDiag c j ^ 2 ≤ (c ^ 2 / 3) ^ 2 := by
+    intro j
+    have hnn : 0 ≤ prolateOddOffDiag c j := by
+      unfold prolateOddOffDiag legendreU2Off; positivity
+    have hle : prolateOddOffDiag c j ≤ c ^ 2 / 3 := by
+      unfold prolateOddOffDiag
+      have h1 := legendreU2Off_le_one_third (2 * j + 1)
+      nlinarith [sq_nonneg c]
+    exact pow_le_pow_left₀ hnn hle 2
+  have hRHS_sq : (Real.sqrt 2 * (c ^ 2 / 3)) ^ 2 = 2 * (c ^ 2 / 3) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num)]
+  have hle_sq : ‖(prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ -
+      ((prolateOddDiagEntry c m : ℝ) : ℂ) • prolateBasis m‖ ^ 2 ≤
+      (Real.sqrt 2 * (c ^ 2 / 3)) ^ 2 := by
+    rw [hsq, hRHS_sq]
+    have h1 := hoff_le m
+    by_cases hm : 0 < m
+    · simp only [hm, ↓reduceIte]
+      have h2 := hoff_le (m - 1)
+      linarith
+    · simp only [hm, ↓reduceIte, add_zero]
+      nlinarith [sq_nonneg (c ^ 2 / 3)]
+  have hRHS_nn : 0 ≤ Real.sqrt 2 * (c ^ 2 / 3) := by positivity
+  nlinarith [norm_nonneg ((prolateOddInfOp c).op ⟨prolateBasis m, prolateBasis_mem_odd_dom m⟩ -
+    ((prolateOddDiagEntry c m : ℝ) : ℂ) • prolateBasis m)]
+
 end InfiniteDimensionalProlate
 
 end

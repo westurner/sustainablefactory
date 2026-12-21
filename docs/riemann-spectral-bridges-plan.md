@@ -283,4 +283,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **29** | `AutomorphicGLNWeil.lean` | Zero-order vanishing & sharp `[0, 2]` / `[0, 4]` Li bounds: `gln_li_summand_zero_order`, `gln_li_summand_re_le_two_of_re_ge_half`, `gln_li_pair_re_bounds_of_re_ge_half` |
 | **30** | `AutomorphicGLNWeil.lean` | Weighted finite Li sum sandwich: `gln_li_sum_le_two_mul_weight_sum_of_witness`, `gln_li_sum_sandwich_of_witness` |
 | **31** | `ConnesProlateOperator.lean` | Even-parity basis complex-shift Weyl residual norm squared: `prolateInfOp_basis_shift_residual_norm_sq` |
+| **32** | `ConnesProlateOperator.lean` | Odd-parity basis complex-shift residual & uniform bound: `prolateOddInfOp_basis_shift_residual_norm_sq`, `prolateOddInfOp_basis_residual_norm_le` (`≤ √2 c² / 3`) |
 
