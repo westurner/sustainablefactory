@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic
 public import Signals.SatoGrassmannian.RHGaps
+public import Signals.SatoGrassmannian.RemainingGaps
 
 @[expose] public section
 
@@ -1328,6 +1329,62 @@ theorem prolateInfOp_eigenvalue_im_eq_zero (c : ℝ) {lam : ℂ} {x : (prolateIn
     (hx : (x : ProlateL2) ≠ 0) (heig : (prolateInfOp c).op x = lam • (x : ProlateL2)) :
     lam.im = 0 :=
   (prolateInfOp c).eigenvalue_im_eq_zero hx heig
+
+/-- **Minimal Conditional Spectral Bridge for `prolateInfOp c`:**
+Wires the unconditionally constructed infinite-dimensional operator
+`prolateInfOp c = D_kin + V_c` directly into `RemainingGaps.katoRellich_spectral_bridge`.
+Because `D_kin` self-adjointness and the relative bound `(a = 0 < 1, b = 2c²)` are
+already discharged unconditionally, `SpectralRealization (prolateInfOp c) Ξ` is the
+sole spectral hypothesis required to derive `AllRealZeros Ξ`, `Λ_dBN = 0`, and
+nonnegativity of all finite Li sums. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinfop-spectral-bridge" (title := "satograssmannian-connesprolateoperator: prolateInfOp_spectral_bridge")]
+theorem prolateInfOp_spectral_bridge (c : ℝ) {Ξ : ℂ → ℂ} {Flow : ℝ → ℂ → ℂ}
+    (hSpec : Signals.SatoGrassmannian.RemainingGaps.SpectralRealization (prolateInfOp c) Ξ)
+    (hInit : Flow 0 = Ξ)
+    (hForward : AllRealZeros (Flow 0) → ∀ s : ℝ, 0 ≤ s → AllRealZeros (Flow s))
+    (hRT : 0 ≤ dBNConstant Flow)
+    (hBdd : BddBelow { t : ℝ | ∀ s : ℝ, t ≤ s → AllRealZeros (Flow s) }) :
+    (∀ μ : ℝ, 2 * c ^ 2 < |μ| →
+      Function.Bijective (fun x : (prolateInfOp c).dom =>
+        (prolateInfOp c).op x + ((μ : ℂ) * Complex.I) • (x : ProlateL2))) ∧
+    AllRealZeros Ξ ∧
+    dBNConstant Flow = 0 ∧
+    (∀ (S : Finset ℂ) (n : ℕ),
+      (∀ ρ ∈ S, ρ ≠ 0 ∧ Ξ (-Complex.I * (ρ - (1 / 2 : ℂ))) = 0) →
+      0 ≤ ∑ ρ ∈ S, liSummand ρ n) := by
+  have h := Signals.SatoGrassmannian.RemainingGaps.katoRellich_spectral_bridge
+    prolateInfKineticOp prolateInfKineticOp_isSelfAdjoint
+    (prolateInfPotentialLin c) (prolateInfPotential_symm c)
+    (a := 0) (b := 2 * c ^ 2) (le_refl 0) (by norm_num) (by positivity)
+    (prolateInfPotential_norm_le c) hSpec hInit hForward hRT hBdd
+  exact ⟨fun _ hμ => prolateInfOp_katoRellich_bijective c hμ, h.2⟩
+
+/-- **Exact `λ → ∞` Strong-Limit `SpectralRealization` Criterion:**
+Given any sequence of finite-cutoff prolate operators `P_n := prolateInfOp (c n)`
+(e.g. `c n = 2π λ_n²` with `λ_n → ∞`) and a candidate limiting symmetric operator
+`P_inf : SymmetricOp ProlateL2`, if every zero `z` of `Ξ` admits a nonzero vector
+`x ∈ dom(P_inf)` belonging to every `dom(P_n)` such that both
+`P_n x → P_inf x` (strong operator convergence) and `P_n x → z • x` (vanishing
+eigenvalue residual) in `ProlateL2`, then `SpectralRealization P_inf Ξ` holds and
+hence `AllRealZeros Ξ` (RH) follows immediately. -/
+@[blueprint "the:satograssmannian-connesprolateoperator-prolateinf-limit-spectral-realization" (title := "satograssmannian-connesprolateoperator: prolateInf_limit_spectral_realization")]
+theorem prolateInf_limit_spectral_realization
+    (c : ℕ → ℝ) (P_inf : SymmetricOp ProlateL2) (Ξ : ℂ → ℂ)
+    (hLimit : ∀ z : ℂ, Ξ z = 0 →
+      ∃ x : P_inf.dom,
+        (x : ProlateL2) ≠ 0 ∧
+        ∃ hdom : ∀ n : ℕ, (x : ProlateL2) ∈ (prolateInfOp (c n)).dom,
+          Filter.Tendsto (fun n : ℕ => (prolateInfOp (c n)).op ⟨(x : ProlateL2), hdom n⟩)
+            Filter.atTop (nhds (P_inf.op x)) ∧
+          Filter.Tendsto (fun n : ℕ => (prolateInfOp (c n)).op ⟨(x : ProlateL2), hdom n⟩)
+            Filter.atTop (nhds (z • (x : ProlateL2)))) :
+    Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf Ξ ∧
+    AllRealZeros Ξ := by
+  have hSpec : Signals.SatoGrassmannian.RemainingGaps.SpectralRealization P_inf Ξ := by
+    intro z hz
+    obtain ⟨x, hx, hdom, htP, htz⟩ := hLimit z hz
+    exact ⟨x, hx, tendsto_nhds_unique htP htz⟩
+  exact ⟨hSpec, Signals.SatoGrassmannian.RemainingGaps.allRealZeros_of_spectral_realization hSpec⟩
 
 end InfiniteDimensionalProlate
 
