@@ -534,4 +534,30 @@ theorem log_norm_finset_det3_sub_det2 (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ 
     Real.log_mul (ne_of_gt hpos2) (ne_of_gt (Real.exp_pos _)), Real.log_exp]
   ring
 
+/-! ### Cycle 48: Telescoping `det₃ − det₁` Log-Modulus Counterterm Law -/
+
+/-- Exact telescoping real log-modulus shift from `det₁` to `det₃` on `Re(s) > 0`:
+`log ‖det₃(S, s)‖ - log ‖det₁(S, s)‖ = Re(∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-det3-sub-det1" (title := "satograssmannian-adelicrenormalization: log_norm_finset_det3_sub_det1")]
+theorem log_norm_finset_det3_sub_det1 (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+      Real.log ‖∏ p ∈ S, weierstrassE1 (-((p : ℂ) ^ (-s)))‖ =
+      (∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re := by
+  have h12 := log_norm_finset_det2_sub_det1 S hS hs
+  have h23 := log_norm_finset_det3_sub_det2 S hS hs
+  rw [Finset.sum_add_distrib, Complex.add_re]
+  linarith
+
+/-- Exact Euler-product log-modulus recovery from `det₃` and the counterterm on `Re(s) > 0`:
+`log ‖∏_{p ∈ S} (1 - p^{-s})‖ = log ‖det₃(S, s)‖ - Re(∑_{p ∈ S} (p^{-s} + ½ p^{-2s}))`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-log-norm-euler-eq-det3-sub-counterterm" (title := "satograssmannian-adelicrenormalization: log_norm_finset_euler_eq_det3_sub_counterterm")]
+theorem log_norm_finset_euler_eq_det3_sub_counterterm (S : Finset ℕ) (hS : ∀ p ∈ S, 2 ≤ p)
+    {s : ℂ} (hs : 0 < s.re) :
+    Real.log ‖∏ p ∈ S, ((1 : ℂ) - (p : ℂ) ^ (-s))‖ =
+      Real.log ‖∏ p ∈ S, weierstrassE3 (-((p : ℂ) ^ (-s)))‖ -
+        (∑ p ∈ S, ((p : ℂ) ^ (-s) + (1 / 2 : ℂ) * ((p : ℂ) ^ (-s)) ^ 2)).re := by
+  rw [← finset_det1_eq_euler_prod]
+  linarith [log_norm_finset_det3_sub_det1 S hS hs]
+
 end Signals.SatoGrassmannian.AdelicRenormalization

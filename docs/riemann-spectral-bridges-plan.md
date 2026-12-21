@@ -304,4 +304,5 @@ All executable engineering deliverables in `RH-ENG-0`–`RH-ENG-5` and `RH-OPEN-
 | **45** | `AdelicRenormalization.lean` | Nested-cutoff `S₁ ⊆ S₂` shell factorizations: `finset_det2_subset_factor`, `finset_det3_subset_factor`, `finset_det3_sdiff_eq_div` |
 | **46** | `AdelicRenormalization.lean` | Empty-cutoff normalization & strict modulus positivity on `Re(s) > 0`: `finset_det_empty`, `norm_finset_det_pos_of_re_pos` |
 | **47** | `AdelicRenormalization.lean` | Exact log-modulus counterterm differences on `Re(s) > 0`: `log_norm_finset_det2_sub_det1`, `log_norm_finset_det3_sub_det2` |
+| **48** | `AdelicRenormalization.lean` | Telescoping `det₃ − det₁` log-modulus & Euler recovery: `log_norm_finset_det3_sub_det1`, `log_norm_finset_euler_eq_det3_sub_counterterm` |
 
