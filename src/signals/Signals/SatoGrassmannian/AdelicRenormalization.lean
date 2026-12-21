@@ -1004,4 +1004,22 @@ theorem abs_log_norm_finset_det3_sdiff_sub_det2_le {S₁ S₂ : Finset ℕ}
   exact abs_log_norm_finset_det3_sub_det2_le (S₂ \ S₁)
     (fun p hp => hS₂ p (Finset.sdiff_subset hp)) hs
 
+/-! ### Cycle 79: Critical-Line Shell Counterterm Bound (`det₃` vs `det₂`) -/
+
+/-- Critical-line specialization (`s = 1/2 + i t`) of the `det₃` vs `det₂` shell shift
+bound, isolating the harmonic Mertens tail `(1/2) ∑_{p ∈ S₂ \ S₁} p⁻¹`. -/
+@[blueprint "the:satograssmannian-adelicrenormalization-abs-log-norm-det3-sdiff-sub-det2-crit-le" (title := "satograssmannian-adelicrenormalization: abs_log_norm_finset_det3_sdiff_sub_det2_critical_line_le")]
+theorem abs_log_norm_finset_det3_sdiff_sub_det2_critical_line_le {S₁ S₂ : Finset ℕ}
+    (hSub : S₁ ⊆ S₂) (hS₂ : ∀ p ∈ S₂, 2 ≤ p) (t : ℝ) :
+    |(Real.log ‖∏ p ∈ S₂, weierstrassE3 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE3 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖) -
+      (Real.log ‖∏ p ∈ S₂, weierstrassE2 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖ -
+        Real.log ‖∏ p ∈ S₁, weierstrassE2 (-((p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I))))‖)| ≤
+      (1 / 2 : ℝ) * ∑ p ∈ S₂ \ S₁, (p : ℝ)⁻¹ := by
+  have hs : 0 < (((1 / 2 : ℂ) + (t : ℂ) * Complex.I)).re := by norm_num
+  rw [← log_norm_finset_det3_sdiff_eq_sub hSub hS₂ hs,
+    ← log_norm_finset_det2_sdiff_eq_sub hSub hS₂ hs]
+  exact abs_log_norm_finset_det3_sub_det2_critical_line_le (S₂ \ S₁)
+    (fun p hp => hS₂ p (Finset.sdiff_subset hp)) t
+
 end Signals.SatoGrassmannian.AdelicRenormalization
