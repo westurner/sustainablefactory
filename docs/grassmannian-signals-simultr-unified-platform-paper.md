@@ -138,6 +138,48 @@ python3 tools/fix_markdown_display_math_spacing.py \
 git diff --check
 ```
 
+### 5.1 Commands to Run Each Cargo Binary (`bin`)
+
+All binaries live under the four Apache-2.0 Rust crates in `src/`:
+
+```bash
+# --- signals-numerical-adapter (5 binaries) ---
+# 1. Default self-check binary (optional SIGNALS_PDEBENCH_SOD6=<path> with --features hdf5)
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml --bin signals-numerical-adapter
+
+# 2. KiCad / GDSII / .kicad_vol / CBOM nanolithography mask generator
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml --bin cannon-mask-cad -- --help
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml --bin cannon-mask-cad -- \
+  --out-dir .tmp/cad_out --forward-pitch --export-riscv-all --export-semi-dirac-all
+
+# 3. Cylinder-wake FTLE analyzer (requires --features cylinder)
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml \
+  --features cylinder --bin cylinder-ftle -- \
+  --input <cylinder.bin> --output .tmp/cylinder_ftle.json [--start-frame 0] [--frame-count 10]
+
+# 4. JHTDB cutout FTLE analyzer (requires --features jhtdb)
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml \
+  --features jhtdb --bin jhtdb-ftle -- \
+  --input <cutout.h5> --output .tmp/jhtdb_ftle.json [--substeps 2] [--spatial-stride 1]
+
+# 5. JHTDB HDF5 -> Vortex exporter (requires --features "jhtdb vortex")
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml \
+  --features "jhtdb vortex" --bin jhtdb-vortex-export -- \
+  --input <cutout.h5> --output .tmp/jhtdb.vortex --manifest .tmp/jhtdb_manifest.json
+
+# --- signals-tvtuner (1 binary) ---
+cargo run --manifest-path src/signals-tvtuner/Cargo.toml -- --help
+cargo run --manifest-path src/signals-tvtuner/Cargo.toml -- --addr 127.0.0.1:3888 --log-level info
+
+# --- signals-simultr (1 binary) ---
+cargo run --manifest-path src/signals-simultr/Cargo.toml -- --help
+cargo run --manifest-path src/signals-simultr/Cargo.toml -- --addr 127.0.0.1:8787
+
+# --- signals-astrolaber (1 binary) ---
+cargo run --manifest-path src/signals-astrolaber/Cargo.toml -- --help
+cargo run --manifest-path src/signals-astrolaber/Cargo.toml -- --addr 127.0.0.1:8788
+```
+
 ---
 
 ## 6. Glossary of Acronyms
