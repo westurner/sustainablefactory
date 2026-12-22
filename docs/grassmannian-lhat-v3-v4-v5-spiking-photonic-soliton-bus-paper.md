@@ -103,7 +103,35 @@ While universal *quantum* computation via soliton-soliton collisions requires co
 2. **Classical 1-Bit Full Adder (`solitonFullAdderSum`, `solitonFullAdderCarry`)**:
    Cascading `NAND`-derived `XOR`, `AND`, and `OR` soliton gates executes ripple-carry arithmetic (`(1, 1, 1) -> (1, 1)`, `(1, 1, 0) -> (0, 1)`) at `WDM` ($600$-lane) $\times$ `OAM` ($48$-mode) parallelism.
 3. **`LHAT-v5` (`480` Bragg Layers, $11{,}520\text{ TB}$ Raw / $7{,}680\text{ TB}$ Usable)**:
-   Doubling depth to `480` layers (`48,000x` multiplexing, $>248\text{ PB}$ effective `BF16`-equivalent capacity at `69.15%` sparsity) unifies classical ALU/memory routing, `QCI-NCM-MLGRU` inference, and all-optical `LIF` spiking on a single substrate (`lhat_v5_classical_reversible_and_all_optical_lif_identities`).
+   Doubling depth to `480` layers (`48,000x` archival multiplexing, $76.8\text{ PB}$ dense `Base-3`, $82.3\text{ PB}$ `1`-bit bitmap-sparse, $248.9\text{ PB}$ naive upper bound at $s_w = 0.6915$) unifies classical ALU/memory routing, `QCI-NCM-MLGRU` inference, and all-optical `LIF` spiking on a single substrate (`lhat_v5_classical_reversible_and_all_optical_lif_identities`).
+
+### 4.1 `LHAT-v5` KiCad EDA, Volumetric 3D Spline, GDSII, & `CBOM` Design
+
+Modeled directly on [`QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.*`](../src/signals/kicad/semi_dirac/QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.kicad_mod) via `SemiDiracApplicationPreset::LhatV5SpikingPhotonicSolitonBus` in [`src/signals/numerical_adapter/src/cannon_mask_cad.rs`](../src/signals/numerical_adapter/src/cannon_mask_cad.rs), all six `LHAT-v5` hardware artifacts live in [`src/signals/kicad/semi_dirac/`](../src/signals/kicad/semi_dirac/):
+
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_mod`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_mod) (KiCad v8 footprint, `24` 2D polygons, `4` SMD pads)
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch) (`2` comps `U1`/`J1`, `4` nets, `0` missing MPNs)
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb) (`4/4` routed nets, `0` unrouted)
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_vol`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_vol) (`16` helical OAM 3D splines, `18.08 nm` `STED` linewidth)
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.gds`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.gds) (`GDSII` v6.0 stream, `1,750` bytes, `24` verified boundaries)
+- [`LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF_CBOM.yaml-ld`](../src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF_CBOM.yaml-ld) (`IOF`/`PROV-O`/`QUDT` provenance graph)
+
+| Stage | Subsystem Block | Width ($\mu\text{m}$) | Linked Formal / Model Contract |
+| ---: | --- | ---: | --- |
+| **1** | `1_LHAT_V5_480L_OPA_EOD_BRAGG_WEB` | $160$ | `lhatCompensatedReadoutGain(480, 30, 16, 16)` + $7{,}680\text{ TB}$ usable / $48{,}000\times$ archival mux |
+| **2** | `2_SPIKING_WDM600_SA_NDR_PCM_DICKE_BUS` | $160$ | `SA` + `RTD-NDR` + `PCM` + Dicke $N^2$ across $48\text{ OAM} \times 600\text{ WDM} = 28{,}800$ active lanes |
+| **3** | `3_FREDKIN_CSWAP_FULL_ADDER_SOLITON_ALU` | $160$ | `fredkinMap_hamming_weight_conserved` + `solitonFullAdder_correct` (`AND`/`NOT`/`FANOUT`/8-row) |
+| **4** | `4_ALL_OPTICAL_CROW_SA_VACNT_LIF_READ` | $150$ | `allOpticalLifStep_bounded` (zero CMOS `O-E-O`) + `182 fs` `VACNT` quench + optional edge `LIF` |
+
+**`LHAT-v5` Routed Nets:** `LHAT5_WDM_OAM_IN`, `FREDKIN_ADD_OUT`, `OPT_LIF_GATE_DRV`, `GND`.
+
+**`kicad-happy` Consistency Audit & Review Gaps (Consistency Only — Not Vendor-Datasheet Verified):**
+- **Volumetric Metric Interference DRC (`cannon_mask_cad.rs`):** `3 -> 0` multi-flash $sp^3$ hazards across `4` stages (`24` 2D polygons, `16` helical OAM 3D splines).
+- **`analyze_schematic.py`:** `2` components, `4` nets, `0` errors, `0` missing MPNs, `1` warning (`DS-002`: no `datasheets/` directory — pin-level findings are internal consistency only).
+- **`analyze_pcb.py --full`:** `2` footprints, `routing_complete = true` (`4/4` nets routed), `0` errors, `1` warning (`TE-001`: `0/3` test points).
+- **`cross_analysis.py`:** `0` findings.
+- **`analyze_emc.py`:** `80.5/100` (`GP-002` no ground plane zone, `DC-002` no decoupling cap near `U1`, `VS-001` via stitching — expected for the 2-component optical/photonic interposer; add GND pour, decoupling, and stitching vias before fabricating an electrical CMOS-edge carrier).
+- **Skipped / Not Applicable:** `analyze_thermal.py` (`SKIPPED`, no datasheet power-dissipation cache), `SPICE` (no `ngspice`/`ltspice`/`xyce` installed), `analyze_gerbers.py` (no Gerber exports generated yet), and lifecycle audit (custom `LIGNOLUX-*` photonic MPNs, no distributor API access).
 
 ---
 
@@ -135,7 +163,14 @@ cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/work
 # 3. SymPy + 45-digit mpmath + PyO3 parametrized pytest suite
 pytest -v tests/test_lhat_v3_v4_spiking_sympy_pyo3.py
 
-# 4. Markdown math/table hygiene
+# 4. Regenerate & verify LHAT-v5 KiCad/GDSII/CBOM preset + analyzers
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib cannon_mask_cad::tests::semi_dirac_four_applications_kicad_gdsii_vol_and_cbom_workflow
+cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml --bin cannon-mask-cad -- --out-dir .tmp/lhat_v5_cad --export-semi-dirac-all
+python3 .agents/skills/kicad/scripts/analyze_schematic.py src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch --output .tmp/lhat_v5_kicad_review/schematic.json
+python3 .agents/skills/kicad/scripts/analyze_pcb.py --full src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb --schematic .tmp/lhat_v5_kicad_review/schematic.json --output .tmp/lhat_v5_kicad_review/pcb.json
+python3 .agents/skills/kicad/scripts/cross_analysis.py --schematic .tmp/lhat_v5_kicad_review/schematic.json --pcb .tmp/lhat_v5_kicad_review/pcb.json --output .tmp/lhat_v5_kicad_review/cross_analysis.json
+
+# 5. Markdown math/table hygiene
 python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-v5-pipes.json
 python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-v5-spacing.json
 git diff --check
