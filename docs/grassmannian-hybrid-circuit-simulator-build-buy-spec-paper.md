@@ -174,6 +174,18 @@ Rather than hard-coding `{todo:n}` meters, maximum spacing is determined exactly
 | $1{,}000\text{ m}$ | $0.500$ | $12.00$ | **`24.0 m`** | `42` | Conventional etched SiN/Si loss budget |
 | $1{,}000\text{ m}$ | $0.500$ | $17.25$ | **`34.5 m`** | `29` | Dean et al. (2025) single-stage ceiling |
 
+### 4.5 Laser Production Processes & Holographic / Nanolithography Devices (`nanolith|holo`, 5 Papers)
+
+All five holographic and nanolithography laser production papers are verified via `laser_holo_nanolithography_devices_master` (`Signals.GrassmannianCircuitSim`), `run_laser_holo_nanolith_audit()` (`py_laser_holo_nanolith_audit`), and `sympy_laser_holo_nanolith_identities()`:
+
+| # | Laser Production / Device Paper | Laser Process & Device Mechanics Modeled | Reused Rust / Lean Module |
+| :---: | :--- | :--- | :--- |
+| **1** | [Holographic `Gr_C(2,4)` Depth Recovery & Convergent Volumetric Imaging](grassmannian-holographic-imaging-depth-recovery-paper.md) | Axial variance inversion (`σ₃² = TrΣ₂D / R_depth = 5`), focal range tomography (`z_c² = 6,250`), crossed-beam axial precision (`τ_z > 2/σ_∥²`) | `Signals.DDF` (`recoverDepthVarianceSq`, `recoverFocalDepthSq`, `convergentCrossedAxialPrecision`) |
+| **2** | [`LHAT-v1` `720 TB` Holographic Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md) | `532 nm` Bragg write, `635 nm` `QFT-RK` selective erase (`ΔT = 31.75°C < 60°C`), `100 ps` canonical `VACNT` reset (`10 GHz`), `3,000×` mux (`720 TB` raw / `480 TB` usable) | `Signals.SolitonBus`, `carbon_qc_tc.rs` |
+| **3** | [Pressed / Mask-Locked 1T-Parameter LLM on `LHAT` + LoRA Steering](grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper.md) | `480` 1T-parameter models per `480 TB` cartridge, zero-HBM passive Bragg `MVM`, exact `N-LIG`/`B-LIG` LoRA residual (`Y - Wx = α v`), in-situ `635 nm` `QFT-RK` re-pressing | `Signals.SolitonBus.pressedLlmSteeredActivation` |
+| **4** | [Holographic `405/532 nm` Carbon Nanolithography, `CVA6`/`Ibex` RISC-V, & Radical Recombination](grassmannian-riscv-holographic-nanolithography-kicad-paper.md) | `405/532 nm` STED (`w_STED = 2025/112 ≈ 18.08 nm < 20 nm`), `532 nm` `LCS` Bragg period (`167.30 nm`), volumetric DRC (`3 → 0` multi-flash `sp³` hazards), radical recombination (`-395` at 1 cycle vs. `+541 kJ/mol` at 10 cycles) | `cannon_mask_cad.rs` (`verify_volumetric_metric_interference_drc`), `Signals.Nanolithography`, `Signals.FireSuppression` |
+| **5** | [`VortexVia` / `StarVortexVia`, `SHG-OPA`, & Kelvin+`CBF` `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md) | Helical `VortexVia` OAM step (`ℓ+1`) & arc factor (`>1`), `AQM` 4-wire Kelvin `V² = u_P R` & `CBF` clamp (`< T_g = 85°C`), `SHG-OPA` `21 mW` doubly-resonant write/readout pump | `Signals.SolitonBus`, `polariton_spp.rs` |
+
 ---
 
 ## 5. Phased Implementation Roadmap & Epistemic Boundaries

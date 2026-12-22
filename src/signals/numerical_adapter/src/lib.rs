@@ -5008,6 +5008,35 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_laser_holo_nanolith_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim::run_laser_holo_nanolith_audit();
+    let d = PyDict::new(py);
+    d.set_item("holo_recovered_sigma3_sq", a.holo_recovered_sigma3_sq)?;
+    d.set_item("holo_recovered_zc_sq", a.holo_recovered_zc_sq)?;
+    d.set_item("holo_crossed_axial_precision", a.holo_crossed_axial_precision)?;
+    d.set_item("lhat_v1_raw_tb", a.lhat_v1_raw_tb)?;
+    d.set_item("lhat_v1_usable_tb", a.lhat_v1_usable_tb)?;
+    d.set_item("qft_rk_delta_t_c", a.qft_rk_delta_t_c)?;
+    d.set_item("vacnt_reset_ps", a.vacnt_reset_ps)?;
+    d.set_item("pressed_llm_lora_residual", a.pressed_llm_lora_residual)?;
+    d.set_item(
+        "pressed_llm_1t_models_per_cartridge",
+        a.pressed_llm_1t_models_per_cartridge,
+    )?;
+    d.set_item("sted_linewidth_nm", a.sted_linewidth_nm)?;
+    d.set_item("bragg_532_period_nm", a.bragg_532_period_nm)?;
+    d.set_item("single_flash_sp3_hazards", a.single_flash_sp3_hazards)?;
+    d.set_item("multi_flash_sp3_hazards", a.multi_flash_sp3_hazards)?;
+    d.set_item("rad_recomb_1cycle_kj", a.rad_recomb_1cycle_kj)?;
+    d.set_item("rad_recomb_10cycle_kj", a.rad_recomb_10cycle_kj)?;
+    d.set_item("vortex_via_oam_out", a.vortex_via_oam_out)?;
+    d.set_item("aqm_kelvin_v_sq", a.aqm_kelvin_v_sq)?;
+    d.set_item("aqm_cbf_safe_power", a.aqm_cbf_safe_power)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -5365,6 +5394,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_grassmannian_circuit_sim_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_optical_amplification_devices_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_plan_cnc_repeaters_and_bands, m)?)?;
+    m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     Ok(())
 }
 

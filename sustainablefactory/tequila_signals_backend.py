@@ -13,8 +13,7 @@ from typing import Any, Union
 
 import numpy as np
 import signals_numerical_adapter as sna
-import tequila as tq
-from tequila import BitNumbering, BitString, QubitWaveFunction, TequilaException
+import sympy
 from tequila.circuit._gates_impl import (
     ExponentialPauliGateImpl,
     PhaseGateImpl,
@@ -29,15 +28,17 @@ from tequila.simulators.simulator_base import (
     BackendExpectationValue,
 )
 from tequila.simulators.simulator_symbolic import (
-    BackendCircuitSymbolic,
     DEFAULT_LAMBDIFY_BACKEND,
+    BackendCircuitSymbolic,
     evaluate_sympy_with_lambdify,
     get_lambdified_gate_factors,
 )
 from tequila.utils.bitstrings import reverse_int_bits
 from tequila.utils.keymap import KeyMapRegisterToSubregister
 from tequila.wavefunction.density_matrix import DensityMatrix
-import sympy
+
+import tequila as tq
+from tequila import BitNumbering, BitString, QubitWaveFunction, TequilaException
 
 
 class TequilaSignalsException(TequilaException):

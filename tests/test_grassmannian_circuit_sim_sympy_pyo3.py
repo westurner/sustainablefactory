@@ -16,6 +16,7 @@ from sustainablefactory.grassmannian_circuit_sim import (
     run_ngspice_divider_dc,
     run_ngspice_rc_transient,
     run_rust_fast_circuit_hybrid_benchmarks,
+    sympy_laser_holo_nanolith_identities,
     sympy_mna_divider_vout,
     sympy_mna_rc_backward_euler,
     sympy_optical_amplification_identities,
@@ -206,3 +207,31 @@ def test_cnc_repeater_spacing_and_datacenter_hpc_bands(
     wls = [b[0] for b in res["bands"]]
     assert wls == sorted(wls)
     assert 850.0 in wls and 1310.0 in wls and 1550.0 in wls and 1590.0 in wls
+
+
+def test_laser_holo_nanolith_devices_audit_pyo3():
+    ids = sympy_laser_holo_nanolith_identities()
+    assert ids["sigma3_sq_5"] == 5
+    assert ids["zc_sq_6250"] == 6250
+    assert ids["lora_residual"] == 0
+    assert ids["sted_sq_405"] == sp.Rational(2025, 112) ** 2
+
+    a = sna.py_laser_holo_nanolith_audit()
+    assert abs(a["holo_recovered_sigma3_sq"] - 5.0) < 1e-12
+    assert abs(a["holo_recovered_zc_sq"] - 6250.0) < 1e-12
+    assert a["holo_crossed_axial_precision"] > 2.0 / 16.0
+    assert abs(a["lhat_v1_raw_tb"] - 720.0) < 1e-12
+    assert abs(a["lhat_v1_usable_tb"] - 480.0) < 1e-12
+    assert a["qft_rk_delta_t_c"] < 60.0
+    assert abs(a["vacnt_reset_ps"] - 100.0) < 1e-12
+    assert abs(a["pressed_llm_lora_residual"] - 0.6) < 1e-12
+    assert a["pressed_llm_1t_models_per_cartridge"] == 480
+    assert abs(a["sted_linewidth_nm"] - float(sp.sqrt(ids["sted_sq_405"]).evalf())) < 1e-9
+    assert abs(a["bragg_532_period_nm"] - (532.0 / 3.18)) < 1e-12
+    assert a["single_flash_sp3_hazards"] == 3
+    assert a["multi_flash_sp3_hazards"] == 0
+    assert abs(a["rad_recomb_1cycle_kj"] - (-395.0)) < 1e-12
+    assert abs(a["rad_recomb_10cycle_kj"] - 541.0) < 1e-12
+    assert a["vortex_via_oam_out"] == 3
+    assert abs(a["aqm_kelvin_v_sq"] - 100.0) < 1e-12
+    assert abs(a["aqm_cbf_safe_power"] - 2.0) < 1e-12

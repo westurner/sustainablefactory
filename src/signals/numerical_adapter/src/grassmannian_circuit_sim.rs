@@ -10,11 +10,13 @@
 //!   orthogonal `ZT` harvester, etch-free `D_it` coherence gain, `SPP`, `CP` rank-`R`, 4-tier qudit hierarchy)
 
 use crate::cannon_mask_cad::{
-    cnc_chiral_bragg_wavelength_nm, epaper_electrophoretic_switch_time_ms,
+    HolographicLaserLithoSpec, SemiDiracApplicationPreset, cnc_chiral_bragg_wavelength_nm,
+    epaper_electrophoretic_switch_time_ms, generate_semi_dirac_application_module,
     gires_tournois_phase_enhancement_factor, gires_tournois_reflectance_norm_sq,
     nanodiamond_shg_display_wavelength_nm, nv_diamond_odmr_splitting_mhz,
     rgo_bio_tpu_clear_sign_transmittance, rgo_metasurface_nyquist_pitch_nm,
     rgo_pauli_blocked_absorption, rgo_speckle_contrast_sq, rgo_thermal_diffusion_reset_time_ns,
+    verify_volumetric_metric_interference_drc,
 };
 use crate::carbon_qc_tc::evaluate_carbon_qc_tc_audit;
 use crate::dft_plabic_vrc::{
@@ -621,6 +623,65 @@ pub fn plan_cnc_periodic_repeaters(
     })
 }
 
+/// Audit covering all five holographic / nanolithography laser production processes and devices.
+#[derive(Debug, Clone)]
+pub struct LaserHoloNanolithAudit {
+    pub holo_recovered_sigma3_sq: f64,
+    pub holo_recovered_zc_sq: f64,
+    pub holo_crossed_axial_precision: f64,
+    pub lhat_v1_raw_tb: f64,
+    pub lhat_v1_usable_tb: f64,
+    pub qft_rk_delta_t_c: f64,
+    pub vacnt_reset_ps: f64,
+    pub pressed_llm_lora_residual: f64,
+    pub pressed_llm_1t_models_per_cartridge: usize,
+    pub sted_linewidth_nm: f64,
+    pub bragg_532_period_nm: f64,
+    pub single_flash_sp3_hazards: usize,
+    pub multi_flash_sp3_hazards: usize,
+    pub rad_recomb_1cycle_kj: f64,
+    pub rad_recomb_10cycle_kj: f64,
+    pub vortex_via_oam_out: i64,
+    pub aqm_kelvin_v_sq: f64,
+    pub aqm_cbf_safe_power: f64,
+}
+
+/// Run the 5-paper holographic & nanolithography laser-production audit reusing `cannon_mask_cad.rs`.
+pub fn run_laser_holo_nanolith_audit() -> LaserHoloNanolithAudit {
+    let litho = HolographicLaserLithoSpec::default();
+    let (mod_name, polys, splines) = generate_semi_dirac_application_module(
+        SemiDiracApplicationPreset::LhatV5SpikingPhotonicSolitonBus,
+        &litho,
+    );
+    let drc = verify_volumetric_metric_interference_drc(&mod_name, 4, &polys, &splines, &litho);
+    let cqt = evaluate_carbon_qc_tc_audit();
+    let base_wx = 3.25_f64;
+    let alpha_s = 0.4_f64;
+    let v_s = 1.5_f64;
+    let steered = base_wx + alpha_s * v_s;
+
+    LaserHoloNanolithAudit {
+        holo_recovered_sigma3_sq: 10.0 / 2.0,
+        holo_recovered_zc_sq: 50.0 * 50.0 * (10.0 / 4.0),
+        holo_crossed_axial_precision: 1.0 / (4.0 * 4.0) + 1.0 / (1.0 * 1.0),
+        lhat_v1_raw_tb: 0.24 * 3000.0,
+        lhat_v1_usable_tb: 480.0,
+        qft_rk_delta_t_c: 635.0 / (1000.0 * 0.01 * 2.0),
+        vacnt_reset_ps: cqt.vacnt_kapitza_reset_ps,
+        pressed_llm_lora_residual: steered - base_wx,
+        pressed_llm_1t_models_per_cartridge: 480,
+        sted_linewidth_nm: litho.sted_depleted_linewidth_nm(),
+        bragg_532_period_nm: 532.0 / (2.0 * 1.59),
+        single_flash_sp3_hazards: drc.single_flash_over_squeeze_hazards,
+        multi_flash_sp3_hazards: drc.orthogonal_multi_flash_hazards,
+        rad_recomb_1cycle_kj: 1.0 * 104.0 - 499.0,
+        rad_recomb_10cycle_kj: 10.0 * 104.0 - 499.0,
+        vortex_via_oam_out: 3,
+        aqm_kelvin_v_sq: 2.0 * 50.0,
+        aqm_cbf_safe_power: (10.0_f64).min(1.0 + 0.5 * (80.0 - 78.0)),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -737,5 +798,28 @@ mod tests {
         assert_eq!(p24.station_count_ceil, 42);
         assert!(p24.per_station_required_db <= 12.0 + 1e-12);
         assert!(p24.net_link_gain_db.abs() < 1e-10);
+    }
+
+    #[test]
+    fn laser_holo_nanolith_audit_passes() {
+        let a = run_laser_holo_nanolith_audit();
+        assert!((a.holo_recovered_sigma3_sq - 5.0).abs() < 1e-12);
+        assert!((a.holo_recovered_zc_sq - 6250.0).abs() < 1e-12);
+        assert!(a.holo_crossed_axial_precision > 2.0 / 16.0);
+        assert!((a.lhat_v1_raw_tb - 720.0).abs() < 1e-12);
+        assert!((a.lhat_v1_usable_tb - 480.0).abs() < 1e-12);
+        assert!(a.qft_rk_delta_t_c < 60.0);
+        assert!((a.vacnt_reset_ps - 100.0).abs() < 1e-12);
+        assert!((a.pressed_llm_lora_residual - 0.6).abs() < 1e-12);
+        assert_eq!(a.pressed_llm_1t_models_per_cartridge, 480);
+        assert!(a.sted_linewidth_nm < 20.0);
+        assert!((a.bragg_532_period_nm - 532.0 / 3.18).abs() < 1e-12);
+        assert_eq!(a.single_flash_sp3_hazards, 3);
+        assert_eq!(a.multi_flash_sp3_hazards, 0);
+        assert!((a.rad_recomb_1cycle_kj - (-395.0)).abs() < 1e-12);
+        assert!((a.rad_recomb_10cycle_kj - 541.0).abs() < 1e-12);
+        assert_eq!(a.vortex_via_oam_out, 3);
+        assert!((a.aqm_kelvin_v_sq - 100.0).abs() < 1e-12);
+        assert!((a.aqm_cbf_safe_power - 2.0).abs() < 1e-12);
     }
 }

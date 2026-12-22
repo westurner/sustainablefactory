@@ -187,6 +187,26 @@ def sympy_optical_amplification_identities() -> dict[str, sp.Expr]:
     }
 
 
+def sympy_laser_holo_nanolith_identities() -> dict[str, sp.Expr]:
+    """Exact SymPy identities for holographic depth recovery, STED linewidth,
+    pressed-LLM LoRA residual, and exothermic radical-recombination break-even."""
+    tr2, r_d = sp.symbols("tr2 r_d", positive=True)
+    f_len, tr_o, tr_p = sp.symbols("f_len tr_o tr_p", positive=True)
+    w_x, alpha_s, v_s = sp.symbols("w_x alpha_s v_s", real=True)
+    lam, na, zeta = sp.symbols("lam na zeta", positive=True)
+    sted_sq = (lam / (2 * na)) ** 2 / (1 + zeta)
+    return {
+        "sigma3_sq_5": sp.simplify((tr2 / r_d).subs({tr2: 10, r_d: 2})),
+        "zc_sq_6250": sp.simplify(
+            (f_len**2 * (tr_o / tr_p)).subs({f_len: 50, tr_o: 10, tr_p: 4})
+        ),
+        "lora_residual": sp.simplify((w_x + alpha_s * v_s) - w_x - alpha_s * v_s),
+        "sted_sq_405": sp.simplify(
+            sted_sq.subs({lam: 405, na: sp.Rational(14, 10), zeta: 63})
+        ),
+    }
+
+
 def run_ngspice_divider_dc(v_in: float, r1: float, r2: float, workdir: Path) -> float:
     """Run ngspice batch DC operating point on a resistive divider and return V(out)."""
     if shutil.which("ngspice") is None:
