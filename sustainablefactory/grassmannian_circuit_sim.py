@@ -189,11 +189,14 @@ def sympy_optical_amplification_identities() -> dict[str, sp.Expr]:
 
 def sympy_laser_holo_nanolith_identities() -> dict[str, sp.Expr]:
     """Exact SymPy identities for holographic depth recovery, STED linewidth,
-    pressed-LLM LoRA residual, and exothermic radical-recombination break-even."""
+    pressed-LLM LoRA residual, exothermic radical-recombination break-even,
+    LCS laser compression shock sp3 nanodiamond synthesis, atomic-H plasma etch,
+    rGO-polyCBD ENZ fill fraction, and P-CQD Purcell lifetime."""
     tr2, r_d = sp.symbols("tr2 r_d", positive=True)
     f_len, tr_o, tr_p = sp.symbols("f_len tr_o tr_p", positive=True)
     w_x, alpha_s, v_s = sp.symbols("w_x alpha_s v_s", real=True)
     lam, na, zeta = sp.symbols("lam na zeta", positive=True)
+    delta0, beta_s = sp.symbols("delta0 beta_s", positive=True)
     sted_sq = (lam / (2 * na)) ** 2 / (1 + zeta)
     return {
         "sigma3_sq_5": sp.simplify((tr2 / r_d).subs({tr2: 10, r_d: 2})),
@@ -204,6 +207,12 @@ def sympy_laser_holo_nanolith_identities() -> dict[str, sp.Expr]:
         "sted_sq_405": sp.simplify(
             sted_sq.subs({lam: 405, na: sp.Rational(14, 10), zeta: 63})
         ),
+        "lcs_strain_gap": sp.simplify(delta0 - beta_s * (delta0 / beta_s)),
+        "teal_carbon_cost": sp.simplify(1 - sp.Rational(1, 3) * 2),
+        "rgo_polycbd_f_enz": sp.simplify(
+            sp.Rational(282, 100) / (sp.Rational(282, 100) + 110)
+        ),
+        "pcqd_purcell_ns": sp.simplify(sp.Rational(3, 2) / 15),
     }
 
 

@@ -2,6 +2,7 @@ module
 
 public import Architect
 public import Mathlib.Tactic
+public import Signals.CarbonMaterialsQCTC
 public import Signals.DDF
 public import Signals.DFT
 public import Signals.FireSuppression
@@ -254,7 +255,15 @@ theorem laser_holo_nanolithography_devices_master (w_x alpha_s v_s : ℝ) :
     netChainArrestHeatSavings 10 104 499 = 541 ∧
     vortexViaOamChargeStep 2 1 = 3 ∧
     aqmKelvinLinearizedVoltageSq 2 50 = 100 ∧
-    aqmCbfSafeHeaterPower 10 1 (1 / 2) 80 78 = 2 := by
+    aqmCbfSafeHeaterPower 10 1 (1 / 2) 80 78 = 2 ∧
+    petEndogenousOxygenShockThresholdGPa = 15 ∧
+    hydrocarbonUnassistedShockThresholdGPa = 25 ∧
+    petEndogenousOxygenShockThresholdGPa < hydrocarbonUnassistedShockThresholdGPa ∧
+    h2PlasmaSp2ToSp3EtchSelectivity 500 1 = 500 ∧
+    methanePyrolysisNetCarbonCostPerKg 1 (1 / 3) 2 = 1 / 3 ∧
+    co2ScrubbingNetCarbonCostPerKg
+      co2SplittingTheoreticalMinKwhPerKgC (7 / 10) (3 / 100) (1 / 5) (18 / 100) (1 / 10) < 0 ∧
+    phosphorusCqdPurcellLifetimeNs (3 / 2) 15 = 1 / 10 := by
   refine ⟨
     by unfold recoverDepthVarianceSq; norm_num,
     by unfold recoverFocalDepthSq; norm_num,
@@ -271,7 +280,30 @@ theorem laser_holo_nanolithography_devices_master (w_x alpha_s v_s : ℝ) :
     by unfold netChainArrestHeatSavings; norm_num,
     by decide,
     by unfold aqmKelvinLinearizedVoltageSq; norm_num,
-    by unfold aqmCbfSafeHeaterPower; norm_num⟩
+    by unfold aqmCbfSafeHeaterPower; norm_num,
+    by unfold petEndogenousOxygenShockThresholdGPa; norm_num,
+    by unfold hydrocarbonUnassistedShockThresholdGPa; norm_num,
+    by unfold petEndogenousOxygenShockThresholdGPa hydrocarbonUnassistedShockThresholdGPa; norm_num,
+    by unfold h2PlasmaSp2ToSp3EtchSelectivity; norm_num,
+    by unfold methanePyrolysisNetCarbonCostPerKg; norm_num,
+    by
+      unfold co2ScrubbingNetCarbonCostPerKg co2SplittingTheoreticalMinKwhPerKgC
+        co2ToCarbonMassRatio co2ToOxygenByproductMassRatio
+      norm_num,
+    by unfold phosphorusCqdPurcellLifetimeNs; norm_num⟩
+
+/-- Extended LCS laser-compression-shock & semi-Dirac critical merging strain identity. -/
+@[blueprint "thm:signals-circuitsim-lcs-shock-strain"
+  (title := "LCS semi-Dirac critical merging strain vanishes identically")
+  (statement := /-- For $\beta_{\mathrm{strain}} \neq 0$, the semi-Dirac merging gap vanishes
+    at the \texttt{LCS} critical strain $\varepsilon_c = \delta_0 / \beta_{\mathrm{strain}}$. -/)]
+theorem lcs_laser_shock_critical_strain_gap_zero
+    (delta0 beta_strain : ℝ) (hb : beta_strain ≠ 0) :
+    semiDiracStrainMergingGap delta0 beta_strain
+      (Signals.CarbonMaterialsQCTC.lcsSemiDiracCriticalStrain delta0 beta_strain) = 0 := by
+  unfold semiDiracStrainMergingGap Signals.CarbonMaterialsQCTC.lcsSemiDiracCriticalStrain
+  field_simp [hb]
+  ring
 
 /-- **Stage C Master Theorem: Continuous Quantum Trajectories, Nondestructive Measurement
 (`Signals.NonDestructive`), Topological Quasiparticles (`DFT` Sec. 4.3), & Jeffrey Kinematics**. -/

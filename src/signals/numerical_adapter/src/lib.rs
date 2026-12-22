@@ -5033,6 +5033,14 @@ fn py_laser_holo_nanolith_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyD
     d.set_item("vortex_via_oam_out", a.vortex_via_oam_out)?;
     d.set_item("aqm_kelvin_v_sq", a.aqm_kelvin_v_sq)?;
     d.set_item("aqm_cbf_safe_power", a.aqm_cbf_safe_power)?;
+    d.set_item("lcs_pet_shock_gpa", a.lcs_pet_shock_gpa)?;
+    d.set_item("lcs_hydrocarbon_shock_gpa", a.lcs_hydrocarbon_shock_gpa)?;
+    d.set_item("h2_plasma_sp2_sp3_selectivity", a.h2_plasma_sp2_sp3_selectivity)?;
+    d.set_item("teal_carbon_net_cost_usd_kg", a.teal_carbon_net_cost_usd_kg)?;
+    d.set_item("co2_scrub_net_cost_usd_kg", a.co2_scrub_net_cost_usd_kg)?;
+    d.set_item("lcs_critical_strain_gap", a.lcs_critical_strain_gap)?;
+    d.set_item("rgo_polycbd_f_enz", a.rgo_polycbd_f_enz)?;
+    d.set_item("pcqd_purcell_lifetime_ns", a.pcqd_purcell_lifetime_ns)?;
     Ok(d)
 }
 

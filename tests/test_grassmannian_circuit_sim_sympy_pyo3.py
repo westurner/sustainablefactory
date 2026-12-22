@@ -233,9 +233,20 @@ def test_laser_holo_nanolith_devices_audit_pyo3():
     assert a["multi_flash_sp3_hazards"] == 0
     assert abs(a["rad_recomb_1cycle_kj"] - (-395.0)) < 1e-12
     assert abs(a["rad_recomb_10cycle_kj"] - 541.0) < 1e-12
-    assert a["vortex_via_oam_out"] == 3
+    assert abs(a["vortex_via_oam_out"] - 3) < 1e-12
     assert abs(a["aqm_kelvin_v_sq"] - 100.0) < 1e-12
     assert abs(a["aqm_cbf_safe_power"] - 2.0) < 1e-12
+    assert ids["lcs_strain_gap"] == 0
+    assert ids["teal_carbon_cost"] == sp.Rational(1, 3)
+    assert ids["pcqd_purcell_ns"] == sp.Rational(1, 10)
+    assert abs(a["lcs_pet_shock_gpa"] - 15.0) < 1e-12
+    assert abs(a["lcs_hydrocarbon_shock_gpa"] - 25.0) < 1e-12
+    assert abs(a["h2_plasma_sp2_sp3_selectivity"] - 500.0) < 1e-12
+    assert abs(a["teal_carbon_net_cost_usd_kg"] - float(ids["teal_carbon_cost"].evalf())) < 1e-12
+    assert a["co2_scrub_net_cost_usd_kg"] < 0.0
+    assert abs(a["lcs_critical_strain_gap"]) < 1e-12
+    assert abs(a["rgo_polycbd_f_enz"] - float(ids["rgo_polycbd_f_enz"].evalf())) < 1e-12
+    assert abs(a["pcqd_purcell_lifetime_ns"] - float(ids["pcqd_purcell_ns"].evalf())) < 1e-12
 
 
 def test_qtt_ndm_jeffrey_audit_pyo3():

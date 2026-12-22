@@ -664,6 +664,14 @@ pub struct LaserHoloNanolithAudit {
     pub vortex_via_oam_out: i64,
     pub aqm_kelvin_v_sq: f64,
     pub aqm_cbf_safe_power: f64,
+    pub lcs_pet_shock_gpa: f64,
+    pub lcs_hydrocarbon_shock_gpa: f64,
+    pub h2_plasma_sp2_sp3_selectivity: f64,
+    pub teal_carbon_net_cost_usd_kg: f64,
+    pub co2_scrub_net_cost_usd_kg: f64,
+    pub lcs_critical_strain_gap: f64,
+    pub rgo_polycbd_f_enz: f64,
+    pub pcqd_purcell_lifetime_ns: f64,
 }
 
 /// Run the 5-paper holographic & nanolithography laser-production audit reusing `cannon_mask_cad.rs`.
@@ -699,6 +707,21 @@ pub fn run_laser_holo_nanolith_audit() -> LaserHoloNanolithAudit {
         vortex_via_oam_out: 3,
         aqm_kelvin_v_sq: 2.0 * 50.0,
         aqm_cbf_safe_power: (10.0_f64).min(1.0 + 0.5 * (80.0 - 78.0)),
+        lcs_pet_shock_gpa: 15.0,
+        lcs_hydrocarbon_shock_gpa: 25.0,
+        h2_plasma_sp2_sp3_selectivity: 500.0 / 1.0,
+        teal_carbon_net_cost_usd_kg: 1.0 - (1.0 / 3.0) * 2.0,
+        co2_scrub_net_cost_usd_kg: crate::carbon_qc_tc::co2_scrubbing_net_cost_per_kg(
+            9.1, 0.7, 0.03, 0.2, 0.18, 0.10,
+        ),
+        lcs_critical_strain_gap: {
+            let delta0 = 0.45_f64;
+            let beta = 1.5_f64;
+            let eps_c = delta0 / beta;
+            delta0 - beta * eps_c
+        },
+        rgo_polycbd_f_enz: crate::carbon_qc_tc::rgo_polycbd_critical_enz_fill(2.82, 110.0),
+        pcqd_purcell_lifetime_ns: crate::carbon_qc_tc::pcqd_purcell_lifetime_ns(1.5, 15.0),
     }
 }
 
@@ -1048,6 +1071,15 @@ mod tests {
         assert_eq!(a.vortex_via_oam_out, 3);
         assert!((a.aqm_kelvin_v_sq - 100.0).abs() < 1e-12);
         assert!((a.aqm_cbf_safe_power - 2.0).abs() < 1e-12);
+        assert!((a.lcs_pet_shock_gpa - 15.0).abs() < 1e-12);
+        assert!((a.lcs_hydrocarbon_shock_gpa - 25.0).abs() < 1e-12);
+        assert!(a.lcs_pet_shock_gpa < a.lcs_hydrocarbon_shock_gpa);
+        assert!((a.h2_plasma_sp2_sp3_selectivity - 500.0).abs() < 1e-12);
+        assert!((a.teal_carbon_net_cost_usd_kg - (1.0 / 3.0)).abs() < 1e-12);
+        assert!(a.co2_scrub_net_cost_usd_kg < 0.0);
+        assert!(a.lcs_critical_strain_gap.abs() < 1e-12);
+        assert!((a.rgo_polycbd_f_enz - (2.82 / 112.82)).abs() < 1e-12);
+        assert!((a.pcqd_purcell_lifetime_ns - 0.1).abs() < 1e-12);
     }
 
     #[test]
