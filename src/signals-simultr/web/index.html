@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>signals-simultr (tauri-web + wgpu + wasm32)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
+    button { padding: 0.5rem 1rem; margin-right: 0.5rem; cursor: pointer; }
+    pre { background: #1e293b; padding: 1rem; border-radius: 6px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>signals-simultr</h1>
+  <p>Unified Apache-2.0 multi-physics simulator shell (reusing <code>signals-tvtuner</code>'s <code>tauri-web</code> + <code>wgpu</code> pipeline over <code>signals-numerical-adapter</code>).</p>
+  <div>
+    <button onclick="load('/api/simulators')">Load Catalog</button>
+    <button onclick="post('/api/sim/step')">Step MNA + RTD-NDR/SA + CNC</button>
+    <button onclick="load('/api/sim/audit')">Run Unified 8-Family Audit</button>
+    <button onclick="load('/api/sim/bands')">Optical Bands</button>
+  </div>
+  <pre id="out">Click a button to query the headless tauri-web API.</pre>
+  <script>
+    async function load(url) {
+      const r = await fetch(url);
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function post(url) {
+      const r = await fetch(url, { method: 'POST' });
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

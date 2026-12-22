@@ -1,0 +1,31 @@
+[package]
+name = "signals-simultr"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+description = "Unified tauri-web + wgpu + wasm32 multi-physics simulator reusing signals-numerical-adapter and signals-tvtuner shell"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["server"]
+server = ["dep:axum", "dep:tokio", "dep:wgpu", "dep:bytemuck"]
+wasm = ["dep:wasm-bindgen"]
+tauri-desktop = ["server", "dep:tauri"]
+
+[dependencies]
+axum = { version = "0.8", optional = true }
+bytemuck = { version = "1.22", features = ["derive"], optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+signals-numerical-adapter = { path = "../signals/numerical_adapter" }
+tauri = { version = "2", optional = true }
+tokio = { version = "1.47", features = ["macros", "rt-multi-thread", "sync", "net", "io-util"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+wgpu = { version = "24", optional = true }
+
+[dev-dependencies]
+http = "1"
+tower = { version = "0.5", features = ["util"] }

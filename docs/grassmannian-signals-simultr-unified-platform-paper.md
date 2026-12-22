@@ -38,7 +38,7 @@ flowchart TB
     PY["1. sustainablefactory/ (Python)\nSymPy + 45-digit mpmath + ngspice-42 -b + pytest"]
 
     TV["4. signals-tvtuner (Apache-2.0)\nATSC 1.0/3.0 + DAB/DVB-T/WX + nusb + oxideav\nDonates: server.rs, tauri_cmds.rs, wgpu_pipeline.rs"]
-    SIM["5. signals-simultr (Planned, Apache-2.0)\n• Native: tauri-web (axum/tokio) + wgpu + ngspice\n• Optional: tauri-desktop (tauri = 2)\n• Browser: wasm32-unknown-unknown (wasm-bindgen)"]
+    SIM["5. signals-simultr (Implemented, Apache-2.0)\n• Native: tauri-web (axum/tokio) + wgpu + ngspice\n• Optional: tauri-desktop (tauri = 2)\n• Browser: wasm32-unknown-unknown (wasm-bindgen)"]
     PWF["6. particlewavefluid (React 19 + Vite 7 + Three.js)\n19 Simulators + 51-Key subwaysim2 JSON Schema\nparameter-schema-description.js + model-comparison.js"]
 
     LEAN -. verifies .-> RUST
@@ -83,10 +83,47 @@ From `src/particlewavefluid/src/subwaysim2/docs/schemas/simulators.defaults.json
 
 1. **Preserve the Existing Schema Contract (`ad3b684..8dd36ac`):** Rather than duplicating UI parameter metadata in Rust strings, `signals-simultr` consumes `simulators.parameters.schema.json` and `subwaysim2.parameters.schema.json` directly, matching `parameter-schema-description.js` and `parameterDescriptions.jsx`.
 2. **Epistemic Boundary:** Wrapping a `particlewavefluid` JS model in WASM-backed `Signals` equations enforces algebraic/numerical consistency with Lean 4 proofs and `ngspice-42` checks; physical laboratory calibration (e.g., `LHAT-v5` crosstalk, `FRC` confinement time, `D-Vitrimer` `T_v`) remains isolated in `Signals.Pending`.
+3. **Browser Glue Note:** `cargo build --target wasm32-unknown-unknown --no-default-features --features wasm` compiles `signals_simultr.wasm` (`6.0M` debug); generating JS glue bindings for direct browser import requires installing `wasm-pack` or `wasm-bindgen-cli`, while `signalsSimultrWasmAdapter.js` already verifies both the WASM delegation contract and deterministic fallback parity.
 
 ---
 
-## 5. Glossary of Acronyms
+## 5. Reproducible Verification Commands
+
+```bash
+# 1. signals-simultr native tests (catalog, 8-family audit, tauri-web HTTP router, wgpu Q4 CPU fallback)
+cargo test --manifest-path src/signals-simultr/Cargo.toml
+
+# 2. signals-simultr WebAssembly build (zero native/axum/wgpu/pyo3 deps)
+rustup target add wasm32-unknown-unknown
+cargo build --manifest-path src/signals-simultr/Cargo.toml \
+  --target wasm32-unknown-unknown --no-default-features --features wasm
+
+# 3. Run headless tauri-web HTTP API server (default http://127.0.0.1:8787)
+cargo run --manifest-path src/signals-simultr/Cargo.toml
+
+# 4. particlewavefluid WASM adapter, schema description, & model-comparison tests
+cd src/particlewavefluid/src/subwaysim2 && \
+  node --test src/lib/signalsSimultrWasmAdapter.test.js \
+              src/lib/parameter-schema-description.test.js \
+              src/lib/model-comparison.test.js
+
+# 5. Python SymPy + Rust/PyO3 + live ngspice-42 parity suite (17 tests)
+/home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
+
+# 6. Lean 4 contract & Markdown math/table hygiene
+cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
+python3 tools/fix_markdown_table_math_pipes.py \
+  --file docs/grassmannian-signals-simultr-unified-platform-paper.md \
+  --report .tmp/signals-simultr-paper-pipes.json
+python3 tools/fix_markdown_display_math_spacing.py \
+  --file docs/grassmannian-signals-simultr-unified-platform-paper.md \
+  --report .tmp/signals-simultr-paper-spacing.json
+git diff --check
+```
+
+---
+
+## 6. Glossary of Acronyms
 
 ```{glossary}
 DRY
