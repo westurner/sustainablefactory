@@ -18,6 +18,7 @@ from sustainablefactory.grassmannian_circuit_sim import (
     run_rust_fast_circuit_hybrid_benchmarks,
     sympy_mna_divider_vout,
     sympy_mna_rc_backward_euler,
+    sympy_optical_amplification_identities,
 )
 
 
@@ -125,3 +126,83 @@ def test_rust_fast_circuit_hybrid_soliton_rydberg_kerr_qfim():
     assert res["ghz_basis_indices"] == [0b000, 0b111]
     assert abs(float(res["qng_qfim_over_g_fs"]) - 4.0) < 1e-9
     assert abs(float(res["qng_energy"]) - math.cos(0.6)) < 1e-9
+
+
+def test_optical_amplification_devices_audit_pyo3():
+    ids = sympy_optical_amplification_identities()
+    assert ids["hopfield_g2_residual"] == 0
+    assert ids["spp_ratio_residual"] == 0
+    assert ids["opa_gate_net_sq"] == 0
+    assert ids["cbas_fresnel"] == sp.Rational(1089, 9025)
+
+    a = sna.py_optical_amplification_devices_audit()
+    assert 0.024 < a["rgo_polycbd_f_enz"] < 0.026
+    assert a["rgo_polycbd_blue_shift_ratio"] > 1.99
+    assert abs(a["rgo_acnt_reset_ns"] - 4.0) < 1e-12
+    assert a["lcs_sted_linewidth_nm"] < 20.0
+    assert a["rpg_bandwidth_mev"] < a["rtg_bandwidth_mev"]
+    assert a["vortex_via_oam_out"] == 3
+    assert a["vortex_via_arc_factor_sq"] > 1.0
+    assert abs(a["aqm_kelvin_v_sq"] - 100.0) < 1e-12
+    assert abs(a["aqm_cbf_safe_power"] - 2.0) < 1e-12
+    assert abs(a["shg_opa_amp_gain"] - 4.0) < 1e-12
+    assert abs(a["shg_opa_sq_gain"] - 0.25) < 1e-12
+    assert abs(a["shg_opa_gate_net_sq"]) < 1e-12
+    assert abs(a["rgo_nyquist_pitch_nm"] - 400.0) < 1e-12
+    assert abs(a["rgo_pauli_blocked_alpha"]) < 1e-12
+    assert abs(a["gte_phase_boost"] - 3.0) < 1e-12
+    assert abs(a["gte_reflectance_sq"] - 1.0) < 1e-12
+    assert abs(a["rgo_speckle_c2"] - 1e-6) < 1e-18
+    assert abs(a["epaper_switch_ms"] - 25.0) < 1e-12
+    assert abs(a["bio_tpu_clear_t"] - 0.92) < 1e-12
+    assert abs(a["bio_tpu_blackout_t"]) < 1e-12
+    assert abs(a["cnc_bragg_green_nm"] - 540.0) < 1e-12
+    assert abs(a["nd_shg_amber_nm"] - 590.0) < 1e-12
+    assert abs(a["nv_odmr_mhz"] - 280.0) < 1e-12
+    assert abs(a["cnc_net_link_gain_db"]) < 1e-12
+    assert abs(a["cbas_fresnel_reflectance"] - float(ids["cbas_fresnel"])) < 1e-12
+    assert a["scarf_taper_loss"] < a["cbas_fresnel_reflectance"]
+    q_cav, v_norm = sp.symbols("q_cav v_norm", positive=True)
+    purcell_exact = float(ids["nv_purcell_expr"].subs({q_cav: 100, v_norm: sp.Rational(1, 10)}).evalf())
+    assert abs(a["nv_purcell_factor"] - purcell_exact) < 1e-9
+    assert 0.29 < a["penrose_max_eff"] < 0.30
+    assert a["zeldovich_r2"] > 1.0
+    assert a["yang_eod_ratio"] > 9.64
+    assert abs(a["lhat_v2_raw_tb"] - 1440.0) < 1e-12
+    assert abs(a["lhat_v2_usable_tb"] - 960.0) < 1e-12
+    assert abs(a["lhat_v2_recovery_ratio"] - 1.0) < 1e-12
+    assert a["iodine_shelved_retention"] > 0.85
+    assert a["anti_stokes_cop_n20"] > 0.0
+    assert a["super_hpbh_practical_cop"] < a["super_hpbh_carnot_cop"]
+    assert a["lhat_v1_mux"] == 3000
+    assert abs(a["lhat_v1_raw_tb"] - 720.0) < 1e-12
+    assert abs(a["vacnt_quench_ps"] - 100.0) < 1e-12
+    assert a["qft_rk_delta_t_c"] < 60.0
+    assert abs(a["polariton_rabi_gap"] - 0.24) < 1e-12
+    assert abs(a["polariton_reconstructed_g2"] - 0.0144) < 1e-12
+    assert a["spp_n_eff_sq"] > 2.25
+    assert abs(a["spp_skin_depth_ratio"] - a["spp_reconstructed_ratio"]) < 1e-12
+
+
+@pytest.mark.parametrize(
+    "total_len_m,alpha_db_per_m,gain_db,expected_spacing_m,expected_count",
+    [
+        (10_000.0, 0.005, 0.05, 10.0, 1000),
+        (10_000.0, 0.005, 0.50, 100.0, 100),
+        (10_000.0, 0.005, 12.0, 2400.0, 5),
+        (1_000.0, 0.5, 12.0, 24.0, 42),
+        (1_000.0, 0.5, 17.25, 34.5, 29),
+    ],
+)
+def test_cnc_repeater_spacing_and_datacenter_hpc_bands(
+    total_len_m, alpha_db_per_m, gain_db, expected_spacing_m, expected_count
+):
+    res = sna.py_plan_cnc_repeaters_and_bands(total_len_m, alpha_db_per_m, gain_db)
+    assert abs(res["max_spacing_m"] - expected_spacing_m) < 1e-12
+    assert res["station_count_ceil"] == expected_count
+    assert res["per_station_required_db"] <= gain_db + 1e-12
+    assert abs(res["net_link_gain_db"]) < 1e-10
+    assert res["planck_suppression_sq_1550nm"] < 1e-55
+    wls = [b[0] for b in res["bands"]]
+    assert wls == sorted(wls)
+    assert 850.0 in wls and 1310.0 in wls and 1550.0 in wls and 1590.0 in wls

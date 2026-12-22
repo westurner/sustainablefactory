@@ -20,6 +20,7 @@ description: "An arXiv-ready MyST Markdown build/buy engineering specification c
   - [Semi-Dirac App 4: Etch-Free `MZM`, $\mathbb{Z}_6$ Parafermions, $\mathrm{Gr}_{\mathbb{C}}(2,6)$, & Phase-Lased Helical `N-LIG` OAM Carbon Qudits](grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md)
   - [$3m$-Channel `SchubertQFIM`, Rank Lifting, & `G-SHP`/`G-SHP-OSID`](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)
   - [Multi-Photon & Multipartite Entanglement, $\mathrm{ER}=\mathrm{EPR}$, & Non-Destructive Readout](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)
+  - [Optical-Amplification Device Suite (8 Papers)](grassmannian-polariton-spp-mechanics-paper.md): [`rGO-polyCBD` / `RTG` / `RPG` / `LCS` Time Crystals](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md), [`VortexVia` / `StarVortexVia` / `SHG-OPA` / `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md), [`rGO-Vitrimer` Metamaterials / E-Paper / Nanodiamond Displays](grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.md), [Multi-Band `1550 nm` / `CNC` Repeaters / `c-BAs` Homodyne](grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.md), [Superradiance / Superabsorption / `GSA` / Zel'dovich](grassmannian-superradiance-zeldovich-cw-lasers-paper.md), [`SHG-OPA` / Iodine Battery / `LHAT-v2` / `Super-HPBH`](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md), and [`LHAT-v1` `720 TB` Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md)
 
 ---
 
@@ -78,6 +79,7 @@ flowchart TB
         SD["Signals.Nanolithography\nSemi-Dirac Apps 1–3 (Klein, THz, ZT)\n& App 4 (MZM, Z₆, Gr_C(2,6), OAM d=100)"]
         MPE["multipartite_entanglement.rs\nCKW 3-Tangle (GHZ vs W), Werner S(A|O),\nDispersive Zero-Absorption Readout"]
         TEQ["tequila_simulator.rs & RustFastCircuit\nadd_swap (Fredkin), Rydberg Blockade, Kerr,\nCausal do(X), Sparse Plücker GHZ, QFIM QNG"]
+        OPT["carbon_qc_tc.rs, polariton_spp.rs,\nsuperradiance.rs, & cannon_mask_cad.rs\n8 Optical-Amplification Device Papers"]
     end
 
     LEAN["Signals.GrassmannianCircuitSim (Lean 4)\nMachine-Checked Algebraic Invariants"]
@@ -92,6 +94,7 @@ flowchart TB
     RUST --> SD
     RUST --> MPE
     RUST --> TEQ
+    RUST --> OPT
     LEAN -. verifies .-> RUST
     PY <--> RUST
     PY <--> NG
@@ -120,6 +123,56 @@ flowchart TB
 2. **Semi-Dirac App 4 & Carbon Qudits** ([paper](grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md)): Etch-free `D_it` coherence gain (`100×`), monolithic `SPP` step height (`3100 nm` at `1550 nm`), `CP` rank-`R` compression (`20,000/3`), and strict 4-tier Hilbert hierarchy (`2^4 = 16 < 6^4 = 1,296 < 15^4 = 50,625 < 100^4 = 10^8`, `100^10 > 2^66`).
 3. **Multipartite Entanglement** ([paper](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)): `CKW` 3-tangle dichotomy (`GHZ = 1.0`, `W = 0.0`), Werner conditional entropy crossing (`p* ≈ 0.747614, F* ≈ 0.810710`), non-destructive dispersive readout (`absorbed = 0 J`), and closed-loop Landauer Second Law (`Q_closed >= k_B T ln 2`).
 4. **`LHAT-v5` & Spiking Soliton Bus** ([paper](grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md)): `SA` bleaching, `RTD-NDR` negative conductance stamp, `PCM` contrast (`1000×`), Dicke `N²` (`10,000×`), `Fredkin` involution + Hamming conservation, 8-row full adder, and bounded all-optical `LIF`.
+
+### 4.2 Coverage Matrix for the Eight Optical-Amplification Device Papers
+
+All eight papers matching `optical amplification` under `docs/grass*` are now integrated via `run_optical_amplification_devices_audit()` (`py_optical_amplification_devices_audit`) and `Signals.GrassmannianCircuitSim.optical_amplification_devices_simulator_master`, reusing existing Lean 4 and Rust modules with zero duplicated formulas:
+
+| # | Device Paper | Key Optical-Amplification & Device Mechanics Modeled | Reused Rust Module | Owning Lean Module |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | [`rGO-polyCBD`, `RTG`/`RPG`, `LCS`, & Time Crystals](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md) | `EMT` `ENZ` threshold (`f_ENZ ≈ 2.50%`), `2.001×` blue shift, `4 ns` `A-CNT` reset, `18.08 nm` `LCS`-`STED`, `RTG`/`RPG` flat-band narrowing | `carbon_qc_tc.rs` (`evaluate_carbon_qc_tc_audit`) | `Signals.CarbonMaterialsQCTC`, `Signals.TimeCrystals` |
+| **2** | [`VortexVia`, `StarVortexVia`, `SHG-OPA`, & `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md) | Helical `VortexVia` OAM step (`ℓ+1`) & arc factor (`>1`), `AQM` 4-wire Kelvin `V²=u_P R` & `CBF` clamp (`< T_g=85°C`), `SHG-OPA` `4×`/`0.25×` & `Δk=2g` gate | `polariton_spp.rs` (`SecondHarmonicResonantOpaModel`) | `Signals.SolitonBus`, `Signals.DDF` |
+| **3** | [`rGO-Vitrimer` Metamaterials, E-Paper, & Nanodiamond Displays](grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.md) | `400 nm` Nyquist pitch, Pauli-blocked `α=0`, `3×` `GTE` phase boost (`|r|²=1`), `C²=10⁻⁶` speckle, `25 ms` e-paper, `rGO-Bio-TPU` failsafe (`0.92`/`0`), `540 nm` `CNC` Bragg, `590 nm` `SHG`, `280 MHz` `NV` `ODMR` | `cannon_mask_cad.rs` (`rgo_*`, `gires_tournois_*`, `epaper_*`, `cnc_chiral_*`, `nanodiamond_shg_*`, `nv_diamond_odmr_*`) | `Signals.SolitonBus`, `Signals.EMT` |
+| **4** | [Multi-Band `1550 nm` Photonics, `CNC` Repeaters, & `c-BAs` Homodyne](grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.md) | `10 m` periodic `CNC` `χ²` boosters (`0 dB` net link loss over `10 km`), `c-BAs` Fresnel (`1089/9025 ≈ 12.07%`) vs. `1.5%` scarf taper, `590 nm` `NV` Purcell (`F_P ≈ 75.99`) | `grassmannian_circuit_sim.rs` | `Signals.SolitonBus` |
+| **5** | [Superradiance, Superabsorption, `GSA`, Penrose, & Zel'dovich](grassmannian-superradiance-zeldovich-cw-lasers-paper.md) | Penrose extremal efficiency (`29.29%`), Zel'dovich `|R|² > 1`, Yang `EOD` ratio (`357/37 ≈ 9.65×`), classical `GSA` half-bleach | `superradiance.rs` (`evaluate_superradiance_and_zeldovich_audit`) | `Signals.Superradiance` |
+| **6** | [`SHG-OPA`, Iodine Battery, `LHAT-v2`, & `Super-HPBH`](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md) | `LHAT-v2` (`1,440 TB` raw / `960 TB` usable, `1.0×` recovery), iodine dark-state shelving (`>85%`), anti-Stokes `COP` (`N=20`), `Super-HPBH` (`COP_HP = 3.0525 < 5.55`) | `superradiance.rs` (`evaluate_shg_opa_iodine_lhat_heatpump_audit`) | `Signals.Superradiance`, `Signals.ActiveOptics` |
+| **7** | [`LHAT-v1` `720 TB` Holographic Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md) | `3,000×` mux (`2×5×10×30`), `720 TB` raw / `480 TB` usable, `100 ps` (`10 GHz`) canonical `VACNT` Kapitza reset (`carbon_qc_tc.rs` / `SolitonBus`), `635 nm` `QFT-RK` (`ΔT = 31.75–34.8°C < 60°C`) | `carbon_qc_tc.rs`, `grassmannian_circuit_sim.rs` | `Signals.SolitonBus` |
+| **8** | [Polaritons & Surface Plasmon Polaritons (`SPP`)](grassmannian-polariton-spp-mechanics-paper.md) | Hopfield–Rabi anticrossing & exact inverse `g²` reconstruction, `SPP` `n_eff² > ε_d`, `Gr_C(2,4)` skin-depth duality `|ε_m|/ε_d = (1+χ)/(1-χ)` | `polariton_spp.rs` (`PolaritonHopfieldModel`, `SurfacePlasmonPolaritonModel`) | `Signals.Scattering`, `Signals.DDF` |
+
+### 4.3 Do Polaritons & SPPs Matter More Than Quantum Trajectories and Turner Models `17a`/`17b` (UV/IR) in Circuit Simulations?
+
+**Yes — dramatically more for practical circuit simulations**, with a sharp three-tier hierarchy (`stage_a_polariton_vs_qg_and_datacenter_hpc_bands_master`):
+
+| Simulation Layer | Energy / Scale | Magnitude at `1550 nm` (`0.8 eV`) | Role in Circuit Simulation |
+| :--- | :--- | :--- | :--- |
+| **Polaritons & SPPs** ([paper](grassmannian-polariton-spp-mechanics-paper.md)) | `meV–eV` (`400–800 GHz`, `1550 nm`) | **$O(1)$** (`Ω_eff ~ 0.1–0.3 eV`, `n_SPP² > ε_d`, `κ_m/κ_d ~ 49×`) | **Primary (Mandatory)** — sets impedance, slow-light confinement, anticrossing gap, slot reflection, and Ohmic heating |
+| **Open-System `QuantumTrajectories` (`MCWF` / Lindblad)** | `meV–eV` (loss `κ`, `T₁`, `T₂`) | $O(\kappa/\omega_0) \sim 10^{-5}\text{–}10^{-2}$ | **Secondary (Quantum Circuits)** — governs photon loss, `QND` readout fidelity, and decoherence |
+| **Turner Models `17a` & `17b` (UV/IR Quantum Gravity)** ([blueprint](grassmannian-turner-models-17a-17b-formal-blueprint-paper.md)) | $M_P = 1.22 \times 10^{19}\text{ GeV}$ (UV) vs. $\Lambda_{\mathrm{IR}}$ (IR) | $(E/M_P)^2 \approx \mathbf{4.3 \times 10^{-57}} \ll \epsilon_{\mathrm{f64}} \approx 2.22 \times 10^{-16}$ | **Negligible** — `>40` orders of magnitude below IEEE-754 `f64` precision (and `GW170817` `|Δc|/c ≤ 3×10⁻¹⁵` bounds Lorentz violation) |
+
+### 4.4 Telecom (`1550 nm`), Datacenter, & HPC Optical Bus Wavelengths + Parametric `CNC` Repeater Spacing (`{todo:n}` Resolved)
+
+`standard_optical_bands()` integrates **10 canonical optical bands** spanning short-reach datacenter `SR`, `O-band` `CWDM4`/`FR4`/`DR4` HPC buses, `1550 nm` C-band telecom/soliton links, and `L-band` DCI:
+
+| Wavelength (nm) | Photon Energy (eV) | Domain | Standard / Role |
+| ---: | ---: | :--- | :--- |
+| **`850`** | $1.459$ | Datacenter `SR` | `100G/400G/800G-SR` MMF VCSEL |
+| **`980`** | $1.265$ | Optical pump | `EDFA` pump / short-reach experimental |
+| **`1030`** | $1.204$ | `HPC` interposer | Yb-fiber / chip-scale optical bus |
+| **`1271 / 1291 / 1311 / 1331`** | $0.975\text{–}0.932$ | Datacenter `CWDM4` | `CWDM4` / `FR4` `O-band` 4-lane WDM |
+| **`1310`** | $0.946$ | `HPC` `O-band` bus | Zero-dispersion `O-band` `HPC`/`DR4` bus |
+| **`1550`** | $0.800$ | Telecom C-band | Long-reach DCI & `N-LIG` soliton bus |
+| **`1590`** | $0.780$ | Datacenter L-band | L-band coherent DCI / `HPC` pod link |
+
+**Parametric `CNC` Repeater Spacing (`d_CNC = G_CNC,dB / α_dB/m`, `plan_cnc_periodic_repeaters`):**
+Rather than hard-coding `{todo:n}` meters, maximum spacing is determined exactly by waveguide loss $\alpha_{\mathrm{dB/m}}$ and per-station `SHG-OPA` gain $G_{\mathrm{CNC,dB}}$ (with ceiling $17.25\text{ dB}$ from Dean et al. 2025), achieving exact zero net link attenuation:
+
+| Run Length $L$ | Loss $\alpha$ (dB/m) | Gain Ceiling $G$ (dB) | Max Spacing $d_{\mathrm{CNC}}$ (m) | Stations $\lceil L/d_{\mathrm{CNC}} \rceil$ | Rationale |
+| ---: | ---: | ---: | ---: | ---: | :--- |
+| $10{,}000\text{ m}$ | $0.005$ | $0.05$ | **`10.0 m`** | `1,000` | Ultra-small $r_{\mathrm{sq}} \ll 1$, `QGT` reset |
+| $10{,}000\text{ m}$ | $0.005$ | $0.50$ | **`100.0 m`** | `100` | Low-complexity R2R checkpoint grid |
+| $10{,}000\text{ m}$ | $0.005$ | $12.00$ | **`2,400.0 m`** | `5` | Minimum station count (low-loss `N-LIG`) |
+| $1{,}000\text{ m}$ | $0.500$ | $12.00$ | **`24.0 m`** | `42` | Conventional etched SiN/Si loss budget |
+| $1{,}000\text{ m}$ | $0.500$ | $17.25$ | **`34.5 m`** | `29` | Dean et al. (2025) single-stage ceiling |
 
 ---
 

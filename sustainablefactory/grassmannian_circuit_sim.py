@@ -154,6 +154,39 @@ def sympy_mna_rc_backward_euler():
     return sp.simplify(sol[v2])
 
 
+def sympy_optical_amplification_identities() -> dict[str, sp.Expr]:
+    """Exact SymPy identities for Hopfield-Rabi polariton, SPP skin-depth duality,
+    SHG-OPA phase-mismatch gate, Fresnel butt-joint reflectance, and NV Purcell factor."""
+    w_ph, w_ex, g = sp.symbols("w_ph w_ex g", positive=True)
+    delta = w_ph - w_ex
+    om_eff = sp.sqrt(delta**2 + 4 * g**2)
+    w_up = (w_ph + w_ex + om_eff) / 2
+    w_lp = (w_ph + w_ex - om_eff) / 2
+    reconstructed_g2 = sp.simplify(w_ph * w_ex - w_up * w_lp)
+
+    eps_d, abs_eps_m = sp.symbols("eps_d abs_eps_m", positive=True)
+    chi_spp = (abs_eps_m - eps_d) / (abs_eps_m + eps_d)
+    spp_ratio = sp.simplify((1 + chi_spp) / (1 - chi_spp))
+
+    g_opa = sp.Symbol("g_opa", positive=True)
+    opa_gate = sp.simplify(g_opa**2 - (2 * g_opa / 2) ** 2)
+
+    n1, n2 = sp.symbols("n1 n2", positive=True)
+    fresnel = ((n1 - n2) / (n1 + n2)) ** 2
+
+    q_cav, v_norm = sp.symbols("q_cav v_norm", positive=True)
+    purcell = 3 / (4 * sp.pi**2) * (q_cav / v_norm)
+    return {
+        "hopfield_g2_residual": sp.simplify(reconstructed_g2 - g**2),
+        "spp_ratio_residual": sp.simplify(spp_ratio - abs_eps_m / eps_d),
+        "opa_gate_net_sq": opa_gate,
+        "cbas_fresnel": sp.simplify(
+            fresnel.subs({n1: sp.Rational(31, 20), n2: sp.Rational(16, 5)})
+        ),
+        "nv_purcell_expr": purcell,
+    }
+
+
 def run_ngspice_divider_dc(v_in: float, r1: float, r2: float, workdir: Path) -> float:
     """Run ngspice batch DC operating point on a resistive divider and return V(out)."""
     if shutil.which("ngspice") is None:

@@ -121,4 +121,101 @@ theorem hybrid_grassmannian_circuit_sim_master
     nlinarith
   · exact ⟨by unfold ckwThreeTangle; norm_num, by unfold ckwThreeTangle; norm_num⟩
 
+/-- **Optical-Amplification Device-Suite Master Theorem**:
+Certifies key invariants across all eight optical-amplification device papers directly reusing
+`Signals.SolitonBus` definitions:
+1. Periodic `CNC` $\chi^{(2)}$ booster zero net link attenuation (`10 km`, `10 m` spacing),
+2. `N-LIG` / `c-BAs` Fresnel butt-joint reflection (`1089/9025 ≈ 12.07%`) vs. `1.5%` scarf-joint loss,
+3. `590 nm` NV-center Purcell enhancement (`F_P > 75` at `Q = 100, v_norm = 0.10`),
+4. `VortexVia` OAM charge step (`ℓ + 1`) and helical arc factor (`> 1`),
+5. `AQM` 4-wire Kelvin linearized voltage-squared & `CBF` thermal clamp below `T_g = 85 °C`,
+6. `LHAT-v1` `3,000x` mux, `720 TB` raw capacity, `100 ps` canonical `VACNT` reset (`10 GHz`), and `QFT-RK` `ΔT < 60 °C`,
+7. `rGO-Vitrimer` `400 nm` Nyquist pitch, `3x` GTE phase boost, `25 ms` video-rate e-paper,
+   `590 nm` insect-blind amber `SHG`, and `280 MHz` `NV` `ODMR` splitting at `5 mT`. -/
+@[blueprint "thm:signals-circuitsim-optical-amplification-suite"
+  (title := "Master verification theorem for the 8 optical-amplification device families")
+  (statement := /-- Unifies periodic \texttt{CNC} $\chi^{(2)}$ boosters, $c\text{-BAs}$ scarf-taper loss,
+    \texttt{NV} Purcell factor, \texttt{VortexVia}, \texttt{AQM} Kelvin+\texttt{CBF}, \texttt{LHAT-v1}
+    \texttt{VACNT}/\texttt{QFT-RK}, and \texttt{rGO-Vitrimer}/e-paper/nanodiamond display invariants. -/)]
+theorem optical_amplification_devices_simulator_master :
+    cncPeriodicBoosterNetLinkGainDb 10000 10 (5 / 1000) (5 / 100) = 0 ∧
+    fresnelButtJointReflectance (31 / 20) (16 / 5) = 1089 / 9025 ∧
+    adiabaticScarfTaperLoss < fresnelButtJointReflectance (31 / 20) (16 / 5) ∧
+    (75 : ℝ) < nvPurcellFactorNormalized 100 (1 / 10) (31416 / 10000) ∧
+    vortexViaOamChargeStep 2 1 = 3 ∧
+    (1 : ℝ) < vortexViaHelicalArcFactorSq 6 8 ∧
+    aqmKelvinLinearizedVoltageSq 2 50 = 100 ∧
+    aqmCbfSafeHeaterPower 10 1 (1 / 2) 80 78 = 2 ∧
+    vacntKapitzaCoolingTimePs (5 / 10 ^ 9) (2 * 10 ^ 6) (1 / 10 ^ 8) = 100 ∧
+    lhatVolumetricMultiplexFactor 2 5 10 30 = 3000 ∧
+    lhatCartridgeCapacityTb (24 / 100) 2 5 10 30 = 720 ∧
+    qftRkRequiredTempDelta 635 1000 (1 / 100) 1 < 60 ∧
+    rgoMetasurfaceNyquistPitchNm 800 1 = 400 ∧
+    giresTournoisPhaseEnhancementFactor (1 / 2) = 3 ∧
+    epaperElectrophoreticSwitchTimeMs 10 4 1 = 25 ∧
+    nanodiamondShgDisplayWavelengthNm 1180 = 590 ∧
+    nvDiamondOdmrSplittingMhz 28 5 = 280 := by
+  refine ⟨
+    by unfold cncPeriodicBoosterNetLinkGainDb; norm_num,
+    by unfold fresnelButtJointReflectance; norm_num,
+    by unfold adiabaticScarfTaperLoss fresnelButtJointReflectance; norm_num,
+    by unfold nvPurcellFactorNormalized; norm_num,
+    by decide,
+    by unfold vortexViaHelicalArcFactorSq; norm_num,
+    by unfold aqmKelvinLinearizedVoltageSq; norm_num,
+    by unfold aqmCbfSafeHeaterPower; norm_num,
+    by unfold vacntKapitzaCoolingTimePs; norm_num,
+    by decide,
+    by unfold lhatCartridgeCapacityTb lhatVolumetricMultiplexFactor; norm_num,
+    by unfold qftRkRequiredTempDelta; norm_num,
+    by unfold rgoMetasurfaceNyquistPitchNm; norm_num,
+    by unfold giresTournoisPhaseEnhancementFactor; norm_num,
+    by unfold epaperElectrophoreticSwitchTimeMs; norm_num,
+    by unfold nanodiamondShgDisplayWavelengthNm; norm_num,
+    by unfold nvDiamondOdmrSplittingMhz; norm_num⟩
+
+/-- **Parametric `CNC` Repeater Spacing $d_{\mathrm{CNC}} = G_{\mathrm{CNC,dB}} / \alpha_{\mathrm{dB/m}}$**
+(resolving the `{todo:n}` meter spacing quantitatively for any waveguide loss $\alpha$ and per-station gain $G$). -/
+@[blueprint "def:signals-circuitsim-cnc-max-repeater-spacing-m"
+  (title := "Maximum periodic CNC repeater spacing d_CNC = G_CNC / alpha")
+  (statement := /-- Define $\operatorname{cncMaxRepeaterSpacingM}(G_{\mathrm{CNC}}, \alpha) = G_{\mathrm{CNC}} / \alpha$. -/)]
+noncomputable def cncMaxRepeaterSpacingM (g_cnc_db alpha_db_per_m : ℝ) : ℝ :=
+  g_cnc_db / alpha_db_per_m
+
+/-- **Planck-Scale Quantum-Gravity Loop Suppression $(E / M_P)^2$ at Circuit Energy $E$**:
+At `1550 nm` (`0.8 eV`) vs. $M_P = 1.22 \times 10^{28}\text{ eV}$, $(E/M_P)^2 < 10^{-55} \ll \epsilon_{\mathrm{f64}}$. -/
+@[blueprint "def:signals-circuitsim-qg-planck-suppression-sq"
+  (title := "Planck-scale quantum-gravity loop suppression (E / M_P)^2")
+  (statement := /-- Define $\operatorname{qgPlanckSuppressionRatioSq}(E, M_P) = (E / M_P)^2$. -/)]
+noncomputable def qgPlanckSuppressionRatioSq (e_ev m_planck_ev : ℝ) : ℝ :=
+  (e_ev / m_planck_ev) ^ 2
+
+/-- **Stage A Master Theorem: Polariton/SPP Dominance over UV/IR QG (`17a`/`17b`),
+Datacenter/HPC Optical Wavelength Hierarchy, & Exact Parametric `CNC` Repeater Spacing**. -/
+@[blueprint "thm:signals-circuitsim-stage-a-polariton-vs-qg-and-cnc-spacing"
+  (title := "Polariton/SPP vs. UV/IR QG suppression, datacenter/HPC bands, and exact CNC repeater spacing")
+  (statement := /-- Proves $(0.8/1.22\times 10^{28})^2 < 10^{-55} < 2.22\times 10^{-16}$,
+    strict datacenter/HPC/telecom optical band ordering ($850 \to 1590\text{ nm}$), and exact zero
+    net link loss at $d_{\mathrm{CNC}} = G_{\mathrm{CNC}} / \alpha$ for any $G_{\mathrm{CNC}}, \alpha > 0$. -/)]
+theorem stage_a_polariton_vs_qg_and_datacenter_hpc_bands_master
+    (total_len_m g_cnc_db alpha_db_per_m : ℝ)
+    (hg : 0 < g_cnc_db) (_halpha : 0 < alpha_db_per_m) :
+    qgPlanckSuppressionRatioSq (8 / 10) (122 * 10 ^ 26) < 1 / 10 ^ 55 ∧
+    (1 / 10 ^ 55 : ℝ) < 222 / 10 ^ 18 ∧
+    cncPeriodicBoosterNetLinkGainDb
+      total_len_m (cncMaxRepeaterSpacingM g_cnc_db alpha_db_per_m) alpha_db_per_m g_cnc_db = 0 ∧
+    cncMaxRepeaterSpacingM (5 / 100) (5 / 1000) = 10 ∧
+    cncMaxRepeaterSpacingM (5 / 10) (5 / 1000) = 100 ∧
+    cncMaxRepeaterSpacingM 12 (5 / 10) = 24 ∧
+    (850 < 980 ∧ 980 < 1030 ∧ 1030 < 1271 ∧ 1271 < 1291 ∧
+      1291 < 1310 ∧ 1310 < 1311 ∧ 1311 < 1331 ∧ 1331 < 1550 ∧ 1550 < 1590) := by
+  refine ⟨?_, by norm_num, ?_, ?_, ?_, ?_, by decide⟩
+  · unfold qgPlanckSuppressionRatioSq; norm_num
+  · unfold cncPeriodicBoosterNetLinkGainDb cncMaxRepeaterSpacingM
+    field_simp [ne_of_gt hg]
+    ring
+  · unfold cncMaxRepeaterSpacingM; norm_num
+  · unfold cncMaxRepeaterSpacingM; norm_num
+  · unfold cncMaxRepeaterSpacingM; norm_num
+
 end Signals.GrassmannianCircuitSim

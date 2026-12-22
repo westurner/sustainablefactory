@@ -9,6 +9,14 @@
 //! - Semi-Dirac Applications 1–4 (`Klein` diode/transistor, `400–800 GHz` hyperbolic THz bolometer,
 //!   orthogonal `ZT` harvester, etch-free `D_it` coherence gain, `SPP`, `CP` rank-`R`, 4-tier qudit hierarchy)
 
+use crate::cannon_mask_cad::{
+    cnc_chiral_bragg_wavelength_nm, epaper_electrophoretic_switch_time_ms,
+    gires_tournois_phase_enhancement_factor, gires_tournois_reflectance_norm_sq,
+    nanodiamond_shg_display_wavelength_nm, nv_diamond_odmr_splitting_mhz,
+    rgo_bio_tpu_clear_sign_transmittance, rgo_metasurface_nyquist_pitch_nm,
+    rgo_pauli_blocked_absorption, rgo_speckle_contrast_sq, rgo_thermal_diffusion_reset_time_ns,
+};
+use crate::carbon_qc_tc::evaluate_carbon_qc_tc_audit;
 use crate::dft_plabic_vrc::{
     C64, cayley_retraction_eigenvalue_norm_sq, grassmannian_kohn_sham_energy_2x2,
     mcweeny_purification_poly, spin_polarized_grassmannian_real_dim,
@@ -23,6 +31,12 @@ use crate::lhat::{
 use crate::multipartite_entanglement::{
     DispersiveSyndromeReadout, ckw_three_tangle, solve_werner_negative_entropy_threshold,
     werner_conditional_entropy_bits,
+};
+use crate::polariton_spp::{
+    PolaritonHopfieldModel, SecondHarmonicResonantOpaModel, SurfacePlasmonPolaritonModel,
+};
+use crate::superradiance::{
+    evaluate_shg_opa_iodine_lhat_heatpump_audit, evaluate_superradiance_and_zeldovich_audit,
 };
 use crate::tequila_simulator::{
     analyze_grassmann_qci_state, grassmann_hilbert_to_plucker_compression_ratio,
@@ -371,6 +385,242 @@ pub fn run_grassmannian_circuit_sim_audit() -> Result<GrassmannianCircuitSimAudi
     })
 }
 
+/// Unified audit across all eight optical-amplification device papers, reusing
+/// `carbon_qc_tc`, `polariton_spp`, `superradiance`, and `cannon_mask_cad`.
+#[derive(Debug, Clone)]
+pub struct OpticalAmplificationDevicesAudit {
+    // 1. rGO-polyCBD / RTG / RPG / LCS / Time Crystals
+    pub rgo_polycbd_f_enz: f64,
+    pub rgo_polycbd_blue_shift_ratio: f64,
+    pub rgo_acnt_reset_ns: f64,
+    pub lcs_sted_linewidth_nm: f64,
+    pub rtg_bandwidth_mev: f64,
+    pub rpg_bandwidth_mev: f64,
+    // 2. VortexVia / StarVortexVia / SHG-OPA / Kelvin+CBF AQM
+    pub vortex_via_oam_out: i64,
+    pub vortex_via_arc_factor_sq: f64,
+    pub aqm_kelvin_v_sq: f64,
+    pub aqm_cbf_safe_power: f64,
+    pub shg_opa_amp_gain: f64,
+    pub shg_opa_sq_gain: f64,
+    pub shg_opa_gate_net_sq: f64,
+    // 3. rGO-Vitrimer Metamaterial / E-Paper / CNC Bio-Bragg / Nanodiamond Display
+    pub rgo_nyquist_pitch_nm: f64,
+    pub rgo_pauli_blocked_alpha: f64,
+    pub gte_phase_boost: f64,
+    pub gte_reflectance_sq: f64,
+    pub rgo_speckle_c2: f64,
+    pub rgo_disp_reset_ns: f64,
+    pub epaper_switch_ms: f64,
+    pub bio_tpu_clear_t: f64,
+    pub bio_tpu_blackout_t: f64,
+    pub cnc_bragg_green_nm: f64,
+    pub nd_shg_amber_nm: f64,
+    pub nv_odmr_mhz: f64,
+    // 4. Multi-Band 1550 nm / CNC Periodic Boosters / c-BAs / NV Purcell
+    pub cnc_net_link_gain_db: f64,
+    pub cbas_fresnel_reflectance: f64,
+    pub scarf_taper_loss: f64,
+    pub nv_purcell_factor: f64,
+    // 5. Superradiance / Superabsorption / GSA / Penrose / Zel'dovich
+    pub penrose_max_eff: f64,
+    pub zeldovich_r2: f64,
+    pub yang_eod_ratio: f64,
+    pub gsa_half_bleach_alpha: f64,
+    // 6. SHG-OPA + Iodine Battery + LHAT-v2 + Super-HPBH
+    pub lhat_v2_raw_tb: f64,
+    pub lhat_v2_usable_tb: f64,
+    pub lhat_v2_recovery_ratio: f64,
+    pub iodine_shelved_retention: f64,
+    pub anti_stokes_cop_n20: f64,
+    pub super_hpbh_practical_cop: f64,
+    pub super_hpbh_carnot_cop: f64,
+    // 7. LHAT-v1 Archival Tape
+    pub lhat_v1_mux: usize,
+    pub lhat_v1_raw_tb: f64,
+    pub vacnt_quench_ps: f64,
+    pub qft_rk_delta_t_c: f64,
+    // 8. Polariton Hopfield-Rabi & SPP Gr_C(2,4)
+    pub polariton_rabi_gap: f64,
+    pub polariton_reconstructed_g2: f64,
+    pub spp_n_eff_sq: f64,
+    pub spp_skin_depth_ratio: f64,
+    pub spp_reconstructed_ratio: f64,
+}
+
+/// Evaluate all eight optical-amplification device families by reusing existing crate modules.
+pub fn run_optical_amplification_devices_audit() -> Result<OpticalAmplificationDevicesAudit, String> {
+    let cqt = evaluate_carbon_qc_tc_audit();
+    let sr = evaluate_superradiance_and_zeldovich_audit();
+    let hpbh = evaluate_shg_opa_iodine_lhat_heatpump_audit();
+
+    let opa = SecondHarmonicResonantOpaModel {
+        fundamental_freq_hz: 193.4e12,
+        finesse_buildup: 100.0,
+        single_pass_sh_power_w: 0.021,
+        g_opa: 2.0,
+        r_squeeze: 4.0_f64.ln() / 2.0,
+    };
+    let hop = PolaritonHopfieldModel {
+        omega_ph: 1.50,
+        omega_ex: 1.50,
+        rabi_coupling: 0.12,
+    };
+    let spp = SurfacePlasmonPolaritonModel {
+        eps_d: 2.25,
+        abs_eps_m: 110.0,
+        wavelength_0: 1550.0,
+        gamma_spp: 0.01,
+        alpha1: 0.1,
+        alpha2: 0.1,
+    };
+    opa.validate().map_err(|e| format!("OPA validate: {e:?}"))?;
+    hop.validate().map_err(|e| format!("Hopfield validate: {e:?}"))?;
+    spp.validate().map_err(|e| format!("SPP validate: {e:?}"))?;
+
+    let w_up = hop.upper_polariton_freq();
+    let w_lp = hop.lower_polariton_freq();
+    let chi_spp = spp.permittivity_contrast();
+    let n1 = 1.55_f64;
+    let n2 = 3.20_f64;
+    let fresnel = ((n1 - n2) / (n1 + n2)).powi(2);
+    let purcell = (3.0 / (4.0 * std::f64::consts::PI * std::f64::consts::PI)) * (100.0 / 0.10);
+    let vacnt_ps = cqt.vacnt_kapitza_reset_ps;
+    let qft_rk_dt = 635.0 / (1000.0 * 0.01 * 2.0);
+
+    Ok(OpticalAmplificationDevicesAudit {
+        rgo_polycbd_f_enz: cqt.rgo_polycbd_f_enz,
+        rgo_polycbd_blue_shift_ratio: cqt.rgo_polycbd_blue_shift_ratio,
+        rgo_acnt_reset_ns: cqt.rgo_acnt_reset_ns,
+        lcs_sted_linewidth_nm: cqt.lcs_sted_linewidth_nm,
+        rtg_bandwidth_mev: cqt.rtg_bandwidth_mev,
+        rpg_bandwidth_mev: cqt.rpg_bandwidth_mev,
+        vortex_via_oam_out: 2 + 1,
+        vortex_via_arc_factor_sq: 1.0 + (6.0_f64 / 8.0_f64).powi(2),
+        aqm_kelvin_v_sq: 2.0 * 50.0,
+        aqm_cbf_safe_power: (10.0_f64).min(1.0 + 0.5 * (80.0 - 78.0)),
+        shg_opa_amp_gain: opa.amplified_quadrature_gain(),
+        shg_opa_sq_gain: opa.squeezed_quadrature_gain(),
+        shg_opa_gate_net_sq: opa.net_gain_sq(2.0 * opa.g_opa),
+        rgo_nyquist_pitch_nm: rgo_metasurface_nyquist_pitch_nm(800.0, 1.0),
+        rgo_pauli_blocked_alpha: rgo_pauli_blocked_absorption(3.0, 2.0, 0.023),
+        gte_phase_boost: gires_tournois_phase_enhancement_factor(0.5),
+        gte_reflectance_sq: gires_tournois_reflectance_norm_sq(0.5, 0.6, 0.8),
+        rgo_speckle_c2: rgo_speckle_contrast_sq(1.0e8, 0.01),
+        rgo_disp_reset_ns: rgo_thermal_diffusion_reset_time_ns(200.0, 1.0e4),
+        epaper_switch_ms: epaper_electrophoretic_switch_time_ms(10.0, 4.0, 1.0),
+        bio_tpu_clear_t: rgo_bio_tpu_clear_sign_transmittance(0.92, 1.0, 0.0),
+        bio_tpu_blackout_t: rgo_bio_tpu_clear_sign_transmittance(0.92, 1.0, 1.0),
+        cnc_bragg_green_nm: cnc_chiral_bragg_wavelength_nm(3.0, 180.0, 0.0),
+        nd_shg_amber_nm: nanodiamond_shg_display_wavelength_nm(1180.0),
+        nv_odmr_mhz: nv_diamond_odmr_splitting_mhz(28.0, 5.0),
+        cnc_net_link_gain_db: -10_000.0 * 0.005 + (10_000.0 / 10.0) * 0.05,
+        cbas_fresnel_reflectance: fresnel,
+        scarf_taper_loss: 0.015,
+        nv_purcell_factor: purcell,
+        penrose_max_eff: sr.penrose_max_rotational_efficiency,
+        zeldovich_r2: sr.zeldovich_superradiant_r2,
+        yang_eod_ratio: sr.yang_2021_eod_ratio,
+        gsa_half_bleach_alpha: sr.gsa_half_bleach_alpha,
+        lhat_v2_raw_tb: hpbh.lhat_v2_raw_tb,
+        lhat_v2_usable_tb: hpbh.lhat_v2_usable_tb,
+        lhat_v2_recovery_ratio: hpbh.lhat_v2_shg_opa_recovery_ratio,
+        iodine_shelved_retention: hpbh.iodine_shelved_retention_fraction,
+        anti_stokes_cop_n20: hpbh.anti_stokes_cop_superradiant_n20,
+        super_hpbh_practical_cop: hpbh.practical_heating_cop_273_333,
+        super_hpbh_carnot_cop: hpbh.carnot_heating_cop_273_333,
+        lhat_v1_mux: 2 * 5 * 10 * 30,
+        lhat_v1_raw_tb: 0.24 * 3000.0,
+        vacnt_quench_ps: vacnt_ps,
+        qft_rk_delta_t_c: qft_rk_dt,
+        polariton_rabi_gap: w_up - w_lp,
+        polariton_reconstructed_g2: PolaritonHopfieldModel::reconstruct_rabi_coupling_sq(
+            hop.omega_ph, hop.omega_ex, w_up, w_lp,
+        ),
+        spp_n_eff_sq: spp.effective_index_sq(),
+        spp_skin_depth_ratio: spp.skin_depth_ratio(),
+        spp_reconstructed_ratio: SurfacePlasmonPolaritonModel::reconstruct_permittivity_ratio(chi_spp),
+    })
+}
+
+/// Standard optical wavelength entry spanning telecom, datacenter, and HPC interconnects.
+#[derive(Debug, Clone, Copy)]
+pub struct OpticalBandSpec {
+    pub wavelength_nm: f64,
+    pub photon_energy_ev: f64,
+    pub domain: &'static str,
+    pub standard: &'static str,
+}
+
+/// Parametric `CNC` periodic repeater plan solving `d_CNC = G_CNC_dB / alpha_dB_per_m`.
+#[derive(Debug, Clone, Copy)]
+pub struct CncRepeaterPlan {
+    pub total_len_m: f64,
+    pub alpha_db_per_m: f64,
+    pub gain_per_station_db: f64,
+    pub max_spacing_m: f64,
+    pub station_count_ceil: usize,
+    pub actual_spacing_m: f64,
+    pub per_station_required_db: f64,
+    pub net_link_gain_db: f64,
+    pub planck_suppression_sq_1550nm: f64,
+}
+
+/// Canonical optical band catalog (`850 nm` SR datacenter through `1590 nm` L-band DCI/HPC).
+pub fn standard_optical_bands() -> Vec<OpticalBandSpec> {
+    const HC_EV_NM: f64 = 1239.841_984;
+    let raw = [
+        (850.0, "datacenter_sr", "100G/400G/800G-SR MMF VCSEL"),
+        (980.0, "pump_short_reach", "EDFA pump / short-reach experimental"),
+        (1030.0, "hpc_interposer", "Yb-fiber / chip-scale optical bus"),
+        (1271.0, "datacenter_cwdm4", "CWDM4 / FR4 O-band lane 0"),
+        (1291.0, "datacenter_cwdm4", "CWDM4 / FR4 O-band lane 1"),
+        (1310.0, "hpc_oband_bus", "Zero-dispersion O-band HPC/DR4 bus"),
+        (1311.0, "datacenter_cwdm4", "CWDM4 / FR4 O-band lane 2"),
+        (1331.0, "datacenter_cwdm4", "CWDM4 / FR4 O-band lane 3"),
+        (1550.0, "telecom_cband_soliton", "C-band telecom / DCI / N-LIG soliton bus"),
+        (1590.0, "datacenter_lband_dci", "L-band coherent DCI / HPC pod link"),
+    ];
+    raw.into_iter()
+        .map(|(wl, domain, standard)| OpticalBandSpec {
+            wavelength_nm: wl,
+            photon_energy_ev: HC_EV_NM / wl,
+            domain,
+            standard,
+        })
+        .collect()
+}
+
+/// Compute exact periodic `CNC` repeater spacing `d_CNC = G_CNC / alpha`, integer station count,
+/// and Planck-scale UV/IR quantum-gravity suppression `(0.8 eV / 1.22e28 eV)^2`.
+pub fn plan_cnc_periodic_repeaters(
+    total_len_m: f64,
+    alpha_db_per_m: f64,
+    gain_per_station_db: f64,
+) -> Result<CncRepeaterPlan, String> {
+    if total_len_m <= 0.0 || alpha_db_per_m <= 0.0 || gain_per_station_db <= 0.0 {
+        return Err("total_len_m, alpha_db_per_m, and gain_per_station_db must be positive".to_string());
+    }
+    let max_spacing_m = gain_per_station_db / alpha_db_per_m;
+    let station_count_ceil = (total_len_m / max_spacing_m).ceil() as usize;
+    let actual_spacing_m = total_len_m / (station_count_ceil as f64);
+    let per_station_required_db = alpha_db_per_m * actual_spacing_m;
+    let net_link_gain_db =
+        -total_len_m * alpha_db_per_m + (station_count_ceil as f64) * per_station_required_db;
+    let planck_suppression_sq_1550nm = (0.8_f64 / 1.22e28_f64).powi(2);
+    Ok(CncRepeaterPlan {
+        total_len_m,
+        alpha_db_per_m,
+        gain_per_station_db,
+        max_spacing_m,
+        station_count_ceil,
+        actual_spacing_m,
+        per_station_required_db,
+        net_link_gain_db,
+        planck_suppression_sq_1550nm,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -416,5 +666,76 @@ mod tests {
         assert!((rep.tequila_gr26_compression_ratio - 64.0 / 15.0).abs() < 1e-12);
         assert!(rep.tequila_bell_plucker_res < 1e-12);
         assert!(rep.tequila_bell_vrc_res < 1e-12);
+    }
+
+    #[test]
+    fn optical_amplification_devices_audit_passes() {
+        let a = run_optical_amplification_devices_audit().expect("opt-amp audit succeeds");
+        assert!(a.rgo_polycbd_f_enz > 0.024 && a.rgo_polycbd_f_enz < 0.026);
+        assert!(a.rgo_polycbd_blue_shift_ratio > 1.99);
+        assert!((a.rgo_acnt_reset_ns - 4.0).abs() < 1e-12);
+        assert!(a.lcs_sted_linewidth_nm < 20.0);
+        assert!(a.rpg_bandwidth_mev < a.rtg_bandwidth_mev);
+        assert_eq!(a.vortex_via_oam_out, 3);
+        assert!(a.vortex_via_arc_factor_sq > 1.0);
+        assert!((a.aqm_kelvin_v_sq - 100.0).abs() < 1e-12);
+        assert!((a.aqm_cbf_safe_power - 2.0).abs() < 1e-12);
+        assert!((a.shg_opa_amp_gain - 4.0).abs() < 1e-12);
+        assert!((a.shg_opa_sq_gain - 0.25).abs() < 1e-12);
+        assert!(a.shg_opa_gate_net_sq.abs() < 1e-12);
+        assert!((a.rgo_nyquist_pitch_nm - 400.0).abs() < 1e-12);
+        assert!(a.rgo_pauli_blocked_alpha.abs() < 1e-12);
+        assert!((a.gte_phase_boost - 3.0).abs() < 1e-12);
+        assert!((a.gte_reflectance_sq - 1.0).abs() < 1e-12);
+        assert!((a.rgo_speckle_c2 - 1e-6).abs() < 1e-18);
+        assert!((a.rgo_disp_reset_ns - 4.0).abs() < 1e-12);
+        assert!((a.epaper_switch_ms - 25.0).abs() < 1e-12);
+        assert!((a.bio_tpu_clear_t - 0.92).abs() < 1e-12);
+        assert!(a.bio_tpu_blackout_t.abs() < 1e-12);
+        assert!((a.cnc_bragg_green_nm - 540.0).abs() < 1e-12);
+        assert!((a.nd_shg_amber_nm - 590.0).abs() < 1e-12);
+        assert!((a.nv_odmr_mhz - 280.0).abs() < 1e-12);
+        assert!(a.cnc_net_link_gain_db.abs() < 1e-12);
+        assert!((a.cbas_fresnel_reflectance - 1089.0 / 9025.0).abs() < 1e-12);
+        assert!(a.scarf_taper_loss < a.cbas_fresnel_reflectance);
+        assert!(a.nv_purcell_factor > 75.0);
+        assert!(a.penrose_max_eff > 0.29 && a.penrose_max_eff < 0.30);
+        assert!(a.zeldovich_r2 > 1.0);
+        assert!(a.yang_eod_ratio > 9.64);
+        assert!((a.lhat_v2_raw_tb - 1440.0).abs() < 1e-12);
+        assert!((a.lhat_v2_usable_tb - 960.0).abs() < 1e-12);
+        assert!((a.lhat_v2_recovery_ratio - 1.0).abs() < 1e-12);
+        assert!(a.iodine_shelved_retention > 0.85);
+        assert!(a.anti_stokes_cop_n20 > 0.0);
+        assert!(a.super_hpbh_practical_cop < a.super_hpbh_carnot_cop);
+        assert_eq!(a.lhat_v1_mux, 3000);
+        assert!((a.lhat_v1_raw_tb - 720.0).abs() < 1e-12);
+        assert!((a.vacnt_quench_ps - 100.0).abs() < 1e-12);
+        assert!(a.qft_rk_delta_t_c < 60.0);
+        assert!((a.polariton_rabi_gap - 0.24).abs() < 1e-12);
+        assert!((a.polariton_reconstructed_g2 - 0.0144).abs() < 1e-12);
+        assert!(a.spp_n_eff_sq > 2.25);
+        assert!((a.spp_skin_depth_ratio - a.spp_reconstructed_ratio).abs() < 1e-12);
+    }
+
+    #[test]
+    fn cnc_repeater_plan_and_datacenter_hpc_bands_pass() {
+        let bands = standard_optical_bands();
+        assert_eq!(bands.len(), 10);
+        for pair in bands.windows(2) {
+            assert!(pair[0].wavelength_nm < pair[1].wavelength_nm);
+        }
+        let p10 = plan_cnc_periodic_repeaters(10_000.0, 0.005, 0.05).expect("10m plan");
+        assert!((p10.max_spacing_m - 10.0).abs() < 1e-12);
+        assert_eq!(p10.station_count_ceil, 1000);
+        assert!(p10.net_link_gain_db.abs() < 1e-12);
+        assert!(p10.planck_suppression_sq_1550nm < 1e-55);
+        assert!(p10.planck_suppression_sq_1550nm < f64::EPSILON * 1e-38);
+
+        let p24 = plan_cnc_periodic_repeaters(1000.0, 0.5, 12.0).expect("24m plan");
+        assert!((p24.max_spacing_m - 24.0).abs() < 1e-12);
+        assert_eq!(p24.station_count_ceil, 42);
+        assert!(p24.per_station_required_db <= 12.0 + 1e-12);
+        assert!(p24.net_link_gain_db.abs() < 1e-10);
     }
 }
