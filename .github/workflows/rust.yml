@@ -5,33 +5,126 @@ on:
   pull_request:
     paths:
       - 'src/signals/numerical_adapter/**'
+      - 'src/signals-simultr/**'
+      - 'src/signals-astrolaber/**'
+      - 'src/signals-tvtuner/**'
+      - 'scripts/install_wasm_tools.sh'
+      - '.github/workflows/rust.yml'
   push:
     branches:
       - main
       - "releases/**"
     paths:
       - 'src/signals/numerical_adapter/**'
+      - 'src/signals-simultr/**'
+      - 'src/signals-astrolaber/**'
+      - 'src/signals-tvtuner/**'
+      - 'scripts/install_wasm_tools.sh'
+      - '.github/workflows/rust.yml'
   workflow_dispatch:
+
+concurrency:
+  group: rust-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_TARGET_DIR: ${{ github.workspace }}/.tmp/cargo-target
+  PYO3_USE_ABI3_FORWARD_COMPATIBILITY: '1'
+
 jobs:
   rust:
-
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          #submodules: recursive
+          fetch-depth: 0
           submodules: true
+
+      - name: Detect changed Rust crates
+        id: changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_adapter=false
+          run_simultr=false
+          run_astrolaber=false
+          run_tvtuner=false
+
+          changed=""
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            changed="$(git diff --name-only "$base" "${{ github.sha }}" || true)"
+          elif [[ "${{ github.event_name }}" == "push" && "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]]; then
+            changed="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" || true)"
+          fi
+
+          if [[ -z "$changed" ]] || echo "$changed" | grep -qE '^\.github/workflows/rust\.yml$'; then
+            run_adapter=true
+            run_simultr=true
+            run_astrolaber=true
+            run_tvtuner=true
+          else
+            if echo "$changed" | grep -qE '^src/signals/numerical_adapter/'; then
+              run_adapter=true
+              run_simultr=true
+              run_astrolaber=true
+              run_tvtuner=true
+            fi
+            if echo "$changed" | grep -qE '^src/signals-simultr/'; then
+              run_simultr=true
+              run_astrolaber=true
+            fi
+            if echo "$changed" | grep -qE '^scripts/install_wasm_tools\.sh$'; then
+              run_simultr=true
+            fi
+            if echo "$changed" | grep -qE '^src/signals-astrolaber/'; then
+              run_astrolaber=true
+            fi
+            if echo "$changed" | grep -qE '^src/signals-tvtuner/'; then
+              run_tvtuner=true
+            fi
+          fi
+
+          echo "adapter=$run_adapter" >> "$GITHUB_OUTPUT"
+          echo "simultr=$run_simultr" >> "$GITHUB_OUTPUT"
+          echo "astrolaber=$run_astrolaber" >> "$GITHUB_OUTPUT"
+          echo "tvtuner=$run_tvtuner" >> "$GITHUB_OUTPUT"
+          echo "Selected: adapter=$run_adapter simultr=$run_simultr astrolaber=$run_astrolaber tvtuner=$run_tvtuner"
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build Rust modules and run tests
+      - name: Test signals-numerical-adapter
+        if: steps.changes.outputs.adapter == 'true'
         run: cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --all-targets --all-features
-        env:
-          PYO3_USE_ABI3_FORWARD_COMPATIBILITY: 1
+
+      - name: Install wasm32 target, wasm-bindgen-cli, and wasm-pack
+        if: steps.changes.outputs.simultr == 'true'
+        run: bash scripts/install_wasm_tools.sh
+
+      - name: Test signals-simultr and build WASM glue
+        if: steps.changes.outputs.simultr == 'true'
+        run: |
+          cargo test --manifest-path src/signals-simultr/Cargo.toml
+          cargo build --manifest-path src/signals-simultr/Cargo.toml \
+            --target wasm32-unknown-unknown --no-default-features --features wasm
+          wasm-bindgen --target web --out-dir .tmp/signals-simultr-pkg \
+            "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/signals_simultr.wasm"
+
+      - name: Test signals-astrolaber and check CubeCL wgpu
+        if: steps.changes.outputs.astrolaber == 'true'
+        run: |
+          cargo test --manifest-path src/signals-astrolaber/Cargo.toml
+          cargo check --manifest-path src/signals-astrolaber/Cargo.toml --features cubecl-wgpu
+
+      - name: Test signals-tvtuner
+        if: steps.changes.outputs.tvtuner == 'true'
+        run: |
+          cargo test --manifest-path src/signals-tvtuner/Cargo.toml --lib
+          cargo test --manifest-path src/signals-tvtuner/Cargo.toml --tests --no-run
