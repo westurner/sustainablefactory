@@ -1,6 +1,6 @@
 ---
 title: "LHAT-v3, LHAT-v4, & LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing"
-description: "An arXiv-ready MyST Markdown formal verification and systems monograph extending Lignin-Vitrimer Holographic Archival Tape from LHAT-v1/v2 to LHAT-v3 (120 Bragg layers, 2,880 TB raw / 1,920 TB usable), LHAT-v4 (240 layers, 5,760 TB raw / 3,840 TB usable), and LHAT-v5 (480 layers, 11,520 TB raw / 7,680 TB usable) with a Spiking Photonic Soliton Bus uniting SpikingBrain (arXiv:2509.05276), standard-transistor LIF neurons (Nature 2025, s41586-025-08742-4), all-optical LIF, Fredkin/Toffoli classical reversible soliton computing, Saturable Absorption (SA), RTD Negative Differential Resistance (NDR), Phase-Change Materials (PCM), Metasurfaces, Optical Rogue Waves, Supercontinuum WDM, and Dicke Superradiance in Lean 4, Rust/PyO3, and SymPy/mpmath."
+description: "An arXiv-ready MyST Markdown formal verification and systems monograph extending Lignin-Vitrimer Holographic Archival Tape from LHAT-v1/v2 to LHAT-v3 (120 Bragg layers, 2,880 TB raw / 1,920 TB usable), LHAT-v4 (240 layers, 5,760 TB raw / 3,840 TB usable), and LHAT-v5 (480 layers, 11,520 TB raw / 7,680 TB usable) with a Spiking Photonic Soliton Bus uniting SpikingBrain (arXiv:2509.05276), standard-transistor LIF neurons (Nature 2025, s41586-025-08742-4), carbon-based all-optical LIF, Fredkin/Toffoli classical reversible soliton computing, Saturable Absorption (SA), RTD Negative Differential Resistance (NDR), Phase-Change Materials (PCM), Metasurfaces, Optical Rogue Waves, Supercontinuum WDM, and Dicke Superradiance in Lean 4, Rust/PyO3, and SymPy/mpmath."
 ---
 
 (grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper)=
@@ -11,8 +11,8 @@ description: "An arXiv-ready MyST Markdown formal verification and systems monog
   - Hardware Architecture (`cs.AR`); Machine Learning (`cs.LG`); Optics (`physics.optics`); Quantum Physics (`quant-ph`); Emerging Technologies (`cs.ET`)
 - **Formal Verification & Tri-Language Artifacts:**
   - `Signals` Lean 4 Library (`leanprover/lean4:v4.36.0`, `lhat_v3_v4_spiking_photonic_soliton_bus_identities`, `lhat_v5_classical_reversible_and_all_optical_lif_identities`, & `lhat_v3_v4_v5_critique_closure_identities` in [../src/signals/Signals/SolitonBus.lean](../src/signals/Signals/SolitonBus.lean), `LhatV3V4SpikingSolitonPendingBoundary` & `LhatV5ClassicalSolitonPendingBoundary` in [../src/signals/Signals/Pending.lean](../src/signals/Signals/Pending.lean), [../src/signals/SignalsTests.lean](../src/signals/SignalsTests.lean), [../src/signals/SignalsPendingTests.lean](../src/signals/SignalsPendingTests.lean))
-  - `signals-numerical-adapter` Rust/PyO3 Engine ([../src/signals/numerical_adapter/src/lhat_v3_v4.rs](../src/signals/numerical_adapter/src/lhat_v3_v4.rs), PyO3 bindings in [../src/signals/numerical_adapter/src/lib.rs](../src/signals/numerical_adapter/src/lib.rs))
-  - Python Symbolic + 45-digit `mpmath` + Parametrized `pytest` Suite ([../sustainablefactory/lhat_v3_v4_spiking.py](../sustainablefactory/lhat_v3_v4_spiking.py), [../tests/test_lhat_v3_v4_spiking_sympy_pyo3.py](../tests/test_lhat_v3_v4_spiking_sympy_pyo3.py))
+  - `signals-numerical-adapter` Rust/PyO3 Engine ([../src/signals/numerical_adapter/src/lhat.rs](../src/signals/numerical_adapter/src/lhat.rs), PyO3 bindings in [../src/signals/numerical_adapter/src/lib.rs](../src/signals/numerical_adapter/src/lib.rs))
+  - Python Symbolic + 45-digit `mpmath` + Parametrized `pytest` Suite ([../sustainablefactory/lhat_spiking.py](../sustainablefactory/lhat_spiking.py), [../tests/test_lhat_spiking_sympy_pyo3.py](../tests/test_lhat_spiking_sympy_pyo3.py))
 - **Predecessor & Companion Papers:**
   - [`LHAT-v1`: Lignin-Vitrimer Holographic Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md) (`30` Bragg layers, $720\text{ TB}$ raw / $480\text{ TB}$ usable)
   - [`LHAT-v2`: `SHG-OPA`, Superradiance, & Superabsorption](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md) (`60` Bragg layers, $1{,}440\text{ TB}$ raw / $960\text{ TB}$ usable)
@@ -137,7 +137,7 @@ Modeled directly on [`QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.*`](../src/
 
 ## 5. Tri-Language Verification Ledger & `QFIM` / Mpemba Acceleration
 
-| Claim / Mechanism | Lean 4 (`Signals.SolitonBus`) | Rust/PyO3 (`lhat_v3_v4.rs`) | SymPy / `mpmath` (`pytest`) |
+| Claim / Mechanism | Lean 4 (`Signals.SolitonBus`) | Rust/PyO3 (`lhat.rs`) | SymPy / `mpmath` (`pytest`) |
 | --- | --- | --- | --- |
 | `LHAT-v1..v5` usable capacity (`TB`) | `480 -> 960 -> 1920 -> 3840 -> 7680` | `py_lhat_v3_v4_capacity_and_opa` / `py_lhat_v5_*` | Exact (`<1e-12`) |
 | `LHAT-v3..v5` dense / `1b`-bitmap / upper `BF16` (`PB`) | `lhatBitmapTernaryEffectiveCapacityTb` (`20.6`/`41.1`/`82.3 PB`) | `py_lhat_v3_v4_v5_critique_metrics` | Exact (`<1e-10`) |
@@ -157,11 +157,11 @@ Modeled directly on [`QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.*`](../src/
 cd src/signals && lake build Signals.SolitonBus SignalsPending SignalsTests SignalsPendingTests
 
 # 2. Rust unit tests + PyO3 extension build
-cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib lhat_v3_v4::tests
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib lhat::tests
 cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module
 
 # 3. SymPy + 45-digit mpmath + PyO3 parametrized pytest suite
-pytest -v tests/test_lhat_v3_v4_spiking_sympy_pyo3.py
+pytest -v tests/test_lhat_spiking_sympy_pyo3.py
 
 # 4. Regenerate & verify LHAT-v5 KiCad/GDSII/CBOM preset + analyzers
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib cannon_mask_cad::tests::semi_dirac_four_applications_kicad_gdsii_vol_and_cbom_workflow

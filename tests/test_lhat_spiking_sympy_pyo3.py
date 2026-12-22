@@ -8,7 +8,7 @@ import pytest
 import sympy as sp
 import signals_numerical_adapter as sna
 
-from sustainablefactory.lhat_v3_v4_spiking import (
+from sustainablefactory.lhat_spiking import (
     mp_lhat_v3_v4_capacity_and_opa,
     mp_lhat_v5_classical_and_all_optical_lif,
     mp_photonic_spiking_soliton_bus_metrics,
@@ -159,7 +159,7 @@ def test_lhat_v5_classical_and_all_optical_lif_parity(
 def test_lhat_v3_v4_v5_critique_metrics_parity(
     m_depth, g_opa, g_eod, expected_gain, c_usable, n_bragg, expected_mux
 ):
-    from sustainablefactory.lhat_v3_v4_spiking import mp_lhat_v3_v4_v5_critique_metrics
+    from sustainablefactory.lhat_spiking import mp_lhat_v3_v4_v5_critique_metrics
 
     rust_res = sna.py_lhat_v3_v4_v5_critique_metrics(
         m_depth, 30.0, g_opa, g_eod, c_usable, 16.0, 1.6, 1.0, 0.6915, 10, n_bragg, 10

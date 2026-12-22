@@ -17,7 +17,7 @@ pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod layer_groups;
-pub mod lhat_v3_v4;
+pub mod lhat;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod mlgru_arch;
@@ -3364,9 +3364,9 @@ fn py_lhat_v3_v4_capacity_and_opa<'py>(
     r1: f64,
     r2: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let cap_tb = lhat_v3_v4::lhat_generation_capacity_tb(c_base, m_depth, m_0);
-    let eff_bf16_tb = lhat_v3_v4::lhat_effective_bf16_capacity_tb(cap_tb, rho_comp, s_sparse);
-    let opa_gain = lhat_v3_v4::lhat_cascaded_shg_opa_gain(r1, r2);
+    let cap_tb = lhat::lhat_generation_capacity_tb(c_base, m_depth, m_0);
+    let eff_bf16_tb = lhat::lhat_effective_bf16_capacity_tb(cap_tb, rho_comp, s_sparse);
+    let opa_gain = lhat::lhat_cascaded_shg_opa_gain(r1, r2);
     let d = PyDict::new(py);
     d.set_item("capacity_tb", cap_tb)?;
     d.set_item("effective_bf16_tb", eff_bf16_tb)?;
@@ -3394,23 +3394,23 @@ fn py_photonic_spiking_soliton_bus_metrics<'py>(
     let d = PyDict::new(py);
     d.set_item(
         "sa_transmission",
-        lhat_v3_v4::photonic_sa_transmission(alpha_ns, q0, i_pulse, i_sat),
+        lhat::photonic_sa_transmission(alpha_ns, q0, i_pulse, i_sat),
     )?;
     d.set_item(
         "rtd_ndr_conductance",
-        lhat_v3_v4::rtd_ndr_effective_conductance(g_pos, g_ndr),
+        lhat::rtd_ndr_effective_conductance(g_pos, g_ndr),
     )?;
     d.set_item(
         "pcm_contrast_ratio",
-        lhat_v3_v4::pcm_synaptic_contrast_ratio(r_amorph, r_cryst),
+        lhat::pcm_synaptic_contrast_ratio(r_amorph, r_cryst),
     )?;
     d.set_item(
         "dicke_spike_power",
-        lhat_v3_v4::dicke_superradiant_spike_power(n_emit, p_single),
+        lhat::dicke_superradiant_spike_power(n_emit, p_single),
     )?;
     d.set_item(
         "wdm_channels",
-        lhat_v3_v4::supercontinuum_wdm_channels(bw_thz, ch_spacing_ghz),
+        lhat::supercontinuum_wdm_channels(bw_thz, ch_spacing_ghz),
     )?;
     Ok(d)
 }
@@ -3430,15 +3430,15 @@ fn py_spiking_brain_ncm_energy_and_qfim_step<'py>(
     let d = PyDict::new(py);
     d.set_item(
         "active_fraction",
-        lhat_v3_v4::spiking_brain_active_fraction(s_spike),
+        lhat::spiking_brain_active_fraction(s_spike),
     )?;
     d.set_item(
         "seq_energy_ratio",
-        lhat_v3_v4::qci_ncm_neuromorphic_seq_energy_ratio(k_levels, l_tokens, m_chips_ratio),
+        lhat::qci_ncm_neuromorphic_seq_energy_ratio(k_levels, l_tokens, m_chips_ratio),
     )?;
     d.set_item(
         "qfim_step",
-        lhat_v3_v4::qfim_weighted_steering_step(eta, grad, g_fs),
+        lhat::qfim_weighted_steering_step(eta, grad, g_fs),
     )?;
     Ok(d)
 }
@@ -3457,11 +3457,11 @@ fn py_lhat_v5_classical_and_all_optical_lif<'py>(
     i_in: f64,
     v_th: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let fredkin_out = lhat_v3_v4::fredkin_map(c, a, b);
-    let (sum, carry) = lhat_v3_v4::soliton_full_adder(a, b, cin);
-    let (v_next, spiked) = lhat_v3_v4::all_optical_lif_step(v_prev, f_leak, i_in, v_th);
-    let v5_cap_tb = lhat_v3_v4::lhat_generation_capacity_tb(480.0, 480.0, 30.0);
-    let v5_eff_bf16_tb = lhat_v3_v4::lhat_effective_bf16_capacity_tb(v5_cap_tb, 10.0, 0.6915);
+    let fredkin_out = lhat::fredkin_map(c, a, b);
+    let (sum, carry) = lhat::soliton_full_adder(a, b, cin);
+    let (v_next, spiked) = lhat::all_optical_lif_step(v_prev, f_leak, i_in, v_th);
+    let v5_cap_tb = lhat::lhat_generation_capacity_tb(480.0, 480.0, 30.0);
+    let v5_eff_bf16_tb = lhat::lhat_effective_bf16_capacity_tb(v5_cap_tb, 10.0, 0.6915);
     let d = PyDict::new(py);
     d.set_item("fredkin_out", fredkin_out)?;
     d.set_item("adder_sum", sum)?;
@@ -4812,17 +4812,17 @@ fn py_lhat_v3_v4_v5_critique_metrics<'py>(
     let d = PyDict::new(py);
     d.set_item(
         "compensated_readout_gain",
-        lhat_v3_v4::lhat_compensated_readout_gain(m_depth, m_0, g_opa, g_eod),
+        lhat::lhat_compensated_readout_gain(m_depth, m_0, g_opa, g_eod),
     )?;
     d.set_item(
         "bitmap_effective_bf16_tb",
-        lhat_v3_v4::lhat_bitmap_ternary_effective_capacity_tb(
+        lhat::lhat_bitmap_ternary_effective_capacity_tb(
             c_usable, b_bf16, b_trit, b_meta, s_sparse,
         ),
     )?;
     d.set_item(
         "archival_mux",
-        lhat_v3_v4::lhat_archival_mux(n_oam_arch, n_bragg, n_pol_lambda),
+        lhat::lhat_archival_mux(n_oam_arch, n_bragg, n_pol_lambda),
     )?;
     Ok(d)
 }
