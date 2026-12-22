@@ -1,6 +1,11 @@
 pub mod catalog;
 pub mod engine;
 
+#[cfg(feature = "sqlite")]
+pub mod db;
+#[cfg(feature = "media")]
+pub mod media;
+pub mod storage;
 #[cfg(feature = "server")]
 pub mod server;
 #[cfg(feature = "server")]
@@ -115,5 +120,106 @@ mod tests {
         assert_eq!(items.len(), 1);
         let r_re = items[0].p12[0] * items[0].p34[0] - items[0].p13[0] * items[0].p24[0];
         assert!(r_re.abs() < 1e-5);
+    }
+
+    #[cfg(feature = "sqlite")]
+    #[test]
+    fn sqlite_db_persists_runs_and_telemetry() {
+        let db = crate::db::SimultrDb::open_in_memory().expect("open in-memory db");
+        let run_id = db
+            .insert_run(
+                "A1",
+                "mna-divider",
+                "2026-12-22T21:35:00Z",
+                r#"{"v_supply":5.0}"#,
+                r#"{"vout":2.5}"#,
+                Some(".tmp/out.ppm"),
+            )
+            .expect("insert run");
+        db.insert_telemetry(run_id, "vout_v", 2.5).expect("insert metric");
+        let runs = db.list_runs(Some("A1")).expect("list runs");
+        assert_eq!(runs.len(), 1);
+        assert_eq!(runs[0].model_name, "mna-divider");
+        assert_eq!(db.get_telemetry(run_id).expect("telemetry"), vec![("vout_v".to_string(), 2.5)]);
+    }
+
+    #[cfg(feature = "media")]
+    #[test]
+    fn oxideav_media_roundtrips_image_audio_and_video() {
+        use crate::media::{OxideAvMediaIo, RgbaImage, read_wav_mono_f32};
+
+        let tmp = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.tmp");
+        std::fs::create_dir_all(&tmp).expect("mkdir .tmp");
+        let img = RgbaImage::from_rgb(
+            4,
+            2,
+            &[
+                255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0, 0, 255, 255, 255, 0, 255, 128, 128,
+                128, 10, 20, 30,
+            ],
+        )
+        .expect("rgb img");
+        let mut io = OxideAvMediaIo::new();
+        let img_path = tmp.join("simultr_test.ppm");
+        io.save_image(&img_path, &img).expect("save image");
+        let loaded = RgbaImage::read_ppm(&img_path).expect("read image");
+        assert_eq!(loaded, img);
+
+        let wav_path = tmp.join("simultr_test.wav");
+        let samples = vec![0.0f32, 0.5, -0.5, 0.25];
+        io.save_audio(&wav_path, 16_000, &samples).expect("save wav");
+        let (sr, decoded) = read_wav_mono_f32(&wav_path).expect("read wav");
+        assert_eq!(sr, 16_000);
+        assert_eq!(decoded.len(), 4);
+        assert!((decoded[1] - 0.5).abs() < 1e-3);
+
+        let y4m_path = tmp.join("simultr_test.y4m");
+        io.save_video(&y4m_path, 24, &[img.clone(), img]).expect("save video");
+        let raw_y4m = std::fs::read(&y4m_path).expect("read y4m");
+        assert!(raw_y4m.starts_with(b"YUV4MPEG2 W4 H2 F24:1"));
+        assert_eq!(io.frames_exported, 3);
+        let _ = io.probe_video_decoder("h264");
+        let _ = (
+            std::fs::remove_file(&img_path),
+            std::fs::remove_file(&wav_path),
+            std::fs::remove_file(&y4m_path),
+        );
+    }
+
+    #[cfg(feature = "arrow")]
+    #[test]
+    fn arrow_batch_builds_columns() {
+        let batch = crate::storage::samples_to_arrow_batch(
+            vec![0.0, 1.0],
+            vec![2.0, 3.0],
+            vec![4.0, 5.0],
+            vec![10.0, 20.0],
+        )
+        .expect("arrow batch");
+        assert_eq!(batch.num_rows(), 2);
+        assert_eq!(batch.num_columns(), 4);
+    }
+
+    #[cfg(feature = "vortex")]
+    #[tokio::test]
+    async fn vortex_async_writer_creates_nonempty_file() {
+        let tmp = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.tmp");
+        std::fs::create_dir_all(&tmp).expect("mkdir .tmp");
+        let vpath = tmp.join("simultr_test.vortex");
+        crate::storage::write_f32_vortex_async(&vpath, vec![1.0, 2.0, 3.0, 4.0])
+            .await
+            .expect("write vortex");
+        let meta = std::fs::metadata(&vpath).expect("vortex file exists");
+        assert!(meta.len() > 0);
+        let _ = std::fs::remove_file(&vpath);
+    }
+
+    #[test]
+    fn storage_capabilities_report_enabled_features() {
+        let caps = crate::storage::storage_capabilities();
+        assert_eq!(caps.sqlite_enabled, cfg!(feature = "sqlite"));
+        assert_eq!(caps.hdf5_enabled, cfg!(feature = "hdf5"));
+        assert_eq!(caps.vortex_enabled, cfg!(feature = "vortex"));
+        assert_eq!(caps.arrow_enabled, cfg!(feature = "arrow"));
     }
 }

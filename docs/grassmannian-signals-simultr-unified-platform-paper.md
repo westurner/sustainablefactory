@@ -38,13 +38,15 @@ flowchart TB
     PY["1. sustainablefactory/ (Python)\nSymPy + 45-digit mpmath + ngspice-42 -b + pytest"]
 
     TV["4. signals-tvtuner (Apache-2.0)\nATSC 1.0/3.0 + DAB/DVB-T/WX + nusb + oxideav\nDonates: server.rs, tauri_cmds.rs, wgpu_pipeline.rs"]
-    SIM["5. signals-simultr (Implemented, Apache-2.0)\n• Native: tauri-web (axum/tokio) + wgpu + ngspice\n• Optional: tauri-desktop (tauri = 2)\n• Browser: wasm32-unknown-unknown (wasm-bindgen)"]
-    PWF["6. particlewavefluid (React 19 + Vite 7 + Three.js)\n19 Simulators + 51-Key subwaysim2 JSON Schema\nparameter-schema-description.js + model-comparison.js"]
+    SIM["5. signals-simultr (Implemented, Apache-2.0)\n• Native: tauri-web (axum/tokio) + wgpu + ngspice\n• Features: sqlite, hdf5, vortex, arrow, storage, media (oxideav)\n• Browser: wasm32 (wasm-bindgen 0.2.130, 707K .wasm)"]
+    ASTRO["6. signals-astrolaber (Implemented, Apache-2.0)\n• Hubble/JWST/NGR FITS + Colorification + Cosmic Rays\n• Wormhole Study + wgpu 3D Orbits (Turner 3/6–17b)\n• Optional cubecl (0.11.4, wgpu/vulkan/cpu)"]
+    PWF["7. particlewavefluid (React 19 + Vite 7 + Three.js)\n19 Simulators (c7e6915) + 51-Key subwaysim2 JSON Schema\nnpm test 388/389 + Vite build + Playwright E2E"]
 
     LEAN -. verifies .-> RUST
     RUST --> PYO3 --> PY
     RUST --> TV
     RUST --> SIM
+    SIM --> ASTRO
     TV -. "copy generic shell\n(no nusb/oxideav)" .-> SIM
     SIM -->|"wasm32 (.wasm)\nside-by-side JS vs Rust"| PWF
 ```
@@ -83,34 +85,49 @@ From `src/particlewavefluid/src/subwaysim2/docs/schemas/simulators.defaults.json
 
 1. **Preserve the Existing Schema Contract (`ad3b684..8dd36ac`):** Rather than duplicating UI parameter metadata in Rust strings, `signals-simultr` consumes `simulators.parameters.schema.json` and `subwaysim2.parameters.schema.json` directly, matching `parameter-schema-description.js` and `parameterDescriptions.jsx`.
 2. **Epistemic Boundary:** Wrapping a `particlewavefluid` JS model in WASM-backed `Signals` equations enforces algebraic/numerical consistency with Lean 4 proofs and `ngspice-42` checks; physical laboratory calibration (e.g., `LHAT-v5` crosstalk, `FRC` confinement time, `D-Vitrimer` `T_v`) remains isolated in `Signals.Pending`.
-3. **Browser Glue Note:** `cargo build --target wasm32-unknown-unknown --no-default-features --features wasm` compiles `signals_simultr.wasm` (`6.0M` debug); generating JS glue bindings for direct browser import requires installing `wasm-pack` or `wasm-bindgen-cli`, while `signalsSimultrWasmAdapter.js` already verifies both the WASM delegation contract and deterministic fallback parity.
+3. **Browser Glue, Storage, & Media (`signals-simultr`):** `scripts/install_wasm_tools.sh` (idempotent; wired into `Dockerfile.e2e`, `.devcontainer/devcontainer.json`, and `.github/workflows/rust.yml`) installs `wasm-bindgen-cli 0.2.130` (matched to `Cargo.lock`) and `wasm-pack 0.14.0`. `wasm-bindgen --target web` emits a **`707K`** `signals_simultr_bg.wasm` bundle with exact IEEE-754 parity against `signalsSimultrWasmAdapter.js`. Optional crate features add `sqlite` (`rusqlite 0.32`), `hdf5` (`hdf5-pure 0.46.1`), `vortex` (`0.86.1` async writer), `arrow` (`59.3.3`), `storage`, and `media` (`oxideav 0.0.7` PPM/WAV/Y4M).
+4. **Astronomy, Colorification, Wormhole, Cosmic-Ray, & 3D Orbital App (`signals-astrolaber`):** Built directly on `signals-simultr` and `Signals.MultiArrayImaging`, `src/signals-astrolaber/` provides **HST `ACS/WFC`**, **HST `WFC3/UVIS`**, **JWST `NIRCam`**, **JWST `MIRI`**, and **NGR `WFI`** processing (single-plane and `NAXIS3 >= 3` FITS cubes), Lupton/asinh colorification and radial audio sonification, parameterized `NGC 4151` cosmic-ray $\mathrm{d}E/\mathrm{d}x$ studies, Morris–Thorne/DDF throat geometry analogs, `amplitudegravitysim` re-implemented in Rust (`16` models incl. `signals-ddf` and all `11` Turner models `turner-3-6`–`turner-17b`) with wired `wgpu` compute dispatch + staging-buffer readback (`dispatch_gpu()` / `step_batch_cpu()`), and optional `cubecl` (`0.11.4`, `--features cubecl-wgpu` compiles cleanly; `--features cubecl-cpu` hits an upstream `pliron-llvm 0.19.0` vs. `llvm-sys 231.0.6` import mismatch in this container).
 
 ---
 
 ## 5. Reproducible Verification Commands
 
 ```bash
-# 1. signals-simultr native tests (catalog, 8-family audit, tauri-web HTTP router, wgpu Q4 CPU fallback)
-cargo test --manifest-path src/signals-simultr/Cargo.toml
+# 1. signals-simultr tests across all 6 optional features (sqlite, media, arrow, hdf5, vortex, server)
+cargo test --manifest-path src/signals-simultr/Cargo.toml \
+  --features "server sqlite media arrow hdf5 vortex"
 
-# 2. signals-simultr WebAssembly build (zero native/axum/wgpu/pyo3 deps)
-rustup target add wasm32-unknown-unknown
+# 2. signals-astrolaber tests + CubeCL wgpu feature check
+cargo test --manifest-path src/signals-astrolaber/Cargo.toml
+cargo check --manifest-path src/signals-astrolaber/Cargo.toml --features cubecl-wgpu
+
+# 3. Install wasm-bindgen-cli / wasm-pack (idempotent) and build WebAssembly + JS glue (707K .wasm)
+bash scripts/install_wasm_tools.sh
 cargo build --manifest-path src/signals-simultr/Cargo.toml \
   --target wasm32-unknown-unknown --no-default-features --features wasm
+wasm-bindgen --target web --out-dir .tmp/signals-simultr-pkg \
+  src/signals-simultr/target/wasm32-unknown-unknown/debug/signals_simultr.wasm
 
-# 3. Run headless tauri-web HTTP API server (default http://127.0.0.1:8787)
+# 4. Run headless tauri-web servers (simultr :8787, astrolaber :8788)
 cargo run --manifest-path src/signals-simultr/Cargo.toml
+cargo run --manifest-path src/signals-astrolaber/Cargo.toml
 
-# 4. particlewavefluid WASM adapter, schema description, & model-comparison tests
+# 5. particlewavefluid schema sync, tests (388/389; 1 pre-existing camera preset test), & Vite build
 cd src/particlewavefluid/src/subwaysim2 && \
-  node --test src/lib/signalsSimultrWasmAdapter.test.js \
-              src/lib/parameter-schema-description.test.js \
-              src/lib/model-comparison.test.js
+  npm run schema:simulators && npm run schema:subwaysim2 && npm test && npm run build
 
-# 5. Python SymPy + Rust/PyO3 + live ngspice-42 parity suite (17 tests)
+# 6. Playwright Chromium E2E (Sphinx docs + live signals-simultr + live particlewavefluid)
+cd e2e && PW_EXECUTABLE_PATH=/home/appuser/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome \
+  SIMULTR_URL=http://127.0.0.1:18787 PW_PORT=8009 \
+  ./node_modules/.bin/playwright test tests/signals-simultr-platform.spec.ts
+cd e2e && PW_EXECUTABLE_PATH=/home/appuser/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome \
+  PWF_URL=http://127.0.0.1:4173 PW_PORT=8011 \
+  ./node_modules/.bin/playwright test tests/particlewavefluid-app.spec.ts
+
+# 7. Python SymPy + Rust/PyO3 + live ngspice-42 parity suite (17 tests)
 /home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
 
-# 6. Lean 4 contract & Markdown math/table hygiene
+# 8. Lean 4 contract & Markdown math/table hygiene
 cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
 python3 tools/fix_markdown_table_math_pipes.py \
   --file docs/grassmannian-signals-simultr-unified-platform-paper.md \

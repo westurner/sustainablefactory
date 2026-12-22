@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>signals-astrolaber (tauri-web + wgpu 3D + CubeCL + oxideav)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #070b14; color: #e2e8f0; }
+    h1 { margin-bottom: 0.25rem; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin: 0.75rem 0; }
+    button, select { padding: 0.45rem 0.75rem; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; cursor: pointer; }
+    canvas { border: 1px solid #334155; border-radius: 6px; background: #0b1220; image-rendering: pixelated; }
+    pre { background: #0f172a; padding: 1rem; border-radius: 6px; overflow: auto; max-height: 22rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>signals-astrolaber</h1>
+  <p>Built on <code>signals-simultr</code> (<code>oxideav</code> + <code>rusqlite</code> + <code>wgpu</code> 3D + optional <code>cubecl</code>) &amp; <code>Signals.MultiArrayImaging</code>.</p>
+  <div class="row">
+    <select id="sensor">
+      <option value="hst-acs-wfc">HST ACS/WFC (2× CCD)</option>
+      <option value="hst-wfc3-uvis">HST WFC3/UVIS (2× CCD)</option>
+      <option value="jwst-nircam">JWST NIRCam (10× H2RG)</option>
+      <option value="jwst-miri">JWST MIRI</option>
+      <option value="ngr-wfi">NGR WFI (18× H4RG-10)</option>
+    </select>
+    <select id="palette">
+      <option value="hubble-sho">Hubble SHO</option>
+      <option value="hubble-hoo">Hubble HOO</option>
+      <option value="jwst-nir-cam">JWST NIRCam</option>
+      <option value="ngr-wide-field">NGR Wide Field</option>
+      <option value="natural-rgb">Natural RGB</option>
+    </select>
+    <button onclick="processTelescope()">Process &amp; Colorify</button>
+    <button onclick="runCosmicRays()">Cosmic-Ray Study</button>
+    <button onclick="runWormhole()">Wormhole Study</button>
+  </div>
+  <div class="row">
+    <select id="orbitModel">
+      <option value="turner-17a">Turner 17a (Covariant Nonlocal Twistor)</option>
+      <option value="turner-17b">Turner 17b (Custodial Backreacted DDF)</option>
+      <option value="signals-ddf">Signals.DDF (MovingSheath + RiverExterior)</option>
+      <option value="general-relativity">GR (1PN General Relativity)</option>
+      <option value="newtonian">Newtonian</option>
+    </select>
+    <button onclick="stepOrbit()">Step 3D Orbit</button>
+    <button onclick="loadRuns()">Run History (SQLite)</button>
+  </div>
+  <div class="row">
+    <canvas id="preview" width="240" height="240"></canvas>
+    <pre id="out" style="flex: 1;">Ready.</pre>
+  </div>
+  <script>
+    function drawRgba(rgba, w, h) {
+      const c = document.getElementById('preview');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      img.data.set(rgba);
+      ctx.putImageData(img, 0, 0);
+    }
+    async function processTelescope() {
+      const r = await fetch('/api/telescope/process', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sensor_id: sensor.value, palette: palette.value, export_media: false })
+      });
+      const data = await r.json();
+      drawRgba(data.rgba_preview, data.width, data.height);
+      out.textContent = JSON.stringify(data.summary, null, 2);
+    }
+    async function runCosmicRays() {
+      const r = await fetch('/api/cosmic-rays/study', { method: 'POST' });
+      const data = await r.json();
+      drawRgba(data.rgba_preview, data.width, data.height);
+      out.textContent = JSON.stringify(data.summary, null, 2);
+    }
+    async function runWormhole() {
+      const r = await fetch('/api/wormhole/study', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ throat_radius: 1.0, r_max: 6.0, samples: 16, ddf_mass_length: 0.5 })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function stepOrbit() {
+      const r = await fetch('/api/orbit/step', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model_id: orbitModel.value, dt: 0.1, substeps: 8 })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function loadRuns() {
+      const r = await fetch('/api/runs');
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    (async function populateOrbitModels() {
+      try {
+        const r = await fetch('/api/orbit/models');
+        const models = await r.json();
+        const sel = document.getElementById('orbitModel');
+        sel.innerHTML = '';
+        for (const m of models) {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.label;
+          if (m.id === 'turner-17a') opt.selected = true;
+          sel.appendChild(opt);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

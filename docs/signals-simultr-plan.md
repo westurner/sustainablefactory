@@ -31,8 +31,9 @@ Create **`src/signals-simultr/` (`Apache-2.0`)** as the single interactive shell
 | **2. `signals/numerical_adapter/` Python** | `maturin develop --release --features extension-module` | PyO3 wheel (`signals_numerical_adapter`) exposing Rust kernels + `RustFastCircuit` to Python/Jupyter |
 | **3. `signals/numerical_adapter/src/` Rust** | `src/signals/numerical_adapter/src/` | **Authoritative physics/MNA/3D/quantum kernel** (`grassmannian_circuit_sim.rs`, `welding_3d.rs`, `fusion_reactor_3d.rs`, `wakefield_reactor.rs`, `time_crystals.rs`, `superradiance.rs`, `carbon_qc_tc.rs`, `bio/repressilator_plabic_vrc.rs`, `tequila_simulator.rs`, `lhat.rs`, `dft_plabic_vrc.rs`, `polariton_spp.rs`) |
 | **4. `signals-tvtuner`** | `src/signals-tvtuner/` | Remains focused on RF/SDR/ATSC/DAB/DVB-T/WX + `oxideav` media; **donates** `server.rs`, `tauri_cmds.rs`, `wgpu_pipeline.rs`, and `grassmann_tuner.wgsl` scaffolding |
-| **5. `signals-simultr`** | `src/signals-simultr/` (planned) | **New thin shell:** `axum`/`tokio` `tauri-web` JSON-RPC/WS server + `wgpu` compute/render + optional `tauri-desktop` + `wasm32` `wasm-bindgen` crate exporting JSON-Schema-driven simulator commands |
-| **6. `particlewavefluid`** | `src/particlewavefluid/src/subwaysim2/` | Keeps **React 19 + Vite 7 + Three.js** UI, `19`-sim registry, `51`-key `subwaysim2` JSON Schema, and `parameter-schema-description.js`; adds thin `signalsSimultrWasmAdapter.js` comparing WASM Rust outputs against legacy JS models |
+| **5. `signals-simultr`** | `src/signals-simultr/` (implemented) | **Unified thin shell:** `axum`/`tokio` `tauri-web` API + `wgpu` compute + optional `tauri-desktop` + `wasm32` `wasm-bindgen` (`0.2.130`) + optional features: `sqlite` (`rusqlite 0.32`), `hdf5` (`hdf5-pure 0.46.1`), `vortex` (`0.86.1`), `arrow` (`59.3.3`), `storage`, and `media` (`oxideav 0.0.7`) |
+| **6. `signals-astrolaber`** | `src/signals-astrolaber/` (implemented) | **Astronomy & orbital app built on `signals-simultr`:** Hubble/JWST/NGR multispectral FITS processing, astrophotography colorification, cosmic-ray telemetry (`NGC 4151`), Morris–Thorne/DDF wormhole study, `amplitudegravitysim` in Rust + `wgpu` 3D (all 11 Turner models + `signals-ddf`), and optional `cubecl` (`0.11.4`) kernels |
+| **7. `particlewavefluid`** | `src/particlewavefluid/src/subwaysim2/` (`c7e6915`) | Keeps **React 19 + Vite 7 + Three.js** UI, `19`-sim registry, `51`-key `subwaysim2` JSON Schema, and `parameter-schema-description.js`; integrates native `Signals` model options across all 19 simulators + `signalsSimultrWasmAdapter.js` |
 
 ---
 
@@ -56,20 +57,65 @@ Create **`src/signals-simultr/` (`Apache-2.0`)** as the single interactive shell
    - `POST /api/sim/step` (runs one native Rust/`wgpu` step; optional `ngspice -b` oracle call for cluster `A` circuits)
    - `GET /api/sim/audit` (returns `run_integrated_3d_and_multidomain_simulators_audit()` JSON)
 
-### Phase 3 — Side-by-Side `particlewavefluid` WASM Integration
-1. Add `src/subwaysim2/src/lib/signalsSimultrWasmAdapter.js` loading the `signals-simultr` `.wasm` artifact with graceful fallback to existing JS models when WASM is unavailable.
-2. Wire side-by-side parity diffs in `src/subwaysim2/src/lib/model-comparison.js` starting with the highest-overlap simulators:
-   - `frcfusionsim` ↔ `fusion_reactor_3d::FusionReactorSim3D`
-   - `thermalloopsim` / `railheatsim` / `halbachlinearmotor` ↔ `welding_3d::CoupledThermoMagneticReactorSim`
-   - `waveinterferencesim` / `longitudinallasersim` ↔ `time_crystals` + `superradiance`
-   - `quantumcircuitsim` / `oamsolitonsim` ↔ `tequila_simulator` + `lhat`
+### Phase 3 — Side-by-Side `particlewavefluid` WASM & Native Model-Selector Integration (All 19 Simulators)
+1. Add `src/subwaysim2/src/lib/signalsSimultrWasmAdapter.js` loading the `signals-simultr` `.wasm` artifact with graceful fallback to existing JS models when WASM is unavailable, plus `SignalsBackendControl.jsx` for live telemetry and comparison via `src/lib/model-comparison.js`.
+2. Wire domain-specific `Signals` library models **directly into each simulator's own authoritative model selector** (preserving every existing option index and automatically propagating enums through `simulatorParameterRegistry.js`):
+
+| # | `particlewavefluid` Simulator | Owning File & Selector Constant | `Signals` Library Models Added | Authoritative Lean / Rust Source |
+| :- | :--- | :--- | :--- | :--- |
+| 1 | `amplitudegravitysim` | `mechanicsModels.js` (`FIELD_MODEL_OPTIONS`) + `amplitudeGravityModel.js` (`AMPLITUDE_GRAVITY_MODES`) | `signals-ddf`, `turner-3-6` .. `turner-17a` / `turner-17b` | `Signals.DDF`, `Signals.QuantumGravitySufficiency` |
+| 2 | `simpleattractorsim` | `mechanicsModels.js` (`FIELD_MODEL_OPTIONS`) | `signals-ddf`, `turner-3-6` .. `turner-17a` / `turner-17b` | `Signals.DDF`, `Signals.QuantumGravitySufficiency` |
+| 3 | `sqgblackholesim` | wraps `SimpleAttractorSim` (`FIELD_MODEL_OPTIONS`) | `signals-ddf`, `turner-3-6` .. `turner-17a` / `turner-17b` | `Signals.DDF.RiverExterior`, `Signals.QuantumGravitySufficiency` |
+| 4 | `ddfblackholesim` | wraps `SimpleAttractorSim` (`FIELD_MODEL_OPTIONS`) | `signals-ddf`, `turner-3-6` .. `turner-17a` / `turner-17b` | `Signals.DDF.MovingSheath`, `Signals.QuantumGravitySufficiency` |
+| 5 | `quantumcircuitsim` | `quantumCircuitModel.js` (`QUANTUM_CIRCUIT_MODELS`) | `rust-fast-circuit`, `mna-ngspice-oracle` | `tequila_simulator.rs` (`RustFastCircuit`), `grassmannian_circuit_sim.rs` |
+| 6 | `oamsolitonsim` | `oamSolitonModel.js` (`OAM_OPERATOR_OPTIONS`) | `fredkin-cswap`, `all-optical-lif` | `lhat.rs` (`Signals.SolitonBus`), `grassmannian_circuit_sim.rs` |
+| 7 | `quantumfluidsim` | `mechanicsModels.js` (`QUANTUM_TRANSPORT_OPTIONS`) | `plucker-3ch-qfim`, `rgo-polycbd-ptc` | `carbon_qc_tc.rs`, `time_crystals.rs` |
+| 8 | `subwaysim2` | `mechanicsModels.js` (`FLUID_MODEL_OPTIONS`, `WAVE_EVOLUTION_OPTIONS`) | `dual-schubert-ns`, `signals-ptc-floquet` | `navier_stokes.rs`, `time_crystals.rs` |
+| 9 | `frcfusionsim` | `frcModel.js` (`FRC_CONFIGURATIONS`) | `signalsFusionFrc3d`, `signalsFusionTokamak3d`, `signalsFusionMirror3d` | `fusion_reactor_3d.rs` (`FusionReactorSim3D`) |
+| 10 | `thermalloopsim` | `thermalLoopModel.js` (`THERMAL_FLUIDS` / `THERMAL_FLUID_OPTIONS`) | `gddfTemCattaneo`, `superHpbhCop` | `welding_3d.rs`, `Signals.DDF` |
+| 11 | `railheatsim` | `railHeatModel.js` (`RAIL_HEAT_MODELS`) | `signals-cattaneo-gddf-tem` | `welding_3d.rs` (`CoupledThermoMagneticReactorSim`) |
+| 12 | `railtiesim` | `railTieModel.js` (`RAIL_TIE_FORMULATIONS`) | `d-vitrimer-cermet`, `fe16n2-magnet-tie` | `welding_3d.rs`, `magnetics_and_metals.rs` |
+| 13 | `halbachlinearmotor` | `halbachMotorModel.js` (`HALBACH_ARRANGEMENT_OPTIONS`) | `halbach-cylinder-3d` | `magnetics_and_metals.rs` (`ReactorCylinderMagnetField`) |
+| 14 | `spacetieaccelerator` | `spaceTieModel.js` (`SPACE_TIE_OPERATOR_OPTIONS`) | `wakefield-3d-qfim` | `wakefield_reactor.rs` (`WakefieldReactorSim3D`) |
+| 15 | `waveinterferencesim` | `waveModel.js` (`WAVE_SIGNALS_MODELS`) | `segal-2026-fdtd`, `ptc-floquet-k-gap` | `time_crystals.rs` (`Signals.TimeCrystals`) |
+| 16 | `ftlelabsim` | `ftleModel.js` (`FTLE_FLOW_PRESETS`) | `dual-schubert-qfim` | `navier_stokes.rs` (`Signals.SatoGrassmannian.SchubertQFIM`) |
+| 17 | `phasesignalsim` | `phaseSignalModel.js` (`SIGNAL_EVENT_PRESETS`) | `murch-homodyne-lock` | `quantum_trajectories.rs` (`Signals.Homodyne`) |
+| 18 | `twistorspinortrainer` | `twistorModel.js` (`TWISTOR_MODEL_OPTIONS`) | `penrose-incidence`, `cp1-qfim-bloch`, `gr24-vrc-plucker` | `superradiance.rs`, `Signals.SatoGrassmannian.SchubertQFIM` |
+| 19 | `longitudinallasersim` | `LongitudinalLaserArraySim.jsx` (`CIRCUITS`) | `sted_405_532`, `enz_maxwell_bloch` | `cannon_mask_cad.rs` (`Signals.Nanolithography`), `superradiance.rs` |
+
+### Phase 4 — Automated WASM Tooling, Storage, & `oxideav` Media Features (Completed)
+1. **Idempotent WASM toolchain installer (`scripts/install_wasm_tools.sh`):** Ensures `wasm32-unknown-unknown`, exact `Cargo.lock`-matched `wasm-bindgen-cli 0.2.130`, and `wasm-pack 0.14.0` (wired into `Dockerfile.e2e`, `.devcontainer/devcontainer.json`, and `.github/workflows/rust.yml`). Generates a **`707K` `signals_simultr_bg.wasm`** + JS/TS glue (`wasm-bindgen --target web`), verified bit-for-bit against `signalsSimultrWasmAdapter.js`.
+2. **Feature-gated persistence & media in `src/signals-simultr/`:**
+   - `sqlite` (`db.rs`, `rusqlite 0.32` bundled): `SimultrDb` (`simulation_runs`, `scalar_telemetry`, WAL mode).
+   - `hdf5` / `vortex` / `arrow` (`storage.rs`): `inspect_hdf5_file` (`hdf5-pure 0.46.1`), async-safe `write_f32_vortex_async` (`vortex 0.86.1`), and `samples_to_arrow_batch` (`arrow-array`/`arrow-schema 59.3.3`).
+   - `media` (`media.rs`, `oxideav 0.0.7`): `OxideAvMediaIo` wrapping `RuntimeContext` plus lossless PPM (`P6`) images, mono 16-bit PCM WAV audio/sonification, BT.709 `rgba8_to_yuv420p`, and multi-frame `.y4m` video export.
+
+### Phase 5 — `signals-astrolaber` Astronomy, Wormhole, Cosmic-Ray, & 3D Orbital App (Implemented)
+Built directly on `signals-simultr` (`server`, `sqlite`, `media`), `signals-numerical-adapter` (`multi_array_imaging`), `wgpu = "24"`, and optional `cubecl = "0.11.4"`:
+
+| Module | Capability | Authoritative Reuse / Model |
+| :--- | :--- | :--- |
+| `telescope.rs` | `HST ACS/WFC`, `HST WFC3/UVIS`, `JWST NIRCam`, `JWST MIRI`, `NGR WFI` catalog; single-plane & 3-band FITS cube ingestion (`NAXIS3 >= 3`); per-sensor 4-exposure CR coincidence; `.ppm`/`.wav`/`.y4m` export | `multi_array_imaging::{parse_fits_primary_hdu_f32, multispectral_grassmannian_subspace_project}`, `OxideAvMediaIo` |
+| `colorify.rs` | `HubbleSho`, `HubbleHoo`, `JwstNirCam`, `NgrWideField`, `NaturalRgb` palettes; Lupton/asinh stretch (delegating to `cubecl_kernels`); radial brightness audio sonification | `cubecl_kernels::batch_asinh_stretch_cpu` |
+| `cosmic_ray.rs` | 8-connected CCL `Dot`/`Worm`/`Streak` classification, parameterized $\epsilon_{\mathrm{eh}}$, $d_{\mathrm{Si}}$, and pixel-pitch $\mathrm{d}E/\mathrm{d}x$, $\det\Sigma_{\mathrm{cluster}}$, and diagnostic overlay | `multi_array_imaging::{analyze_cosmic_rays, cosmic_ray_deposited_energy_ev, cosmic_ray_let_ev_per_um}` |
+| `wormhole.rs` | Geometric Morris–Thorne/Ellis–Bronnikov throat study ($b(r)=b_0^2/r$, flare-out, NEC violation flag, DDF $r_H = 2GM/c^2$ comparison; explicitly tagged as mathematical analog only) | `Signals.DDF.RiverExterior` |
+| `orbital.rs` + `wgpu_orbit.rs` + `orbit_3d.wgsl` | Velocity-Verlet N-body re-implementation of `amplitudegravitysim` (`16` models incl. `signals-ddf` & all 11 Turner models `turner-3-6`..`turner-17b`), zero-alloc `model_has_ddf()`, `total_energy()` check, `wgpu` 3D shader + CPU fallback | `amplitudeGravityModel.js`, `Signals.QuantumGravitySufficiency` |
+| `cubecl_kernels.rs` | Optional `#[cube(launch_unchecked)]` `cubecl_inverse_r3_kernel` (`--features cubecl`, `cubecl-cpu`, `cubecl-wgpu`) + deterministic CPU fallbacks | `cubecl = "0.11.4"` |
+| `server.rs` + `web/index.html` | `tauri-web` HTTP API (`ASTROLABER_ADDR`, default `127.0.0.1:8788`), dynamic 16-model dropdown from `/api/orbit/models`, live canvas preview, and SQLite run logging with live timestamps | `signals_simultr::db::SimultrDb` |
+
+**Closed Gaps & Remaining Hardware Notes:**
+- **`wgpu_orbit.rs::step_batch` GPU dispatch implemented:** Storage/uniform buffers, `dispatch_workgroups`, `copy_buffer_to_buffer`, `map_async`, and `device.poll(wgpu::Maintain::Wait)` staging readback are wired in `dispatch_gpu()`, keeping `step_batch_cpu()` as the deterministic fallback when no GPU adapter is present.
+- **`cubecl` (`0.11.4`) kernel status:** Both `--features cubecl` and **`--features cubecl-wgpu`** (`wgpu` + `vulkan` + `wgpu-spirv`, zero LLVM dependency) compile cleanly. A real `batch_inverse_r3_cubecl_cpu()` launcher is wired under `--features cubecl-cpu`; in this container, `cubecl-cpu` hits an upstream `pliron-llvm 0.19.0` vs. `llvm-sys 231.0.6` import mismatch (`LLVM_InitializeAllAsmParsers`).
+- **`particlewavefluid` full browser E2E verified:** `npm install` (`134` packages), `npm run schema:simulators` & `npm run schema:subwaysim2` (`12/12` `simulatorParameterSchema.test.js` passed), `vite build` (`4.70s`, `733` modules), `npm test` (`388/389`; `1` pre-existing camera preset failure in `simulator-base.test.js:23`), and Playwright Chromium E2E (`e2e/tests/particlewavefluid-app.spec.ts`, `1/1` passed in `2.6s`).
 
 ---
 
 ## 4. Verification Gates
 
-1. `cargo test` in `src/signals-simultr/` (IPC router, JSON-Schema round-trip, `wgpu` headless fallback, and all 8 clustered engine parity tests).
-2. `cargo build --target wasm32-unknown-unknown --no-default-features --features wasm`.
-3. `cd src/particlewavefluid/src/subwaysim2 && npm test` (existing `node --test` suite + `parameter-schema-description.test.js` + WASM adapter parity).
-4. `pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py` (Rust/PyO3 + SymPy + live `ngspice-42`).
-5. Markdown hygiene (`fix_markdown_table_math_pipes.py`, `fix_markdown_display_math_spacing.py`) and `git diff --check`.
+1. `cargo test --manifest-path src/signals-simultr/Cargo.toml --features "server sqlite media arrow hdf5 vortex"` (`8/8` passed incl. async Vortex file write, SQLite, Arrow, `oxideav`).
+2. `cargo test --manifest-path src/signals-astrolaber/Cargo.toml` (`4/4` passed), `cargo check --features cubecl` & `cargo check --features cubecl-wgpu` (clean).
+3. `bash scripts/install_wasm_tools.sh` (idempotent) + `wasm-bindgen --target web --out-dir .tmp/signals-simultr-pkg src/signals-simultr/target/wasm32-unknown-unknown/debug/signals_simultr.wasm` (`707K` `.wasm`, exact Rust-in-WASM ↔ JS parity).
+4. `cd src/particlewavefluid/src/subwaysim2 && npm test && npm run build` (`388/389` passed; `1` pre-existing camera preset assertion in `simulator-base.test.js`; `vite build` `4.70s`).
+5. `cd e2e && PW_EXECUTABLE_PATH=.../chrome SIMULTR_URL=http://127.0.0.1:18787 PW_PORT=8009 ./node_modules/.bin/playwright test tests/signals-simultr-platform.spec.ts` (`3/3` passed) and `PWF_URL=http://127.0.0.1:4173 ./node_modules/.bin/playwright test tests/particlewavefluid-app.spec.ts` (`1/1` passed).
+6. `pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py` (Rust/PyO3 + SymPy + live `ngspice-42`).
+7. Markdown hygiene (`fix_markdown_table_math_pipes.py`, `fix_markdown_display_math_spacing.py`), `make -C docs html`, and `git diff --check`.
