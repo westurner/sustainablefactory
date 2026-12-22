@@ -138,3 +138,31 @@ def mp_lhat_v5_classical_and_all_optical_lif(
         "lhat_v5_usable_tb": v5_cap,
         "lhat_v5_effective_bf16_tb": v5_eff,
     }
+
+
+def mp_lhat_v3_v4_v5_critique_metrics(
+    m_depth: float,
+    m_0: float,
+    g_opa: float,
+    g_eod: float,
+    c_usable: float,
+    b_bf16: float,
+    b_trit: float,
+    b_meta: float,
+    s_sparse: float,
+    n_oam_arch: int,
+    n_bragg: int,
+    n_pol_lambda: int,
+) -> dict[str, mp.mpf | int]:
+    mp.mp.dps = 45
+    ratio = mp.mpf(str(m_0)) / mp.mpf(str(m_depth))
+    comp_gain = (mp.mpf(str(g_opa)) * mp.mpf(str(g_eod))) * (ratio ** 2)
+    bm_tb = (mp.mpf(str(c_usable)) * mp.mpf(str(b_bf16))) / (
+        mp.mpf(str(b_meta)) + (mp.mpf(1) - mp.mpf(str(s_sparse))) * mp.mpf(str(b_trit))
+    )
+    arch_mux = int(n_oam_arch) * int(n_bragg) * int(n_pol_lambda)
+    return {
+        "compensated_readout_gain": comp_gain,
+        "bitmap_effective_bf16_tb": bm_tb,
+        "archival_mux": arch_mux,
+    }

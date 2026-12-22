@@ -11137,6 +11137,19 @@ example (x : Bool × Bool × Bool) (a b : Bool) :
   have h := Signals.SolitonBus.lhat_v5_classical_reversible_and_all_optical_lif_identities x a b
   exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (x : Bool × Bool × Bool) (a b cin : Bool)
+    (v_prev f_leak i_in v_th : ℝ)
+    (hv : 0 ≤ v_prev) (hf : 0 ≤ f_leak) (hi : 0 ≤ i_in) (hth : 0 < v_th) :
+    Signals.SolitonBus.lhatCompensatedReadoutGain 240 30 16 1 = 1 / 4 ∧
+      Signals.SolitonBus.lhatCompensatedReadoutGain 480 30 16 16 = 1 ∧
+      (Signals.SolitonBus.solitonFullAdderSum a b cin).toNat +
+        2 * (Signals.SolitonBus.solitonFullAdderCarry a b cin).toNat =
+        a.toNat + b.toNat + cin.toNat ∧
+      Signals.SolitonBus.allOpticalLifStep v_prev f_leak i_in v_th < v_th := by
+  have h := Signals.SolitonBus.lhat_v3_v4_v5_critique_closure_identities
+    x a b cin v_prev f_leak i_in v_th hv hf hi hth
+  exact ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end ATSCTests
 
 end SignalsTests

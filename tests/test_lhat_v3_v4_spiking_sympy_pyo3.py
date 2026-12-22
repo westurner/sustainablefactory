@@ -142,3 +142,33 @@ def test_lhat_v5_classical_and_all_optical_lif_parity(
     vp, fl, ii = sp.symbols("v_prev f_leak i_in", real=True)
     if not rust_res["lif_spiked"]:
         assert abs(float(lif_expr.subs({vp: v_prev, fl: f_leak, ii: i_in})) - rust_res["lif_v_next"]) < 1e-12
+
+
+@pytest.mark.parametrize(
+    "m_depth,g_opa,g_eod,expected_gain,c_usable,n_bragg,expected_mux",
+    [
+        (30.0, 1.0, 1.0, 1.0, 480.0, 30, 3000),
+        (60.0, 4.0, 1.0, 1.0, 960.0, 60, 6000),
+        (120.0, 16.0, 1.0, 1.0, 1920.0, 120, 12000),
+        (240.0, 16.0, 1.0, 0.25, 3840.0, 240, 24000),
+        (240.0, 16.0, 4.0, 1.0, 3840.0, 240, 24000),
+        (480.0, 16.0, 1.0, 0.0625, 7680.0, 480, 48000),
+        (480.0, 16.0, 16.0, 1.0, 7680.0, 480, 48000),
+    ],
+)
+def test_lhat_v3_v4_v5_critique_metrics_parity(
+    m_depth, g_opa, g_eod, expected_gain, c_usable, n_bragg, expected_mux
+):
+    from sustainablefactory.lhat_v3_v4_spiking import mp_lhat_v3_v4_v5_critique_metrics
+
+    rust_res = sna.py_lhat_v3_v4_v5_critique_metrics(
+        m_depth, 30.0, g_opa, g_eod, c_usable, 16.0, 1.6, 1.0, 0.6915, 10, n_bragg, 10
+    )
+    mp_res = mp_lhat_v3_v4_v5_critique_metrics(
+        m_depth, 30.0, g_opa, g_eod, c_usable, 16.0, 1.6, 1.0, 0.6915, 10, n_bragg, 10
+    )
+    assert abs(rust_res["compensated_readout_gain"] - expected_gain) < 1e-12
+    assert abs(rust_res["compensated_readout_gain"] - float(mp_res["compensated_readout_gain"])) < 1e-12
+    assert abs(rust_res["bitmap_effective_bf16_tb"] - float(mp_res["bitmap_effective_bf16_tb"])) < 1e-10
+    assert rust_res["archival_mux"] == expected_mux
+    assert rust_res["archival_mux"] == mp_res["archival_mux"]

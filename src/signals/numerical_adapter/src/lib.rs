@@ -4793,6 +4793,41 @@ fn py_atsc_single_stick_decode_cu8(raw_cu8: Vec<u8>) -> (Vec<u8>, f64, f64, f64,
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_lhat_v3_v4_v5_critique_metrics<'py>(
+    py: Python<'py>,
+    m_depth: f64,
+    m_0: f64,
+    g_opa: f64,
+    g_eod: f64,
+    c_usable: f64,
+    b_bf16: f64,
+    b_trit: f64,
+    b_meta: f64,
+    s_sparse: f64,
+    n_oam_arch: usize,
+    n_bragg: usize,
+    n_pol_lambda: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "compensated_readout_gain",
+        lhat_v3_v4::lhat_compensated_readout_gain(m_depth, m_0, g_opa, g_eod),
+    )?;
+    d.set_item(
+        "bitmap_effective_bf16_tb",
+        lhat_v3_v4::lhat_bitmap_ternary_effective_capacity_tb(
+            c_usable, b_bf16, b_trit, b_meta, s_sparse,
+        ),
+    )?;
+    d.set_item(
+        "archival_mux",
+        lhat_v3_v4::lhat_archival_mux(n_oam_arch, n_bragg, n_pol_lambda),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -5139,6 +5174,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_lhat_v5_classical_and_all_optical_lif,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_lhat_v3_v4_v5_critique_metrics,
         m
     )?)?;
     Ok(())

@@ -2862,24 +2862,61 @@ theorem plasma_fluffed_bio_foundry_deep_gap_closure_identities :
 
 /-! ## LHAT-v3, LHAT-v4, & Spiking Photonic Soliton Bus for Neuromorphic Computing -/
 
-/-- **Volumetric Capacity of `LHAT` Generations (`v1` $\to$ `v2` $\to$ `v3` $\to$ `v4`) in Terabytes**:
+/-- **Volumetric Capacity of `LHAT` Generations (`v1` $\to$ `v2` $\to$ `v3` $\to$ `v4` $\to$ `v5`) in Terabytes**:
 $C_{\mathrm{LHAT}}(C_{\mathrm{base}}, M_{\mathrm{depth}}, M_0) = C_{\mathrm{base}} \cdot \frac{M_{\mathrm{depth}}}{M_0}$.
 For `LHAT-v1` ($30$ layers: $720\text{ TB}$ raw / $480\text{ TB}$ usable), `LHAT-v2` ($60$ layers:
 $1{,}440\text{ TB}$ raw / $960\text{ TB}$ usable), `LHAT-v3` ($120$ layers: $2{,}880\text{ TB}$ raw /
-$1{,}920\text{ TB}$ usable), and `LHAT-v4` ($240$ layers: $5{,}760\text{ TB}$ raw / $3{,}840\text{ TB}$ usable). -/
+$1{,}920\text{ TB}$ usable), `LHAT-v4` ($240$ layers: $5{,}760\text{ TB}$ raw / $3{,}840\text{ TB}$ usable),
+and `LHAT-v5` ($480$ layers: $11{,}520\text{ TB}$ raw / $7{,}680\text{ TB}$ usable). -/
 @[blueprint "def:signals-soliton-lhat-generation-capacity-tb"
   (title := "LHAT generation volumetric capacity scaling in TB")
   (statement := /-- Define $\operatorname{lhatGenerationCapacityTb}(C_{\mathrm{base}}, M_{\mathrm{depth}}, M_0) = C_{\mathrm{base}} \cdot (M_{\mathrm{depth}} / M_0)$. -/)]
 noncomputable def lhatGenerationCapacityTb (c_base m_depth m_0 : ℝ) : ℝ :=
   c_base * (m_depth / m_0)
 
-/-- **Effective `BF16`-Equivalent Model Capacity on `LHAT` with `Base-3` (`1.60`-bit) & Spiking/Ternary Sparsity**:
-$C_{\mathrm{eff}}(C_{\mathrm{usable}}, \rho_{\mathrm{comp}}, s_{\mathrm{sparse}}) = \frac{C_{\mathrm{usable}} \cdot \rho_{\mathrm{comp}}}{1 - s_{\mathrm{sparse}}}$. -/
+/-- **Zero-Overhead Upper Bound on Effective `BF16`-Equivalent Capacity on `LHAT`**:
+$C_{\mathrm{eff}}(C_{\mathrm{usable}}, \rho_{\mathrm{comp}}, s_{\mathrm{sparse}}) = \frac{C_{\mathrm{usable}} \cdot \rho_{\mathrm{comp}}}{1 - s_{\mathrm{sparse}}}$.
+NOTE: Assumes static weight sparsity equals $s_{\mathrm{sparse}}$ and omits index/bitmap metadata;
+see `lhatBitmapTernaryEffectiveCapacityTb` for the metadata-aware lower bound. -/
 @[blueprint "def:signals-soliton-lhat-effective-bf16-capacity-tb"
-  (title := "Effective BF16-equivalent model capacity under Base-3 compression and sparsity")
+  (title := "Effective BF16-equivalent model capacity upper bound under Base-3 compression and sparsity")
   (statement := /-- Define $\operatorname{lhatEffectiveBf16CapacityTb}(C_{\mathrm{usable}}, \rho_{\mathrm{comp}}, s_{\mathrm{sparse}}) = (C_{\mathrm{usable}} \cdot \rho_{\mathrm{comp}}) / (1 - s_{\mathrm{sparse}})$. -/)]
 noncomputable def lhatEffectiveBf16CapacityTb (c_usable rho_comp s_sparse : ℝ) : ℝ :=
   (c_usable * rho_comp) / (1 - s_sparse)
+
+/-- **Metadata-Aware Bitmap-Compressed Sparse Ternary `BF16`-Equivalent Capacity**:
+$C_{\mathrm{bitmap}}(C_{\mathrm{usable}}, b_{\mathrm{bf16}}, b_{\mathrm{trit}}, b_{\mathrm{meta}}, s_w) =
+\frac{C_{\mathrm{usable}} \cdot b_{\mathrm{bf16}}}{b_{\mathrm{meta}} + (1 - s_w) b_{\mathrm{trit}}}$.
+With a $1$-bit occupancy bitmap ($b_{\mathrm{meta}} = 1$), $1.60$-bit packed Base-3 trits, and static
+weight sparsity $s_w = 0.6915$, effective storage is $1.4936\text{ bits/weight}$ ($10.712\times$ vs. `BF16`). -/
+@[blueprint "def:signals-soliton-lhat-bitmap-effective-bf16-capacity-tb"
+  (title := "Metadata-aware bitmap-compressed sparse ternary BF16-equivalent capacity")
+  (statement := /-- Define $\operatorname{lhatBitmapTernaryEffectiveCapacityTb}(C_{\mathrm{usable}}, b_{\mathrm{bf16}}, b_{\mathrm{trit}}, b_{\mathrm{meta}}, s_w) = (C_{\mathrm{usable}} \cdot b_{\mathrm{bf16}}) / (b_{\mathrm{meta}} + (1 - s_w) b_{\mathrm{trit}})$. -/)]
+noncomputable def lhatBitmapTernaryEffectiveCapacityTb
+    (c_usable b_bf16 b_trit b_meta s_sparse : ℝ) : ℝ :=
+  (c_usable * b_bf16) / (b_meta + (1 - s_sparse) * b_trit)
+
+/-- **Compensated Volumetric Bragg Readout Gain**:
+$R_{\mathrm{read}}(M_{\mathrm{depth}}, M_0, G_{\mathrm{OPA}}, G_{\mathrm{EOD}}) =
+(G_{\mathrm{OPA}} \cdot G_{\mathrm{EOD}}) \cdot \left(\frac{M_0}{M_{\mathrm{depth}}}\right)^2$.
+Tracks exact recovery ($= 1$) vs. deficit ($< 1$) across `LHAT-v1..v5`: `16x` cascaded `SHG-OPA`
+fully compensates `LHAT-v3` ($120$ layers), leaves a $1/4$ ($6.02\text{ dB}$) deficit on `LHAT-v4`
+($240$ layers) closed by $G_{\mathrm{EOD}} = 4\times$, and leaves a $1/16$ ($12.04\text{ dB}$)
+deficit on `LHAT-v5` ($480$ layers) closed by $G_{\mathrm{EOD}} = 16\times$. -/
+@[blueprint "def:signals-soliton-lhat-compensated-readout-gain"
+  (title := "Compensated volumetric Bragg readout gain across SHG-OPA and superabsorption EOD")
+  (statement := /-- Define $\operatorname{lhatCompensatedReadoutGain}(M_{\mathrm{depth}}, M_0, G_{\mathrm{OPA}}, G_{\mathrm{EOD}}) = (G_{\mathrm{OPA}} G_{\mathrm{EOD}}) (M_0 / M_{\mathrm{depth}})^2$. -/)]
+noncomputable def lhatCompensatedReadoutGain (m_depth m_0 g_opa g_eod : ℝ) : ℝ :=
+  (g_opa * g_eod) * (m_0 / m_depth) ^ 2
+
+/-- **Archival Volumetric Multiplexing Factor**:
+$M_{\mathrm{arch}} = N_{\mathrm{OAM}} \cdot N_{\mathrm{Bragg}} \cdot N_{\mathrm{pol}\cdot\lambda}$,
+distinct from active soliton-bus concurrency ($N_{\mathrm{OAM,bus}} \times N_{\mathrm{WDM}}$). -/
+@[blueprint "def:signals-soliton-lhat-archival-mux"
+  (title := "Archival volumetric multiplexing factor")
+  (statement := /-- Define $\operatorname{lhatArchivalMux}(N_{\mathrm{OAM}}, N_{\mathrm{Bragg}}, N_{\mathrm{pol}\cdot\lambda}) = N_{\mathrm{OAM}} N_{\mathrm{Bragg}} N_{\mathrm{pol}\cdot\lambda}$. -/)]
+def lhatArchivalMux (n_oam n_bragg n_pol_lambda : ℕ) : ℕ :=
+  n_oam * n_bragg * n_pol_lambda
 
 /-- **Two-Stage Cascaded Phase-Sensitive `SHG-OPA` Power Gain**:
 $G_{\mathrm{casc}}(r_1, r_2) = e^{2 r_1} \cdot e^{2 r_2} = e^{2(r_1 + r_2)}$.
@@ -3039,16 +3076,38 @@ lemma fredkinMap_classical_completeness (a b : Bool) :
     (fredkinMap (a, true, false)).2 = (!a, a) := by
   cases a <;> cases b <;> decide
 
+/-- `Fredkin` (`CSWAP`) conserves total photon/soliton number (Hamming weight). -/
+@[blueprint "lem:signals-soliton-fredkin-hamming-conserved"
+  (title := "Fredkin (CSWAP) conserves Hamming weight / soliton number")
+  (statement := /-- For every $x = (c, a, b) \in \mathrm{Bool}^3$, the sum of output bits equals the sum of input bits. -/)]
+lemma fredkinMap_hamming_weight_conserved (x : Bool × Bool × Bool) :
+    let (c', a', b') := fredkinMap x
+    c'.toNat + a'.toNat + b'.toNat = x.1.toNat + x.2.1.toNat + x.2.2.toNat := by
+  rcases x with ⟨c, a, b⟩
+  cases c <;> cases a <;> cases b <;> decide
+
 /-- **Classical 1-Bit Full-Adder Sum & Carry from Soliton `XOR` / `AND` / `OR` (`NAND`-Derived)**:
 `sum = (a ^^ b) ^^ cin`, `carry = (a && b) || (cin && (a ^^ b))`. -/
-@[blueprint "def:signals-soliton-full-adder"
-  (title := "Soliton-bus 1-bit full-adder sum and carry")
-  (statement := /-- Define $\operatorname{solitonFullAdderSum}(a, b, c_{\mathrm{in}})$ and $\operatorname{solitonFullAdderCarry}(a, b, c_{\mathrm{in}})$. -/)]
+@[blueprint "def:signals-soliton-full-adder-sum"
+  (title := "Soliton-bus 1-bit full-adder sum")
+  (statement := /-- Define $\operatorname{solitonFullAdderSum}(a, b, c_{\mathrm{in}}) = (a \oplus b) \oplus c_{\mathrm{in}}$. -/)]
 def solitonFullAdderSum (a b cin : Bool) : Bool :=
   classicalXor (classicalXor a b) cin
 
+@[blueprint "def:signals-soliton-full-adder-carry"
+  (title := "Soliton-bus 1-bit full-adder carry")
+  (statement := /-- Define $\operatorname{solitonFullAdderCarry}(a, b, c_{\mathrm{in}}) = (a \land b) \lor (c_{\mathrm{in}} \land (a \oplus b))$. -/)]
 def solitonFullAdderCarry (a b cin : Bool) : Bool :=
   classicalOr (classicalAnd a b) (classicalAnd cin (classicalXor a b))
+
+/-- Exact binary-arithmetic correctness of the soliton 1-bit full adder over all $8$ inputs. -/
+@[blueprint "lem:signals-soliton-full-adder-correct"
+  (title := "Exact arithmetic correctness of soliton 1-bit full adder on all 8 inputs")
+  (statement := /-- For all $a, b, c_{\mathrm{in}} \in \mathrm{Bool}$, $\operatorname{sum} + 2\cdot\operatorname{carry} = a + b + c_{\mathrm{in}}$. -/)]
+lemma solitonFullAdder_correct (a b cin : Bool) :
+    (solitonFullAdderSum a b cin).toNat + 2 * (solitonFullAdderCarry a b cin).toNat =
+      a.toNat + b.toNat + cin.toNat := by
+  cases a <;> cases b <;> cases cin <;> decide
 
 /-- **All-Optical Leaky Integrate-and-Fire (`LIF`) Membrane Step (`CROW` + `SA` + `VACNT` Reset)**:
 $V_t^{\mathrm{opt}} = \text{if } (f_{\mathrm{leak}} V_{t-1} + I_{\mathrm{in}}) \ge V_{\mathrm{th}} \text{ then } 0 \text{ else } f_{\mathrm{leak}} V_{t-1} + I_{\mathrm{in}}$.
@@ -3059,6 +3118,23 @@ thermal reset—no silicon CMOS `O-E-O` conversion is required. -/
   (statement := /-- Define $\operatorname{allOpticalLifStep}(V_{\mathrm{prev}}, f_{\mathrm{leak}}, I_{\mathrm{in}}, V_{\mathrm{th}})$. -/)]
 noncomputable def allOpticalLifStep (v_prev f_leak i_in v_th : ℝ) : ℝ :=
   if v_th ≤ f_leak * v_prev + i_in then 0 else f_leak * v_prev + i_in
+
+/-- Membrane boundedness: for non-negative inputs and $V_{\mathrm{th}} > 0$,
+`allOpticalLifStep` always remains in $[0, V_{\mathrm{th}})$. -/
+@[blueprint "lem:signals-soliton-all-optical-lif-bounded"
+  (title := "All-optical LIF membrane voltage remains bounded in [0, V_th)")
+  (statement := /-- If $V_{\mathrm{prev}}, f_{\mathrm{leak}}, I_{\mathrm{in}} \ge 0$ and $V_{\mathrm{th}} > 0$, then $0 \le \operatorname{allOpticalLifStep}(V_{\mathrm{prev}}, f_{\mathrm{leak}}, I_{\mathrm{in}}, V_{\mathrm{th}}) < V_{\mathrm{th}}$. -/)]
+lemma allOpticalLifStep_bounded
+    (v_prev f_leak i_in v_th : ℝ)
+    (hv : 0 ≤ v_prev) (hf : 0 ≤ f_leak) (hi : 0 ≤ i_in) (hth : 0 < v_th) :
+    0 ≤ allOpticalLifStep v_prev f_leak i_in v_th ∧
+    allOpticalLifStep v_prev f_leak i_in v_th < v_th := by
+  unfold allOpticalLifStep
+  split_ifs with h
+  · exact ⟨le_rfl, hth⟩
+  · constructor
+    · linarith [mul_nonneg hf hv]
+    · exact lt_of_not_ge h
 
 /-- **`LHAT-v5` All-Optical Classical + Quantum + Neuromorphic Capacity (`480` Bragg Layers)**:
 $C_{\mathrm{LHAT\text{-}v5}} = \operatorname{lhatGenerationCapacityTb}(480, 480, 30) = 7{,}680\text{ TB}$ usable
@@ -3092,5 +3168,61 @@ theorem lhat_v5_classical_reversible_and_all_optical_lif_identities
     ?_, ?_⟩
   · unfold allOpticalLifStep; norm_num
   · unfold allOpticalLifStep; norm_num
+
+/-- **Critique-Closure Theorem for `LHAT-v1..v5`**:
+1. Bragg diffraction readout gain with `16x` cascaded `SHG-OPA` leaves a `1/4` (`6.02 dB`) deficit
+   at `LHAT-v4` (`240` layers) and a `1/16` (`12.04 dB`) deficit at `LHAT-v5` (`480` layers), closed
+   by superabsorption `EOD` enhancement of `4x` and `16x`, respectively.
+2. Archival volumetric multiplexing (`10 * M_Bragg * 10`) yields `3,000x..48,000x`, distinct from
+   the `48 OAM * 600 WDM = 28,800` concurrent active soliton-bus lanes.
+3. With `1`-bit occupancy bitmap metadata and `1.60`-bit packed trits at `69.15%` static weight
+   sparsity, `LHAT-v3`/`v4`/`v5` hold `>20.5 PB` / `>41.1 PB` / `>82.2 PB` `BF16`-equivalent
+   (strictly above dense `19.2`/`38.4`/`76.8 PB` and far below the zero-overhead upper bound).
+4. `Fredkin` Hamming-weight conservation, full 8-row adder arithmetic correctness, and `allOpticalLifStep`
+   membrane boundedness hold universally. -/
+@[blueprint "thm:signals-soliton-lhat-v3-v4-v5-critique-closure"
+  (title := "Critique-closure theorem: Bragg EOD balance, bitmap sparse capacity, archival vs bus mux, and universal adder/LIF proofs")
+  (statement := /-- Closes the \texttt{LHAT-v4}/\texttt{v5} diffraction-deficit balance ($G_{\mathrm{EOD}}=4, 16$),
+    metadata-aware bitmap capacity bounds, archival vs.\ active-bus multiplexing separation,
+    \texttt{Fredkin} Hamming-weight conservation, 8-input full-adder correctness, and \texttt{LIF} boundedness. -/)]
+theorem lhat_v3_v4_v5_critique_closure_identities
+    (x : Bool × Bool × Bool) (a b cin : Bool)
+    (v_prev f_leak i_in v_th : ℝ)
+    (hv : 0 ≤ v_prev) (hf : 0 ≤ f_leak) (hi : 0 ≤ i_in) (hth : 0 < v_th) :
+    lhatCompensatedReadoutGain 120 30 16 1 = 1 ∧
+    lhatCompensatedReadoutGain 240 30 16 1 = 1 / 4 ∧
+    lhatCompensatedReadoutGain 240 30 16 4 = 1 ∧
+    lhatCompensatedReadoutGain 480 30 16 1 = 1 / 16 ∧
+    lhatCompensatedReadoutGain 480 30 16 16 = 1 ∧
+    lhatArchivalMux 10 120 10 = 12000 ∧
+    lhatArchivalMux 10 240 10 = 24000 ∧
+    lhatArchivalMux 10 480 10 = 48000 ∧
+    48 * 600 = (28800 : ℕ) ∧
+    (20500 : ℝ) < lhatBitmapTernaryEffectiveCapacityTb 1920 16 (16 / 10) 1 (6915 / 10000) ∧
+    lhatBitmapTernaryEffectiveCapacityTb 1920 16 (16 / 10) 1 (6915 / 10000) <
+      lhatEffectiveBf16CapacityTb 1920 10 (6915 / 10000) ∧
+    (41100 : ℝ) < lhatBitmapTernaryEffectiveCapacityTb 3840 16 (16 / 10) 1 (6915 / 10000) ∧
+    (82200 : ℝ) < lhatBitmapTernaryEffectiveCapacityTb 7680 16 (16 / 10) 1 (6915 / 10000) ∧
+    (fredkinMap x).1.toNat + (fredkinMap x).2.1.toNat + (fredkinMap x).2.2.toNat =
+      x.1.toNat + x.2.1.toNat + x.2.2.toNat ∧
+    (solitonFullAdderSum a b cin).toNat + 2 * (solitonFullAdderCarry a b cin).toNat =
+      a.toNat + b.toNat + cin.toNat ∧
+    0 ≤ allOpticalLifStep v_prev f_leak i_in v_th ∧
+    allOpticalLifStep v_prev f_leak i_in v_th < v_th := by
+  have hlif := allOpticalLifStep_bounded v_prev f_leak i_in v_th hv hf hi hth
+  refine ⟨
+    by unfold lhatCompensatedReadoutGain; norm_num,
+    by unfold lhatCompensatedReadoutGain; norm_num,
+    by unfold lhatCompensatedReadoutGain; norm_num,
+    by unfold lhatCompensatedReadoutGain; norm_num,
+    by unfold lhatCompensatedReadoutGain; norm_num,
+    by decide, by decide, by decide, by decide,
+    by unfold lhatBitmapTernaryEffectiveCapacityTb; norm_num,
+    by unfold lhatBitmapTernaryEffectiveCapacityTb lhatEffectiveBf16CapacityTb; norm_num,
+    by unfold lhatBitmapTernaryEffectiveCapacityTb; norm_num,
+    by unfold lhatBitmapTernaryEffectiveCapacityTb; norm_num,
+    fredkinMap_hamming_weight_conserved x,
+    solitonFullAdder_correct a b cin,
+    hlif.1, hlif.2⟩
 
 end Signals.SolitonBus

@@ -10,7 +10,7 @@ description: "An arXiv-ready MyST Markdown formal verification and systems monog
 - **Subjects:**
   - Hardware Architecture (`cs.AR`); Machine Learning (`cs.LG`); Optics (`physics.optics`); Quantum Physics (`quant-ph`); Emerging Technologies (`cs.ET`)
 - **Formal Verification & Tri-Language Artifacts:**
-  - `Signals` Lean 4 Library (`leanprover/lean4:v4.35.0-rc3`, `lhat_v3_v4_spiking_photonic_soliton_bus_identities` in [../src/signals/Signals/SolitonBus.lean](../src/signals/Signals/SolitonBus.lean), `LhatV3V4SpikingSolitonPendingBoundary` in [../src/signals/Signals/Pending.lean](../src/signals/Signals/Pending.lean), [../src/signals/SignalsTests.lean](../src/signals/SignalsTests.lean), [../src/signals/SignalsPendingTests.lean](../src/signals/SignalsPendingTests.lean))
+  - `Signals` Lean 4 Library (`leanprover/lean4:v4.36.0`, `lhat_v3_v4_spiking_photonic_soliton_bus_identities`, `lhat_v5_classical_reversible_and_all_optical_lif_identities`, & `lhat_v3_v4_v5_critique_closure_identities` in [../src/signals/Signals/SolitonBus.lean](../src/signals/Signals/SolitonBus.lean), `LhatV3V4SpikingSolitonPendingBoundary` & `LhatV5ClassicalSolitonPendingBoundary` in [../src/signals/Signals/Pending.lean](../src/signals/Signals/Pending.lean), [../src/signals/SignalsTests.lean](../src/signals/SignalsTests.lean), [../src/signals/SignalsPendingTests.lean](../src/signals/SignalsPendingTests.lean))
   - `signals-numerical-adapter` Rust/PyO3 Engine ([../src/signals/numerical_adapter/src/lhat_v3_v4.rs](../src/signals/numerical_adapter/src/lhat_v3_v4.rs), PyO3 bindings in [../src/signals/numerical_adapter/src/lib.rs](../src/signals/numerical_adapter/src/lib.rs))
   - Python Symbolic + 45-digit `mpmath` + Parametrized `pytest` Suite ([../sustainablefactory/lhat_v3_v4_spiking.py](../sustainablefactory/lhat_v3_v4_spiking.py), [../tests/test_lhat_v3_v4_spiking_sympy_pyo3.py](../tests/test_lhat_v3_v4_spiking_sympy_pyo3.py))
 - **Predecessor & Companion Papers:**
@@ -24,32 +24,43 @@ description: "An arXiv-ready MyST Markdown formal verification and systems monog
 
 ## Abstract
 
-To host multi-billion- to trillion-parameter `QCI-NCM-MLGRU` and `SpikingBrain` ({cite}`pan2025spikingbrain`, `arXiv:2509.05276`) models within edge-neuromorphic power budgets ($\sim 2.5\text{ W}$ class on Intel Loihi 2 and hybrid photonic substrates), archival holographic tape must evolve from passive cold storage (`LHAT-v1` / `LHAT-v2`) into an **active, event-driven Spiking Photonic Soliton Bus (`LHAT-v3` and `LHAT-v4`)**. Here we formalize the full `LHAT-v1` $\to$ `LHAT-v2` $\to$ `LHAT-v3` $\to$ `LHAT-v4` roadmap across **Lean 4**, **Rust/PyO3**, and **SymPy/mpmath**:
+To host multi-billion- to trillion-parameter `QCI-NCM-MLGRU` and `SpikingBrain` ({cite}`pan2025spikingbrain`, `arXiv:2509.05276`) models within edge-neuromorphic power budgets ($\sim 2.5\text{ W}$ class on Intel Loihi 2 and hybrid photonic substrates), archival holographic tape must evolve from passive cold storage (`LHAT-v1` / `LHAT-v2`) into an **active, event-driven Spiking Photonic Soliton Bus (`LHAT-v3` and `LHAT-v4`)**. Here we formalize the full `LHAT-v1` $\to$ `LHAT-v2` $\to$ `LHAT-v3` $\to$ `LHAT-v4` $\to$ `LHAT-v5` roadmap across **Lean 4**, **Rust/PyO3**, and **SymPy/mpmath**:
 
-1. **`LHAT-v3` (`120` Bragg Layers, $2{,}880\text{ TB}$ Raw / $1{,}920\text{ TB}$ Usable)**: Doubles volumetric depth over `LHAT-v2` via two-stage cascaded $0\text{ dB}$ `CNC` $\chi^{(2)}$ `SHG-OPA` ($G_{\mathrm{casc}} = 16\times$ compensating $(1/4)^2$ diffraction loss), scales `OAM` multiplexing ($N_{\mathrm{OAM}}: 10 \to 48$), and encodes weights in **`1.60`-bit Base-3 (`5-trit/byte`) + `CSR` sparse ternary** ($>62\text{ PB}$ effective `BF16`-equivalent capacity at `SpikingBrain` $69.15\%$ sparsity).
-2. **`LHAT-v4` (`240` Bragg Layers, $5{,}760\text{ TB}$ Raw / $3{,}840\text{ TB}$ Usable) & Spiking Photonic Soliton Bus**: Integrates **seven physical nanophotonic spiking primitives** onto the `N-LIG` / `rGO-polyCBD` soliton bus—**Saturable Absorption (`SA`)**, **Resonant Tunneling Diode Negative Differential Resistance (`RTD`/`NDR`)**, **Phase-Change Material (`PCM`) synapses**, **Metamaterial/Metasurface dispersion**, **clamped Optical Rogue Waves**, **Supercontinuum `WDM`** ($600+$ channels across $30\text{ THz}$ at $50\text{ GHz}$ spacing), and **Dicke Superradiance** ($N^2$ cooperative bursts)—paired with **standard silicon transistor `LIF` front-ends** ({cite}`pazos2025siliconspiking`, *Nature* `s41586-025-08742-4`).
-3. **Compounding Neuromorphic & `QFIM` Gains**: Coupling `SpikingBrain` event-driven sparsity ($30.85\%$ active firing) with `QCI-NCM-MLGRU` coarse-to-fine steps ($K \ll L \implies 20\times$ sequence energy reduction), `QFIM = 4 g^{FS}` Cayley steering, and Strong Mpemba ($a_{2,\mathrm{hot}} = 0$) relaxation keeps all unmeasured hardware crosstalk and jitter claims isolated behind `Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary`.
+1. **`LHAT-v3` (`120` Bragg Layers, $2{,}880\text{ TB}$ Raw / $1{,}920\text{ TB}$ Usable)**: Doubles volumetric depth over `LHAT-v2` via two-stage cascaded $0\text{ dB}$ `CNC` $\chi^{(2)}$ `SHG-OPA` ($G_{\mathrm{casc}} = 16\times$ exactly compensating $(1/4)^2$ diffraction loss), scales active-bus `OAM` routing ($N_{\mathrm{OAM,bus}}: 10 \to 48$ while keeping archival density at $12{,}000\times$), and encodes weights in **`1.60`-bit Base-3 (`5-trit/byte`) + `1`-bit occupancy bitmap** ($19.2\text{ PB}$ dense `BF16`-equivalent, $20.6\text{ PB}$ bitmap-sparse at $s_w = 0.6915$, $62.2\text{ PB}$ naive zero-metadata upper bound).
+2. **`LHAT-v4` (`240` Bragg Layers, $5{,}760\text{ TB}$ Raw / $3{,}840\text{ TB}$ Usable) & Spiking Photonic Soliton Bus**: Closes the $18.06\text{ dB}$ ($1/64$) Bragg loss via $16\times$ `OPA` $\times$ $4\times$ superabsorption `EOD` and integrates **seven physical nanophotonic spiking primitives** onto the `N-LIG` / `rGO-polyCBD` soliton bus—**Saturable Absorption (`SA`)**, **Resonant Tunneling Diode Negative Differential Resistance (`RTD`/`NDR`)**, **Phase-Change Material (`PCM`) synapses**, **Metamaterial/Metasurface dispersion**, **clamped Optical Rogue Waves**, **Supercontinuum `WDM`** ($600+$ channels across $30\text{ THz}$ at $50\text{ GHz}$ spacing), and **Dicke Superradiance** ($N^2$ cooperative bursts)—paired with **standard silicon transistor `LIF` edge bridges** ({cite}`pazos2025siliconspiking`, *Nature* `s41586-025-08742-4`).
+3. **`LHAT-v5` (`480` Bragg Layers, $11{,}520\text{ TB}$ Raw / $7{,}680\text{ TB}$ Usable) Classical/Reversible Soliton Computing & All-Optical `LIF`**: Closes the $24.08\text{ dB}$ ($1/256$) Bragg loss via $16\times$ `OPA` $\times$ $16\times$ `EOD`, proves conservative `Fredkin` (`CSWAP`) completeness (`AND`/`NOT`/`FANOUT` + Hamming-weight conservation), 8-input soliton full-adder arithmetic correctness, and bounded all-optical `CROW` + `SA` + `VACNT` `LIF` without mandatory silicon `O-E-O` conversion.
+4. **Compounding Neuromorphic & `QFIM` Gains**: Coupling `SpikingBrain` event-driven sparsity ($30.85\%$ active firing) with `QCI-NCM-MLGRU` coarse-to-fine steps ($K \ll L \implies 20\times$ sequence energy reduction), `QFIM = 4 g^{FS}` Cayley steering ($g_{\mathrm{FS}} > 0$), and Strong Mpemba ($a_{2,\mathrm{hot}} = 0$) relaxation keeps all unmeasured hardware crosstalk and jitter claims isolated behind `Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary` and `Signals.Pending.LhatV5ClassicalSolitonPendingBoundary`.
 
 ---
 
-## 1. Architectural Evolution: `LHAT-v1` $\to$ `LHAT-v2` $\to$ `LHAT-v3` $\to$ `LHAT-v4`
+## 1. Architectural Evolution: `LHAT-v1` $\to$ `LHAT-v2` $\to$ `LHAT-v3` $\to$ `LHAT-v4` $\to$ `LHAT-v5`
 
 ```{mermaid}
 flowchart LR
-    V1["LHAT-v1 (Baseline)\n• 30 Bragg layers\n• 720 TB raw / 480 TB usable\n• 3,000x mux, BF16/2-bit"]
+    V1["LHAT-v1 (Baseline)\n• 30 Bragg layers\n• 720 TB raw / 480 TB usable\n• 3,000x archival mux"]
     V2["LHAT-v2 (SHG-OPA)\n• 60 Bragg layers\n• 1,440 TB raw / 960 TB usable\n• 6,000x mux, 4x SHG-OPA\n• Superabsorption EOD 9.65-40x"]
-    V3["LHAT-v3 (Active NCM Tape)\n• 120 Bragg layers\n• 2,880 TB raw / 1,920 TB usable\n• 12,000x mux, 16x Cascaded OPA\n• 1.60b Base-3 + CSR (>62 PB eff.)\n• N_OAM=48 + 182 fs VACNT quench"]
-    V4["LHAT-v4 (Spiking Soliton Bus)\n• 240 Bragg layers\n• 5,760 TB raw / 3,840 TB usable\n• 24,000x mux + Supercontinuum WDM\n• SA + RTD-NDR + PCM + Dicke N^2\n• SpikingBrain + CMOS-Transistor LIF"]
-    V1 --> V2 --> V3 --> V4
+    V3["LHAT-v3 (Active NCM Tape)\n• 120 Bragg layers\n• 2,880 TB raw / 1,920 TB usable\n• 12,000x mux, 16x Cascaded OPA\n• 19.2 PB dense / 20.6 PB bitmap\n• 48 OAM bus + 182 fs VACNT"]
+    V4["LHAT-v4 (Spiking Soliton Bus)\n• 240 Bragg layers\n• 5,760 TB raw / 3,840 TB usable\n• 24,000x mux, 16x OPA + 4x EOD\n• SA + RTD-NDR + PCM + Dicke N^2\n• SpikingBrain + CMOS LIF edge"]
+    V5["LHAT-v5 (Universal Optical)\n• 480 Bragg layers\n• 11,520 TB raw / 7,680 TB usable\n• 48,000x mux, 16x OPA + 16x EOD\n• Fredkin/Full-Adder classical\n• All-optical CROW+SA+VACNT LIF"]
+    V1 --> V2 --> V3 --> V4 --> V5
 ```
 
-| Generation | Bragg Layers | Raw / Usable Cap. | `SHG-OPA` Recovery | `OAM` / `WDM` Mux | Weight Format & Effective `BF16` Cap. | Primary Role |
-| --- | ---: | ---: | ---: | --- | --- | --- |
-| **`LHAT-v1`** | $30$ | $720$ / $480\text{ TB}$ | $1\times$ (baseline) | $N_{\mathrm{OAM}} = 10$ ($3{,}000\times$) | `BF16` / `2`-bit ($480\text{–}3{,}840\text{ TB}$) | Cold archival holographic tape |
-| **`LHAT-v2`** | $60$ | $1{,}440$ / $960\text{ TB}$ | $4\times$ ($r_{\mathrm{sq}} = \frac{1}{2}\ln 4$) | $N_{\mathrm{OAM}} = 10$ ($6{,}000\times$) | `2`-bit + `N-LIG`/`B-LIG` LoRA | Phase-sensitive amplified readout |
-| **`LHAT-v3`** | **$120$** | **$2{,}880$ / $1{,}920\text{ TB}$** | **$16\times$** (2-stage cascaded) | **$N_{\mathrm{OAM}} = 48$** ($12{,}000\times$) | **`1.60`-bit Base-3 + `CSR`** ($>62\text{ PB}$ @ $69.15\%$ sparse) | Active `QCI-NCM-MLGRU` inference tape |
-| **`LHAT-v4`** | **$240$** | **$5{,}760$ / $3{,}840\text{ TB}$** | **$16\times$ + Squeezed `EOD`** | **$N_{\mathrm{OAM}} = 48$ + $600$-ch `WDM`** | **Spiking `PCM` + `Base-3` + `SA`/`NDR`** ($>124\text{ PB}$) | Event-driven spiking photonic soliton bus |
-| **`LHAT-v5`** | **$480$** | **$11{,}520$ / $7{,}680\text{ TB}$** | **$16\times$ + All-Optical `LIF`** | **$N_{\mathrm{OAM}} = 48$ + $600$-ch `WDM`** ($48{,}000\times$) | **`Fredkin`/`Toffoli` + `PCM` + `Base-3`** ($>248\text{ PB}$) | Universal classical, reversible, & spiking photonic computer |
+| Generation | Bragg Layers | Raw / Usable Cap. | Bragg Loss & Recovery Balance | Archival Mux ($10 \cdot M \cdot 10$) | Active Bus Concurrency | `BF16`-Eq. Cap. (Dense / `1b`-Bitmap / Upper*) | Primary Role |
+| --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| **`LHAT-v1`** | $30$ | $720$ / $480\text{ TB}$ | $0\text{ dB}$ ($1\times$ baseline) | $3{,}000\times$ | $N_{\mathrm{OAM}}=10$ | $480\text{ TB}$ (`BF16`) | Cold archival holographic tape |
+| **`LHAT-v2`** | $60$ | $1{,}440$ / $960\text{ TB}$ | $6.02\text{ dB}$ ($4\times$ `OPA`, net $1.0\times$) | $6{,}000\times$ | $N_{\mathrm{OAM}}=10$ | $9.6\text{ PB}$ dense (`Base-3`) | Phase-sensitive amplified readout |
+| **`LHAT-v3`** | **$120$** | **$2{,}880$ / $1{,}920\text{ TB}$** | **$12.04\text{ dB}$** ($16\times$ `OPA`, net $1.0\times$) | **$12{,}000\times$** | **$48$ `OAM` bus** | **$19.2$ / $20.6$ / $62.2\text{ PB}$*** | Active `QCI-NCM-MLGRU` inference tape |
+| **`LHAT-v4`** | **$240$** | **$5{,}760$ / $3{,}840\text{ TB}$** | **$18.06\text{ dB}$** ($16\times$ `OPA` $\times$ $4\times$ `EOD`, net $1.0\times$; **$1/4$ deficit without `EOD`**) | **$24{,}000\times$** | **$48$ `OAM` $\times$ $600$ `WDM` = $28{,}800$** | **$38.4$ / $41.1$ / $124.5\text{ PB}$*** | Event-driven spiking photonic soliton bus |
+| **`LHAT-v5`** | **$480$** | **$11{,}520$ / $7{,}680\text{ TB}$** | **$24.08\text{ dB}$** ($16\times$ `OPA` $\times$ $16\times$ `EOD`, net $1.0\times$; **$1/16$ deficit without `EOD`**) | **$48{,}000\times$** | **$48$ `OAM` $\times$ $600$ `WDM` = $28{,}800$** | **$76.8$ / $82.3$ / $248.9\text{ PB}$*** | Universal classical, reversible, & spiking photonic computer |
+
+*Table note on capacity accounting:* **Dense** uses `1.60`-bit packed Base-3 (`10x` vs. `BF16`, zero weight-sparsity assumption). **`1b`-Bitmap** adds a $1$-bit occupancy mask per weight (`1 + 0.3085 * 1.60 = 1.4936` bits/weight $\implies 10.712\times$ vs. `BF16`) assuming *static weight sparsity* $s_w = 0.6915$. **Upper\*** is the naive zero-metadata bound $10 / (1 - 0.6915) = 32.41\times$; it omits index/bitmap bits and **must not** conflate `SpikingBrain`'s *dynamic activation sparsity* ($69.15\%$) with static archival weight sparsity.
+
+### 1.1 Engineering Critique & Gap-Closure Audit
+
+1. **Volumetric Diffraction Deficit Beyond `LHAT-v3`**: Under $\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}) = (M_\#/M_{\mathrm{depth}})^2$, two-stage $16\times$ cascaded `SHG-OPA` ($12.04\text{ dB} < 17\text{ dB}$ single-resonator ceiling) exactly recovers `LHAT-v3` ($120$ layers), but leaves a **`1/4` ($6.02\text{ dB}$)** deficit on `LHAT-v4` ($240$ layers) and a **`1/16` ($12.04\text{ dB}$)** deficit on `LHAT-v5` ($480$ layers). Closing these requires pairing `16x` `OPA` with cooperative superabsorption `EOD` enhancement ($\ge 4\times$ and $\ge 16\times$, respectively, within the `9.65x–40x` envelope) or partitioning into optically tapped $120$-layer sub-stacks.
+2. **Archival Multiplexing vs. Active-Bus Concurrency**: The $720 \to 11{,}520\text{ TB}$ raw tape scaling holds archival `OAM` density at $N_{\mathrm{OAM,arch}} = 10$ ($10 \times M_{\mathrm{Bragg}} \times 10$). The upgraded $N_{\mathrm{OAM,bus}} = 48$ and $600$-channel `WDM` supercontinuum (`28,800` concurrent lanes) accelerate **active bus routing** without claiming an unverified $4.8\times$ increase in holographic storage density.
+3. **Activation Sparsity vs. Static Weight Metadata**: Naive `1/(1-s)` overstates storage when index/bitmap bits are ignored. `lhatBitmapTernaryEffectiveCapacityTb` provides the honest metadata-aware bound (`1.4936` bits/weight at $s_w = 0.6915$), verified strictly below `lhatEffectiveBf16CapacityTb`.
+4. **Universal Proof Coverage & Positivity**: The `LHAT-v5` full adder is now proved correct over **all $8$ binary input triples** (`solitonFullAdder_correct`), `Fredkin` (`CSWAP`) conserves photon/soliton Hamming weight (`fredkinMap_hamming_weight_conserved`), `allOpticalLifStep` is proved strictly bounded in $[0, V_{\mathrm{th}})$ (`allOpticalLifStep_bounded`), and `qfimWeightedSteeringStep` requires $g_{\mathrm{FS}} > 0$ physically (to avoid degenerate division by zero in $\mathbb{R}$).
 
 ---
 
@@ -101,12 +112,13 @@ While universal *quantum* computation via soliton-soliton collisions requires co
 | Claim / Mechanism | Lean 4 (`Signals.SolitonBus`) | Rust/PyO3 (`lhat_v3_v4.rs`) | SymPy / `mpmath` (`pytest`) |
 | --- | --- | --- | --- |
 | `LHAT-v1..v5` usable capacity (`TB`) | `480 -> 960 -> 1920 -> 3840 -> 7680` | `py_lhat_v3_v4_capacity_and_opa` / `py_lhat_v5_*` | Exact (`<1e-12`) |
-| `LHAT-v3` / `v5` effective `BF16` cap. (`PB`) | `> 62 PB` (`v3`), `> 248 PB` (`v5`) | `effective_bf16_tb = 62236.6` / `248946.5` | Exact (`<1e-10`) |
-| Cascaded `SHG-OPA` $2$-stage gain | `lhatCascadedShgOpaGain = 16` | `16.000000000000` | Exact (`<1e-12`) |
+| `LHAT-v3..v5` dense / `1b`-bitmap / upper `BF16` (`PB`) | `lhatBitmapTernaryEffectiveCapacityTb` (`20.6`/`41.1`/`82.3 PB`) | `py_lhat_v3_v4_v5_critique_metrics` | Exact (`<1e-10`) |
+| Cascaded `SHG-OPA` + `EOD` readout balance | `lhatCompensatedReadoutGain` (`v4`: `1/4 -> 1`, `v5`: `1/16 -> 1`) | `py_lhat_v3_v4_v5_critique_metrics` | Exact (`<1e-12`) |
+| Archival mux vs. active bus lanes | `lhatArchivalMux` (`12k`/`24k`/`48k`) vs. `48 * 600 = 28,800` | `py_lhat_v3_v4_v5_critique_metrics` | Exact |
 | `SA` bleaching & `RTD` `NDR` ($G < 0$) | `T_SA(2) > T_SA(0)`, `G_eff < 0` | `py_photonic_spiking_soliton_bus_metrics` | Exact (`<1e-10`) |
 | `SpikingBrain` active fraction & `NCM` ratio | `3085/10000`, `1/20` (`20x`) | `py_spiking_brain_ncm_energy_and_qfim_step` | Exact (`<1e-12`) |
-| `QFIM = 4 g^{FS}` Cayley steering step | `1/4` exact scaling | `qfim_step` | Exact (`<1e-12`) |
-| `Fredkin` (`CSWAP`), `Full Adder`, & `allOpticalLifStep` | `fredkinMap_classical_completeness`, `allOpticalLifStep` | `py_lhat_v5_classical_and_all_optical_lif` | Exact (`14/14` `pytest`) |
+| `QFIM = 4 g^{FS}` Cayley steering step | `1/4` exact scaling ($g_{\mathrm{FS}} > 0$) | `qfim_step` | Exact (`<1e-12`) |
+| `Fredkin` conservation, 8-row Adder, `LIF` bounded | `fredkinMap_hamming_weight_conserved`, `solitonFullAdder_correct`, `allOpticalLifStep_bounded` | `py_lhat_v5_classical_and_all_optical_lif` | Exact (`21/21` `pytest`) |
 
 ---
 
@@ -137,30 +149,48 @@ All unmeasured `120`/`240`/`480`-layer cascaded `SHG-OPA` crosstalk, sub-ns `SA`
 
 ### Scholarly References
 
-1. **Pan, Y., et al. (2025).** *SpikingBrain: Spiking Brain-inspired Large Models*. `arXiv:2509.05276`.
-2. **Pazos, S., Zhu, K., Villena, M. A., Alharbi, A., Zheng, W., Shen, Y., Yuan, Y., Ping, Y., & Lanza, M. (2025).** *Synaptic and neural behaviours in a standard silicon transistor*. *Nature*, `DOI: 10.1038/s41586-025-08742-4`.
-3. **Zhu, R.-J., et al. (2026).** *Scalable MatMul-free language modeling on neuromorphic hardware*. *Nature Computational Science*, `DOI: 10.1038/s43588-026-01089-4`.
+1. **Pan, Y., et al. (2025).** *SpikingBrain: Spiking Brain-inspired Large Models*. `arXiv:2509.05276` ({cite}`pan2025spikingbrain`).
+2. **Pazos, S., Zhu, K., Villena, M. A., Alharbi, A., Zheng, W., Shen, Y., Yuan, Y., Ping, Y., & Lanza, M. (2025).** *Synaptic and neural behaviours in a standard silicon transistor*. *Nature*, `DOI: 10.1038/s41586-025-08742-4` ({cite}`pazos2025siliconspiking`).
+3. **Zhu, R.-J., et al. (2026).** *Scalable MatMul-free language modeling on neuromorphic hardware*. *Nature Computational Science*, `DOI: 10.1038/s43588-026-01089-4` ({cite}`zhu2026mlgru`).
 
 ### Glossary of Acronyms
 
 ```{glossary}
+ALU
+   Arithmetic Logic Unit (realized on `LHAT-v5` via `NAND`-derived soliton full adders).
+
 AQM
    Active Queue / Thermal Quench Management (`aqmCbfSafeHeaterPower`).
 
 BF16
    Brain Floating-Point 16-bit format.
 
+CMOS
+   Complementary Metal-Oxide-Semiconductor silicon logic technology.
+
 CNC
    Cellulose Nanocrystal $\chi^{(2)}$ nonlinear optical booster.
+
+CNT
+   Carbon Nanotube (saturable absorber / `VACNT` thermal-quench cladding).
+
+CROW
+   Coupled-Resonator Optical Waveguide slow-light leaky cavity for all-optical `LIF`.
 
 CSR
    Compressed Sparse Row ternary weight storage.
 
+CSWAP
+   Controlled-SWAP reversible 3-bit gate (`Fredkin` gate).
+
 EOD
    Effective Optical Depth in cooperative superabsorption.
 
+GST
+   Germanium-Antimony-Telluride ($\mathrm{Ge}_2\mathrm{Sb}_2\mathrm{Te}_5$) phase-change material.
+
 LHAT
-   Lignin-Vitrimer Holographic Archival Tape (`LHAT-v1`..`LHAT-v4`).
+   Lignin-Vitrimer Holographic Archival Tape (`LHAT-v1`..`LHAT-v5`).
 
 LIF
    Leaky Integrate-and-Fire spiking neuron model.
@@ -168,20 +198,38 @@ LIF
 MLGRU
    MatMul-free Linear Gated Recurrent Unit.
 
+N-LIG
+   Nitrogen-doped Laser-Induced Graphene waveguide/electrode layer.
+
+NAND
+   Universal classical negated-AND Boolean gate.
+
 NCM
    Next-Concept Modeling (`QCI-NCM`).
 
 NDR
    Negative Differential Resistance.
 
+O-E-O
+   Optical-Electrical-Optical conversion (eliminated inside `LHAT-v5` via all-optical `LIF`).
+
 OAM
    Orbital Angular Momentum spatial multiplexing mode.
+
+PCIe
+   Peripheral Component Interconnect Express host interface.
 
 PCM
    Phase-Change Material (`GST` / `Sb2S3`) non-volatile photonic synapse.
 
 QFIM
    Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$).
+
+QFT-RK
+   Quantum Fourier-Transform / Runge-Kutta selective erase-rewrite optical beam.
+
+rGO
+   Reduced Graphene Oxide (`rGO-polyCBD` active metasurface matrix).
 
 RTD
    Resonant Tunneling Diode.
@@ -198,8 +246,17 @@ TTFT
 VACNT
    Vertically Aligned Carbon Nanotube (`182 fs` thermal quench).
 
+VRC
+   Vector-Relation Configuration (Plücker constraint-coupling network).
+
 WDM
    Wavelength-Division Multiplexing (supercontinuum spectral lanes).
+
+XOR
+   Exclusive-OR Boolean gate.
+
+XPM
+   Cross-Phase Modulation optical soliton-soliton collision interaction.
 ```
 
 ### BibTeX & schema.org Metadata
@@ -211,6 +268,25 @@ WDM
   journal = {arXiv preprint arXiv:2509.05276},
   year    = {2025},
   url     = {https://arxiv.org/abs/2509.05276}
+}
+
+@article{pazos2025siliconspiking,
+  title   = {Synaptic and neural behaviours in a standard silicon transistor},
+  author  = {Pazos, Sebastian and Zhu, Kaichen and Villena, Marco A. and Alharbi, A. and Zheng, W. and Shen, Y. and Yuan, Y. and Ping, Y. and Lanza, Mario},
+  journal = {Nature},
+  year    = {2025},
+  doi     = {10.1038/s41586-025-08742-4},
+  url     = {https://www.nature.com/articles/s41586-025-08742-4}
+}
+
+@article{zhu2026mlgru,
+  title   = {Scalable MatMul-free language modeling on neuromorphic hardware},
+  author  = {Zhu, Rui-Jie and Zhang, Yu and Abreu, Steven and Sifferman, Ethan and Sheaves, Tyler and Wang, Yiqiao and Richmond, Dustin and Shrestha, Sumit Bam and Zhou, Peng and Eshraghian, Jason K.},
+  journal = {Nature Computational Science},
+  pages   = {1--11},
+  year    = {2026},
+  doi     = {10.1038/s43588-026-01089-4},
+  url     = {https://www.nature.com/articles/s43588-026-01089-4}
 }
 ```
 
