@@ -1,0 +1,217 @@
+---
+title: "Build/Buy Specification & Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator (ngspice, Rust/PyO3 MNA, QCI-GXC DFT, 3m-Schubert QFIM, LHAT-v5 Soliton Bus, Semi-Dirac Devices, Carbon Qudits, & Multipartite Entanglement)"
+description: "An arXiv-ready MyST Markdown build/buy engineering specification comparing MIT/BSD/Apache-2.0, copyleft, and source-available Rust/C++/Python SPICE and photonic circuit simulators (verified licenses as of 2026-12-22) and defining the Apache-2.0 Hybrid Grassmannian Multi-Physics Circuit Simulator reusing Signals Lean 4, Rust/PyO3, and SymPy/ngspice."
+---
+
+(grassmannian-hybrid-circuit-simulator-build-buy-spec-paper)=
+# Build/Buy Specification & Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator
+
+- **Authors:** Wes Turner
+- **Subjects:**
+  - Hardware Architecture (`cs.AR`); Mathematical Software (`cs.MS`); Emerging Technologies (`cs.ET`); Quantum Physics (`quant-ph`); Optics (`physics.optics`); Mesoscale and Nanoscale Physics (`cond-mat.mes-hall`)
+- **Formal Verification & Prototype Artifacts:**
+  - `Signals` Lean 4 Library (`leanprover/lean4:v4.36.0`, [../src/signals/Signals/GrassmannianCircuitSim.lean](../src/signals/Signals/GrassmannianCircuitSim.lean))
+  - `signals-numerical-adapter` Rust/PyO3 Engine (`Apache-2.0`, [../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs](../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs), reusing `lhat.rs`, `dft_plabic_vrc.rs`, `multipartite_entanglement.rs`, `tequila_simulator.rs`, and `signals_numerical_adapter.RustFastCircuit` backing [../sustainablefactory/tequila_signals_backend.py](../sustainablefactory/tequila_signals_backend.py))
+  - Python Symbolic + Live `ngspice-42` Co-Simulation Bridge ([../sustainablefactory/grassmannian_circuit_sim.py](../sustainablefactory/grassmannian_circuit_sim.py), directly reusing `ComplexPlabicVRC`, `SpinPolarizedGrassmannianGXC`, and `SemiDiracAndSU4WittenUnificationEngine` from [../sustainablefactory/qci_grassmannian_dft.py](../sustainablefactory/qci_grassmannian_dft.py); [../tests/test_grassmannian_circuit_sim_sympy_pyo3.py](../tests/test_grassmannian_circuit_sim_sympy_pyo3.py))
+  - Idempotent `ngspice` Installer ([../scripts/install_ngspice.sh](../scripts/install_ngspice.sh), wired into [../Dockerfile.e2e](../Dockerfile.e2e) and [../.devcontainer/devcontainer.json](../.devcontainer/devcontainer.json))
+- **Companion Papers Simulated:**
+  - [`LHAT-v3`, `LHAT-v4`, & `LHAT-v5` Spiking Photonic Soliton Bus](grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md)
+  - [Semi-Dirac Apps 1–3: Klein Diode/Transistor, Hyperbolic THz Bolometer, & Orthogonal `ZT`](grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.md)
+  - [Semi-Dirac App 4: Etch-Free `MZM`, $\mathbb{Z}_6$ Parafermions, $\mathrm{Gr}_{\mathbb{C}}(2,6)$, & Phase-Lased Helical `N-LIG` OAM Carbon Qudits](grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md)
+  - [$3m$-Channel `SchubertQFIM`, Rank Lifting, & `G-SHP`/`G-SHP-OSID`](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)
+  - [Multi-Photon & Multipartite Entanglement, $\mathrm{ER}=\mathrm{EPR}$, & Non-Destructive Readout](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)
+
+---
+
+## Abstract
+
+Standard electrical SPICE engines (`ngspice`, `LTspice`, `Xyce`) excel at lumped-element `RLC`/MOSFET Modified Nodal Analysis (MNA) for KiCad design reviews, yet they cannot natively represent **manifold-valued state variables** such as complex Grassmannian 2-planes $\mathrm{Gr}_{\mathbb{C}}(k,n)$, unrestricted Kohn–Sham spin-polarized product manifolds $\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, M)$, $3m$-channel `SchubertQFIM` kinetic decompositions ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), nonlinear optical soliton-collision gates (`Fredkin`, `allOpticalLifStep`), carbon-based $d=6/15/100$ qudits, or multipartite entanglement witnesses (`CKW` 3-tangle and Werner conditional entropy).
+
+Here we present a **license-verified build/buy specification** (preferring **MIT / BSD / Apache-2.0**) and deliver an initial working **Apache-2.0 Hybrid Grassmannian Multi-Physics Circuit Simulator** reusing `src/signals` across **Lean 4**, **Rust/PyO3**, and **Python/SymPy**, co-simulated live against **`ngspice-42` (Modified BSD core)**.
+
+---
+
+## 1. Executive Build/Buy Decision
+
+**Recommendation: Hybrid `Adopt + Build` (Permissive `Apache-2.0` / `BSD-3-Clause` Stack).**
+
+1. **Adopt `ngspice` (Modified BSD core, `apt install ngspice`)** as the external batch oracle for standard electrical subcircuits (`kicad-happy`'s `spice` skill, RC/LC/divider/PDN/EMC checks).
+2. **Optionally adopt `gdsfactory/sax` (`Apache-2.0`, JAX/XLA)** for linear frequency-domain photonic S-parameter netlists.
+3. **Do NOT fork** `BetterSPICE` (`AGPL-3.0 + Commons Clause`), `RSpice` (custom commercial-restricted `RSpice License v2.0`), `Xyce` (`GPL-3.0`), `OpenVAF` (`GPL-3.0`), or `photontorch` (`AGPL-3.0`) into our `Apache-2.0` `signals-numerical-adapter` crate.
+4. **Build the core multi-physics MNA + Grassmannian stamp engine directly inside `signals-numerical-adapter` (`Apache-2.0`)**, reusing existing `Signals` Lean 4 proofs, Rust kernels (`lhat.rs`, `dft_plabic_vrc.rs`, `multipartite_entanglement.rs`), and SymPy/45-digit `mpmath` verification.
+
+---
+
+## 2. Verified Simulator Landscape & License Matrix (Checked 2026-12-22)
+
+Every license below was verified directly from its upstream GitHub repository API metadata or `COPYING`/`LICENSE` file on 2026-12-22:
+
+| Project | Lang | Verified License | Permissive (MIT/BSD/Apache-2.0)? | Key Capabilities | Build/Buy Verdict |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **`ngspice`** (`ngspice/ngspice`) | C | **Modified BSD core** (MIT `sparse`, MPL-2.0 `osdi`, PD `xspice`; optional `KLU`/`tclspice`/`numparam` LGPLv2, `icm/table` GPLv2+) | **Yes (core)** | Industry-standard SPICE3f5, `kicad-happy` default, KLU solver (`ngspice-42`) | **ADOPT** (CLI co-sim oracle) |
+| **`gdsfactory/sax`** | Python/JAX | **`Apache-2.0`** | **Yes** | Differentiable S-parameter photonic circuits on XLA | **ADOPT (optional)** (linear photonic S-params) |
+| **`Voidheart88/splice`** | Rust | **`Apache-2.0`** | **Yes** | Compact Rust SPICE simulator (active, pushed 2026-12-19, small/young) | **Reference / Borrow MNA patterns** |
+| **`Harnesser/tiny-spice-rs`** | Rust | **`Unlicense`** (public domain) | **Yes** | Minimal Rust MNA SPICE reference | **Reference only** |
+| **`MoleSir/ycspice`** | Rust | **`MIT`** | **Yes** | Minimal Rust SPICE starter (pushed 2025-09) | **Reference only** |
+| **`Xyce`** (`Xyce/Xyce`) | C++ | `GPL-3.0` | No (copyleft) | Large-scale MPI parallel SPICE | Reject as library dependency |
+| **`OpenVAF`** (`pascalkuthe/OpenVAF`) | Rust | `GPL-3.0` | No (copyleft) | Verilog-A compiler (last pushed 2024-08) | Optional external compiler only |
+| **`arwidcool/BetterSPICE`** | Rust/Tauri/WASM | `AGPL-3.0` + Commons Clause v1.0 | **No** | Live UI, KiCad/LTspice import, MCP server | **Reject** (forbids selling/SaaS/redistribution) |
+| **`JaimeHW/RSpice`** | Rust/WebGPU | Custom `RSpice License v2.0` | **No** | Analog/RF + Verilog-A/AMS (restricted >250 emp or >$10M rev) | **Reject** (not OSI permissive) |
+| **`flaport/photontorch`** | Python/PyTorch | `AGPL-3.0` | No (copyleft) | Time/freq photonic circuits (last pushed 2022-06) | Reject |
+| **`LTspice`** | C++ (bin) | Proprietary freeware | No | Desktop GUI SPICE (Windows/macOS, Wine on Linux) | Optional user desktop tool |
+
+---
+
+## 3. Architecture of the Hybrid Grassmannian Circuit Simulator
+
+```{mermaid}
+flowchart TB
+    KICAD["KiCad / GDSII / .kicad_vol Netlists\n(LHAT-v5, Semi-Dirac Apps 1–4, QCI-NCM)"]
+    NG["ngspice-42 (Modified BSD)\nStandard RLC / PDN / EMC / DC-AC-Tran Oracle"]
+    SAX["gdsfactory/sax (Apache-2.0, Optional)\nLinear Photonic S-Parameter Networks"]
+    RUST["signals-numerical-adapter (Apache-2.0 Rust/PyO3)\ngrassmannian_circuit_sim.rs\n• MNA DC & Backward-Euler Transient Solver\n• Custom Multi-Physics Stamp Registry"]
+
+    subgraph ExistingSignals["Reused Existing src/signals Modules"]
+        LHAT["lhat.rs & Signals.SolitonBus\nLHAT-v1..v5, SA, RTD-NDR, PCM, Dicke N²,\nFredkin, 8-Row Adder, All-Optical LIF"]
+        DFT["dft_plabic_vrc.rs & Signals.DFT\nQCI-GXC Spin-Polarized Kohn-Sham VRC DFT,\nCayley Retraction, McWeeny Purification"]
+        QFIM["SchubertQFIM.lean\nGr_C(2,4) × Gr_C(2,4)^∨ & 3m-Channel\nF_μν = 4 g_FS^μν Kinetic Decomposition"]
+        SD["Signals.Nanolithography\nSemi-Dirac Apps 1–3 (Klein, THz, ZT)\n& App 4 (MZM, Z₆, Gr_C(2,6), OAM d=100)"]
+        MPE["multipartite_entanglement.rs\nCKW 3-Tangle (GHZ vs W), Werner S(A|O),\nDispersive Zero-Absorption Readout"]
+        TEQ["tequila_simulator.rs & RustFastCircuit\nadd_swap (Fredkin), Rydberg Blockade, Kerr,\nCausal do(X), Sparse Plücker GHZ, QFIM QNG"]
+    end
+
+    LEAN["Signals.GrassmannianCircuitSim (Lean 4)\nMachine-Checked Algebraic Invariants"]
+    PY["sustainablefactory/grassmannian_circuit_sim.py\nSymPy + qci_grassmannian_dft.py + ngspice -b"]
+
+    KICAD --> NG
+    KICAD --> SAX
+    KICAD --> RUST
+    RUST --> LHAT
+    RUST --> DFT
+    RUST --> QFIM
+    RUST --> SD
+    RUST --> MPE
+    RUST --> TEQ
+    LEAN -. verifies .-> RUST
+    PY <--> RUST
+    PY <--> NG
+```
+
+---
+
+## 4. Table of Grassmannians & Required Simulator Mechanics
+
+| Manifold / Algebra | Real Dim / Plücker Coords | Simulator State Representation | Physical Mechanics Modeled | Owning `Signals` Module |
+| :--- | :--- | :--- | :--- | :--- |
+| **$\mathrm{Gr}_{\mathbb{R}}(1,2)$** | $1$ / $2$ | Slow-mode projection vector | Strong Mpemba orthogonal projection ($a_{2,\mathrm{hot}} = 0$) | `Signals.QuantumCausalInference` |
+| **$\mathrm{Gr}_{\mathbb{C}}(2,4)$** ($\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})$) | $8$ / $\binom{4}{2}=6$ | Complex 6-vector `Plucker6` | Lightcone causality, `Quantum Switch`, `Plücker–Madelung` soliton, `VRC` $x_X=-1$ | `Signals.SatoGrassmannian.SchubertQFIM`, `Signals.SolitonBus` |
+| **$\mathrm{Gr}_{\mathbb{C}}(2,4)\times\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$** | $16$ / $6+6$ | Primal + Hodge-dual pair | 6-channel Dual-Schubert `QFIM`, `iGPE` potential inversion, `Bresch–Desjardins` NS | `Signals.SatoGrassmannian.SchubertQFIM`, `Signals.NavierStokes` |
+| **$\prod_{j=1}^{m}\mathrm{Gr}_{\mathbb{C}}(2,4)$** | $8m$ / $6m$ | $m$-sector `Plucker6` array | $3m$-channel `SchubertQFIM` ($m=1,2,3,4$ closure err $<10^{-12}$) | `SchubertQFIM.multi_sector_three_m_channel_qfim_decomposition` |
+| **$\mathrm{Gr}_{\mathbb{C}}(2,6)$ (`GrC(2,6)`)** | $16$ / $\binom{6}{2}=15$ | 15-coord Plücker spinor | `RTG` Semi-Dirac Tier-3 qudit ($d=15$, $15^4 = 50{,}625$), `G-MGS` pairing | `Signals.Nanolithography`, `Signals.DFT` |
+| **$\mathrm{Gr}_{\mathbb{C}}(2,10)$** | $32$ / $\binom{10}{2}=45$ | 45-coord Plücker spinor | `RPG` pentalayer graphene `FQAH`/`SC` topological waveguide host | `Signals.Nanolithography`, `Signals.DFT` |
+| **$\mathrm{Gr}_{\mathbb{C}}(3,6)$** | $18$ / $\binom{6}{3}=20$ | Rank-3 minor vector | 3-photon Rydberg blockade saturation (`MPE-02`), 3D tensor splat volume | `Signals.MultipartiteEntanglement`, `Signals.Geometry` |
+| **$\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M)\times\mathrm{Gr}_{\mathbb{C}}(N_\beta, M)$** | $2(N_\alpha(M-N_\alpha)+N_\beta(M-N_\beta))$ | Dual-spin occupied orbitals | `QCI-GXC` unrestricted Kohn–Sham DFT, Cayley retraction, McWeeny purification | `dft_plabic_vrc.rs`, `Signals.DFT` |
+| **$\mathrm{Gr}^+(2, d)$ ($d=6,15,100$)** | $2(d-2)$ | Positive Plücker chart | Phase-lased helical `N-LIG` OAM soliton qudits ($100^{10} > 2^{66}$) | `Signals.Nanolithography`, `Signals.Plabic` |
+| **$\mathrm{Gr}_{\mathrm{res}}(\mathcal{H})$** | $\infty$ (truncated) | Tau-function / mode cutoff | Sato `KP-II` / `KdV` / `AKNS` multi-soliton PDE bus dynamics | `Signals.SatoGrassmannian` |
+
+### 4.1 Coverage of Required Device & Entanglement Papers
+
+1. **Semi-Dirac Apps 1–3** ([paper](grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.md)): Ballistic Klein rectification (`R_Klein(10) = 101`), natural hyperbolic THz window (`tan^2 θ_canal = 1/4`, `C_THz = 9/11` across `400–800 GHz`), and orthogonal-axis `ZT` gain (`3.0×` example).
+2. **Semi-Dirac App 4 & Carbon Qudits** ([paper](grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md)): Etch-free `D_it` coherence gain (`100×`), monolithic `SPP` step height (`3100 nm` at `1550 nm`), `CP` rank-`R` compression (`20,000/3`), and strict 4-tier Hilbert hierarchy (`2^4 = 16 < 6^4 = 1,296 < 15^4 = 50,625 < 100^4 = 10^8`, `100^10 > 2^66`).
+3. **Multipartite Entanglement** ([paper](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)): `CKW` 3-tangle dichotomy (`GHZ = 1.0`, `W = 0.0`), Werner conditional entropy crossing (`p* ≈ 0.747614, F* ≈ 0.810710`), non-destructive dispersive readout (`absorbed = 0 J`), and closed-loop Landauer Second Law (`Q_closed >= k_B T ln 2`).
+4. **`LHAT-v5` & Spiking Soliton Bus** ([paper](grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md)): `SA` bleaching, `RTD-NDR` negative conductance stamp, `PCM` contrast (`1000×`), Dicke `N²` (`10,000×`), `Fredkin` involution + Hamming conservation, 8-row full adder, and bounded all-optical `LIF`.
+
+---
+
+## 5. Phased Implementation Roadmap & Epistemic Boundaries
+
+- **Phase 1 (Complete):** Idempotent `scripts/install_ngspice.sh` (`ngspice-42` with KLU), Lean 4 master contract (`Signals.GrassmannianCircuitSim`), Apache-2.0 Rust MNA + multi-physics stamp audit (`grassmannian_circuit_sim.rs`), SymPy proofs, and live `ngspice -b` co-simulation parity tests.
+- **Phase 2 (Next):** Sparse `faer` / `CSC` LU solver for $>10{,}000$-node netlists, SPICE netlist parser subset (`.op`, `.dc`, `.ac`, `.tran`, `R/C/L/V/I/X`), and adaptive Gear/BDF2 stepping for stiff `RTD-NDR` limit-cycle oscillators.
+- **Phase 3:** `gdsfactory/sax` (`Apache-2.0`) S-parameter export/import for `48 OAM × 600 WDM` linear routing meshes and GPU/WebGPU batched `3m`-Schubert-`QFIM` sweeps.
+- **Epistemic Boundary:** Matching `ngspice` on lumped `RLC`/divider circuits verifies numerical correctness of the MNA solver; physical validation of `480`-layer `LHAT-v5` crosstalk, Semi-Dirac `D_it` suppression, `QCI-GXC` barrier accuracy, and cryogenic `QND` backaction remains quarantined in `Signals.Pending`.
+
+---
+
+## 6. Reproducible Validation Commands
+
+```bash
+# 1. Install ngspice (idempotent; Modified BSD core)
+bash scripts/install_ngspice.sh
+
+# 2. Lean 4 master circuit-simulator verification
+cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
+
+# 3. Rust unit test + PyO3 extension rebuild
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib grassmannian_circuit_sim::tests
+cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module
+
+# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite
+/home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
+
+# 5. Markdown math/table hygiene
+python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-pipes.json
+python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-spacing.json
+git diff --check
+```
+
+---
+
+## 7. Glossary of Acronyms
+
+```{glossary}
+BDF2
+   Second-order Backward Differentiation Formula stiff ODE integrator.
+
+CKW
+   Coffman–Kundu–Wootters multipartite entanglement monogamy inequality.
+
+KLU
+   Sparse direct LU linear solver tailored to circuit MNA matrices.
+
+MNA
+   Modified Nodal Analysis circuit formulation combining node voltages and voltage-source branch currents.
+
+MZM
+   Majorana Zero Mode topological qubit carrier ($d=2$).
+
+OAM
+   Orbital Angular Momentum spatial multiplexing mode / carbon qudit basis ($d=100$).
+
+PDN
+   Power Distribution Network impedance analysis.
+
+QCI-GXC
+   Quantum Causal Inference Grassmannian Exchange-Correlation Kohn–Sham DFT.
+
+QFIM
+   Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$).
+
+QND
+   Quantum Non-Demolition dispersive readout.
+
+RIE
+   Reactive-Ion Etching (avoided via etch-free Semi-Dirac confinement).
+
+SPP
+   Spiral Phase Plate optical phase-ramp coupler ($h_{\mathrm{SPP}} = \ell\lambda / (n - 1)$).
+
+VRC
+   Complex Plabic Vector-Relation Configuration ($(V, K)$ with $V K^\top = 0$).
+```
+
+### Scholarly References & Metadata
+
+1. **Coffman, V., Kundu, J., & Wootters, W. K. (2000).** *Distributed entanglement*. *Phys. Rev. A* 61, 052306.
+2. **del Rio, L., Åberg, J., Renner, R., Dahlsten, O., & Vedral, V. (2011).** *The thermodynamic meaning of negative entropy*. *Nature* 474, 61–63.
+3. **Shao, Y., et al. (2024).** *Semi-Dirac fermions in a topological metal*. *Phys. Rev. X* 14, 041057.
+4. **ngspice Team (2026).** *ngspice — Open Source Spice Simulator* (`Modified BSD` core). `https://ngspice.sourceforge.io`.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Build/Buy Specification & Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator",
+  "author": { "@type": "Person", "name": "Wes Turner" },
+  "dateModified": "2026-12-22"
+}
+```

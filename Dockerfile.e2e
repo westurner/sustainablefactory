@@ -162,6 +162,10 @@ RUN python3 -m venv /opt/pdf-tools && \
 
 ENV PATH="/opt/pdf-tools/bin:${PATH}"
 
+# Install ngspice (Modified BSD core) for KiCad/kicad-happy SPICE simulation checks.
+COPY scripts/install_ngspice.sh /usr/local/bin/install_ngspice.sh
+RUN chmod +x /usr/local/bin/install_ngspice.sh && /usr/local/bin/install_ngspice.sh
+
 # Install Node.js and npm
 RUN curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION | bash - && \
     apt-get install -y nodejs && \

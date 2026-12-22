@@ -19,6 +19,7 @@ public import Signals.EMT
 public import Signals.Fabrication
 public import Signals.FireSuppression
 public import Signals.Geometry
+public import Signals.GrassmannianCircuitSim
 public import Signals.GrassmannianEBR
 public import Signals.HawkingRadiation
 public import Signals.Homodyne

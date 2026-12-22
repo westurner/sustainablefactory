@@ -16,6 +16,7 @@ pub mod dissipative_symplectic;
 pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
+pub mod grassmannian_circuit_sim;
 pub mod layer_groups;
 pub mod lhat;
 pub mod madelung_lagrangian;
@@ -4828,6 +4829,98 @@ fn py_lhat_v3_v4_v5_critique_metrics<'py>(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_mna_solve_divider_dc(v_in: f64, r1: f64, r2: f64) -> PyResult<f64> {
+    use grassmannian_circuit_sim::{MnaElement, mna_solve_dc};
+    let sol = mna_solve_dc(
+        2,
+        &[
+            MnaElement::VoltageSource {
+                n_pos: 1,
+                n_neg: 0,
+                v_volt: v_in,
+            },
+            MnaElement::Resistor {
+                n1: 1,
+                n2: 2,
+                r_ohm: r1,
+            },
+            MnaElement::Resistor {
+                n1: 2,
+                n2: 0,
+                r_ohm: r2,
+            },
+        ],
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    Ok(sol[1])
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mna_rc_transient_be(
+    v_in: f64,
+    r_ohm: f64,
+    c_farad: f64,
+    dt_s: f64,
+    steps: usize,
+    v0: f64,
+) -> PyResult<(Vec<f64>, Vec<f64>)> {
+    grassmannian_circuit_sim::mna_rc_transient_be(v_in, r_ohm, c_farad, dt_s, steps, v0)
+        .map_err(pyo3::exceptions::PyValueError::new_err)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_grassmannian_circuit_sim_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let r = grassmannian_circuit_sim::run_grassmannian_circuit_sim_audit()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("mna_divider_vout_v", r.mna_divider_vout_v)?;
+    d.set_item("mna_rc_final_v", r.mna_rc_final_v)?;
+    d.set_item("lhat_v5_readout_gain_balanced", r.lhat_v5_readout_gain_balanced)?;
+    d.set_item("lhat_v5_bitmap_capacity_tb", r.lhat_v5_bitmap_capacity_tb)?;
+    d.set_item("sa_bleach_delta", r.sa_bleach_delta)?;
+    d.set_item("rtd_ndr_conductance_s", r.rtd_ndr_conductance_s)?;
+    d.set_item("pcm_contrast", r.pcm_contrast)?;
+    d.set_item("dicke_peak_ratio", r.dicke_peak_ratio)?;
+    d.set_item("fredkin_involution_ok", r.fredkin_involution_ok)?;
+    d.set_item("adder_all8_ok", r.adder_all8_ok)?;
+    d.set_item("all_optical_lif_spiked", r.all_optical_lif_spiked)?;
+    d.set_item("qci_gxc_spin_pol_dim", r.qci_gxc_spin_pol_dim)?;
+    d.set_item("qci_gxc_ks_energy_ha", r.qci_gxc_ks_energy_ha)?;
+    d.set_item("cayley_norm_sq", r.cayley_norm_sq)?;
+    d.set_item("mcweeny_mid", r.mcweeny_mid)?;
+    d.set_item("corr_entropy_half", r.corr_entropy_half)?;
+    d.set_item("qfim_3m_closure_err", r.qfim_3m_closure_err)?;
+    d.set_item("qfim_step_ratio", r.qfim_step_ratio)?;
+    d.set_item("semi_dirac_klein_ratio", r.semi_dirac_klein_ratio)?;
+    d.set_item("semi_dirac_canal_tan_sq", r.semi_dirac_canal_tan_sq)?;
+    d.set_item("semi_dirac_thz_contrast", r.semi_dirac_thz_contrast)?;
+    d.set_item("semi_dirac_zt_aniso_gain", r.semi_dirac_zt_aniso_gain)?;
+    d.set_item("semi_dirac_dit_coherence_gain", r.semi_dirac_dit_coherence_gain)?;
+    d.set_item("spp_step_1550_nm", r.spp_step_1550_nm)?;
+    d.set_item("cp_compression_ratio", r.cp_compression_ratio)?;
+    d.set_item("qudit_dim_hierarchy_ok", r.qudit_dim_hierarchy_ok)?;
+    d.set_item("qudit_10x100_gt_2p66", r.qudit_10x100_gt_2p66)?;
+    d.set_item("ckw_ghz_tangle", r.ckw_ghz_tangle)?;
+    d.set_item("ckw_w_tangle", r.ckw_w_tangle)?;
+    d.set_item("werner_p_star", r.werner_p_star)?;
+    d.set_item("werner_f_star", r.werner_f_star)?;
+    d.set_item("werner_s_half", r.werner_s_half)?;
+    d.set_item("dispersive_absorbed_j", r.dispersive_absorbed_j)?;
+    d.set_item("tequila_gr26_plucker_dim", r.tequila_gr26_plucker_dim)?;
+    d.set_item("tequila_gr36_plucker_dim", r.tequila_gr36_plucker_dim)?;
+    d.set_item(
+        "tequila_gr26_compression_ratio",
+        r.tequila_gr26_compression_ratio,
+    )?;
+    d.set_item("tequila_bell_plucker_res", r.tequila_bell_plucker_res)?;
+    d.set_item("tequila_bell_vrc_res", r.tequila_bell_vrc_res)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -5180,6 +5273,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
         py_lhat_v3_v4_v5_critique_metrics,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(py_mna_solve_divider_dc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mna_rc_transient_be, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_circuit_sim_audit, m)?)?;
     Ok(())
 }
 

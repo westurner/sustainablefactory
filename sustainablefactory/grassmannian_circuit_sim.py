@@ -1,0 +1,231 @@
+"""Symbolic (SymPy) verification and ngspice co-simulation bridge for the
+Apache-2.0 Hybrid Grassmannian Multi-Physics Circuit Simulator."""
+
+from __future__ import annotations
+
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import signals_numerical_adapter as sna
+import sympy as sp
+
+from sustainablefactory.qci_grassmannian_dft import (
+    ComplexPlabicVRC,
+    SemiDiracAndSU4WittenUnificationEngine,
+    SpinPolarizedGrassmannianGXC,
+)
+
+
+def run_rust_fast_circuit_hybrid_benchmarks() -> dict[str, object]:
+    """Reuse `signals_numerical_adapter.RustFastCircuit` (backing
+    `sustainablefactory/tequila_signals_backend.py`) for hybrid soliton-collision
+    (`Fredkin`/CSWAP), 3-photon Rydberg blockade (`MPE-02`), nonlinear Kerr,
+    causal `do(X)`, sparse Plücker GHZ, and `QFIM = 4 g_FS` QNG simulation."""
+    # 1. Conservative reversible Fredkin (CSWAP) on |1, 1, 0> -> |1, 0, 1>
+    c_fred = sna.RustFastCircuit(3)
+    c_fred.add_swap(1, 2, [0])
+    fred_sp = c_fred.simulate_sparse_plucker([], 0b110)
+
+    # 2. 3-photon Rydberg blockade saturation (MPE-02): saturated 2*phi2 vs unsaturated 3*phi2
+    phi2 = -0.35
+    c_sat = sna.RustFastCircuit(3)
+    c_sat.add_rydberg_blockade_phase([0, 1, 2], phi2, None, True)
+    sat_amp = c_sat.simulate_sparse_plucker([], 0b111)[0]
+    sat_phase = math.atan2(sat_amp[2], sat_amp[1])
+
+    c_unsat = sna.RustFastCircuit(3)
+    c_unsat.add_rydberg_blockade_phase([0, 1, 2], phi2, None, False)
+    unsat_amp = c_unsat.simulate_sparse_plucker([], 0b111)[0]
+    unsat_phase = math.atan2(unsat_amp[2], unsat_amp[1])
+
+    # 3. Nonlinear Kerr chi^(3) phase modulation on |1>
+    chi3 = 0.4
+    c_kerr = sna.RustFastCircuit(1)
+    c_kerr.add_nonlinear_kerr(0, chi3, None)
+    kerr_amp = c_kerr.simulate_sparse_plucker([], 0b1)[0]
+    kerr_norm_sq = kerr_amp[1] ** 2 + kerr_amp[2] ** 2
+
+    # 4. Quantum causal do(X=1) intervention on qubit 0 (from superposition |+0> -> |10>)
+    c_do = sna.RustFastCircuit(2)
+    c_do.add_basic("H", [0], [])
+    c_do.add_causal_do(0, 1)
+    do_sp = c_do.simulate_sparse_plucker([], 0b00)
+
+    # 5. Sparse Plücker 3-qubit GHZ state (|000> + |111>) / sqrt(2)
+    c_ghz = sna.RustFastCircuit(3)
+    c_ghz.add_basic("H", [0], [])
+    c_ghz.add_basic("X", [1], [0])
+    c_ghz.add_basic("X", [2], [1])
+    ghz_sp = c_ghz.simulate_sparse_plucker([], 0b000)
+
+    # 6. Compiled Fubini-Study / QFIM = 4 g_FS Quantum Natural Gradient
+    c_qng = sna.RustFastCircuit(1)
+    c_qng.add_rotation("Y", [0], [], 0.0, 0)
+    ham_set = sna.RustFastHamiltonianSet(1, [[(1.0, 0.0, [(0, "Z")])]])
+    qng = c_qng.natural_gradient_compiled([0.6], ham_set, 0, 1e-6)
+    f_val = float(qng["qfim_diag"][0])
+    g_fs = float(qng["fubini_study_diag"][0])
+
+    return {
+        "fredkin_110_basis_idx": int(fred_sp[0][0]),
+        "rydberg_sat_phase_rad": sat_phase,
+        "rydberg_unsat_phase_rad": unsat_phase,
+        "kerr_norm_sq": kerr_norm_sq,
+        "causal_do_basis_idx": int(do_sp[0][0]),
+        "ghz_sparse_support": len(ghz_sp),
+        "ghz_basis_indices": sorted(int(item[0]) for item in ghz_sp),
+        "qng_qfim_over_g_fs": f_val / g_fs if g_fs > 0 else 0.0,
+        "qng_energy": float(qng["energy"]),
+    }
+
+
+def evaluate_reused_qci_grassmannian_blocks() -> dict[str, object]:
+    """Reuse existing QCI-GXC, Plabic VRC, and Semi-Dirac Apps 1-4 engines from
+    `sustainablefactory.qci_grassmannian_dft` without duplicating formulas."""
+    vrc = ComplexPlabicVRC.gr24_homogeneous_vrc(1.0 + 0.2j, 0.7 - 0.1j, 1.0)
+    vrc_valid = vrc.is_valid()
+    vrc_plucker_res = abs(vrc.plucker_quadratic_residual())
+
+    gxc = SpinPolarizedGrassmannianGXC(n_alpha=2, n_beta=1, n_basis=4)
+    c_a, c_b = gxc.get_symbolic_spin_matrices()
+    spin_pol_real_dim = 2 * (
+        gxc.n_alpha * (gxc.n_basis - gxc.n_alpha)
+        + gxc.n_beta * (gxc.n_basis - gxc.n_beta)
+    )
+
+    sd = SemiDiracAndSU4WittenUnificationEngine
+    zt_iso = sd.semi_dirac_thermoelectric_zt(1.0, 1.0, 300.0, 1.0, 4.0)
+    zt_aniso = sd.semi_dirac_thermoelectric_zt(1.0, 2.0, 300.0, 1.0, 2.0)
+
+    d2_4 = sd.oam_carbon_qudit_hilbert_dim(2, 4)
+    d6_4 = sd.oam_carbon_qudit_hilbert_dim(6, 4)
+    d15_4 = sd.oam_carbon_qudit_hilbert_dim(15, 4)
+    d100_4 = sd.oam_carbon_qudit_hilbert_dim(100, 4)
+    d100_10 = sd.oam_carbon_qudit_hilbert_dim(100, 10)
+
+    return {
+        "vrc_valid": vrc_valid,
+        "vrc_plucker_residual": vrc_plucker_res,
+        "gxc_c_alpha_shape": c_a.shape,
+        "gxc_c_beta_shape": c_b.shape,
+        "qci_gxc_spin_pol_dim": spin_pol_real_dim,
+        "semi_dirac_klein_ratio": sd.semi_dirac_klein_rectification_ratio(10.0),
+        "semi_dirac_wkb_tx_10": sd.semi_dirac_wkb_barrier_transmission_x(10.0),
+        "semi_dirac_canal_tan_sq": sd.semi_dirac_hyperbolic_canalization_tan_sq(
+            0.75, -3.0
+        ),
+        "semi_dirac_thz_contrast": sd.semi_dirac_bolometer_polarization_contrast(
+            10.0, 1.0
+        ),
+        "semi_dirac_zt_aniso_gain": zt_aniso / zt_iso,
+        "semi_dirac_dit_coherence_gain": sd.semi_dirac_etch_free_coherence_gain(
+            1e12, 1e10
+        ),
+        "spp_step_1550_nm": sd.spiral_phase_plate_step_height(1.0, 1550.0, 1.5),
+        "cp_compression_ratio": sd.cp_rank_3d_voxel_compression_ratio(1000, 50),
+        "qudit_dim_hierarchy_ok": d2_4 < d6_4 < d15_4 < d100_4,
+        "qudit_10x100_gt_2p66": d100_10 > (2**66),
+    }
+
+
+def sympy_mna_divider_vout():
+    v_in, r1, r2 = sp.symbols("v_in r1 r2", positive=True)
+    g1, g2 = 1 / r1, 1 / r2
+    v1, v2, i_vs = sp.symbols("v1 v2 i_vs")
+    sol = sp.solve(
+        [
+            g1 * (v1 - v2) + i_vs,
+            g1 * (v2 - v1) + g2 * v2,
+            v1 - v_in,
+        ],
+        [v1, v2, i_vs],
+    )
+    return sp.simplify(sol[v2])
+
+
+def sympy_mna_rc_backward_euler():
+    v_n, v_in, r, c, dt = sp.symbols("v_n v_in r c dt", positive=True)
+    g_c = c / dt
+    v2 = sp.Symbol("v2")
+    sol = sp.solve([(v2 - v_in) / r + g_c * (v2 - v_n)], [v2])
+    return sp.simplify(sol[v2])
+
+
+def run_ngspice_divider_dc(v_in: float, r1: float, r2: float, workdir: Path) -> float:
+    """Run ngspice batch DC operating point on a resistive divider and return V(out)."""
+    if shutil.which("ngspice") is None:
+        raise RuntimeError("ngspice is not installed on PATH")
+    workdir.mkdir(parents=True, exist_ok=True)
+    cir = workdir / "divider.cir"
+    cir.write_text(
+        f"""* Hybrid Grassmannian Circuit Sim - ngspice DC Divider Check
+V1 in 0 DC {v_in}
+R1 in out {r1}
+R2 out 0 {r2}
+.op
+.control
+run
+print v(out)
+quit
+.endc
+.end
+""",
+        encoding="utf-8",
+    )
+    proc = subprocess.run(
+        ["ngspice", "-b", str(cir)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    match = re.search(r"v\(out\)\s*=\s*([+-]?[0-9.eE+-]+)", proc.stdout)
+    if not match:
+        raise RuntimeError(f"Could not parse ngspice v(out) from:\n{proc.stdout}")
+    return float(match.group(1))
+
+
+def run_ngspice_rc_transient(
+    v_in: float,
+    r_ohm: float,
+    c_farad: float,
+    dt_s: float,
+    t_stop_s: float,
+    workdir: Path,
+) -> float:
+    """Run ngspice batch transient on a series RC step and return final V(out)."""
+    if shutil.which("ngspice") is None:
+        raise RuntimeError("ngspice is not installed on PATH")
+    workdir.mkdir(parents=True, exist_ok=True)
+    cir = workdir / "rc_tran.cir"
+    cir.write_text(
+        f"""* Hybrid Grassmannian Circuit Sim - ngspice RC Transient Check
+V1 in 0 PULSE(0 {v_in} 0 1n 1n {t_stop_s * 2} {t_stop_s * 4})
+R1 in out {r_ohm}
+C1 out 0 {c_farad} IC=0
+.tran {dt_s} {t_stop_s} UIC
+.control
+run
+print v(out)[length(v(out))-1]
+quit
+.endc
+.end
+""",
+        encoding="utf-8",
+    )
+    proc = subprocess.run(
+        ["ngspice", "-b", str(cir)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    match = re.search(
+        r"v\(out\)\[[^\]]+\]\s*=\s*([+-]?[0-9.eE+-]+)", proc.stdout
+    )
+    if not match:
+        raise RuntimeError(f"Could not parse ngspice transient v(out) from:\n{proc.stdout}")
+    return float(match.group(1))
