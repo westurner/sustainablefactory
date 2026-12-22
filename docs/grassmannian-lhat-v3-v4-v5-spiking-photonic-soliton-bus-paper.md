@@ -1,10 +1,10 @@
 ---
-title: "LHAT-v3 & LHAT-v4: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting (SpikingBrain, Standard-Transistor LIF, SA/NDR/PCM, Supercontinuum WDM, & Superradiance)"
-description: "An arXiv-ready MyST Markdown formal verification and systems monograph extending Lignin-Vitrimer Holographic Archival Tape from LHAT-v1/v2 to LHAT-v3 (120 Bragg layers, 2,880 TB raw / 1,920 TB usable) and LHAT-v4 (240 layers, 5,760 TB raw / 3,840 TB usable) with a Spiking Photonic Soliton Bus uniting SpikingBrain (arXiv:2509.05276), standard-transistor LIF neurons (Nature 2025, s41586-025-08742-4), Saturable Absorption (SA), RTD Negative Differential Resistance (NDR), Phase-Change Materials (PCM), Metasurfaces, Optical Rogue Waves, Supercontinuum WDM, and Dicke Superradiance in Lean 4, Rust/PyO3, and SymPy/mpmath."
+title: "LHAT-v3, LHAT-v4, & LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing"
+description: "An arXiv-ready MyST Markdown formal verification and systems monograph extending Lignin-Vitrimer Holographic Archival Tape from LHAT-v1/v2 to LHAT-v3 (120 Bragg layers, 2,880 TB raw / 1,920 TB usable), LHAT-v4 (240 layers, 5,760 TB raw / 3,840 TB usable), and LHAT-v5 (480 layers, 11,520 TB raw / 7,680 TB usable) with a Spiking Photonic Soliton Bus uniting SpikingBrain (arXiv:2509.05276), standard-transistor LIF neurons (Nature 2025, s41586-025-08742-4), all-optical LIF, Fredkin/Toffoli classical reversible soliton computing, Saturable Absorption (SA), RTD Negative Differential Resistance (NDR), Phase-Change Materials (PCM), Metasurfaces, Optical Rogue Waves, Supercontinuum WDM, and Dicke Superradiance in Lean 4, Rust/PyO3, and SymPy/mpmath."
 ---
 
-(grassmannian-lhat-v3-v4-spiking-photonic-soliton-bus-paper)=
-# `LHAT-v3` & `LHAT-v4`: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting
+(grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper)=
+# `LHAT-v3`, `LHAT-v4`, & `LHAT-v5`: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing
 
 - **Authors:** Wes Turner
 - **Subjects:**
@@ -124,8 +124,8 @@ cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/work
 pytest -v tests/test_lhat_v3_v4_spiking_sympy_pyo3.py
 
 # 4. Markdown math/table hygiene
-python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-lhat-v3-v4-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-pipes.json
-python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-lhat-v3-v4-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-spacing.json
+python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-v5-pipes.json
+python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md --report .tmp/lhat-v3-v4-v5-spacing.json
 git diff --check
 ```
 
@@ -218,7 +218,7 @@ WDM
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "LHAT-v3 & LHAT-v4: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting",
+  "headline": "LHAT-v3, LHAT-v4, & LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing",
   "author": { "@type": "Person", "name": "Wes Turner" },
   "dateModified": "2026-12-22",
   "citation": [
