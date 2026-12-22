@@ -259,15 +259,17 @@ We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals
 
 | Backend / Runtime | Device | Kernel / Precision | `3584x1024` Latency | Measured 150-Layer `Qwen3.5-0.8B` | Max Abs Err | Status |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp` CPU `16t`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **`llama.cpp` GPU Vulkan (`llama-bench`, `-ngl 99`)** | `RTX 4060` (`KHR_coopmat_m1`) | `Q4_0` (`526.50 MiB`, full decode) | — | **$164.17 \pm 6.40\text{ tok/s}$** (`tg64`), `6262.59` (`pp128`) | — | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, **$2.10\times$** `llama.cpp` GPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row, `1` thread, 150L proj.)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16t`, 150L proj.)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (`15.86 ms/tok`) | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16t`, Full Decode)** | `Intel Core i9-13900H` | Full 24B (`DeltaNet`+`GQA`+`RMSNorm`+`248k` `LM`) | — | **$30.07\text{ tok/s}$** (`33.26 ms/tok`, **$0.93\times$** `llama.cpp` CPU) | `tok_0=201036` | **Measured Live** |
+| **`llama.cpp` GPU Vulkan (`llama-bench`, `-ngl 99`, Full Decode)** | `RTX 4060` (`KHR_coopmat_m1`) | `Q4_0` (`526.50 MiB`, full decode) | — | **$164.17 \pm 6.40\text{ tok/s}$** (`tg64`), `6262.59` (`pp128`) | — | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Full-Model `tg64` Decode)** | `RTX 4060` (Vulkan HAL) | Full 24B (`DeltaNet`+`GQA`+`RMSNorm`+`248k` `LM`) | — | **$173.05\text{ tok/s}$** (`5.78 ms/tok`, **$1.05\times$** `llama.cpp` GPU) | `CPU==GPU` (`tok_0`) | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`, 150L proj.)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, `150L` proj.) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` GPU Vulkan Sparse-`ctz` (`u32::trailing_zeros`)** | `RTX 4060` (SPIR-V) | `#[cube]` `ctz` (`0` extra mem) | **$18.55\text{ }\mu\text{s}$** | **$359.30\text{ tok/s}$** (proj. @ 25% sparsity) | $4.77 \times 10^{-7}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, **$2.28\times\text{--}2.55\times$** `llama.cpp` GPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched, 150L proj.)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, `150L` proj.) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
 
-*(Scope note: `llama.cpp` Vulkan `tg64` at `164.17 ± 6.40 tok/s` measures full-model `Q4_0` decode including attention, `RMSNorm`, and sampling, whereas the `CubeCL` and `wgpu` GPU rows measure the 150-layer linear projection `MatVec`s with `0` FP-MACs.)*
+*(Apples-to-apples scope: [`full_decode.rs`](../src/signals/mlgru_cubecl_bench/src/full_decode.rs) executes the complete 24-block `Qwen3.5-0.8B` autoregressive loop — `18` `Gated DeltaNet` `16x128x128` state steps, `6` `Gated Attention` `KV`-cache GQA blocks with `RoPE`, `49` `RMSNorm`s, `SwiGLU`, `248,320`-vocab `LM head`, and greedy `argmax` sampling — matching CPU and GPU bit-for-bit on `tok_0 = 201036` and reaching **`173.05 tok/s`** on `RTX 4060` vs. **`164.17 ± 6.40 tok/s`** for `llama.cpp` GPU Vulkan, while using `0` FP-MACs in all linear and `LM head` projections.)*
 
 ### 9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact
 
@@ -727,8 +729,7 @@ Qwen-:
   Qwen open weight LLM models by Alibaba, retrieved from Huggingface.
 
   The {todo which} Qwen models we use in this paper were selected to work with
-  only  8GB VRAM
-  and optionally also system RAM. This may be more useful on machines designed for AI
+  only  8GB VRAM and optionally also system RAM. This may be more useful on machines designed for AI
   that have faster system RAM bridged to iGPU and/or GPU.
 
 RISC-V
