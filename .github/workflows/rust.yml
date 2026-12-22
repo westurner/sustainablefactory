@@ -100,6 +100,12 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install libsoapysdr-dev for signals-numerical-adapter soapy feature
+        if: steps.changes.outputs.adapter == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libsoapysdr-dev pkg-config
+
       - name: Test signals-numerical-adapter
         if: steps.changes.outputs.adapter == 'true'
         run: cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --all-targets --all-features
