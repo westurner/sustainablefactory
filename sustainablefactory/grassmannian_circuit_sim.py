@@ -207,6 +207,36 @@ def sympy_laser_holo_nanolith_identities() -> dict[str, sp.Expr]:
     }
 
 
+def sympy_qtt_ndm_jeffrey_identities() -> dict[str, sp.Expr]:
+    """Exact SymPy identities for Stage C (QTT, NDM, skyrmion/MZM, Jeffrey)."""
+    g_m, z, phi_lo = sp.symbols("g_m z phi_lo", real=True)
+    m_v, c_core, c_bnd, chi = sp.symbols("m_v c_core c_bnd chi", real=True)
+    q1, q2, c1, c2 = sp.symbols("q1 q2 c1 c2", real=True)
+    return {
+        "plucker_lindblad_4_2": sp.Rational(2**8, sp.binomial(4, 2)),
+        "meridian_z_drift": (g_m * (1 - z**2) * sp.sin(phi_lo)).subs(
+            {g_m: sp.Rational(1, 5), z: sp.Rational(1, 2), phi_lo: sp.pi / 2}
+        ),
+        "equator_phi_kick": (g_m * sp.cos(phi_lo)).subs(
+            {g_m: sp.Rational(1, 5), phi_lo: 0}
+        ),
+        "skyrmion_charge": sp.simplify(
+            (m_v / 2 * (c_bnd - c_core)).subs({m_v: 1, c_core: -1, c_bnd: 1})
+        ),
+        "mzm_parity_contrast": sp.simplify((2 * chi).subs({chi: sp.Rational(1, 4)})),
+        "jeffrey_posterior": sp.simplify(
+            (q1 * c1 + q2 * c2).subs(
+                {
+                    q1: sp.Rational(3, 10),
+                    q2: sp.Rational(7, 10),
+                    c1: sp.Rational(4, 5),
+                    c2: sp.Rational(1, 5),
+                }
+            )
+        ),
+    }
+
+
 def run_ngspice_divider_dc(v_in: float, r1: float, r2: float, workdir: Path) -> float:
     """Run ngspice batch DC operating point on a resistive divider and return V(out)."""
     if shutil.which("ngspice") is None:

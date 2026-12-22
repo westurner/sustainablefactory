@@ -5037,6 +5037,55 @@ fn py_laser_holo_nanolith_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyD
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_qtt_ndm_jeffrey_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let q = grassmannian_circuit_sim::run_qtt_ndm_jeffrey_audit();
+    let d = PyDict::new(py);
+    d.set_item("plucker_lindblad_comp_4_2", q.plucker_lindblad_comp_4_2)?;
+    d.set_item("homodyne_meridian_z_drift", q.homodyne_meridian_z_drift)?;
+    d.set_item("homodyne_equator_phi_kick", q.homodyne_equator_phi_kick)?;
+    d.set_item("bell_concurrence_sq", q.bell_concurrence_sq)?;
+    d.set_item("evanescent_v_osm", q.evanescent_v_osm)?;
+    d.set_item("time_slit_fringe_thz", q.time_slit_fringe_thz)?;
+    d.set_item("blockade_3ph_phase_rad", q.blockade_3ph_phase_rad)?;
+    d.set_item("kerr_3ph_phase_rad", q.kerr_3ph_phase_rad)?;
+    d.set_item("kahler_bohm_cushion", q.kahler_bohm_cushion)?;
+    d.set_item("skyrmion_charge", q.skyrmion_charge)?;
+    d.set_item("kitaev_topo_in_band", q.kitaev_topo_in_band)?;
+    d.set_item("kitaev_topo_out_band", q.kitaev_topo_out_band)?;
+    d.set_item("mzm_parity_contrast", q.mzm_parity_contrast)?;
+    d.set_item("jeffrey_posterior", q.jeffrey_posterior)?;
+    d.set_item("quantum_jeffrey_posterior", q.quantum_jeffrey_posterior)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mna_solve_spiking_rtd_sa_node<'py>(
+    py: Python<'py>,
+    v_supply: f64,
+    r_series: f64,
+    g_pos: f64,
+    g_ndr: f64,
+    g_load: f64,
+    alpha_ns: f64,
+    q0: f64,
+    i_pulse: f64,
+    i_sat: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (v_node2, g_rtd_eff, t_sa) = grassmannian_circuit_sim::mna_solve_spiking_rtd_sa_node(
+        v_supply, r_series, g_pos, g_ndr, g_load, alpha_ns, q0, i_pulse, i_sat,
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("v_node2", v_node2)?;
+    d.set_item("g_rtd_eff", g_rtd_eff)?;
+    d.set_item("t_sa", t_sa)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -5395,6 +5444,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_optical_amplification_devices_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_plan_cnc_repeaters_and_bands, m)?)?;
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
     Ok(())
 }
 

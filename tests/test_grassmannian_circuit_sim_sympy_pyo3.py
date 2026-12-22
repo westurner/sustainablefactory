@@ -20,6 +20,7 @@ from sustainablefactory.grassmannian_circuit_sim import (
     sympy_mna_divider_vout,
     sympy_mna_rc_backward_euler,
     sympy_optical_amplification_identities,
+    sympy_qtt_ndm_jeffrey_identities,
 )
 
 
@@ -235,3 +236,34 @@ def test_laser_holo_nanolith_devices_audit_pyo3():
     assert a["vortex_via_oam_out"] == 3
     assert abs(a["aqm_kelvin_v_sq"] - 100.0) < 1e-12
     assert abs(a["aqm_cbf_safe_power"] - 2.0) < 1e-12
+
+
+def test_qtt_ndm_jeffrey_audit_pyo3():
+    ids = sympy_qtt_ndm_jeffrey_identities()
+    q = sna.py_qtt_ndm_jeffrey_audit()
+    assert abs(q["plucker_lindblad_comp_4_2"] - float(ids["plucker_lindblad_4_2"])) < 1e-12
+    assert abs(q["homodyne_meridian_z_drift"] - float(ids["meridian_z_drift"])) < 1e-12
+    assert abs(q["homodyne_equator_phi_kick"] - float(ids["equator_phi_kick"])) < 1e-12
+    assert abs(q["bell_concurrence_sq"] - 1.0) < 1e-12
+    assert q["evanescent_v_osm"] > 0.0
+    assert abs(q["time_slit_fringe_thz"] - 31.0) < 1e-12
+    assert q["kerr_3ph_phase_rad"] < q["blockade_3ph_phase_rad"]
+    assert q["kahler_bohm_cushion"] > 0.0
+    assert abs(q["skyrmion_charge"] - float(ids["skyrmion_charge"])) < 1e-12
+    assert q["kitaev_topo_in_band"] is True
+    assert q["kitaev_topo_out_band"] is False
+    assert abs(q["mzm_parity_contrast"] - float(ids["mzm_parity_contrast"])) < 1e-12
+    assert abs(q["jeffrey_posterior"] - float(ids["jeffrey_posterior"])) < 1e-12
+    assert q["quantum_jeffrey_posterior"] > q["jeffrey_posterior"]
+
+
+def test_mna_coupled_rtd_ndr_sa_stamp_pyo3():
+    passive = sna.py_mna_solve_spiking_rtd_sa_node(
+        1.0, 1.0, 0.3, 0.1, 1.0, 0.05, 0.2, 0.0, 1.0
+    )
+    ndr = sna.py_mna_solve_spiking_rtd_sa_node(
+        1.0, 1.0, 0.1, 0.3, 1.0, 0.05, 0.2, 2.0, 1.0
+    )
+    assert passive["g_rtd_eff"] > 0.0 and ndr["g_rtd_eff"] < 0.0
+    assert ndr["t_sa"] > passive["t_sa"]
+    assert ndr["v_node2"] > passive["v_node2"]

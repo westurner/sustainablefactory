@@ -21,6 +21,7 @@ description: "An arXiv-ready MyST Markdown build/buy engineering specification c
   - [$3m$-Channel `SchubertQFIM`, Rank Lifting, & `G-SHP`/`G-SHP-OSID`](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)
   - [Multi-Photon & Multipartite Entanglement, $\mathrm{ER}=\mathrm{EPR}$, & Non-Destructive Readout](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)
   - [Optical-Amplification Device Suite (8 Papers)](grassmannian-polariton-spp-mechanics-paper.md): [`rGO-polyCBD` / `RTG` / `RPG` / `LCS` Time Crystals](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md), [`VortexVia` / `StarVortexVia` / `SHG-OPA` / `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md), [`rGO-Vitrimer` Metamaterials / E-Paper / Nanodiamond Displays](grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.md), [Multi-Band `1550 nm` / `CNC` Repeaters / `c-BAs` Homodyne](grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.md), [Superradiance / Superabsorption / `GSA` / Zel'dovich](grassmannian-superradiance-zeldovich-cw-lasers-paper.md), [`SHG-OPA` / Iodine Battery / `LHAT-v2` / `Super-HPBH`](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md), and [`LHAT-v1` `720 TB` Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md)
+  - [Quantum Trajectories, Bohmian Weak & Nonlinear Optics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md), [`QCI-GXC` DFT Sec. 4.3 (`NDM` / Skyrmions / `MZMs`)](grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md), & [Quantum Causal Splat Nanoimaging & Jeffrey Kinematics](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md)
 
 ---
 
@@ -80,6 +81,7 @@ flowchart TB
         MPE["multipartite_entanglement.rs\nCKW 3-Tangle (GHZ vs W), Werner S(A|O),\nDispersive Zero-Absorption Readout"]
         TEQ["tequila_simulator.rs & RustFastCircuit\nadd_swap (Fredkin), Rydberg Blockade, Kerr,\nCausal do(X), Sparse Plücker GHZ, QFIM QNG"]
         OPT["carbon_qc_tc.rs, polariton_spp.rs,\nsuperradiance.rs, & cannon_mask_cad.rs\n8 Optical-Amplification Device Papers"]
+        QTT["quantum_trajectories.rs & quantum_causal_inference.rs\nQTT, Homodyne LO Lock, NDM/MZM/Skyrmions,\n& Quantum Jeffrey–Lüders Sensor Updates"]
     end
 
     LEAN["Signals.GrassmannianCircuitSim (Lean 4)\nMachine-Checked Algebraic Invariants"]
@@ -95,6 +97,7 @@ flowchart TB
     RUST --> MPE
     RUST --> TEQ
     RUST --> OPT
+    RUST --> QTT
     LEAN -. verifies .-> RUST
     PY <--> RUST
     PY <--> NG
@@ -186,6 +189,20 @@ All five holographic and nanolithography laser production papers are verified vi
 | **4** | [Holographic `405/532 nm` Carbon Nanolithography, `CVA6`/`Ibex` RISC-V, & Radical Recombination](grassmannian-riscv-holographic-nanolithography-kicad-paper.md) | `405/532 nm` STED (`w_STED = 2025/112 ≈ 18.08 nm < 20 nm`), `532 nm` `LCS` Bragg period (`167.30 nm`), volumetric DRC (`3 → 0` multi-flash `sp³` hazards), radical recombination (`-395` at 1 cycle vs. `+541 kJ/mol` at 10 cycles) | `cannon_mask_cad.rs` (`verify_volumetric_metric_interference_drc`), `Signals.Nanolithography`, `Signals.FireSuppression` |
 | **5** | [`VortexVia` / `StarVortexVia`, `SHG-OPA`, & Kelvin+`CBF` `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md) | Helical `VortexVia` OAM step (`ℓ+1`) & arc factor (`>1`), `AQM` 4-wire Kelvin `V² = u_P R` & `CBF` clamp (`< T_g = 85°C`), `SHG-OPA` `21 mW` doubly-resonant write/readout pump | `Signals.SolitonBus`, `polariton_spp.rs` |
 
+### 4.6 Quantum Trajectories, Nondestructive Measurement (`Signals.NonDestructive`), Homodyne Readout, & Quantum Jeffrey–Lüders Sensors
+
+Integrated via `quantum_trajectories_ndm_homodyne_jeffrey_master` (`Signals.GrassmannianCircuitSim`) and `run_qtt_ndm_jeffrey_audit()` (`py_qtt_ndm_jeffrey_audit`), reusing existing Lean and Rust modules with zero duplication:
+
+| # | Companion Paper / Section | Mechanics Integrated into Hybrid Circuit Simulator | Reused Rust / Lean Module |
+| :---: | :--- | :--- | :--- |
+| **1** | [Quantum Trajectories, Bohmian Weak & Nonlinear Optics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md) | Plücker–Lindblad compression (`256/6 = 42.67×`), homodyne meridian/equator LO lock, Bell concurrence (`1.0`), Sharoglazova–Klaers evanescent osmotic speed vs. `v_S = 0`, Tirole `31 THz` time-slit fringe, Drori `3`-photon blockade (`-2π` vs. `-3π`), Kähler Bohm cushion | `quantum_trajectories.rs`, `Signals.QuantumTrajectories` |
+| **2** | [`QCI-GXC` DFT Sec. 4.3: Polaritons, Plasmons, Skyrmions, `MZMs`, & `NDM`](grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md) | Skyrmion Pontryagin charge (`Q = 1`), Kitaev `p`-wave `MZM` topological band (`|μ| < 2|t|`), dispersive parity contrast (`2χ = 0.5`) with zero absorbed probe/signal energy (`Signals.NonDestructive`) | `dft_plabic_vrc.rs`, `Signals.DFT`, `Signals.NonDestructive` |
+| **3** | [Quantum Causal Splat Nanoimaging, Surgical Sensors, & Jeffrey Kinematics](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md) | Soft partition shift `jeffrey_kinematic_update` (`0.38`) and coherent `Lüders–Plücker` update `quantum_jeffrey_plucker_kinematic_update` (`> 0.38`) for noisy homodyne/OCT/dispersive sensor telemetry | `quantum_causal_inference.rs`, `Signals.QuantumCausalInference` |
+
+### 4.7 Coupled Multi-Physics MNA Stamp (`RTD-NDR` + `SA` → `mna_solve_dc`)
+
+To close the gap between standalone `Signals` evaluators and the nodal MNA solver, `mna_solve_spiking_rtd_sa_node()` (`py_mna_solve_spiking_rtd_sa_node`) stamps `lhat::rtd_ndr_effective_conductance(g_pos, g_ndr)` directly in parallel with a saturable-absorber-modulated load `g_load * lhat::photonic_sa_transmission(...)` inside `mna_solve_dc`. Under above-saturation optical excitation (`i_pulse = 2 i_sat`) and negative differential resistance (`g_pos < g_ndr`), net load conductance shifts negative relative to the passive branch while remaining nodally solvable (`g_series + g_total_load > 0`), raising `v_node2` strictly above the passive divider operating point.
+
 ---
 
 ## 5. Phased Implementation Roadmap & Epistemic Boundaries
@@ -206,11 +223,11 @@ bash scripts/install_ngspice.sh
 # 2. Lean 4 master circuit-simulator verification
 cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
 
-# 3. Rust unit test + PyO3 extension rebuild
+# 3. Rust unit tests (6 tests) + PyO3 extension rebuild
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib grassmannian_circuit_sim::tests
 cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module
 
-# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite
+# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (16 tests)
 /home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
 
 # 5. Markdown math/table hygiene
@@ -230,14 +247,44 @@ BDF2
 CKW
    Coffman–Kundu–Wootters multipartite entanglement monogamy inequality.
 
+CBF
+   Control Barrier Function thermal safety clamp ($T < T_g = 85^\circ\text{C}$).
+
+CWDM4
+   Coarse Wavelength-Division Multiplexing 4-lane O-band (`1271/1291/1311/1331 nm`) datacenter standard.
+
+DCI
+   Data Center Interconnect long-reach coherent optical link (`1550 nm` / `1590 nm`).
+
+ENZ
+   Epsilon-Near-Zero optical dispersion regime ($\operatorname{Re}\varepsilon \approx 0$).
+
+GTE
+   Gires–Tournois Etalon phase-multiplying resonant cavity mirror.
+
+HPC
+   High-Performance Computing optical bus interconnect (`1030 nm`, `1310 nm`).
+
 KLU
    Sparse direct LU linear solver tailored to circuit MNA matrices.
+
+LCS
+   Laser Compression Shock (`532 nm`) uniaxial strain-locking process.
+
+LHAT
+   Lignin-Vitrimer Holographic Archival Tape (`LHAT-v1`..`LHAT-v5`).
+
+LIF
+   Leaky Integrate-and-Fire spiking neuron model.
 
 MNA
    Modified Nodal Analysis circuit formulation combining node voltages and voltage-source branch currents.
 
 MZM
    Majorana Zero Mode topological qubit carrier ($d=2$).
+
+NDM
+   Non-Destructive Measurement (`Signals.NonDestructive`, zero absorbed probe/signal energy).
 
 OAM
    Orbital Angular Momentum spatial multiplexing mode / carbon qudit basis ($d=100$).
@@ -251,14 +298,35 @@ QCI-GXC
 QFIM
    Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$).
 
+QFT-RK
+   Photo-assisted transesterification selective erase beam (`635 nm`).
+
+QGT
+   Quantum Geometric Tensor (reset at periodic `CNC` checkpoints).
+
 QND
    Quantum Non-Demolition dispersive readout.
+
+QTT
+   Quantum Trajectory Theory (`MCWF` / Lindblad unravelings).
 
 RIE
    Reactive-Ion Etching (avoided via etch-free Semi-Dirac confinement).
 
+SHG-OPA
+   Second-Harmonic Resonant Optical Parametric Amplification.
+
 SPP
-   Spiral Phase Plate optical phase-ramp coupler ($h_{\mathrm{SPP}} = \ell\lambda / (n - 1)$).
+   Context-dependent: **Surface Plasmon Polariton** (bound electromagnetic surface wave on a conductor/dielectric interface) in Section 4.2/4.3, or **Spiral Phase Plate** ($h_{\mathrm{SPP}} = \ell\lambda / (n - 1)$) in Semi-Dirac App 4 / Section 4.1.
+
+SR
+   Short-Reach multimode datacenter optical standard (`850 nm` VCSEL).
+
+STED
+   Stimulated Emission Depletion sub-diffraction lithography (`405/532 nm`, `18.08 nm`).
+
+VACNT
+   Vertically Aligned Carbon Nanotube thermal-quench cladding (`100 ps` canonical reset).
 
 VRC
    Complex Plabic Vector-Relation Configuration ($(V, K)$ with $V K^\top = 0$).

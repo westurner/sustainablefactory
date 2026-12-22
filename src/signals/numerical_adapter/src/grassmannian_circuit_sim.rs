@@ -18,11 +18,21 @@ use crate::cannon_mask_cad::{
     rgo_pauli_blocked_absorption, rgo_speckle_contrast_sq, rgo_thermal_diffusion_reset_time_ns,
     verify_volumetric_metric_interference_drc,
 };
-use crate::carbon_qc_tc::evaluate_carbon_qc_tc_audit;
+use crate::carbon_qc_tc::{evaluate_carbon_qc_tc_audit, fresnel_butt_joint_reflectance};
 use crate::dft_plabic_vrc::{
     C64, cayley_retraction_eigenvalue_norm_sq, grassmannian_kohn_sham_energy_2x2,
-    mcweeny_purification_poly, spin_polarized_grassmannian_real_dim,
-    two_orbital_linear_correlation_entropy,
+    kitaev_chemical_potential_is_topological, mcweeny_purification_poly,
+    mzm_dispersive_parity_contrast, skyrmion_pontryagin_charge,
+    spin_polarized_grassmannian_real_dim, two_orbital_linear_correlation_entropy,
+};
+use crate::quantum_causal_inference::{
+    jeffrey_kinematic_update, quantum_jeffrey_plucker_kinematic_update,
+};
+use crate::quantum_trajectories::{
+    evanescent_osmotic_speed, homodyne_equator_phase_kick_phi, homodyne_meridian_drift_z,
+    kahler_regularized_bohm_cushion, pairwise_kerr_multi_photon_phase,
+    plucker_lindblad_compression_ratio, remote_trajectory_concurrence_sq,
+    saturated_blockade_multi_photon_phase, time_double_slit_fringe_period,
 };
 use crate::lhat::{
     all_optical_lif_step, dicke_superradiant_spike_power, fredkin_map,
@@ -483,9 +493,7 @@ pub fn run_optical_amplification_devices_audit() -> Result<OpticalAmplificationD
     let w_up = hop.upper_polariton_freq();
     let w_lp = hop.lower_polariton_freq();
     let chi_spp = spp.permittivity_contrast();
-    let n1 = 1.55_f64;
-    let n2 = 3.20_f64;
-    let fresnel = ((n1 - n2) / (n1 + n2)).powi(2);
+    let fresnel = fresnel_butt_joint_reflectance(1.55, 3.20);
     let purcell = (3.0 / (4.0 * std::f64::consts::PI * std::f64::consts::PI)) * (100.0 / 0.10);
     let vacnt_ps = cqt.vacnt_kapitza_reset_ps;
     let qft_rk_dt = 635.0 / (1000.0 * 0.01 * 2.0);
@@ -682,6 +690,94 @@ pub fn run_laser_holo_nanolith_audit() -> LaserHoloNanolithAudit {
     }
 }
 
+/// Audit covering continuous quantum trajectories, Bohmian weak/nonlinear optics,
+/// nondestructive measurement (`Signals.NonDestructive`, skyrmions/MZMs), and
+/// classical/quantum Jeffrey–Lüders homodyne sensor updates.
+#[derive(Debug, Clone)]
+pub struct QttNdmJeffreyAudit {
+    pub plucker_lindblad_comp_4_2: f64,
+    pub homodyne_meridian_z_drift: f64,
+    pub homodyne_equator_phi_kick: f64,
+    pub bell_concurrence_sq: f64,
+    pub evanescent_v_osm: f64,
+    pub time_slit_fringe_thz: f64,
+    pub blockade_3ph_phase_rad: f64,
+    pub kerr_3ph_phase_rad: f64,
+    pub kahler_bohm_cushion: f64,
+    pub skyrmion_charge: f64,
+    pub kitaev_topo_in_band: bool,
+    pub kitaev_topo_out_band: bool,
+    pub mzm_parity_contrast: f64,
+    pub jeffrey_posterior: f64,
+    pub quantum_jeffrey_posterior: f64,
+}
+
+/// Run the QTT + NDM + Skyrmion/MZM + Jeffrey–Lüders audit reusing existing crate modules.
+pub fn run_qtt_ndm_jeffrey_audit() -> QttNdmJeffreyAudit {
+    let pi = std::f64::consts::PI;
+    QttNdmJeffreyAudit {
+        plucker_lindblad_comp_4_2: plucker_lindblad_compression_ratio(4, 2),
+        homodyne_meridian_z_drift: homodyne_meridian_drift_z(0.2, 0.5, 0.5 * pi),
+        homodyne_equator_phi_kick: homodyne_equator_phase_kick_phi(0.2, 0.0),
+        bell_concurrence_sq: remote_trajectory_concurrence_sq(0.25),
+        evanescent_v_osm: evanescent_osmotic_speed(1.0, 1.0, 2.0),
+        time_slit_fringe_thz: time_double_slit_fringe_period(1.0 / 31.0),
+        blockade_3ph_phase_rad: saturated_blockade_multi_photon_phase(3.0, -pi),
+        kerr_3ph_phase_rad: pairwise_kerr_multi_photon_phase(3.0, -pi),
+        kahler_bohm_cushion: kahler_regularized_bohm_cushion(1.0, 2.0, 1.0),
+        skyrmion_charge: skyrmion_pontryagin_charge(1.0, -1.0, 1.0),
+        kitaev_topo_in_band: kitaev_chemical_potential_is_topological(1.0, 1.0),
+        kitaev_topo_out_band: kitaev_chemical_potential_is_topological(3.0, 1.0),
+        mzm_parity_contrast: mzm_dispersive_parity_contrast(0.25),
+        jeffrey_posterior: jeffrey_kinematic_update(0.3, 0.7, 0.8, 0.2),
+        quantum_jeffrey_posterior: quantum_jeffrey_plucker_kinematic_update(
+            0.3, 0.7, 0.8, 0.2, 0.5, 1.0, 0.0, 0.6, 0.0,
+        ),
+    }
+}
+
+/// Coupled multi-physics MNA DC solve connecting `crate::lhat` stamps directly into `mna_solve_dc`:
+/// node 1 = `v_supply`, series resistor `r_series` to node 2, parallel linearized `RTD-NDR`
+/// negative conductance `g_eff = g_pos - g_ndr` + `SA`-modulated photodiode load `g_sa = g_load * T_SA`.
+/// Returns `(v_node2, g_rtd_eff, t_sa)`.
+#[allow(clippy::too_many_arguments)]
+pub fn mna_solve_spiking_rtd_sa_node(
+    v_supply: f64,
+    r_series: f64,
+    g_pos: f64,
+    g_ndr: f64,
+    g_load: f64,
+    alpha_ns: f64,
+    q0: f64,
+    i_pulse: f64,
+    i_sat: f64,
+) -> Result<(f64, f64, f64), String> {
+    let g_rtd = rtd_ndr_effective_conductance(g_pos, g_ndr);
+    let t_sa = photonic_sa_transmission(alpha_ns, q0, i_pulse, i_sat);
+    let g_total_load = g_rtd + g_load * t_sa;
+    let sol = mna_solve_dc(
+        2,
+        &[
+            MnaElement::VoltageSource {
+                n_pos: 1,
+                n_neg: 0,
+                v_volt: v_supply,
+            },
+            MnaElement::Resistor {
+                n1: 1,
+                n2: 2,
+                r_ohm: r_series,
+            },
+            MnaElement::Conductance {
+                n1: 2,
+                n2: 0,
+                g_s: g_total_load,
+            },
+        ],
+    )?;
+    Ok((sol[1], g_rtd, t_sa))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -821,5 +917,36 @@ mod tests {
         assert_eq!(a.vortex_via_oam_out, 3);
         assert!((a.aqm_kelvin_v_sq - 100.0).abs() < 1e-12);
         assert!((a.aqm_cbf_safe_power - 2.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn qtt_ndm_jeffrey_audit_passes() {
+        let q = run_qtt_ndm_jeffrey_audit();
+        assert!((q.plucker_lindblad_comp_4_2 - 128.0 / 3.0).abs() < 1e-12);
+        assert!((q.homodyne_meridian_z_drift - 0.15).abs() < 1e-12);
+        assert!((q.homodyne_equator_phi_kick - 0.2).abs() < 1e-12);
+        assert!((q.bell_concurrence_sq - 1.0).abs() < 1e-12);
+        assert!(q.evanescent_v_osm > 0.0);
+        assert!((q.time_slit_fringe_thz - 31.0).abs() < 1e-12);
+        assert!(q.kerr_3ph_phase_rad < q.blockade_3ph_phase_rad);
+        assert!(q.kahler_bohm_cushion.is_finite() && q.kahler_bohm_cushion > 0.0);
+        assert!((q.skyrmion_charge - 1.0).abs() < 1e-12);
+        assert!(q.kitaev_topo_in_band && !q.kitaev_topo_out_band);
+        assert!((q.mzm_parity_contrast - 0.5).abs() < 1e-12);
+        assert!((q.jeffrey_posterior - 0.38).abs() < 1e-12);
+        assert!(q.quantum_jeffrey_posterior > q.jeffrey_posterior);
+    }
+
+    #[test]
+    fn mna_coupled_rtd_ndr_sa_stamp_passes() {
+        let (v_passive, g_rtd, t_sa) =
+            mna_solve_spiking_rtd_sa_node(1.0, 1.0, 0.3, 0.1, 1.0, 0.05, 0.2, 0.0, 1.0)
+                .expect("passive solve");
+        let (v_ndr, g_rtd_neg, t_sa_bleach) =
+            mna_solve_spiking_rtd_sa_node(1.0, 1.0, 0.1, 0.3, 1.0, 0.05, 0.2, 2.0, 1.0)
+                .expect("NDR solve");
+        assert!(g_rtd > 0.0 && g_rtd_neg < 0.0);
+        assert!(t_sa_bleach > t_sa);
+        assert!(v_ndr > v_passive);
     }
 }

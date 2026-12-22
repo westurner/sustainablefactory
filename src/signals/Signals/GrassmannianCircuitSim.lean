@@ -7,6 +7,7 @@ public import Signals.DFT
 public import Signals.FireSuppression
 public import Signals.MultipartiteEntanglement
 public import Signals.Nanolithography
+public import Signals.QuantumTrajectories
 public import Signals.SatoGrassmannian.SchubertQFIM
 public import Signals.SolitonBus
 
@@ -14,7 +15,8 @@ public import Signals.SolitonBus
 
 namespace Signals.GrassmannianCircuitSim
 
-open Signals Signals.DDF Signals.SolitonBus Signals.MultipartiteEntanglement
+open Signals Signals.DDF Signals.DFT Signals.SolitonBus Signals.MultipartiteEntanglement
+open Signals.NonDestructive Signals.QuantumCausalInference Signals.QuantumTrajectories
 open Signals.SatoGrassmannian.SchubertQFIM
 
 /-! # Hybrid Grassmannian Multi-Physics Circuit Simulator Contract
@@ -201,9 +203,10 @@ Datacenter/HPC Optical Wavelength Hierarchy, & Exact Parametric `CNC` Repeater S
     net link loss at $d_{\mathrm{CNC}} = G_{\mathrm{CNC}} / \alpha$ for any $G_{\mathrm{CNC}}, \alpha > 0$. -/)]
 theorem stage_a_polariton_vs_qg_and_datacenter_hpc_bands_master
     (total_len_m g_cnc_db alpha_db_per_m : ℝ)
-    (hg : 0 < g_cnc_db) (_halpha : 0 < alpha_db_per_m) :
+    (hg : 0 < g_cnc_db) (halpha : 0 < alpha_db_per_m) :
     qgPlanckSuppressionRatioSq (8 / 10) (122 * 10 ^ 26) < 1 / 10 ^ 55 ∧
     (1 / 10 ^ 55 : ℝ) < 222 / 10 ^ 18 ∧
+    0 < cncMaxRepeaterSpacingM g_cnc_db alpha_db_per_m ∧
     cncPeriodicBoosterNetLinkGainDb
       total_len_m (cncMaxRepeaterSpacingM g_cnc_db alpha_db_per_m) alpha_db_per_m g_cnc_db = 0 ∧
     cncMaxRepeaterSpacingM (5 / 100) (5 / 1000) = 10 ∧
@@ -211,7 +214,7 @@ theorem stage_a_polariton_vs_qg_and_datacenter_hpc_bands_master
     cncMaxRepeaterSpacingM 12 (5 / 10) = 24 ∧
     (850 < 980 ∧ 980 < 1030 ∧ 1030 < 1271 ∧ 1271 < 1291 ∧
       1291 < 1310 ∧ 1310 < 1311 ∧ 1311 < 1331 ∧ 1331 < 1550 ∧ 1550 < 1590) := by
-  refine ⟨?_, by norm_num, ?_, ?_, ?_, ?_, by decide⟩
+  refine ⟨?_, by norm_num, div_pos hg halpha, ?_, ?_, ?_, ?_, by decide⟩
   · unfold qgPlanckSuppressionRatioSq; norm_num
   · unfold cncPeriodicBoosterNetLinkGainDb cncMaxRepeaterSpacingM
     field_simp [ne_of_gt hg]
@@ -269,5 +272,39 @@ theorem laser_holo_nanolithography_devices_master (w_x alpha_s v_s : ℝ) :
     by decide,
     by unfold aqmKelvinLinearizedVoltageSq; norm_num,
     by unfold aqmCbfSafeHeaterPower; norm_num⟩
+
+/-- **Stage C Master Theorem: Continuous Quantum Trajectories, Nondestructive Measurement
+(`Signals.NonDestructive`), Topological Quasiparticles (`DFT` Sec. 4.3), & Jeffrey Kinematics**. -/
+@[blueprint "thm:signals-circuitsim-qtt-ndm-jeffrey-master"
+  (title := "Master verification theorem for quantum trajectories, NDM, skyrmions/MZMs, and Jeffrey kinematics")
+  (statement := /-- Proves Plücker–Lindblad compression ($256/6 = 128/3$), Bell concurrence ($1$),
+    evanescent osmotic speed strictly exceeding zero Bohmian speed, 3-photon blockade saturation,
+    skyrmion charge ($1$), Kitaev \texttt{MZM} dispersive parity contrast ($2\chi$), and exact
+    Jeffrey kinematic probability update. -/)]
+theorem quantum_trajectories_ndm_homodyne_jeffrey_master
+    {state : Type*} (readout : DispersiveReadout state) (chi : ℝ) :
+    pluckerLindbladCompressionRatio 4 2 = 128 / 3 ∧
+    remoteTrajectoryConcurrenceSq (1 / 4) = 1 ∧
+    standardBohmEvanescentVelocity = 0 ∧
+    evanescentOsmoticSpeed 1 1 2 = 2 ∧
+    saturatedBlockadeMultiPhotonPhase 3 (-Real.pi) = -2 * Real.pi ∧
+    pairwiseKerrMultiPhotonPhase 3 (-Real.pi) = -3 * Real.pi ∧
+    skyrmionPontryaginCharge 1 (-1) 1 = 1 ∧
+    mzmDispersiveParityContrast chi = 2 * chi ∧
+    (readout.signalAfter = readout.signalBefore ∧
+      readout.absorbedSignalEnergy.joules = 0 ∧
+      readout.absorbedProbeEnergy.joules = 0) ∧
+    jeffreyKinematicUpdate (3 / 10) (7 / 10) (4 / 5) (1 / 5) = 19 / 50 := by
+  refine ⟨
+    by unfold pluckerLindbladCompressionRatio; norm_num [Nat.choose],
+    by unfold remoteTrajectoryConcurrenceSq; norm_num,
+    rfl,
+    by unfold evanescentOsmoticSpeed; norm_num,
+    by unfold saturatedBlockadeMultiPhotonPhase; ring,
+    by unfold pairwiseKerrMultiPhotonPhase; ring,
+    by unfold skyrmionPontryaginCharge; norm_num,
+    by unfold mzmDispersiveParityContrast mzmDispersiveParityPhaseShift; ring,
+    ⟨readout.signalPreserved, readout.absorbedSignalEnergy_zero, readout.absorbedProbeEnergy_zero⟩,
+    by unfold jeffreyKinematicUpdate; norm_num⟩
 
 end Signals.GrassmannianCircuitSim
