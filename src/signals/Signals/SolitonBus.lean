@@ -2860,4 +2860,150 @@ theorem plasma_fluffed_bio_foundry_deep_gap_closure_identities :
     by unfold sodisAscorbateHumicFootprintRatio; norm_num,
     by unfold sodisAscorbateHumicFootprintRatio; norm_num⟩
 
+/-! ## LHAT-v3, LHAT-v4, & Spiking Photonic Soliton Bus for Neuromorphic Computing -/
+
+/-- **Volumetric Capacity of `LHAT` Generations (`v1` $\to$ `v2` $\to$ `v3` $\to$ `v4`) in Terabytes**:
+$C_{\mathrm{LHAT}}(C_{\mathrm{base}}, M_{\mathrm{depth}}, M_0) = C_{\mathrm{base}} \cdot \frac{M_{\mathrm{depth}}}{M_0}$.
+For `LHAT-v1` ($30$ layers: $720\text{ TB}$ raw / $480\text{ TB}$ usable), `LHAT-v2` ($60$ layers:
+$1{,}440\text{ TB}$ raw / $960\text{ TB}$ usable), `LHAT-v3` ($120$ layers: $2{,}880\text{ TB}$ raw /
+$1{,}920\text{ TB}$ usable), and `LHAT-v4` ($240$ layers: $5{,}760\text{ TB}$ raw / $3{,}840\text{ TB}$ usable). -/
+@[blueprint "def:signals-soliton-lhat-generation-capacity-tb"
+  (title := "LHAT generation volumetric capacity scaling in TB")
+  (statement := /-- Define $\operatorname{lhatGenerationCapacityTb}(C_{\mathrm{base}}, M_{\mathrm{depth}}, M_0) = C_{\mathrm{base}} \cdot (M_{\mathrm{depth}} / M_0)$. -/)]
+noncomputable def lhatGenerationCapacityTb (c_base m_depth m_0 : ℝ) : ℝ :=
+  c_base * (m_depth / m_0)
+
+/-- **Effective `BF16`-Equivalent Model Capacity on `LHAT` with `Base-3` (`1.60`-bit) & Spiking/Ternary Sparsity**:
+$C_{\mathrm{eff}}(C_{\mathrm{usable}}, \rho_{\mathrm{comp}}, s_{\mathrm{sparse}}) = \frac{C_{\mathrm{usable}} \cdot \rho_{\mathrm{comp}}}{1 - s_{\mathrm{sparse}}}$. -/
+@[blueprint "def:signals-soliton-lhat-effective-bf16-capacity-tb"
+  (title := "Effective BF16-equivalent model capacity under Base-3 compression and sparsity")
+  (statement := /-- Define $\operatorname{lhatEffectiveBf16CapacityTb}(C_{\mathrm{usable}}, \rho_{\mathrm{comp}}, s_{\mathrm{sparse}}) = (C_{\mathrm{usable}} \cdot \rho_{\mathrm{comp}}) / (1 - s_{\mathrm{sparse}})$. -/)]
+noncomputable def lhatEffectiveBf16CapacityTb (c_usable rho_comp s_sparse : ℝ) : ℝ :=
+  (c_usable * rho_comp) / (1 - s_sparse)
+
+/-- **Two-Stage Cascaded Phase-Sensitive `SHG-OPA` Power Gain**:
+$G_{\mathrm{casc}}(r_1, r_2) = e^{2 r_1} \cdot e^{2 r_2} = e^{2(r_1 + r_2)}$.
+At $r_1 = r_2 = \frac{1}{2}\ln 4$, $G_{\mathrm{casc}} = 4 \times 4 = 16$, exactly compensating the
+$1/16$ Bragg diffraction penalty $\eta_{\mathrm{diff}}(M_\#, 4 M_0)$ of `120`-layer `LHAT-v3`. -/
+@[blueprint "def:signals-soliton-lhat-cascaded-shg-opa-gain"
+  (title := "Two-stage cascaded SHG-OPA power gain")
+  (statement := /-- Define $\operatorname{lhatCascadedShgOpaGain}(r_1, r_2) = \exp(2 r_1 + 2 r_2)$. -/)]
+noncomputable def lhatCascadedShgOpaGain (r1 r2 : ℝ) : ℝ :=
+  Real.exp (2 * r1 + 2 * r2)
+
+/-- **Photonic Saturable Absorber (`SA`) Nonlinear Transmission**:
+$T_{\mathrm{SA}}(\alpha_{\mathrm{ns}}, q_0, I, I_{\mathrm{sat}}) = 1 - \alpha_{\mathrm{ns}} - \frac{q_0}{1 + I / I_{\mathrm{sat}}}$.
+Strictly increasing with pulse intensity $I > 0$, producing excitable optical spike firing when $I > I_{\mathrm{sat}}$. -/
+@[blueprint "def:signals-soliton-photonic-sa-transmission"
+  (title := "Photonic saturable absorber nonlinear transmission")
+  (statement := /-- Define $\operatorname{photonicSaTransmission}(\alpha_{\mathrm{ns}}, q_0, I, I_{\mathrm{sat}}) = 1 - \alpha_{\mathrm{ns}} - q_0 / (1 + I / I_{\mathrm{sat}})$. -/)]
+noncomputable def photonicSaTransmission (alpha_ns q0 i_pulse i_sat : ℝ) : ℝ :=
+  1 - alpha_ns - q0 / (1 + i_pulse / i_sat)
+
+/-- **Resonant Tunneling Diode (`RTD`) / Negative Differential Resistance (`NDR`) Effective Conductance**:
+$G_{\mathrm{eff}}(g_{\mathrm{pos}}, g_{\mathrm{NDR}}) = g_{\mathrm{pos}} - g_{\mathrm{NDR}}$.
+When $g_{\mathrm{pos}} < g_{\mathrm{NDR}}$, $G_{\mathrm{eff}} < 0$ drives excitable limit-cycle / all-or-nothing spiking. -/
+@[blueprint "def:signals-soliton-rtd-ndr-conductance"
+  (title := "RTD Negative Differential Resistance effective conductance")
+  (statement := /-- Define $\operatorname{rtdNdrEffectiveConductance}(g_{\mathrm{pos}}, g_{\mathrm{NDR}}) = g_{\mathrm{pos}} - g_{\mathrm{NDR}}$. -/)]
+noncomputable def rtdNdrEffectiveConductance (g_pos g_ndr : ℝ) : ℝ :=
+  g_pos - g_ndr
+
+/-- **Phase-Change Material (`PCM`, e.g., `GST`/`Sb2S3`) Non-Volatile Synaptic Contrast Ratio**:
+$C_{\mathrm{PCM}}(R_{\mathrm{amorph}}, R_{\mathrm{cryst}}) = \frac{R_{\mathrm{amorph}}}{R_{\mathrm{cryst}}}$. -/
+@[blueprint "def:signals-soliton-pcm-synaptic-contrast"
+  (title := "Phase-change material non-volatile synaptic contrast ratio")
+  (statement := /-- Define $\operatorname{pcmSynapticContrastRatio}(R_{\mathrm{amorph}}, R_{\mathrm{cryst}}) = R_{\mathrm{amorph}} / R_{\mathrm{cryst}}$. -/)]
+noncomputable def pcmSynapticContrastRatio (r_amorph r_cryst : ℝ) : ℝ :=
+  r_amorph / r_cryst
+
+/-- **`SpikingBrain` (`arXiv:2509.05276`) Active Firing Fraction**:
+$f_{\mathrm{active}}(s_{\mathrm{spike}}) = 1 - s_{\mathrm{spike}}$ (`1 - 0.6915 = 0.3085`, $3.24\times$ spike reduction). -/
+@[blueprint "def:signals-soliton-spiking-brain-active-fraction"
+  (title := "SpikingBrain active firing fraction 1 - s_spike")
+  (statement := /-- Define $\operatorname{spikingBrainActiveFraction}(s_{\mathrm{spike}}) = 1 - s_{\mathrm{spike}}$. -/)]
+noncomputable def spikingBrainActiveFraction (s_spike : ℝ) : ℝ :=
+  1 - s_spike
+
+/-- **`QCI-NCM-MLGRU` Compound Neuromorphic Sequence Energy Ratio**:
+$R_{\mathrm{seq}}(K, L, m_{\mathrm{chips}}) = \frac{K}{L} \cdot m_{\mathrm{chips}}$,
+compounding `MLGRU`'s Loihi 2 per-step energy reduction with `NCM`'s $K \ll L$ coarse-to-fine step reduction
+and `Base-3` / `CSR` multi-chip SRAM consolidation. -/
+@[blueprint "def:signals-soliton-qci-ncm-neuromorphic-energy-ratio"
+  (title := "QCI-NCM-MLGRU compound neuromorphic sequence energy ratio")
+  (statement := /-- Define $\operatorname{qciNcmNeuromorphicSeqEnergyRatio}(K, L, m_{\mathrm{chips}}) = (K / L) \cdot m_{\mathrm{chips}}$. -/)]
+noncomputable def qciNcmNeuromorphicSeqEnergyRatio (k_levels l_tokens m_chips_ratio : ℝ) : ℝ :=
+  (k_levels / l_tokens) * m_chips_ratio
+
+/-- **Dicke Superradiant Optical Spike Peak Power**:
+$P_{\mathrm{SR}}(N_{\mathrm{emit}}, P_1) = N_{\mathrm{emit}}^2 P_1$. -/
+@[blueprint "def:signals-soliton-dicke-superradiant-spike-power"
+  (title := "Dicke superradiant optical spike peak power N^2 * P_1")
+  (statement := /-- Define $\operatorname{dickeSuperradiantSpikePower}(N_{\mathrm{emit}}, P_1) = N_{\mathrm{emit}}^2 P_1$. -/)]
+noncomputable def dickeSuperradiantSpikePower (n_emit p_single : ℝ) : ℝ :=
+  n_emit ^ 2 * p_single
+
+/-- **`QFIM`-Weighted Cayley / Natural-Gradient Steering Step (`QFIM = 4 * g_FS`)**:
+$\Delta\theta_{\mathrm{QFIM}}(\eta, \nabla\mathcal{L}, g_{\mathrm{FS}}) = \frac{\eta\,\nabla\mathcal{L}}{4\,g_{\mathrm{FS}}}$. -/
+@[blueprint "def:signals-soliton-qfim-natural-gradient-step"
+  (title := "QFIM-weighted Cayley natural-gradient steering step")
+  (statement := /-- Define $\operatorname{qfimWeightedSteeringStep}(\eta, \nabla\mathcal{L}, g_{\mathrm{FS}}) = (\eta\,\nabla\mathcal{L}) / (4\,g_{\mathrm{FS}})$. -/)]
+noncomputable def qfimWeightedSteeringStep (eta grad g_fs : ℝ) : ℝ :=
+  (eta * grad) / (4 * g_fs)
+
+/-- **Master Theorem for `LHAT-v3`, `LHAT-v4`, & the Spiking Photonic Soliton Bus**:
+Simultaneously establishes:
+1. `LHAT-v1` ($480\text{ TB}$) $\to$ `LHAT-v2` ($960\text{ TB}$) $\to$ `LHAT-v3` ($1{,}920\text{ TB}$ usable / $2{,}880\text{ TB}$ raw) $\to$ `LHAT-v4` ($3{,}840\text{ TB}$ usable / $5{,}760\text{ TB}$ raw),
+2. Effective `BF16`-equivalent capacity under `1.60`-bit Base-3 ($10\times$) and `SpikingBrain` $69.15\%$ sparsity: `1920 * 10 / 0.3085 > 62,000 TB` (`62.2 PB`),
+3. Cascaded $2$-stage `SHG-OPA` gain $G_{\mathrm{casc}}(\frac{1}{2}\ln 4, \frac{1}{2}\ln 4) = 16$,
+4. Photonic `SA` transmission strictly increases under above-saturation pulse intensity ($T_{\mathrm{SA}}(0.05, 0.2, 2, 1) > T_{\mathrm{SA}}(0.05, 0.2, 0, 1)$),
+5. `RTD` `NDR` negative conductance ($g_{\mathrm{pos}} < g_{\mathrm{NDR}} \implies G_{\mathrm{eff}} < 0$),
+6. `SpikingBrain` $69.15\%$ sparsity $\implies$ $30.85\%$ active firing,
+7. Compound `QCI-NCM-MLGRU` neuromorphic energy ratio ($K = 8, L = 128, m = 4/5 \implies 1/20 = 20\times$ additional sequence savings),
+8. Dicke superradiant $N^2$ spike amplification ($N = 100 \implies 10{,}000\times$), and
+9. `QFIM = 4 * g_FS` steering step exact $1/4$ scaling. -/
+@[blueprint "thm:signals-soliton-lhat-v3-v4-spiking-photonic-bus"
+  (title := "Master theorem for LHAT-v3, LHAT-v4, and the Spiking Photonic Soliton Bus")
+  (statement := /-- Simultaneously proves the \texttt{LHAT-v1..v4} volumetric capacity ladder ($480 \to 960 \to 1920 \to 3840\text{ TB}$ usable),
+    effective \texttt{BF16}-equivalent capacity ($> 62{,}000\text{ TB}$), cascaded \texttt{SHG-OPA} $16\times$ gain,
+    photonic \texttt{SA} nonlinear bleaching, \texttt{RTD} negative differential resistance, \texttt{SpikingBrain} $30.85\%$ active fraction,
+    compound \texttt{QCI-NCM-MLGRU} $20\times$ sequence energy reduction, Dicke $N^2$ spike power, and \texttt{QFIM} $1/4$ natural-gradient scaling. -/)]
+theorem lhat_v3_v4_spiking_photonic_soliton_bus_identities
+    (eta grad g_fs : ℝ) :
+    lhatGenerationCapacityTb 480 30 30 = 480 ∧
+    lhatGenerationCapacityTb 480 60 30 = 960 ∧
+    lhatGenerationCapacityTb 480 120 30 = 1920 ∧
+    lhatGenerationCapacityTb 480 240 30 = 3840 ∧
+    (62000 : ℝ) < lhatEffectiveBf16CapacityTb 1920 10 (6915 / 10000) ∧
+    lhatCascadedShgOpaGain (Real.log 4 / 2) (Real.log 4 / 2) = 16 ∧
+    photonicSaTransmission (5 / 100) (2 / 10) 0 1 <
+      photonicSaTransmission (5 / 100) (2 / 10) 2 1 ∧
+    rtdNdrEffectiveConductance (1 / 10) (3 / 10) < 0 ∧
+    pcmSynapticContrastRatio 100000 100 = 1000 ∧
+    spikingBrainActiveFraction (6915 / 10000) = 3085 / 10000 ∧
+    qciNcmNeuromorphicSeqEnergyRatio 8 128 (4 / 5) = 1 / 20 ∧
+    dickeSuperradiantSpikePower 100 1 = 10000 ∧
+    qfimWeightedSteeringStep eta grad (4 * g_fs) =
+      (1 / 4) * qfimWeightedSteeringStep eta grad g_fs := by
+  refine ⟨
+    by unfold lhatGenerationCapacityTb; norm_num,
+    by unfold lhatGenerationCapacityTb; norm_num,
+    by unfold lhatGenerationCapacityTb; norm_num,
+    by unfold lhatGenerationCapacityTb; norm_num,
+    by unfold lhatEffectiveBf16CapacityTb; norm_num,
+    ?_,
+    by unfold photonicSaTransmission; norm_num,
+    by unfold rtdNdrEffectiveConductance; norm_num,
+    by unfold pcmSynapticContrastRatio; norm_num,
+    by unfold spikingBrainActiveFraction; norm_num,
+    by unfold qciNcmNeuromorphicSeqEnergyRatio; norm_num,
+    by unfold dickeSuperradiantSpikePower; norm_num,
+    by unfold qfimWeightedSteeringStep; ring⟩
+  unfold lhatCascadedShgOpaGain
+  have hlog : 2 * (Real.log 4 / 2) + 2 * (Real.log 4 / 2) = Real.log (16 : ℝ) := by
+    have h16 : (16 : ℝ) = 4 * 4 := by norm_num
+    rw [h16, Real.log_mul (by norm_num) (by norm_num)]
+    ring
+  rw [hlog, Real.exp_log (by norm_num)]
+
 end Signals.SolitonBus

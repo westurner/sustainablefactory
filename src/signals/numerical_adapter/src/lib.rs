@@ -17,6 +17,7 @@ pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod layer_groups;
+pub mod lhat_v3_v4;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod mlgru_arch;
@@ -3353,6 +3354,97 @@ fn py_simulate_lhat_v2_and_qci_ncm_mbr<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_lhat_v3_v4_capacity_and_opa<'py>(
+    py: Python<'py>,
+    c_base: f64,
+    m_depth: f64,
+    m_0: f64,
+    rho_comp: f64,
+    s_sparse: f64,
+    r1: f64,
+    r2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let cap_tb = lhat_v3_v4::lhat_generation_capacity_tb(c_base, m_depth, m_0);
+    let eff_bf16_tb = lhat_v3_v4::lhat_effective_bf16_capacity_tb(cap_tb, rho_comp, s_sparse);
+    let opa_gain = lhat_v3_v4::lhat_cascaded_shg_opa_gain(r1, r2);
+    let d = PyDict::new(py);
+    d.set_item("capacity_tb", cap_tb)?;
+    d.set_item("effective_bf16_tb", eff_bf16_tb)?;
+    d.set_item("cascaded_opa_gain", opa_gain)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_photonic_spiking_soliton_bus_metrics<'py>(
+    py: Python<'py>,
+    alpha_ns: f64,
+    q0: f64,
+    i_pulse: f64,
+    i_sat: f64,
+    g_pos: f64,
+    g_ndr: f64,
+    r_amorph: f64,
+    r_cryst: f64,
+    n_emit: f64,
+    p_single: f64,
+    bw_thz: f64,
+    ch_spacing_ghz: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "sa_transmission",
+        lhat_v3_v4::photonic_sa_transmission(alpha_ns, q0, i_pulse, i_sat),
+    )?;
+    d.set_item(
+        "rtd_ndr_conductance",
+        lhat_v3_v4::rtd_ndr_effective_conductance(g_pos, g_ndr),
+    )?;
+    d.set_item(
+        "pcm_contrast_ratio",
+        lhat_v3_v4::pcm_synaptic_contrast_ratio(r_amorph, r_cryst),
+    )?;
+    d.set_item(
+        "dicke_spike_power",
+        lhat_v3_v4::dicke_superradiant_spike_power(n_emit, p_single),
+    )?;
+    d.set_item(
+        "wdm_channels",
+        lhat_v3_v4::supercontinuum_wdm_channels(bw_thz, ch_spacing_ghz),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_spiking_brain_ncm_energy_and_qfim_step<'py>(
+    py: Python<'py>,
+    s_spike: f64,
+    k_levels: f64,
+    l_tokens: f64,
+    m_chips_ratio: f64,
+    eta: f64,
+    grad: f64,
+    g_fs: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "active_fraction",
+        lhat_v3_v4::spiking_brain_active_fraction(s_spike),
+    )?;
+    d.set_item(
+        "seq_energy_ratio",
+        lhat_v3_v4::qci_ncm_neuromorphic_seq_energy_ratio(k_levels, l_tokens, m_chips_ratio),
+    )?;
+    d.set_item(
+        "qfim_step",
+        lhat_v3_v4::qfim_weighted_steering_step(eta, grad, g_fs),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (w1=1.0, w2=1.0, theta1=std::f64::consts::FRAC_PI_3, r1=4.0, theta2=0.0, r2=5.0))]
 fn py_audit_fresnel_kirchhoff_huygens_steiner<'py>(
     py: Python<'py>,
@@ -5006,6 +5098,15 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_atsc_qci_causal_asymmetry, m)?)?;
     m.add_function(wrap_pyfunction!(py_atsc_alias_fold_2x, m)?)?;
     m.add_function(wrap_pyfunction!(py_atsc_single_stick_decode_cu8, m)?)?;
+    m.add_function(wrap_pyfunction!(py_lhat_v3_v4_capacity_and_opa, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_photonic_spiking_soliton_bus_metrics,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_spiking_brain_ncm_energy_and_qfim_step,
+        m
+    )?)?;
     Ok(())
 }
 

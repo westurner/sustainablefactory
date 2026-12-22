@@ -13549,4 +13549,48 @@ theorem MlgruQciNcmPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h3
   · exact hr h4
 
+/-- Explicit epistemic boundary for `LHAT-v3` (`120` Bragg layers), `LHAT-v4` (`240` Bragg layers),
+and the Spiking Photonic Soliton Bus (`SA`, `NDR`/`RTD`, `PCM`, supercontinuum `WDM`, Dicke
+superradiance, `SpikingBrain` `arXiv:2509.05276`, and silicon-transistor `LIF` `s41586-025-08742-4`).
+Keeps physical `120`/`240`-layer crosstalk, sub-ns `SA`/`NDR`/`PCM` jitter, rogue-wave suppression,
+and `4M`-context photonic-bus benchmarks as open experimental gates. -/
+@[blueprint "def:pending-lhatv3v4spikingsolitonpendingboundary" (title := "pending: LhatV3V4SpikingSolitonPendingBoundary")]
+structure LhatV3V4SpikingSolitonPendingBoundary where
+  /-- `120`-layer (`LHAT-v3`) and `240`-layer (`LHAT-v4`) cascaded `SHG-OPA` crosstalk & SNR calibrated. -/
+  cascadedShgOpaCrosstalkCalibrated : Prop
+  /-- Sub-ns spiking jitter & switching energy measured across `SA` / `RTD-NDR` / `PCM` photonic gates. -/
+  spikingPhotonicGateJitterMeasured : Prop
+  /-- Supercontinuum `WDM` rogue-wave clamping & `182 fs` `VACNT` thermal reset verified. -/
+  supercontinuumRogueWaveClamped : Prop
+  /-- `SpikingBrain`-style `4M`-context & standard-transistor `LIF` hybrid photonic-bus benchmarked. -/
+  spikingBrainPhotonicBusBenchmarked : Prop
+
+/-- Predicate asserting all four `LHAT-v3`/`LHAT-v4` spiking photonic bus gates are closed. -/
+@[blueprint "def:pending-lhatv3v4spikingsolitonpendingboundary-allgatesclosed" (title := "pending: LhatV3V4SpikingSolitonPendingBoundary.allGatesClosed")]
+def LhatV3V4SpikingSolitonPendingBoundary.allGatesClosed
+    (b : LhatV3V4SpikingSolitonPendingBoundary) : Prop :=
+  b.cascadedShgOpaCrosstalkCalibrated ∧
+    b.spikingPhotonicGateJitterMeasured ∧
+    b.supercontinuumRogueWaveClamped ∧
+    b.spikingBrainPhotonicBusBenchmarked
+
+/-- Falsifiability of `LhatV3V4SpikingSolitonPendingBoundary`: refuting any single gate rules out `allGatesClosed`. -/
+@[blueprint "thm:pending-lhat-v3-v4-spiking-soliton-falsifiable"
+  (title := "Falsifiability of LhatV3V4SpikingSolitonPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{LhatV3V4SpikingSolitonPendingBoundary} rules out closure. -/)]
+theorem LhatV3V4SpikingSolitonPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : LhatV3V4SpikingSolitonPendingBoundary)
+    (h_refuted : ¬ b.cascadedShgOpaCrosstalkCalibrated ∨
+      ¬ b.spikingPhotonicGateJitterMeasured ∨
+      ¬ b.supercontinuumRogueWaveClamped ∨
+      ¬ b.spikingBrainPhotonicBusBenchmarked) :
+    ¬ b.allGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4⟩
+  rcases h_refuted with hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+
 end Signals.Pending

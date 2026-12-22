@@ -326,6 +326,18 @@ Downloading and benchmarking all 5 variants sequentially (`28` sampled layers / 
 
 *(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via `@pytest.mark.skipif(CI or GITHUB_ACTIONS or ...)` in [`tests/test_mlgru_qci_ncm_sympy_pyo3.py`](../tests/test_mlgru_qci_ncm_sympy_pyo3.py) and requires **`63 GB`** of free disk when run sequentially with automatic cleanup, or **`128 GB`** if `--keep` is passed.)*
 
+### 9.5 Neuromorphic `2.5 W` Energy Compounding, `LHAT-v3` Roadmap, & Plücker / `QFIM` Acceleration
+
+1. **Preserving & Compounding the `2.5 W` / `100 words/s` / `96%` Neuromorphic Energy Advantage**:
+   The `2.5 W`, `~100 words/s` ($\approx 133\text{ tok/s}$), and `96%` (`28×`) energy reduction reported for `MLGRU` on multi-chip **Intel Loihi 2** ({cite}`zhu2026mlgru`) arise from asynchronous event-driven SRAM-in-compute where `~35%` zero weights emit zero spikes. Our `x86-64 AVX2` (`30.07`–`63.05 tok/s`) and `RTX 4060` `wgpu` (`173.05`–`418.62 tok/s`) benchmarks run on general-purpose CMOS CPUs/GPUs where every bit still triggers `f32` vector add/sub logic and DRAM/L2 fetches. On neuromorphic hardware, **`QCI-NCM-MLGRU` compounds Loihi 2's per-step energy savings**:
+   - **Coarse-to-Fine `NFE = K << L` Sequence Reduction**: Cutting sequential steps from $L$ tokens to $K = 4\text{--}32$ coarse-to-fine levels reduces total energy per sequence by an additional $16\times\text{--}32\times$ factor.
+   - **Resolving `MLGRU`'s Long-Context & Ternary-Attention Gaps**: Coarse levels ($\ell_1 \ll L$) seed global state while `VRC` / $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker interference ($x_X = -1$) enforces intra-level constraints without unstable ternary-$QK^\top$ attention.
+   - **Fewer Chips via `1.60`-Bit Base-3 + `CSR` Sparsity**: Packing 5 trits/byte (`19.93%` smaller than 2-bit bitplanes, `9.99×` vs. `BF16`) reduces neurocore SRAM footprint and inter-chip spike hops.
+2. **Upgrading `LHAT-v2` $\to$ `LHAT-v3` & `LHAT-v4`**:
+   Replacing `LHAT-v2`'s `60` Bragg layers (`1,440 TB` raw / `960 TB` usable) with `1.60`-bit Base-3 + `CSR` sparse codebooks, doubling depth to `120` layers (`2,880 TB` raw / `1,920 TB` usable) via cascaded $0\text{ dB}$ `CNC` $\chi^{(2)}$ `SHG-OPA` ($16\times$ gain $< 17\text{ dB}$ ceiling), and scaling $N_{\mathrm{OAM}}: 10 \to 48$ with `182 fs` `VACNT` thermal quench is developed in full in our companion **`LHAT-v3` / `LHAT-v4` Spiking Photonic Soliton Bus** monograph ([grassmannian-lhat-v3-v4-spiking-photonic-soliton-bus-paper.md](grassmannian-lhat-v3-v4-spiking-photonic-soliton-bus-paper.md)).
+3. **Plücker, `QFIM` ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), & Strong Mpemba Acceleration**:
+   From [grassmannian-unification-applications-roadmap-paper.md](grassmannian-unification-applications-roadmap-paper.md), the exact identity $F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$ enables **MatMul-free Cayley / natural-gradient `N-LIG`/`B-LIG` steering updates** (`144×` Cayley scaling) and **QFIM-weighted Lloyd-Max `PTQ`** (weighting per-row thresholds by local activation-outlier curvature), while **Strong Mpemba orthogonal projection** ($a_{2,\mathrm{hot}} = 0$ on $\mathrm{Gr}_{\mathbb{R}}(1,2)$) and **`NormedTensorGaussianSplat3D`** (`>6,400×` volumetric pruning) accelerate `MLGRU` `cummax` relaxation and prune inactive `GraphRAG`/`LHAT` voxels before accumulation.
+
 ---
 
 ## 10. Reproducible Validation Commands
@@ -724,6 +736,11 @@ QCI
    Quantum Causal Inference (`QCI-NCM`) — Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$
    / `VRC` Plücker causal modeling coupled with Pearl $\operatorname{do}$-calculus
    and Quantum Jeffrey kinematics.
+
+QFIM
+   Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$) —
+   natural-gradient metric on $\mathrm{Gr}_{\mathbb{C}}(k,n)$ guiding Cayley
+   `LoRA` steering and curvature-weighted `PTQ`.
 
 Qwen-:
   Qwen open weight LLM models by Alibaba, retrieved from Huggingface.

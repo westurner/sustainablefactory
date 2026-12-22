@@ -11121,6 +11121,15 @@ example (f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
       kgc_base wA_re wA_im ha_h hh_b ha_c hc_b hf0 hf1 h_unit
   exact ⟨h.1, h.2.2.2.2.2.2.2.2.1⟩
 
+example (eta grad g_fs : ℝ) :
+    Signals.SolitonBus.lhatGenerationCapacityTb 480 120 30 = 1920 ∧
+      Signals.SolitonBus.lhatGenerationCapacityTb 480 240 30 = 3840 ∧
+      Signals.SolitonBus.lhatCascadedShgOpaGain (Real.log 4 / 2) (Real.log 4 / 2) = 16 ∧
+      Signals.SolitonBus.qfimWeightedSteeringStep eta grad (4 * g_fs) =
+        (1 / 4) * Signals.SolitonBus.qfimWeightedSteeringStep eta grad g_fs := by
+  have h := Signals.SolitonBus.lhat_v3_v4_spiking_photonic_soliton_bus_identities eta grad g_fs
+  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end ATSCTests
 
 end SignalsTests
