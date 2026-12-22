@@ -5086,6 +5086,31 @@ fn py_mna_solve_spiking_rtd_sa_node<'py>(
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_integrated_3d_and_multidomain_simulators_audit<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let s = grassmannian_circuit_sim::run_integrated_3d_and_multidomain_simulators_audit();
+    let d = PyDict::new(py);
+    d.set_item("thermo_mag_max_temp_k", s.thermo_mag_max_temp_k)?;
+    d.set_item("thermo_mag_decomposed_count", s.thermo_mag_decomposed_count)?;
+    d.set_item("fusion_3d_steps", s.fusion_3d_steps)?;
+    d.set_item("fusion_3d_particles", s.fusion_3d_particles)?;
+    d.set_item("wakefield_3d_particles", s.wakefield_3d_particles)?;
+    d.set_item("wakefield_3d_omega_p", s.wakefield_3d_omega_p)?;
+    d.set_item("fdtd_tr_to_forward_ratio", s.fdtd_tr_to_forward_ratio)?;
+    d.set_item("fdtd_momentum_rel_err", s.fdtd_momentum_rel_err)?;
+    d.set_item("mb_bloch_norm_max_err", s.mb_bloch_norm_max_err)?;
+    d.set_item("mb_enz_rabi_boost", s.mb_enz_rabi_boost)?;
+    d.set_item("ptc_k_gap_count", s.ptc_k_gap_count)?;
+    d.set_item("ptc_thermal_margin_ns", s.ptc_thermal_margin_ns)?;
+    d.set_item("lhat_v2_recovered_eff", s.lhat_v2_recovered_eff)?;
+    d.set_item("bio_repressilator_klein_res", s.bio_repressilator_klein_res)?;
+    d.set_item("bio_repressilator_stiefel_err", s.bio_repressilator_stiefel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -5446,6 +5471,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_integrated_3d_and_multidomain_simulators_audit,
+        m
+    )?)?;
     Ok(())
 }
 

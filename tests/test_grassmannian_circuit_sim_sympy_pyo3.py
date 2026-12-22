@@ -267,3 +267,17 @@ def test_mna_coupled_rtd_ndr_sa_stamp_pyo3():
     assert passive["g_rtd_eff"] > 0.0 and ndr["g_rtd_eff"] < 0.0
     assert ndr["t_sa"] > passive["t_sa"]
     assert ndr["v_node2"] > passive["v_node2"]
+
+
+def test_integrated_3d_and_multidomain_simulators_audit_pyo3():
+    s = sna.py_integrated_3d_and_multidomain_simulators_audit()
+    assert s["thermo_mag_max_temp_k"] > 300.0
+    assert s["fusion_3d_steps"] >= 1 and s["fusion_3d_particles"] == 8
+    assert s["wakefield_3d_particles"] == 8 and s["wakefield_3d_omega_p"] > 0.0
+    assert s["fdtd_tr_to_forward_ratio"] > 0.0 and s["fdtd_momentum_rel_err"] < 1e-2
+    assert s["mb_bloch_norm_max_err"] < 1e-8
+    assert abs(s["mb_enz_rabi_boost"] - 10.0) < 1e-9
+    assert s["ptc_k_gap_count"] > 0 and s["ptc_thermal_margin_ns"] > 0.0
+    assert abs(s["lhat_v2_recovered_eff"] - 1.0) < 1e-9
+    assert s["bio_repressilator_klein_res"] < 1e-9
+    assert s["bio_repressilator_stiefel_err"] < 1e-9

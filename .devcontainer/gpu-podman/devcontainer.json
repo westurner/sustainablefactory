@@ -13,9 +13,9 @@
     "--gpus=all",
     "--device", "/dev/dri",
     "-e", "NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video",
-    "--device=/dev/bus/usb",
+    //"--device=/dev/bus/usb",
 
-    "--group-add=keep-groups",
+    "--group-add=keep-groups"
   ],
   "mounts": [
     {
@@ -28,11 +28,12 @@
       "source": "sustainablefactory-${localWorkspaceFolderBasename}-signals-lake",
       "target": "${containerWorkspaceFolder}/src/signals/.lake"
     },
-    {
-      "type": "bind",
-      "source": "/dev/bus/usb",
-      "target": "/dev/bus/usb"
-    }
+    // TOOD: add runArgs: "--device-cgroup-rule=c 189:* rwm"
+    // {
+    //   "type": "bind",
+    //   "source": "/dev/bus/usb",
+    //   "target": "/dev/bus/usb"
+    // }
   ],
   "forwardPorts": [3000, 8000],
   "postCreateCommand": "python3 -m venv ~/.venv && ~/.venv/bin/pip install -e . && ~/.venv/bin/pip install -e src/schematool && ~/.venv/bin/pip install -e src/transform_md && ~/.venv/bin/pip install --only-binary :all: -r requirements-cuda.txt && sudo chown -R appuser:appuser src/signals/.lake && make signals_build && cd e2e && npm install",

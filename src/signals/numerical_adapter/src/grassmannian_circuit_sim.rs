@@ -9,6 +9,7 @@
 //! - Semi-Dirac Applications 1–4 (`Klein` diode/transistor, `400–800 GHz` hyperbolic THz bolometer,
 //!   orthogonal `ZT` harvester, etch-free `D_it` coherence gain, `SPP`, `CP` rank-`R`, 4-tier qudit hierarchy)
 
+use crate::bio::repressilator_plabic_vrc::Gr24RepressilatorSim;
 use crate::cannon_mask_cad::{
     HolographicLaserLithoSpec, SemiDiracApplicationPreset, cnc_chiral_bragg_wavelength_nm,
     epaper_electrophoretic_switch_time_ms, generate_semi_dirac_application_module,
@@ -18,7 +19,12 @@ use crate::cannon_mask_cad::{
     rgo_pauli_blocked_absorption, rgo_speckle_contrast_sq, rgo_thermal_diffusion_reset_time_ns,
     verify_volumetric_metric_interference_drc,
 };
-use crate::carbon_qc_tc::{evaluate_carbon_qc_tc_audit, fresnel_butt_joint_reflectance};
+use crate::carbon_qc_tc::{
+    evaluate_carbon_qc_tc_audit, fresnel_butt_joint_reflectance,
+    simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr, simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc,
+};
+use crate::fusion_reactor_3d::{FusionFuelMode, FusionReactorSim3D, FusionReactorTopology};
+use crate::magnetics_and_metals::{MagnetBody3D, ReactorCylinderMagnetField};
 use crate::dft_plabic_vrc::{
     C64, cayley_retraction_eigenvalue_norm_sq, grassmannian_kohn_sham_energy_2x2,
     kitaev_chemical_potential_is_topological, mcweeny_purification_poly,
@@ -49,10 +55,16 @@ use crate::polariton_spp::{
 };
 use crate::superradiance::{
     evaluate_shg_opa_iodine_lhat_heatpump_audit, evaluate_superradiance_and_zeldovich_audit,
+    simulate_grassmannian_maxwell_bloch_sit_and_enz,
 };
 use crate::tequila_simulator::{
     analyze_grassmann_qci_state, grassmann_hilbert_to_plucker_compression_ratio,
     grassmann_plucker_sector_dim,
+};
+use crate::time_crystals::simulate_segal_2026_time_reflection_fdtd;
+use crate::wakefield_reactor::WakefieldReactorSim3D;
+use crate::welding_3d::{
+    CoupledThermoMagneticReactorSim, ThermalGaussianSplat3D, WeldHeatModel, WeldMaterialProps,
 };
 
 /// Element stamps supported by the Apache-2.0 MNA solver.
@@ -778,6 +790,125 @@ pub fn mna_solve_spiking_rtd_sa_node(
     Ok((sol[1], g_rtd, t_sa))
 }
 
+/// Unified audit integrating all 7 additional existing Rust 3D / multi-domain simulators
+/// (`welding_3d::CoupledThermoMagneticReactorSim`, `fusion_reactor_3d::FusionReactorSim3D`,
+/// `wakefield_reactor::WakefieldReactorSim3D`, `time_crystals`, `superradiance`,
+/// `carbon_qc_tc`, and `bio::repressilator_plabic_vrc::Gr24RepressilatorSim`).
+#[derive(Debug, Clone)]
+pub struct Integrated3DAndMultidomainSimAudit {
+    pub thermo_mag_max_temp_k: f64,
+    pub thermo_mag_decomposed_count: usize,
+    pub fusion_3d_steps: usize,
+    pub fusion_3d_particles: usize,
+    pub wakefield_3d_particles: usize,
+    pub wakefield_3d_omega_p: f64,
+    pub fdtd_tr_to_forward_ratio: f64,
+    pub fdtd_momentum_rel_err: f64,
+    pub mb_bloch_norm_max_err: f64,
+    pub mb_enz_rabi_boost: f64,
+    pub ptc_k_gap_count: usize,
+    pub ptc_thermal_margin_ns: f64,
+    pub lhat_v2_recovered_eff: f64,
+    pub bio_repressilator_klein_res: f64,
+    pub bio_repressilator_stiefel_err: f64,
+}
+
+/// Execute a lightweight smoke/parity step across all 7 reused 3D & multi-domain Rust simulators.
+pub fn run_integrated_3d_and_multidomain_simulators_audit() -> Integrated3DAndMultidomainSimAudit {
+    // 1. 3D Coupled Thermo-Magnetic Reactor (G-DDF-TEM Cattaneo-Vernotte heat splat)
+    let free = vec![MagnetBody3D {
+        id: 0,
+        pos: [0.1, 0.0, 0.0],
+        vel: [0.0, 0.0, 0.0],
+        moment: [0.0, 100.0, 0.0],
+        mass: 0.5,
+        fixed_to_cylinder: false,
+        sigma_par: 0.08,
+        sigma_perp: 0.04,
+    }];
+    let field = ReactorCylinderMagnetField::build_halbach_cylinder_with_free(
+        1.0, 0.8, 2, 8, 1, 5000.0, free,
+    );
+    let target_pos = field.bodies[0].pos;
+    let mat = WeldMaterialProps::d_vitrimer_cermet();
+    let rho_cv = mat.density_kg_m3 * mat.specific_heat_j_kg_k;
+    let sig0 = 0.015_f64;
+    let norm_vol = (2.0 * std::f64::consts::PI).powf(1.5) * sig0.powi(3);
+    let mut tm_sim = CoupledThermoMagneticReactorSim::new(
+        field,
+        vec![ThermalGaussianSplat3D {
+            pos: target_pos,
+            sigma0: [sig0, sig0, sig0],
+            thermal_energy_j: 120.0 * rho_cv * norm_vol,
+            injection_time_s: 0.0,
+        }],
+        mat,
+        WeldHeatModel::HyperbolicCattaneoGddfTem,
+        300.0,
+        [0.0, 0.0, 3.0],
+    );
+    let tm_rep = tm_sim.step_coupled(0.01, 0.01, 5.0);
+
+    // 2. 3D Fusion Reactor Simulator (FRC cylinder, D-T)
+    let mut fusion_sim = FusionReactorSim3D::new(
+        FusionReactorTopology::FrcCylinder,
+        FusionFuelMode::DT,
+        0.5,
+        2.0,
+        5.0,
+        8,
+        4,
+    );
+    fusion_sim.step(1e-9, 0.0);
+
+    // 3. 3D Wakefield Plasma Reactor Simulator
+    let mut wf_sim = WakefieldReactorSim3D::new(0.1, 1e18, 1e9, 8);
+    wf_sim.step(1e-11, 0.0);
+
+    // 4. 1D Yee Leapfrog FDTD Optical Time-Reflection (Segal et al. 2026)
+    let fdtd = simulate_segal_2026_time_reflection_fdtd(1.5, 2.0, 0.2, 1200);
+
+    // 5. Gimbal-Lock-Free CP^1 / ENZ Maxwell-Bloch SIT Simulator
+    let mb = simulate_grassmannian_maxwell_bloch_sit_and_enz(1.0, 1.0, 0.0, 0.1);
+
+    // 6. Carbon rGO-polyCBD PTC/DTC & LHAT-v2/QCI-NCM MBR Simulators
+    let ptc = simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc(0.005, 0.020, 2.0, 1.0, 10.0);
+    let lhat_mbr = simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr(
+        30.0,
+        4.0_f64.ln() / 2.0,
+        1.0,
+        1.0,
+        1.0,
+        0.4,
+        1.2,
+        0.3,
+        0.8,
+    );
+
+    // 7. Synthetic-Biology Gr_C(2,4) Plabic VRC Repressilator Circuit + Jeffrey CRISPRi
+    let mut bio_sim = Gr24RepressilatorSim::new([1.0, 1.0, 1.0], 2.0, 10.0);
+    bio_sim.step_rk4(0.05, 20);
+    bio_sim.apply_crispri_jeffrey(0, 0.5);
+
+    Integrated3DAndMultidomainSimAudit {
+        thermo_mag_max_temp_k: tm_rep.max_magnet_temp_k,
+        thermo_mag_decomposed_count: tm_rep.decomposed_magnet_count,
+        fusion_3d_steps: fusion_sim.steps_completed,
+        fusion_3d_particles: fusion_sim.particles.len(),
+        wakefield_3d_particles: wf_sim.particles.len(),
+        wakefield_3d_omega_p: wf_sim.omega_p,
+        fdtd_tr_to_forward_ratio: fdtd.tr_to_forward_energy_ratio,
+        fdtd_momentum_rel_err: fdtd.momentum_conservation_rel_err,
+        mb_bloch_norm_max_err: mb.bloch_norm_max_err,
+        mb_enz_rabi_boost: mb.enz_rabi_boost_factor,
+        ptc_k_gap_count: ptc.ptc_k_gap_count,
+        ptc_thermal_margin_ns: ptc.thermal_margin_ns,
+        lhat_v2_recovered_eff: lhat_mbr.shg_opa_recovered_efficiency,
+        bio_repressilator_klein_res: bio_sim.klein_quadric_residual(),
+        bio_repressilator_stiefel_err: bio_sim.stiefel_orthogonality_error(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -948,5 +1079,19 @@ mod tests {
         assert!(g_rtd > 0.0 && g_rtd_neg < 0.0);
         assert!(t_sa_bleach > t_sa);
         assert!(v_ndr > v_passive);
+    }
+
+    #[test]
+    fn integrated_3d_and_multidomain_simulators_audit_passes() {
+        let s = run_integrated_3d_and_multidomain_simulators_audit();
+        assert!(s.thermo_mag_max_temp_k > 300.0);
+        assert!(s.fusion_3d_steps >= 1 && s.fusion_3d_particles == 8);
+        assert!(s.wakefield_3d_particles == 8 && s.wakefield_3d_omega_p > 0.0);
+        assert!(s.fdtd_tr_to_forward_ratio > 0.0 && s.fdtd_momentum_rel_err < 1e-2);
+        assert!(s.mb_bloch_norm_max_err < 1e-8 && (s.mb_enz_rabi_boost - 10.0).abs() < 1e-9);
+        assert!(s.ptc_k_gap_count > 0 && s.ptc_thermal_margin_ns > 0.0);
+        assert!((s.lhat_v2_recovered_eff - 1.0).abs() < 1e-9);
+        assert!(s.bio_repressilator_klein_res < 1e-9);
+        assert!(s.bio_repressilator_stiefel_err < 1e-9);
     }
 }

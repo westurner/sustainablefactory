@@ -82,6 +82,7 @@ flowchart TB
         TEQ["tequila_simulator.rs & RustFastCircuit\nadd_swap (Fredkin), Rydberg Blockade, Kerr,\nCausal do(X), Sparse Plücker GHZ, QFIM QNG"]
         OPT["carbon_qc_tc.rs, polariton_spp.rs,\nsuperradiance.rs, & cannon_mask_cad.rs\n8 Optical-Amplification Device Papers"]
         QTT["quantum_trajectories.rs & quantum_causal_inference.rs\nQTT, Homodyne LO Lock, NDM/MZM/Skyrmions,\n& Quantum Jeffrey–Lüders Sensor Updates"]
+        SIM3D["Integrated 3D & Multi-Domain Rust Simulators\nCoupledThermoMagneticReactorSim, FusionReactorSim3D,\nWakefieldReactorSim3D, FDTD, CP¹ MB, PTC/DTC, Gr₂₄ Bio"]
     end
 
     LEAN["Signals.GrassmannianCircuitSim (Lean 4)\nMachine-Checked Algebraic Invariants"]
@@ -98,6 +99,7 @@ flowchart TB
     RUST --> TEQ
     RUST --> OPT
     RUST --> QTT
+    RUST --> SIM3D
     LEAN -. verifies .-> RUST
     PY <--> RUST
     PY <--> NG
@@ -203,6 +205,21 @@ Integrated via `quantum_trajectories_ndm_homodyne_jeffrey_master` (`Signals.Gras
 
 To close the gap between standalone `Signals` evaluators and the nodal MNA solver, `mna_solve_spiking_rtd_sa_node()` (`py_mna_solve_spiking_rtd_sa_node`) stamps `lhat::rtd_ndr_effective_conductance(g_pos, g_ndr)` directly in parallel with a saturable-absorber-modulated load `g_load * lhat::photonic_sa_transmission(...)` inside `mna_solve_dc`. Under above-saturation optical excitation (`i_pulse = 2 i_sat`) and negative differential resistance (`g_pos < g_ndr`), net load conductance shifts negative relative to the passive branch while remaining nodally solvable (`g_series + g_total_load > 0`), raising `v_node2` strictly above the passive divider operating point.
 
+### 4.8 Integrated 3D & Multi-Domain Rust Simulator Inventory (Reused Existing Engines)
+
+A repository-wide scan (`rg -i 'simulat|3D' src/signals/numerical_adapter/src/`) identified **eight existing Apache-2.0 simulator families**. Rather than reimplementing them, `run_integrated_3d_and_multidomain_simulators_audit()` (`py_integrated_3d_and_multidomain_simulators_audit`) executes and couples them directly alongside `RustFastCircuit`:
+
+| # | Existing Rust File | Struct / Entry Point(s) | Domain & Role in Hybrid Multi-Physics Simulator |
+| :---: | :--- | :--- | :--- |
+| **1** | `welding_3d.rs` | `CoupledThermoMagneticReactorSim` (`HyperbolicCattaneoGddfTem`), `simulate_3d_welding_joint` | **3D Thermo-Magnetic (`thermo`):** Couples `ThermalGaussianSplat3D` (`T_v = 448.15 K` D-Vitrimer, `T_decomp = 473.15 K` $\alpha''$-`Fe16N2`) with 3D Halbach N-body dipole torques; feeds thermal drift into `AQM`/`LHAT` cavities |
+| **2** | `fusion_reactor_3d.rs` | `FusionReactorSim3D` (`FrcCylinder`, `TokamakTorus`, `MagneticMirror`) | **3D Magnetic-Confinement Plasma:** Halbach coils + colliding plasmoids + neutron/breeding zones + wall thermal splats |
+| **3** | `wakefield_reactor.rs` | `WakefieldReactorSim3D`, `simulate_wakefield_reactor_audit` | **3D Wakefield Plasma & `9`-ch Triple-Schubert `QFIM`:** Witness proton dynamics, `p-B11` yield proxy, betatron clock |
+| **4** | `time_crystals.rs` | `simulate_segal_2026_time_reflection_fdtd`, `simulate_ptc_floquet_k_gap`, `simulate_ctc_and_dtc_cp1_dynamics` | **1D Yee Leapfrog `(D, B)` FDTD:** Optical time-reflection, momentum conservation, Floquet `PTC` $k$-gap & `DTC` $\mathbb{CP}^1$ dynamics |
+| **5** | `superradiance.rs` | `simulate_grassmannian_maxwell_bloch_sit_and_enz`, `simulate_nv_superradiant_mean_field`, `simulate_superabsorption_*` | **Gimbal-Lock-Free $\mathbb{CP}^1$/`ENZ` Maxwell–Bloch:** `2π` `SIT` `sech` solitons, `10×` `ENZ` Rabi boost, `NV⁻` maser & Dicke superabsorption |
+| **6** | `carbon_qc_tc.rs` | `simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc`, `simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr` | **Carbon `QC`/`TC` & `LHAT-v2`:** `rGO-polyCBD` `PTC` + `RTG` `DTC` (`A-CNT` thermal margin) + `LHAT-v2` `SHG-OPA` recovery & `QCI-NCM` `MBR` |
+| **7** | `bio/repressilator_plabic_vrc.rs` | `Gr24RepressilatorSim` (`step_rk4`, `apply_crispri_jeffrey`) | **Bio-Circuit Oscillator on $\mathrm{Gr}_{\mathbb{C}}(2,4)$:** 3-gene cyclic repressilator with RK4 Hill-ODE & `CRISPRi` Lüders–Jeffrey conditioning (`Klein` & `Stiefel` residuals $<10^{-9}$) |
+| **8** | `tequila_simulator.rs` | `RustFastCircuit`, `simulate_circuit_msb`, `simulate_noisy_density_msb`, `simulate_quantum_trajectories_mcwf_msb` | **Quantum/Nonlinear Circuit Backend:** Sparse Plücker, `Fredkin`/`CSWAP`, Rydberg blockade, Kerr, causal `do(X)`, & `QFIM` QNG (Section 3) |
+
 ---
 
 ## 5. Phased Implementation Roadmap & Epistemic Boundaries
@@ -223,11 +240,11 @@ bash scripts/install_ngspice.sh
 # 2. Lean 4 master circuit-simulator verification
 cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
 
-# 3. Rust unit tests (6 tests) + PyO3 extension rebuild
+# 3. Rust unit tests (7 tests) + PyO3 extension rebuild
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib grassmannian_circuit_sim::tests
 cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module
 
-# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (16 tests)
+# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (17 tests)
 /home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
 
 # 5. Markdown math/table hygiene
