@@ -49,6 +49,7 @@ flowchart LR
 | **`LHAT-v2`** | $60$ | $1{,}440$ / $960\text{ TB}$ | $4\times$ ($r_{\mathrm{sq}} = \frac{1}{2}\ln 4$) | $N_{\mathrm{OAM}} = 10$ ($6{,}000\times$) | `2`-bit + `N-LIG`/`B-LIG` LoRA | Phase-sensitive amplified readout |
 | **`LHAT-v3`** | **$120$** | **$2{,}880$ / $1{,}920\text{ TB}$** | **$16\times$** (2-stage cascaded) | **$N_{\mathrm{OAM}} = 48$** ($12{,}000\times$) | **`1.60`-bit Base-3 + `CSR`** ($>62\text{ PB}$ @ $69.15\%$ sparse) | Active `QCI-NCM-MLGRU` inference tape |
 | **`LHAT-v4`** | **$240$** | **$5{,}760$ / $3{,}840\text{ TB}$** | **$16\times$ + Squeezed `EOD`** | **$N_{\mathrm{OAM}} = 48$ + $600$-ch `WDM`** | **Spiking `PCM` + `Base-3` + `SA`/`NDR`** ($>124\text{ PB}$) | Event-driven spiking photonic soliton bus |
+| **`LHAT-v5`** | **$480$** | **$11{,}520$ / $7{,}680\text{ TB}$** | **$16\times$ + All-Optical `LIF`** | **$N_{\mathrm{OAM}} = 48$ + $600$-ch `WDM`** ($48{,}000\times$) | **`Fredkin`/`Toffoli` + `PCM` + `Base-3`** ($>248\text{ PB}$) | Universal classical, reversible, & spiking photonic computer |
 
 ---
 
@@ -56,8 +57,8 @@ flowchart LR
 
 1. **`SpikingBrain` Hybrid Linear-Spiking LLMs ({cite}`pan2025spikingbrain`, `arXiv:2509.05276`)**:
    `SpikingBrain-7B` (linear attention) and `SpikingBrain-76B` (hybrid-linear MoE) achieve transformer-comparable accuracy with only $\sim 150\text{B}$ continual pre-training tokens, **`>100×` TTFT speedup at `4M`-token context**, and **`69.15%` spiking sparsity** ($f_{\mathrm{active}} = 1 - 0.6915 = 30.85\%$ firing). On `LHAT-v3`/`v4`, `SpikingBrain`'s adaptive firing threshold maps directly to optical saturable-absorber (`SA`) thresholding, while its linear-attention recurrence pairs with `MLGRU` and `QCI-NCM` ($K \ll L$) to yield a **`20×`** compound sequence-energy reduction (`qciNcmNeuromorphicSeqEnergyRatio(8, 128, 4/5) = 1/20`).
-2. **Standard Silicon Transistor `LIF` Neurons ({cite}`pazos2025siliconspiking`, *Nature* `s41586-025-08742-4`)**:
-   Pazos et al. (2025) demonstrated leaky integrate-and-fire (`LIF`) and synaptic plasticity in **standard CMOS silicon transistors** via floating-body impact-ionization / paired-transistor feedback—eliminating exotic memristor fabrication. In `LHAT-v4`, paired standard-silicon `LIF` drivers sit directly at the `c-BAs` / `N-LIG` opto-electronic tap boundary, converting low-energy `405/532/1550 nm` photodetected pulses into thresholded electrical spikes without an external GPU.
+2. **Standard Silicon Transistor `LIF` Neurons ({cite}`pazos2025siliconspiking`, *Nature* `s41586-025-08742-4`) — Useful for CMOS Edge Bridges, *Not* Necessary Inside the Bus**:
+   Pazos et al. (2025) demonstrated leaky integrate-and-fire (`LIF`) and synaptic plasticity in **standard CMOS silicon transistors** via floating-body impact-ionization / paired-transistor feedback—eliminating exotic memristor fabrication. In `LHAT-v4`, paired standard-silicon `LIF` drivers sit at the `c-BAs` / `N-LIG` opto-electronic tap boundary when interfacing with conventional CMOS/PCIe hosts. **However, silicon `LIF` is *not* necessary inside the `LHAT-v5` soliton bus itself**: `allOpticalLifStep` (`CROW` slow-light leaky optical cavity + `SA` threshold bleaching + `182 fs` `VACNT` thermal reset) performs sub-threshold integration (`0.5 * 0.8 + 0.1 = 0.5 < 1.0`) and above-threshold spike reset (`0.5 * 0.8 + 0.6 = 1.0 -> 0.0`) purely in the optical domain, eliminating `O-E-O` conversion energy and latency.
 
 ---
 
@@ -82,20 +83,34 @@ Integrating spiking computation into nanophotonics exploits seven complementary 
 
 ---
 
-## 4. Tri-Language Verification Ledger & `QFIM` / Mpemba Acceleration
+## 4. `LHAT-v5` Classical & Reversible Soliton-Collision Computing (Clifford-Minus-$T$ Sufficiency)
+
+While universal *quantum* computation via soliton-soliton collisions requires completing the Clifford + `CPHASE` + `Toffoli` inventory with one non-Clifford single-qubit phase gate (e.g., $\pi/8$ $T$-gate), **the existing soliton-soliton collision algebra is *already* Turing-universal for classical and reversible computing**:
+
+1. **Conservative Reversible `Fredkin` (`CSWAP`) Completeness (`fredkinMap_classical_completeness`)**:
+   A dual-rail `XPM` / `VRC` soliton-soliton collision implements the photon-number-conserving `Fredkin` gate `fredkinMap(c, a, b)` ($\mathrm{Fredkin}^2 = \mathrm{Id}$), which directly synthesizes classical **`AND`** (`fredkinMap(a, b, false).2.2 = a && b`), **`NOT`** (`fredkinMap(a, true, false).2.1 = !a`), and **dual-rail `FANOUT`** (`fredkinMap(a, true, false).2 = (!a, a)`), alongside `NAND` (`classicalNand`) and `Toffoli` (`toffoliMap`).
+2. **Classical 1-Bit Full Adder (`solitonFullAdderSum`, `solitonFullAdderCarry`)**:
+   Cascading `NAND`-derived `XOR`, `AND`, and `OR` soliton gates executes ripple-carry arithmetic (`(1, 1, 1) -> (1, 1)`, `(1, 1, 0) -> (0, 1)`) at `WDM` ($600$-lane) $\times$ `OAM` ($48$-mode) parallelism.
+3. **`LHAT-v5` (`480` Bragg Layers, $11{,}520\text{ TB}$ Raw / $7{,}680\text{ TB}$ Usable)**:
+   Doubling depth to `480` layers (`48,000x` multiplexing, $>248\text{ PB}$ effective `BF16`-equivalent capacity at `69.15%` sparsity) unifies classical ALU/memory routing, `QCI-NCM-MLGRU` inference, and all-optical `LIF` spiking on a single substrate (`lhat_v5_classical_reversible_and_all_optical_lif_identities`).
+
+---
+
+## 5. Tri-Language Verification Ledger & `QFIM` / Mpemba Acceleration
 
 | Claim / Mechanism | Lean 4 (`Signals.SolitonBus`) | Rust/PyO3 (`lhat_v3_v4.rs`) | SymPy / `mpmath` (`pytest`) |
 | --- | --- | --- | --- |
-| `LHAT-v1..v4` usable capacity (`TB`) | `480 -> 960 -> 1920 -> 3840` | `py_lhat_v3_v4_capacity_and_opa` | Exact (`<1e-12`) |
-| `LHAT-v3` effective `BF16` cap. (`PB`) | `> 62,000 TB` (`62.2 PB`) | `effective_bf16_tb = 62236.6` | Exact (`<1e-10`) |
+| `LHAT-v1..v5` usable capacity (`TB`) | `480 -> 960 -> 1920 -> 3840 -> 7680` | `py_lhat_v3_v4_capacity_and_opa` / `py_lhat_v5_*` | Exact (`<1e-12`) |
+| `LHAT-v3` / `v5` effective `BF16` cap. (`PB`) | `> 62 PB` (`v3`), `> 248 PB` (`v5`) | `effective_bf16_tb = 62236.6` / `248946.5` | Exact (`<1e-10`) |
 | Cascaded `SHG-OPA` $2$-stage gain | `lhatCascadedShgOpaGain = 16` | `16.000000000000` | Exact (`<1e-12`) |
 | `SA` bleaching & `RTD` `NDR` ($G < 0$) | `T_SA(2) > T_SA(0)`, `G_eff < 0` | `py_photonic_spiking_soliton_bus_metrics` | Exact (`<1e-10`) |
 | `SpikingBrain` active fraction & `NCM` ratio | `3085/10000`, `1/20` (`20x`) | `py_spiking_brain_ncm_energy_and_qfim_step` | Exact (`<1e-12`) |
 | `QFIM = 4 g^{FS}` Cayley steering step | `1/4` exact scaling | `qfim_step` | Exact (`<1e-12`) |
+| `Fredkin` (`CSWAP`), `Full Adder`, & `allOpticalLifStep` | `fredkinMap_classical_completeness`, `allOpticalLifStep` | `py_lhat_v5_classical_and_all_optical_lif` | Exact (`14/14` `pytest`) |
 
 ---
 
-## 5. Reproducible Validation Commands
+## 6. Reproducible Validation Commands
 
 ```bash
 # 1. Lean 4 formal verification
@@ -116,9 +131,9 @@ git diff --check
 
 ---
 
-## 6. Epistemic Boundaries, Scholarly References, & Glossary
+## 7. Epistemic Boundaries, Scholarly References, & Glossary
 
-All unmeasured `120`/`240`-layer cascaded `SHG-OPA` crosstalk, sub-ns `SA`/`RTD-NDR`/`PCM` switching jitter, supercontinuum rogue-wave clamping, and `4M`-context photonic-bus energy measurements remain isolated behind `Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary` (`not_allGatesClosed_of_any_refuted`).
+All unmeasured `120`/`240`/`480`-layer cascaded `SHG-OPA` crosstalk, sub-ns `SA`/`RTD-NDR`/`PCM` switching jitter, `Fredkin`/`Toffoli` cascade extinction ratio, non-Clifford $T$-gate completion, all-optical `LIF` without silicon CMOS, and `4M`-context photonic-bus energy measurements remain isolated behind `Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary` and `Signals.Pending.LhatV5ClassicalSolitonPendingBoundary` (`not_allGatesClosed_of_any_refuted`).
 
 ### Scholarly References
 

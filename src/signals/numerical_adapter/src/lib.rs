@@ -3445,6 +3445,36 @@ fn py_spiking_brain_ncm_energy_and_qfim_step<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_lhat_v5_classical_and_all_optical_lif<'py>(
+    py: Python<'py>,
+    c: bool,
+    a: bool,
+    b: bool,
+    cin: bool,
+    v_prev: f64,
+    f_leak: f64,
+    i_in: f64,
+    v_th: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let fredkin_out = lhat_v3_v4::fredkin_map(c, a, b);
+    let (sum, carry) = lhat_v3_v4::soliton_full_adder(a, b, cin);
+    let (v_next, spiked) = lhat_v3_v4::all_optical_lif_step(v_prev, f_leak, i_in, v_th);
+    let v5_cap_tb = lhat_v3_v4::lhat_generation_capacity_tb(480.0, 480.0, 30.0);
+    let v5_eff_bf16_tb = lhat_v3_v4::lhat_effective_bf16_capacity_tb(v5_cap_tb, 10.0, 0.6915);
+    let d = PyDict::new(py);
+    d.set_item("fredkin_out", fredkin_out)?;
+    d.set_item("adder_sum", sum)?;
+    d.set_item("adder_carry", carry)?;
+    d.set_item("lif_v_next", v_next)?;
+    d.set_item("lif_spiked", spiked)?;
+    d.set_item("lhat_v5_usable_tb", v5_cap_tb)?;
+    d.set_item("lhat_v5_effective_bf16_tb", v5_eff_bf16_tb)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (w1=1.0, w2=1.0, theta1=std::f64::consts::FRAC_PI_3, r1=4.0, theta2=0.0, r2=5.0))]
 fn py_audit_fresnel_kirchhoff_huygens_steiner<'py>(
     py: Python<'py>,
@@ -5105,6 +5135,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         py_spiking_brain_ncm_energy_and_qfim_step,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_lhat_v5_classical_and_all_optical_lif,
         m
     )?)?;
     Ok(())

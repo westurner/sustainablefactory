@@ -8394,4 +8394,9 @@ example (b : Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary)
     ¬ b.allGatesClosed :=
   b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr h)))
 
+example (b : Signals.Pending.LhatV5ClassicalSolitonPendingBoundary)
+    (h : ¬ b.allOpticalLifZeroCmosVerified) :
+    ¬ b.allGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr h)))
+
 end SignalsPendingTests

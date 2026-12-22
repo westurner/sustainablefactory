@@ -102,3 +102,39 @@ def mp_spiking_brain_ncm_energy_and_qfim_step(
         "seq_energy_ratio": seq_e,
         "qfim_step": step,
     }
+
+
+def sympy_all_optical_lif_subthreshold():
+    v_prev, f_leak, i_in = sp.symbols("v_prev f_leak i_in", real=True)
+    return f_leak * v_prev + i_in
+
+
+def mp_lhat_v5_classical_and_all_optical_lif(
+    c: bool,
+    a: bool,
+    b: bool,
+    cin: bool,
+    v_prev: float,
+    f_leak: float,
+    i_in: float,
+    v_th: float,
+) -> dict[str, object]:
+    mp.mp.dps = 45
+    fredkin_out = (c, b, a) if c else (c, a, b)
+    axorb = a ^ b
+    sum_bit = axorb ^ cin
+    carry_bit = (a and b) or (cin and axorb)
+    v_mem = mp.mpf(str(f_leak)) * mp.mpf(str(v_prev)) + mp.mpf(str(i_in))
+    spiked = v_mem >= mp.mpf(str(v_th))
+    v_next = mp.mpf(0) if spiked else v_mem
+    v5_cap = mp.mpf(480) * (mp.mpf(480) / mp.mpf(30))
+    v5_eff = (v5_cap * mp.mpf(10)) / (mp.mpf(1) - mp.mpf("0.6915"))
+    return {
+        "fredkin_out": fredkin_out,
+        "adder_sum": sum_bit,
+        "adder_carry": carry_bit,
+        "lif_v_next": v_next,
+        "lif_spiked": spiked,
+        "lhat_v5_usable_tb": v5_cap,
+        "lhat_v5_effective_bf16_tb": v5_eff,
+    }

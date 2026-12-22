@@ -13593,4 +13593,47 @@ theorem LhatV3V4SpikingSolitonPendingBoundary.not_allGatesClosed_of_any_refuted
   · exact hr h3
   · exact hr h4
 
+/-- Explicit epistemic boundary for `LHAT-v5` (`480` Bragg layers, `7,680 TB` usable),
+classical/reversible `Fredkin`/`Toffoli`/`Full-Adder` soliton-collision logic,
+single non-Clifford $T$-gate completion for quantum universality, and all-optical
+`CROW`+`SA`+`VACNT` `LIF` without mandatory silicon CMOS. -/
+@[blueprint "def:pending-lhatv5classicalsolitonpendingboundary" (title := "pending: LhatV5ClassicalSolitonPendingBoundary")]
+structure LhatV5ClassicalSolitonPendingBoundary where
+  /-- `480`-layer `LHAT-v5` cascaded `SHG-OPA` & `WDM` crosstalk calibrated. -/
+  lhatV5480LayerCalibrated : Prop
+  /-- Conservative `Fredkin` / `Toffoli` / `NAND` soliton-collision cascade extinction ratio measured. -/
+  classicalSolitonGateCascadeMeasured : Prop
+  /-- Missing non-Clifford $T$-gate / $\chi^{(3)}$ $\pi/8$ phase gate verified for quantum universality. -/
+  nonCliffordTGateVerified : Prop
+  /-- All-optical `CROW` + `SA` + `VACNT` `LIF` firing verified without silicon CMOS O-E-O bridge. -/
+  allOpticalLifZeroCmosVerified : Prop
+
+/-- Predicate asserting all four `LHAT-v5` classical/quantum/all-optical `LIF` gates are closed. -/
+@[blueprint "def:pending-lhatv5classicalsolitonpendingboundary-allgatesclosed" (title := "pending: LhatV5ClassicalSolitonPendingBoundary.allGatesClosed")]
+def LhatV5ClassicalSolitonPendingBoundary.allGatesClosed
+    (b : LhatV5ClassicalSolitonPendingBoundary) : Prop :=
+  b.lhatV5480LayerCalibrated ∧
+    b.classicalSolitonGateCascadeMeasured ∧
+    b.nonCliffordTGateVerified ∧
+    b.allOpticalLifZeroCmosVerified
+
+/-- Falsifiability of `LhatV5ClassicalSolitonPendingBoundary`. -/
+@[blueprint "thm:pending-lhat-v5-classical-soliton-falsifiable"
+  (title := "Falsifiability of LhatV5ClassicalSolitonPendingBoundary")
+  (statement := /-- Refuting any single gate of \texttt{LhatV5ClassicalSolitonPendingBoundary} rules out closure. -/)]
+theorem LhatV5ClassicalSolitonPendingBoundary.not_allGatesClosed_of_any_refuted
+    (b : LhatV5ClassicalSolitonPendingBoundary)
+    (h_refuted : ¬ b.lhatV5480LayerCalibrated ∨
+      ¬ b.classicalSolitonGateCascadeMeasured ∨
+      ¬ b.nonCliffordTGateVerified ∨
+      ¬ b.allOpticalLifZeroCmosVerified) :
+    ¬ b.allGatesClosed := by
+  intro h_closed
+  rcases h_closed with ⟨h1, h2, h3, h4⟩
+  rcases h_refuted with hr | hr | hr | hr
+  · exact hr h1
+  · exact hr h2
+  · exact hr h3
+  · exact hr h4
+
 end Signals.Pending

@@ -10,8 +10,10 @@ import signals_numerical_adapter as sna
 
 from sustainablefactory.lhat_v3_v4_spiking import (
     mp_lhat_v3_v4_capacity_and_opa,
+    mp_lhat_v5_classical_and_all_optical_lif,
     mp_photonic_spiking_soliton_bus_metrics,
     mp_spiking_brain_ncm_energy_and_qfim_step,
+    sympy_all_optical_lif_subthreshold,
     sympy_lhat_cascaded_shg_opa_gain,
     sympy_lhat_generation_capacity_tb,
     sympy_photonic_sa_transmission,
@@ -108,3 +110,35 @@ def test_spiking_brain_ncm_energy_and_qfim_parity(
     )
     for key in ("active_fraction", "seq_energy_ratio", "qfim_step"):
         assert abs(rust_res[key] - float(mp_res[key])) < 1e-12
+
+
+@pytest.mark.parametrize(
+    "c,a,b,cin,v_prev,f_leak,i_in,v_th",
+    [
+        (False, True, False, True, 0.5, 0.8, 0.1, 1.0),
+        (True, True, False, True, 0.5, 0.8, 0.6, 1.0),
+        (True, True, True, False, 0.25, 0.9, 0.2, 1.0),
+        (False, False, True, True, 0.9, 0.95, 0.2, 1.0),
+    ],
+)
+def test_lhat_v5_classical_and_all_optical_lif_parity(
+    c, a, b, cin, v_prev, f_leak, i_in, v_th
+):
+    rust_res = sna.py_lhat_v5_classical_and_all_optical_lif(
+        c, a, b, cin, v_prev, f_leak, i_in, v_th
+    )
+    mp_res = mp_lhat_v5_classical_and_all_optical_lif(
+        c, a, b, cin, v_prev, f_leak, i_in, v_th
+    )
+    assert rust_res["fredkin_out"] == mp_res["fredkin_out"]
+    assert rust_res["adder_sum"] == mp_res["adder_sum"]
+    assert rust_res["adder_carry"] == mp_res["adder_carry"]
+    assert rust_res["lif_spiked"] == mp_res["lif_spiked"]
+    assert abs(rust_res["lif_v_next"] - float(mp_res["lif_v_next"])) < 1e-12
+    assert abs(rust_res["lhat_v5_usable_tb"] - 7680.0) < 1e-12
+    assert rust_res["lhat_v5_effective_bf16_tb"] > 248_000.0
+
+    lif_expr = sympy_all_optical_lif_subthreshold()
+    vp, fl, ii = sp.symbols("v_prev f_leak i_in", real=True)
+    if not rust_res["lif_spiked"]:
+        assert abs(float(lif_expr.subs({vp: v_prev, fl: f_leak, ii: i_in})) - rust_res["lif_v_next"]) < 1e-12

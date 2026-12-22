@@ -11130,6 +11130,13 @@ example (eta grad g_fs : ℝ) :
   have h := Signals.SolitonBus.lhat_v3_v4_spiking_photonic_soliton_bus_identities eta grad g_fs
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (x : Bool × Bool × Bool) (a b : Bool) :
+    Signals.SolitonBus.fredkinMap (Signals.SolitonBus.fredkinMap x) = x ∧
+      Signals.SolitonBus.lhatGenerationCapacityTb 480 480 30 = 7680 ∧
+      Signals.SolitonBus.allOpticalLifStep (1 / 2) (4 / 5) (3 / 5) 1 = 0 := by
+  have h := Signals.SolitonBus.lhat_v5_classical_reversible_and_all_optical_lif_identities x a b
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end ATSCTests
 
 end SignalsTests
