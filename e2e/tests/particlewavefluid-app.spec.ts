@@ -23,22 +23,31 @@ test.describe('particlewavefluid live React 19 + Vite 7 + Three.js E2E', () => {
     });
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto(pwfUrl!, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${pwfUrl!.replace(/\/$/, '')}/#amplitudegravitysim`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#root')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('#root')).not.toBeEmpty({ timeout: 15_000 });
 
     // Confirm Signals backend toggle button rendered by App.jsx / SignalsBackendControl.jsx
-    const signalsToggle = page.getByRole('button', { name: /Signals|Backend/i }).first();
+    let signalsToggle = page.getByRole('button', { name: 'Use Signals' });
+    if (!(await signalsToggle.isVisible().catch(() => false))) {
+      // If landing page uses button/link navigation instead of hash, open AmplitudeGravitySim
+      const simLink = page.getByRole('button', { name: /Amplitude.*Gravity/i }).or(page.getByRole('link', { name: /Amplitude.*Gravity/i })).first();
+      if (await simLink.isVisible().catch(() => false)) {
+        await simLink.click();
+      }
+      signalsToggle = page.getByRole('button', { name: 'Use Signals' });
+    }
     await expect(signalsToggle).toBeVisible({ timeout: 15_000 });
     await signalsToggle.click();
-    await expect(page.locator('#root')).toContainText(/Signals/i);
+    await expect(page.locator('.signals-backend-drawer')).toBeVisible({ timeout: 10_000 });
 
-    // Same-document hash navigation to amplitudegravitysim
-    await page.goto(`${pwfUrl!.replace(/\/$/, '')}/#amplitudegravitysim`, {
-      waitUntil: 'domcontentloaded',
-    });
-    await expect(page.locator('#root')).not.toBeEmpty({ timeout: 15_000 });
-    expect(page.url()).toContain('#amplitudegravitysim');
+    // Optional live Local WASM check when PWF_EXPECT_WASM=1
+    if (process.env.PWF_EXPECT_WASM === '1') {
+      await page.getByRole('button', { name: 'Local WASM' }).click();
+      await page.getByRole('button', { name: 'Load WASM' }).click();
+      await expect(page.locator('.signals-backend-drawer')).toContainText('WASM loaded', { timeout: 15_000 });
+      await expect(page.locator('.signals-backend-drawer')).toContainText('signals-simultr-wasm');
+    }
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
