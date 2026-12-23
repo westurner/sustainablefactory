@@ -6,6 +6,18 @@ use signals_numerical_adapter::grassmannian_circuit_sim::{
     run_qtt_ndm_jeffrey_audit, standard_optical_bands,
 };
 
+fn default_swirl_mode() -> String {
+    "off".to_string()
+}
+
+fn default_vortex_core() -> f64 {
+    0.4
+}
+
+fn default_turner_18_branch() -> String {
+    "model18a".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SimultrParams {
     pub active_simulator_id: String,
@@ -22,6 +34,14 @@ pub struct SimultrParams {
     pub link_len_m: f64,
     pub alpha_db_per_m: f64,
     pub gain_per_station_db: f64,
+    #[serde(default = "default_swirl_mode")]
+    pub geometric_swirl_mode: String,
+    #[serde(default)]
+    pub geometric_swirl_scale: f64,
+    #[serde(default = "default_vortex_core")]
+    pub plucker_vortex_core_radius: f64,
+    #[serde(default = "default_turner_18_branch")]
+    pub turner_model_18_branch: String,
 }
 
 impl Default for SimultrParams {
@@ -41,6 +61,10 @@ impl Default for SimultrParams {
             link_len_m: 10_000.0,
             alpha_db_per_m: 0.005,
             gain_per_station_db: 0.05,
+            geometric_swirl_mode: default_swirl_mode(),
+            geometric_swirl_scale: 0.0,
+            plucker_vortex_core_radius: default_vortex_core(),
+            turner_model_18_branch: default_turner_18_branch(),
         }
     }
 }
