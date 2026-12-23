@@ -40,6 +40,7 @@ pub mod sato_grassmannian;
 pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
 pub mod superradiance;
+pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
 pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
@@ -5009,6 +5010,27 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_tangential_swirl_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let b = tangential_swirl::run_tangential_swirl_benchmark();
+    let d = PyDict::new(py);
+    d.set_item("faraday_circulation_err", b.faraday_circulation_err)?;
+    d.set_item("betatron_residual", b.betatron_residual)?;
+    d.set_item("he4_kappa_m2_s", b.he4_kappa_m2_s)?;
+    d.set_item("he4_kappa_rel_err_vs_vinen1961", b.he4_kappa_rel_err_vs_vinen1961)?;
+    d.set_item("oam_jz_over_e_ratio_err", b.oam_jz_over_e_ratio_err)?;
+    d.set_item("pr_lifetime_1au_beta1_yr", b.pr_lifetime_1au_beta1_yr)?;
+    d.set_item("gpb_lt_predicted_mas_yr", b.gpb_lt_predicted_mas_yr)?;
+    d.set_item("gpb_lt_rel_err_vs_everitt2011", b.gpb_lt_rel_err_vs_everitt2011)?;
+    d.set_item("lt_work_dot_product", b.lt_work_dot_product)?;
+    d.set_item("lt_double_radius_ratio", b.lt_double_radius_ratio)?;
+    d.set_item("coriolis_f_45n_s_inv", b.coriolis_f_45n_s_inv)?;
+    d.set_item("coriolis_work_dot_product", b.coriolis_work_dot_product)?;
+    d.set_item("ss73_continuity_rel_err", b.ss73_continuity_rel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_laser_holo_nanolith_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = grassmannian_circuit_sim::run_laser_holo_nanolith_audit();
     let d = PyDict::new(py);
@@ -5477,6 +5499,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_optical_amplification_devices_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_plan_cnc_repeaters_and_bands, m)?)?;
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
     m.add_function(wrap_pyfunction!(

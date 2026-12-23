@@ -72,6 +72,7 @@ public import Signals.SatoNavierStokesYoshida
 public import Signals.Scattering
 public import Signals.SolitonBus
 public import Signals.Superradiance
+public import Signals.TangentialSwirl
 public import Signals.TimeCrystals
 public import Signals.Units
 public import Signals.WakefieldReactor
