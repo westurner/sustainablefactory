@@ -42,6 +42,7 @@ pub mod slavnov_dpp;
 pub mod superradiance;
 pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
+pub mod turner_model_18;
 pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
@@ -5010,6 +5011,36 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_turner_model_18_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = turner_model_18::run_turner_model_18_audit();
+    let d = PyDict::new(py);
+    d.set_item("m18a_exp_form_factor_origin", a.m18a_exp_form_factor_origin)?;
+    d.set_item("m18a_uv_cubic_peak_gamma1", a.m18a_uv_cubic_peak_gamma1)?;
+    d.set_item("m18a_uv_cubic_bound_gamma1", a.m18a_uv_cubic_bound_gamma1)?;
+    d.set_item("m18a_effective_weight_sample", a.m18a_effective_weight_sample)?;
+    d.set_item("m18a_berry_gyro_work_dot", a.m18a_berry_gyro_work_dot)?;
+    d.set_item("m18a_gpb_lt_mas_yr", a.m18a_gpb_lt_mas_yr)?;
+    d.set_item("m18a_gpb_rel_err_vs_gr", a.m18a_gpb_rel_err_vs_gr)?;
+    d.set_item("m18a_donoghue_slope", a.m18a_donoghue_slope)?;
+    d.set_item("m18b_splitting_over_c0_sq", a.m18b_splitting_over_c0_sq)?;
+    d.set_item("m18b_ppn_alpha1_bound", a.m18b_ppn_alpha1_bound)?;
+    d.set_item("m18b_ppn_alpha2_bound", a.m18b_ppn_alpha2_bound)?;
+    d.set_item("m18b_eta1_parity_zero", a.m18b_eta1_parity_zero)?;
+    d.set_item("m18b_custodial_vortex_ratio", a.m18b_custodial_vortex_ratio)?;
+    d.set_item("m18b_kahler_cushion_node", a.m18b_kahler_cushion_node)?;
+    d.set_item("m18b_dual_schubert_torque_sum", a.m18b_dual_schubert_torque_sum)?;
+    d.set_item("m18b_he4_kappa_m2_s", a.m18b_he4_kappa_m2_s)?;
+    d.set_item("m18b_pr_lifetime_1au_yr", a.m18b_pr_lifetime_1au_yr)?;
+    d.set_item("m18b_drori_kerr_rel_err", a.m18b_drori_kerr_rel_err)?;
+    d.set_item("m18b_drori_mcguire_rel_err", a.m18b_drori_mcguire_rel_err)?;
+    d.set_item("m18b_drori_te_lambda_boost", a.m18b_drori_te_lambda_boost)?;
+    d.set_item("m18a_allows_plucker_vortex", a.m18a_allows_plucker_vortex)?;
+    d.set_item("m18b_allows_plucker_vortex", a.m18b_allows_plucker_vortex)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_tangential_swirl_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let b = tangential_swirl::run_tangential_swirl_benchmark();
     let d = PyDict::new(py);
@@ -5026,6 +5057,13 @@ fn py_tangential_swirl_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, Py
     d.set_item("coriolis_f_45n_s_inv", b.coriolis_f_45n_s_inv)?;
     d.set_item("coriolis_work_dot_product", b.coriolis_work_dot_product)?;
     d.set_item("ss73_continuity_rel_err", b.ss73_continuity_rel_err)?;
+    d.set_item("berry_gyro_work_dot_product", b.berry_gyro_work_dot_product)?;
+    d.set_item("lamb_oseen_circ_ratio", b.lamb_oseen_circ_ratio)?;
+    d.set_item("kahler_cushion_at_node", b.kahler_cushion_at_node)?;
+    d.set_item("dual_schubert_torque_sum", b.dual_schubert_torque_sum)?;
+    d.set_item("drori_kerr_three_photon_rel_err", b.drori_kerr_three_photon_rel_err)?;
+    d.set_item("drori_mcguire_three_body_rel_err", b.drori_mcguire_three_body_rel_err)?;
+    d.set_item("drori_te_lambda_boost_ratio", b.drori_te_lambda_boost_ratio)?;
     Ok(d)
 }
 
@@ -5500,6 +5538,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_plan_cnc_repeaters_and_bands, m)?)?;
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
+    m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
     m.add_function(wrap_pyfunction!(

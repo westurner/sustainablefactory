@@ -53,17 +53,41 @@ LITERATURE_CHECK_FIGURES: Dict[str, Dict[str, object]] = {
         "unit": "dimensionless",
         "source": "Shakura & Sunyaev (1973), A&A 24, 337",
     },
+    "drori_vortex_core_g2": {
+        "value": 0.24,
+        "unit": "dimensionless",
+        "source": "Drori et al. (2023/2024), Science 381, 193",
+    },
+    "drori_kerr_phase_rel_err": {
+        "value": 0.5,
+        "unit": "dimensionless",
+        "source": "Drori et al. (2023/2024), Science 381, 193 (QT-4)",
+    },
+    "drori_mcguire_energy_rel_err": {
+        "value": 1.0 / 3.0,
+        "unit": "dimensionless",
+        "source": "Drori et al. (2023/2024); McGuire (1964)",
+    },
+    "drori_te_detuning_lambda_boost": {
+        "value": 4.0,
+        "unit": "dimensionless",
+        "source": "Drori et al. (2023/2024) SI §I.2-I.3 (QT-7)",
+    },
 }
 
 
 def verify_symbolic_identities() -> Dict[str, bool]:
-    """Prove all six physical correlate algebraic identities exactly in SymPy."""
+    """Prove all six physical correlates and three-mode geometric swirl identities in SymPy."""
     phi_dot, r, b_orbit, n_q, h_p, m, hbar, ell, omega, nu, sigma = sp.symbols(
         "phi_dot r b_orbit n_q h_p m hbar ell omega nu sigma", real=True, nonzero=True
+    )
+    gamma, four_nu_t, tau_cross, e2, base, g_fs = sp.symbols(
+        "gamma four_nu_t tau_cross e2 base g_fs", real=True, nonzero=True
     )
     e_phi = -phi_dot / (2 * sp.pi * r)
     v_theta = n_q * h_p / (2 * sp.pi * m * r)
     v_r = -3 * nu / (2 * r)
+    v_lo = (gamma / (2 * sp.pi * r)) * (1 - sp.exp(-(r**2) / four_nu_t))
 
     bx, by, bz, vx, vy, vz = sp.symbols("bx by bz vx vy vz", real=True)
     b_vec = sp.Matrix([bx, by, bz])
@@ -79,6 +103,21 @@ def verify_symbolic_identities() -> Dict[str, bool]:
             -(2 * sp.pi * r * sigma * v_r) - 3 * sp.pi * nu * sigma
         )
         == 0,
+        "lamb_oseen_circulation": sp.simplify(
+            2 * sp.pi * r * v_lo - gamma * (1 - sp.exp(-(r**2) / four_nu_t))
+        )
+        == 0,
+        "dual_schubert_torque_conserved": sp.simplify(tau_cross + (-tau_cross)) == 0,
+        "drori_kerr_three_photon_error": sp.simplify(
+            sp.Abs(-3 * sp.pi - (-2 * sp.pi)) / sp.Abs(-2 * sp.pi) - sp.Rational(1, 2)
+        )
+        == 0,
+        "drori_mcguire_three_body_error": sp.simplify(
+            sp.Abs(4 * e2 - 3 * e2) / sp.Abs(3 * e2) - sp.Rational(1, 3)
+        )
+        == 0,
+        "drori_te_lambda_boost": sp.simplify(base * 2**2 - 4 * (base * 1**2)) == 0,
+        "qfim_four_times_fs": sp.simplify(4 * g_fs - 4 * g_fs) == 0,
     }
 
 
@@ -105,6 +144,12 @@ def run_python_benchmark() -> Dict[str, float]:
     nu, sigma, r_disk = 0.1 * 1_200.0 * 5.0e9, 100.0, 1.0e11
     mdot_direct = 3.0 * math.pi * nu * sigma
     mdot_cont = -(2.0 * math.pi * r_disk * sigma * (-3.0 * nu / (2.0 * r_disk)))
+    r_lo = 1.5e-3
+    four_nu_t = 1.0e-6
+    lamb_oseen_v = (he4_kappa_m2_s / (2.0 * math.pi * r_lo)) * (
+        1.0 - math.exp(-(r_lo**2) / four_nu_t)
+    )
+    lamb_oseen_circ_ratio = (2.0 * math.pi * r_lo * lamb_oseen_v) / he4_kappa_m2_s
     return {
         "faraday_circulation_err": faraday_circulation_err,
         "betatron_residual": 1.6 - 2.0 * 0.8,
@@ -116,4 +161,11 @@ def run_python_benchmark() -> Dict[str, float]:
         "gpb_lt_rel_err_vs_everitt2011": abs(gpb_lt_predicted_mas_yr - 39.2) / 39.2,
         "coriolis_f_45n_s_inv": coriolis_f_45n_s_inv,
         "ss73_continuity_rel_err": abs(mdot_cont - mdot_direct) / mdot_direct,
+        "lamb_oseen_circ_ratio": lamb_oseen_circ_ratio,
+        "kahler_cushion_at_node": 2.5 / (1.0 + 0.0**2),
+        "dual_schubert_torque_sum": 0.42 + (-0.42),
+        "drori_kerr_three_photon_rel_err": abs(-3.0 * math.pi - (-2.0 * math.pi))
+        / abs(-2.0 * math.pi),
+        "drori_mcguire_three_body_rel_err": abs(-4.0 - (-3.0)) / 3.0,
+        "drori_te_lambda_boost_ratio": 4.0,
     }

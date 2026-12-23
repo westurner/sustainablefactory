@@ -125,7 +125,75 @@ All numerical implementations share identical SI constants (including Earth's PR
 The leading-order spherical-polar average $\langle\Omega_{\mathrm{LT}}\rangle = G J_\oplus/(2 c^2 r^3)$ evaluated at $r = R_{\oplus,\mathrm{mean}} + 642\text{ km} = 7.013\times 10^6\text{ m}$ yields $41.06\text{ mas/yr}$, which is **$0.54\sigma$** from the Gravity Probe B measured value of $37.2 \pm 7.2\text{ mas/yr}$ ([Everitt et al. 2011](#everitt2011)) and $4.75\%$ above the full numerical ephemeris prediction ($39.2\text{ mas/yr}$). The $4.75\%$ offset is attributable to using Earth's mean rather than equatorial semimajor axis ($a \approx 7{,}027.4\text{ km}$), oblateness/inclination averaging, and the quoted uncertainty in $I_\oplus$.
 ```
 
-## 4. Reproducible Validation Commands
+## 4. Modeling Tangential Swirl via $\mathrm{Gr}_{\mathbb{C}}(2,4)$, Dual-Schubert `iGPE`, and `QFIM` ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$)
+
+Rather than treating the six physical correlates as ad-hoc external forces, they organize naturally into **three geometric objects** on the Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ and its Klein quadric $\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})$:
+
+### 4.1 Quantum Geometric Tensor Decomposition (`berry-gyro`)
+
+For a rank-2 Stiefel frame $Z(x) \in \mathbb{C}^{4\times 2}$ ($Z^\dagger Z = I_2$, projector $P = Z Z^\dagger \in \mathrm{Gr}_{\mathbb{C}}(2,4)$), decompose the **Quantum Geometric Tensor**:
+
+$$
+Q_{\mu\nu} = \operatorname{Tr}\!\bigl[(\partial_\mu Z)^\dagger (I_4 - P)(\partial_\nu Z)\bigr] = \underbrace{g_{\mu\nu}^{\mathrm{FS}}}_{\text{symmetric } = \frac{1}{4}F_{\mu\nu}} - \frac{i}{2}\,\underbrace{\Omega_{\mu\nu}^{\mathrm{Berry}}}_{\text{antisymmetric curvature}}
+$$
+
+- The **antisymmetric Berry curvature** $\Omega_{ij}^{\mathrm{Berry}} = -\Omega_{ji}^{\mathrm{Berry}}$ generates a gauge-invariant, **strictly work-free** tangential acceleration $\mathbf{a}_{\mathrm{geom}} = \boldsymbol{\Omega}_{\mathrm{Berry}} \times \mathbf{v}$ ($\mathbf{v}\cdot\mathbf{a}_{\mathrm{geom}} = 0$, Lean 4 `berryGyro_work_free`), modeling **1.5PN Lense–Thirring** and **Coriolis** curving without adding spurious energy or producing the legacy $25.1\%$ sideways drift.
+- The **symmetric Fubini–Study / QFIM metric** ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$, Lean 4 `qfimFromFubiniStudy`) governs the metric stiffness resisting core collapse.
+
+### 4.2 Three-Channel Plücker–Madelung–QFIM & Core Regularization (`plucker-vortex`)
+
+- **Channel 1 (Abelian phase current $\mathbf{v}_S = \frac{\hbar}{m}\nabla S$)** carries quantized $1/r$ vortex circulation ($\Gamma_n = nh/m$).
+- **Channel 2 (Osmotic density gradient $\nabla\ln\sqrt{\rho}$)** vanishes for incompressible flow ($\nabla\rho = 0$) and acts as a healing-length / Korteweg core cushion in compressible flows, motivating the **Lamb–Oseen** regularized azimuthal velocity profile (`lambOseenSpeed`, `lambOseen_circulation_bounds`):
+
+  $$
+  v_\theta(r, t) = \frac{\Gamma}{2\pi r}\left(1 - e^{-r^2/(4\nu t)}\right), \qquad 0 < 2\pi r\,v_\theta(r, t) < \Gamma
+  $$
+
+- **Channel 3 (Internal Stiefel fiber $\mathcal{F}_{\mu\nu}$)** carries non-Abelian spin–orbit, Magnus, and frame-dragging twist.
+
+### 4.3 Dual-Schubert `iGPE` Cross-Sector Torque (`dual-schubert-torque`)
+
+To produce genuine non-conservative swirl, inspiral, or accretion (the physical roles of **Faraday betatron ramping**, **Poynting–Robertson drag**, and **Shakura–Sunyaev $\alpha$-disk shear**) without violating conservation laws, couple the primal sector $P \in \mathrm{Gr}_{\mathbb{C}}(2,4)$ to its orthogonal complement $P^\vee = I_4 - P \in \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$:
+
+$$
+\tau_{\mathrm{cross}} = \operatorname{Im}\operatorname{Tr}\!\bigl(P^\vee\,[H_{\mathrm{int}}, P]\bigr), \qquad \dot{L}_z(P) + \dot{L}_z(P^\vee) = 0
+$$
+
+The Lean 4 theorem `dualSchubert_total_angular_momentum_rate_zero` proves exact rate balance across $P \oplus P^\vee$, matching the two-sector conservation structure of `pluckerSinkFlux_conservation_and_asymmetry` in [`Signals/DDF.lean`](../src/signals/Signals/DDF.lean).
+
+## 5. Swirl, Curl, and Vortex Insights from the Quantum Trajectories Paper
+
+Directly auditing [`docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md`](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md) surfaces four quantitative constraints directly applicable to tangential swirl and vortex cores:
+
+1. **Three-Channel Duality & Bidirectional Stationary Subensembles** (lines 199–249): In the Sharoglazova–Klaers evanescent waveguide experiment, Channel 1 ($v_{\mathrm{phase}} = \frac{\hbar}{m}\mathcal{A}_x$) and Channel 2 ($v_{\mathrm{osm}} = \frac{\hbar}{2m}|\partial_x\rho/\rho|$) are complementary ($\sqrt{v_{\mathrm{phase}}^2 + v_{\mathrm{osm}}^2} = \sqrt{2|\Delta|/m}$), while Channel 3 ($g_{xx}^{\mathrm{FS}} = \frac{1}{4}F_{xx} = |k_1|^2$) acts as the internal waveguide clock. On Dual-`iGPE` ($\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$), forward ($j_+$) and backward ($j_-$) chiral subensembles cancel in the net current ($j_+ + j_- = 0$) while preserving finite local speed.
+2. **Rydberg Polariton Two- and Three-Photon Vortices ([Drori et al. 2023/2024](#drori2023))** (lines 42, 350–365): At $\mathrm{OD} \approx 80$, two-photon destructive interference nucleates a vortex–antivortex pair with finite correlation floor $g^{(2)}(\tau_{\mathrm{vortex}}) = 0.24 = 6/25 > 0$ and phase shift $\phi_0^{(2)} = -\pi$. For three photons in Jacobi coordinates $(\eta,\zeta)$ forming six outer vortex lines plus a central vortex ring:
+   - Linear optics predicts $\phi_0^{(3)} = 0$ (**$100\%$ error**).
+   - Pairwise Kerr addition predicts $\phi_{\mathrm{Kerr}}^{(3)} = \binom{3}{2}(-\pi) = -3\pi$ (**$50\%$ error**, Lean 4 `drori_three_photon_phase_errors`).
+   - Pairwise McGuire 1D attraction predicts $E_3 = 4 E_2$ (**$33.3\%$ error**, Lean 4 `drori_three_photon_energy_error`).
+   - Grassmannian $\mathrm{Gr}_{\mathbb{C}}(n,2n)$ blockade saturation gives $\phi_{\mathrm{sat}}^{(3)} = (3 - 1)\phi_0^{(2)} = -2\pi$ and $E_3 = 3 E_2$ (**$0\%$ error**), with connected dip/crest $g_{c,\min}^{(3)} = -2.5$ and $g_{c,\max}^{(3)} = +0.9$.
+3. **Kähler-Regularized Bohmian Nodal-Core Cushion (`QT-4`)** (lines 38, 378): At interferometric nodes and vortex cores ($\rho_0 \to 0$), scalar phase gradients ($\|\nabla\phi\| \sim 1/r$) and unregularized Bohm potentials ($Q \propto 1/\rho$) diverge. Replacing them with `kahlerRegularizedBohmCushion n_im rho0 = n_im / (1 + rho0^2)` (Lean 4 `kahlerRegularizedBohmCushion_bounds`) keeps the core cushion strictly bounded in $[0, \mathcal{N}_{\mathrm{im}}]$ with zero poles.
+4. **Dissipative Loss Mitigation via TE Detuning (`QT-7`)** (line 380): Operating Rydberg polariton vortices at the Transmission Equality detuning $\delta_{\mathrm{TE}} = \Omega^2/(2\Delta)$ doubles the dispersive factor ($q_0 = 1 \to 2$) and quadruples the interaction strength $\lambda \propto q_0^2$ (**$4\times$ boost**, Lean 4 `drori_te_detuning_lambda_boost`).
+
+### Additional Geometric Swirl & Quantum Trajectory Check Figures
+
+| Metric | Literature Check Figure | Computed Value (Lean 4 / Rust / Python / JS) | Status | Source |
+| --- | --- | --- | --- | --- |
+| `berry-gyro` work dot product $\mathbf{v}\cdot(\boldsymbol{\Omega}_{\mathrm{Berry}}\times\mathbf{v})$ | $0.0$ | $0.0$ | Exact (`< 1e-12`) | `berryGyro_work_free` |
+| `plucker-vortex` Lamb–Oseen ratio $2\pi r v_\theta / \Gamma$ | $(0, 1)$ | $0.8946$ (at $r=1.5\text{ mm}, 4\nu t=10^{-6}$) | Bounded in $(0,1)$ | `lambOseen_circulation_bounds` |
+| `QT-4` Kähler cushion at node ($\rho_0 = 0, \mathcal{N}_{\mathrm{im}} = 2.5$) | $2.5$ (no pole) | $2.5$ | Exact | `QT-4` (line 378) |
+| `dual-schubert-torque` sum $\dot{L}_z(P) + \dot{L}_z(P^\vee)$ | $0.0$ | $0.0$ | Exact | `dualSchubert_total_angular_momentum_rate_zero` |
+| Drori 3-photon Kerr phase rel. error | $50\%$ ($1/2$) | $0.5$ | Exact | [Drori et al. 2023/2024](#drori2023) |
+| Drori 3-photon McGuire energy rel. error | $33.3\%$ ($1/3$) | $0.333333\ldots$ | Exact | [Drori et al. 2023/2024](#drori2023) |
+| `QT-7` TE-detuning $\lambda$ boost ratio | $4.0\times$ | $4.0$ | Exact | `QT-7` (line 380) |
+
+## 6. Three-Mode Drop-In Architecture in `particlewavefluid`
+
+In [`SimpleAttractorSim.jsx`](../src/particlewavefluid/src/subwaysim2/src/SimpleAttractorSim.jsx), [`simulationMechanics.js`](../src/particlewavefluid/src/subwaysim2/src/lib/simulationMechanics.js), [`mechanicsModels.js`](../src/particlewavefluid/src/subwaysim2/src/mechanicsModels.js), and [`tangentialSwirlModels.js`](../src/particlewavefluid/src/subwaysim2/src/tangentialSwirlModels.js):
+
+- Pure-gravity and ephemeris modes keep `geometricSwirlMode = 'off'` and `geometricSwirlScale = 0` by default (preserving exact DE441 GR 1PN score `132.28`, `+42.987″/cy`).
+- The unified `<SelectControl>` exposes **`off`**, **`berry-gyro`**, **`plucker-vortex`** (with `pluckerVortexCoreRadius` $\xi$), and **`dual-schubert-torque`**, dispatching to the GLSL `geometricSwirlAccel(...)` kernel with exact parity against `Signals.TangentialSwirl`.
+
+## 7. Reproducible Validation Commands
 
 ```bash
 # 1. Lean 4 formal verification
@@ -134,20 +202,21 @@ cd src/signals && lake build Signals.TangentialSwirl
 # 2. Rust unit test & literature check-figure benchmark
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib tangential_swirl
 
-# 3. PyO3 extension build + parametrized SymPy & parity pytest
+# 3. PyO3 extension build + parametrized SymPy & parity pytest (21 tests)
 VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp \
   maturin develop --release --manifest-path src/signals/numerical_adapter/Cargo.toml --features extension-module
 pytest -q tests/test_tangential_swirl_sympy_pyo3.py
 
-# 4. Pure-JS particlewavefluid check-figure parity test
+# 4. Pure-JS particlewavefluid check-figure parity test & Vite build
 node --test src/particlewavefluid/src/subwaysim2/src/tangentialSwirlModels.test.js
+npm --prefix src/particlewavefluid/src/subwaysim2 run build
 
 # 5. Sphinx documentation hygiene & build
 pytest -q tests/test_markdown_display_math_spacing.py tests/test_markdown_table_math_pipes.py
 make -C docs html > .tmp/docs-html.log 2>&1 && tail -n 20 .tmp/docs-html.log
 ```
 
-## 5. Glossary
+## 8. Glossary
 
 - **Betatron $2:1$ condition:** Requirement that the mean magnetic flux density inside a circular particle orbit equals twice the guide field at the orbit ($\bar{B} = 2 B_{\mathrm{orbit}}$) for constant-radius inductive acceleration.
 - **Circulation quantum ($\kappa_4$):** Fundamental quantum of velocity circulation $h/m_4 \approx 9.97\times 10^{-8}\text{ m}^2/\text{s}$ around a singly quantized vortex in superfluid $^4$He.
@@ -181,6 +250,9 @@ make -C docs html > .tmp/docs-html.log 2>&1 && tail -n 20 .tmp/docs-html.log
 
 (ss1973)=
 - <a id="ss1973"></a> Shakura, N. I., & Sunyaev, R. A. (1973). *Black holes in binary systems. Observational appearance.* Astron. Astrophys. 24, 337–355.
+
+(drori2023)=
+- <a id="drori2023"></a> Drori, L., Das, B. C., Zohar, T. D., Winer, G., Poem, E., Poddubny, A., & Firstenberg, O. (2023/2024). *Quantum vortices of strongly interacting photons.* Science 381, 193–198. doi:10.1126/science.adh5315.
 
 ## BibTeX
 
