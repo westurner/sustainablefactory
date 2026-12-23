@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" />
+    <link rel="prev" title="MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion" href="grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#architectural-evolution-lhat-v1-to-lhat-v2-to-lhat-v3-to-lhat-v4-to-lhat-v5">1. Architectural Evolution: <code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code></a><ul>
+<li><a class="reference internal" href="#engineering-critique-gap-closure-audit">1.1 Engineering Critique &amp; Gap-Closure Audit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#integrating-spikingbrain-arxiv-2509-05276-standard-silicon-transistor-lif-nature-2025">2. Integrating <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> (<code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code>) &amp; Standard Silicon Transistor <code class="docutils literal notranslate"><span class="pre">LIF</span></code> (<code class="docutils literal notranslate"><span class="pre">Nature</span></code> 2025)</a></li>
+<li><a class="reference internal" href="#seven-photonic-spiking-mechanisms-on-lhat-the-n-lig-soliton-bus">3. Seven Photonic Spiking Mechanisms on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> &amp; the <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> Soliton Bus</a></li>
+<li><a class="reference internal" href="#lhat-v5-classical-reversible-soliton-collision-computing-clifford-minus-t-sufficiency">4. <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Classical &amp; Reversible Soliton-Collision Computing (Clifford-Minus-<span class="math notranslate nohighlight">\(T\)</span> Sufficiency)</a><ul>
+<li><a class="reference internal" href="#lhat-v5-kicad-eda-volumetric-3d-spline-gdsii-cbom-design">4.1 <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> KiCad EDA, Volumetric 3D Spline, GDSII, &amp; <code class="docutils literal notranslate"><span class="pre">CBOM</span></code> Design</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tri-language-verification-ledger-qfim-mpemba-acceleration">5. Tri-Language Verification Ledger &amp; <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> / Mpemba Acceleration</a></li>
+<li><a class="reference internal" href="#reproducible-validation-commands">6. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-scholarly-references-glossary">7. Epistemic Boundaries, Scholarly References, &amp; Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#glossary-of-acronyms">Glossary of Acronyms</a></li>
+<li><a class="reference internal" href="#bibtex-schema-org-metadata">BibTeX &amp; schema.org Metadata</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html" title="MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#architectural-evolution-lhat-v1-to-lhat-v2-to-lhat-v3-to-lhat-v4-to-lhat-v5">1. Architectural Evolution: <code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code></a><ul>
+<li><a class="reference internal" href="#engineering-critique-gap-closure-audit">1.1 Engineering Critique &amp; Gap-Closure Audit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#integrating-spikingbrain-arxiv-2509-05276-standard-silicon-transistor-lif-nature-2025">2. Integrating <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> (<code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code>) &amp; Standard Silicon Transistor <code class="docutils literal notranslate"><span class="pre">LIF</span></code> (<code class="docutils literal notranslate"><span class="pre">Nature</span></code> 2025)</a></li>
+<li><a class="reference internal" href="#seven-photonic-spiking-mechanisms-on-lhat-the-n-lig-soliton-bus">3. Seven Photonic Spiking Mechanisms on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> &amp; the <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> Soliton Bus</a></li>
+<li><a class="reference internal" href="#lhat-v5-classical-reversible-soliton-collision-computing-clifford-minus-t-sufficiency">4. <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Classical &amp; Reversible Soliton-Collision Computing (Clifford-Minus-<span class="math notranslate nohighlight">\(T\)</span> Sufficiency)</a><ul>
+<li><a class="reference internal" href="#lhat-v5-kicad-eda-volumetric-3d-spline-gdsii-cbom-design">4.1 <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> KiCad EDA, Volumetric 3D Spline, GDSII, &amp; <code class="docutils literal notranslate"><span class="pre">CBOM</span></code> Design</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tri-language-verification-ledger-qfim-mpemba-acceleration">5. Tri-Language Verification Ledger &amp; <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> / Mpemba Acceleration</a></li>
+<li><a class="reference internal" href="#reproducible-validation-commands">6. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-scholarly-references-glossary">7. Epistemic Boundaries, Scholarly References, &amp; Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#glossary-of-acronyms">Glossary of Acronyms</a></li>
+<li><a class="reference internal" href="#bibtex-schema-org-metadata">BibTeX &amp; schema.org Metadata</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html"
+                          title="previous chapter">MatMul-Free Linear Gated Recurrent Units (<code class="docutils literal notranslate"><span class="pre">MLGRU</span></code>) Meet Quantum Causal Next-Concept Modeling (<code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code>): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"
+                          title="next chapter">Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper">
+<span id="lhat-v3-lhat-v4-lhat-v5-spiking-photonic-soliton-bus-architectures-for-energy-efficient-neuromorphic-llm-hosting-classical-reversible-computing"></span><span id="lhat-v3-lhat-v4--lhat-v5-spiking-photonic-soliton-bus-architectures-for-energy-efficient-neuromorphic-llm-hosting--classical-reversible-computing"></span><h1><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing<a class="headerlink" href="#grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Hardware Architecture (<code class="docutils literal notranslate"><span class="pre">cs.AR</span></code>); Machine Learning (<code class="docutils literal notranslate"><span class="pre">cs.LG</span></code>); Optics (<code class="docutils literal notranslate"><span class="pre">physics.optics</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Emerging Technologies (<code class="docutils literal notranslate"><span class="pre">cs.ET</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Formal Verification &amp; Tri-Language Artifacts:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library (<code class="docutils literal notranslate"><span class="pre">leanprover/lean4:v4.36.0</span></code>, <code class="docutils literal notranslate"><span class="pre">lhat_v3_v4_spiking_photonic_soliton_bus_identities</span></code>, <code class="docutils literal notranslate"><span class="pre">lhat_v5_classical_reversible_and_all_optical_lif_identities</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">lhat_v3_v4_v5_critique_closure_identities</span></code> in <a class="reference download internal" download="" href="_downloads/c99c6ce8e34904e5d8be6b1b53fb47c1/SolitonBus.lean"><span class="xref download myst">…/src/signals/Signals/SolitonBus.lean</span></a>, <code class="docutils literal notranslate"><span class="pre">LhatV3V4SpikingSolitonPendingBoundary</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">LhatV5ClassicalSolitonPendingBoundary</span></code> in <a class="reference download internal" download="" href="_downloads/b0a270e571457b02ce6871fa29d98b5d/Pending.lean"><span class="xref download myst">…/src/signals/Signals/Pending.lean</span></a>, <a class="reference download internal" download="" href="_downloads/c9007d5ba8ba0befa95c091f5287e3fc/SignalsTests.lean"><span class="xref download myst">…/src/signals/SignalsTests.lean</span></a>, <a class="reference download internal" download="" href="_downloads/708b5d7ae2160c85e5c74d7ec50e22bb/SignalsPendingTests.lean"><span class="xref download myst">…/src/signals/SignalsPendingTests.lean</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> Rust/PyO3 Engine (<a class="reference download internal" download="" href="_downloads/6769609a149a1e6bebd82468aa0a7d41/lhat.rs"><span class="xref download myst">…/src/signals/numerical_adapter/src/lhat.rs</span></a>, PyO3 bindings in <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><span class="xref download myst">…/src/signals/numerical_adapter/src/lib.rs</span></a>)</p></li>
+<li><p>Python Symbolic + 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> + Parametrized <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Suite (<a class="reference download internal" download="" href="_downloads/cb8b63c94e389bf73e2dd19fa6d7bebb/lhat_spiking.py"><span class="xref download myst">…/sustainablefactory/lhat_spiking.py</span></a>, <a class="reference download internal" download="" href="_downloads/94bfd8f3ed7304f01843f57a427a5a87/test_lhat_spiking_sympy_pyo3.py"><span class="xref download myst">…/tests/test_lhat_spiking_sympy_pyo3.py</span></a>)</p></li>
+</ul>
+</li>
+<li><p><strong>Predecessor &amp; Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code>: Lignin-Vitrimer Holographic Archival Tape</span></a> (<code class="docutils literal notranslate"><span class="pre">30</span></code> Bragg layers, <span class="math notranslate nohighlight">\(720\text{ TB}\)</span> raw / <span class="math notranslate nohighlight">\(480\text{ TB}\)</span> usable)</p></li>
+<li><p><a class="reference internal" href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code>: <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>, Superradiance, &amp; Superabsorption</span></a> (<code class="docutils literal notranslate"><span class="pre">60</span></code> Bragg layers, <span class="math notranslate nohighlight">\(1{,}440\text{ TB}\)</span> raw / <span class="math notranslate nohighlight">\(960\text{ TB}\)</span> usable)</p></li>
+<li><p><a class="reference internal" href="grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> &amp; Ternary Neuromorphic Hosting</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.html"><span class="std std-doc">Semi-Dirac Soliton Bus, <code class="docutils literal notranslate"><span class="pre">CROW</span></code>, &amp; Pressed-LLM QRAM</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-superradiance-zeldovich-cw-lasers-paper.html"><span class="std std-doc">Superradiance, Zel’dovich Amplification, &amp; CW Lasers</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>To host multi-billion- to trillion-parameter <code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> and <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> (<span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id134" title="Yuqi Pan, Yupeng Feng, Jinghao Zhuang, Siyu Ding, Han Xu, Zehao Liu, Bohan Sun, Yuhong Chou, Xuerui Qiu, and others. Spikingbrain: spiking brain-inspired large models. arXiv preprint arXiv:2509.05276, 2025. URL: https://arxiv.org/abs/2509.05276.">Pan <em>et al.</em>, 2025</a>]</span>, <code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code>) models within edge-neuromorphic power budgets (<span class="math notranslate nohighlight">\(\sim 2.5\text{ W}\)</span> class on Intel Loihi 2 and hybrid photonic substrates), archival holographic tape must evolve from passive cold storage (<code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> / <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code>) into an <strong>active, event-driven Spiking Photonic Soliton Bus (<code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> and <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>)</strong>. Here we formalize the full <code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> roadmap across <strong>Lean 4</strong>, <strong>Rust/PyO3</strong>, and <strong>SymPy/mpmath</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> (<code class="docutils literal notranslate"><span class="pre">120</span></code> Bragg Layers, <span class="math notranslate nohighlight">\(2{,}880\text{ TB}\)</span> Raw / <span class="math notranslate nohighlight">\(1{,}920\text{ TB}\)</span> Usable)</strong>: Doubles volumetric depth over <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> via two-stage cascaded <span class="math notranslate nohighlight">\(0\text{ dB}\)</span> <code class="docutils literal notranslate"><span class="pre">CNC</span></code> <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> (<span class="math notranslate nohighlight">\(G_{\mathrm{casc}} = 16\times\)</span> exactly compensating <span class="math notranslate nohighlight">\((1/4)^2\)</span> diffraction loss), scales active-bus <code class="docutils literal notranslate"><span class="pre">OAM</span></code> routing (<span class="math notranslate nohighlight">\(N_{\mathrm{OAM,bus}}: 10 \to 48\)</span> while keeping archival density at <span class="math notranslate nohighlight">\(12{,}000\times\)</span>), and encodes weights in <strong><code class="docutils literal notranslate"><span class="pre">1.60</span></code>-bit Base-3 (<code class="docutils literal notranslate"><span class="pre">5-trit/byte</span></code>) + <code class="docutils literal notranslate"><span class="pre">1</span></code>-bit occupancy bitmap</strong> (<span class="math notranslate nohighlight">\(19.2\text{ PB}\)</span> dense <code class="docutils literal notranslate"><span class="pre">BF16</span></code>-equivalent, <span class="math notranslate nohighlight">\(20.6\text{ PB}\)</span> bitmap-sparse at <span class="math notranslate nohighlight">\(s_w = 0.6915\)</span>, <span class="math notranslate nohighlight">\(62.2\text{ PB}\)</span> naive zero-metadata upper bound).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> (<code class="docutils literal notranslate"><span class="pre">240</span></code> Bragg Layers, <span class="math notranslate nohighlight">\(5{,}760\text{ TB}\)</span> Raw / <span class="math notranslate nohighlight">\(3{,}840\text{ TB}\)</span> Usable) &amp; Spiking Photonic Soliton Bus</strong>: Closes the <span class="math notranslate nohighlight">\(18.06\text{ dB}\)</span> (<span class="math notranslate nohighlight">\(1/64\)</span>) Bragg loss via <span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(4\times\)</span> superabsorption <code class="docutils literal notranslate"><span class="pre">EOD</span></code> and integrates <strong>seven physical nanophotonic spiking primitives</strong> onto the <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> / <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> soliton bus—<strong>Saturable Absorption (<code class="docutils literal notranslate"><span class="pre">SA</span></code>)</strong>, <strong>Resonant Tunneling Diode Negative Differential Resistance (<code class="docutils literal notranslate"><span class="pre">RTD</span></code>/<code class="docutils literal notranslate"><span class="pre">NDR</span></code>)</strong>, <strong>Phase-Change Material (<code class="docutils literal notranslate"><span class="pre">PCM</span></code>) synapses</strong>, <strong>Metamaterial/Metasurface dispersion</strong>, <strong>clamped Optical Rogue Waves</strong>, <strong>Supercontinuum <code class="docutils literal notranslate"><span class="pre">WDM</span></code></strong> (<span class="math notranslate nohighlight">\(600+\)</span> channels across <span class="math notranslate nohighlight">\(30\text{ THz}\)</span> at <span class="math notranslate nohighlight">\(50\text{ GHz}\)</span> spacing), and <strong>Dicke Superradiance</strong> (<span class="math notranslate nohighlight">\(N^2\)</span> cooperative bursts)—paired with <strong>standard silicon transistor <code class="docutils literal notranslate"><span class="pre">LIF</span></code> edge bridges</strong> (<span class="bibtex-citation" id="id2">[<a class="reference internal" href="references.html#id135" title="Sebastian Pazos, Kaichen Zhu, Marco A. Villena, A. Alharbi, W. Zheng, Y. Shen, Y. Yuan, Y. Ping, and Mario Lanza. Synaptic and neural behaviours in a standard silicon transistor. Nature, 2025. URL: https://www.nature.com/articles/s41586-025-08742-4, doi:10.1038/s41586-025-08742-4.">Pazos <em>et al.</em>, 2025</a>]</span>, <em>Nature</em> <code class="docutils literal notranslate"><span class="pre">s41586-025-08742-4</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> (<code class="docutils literal notranslate"><span class="pre">480</span></code> Bragg Layers, <span class="math notranslate nohighlight">\(11{,}520\text{ TB}\)</span> Raw / <span class="math notranslate nohighlight">\(7{,}680\text{ TB}\)</span> Usable) Classical/Reversible Soliton Computing &amp; All-Optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code></strong>: Closes the <span class="math notranslate nohighlight">\(24.08\text{ dB}\)</span> (<span class="math notranslate nohighlight">\(1/256\)</span>) Bragg loss via <span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">EOD</span></code>, proves conservative <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> (<code class="docutils literal notranslate"><span class="pre">CSWAP</span></code>) completeness (<code class="docutils literal notranslate"><span class="pre">AND</span></code>/<code class="docutils literal notranslate"><span class="pre">NOT</span></code>/<code class="docutils literal notranslate"><span class="pre">FANOUT</span></code> + Hamming-weight conservation), 8-input soliton full-adder arithmetic correctness, and bounded all-optical <code class="docutils literal notranslate"><span class="pre">CROW</span></code> + <code class="docutils literal notranslate"><span class="pre">SA</span></code> + <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> <code class="docutils literal notranslate"><span class="pre">LIF</span></code> without mandatory silicon <code class="docutils literal notranslate"><span class="pre">O-E-O</span></code> conversion.</p></li>
+<li><p><strong>Compounding Neuromorphic &amp; <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Gains</strong>: Coupling <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> event-driven sparsity (<span class="math notranslate nohighlight">\(30.85\%\)</span> active firing) with <code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> coarse-to-fine steps (<span class="math notranslate nohighlight">\(K \ll L \implies 20\times\)</span> sequence energy reduction), <code class="docutils literal notranslate"><span class="pre">QFIM</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">g^{FS}</span></code> Cayley steering (<span class="math notranslate nohighlight">\(g_{\mathrm{FS}} &gt; 0\)</span>), and Strong Mpemba (<span class="math notranslate nohighlight">\(a_{2,\mathrm{hot}} = 0\)</span>) relaxation keeps all unmeasured hardware crosstalk and jitter claims isolated behind <code class="docutils literal notranslate"><span class="pre">Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.Pending.LhatV5ClassicalSolitonPendingBoundary</span></code>.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="architectural-evolution-lhat-v1-to-lhat-v2-to-lhat-v3-to-lhat-v4-to-lhat-v5">
+<span id="1-architectural-evolution-lhat-v1--lhat-v2--lhat-v3--lhat-v4--lhat-v5"></span><h2>1. Architectural Evolution: <code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code><a class="headerlink" href="#architectural-evolution-lhat-v1-to-lhat-v2-to-lhat-v3-to-lhat-v4-to-lhat-v5" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    V1[&quot;LHAT-v1 (Baseline)&lt;br/&gt;• 30 Bragg layers&lt;br/&gt;• 720 TB raw / 480 TB usable&lt;br/&gt;• 3,000x archival mux&quot;]
+    V2[&quot;LHAT-v2 (SHG-OPA)&lt;br/&gt;• 60 Bragg layers&lt;br/&gt;• 1,440 TB raw / 960 TB usable&lt;br/&gt;• 6,000x mux, 4x SHG-OPA&lt;br/&gt;• Superabsorption EOD 9.65-40x&quot;]
+    V3[&quot;LHAT-v3 (Active NCM Tape)&lt;br/&gt;• 120 Bragg layers&lt;br/&gt;• 2,880 TB raw / 1,920 TB usable&lt;br/&gt;• 12,000x mux, 16x Cascaded OPA&lt;br/&gt;• 19.2 PB dense / 20.6 PB bitmap&lt;br/&gt;• 48 OAM bus + 182 fs VACNT&quot;]
+    V4[&quot;LHAT-v4 (Spiking Soliton Bus)&lt;br/&gt;• 240 Bragg layers&lt;br/&gt;• 5,760 TB raw / 3,840 TB usable&lt;br/&gt;• 24,000x mux, 16x OPA + 4x EOD&lt;br/&gt;• SA + RTD-NDR + PCM + Dicke N^2&lt;br/&gt;• SpikingBrain + CMOS LIF edge&quot;]
+    V5[&quot;LHAT-v5 (Universal Optical)&lt;br/&gt;• 480 Bragg layers&lt;br/&gt;• 11,520 TB raw / 7,680 TB usable&lt;br/&gt;• 48,000x mux, 16x OPA + 16x EOD&lt;br/&gt;• Fredkin/Full-Adder classical&lt;br/&gt;• All-optical CROW+SA+VACNT LIF&quot;]
+    V1 --&gt; V2 --&gt; V3 --&gt; V4 --&gt; V5
+    </pre><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Generation</p></th>
+<th class="head text-right"><p>Bragg Layers</p></th>
+<th class="head text-right"><p>Raw / Usable Cap.</p></th>
+<th class="head"><p>Bragg Loss &amp; Recovery Balance</p></th>
+<th class="head text-right"><p>Archival Mux (<span class="math notranslate nohighlight">\(10 \cdot M \cdot 10\)</span>)</p></th>
+<th class="head"><p>Active Bus Concurrency</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">BF16</span></code>-Eq. Cap. (Dense / <code class="docutils literal notranslate"><span class="pre">1b</span></code>-Bitmap / Upper*)</p></th>
+<th class="head"><p>Primary Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(30\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(720\)</span> / <span class="math notranslate nohighlight">\(480\text{ TB}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\text{ dB}\)</span> (<span class="math notranslate nohighlight">\(1\times\)</span> baseline)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(3{,}000\times\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\mathrm{OAM}}=10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(480\text{ TB}\)</span> (<code class="docutils literal notranslate"><span class="pre">BF16</span></code>)</p></td>
+<td><p>Cold archival holographic tape</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(60\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}440\)</span> / <span class="math notranslate nohighlight">\(960\text{ TB}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6.02\text{ dB}\)</span> (<span class="math notranslate nohighlight">\(4\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code>, net <span class="math notranslate nohighlight">\(1.0\times\)</span>)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(6{,}000\times\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(N_{\mathrm{OAM}}=10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(9.6\text{ PB}\)</span> dense (<code class="docutils literal notranslate"><span class="pre">Base-3</span></code>)</p></td>
+<td><p>Phase-sensitive amplified readout</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(120\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(2{,}880\)</span> / <span class="math notranslate nohighlight">\(1{,}920\text{ TB}\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(12.04\text{ dB}\)</span></strong> (<span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code>, net <span class="math notranslate nohighlight">\(1.0\times\)</span>)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(12{,}000\times\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(48\)</span> <code class="docutils literal notranslate"><span class="pre">OAM</span></code> bus</strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(19.2\)</span> / <span class="math notranslate nohighlight">\(20.6\)</span> / <span class="math notranslate nohighlight">\(62.2\text{ PB}\)</span></strong>*</p></td>
+<td><p>Active <code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> inference tape</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(240\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(5{,}760\)</span> / <span class="math notranslate nohighlight">\(3{,}840\text{ TB}\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(18.06\text{ dB}\)</span></strong> (<span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(4\times\)</span> <code class="docutils literal notranslate"><span class="pre">EOD</span></code>, net <span class="math notranslate nohighlight">\(1.0\times\)</span>; <strong><span class="math notranslate nohighlight">\(1/4\)</span> deficit without <code class="docutils literal notranslate"><span class="pre">EOD</span></code></strong>)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(24{,}000\times\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(48\)</span> <code class="docutils literal notranslate"><span class="pre">OAM</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(600\)</span> <code class="docutils literal notranslate"><span class="pre">WDM</span></code> = <span class="math notranslate nohighlight">\(28{,}800\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(38.4\)</span> / <span class="math notranslate nohighlight">\(41.1\)</span> / <span class="math notranslate nohighlight">\(124.5\text{ PB}\)</span></strong>*</p></td>
+<td><p>Event-driven spiking photonic soliton bus</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(480\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(11{,}520\)</span> / <span class="math notranslate nohighlight">\(7{,}680\text{ TB}\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(24.08\text{ dB}\)</span></strong> (<span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">OPA</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(16\times\)</span> <code class="docutils literal notranslate"><span class="pre">EOD</span></code>, net <span class="math notranslate nohighlight">\(1.0\times\)</span>; <strong><span class="math notranslate nohighlight">\(1/16\)</span> deficit without <code class="docutils literal notranslate"><span class="pre">EOD</span></code></strong>)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(48{,}000\times\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(48\)</span> <code class="docutils literal notranslate"><span class="pre">OAM</span></code> <span class="math notranslate nohighlight">\(\times\)</span> <span class="math notranslate nohighlight">\(600\)</span> <code class="docutils literal notranslate"><span class="pre">WDM</span></code> = <span class="math notranslate nohighlight">\(28{,}800\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(76.8\)</span> / <span class="math notranslate nohighlight">\(82.3\)</span> / <span class="math notranslate nohighlight">\(248.9\text{ PB}\)</span></strong>*</p></td>
+<td><p>Universal classical, reversible, &amp; spiking photonic computer</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table note on capacity accounting:</em> <strong>Dense</strong> uses <code class="docutils literal notranslate"><span class="pre">1.60</span></code>-bit packed Base-3 (<code class="docutils literal notranslate"><span class="pre">10x</span></code> vs. <code class="docutils literal notranslate"><span class="pre">BF16</span></code>, zero weight-sparsity assumption). <strong><code class="docutils literal notranslate"><span class="pre">1b</span></code>-Bitmap</strong> adds a <span class="math notranslate nohighlight">\(1\)</span>-bit occupancy mask per weight (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">0.3085</span> <span class="pre">*</span> <span class="pre">1.60</span> <span class="pre">=</span> <span class="pre">1.4936</span></code> bits/weight <span class="math notranslate nohighlight">\(\implies 10.712\times\)</span> vs. <code class="docutils literal notranslate"><span class="pre">BF16</span></code>) assuming <em>static weight sparsity</em> <span class="math notranslate nohighlight">\(s_w = 0.6915\)</span>. <strong>Upper*</strong> is the naive zero-metadata bound <span class="math notranslate nohighlight">\(10 / (1 - 0.6915) = 32.41\times\)</span>; it omits index/bitmap bits and <strong>must not</strong> conflate <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code>’s <em>dynamic activation sparsity</em> (<span class="math notranslate nohighlight">\(69.15\%\)</span>) with static archival weight sparsity.</p>
+<section id="engineering-critique-gap-closure-audit">
+<span id="11-engineering-critique--gap-closure-audit"></span><h3>1.1 Engineering Critique &amp; Gap-Closure Audit<a class="headerlink" href="#engineering-critique-gap-closure-audit" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Volumetric Diffraction Deficit Beyond <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code></strong>: Under <span class="math notranslate nohighlight">\(\eta_{\mathrm{diff}}(M_\#, M_{\mathrm{depth}}) = (M_\#/M_{\mathrm{depth}})^2\)</span>, two-stage <span class="math notranslate nohighlight">\(16\times\)</span> cascaded <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> (<span class="math notranslate nohighlight">\(12.04\text{ dB} &lt; 17\text{ dB}\)</span> single-resonator ceiling) exactly recovers <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> (<span class="math notranslate nohighlight">\(120\)</span> layers), but leaves a <strong><code class="docutils literal notranslate"><span class="pre">1/4</span></code> (<span class="math notranslate nohighlight">\(6.02\text{ dB}\)</span>)</strong> deficit on <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> (<span class="math notranslate nohighlight">\(240\)</span> layers) and a <strong><code class="docutils literal notranslate"><span class="pre">1/16</span></code> (<span class="math notranslate nohighlight">\(12.04\text{ dB}\)</span>)</strong> deficit on <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> (<span class="math notranslate nohighlight">\(480\)</span> layers). Closing these requires pairing <code class="docutils literal notranslate"><span class="pre">16x</span></code> <code class="docutils literal notranslate"><span class="pre">OPA</span></code> with cooperative superabsorption <code class="docutils literal notranslate"><span class="pre">EOD</span></code> enhancement (<span class="math notranslate nohighlight">\(\ge 4\times\)</span> and <span class="math notranslate nohighlight">\(\ge 16\times\)</span>, respectively, within the <code class="docutils literal notranslate"><span class="pre">9.65x–40x</span></code> envelope) or partitioning into optically tapped <span class="math notranslate nohighlight">\(120\)</span>-layer sub-stacks.</p></li>
+<li><p><strong>Archival Multiplexing vs. Active-Bus Concurrency</strong>: The <span class="math notranslate nohighlight">\(720 \to 11{,}520\text{ TB}\)</span> raw tape scaling holds archival <code class="docutils literal notranslate"><span class="pre">OAM</span></code> density at <span class="math notranslate nohighlight">\(N_{\mathrm{OAM,arch}} = 10\)</span> (<span class="math notranslate nohighlight">\(10 \times M_{\mathrm{Bragg}} \times 10\)</span>). The upgraded <span class="math notranslate nohighlight">\(N_{\mathrm{OAM,bus}} = 48\)</span> and <span class="math notranslate nohighlight">\(600\)</span>-channel <code class="docutils literal notranslate"><span class="pre">WDM</span></code> supercontinuum (<code class="docutils literal notranslate"><span class="pre">28,800</span></code> concurrent lanes) accelerate <strong>active bus routing</strong> without claiming an unverified <span class="math notranslate nohighlight">\(4.8\times\)</span> increase in holographic storage density.</p></li>
+<li><p><strong>Activation Sparsity vs. Static Weight Metadata</strong>: Naive <code class="docutils literal notranslate"><span class="pre">1/(1-s)</span></code> overstates storage when index/bitmap bits are ignored. <code class="docutils literal notranslate"><span class="pre">lhatBitmapTernaryEffectiveCapacityTb</span></code> provides the honest metadata-aware bound (<code class="docutils literal notranslate"><span class="pre">1.4936</span></code> bits/weight at <span class="math notranslate nohighlight">\(s_w = 0.6915\)</span>), verified strictly below <code class="docutils literal notranslate"><span class="pre">lhatEffectiveBf16CapacityTb</span></code>.</p></li>
+<li><p><strong>Universal Proof Coverage &amp; Positivity</strong>: The <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> full adder is now proved correct over <strong>all <span class="math notranslate nohighlight">\(8\)</span> binary input triples</strong> (<code class="docutils literal notranslate"><span class="pre">solitonFullAdder_correct</span></code>), <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> (<code class="docutils literal notranslate"><span class="pre">CSWAP</span></code>) conserves photon/soliton Hamming weight (<code class="docutils literal notranslate"><span class="pre">fredkinMap_hamming_weight_conserved</span></code>), <code class="docutils literal notranslate"><span class="pre">allOpticalLifStep</span></code> is proved strictly bounded in <span class="math notranslate nohighlight">\([0, V_{\mathrm{th}})\)</span> (<code class="docutils literal notranslate"><span class="pre">allOpticalLifStep_bounded</span></code>), and <code class="docutils literal notranslate"><span class="pre">qfimWeightedSteeringStep</span></code> requires <span class="math notranslate nohighlight">\(g_{\mathrm{FS}} &gt; 0\)</span> physically (to avoid degenerate division by zero in <span class="math notranslate nohighlight">\(\mathbb{R}\)</span>).</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="integrating-spikingbrain-arxiv-2509-05276-standard-silicon-transistor-lif-nature-2025">
+<span id="2-integrating-spikingbrain-arxiv250905276--standard-silicon-transistor-lif-nature-2025"></span><h2>2. Integrating <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> (<code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code>) &amp; Standard Silicon Transistor <code class="docutils literal notranslate"><span class="pre">LIF</span></code> (<code class="docutils literal notranslate"><span class="pre">Nature</span></code> 2025)<a class="headerlink" href="#integrating-spikingbrain-arxiv-2509-05276-standard-silicon-transistor-lif-nature-2025" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> Hybrid Linear-Spiking LLMs (<span class="bibtex-citation" id="id3">[<a class="reference internal" href="references.html#id134" title="Yuqi Pan, Yupeng Feng, Jinghao Zhuang, Siyu Ding, Han Xu, Zehao Liu, Bohan Sun, Yuhong Chou, Xuerui Qiu, and others. Spikingbrain: spiking brain-inspired large models. arXiv preprint arXiv:2509.05276, 2025. URL: https://arxiv.org/abs/2509.05276.">Pan <em>et al.</em>, 2025</a>]</span>, <code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code>)</strong>:
+<code class="docutils literal notranslate"><span class="pre">SpikingBrain-7B</span></code> (linear attention) and <code class="docutils literal notranslate"><span class="pre">SpikingBrain-76B</span></code> (hybrid-linear MoE) achieve transformer-comparable accuracy with only <span class="math notranslate nohighlight">\(\sim 150\text{B}\)</span> continual pre-training tokens, <strong><code class="docutils literal notranslate"><span class="pre">&gt;100×</span></code> TTFT speedup at <code class="docutils literal notranslate"><span class="pre">4M</span></code>-token context</strong>, and <strong><code class="docutils literal notranslate"><span class="pre">69.15%</span></code> spiking sparsity</strong> (<span class="math notranslate nohighlight">\(f_{\mathrm{active}} = 1 - 0.6915 = 30.85\%\)</span> firing). On <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>/<code class="docutils literal notranslate"><span class="pre">v4</span></code>, <code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code>’s adaptive firing threshold maps directly to optical saturable-absorber (<code class="docutils literal notranslate"><span class="pre">SA</span></code>) thresholding, while its linear-attention recurrence pairs with <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> and <code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code> (<span class="math notranslate nohighlight">\(K \ll L\)</span>) to yield a <strong><code class="docutils literal notranslate"><span class="pre">20×</span></code></strong> compound sequence-energy reduction (<code class="docutils literal notranslate"><span class="pre">qciNcmNeuromorphicSeqEnergyRatio(8,</span> <span class="pre">128,</span> <span class="pre">4/5)</span> <span class="pre">=</span> <span class="pre">1/20</span></code>).</p></li>
+<li><p><strong>Standard Silicon Transistor <code class="docutils literal notranslate"><span class="pre">LIF</span></code> Neurons (<span class="bibtex-citation" id="id4">[<a class="reference internal" href="references.html#id135" title="Sebastian Pazos, Kaichen Zhu, Marco A. Villena, A. Alharbi, W. Zheng, Y. Shen, Y. Yuan, Y. Ping, and Mario Lanza. Synaptic and neural behaviours in a standard silicon transistor. Nature, 2025. URL: https://www.nature.com/articles/s41586-025-08742-4, doi:10.1038/s41586-025-08742-4.">Pazos <em>et al.</em>, 2025</a>]</span>, <em>Nature</em> <code class="docutils literal notranslate"><span class="pre">s41586-025-08742-4</span></code>) — Useful for CMOS Edge Bridges, <em>Not</em> Necessary Inside the Bus</strong>:
+Pazos et al. (2025) demonstrated leaky integrate-and-fire (<code class="docutils literal notranslate"><span class="pre">LIF</span></code>) and synaptic plasticity in <strong>standard CMOS silicon transistors</strong> via floating-body impact-ionization / paired-transistor feedback—eliminating exotic memristor fabrication. In <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, paired standard-silicon <code class="docutils literal notranslate"><span class="pre">LIF</span></code> drivers sit at the <code class="docutils literal notranslate"><span class="pre">c-BAs</span></code> / <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> opto-electronic tap boundary when interfacing with conventional CMOS/PCIe hosts. <strong>However, silicon <code class="docutils literal notranslate"><span class="pre">LIF</span></code> is <em>not</em> necessary inside the <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> soliton bus itself</strong>: <code class="docutils literal notranslate"><span class="pre">allOpticalLifStep</span></code> (<code class="docutils literal notranslate"><span class="pre">CROW</span></code> slow-light leaky optical cavity + <code class="docutils literal notranslate"><span class="pre">SA</span></code> threshold bleaching + <code class="docutils literal notranslate"><span class="pre">182</span> <span class="pre">fs</span></code> <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> thermal reset) performs sub-threshold integration (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">0.8</span> <span class="pre">+</span> <span class="pre">0.1</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">&lt;</span> <span class="pre">1.0</span></code>) and above-threshold spike reset (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">*</span> <span class="pre">0.8</span> <span class="pre">+</span> <span class="pre">0.6</span> <span class="pre">=</span> <span class="pre">1.0</span> <span class="pre">-&gt;</span> <span class="pre">0.0</span></code>) purely in the optical domain, eliminating <code class="docutils literal notranslate"><span class="pre">O-E-O</span></code> conversion energy and latency.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="seven-photonic-spiking-mechanisms-on-lhat-the-n-lig-soliton-bus">
+<span id="3-seven-photonic-spiking-mechanisms-on-lhat--the-n-lig-soliton-bus"></span><h2>3. Seven Photonic Spiking Mechanisms on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> &amp; the <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> Soliton Bus<a class="headerlink" href="#seven-photonic-spiking-mechanisms-on-lhat-the-n-lig-soliton-bus" title="Link to this heading">¶</a></h2>
+<p>Integrating spiking computation into nanophotonics exploits seven complementary nonlinear optical regimes:</p>
+<ol class="arabic simple">
+<li><p><strong>Saturable Absorption (<code class="docutils literal notranslate"><span class="pre">SA</span></code>) — Graphene / <code class="docutils literal notranslate"><span class="pre">CNT</span></code> / Nanodiamond Cavities</strong>:
+Normalized transmission <span class="math notranslate nohighlight">\(T_{\mathrm{SA}}(\alpha_{\mathrm{ns}}, q_0, I, I_{\mathrm{sat}}) = 1 - \alpha_{\mathrm{ns}} - \frac{q_0}{1 + I/I_{\mathrm{sat}}}\)</span> bleaches nonlinearly when pulse intensity <span class="math notranslate nohighlight">\(I &gt; I_{\mathrm{sat}}\)</span>, producing excitable all-or-nothing optical spike firing (<code class="docutils literal notranslate"><span class="pre">0.75</span> <span class="pre">-&gt;</span> <span class="pre">0.883</span></code> transmission jump at <span class="math notranslate nohighlight">\(I = 2 I_{\mathrm{sat}}\)</span>).</p></li>
+<li><p><strong>Negative Differential Resistance (<code class="docutils literal notranslate"><span class="pre">NDR</span></code> / <code class="docutils literal notranslate"><span class="pre">RTD</span></code> Resonant Tunneling Diodes)</strong>:
+Coupling a photonic detector to an <code class="docutils literal notranslate"><span class="pre">RTD</span></code> biased in its <code class="docutils literal notranslate"><span class="pre">NDR</span></code> region yields negative effective conductance <span class="math notranslate nohighlight">\(G_{\mathrm{eff}} = g_{\mathrm{pos}} - g_{\mathrm{NDR}} &lt; 0\)</span>, generating sub-nanosecond excitable limit-cycle optical spikes with minimal static bias.</p></li>
+<li><p><strong>Phase-Change Materials (<code class="docutils literal notranslate"><span class="pre">PCM</span></code>: <code class="docutils literal notranslate"><span class="pre">GST</span></code> / <code class="docutils literal notranslate"><span class="pre">Sb2S3</span></code>)</strong>:
+Non-volatile amorphous-to-crystalline contrast (<span class="math notranslate nohighlight">\(R_{\mathrm{amorph}} / R_{\mathrm{cryst}} \sim 10^3\times\)</span>) stores ternary/spiking synaptic weights directly inside <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> waveguide claddings with zero standby refresh power.</p></li>
+<li><p><strong>Metamaterials &amp; Metasurfaces (<code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> / Chiral <code class="docutils literal notranslate"><span class="pre">CNC</span></code>)</strong>:
+Subwavelength dispersion engineering compresses optical group velocity (<code class="docutils literal notranslate"><span class="pre">CROW</span></code> slow-light delay) and boosts effective <span class="math notranslate nohighlight">\(\chi^{(2)}/\chi^{(3)}\)</span> nonlinearity, lowering <code class="docutils literal notranslate"><span class="pre">SA</span></code> and <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> spiking thresholds by orders of magnitude.</p></li>
+<li><p><strong>Clamped Optical Rogue Waves</strong>:
+Modulation instability on the <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> soliton bus can concentrate weak sub-threshold inputs into rare high-amplitude rogue spikes; <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code> clamps peak intensity via <code class="docutils literal notranslate"><span class="pre">182</span> <span class="pre">fs</span></code> <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> thermal quenching and <code class="docutils literal notranslate"><span class="pre">AQM</span></code> Control Barrier Functions (<code class="docutils literal notranslate"><span class="pre">aqmCbfSafeHeaterPower</span></code>) to prevent waveguide damage.</p></li>
+<li><p><strong>Supercontinuum Generation (<code class="docutils literal notranslate"><span class="pre">WDM</span></code> Spectral Parallelism)</strong>:
+Broadening a femtosecond pump into a <span class="math notranslate nohighlight">\(30\text{ THz}\)</span> supercontinuum across <span class="math notranslate nohighlight">\(50\text{ GHz}\)</span> <code class="docutils literal notranslate"><span class="pre">WDM</span></code> channels yields <strong><span class="math notranslate nohighlight">\(600\)</span> parallel spectral lanes</strong> (<code class="docutils literal notranslate"><span class="pre">supercontinuum_wdm_channels(30,</span> <span class="pre">50)</span> <span class="pre">=</span> <span class="pre">600</span></code>), executing <code class="docutils literal notranslate"><span class="pre">MatVec</span></code>/spike routing in parallel across color, <code class="docutils literal notranslate"><span class="pre">OAM</span></code> (<span class="math notranslate nohighlight">\(48\)</span>), and Bragg depth (<span class="math notranslate nohighlight">\(240\)</span>).</p></li>
+<li><p><strong>Dicke Superradiance (<span class="math notranslate nohighlight">\(N^2\)</span> Spike Bursts) &amp; Time-Reversed Superabsorption</strong>:
+In <code class="docutils literal notranslate"><span class="pre">Signals.Superradiance</span></code>, <span class="math notranslate nohighlight">\(N_{\mathrm{emit}}\)</span> coherently phased emitters release an <span class="math notranslate nohighlight">\(N^2 P_1\)</span> superradiant optical spike (<code class="docutils literal notranslate"><span class="pre">10,000x</span></code> at <span class="math notranslate nohighlight">\(N = 100\)</span>) when triggered above threshold, while <span class="math notranslate nohighlight">\(\pi\)</span>-phase-flipped superabsorption captures faint multiplexed pulses (<code class="docutils literal notranslate"><span class="pre">0.648x</span></code> capture time at <span class="math notranslate nohighlight">\(r_{\mathrm{sq}} = 1.0\)</span>).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="lhat-v5-classical-reversible-soliton-collision-computing-clifford-minus-t-sufficiency">
+<span id="4-lhat-v5-classical--reversible-soliton-collision-computing-clifford-minus--sufficiency"></span><h2>4. <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Classical &amp; Reversible Soliton-Collision Computing (Clifford-Minus-<span class="math notranslate nohighlight">\(T\)</span> Sufficiency)<a class="headerlink" href="#lhat-v5-classical-reversible-soliton-collision-computing-clifford-minus-t-sufficiency" title="Link to this heading">¶</a></h2>
+<p>While universal <em>quantum</em> computation via soliton-soliton collisions requires completing the Clifford + <code class="docutils literal notranslate"><span class="pre">CPHASE</span></code> + <code class="docutils literal notranslate"><span class="pre">Toffoli</span></code> inventory with one non-Clifford single-qubit phase gate (e.g., <span class="math notranslate nohighlight">\(\pi/8\)</span> <span class="math notranslate nohighlight">\(T\)</span>-gate), <strong>the existing soliton-soliton collision algebra is <em>already</em> Turing-universal for classical and reversible computing</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Conservative Reversible <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> (<code class="docutils literal notranslate"><span class="pre">CSWAP</span></code>) Completeness (<code class="docutils literal notranslate"><span class="pre">fredkinMap_classical_completeness</span></code>)</strong>:
+A dual-rail <code class="docutils literal notranslate"><span class="pre">XPM</span></code> / <code class="docutils literal notranslate"><span class="pre">VRC</span></code> soliton-soliton collision implements the photon-number-conserving <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> gate <code class="docutils literal notranslate"><span class="pre">fredkinMap(c,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> (<span class="math notranslate nohighlight">\(\mathrm{Fredkin}^2 = \mathrm{Id}\)</span>), which directly synthesizes classical <strong><code class="docutils literal notranslate"><span class="pre">AND</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">fredkinMap(a,</span> <span class="pre">b,</span> <span class="pre">false).2.2</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">&amp;&amp;</span> <span class="pre">b</span></code>), <strong><code class="docutils literal notranslate"><span class="pre">NOT</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">fredkinMap(a,</span> <span class="pre">true,</span> <span class="pre">false).2.1</span> <span class="pre">=</span> <span class="pre">!a</span></code>), and <strong>dual-rail <code class="docutils literal notranslate"><span class="pre">FANOUT</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">fredkinMap(a,</span> <span class="pre">true,</span> <span class="pre">false).2</span> <span class="pre">=</span> <span class="pre">(!a,</span> <span class="pre">a)</span></code>), alongside <code class="docutils literal notranslate"><span class="pre">NAND</span></code> (<code class="docutils literal notranslate"><span class="pre">classicalNand</span></code>) and <code class="docutils literal notranslate"><span class="pre">Toffoli</span></code> (<code class="docutils literal notranslate"><span class="pre">toffoliMap</span></code>).</p></li>
+<li><p><strong>Classical 1-Bit Full Adder (<code class="docutils literal notranslate"><span class="pre">solitonFullAdderSum</span></code>, <code class="docutils literal notranslate"><span class="pre">solitonFullAdderCarry</span></code>)</strong>:
+Cascading <code class="docutils literal notranslate"><span class="pre">NAND</span></code>-derived <code class="docutils literal notranslate"><span class="pre">XOR</span></code>, <code class="docutils literal notranslate"><span class="pre">AND</span></code>, and <code class="docutils literal notranslate"><span class="pre">OR</span></code> soliton gates executes ripple-carry arithmetic (<code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">1)</span> <span class="pre">-&gt;</span> <span class="pre">(1,</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1,</span> <span class="pre">0)</span> <span class="pre">-&gt;</span> <span class="pre">(0,</span> <span class="pre">1)</span></code>) at <code class="docutils literal notranslate"><span class="pre">WDM</span></code> (<span class="math notranslate nohighlight">\(600\)</span>-lane) <span class="math notranslate nohighlight">\(\times\)</span> <code class="docutils literal notranslate"><span class="pre">OAM</span></code> (<span class="math notranslate nohighlight">\(48\)</span>-mode) parallelism.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> (<code class="docutils literal notranslate"><span class="pre">480</span></code> Bragg Layers, <span class="math notranslate nohighlight">\(11{,}520\text{ TB}\)</span> Raw / <span class="math notranslate nohighlight">\(7{,}680\text{ TB}\)</span> Usable)</strong>:
+Doubling depth to <code class="docutils literal notranslate"><span class="pre">480</span></code> layers (<code class="docutils literal notranslate"><span class="pre">48,000x</span></code> archival multiplexing, <span class="math notranslate nohighlight">\(76.8\text{ PB}\)</span> dense <code class="docutils literal notranslate"><span class="pre">Base-3</span></code>, <span class="math notranslate nohighlight">\(82.3\text{ PB}\)</span> <code class="docutils literal notranslate"><span class="pre">1</span></code>-bit bitmap-sparse, <span class="math notranslate nohighlight">\(248.9\text{ PB}\)</span> naive upper bound at <span class="math notranslate nohighlight">\(s_w = 0.6915\)</span>) unifies classical ALU/memory routing, <code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> inference, and all-optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code> spiking on a single substrate (<code class="docutils literal notranslate"><span class="pre">lhat_v5_classical_reversible_and_all_optical_lif_identities</span></code>).</p></li>
+</ol>
+<section id="lhat-v5-kicad-eda-volumetric-3d-spline-gdsii-cbom-design">
+<span id="41-lhat-v5-kicad-eda-volumetric-3d-spline-gdsii--cbom-design"></span><h3>4.1 <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> KiCad EDA, Volumetric 3D Spline, GDSII, &amp; <code class="docutils literal notranslate"><span class="pre">CBOM</span></code> Design<a class="headerlink" href="#lhat-v5-kicad-eda-volumetric-3d-spline-gdsii-cbom-design" title="Link to this heading">¶</a></h3>
+<p>Modeled directly on <a class="reference download internal" download="" href="_downloads/743daaaabc82cbfb2a68b1efcfc5b015/QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.kicad_mod"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">QCI_NCM_CoarseToFine_Pressed_LLM_LHAT_Steering.*</span></code></span></a> via <code class="docutils literal notranslate"><span class="pre">SemiDiracApplicationPreset::LhatV5SpikingPhotonicSolitonBus</span></code> in <a class="reference download internal" download="" href="_downloads/5def7639252da5de635d37dd14998fa9/cannon_mask_cad.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/cannon_mask_cad.rs</span></code></span></a>, all six <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> hardware artifacts live in <a class="reference external" href="../src/signals/kicad/semi_dirac/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">src/signals/kicad/semi_dirac/</span></code></span></a>:</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/ca98f415eb3b2b10185a1da972b108c0/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_mod"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_mod</span></code></span></a> (KiCad v8 footprint, <code class="docutils literal notranslate"><span class="pre">24</span></code> 2D polygons, <code class="docutils literal notranslate"><span class="pre">4</span></code> SMD pads)</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/1c152de3852289713d0495d6062dc692/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">2</span></code> comps <code class="docutils literal notranslate"><span class="pre">U1</span></code>/<code class="docutils literal notranslate"><span class="pre">J1</span></code>, <code class="docutils literal notranslate"><span class="pre">4</span></code> nets, <code class="docutils literal notranslate"><span class="pre">0</span></code> missing MPNs)</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/d1c52231817ce4ed249fb9285a623821/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">4/4</span></code> routed nets, <code class="docutils literal notranslate"><span class="pre">0</span></code> unrouted)</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/382e6dd8e67aa124df59830d070caf67/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_vol"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_vol</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">16</span></code> helical OAM 3D splines, <code class="docutils literal notranslate"><span class="pre">18.08</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">STED</span></code> linewidth)</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/475f6e0ba5ea81a29e54b75be1066a07/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.gds"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.gds</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">GDSII</span></code> v6.0 stream, <code class="docutils literal notranslate"><span class="pre">1,750</span></code> bytes, <code class="docutils literal notranslate"><span class="pre">24</span></code> verified boundaries)</p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/dfc3fb04005f7409b18565eee5c7de0d/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF_CBOM.yaml-ld"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF_CBOM.yaml-ld</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">IOF</span></code>/<code class="docutils literal notranslate"><span class="pre">PROV-O</span></code>/<code class="docutils literal notranslate"><span class="pre">QUDT</span></code> provenance graph)</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Stage</p></th>
+<th class="head"><p>Subsystem Block</p></th>
+<th class="head text-right"><p>Width (<span class="math notranslate nohighlight">\(\mu\text{m}\)</span>)</p></th>
+<th class="head"><p>Linked Formal / Model Contract</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>1</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1_LHAT_V5_480L_OPA_EOD_BRAGG_WEB</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(160\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lhatCompensatedReadoutGain(480,</span> <span class="pre">30,</span> <span class="pre">16,</span> <span class="pre">16)</span></code> + <span class="math notranslate nohighlight">\(7{,}680\text{ TB}\)</span> usable / <span class="math notranslate nohighlight">\(48{,}000\times\)</span> archival mux</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>2</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2_SPIKING_WDM600_SA_NDR_PCM_DICKE_BUS</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(160\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SA</span></code> + <code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> + <code class="docutils literal notranslate"><span class="pre">PCM</span></code> + Dicke <span class="math notranslate nohighlight">\(N^2\)</span> across <span class="math notranslate nohighlight">\(48\text{ OAM} \times 600\text{ WDM} = 28{,}800\)</span> active lanes</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>3</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3_FREDKIN_CSWAP_FULL_ADDER_SOLITON_ALU</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(160\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fredkinMap_hamming_weight_conserved</span></code> + <code class="docutils literal notranslate"><span class="pre">solitonFullAdder_correct</span></code> (<code class="docutils literal notranslate"><span class="pre">AND</span></code>/<code class="docutils literal notranslate"><span class="pre">NOT</span></code>/<code class="docutils literal notranslate"><span class="pre">FANOUT</span></code>/8-row)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>4</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4_ALL_OPTICAL_CROW_SA_VACNT_LIF_READ</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(150\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">allOpticalLifStep_bounded</span></code> (zero CMOS <code class="docutils literal notranslate"><span class="pre">O-E-O</span></code>) + <code class="docutils literal notranslate"><span class="pre">182</span> <span class="pre">fs</span></code> <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> quench + optional edge <code class="docutils literal notranslate"><span class="pre">LIF</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Routed Nets:</strong> <code class="docutils literal notranslate"><span class="pre">LHAT5_WDM_OAM_IN</span></code>, <code class="docutils literal notranslate"><span class="pre">FREDKIN_ADD_OUT</span></code>, <code class="docutils literal notranslate"><span class="pre">OPT_LIF_GATE_DRV</span></code>, <code class="docutils literal notranslate"><span class="pre">GND</span></code>.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> Consistency Audit &amp; Review Gaps (Consistency Only — Not Vendor-Datasheet Verified):</strong></p>
+<ul class="simple">
+<li><p><strong>Volumetric Metric Interference DRC (<code class="docutils literal notranslate"><span class="pre">cannon_mask_cad.rs</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">-&gt;</span> <span class="pre">0</span></code> multi-flash <span class="math notranslate nohighlight">\(sp^3\)</span> hazards across <code class="docutils literal notranslate"><span class="pre">4</span></code> stages (<code class="docutils literal notranslate"><span class="pre">24</span></code> 2D polygons, <code class="docutils literal notranslate"><span class="pre">16</span></code> helical OAM 3D splines).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">analyze_schematic.py</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">2</span></code> components, <code class="docutils literal notranslate"><span class="pre">4</span></code> nets, <code class="docutils literal notranslate"><span class="pre">0</span></code> errors, <code class="docutils literal notranslate"><span class="pre">0</span></code> missing MPNs, <code class="docutils literal notranslate"><span class="pre">1</span></code> warning (<code class="docutils literal notranslate"><span class="pre">DS-002</span></code>: no <code class="docutils literal notranslate"><span class="pre">datasheets/</span></code> directory — pin-level findings are internal consistency only).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">analyze_pcb.py</span> <span class="pre">--full</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">2</span></code> footprints, <code class="docutils literal notranslate"><span class="pre">routing_complete</span> <span class="pre">=</span> <span class="pre">true</span></code> (<code class="docutils literal notranslate"><span class="pre">4/4</span></code> nets routed), <code class="docutils literal notranslate"><span class="pre">0</span></code> errors, <code class="docutils literal notranslate"><span class="pre">1</span></code> warning (<code class="docutils literal notranslate"><span class="pre">TE-001</span></code>: <code class="docutils literal notranslate"><span class="pre">0/3</span></code> test points).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cross_analysis.py</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">0</span></code> findings.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">analyze_emc.py</span></code>:</strong> <code class="docutils literal notranslate"><span class="pre">80.5/100</span></code> (<code class="docutils literal notranslate"><span class="pre">GP-002</span></code> no ground plane zone, <code class="docutils literal notranslate"><span class="pre">DC-002</span></code> no decoupling cap near <code class="docutils literal notranslate"><span class="pre">U1</span></code>, <code class="docutils literal notranslate"><span class="pre">VS-001</span></code> via stitching — expected for the 2-component optical/photonic interposer; add GND pour, decoupling, and stitching vias before fabricating an electrical CMOS-edge carrier).</p></li>
+<li><p><strong>Skipped / Not Applicable:</strong> <code class="docutils literal notranslate"><span class="pre">analyze_thermal.py</span></code> (<code class="docutils literal notranslate"><span class="pre">SKIPPED</span></code>, no datasheet power-dissipation cache), <code class="docutils literal notranslate"><span class="pre">SPICE</span></code> (no <code class="docutils literal notranslate"><span class="pre">ngspice</span></code>/<code class="docutils literal notranslate"><span class="pre">ltspice</span></code>/<code class="docutils literal notranslate"><span class="pre">xyce</span></code> installed), <code class="docutils literal notranslate"><span class="pre">analyze_gerbers.py</span></code> (no Gerber exports generated yet), and lifecycle audit (custom <code class="docutils literal notranslate"><span class="pre">LIGNOLUX-*</span></code> photonic MPNs, no distributor API access).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="tri-language-verification-ledger-qfim-mpemba-acceleration">
+<span id="5-tri-language-verification-ledger--qfim--mpemba-acceleration"></span><h2>5. Tri-Language Verification Ledger &amp; <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> / Mpemba Acceleration<a class="headerlink" href="#tri-language-verification-ledger-qfim-mpemba-acceleration" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Claim / Mechanism</p></th>
+<th class="head"><p>Lean 4 (<code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>)</p></th>
+<th class="head"><p>Rust/PyO3 (<code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code>)</p></th>
+<th class="head"><p>SymPy / <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> (<code class="docutils literal notranslate"><span class="pre">pytest</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LHAT-v1..v5</span></code> usable capacity (<code class="docutils literal notranslate"><span class="pre">TB</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">480</span> <span class="pre">-&gt;</span> <span class="pre">960</span> <span class="pre">-&gt;</span> <span class="pre">1920</span> <span class="pre">-&gt;</span> <span class="pre">3840</span> <span class="pre">-&gt;</span> <span class="pre">7680</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_lhat_v3_v4_capacity_and_opa</span></code> / <code class="docutils literal notranslate"><span class="pre">py_lhat_v5_*</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-12</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LHAT-v3..v5</span></code> dense / <code class="docutils literal notranslate"><span class="pre">1b</span></code>-bitmap / upper <code class="docutils literal notranslate"><span class="pre">BF16</span></code> (<code class="docutils literal notranslate"><span class="pre">PB</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lhatBitmapTernaryEffectiveCapacityTb</span></code> (<code class="docutils literal notranslate"><span class="pre">20.6</span></code>/<code class="docutils literal notranslate"><span class="pre">41.1</span></code>/<code class="docutils literal notranslate"><span class="pre">82.3</span> <span class="pre">PB</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_lhat_v3_v4_v5_critique_metrics</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-10</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Cascaded <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> + <code class="docutils literal notranslate"><span class="pre">EOD</span></code> readout balance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lhatCompensatedReadoutGain</span></code> (<code class="docutils literal notranslate"><span class="pre">v4</span></code>: <code class="docutils literal notranslate"><span class="pre">1/4</span> <span class="pre">-&gt;</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">v5</span></code>: <code class="docutils literal notranslate"><span class="pre">1/16</span> <span class="pre">-&gt;</span> <span class="pre">1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_lhat_v3_v4_v5_critique_metrics</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-12</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Archival mux vs. active bus lanes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lhatArchivalMux</span></code> (<code class="docutils literal notranslate"><span class="pre">12k</span></code>/<code class="docutils literal notranslate"><span class="pre">24k</span></code>/<code class="docutils literal notranslate"><span class="pre">48k</span></code>) vs. <code class="docutils literal notranslate"><span class="pre">48</span> <span class="pre">*</span> <span class="pre">600</span> <span class="pre">=</span> <span class="pre">28,800</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_lhat_v3_v4_v5_critique_metrics</span></code></p></td>
+<td><p>Exact</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SA</span></code> bleaching &amp; <code class="docutils literal notranslate"><span class="pre">RTD</span></code> <code class="docutils literal notranslate"><span class="pre">NDR</span></code> (<span class="math notranslate nohighlight">\(G &lt; 0\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T_SA(2)</span> <span class="pre">&gt;</span> <span class="pre">T_SA(0)</span></code>, <code class="docutils literal notranslate"><span class="pre">G_eff</span> <span class="pre">&lt;</span> <span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_photonic_spiking_soliton_bus_metrics</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-10</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SpikingBrain</span></code> active fraction &amp; <code class="docutils literal notranslate"><span class="pre">NCM</span></code> ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3085/10000</span></code>, <code class="docutils literal notranslate"><span class="pre">1/20</span></code> (<code class="docutils literal notranslate"><span class="pre">20x</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_spiking_brain_ncm_energy_and_qfim_step</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-12</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QFIM</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">g^{FS}</span></code> Cayley steering step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1/4</span></code> exact scaling (<span class="math notranslate nohighlight">\(g_{\mathrm{FS}} &gt; 0\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qfim_step</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">&lt;1e-12</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> conservation, 8-row Adder, <code class="docutils literal notranslate"><span class="pre">LIF</span></code> bounded</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fredkinMap_hamming_weight_conserved</span></code>, <code class="docutils literal notranslate"><span class="pre">solitonFullAdder_correct</span></code>, <code class="docutils literal notranslate"><span class="pre">allOpticalLifStep_bounded</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_lhat_v5_classical_and_all_optical_lif</span></code></p></td>
+<td><p>Exact (<code class="docutils literal notranslate"><span class="pre">21/21</span></code> <code class="docutils literal notranslate"><span class="pre">pytest</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="reproducible-validation-commands">
+<span id="6-reproducible-validation-commands"></span><h2>6. Reproducible Validation Commands<a class="headerlink" href="#reproducible-validation-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 formal verification</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.SolitonBus<span class="w"> </span>SignalsPending<span class="w"> </span>SignalsTests<span class="w"> </span>SignalsPendingTests
+
+<span class="c1"># 2. Rust unit tests + PyO3 extension build</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>lhat::tests
+<span class="nb">cd</span><span class="w"> </span>src/signals/numerical_adapter<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span>maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="w"> </span>--features<span class="w"> </span>extension-module
+
+<span class="c1"># 3. SymPy + 45-digit mpmath + PyO3 parametrized pytest suite</span>
+pytest<span class="w"> </span>-v<span class="w"> </span>tests/test_lhat_spiking_sympy_pyo3.py
+
+<span class="c1"># 4. Regenerate &amp; verify LHAT-v5 KiCad/GDSII/CBOM preset + analyzers</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>cannon_mask_cad::tests::semi_dirac_four_applications_kicad_gdsii_vol_and_cbom_workflow
+cargo<span class="w"> </span>run<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--bin<span class="w"> </span>cannon-mask-cad<span class="w"> </span>--<span class="w"> </span>--out-dir<span class="w"> </span>.tmp/lhat_v5_cad<span class="w"> </span>--export-semi-dirac-all
+python3<span class="w"> </span>.agents/skills/kicad/scripts/analyze_schematic.py<span class="w"> </span>src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_sch<span class="w"> </span>--output<span class="w"> </span>.tmp/lhat_v5_kicad_review/schematic.json
+python3<span class="w"> </span>.agents/skills/kicad/scripts/analyze_pcb.py<span class="w"> </span>--full<span class="w"> </span>src/signals/kicad/semi_dirac/LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF.kicad_pcb<span class="w"> </span>--schematic<span class="w"> </span>.tmp/lhat_v5_kicad_review/schematic.json<span class="w"> </span>--output<span class="w"> </span>.tmp/lhat_v5_kicad_review/pcb.json
+python3<span class="w"> </span>.agents/skills/kicad/scripts/cross_analysis.py<span class="w"> </span>--schematic<span class="w"> </span>.tmp/lhat_v5_kicad_review/schematic.json<span class="w"> </span>--pcb<span class="w"> </span>.tmp/lhat_v5_kicad_review/pcb.json<span class="w"> </span>--output<span class="w"> </span>.tmp/lhat_v5_kicad_review/cross_analysis.json
+
+<span class="c1"># 5. Markdown math/table hygiene</span>
+python3<span class="w"> </span>tools/fix_markdown_table_math_pipes.py<span class="w"> </span>--file<span class="w"> </span>docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md<span class="w"> </span>--report<span class="w"> </span>.tmp/lhat-v3-v4-v5-pipes.json
+python3<span class="w"> </span>tools/fix_markdown_display_math_spacing.py<span class="w"> </span>--file<span class="w"> </span>docs/grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md<span class="w"> </span>--report<span class="w"> </span>.tmp/lhat-v3-v4-v5-spacing.json
+git<span class="w"> </span>diff<span class="w"> </span>--check
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundaries-scholarly-references-glossary">
+<span id="7-epistemic-boundaries-scholarly-references--glossary"></span><h2>7. Epistemic Boundaries, Scholarly References, &amp; Glossary<a class="headerlink" href="#epistemic-boundaries-scholarly-references-glossary" title="Link to this heading">¶</a></h2>
+<p>All unmeasured <code class="docutils literal notranslate"><span class="pre">120</span></code>/<code class="docutils literal notranslate"><span class="pre">240</span></code>/<code class="docutils literal notranslate"><span class="pre">480</span></code>-layer cascaded <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> crosstalk, sub-ns <code class="docutils literal notranslate"><span class="pre">SA</span></code>/<code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code>/<code class="docutils literal notranslate"><span class="pre">PCM</span></code> switching jitter, <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code>/<code class="docutils literal notranslate"><span class="pre">Toffoli</span></code> cascade extinction ratio, non-Clifford <span class="math notranslate nohighlight">\(T\)</span>-gate completion, all-optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code> without silicon CMOS, and <code class="docutils literal notranslate"><span class="pre">4M</span></code>-context photonic-bus energy measurements remain isolated behind <code class="docutils literal notranslate"><span class="pre">Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.Pending.LhatV5ClassicalSolitonPendingBoundary</span></code> (<code class="docutils literal notranslate"><span class="pre">not_allGatesClosed_of_any_refuted</span></code>).</p>
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Pan, Y., et al. (2025).</strong> <em>SpikingBrain: Spiking Brain-inspired Large Models</em>. <code class="docutils literal notranslate"><span class="pre">arXiv:2509.05276</span></code> (<span class="bibtex-citation" id="id5">[<a class="reference internal" href="references.html#id134" title="Yuqi Pan, Yupeng Feng, Jinghao Zhuang, Siyu Ding, Han Xu, Zehao Liu, Bohan Sun, Yuhong Chou, Xuerui Qiu, and others. Spikingbrain: spiking brain-inspired large models. arXiv preprint arXiv:2509.05276, 2025. URL: https://arxiv.org/abs/2509.05276.">Pan <em>et al.</em>, 2025</a>]</span>).</p></li>
+<li><p><strong>Pazos, S., Zhu, K., Villena, M. A., Alharbi, A., Zheng, W., Shen, Y., Yuan, Y., Ping, Y., &amp; Lanza, M. (2025).</strong> <em>Synaptic and neural behaviours in a standard silicon transistor</em>. <em>Nature</em>, <code class="docutils literal notranslate"><span class="pre">DOI:</span> <span class="pre">10.1038/s41586-025-08742-4</span></code> (<span class="bibtex-citation" id="id6">[<a class="reference internal" href="references.html#id135" title="Sebastian Pazos, Kaichen Zhu, Marco A. Villena, A. Alharbi, W. Zheng, Y. Shen, Y. Yuan, Y. Ping, and Mario Lanza. Synaptic and neural behaviours in a standard silicon transistor. Nature, 2025. URL: https://www.nature.com/articles/s41586-025-08742-4, doi:10.1038/s41586-025-08742-4.">Pazos <em>et al.</em>, 2025</a>]</span>).</p></li>
+<li><p><strong>Zhu, R.-J., et al. (2026).</strong> <em>Scalable MatMul-free language modeling on neuromorphic hardware</em>. <em>Nature Computational Science</em>, <code class="docutils literal notranslate"><span class="pre">DOI:</span> <span class="pre">10.1038/s43588-026-01089-4</span></code> (<span class="bibtex-citation" id="id7">[<a class="reference internal" href="references.html#id133" title="Rui-Jie Zhu, Yu Zhang, Steven Abreu, Ethan Sifferman, Tyler Sheaves, Yiqiao Wang, Dustin Richmond, Sumit Bam Shrestha, Peng Zhou, and Jason K. Eshraghian. Scalable matmul-free language modeling on neuromorphic hardware. Nature Computational Science, pages 1–11, 2026. src: https://github.com/ridgerchu/matmulfreellm. URL: https://www.nature.com/articles/s43588-026-01089-4, doi:10.1038/s43588-026-01089-4.">Zhu <em>et al.</em>, 2026</a>]</span>).</p></li>
+</ol>
+</section>
+<section id="glossary-of-acronyms">
+<h3>Glossary of Acronyms<a class="headerlink" href="#glossary-of-acronyms" title="Link to this heading">¶</a></h3>
+<dl class="simple glossary">
+<dt id="term-ALU">ALU<a class="headerlink" href="#term-ALU" title="Link to this term">¶</a></dt><dd><p>Arithmetic Logic Unit (realized on <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> via <code class="docutils literal notranslate"><span class="pre">NAND</span></code>-derived soliton full adders).</p>
+</dd>
+<dt id="term-AQM">AQM<a class="headerlink" href="#term-AQM" title="Link to this term">¶</a></dt><dd><p>Active Queue / Thermal Quench Management (<code class="docutils literal notranslate"><span class="pre">aqmCbfSafeHeaterPower</span></code>).</p>
+</dd>
+<dt id="term-BF16">BF16<a class="headerlink" href="#term-BF16" title="Link to this term">¶</a></dt><dd><p>Brain Floating-Point 16-bit format.</p>
+</dd>
+<dt id="term-CMOS">CMOS<a class="headerlink" href="#term-CMOS" title="Link to this term">¶</a></dt><dd><p>Complementary Metal-Oxide-Semiconductor silicon logic technology.</p>
+</dd>
+<dt id="term-CNC">CNC<a class="headerlink" href="#term-CNC" title="Link to this term">¶</a></dt><dd><p>Cellulose Nanocrystal <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> nonlinear optical booster.</p>
+</dd>
+<dt id="term-CNT">CNT<a class="headerlink" href="#term-CNT" title="Link to this term">¶</a></dt><dd><p>Carbon Nanotube (saturable absorber / <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> thermal-quench cladding).</p>
+</dd>
+<dt id="term-CROW">CROW<a class="headerlink" href="#term-CROW" title="Link to this term">¶</a></dt><dd><p>Coupled-Resonator Optical Waveguide slow-light leaky cavity for all-optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code>.</p>
+</dd>
+<dt id="term-CSR">CSR<a class="headerlink" href="#term-CSR" title="Link to this term">¶</a></dt><dd><p>Compressed Sparse Row ternary weight storage.</p>
+</dd>
+<dt id="term-CSWAP">CSWAP<a class="headerlink" href="#term-CSWAP" title="Link to this term">¶</a></dt><dd><p>Controlled-SWAP reversible 3-bit gate (<code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> gate).</p>
+</dd>
+<dt id="term-EOD">EOD<a class="headerlink" href="#term-EOD" title="Link to this term">¶</a></dt><dd><p>Effective Optical Depth in cooperative superabsorption.</p>
+</dd>
+<dt id="term-GST">GST<a class="headerlink" href="#term-GST" title="Link to this term">¶</a></dt><dd><p>Germanium-Antimony-Telluride (<span class="math notranslate nohighlight">\(\mathrm{Ge}_2\mathrm{Sb}_2\mathrm{Te}_5\)</span>) phase-change material.</p>
+</dd>
+<dt id="term-LHAT">LHAT<a class="headerlink" href="#term-LHAT" title="Link to this term">¶</a></dt><dd><p>Lignin-Vitrimer Holographic Archival Tape (<code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code>…<code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>).</p>
+</dd>
+<dt id="term-LIF">LIF<a class="headerlink" href="#term-LIF" title="Link to this term">¶</a></dt><dd><p>Leaky Integrate-and-Fire spiking neuron model.</p>
+</dd>
+<dt id="term-MLGRU">MLGRU<a class="headerlink" href="#term-MLGRU" title="Link to this term">¶</a></dt><dd><p>MatMul-free Linear Gated Recurrent Unit.</p>
+</dd>
+<dt id="term-N-LIG">N-LIG<a class="headerlink" href="#term-N-LIG" title="Link to this term">¶</a></dt><dd><p>Nitrogen-doped Laser-Induced Graphene waveguide/electrode layer.</p>
+</dd>
+<dt id="term-NAND">NAND<a class="headerlink" href="#term-NAND" title="Link to this term">¶</a></dt><dd><p>Universal classical negated-AND Boolean gate.</p>
+</dd>
+<dt id="term-NCM">NCM<a class="headerlink" href="#term-NCM" title="Link to this term">¶</a></dt><dd><p>Next-Concept Modeling (<code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code>).</p>
+</dd>
+<dt id="term-NDR">NDR<a class="headerlink" href="#term-NDR" title="Link to this term">¶</a></dt><dd><p>Negative Differential Resistance.</p>
+</dd>
+<dt id="term-O-E-O">O-E-O<a class="headerlink" href="#term-O-E-O" title="Link to this term">¶</a></dt><dd><p>Optical-Electrical-Optical conversion (eliminated inside <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> via all-optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code>).</p>
+</dd>
+<dt id="term-OAM">OAM<a class="headerlink" href="#term-OAM" title="Link to this term">¶</a></dt><dd><p>Orbital Angular Momentum spatial multiplexing mode.</p>
+</dd>
+<dt id="term-PCIe">PCIe<a class="headerlink" href="#term-PCIe" title="Link to this term">¶</a></dt><dd><p>Peripheral Component Interconnect Express host interface.</p>
+</dd>
+<dt id="term-PCM">PCM<a class="headerlink" href="#term-PCM" title="Link to this term">¶</a></dt><dd><p>Phase-Change Material (<code class="docutils literal notranslate"><span class="pre">GST</span></code> / <code class="docutils literal notranslate"><span class="pre">Sb2S3</span></code>) non-volatile photonic synapse.</p>
+</dd>
+<dt id="term-QFIM">QFIM<a class="headerlink" href="#term-QFIM" title="Link to this term">¶</a></dt><dd><p>Quantum Fisher Information Metric (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>).</p>
+</dd>
+<dt id="term-QFT-RK">QFT-RK<a class="headerlink" href="#term-QFT-RK" title="Link to this term">¶</a></dt><dd><p>Quantum Fourier-Transform / Runge-Kutta selective erase-rewrite optical beam.</p>
+</dd>
+<dt id="term-rGO">rGO<a class="headerlink" href="#term-rGO" title="Link to this term">¶</a></dt><dd><p>Reduced Graphene Oxide (<code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> active metasurface matrix).</p>
+</dd>
+<dt id="term-RTD">RTD<a class="headerlink" href="#term-RTD" title="Link to this term">¶</a></dt><dd><p>Resonant Tunneling Diode.</p>
+</dd>
+<dt id="term-SA">SA<a class="headerlink" href="#term-SA" title="Link to this term">¶</a></dt><dd><p>Saturable Absorber optical thresholding element.</p>
+</dd>
+<dt id="term-SHG-OPA">SHG-OPA<a class="headerlink" href="#term-SHG-OPA" title="Link to this term">¶</a></dt><dd><p>Second-Harmonic Resonant Optical Parametric Amplification.</p>
+</dd>
+<dt id="term-TTFT">TTFT<a class="headerlink" href="#term-TTFT" title="Link to this term">¶</a></dt><dd><p>Time to First Token.</p>
+</dd>
+<dt id="term-VACNT">VACNT<a class="headerlink" href="#term-VACNT" title="Link to this term">¶</a></dt><dd><p>Vertically Aligned Carbon Nanotube (<code class="docutils literal notranslate"><span class="pre">182</span> <span class="pre">fs</span></code> thermal quench).</p>
+</dd>
+<dt id="term-VRC">VRC<a class="headerlink" href="#term-VRC" title="Link to this term">¶</a></dt><dd><p>Vector-Relation Configuration (Plücker constraint-coupling network).</p>
+</dd>
+<dt id="term-WDM">WDM<a class="headerlink" href="#term-WDM" title="Link to this term">¶</a></dt><dd><p>Wavelength-Division Multiplexing (supercontinuum spectral lanes).</p>
+</dd>
+<dt id="term-XOR">XOR<a class="headerlink" href="#term-XOR" title="Link to this term">¶</a></dt><dd><p>Exclusive-OR Boolean gate.</p>
+</dd>
+<dt id="term-XPM">XPM<a class="headerlink" href="#term-XPM" title="Link to this term">¶</a></dt><dd><p>Cross-Phase Modulation optical soliton-soliton collision interaction.</p>
+</dd>
+</dl>
+</section>
+<section id="bibtex-schema-org-metadata">
+<span id="bibtex--schemaorg-metadata"></span><h3>BibTeX &amp; <a class="reference external" href="http://schema.org">schema.org</a> Metadata<a class="headerlink" href="#bibtex-schema-org-metadata" title="Link to this heading">¶</a></h3>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">pan2025spikingbrain</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{SpikingBrain: Spiking Brain-inspired Large Models}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Pan, Yuqi and Feng, Yupeng and Zhuang, Jinghao and others}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{arXiv preprint arXiv:2509.05276}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2025}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{https://arxiv.org/abs/2509.05276}</span>
+<span class="p">}</span>
+
+<span class="nc">@article</span><span class="p">{</span><span class="nl">pazos2025siliconspiking</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Synaptic and neural behaviours in a standard silicon transistor}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Pazos, Sebastian and Zhu, Kaichen and Villena, Marco A. and Alharbi, A. and Zheng, W. and Shen, Y. and Yuan, Y. and Ping, Y. and Lanza, Mario}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Nature}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2025}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1038/s41586-025-08742-4}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{https://www.nature.com/articles/s41586-025-08742-4}</span>
+<span class="p">}</span>
+
+<span class="nc">@article</span><span class="p">{</span><span class="nl">zhu2026mlgru</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Scalable MatMul-free language modeling on neuromorphic hardware}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Zhu, Rui-Jie and Zhang, Yu and Abreu, Steven and Sifferman, Ethan and Sheaves, Tyler and Wang, Yiqiao and Richmond, Dustin and Shrestha, Sumit Bam and Zhou, Peng and Eshraghian, Jason K.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Nature Computational Science}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{1--11}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1038/s43588-026-01089-4}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{https://www.nature.com/articles/s43588-026-01089-4}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wes Turner"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"citation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"https://arxiv.org/abs/2509.05276"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"https://www.nature.com/articles/s41586-025-08742-4"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"https://www.nature.com/articles/s43588-026-01089-4"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.html" title="MatMul-Free Linear Gated Recurrent Units (MLGRU) Meet Quantum Causal Next-Concept Modeling (QCI-NCM): Ternary-Gated Quantum Jeffrey Kinematics, Semantic GraphRAG, and Tautological-Bundle Knowledge Graph Completion" >previous</a></li>
+        <li><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

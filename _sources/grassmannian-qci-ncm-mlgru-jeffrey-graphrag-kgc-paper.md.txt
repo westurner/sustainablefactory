@@ -255,16 +255,21 @@ Unrolling `ternary_accumulate_avx2_unrolled` across two 256-bit `vaddpd` accumul
 
 ### 9.2 `CubeCL` (`Vulkan` / `CUDA` / `CPU`) & WebGPU (`wgpu` `WGSL`) GPU Benchmarks (`RTX 4060`)
 
-We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_coalesced_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`). Optimizing the GPU kernels with **coalesced `[w_idx * rows + r]` weight layout**, **`K_SPLIT = 8` `SharedMemory` parallel reduction** ($32\times 8 = 256$ threads/workgroup), and **batched `ComputePass` submissions** boosts `NVIDIA GeForce RTX 4060 Laptop GPU` throughput by **$2.13\times\text{--}4.44\times$** across the **full 150-layer `Qwen3.5-0.8B` architecture** ($48\times 3584\times 1024$, $24\times 1024\times 3584$, $24\times 1024\times 2048$, $18\times 2048\times 1024$, $18\times 6144\times 1024$, $12\times 512\times 1024$, $6\times 4096\times 1024$):
+We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in [`src/signals/mlgru_cubecl_bench/`](../src/signals/mlgru_cubecl_bench/src/main.rs) using both **`CubeCL` `0.11.4`** (`#[cube(launch_unchecked)]` `mlgru_packed_ternary_matvec_coalesced_kernel`) and a native **WebGPU/`wgpu` `24` `WGSL` compute shader** (`MLGRU_WGSL`). Optimizing the GPU kernels with **coalesced `[w_idx * rows + r]` weight layout**, **`K_SPLIT = 8` `SharedMemory` parallel reduction** ($32\times 8 = 256$ threads/workgroup), and **batched `ComputePass` submissions** boosts `NVIDIA GeForce RTX 4060 Laptop GPU` throughput by **$2.13\times\text{--}4.44\times$** across the **full 150-layer `Qwen3.5-0.8B` architecture**:
 
 | Backend / Runtime | Device | Kernel / Precision | `3584x1024` Latency | Measured 150-Layer `Qwen3.5-0.8B` | Max Abs Err | Status |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| **CPU (`x86-64 AVX2` 4-row, `1` thread)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16` threads)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (**$1.96\times$** `llama.cpp`) | $8.79 \times 10^{-7}$ | **Measured Live** |
-| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, **$10.71\times$** `llama.cpp` CPU) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row, `1` thread, 150L proj.)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$15.65\text{ tok/s}$** | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16t`, 150L proj.)** | `Intel Core i9-13900H` | 2-bit `vpsllvd` (`0` FP-MACs) | — | **$63.05\text{ tok/s}$** (`15.86 ms/tok`) | $8.79 \times 10^{-7}$ | **Measured Live** |
+| **CPU (`x86-64 AVX2` 4-row + `rayon`, `16t`, Full Decode)** | `Intel Core i9-13900H` | Full 24B (`DeltaNet`+`GQA`+`RMSNorm`+`248k` `LM`) | — | **$30.07\text{ tok/s}$** (`33.26 ms/tok`, **$0.93\times$** `llama.cpp` CPU) | `tok_0=201036` | **Measured Live** |
+| **`llama.cpp` GPU Vulkan (`llama-bench`, `-ngl 99`, Full Decode)** | `RTX 4060` (`KHR_coopmat_m1`) | `Q4_0` (`526.50 MiB`, full decode) | — | **$164.17 \pm 6.40\text{ tok/s}$** (`tg64`), `6262.59` (`pp128`) | — | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Full-Model `tg64` Decode)** | `RTX 4060` (Vulkan HAL) | Full 24B (`DeltaNet`+`GQA`+`RMSNorm`+`248k` `LM`) | — | **$173.05\text{ tok/s}$** (`5.78 ms/tok`, **$1.05\times$** `llama.cpp` GPU) | `CPU==GPU` (`tok_0`) | **Measured Live** |
+| **`CubeCL` GPU Vulkan (`WgpuRuntime`, Coalesced `K=8`, 150L proj.)** | `RTX 4060` (SPIR-V) | `#[cube]` 2-bit (`0` FP-MACs) | **$14.05\text{ }\mu\text{s}$** | **$344.84\text{ tok/s}$** (`2.90 ms/tok`, `150L` proj.) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` GPU Vulkan Sparse-`ctz` (`u32::trailing_zeros`)** | `RTX 4060` (SPIR-V) | `#[cube]` `ctz` (`0` extra mem) | **$18.55\text{ }\mu\text{s}$** | **$359.30\text{ tok/s}$** (proj. @ 25% sparsity) | $4.77 \times 10^{-7}$ | **Measured Live** |
-| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, **$13.00\times$** `llama.cpp`) | $2.29 \times 10^{-5}$ | **Measured Live** |
+| **WebGPU / `wgpu` (`WGSL`, Coalesced `K=8` + Batched, 150L proj.)** | `RTX 4060` (Vulkan HAL) | `MLGRU_WGSL` 2-bit (`0` FP-MACs) | **$13.04\text{--}15.78\text{ }\mu\text{s}$** | **$374.44\text{--}418.62\text{ tok/s}$** (`2.39–2.67 ms/tok`, `150L` proj.) | $2.29 \times 10^{-5}$ | **Measured Live** |
 | **`CubeCL` CPU (`--features cpu`) / CUDA (`--features cuda`)** | `i9-13900H` / `RTX 4060` | `CpuRuntime` / `CudaRuntime` | — | — | — | Requires LLVM 23 (`pliron-llvm`) / `libnvrtc` |
+
+*(Apples-to-apples scope: [`full_decode.rs`](../src/signals/mlgru_cubecl_bench/src/full_decode.rs) executes the complete 24-block `Qwen3.5-0.8B` autoregressive loop — `18` `Gated DeltaNet` `16x128x128` state steps, `6` `Gated Attention` `KV`-cache GQA blocks with `RoPE`, `49` `RMSNorm`s, `SwiGLU`, `248,320`-vocab `LM head`, and greedy `argmax` sampling — matching CPU and GPU bit-for-bit on `tok_0 = 201036` and reaching **`173.05 tok/s`** on `RTX 4060` vs. **`164.17 ± 6.40 tok/s`** for `llama.cpp` GPU Vulkan, while using `0` FP-MACs in all linear and `LM head` projections.)*
 
 ### 9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, & Scaling Impact
 
@@ -293,6 +298,45 @@ Our `PackedTernaryMatrix` representation encodes ternary weights $\tilde{W}_{ij}
 | **`14B`** (Zhu et al. 2026) | $28.0\text{ GB}$ | $7.9\text{ GB}$ | **$3.50\text{ GB}$** | **$2.80\text{ GB}$** | Fits in $8\text{ GB}$ `RTX 4060` VRAM alongside `KV`/state |
 | **`70B`** (Frontier Dense) | $140.0\text{ GB}$ | $39.4\text{ GB}$ | **$17.50\text{ GB}$** | **$14.00\text{ GB}$** | Fits on **one** $16\text{--}24\text{ GB}$ consumer GPU |
 | **`1T`** (`Pressed-LHAT` Target) | $2{,}000\text{ GB}$ | $562.5\text{ GB}$ | **$250.0\text{ GB}$** | **$200.0\text{ GB}$** | Fits on a single `LHAT` cartridge ($480\text{ TB}$ usable) + $K \ll L$ `NFE` |
+
+### 9.4 Static `-ngl` Layer-Split (`llama.cpp`-Style) & `24B`–`32B` Model Compatibility on `8 GiB` `RTX 4060` + Host RAM
+
+We implement `llama.cpp`-style static layer-split offloading (`py_plan_ngl_layer_split`, `py_host_gguf_hybrid_ngl` in [`mlgru_host.rs`](../src/signals/numerical_adapter/src/mlgru_host.rs)) pairing **`2.0`-bit `PackedTernaryMatrix`** on GPU VRAM (`blk.0..ngl-1`) with **`1.60`-bit `PackedBase3TritMatrix`** (`blk.ngl..`) + `Q8` embeddings on host RAM (`boundary_activation_bytes = 4 * d_model`, zero per-token PCIe weight paging). Verified live on `Qwen3.5-0.8B-Q4_0.gguf` (`ngl = 0/24` $\to 94.88\text{ MiB}$ Base-3 CPU; `ngl = 12/24` $\to 59.25\text{ MiB}$ GPU + $47.44\text{ MiB}$ CPU, `4096 B` boundary activation; `ngl = 24/24` $\to 118.50\text{ MiB}$ GPU, `52.42 tok/s`, `err = 8.79e-7`).
+
+Evaluating the exact HuggingFace `config.json` dimensions of four frontier `24B`–`32B` models against this host's **`8,188 MiB` `RTX 4060` VRAM** (`600 MiB` runtime overhead) and **`9,523 MiB` currently-available RAM** (`54 GiB` total):
+
+| Model (`config.json` Verified) | Blocks / $d$ / FFN | `1.60`-Bit Base-3 (`-ngl` / VRAM / RAM) | `2.0`-Bit Packed (`-ngl` / VRAM / RAM) | Works on This Host? |
+| --- | --- | --- | --- | --- |
+| **`Mistral-Small-3.2-24B`** (`mistral3`) | $40$ / $5120$ / $32768$ | **`40/40`** ($5{,}240\text{ MiB}$ VRAM, $640\text{ MiB}$ RAM) | **`40/40`** ($6{,}400\text{ MiB}$ VRAM, $640\text{ MiB}$ RAM) | **Yes** (`100%` blocks in VRAM) |
+| **`Qwen3.8-27B`** (`qwen3_5`) | $64$ / $5120$ / $17408$ | **`64/64`** ($5{,}144\text{ MiB}$ VRAM, $1{,}212\text{ MiB}$ RAM) | **`64/64`** ($6{,}280\text{ MiB}$ VRAM, $1{,}212\text{ MiB}$ RAM) | **Yes** (`100%` blocks in VRAM) |
+| **`Gemma-4-31B`** (`gemma4`, `BF16` safetensors / `GGUF`) | $60$ / $5376$ / $21504$ | **`60/60`** ($5{,}892\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **`60/60`** ($7{,}215\text{ MiB}$ VRAM, $1{,}344\text{ MiB}$ RAM) | **Yes** (`100%` blocks in `1.6b`; `Q8` embed in RAM) |
+| **`Qwen3-32B`** (`qwen3`) | $64$ / $5120$ / $25600$ | **`64/64`** ($6{,}680\text{ MiB}$ VRAM, $742\text{ MiB}$ RAM) | **`63/64`** ($8{,}081\text{ MiB}$ VRAM, $861\text{ MiB}$ RAM) | **Yes** (`100%` in `1.6b`; `63/64` `-ngl` in `2.0b`) |
+
+#### Live Measured `24B`–`32B` Benchmarks (`tools/bench_large_models_24b_32b.py`, `16`-Thread CPU)
+
+Downloading and benchmarking all 5 variants sequentially (`28` sampled layers / `14` PTQ audit layers, `n_threads=16` on `Intel Core i9-13900H`) yields:
+
+| Downloaded Variant | Orig Size | `2`-Bit Size | `Base-3` Size | `2`-Bit vs. `BF16` | `Base-3` vs. `BF16` | `16t` CPU (`2`-Bit) | Sparsity | PTQ Cos (`Uniform -> Lloyd-Max -> 2-Stage`) | `vpmaddubsw` vs. `2-Bit` (14L) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Mistral-Small-3.2-24B-Q4_0`** (`llama`) | $12.57\text{ GiB}$ | **$5.59\text{ GiB}$** | **$4.47\text{ GiB}$** | `8.00x` | **`10.00x`** | **$2.24\text{ tok/s}$** | $33.64\%$ | `0.8521 -> 0.8859 -> 0.9720` | **$49.8\text{ ms}$** vs. $89.2\text{ ms}$ (**$1.79\times$**) |
+| **`Qwen3.8-27B-Q4_0`** (`qwen35`) | $14.95\text{ GiB}$ | **$6.64\text{ GiB}$** | **$5.32\text{ GiB}$** | `8.00x` | **`10.00x`** | **$1.73\text{ tok/s}$** | $32.60\%$ | `0.8841 -> 0.8990 -> 0.9789` | **$52.8\text{ ms}$** vs. $98.9\text{ ms}$ (**$1.87\times$**) |
+| **`Gemma-4-31B-Q4_0`** (`gemma4`) | $16.15\text{ GiB}$ | **$7.18\text{ GiB}$** | **$5.75\text{ GiB}$** | `8.00x` | **`9.99x`** | **$1.74\text{ tok/s}$** | $32.62\%$ | `0.8775 -> 0.8960 -> 0.9772` | **$47.8\text{ ms}$** vs. $87.1\text{ ms}$ (**$1.82\times$**) |
+| **`Gemma-4-31B-safetensors`** (`gemma4`, 2 shards) | $58.26\text{ GiB}$ | **$7.28\text{ GiB}$** | **$5.83\text{ GiB}$** | `8.00x` | **`9.99x`** | **$1.32\text{ tok/s}$** | $31.92\%$ | `0.8732` (uniform; err $= 7.51\times 10^{-6}$) | — |
+| **`Qwen3-32B-Q4_0`** (`qwen3`, `llama-bench` `1.68 tok/s`) | $17.42\text{ GiB}$ | **$7.74\text{ GiB}$** | **$6.19\text{ GiB}$** | `8.00x` | **`10.00x`** | **$1.30\text{ tok/s}$** | $38.98\%$ | `0.8498 -> 0.8852 -> 0.9726` | **$51.2\text{ ms}$** vs. $100.9\text{ ms}$ (**$1.97\times$**) |
+
+*(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via `@pytest.mark.skipif(CI or GITHUB_ACTIONS or ...)` in [`tests/test_mlgru_qci_ncm_sympy_pyo3.py`](../tests/test_mlgru_qci_ncm_sympy_pyo3.py) and requires **`63 GB`** of free disk when run sequentially with automatic cleanup, or **`128 GB`** if `--keep` is passed.)*
+
+### 9.5 Neuromorphic `2.5 W` Energy Compounding, `LHAT-v3` Roadmap, & Plücker / `QFIM` Acceleration
+
+1. **Preserving & Compounding the `2.5 W` / `100 words/s` / `96%` Neuromorphic Energy Advantage**:
+   The `2.5 W`, `~100 words/s` ($\approx 133\text{ tok/s}$), and `96%` (`28×`) energy reduction reported for `MLGRU` on multi-chip **Intel Loihi 2** ({cite}`zhu2026mlgru`) arise from asynchronous event-driven SRAM-in-compute where `~35%` zero weights emit zero spikes. Our `x86-64 AVX2` (`30.07`–`63.05 tok/s`) and `RTX 4060` `wgpu` (`173.05`–`418.62 tok/s`) benchmarks run on general-purpose CMOS CPUs/GPUs where every bit still triggers `f32` vector add/sub logic and DRAM/L2 fetches. On neuromorphic hardware, **`QCI-NCM-MLGRU` compounds Loihi 2's per-step energy savings**:
+   - **Coarse-to-Fine `NFE = K << L` Sequence Reduction**: Cutting sequential steps from $L$ tokens to $K = 4\text{--}32$ coarse-to-fine levels reduces total energy per sequence by an additional $16\times\text{--}32\times$ factor.
+   - **Resolving `MLGRU`'s Long-Context & Ternary-Attention Gaps**: Coarse levels ($\ell_1 \ll L$) seed global state while `VRC` / $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker interference ($x_X = -1$) enforces intra-level constraints without unstable ternary-$QK^\top$ attention.
+   - **Fewer Chips via `1.60`-Bit Base-3 + `CSR` Sparsity**: Packing 5 trits/byte (`19.93%` smaller than 2-bit bitplanes, `9.99×` vs. `BF16`) reduces neurocore SRAM footprint and inter-chip spike hops.
+2. **Upgrading `LHAT-v2` $\to$ `LHAT-v3`, `LHAT-v4`, & `LHAT-v5`**:
+   Replacing `LHAT-v2`'s `60` Bragg layers (`1,440 TB` raw / `960 TB` usable) with `1.60`-bit Base-3 + `CSR` sparse codebooks, doubling depth to `120` layers (`2,880 TB` raw / `1,920 TB` usable) via cascaded $0\text{ dB}$ `CNC` $\chi^{(2)}$ `SHG-OPA` ($16\times$ gain $< 17\text{ dB}$ ceiling), and scaling $N_{\mathrm{OAM}}: 10 \to 48$ with `182 fs` `VACNT` thermal quench is developed in full in our companion **`LHAT-v3`, `LHAT-v4`, & `LHAT-v5` Spiking Photonic Soliton Bus** monograph ([grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md](grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md)).
+3. **Plücker, `QFIM` ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$), & Strong Mpemba Acceleration**:
+   From [grassmannian-unification-applications-roadmap-paper.md](grassmannian-unification-applications-roadmap-paper.md), the exact identity $F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$ enables **MatMul-free Cayley / natural-gradient `N-LIG`/`B-LIG` steering updates** (`144×` Cayley scaling) and **QFIM-weighted Lloyd-Max `PTQ`** (weighting per-row thresholds by local activation-outlier curvature), while **Strong Mpemba orthogonal projection** ($a_{2,\mathrm{hot}} = 0$ on $\mathrm{Gr}_{\mathbb{R}}(1,2)$) and **`NormedTensorGaussianSplat3D`** (`>6,400×` volumetric pruning) accelerate `MLGRU` `cummax` relaxation and prune inactive `GraphRAG`/`LHAT` voxels before accumulation.
 
 ---
 
@@ -339,8 +383,14 @@ cd src/signals/numerical_adapter && \
 ### 10.3 Python + SymPy + 45-Digit `mpmath` + Parametrized `pytest` Suite
 
 ```bash
-# Run the 16-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite
+# Run the CI-safe 26-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite
+# (Large 24B-32B downloads are automatically skipped when CI=true / GITHUB_ACTIONS=true)
 pytest -v tests/test_mlgru_qci_ncm_sympy_pyo3.py
+
+# Optional: Download & benchmark all 5 large 24B-32B models sequentially
+# (Mistral-Small-3.2-24B, Qwen3.8-27B, Gemma-4-31B GGUF + safetensors, Qwen3-32B)
+# Requires ~63 GB free disk (sequential cleanup) or ~128 GB free disk with --keep
+python3 tools/bench_large_models_24b_32b.py
 ```
 
 ### 10.4 `CausalBench`, `BEELINE`, `STREAMLINE`, & `BEELINE-KGC` (`DREAM4`) Suite
@@ -429,4 +479,334 @@ All empirical neuromorphic-`NCM` energy/throughput numbers, ternary-`NCM` conver
     "https://arxiv.org/abs/2406.02528"
   ]
 }
+```
+
+---
+
+## 12. Glossary of Acronyms
+
+```{glossary}
+ALU
+   Arithmetic Logic Unit — digital processor circuitry executing integer
+   arithmetic and bitwise logic operations (`add`, `sub`, `and`, `xor`,
+   `ctz`), used exclusively in ternary `MLGRU` accumulation without
+   floating-point multipliers.
+
+AR
+   Autoregressive — sequential token-by-token language modeling paradigm
+   (e.g., `AR Transformer++`) requiring $L$ forward passes to generate $L$
+   tokens.
+
+ARC
+   AI2 Reasoning Challenge (`ARC-Easy`, `ARC-Challenge`) — multiple-choice
+   grade-school science benchmark used in `MLGRU` zero-shot evaluations.
+
+ARM64
+   64-bit Advanced RISC Machine (`aarch64`) instruction set architecture
+   supporting 128-bit `NEON` SIMD vector instructions.
+
+AUPR
+   Area Under the Precision-Recall Curve (`AUPR_ratio`) — gene regulatory
+   network edge-recovery metric in `BEELINE`.
+
+AUROC
+   Area Under the Receiver Operating Characteristic Curve — threshold-free
+   binary classification metric for causal graph and `KGC` evaluation.
+
+AVX2
+   Advanced Vector Extensions 2 — 256-bit `x86-64` `SIMD` instruction set
+   used by `mlgru_arch.rs` (`_mm256_and_si256`, `_mm256_xor_si256`,
+   `_mm256_add_pd`, `vpsllvd`, `vpsrad`, `vpmaddubsw`).
+
+AVX-VNNI
+   Advanced Vector Extensions Vector Neural Network Instructions (`vpdpbusd`)
+   — `x86-64` dot-product instructions used by `llama.cpp` `Q4_0` kernels.
+
+BEELINE
+   Benchmarking Evaluation of Gene Regulatory Network Inference Algorithms —
+   standard GRN evaluation suite (`DREAM4`) extended here to `BEELINE-KGC`
+   for Knowledge Graph Completion.
+
+BF16
+   Brain Floating-Point 16-bit (`bfloat16`) — 16-bit floating-point format
+   (1 sign, 8 exponent, 7 mantissa bits) used as the dense LLM baseline.
+
+BitBLAS
+   Bit-level Basic Linear Algebra Subprograms — low-bit/ternary GPU matrix
+   kernel library used in Zhu et al. (2026) for 13B/14B `MLGRU` inference.
+
+B-LIG
+   Boron-doped Laser-Induced Graphene — scale-selective active steering
+   layer in `Pressed-LHAT` optical-storage hardware.
+
+CausalBench
+   Causal Gene Regulatory Network Benchmark — interventional distribution
+   shift ($W_1$) and interventional $F_1$ suite over `DREAM4`.
+
+CI
+   Continuous Integration — automated build and test workflows (e.g., GitHub
+   Actions) where large `24B`–`32B` model downloads are skipped via `skipif`.
+
+CSR
+   Compressed Sparse Row — sparse matrix storage format (`SparseTernaryMatrix`
+   with `u16` column indices) for high-sparsity ternary weights.
+
+ctz
+   Count Trailing Zeros (`u32::trailing_zeros`) — hardware bit-scan
+   instruction used to skip zero entries in-place on 2-bit bitplanes.
+
+CUDA
+   Compute Unified Device Architecture — NVIDIA GPU parallel computing
+   platform (`CubeCL` `CudaRuntime`).
+
+DirAcc
+   Directional Accuracy — fraction of causal edges whose parent-to-child
+   orientation is recovered correctly.
+
+DLM
+   Diffusion Language Model (e.g., `MDLM`, `DUO`) — iterative discrete
+   denoising language model requiring $T$ `NFE` steps with $O(L^2)$ attention.
+
+DRAM
+   Dynamic Random-Access Memory — main system or GPU memory whose bandwidth
+   (e.g., `256 GB/s` on `RTX 4060`) bounds autoregressive `MatVec` decode.
+
+DREAM4
+   Dialogue on Reverse Engineering Assessment and Methods 4 — 5-network,
+   100-gene in-silico GRN benchmark used for `CausalBench`, `BEELINE`, and
+   `BEELINE-KGC`.
+
+DUO
+   Discrete Uniform-state Diffusion Language Model — continuous-time discrete
+   diffusion baseline compared against `NCM`.
+
+EPR
+   Early Precision Ratio — top-$k$ edge precision relative to random chance
+   in `BEELINE`.
+
+F16
+   IEEE 754 Half-Precision 16-bit Floating-Point (`FP16`) format.
+
+F32
+   IEEE 754 Single-Precision 32-bit Floating-Point (`FP32`) format.
+
+F64
+   IEEE 754 Double-Precision 64-bit Floating-Point (`FP64`) format.
+
+FFN
+   Feed-Forward Network — channel-mixing MLP/GLU block in Transformer and
+   `MLGRU` layers.
+
+FP-MAC
+   Floating-Point Multiply-Accumulate — floating-point $a \times b + c$
+   operation eliminated from `MLGRU` ternary BitLinear mixers.
+
+GGUF
+   GGML Universal File — binary container format (v2/v3) for quantized LLM
+   weights (`F32`, `F16`, `BF16`, `Q4_0`, `Q8_0`) parsed natively by
+   `mlgru_host.rs`.
+
+GLU
+   Gated Linear Unit — MatMul-free channel-mixing block using ternary
+   projections and elementwise `SiLU` gating.
+
+GPU
+   Graphics Processing Unit — massively parallel accelerator (`RTX 4060`
+   Laptop GPU with `8,188 MiB` VRAM).
+
+GraphRAG
+   Graph-based Retrieval-Augmented Generation — multi-hop knowledge-graph
+   evidence retrieval coupled with Quantum Jeffrey kinematics in `QCI-NCM`.
+
+HAL
+   Hardware Abstraction Layer — low-level graphics/compute driver interface
+   (e.g., `wgpu` running over the Vulkan HAL).
+
+HBM
+   High Bandwidth Memory — stacked GPU memory used in datacenter accelerators.
+
+HGRN
+   Hierarchically Gated Recurrent Neural Network — linear RNN architecture
+   whose `cummax` forget-gate lower-bound initialization is adopted by
+   `MLGRU`.
+
+KGC
+   Knowledge Graph Completion — link prediction over $(h, r, t)$ triples
+   scored via `De Clercq (2026)` tautological bundles and `VRC` exclusion.
+
+KV
+   Key-Value Cache — attention state buffer growing linearly with context
+   length in Transformer models.
+
+LHAT
+   Lignin-Vitrimer Holographic Archival Tape (`Pressed-LHAT`) — Bragg-depth
+   photonic storage medium hosting frozen `NCM` codebooks and active `N-LIG`/
+   `B-LIG` LoRA steering layers.
+
+LLM
+   Large Language Model.
+
+LM1B
+   One Billion Word Language Modeling Benchmark.
+
+LoRA
+   Low-Rank Adaptation — parameter-efficient fine-tuning and scale-selective
+   steering adapter.
+
+LUT
+   Look-Up Table — L1-resident decoding table (e.g., `1.2 KB` `TRIT5_LUT`
+   unpacking 5 Base-3 trits per byte).
+
+MAC
+   Multiply-Accumulate operation.
+
+MatMul
+   Matrix Multiplication.
+
+MatVec
+   Matrix-Vector Multiplication — dominant memory-bound kernel in token-by-token
+   autoregressive decoding.
+
+MBR
+   Minimum Bayes Risk — parallel candidate-selection decoding strategy
+   accelerated by `OAM` channels.
+
+MDLM
+   Masked Diffusion Language Model.
+
+MLGRU
+   MatMul-free Linear Gated Recurrent Unit — diagonal linear recurrence with
+   ternary BitLinear projections (`Zhu et al. 2026`, `s43588-026-01089-4`).
+
+MRR
+   Mean Reciprocal Rank — standard `KGC` ranking metric (`MRR`, `MRR_low`).
+
+NCM
+   Next-Concept Modeling (`Kumbong et al. 2026`, `arXiv:2610.14162`) —
+   coarse-to-fine parallel generation over $K \ll L$ semantic levels.
+
+NEON
+   ARM Advanced `SIMD` 128-bit vector instruction set (`aarch64`).
+
+NFE
+   Number of Function Evaluations — count of sequential denoising or
+   coarse-to-fine generation steps.
+
+ngl
+   Number of GPU Layers (`-ngl`) — `llama.cpp`-style static layer-split
+   parameter assigning blocks `0..ngl-1` to GPU VRAM and remaining blocks to
+   host RAM.
+
+N-LIG
+   Nitrogen-doped Laser-Induced Graphene — scale-selective active steering
+   layer in `Pressed-LHAT` hardware.
+
+OAM
+   Orbital Angular Momentum — spatial optical multiplexing mode supporting
+   parallel `MBR` decoding.
+
+OWT
+   OpenWebText — open-source English pretraining corpus.
+
+PCIe
+   Peripheral Component Interconnect Express — host-to-GPU interconnect bus.
+
+PIQA
+   Physical Interaction Question Answering — zero-shot commonsense benchmark.
+
+PTQ
+   Post-Training Quantization — converting pretrained `BF16`/`Q4_0` weights
+   to ternary `2.0`-bit or `1.60`-bit Base-3 representations without
+   retraining (`Uniform`, `Lloyd-Max`, `2-Stage Residual`).
+
+PyO3
+   Rust-to-Python FFI binding framework built via `maturin`.
+
+Q4_0
+   4-bit block-32 integer quantization format (`4.5` bits/weight including
+   per-block `FP16` scale).
+
+Q8_0
+   8-bit block-32 integer quantization format (`Q8` embeddings in host RAM).
+
+QAT
+   Quantization-Aware Training.
+
+QCI
+   Quantum Causal Inference (`QCI-NCM`) — Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$
+   / `VRC` Plücker causal modeling coupled with Pearl $\operatorname{do}$-calculus
+   and Quantum Jeffrey kinematics.
+
+QFIM
+   Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$) —
+   natural-gradient metric on $\mathrm{Gr}_{\mathbb{C}}(k,n)$ guiding Cayley
+   `LoRA` steering and curvature-weighted `PTQ`.
+
+Qwen-:
+  Qwen open weight LLM models by Alibaba, retrieved from Huggingface.
+
+  The {todo which} Qwen models we use in this paper were selected to work with
+  only  8GB VRAM and optionally also system RAM. This may be more useful on machines designed for AI
+  that have faster system RAM bridged to iGPU and/or GPU.
+
+RISC-V
+   Reduced Instruction Set Computer V (`riscv64gc`) — open-standard 64-bit
+   ISA targeted by `ternary_accumulate_riscv64`.
+
+RMSNorm
+   Root Mean Square Layer Normalization — activation normalization preceding
+   BitLinear ternary accumulation.
+
+RoPE
+   Rotary Position Embedding — norm-preserving orthogonal fiber rotation
+   $R(\theta_r)$ used for relation transport on tautological bundles.
+
+SIMD
+   Single Instruction, Multiple Data — vector execution model (`AVX2`, `NEON`).
+
+SiLU
+   Sigmoid Linear Unit ($\tau(x) = x\,\sigma(x)$) — smooth activation used in
+   `MLGRU` candidate state $c_t$ and `GLU` gating.
+
+SPIR-V
+   Standard Portable Intermediate Representation - Vulkan — GPU shader
+   intermediate bytecode emitted by `CubeCL` `WgpuRuntime`.
+
+SRAM
+   Static Random-Access Memory — on-chip neurocore memory on Intel Loihi 2.
+
+STREAMLINE
+   Trajectory and bifurcation-time evaluation benchmark (Kendall $\tau$,
+   $|\Delta t_{\mathrm{bif}}|$).
+
+VQ-VAE
+   Vector-Quantized Variational Autoencoder — multiscale residual discrete
+   codebook encoder used in `NCM` Stage 1 distillation.
+
+VRAM
+   Video Random-Access Memory — dedicated GPU memory (`8,188 MiB` on
+   `RTX 4060` Laptop GPU).
+
+VRC
+   Vector-Relation Configuration — homogeneous Plücker Grassmannian
+   amplitude enforcing exact destructive interference at $x_X = -1$ without
+   division or ternary-$QK^\top$ attention.
+
+W8A8
+   8-bit Weights and 8-bit Activations quantization regime.
+
+W8A16
+   8-bit Weights and 16-bit Activations quantization regime (preserves Loihi 2
+   `MLGRU` accuracy).
+
+wgpu
+   Rust WebGPU implementation (`wgpu 24`) executing `WGSL` compute shaders
+   over Vulkan HAL.
+
+WGSL
+   WebGPU Shading Language — portable GPU compute shader language used by
+   `MLGRU_WGSL`.
+
+x86-64
+   64-bit x86 instruction set architecture (`x86_64-unknown-linux-gnu`).
 ```

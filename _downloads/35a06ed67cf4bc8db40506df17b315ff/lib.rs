@@ -16,7 +16,9 @@ pub mod dissipative_symplectic;
 pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
+pub mod grassmannian_circuit_sim;
 pub mod layer_groups;
+pub mod lhat;
 pub mod madelung_lagrangian;
 pub mod magnetics_and_metals;
 pub mod mlgru_arch;
@@ -38,7 +40,9 @@ pub mod sato_grassmannian;
 pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
 pub mod superradiance;
+pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
+pub mod turner_model_18;
 pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
@@ -2164,6 +2168,77 @@ fn py_audit_mlgru_ptq_base3_and_sparse<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_plan_ngl_layer_split<'py>(
+    py: Python<'py>,
+    model_name: String,
+    num_hidden_layers: usize,
+    hidden_size: usize,
+    intermediate_size: usize,
+    vocab_size: usize,
+    bits_per_weight: f64,
+    vram_budget_mib: f64,
+    ram_budget_mib: f64,
+    runtime_overhead_mib: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let p = mlgru_host::plan_ngl_layer_split(
+        &model_name,
+        num_hidden_layers,
+        hidden_size,
+        intermediate_size,
+        vocab_size,
+        bits_per_weight,
+        vram_budget_mib,
+        ram_budget_mib,
+        runtime_overhead_mib,
+    );
+    let d = PyDict::new(py);
+    d.set_item("model_name", p.model_name)?;
+    d.set_item("num_hidden_layers", p.num_hidden_layers)?;
+    d.set_item("ngl_gpu_layers", p.ngl_gpu_layers)?;
+    d.set_item("cpu_layers", p.cpu_layers)?;
+    d.set_item("gpu_vram_used_mib", p.gpu_vram_used_mib)?;
+    d.set_item("cpu_ram_used_mib", p.cpu_ram_used_mib)?;
+    d.set_item("per_block_mib", p.per_block_mib)?;
+    d.set_item("embed_mib", p.embed_mib)?;
+    d.set_item("fits_100pct_in_vram", p.fits_100pct_in_vram)?;
+    d.set_item("works_on_host", p.works_on_host)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (gguf_path, n_gpu_layers, use_base3_cpu=true, n_threads=16))]
+fn py_host_gguf_hybrid_ngl<'py>(
+    py: Python<'py>,
+    gguf_path: String,
+    n_gpu_layers: usize,
+    use_base3_cpu: bool,
+    n_threads: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = mlgru_host::host_gguf_hybrid_ngl(
+        std::path::Path::new(&gguf_path),
+        n_gpu_layers,
+        use_base3_cpu,
+        n_threads,
+    )
+    .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("num_hidden_layers", r.num_hidden_layers)?;
+    d.set_item("ngl_gpu_layers", r.ngl_gpu_layers)?;
+    d.set_item("gpu_tensors", r.gpu_tensors)?;
+    d.set_item("cpu_tensors", r.cpu_tensors)?;
+    d.set_item("gpu_2bit_bytes", r.gpu_2bit_bytes)?;
+    d.set_item("cpu_packed_bytes", r.cpu_packed_bytes)?;
+    d.set_item("boundary_activation_bytes", r.boundary_activation_bytes)?;
+    d.set_item("cpu_uses_base3", r.cpu_uses_base3)?;
+    d.set_item("steady_state_tok_per_s", r.steady_state_tok_per_s)?;
+    d.set_item("max_abs_err_vs_ref", r.max_abs_err_vs_ref)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_audit_quantum_gravity_sufficiency<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let rep = quantum_gravity::evaluate_quantum_gravity_sufficiency_audit()
         .map_err(PyValueError::new_err)?;
@@ -3277,6 +3352,127 @@ fn py_simulate_lhat_v2_and_qci_ncm_mbr<'py>(
     d.set_item("steered_two_scale_residual", sim.steered_two_scale_residual)?;
     d.set_item("xsum_mbr_speedup", sim.xsum_mbr_speedup)?;
     d.set_item("wmt14_mbr_speedup", sim.wmt14_mbr_speedup)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_lhat_v3_v4_capacity_and_opa<'py>(
+    py: Python<'py>,
+    c_base: f64,
+    m_depth: f64,
+    m_0: f64,
+    rho_comp: f64,
+    s_sparse: f64,
+    r1: f64,
+    r2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let cap_tb = lhat::lhat_generation_capacity_tb(c_base, m_depth, m_0);
+    let eff_bf16_tb = lhat::lhat_effective_bf16_capacity_tb(cap_tb, rho_comp, s_sparse);
+    let opa_gain = lhat::lhat_cascaded_shg_opa_gain(r1, r2);
+    let d = PyDict::new(py);
+    d.set_item("capacity_tb", cap_tb)?;
+    d.set_item("effective_bf16_tb", eff_bf16_tb)?;
+    d.set_item("cascaded_opa_gain", opa_gain)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_photonic_spiking_soliton_bus_metrics<'py>(
+    py: Python<'py>,
+    alpha_ns: f64,
+    q0: f64,
+    i_pulse: f64,
+    i_sat: f64,
+    g_pos: f64,
+    g_ndr: f64,
+    r_amorph: f64,
+    r_cryst: f64,
+    n_emit: f64,
+    p_single: f64,
+    bw_thz: f64,
+    ch_spacing_ghz: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "sa_transmission",
+        lhat::photonic_sa_transmission(alpha_ns, q0, i_pulse, i_sat),
+    )?;
+    d.set_item(
+        "rtd_ndr_conductance",
+        lhat::rtd_ndr_effective_conductance(g_pos, g_ndr),
+    )?;
+    d.set_item(
+        "pcm_contrast_ratio",
+        lhat::pcm_synaptic_contrast_ratio(r_amorph, r_cryst),
+    )?;
+    d.set_item(
+        "dicke_spike_power",
+        lhat::dicke_superradiant_spike_power(n_emit, p_single),
+    )?;
+    d.set_item(
+        "wdm_channels",
+        lhat::supercontinuum_wdm_channels(bw_thz, ch_spacing_ghz),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_spiking_brain_ncm_energy_and_qfim_step<'py>(
+    py: Python<'py>,
+    s_spike: f64,
+    k_levels: f64,
+    l_tokens: f64,
+    m_chips_ratio: f64,
+    eta: f64,
+    grad: f64,
+    g_fs: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "active_fraction",
+        lhat::spiking_brain_active_fraction(s_spike),
+    )?;
+    d.set_item(
+        "seq_energy_ratio",
+        lhat::qci_ncm_neuromorphic_seq_energy_ratio(k_levels, l_tokens, m_chips_ratio),
+    )?;
+    d.set_item(
+        "qfim_step",
+        lhat::qfim_weighted_steering_step(eta, grad, g_fs),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_lhat_v5_classical_and_all_optical_lif<'py>(
+    py: Python<'py>,
+    c: bool,
+    a: bool,
+    b: bool,
+    cin: bool,
+    v_prev: f64,
+    f_leak: f64,
+    i_in: f64,
+    v_th: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let fredkin_out = lhat::fredkin_map(c, a, b);
+    let (sum, carry) = lhat::soliton_full_adder(a, b, cin);
+    let (v_next, spiked) = lhat::all_optical_lif_step(v_prev, f_leak, i_in, v_th);
+    let v5_cap_tb = lhat::lhat_generation_capacity_tb(480.0, 480.0, 30.0);
+    let v5_eff_bf16_tb = lhat::lhat_effective_bf16_capacity_tb(v5_cap_tb, 10.0, 0.6915);
+    let d = PyDict::new(py);
+    d.set_item("fredkin_out", fredkin_out)?;
+    d.set_item("adder_sum", sum)?;
+    d.set_item("adder_carry", carry)?;
+    d.set_item("lif_v_next", v_next)?;
+    d.set_item("lif_spiked", spiked)?;
+    d.set_item("lhat_v5_usable_tb", v5_cap_tb)?;
+    d.set_item("lhat_v5_effective_bf16_tb", v5_eff_bf16_tb)?;
     Ok(d)
 }
 
@@ -4600,6 +4796,389 @@ fn py_atsc_single_stick_decode_cu8(raw_cu8: Vec<u8>) -> (Vec<u8>, f64, f64, f64,
 }
 
 #[cfg(feature = "python")]
+#[pyfunction]
+fn py_lhat_v3_v4_v5_critique_metrics<'py>(
+    py: Python<'py>,
+    m_depth: f64,
+    m_0: f64,
+    g_opa: f64,
+    g_eod: f64,
+    c_usable: f64,
+    b_bf16: f64,
+    b_trit: f64,
+    b_meta: f64,
+    s_sparse: f64,
+    n_oam_arch: usize,
+    n_bragg: usize,
+    n_pol_lambda: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item(
+        "compensated_readout_gain",
+        lhat::lhat_compensated_readout_gain(m_depth, m_0, g_opa, g_eod),
+    )?;
+    d.set_item(
+        "bitmap_effective_bf16_tb",
+        lhat::lhat_bitmap_ternary_effective_capacity_tb(
+            c_usable, b_bf16, b_trit, b_meta, s_sparse,
+        ),
+    )?;
+    d.set_item(
+        "archival_mux",
+        lhat::lhat_archival_mux(n_oam_arch, n_bragg, n_pol_lambda),
+    )?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mna_solve_divider_dc(v_in: f64, r1: f64, r2: f64) -> PyResult<f64> {
+    use grassmannian_circuit_sim::{MnaElement, mna_solve_dc};
+    let sol = mna_solve_dc(
+        2,
+        &[
+            MnaElement::VoltageSource {
+                n_pos: 1,
+                n_neg: 0,
+                v_volt: v_in,
+            },
+            MnaElement::Resistor {
+                n1: 1,
+                n2: 2,
+                r_ohm: r1,
+            },
+            MnaElement::Resistor {
+                n1: 2,
+                n2: 0,
+                r_ohm: r2,
+            },
+        ],
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    Ok(sol[1])
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_mna_rc_transient_be(
+    v_in: f64,
+    r_ohm: f64,
+    c_farad: f64,
+    dt_s: f64,
+    steps: usize,
+    v0: f64,
+) -> PyResult<(Vec<f64>, Vec<f64>)> {
+    grassmannian_circuit_sim::mna_rc_transient_be(v_in, r_ohm, c_farad, dt_s, steps, v0)
+        .map_err(pyo3::exceptions::PyValueError::new_err)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_grassmannian_circuit_sim_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let r = grassmannian_circuit_sim::run_grassmannian_circuit_sim_audit()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("mna_divider_vout_v", r.mna_divider_vout_v)?;
+    d.set_item("mna_rc_final_v", r.mna_rc_final_v)?;
+    d.set_item("lhat_v5_readout_gain_balanced", r.lhat_v5_readout_gain_balanced)?;
+    d.set_item("lhat_v5_bitmap_capacity_tb", r.lhat_v5_bitmap_capacity_tb)?;
+    d.set_item("sa_bleach_delta", r.sa_bleach_delta)?;
+    d.set_item("rtd_ndr_conductance_s", r.rtd_ndr_conductance_s)?;
+    d.set_item("pcm_contrast", r.pcm_contrast)?;
+    d.set_item("dicke_peak_ratio", r.dicke_peak_ratio)?;
+    d.set_item("fredkin_involution_ok", r.fredkin_involution_ok)?;
+    d.set_item("adder_all8_ok", r.adder_all8_ok)?;
+    d.set_item("all_optical_lif_spiked", r.all_optical_lif_spiked)?;
+    d.set_item("qci_gxc_spin_pol_dim", r.qci_gxc_spin_pol_dim)?;
+    d.set_item("qci_gxc_ks_energy_ha", r.qci_gxc_ks_energy_ha)?;
+    d.set_item("cayley_norm_sq", r.cayley_norm_sq)?;
+    d.set_item("mcweeny_mid", r.mcweeny_mid)?;
+    d.set_item("corr_entropy_half", r.corr_entropy_half)?;
+    d.set_item("qfim_3m_closure_err", r.qfim_3m_closure_err)?;
+    d.set_item("qfim_step_ratio", r.qfim_step_ratio)?;
+    d.set_item("semi_dirac_klein_ratio", r.semi_dirac_klein_ratio)?;
+    d.set_item("semi_dirac_canal_tan_sq", r.semi_dirac_canal_tan_sq)?;
+    d.set_item("semi_dirac_thz_contrast", r.semi_dirac_thz_contrast)?;
+    d.set_item("semi_dirac_zt_aniso_gain", r.semi_dirac_zt_aniso_gain)?;
+    d.set_item("semi_dirac_dit_coherence_gain", r.semi_dirac_dit_coherence_gain)?;
+    d.set_item("spp_step_1550_nm", r.spp_step_1550_nm)?;
+    d.set_item("cp_compression_ratio", r.cp_compression_ratio)?;
+    d.set_item("qudit_dim_hierarchy_ok", r.qudit_dim_hierarchy_ok)?;
+    d.set_item("qudit_10x100_gt_2p66", r.qudit_10x100_gt_2p66)?;
+    d.set_item("ckw_ghz_tangle", r.ckw_ghz_tangle)?;
+    d.set_item("ckw_w_tangle", r.ckw_w_tangle)?;
+    d.set_item("werner_p_star", r.werner_p_star)?;
+    d.set_item("werner_f_star", r.werner_f_star)?;
+    d.set_item("werner_s_half", r.werner_s_half)?;
+    d.set_item("dispersive_absorbed_j", r.dispersive_absorbed_j)?;
+    d.set_item("tequila_gr26_plucker_dim", r.tequila_gr26_plucker_dim)?;
+    d.set_item("tequila_gr36_plucker_dim", r.tequila_gr36_plucker_dim)?;
+    d.set_item(
+        "tequila_gr26_compression_ratio",
+        r.tequila_gr26_compression_ratio,
+    )?;
+    d.set_item("tequila_bell_plucker_res", r.tequila_bell_plucker_res)?;
+    d.set_item("tequila_bell_vrc_res", r.tequila_bell_vrc_res)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_optical_amplification_devices_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim::run_optical_amplification_devices_audit()
+        .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("rgo_polycbd_f_enz", a.rgo_polycbd_f_enz)?;
+    d.set_item("rgo_polycbd_blue_shift_ratio", a.rgo_polycbd_blue_shift_ratio)?;
+    d.set_item("rgo_acnt_reset_ns", a.rgo_acnt_reset_ns)?;
+    d.set_item("lcs_sted_linewidth_nm", a.lcs_sted_linewidth_nm)?;
+    d.set_item("rtg_bandwidth_mev", a.rtg_bandwidth_mev)?;
+    d.set_item("rpg_bandwidth_mev", a.rpg_bandwidth_mev)?;
+    d.set_item("vortex_via_oam_out", a.vortex_via_oam_out)?;
+    d.set_item("vortex_via_arc_factor_sq", a.vortex_via_arc_factor_sq)?;
+    d.set_item("aqm_kelvin_v_sq", a.aqm_kelvin_v_sq)?;
+    d.set_item("aqm_cbf_safe_power", a.aqm_cbf_safe_power)?;
+    d.set_item("shg_opa_amp_gain", a.shg_opa_amp_gain)?;
+    d.set_item("shg_opa_sq_gain", a.shg_opa_sq_gain)?;
+    d.set_item("shg_opa_gate_net_sq", a.shg_opa_gate_net_sq)?;
+    d.set_item("rgo_nyquist_pitch_nm", a.rgo_nyquist_pitch_nm)?;
+    d.set_item("rgo_pauli_blocked_alpha", a.rgo_pauli_blocked_alpha)?;
+    d.set_item("gte_phase_boost", a.gte_phase_boost)?;
+    d.set_item("gte_reflectance_sq", a.gte_reflectance_sq)?;
+    d.set_item("rgo_speckle_c2", a.rgo_speckle_c2)?;
+    d.set_item("rgo_disp_reset_ns", a.rgo_disp_reset_ns)?;
+    d.set_item("epaper_switch_ms", a.epaper_switch_ms)?;
+    d.set_item("bio_tpu_clear_t", a.bio_tpu_clear_t)?;
+    d.set_item("bio_tpu_blackout_t", a.bio_tpu_blackout_t)?;
+    d.set_item("cnc_bragg_green_nm", a.cnc_bragg_green_nm)?;
+    d.set_item("nd_shg_amber_nm", a.nd_shg_amber_nm)?;
+    d.set_item("nv_odmr_mhz", a.nv_odmr_mhz)?;
+    d.set_item("cnc_net_link_gain_db", a.cnc_net_link_gain_db)?;
+    d.set_item("cbas_fresnel_reflectance", a.cbas_fresnel_reflectance)?;
+    d.set_item("scarf_taper_loss", a.scarf_taper_loss)?;
+    d.set_item("nv_purcell_factor", a.nv_purcell_factor)?;
+    d.set_item("penrose_max_eff", a.penrose_max_eff)?;
+    d.set_item("zeldovich_r2", a.zeldovich_r2)?;
+    d.set_item("yang_eod_ratio", a.yang_eod_ratio)?;
+    d.set_item("gsa_half_bleach_alpha", a.gsa_half_bleach_alpha)?;
+    d.set_item("lhat_v2_raw_tb", a.lhat_v2_raw_tb)?;
+    d.set_item("lhat_v2_usable_tb", a.lhat_v2_usable_tb)?;
+    d.set_item("lhat_v2_recovery_ratio", a.lhat_v2_recovery_ratio)?;
+    d.set_item("iodine_shelved_retention", a.iodine_shelved_retention)?;
+    d.set_item("anti_stokes_cop_n20", a.anti_stokes_cop_n20)?;
+    d.set_item("super_hpbh_practical_cop", a.super_hpbh_practical_cop)?;
+    d.set_item("super_hpbh_carnot_cop", a.super_hpbh_carnot_cop)?;
+    d.set_item("lhat_v1_mux", a.lhat_v1_mux)?;
+    d.set_item("lhat_v1_raw_tb", a.lhat_v1_raw_tb)?;
+    d.set_item("vacnt_quench_ps", a.vacnt_quench_ps)?;
+    d.set_item("qft_rk_delta_t_c", a.qft_rk_delta_t_c)?;
+    d.set_item("polariton_rabi_gap", a.polariton_rabi_gap)?;
+    d.set_item("polariton_reconstructed_g2", a.polariton_reconstructed_g2)?;
+    d.set_item("spp_n_eff_sq", a.spp_n_eff_sq)?;
+    d.set_item("spp_skin_depth_ratio", a.spp_skin_depth_ratio)?;
+    d.set_item("spp_reconstructed_ratio", a.spp_reconstructed_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_plan_cnc_repeaters_and_bands<'py>(
+    py: Python<'py>,
+    total_len_m: f64,
+    alpha_db_per_m: f64,
+    gain_per_station_db: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let p = grassmannian_circuit_sim::plan_cnc_periodic_repeaters(
+        total_len_m,
+        alpha_db_per_m,
+        gain_per_station_db,
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let bands: Vec<(f64, f64, &str, &str)> = grassmannian_circuit_sim::standard_optical_bands()
+        .into_iter()
+        .map(|b| (b.wavelength_nm, b.photon_energy_ev, b.domain, b.standard))
+        .collect();
+    let d = PyDict::new(py);
+    d.set_item("max_spacing_m", p.max_spacing_m)?;
+    d.set_item("station_count_ceil", p.station_count_ceil)?;
+    d.set_item("actual_spacing_m", p.actual_spacing_m)?;
+    d.set_item("per_station_required_db", p.per_station_required_db)?;
+    d.set_item("net_link_gain_db", p.net_link_gain_db)?;
+    d.set_item("planck_suppression_sq_1550nm", p.planck_suppression_sq_1550nm)?;
+    d.set_item("bands", bands)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_turner_model_18_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = turner_model_18::run_turner_model_18_audit();
+    let d = PyDict::new(py);
+    d.set_item("m18a_exp_form_factor_origin", a.m18a_exp_form_factor_origin)?;
+    d.set_item("m18a_uv_cubic_peak_gamma1", a.m18a_uv_cubic_peak_gamma1)?;
+    d.set_item("m18a_uv_cubic_bound_gamma1", a.m18a_uv_cubic_bound_gamma1)?;
+    d.set_item("m18a_effective_weight_sample", a.m18a_effective_weight_sample)?;
+    d.set_item("m18a_berry_gyro_work_dot", a.m18a_berry_gyro_work_dot)?;
+    d.set_item("m18a_gpb_lt_mas_yr", a.m18a_gpb_lt_mas_yr)?;
+    d.set_item("m18a_gpb_rel_err_vs_gr", a.m18a_gpb_rel_err_vs_gr)?;
+    d.set_item("m18a_donoghue_slope", a.m18a_donoghue_slope)?;
+    d.set_item("m18b_splitting_over_c0_sq", a.m18b_splitting_over_c0_sq)?;
+    d.set_item("m18b_ppn_alpha1_bound", a.m18b_ppn_alpha1_bound)?;
+    d.set_item("m18b_ppn_alpha2_bound", a.m18b_ppn_alpha2_bound)?;
+    d.set_item("m18b_eta1_parity_zero", a.m18b_eta1_parity_zero)?;
+    d.set_item("m18b_custodial_vortex_ratio", a.m18b_custodial_vortex_ratio)?;
+    d.set_item("m18b_kahler_cushion_node", a.m18b_kahler_cushion_node)?;
+    d.set_item("m18b_dual_schubert_torque_sum", a.m18b_dual_schubert_torque_sum)?;
+    d.set_item("m18b_he4_kappa_m2_s", a.m18b_he4_kappa_m2_s)?;
+    d.set_item("m18b_pr_lifetime_1au_yr", a.m18b_pr_lifetime_1au_yr)?;
+    d.set_item("m18b_drori_kerr_rel_err", a.m18b_drori_kerr_rel_err)?;
+    d.set_item("m18b_drori_mcguire_rel_err", a.m18b_drori_mcguire_rel_err)?;
+    d.set_item("m18b_drori_te_lambda_boost", a.m18b_drori_te_lambda_boost)?;
+    d.set_item("m18a_allows_plucker_vortex", a.m18a_allows_plucker_vortex)?;
+    d.set_item("m18b_allows_plucker_vortex", a.m18b_allows_plucker_vortex)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_tangential_swirl_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let b = tangential_swirl::run_tangential_swirl_benchmark();
+    let d = PyDict::new(py);
+    d.set_item("faraday_circulation_err", b.faraday_circulation_err)?;
+    d.set_item("betatron_residual", b.betatron_residual)?;
+    d.set_item("he4_kappa_m2_s", b.he4_kappa_m2_s)?;
+    d.set_item("he4_kappa_rel_err_vs_vinen1961", b.he4_kappa_rel_err_vs_vinen1961)?;
+    d.set_item("oam_jz_over_e_ratio_err", b.oam_jz_over_e_ratio_err)?;
+    d.set_item("pr_lifetime_1au_beta1_yr", b.pr_lifetime_1au_beta1_yr)?;
+    d.set_item("gpb_lt_predicted_mas_yr", b.gpb_lt_predicted_mas_yr)?;
+    d.set_item("gpb_lt_rel_err_vs_everitt2011", b.gpb_lt_rel_err_vs_everitt2011)?;
+    d.set_item("lt_work_dot_product", b.lt_work_dot_product)?;
+    d.set_item("lt_double_radius_ratio", b.lt_double_radius_ratio)?;
+    d.set_item("coriolis_f_45n_s_inv", b.coriolis_f_45n_s_inv)?;
+    d.set_item("coriolis_work_dot_product", b.coriolis_work_dot_product)?;
+    d.set_item("ss73_continuity_rel_err", b.ss73_continuity_rel_err)?;
+    d.set_item("berry_gyro_work_dot_product", b.berry_gyro_work_dot_product)?;
+    d.set_item("lamb_oseen_circ_ratio", b.lamb_oseen_circ_ratio)?;
+    d.set_item("kahler_cushion_at_node", b.kahler_cushion_at_node)?;
+    d.set_item("dual_schubert_torque_sum", b.dual_schubert_torque_sum)?;
+    d.set_item("drori_kerr_three_photon_rel_err", b.drori_kerr_three_photon_rel_err)?;
+    d.set_item("drori_mcguire_three_body_rel_err", b.drori_mcguire_three_body_rel_err)?;
+    d.set_item("drori_te_lambda_boost_ratio", b.drori_te_lambda_boost_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_laser_holo_nanolith_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim::run_laser_holo_nanolith_audit();
+    let d = PyDict::new(py);
+    d.set_item("holo_recovered_sigma3_sq", a.holo_recovered_sigma3_sq)?;
+    d.set_item("holo_recovered_zc_sq", a.holo_recovered_zc_sq)?;
+    d.set_item("holo_crossed_axial_precision", a.holo_crossed_axial_precision)?;
+    d.set_item("lhat_v1_raw_tb", a.lhat_v1_raw_tb)?;
+    d.set_item("lhat_v1_usable_tb", a.lhat_v1_usable_tb)?;
+    d.set_item("qft_rk_delta_t_c", a.qft_rk_delta_t_c)?;
+    d.set_item("vacnt_reset_ps", a.vacnt_reset_ps)?;
+    d.set_item("pressed_llm_lora_residual", a.pressed_llm_lora_residual)?;
+    d.set_item(
+        "pressed_llm_1t_models_per_cartridge",
+        a.pressed_llm_1t_models_per_cartridge,
+    )?;
+    d.set_item("sted_linewidth_nm", a.sted_linewidth_nm)?;
+    d.set_item("bragg_532_period_nm", a.bragg_532_period_nm)?;
+    d.set_item("single_flash_sp3_hazards", a.single_flash_sp3_hazards)?;
+    d.set_item("multi_flash_sp3_hazards", a.multi_flash_sp3_hazards)?;
+    d.set_item("rad_recomb_1cycle_kj", a.rad_recomb_1cycle_kj)?;
+    d.set_item("rad_recomb_10cycle_kj", a.rad_recomb_10cycle_kj)?;
+    d.set_item("vortex_via_oam_out", a.vortex_via_oam_out)?;
+    d.set_item("aqm_kelvin_v_sq", a.aqm_kelvin_v_sq)?;
+    d.set_item("aqm_cbf_safe_power", a.aqm_cbf_safe_power)?;
+    d.set_item("lcs_pet_shock_gpa", a.lcs_pet_shock_gpa)?;
+    d.set_item("lcs_hydrocarbon_shock_gpa", a.lcs_hydrocarbon_shock_gpa)?;
+    d.set_item("h2_plasma_sp2_sp3_selectivity", a.h2_plasma_sp2_sp3_selectivity)?;
+    d.set_item("teal_carbon_net_cost_usd_kg", a.teal_carbon_net_cost_usd_kg)?;
+    d.set_item("co2_scrub_net_cost_usd_kg", a.co2_scrub_net_cost_usd_kg)?;
+    d.set_item("lcs_critical_strain_gap", a.lcs_critical_strain_gap)?;
+    d.set_item("rgo_polycbd_f_enz", a.rgo_polycbd_f_enz)?;
+    d.set_item("pcqd_purcell_lifetime_ns", a.pcqd_purcell_lifetime_ns)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_qtt_ndm_jeffrey_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let q = grassmannian_circuit_sim::run_qtt_ndm_jeffrey_audit();
+    let d = PyDict::new(py);
+    d.set_item("plucker_lindblad_comp_4_2", q.plucker_lindblad_comp_4_2)?;
+    d.set_item("homodyne_meridian_z_drift", q.homodyne_meridian_z_drift)?;
+    d.set_item("homodyne_equator_phi_kick", q.homodyne_equator_phi_kick)?;
+    d.set_item("bell_concurrence_sq", q.bell_concurrence_sq)?;
+    d.set_item("evanescent_v_osm", q.evanescent_v_osm)?;
+    d.set_item("time_slit_fringe_thz", q.time_slit_fringe_thz)?;
+    d.set_item("blockade_3ph_phase_rad", q.blockade_3ph_phase_rad)?;
+    d.set_item("kerr_3ph_phase_rad", q.kerr_3ph_phase_rad)?;
+    d.set_item("kahler_bohm_cushion", q.kahler_bohm_cushion)?;
+    d.set_item("skyrmion_charge", q.skyrmion_charge)?;
+    d.set_item("kitaev_topo_in_band", q.kitaev_topo_in_band)?;
+    d.set_item("kitaev_topo_out_band", q.kitaev_topo_out_band)?;
+    d.set_item("mzm_parity_contrast", q.mzm_parity_contrast)?;
+    d.set_item("jeffrey_posterior", q.jeffrey_posterior)?;
+    d.set_item("quantum_jeffrey_posterior", q.quantum_jeffrey_posterior)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn py_mna_solve_spiking_rtd_sa_node<'py>(
+    py: Python<'py>,
+    v_supply: f64,
+    r_series: f64,
+    g_pos: f64,
+    g_ndr: f64,
+    g_load: f64,
+    alpha_ns: f64,
+    q0: f64,
+    i_pulse: f64,
+    i_sat: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (v_node2, g_rtd_eff, t_sa) = grassmannian_circuit_sim::mna_solve_spiking_rtd_sa_node(
+        v_supply, r_series, g_pos, g_ndr, g_load, alpha_ns, q0, i_pulse, i_sat,
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("v_node2", v_node2)?;
+    d.set_item("g_rtd_eff", g_rtd_eff)?;
+    d.set_item("t_sa", t_sa)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_integrated_3d_and_multidomain_simulators_audit<'py>(
+    py: Python<'py>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let s = grassmannian_circuit_sim::run_integrated_3d_and_multidomain_simulators_audit();
+    let d = PyDict::new(py);
+    d.set_item("thermo_mag_max_temp_k", s.thermo_mag_max_temp_k)?;
+    d.set_item("thermo_mag_decomposed_count", s.thermo_mag_decomposed_count)?;
+    d.set_item("fusion_3d_steps", s.fusion_3d_steps)?;
+    d.set_item("fusion_3d_particles", s.fusion_3d_particles)?;
+    d.set_item("wakefield_3d_particles", s.wakefield_3d_particles)?;
+    d.set_item("wakefield_3d_omega_p", s.wakefield_3d_omega_p)?;
+    d.set_item("fdtd_tr_to_forward_ratio", s.fdtd_tr_to_forward_ratio)?;
+    d.set_item("fdtd_momentum_rel_err", s.fdtd_momentum_rel_err)?;
+    d.set_item("mb_bloch_norm_max_err", s.mb_bloch_norm_max_err)?;
+    d.set_item("mb_enz_rabi_boost", s.mb_enz_rabi_boost)?;
+    d.set_item("ptc_k_gap_count", s.ptc_k_gap_count)?;
+    d.set_item("ptc_thermal_margin_ns", s.ptc_thermal_margin_ns)?;
+    d.set_item("lhat_v2_recovered_eff", s.lhat_v2_recovered_eff)?;
+    d.set_item("bio_repressilator_klein_res", s.bio_repressilator_klein_res)?;
+    d.set_item("bio_repressilator_stiefel_err", s.bio_repressilator_stiefel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
 #[pymodule]
 fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(
@@ -4768,6 +5347,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_host_safetensors_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(py_host_gguf_mlgru, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_mlgru_ptq_base3_and_sparse, m)?)?;
+    m.add_function(wrap_pyfunction!(py_plan_ngl_layer_split, m)?)?;
+    m.add_function(wrap_pyfunction!(py_host_gguf_hybrid_ngl, m)?)?;
     m.add_function(wrap_pyfunction!(
         py_audit_quantum_gravity_sufficiency,
         m
@@ -4933,6 +5514,37 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_atsc_qci_causal_asymmetry, m)?)?;
     m.add_function(wrap_pyfunction!(py_atsc_alias_fold_2x, m)?)?;
     m.add_function(wrap_pyfunction!(py_atsc_single_stick_decode_cu8, m)?)?;
+    m.add_function(wrap_pyfunction!(py_lhat_v3_v4_capacity_and_opa, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_photonic_spiking_soliton_bus_metrics,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_spiking_brain_ncm_energy_and_qfim_step,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_lhat_v5_classical_and_all_optical_lif,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        py_lhat_v3_v4_v5_critique_metrics,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(py_mna_solve_divider_dc, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mna_rc_transient_be, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_circuit_sim_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_optical_amplification_devices_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_plan_cnc_repeaters_and_bands, m)?)?;
+    m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
+    m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        py_integrated_3d_and_multidomain_simulators_audit,
+        m
+    )?)?;
     Ok(())
 }
 

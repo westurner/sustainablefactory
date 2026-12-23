@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator &amp; particlewavefluid Integration &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 Signals, Rust/PyO3/WASM, signals-tvtuner, signals-simultr, and particlewavefluid" href="grassmannian-signals-simultr-unified-platform-paper.html" />
+    <link rel="prev" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Written Plan: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>) Unified Multi-Physics Simulator &amp; <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Integration</a><ul>
+<li><a class="reference internal" href="#objectives-core-dry-decision">1. Objectives &amp; Core DRY Decision</a></li>
+<li><a class="reference internal" href="#six-component-integration-scope-reuse-boundaries">2. Six-Component Integration Scope &amp; Reuse Boundaries</a></li>
+<li><a class="reference internal" href="#phased-implementation-plan">3. Phased Implementation Plan</a><ul>
+<li><a class="reference internal" href="#phase-1-schema-driven-contract-wasm32-core-verification-zero-ui-rewrite">Phase 1 — Schema-Driven Contract &amp; <code class="docutils literal notranslate"><span class="pre">wasm32</span></code> Core Verification (Zero UI Rewrite)</a></li>
+<li><a class="reference internal" href="#phase-2-copy-signals-tvtuner-tauri-web-wgpu-shell-into-src-signals-simultr">Phase 2 — Copy <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> Shell into <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code></a></li>
+<li><a class="reference internal" href="#phase-3-side-by-side-particlewavefluid-wasm-native-model-selector-integration-all-19-simulators">Phase 3 — Side-by-Side <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> WASM &amp; Native Model-Selector Integration (All 19 Simulators)</a></li>
+<li><a class="reference internal" href="#phase-4-automated-wasm-tooling-storage-oxideav-media-features-completed">Phase 4 — Automated WASM Tooling, Storage, &amp; <code class="docutils literal notranslate"><span class="pre">oxideav</span></code> Media Features (Completed)</a></li>
+<li><a class="reference internal" href="#phase-5-signals-astrolaber-astronomy-wormhole-cosmic-ray-3d-orbital-app-implemented">Phase 5 — <code class="docutils literal notranslate"><span class="pre">signals-astrolaber</span></code> Astronomy, Wormhole, Cosmic-Ray, &amp; 3D Orbital App (Implemented)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verification-gates">4. Verification Gates</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-signals-simultr-unified-platform-paper.html" title="Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 Signals, Rust/PyO3/WASM, signals-tvtuner, signals-simultr, and particlewavefluid" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/signals-simultr-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Written Plan: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>) Unified Multi-Physics Simulator &amp; <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Integration</a><ul>
+<li><a class="reference internal" href="#objectives-core-dry-decision">1. Objectives &amp; Core DRY Decision</a></li>
+<li><a class="reference internal" href="#six-component-integration-scope-reuse-boundaries">2. Six-Component Integration Scope &amp; Reuse Boundaries</a></li>
+<li><a class="reference internal" href="#phased-implementation-plan">3. Phased Implementation Plan</a><ul>
+<li><a class="reference internal" href="#phase-1-schema-driven-contract-wasm32-core-verification-zero-ui-rewrite">Phase 1 — Schema-Driven Contract &amp; <code class="docutils literal notranslate"><span class="pre">wasm32</span></code> Core Verification (Zero UI Rewrite)</a></li>
+<li><a class="reference internal" href="#phase-2-copy-signals-tvtuner-tauri-web-wgpu-shell-into-src-signals-simultr">Phase 2 — Copy <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> Shell into <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code></a></li>
+<li><a class="reference internal" href="#phase-3-side-by-side-particlewavefluid-wasm-native-model-selector-integration-all-19-simulators">Phase 3 — Side-by-Side <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> WASM &amp; Native Model-Selector Integration (All 19 Simulators)</a></li>
+<li><a class="reference internal" href="#phase-4-automated-wasm-tooling-storage-oxideav-media-features-completed">Phase 4 — Automated WASM Tooling, Storage, &amp; <code class="docutils literal notranslate"><span class="pre">oxideav</span></code> Media Features (Completed)</a></li>
+<li><a class="reference internal" href="#phase-5-signals-astrolaber-astronomy-wormhole-cosmic-ray-3d-orbital-app-implemented">Phase 5 — <code class="docutils literal notranslate"><span class="pre">signals-astrolaber</span></code> Astronomy, Wormhole, Cosmic-Ray, &amp; 3D Orbital App (Implemented)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verification-gates">4. Verification Gates</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"
+                          title="previous chapter">Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-signals-simultr-unified-platform-paper.html"
+                          title="next chapter">Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 <code class="docutils literal notranslate"><span class="pre">Signals</span></code>, Rust/PyO3/WASM, <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>, <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code>, and <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/signals-simultr-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="signals-simultr-plan">
+<span id="written-plan-signals-simultr-tauri-web-wgpu-wasm32-unified-multi-physics-simulator-particlewavefluid-integration"></span><span id="written-plan-signals-simultr-tauri-web--wgpu--wasm32-unified-multi-physics-simulator--particlewavefluid-integration"></span><h1>Written Plan: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>) Unified Multi-Physics Simulator &amp; <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Integration<a class="headerlink" href="#signals-simultr-plan" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Author:</strong> Wes Turner</p></li>
+<li><p><strong>Owning Paper:</strong> <a class="reference internal" href="grassmannian-signals-simultr-unified-platform-paper.html"><span class="std std-doc">Unified <code class="docutils literal notranslate"><span class="pre">Signals</span></code>–<code class="docutils literal notranslate"><span class="pre">simultr</span></code>–<code class="docutils literal notranslate"><span class="pre">tvtuner</span></code>–<code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Platform Architecture</span></a></p></li>
+<li><p><strong>Predecessor Template Plan:</strong> <a class="reference internal" href="signals-tvtuner-plan.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>) Plan</span></a></p></li>
+<li><p><strong>Circuit Simulator Spec:</strong> <a class="reference internal" href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"><span class="std std-doc">Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator</span></a></p></li>
+</ul>
+<hr class="docutils" />
+<section id="objectives-core-dry-decision">
+<span id="1-objectives--core-dry-decision"></span><h2>1. Objectives &amp; Core DRY Decision<a class="headerlink" href="#objectives-core-dry-decision" title="Link to this heading">¶</a></h2>
+<p>Create <strong><code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code> (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>)</strong> as the single interactive shell over <strong><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/</span></code></strong> by <strong>copying the <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> (<code class="docutils literal notranslate"><span class="pre">axum</span></code> + <code class="docutils literal notranslate"><span class="pre">tokio</span></code>) + <code class="docutils literal notranslate"><span class="pre">wgpu</span> <span class="pre">=</span> <span class="pre">&quot;24&quot;</span></code> + optional <code class="docutils literal notranslate"><span class="pre">tauri-desktop</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri</span> <span class="pre">=</span> <span class="pre">&quot;2&quot;</span></code>) scaffolding from <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code></strong>—while <strong>keeping <code class="docutils literal notranslate"><span class="pre">src/particlewavefluid/src/subwaysim2/</span></code> as React 19 + Vite 7 + Three.js</strong> (NOT rewriting it into Next.js/OpenNext or mandating a Tauri+TanStack Start migration).</p>
+<p><strong>Answer to “Do we need Tauri + TanStack Start (<code class="docutils literal notranslate"><span class="pre">kvnxiao/tauri-tanstack-start-react-template</span></code>, <code class="docutils literal notranslate"><span class="pre">MIT</span></code>)?”</strong></p>
+<ul class="simple">
+<li><p><strong>No for web/browser delivery:</strong> <code class="docutils literal notranslate"><span class="pre">src/particlewavefluid/src/subwaysim2/package.json</span></code> is already <strong>React 19.1.1 + Vite 7.1.3 + Three.js 0.182.0 + <code class="docutils literal notranslate"><span class="pre">&#64;react-three/fiber</span></code> 9.3.0</strong> (not Next.js/OpenNext). Compiling <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code>’s core bindings to <strong><code class="docutils literal notranslate"><span class="pre">wasm32-unknown-unknown</span></code> via <code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span></code></strong> lets <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> call Lean-verified Rust physics <strong>directly alongside its existing JS models</strong> via <code class="docutils literal notranslate"><span class="pre">src/lib/model-comparison.js</span></code> with zero framework rewrite.</p></li>
+<li><p><strong>Optional for native desktop only:</strong> If a native WebView desktop installer is later desired, <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code>’s optional <code class="docutils literal notranslate"><span class="pre">tauri-desktop</span></code> feature (<code class="docutils literal notranslate"><span class="pre">tauri</span> <span class="pre">=</span> <span class="pre">&quot;2&quot;</span></code>) can embed the Vite-built <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> <code class="docutils literal notranslate"><span class="pre">dist/</span></code> bundle directly—or adopt <code class="docutils literal notranslate"><span class="pre">MIT</span></code>-licensed <code class="docutils literal notranslate"><span class="pre">kvnxiao/tauri-tanstack-start-react-template</span></code> only if starting a new SSR/desktop frontend from scratch.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="six-component-integration-scope-reuse-boundaries">
+<span id="2-six-component-integration-scope--reuse-boundaries"></span><h2>2. Six-Component Integration Scope &amp; Reuse Boundaries<a class="headerlink" href="#six-component-integration-scope-reuse-boundaries" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Component</p></th>
+<th class="head text-left"><p>Path</p></th>
+<th class="head text-left"><p>Exact Role (DRY — Single Source of Truth)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>1. <code class="docutils literal notranslate"><span class="pre">sustainablefactory/</span></code> Python</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/*.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/test_*.py</span></code></p></td>
+<td class="text-left"><p>SymPy exact proofs, 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> checks, <code class="docutils literal notranslate"><span class="pre">ngspice</span> <span class="pre">-b</span></code> co-sim oracle, parametrized <code class="docutils literal notranslate"><span class="pre">pytest</span></code> parity</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>2. <code class="docutils literal notranslate"><span class="pre">signals/numerical_adapter/</span></code> Python</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">maturin</span> <span class="pre">develop</span> <span class="pre">--release</span> <span class="pre">--features</span> <span class="pre">extension-module</span></code></p></td>
+<td class="text-left"><p>PyO3 wheel (<code class="docutils literal notranslate"><span class="pre">signals_numerical_adapter</span></code>) exposing Rust kernels + <code class="docutils literal notranslate"><span class="pre">RustFastCircuit</span></code> to Python/Jupyter</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3. <code class="docutils literal notranslate"><span class="pre">signals/numerical_adapter/src/</span></code> Rust</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/</span></code></p></td>
+<td class="text-left"><p><strong>Authoritative physics/MNA/3D/quantum kernel</strong> (<code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">bio/repressilator_plabic_vrc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">dft_plabic_vrc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>4. <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code></p></td>
+<td class="text-left"><p>Remains focused on RF/SDR/ATSC/DAB/DVB-T/WX + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code> media; <strong>donates</strong> <code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tauri_cmds.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wgpu_pipeline.rs</span></code>, and <code class="docutils literal notranslate"><span class="pre">grassmann_tuner.wgsl</span></code> scaffolding</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>5. <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code> (implemented)</p></td>
+<td class="text-left"><p><strong>Unified thin shell:</strong> <code class="docutils literal notranslate"><span class="pre">axum</span></code>/<code class="docutils literal notranslate"><span class="pre">tokio</span></code> <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> API + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> compute + optional <code class="docutils literal notranslate"><span class="pre">tauri-desktop</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code> <code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span></code> (<code class="docutils literal notranslate"><span class="pre">0.2.130</span></code>) + optional features: <code class="docutils literal notranslate"><span class="pre">sqlite</span></code> (<code class="docutils literal notranslate"><span class="pre">rusqlite</span> <span class="pre">0.32</span></code>), <code class="docutils literal notranslate"><span class="pre">hdf5</span></code> (<code class="docutils literal notranslate"><span class="pre">hdf5-pure</span> <span class="pre">0.46.1</span></code>), <code class="docutils literal notranslate"><span class="pre">vortex</span></code> (<code class="docutils literal notranslate"><span class="pre">0.86.1</span></code>), <code class="docutils literal notranslate"><span class="pre">arrow</span></code> (<code class="docutils literal notranslate"><span class="pre">59.3.3</span></code>), <code class="docutils literal notranslate"><span class="pre">storage</span></code>, and <code class="docutils literal notranslate"><span class="pre">media</span></code> (<code class="docutils literal notranslate"><span class="pre">oxideav</span> <span class="pre">0.0.7</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>6. <code class="docutils literal notranslate"><span class="pre">signals-astrolaber</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/signals-astrolaber/</span></code> (implemented)</p></td>
+<td class="text-left"><p><strong>Astronomy &amp; orbital app built on <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code>:</strong> Hubble/JWST/NGR multispectral FITS processing, astrophotography colorification, cosmic-ray telemetry (<code class="docutils literal notranslate"><span class="pre">NGC</span> <span class="pre">4151</span></code>), Morris–Thorne/DDF wormhole study, <code class="docutils literal notranslate"><span class="pre">amplitudegravitysim</span></code> in Rust + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> 3D (all 11 Turner models + <code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code>), and optional <code class="docutils literal notranslate"><span class="pre">cubecl</span></code> (<code class="docutils literal notranslate"><span class="pre">0.11.4</span></code>) kernels</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>7. <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code></strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">src/particlewavefluid/src/subwaysim2/</span></code> (<code class="docutils literal notranslate"><span class="pre">c7e6915</span></code>)</p></td>
+<td class="text-left"><p>Keeps <strong>React 19 + Vite 7 + Three.js</strong> UI, <code class="docutils literal notranslate"><span class="pre">19</span></code>-sim registry, <code class="docutils literal notranslate"><span class="pre">51</span></code>-key <code class="docutils literal notranslate"><span class="pre">subwaysim2</span></code> JSON Schema, and <code class="docutils literal notranslate"><span class="pre">parameter-schema-description.js</span></code>; integrates native <code class="docutils literal notranslate"><span class="pre">Signals</span></code> model options across all 19 simulators + <code class="docutils literal notranslate"><span class="pre">signalsSimultrWasmAdapter.js</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-plan">
+<span id="3-phased-implementation-plan"></span><h2>3. Phased Implementation Plan<a class="headerlink" href="#phased-implementation-plan" title="Link to this heading">¶</a></h2>
+<section id="phase-1-schema-driven-contract-wasm32-core-verification-zero-ui-rewrite">
+<span id="phase-1--schema-driven-contract--wasm32-core-verification-zero-ui-rewrite"></span><h3>Phase 1 — Schema-Driven Contract &amp; <code class="docutils literal notranslate"><span class="pre">wasm32</span></code> Core Verification (Zero UI Rewrite)<a class="headerlink" href="#phase-1-schema-driven-contract-wasm32-core-verification-zero-ui-rewrite" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Consume existing <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> schemas directly</strong> (generated by <code class="docutils literal notranslate"><span class="pre">scripts/export-subway-schema.js</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/export-simulator-schemas.js</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/subwaysim2/docs/schemas/subwaysim2.defaults.json</span></code> (<code class="docutils literal notranslate"><span class="pre">51</span></code> top-level keys)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/subwaysim2/docs/schemas/subwaysim2.parameters.schema.json</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/subwaysim2/docs/schemas/simulators.defaults.json</span></code> (<code class="docutils literal notranslate"><span class="pre">19</span></code> simulators)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/subwaysim2/docs/schemas/simulators.parameters.schema.json</span></code></p></li>
+<li><p>Runtime UI helpers: <code class="docutils literal notranslate"><span class="pre">src/subwaysim2/src/lib/parameter-schema-description.js</span></code>, <code class="docutils literal notranslate"><span class="pre">parameter-schema-description.test.js</span></code>, <code class="docutils literal notranslate"><span class="pre">parameterDescriptions.jsx</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Add <code class="docutils literal notranslate"><span class="pre">wasm</span></code> feature gate in <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code></strong> (excluding <code class="docutils literal notranslate"><span class="pre">pyo3</span></code>, <code class="docutils literal notranslate"><span class="pre">axum</span></code>, <code class="docutils literal notranslate"><span class="pre">tokio</span></code>, <code class="docutils literal notranslate"><span class="pre">nusb</span></code>, <code class="docutils literal notranslate"><span class="pre">rusqlite</span></code>) wrapping pure-Rust kernels from <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> (<code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim</span></code>, <code class="docutils literal notranslate"><span class="pre">welding_3d</span></code>, <code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d</span></code>, <code class="docutils literal notranslate"><span class="pre">wakefield_reactor</span></code>, <code class="docutils literal notranslate"><span class="pre">time_crystals</span></code>, <code class="docutils literal notranslate"><span class="pre">superradiance</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc</span></code>, <code class="docutils literal notranslate"><span class="pre">bio::repressilator_plabic_vrc</span></code>).</p></li>
+<li><p><strong>Verify <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">check</span> <span class="pre">--target</span> <span class="pre">wasm32-unknown-unknown</span> <span class="pre">--no-default-features</span> <span class="pre">--features</span> <span class="pre">wasm</span></code></strong>.</p></li>
+</ol>
+</section>
+<section id="phase-2-copy-signals-tvtuner-tauri-web-wgpu-shell-into-src-signals-simultr">
+<span id="phase-2--copy-signals-tvtuner-tauri-web--wgpu-shell-into-srcsignals-simultr"></span><h3>Phase 2 — Copy <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> Shell into <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code><a class="headerlink" href="#phase-2-copy-signals-tvtuner-tauri-web-wgpu-shell-into-src-signals-simultr" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Copy <code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tauri_cmds.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wgpu_pipeline.rs</span></code>, and <code class="docutils literal notranslate"><span class="pre">src/shaders/grassmann_tuner.wgsl</span></code> from <code class="docutils literal notranslate"><span class="pre">src/signals-tvtuner/</span></code> (leaving <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>/<code class="docutils literal notranslate"><span class="pre">nusb</span></code>/<code class="docutils literal notranslate"><span class="pre">rtl2832u_usb</span></code> behind in <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>).</p></li>
+<li><p>Expose uniform IPC/HTTP routes mirroring <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/simulators</span></code> (returns the <code class="docutils literal notranslate"><span class="pre">19</span></code> + <code class="docutils literal notranslate"><span class="pre">8</span></code> clustered simulator catalog with JSON Schema metadata)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/sim/params</span></code> (validates against <code class="docutils literal notranslate"><span class="pre">simulators.parameters.schema.json</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/sim/step</span></code> (runs one native Rust/<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> step; optional <code class="docutils literal notranslate"><span class="pre">ngspice</span> <span class="pre">-b</span></code> oracle call for cluster <code class="docutils literal notranslate"><span class="pre">A</span></code> circuits)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/sim/audit</span></code> (returns <code class="docutils literal notranslate"><span class="pre">run_integrated_3d_and_multidomain_simulators_audit()</span></code> JSON)</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-3-side-by-side-particlewavefluid-wasm-native-model-selector-integration-all-19-simulators">
+<span id="phase-3--side-by-side-particlewavefluid-wasm--native-model-selector-integration-all-19-simulators"></span><h3>Phase 3 — Side-by-Side <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> WASM &amp; Native Model-Selector Integration (All 19 Simulators)<a class="headerlink" href="#phase-3-side-by-side-particlewavefluid-wasm-native-model-selector-integration-all-19-simulators" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">src/subwaysim2/src/lib/signalsSimultrWasmAdapter.js</span></code> loading the <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> <code class="docutils literal notranslate"><span class="pre">.wasm</span></code> artifact with graceful fallback to existing JS models when WASM is unavailable, plus <code class="docutils literal notranslate"><span class="pre">SignalsBackendControl.jsx</span></code> for live telemetry and comparison via <code class="docutils literal notranslate"><span class="pre">src/lib/model-comparison.js</span></code>.</p></li>
+<li><p>Wire domain-specific <code class="docutils literal notranslate"><span class="pre">Signals</span></code> library models <strong>directly into each simulator’s own authoritative model selector</strong> (preserving every existing option index and automatically propagating enums through <code class="docutils literal notranslate"><span class="pre">simulatorParameterRegistry.js</span></code>):</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>#</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Simulator</p></th>
+<th class="head text-left"><p>Owning File &amp; Selector Constant</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals</span></code> Library Models Added</p></th>
+<th class="head text-left"><p>Authoritative Lean / Rust Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">amplitudegravitysim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mechanicsModels.js</span></code> (<code class="docutils literal notranslate"><span class="pre">FIELD_MODEL_OPTIONS</span></code>) + <code class="docutils literal notranslate"><span class="pre">amplitudeGravityModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">AMPLITUDE_GRAVITY_MODES</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code>, <code class="docutils literal notranslate"><span class="pre">turner-3-6</span></code> … <code class="docutils literal notranslate"><span class="pre">turner-17a</span></code> / <code class="docutils literal notranslate"><span class="pre">turner-17b</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simpleattractorsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mechanicsModels.js</span></code> (<code class="docutils literal notranslate"><span class="pre">FIELD_MODEL_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code>, <code class="docutils literal notranslate"><span class="pre">turner-3-6</span></code> … <code class="docutils literal notranslate"><span class="pre">turner-17a</span></code> / <code class="docutils literal notranslate"><span class="pre">turner-17b</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sqgblackholesim</span></code></p></td>
+<td class="text-left"><p>wraps <code class="docutils literal notranslate"><span class="pre">SimpleAttractorSim</span></code> (<code class="docutils literal notranslate"><span class="pre">FIELD_MODEL_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code>, <code class="docutils literal notranslate"><span class="pre">turner-3-6</span></code> … <code class="docutils literal notranslate"><span class="pre">turner-17a</span></code> / <code class="docutils literal notranslate"><span class="pre">turner-17b</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF.RiverExterior</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ddfblackholesim</span></code></p></td>
+<td class="text-left"><p>wraps <code class="docutils literal notranslate"><span class="pre">SimpleAttractorSim</span></code> (<code class="docutils literal notranslate"><span class="pre">FIELD_MODEL_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code>, <code class="docutils literal notranslate"><span class="pre">turner-3-6</span></code> … <code class="docutils literal notranslate"><span class="pre">turner-17a</span></code> / <code class="docutils literal notranslate"><span class="pre">turner-17b</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF.MovingSheath</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>5</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantumcircuitsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantumCircuitModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">QUANTUM_CIRCUIT_MODELS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">rust-fast-circuit</span></code>, <code class="docutils literal notranslate"><span class="pre">mna-ngspice-oracle</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">RustFastCircuit</span></code>), <code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>6</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">oamsolitonsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">oamSolitonModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">OAM_OPERATOR_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fredkin-cswap</span></code>, <code class="docutils literal notranslate"><span class="pre">all-optical-lif</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>), <code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>7</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantumfluidsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mechanicsModels.js</span></code> (<code class="docutils literal notranslate"><span class="pre">QUANTUM_TRANSPORT_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">plucker-3ch-qfim</span></code>, <code class="docutils literal notranslate"><span class="pre">rgo-polycbd-ptc</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>8</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">subwaysim2</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mechanicsModels.js</span></code> (<code class="docutils literal notranslate"><span class="pre">FLUID_MODEL_OPTIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">WAVE_EVOLUTION_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dual-schubert-ns</span></code>, <code class="docutils literal notranslate"><span class="pre">signals-ptc-floquet</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">navier_stokes.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>9</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">frcModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">FRC_CONFIGURATIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signalsFusionFrc3d</span></code>, <code class="docutils literal notranslate"><span class="pre">signalsFusionTokamak3d</span></code>, <code class="docutils literal notranslate"><span class="pre">signalsFusionMirror3d</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">FusionReactorSim3D</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>10</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">thermalloopsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">thermalLoopModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">THERMAL_FLUIDS</span></code> / <code class="docutils literal notranslate"><span class="pre">THERMAL_FLUID_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">gddfTemCattaneo</span></code>, <code class="docutils literal notranslate"><span class="pre">superHpbhCop</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>11</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">railheatsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">railHeatModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">RAIL_HEAT_MODELS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals-cattaneo-gddf-tem</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>12</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">railtiesim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">railTieModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">RAIL_TIE_FORMULATIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">d-vitrimer-cermet</span></code>, <code class="docutils literal notranslate"><span class="pre">fe16n2-magnet-tie</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">magnetics_and_metals.rs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>13</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">halbachlinearmotor</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">halbachMotorModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">HALBACH_ARRANGEMENT_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">halbach-cylinder-3d</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">magnetics_and_metals.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">ReactorCylinderMagnetField</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>14</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">spacetieaccelerator</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">spaceTieModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">SPACE_TIE_OPERATOR_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wakefield-3d-qfim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">WakefieldReactorSim3D</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>15</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">waveModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">WAVE_SIGNALS_MODELS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">segal-2026-fdtd</span></code>, <code class="docutils literal notranslate"><span class="pre">ptc-floquet-k-gap</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.TimeCrystals</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>16</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ftlelabsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ftleModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">FTLE_FLOW_PRESETS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dual-schubert-qfim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">navier_stokes.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>17</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">phasesignalsim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">phaseSignalModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">SIGNAL_EVENT_PRESETS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">murch-homodyne-lock</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantum_trajectories.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>18</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">twistorspinortrainer</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">twistorModel.js</span></code> (<code class="docutils literal notranslate"><span class="pre">TWISTOR_MODEL_OPTIONS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">penrose-incidence</span></code>, <code class="docutils literal notranslate"><span class="pre">cp1-qfim-bloch</span></code>, <code class="docutils literal notranslate"><span class="pre">gr24-vrc-plucker</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>19</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LongitudinalLaserArraySim.jsx</span></code> (<code class="docutils literal notranslate"><span class="pre">CIRCUITS</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sted_405_532</span></code>, <code class="docutils literal notranslate"><span class="pre">enz_maxwell_bloch</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cannon_mask_cad.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.Nanolithography</span></code>), <code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-4-automated-wasm-tooling-storage-oxideav-media-features-completed">
+<span id="phase-4--automated-wasm-tooling-storage--oxideav-media-features-completed"></span><h3>Phase 4 — Automated WASM Tooling, Storage, &amp; <code class="docutils literal notranslate"><span class="pre">oxideav</span></code> Media Features (Completed)<a class="headerlink" href="#phase-4-automated-wasm-tooling-storage-oxideav-media-features-completed" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Idempotent WASM toolchain installer (<code class="docutils literal notranslate"><span class="pre">scripts/install_wasm_tools.sh</span></code>):</strong> Ensures <code class="docutils literal notranslate"><span class="pre">wasm32-unknown-unknown</span></code>, exact <code class="docutils literal notranslate"><span class="pre">Cargo.lock</span></code>-matched <code class="docutils literal notranslate"><span class="pre">wasm-bindgen-cli</span> <span class="pre">0.2.130</span></code>, and <code class="docutils literal notranslate"><span class="pre">wasm-pack</span> <span class="pre">0.14.0</span></code> (wired into <code class="docutils literal notranslate"><span class="pre">Dockerfile.e2e</span></code>, <code class="docutils literal notranslate"><span class="pre">.devcontainer/devcontainer.json</span></code>, and <code class="docutils literal notranslate"><span class="pre">.github/workflows/rust.yml</span></code>). Generates a <strong><code class="docutils literal notranslate"><span class="pre">707K</span></code> <code class="docutils literal notranslate"><span class="pre">signals_simultr_bg.wasm</span></code></strong> + JS/TS glue (<code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span> <span class="pre">--target</span> <span class="pre">web</span></code>), verified bit-for-bit against <code class="docutils literal notranslate"><span class="pre">signalsSimultrWasmAdapter.js</span></code>.</p></li>
+<li><p><strong>Feature-gated persistence &amp; media in <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code>:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sqlite</span></code> (<code class="docutils literal notranslate"><span class="pre">db.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">rusqlite</span> <span class="pre">0.32</span></code> bundled): <code class="docutils literal notranslate"><span class="pre">SimultrDb</span></code> (<code class="docutils literal notranslate"><span class="pre">simulation_runs</span></code>, <code class="docutils literal notranslate"><span class="pre">scalar_telemetry</span></code>, WAL mode).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hdf5</span></code> / <code class="docutils literal notranslate"><span class="pre">vortex</span></code> / <code class="docutils literal notranslate"><span class="pre">arrow</span></code> (<code class="docutils literal notranslate"><span class="pre">storage.rs</span></code>): <code class="docutils literal notranslate"><span class="pre">inspect_hdf5_file</span></code> (<code class="docutils literal notranslate"><span class="pre">hdf5-pure</span> <span class="pre">0.46.1</span></code>), async-safe <code class="docutils literal notranslate"><span class="pre">write_f32_vortex_async</span></code> (<code class="docutils literal notranslate"><span class="pre">vortex</span> <span class="pre">0.86.1</span></code>), and <code class="docutils literal notranslate"><span class="pre">samples_to_arrow_batch</span></code> (<code class="docutils literal notranslate"><span class="pre">arrow-array</span></code>/<code class="docutils literal notranslate"><span class="pre">arrow-schema</span> <span class="pre">59.3.3</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">media</span></code> (<code class="docutils literal notranslate"><span class="pre">media.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav</span> <span class="pre">0.0.7</span></code>): <code class="docutils literal notranslate"><span class="pre">OxideAvMediaIo</span></code> wrapping <code class="docutils literal notranslate"><span class="pre">RuntimeContext</span></code> plus lossless PPM (<code class="docutils literal notranslate"><span class="pre">P6</span></code>) images, mono 16-bit PCM WAV audio/sonification, BT.709 <code class="docutils literal notranslate"><span class="pre">rgba8_to_yuv420p</span></code>, and multi-frame <code class="docutils literal notranslate"><span class="pre">.y4m</span></code> video export.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="phase-5-signals-astrolaber-astronomy-wormhole-cosmic-ray-3d-orbital-app-implemented">
+<span id="phase-5--signals-astrolaber-astronomy-wormhole-cosmic-ray--3d-orbital-app-implemented"></span><h3>Phase 5 — <code class="docutils literal notranslate"><span class="pre">signals-astrolaber</span></code> Astronomy, Wormhole, Cosmic-Ray, &amp; 3D Orbital App (Implemented)<a class="headerlink" href="#phase-5-signals-astrolaber-astronomy-wormhole-cosmic-ray-3d-orbital-app-implemented" title="Link to this heading">¶</a></h3>
+<p>Built directly on <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">server</span></code>, <code class="docutils literal notranslate"><span class="pre">sqlite</span></code>, <code class="docutils literal notranslate"><span class="pre">media</span></code>), <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> (<code class="docutils literal notranslate"><span class="pre">multi_array_imaging</span></code>), <code class="docutils literal notranslate"><span class="pre">wgpu</span> <span class="pre">=</span> <span class="pre">&quot;24&quot;</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">cubecl</span> <span class="pre">=</span> <span class="pre">&quot;0.11.4&quot;</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Module</p></th>
+<th class="head text-left"><p>Capability</p></th>
+<th class="head text-left"><p>Authoritative Reuse / Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">telescope.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HST</span> <span class="pre">ACS/WFC</span></code>, <code class="docutils literal notranslate"><span class="pre">HST</span> <span class="pre">WFC3/UVIS</span></code>, <code class="docutils literal notranslate"><span class="pre">JWST</span> <span class="pre">NIRCam</span></code>, <code class="docutils literal notranslate"><span class="pre">JWST</span> <span class="pre">MIRI</span></code>, <code class="docutils literal notranslate"><span class="pre">NGR</span> <span class="pre">WFI</span></code> catalog; single-plane &amp; 3-band FITS cube ingestion (<code class="docutils literal notranslate"><span class="pre">NAXIS3</span> <span class="pre">&gt;=</span> <span class="pre">3</span></code>); per-sensor 4-exposure CR coincidence; <code class="docutils literal notranslate"><span class="pre">.ppm</span></code>/<code class="docutils literal notranslate"><span class="pre">.wav</span></code>/<code class="docutils literal notranslate"><span class="pre">.y4m</span></code> export</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">multi_array_imaging::{parse_fits_primary_hdu_f32,</span> <span class="pre">multispectral_grassmannian_subspace_project}</span></code>, <code class="docutils literal notranslate"><span class="pre">OxideAvMediaIo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">colorify.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HubbleSho</span></code>, <code class="docutils literal notranslate"><span class="pre">HubbleHoo</span></code>, <code class="docutils literal notranslate"><span class="pre">JwstNirCam</span></code>, <code class="docutils literal notranslate"><span class="pre">NgrWideField</span></code>, <code class="docutils literal notranslate"><span class="pre">NaturalRgb</span></code> palettes; Lupton/asinh stretch (delegating to <code class="docutils literal notranslate"><span class="pre">cubecl_kernels</span></code>); radial brightness audio sonification</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cubecl_kernels::batch_asinh_stretch_cpu</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cosmic_ray.rs</span></code></p></td>
+<td class="text-left"><p>8-connected CCL <code class="docutils literal notranslate"><span class="pre">Dot</span></code>/<code class="docutils literal notranslate"><span class="pre">Worm</span></code>/<code class="docutils literal notranslate"><span class="pre">Streak</span></code> classification, parameterized <span class="math notranslate nohighlight">\(\epsilon_{\mathrm{eh}}\)</span>, <span class="math notranslate nohighlight">\(d_{\mathrm{Si}}\)</span>, and pixel-pitch <span class="math notranslate nohighlight">\(\mathrm{d}E/\mathrm{d}x\)</span>, <span class="math notranslate nohighlight">\(\det\Sigma_{\mathrm{cluster}}\)</span>, and diagnostic overlay</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">multi_array_imaging::{analyze_cosmic_rays,</span> <span class="pre">cosmic_ray_deposited_energy_ev,</span> <span class="pre">cosmic_ray_let_ev_per_um}</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wormhole.rs</span></code></p></td>
+<td class="text-left"><p>Geometric Morris–Thorne/Ellis–Bronnikov throat study (<span class="math notranslate nohighlight">\(b(r)=b_0^2/r\)</span>, flare-out, NEC violation flag, DDF <span class="math notranslate nohighlight">\(r_H = 2GM/c^2\)</span> comparison; explicitly tagged as mathematical analog only)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF.RiverExterior</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">orbital.rs</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu_orbit.rs</span></code> + <code class="docutils literal notranslate"><span class="pre">orbit_3d.wgsl</span></code></p></td>
+<td class="text-left"><p>Velocity-Verlet N-body re-implementation of <code class="docutils literal notranslate"><span class="pre">amplitudegravitysim</span></code> (<code class="docutils literal notranslate"><span class="pre">16</span></code> models incl. <code class="docutils literal notranslate"><span class="pre">signals-ddf</span></code> &amp; all 11 Turner models <code class="docutils literal notranslate"><span class="pre">turner-3-6</span></code>…<code class="docutils literal notranslate"><span class="pre">turner-17b</span></code>), zero-alloc <code class="docutils literal notranslate"><span class="pre">model_has_ddf()</span></code>, <code class="docutils literal notranslate"><span class="pre">total_energy()</span></code> check, <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> 3D shader + CPU fallback</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">amplitudeGravityModel.js</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumGravitySufficiency</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cubecl_kernels.rs</span></code></p></td>
+<td class="text-left"><p>Optional <code class="docutils literal notranslate"><span class="pre">#[cube(launch_unchecked)]</span></code> <code class="docutils literal notranslate"><span class="pre">cubecl_inverse_r3_kernel</span></code> (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cubecl</span></code>, <code class="docutils literal notranslate"><span class="pre">cubecl-cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">cubecl-wgpu</span></code>) + deterministic CPU fallbacks</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cubecl</span> <span class="pre">=</span> <span class="pre">&quot;0.11.4&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">server.rs</span></code> + <code class="docutils literal notranslate"><span class="pre">web/index.html</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> HTTP API (<code class="docutils literal notranslate"><span class="pre">ASTROLABER_ADDR</span></code>, default <code class="docutils literal notranslate"><span class="pre">127.0.0.1:8788</span></code>), dynamic 16-model dropdown from <code class="docutils literal notranslate"><span class="pre">/api/orbit/models</span></code>, live canvas preview, and SQLite run logging with live timestamps</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">signals_simultr::db::SimultrDb</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Closed Gaps &amp; Remaining Hardware Notes:</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">wgpu_orbit.rs::step_batch</span></code> GPU dispatch implemented:</strong> Storage/uniform buffers, <code class="docutils literal notranslate"><span class="pre">dispatch_workgroups</span></code>, <code class="docutils literal notranslate"><span class="pre">copy_buffer_to_buffer</span></code>, <code class="docutils literal notranslate"><span class="pre">map_async</span></code>, and <code class="docutils literal notranslate"><span class="pre">device.poll(wgpu::Maintain::Wait)</span></code> staging readback are wired in <code class="docutils literal notranslate"><span class="pre">dispatch_gpu()</span></code>, keeping <code class="docutils literal notranslate"><span class="pre">step_batch_cpu()</span></code> as the deterministic fallback when no GPU adapter is present.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cubecl</span></code> (<code class="docutils literal notranslate"><span class="pre">0.11.4</span></code>) kernel status:</strong> Both <code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cubecl</span></code> and <strong><code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cubecl-wgpu</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">vulkan</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu-spirv</span></code>, zero LLVM dependency) compile cleanly. A real <code class="docutils literal notranslate"><span class="pre">batch_inverse_r3_cubecl_cpu()</span></code> launcher is wired under <code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cubecl-cpu</span></code>; in this container, <code class="docutils literal notranslate"><span class="pre">cubecl-cpu</span></code> hits an upstream <code class="docutils literal notranslate"><span class="pre">pliron-llvm</span> <span class="pre">0.19.0</span></code> vs. <code class="docutils literal notranslate"><span class="pre">llvm-sys</span> <span class="pre">231.0.6</span></code> import mismatch (<code class="docutils literal notranslate"><span class="pre">LLVM_InitializeAllAsmParsers</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> full browser E2E verified:</strong> <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">install</span></code> (<code class="docutils literal notranslate"><span class="pre">134</span></code> packages), <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">schema:simulators</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">schema:subwaysim2</span></code> (<code class="docutils literal notranslate"><span class="pre">12/12</span></code> <code class="docutils literal notranslate"><span class="pre">simulatorParameterSchema.test.js</span></code> passed), <code class="docutils literal notranslate"><span class="pre">vite</span> <span class="pre">build</span></code> (<code class="docutils literal notranslate"><span class="pre">4.70s</span></code>, <code class="docutils literal notranslate"><span class="pre">733</span></code> modules), <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">test</span></code> (<code class="docutils literal notranslate"><span class="pre">388/389</span></code>; <code class="docutils literal notranslate"><span class="pre">1</span></code> pre-existing camera preset failure in <code class="docutils literal notranslate"><span class="pre">simulator-base.test.js:23</span></code>), and Playwright Chromium E2E (<code class="docutils literal notranslate"><span class="pre">e2e/tests/particlewavefluid-app.spec.ts</span></code>, <code class="docutils literal notranslate"><span class="pre">1/1</span></code> passed in <code class="docutils literal notranslate"><span class="pre">2.6s</span></code>).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="verification-gates">
+<span id="4-verification-gates"></span><h2>4. Verification Gates<a class="headerlink" href="#verification-gates" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals-simultr/Cargo.toml</span> <span class="pre">--features</span> <span class="pre">&quot;server</span> <span class="pre">sqlite</span> <span class="pre">media</span> <span class="pre">arrow</span> <span class="pre">hdf5</span> <span class="pre">vortex&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">8/8</span></code> passed incl. async Vortex file write, SQLite, Arrow, <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--manifest-path</span> <span class="pre">src/signals-astrolaber/Cargo.toml</span></code> (<code class="docutils literal notranslate"><span class="pre">4/4</span></code> passed), <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">check</span> <span class="pre">--features</span> <span class="pre">cubecl</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">check</span> <span class="pre">--features</span> <span class="pre">cubecl-wgpu</span></code> (clean).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/install_wasm_tools.sh</span></code> (idempotent) + <code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span> <span class="pre">--target</span> <span class="pre">web</span> <span class="pre">--out-dir</span> <span class="pre">.tmp/signals-simultr-pkg</span> <span class="pre">src/signals-simultr/target/wasm32-unknown-unknown/debug/signals_simultr.wasm</span></code> (<code class="docutils literal notranslate"><span class="pre">707K</span></code> <code class="docutils literal notranslate"><span class="pre">.wasm</span></code>, exact Rust-in-WASM ↔ JS parity).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">src/particlewavefluid/src/subwaysim2</span> <span class="pre">&amp;&amp;</span> <span class="pre">npm</span> <span class="pre">test</span> <span class="pre">&amp;&amp;</span> <span class="pre">npm</span> <span class="pre">run</span> <span class="pre">build</span></code> (<code class="docutils literal notranslate"><span class="pre">388/389</span></code> passed; <code class="docutils literal notranslate"><span class="pre">1</span></code> pre-existing camera preset assertion in <code class="docutils literal notranslate"><span class="pre">simulator-base.test.js</span></code>; <code class="docutils literal notranslate"><span class="pre">vite</span> <span class="pre">build</span></code> <code class="docutils literal notranslate"><span class="pre">4.70s</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">e2e</span> <span class="pre">&amp;&amp;</span> <span class="pre">PW_EXECUTABLE_PATH=.../chrome</span> <span class="pre">SIMULTR_URL=http://127.0.0.1:18787</span> <span class="pre">PW_PORT=8009</span> <span class="pre">./node_modules/.bin/playwright</span> <span class="pre">test</span> <span class="pre">tests/signals-simultr-platform.spec.ts</span></code> (<code class="docutils literal notranslate"><span class="pre">3/3</span></code> passed) and <code class="docutils literal notranslate"><span class="pre">PWF_URL=http://127.0.0.1:4173</span> <span class="pre">./node_modules/.bin/playwright</span> <span class="pre">test</span> <span class="pre">tests/particlewavefluid-app.spec.ts</span></code> (<code class="docutils literal notranslate"><span class="pre">1/1</span></code> passed).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-v</span> <span class="pre">tests/test_grassmannian_circuit_sim_sympy_pyo3.py</span></code> (Rust/PyO3 + SymPy + live <code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code>).</p></li>
+<li><p>Markdown hygiene (<code class="docutils literal notranslate"><span class="pre">fix_markdown_table_math_pipes.py</span></code>, <code class="docutils literal notranslate"><span class="pre">fix_markdown_display_math_spacing.py</span></code>), <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">html</span></code>, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code>.</p></li>
+</ol>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html" title="Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator" >previous</a></li>
+        <li><a href="grassmannian-signals-simultr-unified-platform-paper.html" title="Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 Signals, Rust/PyO3/WASM, signals-tvtuner, signals-simultr, and particlewavefluid" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

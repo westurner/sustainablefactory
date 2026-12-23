@@ -3,6 +3,8 @@ use std::time::Instant;
 use cubecl::prelude::*;
 use cubecl_runtime::runtime::Runtime;
 
+mod full_decode;
+
 /// Optimized `CubeCL` 2-bit packed ternary BitLinear MatVec kernel:
 /// - **Coalesced `[w_idx * rows + r]` weight layout**: adjacent `r` threads in a warp read
 ///   contiguous `u32` words (100% coalesced 128-byte VRAM transactions).
@@ -949,6 +951,8 @@ fn main() {
         );
     }
     let _ = MLGRU_WGSL_SPARSE_CTZ;
+
+    full_decode::run_full_decode_benchmarks();
 }
 
 #[cfg(test)]

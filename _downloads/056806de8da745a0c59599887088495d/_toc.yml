@@ -184,6 +184,12 @@ chapters:
   - file: grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper
   - file: grassmannian-turner-models-17a-17b-formal-blueprint-paper
   - file: grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper
+  - file: grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper
+  - file: grassmannian-hybrid-circuit-simulator-build-buy-spec-paper
+  - file: signals-simultr-plan
+  - file: grassmannian-signals-simultr-unified-platform-paper
+  - file: grassmannian-tangential-swirl-physical-correlates-paper
+  - file: grassmannian-turner-models-18a-18b-tangential-swirl-paper
 
 - file: references
 

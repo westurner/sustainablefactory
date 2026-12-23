@@ -162,6 +162,14 @@ RUN python3 -m venv /opt/pdf-tools && \
 
 ENV PATH="/opt/pdf-tools/bin:${PATH}"
 
+# Install ngspice (Modified BSD core) for KiCad/kicad-happy SPICE simulation checks.
+COPY scripts/install_ngspice.sh /usr/local/bin/install_ngspice.sh
+RUN chmod +x /usr/local/bin/install_ngspice.sh && /usr/local/bin/install_ngspice.sh
+
+# Install wasm-pack & wasm-bindgen-cli helper script (invoked below as appuser).
+COPY scripts/install_wasm_tools.sh /usr/local/bin/install_wasm_tools.sh
+RUN chmod +x /usr/local/bin/install_wasm_tools.sh
+
 # Install Node.js and npm
 RUN curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION | bash - && \
     apt-get install -y nodejs && \
@@ -239,7 +247,10 @@ RUN --mount=type=cache,target=/mnt/rustup-cache,uid=1000,gid=1000,id=rustup-home
     cp -a /mnt/cargo-cache/. /home/appuser/.cargo/ && \
     rustc --version && \
     cargo --version && \
-    cargo llvm-cov --version
+    cargo llvm-cov --version && \
+    /usr/local/bin/install_wasm_tools.sh && \
+    wasm-bindgen --version && \
+    wasm-pack --version
 
 # Switch to the non-root user
 WORKDIR /app

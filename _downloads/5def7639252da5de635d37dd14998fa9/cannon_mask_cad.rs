@@ -1535,10 +1535,16 @@ pub enum SemiDiracApplicationPreset {
     /// $\chi^{(2)}$ `CNC` `SHG-OPA` readout recovery ($G_+ = 4\times$), Yang (2021) weak-field superabsorption
     /// detector (`EOD` $9.65\times\text{–}40\times$), and $\Delta k = 2 g_{\mathrm{OPA}}$ sub-ns quantum OAM gating.
     LhatSuperradiantSuperabsorptiveShgOpaDrive,
+    /// **Application 17**: `LHAT-v5` Universal Spiking Photonic Soliton Bus (`480` Bragg layers,
+    /// $48{,}000\times$ archival mux, $11{,}520\text{ TB}$ Raw / $7{,}680\text{ TB}$ Usable, $16\times$ `SHG-OPA`
+    /// $\times$ $16\times$ `EOD` compensation, $48\text{ OAM} \times 600\text{ WDM} = 28{,}800$ active lanes,
+    /// `SA`/`RTD-NDR`/`PCM`/Dicke spiking primitives, `Fredkin`/`Full-Adder` classical reversible logic,
+    /// and bounded all-optical `CROW`+`SA`+`VACNT` `LIF`).
+    LhatV5SpikingPhotonicSolitonBus,
 }
 
 impl SemiDiracApplicationPreset {
-    pub fn all() -> [Self; 16] {
+    pub fn all() -> [Self; 17] {
         [
             Self::BallisticKleinDiodeTransistor,
             Self::HyperbolicThzBolometer,
@@ -1556,6 +1562,7 @@ impl SemiDiracApplicationPreset {
             Self::PlasmaFluffedGauzeSproutDiaperAeroFleeceCamGeotextile,
             Self::SuperradiantSuperabsorptiveIodineHeatPumpBatteryHeater,
             Self::LhatSuperradiantSuperabsorptiveShgOpaDrive,
+            Self::LhatV5SpikingPhotonicSolitonBus,
         ]
     }
 
@@ -1608,6 +1615,9 @@ impl SemiDiracApplicationPreset {
             }
             Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
                 "LHAT_v2_1440TB_Superradiant_Superabsorptive_SHG_OPA_Drive"
+            }
+            Self::LhatV5SpikingPhotonicSolitonBus => {
+                "LHAT_v5_7680TB_Spiking_Soliton_Bus_Fredkin_AllOptical_LIF"
             }
         }
     }
@@ -1662,6 +1672,9 @@ impl SemiDiracApplicationPreset {
             Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
                 "LHAT-v2 Drive: 12um x 10km 6,000x Multiplexed Tape (1,440 TB Raw / 960 TB Usable) with 0 dB chi^(2) CNC SHG-OPA Pre-Amp (G_+ = 4x), Weak-Field Superabsorption Detector (EOD 9.65x-40x), & Sub-ns OAM Gate"
             }
+            Self::LhatV5SpikingPhotonicSolitonBus => {
+                "LHAT-v5 Drive: 12um x 10km 480-Layer Bragg Web (48,000x Archival Mux, 11,520 TB Raw / 7,680 TB Usable) with 16x SHG-OPA x 16x EOD Recovery, 48x600 WDM Spiking Bus (SA/RTD-NDR/PCM/Dicke), Fredkin/Full-Adder Reversible Logic, & All-Optical CROW+SA+VACNT LIF"
+            }
         }
     }
 
@@ -1710,6 +1723,9 @@ impl SemiDiracApplicationPreset {
             }
             Self::LhatSuperradiantSuperabsorptiveShgOpaDrive => {
                 ["LHAT2_OPA_READ", "SA_EOD_DET_OUT", "DK_EO_GATE_CTRL", "GND"]
+            }
+            Self::LhatV5SpikingPhotonicSolitonBus => {
+                ["LHAT5_WDM_OAM_IN", "FREDKIN_ADD_OUT", "OPT_LIF_GATE_DRV", "GND"]
             }
         }
     }
@@ -2139,6 +2155,28 @@ pub fn generate_semi_dirac_application_module(
                 145.0,
             ),
         ],
+        SemiDiracApplicationPreset::LhatV5SpikingPhotonicSolitonBus => vec![
+            (
+                "1_LHAT_V5_480L_OPA_EOD_BRAGG_WEB",
+                "Signals.SolitonBus.lhatCompensatedReadoutGain(480, 30, 16, 16) + 7,680 TB Usable / 48,000x Archival Mux",
+                160.0,
+            ),
+            (
+                "2_SPIKING_WDM600_SA_NDR_PCM_DICKE_BUS",
+                "Signals.SolitonBus.photonicSaTransmission + rtdNdrEffectiveConductance + 48 OAM x 600 WDM = 28,800 Lanes",
+                160.0,
+            ),
+            (
+                "3_FREDKIN_CSWAP_FULL_ADDER_SOLITON_ALU",
+                "Signals.SolitonBus.fredkinMap_hamming_weight_conserved + solitonFullAdder_correct (AND/NOT/FANOUT/8-Row)",
+                160.0,
+            ),
+            (
+                "4_ALL_OPTICAL_CROW_SA_VACNT_LIF_READ",
+                "Signals.SolitonBus.allOpticalLifStep_bounded (Zero CMOS O-E-O) + 182 fs VACNT Quench + Optional Edge LIF",
+                150.0,
+            ),
+        ],
     };
 
     let mut polygons = Vec::new();
@@ -2236,6 +2274,7 @@ pub fn generate_semi_dirac_application_module(
                 | SemiDiracApplicationPreset::LhatHolographicArchivalTapeCartridge
                 | SemiDiracApplicationPreset::PressedLlmHolographicTapeSolitonQramSteering
                 | SemiDiracApplicationPreset::QuantumCausalNextConceptPressedLlmAccelerator
+                | SemiDiracApplicationPreset::LhatV5SpikingPhotonicSolitonBus
         ) {
             let l_charge = (idx as f64) + 1.0;
             let helix_radius_um = 6.0;

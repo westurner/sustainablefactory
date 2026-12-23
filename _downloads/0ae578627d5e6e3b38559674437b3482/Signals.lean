@@ -19,6 +19,7 @@ public import Signals.EMT
 public import Signals.Fabrication
 public import Signals.FireSuppression
 public import Signals.Geometry
+public import Signals.GrassmannianCircuitSim
 public import Signals.GrassmannianEBR
 public import Signals.HawkingRadiation
 public import Signals.Homodyne
@@ -56,6 +57,7 @@ public import Signals.QuantumGravity.Model17aBrstUnitarity
 public import Signals.QuantumGravity.Model17aCovariantClosure
 public import Signals.QuantumGravity.Model17bCustodialSuppression
 public import Signals.QuantumGravity.Model17bSuperfluidCustodial
+public import Signals.QuantumGravity.Model18a18bSwirl
 public import Signals.QuantumGravity.NonGaussianOSMeasure
 public import Signals.QuantumGravity.NonlinearCollapseStability
 public import Signals.QuantumGravity.TwistorAnomalySplit
@@ -71,6 +73,7 @@ public import Signals.SatoNavierStokesYoshida
 public import Signals.Scattering
 public import Signals.SolitonBus
 public import Signals.Superradiance
+public import Signals.TangentialSwirl
 public import Signals.TimeCrystals
 public import Signals.Units
 public import Signals.WakefieldReactor

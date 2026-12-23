@@ -8389,4 +8389,14 @@ example {ρ : ℕ → ℂ} {g : ℂ → ℂ}
   Signals.SatoGrassmannian.RHClassicalGapsDeep.riemannXi_eq_hadamardInfinitePairProduct_of_exp_quotient
     hfac hg hsymm hA hα hre
 
+example (b : Signals.Pending.LhatV3V4SpikingSolitonPendingBoundary)
+    (h : ¬ b.spikingBrainPhotonicBusBenchmarked) :
+    ¬ b.allGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr h)))
+
+example (b : Signals.Pending.LhatV5ClassicalSolitonPendingBoundary)
+    (h : ¬ b.allOpticalLifZeroCmosVerified) :
+    ¬ b.allGatesClosed :=
+  b.not_allGatesClosed_of_any_refuted (Or.inr (Or.inr (Or.inr h)))
+
 end SignalsPendingTests

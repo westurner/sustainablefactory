@@ -11121,6 +11121,35 @@ example (f_t h_prev c_t a b x1 x2 gamma_coh s_taut cos_t sin_t a1 a2 k sigma2
       kgc_base wA_re wA_im ha_h hh_b ha_c hc_b hf0 hf1 h_unit
   exact ⟨h.1, h.2.2.2.2.2.2.2.2.1⟩
 
+example (eta grad g_fs : ℝ) :
+    Signals.SolitonBus.lhatGenerationCapacityTb 480 120 30 = 1920 ∧
+      Signals.SolitonBus.lhatGenerationCapacityTb 480 240 30 = 3840 ∧
+      Signals.SolitonBus.lhatCascadedShgOpaGain (Real.log 4 / 2) (Real.log 4 / 2) = 16 ∧
+      Signals.SolitonBus.qfimWeightedSteeringStep eta grad (4 * g_fs) =
+        (1 / 4) * Signals.SolitonBus.qfimWeightedSteeringStep eta grad g_fs := by
+  have h := Signals.SolitonBus.lhat_v3_v4_spiking_photonic_soliton_bus_identities eta grad g_fs
+  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (x : Bool × Bool × Bool) (a b : Bool) :
+    Signals.SolitonBus.fredkinMap (Signals.SolitonBus.fredkinMap x) = x ∧
+      Signals.SolitonBus.lhatGenerationCapacityTb 480 480 30 = 7680 ∧
+      Signals.SolitonBus.allOpticalLifStep (1 / 2) (4 / 5) (3 / 5) 1 = 0 := by
+  have h := Signals.SolitonBus.lhat_v5_classical_reversible_and_all_optical_lif_identities x a b
+  exact ⟨h.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
+
+example (x : Bool × Bool × Bool) (a b cin : Bool)
+    (v_prev f_leak i_in v_th : ℝ)
+    (hv : 0 ≤ v_prev) (hf : 0 ≤ f_leak) (hi : 0 ≤ i_in) (hth : 0 < v_th) :
+    Signals.SolitonBus.lhatCompensatedReadoutGain 240 30 16 1 = 1 / 4 ∧
+      Signals.SolitonBus.lhatCompensatedReadoutGain 480 30 16 16 = 1 ∧
+      (Signals.SolitonBus.solitonFullAdderSum a b cin).toNat +
+        2 * (Signals.SolitonBus.solitonFullAdderCarry a b cin).toNat =
+        a.toNat + b.toNat + cin.toNat ∧
+      Signals.SolitonBus.allOpticalLifStep v_prev f_leak i_in v_th < v_th := by
+  have h := Signals.SolitonBus.lhat_v3_v4_v5_critique_closure_identities
+    x a b cin v_prev f_leak i_in v_th hv hf hi hth
+  exact ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end ATSCTests
 
 end SignalsTests

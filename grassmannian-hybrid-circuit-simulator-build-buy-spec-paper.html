@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator &amp; particlewavefluid Integration" href="signals-simultr-plan.html" />
+    <link rel="prev" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#executive-build-buy-decision">1. Executive Build/Buy Decision</a></li>
+<li><a class="reference internal" href="#verified-simulator-landscape-license-matrix-checked-2026-12-22">2. Verified Simulator Landscape &amp; License Matrix (Checked 2026-12-22)</a></li>
+<li><a class="reference internal" href="#architecture-of-the-hybrid-grassmannian-circuit-simulator">3. Architecture of the Hybrid Grassmannian Circuit Simulator</a></li>
+<li><a class="reference internal" href="#table-of-grassmannians-required-simulator-mechanics">4. Table of Grassmannians &amp; Required Simulator Mechanics</a><ul>
+<li><a class="reference internal" href="#coverage-of-required-device-entanglement-papers">4.1 Coverage of Required Device &amp; Entanglement Papers</a></li>
+<li><a class="reference internal" href="#coverage-matrix-for-the-eight-optical-amplification-device-papers">4.2 Coverage Matrix for the Eight Optical-Amplification Device Papers</a></li>
+<li><a class="reference internal" href="#do-polaritons-spps-matter-more-than-quantum-trajectories-and-turner-models-17a-17b-uv-ir-in-circuit-simulations">4.3 Do Polaritons &amp; SPPs Matter More Than Quantum Trajectories and Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> (UV/IR) in Circuit Simulations?</a></li>
+<li><a class="reference internal" href="#telecom-1550-nm-datacenter-hpc-optical-bus-wavelengths-parametric-cnc-repeater-spacing-todo-n-resolved">4.4 Telecom (<code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code>), Datacenter, &amp; HPC Optical Bus Wavelengths + Parametric <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeater Spacing (<code class="docutils literal notranslate"><span class="pre">{todo:n}</span></code> Resolved)</a></li>
+<li><a class="reference internal" href="#laser-production-processes-holographic-nanolithography-devices-nanolith-holo-5-papers">4.5 Laser Production Processes &amp; Holographic / Nanolithography Devices (<code class="docutils literal notranslate"><span class="pre">nanolith|holo</span></code>, 5 Papers)</a></li>
+<li><a class="reference internal" href="#quantum-trajectories-nondestructive-measurement-signals-nondestructive-homodyne-readout-quantum-jeffreyluders-sensors">4.6 Quantum Trajectories, Nondestructive Measurement (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>), Homodyne Readout, &amp; Quantum Jeffrey–Lüders Sensors</a></li>
+<li><a class="reference internal" href="#coupled-multi-physics-mna-stamp-rtd-ndr-sa-mna-solve-dc">4.7 Coupled Multi-Physics MNA Stamp (<code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> + <code class="docutils literal notranslate"><span class="pre">SA</span></code> → <code class="docutils literal notranslate"><span class="pre">mna_solve_dc</span></code>)</a></li>
+<li><a class="reference internal" href="#already-integrated-3d-multi-domain-rust-simulators-clustered-renumbered-tauri-web-overlap-matrix">4.8 Already-Integrated 3D &amp; Multi-Domain Rust Simulators (Clustered, Renumbered, &amp; <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> Overlap Matrix)</a><ul>
+<li><a class="reference internal" href="#clustered-feature-overlap-matrix-paper-tauri-web-wasm32-companion-components">Clustered Feature Overlap Matrix (Paper, <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code>, <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>, &amp; Companion Components)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-roadmap-epistemic-boundaries">5. Phased Implementation Roadmap &amp; Epistemic Boundaries</a></li>
+<li><a class="reference internal" href="#reproducible-validation-commands">6. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary-of-acronyms">7. Glossary of Acronyms</a><ul>
+<li><a class="reference internal" href="#scholarly-references-metadata">Scholarly References &amp; Metadata</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" accesskey="P">previous </a></li>
+              <li><a href="signals-simultr-plan.html" title="Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator &amp; particlewavefluid Integration" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#executive-build-buy-decision">1. Executive Build/Buy Decision</a></li>
+<li><a class="reference internal" href="#verified-simulator-landscape-license-matrix-checked-2026-12-22">2. Verified Simulator Landscape &amp; License Matrix (Checked 2026-12-22)</a></li>
+<li><a class="reference internal" href="#architecture-of-the-hybrid-grassmannian-circuit-simulator">3. Architecture of the Hybrid Grassmannian Circuit Simulator</a></li>
+<li><a class="reference internal" href="#table-of-grassmannians-required-simulator-mechanics">4. Table of Grassmannians &amp; Required Simulator Mechanics</a><ul>
+<li><a class="reference internal" href="#coverage-of-required-device-entanglement-papers">4.1 Coverage of Required Device &amp; Entanglement Papers</a></li>
+<li><a class="reference internal" href="#coverage-matrix-for-the-eight-optical-amplification-device-papers">4.2 Coverage Matrix for the Eight Optical-Amplification Device Papers</a></li>
+<li><a class="reference internal" href="#do-polaritons-spps-matter-more-than-quantum-trajectories-and-turner-models-17a-17b-uv-ir-in-circuit-simulations">4.3 Do Polaritons &amp; SPPs Matter More Than Quantum Trajectories and Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> (UV/IR) in Circuit Simulations?</a></li>
+<li><a class="reference internal" href="#telecom-1550-nm-datacenter-hpc-optical-bus-wavelengths-parametric-cnc-repeater-spacing-todo-n-resolved">4.4 Telecom (<code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code>), Datacenter, &amp; HPC Optical Bus Wavelengths + Parametric <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeater Spacing (<code class="docutils literal notranslate"><span class="pre">{todo:n}</span></code> Resolved)</a></li>
+<li><a class="reference internal" href="#laser-production-processes-holographic-nanolithography-devices-nanolith-holo-5-papers">4.5 Laser Production Processes &amp; Holographic / Nanolithography Devices (<code class="docutils literal notranslate"><span class="pre">nanolith|holo</span></code>, 5 Papers)</a></li>
+<li><a class="reference internal" href="#quantum-trajectories-nondestructive-measurement-signals-nondestructive-homodyne-readout-quantum-jeffreyluders-sensors">4.6 Quantum Trajectories, Nondestructive Measurement (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>), Homodyne Readout, &amp; Quantum Jeffrey–Lüders Sensors</a></li>
+<li><a class="reference internal" href="#coupled-multi-physics-mna-stamp-rtd-ndr-sa-mna-solve-dc">4.7 Coupled Multi-Physics MNA Stamp (<code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> + <code class="docutils literal notranslate"><span class="pre">SA</span></code> → <code class="docutils literal notranslate"><span class="pre">mna_solve_dc</span></code>)</a></li>
+<li><a class="reference internal" href="#already-integrated-3d-multi-domain-rust-simulators-clustered-renumbered-tauri-web-overlap-matrix">4.8 Already-Integrated 3D &amp; Multi-Domain Rust Simulators (Clustered, Renumbered, &amp; <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> Overlap Matrix)</a><ul>
+<li><a class="reference internal" href="#clustered-feature-overlap-matrix-paper-tauri-web-wasm32-companion-components">Clustered Feature Overlap Matrix (Paper, <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code>, <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>, &amp; Companion Components)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#phased-implementation-roadmap-epistemic-boundaries">5. Phased Implementation Roadmap &amp; Epistemic Boundaries</a></li>
+<li><a class="reference internal" href="#reproducible-validation-commands">6. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary-of-acronyms">7. Glossary of Acronyms</a><ul>
+<li><a class="reference internal" href="#scholarly-references-metadata">Scholarly References &amp; Metadata</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"
+                          title="previous chapter"><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="signals-simultr-plan.html"
+                          title="next chapter">Written Plan: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>) Unified Multi-Physics Simulator &amp; <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Integration</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper">
+<span id="build-buy-specification-architecture-for-a-hybrid-grassmannian-multi-physics-circuit-simulator"></span><span id="buildbuy-specification--architecture-for-a-hybrid-grassmannian-multi-physics-circuit-simulator"></span><h1>Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator<a class="headerlink" href="#grassmannian-hybrid-circuit-simulator-build-buy-spec-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Hardware Architecture (<code class="docutils literal notranslate"><span class="pre">cs.AR</span></code>); Mathematical Software (<code class="docutils literal notranslate"><span class="pre">cs.MS</span></code>); Emerging Technologies (<code class="docutils literal notranslate"><span class="pre">cs.ET</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Optics (<code class="docutils literal notranslate"><span class="pre">physics.optics</span></code>); Mesoscale and Nanoscale Physics (<code class="docutils literal notranslate"><span class="pre">cond-mat.mes-hall</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Formal Verification &amp; Prototype Artifacts:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 Library (<code class="docutils literal notranslate"><span class="pre">leanprover/lean4:v4.36.0</span></code>, <a class="reference download internal" download="" href="_downloads/f0588b26c9468f85a295bff11d71f30a/GrassmannianCircuitSim.lean"><span class="xref download myst">…/src/signals/Signals/GrassmannianCircuitSim.lean</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> Rust/PyO3 Engine (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>, <a class="reference download internal" download="" href="_downloads/78988e5f621557759b41693f61039ca7/grassmannian_circuit_sim.rs"><span class="xref download myst">…/src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs</span></a>, reusing <code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">dft_plabic_vrc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">multipartite_entanglement.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code>, and <code class="docutils literal notranslate"><span class="pre">signals_numerical_adapter.RustFastCircuit</span></code> backing <a class="reference download internal" download="" href="_downloads/374d9ae70a39fe6b9a97f818338d5c76/tequila_signals_backend.py"><span class="xref download myst">…/sustainablefactory/tequila_signals_backend.py</span></a>)</p></li>
+<li><p>Python Symbolic + Live <code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code> Co-Simulation Bridge (<a class="reference download internal" download="" href="_downloads/7fcd472e550cda135a24a52929820210/grassmannian_circuit_sim.py"><span class="xref download myst">…/sustainablefactory/grassmannian_circuit_sim.py</span></a>, directly reusing <code class="docutils literal notranslate"><span class="pre">ComplexPlabicVRC</span></code>, <code class="docutils literal notranslate"><span class="pre">SpinPolarizedGrassmannianGXC</span></code>, and <code class="docutils literal notranslate"><span class="pre">SemiDiracAndSU4WittenUnificationEngine</span></code> from <a class="reference download internal" download="" href="_downloads/fae8049359c5e6db0893f0f4a0187e9b/qci_grassmannian_dft.py"><span class="xref download myst">…/sustainablefactory/qci_grassmannian_dft.py</span></a>; <a class="reference download internal" download="" href="_downloads/8598fb1cb01621f9423859d1e0824e9c/test_grassmannian_circuit_sim_sympy_pyo3.py"><span class="xref download myst">…/tests/test_grassmannian_circuit_sim_sympy_pyo3.py</span></a>)</p></li>
+<li><p>Idempotent <code class="docutils literal notranslate"><span class="pre">ngspice</span></code> Installer (<a class="reference download internal" download="" href="_downloads/1637276933444cc37466f2b12611194e/install_ngspice.sh"><span class="xref download myst">…/scripts/install_ngspice.sh</span></a>, wired into <a class="reference download internal" download="" href="_downloads/4ef6443eceeb43f7c0f32cfea9ab7e09/Dockerfile.e2e"><span class="xref download myst">…/Dockerfile.e2e</span></a> and <a class="reference download internal" download="" href="_downloads/9b7c8499c460a1596861b93347e01359/devcontainer.json"><span class="xref download myst">…/.devcontainer/devcontainer.json</span></a>)</p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers Simulated:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Spiking Photonic Soliton Bus</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.html"><span class="std std-doc">Semi-Dirac Apps 1–3: Klein Diode/Transistor, Hyperbolic THz Bolometer, &amp; Orthogonal <code class="docutils literal notranslate"><span class="pre">ZT</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.html"><span class="std std-doc">Semi-Dirac App 4: Etch-Free <code class="docutils literal notranslate"><span class="pre">MZM</span></code>, <span class="math notranslate nohighlight">\(\mathbb{Z}_6\)</span> Parafermions, <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span>, &amp; Phase-Lased Helical <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> OAM Carbon Qudits</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.html"><span class="std std-doc"><span class="math notranslate nohighlight">\(3m\)</span>-Channel <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code>, Rank Lifting, &amp; <code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>/<code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html"><span class="std std-doc">Multi-Photon &amp; Multipartite Entanglement, <span class="math notranslate nohighlight">\(\mathrm{ER}=\mathrm{EPR}\)</span>, &amp; Non-Destructive Readout</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-polariton-spp-mechanics-paper.html"><span class="std std-doc">Optical-Amplification Device Suite (8 Papers)</span></a>: <a class="reference internal" href="grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> / <code class="docutils literal notranslate"><span class="pre">RTG</span></code> / <code class="docutils literal notranslate"><span class="pre">RPG</span></code> / <code class="docutils literal notranslate"><span class="pre">LCS</span></code> Time Crystals</span></a>, <a class="reference internal" href="grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">VortexVia</span></code> / <code class="docutils literal notranslate"><span class="pre">StarVortexVia</span></code> / <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> / <code class="docutils literal notranslate"><span class="pre">AQM</span></code></span></a>, <a class="reference internal" href="grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rGO-Vitrimer</span></code> Metamaterials / E-Paper / Nanodiamond Displays</span></a>, <a class="reference internal" href="grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.html"><span class="std std-doc">Multi-Band <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code> / <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeaters / <code class="docutils literal notranslate"><span class="pre">c-BAs</span></code> Homodyne</span></a>, <a class="reference internal" href="grassmannian-superradiance-zeldovich-cw-lasers-paper.html"><span class="std std-doc">Superradiance / Superabsorption / <code class="docutils literal notranslate"><span class="pre">GSA</span></code> / Zel’dovich</span></a>, <a class="reference internal" href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> / Iodine Battery / <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> / <code class="docutils literal notranslate"><span class="pre">Super-HPBH</span></code></span></a>, and <a class="reference internal" href="grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <code class="docutils literal notranslate"><span class="pre">720</span> <span class="pre">TB</span></code> Archival Tape</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories, Bohmian Weak &amp; Nonlinear Optics</span></a>, <a class="reference internal" href="grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> DFT Sec. 4.3 (<code class="docutils literal notranslate"><span class="pre">NDM</span></code> / Skyrmions / <code class="docutils literal notranslate"><span class="pre">MZMs</span></code>)</span></a>, &amp; <a class="reference internal" href="grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.html"><span class="std std-doc">Quantum Causal Splat Nanoimaging &amp; Jeffrey Kinematics</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Standard electrical SPICE engines (<code class="docutils literal notranslate"><span class="pre">ngspice</span></code>, <code class="docutils literal notranslate"><span class="pre">LTspice</span></code>, <code class="docutils literal notranslate"><span class="pre">Xyce</span></code>) excel at lumped-element <code class="docutils literal notranslate"><span class="pre">RLC</span></code>/MOSFET Modified Nodal Analysis (MNA) for KiCad design reviews, yet they cannot natively represent <strong>manifold-valued state variables</strong> such as complex Grassmannian 2-planes <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span>, unrestricted Kohn–Sham spin-polarized product manifolds <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, M)\)</span>, <span class="math notranslate nohighlight">\(3m\)</span>-channel <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code> kinetic decompositions (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>), nonlinear optical soliton-collision gates (<code class="docutils literal notranslate"><span class="pre">Fredkin</span></code>, <code class="docutils literal notranslate"><span class="pre">allOpticalLifStep</span></code>), carbon-based <span class="math notranslate nohighlight">\(d=6/15/100\)</span> qudits, or multipartite entanglement witnesses (<code class="docutils literal notranslate"><span class="pre">CKW</span></code> 3-tangle and Werner conditional entropy).</p>
+<p>Here we present a <strong>license-verified build/buy specification</strong> (preferring <strong>MIT / BSD / Apache-2.0</strong>) and deliver an initial working <strong>Apache-2.0 Hybrid Grassmannian Multi-Physics Circuit Simulator</strong> reusing <code class="docutils literal notranslate"><span class="pre">src/signals</span></code> across <strong>Lean 4</strong>, <strong>Rust/PyO3</strong>, and <strong>Python/SymPy</strong>, co-simulated live against <strong><code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code> (Modified BSD core)</strong>.</p>
+</section>
+<hr class="docutils" />
+<section id="executive-build-buy-decision">
+<span id="1-executive-buildbuy-decision"></span><h2>1. Executive Build/Buy Decision<a class="headerlink" href="#executive-build-buy-decision" title="Link to this heading">¶</a></h2>
+<p><strong>Recommendation: Hybrid <code class="docutils literal notranslate"><span class="pre">Adopt</span> <span class="pre">+</span> <span class="pre">Build</span></code> (Permissive <code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code> / <code class="docutils literal notranslate"><span class="pre">BSD-3-Clause</span></code> Stack).</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Adopt <code class="docutils literal notranslate"><span class="pre">ngspice</span></code> (Modified BSD core, <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span> <span class="pre">ngspice</span></code>)</strong> as the external batch oracle for standard electrical subcircuits (<code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code>’s <code class="docutils literal notranslate"><span class="pre">spice</span></code> skill, RC/LC/divider/PDN/EMC checks).</p></li>
+<li><p><strong>Optionally adopt <code class="docutils literal notranslate"><span class="pre">gdsfactory/sax</span></code> (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>, JAX/XLA)</strong> for linear frequency-domain photonic S-parameter netlists.</p></li>
+<li><p><strong>Do NOT fork</strong> <code class="docutils literal notranslate"><span class="pre">BetterSPICE</span></code> (<code class="docutils literal notranslate"><span class="pre">AGPL-3.0</span> <span class="pre">+</span> <span class="pre">Commons</span> <span class="pre">Clause</span></code>), <code class="docutils literal notranslate"><span class="pre">RSpice</span></code> (custom commercial-restricted <code class="docutils literal notranslate"><span class="pre">RSpice</span> <span class="pre">License</span> <span class="pre">v2.0</span></code>), <code class="docutils literal notranslate"><span class="pre">Xyce</span></code> (<code class="docutils literal notranslate"><span class="pre">GPL-3.0</span></code>), <code class="docutils literal notranslate"><span class="pre">OpenVAF</span></code> (<code class="docutils literal notranslate"><span class="pre">GPL-3.0</span></code>), or <code class="docutils literal notranslate"><span class="pre">photontorch</span></code> (<code class="docutils literal notranslate"><span class="pre">AGPL-3.0</span></code>) into our <code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code> <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> crate.</p></li>
+<li><p><strong>Build the core multi-physics MNA + Grassmannian stamp engine directly inside <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>)</strong>, reusing existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Lean 4 proofs, Rust kernels (<code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">dft_plabic_vrc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">multipartite_entanglement.rs</span></code>), and SymPy/45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> verification.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="verified-simulator-landscape-license-matrix-checked-2026-12-22">
+<span id="2-verified-simulator-landscape--license-matrix-checked-2026-12-22"></span><h2>2. Verified Simulator Landscape &amp; License Matrix (Checked 2026-12-22)<a class="headerlink" href="#verified-simulator-landscape-license-matrix-checked-2026-12-22" title="Link to this heading">¶</a></h2>
+<p>Every license below was verified directly from its upstream GitHub repository API metadata or <code class="docutils literal notranslate"><span class="pre">COPYING</span></code>/<code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> file on 2026-12-22:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Project</p></th>
+<th class="head text-left"><p>Lang</p></th>
+<th class="head text-left"><p>Verified License</p></th>
+<th class="head text-center"><p>Permissive (MIT/BSD/Apache-2.0)?</p></th>
+<th class="head text-left"><p>Key Capabilities</p></th>
+<th class="head text-left"><p>Build/Buy Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">ngspice</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">ngspice/ngspice</span></code>)</p></td>
+<td class="text-left"><p>C</p></td>
+<td class="text-left"><p><strong>Modified BSD core</strong> (MIT <code class="docutils literal notranslate"><span class="pre">sparse</span></code>, MPL-2.0 <code class="docutils literal notranslate"><span class="pre">osdi</span></code>, PD <code class="docutils literal notranslate"><span class="pre">xspice</span></code>; optional <code class="docutils literal notranslate"><span class="pre">KLU</span></code>/<code class="docutils literal notranslate"><span class="pre">tclspice</span></code>/<code class="docutils literal notranslate"><span class="pre">numparam</span></code> LGPLv2, <code class="docutils literal notranslate"><span class="pre">icm/table</span></code> GPLv2+)</p></td>
+<td class="text-center"><p><strong>Yes (core)</strong></p></td>
+<td class="text-left"><p>Industry-standard SPICE3f5, <code class="docutils literal notranslate"><span class="pre">kicad-happy</span></code> default, KLU solver (<code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code>)</p></td>
+<td class="text-left"><p><strong>ADOPT</strong> (CLI co-sim oracle)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">gdsfactory/sax</span></code></strong></p></td>
+<td class="text-left"><p>Python/JAX</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong></p></td>
+<td class="text-left"><p>Differentiable S-parameter photonic circuits on XLA</p></td>
+<td class="text-left"><p><strong>ADOPT (optional)</strong> (linear photonic S-params)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Voidheart88/splice</span></code></strong></p></td>
+<td class="text-left"><p>Rust</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong></p></td>
+<td class="text-left"><p>Compact Rust SPICE simulator (active, pushed 2026-12-19, small/young)</p></td>
+<td class="text-left"><p><strong>Reference / Borrow MNA patterns</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Harnesser/tiny-spice-rs</span></code></strong></p></td>
+<td class="text-left"><p>Rust</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Unlicense</span></code></strong> (public domain)</p></td>
+<td class="text-center"><p><strong>Yes</strong></p></td>
+<td class="text-left"><p>Minimal Rust MNA SPICE reference</p></td>
+<td class="text-left"><p><strong>Reference only</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">MoleSir/ycspice</span></code></strong></p></td>
+<td class="text-left"><p>Rust</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">MIT</span></code></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong></p></td>
+<td class="text-left"><p>Minimal Rust SPICE starter (pushed 2025-09)</p></td>
+<td class="text-left"><p><strong>Reference only</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">Xyce</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">Xyce/Xyce</span></code>)</p></td>
+<td class="text-left"><p>C++</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GPL-3.0</span></code></p></td>
+<td class="text-center"><p>No (copyleft)</p></td>
+<td class="text-left"><p>Large-scale MPI parallel SPICE</p></td>
+<td class="text-left"><p>Reject as library dependency</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">OpenVAF</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">pascalkuthe/OpenVAF</span></code>)</p></td>
+<td class="text-left"><p>Rust</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GPL-3.0</span></code></p></td>
+<td class="text-center"><p>No (copyleft)</p></td>
+<td class="text-left"><p>Verilog-A compiler (last pushed 2024-08)</p></td>
+<td class="text-left"><p>Optional external compiler only</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">arwidcool/BetterSPICE</span></code></strong></p></td>
+<td class="text-left"><p>Rust/Tauri/WASM</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AGPL-3.0</span></code> + Commons Clause v1.0</p></td>
+<td class="text-center"><p><strong>No</strong></p></td>
+<td class="text-left"><p>Live UI, KiCad/LTspice import, MCP server</p></td>
+<td class="text-left"><p><strong>Reject</strong> (forbids selling/SaaS/redistribution)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">JaimeHW/RSpice</span></code></strong></p></td>
+<td class="text-left"><p>Rust/WebGPU</p></td>
+<td class="text-left"><p>Custom <code class="docutils literal notranslate"><span class="pre">RSpice</span> <span class="pre">License</span> <span class="pre">v2.0</span></code></p></td>
+<td class="text-center"><p><strong>No</strong></p></td>
+<td class="text-left"><p>Analog/RF + Verilog-A/AMS (restricted &gt;250 emp or &gt;$10M rev)</p></td>
+<td class="text-left"><p><strong>Reject</strong> (not OSI permissive)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">flaport/photontorch</span></code></strong></p></td>
+<td class="text-left"><p>Python/PyTorch</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">AGPL-3.0</span></code></p></td>
+<td class="text-center"><p>No (copyleft)</p></td>
+<td class="text-left"><p>Time/freq photonic circuits (last pushed 2022-06)</p></td>
+<td class="text-left"><p>Reject</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">LTspice</span></code></strong></p></td>
+<td class="text-left"><p>C++ (bin)</p></td>
+<td class="text-left"><p>Proprietary freeware</p></td>
+<td class="text-center"><p>No</p></td>
+<td class="text-left"><p>Desktop GUI SPICE (Windows/macOS, Wine on Linux)</p></td>
+<td class="text-left"><p>Optional user desktop tool</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="architecture-of-the-hybrid-grassmannian-circuit-simulator">
+<span id="3-architecture-of-the-hybrid-grassmannian-circuit-simulator"></span><h2>3. Architecture of the Hybrid Grassmannian Circuit Simulator<a class="headerlink" href="#architecture-of-the-hybrid-grassmannian-circuit-simulator" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    KICAD[&quot;KiCad / GDSII / .kicad_vol Netlists&lt;br/&gt;(LHAT-v5, Semi-Dirac Apps 1–4, QCI-NCM)&quot;]
+    NG[&quot;ngspice-42 (Modified BSD)&lt;br/&gt;Standard RLC / PDN / EMC / DC-AC-Tran Oracle&quot;]
+    SAX[&quot;gdsfactory/sax (Apache-2.0, Optional)&lt;br/&gt;Linear Photonic S-Parameter Networks&quot;]
+    RUST[&quot;signals-numerical-adapter (Apache-2.0 Rust/PyO3)&lt;br/&gt;grassmannian_circuit_sim.rs&lt;br/&gt;• MNA DC &amp; Backward-Euler Transient Solver&lt;br/&gt;• Custom Multi-Physics Stamp Registry&quot;]
+
+    subgraph ExistingSignals[&quot;Reused Existing src/signals Modules&quot;]
+        LHAT[&quot;lhat.rs &amp; Signals.SolitonBus&lt;br/&gt;LHAT-v1..v5, SA, RTD-NDR, PCM, Dicke N²,&lt;br/&gt;Fredkin, 8-Row Adder, All-Optical LIF&quot;]
+        DFT[&quot;dft_plabic_vrc.rs &amp; Signals.DFT&lt;br/&gt;QCI-GXC Spin-Polarized Kohn-Sham VRC DFT,&lt;br/&gt;Cayley Retraction, McWeeny Purification&quot;]
+        QFIM[&quot;SchubertQFIM.lean&lt;br/&gt;Gr_C(2,4) × Gr_C(2,4)^∨ &amp; 3m-Channel&lt;br/&gt;F_μν = 4 g_FS^μν Kinetic Decomposition&quot;]
+        SD[&quot;Signals.Nanolithography&lt;br/&gt;Semi-Dirac Apps 1–3 (Klein, THz, ZT)&lt;br/&gt;&amp; App 4 (MZM, Z₆, Gr_C(2,6), OAM d=100)&quot;]
+        MPE[&quot;multipartite_entanglement.rs&lt;br/&gt;CKW 3-Tangle (GHZ vs W), Werner S(A|O),&lt;br/&gt;Dispersive Zero-Absorption Readout&quot;]
+        TEQ[&quot;tequila_simulator.rs &amp; RustFastCircuit&lt;br/&gt;add_swap (Fredkin), Rydberg Blockade, Kerr,&lt;br/&gt;Causal do(X), Sparse Plücker GHZ, QFIM QNG&quot;]
+        OPT[&quot;carbon_qc_tc.rs, polariton_spp.rs,&lt;br/&gt;superradiance.rs, &amp; cannon_mask_cad.rs&lt;br/&gt;8 Optical-Amplification Device Papers&quot;]
+        QTT[&quot;quantum_trajectories.rs &amp; quantum_causal_inference.rs&lt;br/&gt;QTT, Homodyne LO Lock, NDM/MZM/Skyrmions,&lt;br/&gt;&amp; Quantum Jeffrey–Lüders Sensor Updates&quot;]
+        SIM3D[&quot;Integrated 3D &amp; Multi-Domain Rust Simulators&lt;br/&gt;CoupledThermoMagneticReactorSim, FusionReactorSim3D,&lt;br/&gt;WakefieldReactorSim3D, FDTD, CP¹ MB, PTC/DTC, Gr₂₄ Bio&quot;]
+    end
+
+    LEAN[&quot;Signals.GrassmannianCircuitSim (Lean 4)&lt;br/&gt;Machine-Checked Algebraic Invariants&quot;]
+    PY[&quot;sustainablefactory/grassmannian_circuit_sim.py&lt;br/&gt;SymPy + qci_grassmannian_dft.py + ngspice -b&quot;]
+
+    KICAD --&gt; NG
+    KICAD --&gt; SAX
+    KICAD --&gt; RUST
+    RUST --&gt; LHAT
+    RUST --&gt; DFT
+    RUST --&gt; QFIM
+    RUST --&gt; SD
+    RUST --&gt; MPE
+    RUST --&gt; TEQ
+    RUST --&gt; OPT
+    RUST --&gt; QTT
+    RUST --&gt; SIM3D
+    LEAN -. verifies .-&gt; RUST
+    PY &lt;--&gt; RUST
+    PY &lt;--&gt; NG
+    </pre></section>
+<hr class="docutils" />
+<section id="table-of-grassmannians-required-simulator-mechanics">
+<span id="4-table-of-grassmannians--required-simulator-mechanics"></span><h2>4. Table of Grassmannians &amp; Required Simulator Mechanics<a class="headerlink" href="#table-of-grassmannians-required-simulator-mechanics" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Manifold / Algebra</p></th>
+<th class="head text-left"><p>Real Dim / Plücker Coords</p></th>
+<th class="head text-left"><p>Simulator State Representation</p></th>
+<th class="head text-left"><p>Physical Mechanics Modeled</p></th>
+<th class="head text-left"><p>Owning <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1\)</span> / <span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td class="text-left"><p>Slow-mode projection vector</p></td>
+<td class="text-left"><p>Strong Mpemba orthogonal projection (<span class="math notranslate nohighlight">\(a_{2,\mathrm{hot}} = 0\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span></strong> (<span class="math notranslate nohighlight">\(\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})\)</span>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(8\)</span> / <span class="math notranslate nohighlight">\(\binom{4}{2}=6\)</span></p></td>
+<td class="text-left"><p>Complex 6-vector <code class="docutils literal notranslate"><span class="pre">Plucker6</span></code></p></td>
+<td class="text-left"><p>Lightcone causality, <code class="docutils literal notranslate"><span class="pre">Quantum</span> <span class="pre">Switch</span></code>, <code class="docutils literal notranslate"><span class="pre">Plücker–Madelung</span></code> soliton, <code class="docutils literal notranslate"><span class="pre">VRC</span></code> <span class="math notranslate nohighlight">\(x_X=-1\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\times\mathrm{Gr}_{\mathbb{C}}(2,4)^\vee\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(16\)</span> / <span class="math notranslate nohighlight">\(6+6\)</span></p></td>
+<td class="text-left"><p>Primal + Hodge-dual pair</p></td>
+<td class="text-left"><p>6-channel Dual-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code>, <code class="docutils literal notranslate"><span class="pre">iGPE</span></code> potential inversion, <code class="docutils literal notranslate"><span class="pre">Bresch–Desjardins</span></code> NS</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\prod_{j=1}^{m}\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(8m\)</span> / <span class="math notranslate nohighlight">\(6m\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(m\)</span>-sector <code class="docutils literal notranslate"><span class="pre">Plucker6</span></code> array</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(3m\)</span>-channel <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code> (<span class="math notranslate nohighlight">\(m=1,2,3,4\)</span> closure err <span class="math notranslate nohighlight">\(&lt;10^{-12}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SchubertQFIM.multi_sector_three_m_channel_qfim_decomposition</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,6)\)</span> (<code class="docutils literal notranslate"><span class="pre">GrC(2,6)</span></code>)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(16\)</span> / <span class="math notranslate nohighlight">\(\binom{6}{2}=15\)</span></p></td>
+<td class="text-left"><p>15-coord Plücker spinor</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RTG</span></code> Semi-Dirac Tier-3 qudit (<span class="math notranslate nohighlight">\(d=15\)</span>, <span class="math notranslate nohighlight">\(15^4 = 50{,}625\)</span>), <code class="docutils literal notranslate"><span class="pre">G-MGS</span></code> pairing</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Nanolithography</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,10)\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(32\)</span> / <span class="math notranslate nohighlight">\(\binom{10}{2}=45\)</span></p></td>
+<td class="text-left"><p>45-coord Plücker spinor</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RPG</span></code> pentalayer graphene <code class="docutils literal notranslate"><span class="pre">FQAH</span></code>/<code class="docutils literal notranslate"><span class="pre">SC</span></code> topological waveguide host</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Nanolithography</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3,6)\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(18\)</span> / <span class="math notranslate nohighlight">\(\binom{6}{3}=20\)</span></p></td>
+<td class="text-left"><p>Rank-3 minor vector</p></td>
+<td class="text-left"><p>3-photon Rydberg blockade saturation (<code class="docutils literal notranslate"><span class="pre">MPE-02</span></code>), 3D tensor splat volume</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.MultipartiteEntanglement</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Geometry</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M)\times\mathrm{Gr}_{\mathbb{C}}(N_\beta, M)\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(2(N_\alpha(M-N_\alpha)+N_\beta(M-N_\beta))\)</span></p></td>
+<td class="text-left"><p>Dual-spin occupied orbitals</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> unrestricted Kohn–Sham DFT, Cayley retraction, McWeeny purification</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dft_plabic_vrc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}^+(2, d)\)</span> (<span class="math notranslate nohighlight">\(d=6,15,100\)</span>)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(2(d-2)\)</span></p></td>
+<td class="text-left"><p>Positive Plücker chart</p></td>
+<td class="text-left"><p>Phase-lased helical <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> OAM soliton qudits (<span class="math notranslate nohighlight">\(100^{10} &gt; 2^{66}\)</span>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Nanolithography</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Plabic</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathrm{res}}(\mathcal{H})\)</span></strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> (truncated)</p></td>
+<td class="text-left"><p>Tau-function / mode cutoff</p></td>
+<td class="text-left"><p>Sato <code class="docutils literal notranslate"><span class="pre">KP-II</span></code> / <code class="docutils literal notranslate"><span class="pre">KdV</span></code> / <code class="docutils literal notranslate"><span class="pre">AKNS</span></code> multi-soliton PDE bus dynamics</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="coverage-of-required-device-entanglement-papers">
+<span id="41-coverage-of-required-device--entanglement-papers"></span><h3>4.1 Coverage of Required Device &amp; Entanglement Papers<a class="headerlink" href="#coverage-of-required-device-entanglement-papers" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Semi-Dirac Apps 1–3</strong> (<a class="reference internal" href="grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.html"><span class="std std-doc">paper</span></a>): Ballistic Klein rectification (<code class="docutils literal notranslate"><span class="pre">R_Klein(10)</span> <span class="pre">=</span> <span class="pre">101</span></code>), natural hyperbolic THz window (<code class="docutils literal notranslate"><span class="pre">tan^2</span> <span class="pre">θ_canal</span> <span class="pre">=</span> <span class="pre">1/4</span></code>, <code class="docutils literal notranslate"><span class="pre">C_THz</span> <span class="pre">=</span> <span class="pre">9/11</span></code> across <code class="docutils literal notranslate"><span class="pre">400–800</span> <span class="pre">GHz</span></code>), and orthogonal-axis <code class="docutils literal notranslate"><span class="pre">ZT</span></code> gain (<code class="docutils literal notranslate"><span class="pre">3.0×</span></code> example).</p></li>
+<li><p><strong>Semi-Dirac App 4 &amp; Carbon Qudits</strong> (<a class="reference internal" href="grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.html"><span class="std std-doc">paper</span></a>): Etch-free <code class="docutils literal notranslate"><span class="pre">D_it</span></code> coherence gain (<code class="docutils literal notranslate"><span class="pre">100×</span></code>), monolithic <code class="docutils literal notranslate"><span class="pre">SPP</span></code> step height (<code class="docutils literal notranslate"><span class="pre">3100</span> <span class="pre">nm</span></code> at <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code>), <code class="docutils literal notranslate"><span class="pre">CP</span></code> rank-<code class="docutils literal notranslate"><span class="pre">R</span></code> compression (<code class="docutils literal notranslate"><span class="pre">20,000/3</span></code>), and strict 4-tier Hilbert hierarchy (<code class="docutils literal notranslate"><span class="pre">2^4</span> <span class="pre">=</span> <span class="pre">16</span> <span class="pre">&lt;</span> <span class="pre">6^4</span> <span class="pre">=</span> <span class="pre">1,296</span> <span class="pre">&lt;</span> <span class="pre">15^4</span> <span class="pre">=</span> <span class="pre">50,625</span> <span class="pre">&lt;</span> <span class="pre">100^4</span> <span class="pre">=</span> <span class="pre">10^8</span></code>, <code class="docutils literal notranslate"><span class="pre">100^10</span> <span class="pre">&gt;</span> <span class="pre">2^66</span></code>).</p></li>
+<li><p><strong>Multipartite Entanglement</strong> (<a class="reference internal" href="grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.html"><span class="std std-doc">paper</span></a>): <code class="docutils literal notranslate"><span class="pre">CKW</span></code> 3-tangle dichotomy (<code class="docutils literal notranslate"><span class="pre">GHZ</span> <span class="pre">=</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">=</span> <span class="pre">0.0</span></code>), Werner conditional entropy crossing (<code class="docutils literal notranslate"><span class="pre">p*</span> <span class="pre">≈</span> <span class="pre">0.747614,</span> <span class="pre">F*</span> <span class="pre">≈</span> <span class="pre">0.810710</span></code>), non-destructive dispersive readout (<code class="docutils literal notranslate"><span class="pre">absorbed</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">J</span></code>), and closed-loop Landauer Second Law (<code class="docutils literal notranslate"><span class="pre">Q_closed</span> <span class="pre">&gt;=</span> <span class="pre">k_B</span> <span class="pre">T</span> <span class="pre">ln</span> <span class="pre">2</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> &amp; Spiking Soliton Bus</strong> (<a class="reference internal" href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"><span class="std std-doc">paper</span></a>): <code class="docutils literal notranslate"><span class="pre">SA</span></code> bleaching, <code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> negative conductance stamp, <code class="docutils literal notranslate"><span class="pre">PCM</span></code> contrast (<code class="docutils literal notranslate"><span class="pre">1000×</span></code>), Dicke <code class="docutils literal notranslate"><span class="pre">N²</span></code> (<code class="docutils literal notranslate"><span class="pre">10,000×</span></code>), <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code> involution + Hamming conservation, 8-row full adder, and bounded all-optical <code class="docutils literal notranslate"><span class="pre">LIF</span></code>.</p></li>
+</ol>
+</section>
+<section id="coverage-matrix-for-the-eight-optical-amplification-device-papers">
+<span id="42-coverage-matrix-for-the-eight-optical-amplification-device-papers"></span><h3>4.2 Coverage Matrix for the Eight Optical-Amplification Device Papers<a class="headerlink" href="#coverage-matrix-for-the-eight-optical-amplification-device-papers" title="Link to this heading">¶</a></h3>
+<p>All eight papers matching <code class="docutils literal notranslate"><span class="pre">optical</span> <span class="pre">amplification</span></code> under <code class="docutils literal notranslate"><span class="pre">docs/grass*</span></code> are now integrated via <code class="docutils literal notranslate"><span class="pre">run_optical_amplification_devices_audit()</span></code> (<code class="docutils literal notranslate"><span class="pre">py_optical_amplification_devices_audit</span></code>) and <code class="docutils literal notranslate"><span class="pre">Signals.GrassmannianCircuitSim.optical_amplification_devices_simulator_master</span></code>, reusing existing Lean 4 and Rust modules with zero duplicated formulas:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>#</p></th>
+<th class="head text-left"><p>Device Paper</p></th>
+<th class="head text-left"><p>Key Optical-Amplification &amp; Device Mechanics Modeled</p></th>
+<th class="head text-left"><p>Reused Rust Module</p></th>
+<th class="head text-left"><p>Owning Lean Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>1</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code>, <code class="docutils literal notranslate"><span class="pre">RTG</span></code>/<code class="docutils literal notranslate"><span class="pre">RPG</span></code>, <code class="docutils literal notranslate"><span class="pre">LCS</span></code>, &amp; Time Crystals</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EMT</span></code> <code class="docutils literal notranslate"><span class="pre">ENZ</span></code> threshold (<code class="docutils literal notranslate"><span class="pre">f_ENZ</span> <span class="pre">≈</span> <span class="pre">2.50%</span></code>), <code class="docutils literal notranslate"><span class="pre">2.001×</span></code> blue shift, <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ns</span></code> <code class="docutils literal notranslate"><span class="pre">A-CNT</span></code> reset, <code class="docutils literal notranslate"><span class="pre">18.08</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">LCS</span></code>-<code class="docutils literal notranslate"><span class="pre">STED</span></code>, <code class="docutils literal notranslate"><span class="pre">RTG</span></code>/<code class="docutils literal notranslate"><span class="pre">RPG</span></code> flat-band narrowing</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">evaluate_carbon_qc_tc_audit</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.CarbonMaterialsQCTC</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.TimeCrystals</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>2</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">VortexVia</span></code>, <code class="docutils literal notranslate"><span class="pre">StarVortexVia</span></code>, <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">AQM</span></code></span></a></p></td>
+<td class="text-left"><p>Helical <code class="docutils literal notranslate"><span class="pre">VortexVia</span></code> OAM step (<code class="docutils literal notranslate"><span class="pre">ℓ+1</span></code>) &amp; arc factor (<code class="docutils literal notranslate"><span class="pre">&gt;1</span></code>), <code class="docutils literal notranslate"><span class="pre">AQM</span></code> 4-wire Kelvin <code class="docutils literal notranslate"><span class="pre">V²=u_P</span> <span class="pre">R</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">CBF</span></code> clamp (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">T_g=85°C</span></code>), <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> <code class="docutils literal notranslate"><span class="pre">4×</span></code>/<code class="docutils literal notranslate"><span class="pre">0.25×</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Δk=2g</span></code> gate</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">SecondHarmonicResonantOpaModel</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>3</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rGO-Vitrimer</span></code> Metamaterials, E-Paper, &amp; Nanodiamond Displays</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">nm</span></code> Nyquist pitch, Pauli-blocked <code class="docutils literal notranslate"><span class="pre">α=0</span></code>, <code class="docutils literal notranslate"><span class="pre">3×</span></code> <code class="docutils literal notranslate"><span class="pre">GTE</span></code> phase boost (`</p></td>
+<td class="text-left"><p>r</p></td>
+<td class="text-left"><p>²=1<code class="docutils literal notranslate"><span class="pre">),</span> </code>C²=10⁻⁶<code class="docutils literal notranslate"><span class="pre">speckle,</span></code>25 ms<code class="docutils literal notranslate"><span class="pre">e-paper,</span></code>rGO-Bio-TPU<code class="docutils literal notranslate"> <span class="pre">failsafe</span> <span class="pre">(</span></code>0.92<code class="docutils literal notranslate"><span class="pre">/</span></code>0<code class="docutils literal notranslate"><span class="pre">),</span> </code>540 nm<code class="docutils literal notranslate"> </code>CNC<code class="docutils literal notranslate"><span class="pre">Bragg,</span></code>590 nm<code class="docutils literal notranslate"> </code>SHG<code class="docutils literal notranslate"><span class="pre">,</span> </code>280 MHz<code class="docutils literal notranslate"> </code>NV<code class="docutils literal notranslate"> </code>ODMR`</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>4</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.html"><span class="std std-doc">Multi-Band <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code> Photonics, <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeaters, &amp; <code class="docutils literal notranslate"><span class="pre">c-BAs</span></code> Homodyne</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">m</span></code> periodic <code class="docutils literal notranslate"><span class="pre">CNC</span></code> <code class="docutils literal notranslate"><span class="pre">χ²</span></code> boosters (<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">dB</span></code> net link loss over <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">km</span></code>), <code class="docutils literal notranslate"><span class="pre">c-BAs</span></code> Fresnel (<code class="docutils literal notranslate"><span class="pre">1089/9025</span> <span class="pre">≈</span> <span class="pre">12.07%</span></code>) vs. <code class="docutils literal notranslate"><span class="pre">1.5%</span></code> scarf taper, <code class="docutils literal notranslate"><span class="pre">590</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">NV</span></code> Purcell (<code class="docutils literal notranslate"><span class="pre">F_P</span> <span class="pre">≈</span> <span class="pre">75.99</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>5</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-superradiance-zeldovich-cw-lasers-paper.html"><span class="std std-doc">Superradiance, Superabsorption, <code class="docutils literal notranslate"><span class="pre">GSA</span></code>, Penrose, &amp; Zel’dovich</span></a></p></td>
+<td class="text-left"><p>Penrose extremal efficiency (<code class="docutils literal notranslate"><span class="pre">29.29%</span></code>), Zel’dovich `</p></td>
+<td class="text-left"><p>R</p></td>
+<td class="text-left"><p>² &gt; 1<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">Yang</span> </code>EOD<code class="docutils literal notranslate"> <span class="pre">ratio</span> <span class="pre">(</span></code>357/37 ≈ 9.65×<code class="docutils literal notranslate"><span class="pre">),</span> <span class="pre">classical</span> </code>GSA` half-bleach</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>6</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>, Iodine Battery, <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">Super-HPBH</span></code></span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> (<code class="docutils literal notranslate"><span class="pre">1,440</span> <span class="pre">TB</span></code> raw / <code class="docutils literal notranslate"><span class="pre">960</span> <span class="pre">TB</span></code> usable, <code class="docutils literal notranslate"><span class="pre">1.0×</span></code> recovery), iodine dark-state shelving (<code class="docutils literal notranslate"><span class="pre">&gt;85%</span></code>), anti-Stokes <code class="docutils literal notranslate"><span class="pre">COP</span></code> (<code class="docutils literal notranslate"><span class="pre">N=20</span></code>), <code class="docutils literal notranslate"><span class="pre">Super-HPBH</span></code> (<code class="docutils literal notranslate"><span class="pre">COP_HP</span> <span class="pre">=</span> <span class="pre">3.0525</span> <span class="pre">&lt;</span> <span class="pre">5.55</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">evaluate_shg_opa_iodine_lhat_heatpump_audit</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.Superradiance</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.ActiveOptics</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>7</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <code class="docutils literal notranslate"><span class="pre">720</span> <span class="pre">TB</span></code> Holographic Archival Tape</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3,000×</span></code> mux (<code class="docutils literal notranslate"><span class="pre">2×5×10×30</span></code>), <code class="docutils literal notranslate"><span class="pre">720</span> <span class="pre">TB</span></code> raw / <code class="docutils literal notranslate"><span class="pre">480</span> <span class="pre">TB</span></code> usable, <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ps</span></code> (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">GHz</span></code>) canonical <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> Kapitza reset (<code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code> / <code class="docutils literal notranslate"><span class="pre">SolitonBus</span></code>), <code class="docutils literal notranslate"><span class="pre">635</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">QFT-RK</span></code> (<code class="docutils literal notranslate"><span class="pre">ΔT</span> <span class="pre">=</span> <span class="pre">31.75–34.8°C</span> <span class="pre">&lt;</span> <span class="pre">60°C</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>8</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-polariton-spp-mechanics-paper.html"><span class="std std-doc">Polaritons &amp; Surface Plasmon Polaritons (<code class="docutils literal notranslate"><span class="pre">SPP</span></code>)</span></a></p></td>
+<td class="text-left"><p>Hopfield–Rabi anticrossing &amp; exact inverse <code class="docutils literal notranslate"><span class="pre">g²</span></code> reconstruction, <code class="docutils literal notranslate"><span class="pre">SPP</span></code> <code class="docutils literal notranslate"><span class="pre">n_eff²</span> <span class="pre">&gt;</span> <span class="pre">ε_d</span></code>, <code class="docutils literal notranslate"><span class="pre">Gr_C(2,4)</span></code> skin-depth duality `</p></td>
+<td class="text-left"><p>ε_m</p></td>
+<td class="text-left"><p>/ε_d = (1+χ)/(1-χ)`</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="do-polaritons-spps-matter-more-than-quantum-trajectories-and-turner-models-17a-17b-uv-ir-in-circuit-simulations">
+<span id="43-do-polaritons--spps-matter-more-than-quantum-trajectories-and-turner-models-17a17b-uvir-in-circuit-simulations"></span><h3>4.3 Do Polaritons &amp; SPPs Matter More Than Quantum Trajectories and Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code>/<code class="docutils literal notranslate"><span class="pre">17b</span></code> (UV/IR) in Circuit Simulations?<a class="headerlink" href="#do-polaritons-spps-matter-more-than-quantum-trajectories-and-turner-models-17a-17b-uv-ir-in-circuit-simulations" title="Link to this heading">¶</a></h3>
+<p><strong>Yes — dramatically more for practical circuit simulations</strong>, with a sharp three-tier hierarchy (<code class="docutils literal notranslate"><span class="pre">stage_a_polariton_vs_qg_and_datacenter_hpc_bands_master</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Simulation Layer</p></th>
+<th class="head text-left"><p>Energy / Scale</p></th>
+<th class="head text-left"><p>Magnitude at <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code> (<code class="docutils literal notranslate"><span class="pre">0.8</span> <span class="pre">eV</span></code>)</p></th>
+<th class="head text-left"><p>Role in Circuit Simulation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Polaritons &amp; SPPs</strong> (<a class="reference internal" href="grassmannian-polariton-spp-mechanics-paper.html"><span class="std std-doc">paper</span></a>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">meV–eV</span></code> (<code class="docutils literal notranslate"><span class="pre">400–800</span> <span class="pre">GHz</span></code>, <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code>)</p></td>
+<td class="text-left"><p><strong><span class="math notranslate nohighlight">\(O(1)\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">Ω_eff</span> <span class="pre">~</span> <span class="pre">0.1–0.3</span> <span class="pre">eV</span></code>, <code class="docutils literal notranslate"><span class="pre">n_SPP²</span> <span class="pre">&gt;</span> <span class="pre">ε_d</span></code>, <code class="docutils literal notranslate"><span class="pre">κ_m/κ_d</span> <span class="pre">~</span> <span class="pre">49×</span></code>)</p></td>
+<td class="text-left"><p><strong>Primary (Mandatory)</strong> — sets impedance, slow-light confinement, anticrossing gap, slot reflection, and Ohmic heating</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Open-System <code class="docutils literal notranslate"><span class="pre">QuantumTrajectories</span></code> (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code> / Lindblad)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">meV–eV</span></code> (loss <code class="docutils literal notranslate"><span class="pre">κ</span></code>, <code class="docutils literal notranslate"><span class="pre">T₁</span></code>, <code class="docutils literal notranslate"><span class="pre">T₂</span></code>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(O(\kappa/\omega_0) \sim 10^{-5}\text{–}10^{-2}\)</span></p></td>
+<td class="text-left"><p><strong>Secondary (Quantum Circuits)</strong> — governs photon loss, <code class="docutils literal notranslate"><span class="pre">QND</span></code> readout fidelity, and decoherence</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Turner Models <code class="docutils literal notranslate"><span class="pre">17a</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">17b</span></code> (UV/IR Quantum Gravity)</strong> (<a class="reference internal" href="grassmannian-turner-models-17a-17b-formal-blueprint-paper.html"><span class="std std-doc">blueprint</span></a>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(M_P = 1.22 \times 10^{19}\text{ GeV}\)</span> (UV) vs. <span class="math notranslate nohighlight">\(\Lambda_{\mathrm{IR}}\)</span> (IR)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\((E/M_P)^2 \approx \mathbf{4.3 \times 10^{-57}} \ll \epsilon_{\mathrm{f64}} \approx 2.22 \times 10^{-16}\)</span></p></td>
+<td class="text-left"><p><strong>Negligible</strong> — <code class="docutils literal notranslate"><span class="pre">&gt;40</span></code> orders of magnitude below IEEE-754 <code class="docutils literal notranslate"><span class="pre">f64</span></code> precision (and <code class="docutils literal notranslate"><span class="pre">GW170817</span></code> `</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="telecom-1550-nm-datacenter-hpc-optical-bus-wavelengths-parametric-cnc-repeater-spacing-todo-n-resolved">
+<span id="44-telecom-1550-nm-datacenter--hpc-optical-bus-wavelengths--parametric-cnc-repeater-spacing-todon-resolved"></span><h3>4.4 Telecom (<code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code>), Datacenter, &amp; HPC Optical Bus Wavelengths + Parametric <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeater Spacing (<code class="docutils literal notranslate"><span class="pre">{todo:n}</span></code> Resolved)<a class="headerlink" href="#telecom-1550-nm-datacenter-hpc-optical-bus-wavelengths-parametric-cnc-repeater-spacing-todo-n-resolved" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">standard_optical_bands()</span></code> integrates <strong>10 canonical optical bands</strong> spanning short-reach datacenter <code class="docutils literal notranslate"><span class="pre">SR</span></code>, <code class="docutils literal notranslate"><span class="pre">O-band</span></code> <code class="docutils literal notranslate"><span class="pre">CWDM4</span></code>/<code class="docutils literal notranslate"><span class="pre">FR4</span></code>/<code class="docutils literal notranslate"><span class="pre">DR4</span></code> HPC buses, <code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code> C-band telecom/soliton links, and <code class="docutils literal notranslate"><span class="pre">L-band</span></code> DCI:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Wavelength (nm)</p></th>
+<th class="head text-right"><p>Photon Energy (eV)</p></th>
+<th class="head text-left"><p>Domain</p></th>
+<th class="head text-left"><p>Standard / Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">850</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.459\)</span></p></td>
+<td class="text-left"><p>Datacenter <code class="docutils literal notranslate"><span class="pre">SR</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">100G/400G/800G-SR</span></code> MMF VCSEL</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">980</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.265\)</span></p></td>
+<td class="text-left"><p>Optical pump</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EDFA</span></code> pump / short-reach experimental</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1030</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.204\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HPC</span></code> interposer</p></td>
+<td class="text-left"><p>Yb-fiber / chip-scale optical bus</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1271</span> <span class="pre">/</span> <span class="pre">1291</span> <span class="pre">/</span> <span class="pre">1311</span> <span class="pre">/</span> <span class="pre">1331</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.975\text{–}0.932\)</span></p></td>
+<td class="text-left"><p>Datacenter <code class="docutils literal notranslate"><span class="pre">CWDM4</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CWDM4</span></code> / <code class="docutils literal notranslate"><span class="pre">FR4</span></code> <code class="docutils literal notranslate"><span class="pre">O-band</span></code> 4-lane WDM</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1310</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.946\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HPC</span></code> <code class="docutils literal notranslate"><span class="pre">O-band</span></code> bus</p></td>
+<td class="text-left"><p>Zero-dispersion <code class="docutils literal notranslate"><span class="pre">O-band</span></code> <code class="docutils literal notranslate"><span class="pre">HPC</span></code>/<code class="docutils literal notranslate"><span class="pre">DR4</span></code> bus</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1550</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.800\)</span></p></td>
+<td class="text-left"><p>Telecom C-band</p></td>
+<td class="text-left"><p>Long-reach DCI &amp; <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code> soliton bus</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1590</span></code></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.780\)</span></p></td>
+<td class="text-left"><p>Datacenter L-band</p></td>
+<td class="text-left"><p>L-band coherent DCI / <code class="docutils literal notranslate"><span class="pre">HPC</span></code> pod link</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parametric <code class="docutils literal notranslate"><span class="pre">CNC</span></code> Repeater Spacing (<code class="docutils literal notranslate"><span class="pre">d_CNC</span> <span class="pre">=</span> <span class="pre">G_CNC,dB</span> <span class="pre">/</span> <span class="pre">α_dB/m</span></code>, <code class="docutils literal notranslate"><span class="pre">plan_cnc_periodic_repeaters</span></code>):</strong>
+Rather than hard-coding <code class="docutils literal notranslate"><span class="pre">{todo:n}</span></code> meters, maximum spacing is determined exactly by waveguide loss <span class="math notranslate nohighlight">\(\alpha_{\mathrm{dB/m}}\)</span> and per-station <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> gain <span class="math notranslate nohighlight">\(G_{\mathrm{CNC,dB}}\)</span> (with ceiling <span class="math notranslate nohighlight">\(17.25\text{ dB}\)</span> from Dean et al. 2025), achieving exact zero net link attenuation:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Run Length <span class="math notranslate nohighlight">\(L\)</span></p></th>
+<th class="head text-right"><p>Loss <span class="math notranslate nohighlight">\(\alpha\)</span> (dB/m)</p></th>
+<th class="head text-right"><p>Gain Ceiling <span class="math notranslate nohighlight">\(G\)</span> (dB)</p></th>
+<th class="head text-right"><p>Max Spacing <span class="math notranslate nohighlight">\(d_{\mathrm{CNC}}\)</span> (m)</p></th>
+<th class="head text-right"><p>Stations <span class="math notranslate nohighlight">\(\lceil L/d_{\mathrm{CNC}} \rceil\)</span></p></th>
+<th class="head text-left"><p>Rationale</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(10{,}000\text{ m}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.005\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.05\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">10.0</span> <span class="pre">m</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1,000</span></code></p></td>
+<td class="text-left"><p>Ultra-small <span class="math notranslate nohighlight">\(r_{\mathrm{sq}} \ll 1\)</span>, <code class="docutils literal notranslate"><span class="pre">QGT</span></code> reset</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(10{,}000\text{ m}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.005\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.50\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">m</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td class="text-left"><p>Low-complexity R2R checkpoint grid</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(10{,}000\text{ m}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.005\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(12.00\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2,400.0</span> <span class="pre">m</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td class="text-left"><p>Minimum station count (low-loss <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}000\text{ m}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.500\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(12.00\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">24.0</span> <span class="pre">m</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">42</span></code></p></td>
+<td class="text-left"><p>Conventional etched SiN/Si loss budget</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}000\text{ m}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0.500\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(17.25\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">34.5</span> <span class="pre">m</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">29</span></code></p></td>
+<td class="text-left"><p>Dean et al. (2025) single-stage ceiling</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="laser-production-processes-holographic-nanolithography-devices-nanolith-holo-5-papers">
+<span id="45-laser-production-processes--holographic--nanolithography-devices-nanolithholo-5-papers"></span><h3>4.5 Laser Production Processes &amp; Holographic / Nanolithography Devices (<code class="docutils literal notranslate"><span class="pre">nanolith|holo</span></code>, 5 Papers)<a class="headerlink" href="#laser-production-processes-holographic-nanolithography-devices-nanolith-holo-5-papers" title="Link to this heading">¶</a></h3>
+<p>All five holographic and nanolithography laser production papers are verified via <code class="docutils literal notranslate"><span class="pre">laser_holo_nanolithography_devices_master</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.GrassmannianCircuitSim</span></code>), <code class="docutils literal notranslate"><span class="pre">run_laser_holo_nanolith_audit()</span></code> (<code class="docutils literal notranslate"><span class="pre">py_laser_holo_nanolith_audit</span></code>), and <code class="docutils literal notranslate"><span class="pre">sympy_laser_holo_nanolith_identities()</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>#</p></th>
+<th class="head text-left"><p>Laser Production / Device Paper</p></th>
+<th class="head text-left"><p>Laser Process &amp; Device Mechanics Modeled</p></th>
+<th class="head text-left"><p>Reused Rust / Lean Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>1</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-holographic-imaging-depth-recovery-paper.html"><span class="std std-doc">Holographic <code class="docutils literal notranslate"><span class="pre">Gr_C(2,4)</span></code> Depth Recovery &amp; Convergent Volumetric Imaging</span></a></p></td>
+<td class="text-left"><p>Axial variance inversion (<code class="docutils literal notranslate"><span class="pre">σ₃²</span> <span class="pre">=</span> <span class="pre">TrΣ₂D</span> <span class="pre">/</span> <span class="pre">R_depth</span> <span class="pre">=</span> <span class="pre">5</span></code>), focal range tomography (<code class="docutils literal notranslate"><span class="pre">z_c²</span> <span class="pre">=</span> <span class="pre">6,250</span></code>), crossed-beam axial precision (<code class="docutils literal notranslate"><span class="pre">τ_z</span> <span class="pre">&gt;</span> <span class="pre">2/σ_∥²</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> (<code class="docutils literal notranslate"><span class="pre">recoverDepthVarianceSq</span></code>, <code class="docutils literal notranslate"><span class="pre">recoverFocalDepthSq</span></code>, <code class="docutils literal notranslate"><span class="pre">convergentCrossedAxialPrecision</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>2</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code> <code class="docutils literal notranslate"><span class="pre">720</span> <span class="pre">TB</span></code> Holographic Archival Tape</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">532</span> <span class="pre">nm</span></code> Bragg write, <code class="docutils literal notranslate"><span class="pre">635</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">QFT-RK</span></code> selective erase (<code class="docutils literal notranslate"><span class="pre">ΔT</span> <span class="pre">=</span> <span class="pre">31.75°C</span> <span class="pre">&lt;</span> <span class="pre">60°C</span></code>), <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ps</span></code> canonical <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> reset (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">GHz</span></code>), <code class="docutils literal notranslate"><span class="pre">3,000×</span></code> mux (<code class="docutils literal notranslate"><span class="pre">720</span> <span class="pre">TB</span></code> raw / <code class="docutils literal notranslate"><span class="pre">480</span> <span class="pre">TB</span></code> usable)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>3</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper.html"><span class="std std-doc">Pressed / Mask-Locked 1T-Parameter LLM on <code class="docutils literal notranslate"><span class="pre">LHAT</span></code> + LoRA Steering</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">480</span></code> 1T-parameter models per <code class="docutils literal notranslate"><span class="pre">480</span> <span class="pre">TB</span></code> cartridge, zero-HBM passive Bragg <code class="docutils literal notranslate"><span class="pre">MVM</span></code>, exact <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> LoRA residual (<code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">-</span> <span class="pre">Wx</span> <span class="pre">=</span> <span class="pre">α</span> <span class="pre">v</span></code>), in-situ <code class="docutils literal notranslate"><span class="pre">635</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">QFT-RK</span></code> re-pressing</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus.pressedLlmSteeredActivation</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>4</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-riscv-holographic-nanolithography-kicad-paper.html"><span class="std std-doc">Holographic <code class="docutils literal notranslate"><span class="pre">405/532</span> <span class="pre">nm</span></code> Carbon Nanolithography, <code class="docutils literal notranslate"><span class="pre">CVA6</span></code>/<code class="docutils literal notranslate"><span class="pre">Ibex</span></code> RISC-V, &amp; Radical Recombination</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">405/532</span> <span class="pre">nm</span></code> STED (<code class="docutils literal notranslate"><span class="pre">w_STED</span> <span class="pre">=</span> <span class="pre">2025/112</span> <span class="pre">≈</span> <span class="pre">18.08</span> <span class="pre">nm</span> <span class="pre">&lt;</span> <span class="pre">20</span> <span class="pre">nm</span></code>), <code class="docutils literal notranslate"><span class="pre">532</span> <span class="pre">nm</span></code> <code class="docutils literal notranslate"><span class="pre">LCS</span></code> Bragg period (<code class="docutils literal notranslate"><span class="pre">167.30</span> <span class="pre">nm</span></code>), volumetric DRC (<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">→</span> <span class="pre">0</span></code> multi-flash <code class="docutils literal notranslate"><span class="pre">sp³</span></code> hazards), radical recombination (<code class="docutils literal notranslate"><span class="pre">-395</span></code> at 1 cycle vs. <code class="docutils literal notranslate"><span class="pre">+541</span> <span class="pre">kJ/mol</span></code> at 10 cycles)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">cannon_mask_cad.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">verify_volumetric_metric_interference_drc</span></code>), <code class="docutils literal notranslate"><span class="pre">Signals.Nanolithography</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.FireSuppression</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>5</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">VortexVia</span></code> / <code class="docutils literal notranslate"><span class="pre">StarVortexVia</span></code>, <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code>, &amp; Kelvin+<code class="docutils literal notranslate"><span class="pre">CBF</span></code> <code class="docutils literal notranslate"><span class="pre">AQM</span></code></span></a></p></td>
+<td class="text-left"><p>Helical <code class="docutils literal notranslate"><span class="pre">VortexVia</span></code> OAM step (<code class="docutils literal notranslate"><span class="pre">ℓ+1</span></code>) &amp; arc factor (<code class="docutils literal notranslate"><span class="pre">&gt;1</span></code>), <code class="docutils literal notranslate"><span class="pre">AQM</span></code> 4-wire Kelvin <code class="docutils literal notranslate"><span class="pre">V²</span> <span class="pre">=</span> <span class="pre">u_P</span> <span class="pre">R</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">CBF</span></code> clamp (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">T_g</span> <span class="pre">=</span> <span class="pre">85°C</span></code>), <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> <code class="docutils literal notranslate"><span class="pre">21</span> <span class="pre">mW</span></code> doubly-resonant write/readout pump</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>6</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">LCS</span></code> Laser Compression Shock &amp; <code class="docutils literal notranslate"><span class="pre">sp³</span></code> Nanodiamond Synthesis</span></a></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PET</span></code> endogenous-oxygen shock diamond (<code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">GPa</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">25</span> <span class="pre">GPa</span></code> pure hydrocarbon), <code class="docutils literal notranslate"><span class="pre">500:1</span></code> atomic-<span class="math notranslate nohighlight">\(\mathrm{H}\)</span> plasma <span class="math notranslate nohighlight">\(sp^2/sp^3\)</span> etch selectivity, <code class="docutils literal notranslate"><span class="pre">LCS</span></code> critical merging strain (<code class="docutils literal notranslate"><span class="pre">gap</span> <span class="pre">=</span> <span class="pre">0</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.CarbonMaterialsQCTC</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>7</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper.html"><span class="std std-doc">Multi-Feedstock <code class="docutils literal notranslate"><span class="pre">CO₂</span></code>-Scrubbed Carbon &amp; <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> / <code class="docutils literal notranslate"><span class="pre">P-CQD</span></code> Photonics</span></a></p></td>
+<td class="text-left"><p>Negative-cost <span class="math notranslate nohighlight">\(\mathrm{CO}_2\)</span>-scrubbed carbon (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">$0/kg</span> <span class="pre">C</span></code>), Teal Carbon (<code class="docutils literal notranslate"><span class="pre">$1/3</span> <span class="pre">/</span> <span class="pre">kg</span> <span class="pre">C</span></code>), <code class="docutils literal notranslate"><span class="pre">rGO-polyCBD</span></code> critical <code class="docutils literal notranslate"><span class="pre">ENZ</span></code> fill (<code class="docutils literal notranslate"><span class="pre">2.82/112.82</span></code>), <code class="docutils literal notranslate"><span class="pre">P-CQD</span></code> Purcell lifetime (<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">ns</span></code>)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Signals.SolitonBus</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quantum-trajectories-nondestructive-measurement-signals-nondestructive-homodyne-readout-quantum-jeffreyluders-sensors">
+<span id="46-quantum-trajectories-nondestructive-measurement-signalsnondestructive-homodyne-readout--quantum-jeffreylüders-sensors"></span><h3>4.6 Quantum Trajectories, Nondestructive Measurement (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>), Homodyne Readout, &amp; Quantum Jeffrey–Lüders Sensors<a class="headerlink" href="#quantum-trajectories-nondestructive-measurement-signals-nondestructive-homodyne-readout-quantum-jeffreyluders-sensors" title="Link to this heading">¶</a></h3>
+<p>Integrated via <code class="docutils literal notranslate"><span class="pre">quantum_trajectories_ndm_homodyne_jeffrey_master</span></code> (<code class="docutils literal notranslate"><span class="pre">Signals.GrassmannianCircuitSim</span></code>) and <code class="docutils literal notranslate"><span class="pre">run_qtt_ndm_jeffrey_audit()</span></code> (<code class="docutils literal notranslate"><span class="pre">py_qtt_ndm_jeffrey_audit</span></code>), reusing existing Lean and Rust modules with zero duplication:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>#</p></th>
+<th class="head text-left"><p>Companion Paper / Section</p></th>
+<th class="head text-left"><p>Mechanics Integrated into Hybrid Circuit Simulator</p></th>
+<th class="head text-left"><p>Reused Rust / Lean Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>1</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"><span class="std std-doc">Quantum Trajectories, Bohmian Weak &amp; Nonlinear Optics</span></a></p></td>
+<td class="text-left"><p>Plücker–Lindblad compression (<code class="docutils literal notranslate"><span class="pre">256/6</span> <span class="pre">=</span> <span class="pre">42.67×</span></code>), homodyne meridian/equator LO lock, Bell concurrence (<code class="docutils literal notranslate"><span class="pre">1.0</span></code>), Sharoglazova–Klaers evanescent osmotic speed vs. <code class="docutils literal notranslate"><span class="pre">v_S</span> <span class="pre">=</span> <span class="pre">0</span></code>, Tirole <code class="docutils literal notranslate"><span class="pre">31</span> <span class="pre">THz</span></code> time-slit fringe, Drori <code class="docutils literal notranslate"><span class="pre">3</span></code>-photon blockade (<code class="docutils literal notranslate"><span class="pre">-2π</span></code> vs. <code class="docutils literal notranslate"><span class="pre">-3π</span></code>), Kähler Bohm cushion</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantum_trajectories.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumTrajectories</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong>2</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> DFT Sec. 4.3: Polaritons, Plasmons, Skyrmions, <code class="docutils literal notranslate"><span class="pre">MZMs</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">NDM</span></code></span></a></p></td>
+<td class="text-left"><p>Skyrmion Pontryagin charge (<code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">1</span></code>), Kitaev <code class="docutils literal notranslate"><span class="pre">p</span></code>-wave <code class="docutils literal notranslate"><span class="pre">MZM</span></code> topological band (`</p></td>
+<td class="text-left"><p>μ</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong>3</strong></p></td>
+<td class="text-left"><p><a class="reference internal" href="grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.html"><span class="std std-doc">Quantum Causal Splat Nanoimaging, Surgical Sensors, &amp; Jeffrey Kinematics</span></a></p></td>
+<td class="text-left"><p>Soft partition shift <code class="docutils literal notranslate"><span class="pre">jeffrey_kinematic_update</span></code> (<code class="docutils literal notranslate"><span class="pre">0.38</span></code>) and coherent <code class="docutils literal notranslate"><span class="pre">Lüders–Plücker</span></code> update <code class="docutils literal notranslate"><span class="pre">quantum_jeffrey_plucker_kinematic_update</span></code> (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.38</span></code>) for noisy homodyne/OCT/dispersive sensor telemetry</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantum_causal_inference.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="coupled-multi-physics-mna-stamp-rtd-ndr-sa-mna-solve-dc">
+<span id="47-coupled-multi-physics-mna-stamp-rtd-ndr--sa--mna_solve_dc"></span><h3>4.7 Coupled Multi-Physics MNA Stamp (<code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> + <code class="docutils literal notranslate"><span class="pre">SA</span></code> → <code class="docutils literal notranslate"><span class="pre">mna_solve_dc</span></code>)<a class="headerlink" href="#coupled-multi-physics-mna-stamp-rtd-ndr-sa-mna-solve-dc" title="Link to this heading">¶</a></h3>
+<p>To close the gap between standalone <code class="docutils literal notranslate"><span class="pre">Signals</span></code> evaluators and the nodal MNA solver, <code class="docutils literal notranslate"><span class="pre">mna_solve_spiking_rtd_sa_node()</span></code> (<code class="docutils literal notranslate"><span class="pre">py_mna_solve_spiking_rtd_sa_node</span></code>) stamps <code class="docutils literal notranslate"><span class="pre">lhat::rtd_ndr_effective_conductance(g_pos,</span> <span class="pre">g_ndr)</span></code> directly in parallel with a saturable-absorber-modulated load <code class="docutils literal notranslate"><span class="pre">g_load</span> <span class="pre">*</span> <span class="pre">lhat::photonic_sa_transmission(...)</span></code> inside <code class="docutils literal notranslate"><span class="pre">mna_solve_dc</span></code>. Under above-saturation optical excitation (<code class="docutils literal notranslate"><span class="pre">i_pulse</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">i_sat</span></code>) and negative differential resistance (<code class="docutils literal notranslate"><span class="pre">g_pos</span> <span class="pre">&lt;</span> <span class="pre">g_ndr</span></code>), net load conductance shifts negative relative to the passive branch while remaining nodally solvable (<code class="docutils literal notranslate"><span class="pre">g_series</span> <span class="pre">+</span> <span class="pre">g_total_load</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>), raising <code class="docutils literal notranslate"><span class="pre">v_node2</span></code> strictly above the passive divider operating point.</p>
+</section>
+<section id="already-integrated-3d-multi-domain-rust-simulators-clustered-renumbered-tauri-web-overlap-matrix">
+<span id="48-already-integrated-3d--multi-domain-rust-simulators-clustered-renumbered--tauri-web-overlap-matrix"></span><h3>4.8 Already-Integrated 3D &amp; Multi-Domain Rust Simulators (Clustered, Renumbered, &amp; <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> Overlap Matrix)<a class="headerlink" href="#already-integrated-3d-multi-domain-rust-simulators-clustered-renumbered-tauri-web-overlap-matrix" title="Link to this heading">¶</a></h3>
+<p>A repository-wide scan (<code class="docutils literal notranslate"><span class="pre">rg</span> <span class="pre">-i</span> <span class="pre">'simulat|3D'</span> <span class="pre">src/signals/numerical_adapter/src/</span></code>) identified <strong>eight existing Apache-2.0 simulator families</strong>. All eight are <strong>already integrated</strong> and smoke-verified inside <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> (<code class="docutils literal notranslate"><span class="pre">run_integrated_3d_and_multidomain_simulators_audit()</span></code> / <code class="docutils literal notranslate"><span class="pre">py_integrated_3d_and_multidomain_simulators_audit</span></code> plus <code class="docutils literal notranslate"><span class="pre">RustFastCircuit</span></code> in Section 3). To guide DRY consolidation into <strong><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>), <strong><code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code></strong>, and <strong><code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">19</span></code> React 19 + Vite 7 + Three.js simulators), we cluster and renumber them below (<code class="docutils literal notranslate"><span class="pre">A</span></code>–<code class="docutils literal notranslate"><span class="pre">E</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>ID</p></th>
+<th class="head text-left"><p>Cluster</p></th>
+<th class="head text-left"><p>Existing Rust File</p></th>
+<th class="head text-left"><p>Struct / Entry Point(s)</p></th>
+<th class="head text-center"><p>Integration Status</p></th>
+<th class="head text-left"><p>Domain &amp; Overlap Target (<code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> / <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">A1</span></code></strong></p></td>
+<td class="text-left"><p><strong>A. Circuit / Quantum / Soliton</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RustFastCircuit</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_circuit_msb</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_noisy_density_msb</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_quantum_trajectories_mcwf_msb</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 3)</p></td>
+<td class="text-left"><p>Sparse Plücker, <code class="docutils literal notranslate"><span class="pre">Fredkin</span></code>/<code class="docutils literal notranslate"><span class="pre">CSWAP</span></code>, Rydberg blockade, Kerr, causal <code class="docutils literal notranslate"><span class="pre">do(X)</span></code>, <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> QNG → replaces JS toy logic in <code class="docutils literal notranslate"><span class="pre">quantumcircuitsim</span></code>, <code class="docutils literal notranslate"><span class="pre">oamsolitonsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">A2</span></code></strong></p></td>
+<td class="text-left"><p><strong>A. Circuit / Quantum / Soliton</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_lhat_v2_shg_opa_and_qci_ncm_oam_mbr</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p>Carbon <code class="docutils literal notranslate"><span class="pre">PTC</span></code>/<code class="docutils literal notranslate"><span class="pre">DTC</span></code> <code class="docutils literal notranslate"><span class="pre">k</span></code>-gap + <code class="docutils literal notranslate"><span class="pre">A-CNT</span></code> margin + <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> recovery &amp; <code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code> <code class="docutils literal notranslate"><span class="pre">MBR</span></code> → feeds <code class="docutils literal notranslate"><span class="pre">quantumfluidsim</span></code>, <code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">B1</span></code></strong></p></td>
+<td class="text-left"><p><strong>B. 3D Thermo-Magnetic &amp; Plasma</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code> (<code class="docutils literal notranslate"><span class="pre">HyperbolicCattaneoGddfTem</span></code>), <code class="docutils literal notranslate"><span class="pre">simulate_3d_welding_joint</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong>3D Thermo-Magnetic (<code class="docutils literal notranslate"><span class="pre">thermo</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">ThermalGaussianSplat3D</span></code> (<code class="docutils literal notranslate"><span class="pre">T_v</span> <span class="pre">=</span> <span class="pre">448.15</span> <span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">T_decomp</span> <span class="pre">=</span> <span class="pre">473.15</span> <span class="pre">K</span></code>) + Halbach torques → backs <code class="docutils literal notranslate"><span class="pre">thermalloopsim</span></code>, <code class="docutils literal notranslate"><span class="pre">railheatsim</span></code>, <code class="docutils literal notranslate"><span class="pre">halbachlinearmotor</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">B2</span></code></strong></p></td>
+<td class="text-left"><p><strong>B. 3D Thermo-Magnetic &amp; Plasma</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FusionReactorSim3D</span></code> (<code class="docutils literal notranslate"><span class="pre">FrcCylinder</span></code>, <code class="docutils literal notranslate"><span class="pre">TokamakTorus</span></code>, <code class="docutils literal notranslate"><span class="pre">MagneticMirror</span></code>)</p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong>3D Magnetic-Confinement Plasma:</strong> Halbach + colliding plasmoids + neutron/breeding zones → authoritative Rust core for <code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">B3</span></code></strong></p></td>
+<td class="text-left"><p><strong>B. 3D Thermo-Magnetic &amp; Plasma</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WakefieldReactorSim3D</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_wakefield_reactor_audit</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong>3D Wakefield Plasma &amp; <code class="docutils literal notranslate"><span class="pre">9</span></code>-ch Triple-Schubert <code class="docutils literal notranslate"><span class="pre">QFIM</span></code>:</strong> Witness protons, <code class="docutils literal notranslate"><span class="pre">p-B11</span></code> yield proxy, betatron clock → pairs with <code class="docutils literal notranslate"><span class="pre">spacetieaccelerator</span></code>, <code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">C1</span></code></strong></p></td>
+<td class="text-left"><p><strong>C. Wave / Optics / Time-Crystal</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_segal_2026_time_reflection_fdtd</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_ptc_floquet_k_gap</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_ctc_and_dtc_cp1_dynamics</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong>1D Yee Leapfrog <code class="docutils literal notranslate"><span class="pre">(D,</span> <span class="pre">B)</span></code> FDTD:</strong> Optical time-reflection, momentum conservation, Floquet <code class="docutils literal notranslate"><span class="pre">PTC</span></code> <span class="math notranslate nohighlight">\(k\)</span>-gap &amp; <code class="docutils literal notranslate"><span class="pre">DTC</span></code> <span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span> → backs <code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code>, <code class="docutils literal notranslate"><span class="pre">phasesignalsim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">C2</span></code></strong></p></td>
+<td class="text-left"><p><strong>C. Wave / Optics / Time-Crystal</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_grassmannian_maxwell_bloch_sit_and_enz</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_nv_superradiant_mean_field</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate_superabsorption_*</span></code></p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong><span class="math notranslate nohighlight">\(\mathbb{CP}^1\)</span>/<code class="docutils literal notranslate"><span class="pre">ENZ</span></code> Maxwell–Bloch:</strong> <code class="docutils literal notranslate"><span class="pre">2π</span></code> <code class="docutils literal notranslate"><span class="pre">SIT</span></code> <code class="docutils literal notranslate"><span class="pre">sech</span></code> solitons, <code class="docutils literal notranslate"><span class="pre">10×</span></code> <code class="docutils literal notranslate"><span class="pre">ENZ</span></code> Rabi boost, <code class="docutils literal notranslate"><span class="pre">NV⁻</span></code> maser &amp; superabsorption → backs <code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code>, <code class="docutils literal notranslate"><span class="pre">twistorspinortrainer</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">D1</span></code></strong></p></td>
+<td class="text-left"><p><strong>D. Bio-Circuit Oscillator</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bio/repressilator_plabic_vrc.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Gr24RepressilatorSim</span></code> (<code class="docutils literal notranslate"><span class="pre">step_rk4</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_crispri_jeffrey</span></code>)</p></td>
+<td class="text-center"><p><strong>Integrated</strong> (Sec. 4.8)</p></td>
+<td class="text-left"><p><strong>Bio-Circuit on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span>:</strong> 3-gene repressilator RK4 Hill-ODE + <code class="docutils literal notranslate"><span class="pre">CRISPRi</span></code> Lüders–Jeffrey conditioning (<code class="docutils literal notranslate"><span class="pre">Klein</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Stiefel</span></code> <span class="math notranslate nohighlight">\(&lt;10^{-9}\)</span>) → standalone <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> tab</p></td>
+</tr>
+</tbody>
+</table>
+<section id="clustered-feature-overlap-matrix-paper-tauri-web-wasm32-companion-components">
+<span id="clustered-feature-overlap-matrix-paper-tauri-web-wasm32--companion-components"></span><h4>Clustered Feature Overlap Matrix (Paper, <code class="docutils literal notranslate"><span class="pre">tauri-web</span></code>, <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>, &amp; Companion Components)<a class="headerlink" href="#clustered-feature-overlap-matrix-paper-tauri-web-wasm32-companion-components" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Feature Cluster</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">sustainablefactory/</span></code> (Python/SymPy)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">signals/numerical_adapter</span></code> (Rust + PyO3)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> (<code class="docutils literal notranslate"><span class="pre">tauri-web</span></code> + <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (Planned, <code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> (<code class="docutils literal notranslate"><span class="pre">React</span> <span class="pre">19</span> <span class="pre">+</span> <span class="pre">Vite</span> <span class="pre">7</span></code>, <code class="docutils literal notranslate"><span class="pre">19</span></code> Sims)</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code> (Modified BSD)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>A. Circuit MNA / Quantum / Soliton</strong></p></td>
+<td class="text-center"><p>SymPy proofs + test harness</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">lhat.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+<td class="text-center"><p>— (<code class="docutils literal notranslate"><span class="pre">Q_4</span></code> / McWeeny DSP only)</p></td>
+<td class="text-center"><p><strong>Primary host</strong> (IPC + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>)</p></td>
+<td class="text-center"><p>Partial JS (<code class="docutils literal notranslate"><span class="pre">quantumcircuitsim</span></code>, <code class="docutils literal notranslate"><span class="pre">oamsolitonsim</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumfluidsim</span></code>) → <strong>replace via WASM</strong></p></td>
+<td class="text-center"><p><strong>Oracle</strong> (<code class="docutils literal notranslate"><span class="pre">RLC</span></code>, <code class="docutils literal notranslate"><span class="pre">.op</span></code>, <code class="docutils literal notranslate"><span class="pre">.tran</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>B. 3D Thermo-Magnetic / Plasma / Fluid</strong></p></td>
+<td class="text-center"><p>Validation scripts &amp; <code class="docutils literal notranslate"><span class="pre">navier_stokes.py</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">navier_stokes.rs</span></code></p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p><strong>Primary host</strong> (<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> + <code class="docutils literal notranslate"><span class="pre">wasm32</span></code>)</p></td>
+<td class="text-center"><p>Partial JS (<code class="docutils literal notranslate"><span class="pre">subwaysim2</span></code>, <code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code>, <code class="docutils literal notranslate"><span class="pre">thermalloopsim</span></code>, <code class="docutils literal notranslate"><span class="pre">railheatsim</span></code>, <code class="docutils literal notranslate"><span class="pre">ftlelabsim</span></code>, <code class="docutils literal notranslate"><span class="pre">halbachlinearmotor</span></code>) → <strong>compare via <code class="docutils literal notranslate"><span class="pre">model-comparison.js</span></code></strong></p></td>
+<td class="text-center"><p>Thermal-analog RC only</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>C. RF / SDR / Broadcast / Media</strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">atsc.py</span></code> + <code class="docutils literal notranslate"><span class="pre">tests/test_atsc_*</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">atsc/</span></code> (<code class="docutils literal notranslate"><span class="pre">fec</span></code>, <code class="docutils literal notranslate"><span class="pre">bch</span></code>, <code class="docutils literal notranslate"><span class="pre">stitch</span></code>, <code class="docutils literal notranslate"><span class="pre">cmaf_demux</span></code>)</p></td>
+<td class="text-center"><p><strong>Primary host</strong> (<code class="docutils literal notranslate"><span class="pre">axum</span></code>, <code class="docutils literal notranslate"><span class="pre">nusb</span></code>, <code class="docutils literal notranslate"><span class="pre">oxideav</span></code>)</p></td>
+<td class="text-center"><p>Reuse <code class="docutils literal notranslate"><span class="pre">server.rs</span></code> / <code class="docutils literal notranslate"><span class="pre">tauri_cmds.rs</span></code> shell only</p></td>
+<td class="text-center"><p>— (<code class="docutils literal notranslate"><span class="pre">phasesignalsim</span></code> JS only)</p></td>
+<td class="text-center"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>D. Wave / Optics / Time-Crystal / Gravity</strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">superradiance.py</span></code>, <code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.py</span></code>, <code class="docutils literal notranslate"><span class="pre">qci_grassmannian_dft.py</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">polariton_spp.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">cannon_mask_cad.rs</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">grassmann_tuner.wgsl</span></code> (<code class="docutils literal notranslate"><span class="pre">Plücker</span> <span class="pre">Q_4</span></code> shader)</p></td>
+<td class="text-center"><p><strong>Primary host</strong> (<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> compute/render)</p></td>
+<td class="text-center"><p>Partial JS (<code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code>, <code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code>, <code class="docutils literal notranslate"><span class="pre">sqgblackholesim</span></code>, <code class="docutils literal notranslate"><span class="pre">ddfblackholesim</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitudegravitysim</span></code>, <code class="docutils literal notranslate"><span class="pre">twistorspinortrainer</span></code>) → <strong>compare via WASM</strong></p></td>
+<td class="text-center"><p>—</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>E. Bio-Circuit (<code class="docutils literal notranslate"><span class="pre">Gr_C(2,4)</span></code> VRC)</strong></p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">bio/repressilator_plabic_vrc.rs</span></code></p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p>Planned simulator tab</p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>F. UI / JSON Schema / Desktop Transport</strong></p></td>
+<td class="text-center"><p>CLI / <code class="docutils literal notranslate"><span class="pre">pytest</span></code> / Jupyter Book</p></td>
+<td class="text-center"><p>PyO3 (<code class="docutils literal notranslate"><span class="pre">maturin</span></code>) + C-ABI/<code class="docutils literal notranslate"><span class="pre">wasm32</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">axum</span></code> HTTP/WS + optional <code class="docutils literal notranslate"><span class="pre">tauri</span> <span class="pre">=</span> <span class="pre">&quot;2&quot;</span></code></p></td>
+<td class="text-center"><p>Copy <code class="docutils literal notranslate"><span class="pre">signals-tvtuner</span></code> shell + <code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span></code></p></td>
+<td class="text-center"><p><strong>Already has</strong> <code class="docutils literal notranslate"><span class="pre">51</span></code>-key <code class="docutils literal notranslate"><span class="pre">subwaysim2</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">19</span></code>-sim JSON Schemas + <code class="docutils literal notranslate"><span class="pre">model-comparison.js</span></code></p></td>
+<td class="text-center"><p>Batch CLI (<code class="docutils literal notranslate"><span class="pre">-b</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>See companion plan <a class="reference internal" href="signals-simultr-plan.html"><span class="std std-doc">signals-simultr-plan.md</span></a> and synthesis paper <a class="reference internal" href="grassmannian-signals-simultr-unified-platform-paper.html"><span class="std std-doc">grassmannian-signals-simultr-unified-platform-paper.md</span></a> for the exact DRY integration architecture across all six components.</em></p>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="phased-implementation-roadmap-epistemic-boundaries">
+<span id="5-phased-implementation-roadmap--epistemic-boundaries"></span><h2>5. Phased Implementation Roadmap &amp; Epistemic Boundaries<a class="headerlink" href="#phased-implementation-roadmap-epistemic-boundaries" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Phase 1 (Complete):</strong> Idempotent <code class="docutils literal notranslate"><span class="pre">scripts/install_ngspice.sh</span></code> (<code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code> with KLU), Lean 4 master contract (<code class="docutils literal notranslate"><span class="pre">Signals.GrassmannianCircuitSim</span></code>), Apache-2.0 Rust MNA + multi-physics stamp audit (<code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim.rs</span></code>), SymPy proofs, and live <code class="docutils literal notranslate"><span class="pre">ngspice</span> <span class="pre">-b</span></code> co-simulation parity tests.</p></li>
+<li><p><strong>Phase 2 (Next):</strong> Sparse <code class="docutils literal notranslate"><span class="pre">faer</span></code> / <code class="docutils literal notranslate"><span class="pre">CSC</span></code> LU solver for <span class="math notranslate nohighlight">\(&gt;10{,}000\)</span>-node netlists, SPICE netlist parser subset (<code class="docutils literal notranslate"><span class="pre">.op</span></code>, <code class="docutils literal notranslate"><span class="pre">.dc</span></code>, <code class="docutils literal notranslate"><span class="pre">.ac</span></code>, <code class="docutils literal notranslate"><span class="pre">.tran</span></code>, <code class="docutils literal notranslate"><span class="pre">R/C/L/V/I/X</span></code>), and adaptive Gear/BDF2 stepping for stiff <code class="docutils literal notranslate"><span class="pre">RTD-NDR</span></code> limit-cycle oscillators.</p></li>
+<li><p><strong>Phase 3:</strong> <code class="docutils literal notranslate"><span class="pre">gdsfactory/sax</span></code> (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>) S-parameter export/import for <code class="docutils literal notranslate"><span class="pre">48</span> <span class="pre">OAM</span> <span class="pre">×</span> <span class="pre">600</span> <span class="pre">WDM</span></code> linear routing meshes and GPU/WebGPU batched <code class="docutils literal notranslate"><span class="pre">3m</span></code>-Schubert-<code class="docutils literal notranslate"><span class="pre">QFIM</span></code> sweeps.</p></li>
+<li><p><strong>Epistemic Boundary:</strong> Matching <code class="docutils literal notranslate"><span class="pre">ngspice</span></code> on lumped <code class="docutils literal notranslate"><span class="pre">RLC</span></code>/divider circuits verifies numerical correctness of the MNA solver; physical validation of <code class="docutils literal notranslate"><span class="pre">480</span></code>-layer <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> crosstalk, Semi-Dirac <code class="docutils literal notranslate"><span class="pre">D_it</span></code> suppression, <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> barrier accuracy, and cryogenic <code class="docutils literal notranslate"><span class="pre">QND</span></code> backaction remains quarantined in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="reproducible-validation-commands">
+<span id="6-reproducible-validation-commands"></span><h2>6. Reproducible Validation Commands<a class="headerlink" href="#reproducible-validation-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Install ngspice (idempotent; Modified BSD core)</span>
+bash<span class="w"> </span>scripts/install_ngspice.sh
+
+<span class="c1"># 2. Lean 4 master circuit-simulator verification</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.GrassmannianCircuitSim<span class="w"> </span>Signals
+
+<span class="c1"># 3. Rust unit tests (7 tests) + PyO3 extension rebuild</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>grassmannian_circuit_sim::tests
+<span class="nb">cd</span><span class="w"> </span>src/signals/numerical_adapter<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span>maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="w"> </span>--features<span class="w"> </span>extension-module
+
+<span class="c1"># 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (17 tests)</span>
+/home/appuser/.venv/bin/pytest<span class="w"> </span>-v<span class="w"> </span>tests/test_grassmannian_circuit_sim_sympy_pyo3.py
+
+<span class="c1"># 5. Markdown math/table hygiene</span>
+python3<span class="w"> </span>tools/fix_markdown_table_math_pipes.py<span class="w"> </span>--file<span class="w"> </span>docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md<span class="w"> </span>--report<span class="w"> </span>.tmp/hybrid-sim-pipes.json
+python3<span class="w"> </span>tools/fix_markdown_display_math_spacing.py<span class="w"> </span>--file<span class="w"> </span>docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md<span class="w"> </span>--report<span class="w"> </span>.tmp/hybrid-sim-spacing.json
+git<span class="w"> </span>diff<span class="w"> </span>--check
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="glossary-of-acronyms">
+<span id="7-glossary-of-acronyms"></span><h2>7. Glossary of Acronyms<a class="headerlink" href="#glossary-of-acronyms" title="Link to this heading">¶</a></h2>
+<dl class="simple glossary">
+<dt id="term-BDF2">BDF2<a class="headerlink" href="#term-BDF2" title="Link to this term">¶</a></dt><dd><p>Second-order Backward Differentiation Formula stiff ODE integrator.</p>
+</dd>
+<dt id="term-CKW">CKW<a class="headerlink" href="#term-CKW" title="Link to this term">¶</a></dt><dd><p>Coffman–Kundu–Wootters multipartite entanglement monogamy inequality.</p>
+</dd>
+<dt id="term-CBF">CBF<a class="headerlink" href="#term-CBF" title="Link to this term">¶</a></dt><dd><p>Control Barrier Function thermal safety clamp (<span class="math notranslate nohighlight">\(T &lt; T_g = 85^\circ\text{C}\)</span>).</p>
+</dd>
+<dt id="term-CWDM4">CWDM4<a class="headerlink" href="#term-CWDM4" title="Link to this term">¶</a></dt><dd><p>Coarse Wavelength-Division Multiplexing 4-lane O-band (<code class="docutils literal notranslate"><span class="pre">1271/1291/1311/1331</span> <span class="pre">nm</span></code>) datacenter standard.</p>
+</dd>
+<dt id="term-DCI">DCI<a class="headerlink" href="#term-DCI" title="Link to this term">¶</a></dt><dd><p>Data Center Interconnect long-reach coherent optical link (<code class="docutils literal notranslate"><span class="pre">1550</span> <span class="pre">nm</span></code> / <code class="docutils literal notranslate"><span class="pre">1590</span> <span class="pre">nm</span></code>).</p>
+</dd>
+<dt id="term-ENZ">ENZ<a class="headerlink" href="#term-ENZ" title="Link to this term">¶</a></dt><dd><p>Epsilon-Near-Zero optical dispersion regime (<span class="math notranslate nohighlight">\(\operatorname{Re}\varepsilon \approx 0\)</span>).</p>
+</dd>
+<dt id="term-GTE">GTE<a class="headerlink" href="#term-GTE" title="Link to this term">¶</a></dt><dd><p>Gires–Tournois Etalon phase-multiplying resonant cavity mirror.</p>
+</dd>
+<dt id="term-HPC">HPC<a class="headerlink" href="#term-HPC" title="Link to this term">¶</a></dt><dd><p>High-Performance Computing optical bus interconnect (<code class="docutils literal notranslate"><span class="pre">1030</span> <span class="pre">nm</span></code>, <code class="docutils literal notranslate"><span class="pre">1310</span> <span class="pre">nm</span></code>).</p>
+</dd>
+<dt id="term-KLU">KLU<a class="headerlink" href="#term-KLU" title="Link to this term">¶</a></dt><dd><p>Sparse direct LU linear solver tailored to circuit MNA matrices.</p>
+</dd>
+<dt id="term-LCS">LCS<a class="headerlink" href="#term-LCS" title="Link to this term">¶</a></dt><dd><p>Laser Compression Shock (<code class="docutils literal notranslate"><span class="pre">532</span> <span class="pre">nm</span></code>) uniaxial strain-locking process.</p>
+</dd>
+<dt id="term-LHAT">LHAT<a class="headerlink" href="#term-LHAT" title="Link to this term">¶</a></dt><dd><p>Lignin-Vitrimer Holographic Archival Tape (<code class="docutils literal notranslate"><span class="pre">LHAT-v1</span></code>…<code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>).</p>
+</dd>
+<dt id="term-LIF">LIF<a class="headerlink" href="#term-LIF" title="Link to this term">¶</a></dt><dd><p>Leaky Integrate-and-Fire spiking neuron model.</p>
+</dd>
+<dt id="term-MNA">MNA<a class="headerlink" href="#term-MNA" title="Link to this term">¶</a></dt><dd><p>Modified Nodal Analysis circuit formulation combining node voltages and voltage-source branch currents.</p>
+</dd>
+<dt id="term-MZM">MZM<a class="headerlink" href="#term-MZM" title="Link to this term">¶</a></dt><dd><p>Majorana Zero Mode topological qubit carrier (<span class="math notranslate nohighlight">\(d=2\)</span>).</p>
+</dd>
+<dt id="term-NDM">NDM<a class="headerlink" href="#term-NDM" title="Link to this term">¶</a></dt><dd><p>Non-Destructive Measurement (<code class="docutils literal notranslate"><span class="pre">Signals.NonDestructive</span></code>, zero absorbed probe/signal energy).</p>
+</dd>
+<dt id="term-OAM">OAM<a class="headerlink" href="#term-OAM" title="Link to this term">¶</a></dt><dd><p>Orbital Angular Momentum spatial multiplexing mode / carbon qudit basis (<span class="math notranslate nohighlight">\(d=100\)</span>).</p>
+</dd>
+<dt id="term-PDN">PDN<a class="headerlink" href="#term-PDN" title="Link to this term">¶</a></dt><dd><p>Power Distribution Network impedance analysis.</p>
+</dd>
+<dt id="term-QCI-GXC">QCI-GXC<a class="headerlink" href="#term-QCI-GXC" title="Link to this term">¶</a></dt><dd><p>Quantum Causal Inference Grassmannian Exchange-Correlation Kohn–Sham DFT.</p>
+</dd>
+<dt id="term-QFIM">QFIM<a class="headerlink" href="#term-QFIM" title="Link to this term">¶</a></dt><dd><p>Quantum Fisher Information Metric (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>).</p>
+</dd>
+<dt id="term-QFT-RK">QFT-RK<a class="headerlink" href="#term-QFT-RK" title="Link to this term">¶</a></dt><dd><p>Photo-assisted transesterification selective erase beam (<code class="docutils literal notranslate"><span class="pre">635</span> <span class="pre">nm</span></code>).</p>
+</dd>
+<dt id="term-QGT">QGT<a class="headerlink" href="#term-QGT" title="Link to this term">¶</a></dt><dd><p>Quantum Geometric Tensor (reset at periodic <code class="docutils literal notranslate"><span class="pre">CNC</span></code> checkpoints).</p>
+</dd>
+<dt id="term-QND">QND<a class="headerlink" href="#term-QND" title="Link to this term">¶</a></dt><dd><p>Quantum Non-Demolition dispersive readout.</p>
+</dd>
+<dt id="term-QTT">QTT<a class="headerlink" href="#term-QTT" title="Link to this term">¶</a></dt><dd><p>Quantum Trajectory Theory (<code class="docutils literal notranslate"><span class="pre">MCWF</span></code> / Lindblad unravelings).</p>
+</dd>
+<dt id="term-RIE">RIE<a class="headerlink" href="#term-RIE" title="Link to this term">¶</a></dt><dd><p>Reactive-Ion Etching (avoided via etch-free Semi-Dirac confinement).</p>
+</dd>
+<dt id="term-SHG-OPA">SHG-OPA<a class="headerlink" href="#term-SHG-OPA" title="Link to this term">¶</a></dt><dd><p>Second-Harmonic Resonant Optical Parametric Amplification.</p>
+</dd>
+<dt id="term-SPP">SPP<a class="headerlink" href="#term-SPP" title="Link to this term">¶</a></dt><dd><p>Context-dependent: <strong>Surface Plasmon Polariton</strong> (bound electromagnetic surface wave on a conductor/dielectric interface) in Section 4.2/4.3, or <strong>Spiral Phase Plate</strong> (<span class="math notranslate nohighlight">\(h_{\mathrm{SPP}} = \ell\lambda / (n - 1)\)</span>) in Semi-Dirac App 4 / Section 4.1.</p>
+</dd>
+<dt id="term-SR">SR<a class="headerlink" href="#term-SR" title="Link to this term">¶</a></dt><dd><p>Short-Reach multimode datacenter optical standard (<code class="docutils literal notranslate"><span class="pre">850</span> <span class="pre">nm</span></code> VCSEL).</p>
+</dd>
+<dt id="term-STED">STED<a class="headerlink" href="#term-STED" title="Link to this term">¶</a></dt><dd><p>Stimulated Emission Depletion sub-diffraction lithography (<code class="docutils literal notranslate"><span class="pre">405/532</span> <span class="pre">nm</span></code>, <code class="docutils literal notranslate"><span class="pre">18.08</span> <span class="pre">nm</span></code>).</p>
+</dd>
+<dt id="term-VACNT">VACNT<a class="headerlink" href="#term-VACNT" title="Link to this term">¶</a></dt><dd><p>Vertically Aligned Carbon Nanotube thermal-quench cladding (<code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ps</span></code> canonical reset).</p>
+</dd>
+<dt id="term-VRC">VRC<a class="headerlink" href="#term-VRC" title="Link to this term">¶</a></dt><dd><p>Complex Plabic Vector-Relation Configuration (<span class="math notranslate nohighlight">\((V, K)\)</span> with <span class="math notranslate nohighlight">\(V K^\top = 0\)</span>).</p>
+</dd>
+</dl>
+<section id="scholarly-references-metadata">
+<span id="scholarly-references--metadata"></span><h3>Scholarly References &amp; Metadata<a class="headerlink" href="#scholarly-references-metadata" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Coffman, V., Kundu, J., &amp; Wootters, W. K. (2000).</strong> <em>Distributed entanglement</em>. <em>Phys. Rev. A</em> 61, 052306.</p></li>
+<li><p><strong>del Rio, L., Åberg, J., Renner, R., Dahlsten, O., &amp; Vedral, V. (2011).</strong> <em>The thermodynamic meaning of negative entropy</em>. <em>Nature</em> 474, 61–63.</p></li>
+<li><p><strong>Shao, Y., et al. (2024).</strong> <em>Semi-Dirac fermions in a topological metal</em>. <em>Phys. Rev. X</em> 14, 041057.</p></li>
+<li><p><strong>ngspice Team (2026).</strong> <em>ngspice — Open Source Spice Simulator</em> (<code class="docutils literal notranslate"><span class="pre">Modified</span> <span class="pre">BSD</span></code> core). <code class="docutils literal notranslate"><span class="pre">https://ngspice.sourceforge.io</span></code>.</p></li>
+</ol>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Build/Buy Specification &amp; Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Wes Turner"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" >previous</a></li>
+        <li><a href="signals-simultr-plan.html" title="Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator &amp; particlewavefluid Integration" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

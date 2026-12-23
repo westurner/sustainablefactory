@@ -42,7 +42,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
-    <link rel="next" title="References" href="references.html" />
+    <link rel="next" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" />
     <link rel="prev" title="Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a &amp; 17b" href="grassmannian-turner-models-17a-17b-formal-blueprint-paper.html" />
   
     
@@ -505,6 +505,11 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#scaling-impact-across-model-sizes-0-8b-to-1t-parameters">Scaling Impact Across Model Sizes (<code class="docutils literal notranslate"><span class="pre">0.8B</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">1T</span></code> Parameters)</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#static-ngl-layer-split-llama-cpp-style-24b32b-model-compatibility-on-8-gib-rtx-4060-host-ram">9.4 Static <code class="docutils literal notranslate"><span class="pre">-ngl</span></code> Layer-Split (<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>-Style) &amp; <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Model Compatibility on <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">GiB</span></code> <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> + Host RAM</a><ul>
+<li><a class="reference internal" href="#live-measured-24b32b-benchmarks-tools-bench-large-models-24b-32b-py-16-thread-cpu">Live Measured <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">tools/bench_large_models_24b_32b.py</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>-Thread CPU)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#neuromorphic-2-5-w-energy-compounding-lhat-v3-roadmap-plucker-qfim-acceleration">9.5 Neuromorphic <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">W</span></code> Energy Compounding, <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> Roadmap, &amp; Plücker / <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Acceleration</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#reproducible-validation-commands">10. Reproducible Validation Commands</a><ul>
@@ -521,6 +526,7 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#schema-org-json-ld-metadata">schema.org JSON-LD Metadata</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#glossary-of-acronyms">12. Glossary of Acronyms</a></li>
 </ul>
 </li>
 </ul>
@@ -530,7 +536,7 @@ window.runMermaid = runMermaid;</script>
 
             
               <li><a href="grassmannian-turner-models-17a-17b-formal-blueprint-paper.html" title="Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a &amp; 17b" accesskey="P">previous </a></li>
-              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" accesskey="N">next </a></li>
               <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
             
             <li class="visible-xs"><a href="_sources/grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md.txt" rel="nofollow">Show Source</a></li>
@@ -597,6 +603,11 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#scaling-impact-across-model-sizes-0-8b-to-1t-parameters">Scaling Impact Across Model Sizes (<code class="docutils literal notranslate"><span class="pre">0.8B</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">1T</span></code> Parameters)</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#static-ngl-layer-split-llama-cpp-style-24b32b-model-compatibility-on-8-gib-rtx-4060-host-ram">9.4 Static <code class="docutils literal notranslate"><span class="pre">-ngl</span></code> Layer-Split (<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>-Style) &amp; <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Model Compatibility on <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">GiB</span></code> <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> + Host RAM</a><ul>
+<li><a class="reference internal" href="#live-measured-24b32b-benchmarks-tools-bench-large-models-24b-32b-py-16-thread-cpu">Live Measured <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">tools/bench_large_models_24b_32b.py</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>-Thread CPU)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#neuromorphic-2-5-w-energy-compounding-lhat-v3-roadmap-plucker-qfim-acceleration">9.5 Neuromorphic <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">W</span></code> Energy Compounding, <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> Roadmap, &amp; Plücker / <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Acceleration</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#reproducible-validation-commands">10. Reproducible Validation Commands</a><ul>
@@ -613,6 +624,7 @@ window.runMermaid = runMermaid;</script>
 <li><a class="reference internal" href="#schema-org-json-ld-metadata">schema.org JSON-LD Metadata</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#glossary-of-acronyms">12. Glossary of Acronyms</a></li>
 </ul>
 </li>
 </ul>
@@ -625,8 +637,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="references.html"
-                          title="next chapter">References</a></p>
+    <p class="topless"><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"
+                          title="next chapter"><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code>: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -1191,7 +1203,7 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 </section>
 <section id="cubecl-vulkan-cuda-cpu-webgpu-wgpu-wgsl-gpu-benchmarks-rtx-4060">
 <span id="92-cubecl-vulkan--cuda--cpu--webgpu-wgpu-wgsl-gpu-benchmarks-rtx-4060"></span><h3>9.2 <code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> (<code class="docutils literal notranslate"><span class="pre">Vulkan</span></code> / <code class="docutils literal notranslate"><span class="pre">CUDA</span></code> / <code class="docutils literal notranslate"><span class="pre">CPU</span></code>) &amp; WebGPU (<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> <code class="docutils literal notranslate"><span class="pre">WGSL</span></code>) GPU Benchmarks (<code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code>)<a class="headerlink" href="#cubecl-vulkan-cuda-cpu-webgpu-wgpu-wgsl-gpu-benchmarks-rtx-4060" title="Link to this heading">¶</a></h3>
-<p>We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in <a class="reference download internal" download="" href="_downloads/2a4e4b19695098e7d576282435d57440/main.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/mlgru_cubecl_bench/</span></code></span></a> using both <strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> <code class="docutils literal notranslate"><span class="pre">0.11.4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">#[cube(launch_unchecked)]</span></code> <code class="docutils literal notranslate"><span class="pre">mlgru_packed_ternary_matvec_coalesced_kernel</span></code>) and a native <strong>WebGPU/<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> <code class="docutils literal notranslate"><span class="pre">24</span></code> <code class="docutils literal notranslate"><span class="pre">WGSL</span></code> compute shader</strong> (<code class="docutils literal notranslate"><span class="pre">MLGRU_WGSL</span></code>). Optimizing the GPU kernels with <strong>coalesced <code class="docutils literal notranslate"><span class="pre">[w_idx</span> <span class="pre">*</span> <span class="pre">rows</span> <span class="pre">+</span> <span class="pre">r]</span></code> weight layout</strong>, <strong><code class="docutils literal notranslate"><span class="pre">K_SPLIT</span> <span class="pre">=</span> <span class="pre">8</span></code> <code class="docutils literal notranslate"><span class="pre">SharedMemory</span></code> parallel reduction</strong> (<span class="math notranslate nohighlight">\(32\times 8 = 256\)</span> threads/workgroup), and <strong>batched <code class="docutils literal notranslate"><span class="pre">ComputePass</span></code> submissions</strong> boosts <code class="docutils literal notranslate"><span class="pre">NVIDIA</span> <span class="pre">GeForce</span> <span class="pre">RTX</span> <span class="pre">4060</span> <span class="pre">Laptop</span> <span class="pre">GPU</span></code> throughput by <strong><span class="math notranslate nohighlight">\(2.13\times\text{--}4.44\times\)</span></strong> across the <strong>full 150-layer <code class="docutils literal notranslate"><span class="pre">Qwen3.5-0.8B</span></code> architecture</strong> (<span class="math notranslate nohighlight">\(48\times 3584\times 1024\)</span>, <span class="math notranslate nohighlight">\(24\times 1024\times 3584\)</span>, <span class="math notranslate nohighlight">\(24\times 1024\times 2048\)</span>, <span class="math notranslate nohighlight">\(18\times 2048\times 1024\)</span>, <span class="math notranslate nohighlight">\(18\times 6144\times 1024\)</span>, <span class="math notranslate nohighlight">\(12\times 512\times 1024\)</span>, <span class="math notranslate nohighlight">\(6\times 4096\times 1024\)</span>):</p>
+<p>We implement the 2-bit packed zero-FP-MAC ternary MatVec kernel in <a class="reference download internal" download="" href="_downloads/2a4e4b19695098e7d576282435d57440/main.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/mlgru_cubecl_bench/</span></code></span></a> using both <strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> <code class="docutils literal notranslate"><span class="pre">0.11.4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">#[cube(launch_unchecked)]</span></code> <code class="docutils literal notranslate"><span class="pre">mlgru_packed_ternary_matvec_coalesced_kernel</span></code>) and a native <strong>WebGPU/<code class="docutils literal notranslate"><span class="pre">wgpu</span></code> <code class="docutils literal notranslate"><span class="pre">24</span></code> <code class="docutils literal notranslate"><span class="pre">WGSL</span></code> compute shader</strong> (<code class="docutils literal notranslate"><span class="pre">MLGRU_WGSL</span></code>). Optimizing the GPU kernels with <strong>coalesced <code class="docutils literal notranslate"><span class="pre">[w_idx</span> <span class="pre">*</span> <span class="pre">rows</span> <span class="pre">+</span> <span class="pre">r]</span></code> weight layout</strong>, <strong><code class="docutils literal notranslate"><span class="pre">K_SPLIT</span> <span class="pre">=</span> <span class="pre">8</span></code> <code class="docutils literal notranslate"><span class="pre">SharedMemory</span></code> parallel reduction</strong> (<span class="math notranslate nohighlight">\(32\times 8 = 256\)</span> threads/workgroup), and <strong>batched <code class="docutils literal notranslate"><span class="pre">ComputePass</span></code> submissions</strong> boosts <code class="docutils literal notranslate"><span class="pre">NVIDIA</span> <span class="pre">GeForce</span> <span class="pre">RTX</span> <span class="pre">4060</span> <span class="pre">Laptop</span> <span class="pre">GPU</span></code> throughput by <strong><span class="math notranslate nohighlight">\(2.13\times\text{--}4.44\times\)</span></strong> across the <strong>full 150-layer <code class="docutils literal notranslate"><span class="pre">Qwen3.5-0.8B</span></code> architecture</strong>:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Backend / Runtime</p></th>
@@ -1204,7 +1216,7 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>CPU (<code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> 4-row, <code class="docutils literal notranslate"><span class="pre">1</span></code> thread)</strong></p></td>
+<tr class="row-even"><td><p><strong>CPU (<code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> 4-row, <code class="docutils literal notranslate"><span class="pre">1</span></code> thread, 150L proj.)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Intel</span> <span class="pre">Core</span> <span class="pre">i9-13900H</span></code></p></td>
 <td><p>2-bit <code class="docutils literal notranslate"><span class="pre">vpsllvd</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> FP-MACs)</p></td>
 <td class="text-right"><p>—</p></td>
@@ -1212,23 +1224,47 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 <td class="text-right"><p><span class="math notranslate nohighlight">\(8.79 \times 10^{-7}\)</span></p></td>
 <td><p><strong>Measured Live</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>CPU (<code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> 4-row + <code class="docutils literal notranslate"><span class="pre">rayon</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code> threads)</strong></p></td>
+<tr class="row-odd"><td><p><strong>CPU (<code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> 4-row + <code class="docutils literal notranslate"><span class="pre">rayon</span></code>, <code class="docutils literal notranslate"><span class="pre">16t</span></code>, 150L proj.)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Intel</span> <span class="pre">Core</span> <span class="pre">i9-13900H</span></code></p></td>
 <td><p>2-bit <code class="docutils literal notranslate"><span class="pre">vpsllvd</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> FP-MACs)</p></td>
 <td class="text-right"><p>—</p></td>
-<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(63.05\text{ tok/s}\)</span></strong> (<strong><span class="math notranslate nohighlight">\(1.96\times\)</span></strong> <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(63.05\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">15.86</span> <span class="pre">ms/tok</span></code>)</p></td>
 <td class="text-right"><p><span class="math notranslate nohighlight">\(8.79 \times 10^{-7}\)</span></p></td>
 <td><p><strong>Measured Live</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> GPU Vulkan (<code class="docutils literal notranslate"><span class="pre">WgpuRuntime</span></code>, Coalesced <code class="docutils literal notranslate"><span class="pre">K=8</span></code>)</strong></p></td>
+<tr class="row-even"><td><p><strong>CPU (<code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> 4-row + <code class="docutils literal notranslate"><span class="pre">rayon</span></code>, <code class="docutils literal notranslate"><span class="pre">16t</span></code>, Full Decode)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Intel</span> <span class="pre">Core</span> <span class="pre">i9-13900H</span></code></p></td>
+<td><p>Full 24B (<code class="docutils literal notranslate"><span class="pre">DeltaNet</span></code>+<code class="docutils literal notranslate"><span class="pre">GQA</span></code>+<code class="docutils literal notranslate"><span class="pre">RMSNorm</span></code>+<code class="docutils literal notranslate"><span class="pre">248k</span></code> <code class="docutils literal notranslate"><span class="pre">LM</span></code>)</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(30.07\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">33.26</span> <span class="pre">ms/tok</span></code>, <strong><span class="math notranslate nohighlight">\(0.93\times\)</span></strong> <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> CPU)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">tok_0=201036</span></code></p></td>
+<td><p><strong>Measured Live</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> GPU Vulkan (<code class="docutils literal notranslate"><span class="pre">llama-bench</span></code>, <code class="docutils literal notranslate"><span class="pre">-ngl</span> <span class="pre">99</span></code>, Full Decode)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> (<code class="docutils literal notranslate"><span class="pre">KHR_coopmat_m1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Q4_0</span></code> (<code class="docutils literal notranslate"><span class="pre">526.50</span> <span class="pre">MiB</span></code>, full decode)</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(164.17 \pm 6.40\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">tg64</span></code>), <code class="docutils literal notranslate"><span class="pre">6262.59</span></code> (<code class="docutils literal notranslate"><span class="pre">pp128</span></code>)</p></td>
+<td class="text-right"><p>—</p></td>
+<td><p><strong>Measured Live</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>WebGPU / <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> (<code class="docutils literal notranslate"><span class="pre">WGSL</span></code>, Full-Model <code class="docutils literal notranslate"><span class="pre">tg64</span></code> Decode)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> (Vulkan HAL)</p></td>
+<td><p>Full 24B (<code class="docutils literal notranslate"><span class="pre">DeltaNet</span></code>+<code class="docutils literal notranslate"><span class="pre">GQA</span></code>+<code class="docutils literal notranslate"><span class="pre">RMSNorm</span></code>+<code class="docutils literal notranslate"><span class="pre">248k</span></code> <code class="docutils literal notranslate"><span class="pre">LM</span></code>)</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(173.05\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">5.78</span> <span class="pre">ms/tok</span></code>, <strong><span class="math notranslate nohighlight">\(1.05\times\)</span></strong> <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> GPU)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">CPU==GPU</span></code> (<code class="docutils literal notranslate"><span class="pre">tok_0</span></code>)</p></td>
+<td><p><strong>Measured Live</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> GPU Vulkan (<code class="docutils literal notranslate"><span class="pre">WgpuRuntime</span></code>, Coalesced <code class="docutils literal notranslate"><span class="pre">K=8</span></code>, 150L proj.)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> (SPIR-V)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">#[cube]</span></code> 2-bit (<code class="docutils literal notranslate"><span class="pre">0</span></code> FP-MACs)</p></td>
 <td class="text-right"><p><strong><span class="math notranslate nohighlight">\(14.05\text{ }\mu\text{s}\)</span></strong></p></td>
-<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(344.84\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">2.90</span> <span class="pre">ms/tok</span></code>, <strong><span class="math notranslate nohighlight">\(10.71\times\)</span></strong> <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> CPU)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(344.84\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">2.90</span> <span class="pre">ms/tok</span></code>, <code class="docutils literal notranslate"><span class="pre">150L</span></code> proj.)</p></td>
 <td class="text-right"><p><span class="math notranslate nohighlight">\(2.29 \times 10^{-5}\)</span></p></td>
 <td><p><strong>Measured Live</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> GPU Vulkan Sparse-<code class="docutils literal notranslate"><span class="pre">ctz</span></code> (<code class="docutils literal notranslate"><span class="pre">u32::trailing_zeros</span></code>)</strong></p></td>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> GPU Vulkan Sparse-<code class="docutils literal notranslate"><span class="pre">ctz</span></code> (<code class="docutils literal notranslate"><span class="pre">u32::trailing_zeros</span></code>)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> (SPIR-V)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">#[cube]</span></code> <code class="docutils literal notranslate"><span class="pre">ctz</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> extra mem)</p></td>
 <td class="text-right"><p><strong><span class="math notranslate nohighlight">\(18.55\text{ }\mu\text{s}\)</span></strong></p></td>
@@ -1236,15 +1272,15 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 <td class="text-right"><p><span class="math notranslate nohighlight">\(4.77 \times 10^{-7}\)</span></p></td>
 <td><p><strong>Measured Live</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>WebGPU / <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> (<code class="docutils literal notranslate"><span class="pre">WGSL</span></code>, Coalesced <code class="docutils literal notranslate"><span class="pre">K=8</span></code> + Batched)</strong></p></td>
+<tr class="row-odd"><td><p><strong>WebGPU / <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> (<code class="docutils literal notranslate"><span class="pre">WGSL</span></code>, Coalesced <code class="docutils literal notranslate"><span class="pre">K=8</span></code> + Batched, 150L proj.)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> (Vulkan HAL)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MLGRU_WGSL</span></code> 2-bit (<code class="docutils literal notranslate"><span class="pre">0</span></code> FP-MACs)</p></td>
 <td class="text-right"><p><strong><span class="math notranslate nohighlight">\(13.04\text{--}15.78\text{ }\mu\text{s}\)</span></strong></p></td>
-<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(374.44\text{--}418.62\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">2.39–2.67</span> <span class="pre">ms/tok</span></code>, <strong><span class="math notranslate nohighlight">\(13.00\times\)</span></strong> <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>)</p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(374.44\text{--}418.62\text{ tok/s}\)</span></strong> (<code class="docutils literal notranslate"><span class="pre">2.39–2.67</span> <span class="pre">ms/tok</span></code>, <code class="docutils literal notranslate"><span class="pre">150L</span></code> proj.)</p></td>
 <td class="text-right"><p><span class="math notranslate nohighlight">\(2.29 \times 10^{-5}\)</span></p></td>
 <td><p><strong>Measured Live</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> CPU (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cpu</span></code>) / CUDA (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cuda</span></code>)</strong></p></td>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> CPU (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cpu</span></code>) / CUDA (<code class="docutils literal notranslate"><span class="pre">--features</span> <span class="pre">cuda</span></code>)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">i9-13900H</span></code> / <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">CpuRuntime</span></code> / <code class="docutils literal notranslate"><span class="pre">CudaRuntime</span></code></p></td>
 <td class="text-right"><p>—</p></td>
@@ -1254,6 +1290,7 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 </tr>
 </tbody>
 </table>
+<p><em>(Apples-to-apples scope: <a class="reference download internal" download="" href="_downloads/f092a0515f32ee205937b48986d1c663/full_decode.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">full_decode.rs</span></code></span></a> executes the complete 24-block <code class="docutils literal notranslate"><span class="pre">Qwen3.5-0.8B</span></code> autoregressive loop — <code class="docutils literal notranslate"><span class="pre">18</span></code> <code class="docutils literal notranslate"><span class="pre">Gated</span> <span class="pre">DeltaNet</span></code> <code class="docutils literal notranslate"><span class="pre">16x128x128</span></code> state steps, <code class="docutils literal notranslate"><span class="pre">6</span></code> <code class="docutils literal notranslate"><span class="pre">Gated</span> <span class="pre">Attention</span></code> <code class="docutils literal notranslate"><span class="pre">KV</span></code>-cache GQA blocks with <code class="docutils literal notranslate"><span class="pre">RoPE</span></code>, <code class="docutils literal notranslate"><span class="pre">49</span></code> <code class="docutils literal notranslate"><span class="pre">RMSNorm</span></code>s, <code class="docutils literal notranslate"><span class="pre">SwiGLU</span></code>, <code class="docutils literal notranslate"><span class="pre">248,320</span></code>-vocab <code class="docutils literal notranslate"><span class="pre">LM</span> <span class="pre">head</span></code>, and greedy <code class="docutils literal notranslate"><span class="pre">argmax</span></code> sampling — matching CPU and GPU bit-for-bit on <code class="docutils literal notranslate"><span class="pre">tok_0</span> <span class="pre">=</span> <span class="pre">201036</span></code> and reaching <strong><code class="docutils literal notranslate"><span class="pre">173.05</span> <span class="pre">tok/s</span></code></strong> on <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> vs. <strong><code class="docutils literal notranslate"><span class="pre">164.17</span> <span class="pre">±</span> <span class="pre">6.40</span> <span class="pre">tok/s</span></code></strong> for <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> GPU Vulkan, while using <code class="docutils literal notranslate"><span class="pre">0</span></code> FP-MACs in all linear and <code class="docutils literal notranslate"><span class="pre">LM</span> <span class="pre">head</span></code> projections.)</em></p>
 </section>
 <section id="analysis-of-the-2-bit-packed-bitplane-approach-advantages-disadvantages-scaling-impact">
 <span id="93-analysis-of-the-2-bit-packed-bitplane-approach-advantages-disadvantages--scaling-impact"></span><h3>9.3 Analysis of the 2-Bit Packed Bitplane Approach: Advantages, Disadvantages, &amp; Scaling Impact<a class="headerlink" href="#analysis-of-the-2-bit-packed-bitplane-approach-advantages-disadvantages-scaling-impact" title="Link to this heading">¶</a></h3>
@@ -1336,6 +1373,141 @@ P_{\mathrm{new}} = (1 - \lambda_t) P_{\mathrm{old}} + \lambda_t Q_{\mathrm{evide
 </table>
 </section>
 </section>
+<section id="static-ngl-layer-split-llama-cpp-style-24b32b-model-compatibility-on-8-gib-rtx-4060-host-ram">
+<span id="94-static--ngl-layer-split-llamacpp-style--24b32b-model-compatibility-on-8-gib-rtx-4060--host-ram"></span><h3>9.4 Static <code class="docutils literal notranslate"><span class="pre">-ngl</span></code> Layer-Split (<code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>-Style) &amp; <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Model Compatibility on <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">GiB</span></code> <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> + Host RAM<a class="headerlink" href="#static-ngl-layer-split-llama-cpp-style-24b32b-model-compatibility-on-8-gib-rtx-4060-host-ram" title="Link to this heading">¶</a></h3>
+<p>We implement <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>-style static layer-split offloading (<code class="docutils literal notranslate"><span class="pre">py_plan_ngl_layer_split</span></code>, <code class="docutils literal notranslate"><span class="pre">py_host_gguf_hybrid_ngl</span></code> in <a class="reference download internal" download="" href="_downloads/5e566773cf73824351bdbbdbfee3dfa1/mlgru_host.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">mlgru_host.rs</span></code></span></a>) pairing <strong><code class="docutils literal notranslate"><span class="pre">2.0</span></code>-bit <code class="docutils literal notranslate"><span class="pre">PackedTernaryMatrix</span></code></strong> on GPU VRAM (<code class="docutils literal notranslate"><span class="pre">blk.0..ngl-1</span></code>) with <strong><code class="docutils literal notranslate"><span class="pre">1.60</span></code>-bit <code class="docutils literal notranslate"><span class="pre">PackedBase3TritMatrix</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">blk.ngl..</span></code>) + <code class="docutils literal notranslate"><span class="pre">Q8</span></code> embeddings on host RAM (<code class="docutils literal notranslate"><span class="pre">boundary_activation_bytes</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">d_model</span></code>, zero per-token PCIe weight paging). Verified live on <code class="docutils literal notranslate"><span class="pre">Qwen3.5-0.8B-Q4_0.gguf</span></code> (<code class="docutils literal notranslate"><span class="pre">ngl</span> <span class="pre">=</span> <span class="pre">0/24</span></code> <span class="math notranslate nohighlight">\(\to 94.88\text{ MiB}\)</span> Base-3 CPU; <code class="docutils literal notranslate"><span class="pre">ngl</span> <span class="pre">=</span> <span class="pre">12/24</span></code> <span class="math notranslate nohighlight">\(\to 59.25\text{ MiB}\)</span> GPU + <span class="math notranslate nohighlight">\(47.44\text{ MiB}\)</span> CPU, <code class="docutils literal notranslate"><span class="pre">4096</span> <span class="pre">B</span></code> boundary activation; <code class="docutils literal notranslate"><span class="pre">ngl</span> <span class="pre">=</span> <span class="pre">24/24</span></code> <span class="math notranslate nohighlight">\(\to 118.50\text{ MiB}\)</span> GPU, <code class="docutils literal notranslate"><span class="pre">52.42</span> <span class="pre">tok/s</span></code>, <code class="docutils literal notranslate"><span class="pre">err</span> <span class="pre">=</span> <span class="pre">8.79e-7</span></code>).</p>
+<p>Evaluating the exact HuggingFace <code class="docutils literal notranslate"><span class="pre">config.json</span></code> dimensions of four frontier <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> models against this host’s <strong><code class="docutils literal notranslate"><span class="pre">8,188</span> <span class="pre">MiB</span></code> <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> VRAM</strong> (<code class="docutils literal notranslate"><span class="pre">600</span> <span class="pre">MiB</span></code> runtime overhead) and <strong><code class="docutils literal notranslate"><span class="pre">9,523</span> <span class="pre">MiB</span></code> currently-available RAM</strong> (<code class="docutils literal notranslate"><span class="pre">54</span> <span class="pre">GiB</span></code> total):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model (<code class="docutils literal notranslate"><span class="pre">config.json</span></code> Verified)</p></th>
+<th class="head"><p>Blocks / <span class="math notranslate nohighlight">\(d\)</span> / FFN</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">1.60</span></code>-Bit Base-3 (<code class="docutils literal notranslate"><span class="pre">-ngl</span></code> / VRAM / RAM)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code>-Bit Packed (<code class="docutils literal notranslate"><span class="pre">-ngl</span></code> / VRAM / RAM)</p></th>
+<th class="head"><p>Works on This Host?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Mistral-Small-3.2-24B</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">mistral3</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(40\)</span> / <span class="math notranslate nohighlight">\(5120\)</span> / <span class="math notranslate nohighlight">\(32768\)</span></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">40/40</span></code></strong> (<span class="math notranslate nohighlight">\(5{,}240\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(640\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">40/40</span></code></strong> (<span class="math notranslate nohighlight">\(6{,}400\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(640\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong>Yes</strong> (<code class="docutils literal notranslate"><span class="pre">100%</span></code> blocks in VRAM)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Qwen3.8-27B</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">qwen3_5</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(64\)</span> / <span class="math notranslate nohighlight">\(5120\)</span> / <span class="math notranslate nohighlight">\(17408\)</span></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">64/64</span></code></strong> (<span class="math notranslate nohighlight">\(5{,}144\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(1{,}212\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">64/64</span></code></strong> (<span class="math notranslate nohighlight">\(6{,}280\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(1{,}212\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong>Yes</strong> (<code class="docutils literal notranslate"><span class="pre">100%</span></code> blocks in VRAM)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Gemma-4-31B</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">gemma4</span></code>, <code class="docutils literal notranslate"><span class="pre">BF16</span></code> safetensors / <code class="docutils literal notranslate"><span class="pre">GGUF</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(60\)</span> / <span class="math notranslate nohighlight">\(5376\)</span> / <span class="math notranslate nohighlight">\(21504\)</span></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">60/60</span></code></strong> (<span class="math notranslate nohighlight">\(5{,}892\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(1{,}344\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">60/60</span></code></strong> (<span class="math notranslate nohighlight">\(7{,}215\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(1{,}344\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong>Yes</strong> (<code class="docutils literal notranslate"><span class="pre">100%</span></code> blocks in <code class="docutils literal notranslate"><span class="pre">1.6b</span></code>; <code class="docutils literal notranslate"><span class="pre">Q8</span></code> embed in RAM)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Qwen3-32B</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">qwen3</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(64\)</span> / <span class="math notranslate nohighlight">\(5120\)</span> / <span class="math notranslate nohighlight">\(25600\)</span></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">64/64</span></code></strong> (<span class="math notranslate nohighlight">\(6{,}680\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(742\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">63/64</span></code></strong> (<span class="math notranslate nohighlight">\(8{,}081\text{ MiB}\)</span> VRAM, <span class="math notranslate nohighlight">\(861\text{ MiB}\)</span> RAM)</p></td>
+<td><p><strong>Yes</strong> (<code class="docutils literal notranslate"><span class="pre">100%</span></code> in <code class="docutils literal notranslate"><span class="pre">1.6b</span></code>; <code class="docutils literal notranslate"><span class="pre">63/64</span></code> <code class="docutils literal notranslate"><span class="pre">-ngl</span></code> in <code class="docutils literal notranslate"><span class="pre">2.0b</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="live-measured-24b32b-benchmarks-tools-bench-large-models-24b-32b-py-16-thread-cpu">
+<span id="live-measured-24b32b-benchmarks-toolsbench_large_models_24b_32bpy-16-thread-cpu"></span><h4>Live Measured <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">tools/bench_large_models_24b_32b.py</span></code>, <code class="docutils literal notranslate"><span class="pre">16</span></code>-Thread CPU)<a class="headerlink" href="#live-measured-24b32b-benchmarks-tools-bench-large-models-24b-32b-py-16-thread-cpu" title="Link to this heading">¶</a></h4>
+<p>Downloading and benchmarking all 5 variants sequentially (<code class="docutils literal notranslate"><span class="pre">28</span></code> sampled layers / <code class="docutils literal notranslate"><span class="pre">14</span></code> PTQ audit layers, <code class="docutils literal notranslate"><span class="pre">n_threads=16</span></code> on <code class="docutils literal notranslate"><span class="pre">Intel</span> <span class="pre">Core</span> <span class="pre">i9-13900H</span></code>) yields:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Downloaded Variant</p></th>
+<th class="head text-right"><p>Orig Size</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">2</span></code>-Bit Size</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Base-3</span></code> Size</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">2</span></code>-Bit vs. <code class="docutils literal notranslate"><span class="pre">BF16</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">Base-3</span></code> vs. <code class="docutils literal notranslate"><span class="pre">BF16</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">16t</span></code> CPU (<code class="docutils literal notranslate"><span class="pre">2</span></code>-Bit)</p></th>
+<th class="head text-right"><p>Sparsity</p></th>
+<th class="head text-right"><p>PTQ Cos (<code class="docutils literal notranslate"><span class="pre">Uniform</span> <span class="pre">-&gt;</span> <span class="pre">Lloyd-Max</span> <span class="pre">-&gt;</span> <span class="pre">2-Stage</span></code>)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">vpmaddubsw</span></code> vs. <code class="docutils literal notranslate"><span class="pre">2-Bit</span></code> (14L)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Mistral-Small-3.2-24B-Q4_0</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">llama</span></code>)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(12.57\text{ GiB}\)</span></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(5.59\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(4.47\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.00x</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">10.00x</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(2.24\text{ tok/s}\)</span></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(33.64\%\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8521</span> <span class="pre">-&gt;</span> <span class="pre">0.8859</span> <span class="pre">-&gt;</span> <span class="pre">0.9720</span></code></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(49.8\text{ ms}\)</span></strong> vs. <span class="math notranslate nohighlight">\(89.2\text{ ms}\)</span> (<strong><span class="math notranslate nohighlight">\(1.79\times\)</span></strong>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Qwen3.8-27B-Q4_0</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">qwen35</span></code>)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(14.95\text{ GiB}\)</span></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(6.64\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(5.32\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.00x</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">10.00x</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(1.73\text{ tok/s}\)</span></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(32.60\%\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8841</span> <span class="pre">-&gt;</span> <span class="pre">0.8990</span> <span class="pre">-&gt;</span> <span class="pre">0.9789</span></code></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(52.8\text{ ms}\)</span></strong> vs. <span class="math notranslate nohighlight">\(98.9\text{ ms}\)</span> (<strong><span class="math notranslate nohighlight">\(1.87\times\)</span></strong>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Gemma-4-31B-Q4_0</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">gemma4</span></code>)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(16.15\text{ GiB}\)</span></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(7.18\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(5.75\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.00x</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">9.99x</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(1.74\text{ tok/s}\)</span></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(32.62\%\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8775</span> <span class="pre">-&gt;</span> <span class="pre">0.8960</span> <span class="pre">-&gt;</span> <span class="pre">0.9772</span></code></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(47.8\text{ ms}\)</span></strong> vs. <span class="math notranslate nohighlight">\(87.1\text{ ms}\)</span> (<strong><span class="math notranslate nohighlight">\(1.82\times\)</span></strong>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Gemma-4-31B-safetensors</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">gemma4</span></code>, 2 shards)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(58.26\text{ GiB}\)</span></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(7.28\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(5.83\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.00x</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">9.99x</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(1.32\text{ tok/s}\)</span></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(31.92\%\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8732</span></code> (uniform; err <span class="math notranslate nohighlight">\(= 7.51\times 10^{-6}\)</span>)</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Qwen3-32B-Q4_0</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">qwen3</span></code>, <code class="docutils literal notranslate"><span class="pre">llama-bench</span></code> <code class="docutils literal notranslate"><span class="pre">1.68</span> <span class="pre">tok/s</span></code>)</p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(17.42\text{ GiB}\)</span></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(7.74\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(6.19\text{ GiB}\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.00x</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">10.00x</span></code></strong></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(1.30\text{ tok/s}\)</span></strong></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(38.98\%\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.8498</span> <span class="pre">-&gt;</span> <span class="pre">0.8852</span> <span class="pre">-&gt;</span> <span class="pre">0.9726</span></code></p></td>
+<td class="text-right"><p><strong><span class="math notranslate nohighlight">\(51.2\text{ ms}\)</span></strong> vs. <span class="math notranslate nohighlight">\(100.9\text{ ms}\)</span> (<strong><span class="math notranslate nohighlight">\(1.97\times\)</span></strong>)</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>(Note: This large-model benchmark suite is excluded from CI/GitHub Actions via <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.skipif(CI</span> <span class="pre">or</span> <span class="pre">GITHUB_ACTIONS</span> <span class="pre">or</span> <span class="pre">...)</span></code> in <a class="reference download internal" download="" href="_downloads/6f965e5d515a4abe0b1c8916d4fde183/test_mlgru_qci_ncm_sympy_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">tests/test_mlgru_qci_ncm_sympy_pyo3.py</span></code></span></a> and requires <strong><code class="docutils literal notranslate"><span class="pre">63</span> <span class="pre">GB</span></code></strong> of free disk when run sequentially with automatic cleanup, or <strong><code class="docutils literal notranslate"><span class="pre">128</span> <span class="pre">GB</span></code></strong> if <code class="docutils literal notranslate"><span class="pre">--keep</span></code> is passed.)</em></p>
+</section>
+</section>
+<section id="neuromorphic-2-5-w-energy-compounding-lhat-v3-roadmap-plucker-qfim-acceleration">
+<span id="95-neuromorphic-25-w-energy-compounding-lhat-v3-roadmap--plücker--qfim-acceleration"></span><h3>9.5 Neuromorphic <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">W</span></code> Energy Compounding, <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code> Roadmap, &amp; Plücker / <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> Acceleration<a class="headerlink" href="#neuromorphic-2-5-w-energy-compounding-lhat-v3-roadmap-plucker-qfim-acceleration" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Preserving &amp; Compounding the <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">W</span></code> / <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">words/s</span></code> / <code class="docutils literal notranslate"><span class="pre">96%</span></code> Neuromorphic Energy Advantage</strong>:
+The <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">W</span></code>, <code class="docutils literal notranslate"><span class="pre">~100</span> <span class="pre">words/s</span></code> (<span class="math notranslate nohighlight">\(\approx 133\text{ tok/s}\)</span>), and <code class="docutils literal notranslate"><span class="pre">96%</span></code> (<code class="docutils literal notranslate"><span class="pre">28×</span></code>) energy reduction reported for <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> on multi-chip <strong>Intel Loihi 2</strong> (<span class="bibtex-citation" id="id6">[<a class="reference internal" href="references.html#id133" title="Rui-Jie Zhu, Yu Zhang, Steven Abreu, Ethan Sifferman, Tyler Sheaves, Yiqiao Wang, Dustin Richmond, Sumit Bam Shrestha, Peng Zhou, and Jason K. Eshraghian. Scalable matmul-free language modeling on neuromorphic hardware. Nature Computational Science, pages 1–11, 2026. src: https://github.com/ridgerchu/matmulfreellm. URL: https://www.nature.com/articles/s43588-026-01089-4, doi:10.1038/s43588-026-01089-4.">Zhu <em>et al.</em>, 2026</a>]</span>) arise from asynchronous event-driven SRAM-in-compute where <code class="docutils literal notranslate"><span class="pre">~35%</span></code> zero weights emit zero spikes. Our <code class="docutils literal notranslate"><span class="pre">x86-64</span> <span class="pre">AVX2</span></code> (<code class="docutils literal notranslate"><span class="pre">30.07</span></code>–<code class="docutils literal notranslate"><span class="pre">63.05</span> <span class="pre">tok/s</span></code>) and <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> (<code class="docutils literal notranslate"><span class="pre">173.05</span></code>–<code class="docutils literal notranslate"><span class="pre">418.62</span> <span class="pre">tok/s</span></code>) benchmarks run on general-purpose CMOS CPUs/GPUs where every bit still triggers <code class="docutils literal notranslate"><span class="pre">f32</span></code> vector add/sub logic and DRAM/L2 fetches. On neuromorphic hardware, <strong><code class="docutils literal notranslate"><span class="pre">QCI-NCM-MLGRU</span></code> compounds Loihi 2’s per-step energy savings</strong>:</p>
+<ul class="simple">
+<li><p><strong>Coarse-to-Fine <code class="docutils literal notranslate"><span class="pre">NFE</span> <span class="pre">=</span> <span class="pre">K</span> <span class="pre">&lt;&lt;</span> <span class="pre">L</span></code> Sequence Reduction</strong>: Cutting sequential steps from <span class="math notranslate nohighlight">\(L\)</span> tokens to <span class="math notranslate nohighlight">\(K = 4\text{--}32\)</span> coarse-to-fine levels reduces total energy per sequence by an additional <span class="math notranslate nohighlight">\(16\times\text{--}32\times\)</span> factor.</p></li>
+<li><p><strong>Resolving <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code>’s Long-Context &amp; Ternary-Attention Gaps</strong>: Coarse levels (<span class="math notranslate nohighlight">\(\ell_1 \ll L\)</span>) seed global state while <code class="docutils literal notranslate"><span class="pre">VRC</span></code> / <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span> Plücker interference (<span class="math notranslate nohighlight">\(x_X = -1\)</span>) enforces intra-level constraints without unstable ternary-<span class="math notranslate nohighlight">\(QK^\top\)</span> attention.</p></li>
+<li><p><strong>Fewer Chips via <code class="docutils literal notranslate"><span class="pre">1.60</span></code>-Bit Base-3 + <code class="docutils literal notranslate"><span class="pre">CSR</span></code> Sparsity</strong>: Packing 5 trits/byte (<code class="docutils literal notranslate"><span class="pre">19.93%</span></code> smaller than 2-bit bitplanes, <code class="docutils literal notranslate"><span class="pre">9.99×</span></code> vs. <code class="docutils literal notranslate"><span class="pre">BF16</span></code>) reduces neurocore SRAM footprint and inter-chip spike hops.</p></li>
+</ul>
+</li>
+<li><p><strong>Upgrading <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code></strong>:
+Replacing <code class="docutils literal notranslate"><span class="pre">LHAT-v2</span></code>’s <code class="docutils literal notranslate"><span class="pre">60</span></code> Bragg layers (<code class="docutils literal notranslate"><span class="pre">1,440</span> <span class="pre">TB</span></code> raw / <code class="docutils literal notranslate"><span class="pre">960</span> <span class="pre">TB</span></code> usable) with <code class="docutils literal notranslate"><span class="pre">1.60</span></code>-bit Base-3 + <code class="docutils literal notranslate"><span class="pre">CSR</span></code> sparse codebooks, doubling depth to <code class="docutils literal notranslate"><span class="pre">120</span></code> layers (<code class="docutils literal notranslate"><span class="pre">2,880</span> <span class="pre">TB</span></code> raw / <code class="docutils literal notranslate"><span class="pre">1,920</span> <span class="pre">TB</span></code> usable) via cascaded <span class="math notranslate nohighlight">\(0\text{ dB}\)</span> <code class="docutils literal notranslate"><span class="pre">CNC</span></code> <span class="math notranslate nohighlight">\(\chi^{(2)}\)</span> <code class="docutils literal notranslate"><span class="pre">SHG-OPA</span></code> (<span class="math notranslate nohighlight">\(16\times\)</span> gain <span class="math notranslate nohighlight">\(&lt; 17\text{ dB}\)</span> ceiling), and scaling <span class="math notranslate nohighlight">\(N_{\mathrm{OAM}}: 10 \to 48\)</span> with <code class="docutils literal notranslate"><span class="pre">182</span> <span class="pre">fs</span></code> <code class="docutils literal notranslate"><span class="pre">VACNT</span></code> thermal quench is developed in full in our companion <strong><code class="docutils literal notranslate"><span class="pre">LHAT-v3</span></code>, <code class="docutils literal notranslate"><span class="pre">LHAT-v4</span></code>, &amp; <code class="docutils literal notranslate"><span class="pre">LHAT-v5</span></code> Spiking Photonic Soliton Bus</strong> monograph (<a class="reference internal" href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"><span class="std std-doc">grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md</span></a>).</p></li>
+<li><p><strong>Plücker, <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>), &amp; Strong Mpemba Acceleration</strong>:
+From <a class="reference internal" href="grassmannian-unification-applications-roadmap-paper.html"><span class="std std-doc">grassmannian-unification-applications-roadmap-paper.md</span></a>, the exact identity <span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span> enables <strong>MatMul-free Cayley / natural-gradient <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> steering updates</strong> (<code class="docutils literal notranslate"><span class="pre">144×</span></code> Cayley scaling) and <strong>QFIM-weighted Lloyd-Max <code class="docutils literal notranslate"><span class="pre">PTQ</span></code></strong> (weighting per-row thresholds by local activation-outlier curvature), while <strong>Strong Mpemba orthogonal projection</strong> (<span class="math notranslate nohighlight">\(a_{2,\mathrm{hot}} = 0\)</span> on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{R}}(1,2)\)</span>) and <strong><code class="docutils literal notranslate"><span class="pre">NormedTensorGaussianSplat3D</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">&gt;6,400×</span></code> volumetric pruning) accelerate <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> <code class="docutils literal notranslate"><span class="pre">cummax</span></code> relaxation and prune inactive <code class="docutils literal notranslate"><span class="pre">GraphRAG</span></code>/<code class="docutils literal notranslate"><span class="pre">LHAT</span></code> voxels before accumulation.</p></li>
+</ol>
+</section>
 </section>
 <hr class="docutils" />
 <section id="reproducible-validation-commands">
@@ -1379,8 +1551,14 @@ cargo<span class="w"> </span>run<span class="w"> </span>--manifest-path<span cla
 </section>
 <section id="python-sympy-45-digit-mpmath-parametrized-pytest-suite">
 <span id="103-python--sympy--45-digit-mpmath--parametrized-pytest-suite"></span><h3>10.3 Python + SymPy + 45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> + Parametrized <code class="docutils literal notranslate"><span class="pre">pytest</span></code> Suite<a class="headerlink" href="#python-sympy-45-digit-mpmath-parametrized-pytest-suite" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the 16-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run the CI-safe 26-case parametrized SymPy + 45-digit mpmath + PyO3 validation suite</span>
+<span class="c1"># (Large 24B-32B downloads are automatically skipped when CI=true / GITHUB_ACTIONS=true)</span>
 pytest<span class="w"> </span>-v<span class="w"> </span>tests/test_mlgru_qci_ncm_sympy_pyo3.py
+
+<span class="c1"># Optional: Download &amp; benchmark all 5 large 24B-32B models sequentially</span>
+<span class="c1"># (Mistral-Small-3.2-24B, Qwen3.8-27B, Gemma-4-31B GGUF + safetensors, Qwen3-32B)</span>
+<span class="c1"># Requires ~63 GB free disk (sequential cleanup) or ~128 GB free disk with --keep</span>
+python3<span class="w"> </span>tools/bench_large_models_24b_32b.py
 </pre></div>
 </div>
 </section>
@@ -1465,6 +1643,253 @@ make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </spa
 </div>
 </section>
 </section>
+<hr class="docutils" />
+<section id="glossary-of-acronyms">
+<span id="12-glossary-of-acronyms"></span><h2>12. Glossary of Acronyms<a class="headerlink" href="#glossary-of-acronyms" title="Link to this heading">¶</a></h2>
+<dl class="glossary">
+<dt id="term-ALU">ALU<a class="headerlink" href="#term-ALU" title="Link to this term">¶</a></dt><dd><p>Arithmetic Logic Unit — digital processor circuitry executing integer
+arithmetic and bitwise logic operations (<code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">sub</span></code>, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">xor</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ctz</span></code>), used exclusively in ternary <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> accumulation without
+floating-point multipliers.</p>
+</dd>
+<dt id="term-AR">AR<a class="headerlink" href="#term-AR" title="Link to this term">¶</a></dt><dd><p>Autoregressive — sequential token-by-token language modeling paradigm
+(e.g., <code class="docutils literal notranslate"><span class="pre">AR</span> <span class="pre">Transformer++</span></code>) requiring <span class="math notranslate nohighlight">\(L\)</span> forward passes to generate <span class="math notranslate nohighlight">\(L\)</span>
+tokens.</p>
+</dd>
+<dt id="term-ARC">ARC<a class="headerlink" href="#term-ARC" title="Link to this term">¶</a></dt><dd><p>AI2 Reasoning Challenge (<code class="docutils literal notranslate"><span class="pre">ARC-Easy</span></code>, <code class="docutils literal notranslate"><span class="pre">ARC-Challenge</span></code>) — multiple-choice
+grade-school science benchmark used in <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> zero-shot evaluations.</p>
+</dd>
+<dt id="term-ARM64">ARM64<a class="headerlink" href="#term-ARM64" title="Link to this term">¶</a></dt><dd><p>64-bit Advanced RISC Machine (<code class="docutils literal notranslate"><span class="pre">aarch64</span></code>) instruction set architecture
+supporting 128-bit <code class="docutils literal notranslate"><span class="pre">NEON</span></code> SIMD vector instructions.</p>
+</dd>
+<dt id="term-AUPR">AUPR<a class="headerlink" href="#term-AUPR" title="Link to this term">¶</a></dt><dd><p>Area Under the Precision-Recall Curve (<code class="docutils literal notranslate"><span class="pre">AUPR_ratio</span></code>) — gene regulatory
+network edge-recovery metric in <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>.</p>
+</dd>
+<dt id="term-AUROC">AUROC<a class="headerlink" href="#term-AUROC" title="Link to this term">¶</a></dt><dd><p>Area Under the Receiver Operating Characteristic Curve — threshold-free
+binary classification metric for causal graph and <code class="docutils literal notranslate"><span class="pre">KGC</span></code> evaluation.</p>
+</dd>
+<dt id="term-AVX2">AVX2<a class="headerlink" href="#term-AVX2" title="Link to this term">¶</a></dt><dd><p>Advanced Vector Extensions 2 — 256-bit <code class="docutils literal notranslate"><span class="pre">x86-64</span></code> <code class="docutils literal notranslate"><span class="pre">SIMD</span></code> instruction set
+used by <code class="docutils literal notranslate"><span class="pre">mlgru_arch.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">_mm256_and_si256</span></code>, <code class="docutils literal notranslate"><span class="pre">_mm256_xor_si256</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_mm256_add_pd</span></code>, <code class="docutils literal notranslate"><span class="pre">vpsllvd</span></code>, <code class="docutils literal notranslate"><span class="pre">vpsrad</span></code>, <code class="docutils literal notranslate"><span class="pre">vpmaddubsw</span></code>).</p>
+</dd>
+<dt id="term-AVX-VNNI">AVX-VNNI<a class="headerlink" href="#term-AVX-VNNI" title="Link to this term">¶</a></dt><dd><p>Advanced Vector Extensions Vector Neural Network Instructions (<code class="docutils literal notranslate"><span class="pre">vpdpbusd</span></code>)
+— <code class="docutils literal notranslate"><span class="pre">x86-64</span></code> dot-product instructions used by <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code> <code class="docutils literal notranslate"><span class="pre">Q4_0</span></code> kernels.</p>
+</dd>
+<dt id="term-BEELINE">BEELINE<a class="headerlink" href="#term-BEELINE" title="Link to this term">¶</a></dt><dd><p>Benchmarking Evaluation of Gene Regulatory Network Inference Algorithms —
+standard GRN evaluation suite (<code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>) extended here to <code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code>
+for Knowledge Graph Completion.</p>
+</dd>
+<dt id="term-BF16">BF16<a class="headerlink" href="#term-BF16" title="Link to this term">¶</a></dt><dd><p>Brain Floating-Point 16-bit (<code class="docutils literal notranslate"><span class="pre">bfloat16</span></code>) — 16-bit floating-point format
+(1 sign, 8 exponent, 7 mantissa bits) used as the dense LLM baseline.</p>
+</dd>
+<dt id="term-BitBLAS">BitBLAS<a class="headerlink" href="#term-BitBLAS" title="Link to this term">¶</a></dt><dd><p>Bit-level Basic Linear Algebra Subprograms — low-bit/ternary GPU matrix
+kernel library used in Zhu et al. (2026) for 13B/14B <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> inference.</p>
+</dd>
+<dt id="term-B-LIG">B-LIG<a class="headerlink" href="#term-B-LIG" title="Link to this term">¶</a></dt><dd><p>Boron-doped Laser-Induced Graphene — scale-selective active steering
+layer in <code class="docutils literal notranslate"><span class="pre">Pressed-LHAT</span></code> optical-storage hardware.</p>
+</dd>
+<dt id="term-CausalBench">CausalBench<a class="headerlink" href="#term-CausalBench" title="Link to this term">¶</a></dt><dd><p>Causal Gene Regulatory Network Benchmark — interventional distribution
+shift (<span class="math notranslate nohighlight">\(W_1\)</span>) and interventional <span class="math notranslate nohighlight">\(F_1\)</span> suite over <code class="docutils literal notranslate"><span class="pre">DREAM4</span></code>.</p>
+</dd>
+<dt id="term-CI">CI<a class="headerlink" href="#term-CI" title="Link to this term">¶</a></dt><dd><p>Continuous Integration — automated build and test workflows (e.g., GitHub
+Actions) where large <code class="docutils literal notranslate"><span class="pre">24B</span></code>–<code class="docutils literal notranslate"><span class="pre">32B</span></code> model downloads are skipped via <code class="docutils literal notranslate"><span class="pre">skipif</span></code>.</p>
+</dd>
+<dt id="term-CSR">CSR<a class="headerlink" href="#term-CSR" title="Link to this term">¶</a></dt><dd><p>Compressed Sparse Row — sparse matrix storage format (<code class="docutils literal notranslate"><span class="pre">SparseTernaryMatrix</span></code>
+with <code class="docutils literal notranslate"><span class="pre">u16</span></code> column indices) for high-sparsity ternary weights.</p>
+</dd>
+<dt id="term-ctz">ctz<a class="headerlink" href="#term-ctz" title="Link to this term">¶</a></dt><dd><p>Count Trailing Zeros (<code class="docutils literal notranslate"><span class="pre">u32::trailing_zeros</span></code>) — hardware bit-scan
+instruction used to skip zero entries in-place on 2-bit bitplanes.</p>
+</dd>
+<dt id="term-CUDA">CUDA<a class="headerlink" href="#term-CUDA" title="Link to this term">¶</a></dt><dd><p>Compute Unified Device Architecture — NVIDIA GPU parallel computing
+platform (<code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> <code class="docutils literal notranslate"><span class="pre">CudaRuntime</span></code>).</p>
+</dd>
+<dt id="term-DirAcc">DirAcc<a class="headerlink" href="#term-DirAcc" title="Link to this term">¶</a></dt><dd><p>Directional Accuracy — fraction of causal edges whose parent-to-child
+orientation is recovered correctly.</p>
+</dd>
+<dt id="term-DLM">DLM<a class="headerlink" href="#term-DLM" title="Link to this term">¶</a></dt><dd><p>Diffusion Language Model (e.g., <code class="docutils literal notranslate"><span class="pre">MDLM</span></code>, <code class="docutils literal notranslate"><span class="pre">DUO</span></code>) — iterative discrete
+denoising language model requiring <span class="math notranslate nohighlight">\(T\)</span> <code class="docutils literal notranslate"><span class="pre">NFE</span></code> steps with <span class="math notranslate nohighlight">\(O(L^2)\)</span> attention.</p>
+</dd>
+<dt id="term-DRAM">DRAM<a class="headerlink" href="#term-DRAM" title="Link to this term">¶</a></dt><dd><p>Dynamic Random-Access Memory — main system or GPU memory whose bandwidth
+(e.g., <code class="docutils literal notranslate"><span class="pre">256</span> <span class="pre">GB/s</span></code> on <code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code>) bounds autoregressive <code class="docutils literal notranslate"><span class="pre">MatVec</span></code> decode.</p>
+</dd>
+<dt id="term-DREAM4">DREAM4<a class="headerlink" href="#term-DREAM4" title="Link to this term">¶</a></dt><dd><p>Dialogue on Reverse Engineering Assessment and Methods 4 — 5-network,
+100-gene in-silico GRN benchmark used for <code class="docutils literal notranslate"><span class="pre">CausalBench</span></code>, <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">BEELINE-KGC</span></code>.</p>
+</dd>
+<dt id="term-DUO">DUO<a class="headerlink" href="#term-DUO" title="Link to this term">¶</a></dt><dd><p>Discrete Uniform-state Diffusion Language Model — continuous-time discrete
+diffusion baseline compared against <code class="docutils literal notranslate"><span class="pre">NCM</span></code>.</p>
+</dd>
+<dt id="term-EPR">EPR<a class="headerlink" href="#term-EPR" title="Link to this term">¶</a></dt><dd><p>Early Precision Ratio — top-<span class="math notranslate nohighlight">\(k\)</span> edge precision relative to random chance
+in <code class="docutils literal notranslate"><span class="pre">BEELINE</span></code>.</p>
+</dd>
+<dt id="term-F16">F16<a class="headerlink" href="#term-F16" title="Link to this term">¶</a></dt><dd><p>IEEE 754 Half-Precision 16-bit Floating-Point (<code class="docutils literal notranslate"><span class="pre">FP16</span></code>) format.</p>
+</dd>
+<dt id="term-F32">F32<a class="headerlink" href="#term-F32" title="Link to this term">¶</a></dt><dd><p>IEEE 754 Single-Precision 32-bit Floating-Point (<code class="docutils literal notranslate"><span class="pre">FP32</span></code>) format.</p>
+</dd>
+<dt id="term-F64">F64<a class="headerlink" href="#term-F64" title="Link to this term">¶</a></dt><dd><p>IEEE 754 Double-Precision 64-bit Floating-Point (<code class="docutils literal notranslate"><span class="pre">FP64</span></code>) format.</p>
+</dd>
+<dt id="term-FFN">FFN<a class="headerlink" href="#term-FFN" title="Link to this term">¶</a></dt><dd><p>Feed-Forward Network — channel-mixing MLP/GLU block in Transformer and
+<code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> layers.</p>
+</dd>
+<dt id="term-FP-MAC">FP-MAC<a class="headerlink" href="#term-FP-MAC" title="Link to this term">¶</a></dt><dd><p>Floating-Point Multiply-Accumulate — floating-point <span class="math notranslate nohighlight">\(a \times b + c\)</span>
+operation eliminated from <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> ternary BitLinear mixers.</p>
+</dd>
+<dt id="term-GGUF">GGUF<a class="headerlink" href="#term-GGUF" title="Link to this term">¶</a></dt><dd><p>GGML Universal File — binary container format (v2/v3) for quantized LLM
+weights (<code class="docutils literal notranslate"><span class="pre">F32</span></code>, <code class="docutils literal notranslate"><span class="pre">F16</span></code>, <code class="docutils literal notranslate"><span class="pre">BF16</span></code>, <code class="docutils literal notranslate"><span class="pre">Q4_0</span></code>, <code class="docutils literal notranslate"><span class="pre">Q8_0</span></code>) parsed natively by
+<code class="docutils literal notranslate"><span class="pre">mlgru_host.rs</span></code>.</p>
+</dd>
+<dt id="term-GLU">GLU<a class="headerlink" href="#term-GLU" title="Link to this term">¶</a></dt><dd><p>Gated Linear Unit — MatMul-free channel-mixing block using ternary
+projections and elementwise <code class="docutils literal notranslate"><span class="pre">SiLU</span></code> gating.</p>
+</dd>
+<dt id="term-GPU">GPU<a class="headerlink" href="#term-GPU" title="Link to this term">¶</a></dt><dd><p>Graphics Processing Unit — massively parallel accelerator (<code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code>
+Laptop GPU with <code class="docutils literal notranslate"><span class="pre">8,188</span> <span class="pre">MiB</span></code> VRAM).</p>
+</dd>
+<dt id="term-GraphRAG">GraphRAG<a class="headerlink" href="#term-GraphRAG" title="Link to this term">¶</a></dt><dd><p>Graph-based Retrieval-Augmented Generation — multi-hop knowledge-graph
+evidence retrieval coupled with Quantum Jeffrey kinematics in <code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code>.</p>
+</dd>
+<dt id="term-HAL">HAL<a class="headerlink" href="#term-HAL" title="Link to this term">¶</a></dt><dd><p>Hardware Abstraction Layer — low-level graphics/compute driver interface
+(e.g., <code class="docutils literal notranslate"><span class="pre">wgpu</span></code> running over the Vulkan HAL).</p>
+</dd>
+<dt id="term-HBM">HBM<a class="headerlink" href="#term-HBM" title="Link to this term">¶</a></dt><dd><p>High Bandwidth Memory — stacked GPU memory used in datacenter accelerators.</p>
+</dd>
+<dt id="term-HGRN">HGRN<a class="headerlink" href="#term-HGRN" title="Link to this term">¶</a></dt><dd><p>Hierarchically Gated Recurrent Neural Network — linear RNN architecture
+whose <code class="docutils literal notranslate"><span class="pre">cummax</span></code> forget-gate lower-bound initialization is adopted by
+<code class="docutils literal notranslate"><span class="pre">MLGRU</span></code>.</p>
+</dd>
+<dt id="term-KGC">KGC<a class="headerlink" href="#term-KGC" title="Link to this term">¶</a></dt><dd><p>Knowledge Graph Completion — link prediction over <span class="math notranslate nohighlight">\((h, r, t)\)</span> triples
+scored via <code class="docutils literal notranslate"><span class="pre">De</span> <span class="pre">Clercq</span> <span class="pre">(2026)</span></code> tautological bundles and <code class="docutils literal notranslate"><span class="pre">VRC</span></code> exclusion.</p>
+</dd>
+<dt id="term-KV">KV<a class="headerlink" href="#term-KV" title="Link to this term">¶</a></dt><dd><p>Key-Value Cache — attention state buffer growing linearly with context
+length in Transformer models.</p>
+</dd>
+<dt id="term-LHAT">LHAT<a class="headerlink" href="#term-LHAT" title="Link to this term">¶</a></dt><dd><p>Lignin-Vitrimer Holographic Archival Tape (<code class="docutils literal notranslate"><span class="pre">Pressed-LHAT</span></code>) — Bragg-depth
+photonic storage medium hosting frozen <code class="docutils literal notranslate"><span class="pre">NCM</span></code> codebooks and active <code class="docutils literal notranslate"><span class="pre">N-LIG</span></code>/
+<code class="docutils literal notranslate"><span class="pre">B-LIG</span></code> LoRA steering layers.</p>
+</dd>
+<dt id="term-LLM">LLM<a class="headerlink" href="#term-LLM" title="Link to this term">¶</a></dt><dd><p>Large Language Model.</p>
+</dd>
+<dt id="term-LM1B">LM1B<a class="headerlink" href="#term-LM1B" title="Link to this term">¶</a></dt><dd><p>One Billion Word Language Modeling Benchmark.</p>
+</dd>
+<dt id="term-LoRA">LoRA<a class="headerlink" href="#term-LoRA" title="Link to this term">¶</a></dt><dd><p>Low-Rank Adaptation — parameter-efficient fine-tuning and scale-selective
+steering adapter.</p>
+</dd>
+<dt id="term-LUT">LUT<a class="headerlink" href="#term-LUT" title="Link to this term">¶</a></dt><dd><p>Look-Up Table — L1-resident decoding table (e.g., <code class="docutils literal notranslate"><span class="pre">1.2</span> <span class="pre">KB</span></code> <code class="docutils literal notranslate"><span class="pre">TRIT5_LUT</span></code>
+unpacking 5 Base-3 trits per byte).</p>
+</dd>
+<dt id="term-MAC">MAC<a class="headerlink" href="#term-MAC" title="Link to this term">¶</a></dt><dd><p>Multiply-Accumulate operation.</p>
+</dd>
+<dt id="term-MatMul">MatMul<a class="headerlink" href="#term-MatMul" title="Link to this term">¶</a></dt><dd><p>Matrix Multiplication.</p>
+</dd>
+<dt id="term-MatVec">MatVec<a class="headerlink" href="#term-MatVec" title="Link to this term">¶</a></dt><dd><p>Matrix-Vector Multiplication — dominant memory-bound kernel in token-by-token
+autoregressive decoding.</p>
+</dd>
+<dt id="term-MBR">MBR<a class="headerlink" href="#term-MBR" title="Link to this term">¶</a></dt><dd><p>Minimum Bayes Risk — parallel candidate-selection decoding strategy
+accelerated by <code class="docutils literal notranslate"><span class="pre">OAM</span></code> channels.</p>
+</dd>
+<dt id="term-MDLM">MDLM<a class="headerlink" href="#term-MDLM" title="Link to this term">¶</a></dt><dd><p>Masked Diffusion Language Model.</p>
+</dd>
+<dt id="term-MLGRU">MLGRU<a class="headerlink" href="#term-MLGRU" title="Link to this term">¶</a></dt><dd><p>MatMul-free Linear Gated Recurrent Unit — diagonal linear recurrence with
+ternary BitLinear projections (<code class="docutils literal notranslate"><span class="pre">Zhu</span> <span class="pre">et</span> <span class="pre">al.</span> <span class="pre">2026</span></code>, <code class="docutils literal notranslate"><span class="pre">s43588-026-01089-4</span></code>).</p>
+</dd>
+<dt id="term-MRR">MRR<a class="headerlink" href="#term-MRR" title="Link to this term">¶</a></dt><dd><p>Mean Reciprocal Rank — standard <code class="docutils literal notranslate"><span class="pre">KGC</span></code> ranking metric (<code class="docutils literal notranslate"><span class="pre">MRR</span></code>, <code class="docutils literal notranslate"><span class="pre">MRR_low</span></code>).</p>
+</dd>
+<dt id="term-NCM">NCM<a class="headerlink" href="#term-NCM" title="Link to this term">¶</a></dt><dd><p>Next-Concept Modeling (<code class="docutils literal notranslate"><span class="pre">Kumbong</span> <span class="pre">et</span> <span class="pre">al.</span> <span class="pre">2026</span></code>, <code class="docutils literal notranslate"><span class="pre">arXiv:2610.14162</span></code>) —
+coarse-to-fine parallel generation over <span class="math notranslate nohighlight">\(K \ll L\)</span> semantic levels.</p>
+</dd>
+<dt id="term-NEON">NEON<a class="headerlink" href="#term-NEON" title="Link to this term">¶</a></dt><dd><p>ARM Advanced <code class="docutils literal notranslate"><span class="pre">SIMD</span></code> 128-bit vector instruction set (<code class="docutils literal notranslate"><span class="pre">aarch64</span></code>).</p>
+</dd>
+<dt id="term-NFE">NFE<a class="headerlink" href="#term-NFE" title="Link to this term">¶</a></dt><dd><p>Number of Function Evaluations — count of sequential denoising or
+coarse-to-fine generation steps.</p>
+</dd>
+<dt id="term-ngl">ngl<a class="headerlink" href="#term-ngl" title="Link to this term">¶</a></dt><dd><p>Number of GPU Layers (<code class="docutils literal notranslate"><span class="pre">-ngl</span></code>) — <code class="docutils literal notranslate"><span class="pre">llama.cpp</span></code>-style static layer-split
+parameter assigning blocks <code class="docutils literal notranslate"><span class="pre">0..ngl-1</span></code> to GPU VRAM and remaining blocks to
+host RAM.</p>
+</dd>
+<dt id="term-N-LIG">N-LIG<a class="headerlink" href="#term-N-LIG" title="Link to this term">¶</a></dt><dd><p>Nitrogen-doped Laser-Induced Graphene — scale-selective active steering
+layer in <code class="docutils literal notranslate"><span class="pre">Pressed-LHAT</span></code> hardware.</p>
+</dd>
+<dt id="term-OAM">OAM<a class="headerlink" href="#term-OAM" title="Link to this term">¶</a></dt><dd><p>Orbital Angular Momentum — spatial optical multiplexing mode supporting
+parallel <code class="docutils literal notranslate"><span class="pre">MBR</span></code> decoding.</p>
+</dd>
+<dt id="term-OWT">OWT<a class="headerlink" href="#term-OWT" title="Link to this term">¶</a></dt><dd><p>OpenWebText — open-source English pretraining corpus.</p>
+</dd>
+<dt id="term-PCIe">PCIe<a class="headerlink" href="#term-PCIe" title="Link to this term">¶</a></dt><dd><p>Peripheral Component Interconnect Express — host-to-GPU interconnect bus.</p>
+</dd>
+<dt id="term-PIQA">PIQA<a class="headerlink" href="#term-PIQA" title="Link to this term">¶</a></dt><dd><p>Physical Interaction Question Answering — zero-shot commonsense benchmark.</p>
+</dd>
+<dt id="term-PTQ">PTQ<a class="headerlink" href="#term-PTQ" title="Link to this term">¶</a></dt><dd><p>Post-Training Quantization — converting pretrained <code class="docutils literal notranslate"><span class="pre">BF16</span></code>/<code class="docutils literal notranslate"><span class="pre">Q4_0</span></code> weights
+to ternary <code class="docutils literal notranslate"><span class="pre">2.0</span></code>-bit or <code class="docutils literal notranslate"><span class="pre">1.60</span></code>-bit Base-3 representations without
+retraining (<code class="docutils literal notranslate"><span class="pre">Uniform</span></code>, <code class="docutils literal notranslate"><span class="pre">Lloyd-Max</span></code>, <code class="docutils literal notranslate"><span class="pre">2-Stage</span> <span class="pre">Residual</span></code>).</p>
+</dd>
+<dt id="term-PyO3">PyO3<a class="headerlink" href="#term-PyO3" title="Link to this term">¶</a></dt><dd><p>Rust-to-Python FFI binding framework built via <code class="docutils literal notranslate"><span class="pre">maturin</span></code>.</p>
+</dd>
+<dt id="term-Q4_0">Q4_0<a class="headerlink" href="#term-Q4_0" title="Link to this term">¶</a></dt><dd><p>4-bit block-32 integer quantization format (<code class="docutils literal notranslate"><span class="pre">4.5</span></code> bits/weight including
+per-block <code class="docutils literal notranslate"><span class="pre">FP16</span></code> scale).</p>
+</dd>
+<dt id="term-Q8_0">Q8_0<a class="headerlink" href="#term-Q8_0" title="Link to this term">¶</a></dt><dd><p>8-bit block-32 integer quantization format (<code class="docutils literal notranslate"><span class="pre">Q8</span></code> embeddings in host RAM).</p>
+</dd>
+<dt id="term-QAT">QAT<a class="headerlink" href="#term-QAT" title="Link to this term">¶</a></dt><dd><p>Quantization-Aware Training.</p>
+</dd>
+<dt id="term-QCI">QCI<a class="headerlink" href="#term-QCI" title="Link to this term">¶</a></dt><dd><p>Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">QCI-NCM</span></code>) — Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(2,4)\)</span>
+/ <code class="docutils literal notranslate"><span class="pre">VRC</span></code> Plücker causal modeling coupled with Pearl <span class="math notranslate nohighlight">\(\operatorname{do}\)</span>-calculus
+and Quantum Jeffrey kinematics.</p>
+</dd>
+<dt id="term-QFIM">QFIM<a class="headerlink" href="#term-QFIM" title="Link to this term">¶</a></dt><dd><p>Quantum Fisher Information Metric (<span class="math notranslate nohighlight">\(F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}\)</span>) —
+natural-gradient metric on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(k,n)\)</span> guiding Cayley
+<code class="docutils literal notranslate"><span class="pre">LoRA</span></code> steering and curvature-weighted <code class="docutils literal notranslate"><span class="pre">PTQ</span></code>.</p>
+</dd>
+<dt id="term-Qwen">Qwen-:<a class="headerlink" href="#term-Qwen" title="Link to this term">¶</a></dt><dd><p>Qwen open weight LLM models by Alibaba, retrieved from Huggingface.</p>
+<p>The {todo which} Qwen models we use in this paper were selected to work with
+only  8GB VRAM and optionally also system RAM. This may be more useful on machines designed for AI
+that have faster system RAM bridged to iGPU and/or GPU.</p>
+</dd>
+<dt id="term-RISC-V">RISC-V<a class="headerlink" href="#term-RISC-V" title="Link to this term">¶</a></dt><dd><p>Reduced Instruction Set Computer V (<code class="docutils literal notranslate"><span class="pre">riscv64gc</span></code>) — open-standard 64-bit
+ISA targeted by <code class="docutils literal notranslate"><span class="pre">ternary_accumulate_riscv64</span></code>.</p>
+</dd>
+<dt id="term-RMSNorm">RMSNorm<a class="headerlink" href="#term-RMSNorm" title="Link to this term">¶</a></dt><dd><p>Root Mean Square Layer Normalization — activation normalization preceding
+BitLinear ternary accumulation.</p>
+</dd>
+<dt id="term-RoPE">RoPE<a class="headerlink" href="#term-RoPE" title="Link to this term">¶</a></dt><dd><p>Rotary Position Embedding — norm-preserving orthogonal fiber rotation
+<span class="math notranslate nohighlight">\(R(\theta_r)\)</span> used for relation transport on tautological bundles.</p>
+</dd>
+<dt id="term-SIMD">SIMD<a class="headerlink" href="#term-SIMD" title="Link to this term">¶</a></dt><dd><p>Single Instruction, Multiple Data — vector execution model (<code class="docutils literal notranslate"><span class="pre">AVX2</span></code>, <code class="docutils literal notranslate"><span class="pre">NEON</span></code>).</p>
+</dd>
+<dt id="term-SiLU">SiLU<a class="headerlink" href="#term-SiLU" title="Link to this term">¶</a></dt><dd><p>Sigmoid Linear Unit (<span class="math notranslate nohighlight">\(\tau(x) = x\,\sigma(x)\)</span>) — smooth activation used in
+<code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> candidate state <span class="math notranslate nohighlight">\(c_t\)</span> and <code class="docutils literal notranslate"><span class="pre">GLU</span></code> gating.</p>
+</dd>
+<dt id="term-SPIR-V">SPIR-V<a class="headerlink" href="#term-SPIR-V" title="Link to this term">¶</a></dt><dd><p>Standard Portable Intermediate Representation - Vulkan — GPU shader
+intermediate bytecode emitted by <code class="docutils literal notranslate"><span class="pre">CubeCL</span></code> <code class="docutils literal notranslate"><span class="pre">WgpuRuntime</span></code>.</p>
+</dd>
+<dt id="term-SRAM">SRAM<a class="headerlink" href="#term-SRAM" title="Link to this term">¶</a></dt><dd><p>Static Random-Access Memory — on-chip neurocore memory on Intel Loihi 2.</p>
+</dd>
+<dt id="term-STREAMLINE">STREAMLINE<a class="headerlink" href="#term-STREAMLINE" title="Link to this term">¶</a></dt><dd><p>Trajectory and bifurcation-time evaluation benchmark (Kendall <span class="math notranslate nohighlight">\(\tau\)</span>,
+<span class="math notranslate nohighlight">\(|\Delta t_{\mathrm{bif}}|\)</span>).</p>
+</dd>
+<dt id="term-VQ-VAE">VQ-VAE<a class="headerlink" href="#term-VQ-VAE" title="Link to this term">¶</a></dt><dd><p>Vector-Quantized Variational Autoencoder — multiscale residual discrete
+codebook encoder used in <code class="docutils literal notranslate"><span class="pre">NCM</span></code> Stage 1 distillation.</p>
+</dd>
+<dt id="term-VRAM">VRAM<a class="headerlink" href="#term-VRAM" title="Link to this term">¶</a></dt><dd><p>Video Random-Access Memory — dedicated GPU memory (<code class="docutils literal notranslate"><span class="pre">8,188</span> <span class="pre">MiB</span></code> on
+<code class="docutils literal notranslate"><span class="pre">RTX</span> <span class="pre">4060</span></code> Laptop GPU).</p>
+</dd>
+<dt id="term-VRC">VRC<a class="headerlink" href="#term-VRC" title="Link to this term">¶</a></dt><dd><p>Vector-Relation Configuration — homogeneous Plücker Grassmannian
+amplitude enforcing exact destructive interference at <span class="math notranslate nohighlight">\(x_X = -1\)</span> without
+division or ternary-<span class="math notranslate nohighlight">\(QK^\top\)</span> attention.</p>
+</dd>
+<dt id="term-W8A8">W8A8<a class="headerlink" href="#term-W8A8" title="Link to this term">¶</a></dt><dd><p>8-bit Weights and 8-bit Activations quantization regime.</p>
+</dd>
+<dt id="term-W8A16">W8A16<a class="headerlink" href="#term-W8A16" title="Link to this term">¶</a></dt><dd><p>8-bit Weights and 16-bit Activations quantization regime (preserves Loihi 2
+<code class="docutils literal notranslate"><span class="pre">MLGRU</span></code> accuracy).</p>
+</dd>
+<dt id="term-wgpu">wgpu<a class="headerlink" href="#term-wgpu" title="Link to this term">¶</a></dt><dd><p>Rust WebGPU implementation (<code class="docutils literal notranslate"><span class="pre">wgpu</span> <span class="pre">24</span></code>) executing <code class="docutils literal notranslate"><span class="pre">WGSL</span></code> compute shaders
+over Vulkan HAL.</p>
+</dd>
+<dt id="term-WGSL">WGSL<a class="headerlink" href="#term-WGSL" title="Link to this term">¶</a></dt><dd><p>WebGPU Shading Language — portable GPU compute shader language used by
+<code class="docutils literal notranslate"><span class="pre">MLGRU_WGSL</span></code>.</p>
+</dd>
+<dt id="term-x86-64">x86-64<a class="headerlink" href="#term-x86-64" title="Link to this term">¶</a></dt><dd><p>64-bit x86 instruction set architecture (<code class="docutils literal notranslate"><span class="pre">x86_64-unknown-linux-gnu</span></code>).</p>
+</dd>
+</dl>
+</section>
 </section>
 
 
@@ -1487,7 +1912,7 @@ make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </spa
 <ul class="nav navbar-nav text-center">
       
         <li><a href="grassmannian-turner-models-17a-17b-formal-blueprint-paper.html" title="Formal Logical Argument and Lean 4 Blueprint Architecture for Integrated Turner Models 17a &amp; 17b" >previous</a></li>
-        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html" title="LHAT-v3, LHAT-v4, &amp; LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting &amp; Classical Reversible Computing" >next</a></li>
         <li><a href="genindex.html" title="General Index" >index</a></li>
         <li><a href="#">top</a></li> 
       

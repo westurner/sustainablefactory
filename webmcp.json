@@ -48,11 +48,13 @@
       "grassmannian-holographic-imaging-depth-recovery-paper",
       "grassmannian-holographic-principle-paper",
       "grassmannian-huygens-double-slit-oam-paper",
+      "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper",
       "grassmannian-interfacial-electrical-properties-paper",
       "grassmannian-interfacial-heat-transport-paper",
       "grassmannian-kohn-sham-dft-complex-plabic-vrc-paper",
       "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
       "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper",
+      "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper",
       "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
       "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
       "grassmannian-madelung-lagrangian-ddf-jamming-paper",
@@ -95,12 +97,14 @@
       "grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper",
       "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
       "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
+      "grassmannian-signals-simultr-unified-platform-paper",
       "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "grassmannian-splat-mechanics-paper",
       "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
       "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
       "grassmannian-superradiance-zeldovich-cw-lasers-paper",
       "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
+      "grassmannian-tangential-swirl-physical-correlates-paper",
       "grassmannian-tautochrone-and-bio-qci-complexity-performance-paper",
       "grassmannian-tequila-rust-pyo3-quantum-simulator-paper",
       "grassmannian-thermal-compton-raman-paper",
@@ -108,6 +112,7 @@
       "grassmannian-time-crystals-optical-time-reflection-paper",
       "grassmannian-tuning-materials-with-light-paper",
       "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
+      "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
       "grassmannian-unification-applications-roadmap-paper",
       "grassmannian-vectorial-longitudinal-polarization-paper",
       "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
@@ -138,6 +143,7 @@
       "schema",
       "search",
       "signals-blueprint",
+      "signals-simultr-plan",
       "software-plans",
       "soliton-bus",
       "sphinx-meilisearch-architecture",
@@ -216353,6 +216359,169 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper",
+              "build-buy-specification-architecture-for-a-hybrid-grassmannian-multi-physics-circuit-simulator",
+              "buildbuy-specification--architecture-for-a-hybrid-grassmannian-multi-physics-circuit-simulator"
+            ],
+            "level": 1,
+            "title": "Build/Buy Specification & Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "executive-build-buy-decision",
+              "1-executive-buildbuy-decision"
+            ],
+            "level": 2,
+            "title": "1. Executive Build/Buy Decision"
+          },
+          {
+            "ids": [
+              "verified-simulator-landscape-license-matrix-checked-2026-12-22",
+              "2-verified-simulator-landscape--license-matrix-checked-2026-12-22"
+            ],
+            "level": 2,
+            "title": "2. Verified Simulator Landscape & License Matrix (Checked 2026-12-22)"
+          },
+          {
+            "ids": [
+              "architecture-of-the-hybrid-grassmannian-circuit-simulator",
+              "3-architecture-of-the-hybrid-grassmannian-circuit-simulator"
+            ],
+            "level": 2,
+            "title": "3. Architecture of the Hybrid Grassmannian Circuit Simulator"
+          },
+          {
+            "ids": [
+              "table-of-grassmannians-required-simulator-mechanics",
+              "4-table-of-grassmannians--required-simulator-mechanics"
+            ],
+            "level": 2,
+            "title": "4. Table of Grassmannians & Required Simulator Mechanics"
+          },
+          {
+            "ids": [
+              "coverage-of-required-device-entanglement-papers",
+              "41-coverage-of-required-device--entanglement-papers"
+            ],
+            "level": 3,
+            "title": "4.1 Coverage of Required Device & Entanglement Papers"
+          },
+          {
+            "ids": [
+              "coverage-matrix-for-the-eight-optical-amplification-device-papers",
+              "42-coverage-matrix-for-the-eight-optical-amplification-device-papers"
+            ],
+            "level": 3,
+            "title": "4.2 Coverage Matrix for the Eight Optical-Amplification Device Papers"
+          },
+          {
+            "ids": [
+              "do-polaritons-spps-matter-more-than-quantum-trajectories-and-turner-models-17a-17b-uv-ir-in-circuit-simulations",
+              "43-do-polaritons--spps-matter-more-than-quantum-trajectories-and-turner-models-17a17b-uvir-in-circuit-simulations"
+            ],
+            "level": 3,
+            "title": "4.3 Do Polaritons & SPPs Matter More Than Quantum Trajectories and Turner Models 17a/17b (UV/IR) in Circuit Simulations?"
+          },
+          {
+            "ids": [
+              "telecom-1550-nm-datacenter-hpc-optical-bus-wavelengths-parametric-cnc-repeater-spacing-todo-n-resolved",
+              "44-telecom-1550-nm-datacenter--hpc-optical-bus-wavelengths--parametric-cnc-repeater-spacing-todon-resolved"
+            ],
+            "level": 3,
+            "title": "4.4 Telecom (1550 nm), Datacenter, & HPC Optical Bus Wavelengths + Parametric CNC Repeater Spacing ({todo:n} Resolved)"
+          },
+          {
+            "ids": [
+              "laser-production-processes-holographic-nanolithography-devices-nanolith-holo-5-papers",
+              "45-laser-production-processes--holographic--nanolithography-devices-nanolithholo-5-papers"
+            ],
+            "level": 3,
+            "title": "4.5 Laser Production Processes & Holographic / Nanolithography Devices (nanolith|holo, 5 Papers)"
+          },
+          {
+            "ids": [
+              "quantum-trajectories-nondestructive-measurement-signals-nondestructive-homodyne-readout-quantum-jeffreyluders-sensors",
+              "46-quantum-trajectories-nondestructive-measurement-signalsnondestructive-homodyne-readout--quantum-jeffreyl\u00fcders-sensors"
+            ],
+            "level": 3,
+            "title": "4.6 Quantum Trajectories, Nondestructive Measurement (Signals.NonDestructive), Homodyne Readout, & Quantum Jeffrey\u2013L\u00fcders Sensors"
+          },
+          {
+            "ids": [
+              "coupled-multi-physics-mna-stamp-rtd-ndr-sa-mna-solve-dc",
+              "47-coupled-multi-physics-mna-stamp-rtd-ndr--sa--mna_solve_dc"
+            ],
+            "level": 3,
+            "title": "4.7 Coupled Multi-Physics MNA Stamp (RTD-NDR + SA \u2192 mna_solve_dc)"
+          },
+          {
+            "ids": [
+              "already-integrated-3d-multi-domain-rust-simulators-clustered-renumbered-tauri-web-overlap-matrix",
+              "48-already-integrated-3d--multi-domain-rust-simulators-clustered-renumbered--tauri-web-overlap-matrix"
+            ],
+            "level": 3,
+            "title": "4.8 Already-Integrated 3D & Multi-Domain Rust Simulators (Clustered, Renumbered, & tauri-web Overlap Matrix)"
+          },
+          {
+            "ids": [
+              "clustered-feature-overlap-matrix-paper-tauri-web-wasm32-companion-components",
+              "clustered-feature-overlap-matrix-paper-tauri-web-wasm32--companion-components"
+            ],
+            "level": 4,
+            "title": "Clustered Feature Overlap Matrix (Paper, tauri-web, wasm32, & Companion Components)"
+          },
+          {
+            "ids": [
+              "phased-implementation-roadmap-epistemic-boundaries",
+              "5-phased-implementation-roadmap--epistemic-boundaries"
+            ],
+            "level": 2,
+            "title": "5. Phased Implementation Roadmap & Epistemic Boundaries"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "6-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "6. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary-of-acronyms",
+              "7-glossary-of-acronyms"
+            ],
+            "level": 2,
+            "title": "7. Glossary of Acronyms"
+          },
+          {
+            "ids": [
+              "scholarly-references-metadata",
+              "scholarly-references--metadata"
+            ],
+            "level": 3,
+            "title": "Scholarly References & Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md",
+      "title": "Build/Buy Specification & Architecture for a Hybrid Grassmannian Multi-Physics Circuit Simulator",
+      "url": "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-interfacial-electrical-properties-paper",
       "doctree": {
         "headings": [
@@ -216951,6 +217120,127 @@
       "source": "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md",
       "title": "Lignolux Holographic Archival Tape (LHAT, 12\\text{ }\\mu\\text{m} \\times 10\\text{ km}, 720\\text{ TB} Raw / 480\\text{ TB} Usable vs. 18\\text{ TB} LTO-9): 3{,}000\\times OAM-Bragg-Polarization Volumetric Multiplexing, Zero-Iteration Log-Polar 64\\times 64 FFT Tracking, 182\\text{ fs} VACNT Kapitza Quench, and 635\\text{ nm} QFT-RK Selective Rewritability in Lean 4, Rust/WASM, Python, and KiCAD v8",
       "url": "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper",
+              "lhat-v3-lhat-v4-lhat-v5-spiking-photonic-soliton-bus-architectures-for-energy-efficient-neuromorphic-llm-hosting-classical-reversible-computing",
+              "lhat-v3-lhat-v4--lhat-v5-spiking-photonic-soliton-bus-architectures-for-energy-efficient-neuromorphic-llm-hosting--classical-reversible-computing"
+            ],
+            "level": 1,
+            "title": "LHAT-v3, LHAT-v4, & LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "architectural-evolution-lhat-v1-to-lhat-v2-to-lhat-v3-to-lhat-v4-to-lhat-v5",
+              "1-architectural-evolution-lhat-v1--lhat-v2--lhat-v3--lhat-v4--lhat-v5"
+            ],
+            "level": 2,
+            "title": "1. Architectural Evolution: LHAT-v1 \\to LHAT-v2 \\to LHAT-v3 \\to LHAT-v4 \\to LHAT-v5"
+          },
+          {
+            "ids": [
+              "engineering-critique-gap-closure-audit",
+              "11-engineering-critique--gap-closure-audit"
+            ],
+            "level": 3,
+            "title": "1.1 Engineering Critique & Gap-Closure Audit"
+          },
+          {
+            "ids": [
+              "integrating-spikingbrain-arxiv-2509-05276-standard-silicon-transistor-lif-nature-2025",
+              "2-integrating-spikingbrain-arxiv250905276--standard-silicon-transistor-lif-nature-2025"
+            ],
+            "level": 2,
+            "title": "2. Integrating SpikingBrain (arXiv:2509.05276) & Standard Silicon Transistor LIF (Nature 2025)"
+          },
+          {
+            "ids": [
+              "seven-photonic-spiking-mechanisms-on-lhat-the-n-lig-soliton-bus",
+              "3-seven-photonic-spiking-mechanisms-on-lhat--the-n-lig-soliton-bus"
+            ],
+            "level": 2,
+            "title": "3. Seven Photonic Spiking Mechanisms on LHAT & the N-LIG Soliton Bus"
+          },
+          {
+            "ids": [
+              "lhat-v5-classical-reversible-soliton-collision-computing-clifford-minus-t-sufficiency",
+              "4-lhat-v5-classical--reversible-soliton-collision-computing-clifford-minus--sufficiency"
+            ],
+            "level": 2,
+            "title": "4. LHAT-v5 Classical & Reversible Soliton-Collision Computing (Clifford-Minus-T Sufficiency)"
+          },
+          {
+            "ids": [
+              "lhat-v5-kicad-eda-volumetric-3d-spline-gdsii-cbom-design",
+              "41-lhat-v5-kicad-eda-volumetric-3d-spline-gdsii--cbom-design"
+            ],
+            "level": 3,
+            "title": "4.1 LHAT-v5 KiCad EDA, Volumetric 3D Spline, GDSII, & CBOM Design"
+          },
+          {
+            "ids": [
+              "tri-language-verification-ledger-qfim-mpemba-acceleration",
+              "5-tri-language-verification-ledger--qfim--mpemba-acceleration"
+            ],
+            "level": 2,
+            "title": "5. Tri-Language Verification Ledger & QFIM / Mpemba Acceleration"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "6-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "6. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "epistemic-boundaries-scholarly-references-glossary",
+              "7-epistemic-boundaries-scholarly-references--glossary"
+            ],
+            "level": 2,
+            "title": "7. Epistemic Boundaries, Scholarly References, & Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "glossary-of-acronyms"
+            ],
+            "level": 3,
+            "title": "Glossary of Acronyms"
+          },
+          {
+            "ids": [
+              "bibtex-schema-org-metadata",
+              "bibtex--schemaorg-metadata"
+            ],
+            "level": 3,
+            "title": "BibTeX & schema.org Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md",
+      "title": "LHAT-v3, LHAT-v4, & LHAT-v5: Spiking Photonic Soliton Bus Architectures for Energy-Efficient Neuromorphic LLM Hosting & Classical Reversible Computing",
+      "url": "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.html"
     },
     {
       "children": [],
@@ -219521,6 +219811,30 @@
           },
           {
             "ids": [
+              "static-ngl-layer-split-llama-cpp-style-24b32b-model-compatibility-on-8-gib-rtx-4060-host-ram",
+              "94-static--ngl-layer-split-llamacpp-style--24b32b-model-compatibility-on-8-gib-rtx-4060--host-ram"
+            ],
+            "level": 3,
+            "title": "9.4 Static -ngl Layer-Split (llama.cpp-Style) & 24B\u201332B Model Compatibility on 8 GiB RTX 4060 + Host RAM"
+          },
+          {
+            "ids": [
+              "live-measured-24b32b-benchmarks-tools-bench-large-models-24b-32b-py-16-thread-cpu",
+              "live-measured-24b32b-benchmarks-toolsbench_large_models_24b_32bpy-16-thread-cpu"
+            ],
+            "level": 4,
+            "title": "Live Measured 24B\u201332B Benchmarks (tools/bench_large_models_24b_32b.py, 16-Thread CPU)"
+          },
+          {
+            "ids": [
+              "neuromorphic-2-5-w-energy-compounding-lhat-v3-roadmap-plucker-qfim-acceleration",
+              "95-neuromorphic-25-w-energy-compounding-lhat-v3-roadmap--pl\u00fccker--qfim-acceleration"
+            ],
+            "level": 3,
+            "title": "9.5 Neuromorphic 2.5 W Energy Compounding, LHAT-v3 Roadmap, & Pl\u00fccker / QFIM Acceleration"
+          },
+          {
+            "ids": [
               "reproducible-validation-commands",
               "10-reproducible-validation-commands"
             ],
@@ -219596,6 +219910,14 @@
             ],
             "level": 3,
             "title": "schema.org JSON-LD Metadata"
+          },
+          {
+            "ids": [
+              "glossary-of-acronyms",
+              "12-glossary-of-acronyms"
+            ],
+            "level": 2,
+            "title": "12. Glossary of Acronyms"
           }
         ]
       },
@@ -221203,11 +221525,11 @@
           {
             "ids": [
               "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper",
-              "quantum-trajectories-in-complex-grassmannian-mathrm-gr-mathbb-c-k-n-three-channel-pluckermadelungqfim-f-mu-nu-4-g-mu-nu-mathrm-fs-dual-schubert-igpe-and-dilatant-dark-fluid-ddf-mechanics-model-fitting-check-figures-and-relative-comparisons-across-superconducting-qubits-evanescent-tunneling-speeds-relativistic-weak-values-time-diffraction-and-nonlinear-photon-vortices-in-lean-4-and-rust",
-              "quantum-trajectories-in-complex-grassmannian--three-channel-pl\u00fcckermadelungqfim--dual-schubert-igpe-and-dilatant-dark-fluid-ddf-mechanics-model-fitting-check-figures-and-relative-comparisons-across-superconducting-qubits-evanescent-tunneling-speeds-relativistic-weak-values-time-diffraction-and-nonlinear-photon-vortices-in-lean-4-and-rust"
+              "quantum-trajectories-in-complex-grassmannian-mathrm-gr-mathbb-c-k-n-three-channel-pluckermadelungqfim-f-mu-nu-4-g-mu-nu-mathrm-fs-dual-schubert-igpe-and-turner-models-17a-17b-model-fitting-check-figures-and-relative-comparisons-across-superconducting-qubits-evanescent-tunneling-speeds-relativistic-weak-values-time-diffraction-and-nonlinear-photon-vortices-in-lean-4-and-rust",
+              "quantum-trajectories-in-complex-grassmannian--three-channel-pl\u00fcckermadelungqfim--dual-schubert-igpe-and-turner-models-17a--17b-model-fitting-check-figures-and-relative-comparisons-across-superconducting-qubits-evanescent-tunneling-speeds-relativistic-weak-values-time-diffraction-and-nonlinear-photon-vortices-in-lean-4-and-rust"
             ],
             "level": 1,
-            "title": "Quantum Trajectories in Complex Grassmannian \\mathrm{Gr}_{\\mathbb{C}}(k,n), Three-Channel Pl\u00fccker\u2013Madelung\u2013QFIM (F_{\\mu\\nu} = 4\\,g_{\\mu\\nu}^{\\mathrm{FS}}), Dual-Schubert iGPE, and Dilatant Dark Fluid (DDF) Mechanics: Model Fitting, Check Figures, and Relative Comparisons Across Superconducting Qubits, Evanescent Tunneling Speeds, Relativistic Weak Values, Time Diffraction, and Nonlinear Photon Vortices in Lean 4 and Rust"
+            "title": "Quantum Trajectories in Complex Grassmannian \\mathrm{Gr}_{\\mathbb{C}}(k,n), Three-Channel Pl\u00fccker\u2013Madelung\u2013QFIM (F_{\\mu\\nu} = 4\\,g_{\\mu\\nu}^{\\mathrm{FS}}), Dual-Schubert iGPE, and Turner Models 17a / 17b: Model Fitting, Check Figures, and Relative Comparisons Across Superconducting Qubits, Evanescent Tunneling Speeds, Relativistic Weak Values, Time Diffraction, and Nonlinear Photon Vortices in Lean 4 and Rust"
           },
           {
             "ids": [
@@ -221291,11 +221613,43 @@
           },
           {
             "ids": [
-              "relativistic-weak-value-photon-trajectories-foo-et-al-20222025-vs-ddf-painlevegullstrand-klein-quadric-mathcal-q-4-regularization",
-              "5-relativistic-weak-value-photon-trajectories-foo-et-al-20222025-vs-ddf-painlev\u00e9gullstrand--klein-quadric--regularization"
+              "relativistic-weak-value-photon-trajectories-foo-et-al-20222025-the-model-16a-b-to-17a-17b-gravitational-background-update",
+              "5-relativistic-weak-value-photon-trajectories-foo-et-al-20222025--the-model-16ab--17a17b-gravitational-background-update"
             ],
             "level": 2,
-            "title": "5. Relativistic Weak-Value Photon Trajectories (Foo et al. 2022\u20132025) vs. DDF Painlev\u00e9\u2013Gullstrand & Klein Quadric \\mathcal{Q}_4 Regularization"
+            "title": "5. Relativistic Weak-Value Photon Trajectories (Foo et al. 2022\u20132025) & the Model 16a/b \\to 17a/17b Gravitational Background Update"
+          },
+          {
+            "ids": [
+              "operational-weak-value-velocity-lorentz-addition-and-schwarzschildalcubierre-geodesics",
+              "51-operational-weak-value-velocity-lorentz-addition-and-schwarzschildalcubierre-geodesics"
+            ],
+            "level": 3,
+            "title": "5.1 Operational Weak-Value Velocity, Lorentz Addition, and Schwarzschild\u2013Alcubierre Geodesics"
+          },
+          {
+            "ids": [
+              "why-our-gravitational-trajectory-model-changed-from-bare-ddf-1315b-and-16a-16b-to-turner-models-17a-17b",
+              "52-why-our-gravitational-trajectory-model-changed-from-bare-ddf-1315b-and-16a16b-to-turner-models-17a--17b"
+            ],
+            "level": 3,
+            "title": "5.2 Why Our Gravitational Trajectory Model Changed: From Bare DDF (13\u201315b) and 16a/16b to Turner Models 17a & 17b"
+          },
+          {
+            "ids": [
+              "model-evolution-comparison-for-relativistic-gravitational-trajectories-1316b-vs-17a-vs-17b",
+              "53-model-evolution-comparison-for-relativistic--gravitational-trajectories-1316b-vs-17a-vs-17b"
+            ],
+            "level": 3,
+            "title": "5.3 Model Evolution Comparison for Relativistic & Gravitational Trajectories (13\u201316b vs. 17a vs. 17b)"
+          },
+          {
+            "ids": [
+              "bohmian-nodal-singularity-free-core-audit-er-epr-throat-stability-quantumtrajectories-lean-sec-9-qg-eng-5-qg-eng-11e",
+              "54-bohmian-nodal-singularity-free-core-audit--erepr-throat-stability-quantumtrajectorieslean-sec-9-qg-eng-5-qg-eng-11e"
+            ],
+            "level": 3,
+            "title": "5.4 Bohmian Nodal-Singularity-Free Core Audit & ER=EPR Throat Stability (QuantumTrajectories.lean Sec. 9, QG-ENG-5, QG-ENG-11e)"
           },
           {
             "ids": [
@@ -221371,7 +221725,7 @@
         ]
       },
       "source": "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md",
-      "title": "Quantum Trajectories in Complex Grassmannian \\mathrm{Gr}_{\\mathbb{C}}(k,n), Three-Channel Pl\u00fccker\u2013Madelung\u2013QFIM (F_{\\mu\\nu} = 4\\,g_{\\mu\\nu}^{\\mathrm{FS}}), Dual-Schubert iGPE, and Dilatant Dark Fluid (DDF) Mechanics: Model Fitting, Check Figures, and Relative Comparisons Across Superconducting Qubits, Evanescent Tunneling Speeds, Relativistic Weak Values, Time Diffraction, and Nonlinear Photon Vortices in Lean 4 and Rust",
+      "title": "Quantum Trajectories in Complex Grassmannian \\mathrm{Gr}_{\\mathbb{C}}(k,n), Three-Channel Pl\u00fccker\u2013Madelung\u2013QFIM (F_{\\mu\\nu} = 4\\,g_{\\mu\\nu}^{\\mathrm{FS}}), Dual-Schubert iGPE, and Turner Models 17a / 17b: Model Fitting, Check Figures, and Relative Comparisons Across Superconducting Qubits, Evanescent Tunneling Speeds, Relativistic Weak Values, Time Diffraction, and Nonlinear Photon Vortices in Lean 4 and Rust",
       "url": "grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.html"
     },
     {
@@ -223108,6 +223462,96 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-signals-simultr-unified-platform-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-signals-simultr-unified-platform-paper",
+              "unified-multi-physics-simulation-platform-architecture-dry-integration-of-lean-4-signals-rust-pyo3-wasm-signals-tvtuner-signals-simultr-and-particlewavefluid",
+              "unified-multi-physics-simulation-platform-architecture-dry-integration-of-lean-4-signals-rustpyo3wasm-signals-tvtuner-signals-simultr-and-particlewavefluid"
+            ],
+            "level": 1,
+            "title": "Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 Signals, Rust/PyO3/WASM, signals-tvtuner, signals-simultr, and particlewavefluid"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "unified-six-component-architecture-single-source-of-truth",
+              "1-unified-six-component-architecture-single-source-of-truth"
+            ],
+            "level": 2,
+            "title": "1. Unified Six-Component Architecture (Single Source of Truth)"
+          },
+          {
+            "ids": [
+              "fact-check-framework-decision-particlewavefluid-vs-tauri-tanstack-start-next-js",
+              "2-fact-check--framework-decision-particlewavefluid-vs-tauri--tanstack-start--nextjs"
+            ],
+            "level": 2,
+            "title": "2. Fact Check & Framework Decision: particlewavefluid vs. Tauri / TanStack Start / Next.js"
+          },
+          {
+            "ids": [
+              "mapping-all-19-particlewavefluid-simulators-schema-assets",
+              "3-mapping-all-19-particlewavefluid-simulators--schema-assets"
+            ],
+            "level": 2,
+            "title": "3. Mapping All 19 particlewavefluid Simulators & Schema Assets"
+          },
+          {
+            "ids": [
+              "schema-driven-ui-epistemic-boundaries",
+              "4-schema-driven-ui--epistemic-boundaries"
+            ],
+            "level": 2,
+            "title": "4. Schema-Driven UI & Epistemic Boundaries"
+          },
+          {
+            "ids": [
+              "reproducible-verification-commands",
+              "5-reproducible-verification-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Verification Commands"
+          },
+          {
+            "ids": [
+              "commands-to-run-each-cargo-binary-bin",
+              "51-commands-to-run-each-cargo-binary-bin"
+            ],
+            "level": 3,
+            "title": "5.1 Commands to Run Each Cargo Binary (bin)"
+          },
+          {
+            "ids": [
+              "glossary-of-acronyms",
+              "6-glossary-of-acronyms"
+            ],
+            "level": 2,
+            "title": "6. Glossary of Acronyms"
+          },
+          {
+            "ids": [
+              "metadata"
+            ],
+            "level": 3,
+            "title": "Metadata"
+          }
+        ]
+      },
+      "source": "grassmannian-signals-simultr-unified-platform-paper.md",
+      "title": "Unified Multi-Physics Simulation Platform Architecture: DRY Integration of Lean 4 Signals, Rust/PyO3/WASM, signals-tvtuner, signals-simultr, and particlewavefluid",
+      "url": "grassmannian-signals-simultr-unified-platform-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "doctree": {
         "headings": [
@@ -223998,6 +224442,150 @@
       "source": "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md",
       "title": "Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, Upgraded LHAT-v2 Archival Tape, and the Lignolux Super-HPBH Heat Pump / Battery / Heater",
       "url": "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-tangential-swirl-physical-correlates-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-tangential-swirl-physical-correlates-paper",
+              "physical-correlates-of-synthetic-tangential-swirl-formal-analysis-tri-language-implementation-and-literature-check-figure-benchmarks"
+            ],
+            "level": 1,
+            "title": "Physical Correlates of Synthetic Tangential Swirl: Formal Analysis, Tri-Language Implementation, and Literature Check-Figure Benchmarks"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "taxonomy-of-the-six-physical-correlates",
+              "1-taxonomy-of-the-six-physical-correlates"
+            ],
+            "level": 2,
+            "title": "1. Taxonomy of the Six Physical Correlates"
+          },
+          {
+            "ids": [
+              "exact-mathematical-formulations-formal-proofs",
+              "2-exact-mathematical-formulations--formal-proofs"
+            ],
+            "level": 2,
+            "title": "2. Exact Mathematical Formulations & Formal Proofs"
+          },
+          {
+            "ids": [
+              "literature-check-figure-benchmarks-lean-4-rust-pyo3-python-js-parity",
+              "3-literature-check-figure-benchmarks-lean-4--rust--pyo3--python--js-parity"
+            ],
+            "level": 2,
+            "title": "3. Literature Check-Figure Benchmarks (Lean 4 / Rust / PyO3 / Python / JS Parity)"
+          },
+          {
+            "ids": [
+              "modeling-tangential-swirl-via-mathrm-gr-mathbb-c-2-4-dual-schubert-igpe-and-qfim-f-mu-nu-4-g-mu-nu-mathrm-fs",
+              "4-modeling-tangential-swirl-via--dual-schubert-igpe-and-qfim-"
+            ],
+            "level": 2,
+            "title": "4. Modeling Tangential Swirl via \\mathrm{Gr}_{\\mathbb{C}}(2,4), Dual-Schubert iGPE, and QFIM (F_{\\mu\\nu} = 4\\,g_{\\mu\\nu}^{\\mathrm{FS}})"
+          },
+          {
+            "ids": [
+              "quantum-geometric-tensor-decomposition-berry-gyro",
+              "41-quantum-geometric-tensor-decomposition-berry-gyro"
+            ],
+            "level": 3,
+            "title": "4.1 Quantum Geometric Tensor Decomposition (berry-gyro)"
+          },
+          {
+            "ids": [
+              "three-channel-pluckermadelungqfim-core-regularization-plucker-vortex",
+              "42-three-channel-pl\u00fcckermadelungqfim--core-regularization-plucker-vortex"
+            ],
+            "level": 3,
+            "title": "4.2 Three-Channel Pl\u00fccker\u2013Madelung\u2013QFIM & Core Regularization (plucker-vortex)"
+          },
+          {
+            "ids": [
+              "dual-schubert-igpe-cross-sector-torque-dual-schubert-torque",
+              "43-dual-schubert-igpe-cross-sector-torque-dual-schubert-torque"
+            ],
+            "level": 3,
+            "title": "4.3 Dual-Schubert iGPE Cross-Sector Torque (dual-schubert-torque)"
+          },
+          {
+            "ids": [
+              "swirl-curl-and-vortex-insights-from-the-quantum-trajectories-paper",
+              "5-swirl-curl-and-vortex-insights-from-the-quantum-trajectories-paper"
+            ],
+            "level": 2,
+            "title": "5. Swirl, Curl, and Vortex Insights from the Quantum Trajectories Paper"
+          },
+          {
+            "ids": [
+              "additional-geometric-swirl-quantum-trajectory-check-figures",
+              "additional-geometric-swirl--quantum-trajectory-check-figures"
+            ],
+            "level": 3,
+            "title": "Additional Geometric Swirl & Quantum Trajectory Check Figures"
+          },
+          {
+            "ids": [
+              "three-mode-drop-in-architecture-in-particlewavefluid",
+              "6-three-mode-drop-in-architecture-in-particlewavefluid"
+            ],
+            "level": 2,
+            "title": "6. Three-Mode Drop-In Architecture in particlewavefluid"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "7-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "7. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary",
+              "8-glossary"
+            ],
+            "level": 2,
+            "title": "8. Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 2,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld",
+              "schemaorg-json-ld"
+            ],
+            "level": 2,
+            "title": "Schema.org JSON-LD"
+          }
+        ]
+      },
+      "source": "grassmannian-tangential-swirl-physical-correlates-paper.md",
+      "title": "Physical Correlates of Synthetic Tangential Swirl: Formal Analysis, Tri-Language Implementation, and Literature Check-Figure Benchmarks",
+      "url": "grassmannian-tangential-swirl-physical-correlates-paper.html"
     },
     {
       "children": [],
@@ -225358,6 +225946,118 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
+              "integrated-turner-models-18a-and-18b-extending-covariant-nonlocal-twistor-17a-and-custodial-backreacted-ddf-17b-gravity-with-geometric-tangential-swirl-three-channel-qfim-core-regularization-and-dual-schubert-angular-momentum-exchange"
+            ],
+            "level": 1,
+            "title": "Integrated Turner Models 18a and 18b: Extending Covariant Nonlocal Twistor (17a) and Custodial Backreacted DDF (17b) Gravity with Geometric Tangential Swirl, Three-Channel QFIM Core Regularization, and Dual-Schubert Angular-Momentum Exchange"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "branch-architecture-18a-vs-18b",
+              "1-branch-architecture-18a-vs-18b"
+            ],
+            "level": 2,
+            "title": "1. Branch Architecture: 18a vs. 18b"
+          },
+          {
+            "ids": [
+              "formal-lean-4-theorems-signals-quantumgravity-model18",
+              "2-formal-lean-4-theorems-signalsquantumgravitymodel18"
+            ],
+            "level": 2,
+            "title": "2. Formal Lean 4 Theorems (Signals.QuantumGravity.Model18)"
+          },
+          {
+            "ids": [
+              "literature-check-figure-benchmarks-45-digit-mpmath-rust-pyo3-parity",
+              "3-literature-check-figure-benchmarks-45-digit-mpmath--rustpyo3-parity"
+            ],
+            "level": 2,
+            "title": "3. Literature Check-Figure Benchmarks (45-Digit mpmath & Rust/PyO3 Parity)"
+          },
+          {
+            "ids": [
+              "a-gravitational-field-theoretic-sector-18a-18b",
+              "3a-gravitational--field-theoretic-sector-18a--18b"
+            ],
+            "level": 3,
+            "title": "3A. Gravitational & Field-Theoretic Sector (18a / 18b)"
+          },
+          {
+            "ids": [
+              "b-cross-domain-analog-swirl-quantum-trajectory-constitutive-benchmarks",
+              "3b-cross-domain-analog-swirl--quantum-trajectory-constitutive-benchmarks"
+            ],
+            "level": 3,
+            "title": "3B. Cross-Domain Analog Swirl & Quantum-Trajectory Constitutive Benchmarks"
+          },
+          {
+            "ids": [
+              "adversarial-critique-gap-closure-m18-1m18-6",
+              "4-adversarial-critique--gap-closure-m18-1m18-6"
+            ],
+            "level": 2,
+            "title": "4. Adversarial Critique & Gap-Closure (M18-1\u2013M18-6)"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "5-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary",
+              "6-glossary"
+            ],
+            "level": 2,
+            "title": "6. Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 2,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld",
+              "schemaorg-json-ld"
+            ],
+            "level": 2,
+            "title": "Schema.org JSON-LD"
+          }
+        ]
+      },
+      "source": "grassmannian-turner-models-18a-18b-tangential-swirl-paper.md",
+      "title": "Integrated Turner Models 18a and 18b: Extending Covariant Nonlocal Twistor (17a) and Custodial Backreacted DDF (17b) Gravity with Geometric Tangential Swirl, Three-Channel QFIM Core Regularization, and Dual-Schubert Angular-Momentum Exchange",
+      "url": "grassmannian-turner-models-18a-18b-tangential-swirl-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-unification-applications-roadmap-paper",
       "doctree": {
         "headings": [
@@ -225411,11 +226111,11 @@
           },
           {
             "ids": [
-              "revised-turner-2026-superposition-model-6-gravity-gravitational-wave-lineage-models-14a-14b-15a-15b-16a-16b-and-candidate-17a-17b",
-              "14-revised-turner-2026-superposition-model-6-gravity--gravitational-wave-lineage-models-14a14b-15a15b-16a16b-and-candidate-17a17b"
+              "revised-turner-2026-superposition-model-6-gravity-gravitational-wave-lineage-models-14a-14b-15a-15b-16a-16b-17a-17b-and-geometric-swirl-18a-18b",
+              "14-revised-turner-2026-superposition-model-6-gravity--gravitational-wave-lineage-models-14a14b-15a15b-16a16b-17a17b-and-geometric-swirl-18a18b"
             ],
             "level": 3,
-            "title": "1.4 Revised Turner (2026) Superposition (Model 6), Gravity & Gravitational-Wave Lineage (Models 14a/14b, 15a/15b, 16a/16b, and Candidate 17a/17b)"
+            "title": "1.4 Revised Turner (2026) Superposition (Model 6), Gravity & Gravitational-Wave Lineage (Models 14a/14b, 15a/15b, 16a/16b, 17a/17b, and Geometric-Swirl 18a/18b)"
           },
           {
             "ids": [
@@ -226666,11 +227366,13 @@
         "grassmannian-holographic-imaging-depth-recovery-paper",
         "grassmannian-holographic-principle-paper",
         "grassmannian-huygens-double-slit-oam-paper",
+        "grassmannian-hybrid-circuit-simulator-build-buy-spec-paper",
         "grassmannian-interfacial-electrical-properties-paper",
         "grassmannian-interfacial-heat-transport-paper",
         "grassmannian-kohn-sham-dft-complex-plabic-vrc-paper",
         "grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper",
         "grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper",
+        "grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper",
         "grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper",
         "grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper",
         "grassmannian-madelung-lagrangian-ddf-jamming-paper",
@@ -226713,12 +227415,14 @@
         "grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper",
         "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
         "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
+        "grassmannian-signals-simultr-unified-platform-paper",
         "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
         "grassmannian-splat-mechanics-paper",
         "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
         "grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper",
         "grassmannian-superradiance-zeldovich-cw-lasers-paper",
         "grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper",
+        "grassmannian-tangential-swirl-physical-correlates-paper",
         "grassmannian-tautochrone-and-bio-qci-complexity-performance-paper",
         "grassmannian-tequila-rust-pyo3-quantum-simulator-paper",
         "grassmannian-thermal-compton-raman-paper",
@@ -226726,6 +227430,7 @@
         "grassmannian-time-crystals-optical-time-reflection-paper",
         "grassmannian-tuning-materials-with-light-paper",
         "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
+        "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
         "grassmannian-unification-applications-roadmap-paper",
         "grassmannian-vectorial-longitudinal-polarization-paper",
         "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
@@ -226756,6 +227461,7 @@
         "schema",
         "search",
         "signals-blueprint",
+        "signals-simultr-plan",
         "software-plans",
         "soliton-bus",
         "sphinx-meilisearch-architecture",
@@ -229804,6 +230510,98 @@
       "source": "signals-blueprint.md",
       "title": "Signals Lean Blueprint",
       "url": "signals-blueprint.html"
+    },
+    {
+      "children": [],
+      "docname": "signals-simultr-plan",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "signals-simultr-plan",
+              "written-plan-signals-simultr-tauri-web-wgpu-wasm32-unified-multi-physics-simulator-particlewavefluid-integration",
+              "written-plan-signals-simultr-tauri-web--wgpu--wasm32-unified-multi-physics-simulator--particlewavefluid-integration"
+            ],
+            "level": 1,
+            "title": "Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator & particlewavefluid Integration"
+          },
+          {
+            "ids": [
+              "objectives-core-dry-decision",
+              "1-objectives--core-dry-decision"
+            ],
+            "level": 2,
+            "title": "1. Objectives & Core DRY Decision"
+          },
+          {
+            "ids": [
+              "six-component-integration-scope-reuse-boundaries",
+              "2-six-component-integration-scope--reuse-boundaries"
+            ],
+            "level": 2,
+            "title": "2. Six-Component Integration Scope & Reuse Boundaries"
+          },
+          {
+            "ids": [
+              "phased-implementation-plan",
+              "3-phased-implementation-plan"
+            ],
+            "level": 2,
+            "title": "3. Phased Implementation Plan"
+          },
+          {
+            "ids": [
+              "phase-1-schema-driven-contract-wasm32-core-verification-zero-ui-rewrite",
+              "phase-1--schema-driven-contract--wasm32-core-verification-zero-ui-rewrite"
+            ],
+            "level": 3,
+            "title": "Phase 1 \u2014 Schema-Driven Contract & wasm32 Core Verification (Zero UI Rewrite)"
+          },
+          {
+            "ids": [
+              "phase-2-copy-signals-tvtuner-tauri-web-wgpu-shell-into-src-signals-simultr",
+              "phase-2--copy-signals-tvtuner-tauri-web--wgpu-shell-into-srcsignals-simultr"
+            ],
+            "level": 3,
+            "title": "Phase 2 \u2014 Copy signals-tvtuner tauri-web + wgpu Shell into src/signals-simultr/"
+          },
+          {
+            "ids": [
+              "phase-3-side-by-side-particlewavefluid-wasm-native-model-selector-integration-all-19-simulators",
+              "phase-3--side-by-side-particlewavefluid-wasm--native-model-selector-integration-all-19-simulators"
+            ],
+            "level": 3,
+            "title": "Phase 3 \u2014 Side-by-Side particlewavefluid WASM & Native Model-Selector Integration (All 19 Simulators)"
+          },
+          {
+            "ids": [
+              "phase-4-automated-wasm-tooling-storage-oxideav-media-features-completed",
+              "phase-4--automated-wasm-tooling-storage--oxideav-media-features-completed"
+            ],
+            "level": 3,
+            "title": "Phase 4 \u2014 Automated WASM Tooling, Storage, & oxideav Media Features (Completed)"
+          },
+          {
+            "ids": [
+              "phase-5-signals-astrolaber-astronomy-wormhole-cosmic-ray-3d-orbital-app-implemented",
+              "phase-5--signals-astrolaber-astronomy-wormhole-cosmic-ray--3d-orbital-app-implemented"
+            ],
+            "level": 3,
+            "title": "Phase 5 \u2014 signals-astrolaber Astronomy, Wormhole, Cosmic-Ray, & 3D Orbital App (Implemented)"
+          },
+          {
+            "ids": [
+              "verification-gates",
+              "4-verification-gates"
+            ],
+            "level": 2,
+            "title": "4. Verification Gates"
+          }
+        ]
+      },
+      "source": "signals-simultr-plan.md",
+      "title": "Written Plan: signals-simultr (tauri-web + wgpu + wasm32) Unified Multi-Physics Simulator & particlewavefluid Integration",
+      "url": "signals-simultr-plan.html"
     },
     {
       "children": [],
