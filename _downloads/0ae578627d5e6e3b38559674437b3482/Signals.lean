@@ -38,6 +38,7 @@ public import Signals.NonDestructive
 public import Signals.NuclearFusion
 public import Signals.OAM
 public import Signals.PenroseZeldovichQ
+public import Signals.PhaseRetrieval
 public import Signals.Photoelectric
 public import Signals.Physlib
 public import Signals.Plabic

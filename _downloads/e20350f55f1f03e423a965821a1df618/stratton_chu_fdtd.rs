@@ -234,17 +234,27 @@ pub fn helmholtz_green(k: f64, r_mag: f64) -> C64 {
     C64::exp_i(k * r_mag).div_scalar(4.0 * PI * r_mag)
 }
 
-/// Exact source-point gradient `grad' G(r, r') = ((1 - i k R) / R^2) * G(k, R) * (r - r')`.
-pub fn helmholtz_green_grad_prime(k: f64, r_vec: [f64; 3]) -> C3 {
+/// Fused outgoing 3D scalar Helmholtz Green's function and source-point gradient
+/// `(G, grad' G)` computing `sqrt`, `sin`, and `cos` only once per surface patch (`P4-5`).
+#[inline]
+pub fn helmholtz_green_and_grad_prime(k: f64, r_vec: [f64; 3]) -> (C64, C3) {
     let r2 = dot3(r_vec, r_vec);
     let r_mag = r2.sqrt();
-    let g = helmholtz_green(k, r_mag);
+    let g = C64::exp_i(k * r_mag).div_scalar(4.0 * PI * r_mag);
     let factor = C64::new(1.0, -k * r_mag).mul(g).div_scalar(r2);
-    [
-        factor.scale(r_vec[0]),
-        factor.scale(r_vec[1]),
-        factor.scale(r_vec[2]),
-    ]
+    (
+        g,
+        [
+            factor.scale(r_vec[0]),
+            factor.scale(r_vec[1]),
+            factor.scale(r_vec[2]),
+        ],
+    )
+}
+
+/// Exact source-point gradient `grad' G(r, r') = ((1 - i k R) / R^2) * G(k, R) * (r - r')`.
+pub fn helmholtz_green_grad_prime(k: f64, r_vec: [f64; 3]) -> C3 {
+    helmholtz_green_and_grad_prime(k, r_vec).1
 }
 
 /// Complex Stratton–Chu sample on an oriented Huygens surface patch.
@@ -274,9 +284,7 @@ pub fn integrate_stratton_chu_3d(
     let neg_i_w_eps = C64::new(0.0, -omega * eps);
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let r_mag = norm3(r_vec);
-        let g = helmholtz_green(k, r_mag);
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let n_x_h = c3_cross_rc(p.normal, p.h);
         let n_x_e = c3_cross_rc(p.normal, p.e);
         let n_dot_e = c3_dot_rc(p.normal, p.e);
@@ -452,35 +460,41 @@ fn run_3d_yee_core(n: usize, steps: usize, sigma: f64) -> (f64, Vec<SurfacePatch
     let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
     let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
 
+    let s_x = n * n;
+    let s_y = n;
     for step in 0..steps {
-        // Update H = H - (dt / mu) curl(E)
+        // Update H = H - (dt / mu) curl(E) with hoisted stride offsets (P4-5)
         for i in 0..(n - 1) {
+            let qi = i * s_x;
             for j in 0..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 0..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    let dez_dy = ez[idx3(i, j + 1, k, n)] - ez[q];
-                    let dey_dz = ey[idx3(i, j, k + 1, n)] - ey[q];
-                    let dex_dz = ex[idx3(i, j, k + 1, n)] - ex[q];
-                    let dez_dx = ez[idx3(i + 1, j, k, n)] - ez[q];
-                    let dey_dx = ey[idx3(i + 1, j, k, n)] - ey[q];
-                    let dex_dy = ex[idx3(i, j + 1, k, n)] - ex[q];
+                    let q = qj + k;
+                    let dez_dy = ez[q + s_y] - ez[q];
+                    let dey_dz = ey[q + 1] - ey[q];
+                    let dex_dz = ex[q + 1] - ex[q];
+                    let dez_dx = ez[q + s_x] - ez[q];
+                    let dey_dx = ey[q + s_x] - ey[q];
+                    let dex_dy = ex[q + s_y] - ex[q];
                     hx[q] -= ch * (dez_dy - dey_dz);
                     hy[q] -= ch * (dex_dz - dez_dx);
                     hz[q] -= ch * (dey_dx - dex_dy);
                 }
             }
         }
-        // Update E = damp * E + (dt / eps) curl(H)
+        // Update E = damp * E + (dt / eps) curl(H) with hoisted stride offsets (P4-5)
         for i in 1..(n - 1) {
+            let qi = i * s_x;
             for j in 1..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 1..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    let dhz_dy = hz[q] - hz[idx3(i, j - 1, k, n)];
-                    let dhy_dz = hy[q] - hy[idx3(i, j, k - 1, n)];
-                    let dhx_dz = hx[q] - hx[idx3(i, j, k - 1, n)];
-                    let dhz_dx = hz[q] - hz[idx3(i - 1, j, k, n)];
-                    let dhy_dx = hy[q] - hy[idx3(i - 1, j, k, n)];
-                    let dhx_dy = hx[q] - hx[idx3(i, j - 1, k, n)];
+                    let q = qj + k;
+                    let dhz_dy = hz[q] - hz[q - s_y];
+                    let dhy_dz = hy[q] - hy[q - 1];
+                    let dhx_dz = hx[q] - hx[q - 1];
+                    let dhz_dx = hz[q] - hz[q - s_x];
+                    let dhy_dx = hy[q] - hy[q - s_x];
+                    let dhx_dy = hx[q] - hx[q - s_y];
                     ex[q] = ex[q] * damp + ce * (dhz_dy - dhy_dz);
                     ey[q] = ey[q] * damp + ce * (dhx_dz - dhz_dx);
                     ez[q] = ez[q] * damp + ce * (dhy_dx - dhx_dy);
@@ -515,7 +529,6 @@ fn run_3d_yee_core(n: usize, steps: usize, sigma: f64) -> (f64, Vec<SurfacePatch
                         + ex[idx3(f, j + 1, k + 1, n)]);
                 let ey_f = 0.5 * (ey[idx3(f, j, k, n)] + ey[idx3(f, j, k + 1, n)]);
                 let ez_f = 0.5 * (ez[idx3(f, j, k, n)] + ez[idx3(f, j + 1, k, n)]);
-        // Also check clean dipole pattern: remove redundant hx_f var
                 let hy_f = 0.25
                     * (hy[idx3(f - 1, j, k, n)]
                         + hy[idx3(f - 1, j + 1, k, n)]
@@ -655,9 +668,7 @@ pub fn integrate_riemann_silberstein_stratton_chu_3d(
     let inv_c = 1.0 / c;
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let r_mag = norm3(r_vec);
-        let g = helmholtz_green(k, r_mag);
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let e_c = c3_scale(p.e, C64::from_real(inv_c));
         let ib = c3_scale(p.h, C64::new(0.0, mu));
         let fp = c3_add(e_c, ib);
@@ -806,14 +817,18 @@ fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> 
     let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
     let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
 
+    let s_x = n * n;
+    let s_y = n;
     for step in 0..steps {
         for i in 0..(n - 1) {
+            let qi = i * s_x;
             for j in 0..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 0..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    hx[q] -= ch * ((ez[idx3(i, j + 1, k, n)] - ez[q]) - (ey[idx3(i, j, k + 1, n)] - ey[q]));
-                    hy[q] -= ch * ((ex[idx3(i, j, k + 1, n)] - ex[q]) - (ez[idx3(i + 1, j, k, n)] - ez[q]));
-                    hz[q] -= ch * ((ey[idx3(i + 1, j, k, n)] - ey[q]) - (ex[idx3(i, j + 1, k, n)] - ex[q]));
+                    let q = qj + k;
+                    hx[q] -= ch * ((ez[q + s_y] - ez[q]) - (ey[q + 1] - ey[q]));
+                    hy[q] -= ch * ((ex[q + 1] - ex[q]) - (ez[q + s_x] - ez[q]));
+                    hz[q] -= ch * ((ey[q + s_x] - ey[q]) - (ex[q + s_y] - ex[q]));
                 }
             }
         }
@@ -836,12 +851,14 @@ fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> 
             }
         }
         for i in 1..(n - 1) {
+            let qi = i * s_x;
             for j in 1..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 1..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    ex[q] += ce * ((hz[q] - hz[idx3(i, j - 1, k, n)]) - (hy[q] - hy[idx3(i, j, k - 1, n)]));
-                    ey[q] += ce * ((hx[q] - hx[idx3(i, j, k - 1, n)]) - (hz[q] - hz[idx3(i - 1, j, k, n)]));
-                    ez[q] += ce * ((hy[q] - hy[idx3(i - 1, j, k, n)]) - (hx[q] - hx[idx3(i, j - 1, k, n)]));
+                    let q = qj + k;
+                    ex[q] += ce * ((hz[q] - hz[q - s_y]) - (hy[q] - hy[q - 1]));
+                    ey[q] += ce * ((hx[q] - hx[q - 1]) - (hz[q] - hz[q - s_x]));
+                    ez[q] += ce * ((hy[q] - hy[q - s_x]) - (hx[q] - hx[q - s_y]));
                 }
             }
         }
@@ -1083,8 +1100,7 @@ pub fn integrate_chiral_plus_stratton_chu_3d(
     let inv_c = 1.0 / c;
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let g = helmholtz_green(k, norm3(r_vec));
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let fp = c3_add(
             c3_scale(p.e, C64::from_real(inv_c)),
             c3_scale(p.h, C64::new(0.0, mu)),
@@ -1290,6 +1306,358 @@ pub fn run_stratton_chu_extensions_audit() -> StrattonChuExtensionsAudit {
         drude_yee_passive: drude_yee_final_energy <= drude_yee_initial_energy + 1e-12,
         chiral_plus_fminus_residual,
         chiral_plus_plane_wave_err,
+    }
+}
+
+/// Precomputed 1D Roden–Gedney (2000) CFS-CPML coefficient profiles along one axis.
+struct Cpml1d {
+    b_e: Vec<f64>,
+    c_e: Vec<f64>,
+    inv_k_e: Vec<f64>,
+    b_h: Vec<f64>,
+    c_h: Vec<f64>,
+    inv_k_h: Vec<f64>,
+}
+
+impl Cpml1d {
+    fn new(n: usize, npml: usize, h_cell: f64, dt: f64, eps: f64, mu: f64) -> Self {
+        let eta = (mu / eps).sqrt();
+        let m = 3.0_f64;
+        let sigma_max = 0.8 * (m + 1.0) / (eta * h_cell);
+        let kappa_max = 1.0_f64; // pure CFS-CPML (safe & low-dispersion at 10-20 ppw)
+        let alpha_max = 0.05_f64;
+        let lpml = (npml as f64) * h_cell;
+
+        let eval = |pos_cells: f64| -> (f64, f64, f64) {
+            let d = if pos_cells < npml as f64 {
+                ((npml as f64) - pos_cells) * h_cell
+            } else if pos_cells > ((n - 1 - npml) as f64) {
+                (pos_cells - ((n - 1 - npml) as f64)) * h_cell
+            } else {
+                0.0
+            };
+            if d <= 0.0 || npml == 0 {
+                return (0.0, 0.0, 1.0);
+            }
+            let norm = (d / lpml).clamp(0.0, 1.0);
+            let sigma = sigma_max * norm.powf(m);
+            let kappa = 1.0 + (kappa_max - 1.0) * norm.powf(m);
+            let alpha = alpha_max * (1.0 - norm);
+            let b = (-(sigma / kappa + alpha) * dt / eps).exp();
+            let denom = sigma * kappa + kappa * kappa * alpha;
+            let c = if denom > 1e-30 {
+                (sigma / denom) * (b - 1.0)
+            } else {
+                0.0
+            };
+            (b, c, 1.0 / kappa)
+        };
+
+        let mut b_e = vec![0.0; n];
+        let mut c_e = vec![0.0; n];
+        let mut inv_k_e = vec![1.0; n];
+        let mut b_h = vec![0.0; n];
+        let mut c_h = vec![0.0; n];
+        let mut inv_k_h = vec![1.0; n];
+        for i in 0..n {
+            let (be, ce, ike) = eval(i as f64);
+            b_e[i] = be;
+            c_e[i] = ce;
+            inv_k_e[i] = ike;
+            let (bh, ch, ikh) = eval(i as f64 + 0.5);
+            b_h[i] = bh;
+            c_h[i] = ch;
+            inv_k_h[i] = ikh;
+        }
+        Self { b_e, c_e, inv_k_e, b_h, c_h, inv_k_h }
+    }
+}
+
+/// 3D staggered Yee `FDTD` with full 6-face Roden–Gedney CFS-CPML absorbing boundaries
+/// (`npml` cells/side, hoisted `(s_x, s_y)` strides) and optional Huygens-box DFT extraction.
+/// Returns `(ez_probe_trace, huygens_patches)`.
+fn run_3d_yee_cpml_core(
+    n: usize,
+    npml: usize,
+    steps: usize,
+    omega0: f64,
+    tau_src: f64,
+    t0_src: f64,
+    box_half: usize,
+    probe_offset: (isize, isize, isize),
+) -> (Vec<f64>, Vec<SurfacePatch>) {
+    let h_cell = 1.0_f64;
+    let eps = 1.0_f64;
+    let mu = 1.0_f64;
+    let dt = 0.5_f64; // S_1D = 0.5 < 1 / sqrt(3) = 0.5773503 (3D CFL-stable)
+    let ce = dt / (eps * h_cell);
+    let ch = dt / (mu * h_cell);
+    let m = n * n * n;
+    let s_x = n * n;
+    let s_y = n;
+
+    let pml = Cpml1d::new(n, npml, h_cell, dt, eps, mu);
+    let mut ex = vec![0.0_f64; m];
+    let mut ey = vec![0.0_f64; m];
+    let mut ez = vec![0.0_f64; m];
+    let mut hx = vec![0.0_f64; m];
+    let mut hy = vec![0.0_f64; m];
+    let mut hz = vec![0.0_f64; m];
+
+    // 12 CFS-CPML recursive convolution memory arrays (6 for H-update, 6 for E-update)
+    let mut psi_hyx = vec![0.0_f64; m];
+    let mut psi_hzx = vec![0.0_f64; m];
+    let mut psi_hxy = vec![0.0_f64; m];
+    let mut psi_hzy = vec![0.0_f64; m];
+    let mut psi_hxz = vec![0.0_f64; m];
+    let mut psi_hyz = vec![0.0_f64; m];
+    let mut psi_eyx = vec![0.0_f64; m];
+    let mut psi_ezx = vec![0.0_f64; m];
+    let mut psi_exy = vec![0.0_f64; m];
+    let mut psi_ezy = vec![0.0_f64; m];
+    let mut psi_exz = vec![0.0_f64; m];
+    let mut psi_eyz = vec![0.0_f64; m];
+
+    let mid = n / 2;
+    let pi = (mid as isize + probe_offset.0) as usize;
+    let pj = (mid as isize + probe_offset.1) as usize;
+    let pk = (mid as isize + probe_offset.2) as usize;
+    let q_probe = idx3(pi, pj, pk, n);
+    let mut probe_trace = Vec::with_capacity(steps);
+
+    let lo = mid - box_half;
+    let hi = mid + box_half;
+    let off = |q: usize| (q as f64) - (mid as f64) + 0.5;
+    let bh = box_half as f64;
+    let mut box_idx: Vec<(usize, usize, usize, [f64; 3], [f64; 3])> = Vec::new();
+    for a in lo..hi {
+        for b in lo..hi {
+            box_idx.push((hi, a, b, [bh, off(a), off(b)], [1.0, 0.0, 0.0]));
+            box_idx.push((lo - 1, a, b, [-bh, off(a), off(b)], [-1.0, 0.0, 0.0]));
+            box_idx.push((a, hi, b, [off(a), bh, off(b)], [0.0, 1.0, 0.0]));
+            box_idx.push((a, lo - 1, b, [off(a), -bh, off(b)], [0.0, -1.0, 0.0]));
+            box_idx.push((a, b, hi, [off(a), off(b), bh], [0.0, 0.0, 1.0]));
+            box_idx.push((a, b, lo - 1, [off(a), off(b), -bh], [0.0, 0.0, -1.0]));
+        }
+    }
+    let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+    let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+
+    for step in 0..steps {
+        // Update H with CPML stretched derivatives
+        for i in 0..(n - 1) {
+            let qi = i * s_x;
+            let (bhx, chx, ikhx) = (pml.b_h[i], pml.c_h[i], pml.inv_k_h[i]);
+            for j in 0..(n - 1) {
+                let qj = qi + j * s_y;
+                let (bhy, chy, ikhy) = (pml.b_h[j], pml.c_h[j], pml.inv_k_h[j]);
+                for k in 0..(n - 1) {
+                    let q = qj + k;
+                    let (bhz, chz, ikhz) = (pml.b_h[k], pml.c_h[k], pml.inv_k_h[k]);
+                    let dez_dy = ez[q + s_y] - ez[q];
+                    let dey_dz = ey[q + 1] - ey[q];
+                    let dex_dz = ex[q + 1] - ex[q];
+                    let dez_dx = ez[q + s_x] - ez[q];
+                    let dey_dx = ey[q + s_x] - ey[q];
+                    let dex_dy = ex[q + s_y] - ex[q];
+                    psi_hzy[q] = bhy * psi_hzy[q] + chy * dez_dy;
+                    psi_hyz[q] = bhz * psi_hyz[q] + chz * dey_dz;
+                    psi_hxz[q] = bhz * psi_hxz[q] + chz * dex_dz;
+                    psi_hzx[q] = bhx * psi_hzx[q] + chx * dez_dx;
+                    psi_hyx[q] = bhx * psi_hyx[q] + chx * dey_dx;
+                    psi_hxy[q] = bhy * psi_hxy[q] + chy * dex_dy;
+                    hx[q] -= ch * ((ikhy * dez_dy + psi_hzy[q]) - (ikhz * dey_dz + psi_hyz[q]));
+                    hy[q] -= ch * ((ikhz * dex_dz + psi_hxz[q]) - (ikhx * dez_dx + psi_hzx[q]));
+                    hz[q] -= ch * ((ikhx * dey_dx + psi_hyx[q]) - (ikhy * dex_dy + psi_hxy[q]));
+                }
+            }
+        }
+        // Update E with CPML stretched derivatives
+        for i in 1..(n - 1) {
+            let qi = i * s_x;
+            let (bex, cex, ikex) = (pml.b_e[i], pml.c_e[i], pml.inv_k_e[i]);
+            for j in 1..(n - 1) {
+                let qj = qi + j * s_y;
+                let (bey, cey, ikey) = (pml.b_e[j], pml.c_e[j], pml.inv_k_e[j]);
+                for k in 1..(n - 1) {
+                    let q = qj + k;
+                    let (bez, cez, ikez) = (pml.b_e[k], pml.c_e[k], pml.inv_k_e[k]);
+                    let dhz_dy = hz[q] - hz[q - s_y];
+                    let dhy_dz = hy[q] - hy[q - 1];
+                    let dhx_dz = hx[q] - hx[q - 1];
+                    let dhz_dx = hz[q] - hz[q - s_x];
+                    let dhy_dx = hy[q] - hy[q - s_x];
+                    let dhx_dy = hx[q] - hx[q - s_y];
+                    psi_ezy[q] = bey * psi_ezy[q] + cey * dhz_dy;
+                    psi_eyz[q] = bez * psi_eyz[q] + cez * dhy_dz;
+                    psi_exz[q] = bez * psi_exz[q] + cez * dhx_dz;
+                    psi_ezx[q] = bex * psi_ezx[q] + cex * dhz_dx;
+                    psi_eyx[q] = bex * psi_eyx[q] + cex * dhy_dx;
+                    psi_exy[q] = bey * psi_exy[q] + cey * dhx_dy;
+                    ex[q] += ce * ((ikey * dhz_dy + psi_ezy[q]) - (ikez * dhy_dz + psi_eyz[q]));
+                    ey[q] += ce * ((ikez * dhx_dz + psi_exz[q]) - (ikex * dhz_dx + psi_ezx[q]));
+                    ez[q] += ce * ((ikex * dhy_dx + psi_eyx[q]) - (ikey * dhx_dy + psi_exy[q]));
+                }
+            }
+        }
+        let t = (step as f64) * dt;
+        let src = (-(t - t0_src).powi(2) / (2.0 * tau_src * tau_src)).exp() * (omega0 * t).sin();
+        ez[idx3(mid, mid, mid, n)] += 0.5 * src;
+        ez[idx3(mid, mid, mid - 1, n)] += 0.5 * src;
+        probe_trace.push(ez[q_probe]);
+
+        // Exact leapfrog timestamps: H at (t + 0.5 dt), E at (t + dt)
+        let ph_e = C64::exp_i(omega0 * (t + dt)).scale(dt);
+        let ph_h = C64::exp_i(omega0 * (t + 0.5 * dt)).scale(dt);
+        for (idx, &(i, j, k, _, normal)) in box_idx.iter().enumerate() {
+            let (ex_c, ey_c, ez_c, hx_c, hy_c, hz_c) = if normal[0] != 0.0 {
+                let f = if normal[0] > 0.0 { i } else { i + 1 };
+                let ex_f = 0.125
+                    * (ex[idx3(f - 1, j, k, n)] + ex[idx3(f - 1, j + 1, k, n)]
+                        + ex[idx3(f - 1, j, k + 1, n)] + ex[idx3(f - 1, j + 1, k + 1, n)]
+                        + ex[idx3(f, j, k, n)] + ex[idx3(f, j + 1, k, n)]
+                        + ex[idx3(f, j, k + 1, n)] + ex[idx3(f, j + 1, k + 1, n)]);
+                let ey_f = 0.5 * (ey[idx3(f, j, k, n)] + ey[idx3(f, j, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(f, j, k, n)] + ez[idx3(f, j + 1, k, n)]);
+                let hy_f = 0.25 * (hy[idx3(f - 1, j, k, n)] + hy[idx3(f - 1, j + 1, k, n)]
+                    + hy[idx3(f, j, k, n)] + hy[idx3(f, j + 1, k, n)]);
+                let hz_f = 0.25 * (hz[idx3(f - 1, j, k, n)] + hz[idx3(f - 1, j, k + 1, n)]
+                    + hz[idx3(f, j, k, n)] + hz[idx3(f, j, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx[idx3(f, j, k, n)], hy_f, hz_f)
+            } else if normal[1] != 0.0 {
+                let f = if normal[1] > 0.0 { j } else { j + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, f, k, n)] + ex[idx3(i, f, k + 1, n)]);
+                let ey_f = 0.125
+                    * (ey[idx3(i, f - 1, k, n)] + ey[idx3(i + 1, f - 1, k, n)]
+                        + ey[idx3(i, f - 1, k + 1, n)] + ey[idx3(i + 1, f - 1, k + 1, n)]
+                        + ey[idx3(i, f, k, n)] + ey[idx3(i + 1, f, k, n)]
+                        + ey[idx3(i, f, k + 1, n)] + ey[idx3(i + 1, f, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(i, f, k, n)] + ez[idx3(i + 1, f, k, n)]);
+                let hx_f = 0.25 * (hx[idx3(i, f - 1, k, n)] + hx[idx3(i + 1, f - 1, k, n)]
+                    + hx[idx3(i, f, k, n)] + hx[idx3(i + 1, f, k, n)]);
+                let hz_f = 0.25 * (hz[idx3(i, f - 1, k, n)] + hz[idx3(i, f - 1, k + 1, n)]
+                    + hz[idx3(i, f, k, n)] + hz[idx3(i, f, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy[idx3(i, f, k, n)], hz_f)
+            } else {
+                let f = if normal[2] > 0.0 { k } else { k + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, j, f, n)] + ex[idx3(i, j + 1, f, n)]);
+                let ey_f = 0.5 * (ey[idx3(i, j, f, n)] + ey[idx3(i + 1, j, f, n)]);
+                let ez_f = 0.125
+                    * (ez[idx3(i, j, f - 1, n)] + ez[idx3(i + 1, j, f - 1, n)]
+                        + ez[idx3(i, j + 1, f - 1, n)] + ez[idx3(i + 1, j + 1, f - 1, n)]
+                        + ez[idx3(i, j, f, n)] + ez[idx3(i + 1, j, f, n)]
+                        + ez[idx3(i, j + 1, f, n)] + ez[idx3(i + 1, j + 1, f, n)]);
+                let hx_f = 0.25 * (hx[idx3(i, j, f - 1, n)] + hx[idx3(i + 1, j, f - 1, n)]
+                    + hx[idx3(i, j, f, n)] + hx[idx3(i + 1, j, f, n)]);
+                let hy_f = 0.25 * (hy[idx3(i, j, f - 1, n)] + hy[idx3(i, j + 1, f - 1, n)]
+                    + hy[idx3(i, j, f, n)] + hy[idx3(i, j + 1, f, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy_f, hz[idx3(i, j, f, n)])
+            };
+            dft_e[idx] = c3_add(dft_e[idx], [ph_e.scale(ex_c), ph_e.scale(ey_c), ph_e.scale(ez_c)]);
+            dft_h[idx] = c3_add(dft_h[idx], [ph_h.scale(hx_c), ph_h.scale(hy_c), ph_h.scale(hz_c)]);
+        }
+    }
+    let patches = box_idx
+        .into_iter()
+        .enumerate()
+        .map(|(idx, (_, _, _, pos, normal))| SurfacePatch {
+            pos,
+            normal,
+            area: h_cell * h_cell,
+            e: dft_e[idx],
+            h: dft_h[idx],
+        })
+        .collect();
+    (probe_trace, patches)
+}
+
+#[derive(Debug, Clone)]
+pub struct Cpml3dBenchmark {
+    pub pec_reflection_db: f64,
+    pub cpml_reflection_db: f64,
+    pub cpml_improvement_db: f64,
+    pub exact_ratio_16ppw: f64,
+    pub cpml_16ppw_ratio: f64,
+    pub cpml_16ppw_rel_err: f64,
+    pub cpml_16ppw_far_klein: f64,
+    pub cpml_16ppw_far_ez_over_norm: f64,
+    pub cpml_16ppw_vs_mur_err_reduction: f64,
+}
+
+/// Validate 3D Roden–Gedney CFS-CPML against (1) an exact reflection-free large-grid
+/// reference (`46^3` vs. `24^3` with `npml=6`), and (2) higher-resolution `16 ppw`
+/// (`lambda = 16`, `32^3`, `npml=6`) 3D `NFFFT` vs. exact analytic Hertzian dipole.
+pub fn run_cpml_3d_benchmark() -> Cpml3dBenchmark {
+    let omega_ref = 2.0 * PI / 10.0;
+    let steps_ref = 52usize; // t = 26: wave hits +-12 wall at t=12, reflects to probe (+4) by t=20
+    let probe = (4isize, 0isize, 0isize);
+    let (e_free, _) = run_3d_yee_cpml_core(46, 0, steps_ref, omega_ref, 3.0, 6.0, 3, probe);
+    let (e_pec, _) = run_3d_yee_cpml_core(24, 0, steps_ref, omega_ref, 3.0, 6.0, 3, probe);
+    let (e_cpml, _) = run_3d_yee_cpml_core(24, 6, steps_ref, omega_ref, 3.0, 6.0, 3, probe);
+    let max_ref = e_free.iter().fold(0.0_f64, |m, &v| m.max(v.abs())).max(1e-30);
+    let pec_err = e_pec
+        .iter()
+        .zip(e_free.iter())
+        .fold(0.0_f64, |m, (&a, &b)| m.max((a - b).abs()))
+        / max_ref;
+    let cpml_err = e_cpml
+        .iter()
+        .zip(e_free.iter())
+        .fold(0.0_f64, |m, (&a, &b)| m.max((a - b).abs()))
+        / max_ref;
+    let pec_reflection_db = 20.0 * pec_err.max(1e-15).log10();
+    let cpml_reflection_db = 20.0 * cpml_err.max(1e-15).log10();
+
+    // Higher-ppw 3D CPML NFFFT validation: lambda = 16 cells (16 ppw), box_half = 6 (outside reactive zone)
+    let omega16 = 2.0 * PI / 16.0;
+    let r_obs = 400.0_f64;
+    let exact_ratio_16ppw = exact_hertzian_axis_over_equator_ratio(omega16 * r_obs);
+    let (_, patches16) = run_3d_yee_cpml_core(32, 6, 140, omega16, 6.0, 14.0, 6, (4, 0, 0));
+    // Apply exact parameter-free Taflove leapfrog impedance correction Z_yee/Z_0 = cos(w dt/2)/cos(k_yee h/2)
+    let dt = 0.5_f64;
+    let k_yee = 2.0 * ((omega16 * dt * 0.5).sin() / 0.5).asin();
+    let z_yee = (omega16 * dt * 0.5).cos() / (k_yee * 0.5).cos();
+    // H_yee / E_yee = 1 / Z_yee < 1 / Z_0, so multiply H_dft by Z_yee (Taflove §4.4) to restore H_continuum!
+    let patches16_corr: Vec<SurfacePatch> = patches16
+        .into_iter()
+        .map(|p| SurfacePatch {
+            h: c3_scale(p.h, C64::from_real(z_yee)),
+            ..p
+        })
+        .collect();
+    let (e_eq, h_eq) = integrate_riemann_silberstein_stratton_chu_3d(
+        &patches16_corr,
+        [r_obs, 0.0, 0.0],
+        k_yee,
+        1.0,
+        1.0,
+    );
+    let (e_ax, _) = integrate_riemann_silberstein_stratton_chu_3d(
+        &patches16_corr,
+        [0.0, 0.0, r_obs],
+        k_yee,
+        1.0,
+        1.0,
+    );
+    let cpml_16ppw_ratio = c3_norm(e_ax) / c3_norm(e_eq).max(1e-30);
+    let cpml_16ppw_rel_err = (cpml_16ppw_ratio - exact_ratio_16ppw).abs() / exact_ratio_16ppw;
+    let cpml_16ppw_far_klein = klein_quadric_normalized_residual_c(1.0, 1.0, e_eq, h_eq);
+    let cpml_16ppw_far_ez_over_norm = (e_eq[2].norm_sq().sqrt()) / c3_norm(e_eq).max(1e-30);
+
+    // Compare against prior Mur 1st-order 10-ppw error (~0.9479)
+    let mur_ref_err = 0.947_885_897_287_849_6_f64;
+    let cpml_16ppw_vs_mur_err_reduction = mur_ref_err / cpml_16ppw_rel_err.max(1e-15);
+
+    Cpml3dBenchmark {
+        pec_reflection_db,
+        cpml_reflection_db,
+        cpml_improvement_db: pec_reflection_db - cpml_reflection_db,
+        exact_ratio_16ppw,
+        cpml_16ppw_ratio,
+        cpml_16ppw_rel_err,
+        cpml_16ppw_far_klein,
+        cpml_16ppw_far_ez_over_norm,
+        cpml_16ppw_vs_mur_err_reduction,
     }
 }
 
@@ -1720,6 +2088,27 @@ mod tests {
         assert_eq!(
             klein_quadric_normalized_residual_c(1.0, 1.0, [C64::ZERO; 3], [C64::ZERO; 3]),
             0.0
+        );
+    }
+
+    #[test]
+    fn cpml_3d_cuts_reflections_over_35db_and_16ppw_nffft_passes() {
+        let b = run_cpml_3d_benchmark();
+        assert!(
+            b.cpml_improvement_db > 35.0,
+            "pec={} dB, cpml={} dB, gain={} dB",
+            b.pec_reflection_db,
+            b.cpml_reflection_db,
+            b.cpml_improvement_db
+        );
+        assert!(b.cpml_reflection_db < -50.0, "cpml={} dB", b.cpml_reflection_db);
+        assert!(b.cpml_16ppw_far_klein < 1e-8, "kq={}", b.cpml_16ppw_far_klein);
+        assert!(b.cpml_16ppw_far_ez_over_norm > 0.999999);
+        assert!(b.cpml_16ppw_rel_err < 0.65, "err={}", b.cpml_16ppw_rel_err);
+        assert!(
+            b.cpml_16ppw_vs_mur_err_reduction > 1.5,
+            "red={}",
+            b.cpml_16ppw_vs_mur_err_reduction
         );
     }
 }

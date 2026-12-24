@@ -17,6 +17,7 @@ pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod grassmannian_circuit_sim;
+pub mod grassmannian_circuit_sim_ext;
 pub mod layer_groups;
 pub mod lhat;
 pub mod madelung_lagrangian;
@@ -30,6 +31,7 @@ pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
 pub mod penrose_zeldovich_q;
+pub mod phase_retrieval;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
@@ -5061,6 +5063,160 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_oam_and_noisy_osid_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let o = phase_retrieval::run_oam_and_noisy_osid_audit();
+    let d = PyDict::new(py);
+    d.set_item("noisy_tie_fd_err", o.noisy_tie_fd_err)?;
+    d.set_item("noisy_tie_osid_err", o.noisy_tie_osid_err)?;
+    d.set_item("noisy_tie_osid_gain", o.noisy_tie_osid_gain)?;
+    d.set_item("noisy_igpe_fd_err", o.noisy_igpe_fd_err)?;
+    d.set_item("noisy_igpe_osid_err", o.noisy_igpe_osid_err)?;
+    d.set_item("noisy_igpe_osid_gain", o.noisy_igpe_osid_gain)?;
+    d.set_item("oam_tie_signed_err_pos2", o.oam_tie_signed_err_pos2)?;
+    d.set_item("oam_tie_signed_err_neg2", o.oam_tie_signed_err_neg2)?;
+    d.set_item("oam_holo_max_charge_err", o.oam_holo_max_charge_err)?;
+    d.set_item("oam_holo_all_7_exact", o.oam_holo_all_7_exact)?;
+    d.set_item("oam_mplc_max_modal_err", o.oam_mplc_max_modal_err)?;
+    d.set_item("oam_qfim_l1", o.oam_qfim_l1)?;
+    d.set_item("oam_qfim_l3", o.oam_qfim_l3)?;
+    d.set_item("oam_qfim_l5", o.oam_qfim_l5)?;
+    d.set_item("oam_qfim_max_rel_err", o.oam_qfim_max_rel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_phase_retrieval_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = phase_retrieval::run_phase_retrieval_audit();
+    let d = PyDict::new(py);
+    d.set_item("blaschke_mag_diff", a.blaschke_mag_diff)?;
+    d.set_item("blaschke_phase_diff_rad", a.blaschke_phase_diff_rad)?;
+    d.set_item("kk_rc_phase_err_rad", a.kk_rc_phase_err_rad)?;
+    d.set_item("tie_madelung_max_err", a.tie_madelung_max_err)?;
+    d.set_item("gs_time_mag_err", a.gs_time_mag_err)?;
+    d.set_item("gs_freq_mag_err", a.gs_freq_mag_err)?;
+    d.set_item("gs_aligned_field_err", a.gs_aligned_field_err)?;
+    d.set_item("gs_iters", a.gs_iters)?;
+    d.set_item("spider_max_phase_err_rad", a.spider_max_phase_err_rad)?;
+    d.set_item("homodyne_iq_max_phase_err_rad", a.homodyne_iq_max_phase_err_rad)?;
+    d.set_item("homodyne_distinguishes_sign", a.homodyne_distinguishes_sign)?;
+    d.set_item("igpe_potential_max_err", a.igpe_potential_max_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_cpml_3d_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let b = stratton_chu_fdtd::run_cpml_3d_benchmark();
+    let d = PyDict::new(py);
+    d.set_item("pec_reflection_db", b.pec_reflection_db)?;
+    d.set_item("cpml_reflection_db", b.cpml_reflection_db)?;
+    d.set_item("cpml_improvement_db", b.cpml_improvement_db)?;
+    d.set_item("exact_ratio_16ppw", b.exact_ratio_16ppw)?;
+    d.set_item("cpml_16ppw_ratio", b.cpml_16ppw_ratio)?;
+    d.set_item("cpml_16ppw_rel_err", b.cpml_16ppw_rel_err)?;
+    d.set_item("cpml_16ppw_far_klein", b.cpml_16ppw_far_klein)?;
+    d.set_item("cpml_16ppw_far_ez_over_norm", b.cpml_16ppw_far_ez_over_norm)?;
+    d.set_item("cpml_16ppw_vs_mur_err_reduction", b.cpml_16ppw_vs_mur_err_reduction)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_phase4_accuracy_perf_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim_ext::run_phase4_accuracy_perf_audit()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("bdf2_steps", a.bdf2_steps)?;
+    d.set_item("tr_bdf2_steps", a.tr_bdf2_steps)?;
+    d.set_item("tr_bdf2_step_speedup", a.tr_bdf2_step_speedup)?;
+    d.set_item("tr_bdf2_rel_err", a.tr_bdf2_rel_err)?;
+    d.set_item("rtd_ndr_newton_max_res", a.rtd_ndr_newton_max_res)?;
+    d.set_item("rtd_ndr_dc_settled_res", a.rtd_ndr_dc_settled_res)?;
+    d.set_item("sparse_bridge_dim", a.sparse_bridge_dim)?;
+    d.set_item("sparse_bridge_nnz", a.sparse_bridge_nnz)?;
+    d.set_item("sparse_bridge_max_err", a.sparse_bridge_max_err)?;
+    d.set_item("ac_rc_cutoff_hz", a.ac_rc_cutoff_hz)?;
+    d.set_item("ac_rc_mag_db", a.ac_rc_mag_db)?;
+    d.set_item("ac_rc_phase_deg", a.ac_rc_phase_deg)?;
+    d.set_item("spice_sci_suffix_ok", a.spice_sci_suffix_ok)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_solve_spice_ac_netlist<'py>(
+    py: Python<'py>,
+    netlist: &str,
+    freq_hz: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let nodes = grassmannian_circuit_sim_ext::solve_spice_ac_netlist(netlist, freq_hz)
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    for (k, v) in nodes {
+        let pair = PyDict::new(py);
+        pair.set_item("re", v.re)?;
+        pair.set_item("im", v.im)?;
+        pair.set_item("mag", v.norm_sq().sqrt())?;
+        pair.set_item("phase_deg", v.im.atan2(v.re) * (180.0 / std::f64::consts::PI))?;
+        d.set_item(k, pair)?;
+    }
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_circuit_sim_phase23_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim_ext::run_circuit_sim_phase23_audit()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("sparse_ladder_nodes", a.sparse_ladder_nodes)?;
+    d.set_item("sparse_ladder_nnz", a.sparse_ladder_nnz)?;
+    d.set_item("sparse_ladder_density", a.sparse_ladder_density)?;
+    d.set_item("sparse_ladder_max_err", a.sparse_ladder_max_err)?;
+    d.set_item("spice_subckt_vout_v", a.spice_subckt_vout_v)?;
+    d.set_item("spice_subckt_calls", a.spice_subckt_calls)?;
+    d.set_item("spice_caps_seen", a.spice_caps_seen)?;
+    d.set_item("spice_inds_seen", a.spice_inds_seen)?;
+    d.set_item("bdf2_rc_final_v", a.bdf2_rc_final_v)?;
+    d.set_item("bdf2_rc_steps", a.bdf2_rc_steps)?;
+    d.set_item("bdf2_rc_rel_err", a.bdf2_rc_rel_err)?;
+    d.set_item("bdf2_rtd_ndr_final_v", a.bdf2_rtd_ndr_final_v)?;
+    d.set_item("bdf2_rtd_ndr_stable", a.bdf2_rtd_ndr_stable)?;
+    d.set_item("sparam_mzi_unitarity_err", a.sparam_mzi_unitarity_err)?;
+    d.set_item("sparam_mzi_bar_t2", a.sparam_mzi_bar_t2)?;
+    d.set_item("sparam_mzi_cross_t2", a.sparam_mzi_cross_t2)?;
+    d.set_item("sparam_cnc_10m_net_t2", a.sparam_cnc_10m_net_t2)?;
+    d.set_item("batch_qfim_evals", a.batch_qfim_evals)?;
+    d.set_item("batch_qfim_max_residual", a.batch_qfim_max_residual)?;
+    d.set_item("batch_qfim_max_value", a.batch_qfim_max_value)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_solve_spice_dc_netlist<'py>(
+    py: Python<'py>,
+    netlist: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (parsed, volts, csc) =
+        grassmannian_circuit_sim_ext::solve_spice_dc_netlist(netlist)
+            .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    let vd = PyDict::new(py);
+    for (k, v) in volts {
+        vd.set_item(k, v)?;
+    }
+    d.set_item("analysis", parsed.analysis)?;
+    d.set_item("num_nodes", parsed.num_nodes)?;
+    d.set_item("subckt_calls", parsed.subckt_calls)?;
+    d.set_item("nnz", csc.nnz())?;
+    d.set_item("nodes", vd)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
     let d = PyDict::new(py);
@@ -5683,6 +5839,13 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_oam_and_noisy_osid_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
+    m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_spice_ac_netlist, m)?)?;
+    m.add_function(wrap_pyfunction!(py_circuit_sim_phase23_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_spice_dc_netlist, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;

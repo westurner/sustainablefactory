@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Klein-Quadric Vector Stratton–Chu Diffraction and Symplectic–Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures" href="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#decision-architecture-which-side-information-unlocks-phase">1. Decision Architecture: Which Side Information Unlocks Phase?</a></li>
+<li><a class="reference internal" href="#formal-lean-4-theorems-signals-phaseretrieval-6-390-6-390-jobs">2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.PhaseRetrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">6,390/6,390</span></code> Jobs)</a></li>
+<li><a class="reference internal" href="#verified-multi-language-benchmarks-py-phase-retrieval-audit-1-73-ms-total">3. Verified Multi-Language Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_phase_retrieval_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">1.73</span> <span class="pre">ms</span></code> Total)</a></li>
+<li><a class="reference internal" href="#connection-to-existing-signals-mechanics">4. Connection to Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Mechanics</a><ul>
+<li><a class="reference internal" href="#role-of-weak-form-osid-qci-osid-g-shp-osid-in-noisy-phase-retrieval">4.1 Role of Weak-Form <code class="docutils literal notranslate"><span class="pre">OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>) in Noisy Phase Retrieval</a></li>
+<li><a class="reference internal" href="#recovery-of-orbital-angular-momentum-oam-parameters">4.2 Recovery of Orbital Angular Momentum (<code class="docutils literal notranslate"><span class="pre">OAM</span></code>) Parameters</a><ul>
+<li><a class="reference internal" href="#live-verified-oam-noisy-osid-benchmarks-py-oam-and-noisy-osid-audit-58-54-ms">Live Verified <code class="docutils literal notranslate"><span class="pre">OAM</span></code> &amp; Noisy <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_oam_and_noisy_osid_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">58.54</span> <span class="pre">ms</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproducible-validation-commands">5. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary">6. Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#schema-org-json-ld">Schema.org JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html" title="Klein-Quadric Vector Stratton–Chu Diffraction and Symplectic–Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures" accesskey="P">previous </a></li>
+              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-phase-retrieval-from-intensity-over-time-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#decision-architecture-which-side-information-unlocks-phase">1. Decision Architecture: Which Side Information Unlocks Phase?</a></li>
+<li><a class="reference internal" href="#formal-lean-4-theorems-signals-phaseretrieval-6-390-6-390-jobs">2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.PhaseRetrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">6,390/6,390</span></code> Jobs)</a></li>
+<li><a class="reference internal" href="#verified-multi-language-benchmarks-py-phase-retrieval-audit-1-73-ms-total">3. Verified Multi-Language Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_phase_retrieval_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">1.73</span> <span class="pre">ms</span></code> Total)</a></li>
+<li><a class="reference internal" href="#connection-to-existing-signals-mechanics">4. Connection to Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Mechanics</a><ul>
+<li><a class="reference internal" href="#role-of-weak-form-osid-qci-osid-g-shp-osid-in-noisy-phase-retrieval">4.1 Role of Weak-Form <code class="docutils literal notranslate"><span class="pre">OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>) in Noisy Phase Retrieval</a></li>
+<li><a class="reference internal" href="#recovery-of-orbital-angular-momentum-oam-parameters">4.2 Recovery of Orbital Angular Momentum (<code class="docutils literal notranslate"><span class="pre">OAM</span></code>) Parameters</a><ul>
+<li><a class="reference internal" href="#live-verified-oam-noisy-osid-benchmarks-py-oam-and-noisy-osid-audit-58-54-ms">Live Verified <code class="docutils literal notranslate"><span class="pre">OAM</span></code> &amp; Noisy <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_oam_and_noisy_osid_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">58.54</span> <span class="pre">ms</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproducible-validation-commands">5. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary">6. Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#schema-org-json-ld">Schema.org JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html"
+                          title="previous chapter">Klein-Quadric Vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Diffraction and Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code>: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="references.html"
+                          title="next chapter">References</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-phase-retrieval-from-intensity-over-time-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-phase-retrieval-from-intensity-over-time-paper">
+<span id="phase-retrieval-from-intensity-measurements-gauge-and-blaschke-non-uniqueness-six-exact-recovery-regimes-and-formal-verification-in-lean-4-and-rust"></span><h1>Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust<a class="headerlink" href="#grassmannian-phase-retrieval-from-intensity-over-time-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Optics (<code class="docutils literal notranslate"><span class="pre">physics.optics</span></code>); Signal Processing (<code class="docutils literal notranslate"><span class="pre">eess.SP</span></code>); Quantum Physics (<code class="docutils literal notranslate"><span class="pre">quant-ph</span></code>); Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Status &amp; Scope Notice:</strong></p>
+<ul>
+<li><p>All theorems below are machine-checked in Lean 4 (<a class="reference download internal" download="" href="_downloads/17f13b1f99e8c836f74dcca7086c9ce3/PhaseRetrieval.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/PhaseRetrieval.lean</span></code></a>, <code class="docutils literal notranslate"><span class="pre">6,390/6,390</span></code> Lake jobs, zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, zero warnings), implemented in pure Rust/PyO3 (<a class="reference download internal" download="" href="_downloads/dc2c43568c0e2acd8d04c26bf28e7bdb/phase_retrieval.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/phase_retrieval.rs</span></code></a>, reusing <code class="docutils literal notranslate"><span class="pre">stratton_chu_fdtd::C64</span></code> and <code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim_ext::CscMatrix</span></code>), and verified symbolically with SymPy and 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> (<a class="reference download internal" download="" href="_downloads/11572f2aff20d68888b68fc042f4d3bd/phase_retrieval.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/phase_retrieval.py</span></code></a>, <a class="reference download internal" download="" href="_downloads/43b32400ab0135880b806ef02f77ca91/test_phase_retrieval_sympy_pyo3.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_phase_retrieval_sympy_pyo3.py</span></code></a>, <code class="docutils literal notranslate"><span class="pre">100%</span></code> statement/branch coverage).</p></li>
+<li><p><strong>Epistemic Boundary:</strong> Checked algebra and numerical parity prove the consequences of each supplied side-information assumption (minimum-phase causality, spatial continuity, oversampled support, frequency shear, local-oscillator reference, or known PDE/potential). They do <strong>not</strong> claim phase can be recovered from raw single-pixel <span class="math notranslate nohighlight">\(I(t)\)</span> alone, and <code class="docutils literal notranslate"><span class="pre">InverseGPEPoint</span></code> remains a conditional model record in <code class="docutils literal notranslate"><span class="pre">Signals.Pending</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers &amp; Reused Modules:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.HawkingRadiation</span></code> (<code class="docutils literal notranslate"><span class="pre">homodyne_pi_div_two_phase_sweep_recovers_quadrature</span></code>), <code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Pending.InverseGPEPoint</span></code></p></li>
+<li><p><a class="reference internal" href="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html"><span class="std std-doc">Klein-Quadric Vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Diffraction &amp; Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"><span class="std std-doc">Build/Buy Specification for a Hybrid Grassmannian Multi-Physics Circuit Simulator</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>A single raw photodetector trace <span class="math notranslate nohighlight">\(I(t) = |\psi(t)|^2\)</span> discards phase identically under both arbitrary gauge factors <span class="math notranslate nohighlight">\(e^{i\phi(t)}\)</span> and non-minimum-phase <strong>Blaschke all-pass factors</strong> <span class="math notranslate nohighlight">\((z - z_0)/(1 - \overline{z_0} z)\)</span>. We formalize this non-uniqueness in Lean 4 (<code class="docutils literal notranslate"><span class="pre">Signals.PhaseRetrieval</span></code>) and implement and validate <strong>all six canonical regimes</strong> of additional information that restore phase recovery—(1) <strong>Kramers–Kronig / Bode minimum-phase Hilbert transform</strong>, (2) <strong>Transport of Intensity (<code class="docutils literal notranslate"><span class="pre">TIE</span></code>) / Madelung continuity</strong> inverted via our <span class="math notranslate nohighlight">\(O(N)\)</span> tridiagonal <code class="docutils literal notranslate"><span class="pre">CscMatrix</span></code> solver, (3) <strong>oversampled blind Gerchberg–Saxton (<code class="docutils literal notranslate"><span class="pre">GS</span></code>)</strong> alternating projections, (4) <strong>closed-form 3-phase <code class="docutils literal notranslate"><span class="pre">SPIDER</span></code></strong> frequency-sheared spectral interferometry, (5) <strong>dual-quadrature <code class="docutils literal notranslate"><span class="pre">I/Q</span></code> homodyne</strong> (<code class="docutils literal notranslate"><span class="pre">0</span></code> and <span class="math notranslate nohighlight">\(\pi/2\)</span> LO sweep), and (6) <strong>Hamilton–Jacobi / Inverse-GPE (<code class="docutils literal notranslate"><span class="pre">iGPE</span></code>)</strong> potential consistency—achieving errors from <code class="docutils literal notranslate"><span class="pre">5.81e-4</span> <span class="pre">rad</span></code> (Kramers–Kronig) and <code class="docutils literal notranslate"><span class="pre">4.44e-4</span> <span class="pre">rad</span></code> (<code class="docutils literal notranslate"><span class="pre">TIE</span></code>) down to <code class="docutils literal notranslate"><span class="pre">4.44e-15</span> <span class="pre">rad</span></code> (<code class="docutils literal notranslate"><span class="pre">SPIDER</span></code>), <code class="docutils literal notranslate"><span class="pre">4.44e-16</span> <span class="pre">rad</span></code> (<code class="docutils literal notranslate"><span class="pre">I/Q</span></code> homodyne), and <code class="docutils literal notranslate"><span class="pre">1.39e-17</span></code> (<code class="docutils literal notranslate"><span class="pre">iGPE</span></code>) in <strong><code class="docutils literal notranslate"><span class="pre">1.73</span> <span class="pre">ms</span></code></strong> total release-mode runtime.</p>
+</section>
+<section id="decision-architecture-which-side-information-unlocks-phase">
+<span id="1-decision-architecture-which-side-information-unlocks-phase"></span><h2>1. Decision Architecture: Which Side Information Unlocks Phase?<a class="headerlink" href="#decision-architecture-which-side-information-unlocks-phase" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    I[&quot;Raw single-pixel intensity I(t) = |ψ(t)|²&lt;br/&gt;AMBIGUOUS (gauge e^{iφ} &amp; Blaschke zeros)&quot;]
+    I --&gt;|&quot;Causal + minimum-phase&quot;| M1[&quot;1. Kramers–Kronig / Bode&lt;br/&gt;5.81e-4 rad err&quot;]
+    I --&gt;|&quot;Spatial frames I(x,t) + ∂_t I&quot;| M2[&quot;2. TIE / Madelung (CscMatrix)&lt;br/&gt;4.44e-4 rad err&quot;]
+    I --&gt;|&quot;|F(ω)|² + support/oversampling&quot;| M3[&quot;3. Blind Gerchberg–Saxton&lt;br/&gt;9.51e-6 freq err (216 iters)&quot;]
+    I --&gt;|&quot;Sheared/gated replica (SPIDER)&quot;| M4[&quot;4. 3-Phase SPIDER&lt;br/&gt;4.44e-15 rad err&quot;]
+    I --&gt;|&quot;Known LO (0 &amp; π/2)&quot;| M5[&quot;5. Dual-Quad I/Q Homodyne&lt;br/&gt;4.44e-16 rad, exact sign&quot;]
+    I --&gt;|&quot;Known PDE + Q(ρ) + S&quot;| M6[&quot;6. Inverse-GPE / HJ Recovery&lt;br/&gt;1.39e-17 V(x) err&quot;]
+    </pre></section>
+<section id="formal-lean-4-theorems-signals-phaseretrieval-6-390-6-390-jobs">
+<span id="2-formal-lean-4-theorems-signalsphaseretrieval-63906390-jobs"></span><h2>2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.PhaseRetrieval</span></code>, <code class="docutils literal notranslate"><span class="pre">6,390/6,390</span></code> Jobs)<a class="headerlink" href="#formal-lean-4-theorems-signals-phaseretrieval-6-390-6-390-jobs" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">intensity_phase_gauge_invariant</span></code></strong>: <span class="math notranslate nohighlight">\(|\psi e^{i\phi}|^2 = |\psi|^2\)</span> for every <span class="math notranslate nohighlight">\(\psi \in \mathbb{C}, \phi \in \mathbb{R}\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">blaschke_unit_circle_norm_sq_one</span></code></strong>: <span class="math notranslate nohighlight">\(\bigl|\frac{z - z_0}{1 - \overline{z_0} z}\bigr|^2 = 1\)</span> for <span class="math notranslate nohighlight">\(|z| = 1\)</span> and <span class="math notranslate nohighlight">\(1 - \overline{z_0} z \ne 0\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rc_allpass_identical_squared_magnitude</span></code></strong>: causal minimum-phase RC <span class="math notranslate nohighlight">\(H(\omega) = \frac{1}{1 + i\omega\tau}\)</span> and its Blaschke-shifted companion <span class="math notranslate nohighlight">\(H(\omega)\frac{1 - i\omega\tau}{1 + i\omega\tau}\)</span> share identical <span class="math notranslate nohighlight">\(|H(\omega)|^2\)</span> while differing in phase by <span class="math notranslate nohighlight">\(\pi/2\)</span> at <span class="math notranslate nohighlight">\(\omega\tau = 1\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">tie_madelung_flux_hasDerivAt_and_unique</span></code></strong>: Mathlib <code class="docutils literal notranslate"><span class="pre">HasDerivAt</span></code> product rule <span class="math notranslate nohighlight">\(\frac{\mathrm{d}}{\mathrm{d}x}(\rho S') = \rho' S' + \rho S''\)</span> and proof that <span class="math notranslate nohighlight">\(\rho(x) &gt; 0\)</span> uniquely determines phase curvature <span class="math notranslate nohighlight">\(S''\)</span> from <span class="math notranslate nohighlight">\((\rho, \rho', S', \partial_t \rho)\)</span> (global piston/harmonic mode fixed by boundary conditions on <span class="math notranslate nohighlight">\(\partial\Omega\)</span>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">gs_projection_preserves_intensity</span></code></strong>: normalizing any non-zero complex iterate to target amplitude <span class="math notranslate nohighlight">\(a\)</span> preserves <span class="math notranslate nohighlight">\(|a z / \|z\||^2 = a^2\)</span> identically.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">spider_sheared_intensity</span></code></strong>: sheared interference <span class="math notranslate nohighlight">\(|a e^{i\phi_1} + b e^{i(\phi_2 - \tau\omega)}|^2 = a^2 + b^2 + 2ab\cos(\phi_1 - \phi_2 + \tau\omega)\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">homodyne_iq_exact_recovery</span></code></strong>: subtracting DC <span class="math notranslate nohighlight">\(e_s^2 + e_{\mathrm{LO}}^2\)</span> from <code class="docutils literal notranslate"><span class="pre">0</span></code> and <span class="math notranslate nohighlight">\(\pi/2\)</span> LO intensities yields <span class="math notranslate nohighlight">\((I, Q) = 2 e_s e_{\mathrm{LO}}(\cos\phi, \sin\phi)\)</span> with exact norm <span class="math notranslate nohighlight">\(I^2 + Q^2 = 4 e_s^2 e_{\mathrm{LO}}^2\)</span> and unambiguous quadrant/sign.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">igpe_hamilton_jacobi_potential_recovery</span></code></strong>: <span class="math notranslate nohighlight">\(\partial_t S + \frac{1}{2}(\partial_x S)^2 + V + Q(\rho) = 0 \implies V = -\partial_t S - \frac{1}{2}(\partial_x S)^2 - Q(\rho)\)</span>.</p></li>
+</ol>
+</section>
+<section id="verified-multi-language-benchmarks-py-phase-retrieval-audit-1-73-ms-total">
+<span id="3-verified-multi-language-benchmarks-py_phase_retrieval_audit-173-ms-total"></span><h2>3. Verified Multi-Language Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_phase_retrieval_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">1.73</span> <span class="pre">ms</span></code> Total)<a class="headerlink" href="#verified-multi-language-benchmarks-py-phase-retrieval-audit-1-73-ms-total" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method / Test</p></th>
+<th class="head text-left"><p>Side Information Supplied</p></th>
+<th class="head text-right"><p>Verified Metric</p></th>
+<th class="head text-left"><p>Exact Ambiguity Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>0. Blaschke all-pass counterexample</strong></p></td>
+<td class="text-left"><p>Intensity <span class="math notranslate nohighlight">\(|H(\omega)|^2\)</span> only</p></td>
+<td class="text-right"><p>Mag diff <strong><code class="docutils literal notranslate"><span class="pre">0.0</span></code></strong>, Phase shift <strong><code class="docutils literal notranslate"><span class="pre">1.570796</span> <span class="pre">rad</span></code></strong> (<span class="math notranslate nohighlight">\(\pi/2\)</span>)</p></td>
+<td class="text-left"><p><strong>Non-unique</strong> (proves raw <span class="math notranslate nohighlight">\(I\)</span> fails)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>1. Kramers–Kronig / Bode (<code class="docutils literal notranslate"><span class="pre">RC</span></code>, <span class="math notranslate nohighlight">\(\omega\tau=1\)</span>)</strong></p></td>
+<td class="text-left"><p>Causality + no UHP/RHP zeros</p></td>
+<td class="text-right"><p>Phase err <strong><code class="docutils literal notranslate"><span class="pre">5.805e-4</span> <span class="pre">rad</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.033°</span></code>); <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> <code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">-π/4</span></code></p></td>
+<td class="text-left"><p>Unique for minimum-phase only</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>2. <code class="docutils literal notranslate"><span class="pre">TIE</span></code> / Madelung (<code class="docutils literal notranslate"><span class="pre">CscMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">n=80</span></code>)</strong></p></td>
+<td class="text-left"><p>Spatial <span class="math notranslate nohighlight">\(\rho(x) = e^{-x^2}\)</span> + <span class="math notranslate nohighlight">\(-\partial_t\rho\)</span> + BCs</p></td>
+<td class="text-right"><p>Max chirp err <strong><code class="docutils literal notranslate"><span class="pre">4.444e-4</span> <span class="pre">rad</span></code></strong></p></td>
+<td class="text-left"><p>Unique given BCs on <span class="math notranslate nohighlight">\(\partial\Omega\)</span> (away from <span class="math notranslate nohighlight">\(\rho=0\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>3. Blind oversampled <code class="docutils literal notranslate"><span class="pre">GS</span></code> (<code class="docutils literal notranslate"><span class="pre">2×</span></code>, <code class="docutils literal notranslate"><span class="pre">n=16</span></code>)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(|f(t)|\)</span> + <span class="math notranslate nohighlight">\(|F(\omega)|\)</span> + support <code class="docutils literal notranslate"><span class="pre">0..8</span></code></p></td>
+<td class="text-right"><p>Time <strong><code class="docutils literal notranslate"><span class="pre">1.110e-16</span></code></strong>, Freq <strong><code class="docutils literal notranslate"><span class="pre">9.506e-6</span></code></strong>, Phase-aligned <strong><code class="docutils literal notranslate"><span class="pre">4.168e-5</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">216</span></code> iters)</p></td>
+<td class="text-left"><p>Global phase, shift, conjugate flip</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>4. 3-phase-stepped <code class="docutils literal notranslate"><span class="pre">SPIDER</span></code> (GDD)</strong></p></td>
+<td class="text-left"><p>Sheared replica + <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">2π/3,</span> <span class="pre">4π/3</span></code> steps</p></td>
+<td class="text-right"><p>Max phase err <strong><code class="docutils literal notranslate"><span class="pre">4.441e-15</span> <span class="pre">rad</span></code></strong></p></td>
+<td class="text-left"><p>Global constant phase only</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>5. Dual-quadrature <code class="docutils literal notranslate"><span class="pre">I/Q</span></code> homodyne</strong></p></td>
+<td class="text-left"><p>Known LO (<code class="docutils literal notranslate"><span class="pre">0</span></code> and <span class="math notranslate nohighlight">\(\pi/2\)</span>)</p></td>
+<td class="text-right"><p>Max phase err <strong><code class="docutils literal notranslate"><span class="pre">4.441e-16</span> <span class="pre">rad</span></code></strong>, sign ok: <strong><code class="docutils literal notranslate"><span class="pre">true</span></code></strong></p></td>
+<td class="text-left"><p><strong>None</strong> (separates <span class="math notranslate nohighlight">\(+\ell\)</span> vs. <span class="math notranslate nohighlight">\(-\ell\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>6. <code class="docutils literal notranslate"><span class="pre">iGPE</span></code> / Hamilton–Jacobi (<code class="docutils literal notranslate"><span class="pre">HO</span></code> ground)</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\rho(x)\)</span>, <span class="math notranslate nohighlight">\(S\)</span> (from <code class="docutils literal notranslate"><span class="pre">TIE</span></code>), <span class="math notranslate nohighlight">\(Q(\rho)\)</span></p></td>
+<td class="text-right"><p>Max <span class="math notranslate nohighlight">\(V(x)\)</span> err <strong><code class="docutils literal notranslate"><span class="pre">1.388e-17</span></code></strong></p></td>
+<td class="text-left"><p>PDE symmetries (e.g., <span class="math notranslate nohighlight">\(\psi\mapsto\psi^*\)</span> if static real <span class="math notranslate nohighlight">\(V\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="connection-to-existing-signals-mechanics">
+<span id="4-connection-to-existing-signals-mechanics"></span><h2>4. Connection to Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Mechanics<a class="headerlink" href="#connection-to-existing-signals-mechanics" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Signals.HawkingRadiation</span></code>:</strong> Method 5 directly generalizes <code class="docutils literal notranslate"><span class="pre">homodyne_pi_div_two_phase_sweep_recovers_quadrature</span></code> to full four-quadrant <span class="math notranslate nohighlight">\(\mathrm{atan2}(Q, I)\)</span> recovery with unambiguous vortex handedness.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Signals.DDF</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Signals.NavierStokes</span></code>:</strong> Method 2 (<code class="docutils literal notranslate"><span class="pre">TIE</span></code>) is the exact spatial-intensity inverse of the Madelung continuity equation, solved in <span class="math notranslate nohighlight">\(O(N)\)</span> using our sparse tridiagonal <code class="docutils literal notranslate"><span class="pre">CscMatrix</span></code> solver from <code class="docutils literal notranslate"><span class="pre">grassmannian_circuit_sim_ext.rs</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Signals.Pending.InverseGPEPoint</span></code>:</strong> Method 6 closes the potential-reconstruction loop without claiming a physical medium realizes the equation.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>:</strong> Reuses <code class="docutils literal notranslate"><span class="pre">C64</span></code> directly for complex DFT, Blaschke, and <code class="docutils literal notranslate"><span class="pre">SPIDER</span></code> arithmetic with zero duplicated code.</p></li>
+</ul>
+<section id="role-of-weak-form-osid-qci-osid-g-shp-osid-in-noisy-phase-retrieval">
+<span id="41-role-of-weak-form-osid-qci-osid--g-shp-osid-in-noisy-phase-retrieval"></span><h3>4.1 Role of Weak-Form <code class="docutils literal notranslate"><span class="pre">OSID</span></code> (<code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code> / <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>) in Noisy Phase Retrieval<a class="headerlink" href="#role-of-weak-form-osid-qci-osid-g-shp-osid-in-noisy-phase-retrieval" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Where <code class="docutils literal notranslate"><span class="pre">OSID</span></code> helps directly (Methods 2 &amp; 6 — directly measured in <code class="docutils literal notranslate"><span class="pre">py_oam_and_noisy_osid_audit()</span></code>, zero-mean noise):</strong> When detector intensity frames <span class="math notranslate nohighlight">\(I(\mathbf{x}, t)\)</span> contain noise, finite-difference derivatives (<span class="math notranslate nohighlight">\(\partial_t\rho\)</span>, <span class="math notranslate nohighlight">\(\partial_x\rho\)</span>, <span class="math notranslate nohighlight">\(\partial_x^2\sqrt{\rho}\)</span>) amplify noise. Applying discrete-adjoint weak-form <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> with even <span class="math notranslate nohighlight">\(C^3\)</span> compact weights <span class="math notranslate nohighlight">\(w_m(x) = \cos^4(\frac{\pi x}{2L})\cos(\frac{m\pi x}{L})\)</span> cuts zero-mean noisy <code class="docutils literal notranslate"><span class="pre">TIE</span></code> (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0.02</span></code>) error <strong><code class="docutils literal notranslate"><span class="pre">97.14×</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.08985</span> <span class="pre">→</span> <span class="pre">0.000925</span></code>) and noisy <code class="docutils literal notranslate"><span class="pre">iGPE</span></code> (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0.005</span></code>, <span class="math notranslate nohighlight">\(a''/a\)</span>) error <strong><code class="docutils literal notranslate"><span class="pre">172.09×</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.35090</span> <span class="pre">→</span> <span class="pre">0.002039</span></code>). <em>(Existing PDE context: <code class="docutils literal notranslate"><span class="pre">31.3×–65.5×</span></code> in <a class="reference internal" href="grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.html"><span class="std std-doc">Sato/NS/Yoshida/<code class="docutils literal notranslate"><span class="pre">OSID</span></code></span></a> L. 99, 117 and <code class="docutils literal notranslate"><span class="pre">1.88×</span></code> pruning in <a class="reference internal" href="grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.html"><span class="std std-doc">3+1D GR/<code class="docutils literal notranslate"><span class="pre">OSID</span></code></span></a> L. 33.)</em></p></li>
+<li><p><strong>Where <code class="docutils literal notranslate"><span class="pre">OSID</span></code> does <em>not</em> help:</strong> <code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code>’s zero-one law (<a class="reference internal" href="grassmannian-quantum-causal-one-shot-system-identification-paper.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">QCI-OSID</span></code></span></a>, lines 24 and 273) assumes a linearly parameterized operator acting on field observations—it <strong>cannot</strong> bypass Blaschke / gauge non-uniqueness on raw single-pixel <span class="math notranslate nohighlight">\(I(t)\)</span> alone, nor does it outperform closed-form 3-phase <code class="docutils literal notranslate"><span class="pre">SPIDER</span></code> (<code class="docutils literal notranslate"><span class="pre">4.44e-15</span> <span class="pre">rad</span></code>) or dual-quadrature <code class="docutils literal notranslate"><span class="pre">I/Q</span></code> homodyne (<code class="docutils literal notranslate"><span class="pre">4.44e-16</span> <span class="pre">rad</span></code>) when phase-shifted references are available.</p></li>
+</ul>
+</section>
+<section id="recovery-of-orbital-angular-momentum-oam-parameters">
+<span id="42-recovery-of-orbital-angular-momentum-oam-parameters"></span><h3>4.2 Recovery of Orbital Angular Momentum (<code class="docutils literal notranslate"><span class="pre">OAM</span></code>) Parameters<a class="headerlink" href="#recovery-of-orbital-angular-momentum-oam-parameters" title="Link to this heading">¶</a></h3>
+<p>For a Laguerre–Gaussian vortex beam carrying radial index <span class="math notranslate nohighlight">\(p\)</span>, topological charge <span class="math notranslate nohighlight">\(\ell \in \mathbb{Z}\)</span>, and double-slit differential charge <span class="math notranslate nohighlight">\(\Delta\ell\)</span> / relative phase <span class="math notranslate nohighlight">\(\phi_{\mathrm{OAM}}\)</span> (<code class="docutils literal notranslate"><span class="pre">Signals.Huygens.fraunhoferOAMDoubleSlit</span></code>, <code class="docutils literal notranslate"><span class="pre">huygensSteinerOAMDoubleSlit</span></code>, <code class="docutils literal notranslate"><span class="pre">wignerOAMDoubleSlit</span></code>, and <code class="docutils literal notranslate"><span class="pre">complexGr24CrossingDoubleSlit_oam_barycentric_eq_huygensSteinerOAM</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>OAM Parameter</p></th>
+<th class="head text-center"><p>Recoverable from Intensity <span class="math notranslate nohighlight">\(I(x,y)\)</span> Alone?</p></th>
+<th class="head text-left"><p>Additional Information Needed</p></th>
+<th class="head text-left"><p>Notes / Repo Grounding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Magnitude <span class="math notranslate nohighlight">\(|\ell|\)</span></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong> (single LG mode)</p></td>
+<td class="text-left"><p>Beam waist <span class="math notranslate nohighlight">\(w_0\)</span> (ring radius <span class="math notranslate nohighlight">\(r_{\max} = w_0\sqrt{|\ell|/2}\)</span>)</p></td>
+<td class="text-left"><p>Symmetric ring <span class="math notranslate nohighlight">\(I \propto (r/w_0)^{2|\ell|} e^{-2r^2/w_0^2}\)</span> depends only on <span class="math notranslate nohighlight">\(|\ell|\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Handedness / sign <span class="math notranslate nohighlight">\(\operatorname{sgn}(\ell)\)</span></strong></p></td>
+<td class="text-center"><p><strong>No</strong> (ambiguous under <span class="math notranslate nohighlight">\(\psi \mapsto \psi^*\)</span>)</p></td>
+<td class="text-left"><p>Reference interference (<code class="docutils literal notranslate"><span class="pre">I/Q</span></code> homodyne fork, tilted plane wave), astigmatic cylindrical lens (converts <span class="math notranslate nohighlight">\(\ell\)</span> to <span class="math notranslate nohighlight">\(\ell\)</span> dark stripes tilted <span class="math notranslate nohighlight">\(\pm 45^\circ\)</span>), <strong>triangular aperture</strong>, or multi-plane <strong><code class="docutils literal notranslate"><span class="pre">TIE</span></code> / Gouy</strong> (<span class="math notranslate nohighlight">\(2p+|\ell|+1\)</span>)</p></td>
+<td class="text-left"><p>Directly matches <code class="docutils literal notranslate"><span class="pre">homodyne_iq_exact_recovery</span></code> (Method 5) separating <span class="math notranslate nohighlight">\(+\pi/3\)</span> vs. <span class="math notranslate nohighlight">\(-\pi/3\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Differential <span class="math notranslate nohighlight">\(|\Delta\ell|\)</span> &amp; <span class="math notranslate nohighlight">\(\phi_{\mathrm{OAM}}\)</span></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong> (from fringe shift)</p></td>
+<td class="text-left"><p>Known slit geometry (<span class="math notranslate nohighlight">\(d, \lambda, L\)</span>) + visibility <span class="math notranslate nohighlight">\(\mathcal{V}\)</span></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fraunhoferOAMDoubleSlit_vortex_null_at_pi</span></code>: exact dark core at <span class="math notranslate nohighlight">\((\Delta\ell=1, \phi=\pi)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Radial index <span class="math notranslate nohighlight">\(p\)</span></strong></p></td>
+<td class="text-center"><p><strong>Yes</strong> (concentric rings)</p></td>
+<td class="text-left"><p>Clean 2D spatial frame (no single-pixel <span class="math notranslate nohighlight">\(I(t)\)</span>)</p></td>
+<td class="text-left"><p>Counts <span class="math notranslate nohighlight">\(p\)</span> dark radial nodes (<span class="math notranslate nohighlight">\(p+1\)</span> concentric rings)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Full mode spectrum <span class="math notranslate nohighlight">\(\{c_{p,\ell}\}\)</span></strong></p></td>
+<td class="text-center"><p><strong>No</strong> (multi-mode non-unique)</p></td>
+<td class="text-left"><p>Multi-plane <code class="docutils literal notranslate"><span class="pre">TIE</span></code>, off-axis holography (<code class="docutils literal notranslate"><span class="pre">I/Q</span></code>), <code class="docutils literal notranslate"><span class="pre">MPLC</span></code>/mode sorter, or <code class="docutils literal notranslate"><span class="pre">4ℓ²</span></code> <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> metrology</p></td>
+<td class="text-left"><p>Connected to <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Sec. 27.5 (<code class="docutils literal notranslate"><span class="pre">oamSuperpositionQfimPhi</span> <span class="pre">=</span> <span class="pre">4ℓ²</span></code>, line 9897), <code class="docutils literal notranslate"><span class="pre">Signals.IQ</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.Homodyne</span></code>, and <a class="reference internal" href="grassmannian-holographic-imaging-depth-recovery-paper.html"><span class="std std-doc">Holographic Depth Recovery</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="live-verified-oam-noisy-osid-benchmarks-py-oam-and-noisy-osid-audit-58-54-ms">
+<span id="live-verified-oam--noisy-osid-benchmarks-py_oam_and_noisy_osid_audit-5854-ms"></span><h4>Live Verified <code class="docutils literal notranslate"><span class="pre">OAM</span></code> &amp; Noisy <code class="docutils literal notranslate"><span class="pre">OSID</span></code> Benchmarks (<code class="docutils literal notranslate"><span class="pre">py_oam_and_noisy_osid_audit()</span></code>, <code class="docutils literal notranslate"><span class="pre">58.54</span> <span class="pre">ms</span></code>)<a class="headerlink" href="#live-verified-oam-noisy-osid-benchmarks-py-oam-and-noisy-osid-audit-58-54-ms" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Benchmark</p></th>
+<th class="head text-right"><p>Measured Result</p></th>
+<th class="head text-left"><p>Exactness / Gain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Noisy <code class="docutils literal notranslate"><span class="pre">TIE</span></code> (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0.02</span></code>, zero-mean): FD vs. weak <code class="docutils literal notranslate"><span class="pre">OSID</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.08985</span></code> → <strong><code class="docutils literal notranslate"><span class="pre">0.000925</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">97.14×</span></code> lower error</strong> (zero derivs on noisy <span class="math notranslate nohighlight">\(\rho\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Noisy <code class="docutils literal notranslate"><span class="pre">iGPE</span></code> (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0.005</span></code>, zero-mean, <span class="math notranslate nohighlight">\(a''/a\)</span>): FD vs. weak <code class="docutils literal notranslate"><span class="pre">OSID</span></code></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.35090</span></code> → <strong><code class="docutils literal notranslate"><span class="pre">0.002039</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">172.09×</span></code> lower error</strong> (double IBP onto <span class="math notranslate nohighlight">\(w_m''\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>3-plane astigmatic <code class="docutils literal notranslate"><span class="pre">TIE</span></code> OAM (<code class="docutils literal notranslate"><span class="pre">40×40</span></code> 2D DFT, <span class="math notranslate nohighlight">\(\ell = \pm 2\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">5.965e-9</span></code></strong></p></td>
+<td class="text-left"><p>Exact signed <span class="math notranslate nohighlight">\(\ell\)</span> from <span class="math notranslate nohighlight">\(I(x,y,0,\pm\Delta z)\)</span> (<span class="math notranslate nohighlight">\(-\frac{k_0^2}{4\alpha P}\iint(x^2-y^2)\partial_z^2 I\,dx\,dy\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Single-frame spatial off-axis fork holography (<code class="docutils literal notranslate"><span class="pre">48×48</span></code>, <span class="math notranslate nohighlight">\(\ell \in [-3, +3]\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">8.882e-16</span></code></strong></p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">7/7</span></code> exact</strong> integer charges via <span class="math notranslate nohighlight">\(I e^{+ik_c x}\)</span> + 2D LPF</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">MPLC</span></code> / log-polar unitary demux (<code class="docutils literal notranslate"><span class="pre">{-2,</span> <span class="pre">+1,</span> <span class="pre">+3}</span></code>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.776e-16</span></code></strong></p></td>
+<td class="text-left"><p>Exact complex <span class="math notranslate nohighlight">\(c_\ell\)</span> (note: <span class="math notranslate nohighlight">\(|c_\ell|^2\)</span> alone drops inter-mode phase)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">4ℓ²</span></code> <code class="docutils literal notranslate"><span class="pre">QFIM</span></code> metrology (<span class="math notranslate nohighlight">\(\ell = 1, 3, 5\)</span>)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">4.0</span></code>, <code class="docutils literal notranslate"><span class="pre">36.0</span></code>, <code class="docutils literal notranslate"><span class="pre">100.0</span></code></p></td>
+<td class="text-left"><p>Max rel err <strong><code class="docutils literal notranslate"><span class="pre">3.333e-11</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">25×</span></code> QCRB gain at <span class="math notranslate nohighlight">\(\ell = 5\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="reproducible-validation-commands">
+<span id="5-reproducible-validation-commands"></span><h2>5. Reproducible Validation Commands<a class="headerlink" href="#reproducible-validation-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 formal verification (6,390/6,390 jobs, zero sorry, zero warnings)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.PhaseRetrieval
+
+<span class="c1"># 2. Rust unit test (all 6 methods + Blaschke counterexample)</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>phase_retrieval
+
+<span class="c1"># 3. PyO3 wheel build + SymPy / 45-digit mpmath / 100% coverage pytest (10 tests)</span>
+<span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/home/appuser/.venv/bin/maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--features<span class="w"> </span>extension-module
+/home/appuser/.venv/bin/pytest<span class="w"> </span>-v<span class="w"> </span>--cov<span class="o">=</span>sustainablefactory.phase_retrieval<span class="w"> </span>--cov-branch<span class="w"> </span>tests/test_phase_retrieval_sympy_pyo3.py
+</pre></div>
+</div>
+</section>
+<section id="glossary">
+<span id="6-glossary"></span><h2>6. Glossary<a class="headerlink" href="#glossary" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Blaschke all-pass factor:</strong> Rational function <span class="math notranslate nohighlight">\((z - z_0)/(1 - \overline{z_0} z)\)</span> with unit modulus on the unit circle; swaps zeros inside/outside the disk while leaving intensity unchanged.</p></li>
+<li><p><strong>Transport of Intensity Equation (<code class="docutils literal notranslate"><span class="pre">TIE</span></code>):</strong> Elliptic PDE <span class="math notranslate nohighlight">\(-\partial_t\rho = \nabla\cdot(\rho\nabla S)\)</span> (or <span class="math notranslate nohighlight">\(-\frac{2\pi}{\lambda}\partial_z I = \nabla_\perp\cdot(I\nabla_\perp\phi)\)</span>) recovering smooth phase from intensity and its propagation derivative.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SPIDER</span></code>:</strong> Spectral Phase Interferometry for Direct Electric-field Reconstruction, extracting spectral phase differences algebraically from sheared intensity fringes.</p></li>
+</ul>
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple" id="teague1983">
+<li><p><a id="teague1983"></a> Teague, M. R. (1983). <em>Deterministic phase retrieval: a Green’s function solution.</em> J. Opt. Soc. Am. 73(11), 1434–1441. doi:10.1364/JOSA.73.001434.</p></li>
+</ul>
+<ul class="simple" id="gerchberg1972">
+<li><p><a id="gerchberg1972"></a> Gerchberg, R. W., &amp; Saxton, W. O. (1972). <em>A practical algorithm for the determination of phase from image and diffraction plane pictures.</em> Optik 35(2), 237–246.</p></li>
+</ul>
+<ul class="simple" id="iaconis1998">
+<li><p><a id="iaconis1998"></a> Iaconis, C., &amp; Walmsley, I. A. (1998). <em>Spectral phase interferometry for direct electric-field reconstruction of ultrashort optical pulses.</em> Opt. Lett. 23(10), 792–794. doi:10.1364/OL.23.000792.</p></li>
+</ul>
+<ul class="simple" id="bode1945">
+<li><p><a id="bode1945"></a> Bode, H. W. (1945). <em>Network Analysis and Feedback Amplifier Design.</em> Van Nostrand.</p></li>
+</ul>
+</section>
+</section>
+<section id="bibtex">
+<h2>BibTeX<a class="headerlink" href="#bibtex" title="Link to this heading">¶</a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">teague1983</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Teague, Michael Reed}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Deterministic phase retrieval: a {Green}'s function solution}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Journal of the Optical Society of America}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{73}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{11}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{1434--1441}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{1983}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1364/JOSA.73.001434}</span>
+<span class="p">}</span>
+<span class="nc">@article</span><span class="p">{</span><span class="nl">gerchberg1972</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Gerchberg, R. W. and Saxton, W. O.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{A practical algorithm for the determination of phase from image and diffraction plane pictures}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Optik}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{35}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{2}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{237--246}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{1972}</span>
+<span class="p">}</span>
+<span class="nc">@article</span><span class="p">{</span><span class="nl">iaconis1998</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Iaconis, C. and Walmsley, I. A.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Spectral phase interferometry for direct electric-field reconstruction of ultrashort optical pulses}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Optics Letters}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{23}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{10}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{792--794}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{1998}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1364/OL.23.000792}</span>
+<span class="p">}</span>
+<span class="nc">@book</span><span class="p">{</span><span class="nl">bode1945</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Bode, Hendrik W.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{Network Analysis and Feedback Amplifier Design}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Van Nostrand}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{1945}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="schema-org-json-ld">
+<span id="schemaorg-json-ld"></span><h2><a class="reference external" href="http://Schema.org">Schema.org</a> JSON-LD<a class="headerlink" href="#schema-org-json-ld" title="Link to this heading">¶</a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"isBasedOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/PhaseRetrieval.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/numerical_adapter/src/phase_retrieval.rs"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"sustainablefactory/phase_retrieval.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"tests/test_phase_retrieval_sympy_pyo3.py"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html" title="Klein-Quadric Vector Stratton–Chu Diffraction and Symplectic–Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures" >previous</a></li>
+        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

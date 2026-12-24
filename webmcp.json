@@ -68,6 +68,7 @@
       "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
       "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
       "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
+      "grassmannian-phase-retrieval-from-intensity-over-time-paper",
       "grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper",
       "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
       "grassmannian-polariton-spp-mechanics-paper",
@@ -216533,11 +216534,67 @@
           },
           {
             "ids": [
+              "vector-strattonchu-c3-kottlerfranz-drude-enz-ade-e-rel-0-ladder-turner-models-19a-19b-c4",
+              "49-vector-strattonchu-c3-kottlerfranz-drudeenz-ade-e_rel--0-ladder--turner-models--19a-19b--c4"
+            ],
+            "level": 3,
+            "title": "4.9 Vector Stratton\u2013Chu (C3), Kottler\u2013Franz, Drude/ENZ ADE, E_rel \u2192 0 Ladder, & Turner Models -19a-19b- (C4)"
+          },
+          {
+            "ids": [
               "phased-implementation-roadmap-epistemic-boundaries",
               "5-phased-implementation-roadmap--epistemic-boundaries"
             ],
             "level": 2,
             "title": "5. Phased Implementation Roadmap & Epistemic Boundaries"
+          },
+          {
+            "ids": [
+              "phase-4-accuracy-performance-hardening-plan-baseline-audit-2026-12-24",
+              "51-phase-4--accuracy--performance-hardening-plan-baseline-audit-2026-12-24"
+            ],
+            "level": 3,
+            "title": "5.1 Phase 4 \u2014 Accuracy & Performance Hardening Plan (Baseline Audit: 2026-12-24)"
+          },
+          {
+            "ids": [
+              "cross-algorithm-relative-accuracy-performance-benchmarks-live-rust-pyo3-vs-ngspice-42-2026-12-24",
+              "52-cross-algorithm-relative-accuracy--performance-benchmarks-live-rustpyo3-vs-ngspice-42-2026-12-24"
+            ],
+            "level": 3,
+            "title": "5.2 Cross-Algorithm Relative Accuracy & Performance Benchmarks (Live Rust/PyO3 vs. ngspice-42, 2026-12-24)"
+          },
+          {
+            "ids": [
+              "a-rust-pyo3-kernel-latency",
+              "a-rustpyo3-kernel-latency"
+            ],
+            "level": 4,
+            "title": "A. Rust/PyO3 Kernel Latency"
+          },
+          {
+            "ids": [
+              "b-live-rust-pyo3-spice-vs-ngspice-42-batch-cli-oracle",
+              "b-live-rustpyo3-spice-vs-ngspice-42-batch-cli-oracle"
+            ],
+            "level": 4,
+            "title": "B. Live Rust/PyO3 SPICE vs. ngspice-42 Batch CLI Oracle"
+          },
+          {
+            "ids": [
+              "c-relative-accuracy-scaling-summary",
+              "c-relative-accuracy--scaling-summary"
+            ],
+            "level": 4,
+            "title": "C. Relative Accuracy & Scaling Summary"
+          },
+          {
+            "ids": [
+              "can-our-osid-models-qci-osid-g-shp-osid-improve-accuracy-or-performance-here",
+              "53-can-our-osid-models-qci-osid--g-shp-osid-improve-accuracy-or-performance-here"
+            ],
+            "level": 3,
+            "title": "5.3 Can Our OSID Models (QCI-OSID / G-SHP-OSID) Improve Accuracy or Performance Here?"
           },
           {
             "ids": [
@@ -219094,6 +219151,126 @@
       "source": "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.md",
       "title": "The Penrose Process, Zel\u2019dovich Rotational Superradiance, and Multipartite Entanglement: A Grounded Engineering Plan for Helical OAM Rotational Energy Recovery Across FRC Fusion, Wakefield, and Conductive Argon MHD Reactors",
       "url": "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-phase-retrieval-from-intensity-over-time-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-phase-retrieval-from-intensity-over-time-paper",
+              "phase-retrieval-from-intensity-measurements-gauge-and-blaschke-non-uniqueness-six-exact-recovery-regimes-and-formal-verification-in-lean-4-and-rust"
+            ],
+            "level": 1,
+            "title": "Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "decision-architecture-which-side-information-unlocks-phase",
+              "1-decision-architecture-which-side-information-unlocks-phase"
+            ],
+            "level": 2,
+            "title": "1. Decision Architecture: Which Side Information Unlocks Phase?"
+          },
+          {
+            "ids": [
+              "formal-lean-4-theorems-signals-phaseretrieval-6-390-6-390-jobs",
+              "2-formal-lean-4-theorems-signalsphaseretrieval-63906390-jobs"
+            ],
+            "level": 2,
+            "title": "2. Formal Lean 4 Theorems (Signals.PhaseRetrieval, 6,390/6,390 Jobs)"
+          },
+          {
+            "ids": [
+              "verified-multi-language-benchmarks-py-phase-retrieval-audit-1-73-ms-total",
+              "3-verified-multi-language-benchmarks-py_phase_retrieval_audit-173-ms-total"
+            ],
+            "level": 2,
+            "title": "3. Verified Multi-Language Benchmarks (py_phase_retrieval_audit(), 1.73 ms Total)"
+          },
+          {
+            "ids": [
+              "connection-to-existing-signals-mechanics",
+              "4-connection-to-existing-signals-mechanics"
+            ],
+            "level": 2,
+            "title": "4. Connection to Existing Signals Mechanics"
+          },
+          {
+            "ids": [
+              "role-of-weak-form-osid-qci-osid-g-shp-osid-in-noisy-phase-retrieval",
+              "41-role-of-weak-form-osid-qci-osid--g-shp-osid-in-noisy-phase-retrieval"
+            ],
+            "level": 3,
+            "title": "4.1 Role of Weak-Form OSID (QCI-OSID / G-SHP-OSID) in Noisy Phase Retrieval"
+          },
+          {
+            "ids": [
+              "recovery-of-orbital-angular-momentum-oam-parameters",
+              "42-recovery-of-orbital-angular-momentum-oam-parameters"
+            ],
+            "level": 3,
+            "title": "4.2 Recovery of Orbital Angular Momentum (OAM) Parameters"
+          },
+          {
+            "ids": [
+              "live-verified-oam-noisy-osid-benchmarks-py-oam-and-noisy-osid-audit-58-54-ms",
+              "live-verified-oam--noisy-osid-benchmarks-py_oam_and_noisy_osid_audit-5854-ms"
+            ],
+            "level": 4,
+            "title": "Live Verified OAM & Noisy OSID Benchmarks (py_oam_and_noisy_osid_audit(), 58.54 ms)"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "5-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary",
+              "6-glossary"
+            ],
+            "level": 2,
+            "title": "6. Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 2,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld",
+              "schemaorg-json-ld"
+            ],
+            "level": 2,
+            "title": "Schema.org JSON-LD"
+          }
+        ]
+      },
+      "source": "grassmannian-phase-retrieval-from-intensity-over-time-paper.md",
+      "title": "Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust",
+      "url": "grassmannian-phase-retrieval-from-intensity-over-time-paper.html"
     },
     {
       "children": [],
@@ -227724,6 +227901,7 @@
         "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
         "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
         "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
+        "grassmannian-phase-retrieval-from-intensity-over-time-paper",
         "grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper",
         "grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper",
         "grassmannian-polariton-spp-mechanics-paper",
@@ -230928,6 +231106,14 @@
             ],
             "level": 3,
             "title": "Phase 5 \u2014 signals-astrolaber Astronomy, Wormhole, Cosmic-Ray, & 3D Orbital App (Implemented)"
+          },
+          {
+            "ids": [
+              "phase-6-vector-strattonchu-c3-kottler-franz-drude-enz-ade-e-rel-0-ladder-turner-models-19a-19b-c4-completed",
+              "phase-6--vector-strattonchu-c3-kottlerfranz-drudeenz-ade-e_rel--0-ladder--turner-models--19a-19b--c4-completed"
+            ],
+            "level": 3,
+            "title": "Phase 6 \u2014 Vector Stratton\u2013Chu (C3), Kottler/Franz, Drude/ENZ ADE, E_rel \u2192 0 Ladder, & Turner Models -19a-19b- (C4) (Completed)"
           },
           {
             "ids": [

@@ -167,6 +167,7 @@ Exact analytic Hertzian-dipole reference ratio: **`0.01591650216963855`** (note:
 | --- | --- | ---: | ---: | --- |
 | **1. `yee_24` (baseline)** | `24³` Yee `NFFFT`, PEC walls, `40` steps (`10 ppw`) | `0.026529` | `6.67e-1` (`66.7%`) | Wall reflection + `Δk` + `Z_yee` |
 | **2. `yee_30_mur_kyee`** | `30³` Yee, 1st-order Mur ABC + scalar `k_yee`, `56` steps | `0.031004` | `9.48e-1` (`94.8%`) | Oblique Mur reflection + cubic anisotropy |
+| **2b. `yee_32_cpml_16ppw`** | `32³` Yee, `6`-cell `CFS-CPML` + `16 ppw` + $Z_{\mathrm{Yee}}$, `140` steps | `0.019986` | **`5.70e-1`** (`57.0%`) | **`+39.88 dB` vs. PEC** (`-56.53 dB`); `far KQ = 5.99e-10` |
 | **3a. Chiral `F_±` mid `n=8`** | Riemann–Silberstein `Stratton–Chu`, `384` midpoint pts | — | `3.51e-2` (`3.51%`) | Eliminates `ε, μ, ω` |
 | **3b. Chiral `F_±` mid `n=16`** | Riemann–Silberstein `Stratton–Chu`, `1,536` midpoint pts | — | `1.73e-3` (`0.173%`) | `20×` drop over `n=8` |
 | **3c. Richardson `O(h⁴)`** | Parameter-free `(4 F₁₆ - F₈) / 3` | `0.015918` | **`1.08e-4`** (`0.0108%`) | `16×` further drop, zero free params |

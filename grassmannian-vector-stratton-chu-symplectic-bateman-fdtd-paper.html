@@ -42,7 +42,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
-    <link rel="next" title="References" href="references.html" />
+    <link rel="next" title="Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust" href="grassmannian-phase-retrieval-from-intensity-over-time-paper.html" />
     <link rel="prev" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" href="grassmannian-turner-models-19a-19b-optics-paper.html" />
   
     
@@ -511,7 +511,7 @@ window.runMermaid = runMermaid;</script>
 
             
               <li><a href="grassmannian-turner-models-19a-19b-optics-paper.html" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" accesskey="P">previous </a></li>
-              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="grassmannian-phase-retrieval-from-intensity-over-time-paper.html" title="Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust" accesskey="N">next </a></li>
               <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
             
             <li class="visible-xs"><a href="_sources/grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md.txt" rel="nofollow">Show Source</a></li>
@@ -587,8 +587,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="references.html"
-                          title="next chapter">References</a></p>
+    <p class="topless"><a href="grassmannian-phase-retrieval-from-intensity-over-time-paper.html"
+                          title="next chapter">Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -976,37 +976,43 @@ window.runMermaid = runMermaid;</script>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.48e-1</span></code> (<code class="docutils literal notranslate"><span class="pre">94.8%</span></code>)</p></td>
 <td><p>Oblique Mur reflection + cubic anisotropy</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>3a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=8</span></code></strong></p></td>
+<tr class="row-even"><td><p><strong>2b. <code class="docutils literal notranslate"><span class="pre">yee_32_cpml_16ppw</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32³</span></code> Yee, <code class="docutils literal notranslate"><span class="pre">6</span></code>-cell <code class="docutils literal notranslate"><span class="pre">CFS-CPML</span></code> + <code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">ppw</span></code> + <span class="math notranslate nohighlight">\(Z_{\mathrm{Yee}}\)</span>, <code class="docutils literal notranslate"><span class="pre">140</span></code> steps</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.019986</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">5.70e-1</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">57.0%</span></code>)</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">+39.88</span> <span class="pre">dB</span></code> vs. PEC</strong> (<code class="docutils literal notranslate"><span class="pre">-56.53</span> <span class="pre">dB</span></code>); <code class="docutils literal notranslate"><span class="pre">far</span> <span class="pre">KQ</span> <span class="pre">=</span> <span class="pre">5.99e-10</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>3a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=8</span></code></strong></p></td>
 <td><p>Riemann–Silberstein <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code>, <code class="docutils literal notranslate"><span class="pre">384</span></code> midpoint pts</p></td>
 <td class="text-right"><p>—</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.51e-2</span></code> (<code class="docutils literal notranslate"><span class="pre">3.51%</span></code>)</p></td>
 <td><p>Eliminates <code class="docutils literal notranslate"><span class="pre">ε,</span> <span class="pre">μ,</span> <span class="pre">ω</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>3b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=16</span></code></strong></p></td>
+<tr class="row-even"><td><p><strong>3b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=16</span></code></strong></p></td>
 <td><p>Riemann–Silberstein <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code>, <code class="docutils literal notranslate"><span class="pre">1,536</span></code> midpoint pts</p></td>
 <td class="text-right"><p>—</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.73e-3</span></code> (<code class="docutils literal notranslate"><span class="pre">0.173%</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">20×</span></code> drop over <code class="docutils literal notranslate"><span class="pre">n=8</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><strong>3c. Richardson <code class="docutils literal notranslate"><span class="pre">O(h⁴)</span></code></strong></p></td>
+<tr class="row-odd"><td><p><strong>3c. Richardson <code class="docutils literal notranslate"><span class="pre">O(h⁴)</span></code></strong></p></td>
 <td><p>Parameter-free <code class="docutils literal notranslate"><span class="pre">(4</span> <span class="pre">F₁₆</span> <span class="pre">-</span> <span class="pre">F₈)</span> <span class="pre">/</span> <span class="pre">3</span></code></p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.015918</span></code></p></td>
 <td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.08e-4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.0108%</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16×</span></code> further drop, zero free params</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>4a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">1×1</span></code>)</strong></p></td>
+<tr class="row-even"><td><p><strong>4a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">1×1</span></code>)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> Gauss–Legendre nodes/box</p></td>
 <td class="text-right"><p>—</p></td>
 <td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.07e-5</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.0031%</span></code>)</p></td>
 <td><p>Beats <code class="docutils literal notranslate"><span class="pre">2/(kr)</span></code> asymptotic (<code class="docutils literal notranslate"><span class="pre">6.33e-5</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>4b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">3×3</span></code>)</strong></p></td>
+<tr class="row-odd"><td><p><strong>4b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">3×3</span></code>)</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3,456</span></code> Gauss–Legendre nodes/box</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.015916502170</span></code></p></td>
 <td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.95e-12</span></code></strong></p></td>
 <td><p>Field err <code class="docutils literal notranslate"><span class="pre">1.87e-10</span></code>; <strong><code class="docutils literal notranslate"><span class="pre">7.78×10⁶×</span></code> gain</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>5. <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> residual</strong></p></td>
+<tr class="row-even"><td><p><strong>5. <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> residual</strong></p></td>
 <td><p>Linear <code class="docutils literal notranslate"><span class="pre">L(F_ref)</span> <span class="pre">+</span> <span class="pre">L(ΔF)</span></code> + Cayley duality</p></td>
 <td class="text-right"><p>exact</p></td>
 <td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.18e-16</span></code></strong></p></td>
@@ -1283,7 +1289,7 @@ cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span
 <ul class="nav navbar-nav text-center">
       
         <li><a href="grassmannian-turner-models-19a-19b-optics-paper.html" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" >previous</a></li>
-        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="grassmannian-phase-retrieval-from-intensity-over-time-paper.html" title="Phase Retrieval from Intensity Measurements: Gauge and Blaschke Non-Uniqueness, Six Exact Recovery Regimes, and Formal Verification in Lean 4 and Rust" >next</a></li>
         <li><a href="genindex.html" title="General Index" >index</a></li>
         <li><a href="#">top</a></li> 
       
