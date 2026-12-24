@@ -27,25 +27,23 @@ test.describe('particlewavefluid live React 19 + Vite 7 + Three.js E2E', () => {
     await expect(page.locator('#root')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('#root')).not.toBeEmpty({ timeout: 15_000 });
 
-    // Confirm Signals backend toggle button rendered by App.jsx / SignalsBackendControl.jsx
-    let signalsToggle = page.getByRole('button', { name: 'Use Signals' });
+    // Confirm Signals backend status pill rendered automatically by App.jsx / SignalsBackendControl.jsx
+    let signalsToggle = page.getByRole('button', { name: /Signals\s+(WASM|Remote|JS)/i });
     if (!(await signalsToggle.isVisible().catch(() => false))) {
       // If landing page uses button/link navigation instead of hash, open AmplitudeGravitySim
       const simLink = page.getByRole('button', { name: /Amplitude.*Gravity/i }).or(page.getByRole('link', { name: /Amplitude.*Gravity/i })).first();
       if (await simLink.isVisible().catch(() => false)) {
         await simLink.click();
       }
-      signalsToggle = page.getByRole('button', { name: 'Use Signals' });
+      signalsToggle = page.getByRole('button', { name: /Signals\s+(WASM|Remote|JS)/i });
     }
     await expect(signalsToggle).toBeVisible({ timeout: 15_000 });
     await signalsToggle.click();
     await expect(page.locator('.signals-backend-drawer')).toBeVisible({ timeout: 10_000 });
 
-    // Optional live Local WASM check when PWF_EXPECT_WASM=1
+    // Optional live auto-WASM check when PWF_EXPECT_WASM=1 (no manual Load WASM click required)
     if (process.env.PWF_EXPECT_WASM === '1') {
-      await page.getByRole('button', { name: 'Local WASM' }).click();
-      await page.getByRole('button', { name: 'Load WASM' }).click();
-      await expect(page.locator('.signals-backend-drawer')).toContainText('WASM loaded', { timeout: 15_000 });
+      await expect(page.locator('.signals-backend-drawer')).toContainText('WASM ready', { timeout: 15_000 });
       await expect(page.locator('.signals-backend-drawer')).toContainText('signals-simultr-wasm');
     }
 
