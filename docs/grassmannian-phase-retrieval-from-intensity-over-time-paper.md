@@ -41,7 +41,7 @@ flowchart TB
 1. **`intensity_phase_gauge_invariant`**: $|\psi e^{i\phi}|^2 = |\psi|^2$ for every $\psi \in \mathbb{C}, \phi \in \mathbb{R}$.
 2. **`blaschke_unit_circle_norm_sq_one`**: $\bigl|\frac{z - z_0}{1 - \overline{z_0} z}\bigr|^2 = 1$ for $|z| = 1$ and $1 - \overline{z_0} z \ne 0$.
 3. **`rc_allpass_identical_squared_magnitude`**: causal minimum-phase RC $H(\omega) = \frac{1}{1 + i\omega\tau}$ and its Blaschke-shifted companion $H(\omega)\frac{1 - i\omega\tau}{1 + i\omega\tau}$ share identical $|H(\omega)|^2$ while differing in phase by $\pi/2$ at $\omega\tau = 1$.
-4. **`tie_madelung_flux_identity`**: exact algebraic expansion $\partial_x(\rho S') = \rho' S' + \rho S''$ connecting intensity time-derivative $-\partial_t \rho$ to phase curvature $S''$ wherever $\rho > 0$.
+4. **`tie_madelung_flux_hasDerivAt_and_unique`**: Mathlib `HasDerivAt` product rule $\frac{\mathrm{d}}{\mathrm{d}x}(\rho S') = \rho' S' + \rho S''$ and proof that $\rho(x) > 0$ uniquely determines phase curvature $S''$ from $(\rho, \rho', S', \partial_t \rho)$ (global piston/harmonic mode fixed by boundary conditions on $\partial\Omega$).
 5. **`gs_projection_preserves_intensity`**: normalizing any non-zero complex iterate to target amplitude $a$ preserves $|a z / \|z\||^2 = a^2$ identically.
 6. **`spider_sheared_intensity`**: sheared interference $|a e^{i\phi_1} + b e^{i(\phi_2 - \tau\omega)}|^2 = a^2 + b^2 + 2ab\cos(\phi_1 - \phi_2 + \tau\omega)$.
 7. **`homodyne_iq_exact_recovery`**: subtracting DC $e_s^2 + e_{\mathrm{LO}}^2$ from `0` and $\pi/2$ LO intensities yields $(I, Q) = 2 e_s e_{\mathrm{LO}}(\cos\phi, \sin\phi)$ with exact norm $I^2 + Q^2 = 4 e_s^2 e_{\mathrm{LO}}^2$ and unambiguous quadrant/sign.
@@ -53,9 +53,9 @@ flowchart TB
 | :--- | :--- | ---: | :--- |
 | **0. Blaschke all-pass counterexample** | Intensity $\|H(\omega)\|^2$ only | Mag diff **`0.0`**, Phase shift **`1.570796 rad`** ($\pi/2$) | **Non-unique** (proves raw $I$ fails) |
 | **1. Kramers–Kronig / Bode (`RC`, $\omega\tau=1$)** | Causality + no UHP/RHP zeros | Phase err **`5.805e-4 rad`** (`0.033°`); `mpmath` `= -π/4` | Unique for minimum-phase only |
-| **2. `TIE` / Madelung (`CscMatrix`, `n=80`)** | Spatial $\rho(x) = e^{-x^2}$ + $-\partial_t\rho$ | Max chirp err **`4.444e-4 rad`** | Unique up to global piston (away from $\rho=0$) |
-| **3. Blind oversampled `GS` (`2×`, `n=16`)** | $\|f(t)\|$ + $\|F(\omega)\|$ + support `0..8` | Time err **`1.110e-16`**, Freq err **`9.506e-6`** (`216` iters) | Global phase, shift, conjugate flip |
-| **4. 3-phase `SPIDER` (quadratic GDD)** | Sheared replica + `0, 2π/3, 4π/3` | Max phase err **`4.441e-15 rad`** | Global constant phase only |
+| **2. `TIE` / Madelung (`CscMatrix`, `n=80`)** | Spatial $\rho(x) = e^{-x^2}$ + $-\partial_t\rho$ + BCs | Max chirp err **`4.444e-4 rad`** | Unique given BCs on $\partial\Omega$ (away from $\rho=0$) |
+| **3. Blind oversampled `GS` (`2×`, `n=16`)** | $\|f(t)\|$ + $\|F(\omega)\|$ + support `0..8` | Time **`1.110e-16`**, Freq **`9.506e-6`**, Phase-aligned **`4.168e-5`** (`216` iters) | Global phase, shift, conjugate flip |
+| **4. 3-phase-stepped `SPIDER` (GDD)** | Sheared replica + `0, 2π/3, 4π/3` steps | Max phase err **`4.441e-15 rad`** | Global constant phase only |
 | **5. Dual-quadrature `I/Q` homodyne** | Known LO (`0` and $\pi/2$) | Max phase err **`4.441e-16 rad`**, sign ok: **`true`** | **None** (separates $+\ell$ vs. $-\ell$) |
 | **6. `iGPE` / Hamilton–Jacobi (`HO` ground)** | $\rho(x)$, $S$ (from `TIE`), $Q(\rho)$ | Max $V(x)$ err **`1.388e-17`** | PDE symmetries (e.g., $\psi\mapsto\psi^*$ if static real $V$) |
 

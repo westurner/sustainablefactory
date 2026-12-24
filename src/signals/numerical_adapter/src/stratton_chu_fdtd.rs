@@ -529,7 +529,6 @@ fn run_3d_yee_core(n: usize, steps: usize, sigma: f64) -> (f64, Vec<SurfacePatch
                         + ex[idx3(f, j + 1, k + 1, n)]);
                 let ey_f = 0.5 * (ey[idx3(f, j, k, n)] + ey[idx3(f, j, k + 1, n)]);
                 let ez_f = 0.5 * (ez[idx3(f, j, k, n)] + ez[idx3(f, j + 1, k, n)]);
-        // Also check clean dipole pattern: remove redundant hx_f var
                 let hy_f = 0.25
                     * (hy[idx3(f - 1, j, k, n)]
                         + hy[idx3(f - 1, j + 1, k, n)]

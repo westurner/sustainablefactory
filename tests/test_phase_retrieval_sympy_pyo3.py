@@ -44,6 +44,7 @@ def test_mpmath_and_rust_pyo3_phase_retrieval_audit() -> None:
     assert rust["tie_madelung_max_err"] < 1e-3
     assert rust["gs_time_mag_err"] < 1e-13
     assert rust["gs_freq_mag_err"] < 1e-3
+    assert rust["gs_aligned_field_err"] < 1e-3
     assert rust["spider_max_phase_err_rad"] < 1e-13
     assert rust["homodyne_iq_max_phase_err_rad"] < 1e-14
     assert rust["homodyne_distinguishes_sign"] is True

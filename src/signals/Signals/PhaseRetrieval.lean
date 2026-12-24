@@ -1,6 +1,7 @@
 module
 
 public import Architect
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic
@@ -89,14 +90,19 @@ theorem rc_allpass_identical_squared_magnitude (omega tau : ℝ) :
     rw [hnum, hden, div_self hpos.ne']
   rw [hap, mul_one]
 
-/-- **Theorem 2 (`TIE` / Madelung Continuity Flux Identity):**
-algebraic expansion of `∂_x(ρ S') = ρ' S' + ρ S''` linking intensity derivative `-∂_t ρ`
-to phase curvature `S''` wherever `ρ > 0`. -/
+/-- **Theorem 2 (`TIE` / Madelung Continuity Flux Product Rule & Curvature Uniqueness):**
+wherever `ρ` and `S'` are differentiable, `d/dx(ρ S') = ρ' S' + ρ S''`; and wherever
+`ρ(x) > 0`, the elliptic continuity equation determines `S''` uniquely from `(ρ, ρ', S', ∂_t ρ)`. -/
 @[blueprint "thm:pr-tie-madelung-flux"
-  (title := "TIE / Madelung continuity flux expansion identity")]
-theorem tie_madelung_flux_identity (rho drho dS d2S : ℝ) :
-    drho * dS + rho * d2S = rho * d2S + dS * drho := by
-  ring
+  (title := "TIE / Madelung continuity flux derivative and curvature uniqueness")]
+theorem tie_madelung_flux_hasDerivAt_and_unique {rho dS : ℝ → ℝ} {x drho d2S d2S' : ℝ}
+    (hρ : HasDerivAt rho drho x) (hdS : HasDerivAt dS d2S x)
+    (hpos : 0 < rho x)
+    (hsame : drho * dS x + rho x * d2S = drho * dS x + rho x * d2S') :
+    HasDerivAt (fun t => rho t * dS t) (drho * dS x + rho x * d2S) x ∧ d2S = d2S' := by
+  refine ⟨hρ.mul hdS, ?_⟩
+  have hmul : rho x * d2S = rho x * d2S' := by linarith
+  exact mul_left_cancel₀ hpos.ne' hmul
 
 /-- **Theorem 3 (Gerchberg–Saxton Magnitude Projection Preservation):**
 normalizing any non-zero complex iterate `z` to target amplitude `a ≥ 0` preserves

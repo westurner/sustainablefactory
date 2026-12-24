@@ -134,9 +134,11 @@ pub fn benchmark_tie_madelung_csc(n: usize, alpha: f64) -> f64 {
     max_err
 }
 
-/// Method 3: Gerchberg–Saxton (`GS`) alternating projections from `|f(t)|` and `|F(w)|`.
-/// Returns `(time_mag_rel_err, freq_mag_rel_err, iterations)`.
-pub fn benchmark_gerchberg_saxton() -> (f64, f64, usize) {
+/// Method 3: Oversampled Gerchberg–Saxton (`GS`) alternating projections from `|f(t)|` and `|F(w)|`.
+/// Returns `(time_mag_err, freq_mag_err, aligned_complex_field_err, iterations)` where
+/// `aligned_complex_field_err` aligns over global phase AND conjugate time-reversal symmetry
+/// to prove genuine phase recovery (not just magnitude fit).
+pub fn benchmark_gerchberg_saxton() -> (f64, f64, f64, usize) {
     // Method 3: Oversampled Gerchberg-Saxton + Fienup HIO (completely blind phase seed!)
     // Support = first 8 of 16 samples (2x oversampling -> unique up to trivial ambiguities).
     let n = 16usize;
@@ -196,7 +198,29 @@ pub fn benchmark_gerchberg_saxton() -> (f64, f64, usize) {
         .zip(mag_t.iter())
         .map(|(&z, &m)| (c_abs(z) - m).abs())
         .fold(0.0_f64, f64::max);
-    (time_err, freq_err, iters)
+    // Verify genuine phase recovery up to exact trivial ambiguities: global phase & conjugate reversal.
+    let true_norm = f_true.iter().map(|z| z.norm_sq()).sum::<f64>().sqrt();
+    let aligned_err = |cand: &[C64]| -> f64 {
+        let mut inner = C64::ZERO;
+        for i in 0..8 {
+            // sum conj(cand[i]) * f_true[i]
+            inner = inner.add(C64::new(cand[i].re, -cand[i].im).mul(f_true[i]));
+        }
+        let ph = c_arg(inner);
+        let rot = C64::exp_i(ph);
+        let sq: f64 = (0..8)
+            .map(|i| cand[i].mul(rot).sub(f_true[i]).norm_sq())
+            .sum();
+        sq.sqrt() / true_norm
+    };
+    let rev_conj: Vec<C64> = (0..8)
+        .map(|i| {
+            let z = est[7 - i];
+            C64::new(z.re, -z.im)
+        })
+        .collect();
+    let gs_aligned_field_err = aligned_err(&est[..8]).min(aligned_err(&rev_conj));
+    (time_err, freq_err, gs_aligned_field_err, iters)
 }
 
 /// Method 4: Closed-form `SPIDER` (frequency-sheared spectral interferometry) recovery
@@ -216,7 +240,6 @@ pub fn benchmark_spider_recovery() -> f64 {
     for k in 1..n {
         let a = amp(ws[k]);
         let b = amp(ws[k - 1]);
-        let dphi_true = phi_true(ws[k]) - phi_true(ws[k - 1]);
         let intens = |shift: f64| -> f64 {
             let e1 = C64::exp_i(phi_true(ws[k])).scale(a);
             let e2 = C64::exp_i(phi_true(ws[k - 1]) + shift).scale(b);
@@ -229,7 +252,6 @@ pub fn benchmark_spider_recovery() -> f64 {
         let cos_part = i0 - 0.5 * (i1 + i2);
         let sin_part = (3.0_f64.sqrt() / 2.0) * (i1 - i2);
         let dphi_rec = sin_part.atan2(cos_part);
-        let _ = dphi_true;
         phi_rec[k] = phi_rec[k - 1] + dphi_rec;
     }
     phi_rec
@@ -287,6 +309,7 @@ pub struct PhaseRetrievalAudit {
     pub tie_madelung_max_err: f64,
     pub gs_time_mag_err: f64,
     pub gs_freq_mag_err: f64,
+    pub gs_aligned_field_err: f64,
     pub gs_iters: usize,
     pub spider_max_phase_err_rad: f64,
     pub homodyne_iq_max_phase_err_rad: f64,
@@ -298,7 +321,8 @@ pub fn run_phase_retrieval_audit() -> PhaseRetrievalAudit {
     let (blaschke_mag_diff, blaschke_phase_diff_rad) = benchmark_blaschke_ambiguity(1.0, 1.0);
     let kk_rc_phase_err_rad = benchmark_kramers_kronig_rc(1.0);
     let tie_madelung_max_err = benchmark_tie_madelung_csc(80, 0.35);
-    let (gs_time_mag_err, gs_freq_mag_err, gs_iters) = benchmark_gerchberg_saxton();
+    let (gs_time_mag_err, gs_freq_mag_err, gs_aligned_field_err, gs_iters) =
+        benchmark_gerchberg_saxton();
     let spider_max_phase_err_rad = benchmark_spider_recovery();
     let (homodyne_iq_max_phase_err_rad, homodyne_distinguishes_sign) = benchmark_homodyne_iq_recovery();
     let igpe_potential_max_err = benchmark_igpe_potential_recovery();
@@ -309,6 +333,7 @@ pub fn run_phase_retrieval_audit() -> PhaseRetrievalAudit {
         tie_madelung_max_err,
         gs_time_mag_err,
         gs_freq_mag_err,
+        gs_aligned_field_err,
         gs_iters,
         spider_max_phase_err_rad,
         homodyne_iq_max_phase_err_rad,
@@ -330,6 +355,7 @@ mod tests {
         assert!(a.tie_madelung_max_err < 1e-3, "tie={}", a.tie_madelung_max_err);
         assert!(a.gs_time_mag_err < 1e-13);
         assert!(a.gs_freq_mag_err < 1e-3, "gs={}", a.gs_freq_mag_err);
+        assert!(a.gs_aligned_field_err < 1e-3, "gs_phase={}", a.gs_aligned_field_err);
         assert!(a.spider_max_phase_err_rad < 1e-13, "spider={}", a.spider_max_phase_err_rad);
         assert!(a.homodyne_iq_max_phase_err_rad < 1e-14);
         assert!(a.homodyne_distinguishes_sign);

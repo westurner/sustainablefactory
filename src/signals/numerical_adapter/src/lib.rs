@@ -5072,6 +5072,7 @@ fn py_phase_retrieval_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>
     d.set_item("tie_madelung_max_err", a.tie_madelung_max_err)?;
     d.set_item("gs_time_mag_err", a.gs_time_mag_err)?;
     d.set_item("gs_freq_mag_err", a.gs_freq_mag_err)?;
+    d.set_item("gs_aligned_field_err", a.gs_aligned_field_err)?;
     d.set_item("gs_iters", a.gs_iters)?;
     d.set_item("spider_max_phase_err_rad", a.spider_max_phase_err_rad)?;
     d.set_item("homodyne_iq_max_phase_err_rad", a.homodyne_iq_max_phase_err_rad)?;
