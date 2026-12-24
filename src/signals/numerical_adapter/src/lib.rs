@@ -39,6 +39,7 @@ pub mod riemann_spectral;
 pub mod sato_grassmannian;
 pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
+pub mod stratton_chu_fdtd;
 pub mod superradiance;
 pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
@@ -5012,28 +5013,80 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
-fn py_turner_model_19_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-    let a = turner_model_19::run_turner_model_19_audit();
+fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
     let d = PyDict::new(py);
-    d.set_item("fk_vs_rs_mean_err", a.fk_vs_rs_mean_err)?;
-    d.set_item("rs1_grazing_abs", a.rs1_grazing_abs)?;
-    d.set_item("fk_grazing", a.fk_grazing)?;
     d.set_item("stratton_chu_e_dot_s", a.stratton_chu_e_dot_s)?;
     d.set_item("stratton_chu_h_dot_s", a.stratton_chu_h_dot_s)?;
     d.set_item("stratton_chu_js_normal", a.stratton_chu_js_normal)?;
     d.set_item("stratton_chu_ms_normal", a.stratton_chu_ms_normal)?;
-    d.set_item("klein_quadric_em_residual", a.klein_quadric_em_residual)?;
-    d.set_item("em_lorentz_invariant_1_val", a.em_lorentz_invariant_1_val)?;
-    d.set_item("fdtd_courant_number", a.fdtd_courant_number)?;
-    d.set_item("fdtd_initial_energy", a.fdtd_initial_energy)?;
-    d.set_item("fdtd_final_energy", a.fdtd_final_energy)?;
+    d.set_item("love_equivalence_err", a.love_equivalence_err)?;
+    d.set_item("rad_klein_quadric_c", a.rad_klein_quadric_c)?;
+    d.set_item("rad_lorentz_i1", a.rad_lorentz_i1)?;
+    d.set_item("rad_poynting_over_cu", a.rad_poynting_over_cu)?;
+    d.set_item("parallel_eb_klein_quadric_c", a.parallel_eb_klein_quadric_c)?;
+    d.set_item("static_b_klein_quadric_c", a.static_b_klein_quadric_c)?;
+    d.set_item("static_b_lorentz_i1", a.static_b_lorentz_i1)?;
+    d.set_item("static_e_klein_quadric_c", a.static_e_klein_quadric_c)?;
+    d.set_item("static_e_lorentz_i1", a.static_e_lorentz_i1)?;
+    d.set_item("si_eps0", a.si_eps0)?;
+    d.set_item("si_z0_ohm", a.si_z0_ohm)?;
+    d.set_item("si_h0_a_per_m", a.si_h0_a_per_m)?;
+    d.set_item("si_poynting_inst_w_m2", a.si_poynting_inst_w_m2)?;
+    d.set_item("si_energy_density_j_m3", a.si_energy_density_j_m3)?;
+    d.set_item("si_flux_speed_rel_err", a.si_flux_speed_rel_err)?;
+    d.set_item("fr4_bateman_damp_1ps", a.fr4_bateman_damp_1ps)?;
+    d.set_item("bateman_semigroup_err", a.bateman_semigroup_err)?;
+    d.set_item("bateman_lossless_err", a.bateman_lossless_err)?;
+    d.set_item("fdtd_courant_1d", a.fdtd_courant_1d)?;
+    d.set_item("fdtd_courant_3d_cubic_ratio", a.fdtd_courant_3d_cubic_ratio)?;
+    d.set_item("fdtd_cfl_3d_max_s1d", a.fdtd_cfl_3d_max_s1d)?;
+    d.set_item("lossless_initial_energy", a.lossless_initial_energy)?;
+    d.set_item("lossless_final_energy", a.lossless_final_energy)?;
+    d.set_item("lossless_energy_rel_drift", a.lossless_energy_rel_drift)?;
+    d.set_item("lossy_initial_energy", a.lossy_initial_energy)?;
+    d.set_item("lossy_final_energy", a.lossy_final_energy)?;
+    d.set_item("lossy_energy_ratio", a.lossy_energy_ratio)?;
+    d.set_item("lossy_analytic_env_ratio", a.lossy_analytic_env_ratio)?;
     d.set_item("fdtd_energy_nonincreasing", a.fdtd_energy_nonincreasing)?;
-    d.set_item("m19a_chiral_slip_zero", a.m19a_chiral_slip_zero)?;
-    d.set_item("m19b_chiral_slip_pi_div_2", a.m19b_chiral_slip_pi_div_2)?;
+    d.set_item("magic_courant_pulse_err", a.magic_courant_pulse_err)?;
+    d.set_item("yee_vp_err_ppw16", a.yee_vp_err_ppw16)?;
+    d.set_item("yee_vp_err_ppw32", a.yee_vp_err_ppw32)?;
+    d.set_item("yee_dispersion_order_ratio", a.yee_dispersion_order_ratio)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_turner_model_19_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = turner_model_19::run_turner_model_19_audit();
+    let d = PyDict::new(py);
+    d.set_item("fk_vs_rs_mean_err", a.fk_vs_rs_mean_err)?;
+    d.set_item("rs1_zero", a.rs1_zero)?;
+    d.set_item("rs1_pi_div_6", a.rs1_pi_div_6)?;
+    d.set_item("rs1_pi_div_4", a.rs1_pi_div_4)?;
+    d.set_item("rs1_pi_div_3", a.rs1_pi_div_3)?;
+    d.set_item("rs1_grazing_abs", a.rs1_grazing_abs)?;
+    d.set_item("fk_pi_div_3", a.fk_pi_div_3)?;
+    d.set_item("fk_grazing", a.fk_grazing)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_6", a.fk_vs_rs1_rel_pi_div_6)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_4", a.fk_vs_rs1_rel_pi_div_4)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_3", a.fk_vs_rs1_rel_pi_div_3)?;
+    d.set_item("tan_sq_identity_max_err", a.tan_sq_identity_max_err)?;
+    d.set_item("chiral_slip_0", a.chiral_slip_0)?;
+    d.set_item("chiral_slip_pi_div_4", a.chiral_slip_pi_div_4)?;
+    d.set_item("chiral_slip_pi_div_2", a.chiral_slip_pi_div_2)?;
+    d.set_item("chiral_slip_3pi_div_4", a.chiral_slip_3pi_div_4)?;
+    d.set_item("chiral_slip_pi", a.chiral_slip_pi)?;
+    d.set_item("chiral_complement_err", a.chiral_complement_err)?;
+    d.set_item("ddf_visibility_0p6", a.ddf_visibility_0p6)?;
     d.set_item("m19a_allows_chiral_slip", a.m19a_allows_chiral_slip)?;
     d.set_item("m19b_allows_chiral_slip", a.m19b_allows_chiral_slip)?;
     d.set_item("m19a_donoghue_slope", a.m19a_donoghue_slope)?;
+    d.set_item("m19a_uv_tight_vs_naive_ratio", a.m19a_uv_tight_vs_naive_ratio)?;
+    d.set_item("m19b_gw_g_over_c0_sq", a.m19b_gw_g_over_c0_sq)?;
     d.set_item("m19b_ppn_alpha1_bound", a.m19b_ppn_alpha1_bound)?;
+    d.set_item("m19b_ppn_alpha2_bound", a.m19b_ppn_alpha2_bound)?;
     Ok(d)
 }
 
@@ -5567,6 +5620,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;

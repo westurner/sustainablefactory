@@ -1,6 +1,10 @@
-"""SymPy exact proofs and 45-digit mpmath benchmarks for Turner Models 19a/19b,
-the complete optical diffraction reference hierarchy (Fraunhofer, FK, RS-I, RS-II),
-and Grassmannian Vector Stratton–Chu / Symplectic–Bateman FDTD.
+"""SymPy exact proofs and 45-digit mpmath check figures for Turner Models 19a/19b,
+the scalar optical diffraction reference hierarchy (Fraunhofer, FK, RS-I, RS-II),
+canonical-angle tan^2(theta/2) discrepancy law, chiral phase-slip complementarity,
+and Pythagorean 3-4-5 DDF visibility.
+
+Vector Maxwell / Klein-quadric Stratton–Chu and Symplectic–Bateman Yee FDTD live
+separately in `sustainablefactory.stratton_chu_fdtd`.
 """
 
 from __future__ import annotations
@@ -22,57 +26,81 @@ def allows_chiral_slip(branch: str) -> bool:
 
 
 def verify_model19_symbolic() -> Dict[str, bool]:
-    theta, sigma, eps, dt, c = sp.symbols("theta sigma eps dt c", real=True, positive=True)
-    ex, ey, ez, hx, hy, hz, nx, ny, nz = sp.symbols(
-        "ex ey ez hx hy hz nx ny nz", real=True
-    )
-    e_vec = sp.Matrix([ex, ey, ez])
-    h_vec = sp.Matrix([hx, hy, hz])
-    n_vec = sp.Matrix([nx, ny, nz])
-    poynting = e_vec.cross(h_vec)
-    j_s = n_vec.cross(h_vec)
-    m_s = e_vec.cross(n_vec)
-    # Transverse plane wave along +z: k_hat=(0,0,1), E=(ex,ey,0) => B=(1/c)*(-ey,ex,0)
-    e_rad = sp.Matrix([ex, ey, 0])
-    b_rad = sp.Matrix([0, 0, 1]).cross(e_rad) / c
-
+    theta, u, delta_s = sp.symbols("theta u delta_s", real=True)
     k_fk = (1 + sp.cos(theta)) / 2
     k_rs1 = sp.cos(theta)
     k_rs2 = 1
 
     return {
         "fk_eq_avg_rs1_rs2": sp.simplify(k_fk - (k_rs1 + k_rs2) / 2) == 0,
-        "rs1_grazing_zero": k_rs1.subs(theta, sp.pi / 2) == 0,
-        "fk_grazing_half": k_fk.subs(theta, sp.pi / 2) == sp.Rational(1, 2),
-        "stratton_chu_e_dot_s_zero": sp.simplify(e_vec.dot(poynting)) == 0,
-        "stratton_chu_h_dot_s_zero": sp.simplify(h_vec.dot(poynting)) == 0,
-        "stratton_chu_js_tangential": sp.simplify(n_vec.dot(j_s)) == 0,
-        "stratton_chu_ms_tangential": sp.simplify(n_vec.dot(m_s)) == 0,
-        "plane_wave_on_klein_quadric": sp.simplify(c * e_rad.dot(b_rad)) == 0,
-        "plane_wave_null_lorentz_invariant": sp.simplify(
-            c**2 * b_rad.dot(b_rad) - e_rad.dot(e_rad)
+        "fk_minus_rs1_rel_eq_tan_sq_half": sp.simplify(
+            ((k_fk - k_rs1) / k_fk - sp.tan(theta / 2) ** 2).subs(theta, 2 * u).expand(trig=True)
         )
         == 0,
+        "rs1_zero_eq_one": k_rs1.subs(theta, 0) == 1,
+        "rs1_pi_div_3_eq_half": k_rs1.subs(theta, sp.pi / 3) == sp.Rational(1, 2),
+        "fk_pi_div_3_eq_three_quarters": k_fk.subs(theta, sp.pi / 3) == sp.Rational(3, 4),
+        "fk_vs_rs1_rel_pi_div_3_eq_third": sp.simplify(
+            ((k_fk - k_rs1) / k_fk).subs(theta, sp.pi / 3) - sp.Rational(1, 3)
+        )
+        == 0,
+        "rs1_grazing_zero": k_rs1.subs(theta, sp.pi / 2) == 0,
+        "fk_grazing_half": k_fk.subs(theta, sp.pi / 2) == sp.Rational(1, 2),
         "chiral_slip_zero": sp.sin(sp.Integer(0) / 2) ** 2 == 0,
+        "chiral_slip_pi_div_4": sp.simplify(
+            sp.sin(sp.pi / 8) ** 2 - (2 - sp.sqrt(2)) / 4
+        )
+        == 0,
         "chiral_slip_pi_div_2": sp.simplify(sp.sin(sp.pi / 4) ** 2 - sp.Rational(1, 2)) == 0,
-        "bateman_yee_positive": bool(sp.exp(-(sigma * dt / eps)).is_positive),
+        "chiral_slip_3pi_div_4": sp.simplify(
+            sp.sin(3 * sp.pi / 8) ** 2 - (2 + sp.sqrt(2)) / 4
+        )
+        == 0,
+        "chiral_slip_pi": sp.sin(sp.pi / 2) ** 2 == 1,
+        "chiral_slip_complement": sp.simplify(
+            sp.sin(delta_s / 2) ** 2 + sp.sin((sp.pi - delta_s) / 2) ** 2 - 1
+        )
+        == 0,
+        "ddf_visibility_three_fifths": sp.sqrt(1 - sp.Rational(3, 5) ** 2) == sp.Rational(4, 5),
     }
 
 
-def run_turner_model_19_mpmath() -> Dict[str, float | bool | str]:
-    theta = mp.mpf("0.63")
-    fk = (1 + mp.cos(theta)) / 2
-    rs1 = mp.cos(theta)
-    rs2 = mp.mpf("1")
+def run_turner_model_19_mpmath() -> Dict[str, float | bool | int]:
+    def fk(t: mp.mpf) -> mp.mpf:
+        return (1 + mp.cos(t)) / 2
+
+    def rs1(t: mp.mpf) -> mp.mpf:
+        return mp.cos(t)
+
+    def rel_err(t: mp.mpf) -> mp.mpf:
+        return (fk(t) - rs1(t)) / fk(t)
+
+    def slip(s: mp.mpf) -> mp.mpf:
+        return mp.sin(s / 2) ** 2
+
     return {
         "mp_dps": mp.mp.dps,
-        "fk_vs_rs_mean_err": float(abs(fk - (rs1 + rs2) / 2)),
-        "rs1_grazing_abs": float(abs(mp.cos(mp.pi / 2))),
-        "fk_grazing": float((1 + mp.cos(mp.pi / 2)) / 2),
-        "m19a_chiral_slip_zero": float(mp.sin(0) ** 2),
-        "m19b_chiral_slip_pi_div_2": float(mp.sin(mp.pi / 4) ** 2),
+        "rs1_zero": float(rs1(mp.mpf("0"))),
+        "rs1_pi_div_6": float(rs1(mp.pi / 6)),
+        "rs1_pi_div_4": float(rs1(mp.pi / 4)),
+        "rs1_pi_div_3": float(rs1(mp.pi / 3)),
+        "rs1_grazing_abs": float(abs(rs1(mp.pi / 2))),
+        "fk_pi_div_3": float(fk(mp.pi / 3)),
+        "fk_grazing": float(fk(mp.pi / 2)),
+        "fk_vs_rs1_rel_pi_div_6": float(rel_err(mp.pi / 6)),
+        "fk_vs_rs1_rel_pi_div_4": float(rel_err(mp.pi / 4)),
+        "fk_vs_rs1_rel_pi_div_3": float(rel_err(mp.pi / 3)),
+        "chiral_slip_0": float(slip(mp.mpf("0"))),
+        "chiral_slip_pi_div_4": float(slip(mp.pi / 4)),
+        "chiral_slip_pi_div_2": float(slip(mp.pi / 2)),
+        "chiral_slip_3pi_div_4": float(slip(3 * mp.pi / 4)),
+        "chiral_slip_pi": float(slip(mp.pi)),
+        "ddf_visibility_0p6": float(mp.sqrt(1 - mp.mpf("0.6") ** 2)),
         "m19a_allows_chiral_slip": allows_chiral_slip("model19a"),
         "m19b_allows_chiral_slip": allows_chiral_slip("model19b"),
         "m19a_donoghue_slope": float(mp.mpf("41") / (10 * mp.pi)),
+        "m19a_uv_tight_vs_naive_ratio": float(mp.e**3),
+        "m19b_gw_g_over_c0_sq": float(mp.mpf("3e-15")),
         "m19b_ppn_alpha1_bound": float(mp.mpf("16") * mp.mpf("3e-15")),
+        "m19b_ppn_alpha2_bound": float(mp.mpf("2") * mp.mpf("3e-15")),
     }

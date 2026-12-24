@@ -1,0 +1,80 @@
+"""Parametrized SymPy, 45-digit mpmath, and live Rust/PyO3 parity tests for
+Klein-Quadric Vector Stratton–Chu diffraction and Symplectic–Bateman Yee FDTD.
+"""
+
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from sustainablefactory.stratton_chu_fdtd import (
+    run_stratton_chu_fdtd_mpmath,
+    verify_stratton_chu_fdtd_symbolic,
+)
+
+
+@pytest.mark.parametrize(
+    "identity_name",
+    [
+        "stratton_chu_e_dot_s_zero",
+        "stratton_chu_h_dot_s_zero",
+        "stratton_chu_js_tangential",
+        "stratton_chu_ms_tangential",
+        "love_equivalence_recovery",
+        "plane_wave_on_klein_quadric",
+        "plane_wave_null_lorentz_invariant",
+        "plane_wave_poynting_eq_e_sq_khat",
+        "parallel_eb_leaves_klein_quadric",
+        "bateman_yee_positive",
+        "bateman_yee_lossless_unit",
+        "bateman_yee_semigroup",
+        "yee_3d_isotropic_cfl_sqrt3",
+        "yee_magic_courant_zero_dispersion",
+    ],
+)
+def test_sympy_stratton_chu_fdtd_identities(identity_name: str) -> None:
+    assert verify_stratton_chu_fdtd_symbolic()[identity_name] is True
+
+
+def test_mpmath_and_rust_pyo3_stratton_chu_fdtd_parity() -> None:
+    mod = pytest.importorskip("signals_numerical_adapter")
+    rust = mod.py_stratton_chu_fdtd_audit()
+    py = run_stratton_chu_fdtd_mpmath()
+    assert py["mp_dps"] == 45
+    assert abs(rust["stratton_chu_e_dot_s"]) < 1e-14
+    assert abs(rust["stratton_chu_h_dot_s"]) < 1e-14
+    assert abs(rust["stratton_chu_js_normal"]) < 1e-14
+    assert abs(rust["stratton_chu_ms_normal"]) < 1e-14
+    assert rust["love_equivalence_err"] < 1e-14
+    assert abs(rust["rad_klein_quadric_c"]) < 1e-14
+    assert abs(rust["rad_lorentz_i1"]) < 1e-14
+    assert math.isclose(rust["rad_poynting_over_cu"], 1.0, rel_tol=1e-13)
+    assert math.isclose(rust["parallel_eb_klein_quadric_c"], 0.6, rel_tol=1e-13)
+    assert abs(rust["static_b_klein_quadric_c"]) < 1e-14
+    assert math.isclose(rust["static_b_lorentz_i1"], 0.64, rel_tol=1e-13)
+    assert abs(rust["static_e_klein_quadric_c"]) < 1e-14
+    assert math.isclose(rust["static_e_lorentz_i1"], -0.81, rel_tol=1e-13)
+    assert math.isclose(rust["si_z0_ohm"], float(py["si_z0_ohm"]), rel_tol=1e-13)
+    assert math.isclose(rust["si_eps0"], float(py["si_eps0"]), rel_tol=1e-13)
+    assert math.isclose(rust["si_h0_a_per_m"], float(py["si_h0_a_per_m"]), rel_tol=1e-13)
+    assert rust["si_flux_speed_rel_err"] < 1e-14
+    assert math.isclose(rust["fr4_bateman_damp_1ps"], float(py["fr4_bateman_damp_1ps"]), rel_tol=1e-13)
+    assert rust["bateman_semigroup_err"] < 1e-15
+    assert rust["bateman_lossless_err"] < 1e-15
+    assert math.isclose(
+        rust["fdtd_courant_3d_cubic_ratio"],
+        float(py["fdtd_courant_3d_cubic_ratio"]),
+        rel_tol=1e-13,
+    )
+    assert math.isclose(
+        rust["yee_vp_err_ppw16"], float(py["yee_vp_err_ppw16"]), rel_tol=1e-12
+    )
+    assert math.isclose(
+        rust["yee_dispersion_order_ratio"],
+        float(py["yee_dispersion_order_ratio"]),
+        rel_tol=1e-12,
+    )
+    assert rust["magic_courant_pulse_err"] < 1e-13
+    assert rust["fdtd_energy_nonincreasing"] is True
+    assert rust["lossless_energy_rel_drift"] < 0.02
