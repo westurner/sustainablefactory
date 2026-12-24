@@ -29,6 +29,11 @@ from sustainablefactory.stratton_chu_fdtd import (
         "dft_pontryagin_bridge_c_sq",
         "dft_lagrange_bridge_neg_c_sq",
         "helmholtz_green_grad_prime_x",
+        "helmholtz_green_hess_xy",
+        "helmholtz_green_hess_xx",
+        "drude_enz_real_zero",
+        "circular_wave_fminus_zero",
+        "circular_wave_fplus_double",
         "riemann_silberstein_sq_eq_dft",
         "cayley_duality_unitary",
         "richardson_o2_cancellation",
@@ -108,3 +113,21 @@ def test_e_rel_zero_ladder_convergence_and_qci_gxc_parity() -> None:
     assert lad["qci_gxc_zero_residual_rel_err"] < 1e-15
     assert lad["qci_gxc_perturbed_residual_err"] < 1e-11
     assert lad["cayley_duality_norm_err"] < 1e-15
+
+
+def test_kottler_franz_self_term_drude_enz_and_chiral_plus_parity() -> None:
+    mod = pytest.importorskip("signals_numerical_adapter")
+    ext = mod.py_stratton_chu_extensions_audit()
+    py = run_stratton_chu_fdtd_mpmath()
+    assert ext["kottler_vs_franz_rel_err"] < 1e-6
+    assert ext["sc_no_rim_vs_franz_rel_err"] > 0.05
+    assert ext["franz_h_vs_kottler_rel_err"] < 1e-6
+    assert math.isclose(ext["self_term_unit_square"], float(py["self_term_unit_square"]), rel_tol=1e-13)
+    assert ext["smooth_rem_limit_err"] < 1e-7
+    assert math.isclose(ext["drude_enz_omega"], float(py["drude_enz_omega"]), rel_tol=1e-13)
+    assert abs(ext["drude_enz_real_part"]) < 1e-14
+    assert math.isclose(ext["drude_enz_imag_part"], float(py["drude_enz_imag_part"]), rel_tol=1e-13)
+    assert ext["drude_yee_passive"] is True
+    assert ext["drude_yee_final_energy"] < ext["drude_yee_initial_energy"]
+    assert ext["chiral_plus_fminus_residual"] < 1e-14
+    assert ext["chiral_plus_plane_wave_err"] < 1e-13

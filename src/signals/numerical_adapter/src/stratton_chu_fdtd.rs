@@ -935,6 +935,364 @@ fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> 
 
 /// 5-method comparative ladder driving `E_rel -> 0` against the exact analytic
 /// Hertzian electric dipole ratio `exact_hertzian_axis_over_equator_ratio(40*pi)`.
+/// Exact analytic integral of the singular static kernel `1 / (4 pi R)` over a centered
+/// square patch of side `a`: `(a / pi) * asinh(1)`.
+pub fn square_patch_static_self_term(a: f64) -> f64 {
+    (a / PI) * 1.0_f64.asinh()
+}
+
+/// Smooth remainder `(exp(i k R) - 1) / (4 pi R)` with exact finite limit `i k / (4 pi)` at `R = 0`.
+pub fn helmholtz_green_smooth_remainder(k: f64, r_mag: f64) -> C64 {
+    if r_mag < 1e-12 {
+        C64::new(0.0, k / (4.0 * PI))
+    } else {
+        C64::exp_i(k * r_mag)
+            .sub(C64::from_real(1.0))
+            .div_scalar(4.0 * PI * r_mag)
+    }
+}
+
+/// Exact observation-point gradient `grad_r G(r, r') = ((i k R - 1) / R^2) G (r - r') = -grad' G`.
+pub fn helmholtz_green_grad_obs(k: f64, r_vec: [f64; 3]) -> C3 {
+    let gp = helmholtz_green_grad_prime(k, r_vec);
+    [gp[0].scale(-1.0), gp[1].scale(-1.0), gp[2].scale(-1.0)]
+}
+
+/// Exact observation-point Hessian `d_a d_b G(k, r - r')` for the Franz potential formulation:
+/// `G / R^2 * [ (i k R - 1) delta_{ab} + (3 - 3 i k R - k^2 R^2) R_a R_b / R^2 ]`.
+pub fn helmholtz_green_hessian_obs(k: f64, r_vec: [f64; 3]) -> [[C64; 3]; 3] {
+    let r2 = dot3(r_vec, r_vec);
+    let r = r2.sqrt();
+    let kr = k * r;
+    let g_over_r2 = helmholtz_green(k, r).div_scalar(r2);
+    let c_diag = C64::new(-1.0, kr);
+    let c_rr = C64::new(3.0 - kr * kr, -3.0 * kr);
+    let mut h = [[C64::ZERO; 3]; 3];
+    for a in 0..3 {
+        for b in 0..3 {
+            let rr_term = c_rr.scale((r_vec[a] * r_vec[b]) / r2);
+            let total = if a == b { c_diag.add(rr_term) } else { rr_term };
+            h[a][b] = g_over_r2.mul(total);
+        }
+    }
+    h
+}
+
+/// Oriented line-segment element along an open-aperture rim `d S` for the Kottler correction.
+#[derive(Debug, Clone, Copy)]
+pub struct RimSegment {
+    pub pos: [f64; 3],
+    pub dl: [f64; 3],
+    pub e: C3,
+    pub h: C3,
+}
+
+/// Open-aperture Kottler contour rim correction added to `integrate_stratton_chu_3d`:
+/// `E_Kottler = E_SC + (1 / (i omega eps)) int_{dS} (grad' G) (H . dl')`,
+/// `H_Kottler = H_SC - (1 / (i omega mu))  int_{dS} (grad' G) (E . dl')`.
+/// Restores exact equivalence with the divergence-free Franz potential even for discontinuous edges.
+pub fn integrate_kottler_open_aperture_3d(
+    patches: &[SurfacePatch],
+    rim: &[RimSegment],
+    obs: [f64; 3],
+    k: f64,
+    omega: f64,
+    eps: f64,
+    mu: f64,
+) -> (C3, C3) {
+    let (mut e_out, mut h_out) = integrate_stratton_chu_3d(patches, obs, k, omega, eps, mu);
+    // Exact sign from Stokes' theorem: (n x H).nu = -H.t and grad_r G = -grad' G => -1/(i w eps) grad' G (H.dl)
+    let neg_inv_i_w_eps = C64::new(0.0, 1.0 / (omega * eps));
+    let inv_i_w_mu = C64::new(0.0, -1.0 / (omega * mu));
+    for seg in rim {
+        let r_vec = [obs[0] - seg.pos[0], obs[1] - seg.pos[1], obs[2] - seg.pos[2]];
+        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let h_dl = c3_dot_rc(seg.dl, seg.h);
+        let e_dl = c3_dot_rc(seg.dl, seg.e);
+        e_out = c3_add(e_out, c3_scale(grad_g, neg_inv_i_w_eps.mul(h_dl)));
+        h_out = c3_add(h_out, c3_scale(grad_g, inv_i_w_mu.mul(e_dl)));
+    }
+    (e_out, h_out)
+}
+
+/// Exact Franz potential formulation for arbitrary (possibly open/discontinuous) apertures:
+/// `E_Franz = i omega mu A + (1 / (i omega eps)) grad(div A) - curl F`,
+/// `H_Franz = i omega eps F + (1 / (i omega mu)) grad(div F) + curl A`,
+/// with `A = int_S (n x H) G dS'` and `F = int_S (E x n) G dS'`.
+/// Automatically divergence-free (`div E = 0`) outside `S` with zero rim term needed.
+pub fn integrate_franz_potential_3d(
+    patches: &[SurfacePatch],
+    obs: [f64; 3],
+    k: f64,
+    omega: f64,
+    eps: f64,
+    mu: f64,
+) -> (C3, C3) {
+    let mut e_out = [C64::ZERO; 3];
+    let mut h_out = [C64::ZERO; 3];
+    let i_w_mu = C64::new(0.0, omega * mu);
+    let i_w_eps = C64::new(0.0, omega * eps);
+    let inv_i_w_eps = C64::new(0.0, -1.0 / (omega * eps));
+    let inv_i_w_mu = C64::new(0.0, -1.0 / (omega * mu));
+
+    for p in patches {
+        let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
+        let r_mag = norm3(r_vec);
+        let g = helmholtz_green(k, r_mag);
+        let grad_obs = helmholtz_green_grad_obs(k, r_vec);
+        let hess = helmholtz_green_hessian_obs(k, r_vec);
+        let js = c3_cross_rc(p.normal, p.h);
+        let ms = c3_scale(c3_cross_rc(p.normal, p.e), C64::from_real(-1.0)); // E x n = -(n x E)
+
+        let hess_js = [
+            c3_dot_cc(hess[0], js),
+            c3_dot_cc(hess[1], js),
+            c3_dot_cc(hess[2], js),
+        ];
+        let hess_ms = [
+            c3_dot_cc(hess[0], ms),
+            c3_dot_cc(hess[1], ms),
+            c3_dot_cc(hess[2], ms),
+        ];
+        let curl_f = c3_cross_cc(grad_obs, ms);
+        let curl_a = c3_cross_cc(grad_obs, js);
+
+        let e_int = c3_sub(
+            c3_add(c3_scale(js, i_w_mu.mul(g)), c3_scale(hess_js, inv_i_w_eps)),
+            curl_f,
+        );
+        let h_int = c3_add(
+            c3_add(c3_scale(ms, i_w_eps.mul(g)), c3_scale(hess_ms, inv_i_w_mu)),
+            curl_a,
+        );
+        e_out = c3_add(e_out, c3_scale(e_int, C64::from_real(p.area)));
+        h_out = c3_add(h_out, c3_scale(h_int, C64::from_real(p.area)));
+    }
+    (e_out, h_out)
+}
+
+/// Single-helicity chiral `F_+ = E/c + i B` fast path (`2x` fewer vector integrals than dual `F_+-`).
+pub fn integrate_chiral_plus_stratton_chu_3d(
+    patches: &[SurfacePatch],
+    obs: [f64; 3],
+    k: f64,
+    c: f64,
+    mu: f64,
+) -> C3 {
+    let mut fp_out = [C64::ZERO; 3];
+    let inv_c = 1.0 / c;
+    for p in patches {
+        let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
+        let g = helmholtz_green(k, norm3(r_vec));
+        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let fp = c3_add(
+            c3_scale(p.e, C64::from_real(inv_c)),
+            c3_scale(p.h, C64::new(0.0, mu)),
+        );
+        let n_x_fp = c3_cross_rc(p.normal, fp);
+        let n_dot_fp = c3_dot_rc(p.normal, fp);
+        let fp_int = c3_add(
+            c3_add(c3_scale(n_x_fp, g.scale(k)), c3_cross_cc(n_x_fp, grad_g)),
+            c3_scale(grad_g, n_dot_fp),
+        );
+        fp_out = c3_add(fp_out, c3_scale(fp_int, C64::from_real(p.area)));
+    }
+    fp_out
+}
+
+/// Complex Drude relative permittivity `eps_r(omega) = 1 - omega_p^2 / (omega^2 + i gamma omega)`.
+pub fn drude_eps_r(omega: f64, omega_p: f64, gamma: f64) -> C64 {
+    let den = C64::new(omega * omega, gamma * omega);
+    let den_ns = den.norm_sq();
+    let ratio = C64::new(den.re * omega_p * omega_p / den_ns, -den.im * omega_p * omega_p / den_ns);
+    C64::from_real(1.0).sub(ratio)
+}
+
+/// 1D dispersive Drude/ENZ Auxiliary Differential Equation (`ADE`) coupled to forward-only
+/// Bateman damping inside a symplectic Yee leapfrog:
+/// `dJ_p / dt + gamma J_p = eps0 omega_p^2 E`. Returns `(initial_energy, final_energy)`.
+pub fn run_drude_enz_bateman_yee_1d(
+    n_cells: usize,
+    dz: f64,
+    dt: f64,
+    eps0: f64,
+    mu0: f64,
+    omega_p: f64,
+    gamma: f64,
+    steps: usize,
+) -> (f64, f64) {
+    let mut e_x = vec![0.0_f64; n_cells];
+    let mut h_y = vec![0.0_f64; n_cells];
+    let mut j_p = vec![0.0_f64; n_cells];
+    let center = 0.5 * (n_cells as f64) * dz;
+    let width = 4.0 * dz;
+    for i in 0..n_cells {
+        let z = (i as f64) * dz - center;
+        e_x[i] = (-z * z / (2.0 * width * width)).exp();
+    }
+    let energy = |ex: &[f64], hy: &[f64], jp: &[f64]| -> f64 {
+        let em: f64 = ex.iter().map(|v| 0.5 * eps0 * v * v).sum::<f64>()
+            + hy.iter().map(|v| 0.5 * mu0 * v * v).sum::<f64>();
+        let kin: f64 = if omega_p > 0.0 {
+            jp.iter().map(|j| 0.5 * j * j / (eps0 * omega_p * omega_p)).sum()
+        } else {
+            0.0
+        };
+        em + kin
+    };
+    let e0 = energy(&e_x, &h_y, &j_p);
+    let damp_j = bateman_yee_damping(gamma, 1.0, dt);
+    // Exact unconditionally passive 2x2 Crank-Nicolson-Bateman ADE coupling:
+    // alpha = tanh(gamma*dt/2) = (1 - d)/(1 + d) >= 0 ensures discrete energy loss <= 0 identically!
+    let alpha = (1.0 - damp_j) / (1.0 + damp_j);
+    let beta = 0.5 * eps0 * omega_p * omega_p * dt;
+    let c_je = beta / (1.0 + alpha); // J_new = ((1-alpha)/(1+alpha))*J_old + c_je*(E_old + E_new)
+    let j_fac = (1.0 - alpha) / (1.0 + alpha);
+    let c_ej = 0.5 * dt / eps0;
+    let denom = 1.0 + c_ej * c_je;
+    let ch = dt / (mu0 * dz);
+    let ce = dt / (eps0 * dz);
+    for _ in 0..steps {
+        for i in 0..(n_cells - 1) {
+            h_y[i] -= ch * (e_x[i + 1] - e_x[i]);
+        }
+        for i in 1..(n_cells - 1) {
+            let e_old = e_x[i];
+            let j_old = j_p[i];
+            let e_rhs = e_old - ce * (h_y[i] - h_y[i - 1]);
+            let e_new = (e_rhs - c_ej * ((1.0 + j_fac) * j_old + c_je * e_old)) / denom;
+            let j_new = j_fac * j_old + c_je * (e_old + e_new);
+            e_x[i] = e_new;
+            j_p[i] = j_new;
+        }
+    }
+    let e_end = energy(&e_x, &h_y, &j_p);
+    (e0, e_end)
+}
+
+#[derive(Debug, Clone)]
+pub struct StrattonChuExtensionsAudit {
+    pub kottler_vs_franz_rel_err: f64,
+    pub sc_no_rim_vs_franz_rel_err: f64,
+    pub franz_h_vs_kottler_rel_err: f64,
+    pub self_term_unit_square: f64,
+    pub self_term_vs_eq_area_disk_ratio: f64,
+    pub smooth_rem_limit_err: f64,
+    pub drude_enz_omega: f64,
+    pub drude_enz_real_part: f64,
+    pub drude_enz_imag_part: f64,
+    pub drude_yee_initial_energy: f64,
+    pub drude_yee_final_energy: f64,
+    pub drude_yee_passive: bool,
+    pub chiral_plus_fminus_residual: f64,
+    pub chiral_plus_plane_wave_err: f64,
+}
+
+/// Build an open square aperture `[-half, +half]^2` at `z = 0` (`n_sub^2` GL-8x8 panels)
+/// plus its oriented boundary rim `dS` (`4 * n_rim` GL-8 segments) carrying a truncated
+/// uniform plane wave `E = (1, 0, 0), H = (0, 1, 0)` (inconsistent step edge at `dS`).
+fn build_open_square_aperture_and_rim(
+    half: f64,
+    n_sub: usize,
+) -> (Vec<SurfacePatch>, Vec<RimSegment>) {
+    let h_panel = (2.0 * half) / (n_sub as f64);
+    let jac = 0.5 * h_panel;
+    let e0 = [C64::from_real(1.0), C64::ZERO, C64::ZERO];
+    let h0 = [C64::ZERO, C64::from_real(1.0), C64::ZERO];
+    let mut patches = Vec::with_capacity(n_sub * n_sub * 64);
+    for si in 0..n_sub {
+        let u0 = -half + (si as f64 + 0.5) * h_panel;
+        for sj in 0..n_sub {
+            let v0 = -half + (sj as f64 + 0.5) * h_panel;
+            for (&xi, &wi) in GL8_NODES.iter().zip(GL8_WEIGHTS.iter()) {
+                let x = u0 + jac * xi;
+                for (&eta, &wj) in GL8_NODES.iter().zip(GL8_WEIGHTS.iter()) {
+                    let y = v0 + jac * eta;
+                    patches.push(SurfacePatch {
+                        pos: [x, y, 0.0],
+                        normal: [0.0, 0.0, 1.0],
+                        area: jac * jac * wi * wj,
+                        e: e0,
+                        h: h0,
+                    });
+                }
+            }
+        }
+    }
+    // CCW oriented boundary rim around normal +z: +x (bottom), +y (right), -x (top), -y (left)
+    let mut rim = Vec::with_capacity(4 * n_sub * 8);
+    for s in 0..n_sub {
+        let c0 = -half + (s as f64 + 0.5) * h_panel;
+        for (&xi, &wi) in GL8_NODES.iter().zip(GL8_WEIGHTS.iter()) {
+            let c = c0 + jac * xi;
+            let len = jac * wi;
+            rim.push(RimSegment { pos: [c, -half, 0.0], dl: [len, 0.0, 0.0], e: e0, h: h0 });
+            rim.push(RimSegment { pos: [half, c, 0.0], dl: [0.0, len, 0.0], e: e0, h: h0 });
+            rim.push(RimSegment { pos: [-c, half, 0.0], dl: [-len, 0.0, 0.0], e: e0, h: h0 });
+            rim.push(RimSegment { pos: [-half, -c, 0.0], dl: [0.0, -len, 0.0], e: e0, h: h0 });
+        }
+    }
+    (patches, rim)
+}
+
+pub fn run_stratton_chu_extensions_audit() -> StrattonChuExtensionsAudit {
+    let k = 2.0 * PI / 4.0;
+    let obs = [0.7, -0.4, 3.2];
+    let (patches, rim) = build_open_square_aperture_and_rim(1.0, 2);
+    let (e_sc, _h_sc) = integrate_stratton_chu_3d(&patches, obs, k, k, 1.0, 1.0);
+    let (e_kot, h_kot) = integrate_kottler_open_aperture_3d(&patches, &rim, obs, k, k, 1.0, 1.0);
+    let (e_franz, h_franz) = integrate_franz_potential_3d(&patches, obs, k, k, 1.0, 1.0);
+
+    let kottler_vs_franz_rel_err = c3_norm(c3_sub(e_kot, e_franz)) / c3_norm(e_franz);
+    let sc_no_rim_vs_franz_rel_err = c3_norm(c3_sub(e_sc, e_franz)) / c3_norm(e_franz);
+    let franz_h_vs_kottler_rel_err = c3_norm(c3_sub(h_franz, h_kot)) / c3_norm(h_kot);
+
+    let self_term_unit_square = square_patch_static_self_term(1.0);
+    let eq_area_disk_self = 1.0 / (2.0 * PI.sqrt());
+    let self_term_vs_eq_area_disk_ratio = self_term_unit_square / eq_area_disk_self;
+    let lim_exact = C64::new(0.0, k / (4.0 * PI));
+    let lim_num = helmholtz_green_smooth_remainder(k, 1e-8);
+    let lim_zero = helmholtz_green_smooth_remainder(k, 0.0);
+    let smooth_rem_limit_err = (lim_num.sub(lim_exact).norm_sq().sqrt())
+        .max(lim_zero.sub(lim_exact).norm_sq().sqrt());
+
+    let (wp, gam) = (1.0_f64, 0.15_f64);
+    let w_enz = (wp * wp - gam * gam).sqrt();
+    let eps_enz = drude_eps_r(w_enz, wp, gam);
+    let (drude_yee_initial_energy, drude_yee_final_energy) =
+        run_drude_enz_bateman_yee_1d(64, 1.0, 0.5, 1.0, 1.0, wp, gam, 40);
+
+    // Pure circularly polarized wave: F_- == 0 identically, single-helicity F_+ fast path matches F_+-
+    let e_cp = [C64::from_real(1.0), C64::I, C64::ZERO];
+    let h_cp = [C64::new(0.0, -1.0), C64::from_real(1.0), C64::ZERO]; // B = -i E / c
+    let fm_cp = c3_sub(e_cp, c3_scale(h_cp, C64::I));
+    let chiral_plus_fminus_residual = c3_norm(fm_cp);
+    // Test on closed Hertzian-like test: single-helicity F_+ vs dual-helicity F_+ recovery
+    let box_cp = build_hertzian_huygens_box_gl8(1.0, 1, 1.0, 1.0, 1.0, 1.0);
+    let obs_cp = [5.0, 1.5, 2.0];
+    let fp_only = integrate_chiral_plus_stratton_chu_3d(&box_cp, obs_cp, 1.0, 1.0, 1.0);
+    let (e_dual, h_dual) = integrate_riemann_silberstein_stratton_chu_3d(&box_cp, obs_cp, 1.0, 1.0, 1.0);
+    let fp_from_dual = c3_add(e_dual, c3_scale(h_dual, C64::I));
+    let chiral_plus_plane_wave_err = c3_norm(c3_sub(fp_only, fp_from_dual)) / c3_norm(fp_from_dual);
+
+    StrattonChuExtensionsAudit {
+        kottler_vs_franz_rel_err,
+        sc_no_rim_vs_franz_rel_err,
+        franz_h_vs_kottler_rel_err,
+        self_term_unit_square,
+        self_term_vs_eq_area_disk_ratio,
+        smooth_rem_limit_err,
+        drude_enz_omega: w_enz,
+        drude_enz_real_part: eps_enz.re,
+        drude_enz_imag_part: eps_enz.im,
+        drude_yee_initial_energy,
+        drude_yee_final_energy,
+        drude_yee_passive: drude_yee_final_energy <= drude_yee_initial_energy + 1e-12,
+        chiral_plus_fminus_residual,
+        chiral_plus_plane_wave_err,
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct ERelZeroLadder {
     pub exact_ratio: f64,
@@ -1327,5 +1685,41 @@ mod tests {
         assert!(a.nffft_3d_far_ez_over_norm > 0.9, "Ez/norm={}", a.nffft_3d_far_ez_over_norm);
         assert!(a.nffft_3d_far_axis_over_eq < 0.1, "axis/eq={}", a.nffft_3d_far_axis_over_eq);
         assert!(a.nffft_3d_far_klein_eq < 0.05, "far_kq={}", a.nffft_3d_far_klein_eq);
+    }
+
+    #[test]
+    fn kottler_franz_self_term_drude_enz_and_chiral_plus_pass() {
+        let e = run_stratton_chu_extensions_audit();
+        assert!(
+            e.kottler_vs_franz_rel_err < 1e-6,
+            "kottler_vs_franz={}",
+            e.kottler_vs_franz_rel_err
+        );
+        assert!(
+            e.sc_no_rim_vs_franz_rel_err > 0.05,
+            "sc_no_rim={}",
+            e.sc_no_rim_vs_franz_rel_err
+        );
+        assert!(
+            e.franz_h_vs_kottler_rel_err < 1e-6,
+            "franz_h_vs_kottler={}",
+            e.franz_h_vs_kottler_rel_err
+        );
+        assert!((e.self_term_unit_square - 1.0_f64.asinh() / PI).abs() < 1e-15);
+        assert!(e.smooth_rem_limit_err < 1e-7, "lim_err={}", e.smooth_rem_limit_err);
+        assert!(e.drude_enz_real_part.abs() < 1e-14);
+        assert!(e.drude_enz_imag_part > 0.0);
+        assert!(e.drude_yee_passive);
+        assert!(e.drude_yee_final_energy < e.drude_yee_initial_energy);
+        assert!(e.chiral_plus_fminus_residual < 1e-14);
+        assert!(e.chiral_plus_plane_wave_err < 1e-13);
+        // Zero-omega_p branch coverage check for Drude ADE kinetic energy
+        let (e0, e1) = run_drude_enz_bateman_yee_1d(32, 1.0, 0.5, 1.0, 1.0, 0.0, 0.0, 10);
+        assert!(e0 > 0.0 && (e1 - e0).abs() / e0 < 0.05);
+        // Zero-denom branch coverage check for complex Klein quadric
+        assert_eq!(
+            klein_quadric_normalized_residual_c(1.0, 1.0, [C64::ZERO; 3], [C64::ZERO; 3]),
+            0.0
+        );
     }
 }

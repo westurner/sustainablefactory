@@ -5013,6 +5013,28 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_stratton_chu_extensions_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = stratton_chu_fdtd::run_stratton_chu_extensions_audit();
+    let d = PyDict::new(py);
+    d.set_item("kottler_vs_franz_rel_err", a.kottler_vs_franz_rel_err)?;
+    d.set_item("sc_no_rim_vs_franz_rel_err", a.sc_no_rim_vs_franz_rel_err)?;
+    d.set_item("franz_h_vs_kottler_rel_err", a.franz_h_vs_kottler_rel_err)?;
+    d.set_item("self_term_unit_square", a.self_term_unit_square)?;
+    d.set_item("self_term_vs_eq_area_disk_ratio", a.self_term_vs_eq_area_disk_ratio)?;
+    d.set_item("smooth_rem_limit_err", a.smooth_rem_limit_err)?;
+    d.set_item("drude_enz_omega", a.drude_enz_omega)?;
+    d.set_item("drude_enz_real_part", a.drude_enz_real_part)?;
+    d.set_item("drude_enz_imag_part", a.drude_enz_imag_part)?;
+    d.set_item("drude_yee_initial_energy", a.drude_yee_initial_energy)?;
+    d.set_item("drude_yee_final_energy", a.drude_yee_final_energy)?;
+    d.set_item("drude_yee_passive", a.drude_yee_passive)?;
+    d.set_item("chiral_plus_fminus_residual", a.chiral_plus_fminus_residual)?;
+    d.set_item("chiral_plus_plane_wave_err", a.chiral_plus_plane_wave_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let l = stratton_chu_fdtd::run_e_rel_zero_ladder();
     let d = PyDict::new(py);
@@ -5659,6 +5681,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;

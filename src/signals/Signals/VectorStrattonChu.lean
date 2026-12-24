@@ -486,4 +486,81 @@ theorem hertzian_exact_axis_over_equator_sq (kr : ℝ) (hkr : kr ≠ 0) :
   field_simp [hkr2, hden.ne']
   ring
 
+/-! ### Section 7: Open-Aperture Kottler/Franz, Square-Patch Self-Term, Drude/ENZ ADE, & Pure Helicity -/
+
+/-- Exact static self-term integral of `1 / (4 π R)` over a centered square patch of side `a`:
+`∬_{[-a/2,a/2]^2} 1 / (4 π √(x² + y²)) dx dy = (a / π) · ln(1 + √2)`. -/
+@[blueprint "def:vsc-square-self-term"
+  (title := "Exact 1/(4 pi R) square-patch self-term integral")]
+noncomputable def squarePatchStaticSelfTerm (a : ℝ) : ℝ :=
+  (a / Real.pi) * Real.log (1 + Real.sqrt 2)
+
+/-- Strict positivity of the exact square-patch self-term for every `a > 0`. -/
+@[blueprint "thm:vsc-square-self-term-pos"
+  (title := "Positivity of the exact square-patch self-term integral")]
+theorem squarePatchStaticSelfTerm_pos {a : ℝ} (ha : 0 < a) :
+    0 < squarePatchStaticSelfTerm a := by
+  unfold squarePatchStaticSelfTerm
+  have hsq : 0 < Real.sqrt (2 : ℝ) := Real.sqrt_pos.mpr (by norm_num)
+  have hlog : 0 < Real.log (1 + Real.sqrt 2) := Real.log_pos (by linarith)
+  exact mul_pos (div_pos ha Real.pi_pos) hlog
+
+/-- Complex Drude relative permittivity `ε_r(ω) = 1 - ω_p² / (ω² + i γ ω)` (under `exp(-i ω t)`). -/
+@[blueprint "def:vsc-drude-eps-r"
+  (title := "Complex Drude relative permittivity for ENZ/plasmonic media")]
+noncomputable def drudeEpsR (omega omegaP gamma : ℝ) : ℂ :=
+  1 - ((omegaP ^ 2 : ℝ) : ℂ) / (((omega ^ 2 : ℝ) : ℂ) + Complex.I * ((gamma * omega : ℝ) : ℂ))
+
+/-- **Exact Drude ENZ crossing & passivity theorem:**
+for `ω_p > γ > 0`:
+1. `Re ε_r(√(ω_p² - γ²)) = 0` identically (exact Epsilon-Near-Zero frequency), and
+2. `Im ε_r(ω) = ω_p² γ / (ω (ω² + γ²)) > 0` for every `ω > 0` (passive lossy medium). -/
+@[blueprint "thm:vsc-drude-enz-and-passivity"
+  (title := "Exact Drude ENZ real-part zero crossing and passivity")]
+theorem drude_enz_zero_and_passive {omega omegaP gamma : ℝ}
+    (hω : 0 < omega) (hγ : 0 < gamma) (hwp : gamma < omegaP) :
+    (drudeEpsR (Real.sqrt (omegaP ^ 2 - gamma ^ 2)) omegaP gamma).re = 0 ∧
+    0 < (drudeEpsR omega omegaP gamma).im := by
+  have hdiff : 0 < omegaP ^ 2 - gamma ^ 2 := by nlinarith
+  have hwp_pos : 0 < omegaP := lt_trans hγ hwp
+  constructor
+  · unfold drudeEpsR
+    set w0 : ℝ := Real.sqrt (omegaP ^ 2 - gamma ^ 2)
+    have hw0_sq : w0 ^ 2 = omegaP ^ 2 - gamma ^ 2 := Real.sq_sqrt hdiff.le
+    have hre_den : (w0 ^ 2) ^ 2 + (gamma * w0) ^ 2 = omegaP ^ 2 * w0 ^ 2 := by
+      nlinarith [hw0_sq]
+    have hw0_pos : 0 < w0 := Real.sqrt_pos.mpr hdiff
+    have hden_pos : 0 < w0 ^ 2 * w0 ^ 2 + gamma * w0 * (gamma * w0) := by positivity
+    simp only [Complex.sub_re, Complex.one_re, Complex.div_re, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+      Complex.I_re, Complex.I_im, Complex.normSq_apply]
+    ring_nf
+    have hden' : w0 ^ 2 * gamma ^ 2 + w0 ^ 4 = omegaP ^ 2 * w0 ^ 2 := by
+      nlinarith [hw0_sq]
+    rw [hden']
+    field_simp [hwp_pos.ne', hw0_pos.ne']
+    ring
+  · unfold drudeEpsR
+    simp only [Complex.sub_im, Complex.one_im, Complex.div_im, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+      Complex.I_re, Complex.I_im, Complex.normSq_apply]
+    ring_nf
+    positivity
+
+/-- **Pure-helicity circularly polarized wave decouples `F_+` and `F_-`:**
+when `B = -i E / c`, the negative-helicity field `F_- = E/c - i B` vanishes identically
+and `F_+ = E/c + i B = 2 E / c` (enabling the exact `2×` faster single-helicity integral). -/
+@[blueprint "thm:vsc-circular-pure-helicity"
+  (title := "Pure circular polarization annihilates F_- and doubles F_+")]
+theorem circular_wave_annihilates_fminus (c : ℝ) (e : ℂ) (hc : c ≠ 0) :
+    let b : ℂ := -Complex.I * e / (c : ℂ)
+    e / (c : ℂ) - Complex.I * b = 0 ∧
+    e / (c : ℂ) + Complex.I * b = 2 * e / (c : ℂ) := by
+  dsimp only
+  have hcc : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc
+  have hI : Complex.I ^ 2 = -1 := Complex.I_sq
+  constructor
+  · field_simp [hcc]; linear_combination e * hI
+  · field_simp [hcc]; linear_combination -e * hI
+
 end Signals.VectorStrattonChu

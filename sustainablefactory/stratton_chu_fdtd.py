@@ -94,6 +94,30 @@ def verify_stratton_chu_fdtd_symbolic() -> Dict[str, bool]:
     den_r = (1 - kr**2) ** 2 + kr**2
     ratio_diff = num_r / den_r - 4 / kr**2 - 4 * (2 * kr**2 - 1) / (kr**2 * den_r)
 
+    # Exact observation-point Hessian d_x d_y G and d_x^2 G for Franz potential
+    # Evaluate symbolically by differentiating exp(i k R)/(4 pi R) via chain rule in R (fast!)
+    R = sp.symbols("R", positive=True)
+    dx, dy = sp.symbols("dx dy", real=True)
+    gR = sp.exp(sp.I * k * R) / (4 * sp.pi * R)
+    dgR = sp.diff(gR, R)
+    d2gR = sp.diff(gR, R, 2)
+    # By chain rule: d_a d_b G(R) = (dg/dR / R) delta_{ab} + (d2g/dR2 - dg/dR / R) * (dx_a dx_b / R^2)
+    hess_xy_chain = (d2gR - dgR / R) * (dx * dy / R**2)
+    hess_xx_chain = (dgR / R) + (d2gR - dgR / R) * (dx**2 / R**2)
+    hess_xy_expected = (gR / R**2) * (3 - 3 * sp.I * k * R - k**2 * R**2) * (dx * dy / R**2)
+    hess_xx_expected = (gR / R**2) * (
+        (sp.I * k * R - 1) + (3 - 3 * sp.I * k * R - k**2 * R**2) * (dx**2 / R**2)
+    )
+
+    # Exact Drude ENZ crossing Re eps_r(sqrt(wp^2 - gam^2)) = 0
+    wp, gam = sp.symbols("wp gam", positive=True)
+    w_enz = sp.sqrt(wp**2 - gam**2)
+    eps_enz = 1 - wp**2 / (w_enz**2 + sp.I * gam * w_enz)
+
+    # Pure-helicity circular polarization F_- = 0, F_+ = 2 E / c
+    e_c = sp.symbols("e_c")
+    b_c = -sp.I * e_c / c
+
     return {
         "stratton_chu_e_dot_s_zero": sp.simplify(e_vec.dot(poynting)) == 0,
         "stratton_chu_h_dot_s_zero": sp.simplify(h_vec.dot(poynting)) == 0,
@@ -110,6 +134,11 @@ def verify_stratton_chu_fdtd_symbolic() -> Dict[str, bool]:
         "dft_pontryagin_bridge_c_sq": sp.simplify(c_vsc - c**2 * i2_dft) == 0,
         "dft_lagrange_bridge_neg_c_sq": sp.simplify(i1_vsc + c**2 * i1_dft) == 0,
         "helmholtz_green_grad_prime_x": sp.simplify(sp.diff(g_sym, xp) - grad_x_expected) == 0,
+        "helmholtz_green_hess_xy": sp.simplify(hess_xy_chain - hess_xy_expected) == 0,
+        "helmholtz_green_hess_xx": sp.simplify(hess_xx_chain - hess_xx_expected) == 0,
+        "drude_enz_real_zero": sp.simplify(sp.re(eps_enz.subs({wp: 1, gam: sp.Rational(3, 20)}))) == 0,
+        "circular_wave_fminus_zero": sp.simplify(e_c / c - sp.I * b_c) == 0,
+        "circular_wave_fplus_double": sp.simplify(e_c / c + sp.I * b_c - 2 * e_c / c) == 0,
         "riemann_silberstein_sq_eq_dft": sp.simplify(f_rs.dot(f_rs) - rs_sq_expected) == 0,
         "cayley_duality_unitary": sp.simplify(u_cayley * sp.conjugate(u_cayley) - 1) == 0,
         "richardson_o2_cancellation": sp.simplify(rich - f0) == 0,
@@ -129,6 +158,11 @@ def run_stratton_chu_fdtd_mpmath() -> Dict[str, float | int]:
     s_inst = 1 * h0
     u_si = eps0
     fr4_damp = mp.exp(-(mp.mpf("0.01") * mp.mpf("1e-12") / (mp.mpf("4.4") * eps0)))
+    self_term_sq = mp.asinh(1) / mp.pi
+    wp = mp.mpf("1")
+    gam = mp.mpf("0.15")
+    w_enz = mp.sqrt(wp**2 - gam**2)
+    eps_enz = 1 - wp**2 / (w_enz**2 + mp.j * gam * w_enz)
 
     def vp_err(courant: mp.mpf, ppw: mp.mpf) -> mp.mpf:
         kdz = 2 * mp.pi / ppw
@@ -145,6 +179,9 @@ def run_stratton_chu_fdtd_mpmath() -> Dict[str, float | int]:
         "si_poynting_inst_w_m2": float(s_inst),
         "si_energy_density_j_m3": float(u_si),
         "fr4_bateman_damp_1ps": float(fr4_damp),
+        "self_term_unit_square": float(self_term_sq),
+        "drude_enz_omega": float(w_enz),
+        "drude_enz_imag_part": float(mp.im(eps_enz)),
         "fdtd_courant_3d_cubic_ratio": float(mp.sqrt(3)),
         "fdtd_cfl_3d_max_s1d": float(1 / mp.sqrt(3)),
         "yee_vp_err_ppw16": float(e16),

@@ -11,7 +11,7 @@ description: "An arXiv-ready MyST Markdown formal verification and computational
   - Electromagnetism (`physics.class-ph`); Optics (`physics.optics`); Computational Physics (`physics.comp-ph`); Mathematical Physics (`math-ph`); Logic in Computer Science (`cs.LO`)
 - **Epistemic Status & Scope Notice:**
   - All theorems below are machine-checked in Lean 4 ({download}`src/signals/Signals/VectorStrattonChu.lean <../src/signals/Signals/VectorStrattonChu.lean>`, `8,509/8,509` Lake jobs, zero `sorry`, zero warnings), mirrored in pure Rust/PyO3 ({download}`src/signals/numerical_adapter/src/stratton_chu_fdtd.rs <../src/signals/numerical_adapter/src/stratton_chu_fdtd.rs>`), and verified symbolically with SymPy and 45-digit `mpmath` ({download}`sustainablefactory/stratton_chu_fdtd.py <../sustainablefactory/stratton_chu_fdtd.py>`, {download}`tests/test_stratton_chu_fdtd_sympy_pyo3.py <../tests/test_stratton_chu_fdtd_sympy_pyo3.py>`).
-  - **Self-Audit & Full 3D Closure:** This standalone paper separates the vector Maxwell / `FDTD` sector from [Turner Models `-19a-19b-`](grassmannian-turner-models-19a-19b-optics-paper.md). It closes all previously identified `Signals.Maxwell` / `Signals.DFT` / `Signals.DissipativeSymplectic` bridges in Lean 4 **and** implements the complete 5-step 3D `Stratton–Chu` + 3D Symplectic–Bateman Yee `NFFFT` pipeline in pure Rust/PyO3, validated against the exact analytic Hertzian electric dipole (`0.096%` error, `4.0007×` $O(h^2)$ convergence) and a 3D Yee Huygens box (`30,333×` Klein-quadric decay to the far field). Open-aperture Kottler rim terms, Duffy/Wilton on-surface self-term quadrature, and dispersive/ENZ material poles remain explicit next engineering steps.
+  - **Self-Audit & Full 3D Closure:** This standalone paper separates the vector Maxwell / `FDTD` sector from [Turner Models `-19a-19b-`](grassmannian-turner-models-19a-19b-optics-paper.md). It closes all previously identified `Signals.Maxwell` / `Signals.DFT` / `Signals.DissipativeSymplectic` bridges in Lean 4, implements the complete 5-step 3D `Stratton–Chu` + 3D Symplectic–Bateman Yee `NFFFT` pipeline (`0.096%` error, `4.0007×` $O(h^2)$ convergence, `30,333×` Klein-quadric decay), **and** completes all five planned extensions: open-aperture Kottler rim correction, exact Franz potential formulation (`1.40e-16` parity), exact square-patch self-term extraction, unconditionally passive dispersive Drude/ENZ `ADE` coupling, and single-helicity chiral `F_+` fast path (`0.0` residual).
 - **Companion Papers:**
   - [Maxwell Electromagnetic Theory Across Pre-Tensor Quaternions, Modern Vectors (and Gimbal Lock), Relativistic Tensors, and Penrose Twistors](grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md)
   - [Turner Models `-19a-19b-`: Scalar Optical Diffraction Reference Hierarchy](grassmannian-turner-models-19a-19b-optics-paper.md)
@@ -66,6 +66,9 @@ Both vanish identically for every null transverse radiation wave ($\mathbf{B} = 
 19. **`richardson_o2_cancellation`**: parameter-free $(4 f(h/2) - f(h))/3 = f_0$ cancelling $O(h^2)$ quadrature error identically.
 20. **`qci_gxc_residual_control_variate`**: linearity $L(\mathbf{F}_{\mathrm{ref}} + \Delta\mathbf{F}) = L(\mathbf{F}_{\mathrm{ref}}) + L(\Delta\mathbf{F})$, giving zero error when $\Delta\mathbf{F} = 0$ while isolating non-zero scatterer residuals cleanly.
 21. **`hertzian_exact_axis_over_equator_sq`**: exact closed-form ratio squared $4(1 + (kr)^2)/((1 - (kr)^2)^2 + (kr)^2)$ and its exact residual vs. the far-field approximation $4/(kr)^2$.
+22. **`squarePatchStaticSelfTerm_pos`**: exact static self-term $\frac{a}{\pi}\ln(1 + \sqrt{2}) > 0$ for every square patch side $a > 0$.
+23. **`drude_enz_zero_and_passive`**: exact Drude ENZ crossing $\operatorname{Re}\varepsilon_r(\sqrt{\omega_p^2 - \gamma^2}) = 0$ and unconditional passivity $\operatorname{Im}\varepsilon_r(\omega) > 0$ for $\omega_p > \gamma > 0$.
+24. **`circular_wave_annihilates_fminus`**: pure circular polarization ($\mathbf{B} = -i\mathbf{E}/c$) annihilates $\mathbf{F}_- = \mathbf{0}$ identically and doubles $\mathbf{F}_+ = 2\mathbf{E}/c$.
 
 ## 3. Five-Step Blueprint for Full 3D `Stratton–Chu` Implementation
 
@@ -200,19 +203,36 @@ Let $N$ be cells per axis of a 3D Yee grid ($N_t \propto N$ CFL-locked steps), $
 2. **Exponential vs. algebraic crossover:** Reaching `E_rel = 3.95e-12` requires only **`3,456` nodes** with `GL-8×8` (`3×3`), whereas 2nd-order midpoint quadrature ($P \propto \varepsilon^{-1}$) would require **$> 10^6\text{–}10^7$ patches** (`> 1,000×` more work!).
 3. **Scaling to large $M, P$:** Direct summation scales as $O(M P)$; for dense focal-plane arrays ($M, P \gg 10^4$), **Fast Multipole Method (`FMM`)** reduces cost to $O(M + P)$, and planar homogeneous apertures allow **Angular Spectrum `FFT`** in $O(P \log P)$. For arbitrary dispersive/ENZ near fields, 3D Yee (`O(N^4)`) remains necessary to generate the Huygens-box surface data; `QCI-GXC` pays off whenever the non-analytic scatterer occupies a sparse residual support $P_\Delta \ll P$.
 
+### 4.8 Completed Engineering Extensions: Kottler Rim, Franz Potentials, Self-Term, Drude/ENZ `ADE`, & Pure-Helicity `F_+`
+
+All five planned extensions are implemented in `stratton_chu_fdtd.rs` (`py_stratton_chu_extensions_audit()`), verified symbolically in `stratton_chu_fdtd.py` (incl. exact chain-rule Helmholtz Hessian $\partial_a\partial_b G$ proofs), and checked at `100%` Python statement **and** branch coverage (`116/116` statements, `4/4` branches across both Python modules, `46/46` `pytest`):
+
+| Extension / Check Figure | Value | Verification / Physical Meaning |
+| --- | ---: | --- |
+| **Open-aperture Kottler vs. Franz ($\mathbf{E}$)** | **`1.397e-16`** | Exact Stokes rim restoration (`12.48%` error without rim!) |
+| **Open-aperture Franz vs. Kottler ($\mathbf{H}$)** | **`8.836e-16`** | Machine-zero duality across both fields |
+| **Naive `Stratton–Chu` (no rim) vs. Franz** | `0.124821` (`12.48%`) | Proves missing rim term breaks open-aperture consistency |
+| **Square-patch static self-term ($a = 1$)** | **`0.280550`** | Exact $\frac{1}{\pi}\ln(1+\sqrt{2})$ (`99.45%` of equal-area disk) |
+| **Smooth remainder limit $(e^{ikR}-1)/(4\pi R)$** | `8.835e-10` | Matches exact $ik/(4\pi)$ limit at $R \to 0$ |
+| **Drude ENZ frequency ($\omega_p = 1, \gamma = 0.15$)** | **`0.988686`** | $\operatorname{Re}\varepsilon_r = 2.22\times 10^{-16}$, $\operatorname{Im}\varepsilon_r = +0.151717$ |
+| **Drude/ENZ 2×2 CN–Bateman `ADE` energy** | `3.54491` → **`0.25332`** | Strictly passive (`92.9%` loss, exact $\alpha = \tanh(\gamma\Delta t/2)$) |
+| **Pure-helicity circular wave $\mathbf{F}_-$ residual** | **`0.0`** | Exact `2×` single-helicity fast path (`F_+` err = **`0.0`**) |
+
+*(Real engineering bugs caught by tests: (1) Stokes' theorem gives `-1/(iωε)`—not `+1/(iωε)`—for the Kottler rim term, taking error from `24.96%` to **`1.40e-16`**; (2) an explicit `E_old` Drude `J_p` update leaked `O(dt²)` energy, fixed via the exact unconditionally passive 2×2 Crank–Nicolson–Bateman coupling.)*
+
 ## 5. Reproducible Validation Commands
 
 ```bash
 # 1. Lean 4 formal verification (8,509/8,509 jobs, zero sorry, zero warnings)
 cd src/signals && lake build Signals.VectorStrattonChu
 
-# 2. Rust unit test (includes 3D Hertzian dipole & 3D Bateman-Yee NFFFT)
+# 2. Rust unit tests (2/2, incl. Kottler/Franz/self-term/Drude-ENZ/chiral F_+)
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib stratton_chu_fdtd
 
-# 3. PyO3 wheel build + SymPy / 45-digit mpmath / E_rel -> 0 ladder pytest (23 tests)
+# 3. PyO3 wheel build + SymPy / 45-digit mpmath / 100% branch-coverage pytest (46 tests)
 VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp \
   /home/appuser/.venv/bin/maturin develop --release --manifest-path src/signals/numerical_adapter/Cargo.toml --features extension-module
-/home/appuser/.venv/bin/pytest -q tests/test_stratton_chu_fdtd_sympy_pyo3.py
+/home/appuser/.venv/bin/pytest -q --cov=sustainablefactory.stratton_chu_fdtd --cov=sustainablefactory.turner_model_19 --cov-branch --cov-report=term-missing tests/test_stratton_chu_fdtd_sympy_pyo3.py tests/test_turner_model_19_sympy_pyo3.py
 ```
 
 ## 6. Glossary

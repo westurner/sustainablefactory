@@ -73,3 +73,10 @@ def test_mpmath_and_rust_pyo3_turner_model_19_parity() -> None:
     assert rust["chiral_slip_0"] == 0.0
     assert rust["m19a_allows_chiral_slip"] is False
     assert rust["m19b_allows_chiral_slip"] is True
+
+
+def test_allows_chiral_slip_unknown_branch_raises() -> None:
+    from sustainablefactory.turner_model_19 import allows_chiral_slip
+
+    with pytest.raises(ValueError, match="Unknown branch"):
+        allows_chiral_slip("invalid")
