@@ -38,6 +38,7 @@ pub mod quantum_causal_inference;
 pub mod quantum_gravity;
 pub mod quantum_trajectories;
 pub mod riemann_spectral;
+pub mod soliton_bus_arch;
 pub mod sato_grassmannian;
 pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
@@ -5063,6 +5064,16 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (params_json=""))]
+fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
+    let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
+    let snap = soliton_bus_arch::simulate_soliton_bus(&params)
+        .map_err(|e| pyo3::exceptions::PyValueError::new_err(e))?;
+    Ok(snap.to_json())
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_oam_and_noisy_osid_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let o = phase_retrieval::run_oam_and_noisy_osid_audit();
     let d = PyDict::new(py);
@@ -5840,6 +5851,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
     m.add_function(wrap_pyfunction!(py_oam_and_noisy_osid_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_soliton_bus_simulate, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

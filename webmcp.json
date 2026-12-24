@@ -99,6 +99,7 @@
       "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
       "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
       "grassmannian-signals-simultr-unified-platform-paper",
+      "grassmannian-soliton-bus-integrated-architecture-paper",
       "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "grassmannian-splat-mechanics-paper",
       "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
@@ -223778,6 +223779,50 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-soliton-bus-integrated-architecture-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-soliton-bus-integrated-architecture-paper",
+              "integrated-soliton-bus-architecture-unifying-qnic-cordic-slow-light-crow-semi-dirac-tautochrone-mathrm-co-2-carbonate-xpm-lhat-v3v5-spiking-photonic-lanes-and-inline-oam-phase-osid-metrology",
+              "integrated-soliton-bus-architecture-unifying-qniccordic-slow-light-crow-semi-dirac-tautochrone--carbonate-xpm-lhat-v3v5-spiking-photonic-lanes-and-inline-oamphaseosid-metrology"
+            ],
+            "level": 1,
+            "title": "Integrated Soliton Bus Architecture: Unifying QNIC/CORDIC, Slow-Light CROW, Semi-Dirac Tautochrone, \\mathrm{CO}_2-Carbonate XPM, LHAT-v3\u2013v5 Spiking Photonic Lanes, and Inline OAM/Phase/OSID Metrology"
+          },
+          {
+            "ids": [
+              "unified-7-stage-soliton-bus-topology",
+              "1-unified-7-stage-soliton-bus-topology"
+            ],
+            "level": 2,
+            "title": "1. Unified 7-Stage Soliton Bus Topology"
+          },
+          {
+            "ids": [
+              "measurement-plane-epistemic-rules",
+              "2-measurement-plane-epistemic-rules"
+            ],
+            "level": 2,
+            "title": "2. Measurement Plane Epistemic Rules"
+          },
+          {
+            "ids": [
+              "reproducible-commands-interactive-ui-workbenches",
+              "3-reproducible-commands--interactive-ui-workbenches"
+            ],
+            "level": 2,
+            "title": "3. Reproducible Commands & Interactive UI Workbenches"
+          }
+        ]
+      },
+      "source": "grassmannian-soliton-bus-integrated-architecture-paper.md",
+      "title": "Integrated Soliton Bus Architecture: Unifying QNIC/CORDIC, Slow-Light CROW, Semi-Dirac Tautochrone, \\mathrm{CO}_2-Carbonate XPM, LHAT-v3\u2013v5 Spiking Photonic Lanes, and Inline OAM/Phase/OSID Metrology",
+      "url": "grassmannian-soliton-bus-integrated-architecture-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
       "doctree": {
         "headings": [
@@ -227932,6 +227977,7 @@
         "grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper",
         "grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper",
         "grassmannian-signals-simultr-unified-platform-paper",
+        "grassmannian-soliton-bus-integrated-architecture-paper",
         "grassmannian-speed-accuracy-barrier-quantum-chemistry-paper",
         "grassmannian-splat-mechanics-paper",
         "grassmannian-standard-model-nuclear-fusion-mechanics-paper",
