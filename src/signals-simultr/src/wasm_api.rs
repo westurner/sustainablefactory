@@ -288,7 +288,8 @@ pub fn simultr_orbit_batch_step_json(
     let transfer = if mode.starts_with("turner-17") || mode.starts_with("turner-18") {
         let a = alpha_qg.max(0.0);
         let k_ir = kappa_ir.max(0.0);
-        ((1.0 + donoghue * a) / (1.0 + a * a)) * (-k_ir).exp()
+        // Exact eq-p1-g17-full IR screening: (1 + kappa_IR) * exp(-kappa_IR)
+        ((1.0 + donoghue * a) / (1.0 + a * a)) * (1.0 + k_ir) * (-k_ir).exp()
     } else {
         1.0
     };
