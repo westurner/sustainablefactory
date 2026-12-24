@@ -451,6 +451,82 @@ This establishes four physical predictions proved in Lean 4 and Rust:
 - **Off-Axis Balancing**: Conversely, for an asymmetric source ($w_1 \neq w_2$), observing at the off-axis diffraction angle where $w_1 (K(\theta_1)/r_1)^2 = w_2 (K(\theta_2)/r_2)^2$ cancels the parallel-axis shift ($d_{\mathrm{bary}}^{\mathrm{FK}} = 0$) and restores $\mathcal{V}_{\mathrm{FK}} = 1$.
 - **Complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Dressing & Contrast with Optical Time-Reflection**: Encoding $d_{\mathrm{bary}}^{\mathrm{FK}}$ in `complexGr24ChannelMatrix` reproduces `huygensSteinerDoubleSlit` at visibility $\mathcal{V}_{\mathrm{FK}}$ identically. Moreover, as shown in our companion monograph [Time Crystals and Optical Time-Reflection (`arXiv:2605.15632`)](grassmannian-time-crystals-optical-time-reflection-paper.md), whereas spatial Fresnel–Kirchhoff enforces $K(\pi) = 0$ to extinguish backward waves in static space, a sub-cycle optical **time-interface** ($n_1 \to n_2$) genuinely emits the $\theta = \pi$ backward wave via $\mathrm{SU}(1,1)$ Bogoliubov pair creation ($\beta_T \neq 0$).
 
+### 5.6 Fourteen-Model `particlewavefluid` Detector Ranking & Six-Regime Optical Sweep (`detectorModelRanking.js` & `rank-detector-models.mjs`)
+
+To validate our non-circular complex $\mathrm{Gr}_{\mathbb{C}}(2,4)$ crossing-minor evaluator (`complexGr24CrossingIntensity`: computing $\|w_A\|^2 + \|w_B\|^2 + 2\mathcal{V}\operatorname{Re}(w_A w_B^*)$ from $\Delta_{01}\Delta_{23}$ and $\Delta_{03}\Delta_{12}$) alongside `Turner 3`, `Turner 6`, `Turner 18a`, `Turner 18b`, `Signals: DDF`, and the five `Signals` detector baselines against an **independent `Fresnel–Kirchhoff` reference** (with exact radiometric falloff $(L/r)^2$ and obliquity $\bigl(\frac{1+\cos\theta}{2}\bigr)^2$), we implemented the shared evaluator {download}`src/particlewavefluid/src/subwaysim2/src/lib/detectorModelRanking.js <../src/particlewavefluid/src/subwaysim2/src/lib/detectorModelRanking.js>` and zero-dependency CLI {download}`src/particlewavefluid/src/subwaysim2/scripts/rank-detector-models.mjs <../src/particlewavefluid/src/subwaysim2/scripts/rank-detector-models.mjs>` (`5/5` `node --test` passing in `336.9 ms`).
+
+#### Chiral Phase-Slip Behavior of `Turner 18a` and `Turner 18b`
+
+- In **`detectorModelRanking.js`**, **both `Turner 18a` and `Turner 18b` inherit Turner 6's Dual-Grassmannian chiral phase-slip term** (`pluckerIgpe = turner3Gr24 * (1 - sin²(ΔS/2)) + classical * sin²(ΔS/2)`). Consequently, at $\Delta S = \pi/2$, **`Turner 3` remains at `0.0%`**, while **`Turner 6`, `Turner 18a`, and `Turner 18b` all split cleanly to `14.3%` (`Env Δ% = +14.3%`)**.
+- **Lean 4 distinction:** In the gravitational sector, `Model 18a` cancels its SD/ASD chiral anomaly (`TwistorAnomalySplit`, $\mathcal{A}_{\mathrm{Dirac}} = 0$) and admits only work-free `berryGyro` swirl; the optical double-slit chiral slip $\Delta S = s_{\mathrm{dual}} - s_{\mathrm{real}}$ belongs strictly to the Dual-Grassmannian continuity source $\Gamma_{\mathrm{Pl\ddot{u}cker}}$ in `Signals.DDF`.
+
+#### Orthogonal Diagnostics & `Signals: DDF` Simulator-Limitation Note
+
+Every table reports **four orthogonal diagnostics** without folding visibility damping into the scalar ranking score:
+
+- **`Relative difference` / `RMS difference`**: clean ranking metric against `Fresnel–Kirchhoff`.
+- **`Visibility V`**: envelope-normalized Michelson fringe contrast $(I_{\max}-I_{\min})/(\|I_{\max}\|+\|I_{\min}\|)$, recovering $\mathcal{V} = \sqrt{1 - \|\beta\|^2} = 0.800$ at $\beta = 0.6$ (`Signals: DDF`).
+- **`Mean Δ% = Env Δ% + Win Δ%`**: exact additive split separating true DC / energy drift (**`Env Δ% = 0.0%`** for `Signals: DDF`, confirming exact intensity conservation) from finite-aperture fringe truncation on $[-H, +H]$ (**`Win Δ%`**, a **simulator window limitation and not a `DDF` limitation**: `+1.9%` at $H = 3$ flat, **`+0.1%`** at $H = 12$ Fresnel–Kirchhoff, and **`+0.0%`** at $H = 50, N = 1024$ Fresnel–Kirchhoff).
+
+#### Full 14-Model Ranking — Mid `λ` (`d/λ = 4`, `ΔS = 0`, `β = 0.6`)
+
+`Regime: d/λ=4.00 · N_F=0.0408 · halfSpan=12 · grid=64 · β=0.6 · Δℓ=0 · ΔS=0.000 rad · α_QG=0 · κ_IR=0`
+
+| Rank | Model | Backend | Relative difference | RMS difference | Visibility V | Mean Δ% | Env Δ% | Win Δ% |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Fresnel–Kirchhoff (ref) | `[Legacy JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 2 | Pilot-wave current | `[Legacy JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 3 | Turner 18a: Nonlocal Twistor | `[JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 4 | Turner 3: Gr_C(2,4) Superposition | `[JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 5 | Turner 6: Plücker Q_4 iGPE | `[JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 6 | Turner 18b: Custodial DDF | `[JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 7 | Signals: BA Lax (B2/B3) | `[JS]` | 0.5% | 0.0002 | 0.999 | -0.3% | -0.3% | +0.0% |
+| 8 | Signals: DDF | `[JS]` | 11.5% | 0.0044 | 0.799 | +0.1% | -0.0% | +0.1% |
+| 9 | Signals: 6-Ch Dual-Schubert | `[JS]` | 16.6% | 0.0063 | 0.999 | +16.6% | +16.6% | -0.0% |
+| 10 | Signals: Murch Homodyne | `[JS]` | 20.0% | 0.0076 | 0.999 | +20.0% | +20.0% | +0.0% |
+| 11 | Classical intensity | `[Legacy JS]` | 28.6% | 0.0108 | 0.999 | +28.6% | +28.6% | +0.0% |
+| 12 | Signals: PTC Floquet k-Gap | `[JS]` | 29.0% | 0.0110 | 0.999 | +28.9% | +28.9% | +0.0% |
+| 13 | Signals: 3-Ch Plücker–QFIM | `[JS]` | 29.6% | 0.0112 | 0.999 | +30.1% | +30.1% | +0.0% |
+| 14 | Wigner (GPU) | `[Legacy JS]` | 87.4% | 0.0331 | 1.000 | -100.0% | -100.0% | -0.0% |
+
+#### Full 14-Model Ranking — Chiral Slip (`ΔS = π/2`, `β = 0.6`)
+
+`Regime: d/λ=4.00 · N_F=0.0408 · halfSpan=12 · grid=64 · β=0.6 · Δℓ=0 · ΔS=1.571 rad · α_QG=0 · κ_IR=0`
+
+| Rank | Model | Backend | Relative difference | RMS difference | Visibility V | Mean Δ% | Env Δ% | Win Δ% |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Fresnel–Kirchhoff (ref) | `[Legacy JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 2 | Pilot-wave current | `[Legacy JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 3 | Turner 3: Gr_C(2,4) Superposition | `[JS]` | 0.0% | 0.0000 | 0.999 | +0.0% | +0.0% | +0.0% |
+| 4 | Signals: BA Lax (B2/B3) | `[JS]` | 0.5% | 0.0002 | 0.999 | -0.3% | -0.3% | +0.0% |
+| 5 | Signals: DDF | `[JS]` | 11.5% | 0.0044 | 0.799 | +0.1% | -0.0% | +0.1% |
+| 6 | Turner 18a: Nonlocal Twistor | `[JS]` | 14.3% | 0.0054 | 0.999 | +14.3% | +14.3% | +0.0% |
+| 7 | Turner 6: Plücker Q_4 iGPE | `[JS]` | 14.3% | 0.0054 | 0.999 | +14.3% | +14.3% | +0.0% |
+| 8 | Turner 18b: Custodial DDF | `[JS]` | 14.3% | 0.0054 | 0.999 | +14.3% | +14.3% | +0.0% |
+| 9 | Signals: 6-Ch Dual-Schubert | `[JS]` | 16.6% | 0.0063 | 0.999 | +16.6% | +16.6% | -0.0% |
+| 10 | Signals: Murch Homodyne | `[JS]` | 20.0% | 0.0076 | 0.999 | +20.0% | +20.0% | +0.0% |
+| 11 | Classical intensity | `[Legacy JS]` | 28.6% | 0.0108 | 0.999 | +28.6% | +28.6% | +0.0% |
+| 12 | Signals: PTC Floquet k-Gap | `[JS]` | 29.0% | 0.0110 | 0.999 | +28.9% | +28.9% | +0.0% |
+| 13 | Signals: 3-Ch Plücker–QFIM | `[JS]` | 29.6% | 0.0112 | 0.999 | +30.1% | +30.1% | +0.0% |
+| 14 | Wigner (GPU) | `[Legacy JS]` | 87.4% | 0.0331 | 1.000 | -100.0% | -100.0% | -0.0% |
+
+#### Six-Regime Optical Sweep Summary (`--sweep --ddf-beta 0.6`, `H = 12, N = 64`)
+
+| Optical Regime | $d/\lambda$ | $N_F$ | `Turner 3` | `Turner 6` / `18a` / `18b` | `Signals: DDF` (`Rel%` · `V` · `Env Δ%` · `Win Δ%`) | `BA Lax` | `Wigner (GPU)` |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: |
+| **Short $\lambda$** | `20.00` | `0.2042` | `0.0%` | `0.0%` | `13.1%` · `0.799` · `0.0%` · `+0.4%` | `0.4%` | `113.1%` |
+| **Mid $\lambda$** | `4.00` | `0.0408` | `0.0%` | `0.0%` | `11.5%` · `0.799` · `0.0%` · `+0.1%` | `0.5%` | `87.4%` |
+| **Long $\lambda$** | `1.00` | `0.0102` | `0.0%` | `0.0%` | `11.9%` · `0.797` · `0.0%` · `+2.3%` | `0.6%` | `68.6%` |
+| **Fresnel ($N_F \approx 1$)** | `6.00` | `0.9999` | `0.0%` | `0.0%` | `10.8%` · `0.799` · `0.0%` · `+0.0%` | `0.4%` | `90.4%` |
+| **OAM ($\Delta\ell=2, \phi=\pi/3$)** | `4.00` | `0.0408` | `0.0%` | `0.0%` | `11.9%` · `0.797` · `0.0%` · `+0.2%` | `0.3%` | `89.8%` |
+| **Chiral slip ($\Delta S=\pi/2$)** | `4.00` | `0.0408` | **`0.0%`** | **`14.3%`** | `11.5%` · `0.799` · `0.0%` · `+0.1%` | `0.5%` | `87.4%` |
+
+```bash
+# Reproduce the 14-model 6-regime optical sweep (add --half-span 50 --grid 1024 for Win Δ% = +0.0%)
+node src/particlewavefluid/src/subwaysim2/scripts/rank-detector-models.mjs --sweep --ddf-beta 0.6
+node --test src/particlewavefluid/src/subwaysim2/src/lib/detectorModelRanking.test.js
+```
+
 ---
 
 ## 6. Conclusion & Reproducibility
