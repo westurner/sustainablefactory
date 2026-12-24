@@ -234,17 +234,27 @@ pub fn helmholtz_green(k: f64, r_mag: f64) -> C64 {
     C64::exp_i(k * r_mag).div_scalar(4.0 * PI * r_mag)
 }
 
-/// Exact source-point gradient `grad' G(r, r') = ((1 - i k R) / R^2) * G(k, R) * (r - r')`.
-pub fn helmholtz_green_grad_prime(k: f64, r_vec: [f64; 3]) -> C3 {
+/// Fused outgoing 3D scalar Helmholtz Green's function and source-point gradient
+/// `(G, grad' G)` computing `sqrt`, `sin`, and `cos` only once per surface patch (`P4-5`).
+#[inline]
+pub fn helmholtz_green_and_grad_prime(k: f64, r_vec: [f64; 3]) -> (C64, C3) {
     let r2 = dot3(r_vec, r_vec);
     let r_mag = r2.sqrt();
-    let g = helmholtz_green(k, r_mag);
+    let g = C64::exp_i(k * r_mag).div_scalar(4.0 * PI * r_mag);
     let factor = C64::new(1.0, -k * r_mag).mul(g).div_scalar(r2);
-    [
-        factor.scale(r_vec[0]),
-        factor.scale(r_vec[1]),
-        factor.scale(r_vec[2]),
-    ]
+    (
+        g,
+        [
+            factor.scale(r_vec[0]),
+            factor.scale(r_vec[1]),
+            factor.scale(r_vec[2]),
+        ],
+    )
+}
+
+/// Exact source-point gradient `grad' G(r, r') = ((1 - i k R) / R^2) * G(k, R) * (r - r')`.
+pub fn helmholtz_green_grad_prime(k: f64, r_vec: [f64; 3]) -> C3 {
+    helmholtz_green_and_grad_prime(k, r_vec).1
 }
 
 /// Complex Stratton–Chu sample on an oriented Huygens surface patch.
@@ -274,9 +284,7 @@ pub fn integrate_stratton_chu_3d(
     let neg_i_w_eps = C64::new(0.0, -omega * eps);
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let r_mag = norm3(r_vec);
-        let g = helmholtz_green(k, r_mag);
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let n_x_h = c3_cross_rc(p.normal, p.h);
         let n_x_e = c3_cross_rc(p.normal, p.e);
         let n_dot_e = c3_dot_rc(p.normal, p.e);
@@ -452,35 +460,41 @@ fn run_3d_yee_core(n: usize, steps: usize, sigma: f64) -> (f64, Vec<SurfacePatch
     let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
     let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
 
+    let s_x = n * n;
+    let s_y = n;
     for step in 0..steps {
-        // Update H = H - (dt / mu) curl(E)
+        // Update H = H - (dt / mu) curl(E) with hoisted stride offsets (P4-5)
         for i in 0..(n - 1) {
+            let qi = i * s_x;
             for j in 0..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 0..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    let dez_dy = ez[idx3(i, j + 1, k, n)] - ez[q];
-                    let dey_dz = ey[idx3(i, j, k + 1, n)] - ey[q];
-                    let dex_dz = ex[idx3(i, j, k + 1, n)] - ex[q];
-                    let dez_dx = ez[idx3(i + 1, j, k, n)] - ez[q];
-                    let dey_dx = ey[idx3(i + 1, j, k, n)] - ey[q];
-                    let dex_dy = ex[idx3(i, j + 1, k, n)] - ex[q];
+                    let q = qj + k;
+                    let dez_dy = ez[q + s_y] - ez[q];
+                    let dey_dz = ey[q + 1] - ey[q];
+                    let dex_dz = ex[q + 1] - ex[q];
+                    let dez_dx = ez[q + s_x] - ez[q];
+                    let dey_dx = ey[q + s_x] - ey[q];
+                    let dex_dy = ex[q + s_y] - ex[q];
                     hx[q] -= ch * (dez_dy - dey_dz);
                     hy[q] -= ch * (dex_dz - dez_dx);
                     hz[q] -= ch * (dey_dx - dex_dy);
                 }
             }
         }
-        // Update E = damp * E + (dt / eps) curl(H)
+        // Update E = damp * E + (dt / eps) curl(H) with hoisted stride offsets (P4-5)
         for i in 1..(n - 1) {
+            let qi = i * s_x;
             for j in 1..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 1..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    let dhz_dy = hz[q] - hz[idx3(i, j - 1, k, n)];
-                    let dhy_dz = hy[q] - hy[idx3(i, j, k - 1, n)];
-                    let dhx_dz = hx[q] - hx[idx3(i, j, k - 1, n)];
-                    let dhz_dx = hz[q] - hz[idx3(i - 1, j, k, n)];
-                    let dhy_dx = hy[q] - hy[idx3(i - 1, j, k, n)];
-                    let dhx_dy = hx[q] - hx[idx3(i, j - 1, k, n)];
+                    let q = qj + k;
+                    let dhz_dy = hz[q] - hz[q - s_y];
+                    let dhy_dz = hy[q] - hy[q - 1];
+                    let dhx_dz = hx[q] - hx[q - 1];
+                    let dhz_dx = hz[q] - hz[q - s_x];
+                    let dhy_dx = hy[q] - hy[q - s_x];
+                    let dhx_dy = hx[q] - hx[q - s_y];
                     ex[q] = ex[q] * damp + ce * (dhz_dy - dhy_dz);
                     ey[q] = ey[q] * damp + ce * (dhx_dz - dhz_dx);
                     ez[q] = ez[q] * damp + ce * (dhy_dx - dhx_dy);
@@ -655,9 +669,7 @@ pub fn integrate_riemann_silberstein_stratton_chu_3d(
     let inv_c = 1.0 / c;
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let r_mag = norm3(r_vec);
-        let g = helmholtz_green(k, r_mag);
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let e_c = c3_scale(p.e, C64::from_real(inv_c));
         let ib = c3_scale(p.h, C64::new(0.0, mu));
         let fp = c3_add(e_c, ib);
@@ -806,14 +818,18 @@ fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> 
     let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
     let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
 
+    let s_x = n * n;
+    let s_y = n;
     for step in 0..steps {
         for i in 0..(n - 1) {
+            let qi = i * s_x;
             for j in 0..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 0..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    hx[q] -= ch * ((ez[idx3(i, j + 1, k, n)] - ez[q]) - (ey[idx3(i, j, k + 1, n)] - ey[q]));
-                    hy[q] -= ch * ((ex[idx3(i, j, k + 1, n)] - ex[q]) - (ez[idx3(i + 1, j, k, n)] - ez[q]));
-                    hz[q] -= ch * ((ey[idx3(i + 1, j, k, n)] - ey[q]) - (ex[idx3(i, j + 1, k, n)] - ex[q]));
+                    let q = qj + k;
+                    hx[q] -= ch * ((ez[q + s_y] - ez[q]) - (ey[q + 1] - ey[q]));
+                    hy[q] -= ch * ((ex[q + 1] - ex[q]) - (ez[q + s_x] - ez[q]));
+                    hz[q] -= ch * ((ey[q + s_x] - ey[q]) - (ex[q + s_y] - ex[q]));
                 }
             }
         }
@@ -836,12 +852,14 @@ fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> 
             }
         }
         for i in 1..(n - 1) {
+            let qi = i * s_x;
             for j in 1..(n - 1) {
+                let qj = qi + j * s_y;
                 for k in 1..(n - 1) {
-                    let q = idx3(i, j, k, n);
-                    ex[q] += ce * ((hz[q] - hz[idx3(i, j - 1, k, n)]) - (hy[q] - hy[idx3(i, j, k - 1, n)]));
-                    ey[q] += ce * ((hx[q] - hx[idx3(i, j, k - 1, n)]) - (hz[q] - hz[idx3(i - 1, j, k, n)]));
-                    ez[q] += ce * ((hy[q] - hy[idx3(i - 1, j, k, n)]) - (hx[q] - hx[idx3(i, j - 1, k, n)]));
+                    let q = qj + k;
+                    ex[q] += ce * ((hz[q] - hz[q - s_y]) - (hy[q] - hy[q - 1]));
+                    ey[q] += ce * ((hx[q] - hx[q - 1]) - (hz[q] - hz[q - s_x]));
+                    ez[q] += ce * ((hy[q] - hy[q - s_x]) - (hx[q] - hx[q - s_y]));
                 }
             }
         }
@@ -1083,8 +1101,7 @@ pub fn integrate_chiral_plus_stratton_chu_3d(
     let inv_c = 1.0 / c;
     for p in patches {
         let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
-        let g = helmholtz_green(k, norm3(r_vec));
-        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let (g, grad_g) = helmholtz_green_and_grad_prime(k, r_vec);
         let fp = c3_add(
             c3_scale(p.e, C64::from_real(inv_c)),
             c3_scale(p.h, C64::new(0.0, mu)),

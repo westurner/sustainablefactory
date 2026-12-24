@@ -5062,6 +5062,49 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_phase4_accuracy_perf_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim_ext::run_phase4_accuracy_perf_audit()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("bdf2_steps", a.bdf2_steps)?;
+    d.set_item("tr_bdf2_steps", a.tr_bdf2_steps)?;
+    d.set_item("tr_bdf2_step_speedup", a.tr_bdf2_step_speedup)?;
+    d.set_item("tr_bdf2_rel_err", a.tr_bdf2_rel_err)?;
+    d.set_item("rtd_ndr_newton_max_res", a.rtd_ndr_newton_max_res)?;
+    d.set_item("rtd_ndr_dc_settled_res", a.rtd_ndr_dc_settled_res)?;
+    d.set_item("sparse_bridge_dim", a.sparse_bridge_dim)?;
+    d.set_item("sparse_bridge_nnz", a.sparse_bridge_nnz)?;
+    d.set_item("sparse_bridge_max_err", a.sparse_bridge_max_err)?;
+    d.set_item("ac_rc_cutoff_hz", a.ac_rc_cutoff_hz)?;
+    d.set_item("ac_rc_mag_db", a.ac_rc_mag_db)?;
+    d.set_item("ac_rc_phase_deg", a.ac_rc_phase_deg)?;
+    d.set_item("spice_sci_suffix_ok", a.spice_sci_suffix_ok)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_solve_spice_ac_netlist<'py>(
+    py: Python<'py>,
+    netlist: &str,
+    freq_hz: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let nodes = grassmannian_circuit_sim_ext::solve_spice_ac_netlist(netlist, freq_hz)
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    for (k, v) in nodes {
+        let pair = PyDict::new(py);
+        pair.set_item("re", v.re)?;
+        pair.set_item("im", v.im)?;
+        pair.set_item("mag", v.norm_sq().sqrt())?;
+        pair.set_item("phase_deg", v.im.atan2(v.re) * (180.0 / std::f64::consts::PI))?;
+        d.set_item(k, pair)?;
+    }
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_circuit_sim_phase23_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = grassmannian_circuit_sim_ext::run_circuit_sim_phase23_audit()
         .map_err(PyValueError::new_err)?;
@@ -5735,6 +5778,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_spice_ac_netlist, m)?)?;
     m.add_function(wrap_pyfunction!(py_circuit_sim_phase23_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_spice_dc_netlist, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
