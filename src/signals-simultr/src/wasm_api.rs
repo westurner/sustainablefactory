@@ -19,9 +19,13 @@ use signals_numerical_adapter::sato_grassmannian::{
     PlabicGrKNSolver, evaluate_akns_solitons, evaluate_ba_lax_pair,
 };
 use signals_numerical_adapter::tangential_swirl::SwirlMode;
+use signals_numerical_adapter::stratton_chu_fdtd::{
+    run_e_rel_zero_ladder, run_stratton_chu_extensions_audit, run_stratton_chu_fdtd_audit,
+};
 use signals_numerical_adapter::turner_model_18::{
     Model18Branch, admissible_swirl, run_turner_model_18_audit,
 };
+use signals_numerical_adapter::turner_model_19::run_turner_model_19_audit;
 
 #[wasm_bindgen]
 pub fn simultr_mna_divider_dc(v_in: f64, r1: f64, r2: f64) -> f64 {
@@ -429,6 +433,93 @@ pub fn simultr_lhat_soliton_bus_audit_json() -> String {
     .to_string()
 }
 
+/// Export the full Klein-Quadric Vector `Stratton-Chu` / Symplectic-Bateman `FDTD`
+/// audit together with the five completed extensions (Kottler rim, Franz potentials,
+/// square-patch self-term, 2x2 CN-Bateman Drude/ENZ ADE, and single-helicity `F_+`).
+#[wasm_bindgen]
+pub fn simultr_stratton_chu_fdtd_audit_json() -> String {
+    let a = run_stratton_chu_fdtd_audit();
+    let e = run_stratton_chu_extensions_audit();
+    serde_json::json!({
+        "backend": "signals-simultr-wasm",
+        "cluster_id": "C3",
+        "rad_klein_quadric_c": a.rad_klein_quadric_c,
+        "rad_lorentz_i1": a.rad_lorentz_i1,
+        "love_equivalence_err": a.love_equivalence_err,
+        "si_z0_ohm": a.si_z0_ohm,
+        "fdtd_courant_3d_cubic_ratio": a.fdtd_courant_3d_cubic_ratio,
+        "magic_courant_pulse_err": a.magic_courant_pulse_err,
+        "yee_dispersion_order_ratio": a.yee_dispersion_order_ratio,
+        "hertzian_e_rel_err_n16": a.hertzian_e_rel_err_n16,
+        "hertzian_e_convergence_ratio": a.hertzian_e_convergence_ratio,
+        "nffft_3d_far_klein_eq": a.nffft_3d_far_klein_eq,
+        "nffft_3d_far_ez_over_norm": a.nffft_3d_far_ez_over_norm,
+        "nffft_3d_far_axis_over_eq": a.nffft_3d_far_axis_over_eq,
+        "kottler_vs_franz_rel_err": e.kottler_vs_franz_rel_err,
+        "sc_no_rim_vs_franz_rel_err": e.sc_no_rim_vs_franz_rel_err,
+        "franz_h_vs_kottler_rel_err": e.franz_h_vs_kottler_rel_err,
+        "self_term_unit_square": e.self_term_unit_square,
+        "smooth_rem_limit_err": e.smooth_rem_limit_err,
+        "drude_enz_omega": e.drude_enz_omega,
+        "drude_enz_real_part": e.drude_enz_real_part,
+        "drude_enz_imag_part": e.drude_enz_imag_part,
+        "drude_yee_passive": e.drude_yee_passive,
+        "chiral_plus_fminus_residual": e.chiral_plus_fminus_residual,
+        "chiral_plus_plane_wave_err": e.chiral_plus_plane_wave_err,
+    })
+    .to_string()
+}
+
+/// Export the 5-method `E_rel -> 0` convergence ladder (Yee -> Richardson -> GL-8x8 -> QCI-GXC).
+#[wasm_bindgen]
+pub fn simultr_e_rel_zero_ladder_json() -> String {
+    let l = run_e_rel_zero_ladder();
+    serde_json::json!({
+        "backend": "signals-simultr-wasm",
+        "exact_ratio": l.exact_ratio,
+        "yee_24_rel_err": l.yee_24_rel_err,
+        "yee_30_mur_kyee_rel_err": l.yee_30_mur_kyee_rel_err,
+        "rs_mid_n8_rel_err": l.rs_mid_n8_rel_err,
+        "rs_mid_n16_rel_err": l.rs_mid_n16_rel_err,
+        "rs_richardson_n8_n16_rel_err": l.rs_richardson_n8_n16_rel_err,
+        "rs_gl8_sub1_rel_err": l.rs_gl8_sub1_rel_err,
+        "rs_gl8_sub2_rel_err": l.rs_gl8_sub2_rel_err,
+        "rs_gl8_sub2_field_err": l.rs_gl8_sub2_field_err,
+        "qci_gxc_zero_residual_rel_err": l.qci_gxc_zero_residual_rel_err,
+        "qci_gxc_perturbed_residual_err": l.qci_gxc_perturbed_residual_err,
+        "cayley_duality_norm_err": l.cayley_duality_norm_err,
+    })
+    .to_string()
+}
+
+/// Export Turner Models `-19a-19b-` scalar diffraction hierarchy, chiral slip, & DDF visibility.
+#[wasm_bindgen]
+pub fn simultr_turner_model_19_audit_json() -> String {
+    let a = run_turner_model_19_audit();
+    serde_json::json!({
+        "backend": "signals-simultr-wasm",
+        "cluster_id": "C4",
+        "fk_vs_rs_mean_err": a.fk_vs_rs_mean_err,
+        "tan_sq_identity_max_err": a.tan_sq_identity_max_err,
+        "rs1_pi_div_3": a.rs1_pi_div_3,
+        "fk_pi_div_3": a.fk_pi_div_3,
+        "fk_vs_rs1_rel_pi_div_3": a.fk_vs_rs1_rel_pi_div_3,
+        "rs1_grazing_abs": a.rs1_grazing_abs,
+        "fk_grazing": a.fk_grazing,
+        "chiral_slip_pi_div_2": a.chiral_slip_pi_div_2,
+        "chiral_complement_err": a.chiral_complement_err,
+        "ddf_visibility_0p6": a.ddf_visibility_0p6,
+        "m19a_allows_chiral_slip": a.m19a_allows_chiral_slip,
+        "m19b_allows_chiral_slip": a.m19b_allows_chiral_slip,
+        "m19a_donoghue_slope": a.m19a_donoghue_slope,
+        "m19a_uv_tight_vs_naive_ratio": a.m19a_uv_tight_vs_naive_ratio,
+        "m19b_gw_g_over_c0_sq": a.m19b_gw_g_over_c0_sq,
+        "m19b_ppn_alpha1_bound": a.m19b_ppn_alpha1_bound,
+        "m19b_ppn_alpha2_bound": a.m19b_ppn_alpha2_bound,
+    })
+    .to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -488,6 +579,26 @@ mod tests {
         assert_eq!(lhat["fredkin_swap_ok"], true);
         assert_eq!(lhat["soliton_full_adder_111_ok"], true);
         assert_eq!(lhat["wdm_channels"], 600);
+
+        let vsc: serde_json::Value =
+            serde_json::from_str(&simultr_stratton_chu_fdtd_audit_json()).expect("valid vsc json");
+        assert_eq!(vsc["cluster_id"], "C3");
+        assert!(vsc["kottler_vs_franz_rel_err"].as_f64().unwrap() < 1e-14);
+        assert!(vsc["sc_no_rim_vs_franz_rel_err"].as_f64().unwrap() > 0.05);
+        assert_eq!(vsc["drude_yee_passive"], true);
+        assert_eq!(vsc["chiral_plus_fminus_residual"].as_f64().unwrap(), 0.0);
+
+        let lad: serde_json::Value =
+            serde_json::from_str(&simultr_e_rel_zero_ladder_json()).expect("valid ladder json");
+        assert!(lad["rs_gl8_sub2_rel_err"].as_f64().unwrap() < 1e-11);
+        assert!(lad["qci_gxc_zero_residual_rel_err"].as_f64().unwrap() < 1e-15);
+
+        let m19: serde_json::Value =
+            serde_json::from_str(&simultr_turner_model_19_audit_json()).expect("valid m19 json");
+        assert_eq!(m19["cluster_id"], "C4");
+        assert_eq!(m19["m19a_allows_chiral_slip"], false);
+        assert_eq!(m19["m19b_allows_chiral_slip"], true);
+        assert!((m19["ddf_visibility_0p6"].as_f64().unwrap() - 0.8).abs() < 1e-15);
         assert!((lhat["lhat_v4_net_readout_gain"].as_f64().unwrap() - 1.0).abs() < 1e-12);
     }
 }

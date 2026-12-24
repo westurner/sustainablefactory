@@ -29,7 +29,7 @@ mod tests {
     #[test]
     fn catalog_and_unified_audit_check_figures() {
         let cat = simulator_catalog();
-        assert_eq!(cat.len(), 8);
+        assert_eq!(cat.len(), 10);
         assert_eq!(PARTICLEWAVEFLUID_SIM_KEYS.len(), 19);
 
         let audit = run_unified_audit().expect("unified audit succeeds");
@@ -78,7 +78,7 @@ mod tests {
         assert_eq!(res.status(), StatusCode::OK);
         let body = to_bytes(res.into_body(), 1024 * 1024).await.unwrap();
         let val: serde_json::Value = serde_json::from_slice(&body).unwrap();
-        assert_eq!(val["rust_clusters"].as_array().unwrap().len(), 8);
+        assert_eq!(val["rust_clusters"].as_array().unwrap().len(), 10);
         assert_eq!(val["particlewavefluid_keys"].as_array().unwrap().len(), 19);
 
         let step_res = app
@@ -94,6 +94,40 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(audit_res.status(), StatusCode::OK);
+
+        let sc_res = app
+            .clone()
+            .oneshot(Request::get("/api/sim/stratton-chu").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(sc_res.status(), StatusCode::OK);
+        let sc_val: serde_json::Value =
+            serde_json::from_slice(&to_bytes(sc_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert_eq!(sc_val["cluster_id"], "C3");
+        assert!(sc_val["kottler_vs_franz_rel_err"].as_f64().unwrap() < 1e-14);
+        assert_eq!(sc_val["drude_yee_passive"], true);
+
+        let lad_res = app
+            .clone()
+            .oneshot(Request::get("/api/sim/e-rel-ladder").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(lad_res.status(), StatusCode::OK);
+        let lad_val: serde_json::Value =
+            serde_json::from_slice(&to_bytes(lad_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert!(lad_val["rs_gl8_sub2_rel_err"].as_f64().unwrap() < 1e-11);
+
+        let m19_res = app
+            .clone()
+            .oneshot(Request::get("/api/sim/turner-19").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(m19_res.status(), StatusCode::OK);
+        let m19_val: serde_json::Value =
+            serde_json::from_slice(&to_bytes(m19_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert_eq!(m19_val["cluster_id"], "C4");
+        assert_eq!(m19_val["m19a_allows_chiral_slip"], false);
+        assert_eq!(m19_val["m19b_allows_chiral_slip"], true);
 
         let bands_res = app
             .oneshot(Request::get("/api/sim/bands").body(Body::empty()).unwrap())

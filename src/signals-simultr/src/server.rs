@@ -44,6 +44,9 @@ pub fn build_simultr_router(app: Arc<SharedSimultrApp>) -> Router {
         .route("/api/sim/step", post(handle_step))
         .route("/api/sim/audit", get(handle_audit))
         .route("/api/sim/bands", get(handle_bands))
+        .route("/api/sim/stratton-chu", get(handle_stratton_chu))
+        .route("/api/sim/e-rel-ladder", get(handle_e_rel_ladder))
+        .route("/api/sim/turner-19", get(handle_turner_19))
         .with_state(app)
 }
 
@@ -80,4 +83,76 @@ async fn handle_audit() -> Result<Json<SimultrAuditResponse>, (StatusCode, Strin
 
 async fn handle_bands() -> Json<Vec<OpticalBandDto>> {
     Json(optical_bands_dto())
+}
+
+async fn handle_stratton_chu() -> Json<serde_json::Value> {
+    let a = signals_numerical_adapter::stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
+    let e = signals_numerical_adapter::stratton_chu_fdtd::run_stratton_chu_extensions_audit();
+    Json(serde_json::json!({
+        "backend": "signals-simultr-server",
+        "cluster_id": "C3",
+        "rad_klein_quadric_c": a.rad_klein_quadric_c,
+        "rad_lorentz_i1": a.rad_lorentz_i1,
+        "love_equivalence_err": a.love_equivalence_err,
+        "si_z0_ohm": a.si_z0_ohm,
+        "hertzian_e_rel_err_n16": a.hertzian_e_rel_err_n16,
+        "hertzian_e_convergence_ratio": a.hertzian_e_convergence_ratio,
+        "nffft_3d_far_klein_eq": a.nffft_3d_far_klein_eq,
+        "nffft_3d_far_ez_over_norm": a.nffft_3d_far_ez_over_norm,
+        "nffft_3d_far_axis_over_eq": a.nffft_3d_far_axis_over_eq,
+        "kottler_vs_franz_rel_err": e.kottler_vs_franz_rel_err,
+        "sc_no_rim_vs_franz_rel_err": e.sc_no_rim_vs_franz_rel_err,
+        "franz_h_vs_kottler_rel_err": e.franz_h_vs_kottler_rel_err,
+        "self_term_unit_square": e.self_term_unit_square,
+        "drude_enz_omega": e.drude_enz_omega,
+        "drude_enz_real_part": e.drude_enz_real_part,
+        "drude_enz_imag_part": e.drude_enz_imag_part,
+        "drude_yee_passive": e.drude_yee_passive,
+        "chiral_plus_fminus_residual": e.chiral_plus_fminus_residual,
+        "chiral_plus_plane_wave_err": e.chiral_plus_plane_wave_err,
+    }))
+}
+
+async fn handle_e_rel_ladder() -> Json<serde_json::Value> {
+    let l = signals_numerical_adapter::stratton_chu_fdtd::run_e_rel_zero_ladder();
+    Json(serde_json::json!({
+        "backend": "signals-simultr-server",
+        "exact_ratio": l.exact_ratio,
+        "yee_24_rel_err": l.yee_24_rel_err,
+        "yee_30_mur_kyee_rel_err": l.yee_30_mur_kyee_rel_err,
+        "rs_mid_n8_rel_err": l.rs_mid_n8_rel_err,
+        "rs_mid_n16_rel_err": l.rs_mid_n16_rel_err,
+        "rs_richardson_n8_n16_rel_err": l.rs_richardson_n8_n16_rel_err,
+        "rs_gl8_sub1_rel_err": l.rs_gl8_sub1_rel_err,
+        "rs_gl8_sub2_rel_err": l.rs_gl8_sub2_rel_err,
+        "rs_gl8_sub2_field_err": l.rs_gl8_sub2_field_err,
+        "qci_gxc_zero_residual_rel_err": l.qci_gxc_zero_residual_rel_err,
+        "qci_gxc_perturbed_residual_err": l.qci_gxc_perturbed_residual_err,
+        "cayley_duality_norm_err": l.cayley_duality_norm_err,
+    }))
+}
+
+async fn handle_turner_19() -> Json<serde_json::Value> {
+    let a = signals_numerical_adapter::turner_model_19::run_turner_model_19_audit();
+    Json(serde_json::json!({
+        "backend": "signals-simultr-server",
+        "cluster_id": "C4",
+        "fk_vs_rs_mean_err": a.fk_vs_rs_mean_err,
+        "tan_sq_identity_max_err": a.tan_sq_identity_max_err,
+        "rs1_pi_div_3": a.rs1_pi_div_3,
+        "fk_pi_div_3": a.fk_pi_div_3,
+        "fk_vs_rs1_rel_pi_div_3": a.fk_vs_rs1_rel_pi_div_3,
+        "rs1_grazing_abs": a.rs1_grazing_abs,
+        "fk_grazing": a.fk_grazing,
+        "chiral_slip_pi_div_2": a.chiral_slip_pi_div_2,
+        "chiral_complement_err": a.chiral_complement_err,
+        "ddf_visibility_0p6": a.ddf_visibility_0p6,
+        "m19a_allows_chiral_slip": a.m19a_allows_chiral_slip,
+        "m19b_allows_chiral_slip": a.m19b_allows_chiral_slip,
+        "m19a_donoghue_slope": a.m19a_donoghue_slope,
+        "m19a_uv_tight_vs_naive_ratio": a.m19a_uv_tight_vs_naive_ratio,
+        "m19b_gw_g_over_c0_sq": a.m19b_gw_g_over_c0_sq,
+        "m19b_ppn_alpha1_bound": a.m19b_ppn_alpha1_bound,
+        "m19b_ppn_alpha2_bound": a.m19b_ppn_alpha2_bound,
+    }))
 }

@@ -10,8 +10,8 @@ description: "An arXiv-ready MyST Markdown build/buy engineering specification c
 - **Subjects:**
   - Hardware Architecture (`cs.AR`); Mathematical Software (`cs.MS`); Emerging Technologies (`cs.ET`); Quantum Physics (`quant-ph`); Optics (`physics.optics`); Mesoscale and Nanoscale Physics (`cond-mat.mes-hall`)
 - **Formal Verification & Prototype Artifacts:**
-  - `Signals` Lean 4 Library (`leanprover/lean4:v4.36.0`, [../src/signals/Signals/GrassmannianCircuitSim.lean](../src/signals/Signals/GrassmannianCircuitSim.lean))
-  - `signals-numerical-adapter` Rust/PyO3 Engine (`Apache-2.0`, [../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs](../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs), reusing `lhat.rs`, `dft_plabic_vrc.rs`, `multipartite_entanglement.rs`, `tequila_simulator.rs`, and `signals_numerical_adapter.RustFastCircuit` backing [../sustainablefactory/tequila_signals_backend.py](../sustainablefactory/tequila_signals_backend.py))
+  - `Signals` Lean 4 Library (`leanprover/lean4:v4.36.0`, [../src/signals/Signals/GrassmannianCircuitSim.lean](../src/signals/Signals/GrassmannianCircuitSim.lean), [../src/signals/Signals/VectorStrattonChu.lean](../src/signals/Signals/VectorStrattonChu.lean), [../src/signals/Signals/QuantumGravity/Model19a19bOptics.lean](../src/signals/Signals/QuantumGravity/Model19a19bOptics.lean))
+  - `signals-numerical-adapter` Rust/PyO3 Engine (`Apache-2.0`, [../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs](../src/signals/numerical_adapter/src/grassmannian_circuit_sim.rs), reusing `lhat.rs`, `dft_plabic_vrc.rs`, `multipartite_entanglement.rs`, `tequila_simulator.rs`, `stratton_chu_fdtd.rs`, `turner_model_19.rs`, and `signals_numerical_adapter.RustFastCircuit` backing [../sustainablefactory/tequila_signals_backend.py](../sustainablefactory/tequila_signals_backend.py))
   - Python Symbolic + Live `ngspice-42` Co-Simulation Bridge ([../sustainablefactory/grassmannian_circuit_sim.py](../sustainablefactory/grassmannian_circuit_sim.py), directly reusing `ComplexPlabicVRC`, `SpinPolarizedGrassmannianGXC`, and `SemiDiracAndSU4WittenUnificationEngine` from [../sustainablefactory/qci_grassmannian_dft.py](../sustainablefactory/qci_grassmannian_dft.py); [../tests/test_grassmannian_circuit_sim_sympy_pyo3.py](../tests/test_grassmannian_circuit_sim_sympy_pyo3.py))
   - Idempotent `ngspice` Installer ([../scripts/install_ngspice.sh](../scripts/install_ngspice.sh), wired into [../Dockerfile.e2e](../Dockerfile.e2e) and [../.devcontainer/devcontainer.json](../.devcontainer/devcontainer.json))
 - **Companion Papers Simulated:**
@@ -22,6 +22,7 @@ description: "An arXiv-ready MyST Markdown build/buy engineering specification c
   - [Multi-Photon & Multipartite Entanglement, $\mathrm{ER}=\mathrm{EPR}$, & Non-Destructive Readout](grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md)
   - [Optical-Amplification Device Suite (8 Papers)](grassmannian-polariton-spp-mechanics-paper.md): [`rGO-polyCBD` / `RTG` / `RPG` / `LCS` Time Crystals](grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md), [`VortexVia` / `StarVortexVia` / `SHG-OPA` / `AQM`](grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md), [`rGO-Vitrimer` Metamaterials / E-Paper / Nanodiamond Displays](grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.md), [Multi-Band `1550 nm` / `CNC` Repeaters / `c-BAs` Homodyne](grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.md), [Superradiance / Superabsorption / `GSA` / Zel'dovich](grassmannian-superradiance-zeldovich-cw-lasers-paper.md), [`SHG-OPA` / Iodine Battery / `LHAT-v2` / `Super-HPBH`](grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md), and [`LHAT-v1` `720 TB` Archival Tape](grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md)
   - [Quantum Trajectories, Bohmian Weak & Nonlinear Optics](grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md), [`QCI-GXC` DFT Sec. 4.3 (`NDM` / Skyrmions / `MZMs`)](grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md), & [Quantum Causal Splat Nanoimaging & Jeffrey Kinematics](grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md)
+  - [Klein-Quadric Vector `Stratton–Chu` Diffraction & Symplectic–Bateman Yee `FDTD`](grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md) & [Turner Models `-19a-19b-`: Scalar Optical Diffraction Reference Hierarchy](grassmannian-turner-models-19a-19b-optics-paper.md)
 
 ---
 
@@ -209,7 +210,7 @@ To close the gap between standalone `Signals` evaluators and the nodal MNA solve
 
 ### 4.8 Already-Integrated 3D & Multi-Domain Rust Simulators (Clustered, Renumbered, & `tauri-web` Overlap Matrix)
 
-A repository-wide scan (`rg -i 'simulat|3D' src/signals/numerical_adapter/src/`) identified **eight existing Apache-2.0 simulator families**. All eight are **already integrated** and smoke-verified inside `signals-numerical-adapter` (`run_integrated_3d_and_multidomain_simulators_audit()` / `py_integrated_3d_and_multidomain_simulators_audit` plus `RustFastCircuit` in Section 3). To guide DRY consolidation into **`signals-simultr`** (`tauri-web` + `wgpu` + `wasm32`), **`signals-tvtuner`**, and **`particlewavefluid`** (`19` React 19 + Vite 7 + Three.js simulators), we cluster and renumber them below (`A`–`E`):
+A repository-wide scan (`rg -i 'simulat|3D' src/signals/numerical_adapter/src/`) plus the new optics/EM extensions identified **ten Apache-2.0 simulator families**. All ten are **already integrated** and smoke-verified inside `signals-numerical-adapter` and `signals-simultr` (`catalog.rs`, `server.rs`, `wasm_api.rs`). To guide DRY consolidation into **`signals-simultr`** (`tauri-web` + `wgpu` + `wasm32`), **`signals-tvtuner`**, and **`particlewavefluid`** (`19` React 19 + Vite 7 + Three.js simulators), we cluster and renumber them below (`A`–`D`):
 
 | ID | Cluster | Existing Rust File | Struct / Entry Point(s) | Integration Status | Domain & Overlap Target (`signals-simultr` / `particlewavefluid`) |
 | :---: | :--- | :--- | :--- | :---: | :--- |
@@ -220,6 +221,8 @@ A repository-wide scan (`rg -i 'simulat|3D' src/signals/numerical_adapter/src/`)
 | **`B3`** | **B. 3D Thermo-Magnetic & Plasma** | `wakefield_reactor.rs` | `WakefieldReactorSim3D`, `simulate_wakefield_reactor_audit` | **Integrated** (Sec. 4.8) | **3D Wakefield Plasma & `9`-ch Triple-Schubert `QFIM`:** Witness protons, `p-B11` yield proxy, betatron clock → pairs with `spacetieaccelerator`, `frcfusionsim` |
 | **`C1`** | **C. Wave / Optics / Time-Crystal** | `time_crystals.rs` | `simulate_segal_2026_time_reflection_fdtd`, `simulate_ptc_floquet_k_gap`, `simulate_ctc_and_dtc_cp1_dynamics` | **Integrated** (Sec. 4.8) | **1D Yee Leapfrog `(D, B)` FDTD:** Optical time-reflection, momentum conservation, Floquet `PTC` $k$-gap & `DTC` $\mathbb{CP}^1$ → backs `waveinterferencesim`, `phasesignalsim` |
 | **`C2`** | **C. Wave / Optics / Time-Crystal** | `superradiance.rs` | `simulate_grassmannian_maxwell_bloch_sit_and_enz`, `simulate_nv_superradiant_mean_field`, `simulate_superabsorption_*` | **Integrated** (Sec. 4.8) | **$\mathbb{CP}^1$/`ENZ` Maxwell–Bloch:** `2π` `SIT` `sech` solitons, `10×` `ENZ` Rabi boost, `NV⁻` maser & superabsorption → backs `longitudinallasersim`, `twistorspinortrainer` |
+| **`C3`** | **C. Wave / Optics / Time-Crystal** | `stratton_chu_fdtd.rs` | `run_stratton_chu_fdtd_audit`, `run_stratton_chu_extensions_audit`, `run_e_rel_zero_ladder` | **Integrated** (Sec. 4.9) | **3D Vector `Stratton–Chu` & Bateman–Yee `FDTD`:** Klein-quadric $\mathcal{C}(p_F)=c\,\mathbf{E}\cdot\mathbf{B}$, Kottler/Franz (`1.40e-16`), square self-term, 2×2 CN–Bateman Drude/ENZ `ADE`, chiral `F_±`/`F_+`, `GL-8×8` (`3.95e-12`), & `QCI-GXC` (`2.18e-16`) → backs `waveinterferencesim`, `longitudinallasersim` |
+| **`C4`** | **C. Wave / Optics / Time-Crystal** | `turner_model_19.rs` | `run_turner_model_19_audit` | **Integrated** (Sec. 4.9) | **Turner Models `-19a-19b-` Scalar Optics:** `Fraunhofer`/`FK`/`RS-I`/`RS-II`, $\tan^2(\theta/2)$ error law, chiral $\pi$-complementarity, 3-4-5 `DDF` visibility → backs `waveinterferencesim`, `amplitudegravitysim` |
 | **`D1`** | **D. Bio-Circuit Oscillator** | `bio/repressilator_plabic_vrc.rs` | `Gr24RepressilatorSim` (`step_rk4`, `apply_crispri_jeffrey`) | **Integrated** (Sec. 4.8) | **Bio-Circuit on $\mathrm{Gr}_{\mathbb{C}}(2,4)$:** 3-gene repressilator RK4 Hill-ODE + `CRISPRi` Lüders–Jeffrey conditioning (`Klein` & `Stiefel` $<10^{-9}$) → standalone `signals-simultr` tab |
 
 #### Clustered Feature Overlap Matrix (Paper, `tauri-web`, `wasm32`, & Companion Components)
@@ -229,11 +232,27 @@ A repository-wide scan (`rg -i 'simulat|3D' src/signals/numerical_adapter/src/`)
 | **A. Circuit MNA / Quantum / Soliton** | SymPy proofs + test harness | `grassmannian_circuit_sim.rs`, `tequila_simulator.rs`, `lhat.rs`, `carbon_qc_tc.rs` | — (`Q_4` / McWeeny DSP only) | **Primary host** (IPC + `wasm32`) | Partial JS (`quantumcircuitsim`, `oamsolitonsim`, `quantumfluidsim`) → **replace via WASM** | **Oracle** (`RLC`, `.op`, `.tran`) |
 | **B. 3D Thermo-Magnetic / Plasma / Fluid** | Validation scripts & `navier_stokes.py` | `welding_3d.rs`, `fusion_reactor_3d.rs`, `wakefield_reactor.rs`, `navier_stokes.rs` | — | **Primary host** (`wgpu` + `wasm32`) | Partial JS (`subwaysim2`, `frcfusionsim`, `thermalloopsim`, `railheatsim`, `ftlelabsim`, `halbachlinearmotor`) → **compare via `model-comparison.js`** | Thermal-analog RC only |
 | **C. RF / SDR / Broadcast / Media** | `atsc.py` + `tests/test_atsc_*` | `atsc/` (`fec`, `bch`, `stitch`, `cmaf_demux`) | **Primary host** (`axum`, `nusb`, `oxideav`) | Reuse `server.rs` / `tauri_cmds.rs` shell only | — (`phasesignalsim` JS only) | — |
-| **D. Wave / Optics / Time-Crystal / Gravity** | `superradiance.py`, `carbon_qc_tc.py`, `qci_grassmannian_dft.py` | `time_crystals.rs`, `superradiance.rs`, `polariton_spp.rs`, `cannon_mask_cad.rs` | `grassmann_tuner.wgsl` (`Plücker Q_4` shader) | **Primary host** (`wgpu` compute/render) | Partial JS (`waveinterferencesim`, `longitudinallasersim`, `sqgblackholesim`, `ddfblackholesim`, `amplitudegravitysim`, `twistorspinortrainer`) → **compare via WASM** | — |
+| **D. Wave / Optics / Time-Crystal / Gravity** | `superradiance.py`, `carbon_qc_tc.py`, `qci_grassmannian_dft.py`, **`stratton_chu_fdtd.py`**, **`turner_model_19.py`** | `time_crystals.rs`, `superradiance.rs`, `polariton_spp.rs`, `cannon_mask_cad.rs`, **`stratton_chu_fdtd.rs`**, **`turner_model_19.rs`** | `grassmann_tuner.wgsl` (`Plücker Q_4` shader) | **Primary host** (`wgpu` + `/api/sim/{stratton-chu,e-rel-ladder,turner-19}` + `wasm32`) | Partial JS (`waveinterferencesim`, `longitudinallasersim`, `sqgblackholesim`, `ddfblackholesim`, `amplitudegravitysim`, `twistorspinortrainer`) → **compare via WASM** | — |
 | **E. Bio-Circuit (`Gr_C(2,4)` VRC)** | — | `bio/repressilator_plabic_vrc.rs` | — | Planned simulator tab | — | — |
 | **F. UI / JSON Schema / Desktop Transport** | CLI / `pytest` / Jupyter Book | PyO3 (`maturin`) + C-ABI/`wasm32` | `axum` HTTP/WS + optional `tauri = "2"` | Copy `signals-tvtuner` shell + `wasm-bindgen` | **Already has** `51`-key `subwaysim2` & `19`-sim JSON Schemas + `model-comparison.js` | Batch CLI (`-b`) |
 
 *See companion plan [signals-simultr-plan.md](signals-simultr-plan.md) and synthesis paper [grassmannian-signals-simultr-unified-platform-paper.md](grassmannian-signals-simultr-unified-platform-paper.md) for the exact DRY integration architecture across all six components.*
+
+### 4.9 Vector `Stratton–Chu` (`C3`), Kottler–Franz, Drude/ENZ `ADE`, `E_rel → 0` Ladder, & Turner Models `-19a-19b-` (`C4`)
+
+Both standalone optics/electromagnetics papers—[Klein-Quadric Vector `Stratton–Chu` Diffraction & Symplectic–Bateman Yee `FDTD`](grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md) and [Turner Models `-19a-19b-`: Scalar Optical Diffraction Reference Hierarchy](grassmannian-turner-models-19a-19b-optics-paper.md)—are now directly wired into **`signals-simultr`** over both HTTP (`GET /api/sim/stratton-chu`, `GET /api/sim/e-rel-ladder`, `GET /api/sim/turner-19`) and WASM (`simultr_stratton_chu_fdtd_audit_json`, `simultr_e_rel_zero_ladder_json`, `simultr_turner_model_19_audit_json`):
+
+| Capability | Lean 4 / Rust Source | Verified Check Figure | Complexity / Work to Error $\varepsilon$ |
+| :--- | :--- | :--- | :--- |
+| **3D `Stratton–Chu` + Hertzian dipole** | `Signals.VectorStrattonChu`, `stratton_chu_fdtd.rs` | `0.096%` `E`/`H`/near err, `4.0007×` $O(h^2)$ | $O(MP)$, work $O(\varepsilon^{-1})$ |
+| **Open-aperture Kottler vs. Franz** | `integrate_kottler_open_aperture_3d`, `integrate_franz_potential_3d` | **`1.40e-16`** `E` / **`8.84e-16`** `H` (`12.48%` w/o rim) | $O(MP + M\|\partial S\|)$ |
+| **Square-patch self-term extraction** | `squarePatchStaticSelfTerm` | `0.280550` (`99.45%` of equal-area disk) | $O(1)$ per diagonal patch |
+| **2×2 CN–Bateman Drude/ENZ `ADE`** | `drude_enz_zero_and_passive`, `run_drude_enz_bateman_yee_1d` | `ω_ENZ=0.988686`, `Re ε_r=2.22e-16`, `3.545 → 0.253` | $O(N N_t)$, unconditionally passive |
+| **Chiral `F_±` / pure `F_+` fast path** | `circular_wave_annihilates_fminus`, `integrate_chiral_plus_stratton_chu_3d` | `0.0` `F_-` residual, `0.0` `F_+` err | `2×` fewer integrals (single helicity) |
+| **`E_rel → 0` ladder (`GL-8×8`, `QCI-GXC`)** | `run_e_rel_zero_ladder` (`py_e_rel_zero_ladder`: `7.78 ms`) | `GL-8×8` `3×3`: **`3.95e-12`**, `QCI-GXC`: **`2.18e-16`** | $O((\log\varepsilon^{-1})^2)$ / $O(1)$ if $\Delta F=0$ |
+| **Turner `-19a-19b-` scalar optics** | `Signals.QuantumGravity.Model19`, `turner_model_19.rs` | `tan²(θ/2)` err `1.11e-16`, `V(3/5)=4/5`, `19a=0.0%` vs `19b=81.6%` at $\Delta S=\pi/2$ | $O(1)$ per screen sample |
+
+*(Python statement & branch coverage across `stratton_chu_fdtd.py` and `turner_model_19.py`: **`116/116` statements, `4/4` branches = `100%`**, `46/46` `pytest`.)*
 
 ---
 
@@ -262,7 +281,14 @@ cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/work
 # 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (17 tests)
 /home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
 
-# 5. Markdown math/table hygiene
+# 5. signals-simultr server (10 clusters) + WASM exports (C3/C4 + E_rel->0 ladder)
+cargo test --manifest-path src/signals-simultr/Cargo.toml --features "server sqlite media arrow hdf5 vortex"
+cargo test --manifest-path src/signals-simultr/Cargo.toml --features wasm --lib wasm_api::tests
+
+# 6. Vector Stratton-Chu & Turner Models -19a-19b- (100% branch coverage)
+/home/appuser/.venv/bin/pytest -q --cov=sustainablefactory.stratton_chu_fdtd --cov=sustainablefactory.turner_model_19 --cov-branch tests/test_stratton_chu_fdtd_sympy_pyo3.py tests/test_turner_model_19_sympy_pyo3.py
+
+# 7. Markdown math/table hygiene
 python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-pipes.json
 python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-spacing.json
 git diff --check

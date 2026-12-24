@@ -70,6 +70,22 @@ pub fn simulator_catalog() -> Vec<SimulatorCatalogEntry> {
             summary: "Gimbal-lock-free CP1/ENZ Maxwell-Bloch 2pi SIT & Dicke superabsorption",
         },
         SimulatorCatalogEntry {
+            id: "C3",
+            cluster: "C. Wave / Optics / Time-Crystal",
+            rust_source: "stratton_chu_fdtd.rs",
+            entry_point: "run_stratton_chu_fdtd_audit / run_stratton_chu_extensions_audit / run_e_rel_zero_ladder",
+            particlewavefluid_matches: &["waveinterferencesim", "longitudinallasersim"],
+            summary: "Klein-quadric 3D Stratton-Chu, Kottler/Franz (1.40e-16), GL-8x8 (3.95e-12), chiral F_+/F_-, square self-term, 2x2 CN-Bateman Drude/ENZ ADE",
+        },
+        SimulatorCatalogEntry {
+            id: "C4",
+            cluster: "C. Wave / Optics / Time-Crystal",
+            rust_source: "turner_model_19.rs",
+            entry_point: "run_turner_model_19_audit",
+            particlewavefluid_matches: &["waveinterferencesim", "amplitudegravitysim"],
+            summary: "Turner Models -19a-19b- scalar diffraction (Fraunhofer/FK/RS-I/RS-II), tan^2(theta/2), chiral pi-complementarity, 3-4-5 DDF visibility",
+        },
+        SimulatorCatalogEntry {
             id: "D1",
             cluster: "D. Bio-Circuit Oscillator",
             rust_source: "bio/repressilator_plabic_vrc.rs",
