@@ -56,6 +56,44 @@ def verify_stratton_chu_fdtd_symbolic() -> Dict[str, bool]:
     # 1D magic Courant (S = 1) zero numerical dispersion
     magic_res = sp.sin(c * k * (dz / c) / 2) - (c * (dz / c) / dz) * sp.sin(k * dz / 2)
 
+    # Exact -c^2 / +c^2 bridge to Signals.DFT relativistic Lorentz invariants
+    e_sq = e_vec.dot(e_vec)
+    b_sq = sp.symbols("b_sq", real=True, nonnegative=True)
+    e_dot_b = sp.symbols("e_dot_b", real=True)
+    i1_dft = e_sq / c**2 - b_sq
+    i2_dft = e_dot_b / c
+    i1_vsc = c**2 * b_sq - e_sq
+    c_vsc = c * e_dot_b
+
+    # Exact 3D Helmholtz Green's function source-point gradient grad' G = ((1 - i k R)/R^2) G (r - r')
+    x, y, z, xp, yp, zp = sp.symbols("x y z xp yp zp", real=True)
+    r_sym = sp.sqrt((x - xp) ** 2 + (y - yp) ** 2 + (z - zp) ** 2)
+    g_sym = sp.exp(sp.I * k * r_sym) / (4 * sp.pi * r_sym)
+    grad_x_expected = ((1 - sp.I * k * r_sym) / r_sym**2) * g_sym * (x - xp)
+
+    # Exact Riemann-Silberstein F = E/c + i B square = I_1^DFT + 2 i I_2^DFT
+    ex_r, ey_r, ez_r, bx_r, by_r, bz_r = sp.symbols("ex_r ey_r ez_r bx_r by_r bz_r", real=True)
+    f_rs = sp.Matrix([ex_r / c + sp.I * bx_r, ey_r / c + sp.I * by_r, ez_r / c + sp.I * bz_r])
+    e_r_vec = sp.Matrix([ex_r, ey_r, ez_r])
+    b_r_vec = sp.Matrix([bx_r, by_r, bz_r])
+    rs_sq_expected = (e_r_vec.dot(e_r_vec) / c**2 - b_r_vec.dot(b_r_vec)) + 2 * sp.I * (
+        e_r_vec.dot(b_r_vec) / c
+    )
+
+    # Cayley-unitary duality factor U(theta) = (1 + i theta/2)/(1 - i theta/2)
+    th = sp.symbols("th", real=True)
+    u_cayley = (1 + sp.I * th / 2) / (1 - sp.I * th / 2)
+
+    # Parameter-free Richardson O(h^2) -> O(h^4) cancellation
+    f0, c_err, h_step = sp.symbols("f0 c_err h_step", real=True)
+    rich = (4 * (f0 + c_err * (h_step / 2) ** 2) - (f0 + c_err * h_step**2)) / 3
+
+    # Exact Hertzian-dipole ratio squared identity
+    kr = sp.symbols("kr", positive=True)
+    num_r = 4 * (1 + kr**2)
+    den_r = (1 - kr**2) ** 2 + kr**2
+    ratio_diff = num_r / den_r - 4 / kr**2 - 4 * (2 * kr**2 - 1) / (kr**2 * den_r)
+
     return {
         "stratton_chu_e_dot_s_zero": sp.simplify(e_vec.dot(poynting)) == 0,
         "stratton_chu_h_dot_s_zero": sp.simplify(h_vec.dot(poynting)) == 0,
@@ -69,6 +107,13 @@ def verify_stratton_chu_fdtd_symbolic() -> Dict[str, bool]:
         == 0,
         "plane_wave_poynting_eq_e_sq_khat": sp.simplify(poynting_rad) == sp.Matrix([0, 0, 0]),
         "parallel_eb_leaves_klein_quadric": sp.simplify(c * e_par.dot(b_par) - c * ez * bz) == 0,
+        "dft_pontryagin_bridge_c_sq": sp.simplify(c_vsc - c**2 * i2_dft) == 0,
+        "dft_lagrange_bridge_neg_c_sq": sp.simplify(i1_vsc + c**2 * i1_dft) == 0,
+        "helmholtz_green_grad_prime_x": sp.simplify(sp.diff(g_sym, xp) - grad_x_expected) == 0,
+        "riemann_silberstein_sq_eq_dft": sp.simplify(f_rs.dot(f_rs) - rs_sq_expected) == 0,
+        "cayley_duality_unitary": sp.simplify(u_cayley * sp.conjugate(u_cayley) - 1) == 0,
+        "richardson_o2_cancellation": sp.simplify(rich - f0) == 0,
+        "hertzian_exact_ratio_diff": sp.simplify(ratio_diff) == 0,
         "bateman_yee_positive": bool(d1.is_positive),
         "bateman_yee_lossless_unit": sp.exp(-(0 * dt / eps)) == 1,
         "bateman_yee_semigroup": sp.simplify(d1 * d2 - d12) == 0,

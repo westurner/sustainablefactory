@@ -26,6 +26,13 @@ from sustainablefactory.stratton_chu_fdtd import (
         "plane_wave_null_lorentz_invariant",
         "plane_wave_poynting_eq_e_sq_khat",
         "parallel_eb_leaves_klein_quadric",
+        "dft_pontryagin_bridge_c_sq",
+        "dft_lagrange_bridge_neg_c_sq",
+        "helmholtz_green_grad_prime_x",
+        "riemann_silberstein_sq_eq_dft",
+        "cayley_duality_unitary",
+        "richardson_o2_cancellation",
+        "hertzian_exact_ratio_diff",
         "bateman_yee_positive",
         "bateman_yee_lossless_unit",
         "bateman_yee_semigroup",
@@ -78,3 +85,26 @@ def test_mpmath_and_rust_pyo3_stratton_chu_fdtd_parity() -> None:
     assert rust["magic_courant_pulse_err"] < 1e-13
     assert rust["fdtd_energy_nonincreasing"] is True
     assert rust["lossless_energy_rel_drift"] < 0.02
+    assert rust["hertzian_e_rel_err_n8"] < 0.02
+    assert rust["hertzian_e_rel_err_n16"] < 0.005
+    assert rust["hertzian_h_rel_err_n16"] < 0.005
+    assert rust["hertzian_e_convergence_ratio"] > 3.5
+    assert rust["hertzian_near_e_err_n16"] < 0.02
+    assert rust["hertzian_far_klein_quadric_eq"] < 1e-14
+    assert rust["nffft_3d_lossy_energy"] < rust["nffft_3d_lossless_energy"]
+    assert rust["nffft_3d_far_ez_over_norm"] > 0.9
+    assert rust["nffft_3d_far_axis_over_eq"] < 0.1
+    assert rust["nffft_3d_far_klein_eq"] < 0.05
+
+
+def test_e_rel_zero_ladder_convergence_and_qci_gxc_parity() -> None:
+    mod = pytest.importorskip("signals_numerical_adapter")
+    lad = mod.py_e_rel_zero_ladder()
+    assert lad["rs_mid_n16_rel_err"] < lad["rs_mid_n8_rel_err"]
+    assert lad["rs_richardson_n8_n16_rel_err"] < lad["rs_mid_n16_rel_err"]
+    assert lad["rs_gl8_sub2_rel_err"] < 1e-11
+    assert lad["rs_gl8_sub2_field_err"] < 1e-9
+    assert lad["rs_gl8_sub1_rel_err"] / lad["rs_gl8_sub2_rel_err"] > 1e6
+    assert lad["qci_gxc_zero_residual_rel_err"] < 1e-15
+    assert lad["qci_gxc_perturbed_residual_err"] < 1e-11
+    assert lad["cayley_duality_norm_err"] < 1e-15

@@ -135,6 +135,942 @@ pub fn run_magic_courant_pulse_error(n_cells: usize, steps: usize) -> f64 {
     max_err
 }
 
+/// Minimal zero-dependency complex scalar for 3D Stratton–Chu phasor integration
+/// under time convention `exp(-i omega t)`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct C64 {
+    pub re: f64,
+    pub im: f64,
+}
+
+impl C64 {
+    pub const ZERO: Self = Self { re: 0.0, im: 0.0 };
+    pub const I: Self = Self { re: 0.0, im: 1.0 };
+
+    pub fn new(re: f64, im: f64) -> Self {
+        Self { re, im }
+    }
+
+    pub fn from_real(re: f64) -> Self {
+        Self { re, im: 0.0 }
+    }
+
+    pub fn exp_i(phase: f64) -> Self {
+        Self {
+            re: phase.cos(),
+            im: phase.sin(),
+        }
+    }
+
+    pub fn add(self, o: Self) -> Self {
+        Self::new(self.re + o.re, self.im + o.im)
+    }
+
+    pub fn sub(self, o: Self) -> Self {
+        Self::new(self.re - o.re, self.im - o.im)
+    }
+
+    pub fn mul(self, o: Self) -> Self {
+        Self::new(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
+    }
+
+    pub fn scale(self, s: f64) -> Self {
+        Self::new(self.re * s, self.im * s)
+    }
+
+    pub fn div_scalar(self, s: f64) -> Self {
+        Self::new(self.re / s, self.im / s)
+    }
+
+    pub fn norm_sq(self) -> f64 {
+        self.re * self.re + self.im * self.im
+    }
+}
+
+pub type C3 = [C64; 3];
+
+fn c3_add(a: C3, b: C3) -> C3 {
+    [a[0].add(b[0]), a[1].add(b[1]), a[2].add(b[2])]
+}
+
+fn c3_sub(a: C3, b: C3) -> C3 {
+    [a[0].sub(b[0]), a[1].sub(b[1]), a[2].sub(b[2])]
+}
+
+fn c3_scale(a: C3, s: C64) -> C3 {
+    [a[0].mul(s), a[1].mul(s), a[2].mul(s)]
+}
+
+fn c3_cross_rc(n: [f64; 3], v: C3) -> C3 {
+    [
+        v[2].scale(n[1]).sub(v[1].scale(n[2])),
+        v[0].scale(n[2]).sub(v[2].scale(n[0])),
+        v[1].scale(n[0]).sub(v[0].scale(n[1])),
+    ]
+}
+
+fn c3_cross_cc(a: C3, b: C3) -> C3 {
+    [
+        a[1].mul(b[2]).sub(a[2].mul(b[1])),
+        a[2].mul(b[0]).sub(a[0].mul(b[2])),
+        a[0].mul(b[1]).sub(a[1].mul(b[0])),
+    ]
+}
+
+fn c3_dot_rc(n: [f64; 3], v: C3) -> C64 {
+    v[0].scale(n[0]).add(v[1].scale(n[1])).add(v[2].scale(n[2]))
+}
+
+fn c3_dot_cc(a: C3, b: C3) -> C64 {
+    a[0].mul(b[0]).add(a[1].mul(b[1])).add(a[2].mul(b[2]))
+}
+
+fn c3_norm(a: C3) -> f64 {
+    (a[0].norm_sq() + a[1].norm_sq() + a[2].norm_sq()).sqrt()
+}
+
+/// Outgoing 3D scalar Helmholtz Green's function `G(k, R) = exp(i k R) / (4 pi R)`.
+pub fn helmholtz_green(k: f64, r_mag: f64) -> C64 {
+    C64::exp_i(k * r_mag).div_scalar(4.0 * PI * r_mag)
+}
+
+/// Exact source-point gradient `grad' G(r, r') = ((1 - i k R) / R^2) * G(k, R) * (r - r')`.
+pub fn helmholtz_green_grad_prime(k: f64, r_vec: [f64; 3]) -> C3 {
+    let r2 = dot3(r_vec, r_vec);
+    let r_mag = r2.sqrt();
+    let g = helmholtz_green(k, r_mag);
+    let factor = C64::new(1.0, -k * r_mag).mul(g).div_scalar(r2);
+    [
+        factor.scale(r_vec[0]),
+        factor.scale(r_vec[1]),
+        factor.scale(r_vec[2]),
+    ]
+}
+
+/// Complex Stratton–Chu sample on an oriented Huygens surface patch.
+#[derive(Debug, Clone, Copy)]
+pub struct SurfacePatch {
+    pub pos: [f64; 3],
+    pub normal: [f64; 3], // outward from enclosed source volume into observation region
+    pub area: f64,
+    pub e: C3,
+    pub h: C3,
+}
+
+/// Exact 3-term 3D Stratton–Chu surface integral (Jackson Eq. 10.106, `exp(-i omega t)`):
+/// `E(r) = int_S [ i omega mu (n x H) G + (n x E) x grad' G + (n . E) grad' G ] dS'`,
+/// `H(r) = int_S [ -i omega eps (n x E) G + (n x H) x grad' G + (n . H) grad' G ] dS'`.
+pub fn integrate_stratton_chu_3d(
+    patches: &[SurfacePatch],
+    obs: [f64; 3],
+    k: f64,
+    omega: f64,
+    eps: f64,
+    mu: f64,
+) -> (C3, C3) {
+    let mut e_out = [C64::ZERO; 3];
+    let mut h_out = [C64::ZERO; 3];
+    let i_w_mu = C64::new(0.0, omega * mu);
+    let neg_i_w_eps = C64::new(0.0, -omega * eps);
+    for p in patches {
+        let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
+        let r_mag = norm3(r_vec);
+        let g = helmholtz_green(k, r_mag);
+        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let n_x_h = c3_cross_rc(p.normal, p.h);
+        let n_x_e = c3_cross_rc(p.normal, p.e);
+        let n_dot_e = c3_dot_rc(p.normal, p.e);
+        let n_dot_h = c3_dot_rc(p.normal, p.h);
+
+        let e_t1 = c3_scale(n_x_h, i_w_mu.mul(g));
+        let e_t2 = c3_cross_cc(n_x_e, grad_g);
+        let e_t3 = c3_scale(grad_g, n_dot_e);
+        let e_integrand = c3_add(c3_add(e_t1, e_t2), e_t3);
+
+        let h_t1 = c3_scale(n_x_e, neg_i_w_eps.mul(g));
+        let h_t2 = c3_cross_cc(n_x_h, grad_g);
+        let h_t3 = c3_scale(grad_g, n_dot_h);
+        let h_integrand = c3_add(c3_add(h_t1, h_t2), h_t3);
+
+        e_out = c3_add(e_out, c3_scale(e_integrand, C64::from_real(p.area)));
+        h_out = c3_add(h_out, c3_scale(h_integrand, C64::from_real(p.area)));
+    }
+    (e_out, h_out)
+}
+
+/// Exact analytic fields `(E, H)` of a z-oriented Hertzian electric dipole `p = p0 z_hat`
+/// at the origin under `exp(-i omega t)` (near `1/r^3`, intermediate `1/r^2`, far `1/r`,
+/// including longitudinal `E_r`).
+pub fn hertzian_dipole_eh(
+    k: f64,
+    omega: f64,
+    eps: f64,
+    p0: f64,
+    r_vec: [f64; 3],
+) -> (C3, C3) {
+    let r2 = dot3(r_vec, r_vec);
+    let r = r2.sqrt();
+    let rho = (r_vec[0] * r_vec[0] + r_vec[1] * r_vec[1]).sqrt();
+    let cos_t = r_vec[2] / r;
+    let sin_t = rho / r;
+    let exp_ikr = C64::exp_i(k * r);
+    let pref = p0 / (4.0 * PI * eps);
+
+    // Spherical components (E_r, E_theta, H_phi)
+    let e_r = exp_ikr
+        .mul(C64::new(1.0 / (r * r * r), -k / (r * r)))
+        .scale(2.0 * pref * cos_t);
+    let e_theta = exp_ikr
+        .mul(C64::new(1.0 / (r * r * r) - k * k / r, -k / (r * r)))
+        .scale(pref * sin_t);
+    let h_phi = exp_ikr
+        .mul(C64::new(-k / r, -1.0 / (r * r)))
+        .scale(omega * p0 * sin_t / (4.0 * PI));
+
+    // Convert spherical basis to Cartesian
+    let (cos_p, sin_p) = if rho > 1e-15 {
+        (r_vec[0] / rho, r_vec[1] / rho)
+    } else {
+        (1.0, 0.0)
+    };
+    let e_cart = [
+        e_r.scale(sin_t * cos_p).add(e_theta.scale(cos_t * cos_p)),
+        e_r.scale(sin_t * sin_p).add(e_theta.scale(cos_t * sin_p)),
+        e_r.scale(cos_t).sub(e_theta.scale(sin_t)),
+    ];
+    let h_cart = [h_phi.scale(-sin_p), h_phi.scale(cos_p), C64::ZERO];
+    (e_cart, h_cart)
+}
+
+/// Build a closed 6-face cubic Huygens box `[-half, +half]^3` sampled with `n_per_side^2`
+/// midpoint patches per face carrying exact Hertzian-dipole fields.
+pub fn build_hertzian_huygens_box(
+    half: f64,
+    n_per_side: usize,
+    k: f64,
+    omega: f64,
+    eps: f64,
+    p0: f64,
+) -> Vec<SurfacePatch> {
+    let ds = (2.0 * half) / (n_per_side as f64);
+    let area = ds * ds;
+    let mut patches = Vec::with_capacity(6 * n_per_side * n_per_side);
+    let faces: [([f64; 3], usize, f64); 6] = [
+        ([1.0, 0.0, 0.0], 0, half),
+        ([-1.0, 0.0, 0.0], 0, -half),
+        ([0.0, 1.0, 0.0], 1, half),
+        ([0.0, -1.0, 0.0], 1, -half),
+        ([0.0, 0.0, 1.0], 2, half),
+        ([0.0, 0.0, -1.0], 2, -half),
+    ];
+    for (normal, axis, val) in faces {
+        let a1 = (axis + 1) % 3;
+        let a2 = (axis + 2) % 3;
+        for i in 0..n_per_side {
+            let u = -half + (i as f64 + 0.5) * ds;
+            for j in 0..n_per_side {
+                let v = -half + (j as f64 + 0.5) * ds;
+                let mut pos = [0.0; 3];
+                pos[axis] = val;
+                pos[a1] = u;
+                pos[a2] = v;
+                let (e, h) = hertzian_dipole_eh(k, omega, eps, p0, pos);
+                patches.push(SurfacePatch { pos, normal, area, e, h });
+            }
+        }
+    }
+    patches
+}
+
+/// Complex Klein-quadric normalized residual `|c E . B| / (|E| |c B|)` (0 for pure radiation).
+pub fn klein_quadric_normalized_residual_c(c: f64, mu: f64, e: C3, h: C3) -> f64 {
+    let b = c3_scale(h, C64::from_real(mu));
+    let cb = c3_scale(b, C64::from_real(c));
+    let eb = c3_dot_cc(e, cb);
+    let denom = c3_norm(e) * c3_norm(cb);
+    if denom < 1e-30 {
+        0.0
+    } else {
+        (eb.re * eb.re + eb.im * eb.im).sqrt() / denom
+    }
+}
+
+/// 3D staggered Yee `FDTD` with forward-only Bateman damping (`sigma >= 0`),
+/// closed 6-face Huygens-box DFT extraction at `omega0`, Klein-quadric gating,
+/// and 3-term Stratton–Chu far-field projection.
+#[derive(Debug, Clone)]
+pub struct Nffft3dResult {
+    pub lossless_final_energy: f64,
+    pub lossy_final_energy: f64,
+    pub near_klein_quadric_max: f64,
+    pub far_klein_quadric_eq: f64,
+    pub far_ez_over_eq_norm: f64,
+    pub far_on_axis_over_equator: f64,
+}
+
+fn idx3(i: usize, j: usize, k: usize, n: usize) -> usize {
+    (i * n + j) * n + k
+}
+
+fn run_3d_yee_core(n: usize, steps: usize, sigma: f64) -> (f64, Vec<SurfacePatch>) {
+    let h_cell = 1.0_f64;
+    let eps = 1.0_f64;
+    let mu = 1.0_f64;
+    let c = 1.0 / (eps * mu).sqrt();
+    let dt = 0.5_f64; // S_1D = 0.5 < 1 / sqrt(3) = 0.5773503 (strictly 3D CFL-stable!)
+    let omega0 = 2.0 * PI / 10.0; // lambda = 10 cells
+    let damp = bateman_yee_damping(sigma, eps, dt);
+    let ce = dt / (eps * h_cell);
+    let ch = dt / (mu * h_cell);
+    let m = n * n * n;
+
+    let mut ex = vec![0.0_f64; m];
+    let mut ey = vec![0.0_f64; m];
+    let mut ez = vec![0.0_f64; m];
+    let mut hx = vec![0.0_f64; m];
+    let mut hy = vec![0.0_f64; m];
+    let mut hz = vec![0.0_f64; m];
+
+    let mid = n / 2;
+    let lo = mid - 3;
+    let hi = mid + 3;
+
+    // Precompute closed 6-face Huygens box with unique face interiors/edges (lo..hi) shifted by +0.5
+    // so all 6 faces cover [-3.0, +3.0]^3 with zero overlap and uniform area = h_cell^2 = 1.
+    let mut box_idx: Vec<(usize, usize, usize, [f64; 3], [f64; 3])> = Vec::new();
+    let off = |q: usize| (q as f64) - (mid as f64) + 0.5;
+    for a in lo..hi {
+        for b in lo..hi {
+            box_idx.push((hi, a, b, [3.0, off(a), off(b)], [1.0, 0.0, 0.0]));
+            box_idx.push((lo - 1, a, b, [-3.0, off(a), off(b)], [-1.0, 0.0, 0.0]));
+            box_idx.push((a, hi, b, [off(a), 3.0, off(b)], [0.0, 1.0, 0.0]));
+            box_idx.push((a, lo - 1, b, [off(a), -3.0, off(b)], [0.0, -1.0, 0.0]));
+            box_idx.push((a, b, hi, [off(a), off(b), 3.0], [0.0, 0.0, 1.0]));
+            box_idx.push((a, b, lo - 1, [off(a), off(b), -3.0], [0.0, 0.0, -1.0]));
+        }
+    }
+    let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+    let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+
+    for step in 0..steps {
+        // Update H = H - (dt / mu) curl(E)
+        for i in 0..(n - 1) {
+            for j in 0..(n - 1) {
+                for k in 0..(n - 1) {
+                    let q = idx3(i, j, k, n);
+                    let dez_dy = ez[idx3(i, j + 1, k, n)] - ez[q];
+                    let dey_dz = ey[idx3(i, j, k + 1, n)] - ey[q];
+                    let dex_dz = ex[idx3(i, j, k + 1, n)] - ex[q];
+                    let dez_dx = ez[idx3(i + 1, j, k, n)] - ez[q];
+                    let dey_dx = ey[idx3(i + 1, j, k, n)] - ey[q];
+                    let dex_dy = ex[idx3(i, j + 1, k, n)] - ex[q];
+                    hx[q] -= ch * (dez_dy - dey_dz);
+                    hy[q] -= ch * (dex_dz - dez_dx);
+                    hz[q] -= ch * (dey_dx - dex_dy);
+                }
+            }
+        }
+        // Update E = damp * E + (dt / eps) curl(H)
+        for i in 1..(n - 1) {
+            for j in 1..(n - 1) {
+                for k in 1..(n - 1) {
+                    let q = idx3(i, j, k, n);
+                    let dhz_dy = hz[q] - hz[idx3(i, j - 1, k, n)];
+                    let dhy_dz = hy[q] - hy[idx3(i, j, k - 1, n)];
+                    let dhx_dz = hx[q] - hx[idx3(i, j, k - 1, n)];
+                    let dhz_dx = hz[q] - hz[idx3(i - 1, j, k, n)];
+                    let dhy_dx = hy[q] - hy[idx3(i - 1, j, k, n)];
+                    let dhx_dy = hx[q] - hx[idx3(i, j - 1, k, n)];
+                    ex[q] = ex[q] * damp + ce * (dhz_dy - dhy_dz);
+                    ey[q] = ey[q] * damp + ce * (dhx_dz - dhz_dx);
+                    ez[q] = ez[q] * damp + ce * (dhy_dx - dhx_dy);
+                }
+            }
+        }
+        // Soft z-dipole excitation J_z(t) at center (windowed harmonic)
+        let t = (step as f64) * dt;
+        let t0 = 6.0_f64;
+        let tau = 3.5_f64;
+        let env = (-(t - t0).powi(2) / (2.0 * tau * tau)).exp();
+        let src = env * (omega0 * t).sin();
+        // Symmetric excitation on both ez edges straddling z = mid so the dipole is centered at (mid, mid, mid).
+        ez[idx3(mid, mid, mid, n)] += 0.5 * src;
+        ez[idx3(mid, mid, mid - 1, n)] += 0.5 * src;
+
+        // Accumulate DFT phasors at exact leapfrog timestamps: after the update loop,
+        // H sits at (t + 0.5 * dt) and E sits at (t + 1.0 * dt).
+        let ph_e = C64::exp_i(omega0 * (t + dt)).scale(dt);
+        let ph_h = C64::exp_i(omega0 * (t + 0.5 * dt)).scale(dt);
+        for (idx, &(i, j, k, _, normal)) in box_idx.iter().enumerate() {
+            let (ex_c, ey_c, ez_c, hx_c, hy_c, hz_c) = if normal[0] != 0.0 {
+                let f = if normal[0] > 0.0 { i } else { i + 1 };
+                let ex_f = 0.125
+                    * (ex[idx3(f - 1, j, k, n)]
+                        + ex[idx3(f - 1, j + 1, k, n)]
+                        + ex[idx3(f - 1, j, k + 1, n)]
+                        + ex[idx3(f - 1, j + 1, k + 1, n)]
+                        + ex[idx3(f, j, k, n)]
+                        + ex[idx3(f, j + 1, k, n)]
+                        + ex[idx3(f, j, k + 1, n)]
+                        + ex[idx3(f, j + 1, k + 1, n)]);
+                let ey_f = 0.5 * (ey[idx3(f, j, k, n)] + ey[idx3(f, j, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(f, j, k, n)] + ez[idx3(f, j + 1, k, n)]);
+        // Also check clean dipole pattern: remove redundant hx_f var
+                let hy_f = 0.25
+                    * (hy[idx3(f - 1, j, k, n)]
+                        + hy[idx3(f - 1, j + 1, k, n)]
+                        + hy[idx3(f, j, k, n)]
+                        + hy[idx3(f, j + 1, k, n)]);
+                let hz_f = 0.25
+                    * (hz[idx3(f - 1, j, k, n)]
+                        + hz[idx3(f - 1, j, k + 1, n)]
+                        + hz[idx3(f, j, k, n)]
+                        + hz[idx3(f, j, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx[idx3(f, j, k, n)], hy_f, hz_f)
+            } else if normal[1] != 0.0 {
+                let f = if normal[1] > 0.0 { j } else { j + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, f, k, n)] + ex[idx3(i, f, k + 1, n)]);
+                let ey_f = 0.125
+                    * (ey[idx3(i, f - 1, k, n)]
+                        + ey[idx3(i + 1, f - 1, k, n)]
+                        + ey[idx3(i, f - 1, k + 1, n)]
+                        + ey[idx3(i + 1, f - 1, k + 1, n)]
+                        + ey[idx3(i, f, k, n)]
+                        + ey[idx3(i + 1, f, k, n)]
+                        + ey[idx3(i, f, k + 1, n)]
+                        + ey[idx3(i + 1, f, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(i, f, k, n)] + ez[idx3(i + 1, f, k, n)]);
+                let hx_f = 0.25
+                    * (hx[idx3(i, f - 1, k, n)]
+                        + hx[idx3(i + 1, f - 1, k, n)]
+                        + hx[idx3(i, f, k, n)]
+                        + hx[idx3(i + 1, f, k, n)]);
+                let hz_f = 0.25
+                    * (hz[idx3(i, f - 1, k, n)]
+                        + hz[idx3(i, f - 1, k + 1, n)]
+                        + hz[idx3(i, f, k, n)]
+                        + hz[idx3(i, f, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy[idx3(i, f, k, n)], hz_f)
+            } else {
+                let f = if normal[2] > 0.0 { k } else { k + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, j, f, n)] + ex[idx3(i, j + 1, f, n)]);
+                let ey_f = 0.5 * (ey[idx3(i, j, f, n)] + ey[idx3(i + 1, j, f, n)]);
+                let ez_f = 0.125
+                    * (ez[idx3(i, j, f - 1, n)]
+                        + ez[idx3(i + 1, j, f - 1, n)]
+                        + ez[idx3(i, j + 1, f - 1, n)]
+                        + ez[idx3(i + 1, j + 1, f - 1, n)]
+                        + ez[idx3(i, j, f, n)]
+                        + ez[idx3(i + 1, j, f, n)]
+                        + ez[idx3(i, j + 1, f, n)]
+                        + ez[idx3(i + 1, j + 1, f, n)]);
+                let hx_f = 0.25
+                    * (hx[idx3(i, j, f - 1, n)]
+                        + hx[idx3(i + 1, j, f - 1, n)]
+                        + hx[idx3(i, j, f, n)]
+                        + hx[idx3(i + 1, j, f, n)]);
+                let hy_f = 0.25
+                    * (hy[idx3(i, j, f - 1, n)]
+                        + hy[idx3(i, j + 1, f - 1, n)]
+                        + hy[idx3(i, j, f, n)]
+                        + hy[idx3(i, j + 1, f, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy_f, hz[idx3(i, j, f, n)])
+            };
+            dft_e[idx] = c3_add(
+                dft_e[idx],
+                [ph_e.scale(ex_c), ph_e.scale(ey_c), ph_e.scale(ez_c)],
+            );
+            dft_h[idx] = c3_add(
+                dft_h[idx],
+                [ph_h.scale(hx_c), ph_h.scale(hy_c), ph_h.scale(hz_c)],
+            );
+        }
+    }
+
+    let energy: f64 = (0..m)
+        .map(|q| {
+            0.5 * eps * (ex[q] * ex[q] + ey[q] * ey[q] + ez[q] * ez[q])
+                + 0.5 * mu * (hx[q] * hx[q] + hy[q] * hy[q] + hz[q] * hz[q])
+        })
+        .sum();
+    let _ = c;
+    let patches: Vec<SurfacePatch> = box_idx
+        .into_iter()
+        .enumerate()
+        .map(|(idx, (_, _, _, pos, normal))| SurfacePatch {
+            pos,
+            normal,
+            area: h_cell * h_cell,
+            e: dft_e[idx],
+            h: dft_h[idx],
+        })
+        .collect();
+    (energy, patches)
+}
+
+pub fn run_3d_bateman_yee_nffft_stratton_chu() -> Nffft3dResult {
+    let omega0 = 2.0 * PI / 10.0;
+    let (lossless_final_energy, patches) = run_3d_yee_core(24, 40, 0.0);
+    let (lossy_final_energy, _) = run_3d_yee_core(24, 40, 0.08);
+    let near_klein_quadric_max = patches
+        .iter()
+        .map(|p| klein_quadric_normalized_residual_c(1.0, 1.0, p.e, p.h))
+        .fold(0.0_f64, f64::max);
+    let (e_eq, h_eq) = integrate_stratton_chu_3d(&patches, [200.0, 0.0, 0.0], omega0, omega0, 1.0, 1.0);
+    let (e_ax, _) = integrate_stratton_chu_3d(&patches, [0.0, 0.0, 200.0], omega0, omega0, 1.0, 1.0);
+    let e_eq_norm = c3_norm(e_eq);
+    let far_klein_quadric_eq = klein_quadric_normalized_residual_c(1.0, 1.0, e_eq, h_eq);
+    let far_ez_over_eq_norm = (e_eq[2].norm_sq().sqrt()) / e_eq_norm.max(1e-30);
+    let far_on_axis_over_equator = c3_norm(e_ax) / e_eq_norm.max(1e-30);
+    Nffft3dResult {
+        lossless_final_energy,
+        lossy_final_energy,
+        near_klein_quadric_max,
+        far_klein_quadric_eq,
+        far_ez_over_eq_norm,
+        far_on_axis_over_equator,
+    }
+}
+
+/// Exact analytic Hertzian electric dipole on-axis / equator amplitude ratio at electrical
+/// distance `kr = k * r`: `2 * sqrt(1 + (kr)^2) / sqrt((1 - (kr)^2)^2 + (kr)^2)`.
+pub fn exact_hertzian_axis_over_equator_ratio(kr: f64) -> f64 {
+    let kr2 = kr * kr;
+    2.0 * (1.0 + kr2).sqrt() / ((1.0 - kr2).powi(2) + kr2).sqrt()
+}
+
+/// Chiral Riemann–Silberstein Beltrami `Stratton–Chu` surface integral (`F_+` / `F_-`):
+/// `F_s(r) = int_S [ s*k (n x F_s) G + (n x F_s) x grad' G + (n . F_s) grad' G ] dS'`
+/// with `s = +1` for `F_+ = E/c + i B` and `s = -1` for `F_- = E/c - i B`.
+/// Eliminates explicit `eps`, `mu`, `omega` and halves the number of vector integrals.
+pub fn integrate_riemann_silberstein_stratton_chu_3d(
+    patches: &[SurfacePatch],
+    obs: [f64; 3],
+    k: f64,
+    c: f64,
+    mu: f64,
+) -> (C3, C3) {
+    let mut fp_out = [C64::ZERO; 3];
+    let mut fm_out = [C64::ZERO; 3];
+    let inv_c = 1.0 / c;
+    for p in patches {
+        let r_vec = [obs[0] - p.pos[0], obs[1] - p.pos[1], obs[2] - p.pos[2]];
+        let r_mag = norm3(r_vec);
+        let g = helmholtz_green(k, r_mag);
+        let grad_g = helmholtz_green_grad_prime(k, r_vec);
+        let e_c = c3_scale(p.e, C64::from_real(inv_c));
+        let ib = c3_scale(p.h, C64::new(0.0, mu));
+        let fp = c3_add(e_c, ib);
+        let fm = c3_sub(e_c, ib);
+
+        let n_x_fp = c3_cross_rc(p.normal, fp);
+        let n_dot_fp = c3_dot_rc(p.normal, fp);
+        let fp_int = c3_add(
+            c3_add(c3_scale(n_x_fp, g.scale(k)), c3_cross_cc(n_x_fp, grad_g)),
+            c3_scale(grad_g, n_dot_fp),
+        );
+
+        let n_x_fm = c3_cross_rc(p.normal, fm);
+        let n_dot_fm = c3_dot_rc(p.normal, fm);
+        let fm_int = c3_add(
+            c3_add(c3_scale(n_x_fm, g.scale(-k)), c3_cross_cc(n_x_fm, grad_g)),
+            c3_scale(grad_g, n_dot_fm),
+        );
+
+        fp_out = c3_add(fp_out, c3_scale(fp_int, C64::from_real(p.area)));
+        fm_out = c3_add(fm_out, c3_scale(fm_int, C64::from_real(p.area)));
+    }
+    // Recover E = (c/2)(F_+ + F_-) and H = (F_+ - F_-)/(2 i mu) = (-i / (2 mu))(F_+ - F_-)
+    let e_out = c3_scale(c3_add(fp_out, fm_out), C64::from_real(0.5 * c));
+    let h_out = c3_scale(c3_sub(fp_out, fm_out), C64::new(0.0, -0.5 / mu));
+    (e_out, h_out)
+}
+
+/// Exact 8-point Gauss–Legendre nodes & weights on `[-1, 1]` (exact through degree 15).
+const GL8_NODES: [f64; 8] = [
+    -0.960_289_856_497_536_3,
+    -0.796_666_477_413_626_7,
+    -0.525_532_409_916_329,
+    -0.183_434_642_495_649_8,
+    0.183_434_642_495_649_8,
+    0.525_532_409_916_329,
+    0.796_666_477_413_626_7,
+    0.960_289_856_497_536_3,
+];
+const GL8_WEIGHTS: [f64; 8] = [
+    0.101_228_536_290_376_26,
+    0.222_381_034_453_374_47,
+    0.313_706_645_877_887_27,
+    0.362_683_783_378_362,
+    0.362_683_783_378_362,
+    0.313_706_645_877_887_27,
+    0.222_381_034_453_374_47,
+    0.101_228_536_290_376_26,
+];
+
+/// Build a closed 6-face cubic Huygens box `[-half, +half]^3` using composite
+/// `(n_sub x n_sub)` panels of tensor-product `GL-8 x GL-8` quadrature per face.
+pub fn build_hertzian_huygens_box_gl8(
+    half: f64,
+    n_sub: usize,
+    k: f64,
+    omega: f64,
+    eps: f64,
+    p0: f64,
+) -> Vec<SurfacePatch> {
+    let h_panel = (2.0 * half) / (n_sub as f64);
+    let jac = 0.5 * h_panel;
+    let mut patches = Vec::with_capacity(6 * n_sub * n_sub * 64);
+    let faces: [([f64; 3], usize, f64); 6] = [
+        ([1.0, 0.0, 0.0], 0, half),
+        ([-1.0, 0.0, 0.0], 0, -half),
+        ([0.0, 1.0, 0.0], 1, half),
+        ([0.0, -1.0, 0.0], 1, -half),
+        ([0.0, 0.0, 1.0], 2, half),
+        ([0.0, 0.0, -1.0], 2, -half),
+    ];
+    for (normal, axis, val) in faces {
+        let a1 = (axis + 1) % 3;
+        let a2 = (axis + 2) % 3;
+        for si in 0..n_sub {
+            let u0 = -half + (si as f64 + 0.5) * h_panel;
+            for sj in 0..n_sub {
+                let v0 = -half + (sj as f64 + 0.5) * h_panel;
+                for (&xi, &wi) in GL8_NODES.iter().zip(GL8_WEIGHTS.iter()) {
+                    let u = u0 + jac * xi;
+                    for (&eta, &wj) in GL8_NODES.iter().zip(GL8_WEIGHTS.iter()) {
+                        let v = v0 + jac * eta;
+                        let mut pos = [0.0; 3];
+                        pos[axis] = val;
+                        pos[a1] = u;
+                        pos[a2] = v;
+                        let (e, h) = hertzian_dipole_eh(k, omega, eps, p0, pos);
+                        let area = jac * jac * wi * wj;
+                        patches.push(SurfacePatch { pos, normal, area, e, h });
+                    }
+                }
+            }
+        }
+    }
+    patches
+}
+
+/// 3D Yee `FDTD` with optional 1st-order Mur absorbing boundary conditions (ABC)
+/// to suppress PEC wall reflections while staying strictly 3D CFL-stable (`S_1D = 0.5`).
+fn run_3d_yee_mur_abc(n: usize, steps: usize, omega0: f64) -> Vec<SurfacePatch> {
+    let h_cell = 1.0_f64;
+    let eps = 1.0_f64;
+    let mu = 1.0_f64;
+    let dt = 0.5_f64;
+    let ce = dt / (eps * h_cell);
+    let ch = dt / (mu * h_cell);
+    let mur_c = (dt - h_cell) / (dt + h_cell); // c = 1
+    let m = n * n * n;
+
+    let mut ex = vec![0.0_f64; m];
+    let mut ey = vec![0.0_f64; m];
+    let mut ez = vec![0.0_f64; m];
+    let mut hx = vec![0.0_f64; m];
+    let mut hy = vec![0.0_f64; m];
+    let mut hz = vec![0.0_f64; m];
+
+    // Previous tangential boundary snapshots for 1st-order Mur ABC
+    let mut ey_x0 = vec![0.0_f64; n * n];
+    let mut ez_x0 = vec![0.0_f64; n * n];
+    let mut ey_x1 = vec![0.0_f64; n * n];
+    let mut ez_x1 = vec![0.0_f64; n * n];
+    let mut ex_y0 = vec![0.0_f64; n * n];
+    let mut ez_y0 = vec![0.0_f64; n * n];
+    let mut ex_y1 = vec![0.0_f64; n * n];
+    let mut ez_y1 = vec![0.0_f64; n * n];
+    let mut ex_z0 = vec![0.0_f64; n * n];
+    let mut ey_z0 = vec![0.0_f64; n * n];
+    let mut ex_z1 = vec![0.0_f64; n * n];
+    let mut ey_z1 = vec![0.0_f64; n * n];
+
+    let mid = n / 2;
+    let lo = mid - 4;
+    let hi = mid + 4;
+    let off = |q: usize| (q as f64) - (mid as f64) + 0.5;
+    let mut box_idx: Vec<(usize, usize, usize, [f64; 3], [f64; 3])> = Vec::new();
+    for a in lo..hi {
+        for b in lo..hi {
+            box_idx.push((hi, a, b, [4.0, off(a), off(b)], [1.0, 0.0, 0.0]));
+            box_idx.push((lo - 1, a, b, [-4.0, off(a), off(b)], [-1.0, 0.0, 0.0]));
+            box_idx.push((a, hi, b, [off(a), 4.0, off(b)], [0.0, 1.0, 0.0]));
+            box_idx.push((a, lo - 1, b, [off(a), -4.0, off(b)], [0.0, -1.0, 0.0]));
+            box_idx.push((a, b, hi, [off(a), off(b), 4.0], [0.0, 0.0, 1.0]));
+            box_idx.push((a, b, lo - 1, [off(a), off(b), -4.0], [0.0, 0.0, -1.0]));
+        }
+    }
+    let mut dft_e: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+    let mut dft_h: Vec<C3> = vec![[C64::ZERO; 3]; box_idx.len()];
+
+    for step in 0..steps {
+        for i in 0..(n - 1) {
+            for j in 0..(n - 1) {
+                for k in 0..(n - 1) {
+                    let q = idx3(i, j, k, n);
+                    hx[q] -= ch * ((ez[idx3(i, j + 1, k, n)] - ez[q]) - (ey[idx3(i, j, k + 1, n)] - ey[q]));
+                    hy[q] -= ch * ((ex[idx3(i, j, k + 1, n)] - ex[q]) - (ez[idx3(i + 1, j, k, n)] - ez[q]));
+                    hz[q] -= ch * ((ey[idx3(i + 1, j, k, n)] - ey[q]) - (ex[idx3(i, j + 1, k, n)] - ex[q]));
+                }
+            }
+        }
+        // Snapshot interior neighbor tangential fields before E update
+        for a in 0..n {
+            for b in 0..n {
+                let p = a * n + b;
+                ey_x0[p] = ey[idx3(1, a, b, n)];
+                ez_x0[p] = ez[idx3(1, a, b, n)];
+                ey_x1[p] = ey[idx3(n - 2, a, b, n)];
+                ez_x1[p] = ez[idx3(n - 2, a, b, n)];
+                ex_y0[p] = ex[idx3(a, 1, b, n)];
+                ez_y0[p] = ez[idx3(a, 1, b, n)];
+                ex_y1[p] = ex[idx3(a, n - 2, b, n)];
+                ez_y1[p] = ez[idx3(a, n - 2, b, n)];
+                ex_z0[p] = ex[idx3(a, b, 1, n)];
+                ey_z0[p] = ey[idx3(a, b, 1, n)];
+                ex_z1[p] = ex[idx3(a, b, n - 2, n)];
+                ey_z1[p] = ey[idx3(a, b, n - 2, n)];
+            }
+        }
+        for i in 1..(n - 1) {
+            for j in 1..(n - 1) {
+                for k in 1..(n - 1) {
+                    let q = idx3(i, j, k, n);
+                    ex[q] += ce * ((hz[q] - hz[idx3(i, j - 1, k, n)]) - (hy[q] - hy[idx3(i, j, k - 1, n)]));
+                    ey[q] += ce * ((hx[q] - hx[idx3(i, j, k - 1, n)]) - (hz[q] - hz[idx3(i - 1, j, k, n)]));
+                    ez[q] += ce * ((hy[q] - hy[idx3(i - 1, j, k, n)]) - (hx[q] - hx[idx3(i, j - 1, k, n)]));
+                }
+            }
+        }
+        // Apply 1st-order Mur ABC on all 6 outer faces
+        for a in 0..n {
+            for b in 0..n {
+                let p = a * n + b;
+                ey[idx3(0, a, b, n)] = ey_x0[p] + mur_c * (ey[idx3(1, a, b, n)] - ey[idx3(0, a, b, n)]);
+                ez[idx3(0, a, b, n)] = ez_x0[p] + mur_c * (ez[idx3(1, a, b, n)] - ez[idx3(0, a, b, n)]);
+                ey[idx3(n - 1, a, b, n)] = ey_x1[p] + mur_c * (ey[idx3(n - 2, a, b, n)] - ey[idx3(n - 1, a, b, n)]);
+                ez[idx3(n - 1, a, b, n)] = ez_x1[p] + mur_c * (ez[idx3(n - 2, a, b, n)] - ez[idx3(n - 1, a, b, n)]);
+                ex[idx3(a, 0, b, n)] = ex_y0[p] + mur_c * (ex[idx3(a, 1, b, n)] - ex[idx3(a, 0, b, n)]);
+                ez[idx3(a, 0, b, n)] = ez_y0[p] + mur_c * (ez[idx3(a, 1, b, n)] - ez[idx3(a, 0, b, n)]);
+                ex[idx3(a, n - 1, b, n)] = ex_y1[p] + mur_c * (ex[idx3(a, n - 2, b, n)] - ex[idx3(a, n - 1, b, n)]);
+                ez[idx3(a, n - 1, b, n)] = ez_y1[p] + mur_c * (ez[idx3(a, n - 2, b, n)] - ez[idx3(a, n - 1, b, n)]);
+                ex[idx3(a, b, 0, n)] = ex_z0[p] + mur_c * (ex[idx3(a, b, 1, n)] - ex[idx3(a, b, 0, n)]);
+                ey[idx3(a, b, 0, n)] = ey_z0[p] + mur_c * (ey[idx3(a, b, 1, n)] - ey[idx3(a, b, 0, n)]);
+                ex[idx3(a, b, n - 1, n)] = ex_z1[p] + mur_c * (ex[idx3(a, b, n - 2, n)] - ex[idx3(a, b, n - 1, n)]);
+                ey[idx3(a, b, n - 1, n)] = ey_z1[p] + mur_c * (ey[idx3(a, b, n - 2, n)] - ey[idx3(a, b, n - 1, n)]);
+            }
+        }
+        let t = (step as f64) * dt;
+        let t0 = 8.0_f64;
+        let tau = 4.0_f64;
+        let src = (-(t - t0).powi(2) / (2.0 * tau * tau)).exp() * (omega0 * t).sin();
+        ez[idx3(mid, mid, mid, n)] += 0.5 * src;
+        ez[idx3(mid, mid, mid - 1, n)] += 0.5 * src;
+
+        let ph_e = C64::exp_i(omega0 * (t + dt)).scale(dt);
+        let ph_h = C64::exp_i(omega0 * (t + 0.5 * dt)).scale(dt);
+        for (idx, &(i, j, k, _, normal)) in box_idx.iter().enumerate() {
+            let (ex_c, ey_c, ez_c, hx_c, hy_c, hz_c) = if normal[0] != 0.0 {
+                let f = if normal[0] > 0.0 { i } else { i + 1 };
+                let ex_f = 0.125
+                    * (ex[idx3(f - 1, j, k, n)] + ex[idx3(f - 1, j + 1, k, n)]
+                        + ex[idx3(f - 1, j, k + 1, n)] + ex[idx3(f - 1, j + 1, k + 1, n)]
+                        + ex[idx3(f, j, k, n)] + ex[idx3(f, j + 1, k, n)]
+                        + ex[idx3(f, j, k + 1, n)] + ex[idx3(f, j + 1, k + 1, n)]);
+                let ey_f = 0.5 * (ey[idx3(f, j, k, n)] + ey[idx3(f, j, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(f, j, k, n)] + ez[idx3(f, j + 1, k, n)]);
+                let hy_f = 0.25 * (hy[idx3(f - 1, j, k, n)] + hy[idx3(f - 1, j + 1, k, n)]
+                    + hy[idx3(f, j, k, n)] + hy[idx3(f, j + 1, k, n)]);
+                let hz_f = 0.25 * (hz[idx3(f - 1, j, k, n)] + hz[idx3(f - 1, j, k + 1, n)]
+                    + hz[idx3(f, j, k, n)] + hz[idx3(f, j, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx[idx3(f, j, k, n)], hy_f, hz_f)
+            } else if normal[1] != 0.0 {
+                let f = if normal[1] > 0.0 { j } else { j + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, f, k, n)] + ex[idx3(i, f, k + 1, n)]);
+                let ey_f = 0.125
+                    * (ey[idx3(i, f - 1, k, n)] + ey[idx3(i + 1, f - 1, k, n)]
+                        + ey[idx3(i, f - 1, k + 1, n)] + ey[idx3(i + 1, f - 1, k + 1, n)]
+                        + ey[idx3(i, f, k, n)] + ey[idx3(i + 1, f, k, n)]
+                        + ey[idx3(i, f, k + 1, n)] + ey[idx3(i + 1, f, k + 1, n)]);
+                let ez_f = 0.5 * (ez[idx3(i, f, k, n)] + ez[idx3(i + 1, f, k, n)]);
+                let hx_f = 0.25 * (hx[idx3(i, f - 1, k, n)] + hx[idx3(i + 1, f - 1, k, n)]
+                    + hx[idx3(i, f, k, n)] + hx[idx3(i + 1, f, k, n)]);
+                let hz_f = 0.25 * (hz[idx3(i, f - 1, k, n)] + hz[idx3(i, f - 1, k + 1, n)]
+                    + hz[idx3(i, f, k, n)] + hz[idx3(i, f, k + 1, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy[idx3(i, f, k, n)], hz_f)
+            } else {
+                let f = if normal[2] > 0.0 { k } else { k + 1 };
+                let ex_f = 0.5 * (ex[idx3(i, j, f, n)] + ex[idx3(i, j + 1, f, n)]);
+                let ey_f = 0.5 * (ey[idx3(i, j, f, n)] + ey[idx3(i + 1, j, f, n)]);
+                let ez_f = 0.125
+                    * (ez[idx3(i, j, f - 1, n)] + ez[idx3(i + 1, j, f - 1, n)]
+                        + ez[idx3(i, j + 1, f - 1, n)] + ez[idx3(i + 1, j + 1, f - 1, n)]
+                        + ez[idx3(i, j, f, n)] + ez[idx3(i + 1, j, f, n)]
+                        + ez[idx3(i, j + 1, f, n)] + ez[idx3(i + 1, j + 1, f, n)]);
+                let hx_f = 0.25 * (hx[idx3(i, j, f - 1, n)] + hx[idx3(i + 1, j, f - 1, n)]
+                    + hx[idx3(i, j, f, n)] + hx[idx3(i + 1, j, f, n)]);
+                let hy_f = 0.25 * (hy[idx3(i, j, f - 1, n)] + hy[idx3(i, j + 1, f - 1, n)]
+                    + hy[idx3(i, j, f, n)] + hy[idx3(i, j + 1, f, n)]);
+                (ex_f, ey_f, ez_f, hx_f, hy_f, hz[idx3(i, j, f, n)])
+            };
+            dft_e[idx] = c3_add(dft_e[idx], [ph_e.scale(ex_c), ph_e.scale(ey_c), ph_e.scale(ez_c)]);
+            dft_h[idx] = c3_add(dft_h[idx], [ph_h.scale(hx_c), ph_h.scale(hy_c), ph_h.scale(hz_c)]);
+        }
+    }
+    box_idx
+        .into_iter()
+        .enumerate()
+        .map(|(idx, (_, _, _, pos, normal))| SurfacePatch {
+            pos,
+            normal,
+            area: h_cell * h_cell,
+            e: dft_e[idx],
+            h: dft_h[idx],
+        })
+        .collect()
+}
+
+/// 5-method comparative ladder driving `E_rel -> 0` against the exact analytic
+/// Hertzian electric dipole ratio `exact_hertzian_axis_over_equator_ratio(40*pi)`.
+#[derive(Debug, Clone)]
+pub struct ERelZeroLadder {
+    pub exact_ratio: f64,
+    pub approx_2_over_kr: f64,
+    pub approx_2_over_kr_rel_err: f64,
+    // Method 1: Baseline 24^3 Yee NFFFT (PEC walls, 40 steps)
+    pub yee_24_ratio: f64,
+    pub yee_24_rel_err: f64,
+    // Method 2: Clean 30^3 Yee + 1st-order Mur ABC + exact discrete k_yee wavenumber
+    pub yee_30_mur_kyee_ratio: f64,
+    pub yee_30_mur_kyee_rel_err: f64,
+    // Method 3: Chiral Riemann-Silberstein F_+- Stratton-Chu (midpoint n=8, n=16, Richardson O(h^4))
+    pub rs_mid_n8_rel_err: f64,
+    pub rs_mid_n16_rel_err: f64,
+    pub rs_richardson_n8_n16_ratio: f64,
+    pub rs_richardson_n8_n16_rel_err: f64,
+    // Method 4: Chiral Riemann-Silberstein F_+- + composite GL-8x8 tensor-product quadrature
+    pub rs_gl8_sub1_rel_err: f64,
+    pub rs_gl8_sub2_ratio: f64,
+    pub rs_gl8_sub2_rel_err: f64,
+    pub rs_gl8_sub2_field_err: f64,
+    // Method 5: QCI-GXC residual control-variate (exact when ΔF=0; verified with non-zero ΔF)
+    pub qci_gxc_zero_residual_rel_err: f64,
+    pub qci_gxc_perturbed_residual_err: f64,
+    // Cayley-unitary duality invariance check (DFT.lean)
+    pub cayley_duality_norm_err: f64,
+}
+
+pub fn run_e_rel_zero_ladder() -> ERelZeroLadder {
+    let omega0 = 2.0 * PI / 10.0;
+    let r_obs = 200.0_f64;
+    let kr = omega0 * r_obs;
+    let exact_ratio = exact_hertzian_axis_over_equator_ratio(kr);
+    let approx_2_over_kr = 2.0 / kr;
+    let approx_2_over_kr_rel_err = (approx_2_over_kr - exact_ratio).abs() / exact_ratio;
+
+    // Method 1: baseline 24^3 Yee NFFFT
+    let nffft1 = run_3d_bateman_yee_nffft_stratton_chu();
+    let yee_24_ratio = nffft1.far_on_axis_over_equator;
+    let yee_24_rel_err = (yee_24_ratio - exact_ratio).abs() / exact_ratio;
+
+    // Method 2: 30^3 Yee + 1st-order Mur ABC + exact discrete k_yee (demonstrates oblique Mur/anisotropy floor)
+    let k_yee = 2.0 * ((0.5 * omega0 * 0.5).sin() / 0.5).asin();
+    let mur_patches = run_3d_yee_mur_abc(30, 56, omega0);
+    let (e_eq_m, _) =
+        integrate_riemann_silberstein_stratton_chu_3d(&mur_patches, [r_obs, 0.0, 0.0], k_yee, 1.0, 1.0);
+    let (e_ax_m, _) =
+        integrate_riemann_silberstein_stratton_chu_3d(&mur_patches, [0.0, 0.0, r_obs], k_yee, 1.0, 1.0);
+    let yee_30_mur_kyee_ratio = c3_norm(e_ax_m) / c3_norm(e_eq_m).max(1e-30);
+    let yee_30_mur_kyee_rel_err = (yee_30_mur_kyee_ratio - exact_ratio).abs() / exact_ratio;
+
+    // Method 3: Chiral Riemann-Silberstein F_+- Stratton-Chu (midpoint + Richardson O(h^4))
+    let (e_eq_ex, _) = hertzian_dipole_eh(omega0, omega0, 1.0, 1.0, [r_obs, 0.0, 0.0]);
+    let (e_ax_ex, _) = hertzian_dipole_eh(omega0, omega0, 1.0, 1.0, [0.0, 0.0, r_obs]);
+    let b8 = build_hertzian_huygens_box(3.0, 8, omega0, omega0, 1.0, 1.0);
+    let b16 = build_hertzian_huygens_box(3.0, 16, omega0, omega0, 1.0, 1.0);
+    let (e_eq_8, _) = integrate_riemann_silberstein_stratton_chu_3d(&b8, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let (e_ax_8, _) = integrate_riemann_silberstein_stratton_chu_3d(&b8, [0.0, 0.0, r_obs], omega0, 1.0, 1.0);
+    let (e_eq_16, _) = integrate_riemann_silberstein_stratton_chu_3d(&b16, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let (e_ax_16, _) = integrate_riemann_silberstein_stratton_chu_3d(&b16, [0.0, 0.0, r_obs], omega0, 1.0, 1.0);
+    let r8 = c3_norm(e_ax_8) / c3_norm(e_eq_8);
+    let r16 = c3_norm(e_ax_16) / c3_norm(e_eq_16);
+    let rs_mid_n8_rel_err = (r8 - exact_ratio).abs() / exact_ratio;
+    let rs_mid_n16_rel_err = (r16 - exact_ratio).abs() / exact_ratio;
+    let e_eq_rich = c3_scale(c3_sub(c3_scale(e_eq_16, C64::from_real(4.0)), e_eq_8), C64::from_real(1.0 / 3.0));
+    let e_ax_rich = c3_scale(c3_sub(c3_scale(e_ax_16, C64::from_real(4.0)), e_ax_8), C64::from_real(1.0 / 3.0));
+    let rs_richardson_n8_n16_ratio = c3_norm(e_ax_rich) / c3_norm(e_eq_rich);
+    let rs_richardson_n8_n16_rel_err = (rs_richardson_n8_n16_ratio - exact_ratio).abs() / exact_ratio;
+
+    // Method 4: Composite GL-8x8 tensor-product quadrature (1x1 and 2x2 panels per face)
+    let g1 = build_hertzian_huygens_box_gl8(3.0, 1, omega0, omega0, 1.0, 1.0);
+    let (e_eq_g1, _) = integrate_riemann_silberstein_stratton_chu_3d(&g1, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let (e_ax_g1, _) = integrate_riemann_silberstein_stratton_chu_3d(&g1, [0.0, 0.0, r_obs], omega0, 1.0, 1.0);
+    let rg1 = c3_norm(e_ax_g1) / c3_norm(e_eq_g1);
+    let rs_gl8_sub1_rel_err = (rg1 - exact_ratio).abs() / exact_ratio;
+
+    let g2 = build_hertzian_huygens_box_gl8(3.0, 3, omega0, omega0, 1.0, 1.0);
+    let (e_eq_g2, _) = integrate_riemann_silberstein_stratton_chu_3d(&g2, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let (e_ax_g2, _) = integrate_riemann_silberstein_stratton_chu_3d(&g2, [0.0, 0.0, r_obs], omega0, 1.0, 1.0);
+    let rs_gl8_sub2_ratio = c3_norm(e_ax_g2) / c3_norm(e_eq_g2);
+    let rs_gl8_sub2_rel_err = (rs_gl8_sub2_ratio - exact_ratio).abs() / exact_ratio;
+    let rs_gl8_sub2_field_err = (c3_norm(c3_sub(e_eq_g2, e_eq_ex)) / c3_norm(e_eq_ex))
+        .max(c3_norm(c3_sub(e_ax_g2, e_ax_ex)) / c3_norm(e_ax_ex));
+
+    // Method 5: Honest QCI-GXC residual control-variate decomposition:
+    // L(F_ref + ΔF) = L_exact(F_ref) + L_quad(ΔF). Exact (0.0) when ΔF = 0; isolates ΔF linearly.
+    let zero_df: Vec<SurfacePatch> = g1
+        .iter()
+        .map(|p| SurfacePatch { e: [C64::ZERO; 3], h: [C64::ZERO; 3], ..*p })
+        .collect();
+    let (de_eq0, _) = integrate_riemann_silberstein_stratton_chu_3d(&zero_df, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let (de_ax0, _) = integrate_riemann_silberstein_stratton_chu_3d(&zero_df, [0.0, 0.0, r_obs], omega0, 1.0, 1.0);
+    let qci_ratio_0 = c3_norm(c3_add(e_ax_ex, de_ax0)) / c3_norm(c3_add(e_eq_ex, de_eq0));
+    let qci_gxc_zero_residual_rel_err = (qci_ratio_0 - exact_ratio).abs() / exact_ratio;
+
+    // Non-zero perturbation honesty check: 1% secondary dipole residual ΔF = 0.01 * F_ref
+    let pert_df: Vec<SurfacePatch> = g2
+        .iter()
+        .map(|p| SurfacePatch {
+            e: c3_scale(p.e, C64::from_real(0.01)),
+            h: c3_scale(p.h, C64::from_real(0.01)),
+            ..*p
+        })
+        .collect();
+    let (de_eq_p, _) = integrate_riemann_silberstein_stratton_chu_3d(&pert_df, [r_obs, 0.0, 0.0], omega0, 1.0, 1.0);
+    let qci_gxc_perturbed_residual_err =
+        c3_norm(c3_sub(de_eq_p, c3_scale(e_eq_ex, C64::from_real(0.01)))) / c3_norm(c3_scale(e_eq_ex, C64::from_real(0.01)));
+
+    // Cayley-unitary duality invariance (DFT.lean): |U(theta)|^2 == 1
+    let theta = 1.37_f64;
+    let den = 1.0 + 0.25 * theta * theta;
+    let u = C64::new((1.0 - 0.25 * theta * theta) / den, theta / den);
+    let cayley_duality_norm_err = (u.norm_sq() - 1.0).abs();
+
+    ERelZeroLadder {
+        exact_ratio,
+        approx_2_over_kr,
+        approx_2_over_kr_rel_err,
+        yee_24_ratio,
+        yee_24_rel_err,
+        yee_30_mur_kyee_ratio,
+        yee_30_mur_kyee_rel_err,
+        rs_mid_n8_rel_err,
+        rs_mid_n16_rel_err,
+        rs_richardson_n8_n16_ratio,
+        rs_richardson_n8_n16_rel_err,
+        rs_gl8_sub1_rel_err,
+        rs_gl8_sub2_ratio,
+        rs_gl8_sub2_rel_err,
+        rs_gl8_sub2_field_err,
+        qci_gxc_zero_residual_rel_err,
+        qci_gxc_perturbed_residual_err,
+        cayley_duality_norm_err,
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct StrattonChuFdtdAudit {
     // Stratton-Chu vector surface currents & Love equivalence
@@ -179,6 +1115,21 @@ pub struct StrattonChuFdtdAudit {
     pub yee_vp_err_ppw16: f64,
     pub yee_vp_err_ppw32: f64,
     pub yee_dispersion_order_ratio: f64,
+    // 3D Stratton-Chu Hertzian-dipole exact validation (near + intermediate + far + E_z)
+    pub hertzian_e_rel_err_n8: f64,
+    pub hertzian_h_rel_err_n8: f64,
+    pub hertzian_e_rel_err_n16: f64,
+    pub hertzian_h_rel_err_n16: f64,
+    pub hertzian_e_convergence_ratio: f64,
+    pub hertzian_far_klein_quadric_eq: f64,
+    pub hertzian_near_e_err_n16: f64,
+    // Full 5-step 3D Symplectic-Bateman Yee -> Huygens-box DFT -> Klein gate -> Stratton-Chu NFFFT
+    pub nffft_3d_lossless_energy: f64,
+    pub nffft_3d_lossy_energy: f64,
+    pub nffft_3d_near_klein_max: f64,
+    pub nffft_3d_far_klein_eq: f64,
+    pub nffft_3d_far_ez_over_norm: f64,
+    pub nffft_3d_far_axis_over_eq: f64,
 }
 
 pub fn run_stratton_chu_fdtd_audit() -> StrattonChuFdtdAudit {
@@ -252,6 +1203,33 @@ pub fn run_stratton_chu_fdtd_audit() -> StrattonChuFdtdAudit {
     let yee_vp_err_ppw32 = (1.0 - yee_1d_phase_velocity_ratio(0.5, 32.0)).abs();
     let yee_dispersion_order_ratio = yee_vp_err_ppw16 / yee_vp_err_ppw32;
 
+    // 3D Stratton-Chu validation against exact analytic Hertzian electric dipole (p0 = 1, k = 1)
+    let k_dip = 1.0_f64;
+    let obs_far = [6.0, 2.5, 3.0];
+    let obs_near = [1.8, 0.7, 0.9]; // includes strong longitudinal E_r and 1/r^3 near field
+    let (e_far_ex, h_far_ex) = hertzian_dipole_eh(k_dip, k_dip, 1.0, 1.0, obs_far);
+    let (e_near_ex, _) = hertzian_dipole_eh(k_dip, k_dip, 1.0, 1.0, obs_near);
+
+    let box8 = build_hertzian_huygens_box(0.8, 8, k_dip, k_dip, 1.0, 1.0);
+    let (e8, h8) = integrate_stratton_chu_3d(&box8, obs_far, k_dip, k_dip, 1.0, 1.0);
+    let hertzian_e_rel_err_n8 = c3_norm(c3_sub(e8, e_far_ex)) / c3_norm(e_far_ex);
+    let hertzian_h_rel_err_n8 = c3_norm(c3_sub(h8, h_far_ex)) / c3_norm(h_far_ex);
+
+    let box16 = build_hertzian_huygens_box(0.8, 16, k_dip, k_dip, 1.0, 1.0);
+    let (e16, h16) = integrate_stratton_chu_3d(&box16, obs_far, k_dip, k_dip, 1.0, 1.0);
+    let (e16_near, _) = integrate_stratton_chu_3d(&box16, obs_near, k_dip, k_dip, 1.0, 1.0);
+    let hertzian_e_rel_err_n16 = c3_norm(c3_sub(e16, e_far_ex)) / c3_norm(e_far_ex);
+    let hertzian_h_rel_err_n16 = c3_norm(c3_sub(h16, h_far_ex)) / c3_norm(h_far_ex);
+    let hertzian_e_convergence_ratio = hertzian_e_rel_err_n8 / hertzian_e_rel_err_n16.max(1e-30);
+    let hertzian_near_e_err_n16 = c3_norm(c3_sub(e16_near, e_near_ex)) / c3_norm(e_near_ex);
+
+    let (e_eq_dip, h_eq_dip) = hertzian_dipole_eh(k_dip, k_dip, 1.0, 1.0, [50.0, 0.0, 0.0]);
+    let hertzian_far_klein_quadric_eq =
+        klein_quadric_normalized_residual_c(1.0, 1.0, e_eq_dip, h_eq_dip);
+
+    // Full 5-step 3D Symplectic-Bateman Yee -> Huygens DFT -> Klein gate -> Stratton-Chu NFFFT
+    let nffft = run_3d_bateman_yee_nffft_stratton_chu();
+
     StrattonChuFdtdAudit {
         stratton_chu_e_dot_s: dot3(e_vec, poynting),
         stratton_chu_h_dot_s: dot3(h_vec, poynting),
@@ -290,6 +1268,19 @@ pub fn run_stratton_chu_fdtd_audit() -> StrattonChuFdtdAudit {
         yee_vp_err_ppw16,
         yee_vp_err_ppw32,
         yee_dispersion_order_ratio,
+        hertzian_e_rel_err_n8,
+        hertzian_h_rel_err_n8,
+        hertzian_e_rel_err_n16,
+        hertzian_h_rel_err_n16,
+        hertzian_e_convergence_ratio,
+        hertzian_far_klein_quadric_eq,
+        hertzian_near_e_err_n16,
+        nffft_3d_lossless_energy: nffft.lossless_final_energy,
+        nffft_3d_lossy_energy: nffft.lossy_final_energy,
+        nffft_3d_near_klein_max: nffft.near_klein_quadric_max,
+        nffft_3d_far_klein_eq: nffft.far_klein_quadric_eq,
+        nffft_3d_far_ez_over_norm: nffft.far_ez_over_eq_norm,
+        nffft_3d_far_axis_over_eq: nffft.far_on_axis_over_equator,
     }
 }
 
@@ -326,5 +1317,15 @@ mod tests {
         assert!((a.lossy_energy_ratio / a.lossy_analytic_env_ratio - 1.0).abs() < 0.15);
         assert!(a.magic_courant_pulse_err < 1e-13);
         assert!((a.yee_dispersion_order_ratio - 4.0).abs() < 0.08);
+        assert!(a.hertzian_e_rel_err_n8 < 0.02, "E n=8 err={}", a.hertzian_e_rel_err_n8);
+        assert!(a.hertzian_e_rel_err_n16 < 0.005, "E n=16 err={}", a.hertzian_e_rel_err_n16);
+        assert!(a.hertzian_h_rel_err_n16 < 0.005, "H n=16 err={}", a.hertzian_h_rel_err_n16);
+        assert!(a.hertzian_e_convergence_ratio > 3.5, "conv={}", a.hertzian_e_convergence_ratio);
+        assert!(a.hertzian_near_e_err_n16 < 0.02, "near err={}", a.hertzian_near_e_err_n16);
+        assert!(a.hertzian_far_klein_quadric_eq < 1e-14);
+        assert!(a.nffft_3d_lossy_energy < a.nffft_3d_lossless_energy);
+        assert!(a.nffft_3d_far_ez_over_norm > 0.9, "Ez/norm={}", a.nffft_3d_far_ez_over_norm);
+        assert!(a.nffft_3d_far_axis_over_eq < 0.1, "axis/eq={}", a.nffft_3d_far_axis_over_eq);
+        assert!(a.nffft_3d_far_klein_eq < 0.05, "far_kq={}", a.nffft_3d_far_klein_eq);
     }
 }

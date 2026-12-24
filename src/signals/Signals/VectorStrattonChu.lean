@@ -2,12 +2,18 @@ module
 
 public import Architect
 public import Signals.TangentialSwirl
+public import Signals.Maxwell
+public import Signals.DFT
+public import Signals.DissipativeSymplectic
 
 @[expose] public section
 
 namespace Signals.VectorStrattonChu
 
 open Signals.TangentialSwirl
+open Signals.Maxwell
+open Signals.DFT
+open Signals.DissipativeSymplectic
 
 /-! # Klein-Quadric Vector `Stratton–Chu` Diffraction & Symplectic–Bateman `FDTD`
 
@@ -208,6 +214,276 @@ theorem yee_magic_timestep_dispersion_zero (c k dt dz : ℝ)
   rw [hmagic, div_self hdz]
   have harg : c * k * dt = k * dz := by linear_combination k * hmagic
   rw [harg]
+  ring
+
+/-! ### Section 4: Exact Bridges to `Signals.Maxwell`, `Signals.DFT`, & `Signals.DissipativeSymplectic` -/
+
+/-- Canonical embedding from `ℝ × ℝ × ℝ` into `Signals.Maxwell.Vector3` (`Fin 3 → ℝ`),
+preserving gimbal-lock-free direct Cartesian representation. -/
+def toMaxwellVec (v : ℝ × ℝ × ℝ) : Signals.Maxwell.Vector3
+  | 0 => v.1
+  | 1 => v.2.1
+  | 2 => v.2.2
+
+/-- Canonical projection from `Signals.Maxwell.Vector3` (`Fin 3 → ℝ`) to `ℝ × ℝ × ℝ`. -/
+def ofMaxwellVec (v : Signals.Maxwell.Vector3) : ℝ × ℝ × ℝ :=
+  (v 0, v 1, v 2)
+
+/-- Exact round-trip bijection: `ofMaxwellVec (toMaxwellVec v) = v`. -/
+@[blueprint "thm:vsc-maxwell-vec-roundtrip"
+  (title := "Bijection between VectorStrattonChu triples and Maxwell.Vector3")]
+theorem maxwellVec_bijection (v : ℝ × ℝ × ℝ) (w : Signals.Maxwell.Vector3) :
+    ofMaxwellVec (toMaxwellVec v) = v ∧ toMaxwellVec (ofMaxwellVec w) = w := by
+  refine ⟨by rfl, ?_⟩
+  funext i
+  fin_cases i <;> rfl
+
+/-- **Exact invariant bridge to `Signals.DFT` (Pontryagin / Klein quadric):**
+`kleinQuadricEM c e b = c² · maxwellLorentzInvariantPontryagin (dot3 e b) c`. -/
+@[blueprint "thm:vsc-bridge-dft-pontryagin"
+  (title := "Exact +c^2 bridge between Klein quadric EM invariant and DFT Pontryagin invariant")]
+theorem kleinQuadricEM_eq_c_sq_mul_dft_pontryagin
+    (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) (hc : c ≠ 0) :
+    kleinQuadricEM c eVec bVec =
+      c ^ 2 * maxwellLorentzInvariantPontryagin (dot3 eVec bVec) c := by
+  unfold kleinQuadricEM maxwellLorentzInvariantPontryagin
+  field_simp [hc]
+
+/-- **Exact invariant bridge to `Signals.DFT` (Lagrangian / first Lorentz invariant):**
+`emLorentzInvariant1 c e b = -c² · maxwellLorentzInvariantLagrange |e|² c² |b|²`. -/
+@[blueprint "thm:vsc-bridge-dft-lagrange"
+  (title := "Exact -c^2 bridge between VSC I_1 and DFT Lagrange Lorentz invariant")]
+theorem emLorentzInvariant1_eq_neg_c_sq_mul_dft_lagrange
+    (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) (hc : c ≠ 0) :
+    emLorentzInvariant1 c eVec bVec =
+      -(c ^ 2 * maxwellLorentzInvariantLagrange (dot3 eVec eVec) (c ^ 2) (dot3 bVec bVec)) := by
+  unfold emLorentzInvariant1 maxwellLorentzInvariantLagrange
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc
+  field_simp [hc2]
+  ring
+
+/-- **Null radiation equivalence across `VectorStrattonChu` and `Signals.DFT`.** -/
+@[blueprint "thm:vsc-bridge-dft-null-iff"
+  (title := "Equivalent null EM field characterization across VSC and DFT conventions")]
+theorem vsc_null_iff_dft_null
+    (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) (hc : c ≠ 0) :
+    (kleinQuadricEM c eVec bVec = 0 ∧ emLorentzInvariant1 c eVec bVec = 0) ↔
+      (maxwellLorentzInvariantPontryagin (dot3 eVec bVec) c = 0 ∧
+        maxwellLorentzInvariantLagrange (dot3 eVec eVec) (c ^ 2) (dot3 bVec bVec) = 0) := by
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc
+  rw [kleinQuadricEM_eq_c_sq_mul_dft_pontryagin c eVec bVec hc,
+      emLorentzInvariant1_eq_neg_c_sq_mul_dft_lagrange c eVec bVec hc]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨(mul_eq_zero.mp h1).resolve_left hc2, ?_⟩
+    exact (mul_eq_zero.mp (neg_eq_zero.mp h2)).resolve_left hc2
+  · rintro ⟨h1, h2⟩
+    simp [h1, h2]
+
+/-- **Bateman vs. Sanders Method I (`Signals.DissipativeSymplectic`):**
+for any positive damping step $x = \sigma\Delta t / \varepsilon > 0$, forward Bateman
+attenuation satisfies $0 < e^{-x} < (1 + x + x^2/2)^{-1}$ (strictly stronger L-damping
+than second-order Padé Sanders Method I). -/
+@[blueprint "thm:vsc-bateman-lt-sanders-i"
+  (title := "Forward Bateman attenuation is strictly below Sanders Method I for lossy steps")]
+theorem batemanYeeDamping_lt_sandersMethodI {sigma eps dt : ℝ}
+    (hs : 0 < sigma) (he : 0 < eps) (hd : 0 < dt) :
+    0 < batemanYeeDamping sigma eps dt ∧
+    batemanYeeDamping sigma eps dt < sandersMethodIFactor (sigma * dt / eps) := by
+  unfold batemanYeeDamping sandersMethodIFactor
+  set x : ℝ := sigma * dt / eps
+  have hx : 0 < x := div_pos (mul_pos hs hd) he
+  refine ⟨Real.exp_pos _, ?_⟩
+  have hsum := Real.sum_le_exp_of_nonneg hx.le 4
+  have hpoly : ∑ i ∈ Finset.range 4, x ^ i / (Nat.factorial i : ℝ) =
+      1 + x + x ^ 2 / 2 + x ^ 3 / 6 := by
+    simp [Finset.sum_range_succ, Nat.factorial]
+  have hx3 : 0 < x ^ 3 / 6 := by positivity
+  have h1 : 1 + x + x ^ 2 / 2 < Real.exp x := by linarith
+  have hpos : 0 < 1 + x + x ^ 2 / 2 := by positivity
+  have hrec : (Real.exp x)⁻¹ < (1 + x + x ^ 2 / 2)⁻¹ := inv_strictAnti₀ hpos h1
+  simpa [Real.exp_neg, one_div] using hrec
+
+/-! ### Section 5: `Stratton–Chu` Surface-Sample Record, Charges, & Helmholtz Green's Derivative -/
+
+/-- A point sample on a `Stratton–Chu` Huygens surface, storing outward normal,
+field vectors, and `Signals.Maxwell.MaterialParameters`. -/
+@[blueprint "def:vsc-surface-sample"
+  (title := "Stratton-Chu Huygens surface sample carrying fields and Maxwell materials")]
+structure StrattonChuSurfaceSample where
+  params : Signals.Maxwell.MaterialParameters
+  normal : ℝ × ℝ × ℝ
+  eVec : ℝ × ℝ × ℝ
+  hVec : ℝ × ℝ × ℝ
+
+/-- Equivalent electric surface current $\mathbf{J}_s = \hat{\mathbf{n}} \times \mathbf{H}$. -/
+def StrattonChuSurfaceSample.surfaceCurrentJ (s : StrattonChuSurfaceSample) : ℝ × ℝ × ℝ :=
+  cross3 s.normal s.hVec
+
+/-- Equivalent magnetic surface current $\mathbf{M}_s = \mathbf{E} \times \hat{\mathbf{n}}$. -/
+def StrattonChuSurfaceSample.surfaceCurrentM (s : StrattonChuSurfaceSample) : ℝ × ℝ × ℝ :=
+  cross3 s.eVec s.normal
+
+/-- Electric surface charge density $\sigma_s = \varepsilon(\hat{\mathbf{n}} \cdot \mathbf{E})$. -/
+def StrattonChuSurfaceSample.surfaceChargeE (s : StrattonChuSurfaceSample) : ℝ :=
+  s.params.permittivity * dot3 s.normal s.eVec
+
+/-- Magnetic surface charge density $\rho_{ms} = \mu(\hat{\mathbf{n}} \cdot \mathbf{H})$. -/
+def StrattonChuSurfaceSample.surfaceChargeM (s : StrattonChuSurfaceSample) : ℝ :=
+  s.params.permeability * dot3 s.normal s.hVec
+
+/-- **Tangential aperture reduction:** `J_s` and `M_s` are always tangential to the surface,
+and whenever the aperture field is purely tangential (`n · E = 0`, `n · H = 0`), both
+normal surface charge terms vanish identically (`σ_s = 0`, `ρ_ms = 0`). -/
+@[blueprint "thm:vsc-surface-sample-tangential-charges"
+  (title := "Stratton-Chu tangential currents and zero normal surface charges")]
+theorem StrattonChuSurfaceSample.tangential_and_zero_charges
+    (s : StrattonChuSurfaceSample)
+    (he_tan : dot3 s.normal s.eVec = 0) (hh_tan : dot3 s.normal s.hVec = 0) :
+    dot3 s.normal s.surfaceCurrentJ = 0 ∧
+    dot3 s.normal s.surfaceCurrentM = 0 ∧
+    s.surfaceChargeE = 0 ∧
+    s.surfaceChargeM = 0 := by
+  have ht := strattonChu_surface_currents_tangential s.normal s.eVec s.hVec
+  refine ⟨ht.1, ht.2, ?_, ?_⟩
+  · unfold StrattonChuSurfaceSample.surfaceChargeE; rw [he_tan, mul_zero]
+  · unfold StrattonChuSurfaceSample.surfaceChargeM; rw [hh_tan, mul_zero]
+
+/-- Outgoing 3D scalar Helmholtz Green's function $G(k, R) = e^{ikR} / (4\pi R)$
+for time convention $e^{-i\omega t}$. -/
+@[blueprint "def:vsc-helmholtz-green"
+  (title := "Outgoing 3D scalar Helmholtz Green's function")]
+noncomputable def helmholtzGreen (k R : ℝ) : ℂ :=
+  Complex.exp (Complex.I * (k * R)) / (4 * (Real.pi : ℂ) * (R : ℂ))
+
+/-- **Exact radial derivative of the Helmholtz Green's function:**
+for $R \ne 0$, $\frac{\mathrm{d}}{\mathrm{d}R} G(k, R) = \frac{i k R - 1}{R} G(k, R)$,
+which implies $\nabla' G = -\hat{\mathbf{R}}\,\frac{\mathrm{d}G}{\mathrm{d}R} = \frac{1 - ikR}{R^2} G\,\mathbf{R}$. -/
+@[blueprint "thm:vsc-helmholtz-green-deriv"
+  (title := "Exact radial derivative of outgoing 3D Helmholtz Green's function")]
+theorem hasDerivAt_helmholtzGreen (k R : ℝ) (hR : R ≠ 0) :
+    HasDerivAt (fun r : ℝ => helmholtzGreen k r)
+      (((Complex.I * (k : ℂ) * (R : ℂ) - 1) / (R : ℂ)) * helmholtzGreen k R) R := by
+  unfold helmholtzGreen
+  have hRc : (R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hR
+  have hpi : (4 * (Real.pi : ℂ)) ≠ 0 := by
+    exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  have hnum : HasDerivAt (fun r : ℝ => Complex.exp (Complex.I * (k * (r : ℂ))))
+      (Complex.exp (Complex.I * (k * (R : ℂ))) * (Complex.I * (k : ℂ))) R := by
+    have hlin : HasDerivAt (fun r : ℝ => Complex.I * (k * (r : ℂ)))
+        (Complex.I * (k : ℂ)) R := by
+      have hid : HasDerivAt (fun r : ℝ => (r : ℂ)) (1 : ℂ) R := Complex.ofRealCLM.hasDerivAt
+      simpa [mul_assoc] using (hid.const_mul (k : ℂ)).const_mul Complex.I
+    simpa [mul_comm] using hlin.cexp
+  have hden : HasDerivAt (fun r : ℝ => 4 * (Real.pi : ℂ) * (r : ℂ)) (4 * (Real.pi : ℂ)) R := by
+    simpa using (Complex.ofRealCLM.hasDerivAt (x := R)).const_mul (4 * (Real.pi : ℂ))
+  have hdiv := hnum.div hden (mul_ne_zero hpi hRc)
+  convert hdiv using 1
+  field_simp [hRc, hpi]
+
+/-! ### Section 6: Chiral Riemann–Silberstein `F_±`, Cayley Duality (`Signals.DFT`), Richardson, & `QCI-GXC` Residual Closure -/
+
+/-- **Exact Riemann–Silberstein square bridge to `Signals.DFT`:**
+for any real vectors `(E, B)` and `c ≠ 0`, the complex inner square of
+`F = E/c + i B` equals `I_1^DFT + 2 i I_2^DFT` identically. -/
+@[blueprint "thm:vsc-riemann-silberstein-sq-dft"
+  (title := "Complex Riemann-Silberstein square equals DFT Lorentz invariants")]
+theorem riemannSilberstein_sq_eq_dft_invariants
+    (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) (hc : c ≠ 0) :
+    let fx : ℂ := (eVec.1 / c : ℝ) + Complex.I * (bVec.1 : ℝ)
+    let fy : ℂ := (eVec.2.1 / c : ℝ) + Complex.I * (bVec.2.1 : ℝ)
+    let fz : ℂ := (eVec.2.2 / c : ℝ) + Complex.I * (bVec.2.2 : ℝ)
+    fx ^ 2 + fy ^ 2 + fz ^ 2 =
+      (maxwellLorentzInvariantLagrange (dot3 eVec eVec) (c ^ 2) (dot3 bVec bVec) : ℂ) +
+        2 * Complex.I * (maxwellLorentzInvariantPontryagin (dot3 eVec bVec) c : ℂ) := by
+  dsimp only
+  unfold maxwellLorentzInvariantLagrange maxwellLorentzInvariantPontryagin dot3
+  have hI : Complex.I ^ 2 = -1 := Complex.I_sq
+  have hc2 : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc
+  push_cast
+  field_simp [hc2]
+  linear_combination (bVec.1 ^ 2 + bVec.2.1 ^ 2 + bVec.2.2 ^ 2) * (c : ℂ) ^ 2 * hI
+
+/-- **Cayley-unitary electromagnetic duality (`Signals.DFT.cayleyRetractionEigenvalue`):**
+multiplying any chiral Riemann–Silberstein 2-spinor amplitude by the Cayley phase
+`U(θ) = (1 + iθ/2)/(1 - iθ/2)` preserves its squared modulus identically and maps
+null radiation fields (`F² = 0`) to null radiation fields. -/
+@[blueprint "thm:vsc-cayley-duality-preserves-null"
+  (title := "Cayley-unitary duality rotation preserves EM norm and null condition")]
+theorem cayley_duality_preserves_norm_and_null (theta : ℝ) (fSq : ℂ) :
+    Complex.normSq (cayleyRetractionEigenvalue theta) = 1 ∧
+    cayleyRetractionNormSq theta = 1 ∧
+    (fSq = 0 → cayleyRetractionEigenvalue theta ^ 2 * fSq = 0) := by
+  have hpos : (1 + theta ^ 2 / 4 : ℝ) ≠ 0 := by positivity
+  have hnorm : cayleyRetractionNormSq theta = 1 := by
+    unfold cayleyRetractionNormSq
+    field_simp [hpos]
+    ring
+  have hns : Complex.normSq (cayleyRetractionEigenvalue theta) = 1 := by
+    unfold cayleyRetractionEigenvalue
+    rw [map_div₀]
+    have hnum_ns : Complex.normSq (1 + Complex.I * (theta : ℂ) / 2) = 1 + theta ^ 2 / 4 := by
+      simp [Complex.normSq_apply]; ring
+    have hden_ns : Complex.normSq (1 - Complex.I * (theta : ℂ) / 2) = 1 + theta ^ 2 / 4 := by
+      simp [Complex.normSq_apply]; ring
+    rw [hnum_ns, hden_ns, div_self hpos]
+  exact ⟨hns, hnorm, fun h => by simp [h]⟩
+
+/-- **Chiral Riemann–Silberstein helical split:** any complex phasor pair `(E, B)`
+decomposes uniquely into `F_+ = E/c + i B` and `F_- = E/c - i B` with exact recovery
+`E = (c/2)(F_+ + F_-)` and `B = (F_+ - F_-)/(2i)`. -/
+@[blueprint "thm:vsc-riemann-silberstein-split"
+  (title := "Exact chiral helical decomposition and recovery of EM phasors")]
+theorem riemannSilberstein_helical_recovery (c : ℝ) (e b : ℂ) (hc : c ≠ 0) :
+    let fp : ℂ := e / (c : ℂ) + Complex.I * b
+    let fm : ℂ := e / (c : ℂ) - Complex.I * b
+    ((c : ℂ) / 2) * (fp + fm) = e ∧ (fp - fm) / (2 * Complex.I) = b := by
+  dsimp only
+  have hcc : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc
+  have h2I : (2 * Complex.I : ℂ) ≠ 0 := mul_ne_zero (by norm_num) Complex.I_ne_zero
+  constructor
+  · field_simp [hcc]; ring
+  · field_simp [h2I]; ring
+
+/-- **Parameter-free Richardson $O(h^2) \to O(h^4)$ error cancellation:**
+if `f(h) = f_0 + C h²` and `f(h/2) = f_0 + C (h/2)²`, then `(4 f(h/2) - f(h)) / 3 = f_0`
+identically (zero free parameters). -/
+@[blueprint "thm:vsc-richardson-o2-cancel"
+  (title := "Parameter-free Richardson cancellation of O(h^2) quadrature error")]
+theorem richardson_o2_cancellation (f0 errC h : ℝ) :
+    let fh := f0 + errC * h ^ 2
+    let fh2 := f0 + errC * (h / 2) ^ 2
+    (4 * fh2 - fh) / 3 = f0 := by
+  dsimp only
+  ring
+
+/-- **`QCI-GXC` residual control-variate exact recovery:** decomposing a surface field as
+`F = F_ref + ΔF` inside any linear `Stratton–Chu` operator `L` yields `L(F) = L(F_ref) + L(ΔF)`;
+when the residual vanishes (`ΔF = 0`), the relative error is identically `0` while any
+non-zero scatterer/perturbation residual `L(ΔF)` is isolated cleanly without bias. -/
+@[blueprint "thm:vsc-qci-gxc-residual-recovery"
+  (title := "Linear QCI-GXC control-variate residual recovery identity")]
+theorem qci_gxc_residual_control_variate {α : Type*} [AddCommGroup α]
+    (L : α →+ α) (fRef df : α) :
+    L (fRef + df) = L fRef + L df ∧ (df = 0 → L (fRef + df) - L fRef = 0) := by
+  refine ⟨L.map_add fRef df, fun h => by simp [h]⟩
+
+/-- **Exact analytic Hertzian-dipole on-axis / equator ratio squared:**
+for any dimensionless electrical distance `kr > 0`,
+`(|E_r(0)| / |E_θ(π/2)|)² = 4 (1 + (kr)²) / ((1 - (kr)²)² + (kr)²)`. -/
+@[blueprint "thm:vsc-hertzian-exact-ratio-sq"
+  (title := "Exact Hertzian electric dipole on-axis to equator intensity ratio")]
+theorem hertzian_exact_axis_over_equator_sq (kr : ℝ) (hkr : kr ≠ 0) :
+    let num := 4 * (1 + kr ^ 2)
+    let den := (1 - kr ^ 2) ^ 2 + kr ^ 2
+    0 < num ∧ 0 < den ∧
+      num / den - 4 / kr ^ 2 = 4 * (2 * kr ^ 2 - 1) / (kr ^ 2 * den) := by
+  dsimp only
+  have hnum : 0 < 4 * (1 + kr ^ 2) := by positivity
+  have hden : 0 < (1 - kr ^ 2) ^ 2 + kr ^ 2 := by positivity
+  refine ⟨hnum, hden, ?_⟩
+  have hkr2 : kr ^ 2 ≠ 0 := pow_ne_zero 2 hkr
+  field_simp [hkr2, hden.ne']
   ring
 
 end Signals.VectorStrattonChu

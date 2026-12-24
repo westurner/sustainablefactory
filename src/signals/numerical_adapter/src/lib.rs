@@ -5013,6 +5013,32 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let l = stratton_chu_fdtd::run_e_rel_zero_ladder();
+    let d = PyDict::new(py);
+    d.set_item("exact_ratio", l.exact_ratio)?;
+    d.set_item("approx_2_over_kr", l.approx_2_over_kr)?;
+    d.set_item("approx_2_over_kr_rel_err", l.approx_2_over_kr_rel_err)?;
+    d.set_item("yee_24_ratio", l.yee_24_ratio)?;
+    d.set_item("yee_24_rel_err", l.yee_24_rel_err)?;
+    d.set_item("yee_30_mur_kyee_ratio", l.yee_30_mur_kyee_ratio)?;
+    d.set_item("yee_30_mur_kyee_rel_err", l.yee_30_mur_kyee_rel_err)?;
+    d.set_item("rs_mid_n8_rel_err", l.rs_mid_n8_rel_err)?;
+    d.set_item("rs_mid_n16_rel_err", l.rs_mid_n16_rel_err)?;
+    d.set_item("rs_richardson_n8_n16_ratio", l.rs_richardson_n8_n16_ratio)?;
+    d.set_item("rs_richardson_n8_n16_rel_err", l.rs_richardson_n8_n16_rel_err)?;
+    d.set_item("rs_gl8_sub1_rel_err", l.rs_gl8_sub1_rel_err)?;
+    d.set_item("rs_gl8_sub2_ratio", l.rs_gl8_sub2_ratio)?;
+    d.set_item("rs_gl8_sub2_rel_err", l.rs_gl8_sub2_rel_err)?;
+    d.set_item("rs_gl8_sub2_field_err", l.rs_gl8_sub2_field_err)?;
+    d.set_item("qci_gxc_zero_residual_rel_err", l.qci_gxc_zero_residual_rel_err)?;
+    d.set_item("qci_gxc_perturbed_residual_err", l.qci_gxc_perturbed_residual_err)?;
+    d.set_item("cayley_duality_norm_err", l.cayley_duality_norm_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
     let d = PyDict::new(py);
@@ -5053,6 +5079,19 @@ fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDic
     d.set_item("yee_vp_err_ppw16", a.yee_vp_err_ppw16)?;
     d.set_item("yee_vp_err_ppw32", a.yee_vp_err_ppw32)?;
     d.set_item("yee_dispersion_order_ratio", a.yee_dispersion_order_ratio)?;
+    d.set_item("hertzian_e_rel_err_n8", a.hertzian_e_rel_err_n8)?;
+    d.set_item("hertzian_h_rel_err_n8", a.hertzian_h_rel_err_n8)?;
+    d.set_item("hertzian_e_rel_err_n16", a.hertzian_e_rel_err_n16)?;
+    d.set_item("hertzian_h_rel_err_n16", a.hertzian_h_rel_err_n16)?;
+    d.set_item("hertzian_e_convergence_ratio", a.hertzian_e_convergence_ratio)?;
+    d.set_item("hertzian_far_klein_quadric_eq", a.hertzian_far_klein_quadric_eq)?;
+    d.set_item("hertzian_near_e_err_n16", a.hertzian_near_e_err_n16)?;
+    d.set_item("nffft_3d_lossless_energy", a.nffft_3d_lossless_energy)?;
+    d.set_item("nffft_3d_lossy_energy", a.nffft_3d_lossy_energy)?;
+    d.set_item("nffft_3d_near_klein_max", a.nffft_3d_near_klein_max)?;
+    d.set_item("nffft_3d_far_klein_eq", a.nffft_3d_far_klein_eq)?;
+    d.set_item("nffft_3d_far_ez_over_norm", a.nffft_3d_far_ez_over_norm)?;
+    d.set_item("nffft_3d_far_axis_over_eq", a.nffft_3d_far_axis_over_eq)?;
     Ok(d)
 }
 
@@ -5620,6 +5659,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
