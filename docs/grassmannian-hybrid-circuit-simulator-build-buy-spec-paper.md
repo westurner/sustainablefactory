@@ -283,6 +283,57 @@ Live release-mode PyO3 profiling established the baseline hotspots and numerical
 4. **`P4-4` — Complex `.ac` SPICE Solver (`solve_spice_ac_netlist`) + Scientific/Unicode Suffixes:** parses `1e-3k`, `4.7kΩ`, `1.5e2u`; at $f_c = 159.154943\text{ Hz}$ on an RC low-pass filter gives **`-3.0102999566398116 dB`** and **`-45.0°`**, verified live against **`ngspice-42` `.ac`**.
 5. **`P4-5` — Fused `helmholtz_green_and_grad_prime` & Stride-Hoisted 3D Yee Loops:** `py_stratton_chu_fdtd_audit` **`2.89 → 2.72 ms`** min (`3.35 → 3.09 ms` avg, **`-7.8%`**); `py_e_rel_zero_ladder` **`7.43 → 7.14 ms`** min (`9.36 → 8.20 ms` avg, **`-12.4%`**). *(Note: `py_circuit_sim_phase23_audit` stayed `0.14 → 0.18 ms` min due to the new `BTreeMap` sparse LU replacing dense elimination on the small `4×4` `.subckt` divider—net memory/scaling win for large non-tridiagonal netlists.)*
 
+### 5.2 Cross-Algorithm Relative Accuracy & Performance Benchmarks (Live Rust/PyO3 vs. `ngspice-42`, 2026-12-24)
+
+Measured directly against the compiled release-mode `signals_numerical_adapter` PyO3 wheel (`30–100` repetitions) and live `ngspice-42` batch CLI oracle (`10` repetitions):
+
+#### A. Rust/PyO3 Kernel Latency
+
+| Kernel / Suite | `min` (ms) | `p50` (ms) | `avg` (ms) | Workload Included |
+| :--- | ---: | ---: | ---: | :--- |
+| `py_mna_solve_divider_dc` | **`< 0.001`** | `< 0.001` | `< 0.001` | Exact 2-node MNA DC divider |
+| `py_turner_model_19_audit` | **`0.002`** | `0.002` | `0.003` | `C4`: `Fraunhofer`/`FK`/`RS-I`/`RS-II`, $\tan^2(\theta/2)$, chiral slip, `DDF` |
+| `py_phase4_accuracy_perf_audit` | **`0.049`** | `0.053` | `0.053` | `TR-BDF2` (`36` steps), `RTD-NDR` (`800 ns`), `41×41` sparse LU, `.ac` RC |
+| `py_stratton_chu_extensions_audit` | **`0.127`** | `0.143` | `0.151` | Kottler vs. Franz, self-term, Drude/ENZ `ADE`, chiral `F_+` |
+| `py_circuit_sim_phase23_audit` | **`0.140`** | `0.208` | `0.205` | `1,000`-node CSC, `.subckt`, `BDF2` (`321` steps), Redheffer, `1,024` `QFIM` |
+| `py_stratton_chu_fdtd_audit` | **`3.033`** | `3.518` | `3.665` | 4-regime EM 2-form, SI, 1D Yee, Hertzian `n=8/16`, `24³` Yee `NFFFT` |
+| `py_e_rel_zero_ladder` | **`6.716`** | `8.515` | `8.485` | All 5 ladder methods (`24³×40`, `30³×56`, `n=8/16`, Rich., `GL-8×8` `1×1`/`3×3`, `QCI-GXC`) |
+
+#### B. Live Rust/PyO3 SPICE vs. `ngspice-42` Batch CLI Oracle
+
+| Test Circuit | Rust/PyO3 (`min` / `p50`) | `ngspice-42` CLI (`min`) | Wall-Clock Ratio* | Relative Diff vs. `ngspice-42` |
+| :--- | ---: | ---: | ---: | ---: |
+| **DC `.subckt` bridge (`9 V` → `4.5 V`)** | **`0.0049 ms`** / `0.0055 ms` | `6.69 ms` | `1,371×`* | **`0.00e+00`** |
+| **AC RC low-pass ($f_c = 159.15\text{ Hz}$)** | **`0.0015 ms`** / `0.0016 ms` | `7.01 ms` | `4,832×`* | **`2.66e-08`** (6-digit stdout rounding) |
+
+*\*Benchmark caveat: `ngspice-42` was invoked as a batch CLI subprocess (`-b` + temp file I/O), so process startup dominates over `ngspice`'s internal solve time (`~1 ms`) on tiny circuits. In-process Rust/PyO3/WASM avoids that overhead completely.*
+
+#### C. Relative Accuracy & Scaling Summary
+
+| Algorithm Family | Relative Error / Residual | Scaling / Key Trade-off |
+| :--- | :--- | :--- |
+| **Sparse `CSC` `1,000`-node ladder (`nnz=2,998`, `0.30%`)** | **`1.688e-13`** | $O(N)$ zero-fill-in Thomas fast path |
+| **Sparse `BTreeMap` LU (`41`-node V-source bridge, `nnz=120`)** | **`0.000e+00`** | Zero dense $N \times N$ allocation |
+| **Adaptive `BDF2–BDF1` RC (`321` steps)** | `8.900e-06` | `8.92×` more steps than `TR-BDF2` |
+| **Adaptive `TR-BDF2` RC (`36` steps)** | **`4.573e-05`** | **`8.92×` fewer steps** at `tol = 1e-4` |
+| **`RTD-NDR` `BDF2`+Newton (`800 ns`)** | Newton **`9.955e-15`**, DC **`5.738e-15`** | Stiff cubic NDR settled to equilibrium |
+| **Photonic Redheffer `MZI` / `CNC 10 m`** | Unitarity **`0.000e+00`**, $\|S_{21}\|^2-1$ = **`2.220e-16`** | Exact energy conservation / compensation |
+| **Batched `3m`-`SchubertQFIM` (`1,024` evals)** | **`8.882e-16`** | Linear $O(m \cdot n_{\mathrm{pts}})$ |
+| **EM 2-form Klein quadric / Love / SI $Z_0$** | **`0.0e+00`** / **`0.0e+00`** / **`0.0e+00`** | Exact algebraic / SI 2019 closure |
+| **1D Yee magic $S=1$ / dispersion (`16→32 ppw`)** | **`1.266e-14`** / **`4.0072×`** | Exact zero dispersion at $S=1$; $O(\Delta z^2)$ |
+| **3D `Stratton–Chu` Hertzian (`n=8 → 16`)** | `3.840e-03 →` **`9.600e-04`** (**`4.0007×`**) | $O(h^2)$ midpoint; work $O(\varepsilon^{-1})$ |
+| **3D Yee `NFFFT` `24³` (PEC, `40` steps)** | `6.668e-01` (far `KQ = 8.014e-07`) | $O(N^4 + MP)$; wall/dispersion limited |
+| **3D Yee + 1st-order Mur + scalar $k_{\mathrm{yee}}$ (`30³`)** | `9.479e-01` | Oblique Mur + cubic anisotropy floor |
+| **Chiral `F_±` midpoint (`n=8` / `n=16`)** | `3.508e-02` / `1.730e-03` | No $\varepsilon,\mu,\omega$; $O(P^{-1})$ |
+| **Richardson $O(h^4)$ `(4 F₁₆ - F₈)/3`** | **`1.084e-04`** | `1.25×` of `n=16` cost; work $O(\varepsilon^{-1/2})$ |
+| **Chiral `F_±` + `GL-8×8` (`1×1=384` / `3×3=3,456`)** | `3.071e-05` / **`3.946e-12`** | Work $O((\log\varepsilon^{-1})^2)$ (exponential) |
+| **`QCI-GXC` residual (`ΔF=0` / `ΔF=1%`)** | **`2.180e-16`** / **`9.263e-13`** | $O(1)$ if `ΔF=0`; sparse $O(MP_\Delta)$ |
+| **Open-aperture no-rim / Kottler vs. Franz (`E`/`H`)** | `1.248e-01` / **`1.397e-16`** / **`8.836e-16`** | Rim term drops error **`8.93×10¹⁴×`** |
+| **Pure-helicity chiral `F_+` vs. dual `F_±`** | `F_-` = **`0.0e+00`**, err = **`0.0e+00`** | **`2×` fewer integrals** (circular wave) |
+| **Turner `-19a-19b-` $\tan^2(\theta/2)$ / $\pi$-comp / $\mathcal{V}(3/5)$** | **`1.110e-16`** / **`2.220e-16`** / **`0.8`** | $O(1)$ per screen sample |
+
+**Primary Bottleneck Identified:** `3D Yee` (`yee_24` / `yee_30_mur_kyee`) dominates both **runtime** (`~95%` of `py_e_rel_zero_ladder`) and **error** (`67%–95%`). Replacing 1st-order Mur ABC with **CPML** and raising `ppw` (or offloading to `wgpu`) is the highest-impact next step for arbitrary dispersive/ENZ near fields.
+
 ---
 
 ## 6. Reproducible Validation Commands
@@ -310,7 +361,10 @@ node --test src/particlewavefluid/src/subwaysim2/src/lib/signalsWasmParity.test.
 # 6. Vector Stratton-Chu & Turner Models -19a-19b- (100% branch coverage)
 /home/appuser/.venv/bin/pytest -q --cov=sustainablefactory.stratton_chu_fdtd --cov=sustainablefactory.turner_model_19 --cov-branch tests/test_stratton_chu_fdtd_sympy_pyo3.py tests/test_turner_model_19_sympy_pyo3.py
 
-# 7. Markdown math/table hygiene
+# 7. Quick live latency & accuracy benchmark across all PyO3 kernels (Sec. 5.2)
+/home/appuser/.venv/bin/python -c "import time, signals_numerical_adapter as s; [print(f'{n:34s} {min((lambda:(a:=time.perf_counter(),f(),time.perf_counter()-a)[2])() for _ in range(10))*1000:6.3f} ms') for n,f in [('py_turner_model_19_audit',s.py_turner_model_19_audit),('py_phase4_accuracy_perf_audit',s.py_phase4_accuracy_perf_audit),('py_stratton_chu_extensions_audit',s.py_stratton_chu_extensions_audit),('py_circuit_sim_phase23_audit',s.py_circuit_sim_phase23_audit),('py_stratton_chu_fdtd_audit',s.py_stratton_chu_fdtd_audit),('py_e_rel_zero_ladder',s.py_e_rel_zero_ladder)]]"
+
+# 8. Markdown math/table hygiene
 python3 tools/fix_markdown_table_math_pipes.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-pipes.json
 python3 tools/fix_markdown_display_math_spacing.py --file docs/grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md --report .tmp/hybrid-sim-spacing.json
 git diff --check
