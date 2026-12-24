@@ -66,6 +66,23 @@ flowchart TB
 - **`Signals.Pending.InverseGPEPoint`:** Method 6 closes the potential-reconstruction loop without claiming a physical medium realizes the equation.
 - **`Signals.VectorStrattonChu`:** Reuses `C64` directly for complex DFT, Blaschke, and `SPIDER` arithmetic with zero duplicated code.
 
+### 4.1 Role of Weak-Form `OSID` (`QCI-OSID` / `G-SHP-OSID`) in Noisy Phase Retrieval
+
+- **Where `OSID` helps directly (Methods 2 & 6):** When detector intensity frames $I(\mathbf{x}, t)$ contain shot/readout noise, finite-difference derivatives ($\partial_t\rho$, $\partial_x\rho$, $\partial_x^2\sqrt{\rho}$) amplify noise catastrophically. Applying our discrete-adjoint weak-form `G-SHP-OSID` ([3+1D GR/`OSID`](grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md), line 33; [Sato/NS/Yoshida/`OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md), lines 99 and 117) transfers derivatives onto smooth B-splines $\tau_m(u)=u^m(1-u)^2$ and compact $\sin^4$ test functions (`31.3×–65.5×` lower noisy error in our PDE benchmarks, and `1.88×–4.57×` voxel pruning with `Splat3D` weights; direct noisy `TIE`/`iGPE` runs remain future validation).
+- **Where `OSID` does *not* help:** `QCI-OSID`'s zero-one law ([`QCI-OSID`](grassmannian-quantum-causal-one-shot-system-identification-paper.md), lines 24 and 273) assumes a linearly parameterized operator acting on field observations—it **cannot** bypass Blaschke / gauge non-uniqueness on raw single-pixel $I(t)$ alone, nor does it outperform closed-form 3-phase `SPIDER` (`4.44e-15 rad`) or dual-quadrature `I/Q` homodyne (`4.44e-16 rad`) when phase-shifted references are available.
+
+### 4.2 Recovery of Orbital Angular Momentum (`OAM`) Parameters
+
+For a Laguerre–Gaussian vortex beam carrying radial index $p$, topological charge $\ell \in \mathbb{Z}$, and double-slit differential charge $\Delta\ell$ / relative phase $\phi_{\mathrm{OAM}}$ (`Signals.Huygens.fraunhoferOAMDoubleSlit`, `huygensSteinerOAMDoubleSlit`, `wignerOAMDoubleSlit`, and `complexGr24CrossingDoubleSlit_oam_barycentric_eq_huygensSteinerOAM`):
+
+| OAM Parameter | Recoverable from Intensity $I(x,y)$ Alone? | Additional Information Needed | Notes / Repo Grounding |
+| :--- | :---: | :--- | :--- |
+| **Magnitude $\|\ell\|$** | **Yes** (single LG mode) | Beam waist $w_0$ (ring radius $r_{\max} = w_0\sqrt{\|\ell\|/2}$) | Symmetric ring $I \propto (r/w_0)^{2\|\ell\|} e^{-2r^2/w_0^2}$ depends only on $\|\ell\|$ |
+| **Handedness / sign $\operatorname{sgn}(\ell)$** | **No** (ambiguous under $\psi \mapsto \psi^*$) | Reference interference (`I/Q` homodyne fork, tilted plane wave), astigmatic cylindrical lens (converts $\ell$ to $\ell$ dark stripes tilted $\pm 45^\circ$), **triangular aperture**, or multi-plane **`TIE` / Gouy** ($2p+\|\ell\|+1$) | Directly matches `homodyne_iq_exact_recovery` (Method 5) separating $+\pi/3$ vs. $-\pi/3$ |
+| **Differential $\|\Delta\ell\|$ & $\phi_{\mathrm{OAM}}$** | **Yes** (from fringe shift) | Known slit geometry ($d, \lambda, L$) + visibility $\mathcal{V}$ | `fraunhoferOAMDoubleSlit_vortex_null_at_pi`: exact dark core at $(\Delta\ell=1, \phi=\pi)$ |
+| **Radial index $p$** | **Yes** (concentric rings) | Clean 2D spatial frame (no single-pixel $I(t)$) | Counts $p$ dark radial nodes ($p+1$ concentric rings) |
+| **Full mode spectrum $\{c_{p,\ell}\}$** | **No** (multi-mode non-unique) | Multi-plane `TIE`, off-axis holography (`I/Q`), `MPLC`/mode sorter, or `4ℓ²` `QFIM` metrology | Connected to `Signals.DFT` Sec. 26–28 (`maxwell_em_poincare_ez_oam_true_qfim_and_fubini_study_identities`) |
+
 ## 5. Reproducible Validation Commands
 
 ```bash
