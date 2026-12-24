@@ -5020,6 +5020,11 @@ fn py_turner_model_19_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>
     d.set_item("fk_grazing", a.fk_grazing)?;
     d.set_item("stratton_chu_e_dot_s", a.stratton_chu_e_dot_s)?;
     d.set_item("stratton_chu_h_dot_s", a.stratton_chu_h_dot_s)?;
+    d.set_item("stratton_chu_js_normal", a.stratton_chu_js_normal)?;
+    d.set_item("stratton_chu_ms_normal", a.stratton_chu_ms_normal)?;
+    d.set_item("klein_quadric_em_residual", a.klein_quadric_em_residual)?;
+    d.set_item("em_lorentz_invariant_1_val", a.em_lorentz_invariant_1_val)?;
+    d.set_item("fdtd_courant_number", a.fdtd_courant_number)?;
     d.set_item("fdtd_initial_energy", a.fdtd_initial_energy)?;
     d.set_item("fdtd_final_energy", a.fdtd_final_energy)?;
     d.set_item("fdtd_energy_nonincreasing", a.fdtd_energy_nonincreasing)?;

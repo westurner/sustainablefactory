@@ -58,6 +58,25 @@ fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
+/// EM 2-form Klein quadric invariant `C(p_F) = c * (E . B)` for Plücker vector `p_F = (E, c B)`.
+pub fn klein_quadric_em(c: f64, e_vec: [f64; 3], b_vec: [f64; 3]) -> f64 {
+    c * dot3(e_vec, b_vec)
+}
+
+/// First Lorentz invariant `I_1 = c^2 |B|^2 - |E|^2` (equals 0 for a transverse radiation wave).
+pub fn em_lorentz_invariant_1(c: f64, e_vec: [f64; 3], b_vec: [f64; 3]) -> f64 {
+    c * c * dot3(b_vec, b_vec) - dot3(e_vec, e_vec)
+}
+
+/// Equivalent Stratton–Chu aperture surface currents `(J_s = n x H, M_s = E x n)`.
+pub fn stratton_chu_surface_currents(
+    n_hat: [f64; 3],
+    e_vec: [f64; 3],
+    h_vec: [f64; 3],
+) -> ([f64; 3], [f64; 3]) {
+    (cross3(n_hat, h_vec), cross3(e_vec, n_hat))
+}
+
 /// 1D symplectic-Bateman Yee `FDTD` step preserving exact conductive attenuation
 /// `exp(-sigma * dt / eps) in (0, 1]` without backward-time CFL blow-up.
 pub fn run_symplectic_bateman_fdtd_1d(
@@ -100,6 +119,11 @@ pub struct TurnerModel19Audit {
     pub fk_grazing: f64,
     pub stratton_chu_e_dot_s: f64,
     pub stratton_chu_h_dot_s: f64,
+    pub stratton_chu_js_normal: f64,
+    pub stratton_chu_ms_normal: f64,
+    pub klein_quadric_em_residual: f64,
+    pub em_lorentz_invariant_1_val: f64,
+    pub fdtd_courant_number: f64,
     pub fdtd_initial_energy: f64,
     pub fdtd_final_energy: f64,
     pub fdtd_energy_nonincreasing: bool,
@@ -120,9 +144,17 @@ pub fn run_turner_model_19_audit() -> TurnerModel19Audit {
     let fk_grazing = fk_obliquity(0.5 * PI);
     let e_vec = [1.2, -0.4, 0.0];
     let h_vec = [0.2, 0.9, 1.1];
+    let n_hat = [0.0, 0.0, 1.0];
+    let k_hat = [0.0, 0.0, 1.0];
+    let e_rad = [1.2, -0.4, 0.0];
+    let c_light = 1.0_f64;
+    let b_rad = cross3(k_hat, e_rad).map(|v| v / c_light);
+    let (j_s, m_s) = stratton_chu_surface_currents(n_hat, e_vec, h_vec);
     let poynting = cross3(e_vec, h_vec);
+    let (dz, dt, eps, mu): (f64, f64, f64, f64) = (1.0, 0.5, 1.0, 1.0);
+    let fdtd_courant_number = (1.0 / (eps * mu).sqrt()) * dt / dz;
     let (fdtd_initial_energy, fdtd_final_energy) =
-        run_symplectic_bateman_fdtd_1d(64, 1.0, 0.5, 1.0, 1.0, 0.08, 30);
+        run_symplectic_bateman_fdtd_1d(64, dz, dt, eps, mu, 0.08, 30);
 
     TurnerModel19Audit {
         fk_vs_rs_mean_err,
@@ -130,6 +162,11 @@ pub fn run_turner_model_19_audit() -> TurnerModel19Audit {
         fk_grazing,
         stratton_chu_e_dot_s: dot3(e_vec, poynting),
         stratton_chu_h_dot_s: dot3(h_vec, poynting),
+        stratton_chu_js_normal: dot3(n_hat, j_s),
+        stratton_chu_ms_normal: dot3(n_hat, m_s),
+        klein_quadric_em_residual: klein_quadric_em(c_light, e_rad, b_rad),
+        em_lorentz_invariant_1_val: em_lorentz_invariant_1(c_light, e_rad, b_rad),
+        fdtd_courant_number,
         fdtd_initial_energy,
         fdtd_final_energy,
         fdtd_energy_nonincreasing: fdtd_final_energy <= fdtd_initial_energy + 1e-12,
@@ -154,6 +191,11 @@ mod tests {
         assert!((a.fk_grazing - 0.5).abs() < 1e-15);
         assert!(a.stratton_chu_e_dot_s.abs() < 1e-14);
         assert!(a.stratton_chu_h_dot_s.abs() < 1e-14);
+        assert!(a.stratton_chu_js_normal.abs() < 1e-14);
+        assert!(a.stratton_chu_ms_normal.abs() < 1e-14);
+        assert!(a.klein_quadric_em_residual.abs() < 1e-14);
+        assert!(a.em_lorentz_invariant_1_val.abs() < 1e-14);
+        assert!(a.fdtd_courant_number <= 1.0);
         assert!(a.fdtd_energy_nonincreasing);
         assert!(a.fdtd_final_energy < a.fdtd_initial_energy);
         assert!(a.m19a_chiral_slip_zero.abs() < 1e-15);

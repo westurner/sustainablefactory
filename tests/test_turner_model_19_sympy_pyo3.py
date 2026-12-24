@@ -22,6 +22,10 @@ from sustainablefactory.turner_model_19 import (
         "fk_grazing_half",
         "stratton_chu_e_dot_s_zero",
         "stratton_chu_h_dot_s_zero",
+        "stratton_chu_js_tangential",
+        "stratton_chu_ms_tangential",
+        "plane_wave_on_klein_quadric",
+        "plane_wave_null_lorentz_invariant",
         "chiral_slip_zero",
         "chiral_slip_pi_div_2",
         "bateman_yee_positive",
@@ -41,6 +45,11 @@ def test_mpmath_and_rust_pyo3_turner_model_19_parity() -> None:
     assert math.isclose(rust["fk_grazing"], 0.5, rel_tol=1e-12)
     assert abs(rust["stratton_chu_e_dot_s"]) < 1e-14
     assert abs(rust["stratton_chu_h_dot_s"]) < 1e-14
+    assert abs(rust["stratton_chu_js_normal"]) < 1e-14
+    assert abs(rust["stratton_chu_ms_normal"]) < 1e-14
+    assert abs(rust["klein_quadric_em_residual"]) < 1e-14
+    assert abs(rust["em_lorentz_invariant_1_val"]) < 1e-14
+    assert rust["fdtd_courant_number"] <= 1.0
     assert rust["fdtd_energy_nonincreasing"] is True
     assert rust["fdtd_final_energy"] < rust["fdtd_initial_energy"]
     assert rust["m19a_allows_chiral_slip"] is False

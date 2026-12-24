@@ -114,6 +114,54 @@ theorem strattonChu_poynting_orthogonal (eVec hVec : ℝ × ℝ × ℝ) :
   unfold dot3 cross3
   constructor <;> ring
 
+/-- Electromagnetic 2-form Klein quadric invariant $\mathcal{C}(p_F) = c\,\mathbf{E}\cdot\mathbf{B}$
+for the 6-component Plücker vector $p_F = (\mathbf{E}, c\mathbf{B}) \in \Lambda^2(\mathbb{R}^4)$. -/
+@[blueprint "def:model19-klein-quadric-em"
+  (title := "EM field 2-form Klein quadric invariant c E.B")]
+def kleinQuadricEM (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) : ℝ :=
+  c * dot3 eVec bVec
+
+/-- First Lorentz invariant of the EM field 2-form: $I_1 = c^2|\mathbf{B}|^2 - |\mathbf{E}|^2$. -/
+def emLorentzInvariant1 (c : ℝ) (eVec bVec : ℝ × ℝ × ℝ) : ℝ :=
+  c ^ 2 * dot3 bVec bVec - dot3 eVec eVec
+
+/-- **Stratton–Chu equivalent surface currents are strictly tangential to the aperture:**
+$\hat{\mathbf{n}}\cdot(\hat{\mathbf{n}}\times\mathbf{H}) = 0$ and
+$\hat{\mathbf{n}}\cdot(\mathbf{E}\times\hat{\mathbf{n}}) = 0$. -/
+@[blueprint "thm:model19-stratton-chu-surface-currents"
+  (title := "Stratton-Chu electric and magnetic surface currents are tangential")]
+theorem strattonChu_surface_currents_tangential (nHat eVec hVec : ℝ × ℝ × ℝ) :
+    dot3 nHat (cross3 nHat hVec) = 0 ∧ dot3 nHat (cross3 eVec nHat) = 0 := by
+  unfold dot3 cross3
+  constructor <;> ring
+
+/-- **Plane-wave radiation field lies identically on the Klein quadric $\mathcal{Q}_4$:**
+for $\mathbf{B} = \frac{1}{c}(\hat{\mathbf{k}}\times\mathbf{E})$,
+$\mathcal{C}(p_F) = c\,\mathbf{E}\cdot\mathbf{B} = 0$ (exact simple bivector!). -/
+@[blueprint "thm:model19-plane-wave-klein-quadric"
+  (title := "Stratton-Chu plane-wave 2-form lies on the Klein quadric")]
+theorem strattonChu_plane_wave_on_klein_quadric
+    (c : ℝ) (kHat eVec : ℝ × ℝ × ℝ) (hc : c ≠ 0) :
+    kleinQuadricEM c eVec
+      ((cross3 kHat eVec).1 / c, (cross3 kHat eVec).2.1 / c, (cross3 kHat eVec).2.2 / c) = 0 := by
+  unfold kleinQuadricEM dot3 cross3
+  field_simp [hc]
+  ring
+
+/-- **Null Lorentz invariant for transverse plane wave:** if $|\hat{\mathbf{k}}|^2 = 1$ and
+$\hat{\mathbf{k}}\cdot\mathbf{E} = 0$, then $c^2|\mathbf{B}|^2 - |\mathbf{E}|^2 = 0$. -/
+@[blueprint "thm:model19-null-lorentz-invariant"
+  (title := "Null EM Lorentz invariant for transverse Stratton-Chu wave")]
+theorem strattonChu_null_lorentz_invariant
+    (c : ℝ) (kHat eVec : ℝ × ℝ × ℝ) (hc : c ≠ 0)
+    (hk_unit : dot3 kHat kHat = 1) (hk_perp : dot3 kHat eVec = 0) :
+    emLorentzInvariant1 c eVec
+      ((cross3 kHat eVec).1 / c, (cross3 kHat eVec).2.1 / c, (cross3 kHat eVec).2.2 / c) = 0 := by
+  unfold dot3 at hk_unit hk_perp
+  unfold emLorentzInvariant1 dot3 cross3
+  field_simp [hc]
+  nlinarith
+
 /-- **Bateman–Yee conductive damping stability:** for $\sigma \ge 0, \varepsilon > 0, \Delta t \ge 0$,
 $0 < e^{-\sigma \Delta t / \varepsilon} \le 1$ unconditionally (zero CFL blow-up). -/
 @[blueprint "thm:model19-bateman-yee-stable"

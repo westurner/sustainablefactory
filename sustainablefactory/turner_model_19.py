@@ -22,11 +22,19 @@ def allows_chiral_slip(branch: str) -> bool:
 
 
 def verify_model19_symbolic() -> Dict[str, bool]:
-    theta, sigma, eps, dt = sp.symbols("theta sigma eps dt", real=True, positive=True)
-    ex, ey, ez, hx, hy, hz = sp.symbols("ex ey ez hx hy hz", real=True)
+    theta, sigma, eps, dt, c = sp.symbols("theta sigma eps dt c", real=True, positive=True)
+    ex, ey, ez, hx, hy, hz, nx, ny, nz = sp.symbols(
+        "ex ey ez hx hy hz nx ny nz", real=True
+    )
     e_vec = sp.Matrix([ex, ey, ez])
     h_vec = sp.Matrix([hx, hy, hz])
+    n_vec = sp.Matrix([nx, ny, nz])
     poynting = e_vec.cross(h_vec)
+    j_s = n_vec.cross(h_vec)
+    m_s = e_vec.cross(n_vec)
+    # Transverse plane wave along +z: k_hat=(0,0,1), E=(ex,ey,0) => B=(1/c)*(-ey,ex,0)
+    e_rad = sp.Matrix([ex, ey, 0])
+    b_rad = sp.Matrix([0, 0, 1]).cross(e_rad) / c
 
     k_fk = (1 + sp.cos(theta)) / 2
     k_rs1 = sp.cos(theta)
@@ -38,6 +46,13 @@ def verify_model19_symbolic() -> Dict[str, bool]:
         "fk_grazing_half": k_fk.subs(theta, sp.pi / 2) == sp.Rational(1, 2),
         "stratton_chu_e_dot_s_zero": sp.simplify(e_vec.dot(poynting)) == 0,
         "stratton_chu_h_dot_s_zero": sp.simplify(h_vec.dot(poynting)) == 0,
+        "stratton_chu_js_tangential": sp.simplify(n_vec.dot(j_s)) == 0,
+        "stratton_chu_ms_tangential": sp.simplify(n_vec.dot(m_s)) == 0,
+        "plane_wave_on_klein_quadric": sp.simplify(c * e_rad.dot(b_rad)) == 0,
+        "plane_wave_null_lorentz_invariant": sp.simplify(
+            c**2 * b_rad.dot(b_rad) - e_rad.dot(e_rad)
+        )
+        == 0,
         "chiral_slip_zero": sp.sin(sp.Integer(0) / 2) ** 2 == 0,
         "chiral_slip_pi_div_2": sp.simplify(sp.sin(sp.pi / 4) ** 2 - sp.Rational(1, 2)) == 0,
         "bateman_yee_positive": bool(sp.exp(-(sigma * dt / eps)).is_positive),
