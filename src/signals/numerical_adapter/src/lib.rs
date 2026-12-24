@@ -43,6 +43,7 @@ pub mod superradiance;
 pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
 pub mod turner_model_18;
+pub mod turner_model_19;
 pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
@@ -5011,6 +5012,28 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_turner_model_19_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = turner_model_19::run_turner_model_19_audit();
+    let d = PyDict::new(py);
+    d.set_item("fk_vs_rs_mean_err", a.fk_vs_rs_mean_err)?;
+    d.set_item("rs1_grazing_abs", a.rs1_grazing_abs)?;
+    d.set_item("fk_grazing", a.fk_grazing)?;
+    d.set_item("stratton_chu_e_dot_s", a.stratton_chu_e_dot_s)?;
+    d.set_item("stratton_chu_h_dot_s", a.stratton_chu_h_dot_s)?;
+    d.set_item("fdtd_initial_energy", a.fdtd_initial_energy)?;
+    d.set_item("fdtd_final_energy", a.fdtd_final_energy)?;
+    d.set_item("fdtd_energy_nonincreasing", a.fdtd_energy_nonincreasing)?;
+    d.set_item("m19a_chiral_slip_zero", a.m19a_chiral_slip_zero)?;
+    d.set_item("m19b_chiral_slip_pi_div_2", a.m19b_chiral_slip_pi_div_2)?;
+    d.set_item("m19a_allows_chiral_slip", a.m19a_allows_chiral_slip)?;
+    d.set_item("m19b_allows_chiral_slip", a.m19b_allows_chiral_slip)?;
+    d.set_item("m19a_donoghue_slope", a.m19a_donoghue_slope)?;
+    d.set_item("m19b_ppn_alpha1_bound", a.m19b_ppn_alpha1_bound)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_turner_model_18_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = turner_model_18::run_turner_model_18_audit();
     let d = PyDict::new(py);
@@ -5539,6 +5562,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
     m.add_function(wrap_pyfunction!(
