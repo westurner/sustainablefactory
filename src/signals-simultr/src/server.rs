@@ -47,6 +47,7 @@ pub fn build_simultr_router(app: Arc<SharedSimultrApp>) -> Router {
         .route("/api/sim/stratton-chu", get(handle_stratton_chu))
         .route("/api/sim/e-rel-ladder", get(handle_e_rel_ladder))
         .route("/api/sim/turner-19", get(handle_turner_19))
+        .route("/api/sim/circuit-phase23", get(handle_circuit_phase23))
         .with_state(app)
 }
 
@@ -155,4 +156,28 @@ async fn handle_turner_19() -> Json<serde_json::Value> {
         "m19b_ppn_alpha1_bound": a.m19b_ppn_alpha1_bound,
         "m19b_ppn_alpha2_bound": a.m19b_ppn_alpha2_bound,
     }))
+}
+
+async fn handle_circuit_phase23() -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let a = signals_numerical_adapter::grassmannian_circuit_sim_ext::run_circuit_sim_phase23_audit()
+        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e))?;
+    Ok(Json(serde_json::json!({
+        "backend": "signals-simultr-server",
+        "sparse_ladder_nodes": a.sparse_ladder_nodes,
+        "sparse_ladder_nnz": a.sparse_ladder_nnz,
+        "sparse_ladder_density": a.sparse_ladder_density,
+        "sparse_ladder_max_err": a.sparse_ladder_max_err,
+        "spice_subckt_vout_v": a.spice_subckt_vout_v,
+        "spice_subckt_calls": a.spice_subckt_calls,
+        "bdf2_rc_final_v": a.bdf2_rc_final_v,
+        "bdf2_rc_steps": a.bdf2_rc_steps,
+        "bdf2_rc_rel_err": a.bdf2_rc_rel_err,
+        "bdf2_rtd_ndr_stable": a.bdf2_rtd_ndr_stable,
+        "sparam_mzi_unitarity_err": a.sparam_mzi_unitarity_err,
+        "sparam_mzi_bar_t2": a.sparam_mzi_bar_t2,
+        "sparam_mzi_cross_t2": a.sparam_mzi_cross_t2,
+        "sparam_cnc_10m_net_t2": a.sparam_cnc_10m_net_t2,
+        "batch_qfim_evals": a.batch_qfim_evals,
+        "batch_qfim_max_residual": a.batch_qfim_max_residual,
+    })))
 }

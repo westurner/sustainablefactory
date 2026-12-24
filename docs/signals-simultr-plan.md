@@ -117,8 +117,9 @@ Integrates the two companion optics/EM papers directly into `src/signals-simultr
   - **`C3` (`stratton_chu_fdtd.rs`):** Klein-quadric 3D `Stratton–Chu` ($\mathcal{C}(p_F)=c\,\mathbf{E}\cdot\mathbf{B}=0$, $I_1 = -c^2 \mathcal{I}_1^{\mathrm{DFT}}$), open-aperture Kottler rim correction vs. divergence-free Franz potentials (`1.40e-16` `E` / `8.84e-16` `H` vs. `12.48%` without rim), exact square-patch static self-term $\frac{a}{\pi}\ln(1+\sqrt{2})$, unconditionally passive 2×2 Crank–Nicolson–Bateman Drude/ENZ `ADE` (`α = tanh(γΔt/2)`, `3.54491 → 0.25332`), single-helicity chiral `F_+` fast path (`0.0` residual), and 5-method `E_rel → 0` ladder (`GL-8×8` `3×3`: `3.95e-12`, `QCI-GXC` residual: `2.18e-16`).
   - **`C4` (`turner_model_19.rs`):** Turner Models `-19a-19b-` scalar diffraction reference hierarchy (`Fraunhofer`/`FK`/`RS-I`/`RS-II`), exact $(K_{\mathrm{FK}}-K_{\mathrm{RS1}})/K_{\mathrm{FK}} = \tan^2(\theta/2)$, chiral `π`-complementarity, Pythagorean 3-4-5 `DDF` visibility, and inherited `18a`/`18b` gravity bounds.
 - **New WASM & HTTP exports:**
-  - WASM (`wasm_api.rs`): `simultr_stratton_chu_fdtd_audit_json()`, `simultr_e_rel_zero_ladder_json()`, `simultr_turner_model_19_audit_json()`.
-  - HTTP (`server.rs`): `GET /api/sim/stratton-chu`, `GET /api/sim/e-rel-ladder`, `GET /api/sim/turner-19`.
+  - WASM (`wasm_api.rs`, rebuilt **`454K` `signals_simultr_bg.wasm`**): `simultr_stratton_chu_fdtd_audit_json()`, `simultr_e_rel_zero_ladder_json()`, `simultr_turner_model_19_audit_json()`, `simultr_circuit_sim_phase23_audit_json()`, `simultr_spice_solve_dc_json(netlist)`.
+  - HTTP (`server.rs`): `GET /api/sim/stratton-chu`, `GET /api/sim/e-rel-ladder`, `GET /api/sim/turner-19`, `GET /api/sim/circuit-phase23`.
+  - Frontend (`particlewavefluid`): 5 new JS adapter wrappers in `signalsSimultrWasmAdapter.js`, `C3` circuit presets (`stratton_chu_kottler_franz`, `drude_enz_ade_bateman`, `chiral_rs_fplus`) in `LongitudinalLaserArraySim.jsx`, and live Rust-in-WASM ↔ JS parity verified **`10/10` (`390 ms`, `0` skipped)** + Vite build (`737` modules, `5.90s`).
 - **Companion papers:** [Klein-Quadric Vector `Stratton–Chu` & Symplectic–Bateman Yee `FDTD`](grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md) and [Turner Models `-19a-19b-`](grassmannian-turner-models-19a-19b-optics-paper.md).
 
 ---

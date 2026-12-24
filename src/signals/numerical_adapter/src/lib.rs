@@ -17,6 +17,7 @@ pub mod double_slit;
 pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod grassmannian_circuit_sim;
+pub mod grassmannian_circuit_sim_ext;
 pub mod layer_groups;
 pub mod lhat;
 pub mod madelung_lagrangian;
@@ -5061,6 +5062,57 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_circuit_sim_phase23_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = grassmannian_circuit_sim_ext::run_circuit_sim_phase23_audit()
+        .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    d.set_item("sparse_ladder_nodes", a.sparse_ladder_nodes)?;
+    d.set_item("sparse_ladder_nnz", a.sparse_ladder_nnz)?;
+    d.set_item("sparse_ladder_density", a.sparse_ladder_density)?;
+    d.set_item("sparse_ladder_max_err", a.sparse_ladder_max_err)?;
+    d.set_item("spice_subckt_vout_v", a.spice_subckt_vout_v)?;
+    d.set_item("spice_subckt_calls", a.spice_subckt_calls)?;
+    d.set_item("spice_caps_seen", a.spice_caps_seen)?;
+    d.set_item("spice_inds_seen", a.spice_inds_seen)?;
+    d.set_item("bdf2_rc_final_v", a.bdf2_rc_final_v)?;
+    d.set_item("bdf2_rc_steps", a.bdf2_rc_steps)?;
+    d.set_item("bdf2_rc_rel_err", a.bdf2_rc_rel_err)?;
+    d.set_item("bdf2_rtd_ndr_final_v", a.bdf2_rtd_ndr_final_v)?;
+    d.set_item("bdf2_rtd_ndr_stable", a.bdf2_rtd_ndr_stable)?;
+    d.set_item("sparam_mzi_unitarity_err", a.sparam_mzi_unitarity_err)?;
+    d.set_item("sparam_mzi_bar_t2", a.sparam_mzi_bar_t2)?;
+    d.set_item("sparam_mzi_cross_t2", a.sparam_mzi_cross_t2)?;
+    d.set_item("sparam_cnc_10m_net_t2", a.sparam_cnc_10m_net_t2)?;
+    d.set_item("batch_qfim_evals", a.batch_qfim_evals)?;
+    d.set_item("batch_qfim_max_residual", a.batch_qfim_max_residual)?;
+    d.set_item("batch_qfim_max_value", a.batch_qfim_max_value)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_solve_spice_dc_netlist<'py>(
+    py: Python<'py>,
+    netlist: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (parsed, volts, csc) =
+        grassmannian_circuit_sim_ext::solve_spice_dc_netlist(netlist)
+            .map_err(PyValueError::new_err)?;
+    let d = PyDict::new(py);
+    let vd = PyDict::new(py);
+    for (k, v) in volts {
+        vd.set_item(k, v)?;
+    }
+    d.set_item("analysis", parsed.analysis)?;
+    d.set_item("num_nodes", parsed.num_nodes)?;
+    d.set_item("subckt_calls", parsed.subckt_calls)?;
+    d.set_item("nnz", csc.nnz())?;
+    d.set_item("nodes", vd)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
     let d = PyDict::new(py);
@@ -5683,6 +5735,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_circuit_sim_phase23_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_solve_spice_dc_netlist, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;

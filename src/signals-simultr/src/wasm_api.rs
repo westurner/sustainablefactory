@@ -19,6 +19,9 @@ use signals_numerical_adapter::sato_grassmannian::{
     PlabicGrKNSolver, evaluate_akns_solitons, evaluate_ba_lax_pair,
 };
 use signals_numerical_adapter::tangential_swirl::SwirlMode;
+use signals_numerical_adapter::grassmannian_circuit_sim_ext::{
+    run_circuit_sim_phase23_audit, solve_spice_dc_netlist,
+};
 use signals_numerical_adapter::stratton_chu_fdtd::{
     run_e_rel_zero_ladder, run_stratton_chu_extensions_audit, run_stratton_chu_fdtd_audit,
 };
@@ -520,6 +523,53 @@ pub fn simultr_turner_model_19_audit_json() -> String {
     .to_string()
 }
 
+/// Export Hybrid Circuit Simulator Phase 2 & Phase 3 audit (sparse CSC 1,000-node ladder,
+/// SPICE .subckt parser, adaptive BDF2 RC & RTD-NDR, photonic Redheffer S-params, batched 3m-QFIM).
+#[wasm_bindgen]
+pub fn simultr_circuit_sim_phase23_audit_json() -> String {
+    match run_circuit_sim_phase23_audit() {
+        Ok(a) => serde_json::json!({
+            "backend": "signals-simultr-wasm",
+            "sparse_ladder_nodes": a.sparse_ladder_nodes,
+            "sparse_ladder_nnz": a.sparse_ladder_nnz,
+            "sparse_ladder_density": a.sparse_ladder_density,
+            "sparse_ladder_max_err": a.sparse_ladder_max_err,
+            "spice_subckt_vout_v": a.spice_subckt_vout_v,
+            "spice_subckt_calls": a.spice_subckt_calls,
+            "bdf2_rc_final_v": a.bdf2_rc_final_v,
+            "bdf2_rc_steps": a.bdf2_rc_steps,
+            "bdf2_rc_rel_err": a.bdf2_rc_rel_err,
+            "bdf2_rtd_ndr_stable": a.bdf2_rtd_ndr_stable,
+            "sparam_mzi_unitarity_err": a.sparam_mzi_unitarity_err,
+            "sparam_mzi_bar_t2": a.sparam_mzi_bar_t2,
+            "sparam_mzi_cross_t2": a.sparam_mzi_cross_t2,
+            "sparam_cnc_10m_net_t2": a.sparam_cnc_10m_net_t2,
+            "batch_qfim_evals": a.batch_qfim_evals,
+            "batch_qfim_max_residual": a.batch_qfim_max_residual,
+        })
+        .to_string(),
+        Err(e) => serde_json::json!({ "error": e }).to_string(),
+    }
+}
+
+/// Parse a SPICE netlist subset (`.op`/`.dc`/`.ac`/`.tran`, `.subckt`/`X`, `R/C/L/V/I`)
+/// and solve its DC operating point directly in WASM using the sparse `CSC` MNA solver.
+#[wasm_bindgen]
+pub fn simultr_spice_solve_dc_json(netlist: &str) -> String {
+    match solve_spice_dc_netlist(netlist) {
+        Ok((parsed, volts, csc)) => serde_json::json!({
+            "backend": "signals-simultr-wasm",
+            "analysis": parsed.analysis,
+            "num_nodes": parsed.num_nodes,
+            "subckt_calls": parsed.subckt_calls,
+            "nnz": csc.nnz(),
+            "nodes": volts,
+        })
+        .to_string(),
+        Err(e) => serde_json::json!({ "error": e }).to_string(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -599,6 +649,20 @@ mod tests {
         assert_eq!(m19["m19a_allows_chiral_slip"], false);
         assert_eq!(m19["m19b_allows_chiral_slip"], true);
         assert!((m19["ddf_visibility_0p6"].as_f64().unwrap() - 0.8).abs() < 1e-15);
+
+        let p23: serde_json::Value =
+            serde_json::from_str(&simultr_circuit_sim_phase23_audit_json()).expect("valid p23 json");
+        assert_eq!(p23["sparse_ladder_nodes"], 1000);
+        assert!(p23["sparse_ladder_max_err"].as_f64().unwrap() < 1e-8);
+        assert!((p23["spice_subckt_vout_v"].as_f64().unwrap() - 2.5).abs() < 1e-12);
+        assert!(p23["sparam_mzi_unitarity_err"].as_f64().unwrap() < 1e-13);
+        assert_eq!(p23["batch_qfim_evals"], 1024);
+
+        let sp: serde_json::Value = serde_json::from_str(&simultr_spice_solve_dc_json(
+            "* bridge\nV1 in 0 DC 10\nR1 in mid 2k\nR2 mid 0 2k\n.op\n.end\n",
+        ))
+        .expect("valid spice json");
+        assert!((sp["nodes"]["mid"].as_f64().unwrap() - 5.0).abs() < 1e-12);
         assert!((lhat["lhat_v4_net_readout_gain"].as_f64().unwrap() - 1.0).abs() < 1e-12);
     }
 }

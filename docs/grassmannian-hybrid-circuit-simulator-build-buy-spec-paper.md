@@ -259,9 +259,9 @@ Both standalone optics/electromagnetics papers—[Klein-Quadric Vector `Stratton
 ## 5. Phased Implementation Roadmap & Epistemic Boundaries
 
 - **Phase 1 (Complete):** Idempotent `scripts/install_ngspice.sh` (`ngspice-42` with KLU), Lean 4 master contract (`Signals.GrassmannianCircuitSim`), Apache-2.0 Rust MNA + multi-physics stamp audit (`grassmannian_circuit_sim.rs`), SymPy proofs, and live `ngspice -b` co-simulation parity tests.
-- **Phase 2 (Next):** Sparse `faer` / `CSC` LU solver for $>10{,}000$-node netlists, SPICE netlist parser subset (`.op`, `.dc`, `.ac`, `.tran`, `R/C/L/V/I/X`), and adaptive Gear/BDF2 stepping for stiff `RTD-NDR` limit-cycle oscillators.
-- **Phase 3:** `gdsfactory/sax` (`Apache-2.0`) S-parameter export/import for `48 OAM × 600 WDM` linear routing meshes and GPU/WebGPU batched `3m`-Schubert-`QFIM` sweeps.
-- **Epistemic Boundary:** Matching `ngspice` on lumped `RLC`/divider circuits verifies numerical correctness of the MNA solver; physical validation of `480`-layer `LHAT-v5` crosstalk, Semi-Dirac `D_it` suppression, `QCI-GXC` barrier accuracy, and cryogenic `QND` backaction remains quarantined in `Signals.Pending`.
+- **Phase 2 (Complete — `grassmannian_circuit_sim_ext.rs`):** Pure-Rust sparse `CSC` MNA solver (`1,000`-node ladder, `nnz = 2,998`, density `0.300%`, max err **`1.688e-13`**, O(N) zero-fill-in Thomas fast path), SPICE netlist parser subset (`.op`/`.dc`/`.ac`/`.tran`, `.subckt`/`.ends`, `R/C/L/V/I/X`, SI + unit suffixes e.g. `10pF`/`10nH`/`4.7kohm`; `C`/`L` counted as reactive metadata in DC mode, verified live against **`ngspice-42`** on a `9 V` `.subckt` bridge: `n1 = 9.0 V`, `n2 = 4.5 V`), and adaptive `BDF2` stiff ODE integrator (`RC` rel err **`8.90e-6`** in `321` steps; `RTD-NDR` limit-point stable at `0.220035 V`).
+- **Phase 3 (Complete — `grassmannian_circuit_sim_ext.rs` & `signals-simultr`):** Permissive Apache-2.0 linear photonic 2-port S-parameter Redheffer star-product engine (`MZI` unitarity err **`0.0`**, bar `1.0`, cross **`3.75e-33`**, `10 m` `CNC`-compensated fiber link $|S_{21}|^2 = \mathbf{1.0000000000000002}$), batched `3m`-`SchubertQFIM` sweep (`1,024` evals, max closure residual **`8.882e-16`**), and live WASM/HTTP exports (`simultr_circuit_sim_phase23_audit_json`, `simultr_spice_solve_dc_json`, `GET /api/sim/circuit-phase23`) bundled into the **`454K` `signals_simultr_bg.wasm`**. *(Optional future enhancement: external `gdsfactory/sax` XLA S-parameter import & `wgpu` compute dispatch for `> 10^6`-point sweeps.)*
+- **Epistemic Boundary:** Matching `ngspice` on lumped `RLC`/divider/`.subckt` circuits verifies numerical correctness of the MNA/sparse/SPICE solver; physical validation of `480`-layer `LHAT-v5` crosstalk, Semi-Dirac `D_it` suppression, `QCI-GXC` barrier accuracy, and cryogenic `QND` backaction remains quarantined in `Signals.Pending`.
 
 ---
 
@@ -278,12 +278,14 @@ cd src/signals && lake build Signals.GrassmannianCircuitSim Signals
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --lib grassmannian_circuit_sim::tests
 cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension-module
 
-# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (17 tests)
-/home/appuser/.venv/bin/pytest -v tests/test_grassmannian_circuit_sim_sympy_pyo3.py
+# 4. SymPy + PyO3 + live ngspice-42 co-simulation parity suite (19 tests incl. Phase 2/3 & .subckt)
+/home/appuser/.venv/bin/pytest -v tests/test_circuit_sim_phase23_pyo3.py tests/test_grassmannian_circuit_sim_sympy_pyo3.py
 
-# 5. signals-simultr server (10 clusters) + WASM exports (C3/C4 + E_rel->0 ladder)
+# 5. signals-simultr server (10 clusters) + WASM exports (C3/C4, E_rel->0 ladder, & Phase 2/3)
 cargo test --manifest-path src/signals-simultr/Cargo.toml --features "server sqlite media arrow hdf5 vortex"
 cargo test --manifest-path src/signals-simultr/Cargo.toml --features wasm --lib wasm_api::tests
+wasm-pack build --target web --release --out-dir src/particlewavefluid/src/subwaysim2/public/wasm/signals-simultr src/signals-simultr --no-default-features --features wasm
+node --test src/particlewavefluid/src/subwaysim2/src/lib/signalsWasmParity.test.js src/particlewavefluid/src/subwaysim2/src/lib/detectorModelRanking.test.js
 
 # 6. Vector Stratton-Chu & Turner Models -19a-19b- (100% branch coverage)
 /home/appuser/.venv/bin/pytest -q --cov=sustainablefactory.stratton_chu_fdtd --cov=sustainablefactory.turner_model_19 --cov-branch tests/test_stratton_chu_fdtd_sympy_pyo3.py tests/test_turner_model_19_sympy_pyo3.py
