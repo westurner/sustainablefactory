@@ -68,7 +68,7 @@ flowchart TB
 
 ### 4.1 Role of Weak-Form `OSID` (`QCI-OSID` / `G-SHP-OSID`) in Noisy Phase Retrieval
 
-- **Where `OSID` helps directly (Methods 2 & 6):** When detector intensity frames $I(\mathbf{x}, t)$ contain shot/readout noise, finite-difference derivatives ($\partial_t\rho$, $\partial_x\rho$, $\partial_x^2\sqrt{\rho}$) amplify noise catastrophically. Applying our discrete-adjoint weak-form `G-SHP-OSID` ([3+1D GR/`OSID`](grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md), line 33; [Sato/NS/Yoshida/`OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md), lines 99 and 117) transfers derivatives onto smooth B-splines $\tau_m(u)=u^m(1-u)^2$ and compact $\sin^4$ test functions (`31.3×–65.5×` lower noisy error in our PDE benchmarks, and `1.88×–4.57×` voxel pruning with `Splat3D` weights; direct noisy `TIE`/`iGPE` runs remain future validation).
+- **Where `OSID` helps directly (Methods 2 & 6 — directly measured in `py_oam_and_noisy_osid_audit()`, zero-mean noise):** When detector intensity frames $I(\mathbf{x}, t)$ contain noise, finite-difference derivatives ($\partial_t\rho$, $\partial_x\rho$, $\partial_x^2\sqrt{\rho}$) amplify noise. Applying discrete-adjoint weak-form `G-SHP-OSID` with even $C^3$ compact weights $w_m(x) = \cos^4(\frac{\pi x}{2L})\cos(\frac{m\pi x}{L})$ cuts zero-mean noisy `TIE` (`σ = 0.02`) error **`97.14×`** (`0.08985 → 0.000925`) and noisy `iGPE` (`σ = 0.005`, $a''/a$) error **`172.09×`** (`0.35090 → 0.002039`). *(Existing PDE context: `31.3×–65.5×` in [Sato/NS/Yoshida/`OSID`](grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md) L. 99, 117 and `1.88×` pruning in [3+1D GR/`OSID`](grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md) L. 33.)*
 - **Where `OSID` does *not* help:** `QCI-OSID`'s zero-one law ([`QCI-OSID`](grassmannian-quantum-causal-one-shot-system-identification-paper.md), lines 24 and 273) assumes a linearly parameterized operator acting on field observations—it **cannot** bypass Blaschke / gauge non-uniqueness on raw single-pixel $I(t)$ alone, nor does it outperform closed-form 3-phase `SPIDER` (`4.44e-15 rad`) or dual-quadrature `I/Q` homodyne (`4.44e-16 rad`) when phase-shifted references are available.
 
 ### 4.2 Recovery of Orbital Angular Momentum (`OAM`) Parameters
@@ -81,7 +81,18 @@ For a Laguerre–Gaussian vortex beam carrying radial index $p$, topological cha
 | **Handedness / sign $\operatorname{sgn}(\ell)$** | **No** (ambiguous under $\psi \mapsto \psi^*$) | Reference interference (`I/Q` homodyne fork, tilted plane wave), astigmatic cylindrical lens (converts $\ell$ to $\ell$ dark stripes tilted $\pm 45^\circ$), **triangular aperture**, or multi-plane **`TIE` / Gouy** ($2p+\|\ell\|+1$) | Directly matches `homodyne_iq_exact_recovery` (Method 5) separating $+\pi/3$ vs. $-\pi/3$ |
 | **Differential $\|\Delta\ell\|$ & $\phi_{\mathrm{OAM}}$** | **Yes** (from fringe shift) | Known slit geometry ($d, \lambda, L$) + visibility $\mathcal{V}$ | `fraunhoferOAMDoubleSlit_vortex_null_at_pi`: exact dark core at $(\Delta\ell=1, \phi=\pi)$ |
 | **Radial index $p$** | **Yes** (concentric rings) | Clean 2D spatial frame (no single-pixel $I(t)$) | Counts $p$ dark radial nodes ($p+1$ concentric rings) |
-| **Full mode spectrum $\{c_{p,\ell}\}$** | **No** (multi-mode non-unique) | Multi-plane `TIE`, off-axis holography (`I/Q`), `MPLC`/mode sorter, or `4ℓ²` `QFIM` metrology | Connected to `Signals.DFT` Sec. 26–28 (`maxwell_em_poincare_ez_oam_true_qfim_and_fubini_study_identities`) |
+| **Full mode spectrum $\{c_{p,\ell}\}$** | **No** (multi-mode non-unique) | Multi-plane `TIE`, off-axis holography (`I/Q`), `MPLC`/mode sorter, or `4ℓ²` `QFIM` metrology | Connected to `Signals.DFT` Sec. 27.5 (`oamSuperpositionQfimPhi = 4ℓ²`, line 9897), `Signals.IQ`, `Signals.Homodyne`, and [Holographic Depth Recovery](grassmannian-holographic-imaging-depth-recovery-paper.md) |
+
+#### Live Verified `OAM` & Noisy `OSID` Benchmarks (`py_oam_and_noisy_osid_audit()`, `58.54 ms`)
+
+| Benchmark | Measured Result | Exactness / Gain |
+| :--- | ---: | :--- |
+| **Noisy `TIE` (`σ = 0.02`, zero-mean): FD vs. weak `OSID`** | `0.08985` → **`0.000925`** | **`97.14×` lower error** (zero derivs on noisy $\rho$) |
+| **Noisy `iGPE` (`σ = 0.005`, zero-mean, $a''/a$): FD vs. weak `OSID`** | `0.35090` → **`0.002039`** | **`172.09×` lower error** (double IBP onto $w_m''$) |
+| **3-plane astigmatic `TIE` OAM (`40×40` 2D DFT, $\ell = \pm 2$)** | **`5.965e-9`** | Exact signed $\ell$ from $I(x,y,0,\pm\Delta z)$ ($-\frac{k_0^2}{4\alpha P}\iint(x^2-y^2)\partial_z^2 I\,dx\,dy$) |
+| **Single-frame spatial off-axis fork holography (`48×48`, $\ell \in [-3, +3]$)** | **`8.882e-16`** | **`7/7` exact** integer charges via $I e^{+ik_c x}$ + 2D LPF |
+| **`MPLC` / log-polar unitary demux (`{-2, +1, +3}`)** | **`2.776e-16`** | Exact complex $c_\ell$ (note: $\|c_\ell\|^2$ alone drops inter-mode phase) |
+| **`4ℓ²` `QFIM` metrology ($\ell = 1, 3, 5$)** | `4.0`, `36.0`, `100.0` | Max rel err **`3.333e-11`** (`25×` QCRB gain at $\ell = 5$) |
 
 ## 5. Reproducible Validation Commands
 

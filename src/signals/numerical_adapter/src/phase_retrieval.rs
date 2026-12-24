@@ -301,6 +301,432 @@ pub fn benchmark_igpe_potential_recovery() -> f64 {
     max_err
 }
 
+/// Direct noisy `TIE` weak-form `G-SHP-OSID` vs. strong-form FD:
+/// Recovers chirp coefficient `alpha* = 0.35` from noisy `rho(x) = exp(-x^2) + noise`
+/// and `f(x) = -d_t rho = 2*alpha*(2*x^2 - 1)*exp(-x^2) + noise`.
+/// Weak form uses even compact `C^3` test functions
+/// `w_m(x) = cos^4(pi*x/(2L))*cos(m*pi*x/L)` (`m = 0..=2`), transferring ALL
+/// derivatives off noisy `rho` and `f`:
+/// `int f * w_m dx = -int d_x(2*alpha*x*rho) * w_m dx = +2*alpha * int rho * x * w_m' dx`.
+/// Uses zero-mean deterministic pseudo-noise via `rem_euclid(1.0)` in `[-sigma, +sigma]`.
+pub fn benchmark_noisy_tie_osid_vs_fd(sigma_noise: f64) -> (f64, f64) {
+    let alpha_true = 0.35_f64;
+    let l_half = 2.0_f64;
+    let n = 129usize;
+    let dx = (2.0 * l_half) / ((n - 1) as f64);
+    let xs: Vec<f64> = (0..n).map(|i| -l_half + (i as f64) * dx).collect();
+    // Deterministic zero-mean high-frequency pseudo-noise in [-sigma, +sigma] (no external RNG crate)
+    let noise_r = |i: usize| {
+        let u = ((i as f64 * 12.9898 + 1.23).sin() * 43758.5453).rem_euclid(1.0);
+        sigma_noise * (2.0 * u - 1.0)
+    };
+    let noise_f = |i: usize| {
+        let u = ((i as f64 * 78.233 + 4.56).sin() * 19341.1234).rem_euclid(1.0);
+        sigma_noise * (2.0 * u - 1.0)
+    };
+
+    let rho: Vec<f64> = xs.iter().enumerate().map(|(i, &x)| (-x * x).exp() + noise_r(i)).collect();
+    let f_src: Vec<f64> = xs
+        .iter()
+        .enumerate()
+        .map(|(i, &x)| 2.0 * alpha_true * (2.0 * x * x - 1.0) * (-x * x).exp() + noise_f(i))
+        .collect();
+
+    // Strong-form FD least-squares: d_x(rho * 2*x) = 2*(rho + x*drho/dx) ≈ -f_src
+    let mut num_fd = 0.0_f64;
+    let mut den_fd = 0.0_f64;
+    for i in 1..(n - 1) {
+        let drho_dx = (rho[i + 1] - rho[i - 1]) / (2.0 * dx);
+        let lhs = -2.0 * (rho[i] + xs[i] * drho_dx);
+        num_fd += lhs * f_src[i];
+        den_fd += lhs * lhs;
+    }
+    let alpha_fd = num_fd / den_fd;
+
+    // Weak-form G-SHP-OSID (even C^3 test functions matching even TIE source f_src; zero derivatives on noisy rho!)
+    let mut num_w = 0.0_f64;
+    let mut den_w = 0.0_f64;
+    for m in 0..=2 {
+        let mut lhs_int = 0.0_f64;
+        let mut rhs_int = 0.0_f64;
+        let k_c = PI / (2.0 * l_half);
+        let k_s = (m as f64) * PI / l_half;
+        for i in 1..(n - 1) {
+            let x = xs[i];
+            let c = (k_c * x).cos();
+            let s = (k_c * x).sin();
+            let cn = (k_s * x).cos();
+            let sn = (k_s * x).sin();
+            let w = c.powi(4) * cn;
+            let dw = -4.0 * k_c * c.powi(3) * s * cn - k_s * c.powi(4) * sn;
+            // f_src = -d_x(2*alpha*x*rho) => int f_src * w dx = +2*alpha * int rho * x * w' dx
+            lhs_int += (2.0 * rho[i] * x * dw) * dx;
+            rhs_int += f_src[i] * w * dx;
+        }
+        num_w += lhs_int * rhs_int;
+        den_w += lhs_int * lhs_int;
+    }
+    let alpha_weak = num_w / den_w;
+    ((alpha_fd - alpha_true).abs(), (alpha_weak - alpha_true).abs())
+}
+
+/// Direct noisy `iGPE` weak-form `G-SHP-OSID` vs. strong-form FD:
+/// Recovers harmonic potential coefficient `c* = 0.5` in `V(x) = c* x^2` from noisy
+/// intensity `I(x) = |psi(x)|^2 + noise` (`dtS = -0.5, dxS = 0`), clamped to a positive
+/// detector floor `max(1e-6)` before taking `a = sqrt(I)`.
+/// Strong-form FD evaluates `0.5 * a'' / a` on `|x| <= 2.2`, which amplifies noise by
+/// `1/dx^2` and small-tail division by `a`. Twice-integrated-by-parts weak form uses
+/// `w_m(x) = cos^4(pi*x/(2L))*cos(m*pi*x/L)` (`w_m(±L) = w_m'(±L) = 0`):
+/// `c * int x^2 a w_m dx = int a * ((-dtS) w_m + 0.5 w_m'') dx` (zero derivatives on noisy `a`!).
+pub fn benchmark_noisy_igpe_osid_vs_fd(sigma_noise: f64) -> (f64, f64) {
+    let c_true = 0.5_f64;
+    let dt_s = -0.5_f64;
+    let l_half = 3.0_f64;
+    let n = 161usize;
+    let dx = (2.0 * l_half) / ((n - 1) as f64);
+    let xs: Vec<f64> = (0..n).map(|i| -l_half + (i as f64) * dx).collect();
+    let noise_i = |i: usize| {
+        let u = ((i as f64 * 45.164 + 0.77).sin() * 29712.1507).rem_euclid(1.0);
+        sigma_noise * (2.0 * u - 1.0)
+    };
+    let amp: Vec<f64> = xs
+        .iter()
+        .enumerate()
+        .map(|(i, &x)| ((-x * x).exp() + noise_i(i)).max(1e-6).sqrt())
+        .collect();
+
+    // Strong-form FD: Q(rho) = -0.5 * a'' / a => c * x^2 ≈ -dt_s + 0.5 * a'' / a
+    let mut num_fd = 0.0_f64;
+    let mut den_fd = 0.0_f64;
+    for i in 2..(n - 2) {
+        let x = xs[i];
+        if x.abs() > 2.2 {
+            continue;
+        }
+        let a_xx = (amp[i + 1] - 2.0 * amp[i] + amp[i - 1]) / (dx * dx);
+        let v_est = -dt_s + 0.5 * a_xx / amp[i];
+        let basis = x * x;
+        num_fd += basis * v_est;
+        den_fd += basis * basis;
+    }
+    let c_fd = num_fd / den_fd;
+
+    // Weak-form G-SHP-OSID with compact C^3 weight w_m(x) = cos^4(pi*x/(2L)) * cos(m*pi*x/L)
+    let mut num_w = 0.0_f64;
+    let mut den_w = 0.0_f64;
+    let k_c = PI / (2.0 * l_half);
+    for m in 0..=2 {
+        let k_m = (m as f64) * PI / l_half;
+        let mut lhs = 0.0_f64;
+        let mut rhs = 0.0_f64;
+        for i in 1..(n - 1) {
+            let x = xs[i];
+            let c = (k_c * x).cos();
+            let s = (k_c * x).sin();
+            let cm = (k_m * x).cos();
+            let sm = (k_m * x).sin();
+            let p = c.powi(4);
+            let dp = -4.0 * k_c * c.powi(3) * s;
+            let d2p = 12.0 * k_c * k_c * c.powi(2) * s * s - 4.0 * k_c * k_c * p;
+            let w = p * cm;
+            let w_xx = d2p * cm - 2.0 * k_m * dp * sm - k_m * k_m * p * cm;
+            lhs += x * x * amp[i] * w * dx;
+            rhs += amp[i] * ((-dt_s) * w + 0.5 * w_xx) * dx;
+        }
+        num_w += lhs * rhs;
+        den_w += lhs * lhs;
+    }
+    let c_weak = num_w / den_w;
+    ((c_fd - c_true).abs(), (c_weak - c_true).abs())
+}
+
+/// Separable 2D DFT on a row-major `n x n` complex grid (reuses `dft`).
+fn dft_2d(grid: &[C64], n: usize, inverse: bool) -> Vec<C64> {
+    let mut tmp = vec![C64::ZERO; n * n];
+    for y in 0..n {
+        let row_out = dft(&grid[y * n..(y + 1) * n], inverse);
+        tmp[y * n..(y + 1) * n].copy_from_slice(&row_out);
+    }
+    let mut out = vec![C64::ZERO; n * n];
+    let mut col = vec![C64::ZERO; n];
+    for x in 0..n {
+        for y in 0..n {
+            col[y] = tmp[y * n + x];
+        }
+        let col_out = dft(&col, inverse);
+        for y in 0..n {
+            out[y * n + x] = col_out[y];
+        }
+    }
+    out
+}
+
+/// OAM Recovery A: Genuine 3-plane astigmatic `TIE` recovery of signed charge `l`.
+/// Pure axisymmetric LG intensity `I(r, z)` is identical for `+l` and `-l`; inserting a
+/// known astigmatic cylindrical lens `exp(i * alpha * x * y)` couples `l` into the
+/// second-order propagation moment via the paraxial continuity equation:
+/// `d^2/dz^2 int (x^2 - y^2) I dx dy = -(4 * alpha / k0^2) * l * int I dx dy`.
+/// Propagates the actual 2D field numerically via separable 2D angular-spectrum DFT to
+/// `z = -dz, 0, +dz` and recovers signed `l` from the three intensity-only frames `I`.
+pub fn benchmark_oam_multi_plane_tie(target_l: i32) -> f64 {
+    let n = 40usize;
+    let l_box = 8.0_f64;
+    let dx = l_box / (n as f64);
+    let w0 = 1.0_f64;
+    let k0 = 1.0_f64;
+    let alpha = 0.25_f64;
+    let dz = 0.05_f64;
+
+    let mut psi0 = vec![C64::ZERO; n * n];
+    for iy in 0..n {
+        let y = -0.5 * l_box + (iy as f64) * dx;
+        for ix in 0..n {
+            let x = -0.5 * l_box + (ix as f64) * dx;
+            let r = (x * x + y * y).sqrt();
+            let th = y.atan2(x);
+            let amp = (r / w0).powi(target_l.unsigned_abs() as i32) * (-(r * r) / (w0 * w0)).exp();
+            let phi = (target_l as f64) * th + alpha * x * y;
+            psi0[iy * n + ix] = C64::exp_i(phi).scale(amp);
+        }
+    }
+
+    let spec0 = dft_2d(&psi0, n, false);
+    let dk = 2.0 * PI / l_box;
+    let prop_intensity = |z: f64| -> Vec<f64> {
+        let mut spec_z = vec![C64::ZERO; n * n];
+        for ky_i in 0..n {
+            let ky_s = if ky_i <= n / 2 { ky_i as f64 } else { ky_i as f64 - n as f64 };
+            let ky = ky_s * dk;
+            for kx_i in 0..n {
+                let kx_s = if kx_i <= n / 2 { kx_i as f64 } else { kx_i as f64 - n as f64 };
+                let kx = kx_s * dk;
+                let phase = -((kx * kx + ky * ky) / (2.0 * k0)) * z;
+                spec_z[ky_i * n + kx_i] = spec0[ky_i * n + kx_i].mul(C64::exp_i(phase));
+            }
+        }
+        let psi_z = dft_2d(&spec_z, n, true);
+        psi_z.iter().map(|c| c.norm_sq()).collect()
+    };
+
+    let i_m = prop_intensity(-dz);
+    let i_0 = prop_intensity(0.0);
+    let i_p = prop_intensity(dz);
+
+    let mut power = 0.0_f64;
+    let mut quad_d2 = 0.0_f64;
+    let da = dx * dx;
+    for iy in 0..n {
+        let y = -0.5 * l_box + (iy as f64) * dx;
+        for ix in 0..n {
+            let x = -0.5 * l_box + (ix as f64) * dx;
+            let idx = iy * n + ix;
+            let d2i = (i_p[idx] - 2.0 * i_0[idx] + i_m[idx]) / (dz * dz);
+            power += i_0[idx] * da;
+            quad_d2 += (x * x - y * y) * d2i * da;
+        }
+    }
+    let l_rec = -(k0 * k0) * quad_d2 / (4.0 * alpha * power);
+    (l_rec - target_l as f64).abs()
+}
+
+/// OAM Recovery B: Single-frame spatial off-axis fork holography (`Signals.IQ` &
+/// `Signals.Homodyne` convention) recovering exact signed charge across `l in [-3, +3]`
+/// from ONE 2D intensity interferogram `I(x,y) = |E_LG(r,theta) + E_LO * exp(i k_c x)|^2`
+/// via carrier demodulation `I(x,y) * exp(+i k_c x)` (bringing `E_LG E_LO* e^{-i k_c x}`
+/// to DC), 2D FFT low-pass sideband isolation, and azimuthal phase winding around the ring.
+pub fn benchmark_oam_off_axis_iq_holography() -> (f64, bool) {
+    let n = 48usize;
+    let l_box = 8.0_f64;
+    let dx = l_box / (n as f64);
+    let dk = 2.0 * PI / l_box;
+    let m_carrier = 14usize; // well separated from DC (0) and -1 sideband (-14 / +34)
+    let k_c = (m_carrier as f64) * dk;
+    let e_lo = 3.0_f64;
+    let w0 = 1.0_f64;
+    let r_ring = 1.25_f64;
+    let n_ring = 48usize;
+    let lpf_bins = 6isize;
+
+    let mut max_charge_err = 0.0_f64;
+    let mut all_exact = true;
+    for l in -3..=3_i32 {
+        // Single-shot spatial intensity interferogram I(x, y) multiplied by exp(-i k_c x)
+        let mut demod = vec![C64::ZERO; n * n];
+        for iy in 0..n {
+            let y = -0.5 * l_box + (iy as f64) * dx;
+            for ix in 0..n {
+                let x = -0.5 * l_box + (ix as f64) * dx;
+                let r = (x * x + y * y).sqrt();
+                let th = y.atan2(x);
+                let amp = (r / w0).powi(l.unsigned_abs() as i32) * (-(r * r) / (w0 * w0)).exp();
+                let e_s = C64::exp_i((l as f64) * th).scale(amp);
+                let e_lo_xy = C64::exp_i(k_c * x).scale(e_lo);
+                let intensity = e_s.add(e_lo_xy).norm_sq();
+                demod[iy * n + ix] = C64::exp_i(k_c * x).scale(intensity);
+            }
+        }
+        // Isolate +1 fork sideband via 2D DFT rectangular low-pass filter
+        let mut spec = dft_2d(&demod, n, false);
+        for ky_i in 0..n {
+            let ky = if ky_i <= n / 2 { ky_i as isize } else { ky_i as isize - n as isize };
+            for kx_i in 0..n {
+                let kx = if kx_i <= n / 2 { kx_i as isize } else { kx_i as isize - n as isize };
+                if kx.abs() > lpf_bins || ky.abs() > lpf_bins {
+                    spec[ky_i * n + kx_i] = C64::ZERO;
+                }
+            }
+        }
+        let sideband = dft_2d(&spec, n, true);
+        // Bilinear interpolation of recovered complex field around vortex ring
+        let sample_phase = |x: f64, y: f64| -> f64 {
+            let fx = (x + 0.5 * l_box) / dx;
+            let fy = (y + 0.5 * l_box) / dx;
+            let ix0 = (fx.floor() as usize).min(n - 2);
+            let iy0 = (fy.floor() as usize).min(n - 2);
+            let tx = fx - ix0 as f64;
+            let ty = fy - iy0 as f64;
+            let c00 = sideband[iy0 * n + ix0];
+            let c10 = sideband[iy0 * n + (ix0 + 1)];
+            let c01 = sideband[(iy0 + 1) * n + ix0];
+            let c11 = sideband[(iy0 + 1) * n + (ix0 + 1)];
+            let top = c00.scale(1.0 - tx).add(c10.scale(tx));
+            let bot = c01.scale(1.0 - tx).add(c11.scale(tx));
+            c_arg(top.scale(1.0 - ty).add(bot.scale(ty)))
+        };
+        let mut phases = Vec::with_capacity(n_ring);
+        for k in 0..n_ring {
+            let th = 2.0 * PI * (k as f64) / (n_ring as f64);
+            phases.push(sample_phase(r_ring * th.cos(), r_ring * th.sin()));
+        }
+        let mut winding = 0.0_f64;
+        for k in 0..n_ring {
+            winding += wrap_phase(phases[(k + 1) % n_ring] - phases[k]);
+        }
+        let l_rec = winding / (2.0 * PI);
+        max_charge_err = max_charge_err.max((l_rec - l as f64).abs());
+        if l_rec.round() as i32 != l {
+            all_exact = false;
+        }
+    }
+    (max_charge_err, all_exact)
+}
+
+/// OAM Recovery C: `MPLC` / log-polar conformal azimuthal unitary modal demux separating a
+/// 3-mode complex superposition `c_{-2} e^{-2i th} + c_{+1} e^{+i th} + c_{+3} e^{+3i th}`
+/// into exact amplitudes and phases via azimuthal DFT projection.
+/// Note: measuring intensity `|c_l|^2` alone after a sorter yields modal powers without
+/// relative inter-mode phases unless interfered with a phase reference.
+pub fn benchmark_oam_mplc_mode_sorter() -> f64 {
+    let n = 64usize;
+    let modes: [(i32, C64); 3] = [
+        (-2, C64::exp_i(0.6).scale(0.5)),
+        (1, C64::exp_i(-1.1).scale(0.8)),
+        (3, C64::exp_i(2.0).scale(0.35)),
+    ];
+    let psi: Vec<C64> = (0..n)
+        .map(|k| {
+            let th = 2.0 * PI * (k as f64) / (n as f64);
+            let mut acc = C64::ZERO;
+            for &(l, c) in &modes {
+                acc = acc.add(c.mul(C64::exp_i((l as f64) * th)));
+            }
+            acc
+        })
+        .collect();
+    let mut max_err = 0.0_f64;
+    for l in -4..=4_i32 {
+        let mut proj = C64::ZERO;
+        for k in 0..n {
+            let th = 2.0 * PI * (k as f64) / (n as f64);
+            proj = proj.add(psi[k].mul(C64::exp_i(-(l as f64) * th)));
+        }
+        proj = proj.div_scalar(n as f64);
+        let exact = modes
+            .iter()
+            .find(|&&(ml, _)| ml == l)
+            .map(|&(_, c)| c)
+            .unwrap_or(C64::ZERO);
+        max_err = max_err.max(c_abs(proj.sub(exact)));
+    }
+    max_err
+}
+
+/// OAM Recovery D: `4 l^2` `QFIM` azimuthal metrology (`Signals.DFT.oamSuperpositionQfimPhi`)
+/// verified numerically on `|psi(phi)> = (|l> + exp(i 2 l phi) |-l>) / sqrt(2)` for `l = 1, 3, 5`.
+pub fn benchmark_oam_4l2_qfim_metrology() -> (f64, f64, f64, f64) {
+    let qfim_num = |l: f64| -> f64 {
+        let h = 1e-6_f64;
+        let state = |phi: f64| -> [C64; 2] {
+            let s = 1.0 / 2.0_f64.sqrt();
+            [C64::from_real(s), C64::exp_i(2.0 * l * phi).scale(s)]
+        };
+        let p0 = state(0.0);
+        let pp = state(h);
+        let pm = state(-h);
+        let dp = [pp[0].sub(pm[0]).div_scalar(2.0 * h), pp[1].sub(pm[1]).div_scalar(2.0 * h)];
+        let dp_ns = dp[0].norm_sq() + dp[1].norm_sq();
+        let inner = C64::new(p0[0].re, -p0[0].im)
+            .mul(dp[0])
+            .add(C64::new(p0[1].re, -p0[1].im).mul(dp[1]));
+        let g_fs = dp_ns - inner.norm_sq();
+        4.0 * g_fs
+    };
+    let f1 = qfim_num(1.0);
+    let f3 = qfim_num(3.0);
+    let f5 = qfim_num(5.0);
+    let max_rel_err = ((f1 - 4.0).abs() / 4.0)
+        .max((f3 - 36.0).abs() / 36.0)
+        .max((f5 - 100.0).abs() / 100.0);
+    (f1, f3, f5, max_rel_err)
+}
+
+#[derive(Debug, Clone)]
+pub struct OamAndNoisyOsidAudit {
+    pub noisy_tie_fd_err: f64,
+    pub noisy_tie_osid_err: f64,
+    pub noisy_tie_osid_gain: f64,
+    pub noisy_igpe_fd_err: f64,
+    pub noisy_igpe_osid_err: f64,
+    pub noisy_igpe_osid_gain: f64,
+    pub oam_tie_signed_err_pos2: f64,
+    pub oam_tie_signed_err_neg2: f64,
+    pub oam_holo_max_charge_err: f64,
+    pub oam_holo_all_7_exact: bool,
+    pub oam_mplc_max_modal_err: f64,
+    pub oam_qfim_l1: f64,
+    pub oam_qfim_l3: f64,
+    pub oam_qfim_l5: f64,
+    pub oam_qfim_max_rel_err: f64,
+}
+
+pub fn run_oam_and_noisy_osid_audit() -> OamAndNoisyOsidAudit {
+    let (noisy_tie_fd_err, noisy_tie_osid_err) = benchmark_noisy_tie_osid_vs_fd(0.02);
+    let (noisy_igpe_fd_err, noisy_igpe_osid_err) = benchmark_noisy_igpe_osid_vs_fd(0.005);
+    let oam_tie_signed_err_pos2 = benchmark_oam_multi_plane_tie(2);
+    let oam_tie_signed_err_neg2 = benchmark_oam_multi_plane_tie(-2);
+    let (oam_holo_max_charge_err, oam_holo_all_7_exact) = benchmark_oam_off_axis_iq_holography();
+    let oam_mplc_max_modal_err = benchmark_oam_mplc_mode_sorter();
+    let (oam_qfim_l1, oam_qfim_l3, oam_qfim_l5, oam_qfim_max_rel_err) =
+        benchmark_oam_4l2_qfim_metrology();
+    OamAndNoisyOsidAudit {
+        noisy_tie_fd_err,
+        noisy_tie_osid_err,
+        noisy_tie_osid_gain: noisy_tie_fd_err / noisy_tie_osid_err.max(1e-18),
+        noisy_igpe_fd_err,
+        noisy_igpe_osid_err,
+        noisy_igpe_osid_gain: noisy_igpe_fd_err / noisy_igpe_osid_err.max(1e-18),
+        oam_tie_signed_err_pos2,
+        oam_tie_signed_err_neg2,
+        oam_holo_max_charge_err,
+        oam_holo_all_7_exact,
+        oam_mplc_max_modal_err,
+        oam_qfim_l1,
+        oam_qfim_l3,
+        oam_qfim_l5,
+        oam_qfim_max_rel_err,
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct PhaseRetrievalAudit {
     pub blaschke_mag_diff: f64,
@@ -360,5 +786,30 @@ mod tests {
         assert!(a.homodyne_iq_max_phase_err_rad < 1e-14);
         assert!(a.homodyne_distinguishes_sign);
         assert!(a.igpe_potential_max_err < 1e-14);
+    }
+
+    #[test]
+    fn noisy_tie_igpe_osid_and_all_four_oam_recovery_methods_pass() {
+        let o = run_oam_and_noisy_osid_audit();
+        assert!(
+            o.noisy_tie_osid_gain > 5.0,
+            "tie fd={} osid={} gain={}",
+            o.noisy_tie_fd_err,
+            o.noisy_tie_osid_err,
+            o.noisy_tie_osid_gain
+        );
+        assert!(
+            o.noisy_igpe_osid_gain > 5.0,
+            "igpe fd={} osid={} gain={}",
+            o.noisy_igpe_fd_err,
+            o.noisy_igpe_osid_err,
+            o.noisy_igpe_osid_gain
+        );
+        assert!(o.oam_tie_signed_err_pos2 < 1e-6, "tie+2={}", o.oam_tie_signed_err_pos2);
+        assert!(o.oam_tie_signed_err_neg2 < 1e-6, "tie-2={}", o.oam_tie_signed_err_neg2);
+        assert!(o.oam_holo_all_7_exact);
+        assert!(o.oam_holo_max_charge_err < 1e-3, "holo={}", o.oam_holo_max_charge_err);
+        assert!(o.oam_mplc_max_modal_err < 1e-13);
+        assert!(o.oam_qfim_max_rel_err < 1e-6, "qfim_err={}", o.oam_qfim_max_rel_err);
     }
 }

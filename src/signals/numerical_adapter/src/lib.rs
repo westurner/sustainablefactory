@@ -5063,6 +5063,29 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_oam_and_noisy_osid_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let o = phase_retrieval::run_oam_and_noisy_osid_audit();
+    let d = PyDict::new(py);
+    d.set_item("noisy_tie_fd_err", o.noisy_tie_fd_err)?;
+    d.set_item("noisy_tie_osid_err", o.noisy_tie_osid_err)?;
+    d.set_item("noisy_tie_osid_gain", o.noisy_tie_osid_gain)?;
+    d.set_item("noisy_igpe_fd_err", o.noisy_igpe_fd_err)?;
+    d.set_item("noisy_igpe_osid_err", o.noisy_igpe_osid_err)?;
+    d.set_item("noisy_igpe_osid_gain", o.noisy_igpe_osid_gain)?;
+    d.set_item("oam_tie_signed_err_pos2", o.oam_tie_signed_err_pos2)?;
+    d.set_item("oam_tie_signed_err_neg2", o.oam_tie_signed_err_neg2)?;
+    d.set_item("oam_holo_max_charge_err", o.oam_holo_max_charge_err)?;
+    d.set_item("oam_holo_all_7_exact", o.oam_holo_all_7_exact)?;
+    d.set_item("oam_mplc_max_modal_err", o.oam_mplc_max_modal_err)?;
+    d.set_item("oam_qfim_l1", o.oam_qfim_l1)?;
+    d.set_item("oam_qfim_l3", o.oam_qfim_l3)?;
+    d.set_item("oam_qfim_l5", o.oam_qfim_l5)?;
+    d.set_item("oam_qfim_max_rel_err", o.oam_qfim_max_rel_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_phase_retrieval_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = phase_retrieval::run_phase_retrieval_audit();
     let d = PyDict::new(py);
@@ -5816,6 +5839,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_oam_and_noisy_osid_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
