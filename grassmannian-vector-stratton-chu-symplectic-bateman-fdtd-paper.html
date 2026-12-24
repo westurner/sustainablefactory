@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Klein-Quadric Vector Stratton–Chu Diffraction and Symplectic–Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" href="grassmannian-turner-models-19a-19b-optics-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Klein-Quadric Vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Diffraction and Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code>: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#review-of-existing-signals-maxwell-twistor-mechanics-invariant-bridge">1. Review of Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Maxwell &amp; Twistor Mechanics + Invariant Bridge</a><ul>
+<li><a class="reference internal" href="#exact-sign-scale-bridge-signals-dft-leftrightarrow-signals-vectorstrattonchu">1.1 Exact Sign &amp; Scale Bridge (<code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-lean-4-theorems-signals-vectorstrattonchu-8-509-8-509-jobs">2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>, <code class="docutils literal notranslate"><span class="pre">8,509/8,509</span></code> Jobs)</a></li>
+<li><a class="reference internal" href="#five-step-blueprint-for-full-3d-strattonchu-implementation">3. Five-Step Blueprint for Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Implementation</a></li>
+<li><a class="reference internal" href="#verified-multi-language-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3">4. Verified Multi-Language Check Figures (45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Rust/PyO3)</a><ul>
+<li><a class="reference internal" href="#four-regime-em-2-form-klein-quadric-classification-c-1">4.1 Four-Regime EM 2-Form Klein-Quadric Classification (<span class="math notranslate nohighlight">\(c = 1\)</span>)</a></li>
+<li><a class="reference internal" href="#si-vacuum-plane-wave-fr-4-lossy-dielectric-check-figures">4.2 SI Vacuum Plane-Wave &amp; FR-4 Lossy Dielectric Check Figures</a></li>
+<li><a class="reference internal" href="#symplecticbateman-yee-fdtd-stability-magic-timestep-convergence-3d-cfl">4.3 Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code> Stability, Magic Timestep, Convergence, &amp; 3D CFL</a></li>
+<li><a class="reference internal" href="#full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate-stratton-chu-3d">4.4 Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Validation: Analytic Hertzian Electric Dipole (<code class="docutils literal notranslate"><span class="pre">integrate_stratton_chu_3d</span></code>)</a></li>
+<li><a class="reference internal" href="#end-to-end-5-step-3d-symplecticbateman-yee-nffft-243-grid-40-steps-s-1d-0-5-1-3">4.5 End-to-End 5-Step 3D Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> (<code class="docutils literal notranslate"><span class="pre">24³</span></code> Grid, <code class="docutils literal notranslate"><span class="pre">40</span></code> Steps, <code class="docutils literal notranslate"><span class="pre">S_1D</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">&lt;</span> <span class="pre">1/√3</span></code>)</a></li>
+<li><a class="reference internal" href="#five-method-e-rel-0-ladder-py-e-rel-zero-ladder-r-200-lambda-10-kr-40-pi">4.6 Five-Method <code class="docutils literal notranslate"><span class="pre">E_rel</span> <span class="pre">→</span> <span class="pre">0</span></code> Ladder (<code class="docutils literal notranslate"><span class="pre">py_e_rel_zero_ladder()</span></code>, <span class="math notranslate nohighlight">\(r = 200\)</span>, <span class="math notranslate nohighlight">\(\lambda = 10\)</span>, <span class="math notranslate nohighlight">\(kr = 40\pi\)</span>)</a></li>
+<li><a class="reference internal" href="#computational-complexity-accuracy-per-work-comparison">4.7 Computational Complexity &amp; Accuracy-per-Work Comparison</a></li>
+<li><a class="reference internal" href="#completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drude-enz-ade-pure-helicity-f">4.8 Completed Engineering Extensions: Kottler Rim, Franz Potentials, Self-Term, Drude/ENZ <code class="docutils literal notranslate"><span class="pre">ADE</span></code>, &amp; Pure-Helicity <code class="docutils literal notranslate"><span class="pre">F_+</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproducible-validation-commands">5. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary">6. Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#schema-org-json-ld">Schema.org JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-turner-models-19a-19b-optics-paper.html" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" accesskey="P">previous </a></li>
+              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Klein-Quadric Vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Diffraction and Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code>: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures</a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#review-of-existing-signals-maxwell-twistor-mechanics-invariant-bridge">1. Review of Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Maxwell &amp; Twistor Mechanics + Invariant Bridge</a><ul>
+<li><a class="reference internal" href="#exact-sign-scale-bridge-signals-dft-leftrightarrow-signals-vectorstrattonchu">1.1 Exact Sign &amp; Scale Bridge (<code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#formal-lean-4-theorems-signals-vectorstrattonchu-8-509-8-509-jobs">2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>, <code class="docutils literal notranslate"><span class="pre">8,509/8,509</span></code> Jobs)</a></li>
+<li><a class="reference internal" href="#five-step-blueprint-for-full-3d-strattonchu-implementation">3. Five-Step Blueprint for Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Implementation</a></li>
+<li><a class="reference internal" href="#verified-multi-language-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3">4. Verified Multi-Language Check Figures (45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Rust/PyO3)</a><ul>
+<li><a class="reference internal" href="#four-regime-em-2-form-klein-quadric-classification-c-1">4.1 Four-Regime EM 2-Form Klein-Quadric Classification (<span class="math notranslate nohighlight">\(c = 1\)</span>)</a></li>
+<li><a class="reference internal" href="#si-vacuum-plane-wave-fr-4-lossy-dielectric-check-figures">4.2 SI Vacuum Plane-Wave &amp; FR-4 Lossy Dielectric Check Figures</a></li>
+<li><a class="reference internal" href="#symplecticbateman-yee-fdtd-stability-magic-timestep-convergence-3d-cfl">4.3 Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code> Stability, Magic Timestep, Convergence, &amp; 3D CFL</a></li>
+<li><a class="reference internal" href="#full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate-stratton-chu-3d">4.4 Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Validation: Analytic Hertzian Electric Dipole (<code class="docutils literal notranslate"><span class="pre">integrate_stratton_chu_3d</span></code>)</a></li>
+<li><a class="reference internal" href="#end-to-end-5-step-3d-symplecticbateman-yee-nffft-243-grid-40-steps-s-1d-0-5-1-3">4.5 End-to-End 5-Step 3D Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> (<code class="docutils literal notranslate"><span class="pre">24³</span></code> Grid, <code class="docutils literal notranslate"><span class="pre">40</span></code> Steps, <code class="docutils literal notranslate"><span class="pre">S_1D</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">&lt;</span> <span class="pre">1/√3</span></code>)</a></li>
+<li><a class="reference internal" href="#five-method-e-rel-0-ladder-py-e-rel-zero-ladder-r-200-lambda-10-kr-40-pi">4.6 Five-Method <code class="docutils literal notranslate"><span class="pre">E_rel</span> <span class="pre">→</span> <span class="pre">0</span></code> Ladder (<code class="docutils literal notranslate"><span class="pre">py_e_rel_zero_ladder()</span></code>, <span class="math notranslate nohighlight">\(r = 200\)</span>, <span class="math notranslate nohighlight">\(\lambda = 10\)</span>, <span class="math notranslate nohighlight">\(kr = 40\pi\)</span>)</a></li>
+<li><a class="reference internal" href="#computational-complexity-accuracy-per-work-comparison">4.7 Computational Complexity &amp; Accuracy-per-Work Comparison</a></li>
+<li><a class="reference internal" href="#completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drude-enz-ade-pure-helicity-f">4.8 Completed Engineering Extensions: Kottler Rim, Franz Potentials, Self-Term, Drude/ENZ <code class="docutils literal notranslate"><span class="pre">ADE</span></code>, &amp; Pure-Helicity <code class="docutils literal notranslate"><span class="pre">F_+</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproducible-validation-commands">5. Reproducible Validation Commands</a></li>
+<li><a class="reference internal" href="#glossary">6. Glossary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#schema-org-json-ld">Schema.org JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-turner-models-19a-19b-optics-paper.html"
+                          title="previous chapter">Turner Models <code class="docutils literal notranslate"><span class="pre">-19a-19b-</span></code>: Scalar Optical Diffraction Reference Hierarchy (<code class="docutils literal notranslate"><span class="pre">Fraunhofer</span></code>, <code class="docutils literal notranslate"><span class="pre">Fresnel–Kirchhoff</span></code>, <code class="docutils literal notranslate"><span class="pre">Rayleigh–Sommerfeld</span> <span class="pre">RS-I/RS-II</span></code>), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="references.html"
+                          title="next chapter">References</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper">
+<span id="klein-quadric-vector-strattonchu-diffraction-and-symplecticbateman-yee-fdtd-electromagnetic-2-form-invariants-surface-currents-and-multi-language-check-figures"></span><h1>Klein-Quadric Vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Diffraction and Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code>: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures<a class="headerlink" href="#grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><strong>Authors:</strong> Wes Turner</p></li>
+<li><p><strong>Subjects:</strong></p>
+<ul>
+<li><p>Electromagnetism (<code class="docutils literal notranslate"><span class="pre">physics.class-ph</span></code>); Optics (<code class="docutils literal notranslate"><span class="pre">physics.optics</span></code>); Computational Physics (<code class="docutils literal notranslate"><span class="pre">physics.comp-ph</span></code>); Mathematical Physics (<code class="docutils literal notranslate"><span class="pre">math-ph</span></code>); Logic in Computer Science (<code class="docutils literal notranslate"><span class="pre">cs.LO</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Epistemic Status &amp; Scope Notice:</strong></p>
+<ul>
+<li><p>All theorems below are machine-checked in Lean 4 (<a class="reference download internal" download="" href="_downloads/8df39d9ae9814f8ec6a6050e6944dd9a/VectorStrattonChu.lean"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/Signals/VectorStrattonChu.lean</span></code></a>, <code class="docutils literal notranslate"><span class="pre">8,509/8,509</span></code> Lake jobs, zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, zero warnings), mirrored in pure Rust/PyO3 (<a class="reference download internal" download="" href="_downloads/e20350f55f1f03e423a965821a1df618/stratton_chu_fdtd.rs"><code class="xref download docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/stratton_chu_fdtd.rs</span></code></a>), and verified symbolically with SymPy and 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> (<a class="reference download internal" download="" href="_downloads/0d9cc221a3660c2a27a1e52a929190d6/stratton_chu_fdtd.py"><code class="xref download docutils literal notranslate"><span class="pre">sustainablefactory/stratton_chu_fdtd.py</span></code></a>, <a class="reference download internal" download="" href="_downloads/f1fc4e88c4c2e4f726cce66d68232aae/test_stratton_chu_fdtd_sympy_pyo3.py"><code class="xref download docutils literal notranslate"><span class="pre">tests/test_stratton_chu_fdtd_sympy_pyo3.py</span></code></a>).</p></li>
+<li><p><strong>Self-Audit &amp; Full 3D Closure:</strong> This standalone paper separates the vector Maxwell / <code class="docutils literal notranslate"><span class="pre">FDTD</span></code> sector from <a class="reference internal" href="grassmannian-turner-models-19a-19b-optics-paper.html"><span class="std std-doc">Turner Models <code class="docutils literal notranslate"><span class="pre">-19a-19b-</span></code></span></a>. It closes all previously identified <code class="docutils literal notranslate"><span class="pre">Signals.Maxwell</span></code> / <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> / <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code> bridges in Lean 4, implements the complete 5-step 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> + 3D Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> pipeline (<code class="docutils literal notranslate"><span class="pre">0.096%</span></code> error, <code class="docutils literal notranslate"><span class="pre">4.0007×</span></code> <span class="math notranslate nohighlight">\(O(h^2)\)</span> convergence, <code class="docutils literal notranslate"><span class="pre">30,333×</span></code> Klein-quadric decay), <strong>and</strong> completes all five planned extensions: open-aperture Kottler rim correction, exact Franz potential formulation (<code class="docutils literal notranslate"><span class="pre">1.40e-16</span></code> parity), exact square-patch self-term extraction, unconditionally passive dispersive Drude/ENZ <code class="docutils literal notranslate"><span class="pre">ADE</span></code> coupling, and single-helicity chiral <code class="docutils literal notranslate"><span class="pre">F_+</span></code> fast path (<code class="docutils literal notranslate"><span class="pre">0.0</span></code> residual).</p></li>
+</ul>
+</li>
+<li><p><strong>Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.html"><span class="std std-doc">Maxwell Electromagnetic Theory Across Pre-Tensor Quaternions, Modern Vectors (and Gimbal Lock), Relativistic Tensors, and Penrose Twistors</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-turner-models-19a-19b-optics-paper.html"><span class="std std-doc">Turner Models <code class="docutils literal notranslate"><span class="pre">-19a-19b-</span></code>: Scalar Optical Diffraction Reference Hierarchy</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-vectorial-longitudinal-polarization-paper.html"><span class="std std-doc">3D Vectorial Wave Model for Longitudinal Polarization (<span class="math notranslate nohighlight">\(E_z\)</span>) and Higher-Rank <span class="math notranslate nohighlight">\(\mathrm{Gr}_{\mathbb{C}}(3,n)\)</span> Volumetric Imaging</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>Scalar diffraction references (<code class="docutils literal notranslate"><span class="pre">Fraunhofer</span></code>, <code class="docutils literal notranslate"><span class="pre">Fresnel–Kirchhoff</span></code>, <code class="docutils literal notranslate"><span class="pre">RS-I</span></code>, <code class="docutils literal notranslate"><span class="pre">RS-II</span></code>) omit polarization, longitudinal <span class="math notranslate nohighlight">\(E_z\)</span> components, and material dispersion/loss. Here we review the existing <code class="docutils literal notranslate"><span class="pre">Signals.Maxwell</span></code>, <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> (Sections 26–28), <code class="docutils literal notranslate"><span class="pre">Signals.Proca</span></code>, and <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code> infrastructure, establish the exact <strong><span class="math notranslate nohighlight">\(\mp c^2\)</span> invariant bridge</strong> between <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code>’s relativistic Lorentz invariants and the <strong>6-component Plücker electromagnetic 2-form <span class="math notranslate nohighlight">\(p_F = (\mathbf{E}, c\mathbf{B}) \in \Lambda^2(\mathbb{R}^4)\)</span></strong>, formalize vector <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> surface currents, Love equivalence recovery, and forward-only Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code> stability in Lean 4, present a 5-step blueprint for full 3D Helmholtz/Kottler/Franz <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> evaluation, and certify 14 SymPy identities alongside 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Rust/PyO3 check figures.</p>
+</section>
+<section id="review-of-existing-signals-maxwell-twistor-mechanics-invariant-bridge">
+<span id="1-review-of-existing-signals-maxwell--twistor-mechanics--invariant-bridge"></span><h2>1. Review of Existing <code class="docutils literal notranslate"><span class="pre">Signals</span></code> Maxwell &amp; Twistor Mechanics + Invariant Bridge<a class="headerlink" href="#review-of-existing-signals-maxwell-twistor-mechanics-invariant-bridge" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Existing Module</p></th>
+<th class="head"><p>Verified Structures / Theorems</p></th>
+<th class="head"><p>Relevance to <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> / <code class="docutils literal notranslate"><span class="pre">FDTD</span></code></p></th>
+<th class="head"><p>Identified Gap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/32a3b57f23cdf6e3fe149a5e8e1fc848/Maxwell.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Signals.Maxwell</span></code></span></a></p></td>
+<td><p>Gimbal-lock-free <code class="docutils literal notranslate"><span class="pre">Vector3</span> <span class="pre">:=</span> <span class="pre">Fin</span> <span class="pre">3</span> <span class="pre">→</span> <span class="pre">ℝ</span></code>, <code class="docutils literal notranslate"><span class="pre">VectorCalculus</span></code>, <code class="docutils literal notranslate"><span class="pre">System</span></code>, <code class="docutils literal notranslate"><span class="pre">OriginalVacuumSystem</span></code>, <code class="docutils literal notranslate"><span class="pre">System.charge_continuity</span></code> (<span class="math notranslate nohighlight">\(\partial_t\rho + \nabla\cdot\mathbf{J}=0\)</span>)</p></td>
+<td><p>Exact Cartesian frame free of Euler pitch singularities; charge-continuity backbone</p></td>
+<td><p>Abstract operators only; no Green’s function, surface normal <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\)</span>, or boundary integral</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/f913f018b55aa6bf33b886341c599de4/DFT.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> Sec. 26–28</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maxwellOriginal1865EquationCount</span> <span class="pre">=</span> <span class="pre">20</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">4</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">2</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">1</span></code>; <code class="docutils literal notranslate"><span class="pre">eulerKinematicJacobianDet(±π/2)</span> <span class="pre">=</span> <span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">maxwellLorentzInvariantLagrange</span></code>; <code class="docutils literal notranslate"><span class="pre">maxwellLorentzInvariantPontryagin</span></code>; <code class="docutils literal notranslate"><span class="pre">maxwellStressEnergyTraceInDim</span> <span class="pre">4</span> <span class="pre">=</span> <span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">maxwellSpinorNullDeterminant</span></code>; <code class="docutils literal notranslate"><span class="pre">maxwellGaussLongitudinalEz</span></code></p></td>
+<td><p>Proves why Cartesian/Plücker/Riemann–Silberstein representations avoid gimbal lock and capture <span class="math notranslate nohighlight">\(E_z\)</span> &amp; OAM</p></td>
+<td><p>Sign/scale convention differs by <span class="math notranslate nohighlight">\(\mp c^2\)</span> from <code class="docutils literal notranslate"><span class="pre">VectorStrattonChu</span></code> (bridged below)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="_downloads/10283426eb4f5fd12a3623ce85e9f83d/Proca.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Signals.Proca</span></code></span></a></p></td>
+<td><p>Reuses <code class="docutils literal notranslate"><span class="pre">Maxwell.Source</span></code> via <code class="docutils literal notranslate"><span class="pre">FourCurrent.toSource</span></code>; <code class="docutils literal notranslate"><span class="pre">minkowskiDot</span></code>; longitudinal mode interface</p></td>
+<td><p>Keeps massive/gapped longitudinal claims strictly conditional</p></td>
+<td><p>No vacuum radiation claim without measured loss/mode controls</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="_downloads/2c6458103d2e474e790c5c461164787a/DissipativeSymplectic.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bateman-IF</span></code>, <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code> escaping Hairer–Lubich–Wanner negative-substep diffusion blow-up, Sanders–MacKay <code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">I</span></code>/<code class="docutils literal notranslate"><span class="pre">II</span></code></p></td>
+<td><p>Justifies <strong>forward-only Bateman exponential attenuation</strong> inside symplectic Yee leapfrog</p></td>
+<td><p>Needs explicit 3D Yee CFL &amp; conductive-dielectric check figures</p></td>
+</tr>
+</tbody>
+</table>
+<section id="exact-sign-scale-bridge-signals-dft-leftrightarrow-signals-vectorstrattonchu">
+<span id="11-exact-sign--scale-bridge-signalsdft--signalsvectorstrattonchu"></span><h3>1.1 Exact Sign &amp; Scale Bridge (<code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>)<a class="headerlink" href="#exact-sign-scale-bridge-signals-dft-leftrightarrow-signals-vectorstrattonchu" title="Link to this heading">¶</a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code> (Sec. 26), <span class="math notranslate nohighlight">\(\mathcal{I}_1^{\mathrm{DFT}} = |\mathbf{E}|^2/c^2 - |\mathbf{B}|^2\)</span> and <span class="math notranslate nohighlight">\(\mathcal{I}_2^{\mathrm{DFT}} = \mathbf{E}\cdot\mathbf{B}/c\)</span> form the complex Riemann–Silberstein square <span class="math notranslate nohighlight">\((\mathbf{E}/c + i\mathbf{B})^2 = \mathcal{I}_1^{\mathrm{DFT}} + 2i\mathcal{I}_2^{\mathrm{DFT}}\)</span>. In <a class="reference download internal" download="" href="_downloads/8df39d9ae9814f8ec6a6050e6944dd9a/VectorStrattonChu.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code></span></a>, the Plücker 2-form <span class="math notranslate nohighlight">\(p_F = (\mathbf{E}, c\mathbf{B})\)</span> uses:</p>
+<div class="math notranslate nohighlight">
+\[I_1^{\mathrm{VSC}} = c^2|\mathbf{B}|^2 - |\mathbf{E}|^2 = -c^2\,\mathcal{I}_1^{\mathrm{DFT}}, \qquad
+\mathcal{C}(p_F) = c\,\mathbf{E}\cdot\mathbf{B} = c^2\,\mathcal{I}_2^{\mathrm{DFT}}.\]</div>
+<p>Both vanish identically for every null transverse radiation wave (<span class="math notranslate nohighlight">\(\mathbf{B} = \frac{1}{c}\hat{\mathbf{k}}\times\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf{k}}\perp\mathbf{E}\)</span>, <span class="math notranslate nohighlight">\(|\hat{\mathbf{k}}|=1\)</span>).</p>
+</section>
+</section>
+<section id="formal-lean-4-theorems-signals-vectorstrattonchu-8-509-8-509-jobs">
+<span id="2-formal-lean-4-theorems-signalsvectorstrattonchu-85098509-jobs"></span><h2>2. Formal Lean 4 Theorems (<code class="docutils literal notranslate"><span class="pre">Signals.VectorStrattonChu</span></code>, <code class="docutils literal notranslate"><span class="pre">8,509/8,509</span></code> Jobs)<a class="headerlink" href="#formal-lean-4-theorems-signals-vectorstrattonchu-8-509-8-509-jobs" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_poynting_orthogonal</span></code></strong>: <span class="math notranslate nohighlight">\(\mathbf{E}\cdot(\mathbf{E}\times\mathbf{H}) = 0\)</span> and <span class="math notranslate nohighlight">\(\mathbf{H}\cdot(\mathbf{E}\times\mathbf{H}) = 0\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_surface_currents_tangential</span></code></strong>: <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\cdot\mathbf{J}_s = 0\)</span> and <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\cdot\mathbf{M}_s = 0\)</span> for <span class="math notranslate nohighlight">\(\mathbf{J}_s = \hat{\mathbf{n}}\times\mathbf{H}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{M}_s = \mathbf{E}\times\hat{\mathbf{n}}\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_love_equivalence_recovery</span></code></strong>: for unit <span class="math notranslate nohighlight">\(|\hat{\mathbf{n}}|^2=1\)</span> and tangential <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\cdot\mathbf{H}=0\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\times(\hat{\mathbf{n}}\times\mathbf{H}) = -\mathbf{H}\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_plane_wave_on_klein_quadric</span></code></strong>: <span class="math notranslate nohighlight">\(\mathcal{C}(p_F) = c\,\mathbf{E}\cdot\mathbf{B} = 0\)</span> identically for <span class="math notranslate nohighlight">\(\mathbf{B} = \frac{1}{c}(\hat{\mathbf{k}}\times\mathbf{E})\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_null_lorentz_invariant</span></code></strong>: <span class="math notranslate nohighlight">\(I_1 = c^2|\mathbf{B}|^2 - |\mathbf{E}|^2 = 0\)</span> for unit <span class="math notranslate nohighlight">\(\hat{\mathbf{k}}\perp\mathbf{E}\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_plane_wave_poynting_eq</span></code></strong>: <span class="math notranslate nohighlight">\(c\,\mathbf{E}\times\mathbf{B} = |\mathbf{E}|^2\hat{\mathbf{k}}\)</span> (instantaneous <span class="math notranslate nohighlight">\(\|\mathbf{S}\| = c\,u_{\mathrm{em}}\)</span>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">strattonChu_parallel_eb_off_klein_quadric</span></code></strong>: nonzero parallel <span class="math notranslate nohighlight">\(\mathbf{E}\parallel\mathbf{B}\)</span> gives <span class="math notranslate nohighlight">\(\mathcal{C}(p_F) = c E_z B_z \ne 0\)</span> (leaves <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">batemanYeeDamping_bounds</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">batemanYeeDamping_lossless</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">batemanYeeDamping_semigroup</span></code></strong>: <span class="math notranslate nohighlight">\(0 &lt; e^{-\sigma\Delta t/\varepsilon} \le 1\)</span>, exact unity at <span class="math notranslate nohighlight">\(\sigma = 0\)</span>, and exact multiplicative semigroup composition.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">yee_3d_isotropic_cfl</span></code></strong>: <span class="math notranslate nohighlight">\(S_{3D} = \sqrt{3}\,S_{1D}\)</span> on a cubic mesh (<span class="math notranslate nohighlight">\(S_{1D} \le 1/\sqrt{3}\)</span>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">yee_magic_timestep_dispersion_zero</span></code></strong>: <span class="math notranslate nohighlight">\(\sin(ck\Delta t/2) - S\sin(k\Delta z/2) = 0\)</span> identically when <span class="math notranslate nohighlight">\(c\Delta t = \Delta z\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">maxwellVec_bijection</span></code></strong>: exact round-trip bijection between <code class="docutils literal notranslate"><span class="pre">ℝ</span> <span class="pre">×</span> <span class="pre">ℝ</span> <span class="pre">×</span> <span class="pre">ℝ</span></code> and <code class="docutils literal notranslate"><span class="pre">Signals.Maxwell.Vector3</span></code> (<code class="docutils literal notranslate"><span class="pre">Fin</span> <span class="pre">3</span> <span class="pre">→</span> <span class="pre">ℝ</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">kleinQuadricEM_eq_c_sq_mul_dft_pontryagin</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">emLorentzInvariant1_eq_neg_c_sq_mul_dft_lagrange</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">vsc_null_iff_dft_null</span></code></strong>: machine-checked <span class="math notranslate nohighlight">\(\pm c^2\)</span> bridges and null-radiation equivalence with <code class="docutils literal notranslate"><span class="pre">Signals.DFT</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">batemanYeeDamping_lt_sandersMethodI</span></code></strong>: for every lossy step <span class="math notranslate nohighlight">\(x = \sigma\Delta t/\varepsilon &gt; 0\)</span>, <span class="math notranslate nohighlight">\(0 &lt; e^{-x} &lt; (1 + x + x^2/2)^{-1}\)</span> (strictly stronger L-damping than second-order Padé Sanders Method I in <code class="docutils literal notranslate"><span class="pre">Signals.DissipativeSymplectic</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">StrattonChuSurfaceSample.tangential_and_zero_charges</span></code></strong>: reuses <code class="docutils literal notranslate"><span class="pre">Signals.Maxwell.MaterialParameters</span></code> to define <span class="math notranslate nohighlight">\(\sigma_s = \varepsilon(\hat{\mathbf{n}}\cdot\mathbf{E})\)</span> and <span class="math notranslate nohighlight">\(\rho_{ms} = \mu(\hat{\mathbf{n}}\cdot\mathbf{H})\)</span>, proving both vanish identically for purely tangential aperture fields.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">hasDerivAt_helmholtzGreen</span></code></strong>: exact complex radial derivative <span class="math notranslate nohighlight">\(\frac{\mathrm{d}}{\mathrm{d}R}\bigl(\frac{e^{ikR}}{4\pi R}\bigr) = \frac{ikR - 1}{R} G(k, R)\)</span> (justifying <span class="math notranslate nohighlight">\(\nabla' G = \frac{1-ikR}{R^2} G\,\mathbf{R}\)</span>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">riemannSilberstein_sq_eq_dft_invariants</span></code></strong>: exact complex square <span class="math notranslate nohighlight">\((\mathbf{E}/c + i\mathbf{B})^2 = \mathcal{I}_1^{\mathrm{DFT}} + 2i\mathcal{I}_2^{\mathrm{DFT}}\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cayley_duality_preserves_norm_and_null</span></code></strong>: reuses <code class="docutils literal notranslate"><span class="pre">Signals.DFT.cayleyRetractionEigenvalue</span></code> / <code class="docutils literal notranslate"><span class="pre">cayleyRetractionNormSq</span></code> to prove unitary duality rotations preserve EM norm and map null fields to null fields.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">riemannSilberstein_helical_recovery</span></code></strong>: exact decomposition <span class="math notranslate nohighlight">\(\mathbf{F}_\pm = \mathbf{E}/c \pm i\mathbf{B}\)</span> with inverse <span class="math notranslate nohighlight">\(\mathbf{E} = \frac{c}{2}(\mathbf{F}_+ + \mathbf{F}_-)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B} = \frac{1}{2i}(\mathbf{F}_+ - \mathbf{F}_-)\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">richardson_o2_cancellation</span></code></strong>: parameter-free <span class="math notranslate nohighlight">\((4 f(h/2) - f(h))/3 = f_0\)</span> cancelling <span class="math notranslate nohighlight">\(O(h^2)\)</span> quadrature error identically.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">qci_gxc_residual_control_variate</span></code></strong>: linearity <span class="math notranslate nohighlight">\(L(\mathbf{F}_{\mathrm{ref}} + \Delta\mathbf{F}) = L(\mathbf{F}_{\mathrm{ref}}) + L(\Delta\mathbf{F})\)</span>, giving zero error when <span class="math notranslate nohighlight">\(\Delta\mathbf{F} = 0\)</span> while isolating non-zero scatterer residuals cleanly.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">hertzian_exact_axis_over_equator_sq</span></code></strong>: exact closed-form ratio squared <span class="math notranslate nohighlight">\(4(1 + (kr)^2)/((1 - (kr)^2)^2 + (kr)^2)\)</span> and its exact residual vs. the far-field approximation <span class="math notranslate nohighlight">\(4/(kr)^2\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">squarePatchStaticSelfTerm_pos</span></code></strong>: exact static self-term <span class="math notranslate nohighlight">\(\frac{a}{\pi}\ln(1 + \sqrt{2}) &gt; 0\)</span> for every square patch side <span class="math notranslate nohighlight">\(a &gt; 0\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">drude_enz_zero_and_passive</span></code></strong>: exact Drude ENZ crossing <span class="math notranslate nohighlight">\(\operatorname{Re}\varepsilon_r(\sqrt{\omega_p^2 - \gamma^2}) = 0\)</span> and unconditional passivity <span class="math notranslate nohighlight">\(\operatorname{Im}\varepsilon_r(\omega) &gt; 0\)</span> for <span class="math notranslate nohighlight">\(\omega_p &gt; \gamma &gt; 0\)</span>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">circular_wave_annihilates_fminus</span></code></strong>: pure circular polarization (<span class="math notranslate nohighlight">\(\mathbf{B} = -i\mathbf{E}/c\)</span>) annihilates <span class="math notranslate nohighlight">\(\mathbf{F}_- = \mathbf{0}\)</span> identically and doubles <span class="math notranslate nohighlight">\(\mathbf{F}_+ = 2\mathbf{E}/c\)</span>.</p></li>
+</ol>
+</section>
+<section id="five-step-blueprint-for-full-3d-strattonchu-implementation">
+<span id="3-five-step-blueprint-for-full-3d-strattonchu-implementation"></span><h2>3. Five-Step Blueprint for Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Implementation<a class="headerlink" href="#five-step-blueprint-for-full-3d-strattonchu-implementation" title="Link to this heading">¶</a></h2>
+<pre  class="mermaid">
+        flowchart LR
+    A[&quot;1. 3D Symplectic–Bateman Yee&lt;br/&gt;Huygens Box (S_1D ≤ 1/√3)&lt;br/&gt;+ dispersive/ENZ aperture&quot;] --&gt; B[&quot;2. Time-to-Frequency DFT&lt;br/&gt;Extract J_s = n×H, M_s = E×n,&lt;br/&gt;σ_s = ε(n·E), ρ_ms = μ(n·H)&quot;]
+    B --&gt; C[&quot;3. Klein-Quadric Gate&lt;br/&gt;Check C(p_F) = c E·B&lt;br/&gt;(Q_4 radiation vs near field)&quot;]
+    C --&gt; D[&quot;4. 3-Term Stratton–Chu&lt;br/&gt;or Franz Surface Integral&lt;br/&gt;with G = e^{ikR}/(4πR)&quot;]
+    D --&gt; E[&quot;5. Far-Field / Focal Plane&lt;br/&gt;Full (E_x, E_y, E_z) &amp; OAM&lt;br/&gt;(gimbal-lock-free Vector3)&quot;]
+    </pre><p>For an aperture surface <span class="math notranslate nohighlight">\(S\)</span> with outward normal <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\)</span>, observation displacement <span class="math notranslate nohighlight">\(\mathbf{R} = \mathbf{r} - \mathbf{r}'\)</span>, <span class="math notranslate nohighlight">\(R = \|\mathbf{R}\|\)</span>, scalar Helmholtz Green’s function <span class="math notranslate nohighlight">\(G(\mathbf{r},\mathbf{r}') = \frac{e^{ikR}}{4\pi R}\)</span>, and gradient <span class="math notranslate nohighlight">\(\nabla' G = \frac{\mathbf{R}}{R^2}(1 - ikR)G\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{E}(\mathbf{r}) = \iint_S \Bigl[i\omega\mu\,(\hat{\mathbf{n}}\times\mathbf{H})\,G + (\hat{\mathbf{n}}\times\mathbf{E})\times\nabla' G + (\hat{\mathbf{n}}\cdot\mathbf{E})\,\nabla' G\Bigr]\,dS'\]</div>
+<div class="math notranslate nohighlight">
+\[\mathbf{H}(\mathbf{r}) = \iint_S \Bigl[-i\omega\varepsilon\,(\hat{\mathbf{n}}\times\mathbf{E})\,G + (\hat{\mathbf{n}}\times\mathbf{H})\times\nabla' G + (\hat{\mathbf{n}}\cdot\mathbf{H})\,\nabla' G\Bigr]\,dS'\]</div>
+<p>Key implementation guards:</p>
+<ol class="arabic simple">
+<li><p><strong>Open-aperture consistency:</strong> Add the <strong>Kottler contour line integral</strong> along <span class="math notranslate nohighlight">\(\partial S\)</span> to cancel unphysical edge charges—or use the <strong>Franz potential formulation</strong> (<span class="math notranslate nohighlight">\(\mathbf{E} = i\omega\mu\mathbf{A} + \frac{1}{i\omega\varepsilon}\nabla(\nabla\cdot\mathbf{A}) - \nabla\times\mathbf{F}\)</span>) which enforces <span class="math notranslate nohighlight">\(\nabla\cdot\mathbf{E} = 0\)</span> identically.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(1/R\)</span> self-term singularity:</strong> Use midpoint offset for distinct planes or Duffy/Wilton analytical quadrature for on-surface evaluation.</p></li>
+<li><p><strong>Gimbal-lock freedom:</strong> Store fields directly in Cartesian <code class="docutils literal notranslate"><span class="pre">Vector3</span></code> (or unit quaternions / Plücker <span class="math notranslate nohighlight">\(p_F\)</span>), never Euler charts.</p></li>
+</ol>
+</section>
+<section id="verified-multi-language-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3">
+<span id="4-verified-multi-language-check-figures-45-digit-mpmath--rustpyo3"></span><h2>4. Verified Multi-Language Check Figures (45-Digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> Rust/PyO3)<a class="headerlink" href="#verified-multi-language-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3" title="Link to this heading">¶</a></h2>
+<section id="four-regime-em-2-form-klein-quadric-classification-c-1">
+<span id="41-four-regime-em-2-form-klein-quadric-classification-"></span><h3>4.1 Four-Regime EM 2-Form Klein-Quadric Classification (<span class="math notranslate nohighlight">\(c = 1\)</span>)<a class="headerlink" href="#four-regime-em-2-form-klein-quadric-classification-c-1" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field Regime</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\mathbf{E}, \mathbf{B}\)</span> Configuration</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\mathcal{C}(p_F) = c\,\mathbf{E}\cdot\mathbf{B}\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(I_1 = c^2|\mathbf{B}|^2 - |\mathbf{E}|^2\)</span></p></th>
+<th class="head text-center"><p>On <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span>?</p></th>
+<th class="head"><p>Physical Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Radiation plane wave</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{E}=(1.2,-0.4,0)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}=\hat{\mathbf{z}}\times\mathbf{E}\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td class="text-center"><p><strong>Yes</strong></p></td>
+<td><p>Null (<span class="math notranslate nohighlight">\(|\mathbf{S}|/(cu)=1.0\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parallel <span class="math notranslate nohighlight">\(\mathbf{E}\parallel\mathbf{B}\)</span></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{E}=(0,0,1.5)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}=(0,0,0.4)\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.600000</span></code></strong></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-center"><p><strong>No</strong></p></td>
+<td><p>Off-quadric / near / dyonic</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Static magnetic</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{E}=\mathbf{0}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}=(0,0.8,0)\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">+0.640000</span></code></strong></p></td>
+<td class="text-center"><p>Yes (non-null)</p></td>
+<td><p>Spacelike / magnetic</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Static electric</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{E}=(0.9,0,0)\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}=\mathbf{0}\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">-0.810000</span></code></strong></p></td>
+<td class="text-center"><p>Yes (non-null)</p></td>
+<td><p>Timelike / electric</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="si-vacuum-plane-wave-fr-4-lossy-dielectric-check-figures">
+<span id="42-si-vacuum-plane-wave--fr-4-lossy-dielectric-check-figures"></span><h3>4.2 SI Vacuum Plane-Wave &amp; FR-4 Lossy Dielectric Check Figures<a class="headerlink" href="#si-vacuum-plane-wave-fr-4-lossy-dielectric-check-figures" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Value (<code class="docutils literal notranslate"><span class="pre">py_stratton_chu_fdtd_audit()</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>)</p></th>
+<th class="head"><p>Verification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vacuum permittivity <span class="math notranslate nohighlight">\(\varepsilon_0 = (\mu_0 c_0^2)^{-1}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8.854187812800385e-12</span> <span class="pre">F/m</span></code></p></td>
+<td><p>Exact parity (<code class="docutils literal notranslate"><span class="pre">rel_tol</span> <span class="pre">=</span> <span class="pre">1e-13</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Free-space impedance <span class="math notranslate nohighlight">\(Z_0 = \mu_0 c_0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">376.7303136668535</span> <span class="pre">Ω</span></code></p></td>
+<td><p>Exact parity (<code class="docutils literal notranslate"><span class="pre">rel_tol</span> <span class="pre">=</span> <span class="pre">1e-13</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(1\text{ V/m}\)</span> wave magnetic field <span class="math notranslate nohighlight">\(H_0 = 1/Z_0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.654418727993071e-3</span> <span class="pre">A/m</span></code></p></td>
+<td><p>Exact parity</p></td>
+</tr>
+<tr class="row-odd"><td><p>Instantaneous Poynting flux <span class="math notranslate nohighlight">\(S_{\mathrm{inst}} = E_0 H_0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.654418727993071e-3</span> <span class="pre">W/m²</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(S_{\mathrm{inst}}/(c_0 u) - 1 = 0.0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Energy density <span class="math notranslate nohighlight">\(u = \varepsilon_0 E_0^2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8.854187812800385e-12</span> <span class="pre">J/m³</span></code></p></td>
+<td><p>Exact parity</p></td>
+</tr>
+<tr class="row-odd"><td><p>FR-4 Bateman factor (<span class="math notranslate nohighlight">\(\sigma=0.01\text{ S/m}, \varepsilon_r=4.4, \Delta t=1\text{ ps}\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.9997433490615399</span></code></p></td>
+<td><p>Exact parity (<code class="docutils literal notranslate"><span class="pre">rel_tol</span> <span class="pre">=</span> <span class="pre">1e-13</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Bateman semigroup &amp; lossless residuals</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code> and <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Exact Lean + SymPy + Rust</p></td>
+</tr>
+<tr class="row-odd"><td><p>Love equivalence <span class="math notranslate nohighlight">\(|\hat{\mathbf{n}}\times\mathbf{J}_s + \mathbf{H}_t|\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Exact Lean + SymPy + Rust</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="symplecticbateman-yee-fdtd-stability-magic-timestep-convergence-3d-cfl">
+<span id="43-symplecticbateman-yee-fdtd-stability-magic-timestep-convergence--3d-cfl"></span><h3>4.3 Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">FDTD</span></code> Stability, Magic Timestep, Convergence, &amp; 3D CFL<a class="headerlink" href="#symplecticbateman-yee-fdtd-stability-magic-timestep-convergence-3d-cfl" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check Figure</p></th>
+<th class="head text-right"><p>Value</p></th>
+<th class="head"><p>Target / Law</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1D Yee Courant number <span class="math notranslate nohighlight">\(S_{1D}\)</span></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\le 1.0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>3D cubic isotropic CFL factor <span class="math notranslate nohighlight">\(S_{3D}/S_{1D}\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.7320508075688772</span></code></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt{3}\)</span> (<code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">S_1D</span> <span class="pre">=</span> <span class="pre">0.577350269</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Lossless energy drift (<code class="docutils literal notranslate"><span class="pre">σ=0</span></code>, 96 cells, 40 steps)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.001949</span></code> (<code class="docutils literal notranslate"><span class="pre">0.195%</span></code>)</p></td>
+<td><p>Bounded symplectic oscillation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lossy energy ratio (<code class="docutils literal notranslate"><span class="pre">σ=0.08</span></code>, 30 steps)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.289716</span></code></strong></p></td>
+<td><p>Analytic envelope <span class="math notranslate nohighlight">\(e^{-\sigma T/\varepsilon} = 0.301194\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Magic Courant (<span class="math notranslate nohighlight">\(S=1.0\)</span>) pulse max error (40 steps)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.266e-14</span></code></strong></p></td>
+<td><p>Machine zero dispersion</p></td>
+</tr>
+<tr class="row-odd"><td><p>Yee <span class="math notranslate nohighlight">\(v_p/c\)</span> error (<code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">ppw</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">32</span> <span class="pre">ppw</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.004831</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">0.001206</span></code></p></td>
+<td><p>Ratio <strong><code class="docutils literal notranslate"><span class="pre">4.0072×</span></code></strong> (exact <span class="math notranslate nohighlight">\(O(\Delta z^2)\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate-stratton-chu-3d">
+<span id="44-full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate_stratton_chu_3d"></span><h3>4.4 Full 3D <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> Validation: Analytic Hertzian Electric Dipole (<code class="docutils literal notranslate"><span class="pre">integrate_stratton_chu_3d</span></code>)<a class="headerlink" href="#full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate-stratton-chu-3d" title="Link to this heading">¶</a></h3>
+<p>Feeding the exact analytic fields of a <span class="math notranslate nohighlight">\(z\)</span>-oriented Hertzian electric dipole (<span class="math notranslate nohighlight">\(p_0 = 1\)</span>, <span class="math notranslate nohighlight">\(k = 1\)</span>, <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span> convention) sampled on a closed 6-face cubic Huygens box <span class="math notranslate nohighlight">\([-0.8, +0.8]^3\)</span> into <code class="docutils literal notranslate"><span class="pre">integrate_stratton_chu_3d</span></code> reproduces the exact analytic <span class="math notranslate nohighlight">\((\mathbf{E}, \mathbf{H})\)</span> — including near-field <span class="math notranslate nohighlight">\(1/r^3\)</span>, intermediate <span class="math notranslate nohighlight">\(1/r^2\)</span>, far-field <span class="math notranslate nohighlight">\(1/r\)</span>, and longitudinal <span class="math notranslate nohighlight">\(E_r\)</span> — with zero free parameters:</p>
+<p><em>(Sign check caught by this test: under <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\times\hat{\mathbf{z}} = -\sin\theta\,\hat{\boldsymbol{\phi}}\)</span> gives <span class="math notranslate nohighlight">\(H_\phi \propto (-k/r - i/r^2)e^{ikr}\)</span>, matching <span class="math notranslate nohighlight">\(E_\theta \sim -k^2/r\)</span> for outward Poynting flux.)</em></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head text-right"><p>Value</p></th>
+<th class="head"><p>Law / Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Far-zone <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> relative error (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">8</span></code> / face, <code class="docutils literal notranslate"><span class="pre">obs</span> <span class="pre">=</span> <span class="pre">(6,</span> <span class="pre">2.5,</span> <span class="pre">3)</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0038405</span></code> (<code class="docutils literal notranslate"><span class="pre">0.384%</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> midpoint patches</p></td>
+</tr>
+<tr class="row-odd"><td><p>Far-zone <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> relative error (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">8</span></code> / face)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0038334</span></code> (<code class="docutils literal notranslate"><span class="pre">0.383%</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> midpoint patches</p></td>
+</tr>
+<tr class="row-even"><td><p>Far-zone <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> relative error (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">16</span></code> / face)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0009600</span></code> (<code class="docutils literal notranslate"><span class="pre">0.096%</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1,536</span></code> midpoint patches</p></td>
+</tr>
+<tr class="row-odd"><td><p>Far-zone <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> relative error (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">16</span></code> / face)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0009582</span></code> (<code class="docutils literal notranslate"><span class="pre">0.096%</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1,536</span></code> midpoint patches</p></td>
+</tr>
+<tr class="row-even"><td><p>Mesh-refinement convergence ratio (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">8</span> <span class="pre">→</span> <span class="pre">16</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">4.00065×</span></code></strong></p></td>
+<td><p>Exact <span class="math notranslate nohighlight">\(O(h^2)\)</span> midpoint rule</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near-zone <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> relative error (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">16</span></code>, <code class="docutils literal notranslate"><span class="pre">obs</span> <span class="pre">=</span> <span class="pre">(1.8,</span> <span class="pre">0.7,</span> <span class="pre">0.9)</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0009580</span></code> (<code class="docutils literal notranslate"><span class="pre">0.096%</span></code>)</strong></p></td>
+<td><p>Full <span class="math notranslate nohighlight">\(1/r^3\)</span> + longitudinal <span class="math notranslate nohighlight">\(E_r\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Equatorial far-field Klein-quadric residual (<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">50</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0</span></code></strong></p></td>
+<td><p>Machine zero on <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="end-to-end-5-step-3d-symplecticbateman-yee-nffft-243-grid-40-steps-s-1d-0-5-1-3">
+<span id="45-end-to-end-5-step-3d-symplecticbateman-yee-nffft-24³-grid-40-steps-s_1d--05--13"></span><h3>4.5 End-to-End 5-Step 3D Symplectic–Bateman Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> (<code class="docutils literal notranslate"><span class="pre">24³</span></code> Grid, <code class="docutils literal notranslate"><span class="pre">40</span></code> Steps, <code class="docutils literal notranslate"><span class="pre">S_1D</span> <span class="pre">=</span> <span class="pre">0.5</span> <span class="pre">&lt;</span> <span class="pre">1/√3</span></code>)<a class="headerlink" href="#end-to-end-5-step-3d-symplecticbateman-yee-nffft-243-grid-40-steps-s-1d-0-5-1-3" title="Link to this heading">¶</a></h3>
+<p><em>(Timestamp check caught by this test: inside the Yee update loop <code class="docutils literal notranslate"><span class="pre">H</span></code> advances first to <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">+</span> <span class="pre">0.5</span> <span class="pre">Δt</span></code> and <code class="docutils literal notranslate"><span class="pre">E</span></code> advances second to <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">+</span> <span class="pre">Δt</span></code>, so the DFT accumulator must use <code class="docutils literal notranslate"><span class="pre">exp(+i</span> <span class="pre">ω₀</span> <span class="pre">(t</span> <span class="pre">+</span> <span class="pre">Δt))</span></code> for <code class="docutils literal notranslate"><span class="pre">E</span></code> and <code class="docutils literal notranslate"><span class="pre">exp(+i</span> <span class="pre">ω₀</span> <span class="pre">(t</span> <span class="pre">+</span> <span class="pre">0.5</span> <span class="pre">Δt))</span></code> for <code class="docutils literal notranslate"><span class="pre">H</span></code>. Fixing that half-step mismatch dropped <code class="docutils literal notranslate"><span class="pre">far_axis_over_eq</span></code> from <code class="docutils literal notranslate"><span class="pre">0.296</span></code> straight to <code class="docutils literal notranslate"><span class="pre">0.0265</span></code>.)</em></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>3D <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> Check Figure</p></th>
+<th class="head text-right"><p>Value</p></th>
+<th class="head"><p>Physical Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lossless final 3D EM energy (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.318372</span></code></p></td>
+<td><p>Stable 3D CFL (<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">&lt;</span> <span class="pre">0.577350</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lossy final 3D EM energy (<code class="docutils literal notranslate"><span class="pre">σ</span> <span class="pre">=</span> <span class="pre">0.08</span></code>, forward Bateman)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.116472</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">63.4%</span></code> conductive attenuation</p></td>
+</tr>
+<tr class="row-even"><td><p>Near-field Huygens-box max Klein-quadric residual</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.024308</span></code></p></td>
+<td><p>Off-quadric reactive near field</p></td>
+</tr>
+<tr class="row-odd"><td><p>Far-field equatorial Klein-quadric residual (<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">200</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">8.014e-7</span></code></strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">30,333×</span></code> decay onto <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span></strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Equatorial polarization <span class="math notranslate nohighlight">\(|E_z| / |\mathbf{E}|\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.999999951</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">99.999995%</span></code> pure dipole <span class="math notranslate nohighlight">\(E_z\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>On-axis null ratio <span class="math notranslate nohighlight">\(|\mathbf{E}(0,0,200)| / |\mathbf{E}(200,0,0)|\)</span></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.026529</span></code></strong></p></td>
+<td><p>Analytic dipole <span class="math notranslate nohighlight">\(2/(kr) = 0.0159\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="five-method-e-rel-0-ladder-py-e-rel-zero-ladder-r-200-lambda-10-kr-40-pi">
+<span id="46-five-method-e_rel--0-ladder-py_e_rel_zero_ladder---"></span><h3>4.6 Five-Method <code class="docutils literal notranslate"><span class="pre">E_rel</span> <span class="pre">→</span> <span class="pre">0</span></code> Ladder (<code class="docutils literal notranslate"><span class="pre">py_e_rel_zero_ladder()</span></code>, <span class="math notranslate nohighlight">\(r = 200\)</span>, <span class="math notranslate nohighlight">\(\lambda = 10\)</span>, <span class="math notranslate nohighlight">\(kr = 40\pi\)</span>)<a class="headerlink" href="#five-method-e-rel-0-ladder-py-e-rel-zero-ladder-r-200-lambda-10-kr-40-pi" title="Link to this heading">¶</a></h3>
+<p>Exact analytic Hertzian-dipole reference ratio: <strong><code class="docutils literal notranslate"><span class="pre">0.01591650216963855</span></code></strong> (note: the asymptotic approximation <span class="math notranslate nohighlight">\(2/(kr) = 0.015915494309189534\)</span> itself has <code class="docutils literal notranslate"><span class="pre">E_rel</span> <span class="pre">=</span> <span class="pre">6.33e-5</span></code>).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head text-right"><p>Ratio</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">E_rel</span></code> vs. Exact</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. <code class="docutils literal notranslate"><span class="pre">yee_24</span></code> (baseline)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24³</span></code> Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code>, PEC walls, <code class="docutils literal notranslate"><span class="pre">40</span></code> steps (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">ppw</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.026529</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.67e-1</span></code> (<code class="docutils literal notranslate"><span class="pre">66.7%</span></code>)</p></td>
+<td><p>Wall reflection + <code class="docutils literal notranslate"><span class="pre">Δk</span></code> + <code class="docutils literal notranslate"><span class="pre">Z_yee</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. <code class="docutils literal notranslate"><span class="pre">yee_30_mur_kyee</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30³</span></code> Yee, 1st-order Mur ABC + scalar <code class="docutils literal notranslate"><span class="pre">k_yee</span></code>, <code class="docutils literal notranslate"><span class="pre">56</span></code> steps</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.031004</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.48e-1</span></code> (<code class="docutils literal notranslate"><span class="pre">94.8%</span></code>)</p></td>
+<td><p>Oblique Mur reflection + cubic anisotropy</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=8</span></code></strong></p></td>
+<td><p>Riemann–Silberstein <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code>, <code class="docutils literal notranslate"><span class="pre">384</span></code> midpoint pts</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.51e-2</span></code> (<code class="docutils literal notranslate"><span class="pre">3.51%</span></code>)</p></td>
+<td><p>Eliminates <code class="docutils literal notranslate"><span class="pre">ε,</span> <span class="pre">μ,</span> <span class="pre">ω</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>3b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> mid <code class="docutils literal notranslate"><span class="pre">n=16</span></code></strong></p></td>
+<td><p>Riemann–Silberstein <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code>, <code class="docutils literal notranslate"><span class="pre">1,536</span></code> midpoint pts</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.73e-3</span></code> (<code class="docutils literal notranslate"><span class="pre">0.173%</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20×</span></code> drop over <code class="docutils literal notranslate"><span class="pre">n=8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3c. Richardson <code class="docutils literal notranslate"><span class="pre">O(h⁴)</span></code></strong></p></td>
+<td><p>Parameter-free <code class="docutils literal notranslate"><span class="pre">(4</span> <span class="pre">F₁₆</span> <span class="pre">-</span> <span class="pre">F₈)</span> <span class="pre">/</span> <span class="pre">3</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.015918</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.08e-4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.0108%</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16×</span></code> further drop, zero free params</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4a. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">1×1</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> Gauss–Legendre nodes/box</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.07e-5</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">0.0031%</span></code>)</p></td>
+<td><p>Beats <code class="docutils literal notranslate"><span class="pre">2/(kr)</span></code> asymptotic (<code class="docutils literal notranslate"><span class="pre">6.33e-5</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>4b. Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">3×3</span></code>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3,456</span></code> Gauss–Legendre nodes/box</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.015916502170</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.95e-12</span></code></strong></p></td>
+<td><p>Field err <code class="docutils literal notranslate"><span class="pre">1.87e-10</span></code>; <strong><code class="docutils literal notranslate"><span class="pre">7.78×10⁶×</span></code> gain</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>5. <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> residual</strong></p></td>
+<td><p>Linear <code class="docutils literal notranslate"><span class="pre">L(F_ref)</span> <span class="pre">+</span> <span class="pre">L(ΔF)</span></code> + Cayley duality</p></td>
+<td class="text-right"><p>exact</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.18e-16</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9.26e-13</span></code> on <code class="docutils literal notranslate"><span class="pre">1%</span></code> non-zero <code class="docutils literal notranslate"><span class="pre">ΔF</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>(Honest epistemic notes: Method 2 shows that pairing a 1st-order Mur ABC with a single scalar <code class="docutils literal notranslate"><span class="pre">k_yee</span></code> does <strong>not</strong> remove oblique-angle reflections or cubic-lattice dispersion anisotropy—a real CPML/PML and higher <code class="docutils literal notranslate"><span class="pre">ppw</span></code> are required for pure FDTD to reach sub-percent <code class="docutils literal notranslate"><span class="pre">E_rel</span></code>. Method 5 achieves exact machine zero only for homogeneous vacuum reference fields <code class="docutils literal notranslate"><span class="pre">ΔF</span> <span class="pre">=</span> <span class="pre">0</span></code>; its practical power is isolating small non-analytic scatterer perturbations <code class="docutils literal notranslate"><span class="pre">ΔF</span> <span class="pre">≠</span> <span class="pre">0</span></code> without baseline bias. Cayley-unitary duality invariance residual from <code class="docutils literal notranslate"><span class="pre">DFT.lean</span></code>: <code class="docutils literal notranslate"><span class="pre">2.22e-16</span></code>.)</em></p>
+</section>
+<section id="computational-complexity-accuracy-per-work-comparison">
+<span id="47-computational-complexity--accuracy-per-work-comparison"></span><h3>4.7 Computational Complexity &amp; Accuracy-per-Work Comparison<a class="headerlink" href="#computational-complexity-accuracy-per-work-comparison" title="Link to this heading">¶</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(N\)</span> be cells per axis of a 3D Yee grid (<span class="math notranslate nohighlight">\(N_t \propto N\)</span> CFL-locked steps), <span class="math notranslate nohighlight">\(P\)</span> the number of Huygens surface patches/nodes, <span class="math notranslate nohighlight">\(M\)</span> the number of observation points, <span class="math notranslate nohighlight">\(n\)</span> the midpoint subdivisions per face (<span class="math notranslate nohighlight">\(P = 6n^2\)</span>), <span class="math notranslate nohighlight">\(q = 8\)</span> the Gauss–Legendre order (<span class="math notranslate nohighlight">\(P = 6 n_{\mathrm{sub}}^2 q^2\)</span>), and <span class="math notranslate nohighlight">\(\varepsilon\)</span> the target relative error <code class="docutils literal notranslate"><span class="pre">E_rel</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Time Complexity</p></th>
+<th class="head"><p>Memory</p></th>
+<th class="head"><p>Convergence Order</p></th>
+<th class="head"><p>Work to Error <span class="math notranslate nohighlight">\(\varepsilon\)</span> (per obs pt)</p></th>
+<th class="head"><p>Our Run Size</p></th>
+<th class="head text-right"><p>Achieved <code class="docutils literal notranslate"><span class="pre">E_rel</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Analytic Hertzian Dipole</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(M)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+<td><p>Exact</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code> evals</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span></code> (ref)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>1D Symplectic–Bateman Yee</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N N_t) = O(N^2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(h^2)\)</span> (exact at <span class="math notranslate nohighlight">\(S=1\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(\varepsilon^{-1})\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">96</span> <span class="pre">×</span> <span class="pre">40</span> <span class="pre">=</span> <span class="pre">3,840</span></code> cell-steps</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.0019</span></code> drift</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3D Yee <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> (<code class="docutils literal notranslate"><span class="pre">yee_24</span></code>, PEC)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N^3 N_t + M P) = O(N^4 + MP)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N^3 + P)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(h^2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(\varepsilon^{-2})\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">552,960</span></code> cell-steps + <code class="docutils literal notranslate"><span class="pre">216</span></code> patches</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">6.67e-1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>3D Yee + Mur ABC (<code class="docutils literal notranslate"><span class="pre">yee_30</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N^4 + MP)\)</span> (<code class="docutils literal notranslate"><span class="pre">+12</span> <span class="pre">N²</span></code> ABC)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N^3 + 12N^2 + P)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(h^2)\)</span> (ABC-limited)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(\varepsilon^{-2})\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1,512,000</span></code> cell-steps + <code class="docutils literal notranslate"><span class="pre">384</span></code> patches</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">9.48e-1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> (mid <code class="docutils literal notranslate"><span class="pre">n</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(M P) = O(M n^2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(P)\)</span> (<code class="docutils literal notranslate"><span class="pre">O(1)</span></code> stream)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(h^2) = O(P^{-1})\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(\varepsilon^{-1})\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> (<code class="docutils literal notranslate"><span class="pre">n=8</span></code>) / <code class="docutils literal notranslate"><span class="pre">1,536</span></code> (<code class="docutils literal notranslate"><span class="pre">n=16</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.51e-2</span></code> / <code class="docutils literal notranslate"><span class="pre">1.73e-3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Richardson <code class="docutils literal notranslate"><span class="pre">(4</span> <span class="pre">F_{2n}</span> <span class="pre">-</span> <span class="pre">F_n)/3</span></code></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{5}{4}\,O(M P_{2n})\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(P)\)</span> (<code class="docutils literal notranslate"><span class="pre">O(1)</span></code> stream)</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(O(h^4) = O(P^{-2})\)</span></strong></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(O(\varepsilon^{-1/2})\)</span></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1,920</span></code> patches (<code class="docutils literal notranslate"><span class="pre">1.25×</span></code> of <code class="docutils literal notranslate"><span class="pre">n=16</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.08e-4</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">n_sub=1</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(M \cdot 6 q^2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(P)\)</span> (<code class="docutils literal notranslate"><span class="pre">O(1)</span></code> stream)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(e^{-\alpha q})\)</span> / <span class="math notranslate nohighlight">\(O(h^{16})\)</span></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(O\bigl((\log\varepsilon^{-1})^2\bigr)\)</span></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">384</span></code> nodes (<code class="docutils literal notranslate"><span class="pre">1×1</span></code> panel/face)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.07e-5</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Chiral <code class="docutils literal notranslate"><span class="pre">F_±</span></code> + <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">n_sub=3</span></code>)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(M \cdot 6 n_{\mathrm{sub}}^2 q^2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(P)\)</span> (<code class="docutils literal notranslate"><span class="pre">O(1)</span></code> stream)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(e^{-\alpha q})\)</span> / <span class="math notranslate nohighlight">\(O(h^{16})\)</span></p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(O\bigl((\log\varepsilon^{-1})^2\bigr)\)</span></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3,456</span></code> nodes (<code class="docutils literal notranslate"><span class="pre">3×3</span></code> panels/face)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">3.95e-12</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> Residual Control-Variate</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(M + M P_\Delta)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(P_\Delta)\)</span></p></td>
+<td><p>Inherits quad. on <span class="math notranslate nohighlight">\(\Delta F\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span> if <span class="math notranslate nohighlight">\(\Delta F = 0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P_Δ</span> <span class="pre">=</span> <span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">3,456</span></code> (<code class="docutils literal notranslate"><span class="pre">1%</span></code>)</p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">2.18e-16</span></code></strong> / <code class="docutils literal notranslate"><span class="pre">9.26e-13</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Measured Release Wall-Clock Latency (PyO3, best-of-3):</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">py_e_rel_zero_ladder()</span></code></strong> (all 5 ladder methods combined, incl. <code class="docutils literal notranslate"><span class="pre">24³×40</span></code>, <code class="docutils literal notranslate"><span class="pre">30³×56</span></code>, <code class="docutils literal notranslate"><span class="pre">n=8</span></code>, <code class="docutils literal notranslate"><span class="pre">n=16</span></code>, Richardson, <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> <code class="docutils literal notranslate"><span class="pre">1×1</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">3×3</span></code>, <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code>, and Cayley): <strong><code class="docutils literal notranslate"><span class="pre">7.78</span> <span class="pre">ms</span></code></strong>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">py_stratton_chu_fdtd_audit()</span></code></strong> (all 4-regime EM 2-form, SI, 1D FDTD, Hertzian dipole, and <code class="docutils literal notranslate"><span class="pre">24³</span></code> 3D <code class="docutils literal notranslate"><span class="pre">NFFFT</span></code> checks): <strong><code class="docutils literal notranslate"><span class="pre">2.79</span> <span class="pre">ms</span></code></strong>.</p></li>
+</ul>
+<p><strong>Key Complexity Takeaways:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Single-helicity chiral speedup:</strong> Formulating <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> directly in Riemann–Silberstein <span class="math notranslate nohighlight">\(\mathbf{F}_\pm = \mathbf{E}/c \pm i\mathbf{B}\)</span> removes explicit <span class="math notranslate nohighlight">\((\varepsilon, \mu, \omega)\)</span> couplings and cuts surface-integral work in half (<span class="math notranslate nohighlight">\(2\times\)</span> fewer vector integrals) for purely circularly polarized / single-helicity beams.</p></li>
+<li><p><strong>Exponential vs. algebraic crossover:</strong> Reaching <code class="docutils literal notranslate"><span class="pre">E_rel</span> <span class="pre">=</span> <span class="pre">3.95e-12</span></code> requires only <strong><code class="docutils literal notranslate"><span class="pre">3,456</span></code> nodes</strong> with <code class="docutils literal notranslate"><span class="pre">GL-8×8</span></code> (<code class="docutils literal notranslate"><span class="pre">3×3</span></code>), whereas 2nd-order midpoint quadrature (<span class="math notranslate nohighlight">\(P \propto \varepsilon^{-1}\)</span>) would require <strong><span class="math notranslate nohighlight">\(&gt; 10^6\text{–}10^7\)</span> patches</strong> (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">1,000×</span></code> more work!).</p></li>
+<li><p><strong>Scaling to large <span class="math notranslate nohighlight">\(M, P\)</span>:</strong> Direct summation scales as <span class="math notranslate nohighlight">\(O(M P)\)</span>; for dense focal-plane arrays (<span class="math notranslate nohighlight">\(M, P \gg 10^4\)</span>), <strong>Fast Multipole Method (<code class="docutils literal notranslate"><span class="pre">FMM</span></code>)</strong> reduces cost to <span class="math notranslate nohighlight">\(O(M + P)\)</span>, and planar homogeneous apertures allow <strong>Angular Spectrum <code class="docutils literal notranslate"><span class="pre">FFT</span></code></strong> in <span class="math notranslate nohighlight">\(O(P \log P)\)</span>. For arbitrary dispersive/ENZ near fields, 3D Yee (<code class="docutils literal notranslate"><span class="pre">O(N^4)</span></code>) remains necessary to generate the Huygens-box surface data; <code class="docutils literal notranslate"><span class="pre">QCI-GXC</span></code> pays off whenever the non-analytic scatterer occupies a sparse residual support <span class="math notranslate nohighlight">\(P_\Delta \ll P\)</span>.</p></li>
+</ol>
+</section>
+<section id="completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drude-enz-ade-pure-helicity-f">
+<span id="48-completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drudeenz-ade--pure-helicity-f_"></span><h3>4.8 Completed Engineering Extensions: Kottler Rim, Franz Potentials, Self-Term, Drude/ENZ <code class="docutils literal notranslate"><span class="pre">ADE</span></code>, &amp; Pure-Helicity <code class="docutils literal notranslate"><span class="pre">F_+</span></code><a class="headerlink" href="#completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drude-enz-ade-pure-helicity-f" title="Link to this heading">¶</a></h3>
+<p>All five planned extensions are implemented in <code class="docutils literal notranslate"><span class="pre">stratton_chu_fdtd.rs</span></code> (<code class="docutils literal notranslate"><span class="pre">py_stratton_chu_extensions_audit()</span></code>), verified symbolically in <code class="docutils literal notranslate"><span class="pre">stratton_chu_fdtd.py</span></code> (incl. exact chain-rule Helmholtz Hessian <span class="math notranslate nohighlight">\(\partial_a\partial_b G\)</span> proofs), and checked at <code class="docutils literal notranslate"><span class="pre">100%</span></code> Python statement <strong>and</strong> branch coverage (<code class="docutils literal notranslate"><span class="pre">116/116</span></code> statements, <code class="docutils literal notranslate"><span class="pre">4/4</span></code> branches across both Python modules, <code class="docutils literal notranslate"><span class="pre">46/46</span></code> <code class="docutils literal notranslate"><span class="pre">pytest</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Extension / Check Figure</p></th>
+<th class="head text-right"><p>Value</p></th>
+<th class="head"><p>Verification / Physical Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Open-aperture Kottler vs. Franz (<span class="math notranslate nohighlight">\(\mathbf{E}\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.397e-16</span></code></strong></p></td>
+<td><p>Exact Stokes rim restoration (<code class="docutils literal notranslate"><span class="pre">12.48%</span></code> error without rim!)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Open-aperture Franz vs. Kottler (<span class="math notranslate nohighlight">\(\mathbf{H}\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">8.836e-16</span></code></strong></p></td>
+<td><p>Machine-zero duality across both fields</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Naive <code class="docutils literal notranslate"><span class="pre">Stratton–Chu</span></code> (no rim) vs. Franz</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0.124821</span></code> (<code class="docutils literal notranslate"><span class="pre">12.48%</span></code>)</p></td>
+<td><p>Proves missing rim term breaks open-aperture consistency</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Square-patch static self-term (<span class="math notranslate nohighlight">\(a = 1\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.280550</span></code></strong></p></td>
+<td><p>Exact <span class="math notranslate nohighlight">\(\frac{1}{\pi}\ln(1+\sqrt{2})\)</span> (<code class="docutils literal notranslate"><span class="pre">99.45%</span></code> of equal-area disk)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Smooth remainder limit <span class="math notranslate nohighlight">\((e^{ikR}-1)/(4\pi R)\)</span></strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">8.835e-10</span></code></p></td>
+<td><p>Matches exact <span class="math notranslate nohighlight">\(ik/(4\pi)\)</span> limit at <span class="math notranslate nohighlight">\(R \to 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Drude ENZ frequency (<span class="math notranslate nohighlight">\(\omega_p = 1, \gamma = 0.15\)</span>)</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.988686</span></code></strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(\operatorname{Re}\varepsilon_r = 2.22\times 10^{-16}\)</span>, <span class="math notranslate nohighlight">\(\operatorname{Im}\varepsilon_r = +0.151717\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Drude/ENZ 2×2 CN–Bateman <code class="docutils literal notranslate"><span class="pre">ADE</span></code> energy</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">3.54491</span></code> → <strong><code class="docutils literal notranslate"><span class="pre">0.25332</span></code></strong></p></td>
+<td><p>Strictly passive (<code class="docutils literal notranslate"><span class="pre">92.9%</span></code> loss, exact <span class="math notranslate nohighlight">\(\alpha = \tanh(\gamma\Delta t/2)\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pure-helicity circular wave <span class="math notranslate nohighlight">\(\mathbf{F}_-\)</span> residual</strong></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0</span></code></strong></p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">2×</span></code> single-helicity fast path (<code class="docutils literal notranslate"><span class="pre">F_+</span></code> err = <strong><code class="docutils literal notranslate"><span class="pre">0.0</span></code></strong>)</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>(Real engineering bugs caught by tests: (1) Stokes’ theorem gives <code class="docutils literal notranslate"><span class="pre">-1/(iωε)</span></code>—not <code class="docutils literal notranslate"><span class="pre">+1/(iωε)</span></code>—for the Kottler rim term, taking error from <code class="docutils literal notranslate"><span class="pre">24.96%</span></code> to <strong><code class="docutils literal notranslate"><span class="pre">1.40e-16</span></code></strong>; (2) an explicit <code class="docutils literal notranslate"><span class="pre">E_old</span></code> Drude <code class="docutils literal notranslate"><span class="pre">J_p</span></code> update leaked <code class="docutils literal notranslate"><span class="pre">O(dt²)</span></code> energy, fixed via the exact unconditionally passive 2×2 Crank–Nicolson–Bateman coupling.)</em></p>
+</section>
+</section>
+<section id="reproducible-validation-commands">
+<span id="5-reproducible-validation-commands"></span><h2>5. Reproducible Validation Commands<a class="headerlink" href="#reproducible-validation-commands" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Lean 4 formal verification (8,509/8,509 jobs, zero sorry, zero warnings)</span>
+<span class="nb">cd</span><span class="w"> </span>src/signals<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>lake<span class="w"> </span>build<span class="w"> </span>Signals.VectorStrattonChu
+
+<span class="c1"># 2. Rust unit tests (2/2, incl. Kottler/Franz/self-term/Drude-ENZ/chiral F_+)</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--lib<span class="w"> </span>stratton_chu_fdtd
+
+<span class="c1"># 3. PyO3 wheel build + SymPy / 45-digit mpmath / 100% branch-coverage pytest (46 tests)</span>
+<span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/home/appuser/.venv/bin/maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--features<span class="w"> </span>extension-module
+/home/appuser/.venv/bin/pytest<span class="w"> </span>-q<span class="w"> </span>--cov<span class="o">=</span>sustainablefactory.stratton_chu_fdtd<span class="w"> </span>--cov<span class="o">=</span>sustainablefactory.turner_model_19<span class="w"> </span>--cov-branch<span class="w"> </span>--cov-report<span class="o">=</span>term-missing<span class="w"> </span>tests/test_stratton_chu_fdtd_sympy_pyo3.py<span class="w"> </span>tests/test_turner_model_19_sympy_pyo3.py
+</pre></div>
+</div>
+</section>
+<section id="glossary">
+<span id="6-glossary"></span><h2>6. Glossary<a class="headerlink" href="#glossary" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Klein quadric EM invariant (<span class="math notranslate nohighlight">\(\mathcal{C}(p_F)\)</span>):</strong> Pseudoscalar <span class="math notranslate nohighlight">\(c\,\mathbf{E}\cdot\mathbf{B}\)</span>; equals <span class="math notranslate nohighlight">\(c^2 \mathcal{I}_2^{\mathrm{DFT}}\)</span> and vanishes identically for simple radiation bivectors on <span class="math notranslate nohighlight">\(\mathcal{Q}_4\)</span>.</p></li>
+<li><p><strong>Love equivalence principle:</strong> Representation of tangential exterior fields on a closed surface via equivalent currents <span class="math notranslate nohighlight">\(\mathbf{J}_s = \hat{\mathbf{n}}\times\mathbf{H}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{M}_s = \mathbf{E}\times\hat{\mathbf{n}}\)</span> with null interior fields.</p></li>
+<li><p><strong>Magic Courant number (<span class="math notranslate nohighlight">\(S = 1\)</span>):</strong> 1D Yee condition <span class="math notranslate nohighlight">\(c\Delta t = \Delta z\)</span> yielding exact zero numerical phase-velocity dispersion for all wavenumbers.</p></li>
+</ul>
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple" id="stratton1939">
+<li><p><a id="stratton1939"></a> Stratton, J. A., &amp; Chu, L. J. (1939). <em>Diffraction Theory of Electromagnetic Waves.</em> Phys. Rev. 56, 99–107. doi:10.1103/PhysRev.56.99.</p></li>
+</ul>
+<ul class="simple" id="yee1966">
+<li><p><a id="yee1966"></a> Yee, K. S. (1966). <em>Numerical solution of initial boundary value problems involving Maxwell’s equations in isotropic media.</em> IEEE Trans. Antennas Propag. 14(3), 302–307. doi:10.1109/TAP.1966.1138693.</p></li>
+</ul>
+<ul class="simple" id="jackson1999">
+<li><p><a id="jackson1999"></a> Jackson, J. D. (1999). <em>Classical Electrodynamics</em> (3rd ed.). Wiley.</p></li>
+</ul>
+<ul class="simple" id="taflove2005">
+<li><p><a id="taflove2005"></a> Taflove, A., &amp; Hagness, S. C. (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em> (3rd ed.). Artech House.</p></li>
+</ul>
+</section>
+</section>
+<section id="bibtex">
+<h2>BibTeX<a class="headerlink" href="#bibtex" title="Link to this heading">¶</a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">stratton1939</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Stratton, J. A. and Chu, L. J.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Diffraction Theory of Electromagnetic Waves}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Physical Review}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{56}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{99--107}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{1939}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1103/PhysRev.56.99}</span>
+<span class="p">}</span>
+<span class="nc">@article</span><span class="p">{</span><span class="nl">yee1966</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Yee, Kane S.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Numerical solution of initial boundary value problems involving {Maxwell}'s equations in isotropic media}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{IEEE Transactions on Antennas and Propagation}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{14}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{3}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{302--307}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{1966}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1109/TAP.1966.1138693}</span>
+<span class="p">}</span>
+<span class="nc">@book</span><span class="p">{</span><span class="nl">jackson1999</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Jackson, John David}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{Classical Electrodynamics}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">edition</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{3rd}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Wiley}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{1999}</span>
+<span class="p">}</span>
+<span class="nc">@book</span><span class="p">{</span><span class="nl">taflove2005</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Taflove, Allen and Hagness, Susan C.}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{Computational Electrodynamics: The Finite-Difference Time-Domain Method}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">edition</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{3rd}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Artech House}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{2005}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="schema-org-json-ld">
+<span id="schemaorg-json-ld"></span><h2><a class="reference external" href="http://Schema.org">Schema.org</a> JSON-LD<a class="headerlink" href="#schema-org-json-ld" title="Link to this heading">¶</a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Klein-Quadric Vector Stratton-Chu Diffraction and Symplectic-Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"isBasedOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/VectorStrattonChu.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/Maxwell.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/DFT.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/Signals/DissipativeSymplectic.lean"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"src/signals/numerical_adapter/src/stratton_chu_fdtd.rs"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"sustainablefactory/stratton_chu_fdtd.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"tests/test_stratton_chu_fdtd_sympy_pyo3.py"</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-turner-models-19a-19b-optics-paper.html" title="Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel–Kirchhoff, Rayleigh–Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks" >previous</a></li>
+        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

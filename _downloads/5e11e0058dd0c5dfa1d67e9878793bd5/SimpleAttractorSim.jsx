@@ -9,7 +9,7 @@ import { useSimulationEditor, useUndoRedoShortcuts } from './lib/simulation-stat
 import { CameraPerspectiveToolbar, OrbitCameraControls, OrbitCameraSettings, SimulatorBase, SimulatorExportModal, SimulatorIOJournal, SimulatorPresetControls, useSimulatorJournal } from './lib/SimulatorBase.jsx';
 import { buildParameterReplayJournal, DEFAULT_PARTICLE_APPEARANCE_CONFIGURATION, deletePresetLibrary, parseParameterEditLogYaml, parseSimulatorJson, readPresetLibrary, serializeParameterEditLog, writePresetLibrary } from './lib/simulator-base.js';
 import { createCameraViews, DEFAULT_SIMULATOR_CAMERA_CONFIGURATION } from './lib/simulator-base.js';
-import { SignalsBackendDrawer } from './lib/SignalsBackendControl.jsx';
+import { SignalsBackendDrawer, useSignalsSimulator } from './lib/SignalsBackendControl.jsx';
 import { GEOMETRIC_SWIRL_MODE_OPTIONS, geometricSwirlModeIndex, isSwirlModeAdmissibleForTurnerBranch } from './tangentialSwirlModels.js';
 import { compareFieldModels, DEFAULT_FIELD_MECHANICS, FIELD_MECHANICS_PARAMETER_FIELDS, FIELD_MODEL_DETAILS, FIELD_MODEL_OPTIONS, FIELD_MODEL_PARAMETER_DEPENDENCIES, fieldModelIndex, sanitizeFieldMechanics } from './mechanicsModels.js';
 import { advanceBlackHoleStarField, createBlackHoleParticleSeed, createBlackHoleStarField } from './blackHoleStarModel.js';
@@ -228,6 +228,7 @@ const MIXED_VELOCITY_SHADER = `
     vec4 positionData = texture2D(uPositionTex, uv);
     vec4 velocityData = texture2D(uVelocityTex, uv);
     vec3 force = vec3(0.0);
+    vec3 gyroOmega = vec3(0.0);
     vec3 particlePosition = positionData.xyz;
     vec3 particleVelocity = velocityData.xyz;
     float particleMass = uParticleGlobalMass * positionData.w;
@@ -250,12 +251,19 @@ const MIXED_VELOCITY_SHADER = `
           vec3 tangentDirection = normalize(cross(uAttractorRotationAxes[index], direction) + vec3(0.0001, 0.0, 0.0));
           force += tangentDirection * response.y * gravityScale * 0.12;
           if (uLenseThirringEnabled > 0.5 && uLenseThirringSpin > 0.0) {
-            vec3 aLT = lenseThirringAccel(-toAttractor, particleVelocity, GRAVITY_CONSTANT * attractorMagnitude, uAttractorRotationAxes[index], uLenseThirringSpin, uGravitySpeedOfLight);
-            force += aLT * particleMass;
+            // Exact Boris rotation preserves v . a_LT = 0 (no secular energy drift).
+            gyroOmega += lenseThirringBGrav(-toAttractor, GRAVITY_CONSTANT * attractorMagnitude, uAttractorRotationAxes[index], uLenseThirringSpin, uGravitySpeedOfLight);
           }
           if (uGeometricSwirlMode > 0.5 && uGeometricSwirlScale > 0.0) {
-            vec3 aGeom = geometricSwirlAccel(uGeometricSwirlMode, uGeometricSwirlScale, uPluckerVortexCore, -toAttractor, particleVelocity, uAttractorRotationAxes[index], sign(rotation + 0.0001));
-            force += aGeom * particleMass;
+            if (uGeometricSwirlMode < 1.5) {
+              vec3 sAxis = uAttractorRotationAxes[index];
+              float sLen = length(sAxis);
+              vec3 sHat = sLen > 0.00000001 ? sAxis / sLen : vec3(0.0, 1.0, 0.0);
+              gyroOmega += sHat * (uGeometricSwirlScale * sign(rotation + 0.0001) * 0.25);
+            } else {
+              vec3 aGeom = geometricSwirlAccel(uGeometricSwirlMode, uGeometricSwirlScale, uPluckerVortexCore, -toAttractor, particleVelocity, uAttractorRotationAxes[index], sign(rotation + 0.0001));
+              force += aGeom * particleMass;
+            }
           }
           ddfViscosity = max(ddfViscosity, response.z);
           if (uComparisonEnabled) {
@@ -332,11 +340,14 @@ const MIXED_VELOCITY_SHADER = `
       }
     }
 
-    particleVelocity += force * uDt;
+    // Single-pass Strang-split kick + exact Boris gyro rotation + forward Bateman damping.
+    vec3 halfKick = force * (0.5 * uDt);
+    particleVelocity += halfKick;
+    particleVelocity = borisRotate(particleVelocity, gyroOmega, uDt);
+    particleVelocity += halfKick;
     float speed = length(particleVelocity);
     if (speed > uMaxSpeed) particleVelocity = particleVelocity / speed * uMaxSpeed;
-    particleVelocity *= exp(-ddfViscosity * uDt);
-    particleVelocity *= (1.0 - uVelocityDamping);
+    particleVelocity *= exp(-(ddfViscosity * uDt + max(uVelocityDamping, 0.0)));
     gl_FragColor = vec4(particleVelocity, uComparisonEnabled ? modelDifference : clamp(blackHoleStress, 0.0, 1.0));
   }
 `;
@@ -1809,6 +1820,13 @@ function SelectControl({ label, value, options, onChange }) {
 }
 
 function AttractorPanel({ variant, particleCount, configuration, presets, currentPreset, presetName, onPresetName, jsonText, setJsonText, showParamEditLog, onShowParamEditLog, paramEditLogYaml, onChange, onApplyPreset, onSavePreset, onReset, onResetParticles, onExport, onLoad, onDeletePresets, onReplayLog, replayMessage, replaying, journal, playing, playbackTime, onPlaybackTime, onTogglePlayback, onStop, recording, onRecording, onAddAttractor, onRemoveAttractor, onSetOrigin, onResetOrigin, paramsVisible, editing = false, onEditing = () => {}, canUndo = false, canRedo = false, onUndo = () => {}, onRedo = () => {} }) {
+  const signalsCtx = useSignalsSimulator();
+  const fieldModelOptions = useMemo(
+    () => (signalsCtx
+      ? FIELD_MODEL_OPTIONS.map((opt) => ({ ...opt, label: signalsCtx.formatModelLabel(opt) }))
+      : FIELD_MODEL_OPTIONS),
+    [signalsCtx]
+  );
   const hasBlackHoles = configuration.attractors.some((attractor) => attractor.type === 'blackhole');
   const mechanics = configuration.fieldMechanics;
   const modelDetails = FIELD_MODEL_DETAILS[mechanics.model];
@@ -1897,8 +1915,8 @@ function AttractorPanel({ variant, particleCount, configuration, presets, curren
         <summary>Active model mechanics</summary>
         <BooleanControl label="Enable model mechanics" value={mechanics.enabled} onChange={(value) => updateMechanics('enabled', value)} />
         <p className="attractor-model-note">When disabled, the selected model is ignored and the default particle mechanics run. Enabled by default.</p>
-        <SelectControl label="Active model" value={mechanics.model} options={FIELD_MODEL_OPTIONS} onChange={(value) => updateMechanics('model', value)} />
-        <SignalsBackendDrawer parameterValue={configuration} inline activeModelLabel={mechanics.model} />
+        <SelectControl label="Active model" value={mechanics.model} options={fieldModelOptions} onChange={(value) => updateMechanics('model', value)} />
+        <SignalsBackendDrawer parameterValue={configuration} inline activeModelLabel={signalsCtx ? signalsCtx.formatModelLabel({ value: mechanics.model, label: mechanics.model }) : mechanics.model} />
         <p className="attractor-model-note"><strong>{modelDetails.status}</strong><br />{modelDetails.description}<br /><strong>Response:</strong> {modelDetails.equation}<br /><strong>Solver:</strong> {modelDetails.solver}</p>
         {mechanicsParameterKeys.map((key) => {
           const field = FIELD_MECHANICS_PARAMETER_FIELDS[key];
@@ -1912,7 +1930,7 @@ function AttractorPanel({ variant, particleCount, configuration, presets, curren
         <summary>Compare mechanics</summary>
         <BooleanControl label="Show model difference" value={mechanics.comparisonEnabled} onChange={(value) => updateMechanics('comparisonEnabled', value)} />
         {mechanics.comparisonEnabled && <>
-          <SelectControl label="Compare against" value={mechanics.comparisonModel} options={FIELD_MODEL_OPTIONS} onChange={(value) => updateMechanics('comparisonModel', value)} />
+          <SelectControl label="Compare against" value={mechanics.comparisonModel} options={fieldModelOptions} onChange={(value) => updateMechanics('comparisonModel', value)} />
           <RangeControl label="Difference gain" value={mechanics.differenceScale} min={0} max={10} step={0.1} onChange={(value) => updateMechanics('differenceScale', value)} />
           <p className="attractor-model-difference">Reference delta at 2 core radii: <strong>{(comparison.relativeDifference * 100).toFixed(1)}%</strong></p>
         </>}

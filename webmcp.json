@@ -113,7 +113,9 @@
       "grassmannian-tuning-materials-with-light-paper",
       "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
       "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
+      "grassmannian-turner-models-19a-19b-optics-paper",
       "grassmannian-unification-applications-roadmap-paper",
+      "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper",
       "grassmannian-vectorial-longitudinal-polarization-paper",
       "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
       "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",
@@ -216323,6 +216325,53 @@
           },
           {
             "ids": [
+              "fourteen-model-particlewavefluid-detector-ranking-six-regime-optical-sweep-detectormodelranking-js-rank-detector-models-mjs",
+              "56-fourteen-model-particlewavefluid-detector-ranking--six-regime-optical-sweep-detectormodelrankingjs--rank-detector-modelsmjs"
+            ],
+            "level": 3,
+            "title": "5.6 Fourteen-Model particlewavefluid Detector Ranking & Six-Regime Optical Sweep (detectorModelRanking.js & rank-detector-models.mjs)"
+          },
+          {
+            "ids": [
+              "chiral-phase-slip-behavior-of-turner-18a-and-turner-18b"
+            ],
+            "level": 4,
+            "title": "Chiral Phase-Slip Behavior of Turner 18a and Turner 18b"
+          },
+          {
+            "ids": [
+              "orthogonal-diagnostics-signals-ddf-simulator-limitation-note",
+              "orthogonal-diagnostics--signals-ddf-simulator-limitation-note"
+            ],
+            "level": 4,
+            "title": "Orthogonal Diagnostics & Signals: DDF Simulator-Limitation Note"
+          },
+          {
+            "ids": [
+              "full-14-model-ranking-mid-d-4-s-0-0-6",
+              "full-14-model-ranking--mid-\u03bb-d\u03bb--4-\u03b4s--0-\u03b2--06"
+            ],
+            "level": 4,
+            "title": "Full 14-Model Ranking \u2014 Mid \u03bb (d/\u03bb = 4, \u0394S = 0, \u03b2 = 0.6)"
+          },
+          {
+            "ids": [
+              "full-14-model-ranking-chiral-slip-s-2-0-6",
+              "full-14-model-ranking--chiral-slip-\u03b4s--\u03c02-\u03b2--06"
+            ],
+            "level": 4,
+            "title": "Full 14-Model Ranking \u2014 Chiral Slip (\u0394S = \u03c0/2, \u03b2 = 0.6)"
+          },
+          {
+            "ids": [
+              "six-regime-optical-sweep-summary-sweep-ddf-beta-0-6-h-12-n-64",
+              "six-regime-optical-sweep-summary---sweep---ddf-beta-06-h--12-n--64"
+            ],
+            "level": 4,
+            "title": "Six-Regime Optical Sweep Summary (--sweep --ddf-beta 0.6, H = 12, N = 64)"
+          },
+          {
+            "ids": [
               "conclusion-reproducibility",
               "6-conclusion--reproducibility"
             ],
@@ -226058,6 +226107,127 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-turner-models-19a-19b-optics-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-turner-models-19a-19b-optics-paper",
+              "turner-models-19a-19b-scalar-optical-diffraction-reference-hierarchy-fraunhofer-fresnelkirchhoff-rayleighsommerfeld-rs-i-rs-ii-chiral-phase-slip-separation-and-live-18-model-benchmarks",
+              "turner-models--19a-19b--scalar-optical-diffraction-reference-hierarchy-fraunhofer-fresnelkirchhoff-rayleighsommerfeld-rs-irs-ii-chiral-phase-slip-separation-and-live-18-model-benchmarks"
+            ],
+            "level": 1,
+            "title": "Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel\u2013Kirchhoff, Rayleigh\u2013Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "scalar-diffraction-reference-hierarchy-exact-tan-2-theta-2-discrepancy-law",
+              "1-scalar-diffraction-reference-hierarchy--exact--discrepancy-law"
+            ],
+            "level": 2,
+            "title": "1. Scalar Diffraction Reference Hierarchy & Exact \\tan^2(\\theta/2) Discrepancy Law"
+          },
+          {
+            "ids": [
+              "canonical-angle-obliquity-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3",
+              "11-canonical-angle-obliquity-check-figures-45-digit-mpmath--rustpyo3"
+            ],
+            "level": 3,
+            "title": "1.1 Canonical-Angle Obliquity Check Figures (45-Digit mpmath \\leftrightarrow Rust/PyO3)"
+          },
+          {
+            "ids": [
+              "chiral-phase-slip-weights-pi-complementarity-19a-vs-19b-architecture",
+              "2-chiral-phase-slip-weights--complementarity--19a-vs-19b-architecture"
+            ],
+            "level": 2,
+            "title": "2. Chiral Phase-Slip Weights, \\pi-Complementarity, & 19a vs. 19b Architecture"
+          },
+          {
+            "ids": [
+              "branch-specification-inherited-gravitational-check-figures",
+              "21-branch-specification--inherited-gravitational-check-figures"
+            ],
+            "level": 3,
+            "title": "2.1 Branch Specification & Inherited Gravitational Check Figures"
+          },
+          {
+            "ids": [
+              "live-18-model-rayleighsommerfeld-rs-i-benchmarks-rank-detector-models-mjs",
+              "3-live-18-model-rayleighsommerfeld-rs-i-benchmarks-rank-detector-modelsmjs"
+            ],
+            "level": 2,
+            "title": "3. Live 18-Model Rayleigh\u2013Sommerfeld RS-I Benchmarks (rank-detector-models.mjs)"
+          },
+          {
+            "ids": [
+              "chiral-slip-separation-d-4-00-s-2-1-571-rad-0-6",
+              "31-chiral-slip-separation-d\u03bb--400-\u03b4s--\u03c02--1571-rad-\u03b2--06"
+            ],
+            "level": 3,
+            "title": "3.1 Chiral-Slip Separation (d/\u03bb = 4.00, \u0394S = \u03c0/2 = 1.571 rad, \u03b2 = 0.6)"
+          },
+          {
+            "ids": [
+              "six-regime-sweep-summary-against-rs-i-sweep-ddf-beta-0-6",
+              "32-six-regime-sweep-summary-against-rs-i---sweep---ddf-beta-06"
+            ],
+            "level": 3,
+            "title": "3.2 Six-Regime Sweep Summary Against RS-I (--sweep --ddf-beta 0.6)"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "4-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "4. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary",
+              "5-glossary"
+            ],
+            "level": 2,
+            "title": "5. Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 2,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld",
+              "schemaorg-json-ld"
+            ],
+            "level": 2,
+            "title": "Schema.org JSON-LD"
+          }
+        ]
+      },
+      "source": "grassmannian-turner-models-19a-19b-optics-paper.md",
+      "title": "Turner Models -19a-19b-: Scalar Optical Diffraction Reference Hierarchy (Fraunhofer, Fresnel\u2013Kirchhoff, Rayleigh\u2013Sommerfeld RS-I/RS-II), Chiral Phase-Slip Separation, and Live 18-Model Benchmarks",
+      "url": "grassmannian-turner-models-19a-19b-optics-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-unification-applications-roadmap-paper",
       "doctree": {
         "headings": [
@@ -226432,6 +226602,174 @@
       "source": "grassmannian-unification-applications-roadmap-paper.md",
       "title": "Unification, Engineering Applications, and Research Roadmap of Complex Grassmannian Gr_{\\mathbb{C}}(2,4), Gr_{\\mathbb{C}}(2,6), and Dilatant Dark Fluid (DDF) Mechanics: Cross-Domain Pl\u00fccker Invariants, Photonic\u2013Thermal\u2013Quantum Systems, and Formal Verification in Lean 4",
       "url": "grassmannian-unification-applications-roadmap-paper.html"
+    },
+    {
+      "children": [],
+      "docname": "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper",
+              "klein-quadric-vector-strattonchu-diffraction-and-symplecticbateman-yee-fdtd-electromagnetic-2-form-invariants-surface-currents-and-multi-language-check-figures"
+            ],
+            "level": 1,
+            "title": "Klein-Quadric Vector Stratton\u2013Chu Diffraction and Symplectic\u2013Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "review-of-existing-signals-maxwell-twistor-mechanics-invariant-bridge",
+              "1-review-of-existing-signals-maxwell--twistor-mechanics--invariant-bridge"
+            ],
+            "level": 2,
+            "title": "1. Review of Existing Signals Maxwell & Twistor Mechanics + Invariant Bridge"
+          },
+          {
+            "ids": [
+              "exact-sign-scale-bridge-signals-dft-leftrightarrow-signals-vectorstrattonchu",
+              "11-exact-sign--scale-bridge-signalsdft--signalsvectorstrattonchu"
+            ],
+            "level": 3,
+            "title": "1.1 Exact Sign & Scale Bridge (Signals.DFT \\leftrightarrow Signals.VectorStrattonChu)"
+          },
+          {
+            "ids": [
+              "formal-lean-4-theorems-signals-vectorstrattonchu-8-509-8-509-jobs",
+              "2-formal-lean-4-theorems-signalsvectorstrattonchu-85098509-jobs"
+            ],
+            "level": 2,
+            "title": "2. Formal Lean 4 Theorems (Signals.VectorStrattonChu, 8,509/8,509 Jobs)"
+          },
+          {
+            "ids": [
+              "five-step-blueprint-for-full-3d-strattonchu-implementation",
+              "3-five-step-blueprint-for-full-3d-strattonchu-implementation"
+            ],
+            "level": 2,
+            "title": "3. Five-Step Blueprint for Full 3D Stratton\u2013Chu Implementation"
+          },
+          {
+            "ids": [
+              "verified-multi-language-check-figures-45-digit-mpmath-leftrightarrow-rust-pyo3",
+              "4-verified-multi-language-check-figures-45-digit-mpmath--rustpyo3"
+            ],
+            "level": 2,
+            "title": "4. Verified Multi-Language Check Figures (45-Digit mpmath \\leftrightarrow Rust/PyO3)"
+          },
+          {
+            "ids": [
+              "four-regime-em-2-form-klein-quadric-classification-c-1",
+              "41-four-regime-em-2-form-klein-quadric-classification-"
+            ],
+            "level": 3,
+            "title": "4.1 Four-Regime EM 2-Form Klein-Quadric Classification (c = 1)"
+          },
+          {
+            "ids": [
+              "si-vacuum-plane-wave-fr-4-lossy-dielectric-check-figures",
+              "42-si-vacuum-plane-wave--fr-4-lossy-dielectric-check-figures"
+            ],
+            "level": 3,
+            "title": "4.2 SI Vacuum Plane-Wave & FR-4 Lossy Dielectric Check Figures"
+          },
+          {
+            "ids": [
+              "symplecticbateman-yee-fdtd-stability-magic-timestep-convergence-3d-cfl",
+              "43-symplecticbateman-yee-fdtd-stability-magic-timestep-convergence--3d-cfl"
+            ],
+            "level": 3,
+            "title": "4.3 Symplectic\u2013Bateman Yee FDTD Stability, Magic Timestep, Convergence, & 3D CFL"
+          },
+          {
+            "ids": [
+              "full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate-stratton-chu-3d",
+              "44-full-3d-strattonchu-validation-analytic-hertzian-electric-dipole-integrate_stratton_chu_3d"
+            ],
+            "level": 3,
+            "title": "4.4 Full 3D Stratton\u2013Chu Validation: Analytic Hertzian Electric Dipole (integrate_stratton_chu_3d)"
+          },
+          {
+            "ids": [
+              "end-to-end-5-step-3d-symplecticbateman-yee-nffft-243-grid-40-steps-s-1d-0-5-1-3",
+              "45-end-to-end-5-step-3d-symplecticbateman-yee-nffft-24\u00b3-grid-40-steps-s_1d--05--13"
+            ],
+            "level": 3,
+            "title": "4.5 End-to-End 5-Step 3D Symplectic\u2013Bateman Yee NFFFT (24\u00b3 Grid, 40 Steps, S_1D = 0.5 < 1/\u221a3)"
+          },
+          {
+            "ids": [
+              "five-method-e-rel-0-ladder-py-e-rel-zero-ladder-r-200-lambda-10-kr-40-pi",
+              "46-five-method-e_rel--0-ladder-py_e_rel_zero_ladder---"
+            ],
+            "level": 3,
+            "title": "4.6 Five-Method E_rel \u2192 0 Ladder (py_e_rel_zero_ladder(), r = 200, \\lambda = 10, kr = 40\\pi)"
+          },
+          {
+            "ids": [
+              "computational-complexity-accuracy-per-work-comparison",
+              "47-computational-complexity--accuracy-per-work-comparison"
+            ],
+            "level": 3,
+            "title": "4.7 Computational Complexity & Accuracy-per-Work Comparison"
+          },
+          {
+            "ids": [
+              "completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drude-enz-ade-pure-helicity-f",
+              "48-completed-engineering-extensions-kottler-rim-franz-potentials-self-term-drudeenz-ade--pure-helicity-f_"
+            ],
+            "level": 3,
+            "title": "4.8 Completed Engineering Extensions: Kottler Rim, Franz Potentials, Self-Term, Drude/ENZ ADE, & Pure-Helicity F_+"
+          },
+          {
+            "ids": [
+              "reproducible-validation-commands",
+              "5-reproducible-validation-commands"
+            ],
+            "level": 2,
+            "title": "5. Reproducible Validation Commands"
+          },
+          {
+            "ids": [
+              "glossary",
+              "6-glossary"
+            ],
+            "level": 2,
+            "title": "6. Glossary"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 2,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "schema-org-json-ld",
+              "schemaorg-json-ld"
+            ],
+            "level": 2,
+            "title": "Schema.org JSON-LD"
+          }
+        ]
+      },
+      "source": "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md",
+      "title": "Klein-Quadric Vector Stratton\u2013Chu Diffraction and Symplectic\u2013Bateman Yee FDTD: Electromagnetic 2-Form Invariants, Surface Currents, and Multi-Language Check Figures",
+      "url": "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.html"
     },
     {
       "children": [],
@@ -227431,7 +227769,9 @@
         "grassmannian-tuning-materials-with-light-paper",
         "grassmannian-turner-models-17a-17b-formal-blueprint-paper",
         "grassmannian-turner-models-18a-18b-tangential-swirl-paper",
+        "grassmannian-turner-models-19a-19b-optics-paper",
         "grassmannian-unification-applications-roadmap-paper",
+        "grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper",
         "grassmannian-vectorial-longitudinal-polarization-paper",
         "grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper",
         "grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper",

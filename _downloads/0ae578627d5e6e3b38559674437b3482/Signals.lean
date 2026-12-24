@@ -58,6 +58,7 @@ public import Signals.QuantumGravity.Model17aCovariantClosure
 public import Signals.QuantumGravity.Model17bCustodialSuppression
 public import Signals.QuantumGravity.Model17bSuperfluidCustodial
 public import Signals.QuantumGravity.Model18a18bSwirl
+public import Signals.QuantumGravity.Model19a19bOptics
 public import Signals.QuantumGravity.NonGaussianOSMeasure
 public import Signals.QuantumGravity.NonlinearCollapseStability
 public import Signals.QuantumGravity.TwistorAnomalySplit
@@ -76,5 +77,6 @@ public import Signals.Superradiance
 public import Signals.TangentialSwirl
 public import Signals.TimeCrystals
 public import Signals.Units
+public import Signals.VectorStrattonChu
 public import Signals.WakefieldReactor
 public import Signals.YangMillsHiggsCPT

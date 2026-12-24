@@ -39,10 +39,12 @@ pub mod riemann_spectral;
 pub mod sato_grassmannian;
 pub mod sato_ns_yoshida;
 pub mod slavnov_dpp;
+pub mod stratton_chu_fdtd;
 pub mod superradiance;
 pub mod tangential_swirl;
 pub mod tautochrone_bus_bench;
 pub mod turner_model_18;
+pub mod turner_model_19;
 pub mod tautochrone_usdz_export;
 pub mod tequila_simulator;
 pub mod thermal_inelastic;
@@ -5011,6 +5013,146 @@ fn py_plan_cnc_repeaters_and_bands<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_stratton_chu_extensions_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = stratton_chu_fdtd::run_stratton_chu_extensions_audit();
+    let d = PyDict::new(py);
+    d.set_item("kottler_vs_franz_rel_err", a.kottler_vs_franz_rel_err)?;
+    d.set_item("sc_no_rim_vs_franz_rel_err", a.sc_no_rim_vs_franz_rel_err)?;
+    d.set_item("franz_h_vs_kottler_rel_err", a.franz_h_vs_kottler_rel_err)?;
+    d.set_item("self_term_unit_square", a.self_term_unit_square)?;
+    d.set_item("self_term_vs_eq_area_disk_ratio", a.self_term_vs_eq_area_disk_ratio)?;
+    d.set_item("smooth_rem_limit_err", a.smooth_rem_limit_err)?;
+    d.set_item("drude_enz_omega", a.drude_enz_omega)?;
+    d.set_item("drude_enz_real_part", a.drude_enz_real_part)?;
+    d.set_item("drude_enz_imag_part", a.drude_enz_imag_part)?;
+    d.set_item("drude_yee_initial_energy", a.drude_yee_initial_energy)?;
+    d.set_item("drude_yee_final_energy", a.drude_yee_final_energy)?;
+    d.set_item("drude_yee_passive", a.drude_yee_passive)?;
+    d.set_item("chiral_plus_fminus_residual", a.chiral_plus_fminus_residual)?;
+    d.set_item("chiral_plus_plane_wave_err", a.chiral_plus_plane_wave_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let l = stratton_chu_fdtd::run_e_rel_zero_ladder();
+    let d = PyDict::new(py);
+    d.set_item("exact_ratio", l.exact_ratio)?;
+    d.set_item("approx_2_over_kr", l.approx_2_over_kr)?;
+    d.set_item("approx_2_over_kr_rel_err", l.approx_2_over_kr_rel_err)?;
+    d.set_item("yee_24_ratio", l.yee_24_ratio)?;
+    d.set_item("yee_24_rel_err", l.yee_24_rel_err)?;
+    d.set_item("yee_30_mur_kyee_ratio", l.yee_30_mur_kyee_ratio)?;
+    d.set_item("yee_30_mur_kyee_rel_err", l.yee_30_mur_kyee_rel_err)?;
+    d.set_item("rs_mid_n8_rel_err", l.rs_mid_n8_rel_err)?;
+    d.set_item("rs_mid_n16_rel_err", l.rs_mid_n16_rel_err)?;
+    d.set_item("rs_richardson_n8_n16_ratio", l.rs_richardson_n8_n16_ratio)?;
+    d.set_item("rs_richardson_n8_n16_rel_err", l.rs_richardson_n8_n16_rel_err)?;
+    d.set_item("rs_gl8_sub1_rel_err", l.rs_gl8_sub1_rel_err)?;
+    d.set_item("rs_gl8_sub2_ratio", l.rs_gl8_sub2_ratio)?;
+    d.set_item("rs_gl8_sub2_rel_err", l.rs_gl8_sub2_rel_err)?;
+    d.set_item("rs_gl8_sub2_field_err", l.rs_gl8_sub2_field_err)?;
+    d.set_item("qci_gxc_zero_residual_rel_err", l.qci_gxc_zero_residual_rel_err)?;
+    d.set_item("qci_gxc_perturbed_residual_err", l.qci_gxc_perturbed_residual_err)?;
+    d.set_item("cayley_duality_norm_err", l.cayley_duality_norm_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_stratton_chu_fdtd_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = stratton_chu_fdtd::run_stratton_chu_fdtd_audit();
+    let d = PyDict::new(py);
+    d.set_item("stratton_chu_e_dot_s", a.stratton_chu_e_dot_s)?;
+    d.set_item("stratton_chu_h_dot_s", a.stratton_chu_h_dot_s)?;
+    d.set_item("stratton_chu_js_normal", a.stratton_chu_js_normal)?;
+    d.set_item("stratton_chu_ms_normal", a.stratton_chu_ms_normal)?;
+    d.set_item("love_equivalence_err", a.love_equivalence_err)?;
+    d.set_item("rad_klein_quadric_c", a.rad_klein_quadric_c)?;
+    d.set_item("rad_lorentz_i1", a.rad_lorentz_i1)?;
+    d.set_item("rad_poynting_over_cu", a.rad_poynting_over_cu)?;
+    d.set_item("parallel_eb_klein_quadric_c", a.parallel_eb_klein_quadric_c)?;
+    d.set_item("static_b_klein_quadric_c", a.static_b_klein_quadric_c)?;
+    d.set_item("static_b_lorentz_i1", a.static_b_lorentz_i1)?;
+    d.set_item("static_e_klein_quadric_c", a.static_e_klein_quadric_c)?;
+    d.set_item("static_e_lorentz_i1", a.static_e_lorentz_i1)?;
+    d.set_item("si_eps0", a.si_eps0)?;
+    d.set_item("si_z0_ohm", a.si_z0_ohm)?;
+    d.set_item("si_h0_a_per_m", a.si_h0_a_per_m)?;
+    d.set_item("si_poynting_inst_w_m2", a.si_poynting_inst_w_m2)?;
+    d.set_item("si_energy_density_j_m3", a.si_energy_density_j_m3)?;
+    d.set_item("si_flux_speed_rel_err", a.si_flux_speed_rel_err)?;
+    d.set_item("fr4_bateman_damp_1ps", a.fr4_bateman_damp_1ps)?;
+    d.set_item("bateman_semigroup_err", a.bateman_semigroup_err)?;
+    d.set_item("bateman_lossless_err", a.bateman_lossless_err)?;
+    d.set_item("fdtd_courant_1d", a.fdtd_courant_1d)?;
+    d.set_item("fdtd_courant_3d_cubic_ratio", a.fdtd_courant_3d_cubic_ratio)?;
+    d.set_item("fdtd_cfl_3d_max_s1d", a.fdtd_cfl_3d_max_s1d)?;
+    d.set_item("lossless_initial_energy", a.lossless_initial_energy)?;
+    d.set_item("lossless_final_energy", a.lossless_final_energy)?;
+    d.set_item("lossless_energy_rel_drift", a.lossless_energy_rel_drift)?;
+    d.set_item("lossy_initial_energy", a.lossy_initial_energy)?;
+    d.set_item("lossy_final_energy", a.lossy_final_energy)?;
+    d.set_item("lossy_energy_ratio", a.lossy_energy_ratio)?;
+    d.set_item("lossy_analytic_env_ratio", a.lossy_analytic_env_ratio)?;
+    d.set_item("fdtd_energy_nonincreasing", a.fdtd_energy_nonincreasing)?;
+    d.set_item("magic_courant_pulse_err", a.magic_courant_pulse_err)?;
+    d.set_item("yee_vp_err_ppw16", a.yee_vp_err_ppw16)?;
+    d.set_item("yee_vp_err_ppw32", a.yee_vp_err_ppw32)?;
+    d.set_item("yee_dispersion_order_ratio", a.yee_dispersion_order_ratio)?;
+    d.set_item("hertzian_e_rel_err_n8", a.hertzian_e_rel_err_n8)?;
+    d.set_item("hertzian_h_rel_err_n8", a.hertzian_h_rel_err_n8)?;
+    d.set_item("hertzian_e_rel_err_n16", a.hertzian_e_rel_err_n16)?;
+    d.set_item("hertzian_h_rel_err_n16", a.hertzian_h_rel_err_n16)?;
+    d.set_item("hertzian_e_convergence_ratio", a.hertzian_e_convergence_ratio)?;
+    d.set_item("hertzian_far_klein_quadric_eq", a.hertzian_far_klein_quadric_eq)?;
+    d.set_item("hertzian_near_e_err_n16", a.hertzian_near_e_err_n16)?;
+    d.set_item("nffft_3d_lossless_energy", a.nffft_3d_lossless_energy)?;
+    d.set_item("nffft_3d_lossy_energy", a.nffft_3d_lossy_energy)?;
+    d.set_item("nffft_3d_near_klein_max", a.nffft_3d_near_klein_max)?;
+    d.set_item("nffft_3d_far_klein_eq", a.nffft_3d_far_klein_eq)?;
+    d.set_item("nffft_3d_far_ez_over_norm", a.nffft_3d_far_ez_over_norm)?;
+    d.set_item("nffft_3d_far_axis_over_eq", a.nffft_3d_far_axis_over_eq)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_turner_model_19_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = turner_model_19::run_turner_model_19_audit();
+    let d = PyDict::new(py);
+    d.set_item("fk_vs_rs_mean_err", a.fk_vs_rs_mean_err)?;
+    d.set_item("rs1_zero", a.rs1_zero)?;
+    d.set_item("rs1_pi_div_6", a.rs1_pi_div_6)?;
+    d.set_item("rs1_pi_div_4", a.rs1_pi_div_4)?;
+    d.set_item("rs1_pi_div_3", a.rs1_pi_div_3)?;
+    d.set_item("rs1_grazing_abs", a.rs1_grazing_abs)?;
+    d.set_item("fk_pi_div_3", a.fk_pi_div_3)?;
+    d.set_item("fk_grazing", a.fk_grazing)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_6", a.fk_vs_rs1_rel_pi_div_6)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_4", a.fk_vs_rs1_rel_pi_div_4)?;
+    d.set_item("fk_vs_rs1_rel_pi_div_3", a.fk_vs_rs1_rel_pi_div_3)?;
+    d.set_item("tan_sq_identity_max_err", a.tan_sq_identity_max_err)?;
+    d.set_item("chiral_slip_0", a.chiral_slip_0)?;
+    d.set_item("chiral_slip_pi_div_4", a.chiral_slip_pi_div_4)?;
+    d.set_item("chiral_slip_pi_div_2", a.chiral_slip_pi_div_2)?;
+    d.set_item("chiral_slip_3pi_div_4", a.chiral_slip_3pi_div_4)?;
+    d.set_item("chiral_slip_pi", a.chiral_slip_pi)?;
+    d.set_item("chiral_complement_err", a.chiral_complement_err)?;
+    d.set_item("ddf_visibility_0p6", a.ddf_visibility_0p6)?;
+    d.set_item("m19a_allows_chiral_slip", a.m19a_allows_chiral_slip)?;
+    d.set_item("m19b_allows_chiral_slip", a.m19b_allows_chiral_slip)?;
+    d.set_item("m19a_donoghue_slope", a.m19a_donoghue_slope)?;
+    d.set_item("m19a_uv_tight_vs_naive_ratio", a.m19a_uv_tight_vs_naive_ratio)?;
+    d.set_item("m19b_gw_g_over_c0_sq", a.m19b_gw_g_over_c0_sq)?;
+    d.set_item("m19b_ppn_alpha1_bound", a.m19b_ppn_alpha1_bound)?;
+    d.set_item("m19b_ppn_alpha2_bound", a.m19b_ppn_alpha2_bound)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_turner_model_18_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = turner_model_18::run_turner_model_18_audit();
     let d = PyDict::new(py);
@@ -5539,6 +5681,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_laser_holo_nanolith_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_tangential_swirl_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_stratton_chu_fdtd_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_turner_model_19_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_qtt_ndm_jeffrey_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_mna_solve_spiking_rtd_sa_node, m)?)?;
     m.add_function(wrap_pyfunction!(
