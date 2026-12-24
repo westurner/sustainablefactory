@@ -324,6 +324,7 @@ Measured directly against the compiled release-mode `signals_numerical_adapter` 
 | **3D `Stratton–Chu` Hertzian (`n=8 → 16`)** | `3.840e-03 →` **`9.600e-04`** (**`4.0007×`**) | $O(h^2)$ midpoint; work $O(\varepsilon^{-1})$ |
 | **3D Yee `NFFFT` `24³` (PEC, `40` steps)** | `6.668e-01` (far `KQ = 8.014e-07`) | $O(N^4 + MP)$; wall/dispersion limited |
 | **3D Yee + 1st-order Mur + scalar $k_{\mathrm{yee}}$ (`30³`)** | `9.479e-01` | Oblique Mur + cubic anisotropy floor |
+| **3D Yee + `CFS-CPML` + `16 ppw` + $Z_{\mathrm{Yee}}$ (`32³`)** | **`5.697e-01`** (`far KQ = 5.994e-10`) | **`+39.88 dB` reflection drop** (`-16.65 → -56.53 dB`); **`1.66×` lower `E_rel` vs. Mur**; `E_z = 0.99999999999999` |
 | **Chiral `F_±` midpoint (`n=8` / `n=16`)** | `3.508e-02` / `1.730e-03` | No $\varepsilon,\mu,\omega$; $O(P^{-1})$ |
 | **Richardson $O(h^4)$ `(4 F₁₆ - F₈)/3`** | **`1.084e-04`** | `1.25×` of `n=16` cost; work $O(\varepsilon^{-1/2})$ |
 | **Chiral `F_±` + `GL-8×8` (`1×1=384` / `3×3=3,456`)** | `3.071e-05` / **`3.946e-12`** | Work $O((\log\varepsilon^{-1})^2)$ (exponential) |
@@ -332,7 +333,7 @@ Measured directly against the compiled release-mode `signals_numerical_adapter` 
 | **Pure-helicity chiral `F_+` vs. dual `F_±`** | `F_-` = **`0.0e+00`**, err = **`0.0e+00`** | **`2×` fewer integrals** (circular wave) |
 | **Turner `-19a-19b-` $\tan^2(\theta/2)$ / $\pi$-comp / $\mathcal{V}(3/5)$** | **`1.110e-16`** / **`2.220e-16`** / **`0.8`** | $O(1)$ per screen sample |
 
-**Primary Bottleneck Identified:** `3D Yee` (`yee_24` / `yee_30_mur_kyee`) dominates both **runtime** (`~95%` of `py_e_rel_zero_ladder`) and **error** (`67%–95%`). Replacing 1st-order Mur ABC with **CPML** and raising `ppw` (or offloading to `wgpu`) is the highest-impact next step for arbitrary dispersive/ENZ near fields.
+**Primary Bottleneck Update (CPML Completed):** Replacing 1st-order Mur with a **6-cell Roden–Gedney 3D `CFS-CPML`** (`run_3d_yee_cpml_core`, `py_cpml_3d_benchmark()`) cuts wall reflection by **`+39.88 dB`** (`-16.65 dB → -56.53 dB`, `9,729×` lower reflected power), drops the far-field Klein-quadric residual **`1,337×`** (`8.014e-7 → 5.994e-10`), reaches **`0.999999999999986`** pure $E_z$, and with Taflove's parameter-free $Z_{\mathrm{Yee}}$ scaling (`H * Z_yee`) + `16 ppw` reduces `E_rel` from `94.8%` (Mur) to **`57.0%`** (`1.66×`). Pushing pure 3D Yee below `< 1%` on the tiny `1.27%` `1/r²` on-axis component requires higher resolution (`≥ 32 ppw`, `wgpu` offload) and/or 3D anisotropic `Z_yee(θ,φ)` correction.
 
 ---
 

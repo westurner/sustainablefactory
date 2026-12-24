@@ -5062,6 +5062,23 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_cpml_3d_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let b = stratton_chu_fdtd::run_cpml_3d_benchmark();
+    let d = PyDict::new(py);
+    d.set_item("pec_reflection_db", b.pec_reflection_db)?;
+    d.set_item("cpml_reflection_db", b.cpml_reflection_db)?;
+    d.set_item("cpml_improvement_db", b.cpml_improvement_db)?;
+    d.set_item("exact_ratio_16ppw", b.exact_ratio_16ppw)?;
+    d.set_item("cpml_16ppw_ratio", b.cpml_16ppw_ratio)?;
+    d.set_item("cpml_16ppw_rel_err", b.cpml_16ppw_rel_err)?;
+    d.set_item("cpml_16ppw_far_klein", b.cpml_16ppw_far_klein)?;
+    d.set_item("cpml_16ppw_far_ez_over_norm", b.cpml_16ppw_far_ez_over_norm)?;
+    d.set_item("cpml_16ppw_vs_mur_err_reduction", b.cpml_16ppw_vs_mur_err_reduction)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_phase4_accuracy_perf_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let a = grassmannian_circuit_sim_ext::run_phase4_accuracy_perf_audit()
         .map_err(PyValueError::new_err)?;
@@ -5778,6 +5795,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_spice_ac_netlist, m)?)?;
     m.add_function(wrap_pyfunction!(py_circuit_sim_phase23_audit, m)?)?;

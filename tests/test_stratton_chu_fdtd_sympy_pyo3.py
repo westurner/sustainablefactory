@@ -131,3 +131,14 @@ def test_kottler_franz_self_term_drude_enz_and_chiral_plus_parity() -> None:
     assert ext["drude_yee_final_energy"] < ext["drude_yee_initial_energy"]
     assert ext["chiral_plus_fminus_residual"] < 1e-14
     assert ext["chiral_plus_plane_wave_err"] < 1e-13
+
+
+def test_cpml_3d_reflection_and_16ppw_nffft_validation() -> None:
+    mod = pytest.importorskip("signals_numerical_adapter")
+    b = mod.py_cpml_3d_benchmark()
+    assert b["cpml_improvement_db"] > 35.0
+    assert b["cpml_reflection_db"] < -50.0
+    assert b["cpml_16ppw_far_klein"] < 1e-8
+    assert b["cpml_16ppw_far_ez_over_norm"] > 0.999999
+    assert b["cpml_16ppw_rel_err"] < 0.65
+    assert b["cpml_16ppw_vs_mur_err_reduction"] > 1.5
