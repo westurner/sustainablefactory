@@ -31,6 +31,7 @@ pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
 pub mod penrose_zeldovich_q;
+pub mod phase_retrieval;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
@@ -5062,6 +5063,25 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_phase_retrieval_audit<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let a = phase_retrieval::run_phase_retrieval_audit();
+    let d = PyDict::new(py);
+    d.set_item("blaschke_mag_diff", a.blaschke_mag_diff)?;
+    d.set_item("blaschke_phase_diff_rad", a.blaschke_phase_diff_rad)?;
+    d.set_item("kk_rc_phase_err_rad", a.kk_rc_phase_err_rad)?;
+    d.set_item("tie_madelung_max_err", a.tie_madelung_max_err)?;
+    d.set_item("gs_time_mag_err", a.gs_time_mag_err)?;
+    d.set_item("gs_freq_mag_err", a.gs_freq_mag_err)?;
+    d.set_item("gs_iters", a.gs_iters)?;
+    d.set_item("spider_max_phase_err_rad", a.spider_max_phase_err_rad)?;
+    d.set_item("homodyne_iq_max_phase_err_rad", a.homodyne_iq_max_phase_err_rad)?;
+    d.set_item("homodyne_distinguishes_sign", a.homodyne_distinguishes_sign)?;
+    d.set_item("igpe_potential_max_err", a.igpe_potential_max_err)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 fn py_cpml_3d_benchmark<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
     let b = stratton_chu_fdtd::run_cpml_3d_benchmark();
     let d = PyDict::new(py);
@@ -5795,6 +5815,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_turner_model_18_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_stratton_chu_extensions_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
+    m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_solve_spice_ac_netlist, m)?)?;
