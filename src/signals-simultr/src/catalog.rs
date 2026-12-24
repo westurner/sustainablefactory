@@ -30,6 +30,14 @@ pub fn simulator_catalog() -> Vec<SimulatorCatalogEntry> {
             summary: "rGO-polyCBD PTC/DTC k-gap + LHAT-v2 SHG-OPA recovery + QCI-NCM MBR",
         },
         SimulatorCatalogEntry {
+            id: "A3",
+            cluster: "A. Circuit / Quantum / Soliton",
+            rust_source: "soliton_bus_arch.rs",
+            entry_point: "simulate_soliton_bus",
+            particlewavefluid_matches: &["solitonbuscircuitsim", "oamsolitonsim", "quantumcircuitsim"],
+            summary: "7-stage Soliton Bus (QNIC/CORDIC/CROW/Semi-Dirac Tautochrone/CO2-XPM/LHAT-LIF) + M0-M8 OAM/OSID taps",
+        },
+        SimulatorCatalogEntry {
             id: "B1",
             cluster: "B. 3D Thermo-Magnetic & Plasma",
             rust_source: "welding_3d.rs",
@@ -110,6 +118,7 @@ pub const PARTICLEWAVEFLUID_SIM_KEYS: &[&str] = &[
     "thermalloopsim",
     "quantumfluidsim",
     "quantumcircuitsim",
+    "solitonbuscircuitsim",
     "twistorspinortrainer",
     "longitudinallasersim",
     "oamsolitonsim",

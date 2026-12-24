@@ -48,6 +48,8 @@ pub fn build_simultr_router(app: Arc<SharedSimultrApp>) -> Router {
         .route("/api/sim/e-rel-ladder", get(handle_e_rel_ladder))
         .route("/api/sim/turner-19", get(handle_turner_19))
         .route("/api/sim/circuit-phase23", get(handle_circuit_phase23))
+        .route("/api/sim/soliton-bus", get(handle_soliton_bus_get).post(handle_soliton_bus_post))
+        .route("/api/sim/oam-osid", get(handle_oam_osid))
         .with_state(app)
 }
 
@@ -180,4 +182,46 @@ async fn handle_circuit_phase23() -> Result<Json<serde_json::Value>, (StatusCode
         "batch_qfim_evals": a.batch_qfim_evals,
         "batch_qfim_max_residual": a.batch_qfim_max_residual,
     })))
+}
+
+async fn handle_soliton_bus_get() -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let params = signals_numerical_adapter::soliton_bus_arch::SolitonBusParams::default();
+    let mut snap = signals_numerical_adapter::soliton_bus_arch::simulate_soliton_bus(&params)
+        .map_err(|e| (StatusCode::BAD_REQUEST, e))?;
+    snap.backend = "signals-simultr-server".to_string();
+    serde_json::from_str(&snap.to_json())
+        .map(Json)
+        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))
+}
+
+async fn handle_soliton_bus_post(body: String) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let params = signals_numerical_adapter::soliton_bus_arch::SolitonBusParams::from_json_loose(&body);
+    let mut snap = signals_numerical_adapter::soliton_bus_arch::simulate_soliton_bus(&params)
+        .map_err(|e| (StatusCode::BAD_REQUEST, e))?;
+    snap.backend = "signals-simultr-server".to_string();
+    serde_json::from_str(&snap.to_json())
+        .map(Json)
+        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))
+}
+
+async fn handle_oam_osid() -> Json<serde_json::Value> {
+    let o = signals_numerical_adapter::phase_retrieval::run_oam_and_noisy_osid_audit();
+    Json(serde_json::json!({
+        "backend": "signals-simultr-server",
+        "noisy_tie_fd_err": o.noisy_tie_fd_err,
+        "noisy_tie_osid_err": o.noisy_tie_osid_err,
+        "noisy_tie_osid_gain": o.noisy_tie_osid_gain,
+        "noisy_igpe_fd_err": o.noisy_igpe_fd_err,
+        "noisy_igpe_osid_err": o.noisy_igpe_osid_err,
+        "noisy_igpe_osid_gain": o.noisy_igpe_osid_gain,
+        "oam_tie_signed_err_pos2": o.oam_tie_signed_err_pos2,
+        "oam_tie_signed_err_neg2": o.oam_tie_signed_err_neg2,
+        "oam_holo_max_charge_err": o.oam_holo_max_charge_err,
+        "oam_holo_all_7_exact": o.oam_holo_all_7_exact,
+        "oam_mplc_max_modal_err": o.oam_mplc_max_modal_err,
+        "oam_qfim_l1": o.oam_qfim_l1,
+        "oam_qfim_l3": o.oam_qfim_l3,
+        "oam_qfim_l5": o.oam_qfim_l5,
+        "oam_qfim_max_rel_err": o.oam_qfim_max_rel_err,
+    }))
 }

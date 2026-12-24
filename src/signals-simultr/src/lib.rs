@@ -29,8 +29,8 @@ mod tests {
     #[test]
     fn catalog_and_unified_audit_check_figures() {
         let cat = simulator_catalog();
-        assert_eq!(cat.len(), 10);
-        assert_eq!(PARTICLEWAVEFLUID_SIM_KEYS.len(), 19);
+        assert_eq!(cat.len(), 11);
+        assert_eq!(PARTICLEWAVEFLUID_SIM_KEYS.len(), 20);
 
         let audit = run_unified_audit().expect("unified audit succeeds");
         assert!((audit.hybrid_mna_divider_vout_v - 2.5).abs() < 1e-12);
@@ -78,8 +78,8 @@ mod tests {
         assert_eq!(res.status(), StatusCode::OK);
         let body = to_bytes(res.into_body(), 1024 * 1024).await.unwrap();
         let val: serde_json::Value = serde_json::from_slice(&body).unwrap();
-        assert_eq!(val["rust_clusters"].as_array().unwrap().len(), 10);
-        assert_eq!(val["particlewavefluid_keys"].as_array().unwrap().len(), 19);
+        assert_eq!(val["rust_clusters"].as_array().unwrap().len(), 11);
+        assert_eq!(val["particlewavefluid_keys"].as_array().unwrap().len(), 20);
 
         let step_res = app
             .clone()
@@ -113,6 +113,48 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(lad_res.status(), StatusCode::OK);
+
+        let sb_res = app
+            .clone()
+            .oneshot(Request::get("/api/sim/soliton-bus").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(sb_res.status(), StatusCode::OK);
+        let sb_val: serde_json::Value =
+            serde_json::from_slice(&to_bytes(sb_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert_eq!(sb_val["cluster_id"], "A3");
+        assert_eq!(sb_val["nodes"].as_array().unwrap().len(), 7);
+        assert_eq!(sb_val["measurement_taps"].as_array().unwrap().len(), 9);
+        assert!((sb_val["hud"]["crow_length_mm"].as_f64().unwrap() - 24.0).abs() < 1e-9);
+        assert!(sb_val["hud"]["cryo_within_budget"].as_bool().unwrap());
+
+        let sb_post = app
+            .clone()
+            .oneshot(
+                Request::post("/api/sim/soliton-bus")
+                    .header("content-type", "application/json")
+                    .body(Body::from(r#"{"crow_ng":150,"oam_charge":3}"#))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(sb_post.status(), StatusCode::OK);
+        let sbp: serde_json::Value =
+            serde_json::from_slice(&to_bytes(sb_post.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert!((sbp["hud"]["crow_length_mm"].as_f64().unwrap() - 48.0).abs() < 1e-9);
+        assert!((sbp["hud"]["oam_qfim_4l2"].as_f64().unwrap() - 36.0).abs() < 1e-9);
+
+        let oam_res = app
+            .clone()
+            .oneshot(Request::get("/api/sim/oam-osid").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(oam_res.status(), StatusCode::OK);
+        let oam_val: serde_json::Value =
+            serde_json::from_slice(&to_bytes(oam_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
+        assert!(oam_val["noisy_tie_osid_gain"].as_f64().unwrap() > 50.0);
+        assert!(oam_val["noisy_igpe_osid_gain"].as_f64().unwrap() > 100.0);
+        assert_eq!(oam_val["oam_holo_all_7_exact"], true);
         let lad_val: serde_json::Value =
             serde_json::from_slice(&to_bytes(lad_res.into_body(), 1024 * 1024).await.unwrap()).unwrap();
         assert!(lad_val["rs_gl8_sub2_rel_err"].as_f64().unwrap() < 1e-11);

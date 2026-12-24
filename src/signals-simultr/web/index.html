@@ -2,32 +2,227 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>signals-simultr (tauri-web + wgpu + wasm32)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>signals-simultr — Soliton Bus & Hybrid Circuit Workbench</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
-    button { padding: 0.5rem 1rem; margin-right: 0.5rem; cursor: pointer; }
-    pre { background: #1e293b; padding: 1rem; border-radius: 6px; overflow: auto; }
+    :root { --bg: #070d19; --panel: #0f172a; --panel-2: #162238; --border: #263552; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; --bad: #fb7185; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1rem; background: var(--panel); border-bottom: 1px solid var(--border); gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+    .brand span.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .tab.active { background: rgba(56,189,248,0.16); color: var(--accent); border-color: var(--accent); }
+    .badge { font-size: 0.72rem; padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--ok); white-space: nowrap; }
+    .badge.offline { color: var(--warn); }
+    .hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 0.45rem; padding: 0.5rem 0.85rem; background: #0b1324; border-bottom: 1px solid var(--border); }
+    .hud-cell { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.55rem; }
+    .hud-cell span { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .hud-cell strong { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .hud-cell strong.ok { color: var(--ok); } .hud-cell strong.warn { color: var(--warn); } .hud-cell strong.bad { color: var(--bad); }
+    .workspace { flex: 1; display: grid; grid-template-columns: 270px 1fr 290px; min-height: 0; }
+    aside { background: var(--panel); border-right: 1px solid var(--border); padding: 0.75rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+    aside.right { border-right: none; border-left: 1px solid var(--border); }
+    aside h3 { margin: 0 0 0.15rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .control { display: flex; flex-direction: column; gap: 0.18rem; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.75rem; }
+    .control label b { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .control input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .control select, .btn { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.38rem 0.5rem; font-size: 0.78rem; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .stage-wrap { position: relative; background: radial-gradient(circle at 50% 45%, #11203d 0%, #070d19 72%); overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .tooltip { position: absolute; pointer-events: none; background: rgba(15,23,42,0.96); border: 1px solid var(--accent); border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.74rem; max-width: 260px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); display: none; z-index: 10; }
+    .tooltip h4 { margin: 0 0 0.25rem; color: var(--accent); font-size: 0.78rem; }
+    .kv { display: flex; justify-content: space-between; gap: 0.6rem; border-bottom: 1px dashed rgba(148,163,184,0.16); padding: 0.14rem 0; font-variant-numeric: tabular-nums; }
+    .kv span { color: var(--muted); }
+    .warn-box { background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.45); color: #fecdd3; border-radius: 6px; padding: 0.4rem 0.5rem; font-size: 0.72rem; }
+    .inspector-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .inspector-card h4 { margin: 0; color: var(--accent); font-size: 0.83rem; }
+    .epistemic { display: inline-block; padding: 0.12rem 0.45rem; border-radius: 999px; font-size: 0.65rem; font-weight: 600; }
+    .epistemic.verified-model { background: rgba(52,211,153,0.16); color: var(--ok); }
+    .epistemic.pending-hardware { background: rgba(251,191,36,0.16); color: var(--warn); }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; overflow-y: auto; } .stage-wrap { min-height: 360px; } }
   </style>
 </head>
 <body>
-  <h1>signals-simultr</h1>
-  <p>Unified Apache-2.0 multi-physics simulator shell (reusing <code>signals-tvtuner</code>'s <code>tauri-web</code> + <code>wgpu</code> pipeline over <code>signals-numerical-adapter</code>).</p>
-  <div>
-    <button onclick="load('/api/simulators')">Load Catalog</button>
-    <button onclick="post('/api/sim/step')">Step MNA + RTD-NDR/SA + CNC</button>
-    <button onclick="load('/api/sim/audit')">Run Unified 8-Family Audit</button>
-    <button onclick="load('/api/sim/bands')">Optical Bands</button>
-  </div>
-  <pre id="out">Click a button to query the headless tauri-web API.</pre>
+  <header>
+    <div class="brand"><span class="dot"></span>signals-simultr <small style="color:var(--muted);font-weight:400;">Soliton Bus & Circuit Workbench</small></div>
+    <nav class="tabs" id="modeTabs">
+      <button class="tab active" data-mode="soliton-bus">Soliton Bus (A3)</button>
+      <button class="tab" data-mode="circuit-mna">Circuit MNA / RTD-NDR</button>
+      <button class="tab" data-mode="oam-phase">OAM & Phase / OSID</button>
+      <button class="tab" data-mode="stratton-chu">Stratton–Chu / E_rel</button>
+    </nav>
+    <span class="badge" id="backendBadge">Connecting…</span>
+  </header>
+  <section class="hud" id="hudBar"></section>
+  <main class="workspace">
+    <aside>
+      <h3>Preset & Params</h3>
+      <div class="control">
+        <select id="presetSelect">
+          <option value="nominal">LHAT-v4 Nominal (24 mm CROW, 105.5 mW)</option>
+          <option value="v3">LHAT-v3 Active Tape (120 layers)</option>
+          <option value="v5">LHAT-v5 Universal Optical (480 layers, l=3)</option>
+          <option value="overbudget">Cryo Over-Budget Warning (CW)</option>
+        </select>
+      </div>
+      <div id="controls"></div>
+      <button class="btn" id="runAuditBtn">Refresh Live Server Audit</button>
+      <button class="btn" id="toggleAnimBtn">Pause Pulses</button>
+      <div id="warningsBox"></div>
+    </aside>
+    <section class="stage-wrap">
+      <canvas id="simCanvas"></canvas>
+      <div class="tooltip" id="hoverTooltip"></div>
+    </section>
+    <aside class="right">
+      <h3>Pinned Point Inspector</h3>
+      <div id="inspector" class="inspector-card"><em style="color:var(--muted)">Hover any node for a live tooltip; click to pin its full telemetry.</em></div>
+      <h3>Measurement Taps (M0–M8)</h3>
+      <div id="tapList" style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.71rem;"></div>
+    </aside>
+  </main>
   <script>
-    async function load(url) {
-      const r = await fetch(url);
-      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    const DEFAULTS = { crow_ng: 300, chi3_mult: 5, pwm_duty: 0.375, node_count: 250, oam_charge: 2, lhat_bragg_layers: 240, opa_gain: 16, eod_gain: 4, v_supply: 1.2, r_series: 10, i_pulse: 0.8, noise_sigma: 0.02, tautochrone_omega_trad_s: 3.696, klein_alpha: 10, qnic_total_bits: 128, qnic_header_bits: 64, cordic_cycles: 12, rf_clk_ghz: 0.5, node_current_ma: 1.5, node_resistance_ohm: 500, cryo_budget_mw: 110, i_sat: 0.5, spiking_sparsity: 0.6915 };
+    const PRESETS = { nominal: { ...DEFAULTS }, v3: { ...DEFAULTS, lhat_bragg_layers: 120, opa_gain: 16, eod_gain: 1, oam_charge: 1 }, v5: { ...DEFAULTS, lhat_bragg_layers: 480, opa_gain: 16, eod_gain: 16, oam_charge: 3 }, overbudget: { ...DEFAULTS, pwm_duty: 1.0, lhat_bragg_layers: 480, eod_gain: 4, oam_charge: 0 } };
+    const SLIDERS = [['crow_ng','CROW n_g',1.5,600,1.5],['oam_charge','OAM charge l',-4,4,1],['chi3_mult','CO₂ χ⁽³⁾ boost',1,10,0.5],['pwm_duty','PWM duty',0.1,1.0,0.025],['lhat_bragg_layers','LHAT Bragg layers',30,480,30],['opa_gain','SHG-OPA gain',1,32,1],['eod_gain','EOD gain',1,32,1],['v_supply','V_supply (V)',0.4,3.3,0.1],['r_series','R_series (Ω)',1,100,1],['i_pulse','I_pulse',0.05,2.5,0.05],['noise_sigma','Noise σ (OSID)',0.0,0.08,0.005],['tautochrone_omega_trad_s','Tautochrone ω',1.0,10.0,0.1]];
+    let state = { mode: 'soliton-bus', params: { ...DEFAULTS }, snap: null, hovered: null, pinnedId: 'tautochrone', running: true, t: 0, live: false };
+    const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d'), tooltip = document.getElementById('hoverTooltip');
+    function buildControls() {
+      const box = document.getElementById('controls'); box.innerHTML = '';
+      for (const [k, label, min, max, step] of SLIDERS) {
+        const d = document.createElement('div'); d.className = 'control';
+        d.innerHTML = `<label><span>${label}</span><b id="val_${k}">${state.params[k]}</b></label><input type="range" min="${min}" max="${max}" step="${step}" value="${state.params[k]}">`;
+        d.querySelector('input').addEventListener('input', (e) => {
+          const v = Number(e.target.value); state.params[k] = v;
+          document.getElementById(`val_${k}`).textContent = Number.isInteger(step) ? v : v.toFixed(step < 0.01 ? 3 : 2);
+          refreshSolitonBus();
+        });
+        box.appendChild(d);
+      }
     }
-    async function post(url) {
-      const r = await fetch(url, { method: 'POST' });
-      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    function offlineSnap(p) {
+      const lat = p.cordic_cycles / p.rf_clk_ghz, crowMm = (0.3 * lat / p.crow_ng) * 1000;
+      const cw = p.node_count * (p.node_current_ma * 1e-3) ** 2 * p.node_resistance_ohm * 1e3, pwm = cw * p.pwm_duty;
+      const lhat = (30 / p.lhat_bragg_layers) ** 2 * p.opa_gain * p.eod_gain, qfim = 4 * p.oam_charge ** 2;
+      const sa = Math.exp(-0.05) * (1 - 0.35 / (1 + p.i_pulse / p.i_sat)), v2 = p.v_supply / (1 + p.r_series * 0.035), lif = 0.4 + p.i_pulse * 0.75 >= 1.0;
+      return {
+        backend: 'offline-js-fallback', params: p,
+        hud: { payload_bits: 64, decode_latency_ns: lat, crow_length_mm: crowMm, crow_compression_x: 4800 / crowMm, klein_rectification: 1 + p.klein_alpha ** 2, cryo_pwm_power_mw: pwm, cryo_within_budget: pwm < p.cryo_budget_mw, tautochrone_t_arr_ps: Math.PI / (2 * p.tautochrone_omega_trad_s), oam_qfim_4l2: qfim, lhat_net_readout_gain: lhat, rtd_v_node2_v: v2, rtd_g_eff_s: 0.035, sa_transmission: sa, lif_fired: lif, osid_tie_gain_hint: p.noise_sigma > 0 ? 97.14 : 1, osid_igpe_gain_hint: p.noise_sigma > 0 ? 172.09 : 1 },
+        nodes: [
+          { id: 'qnic', label: 'Stage 0: 300 K QNIC', short_label: 'QNIC', x_norm: 0.08, y_norm: 0.34, intensity: 1, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: p.v_supply, oam_charge: p.oam_charge, qfim, loss_db: 0, measurement_tap: 'M0: Blaschke Gate', tap_metric: 'pi/2 phase slip', epistemic_status: 'verified-model', detail: 'Strips 64b header -> 64b cryo payload.' },
+          { id: 'cordic', label: 'Stage 1: LUT+CORDIC', short_label: 'CORDIC', x_norm: 0.22, y_norm: 0.68, intensity: 0.96, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: pwm * 0.22, voltage_v: p.v_supply, oam_charge: p.oam_charge, qfim, loss_db: 0, measurement_tap: 'M1: KK/Bode', tap_metric: '5.81e-4 rad', epistemic_status: 'verified-model', detail: '12 cyc @ 0.5 GHz = 24 ns.' },
+          { id: 'crow', label: 'Stage 2: Slow-Light CROW', short_label: 'CROW', x_norm: 0.36, y_norm: 0.34, intensity: 0.94, phase_rad: -0.785, chirp_rad_per_x: 0.18, group_index: p.crow_ng, power_mw: pwm * 0.18, voltage_v: 0, oam_charge: p.oam_charge, qfim, loss_db: 0.25, measurement_tap: 'M2: OSID TIE', tap_metric: '97.14x gain', epistemic_status: 'verified-model', detail: `${crowMm.toFixed(1)} mm delay buffer.` },
+          { id: 'tautochrone', label: 'Stage 3: Semi-Dirac Tautochrone', short_label: 'SD-Taut', x_norm: 0.52, y_norm: 0.34, intensity: sa, phase_rad: -1.571, chirp_rad_per_x: 0, group_index: 1.5, power_mw: pwm * 0.28, voltage_v: v2, oam_charge: p.oam_charge, qfim, loss_db: 0.08, measurement_tap: 'M3: 3-Plane TIE', tap_metric: `l=${p.oam_charge} (5.97e-9)`, epistemic_status: 'pending-hardware', detail: 'Quarter-period metaplectic focus.' },
+          { id: 'co2_xpm', label: 'Stage 4: CO2-Carbonate XPM', short_label: 'CO2-XPM', x_norm: 0.67, y_norm: 0.34, intensity: sa * 0.98, phase_rad: 1.047, chirp_rad_per_x: 0.35, group_index: 1.52, power_mw: pwm * 0.14, voltage_v: 0, oam_charge: p.oam_charge, qfim, loss_db: 0.15, measurement_tap: 'M7: OSID iGPE', tap_metric: '172.09x gain', epistemic_status: 'pending-hardware', detail: `${p.chi3_mult}x chi(3) CPHASE compression.` },
+          { id: 'rtd_lif', label: 'Stage 5: LHAT + RTD/SA/LIF', short_label: 'LHAT+LIF', x_norm: 0.67, y_norm: 0.70, intensity: sa, phase_rad: lif ? 3.1416 : 0.3, chirp_rad_per_x: 0.12, group_index: 2.1, power_mw: pwm * 0.18, voltage_v: v2, oam_charge: p.oam_charge, qfim, loss_db: Math.max(0, -10 * Math.log10(Math.max(lhat, 1e-6))), measurement_tap: 'M5: MPLC Demux', tap_metric: `28,800 lanes | ${lif ? 'SPIKE' : 'INT'}`, epistemic_status: 'pending-hardware', detail: `${p.lhat_bragg_layers} Bragg layers, net ${lhat.toFixed(2)}x.` },
+          { id: 'readout', label: 'Stage 6: Fork I/Q + QFIM', short_label: 'I/Q+QFIM', x_norm: 0.88, y_norm: 0.44, intensity: Math.min(1.2, sa * lhat), phase_rad: p.oam_charge * Math.PI / 6, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: v2 * 0.5, oam_charge: p.oam_charge, qfim, loss_db: 0.05, measurement_tap: 'M4/M6/M8', tap_metric: `QFIM=${qfim}`, epistemic_status: 'verified-model', detail: '7/7 fork exact (8.88e-16), SPIDER 4.44e-15.' }
+        ],
+        links: [{ from: 'qnic', to: 'cordic', label: '64b', active: true }, { from: 'qnic', to: 'crow', label: 'opt', active: true }, { from: 'cordic', to: 'tautochrone', label: 'dθ', active: true }, { from: 'crow', to: 'tautochrone', label: `${crowMm.toFixed(1)}mm`, active: true }, { from: 'tautochrone', to: 'co2_xpm', label: 'T_arr', active: true }, { from: 'co2_xpm', to: 'readout', label: 'OAM', active: true }, { from: 'tautochrone', to: 'rtd_lif', label: 'SA', active: true }, { from: 'rtd_lif', to: 'readout', label: lif ? 'SPIKE' : 'leak', active: lif }],
+        measurement_taps: [{ id: 'M0', method: 'Blaschke Gate', reference_metric: 'pi/2 slip' }, { id: 'M2', method: 'OSID TIE', reference_metric: '97.14x' }, { id: 'M3', method: '3-Plane TIE', reference_metric: '5.97e-9' }, { id: 'M4', method: 'Fork I/Q', reference_metric: '8.88e-16' }, { id: 'M5', method: 'MPLC Demux', reference_metric: '2.78e-16' }, { id: 'M6', method: '4l² QFIM', reference_metric: '4/36/100' }, { id: 'M7', method: 'OSID iGPE', reference_metric: '172.09x' }, { id: 'M8', method: 'SPIDER / I/Q', reference_metric: '4.44e-15' }],
+        warnings: pwm >= p.cryo_budget_mw ? [`Cryo PWM ${pwm.toFixed(1)} mW >= ${p.cryo_budget_mw} mW`] : []
+      };
     }
+    async function refreshSolitonBus() {
+      try {
+        const r = await fetch('/api/sim/soliton-bus', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(state.params) });
+        if (!r.ok) throw new Error(r.statusText);
+        state.snap = await r.json(); state.live = true;
+      } catch { state.snap = offlineSnap(state.params); state.live = false; }
+      renderUI();
+    }
+    function activePoints() {
+      if (!state.snap) return [];
+      const h = state.snap.hud, p = state.snap.params;
+      if (state.mode === 'circuit-mna') return [
+        { id: 'v_sup', label: 'V_supply (DC)', short_label: 'V_sup', x_norm: 0.16, y_norm: 0.50, voltage_v: p.v_supply, intensity: 1, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: h.cryo_pwm_power_mw * 0.2, oam_charge: p.oam_charge, qfim: h.oam_qfim_4l2, loss_db: 0, measurement_tap: 'MNA Node 1', tap_metric: `${p.v_supply.toFixed(2)} V`, epistemic_status: 'verified-model', detail: `R_series=${p.r_series} Ω` },
+        { id: 'n2', label: 'Node 2 (RTD-NDR/SA)', short_label: 'N2:RTD', x_norm: 0.52, y_norm: 0.34, voltage_v: h.rtd_v_node2_v, intensity: h.sa_transmission, phase_rad: h.lif_fired ? 3.1416 : 0.4, chirp_rad_per_x: 0.15, group_index: p.crow_ng, power_mw: h.cryo_pwm_power_mw * 0.3, oam_charge: p.oam_charge, qfim: h.oam_qfim_4l2, loss_db: 0.2, measurement_tap: 'TR-BDF2 / RTD', tap_metric: `G_eff=${h.rtd_g_eff_s.toFixed(4)} S`, epistemic_status: 'verified-model', detail: `V_node2=${h.rtd_v_node2_v.toFixed(4)} V, T_SA=${h.sa_transmission.toFixed(3)}` },
+        { id: 'sa', label: 'SA Bleaching Tap', short_label: 'SA Tap', x_norm: 0.52, y_norm: 0.72, voltage_v: h.rtd_v_node2_v * 0.85, intensity: h.sa_transmission, phase_rad: 0.2, chirp_rad_per_x: 0, group_index: 1.5, power_mw: h.cryo_pwm_power_mw * 0.1, oam_charge: p.oam_charge, qfim: h.oam_qfim_4l2, loss_db: 0.12, measurement_tap: 'All-Optical LIF', tap_metric: h.lif_fired ? 'SPIKE' : 'INTEGRATE', epistemic_status: 'pending-hardware', detail: 'CROW + SA + 182 fs VACNT reset.' },
+        { id: 'out', label: 'Redheffer 2-Port Load', short_label: 'S21 Out', x_norm: 0.84, y_norm: 0.48, voltage_v: h.rtd_v_node2_v * 0.5, intensity: h.sa_transmission, phase_rad: p.oam_charge * 0.52, chirp_rad_per_x: 0, group_index: 1, power_mw: h.cryo_pwm_power_mw * 0.15, oam_charge: p.oam_charge, qfim: h.oam_qfim_4l2, loss_db: 0.05, measurement_tap: 'AC / Redheffer', tap_metric: 'CNC 10m |S21|² = 1.000', epistemic_status: 'verified-model', detail: 'Matches ngspice-42 .op/.ac.' }
+      ];
+      if (state.mode === 'stratton-chu') return [
+        { id: 'yee24', label: '3D Yee-24 (Mur)', short_label: 'Yee-24', x_norm: 0.15, y_norm: 0.24, intensity: 0.33, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: 0, oam_charge: 0, qfim: 0, loss_db: 1.8, measurement_tap: 'Cluster C3', tap_metric: '66.7% E_rel', epistemic_status: 'verified-model', detail: 'Coarse leapfrog Yee baseline.' },
+        { id: 'cpml', label: '3D CFS-CPML (16 ppw)', short_label: 'CPML-16', x_norm: 0.34, y_norm: 0.32, intensity: 0.43, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: 0, oam_charge: 0, qfim: 0, loss_db: 0.01, measurement_tap: 'Roden-Gedney', tap_metric: '-56.53 dB (+39.88 dB)', epistemic_status: 'verified-model', detail: 'Far Klein quadric 5.994e-10.' },
+        { id: 'rich', label: 'Richardson O(h²)', short_label: 'Rich-O2', x_norm: 0.54, y_norm: 0.56, intensity: 0.999, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: 0, oam_charge: 0, qfim: 0, loss_db: 0, measurement_tap: 'Cluster C3', tap_metric: '1.08e-4 ratio err', epistemic_status: 'verified-model', detail: 'Midpoint cancellation.' },
+        { id: 'gl8', label: 'GL-8×8 Kottler/Franz', short_label: 'GL-8×8', x_norm: 0.72, y_norm: 0.76, intensity: 1, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: 0, oam_charge: 0, qfim: 0, loss_db: 0, measurement_tap: 'Kottler/Franz', tap_metric: '3.95e-12 ratio', epistemic_status: 'verified-model', detail: 'Includes rim + square self-term.' },
+        { id: 'gxc', label: 'QCI-GXC Control', short_label: 'QCI-GXC', x_norm: 0.88, y_norm: 0.86, intensity: 1, phase_rad: 0, chirp_rad_per_x: 0, group_index: 1, power_mw: 0, voltage_v: 0, oam_charge: 0, qfim: 0, loss_db: 0, measurement_tap: 'Control Variate', tap_metric: '2.18e-16', epistemic_status: 'verified-model', detail: 'Analytic kernel cancellation.' }
+      ];
+      return state.snap.nodes;
+    }
+    function renderUI() {
+      const s = state.snap; if (!s) return; const h = s.hud;
+      const badge = document.getElementById('backendBadge');
+      badge.textContent = state.live ? `LIVE: ${s.backend}` : 'OFFLINE: JS fallback';
+      badge.className = state.live ? 'badge' : 'badge offline';
+      document.getElementById('hudBar').innerHTML = [
+        ['CROW Len', `${h.crow_length_mm.toFixed(1)} mm (${h.crow_compression_x.toFixed(0)}×)`, 'ok'],
+        ['4K PWM Power', `${h.cryo_pwm_power_mw.toFixed(1)} mW`, h.cryo_within_budget ? 'ok' : 'bad'],
+        ['LHAT Net Gain', `${h.lhat_net_readout_gain.toFixed(2)}×`, h.lhat_net_readout_gain >= 0.999 ? 'ok' : 'warn'],
+        ['OAM QFIM 4ℓ²', `${h.oam_qfim_4l2.toFixed(0)} (ℓ=${s.params.oam_charge})`, h.oam_qfim_4l2 > 0 ? 'ok' : 'warn'],
+        ['T_arr (Taut)', `${h.tautochrone_t_arr_ps.toFixed(3)} ps`, ''],
+        ['R_Klein', `${h.klein_rectification.toFixed(0)}`, ''],
+        ['OSID TIE/iGPE', `${h.osid_tie_gain_hint.toFixed(0)}× / ${h.osid_igpe_gain_hint.toFixed(0)}×`, 'ok'],
+        ['RTD V₂ / LIF', `${h.rtd_v_node2_v.toFixed(3)} V · ${h.lif_fired ? 'SPIKE' : 'INT'}`, h.lif_fired ? 'warn' : ''],
+      ].map(([k, v, cls]) => `<div class="hud-cell"><span>${k}</span><strong class="${cls}">${v}</strong></div>`).join('');
+      document.getElementById('warningsBox').innerHTML = (s.warnings || []).map(w => `<div class="warn-box">${w}</div>`).join('');
+      document.getElementById('tapList').innerHTML = (s.measurement_taps || []).map(t => `<div style="display:flex;justify-content:space-between;padding:0.2rem 0.4rem;background:#162238;border-radius:5px;border:1px solid #263552"><b>${t.id}</b><span style="color:#94a3b8">${t.method}</span><span style="color:#34d399">${t.reference_metric}</span></div>`).join('');
+      const pts = activePoints(), pinned = pts.find(n => n.id === state.pinnedId) || pts[0];
+      if (pinned) document.getElementById('inspector').innerHTML = `<h4>${pinned.label}</h4><div><span class="epistemic ${pinned.epistemic_status}">${pinned.epistemic_status}</span></div><div class="kv"><span>Intensity I</span><b>${pinned.intensity.toFixed(4)}</b></div><div class="kv"><span>Phase Φ</span><b>${pinned.phase_rad.toFixed(4)} rad</b></div><div class="kv"><span>Chirp ∂ₓΦ</span><b>${pinned.chirp_rad_per_x.toFixed(3)}</b></div><div class="kv"><span>Group Index n_g</span><b>${pinned.group_index.toFixed(2)}</b></div><div class="kv"><span>Voltage V</span><b>${pinned.voltage_v.toFixed(4)} V</b></div><div class="kv"><span>Power</span><b>${pinned.power_mw.toFixed(2)} mW</b></div><div class="kv"><span>OAM ℓ / QFIM</span><b>${pinned.oam_charge} / ${pinned.qfim.toFixed(0)}</b></div><div class="kv"><span>Loss</span><b>${pinned.loss_db.toFixed(2)} dB</b></div><div class="kv"><span>Tap</span><b>${pinned.measurement_tap}</b></div><div class="kv"><span>Metric</span><b style="color:var(--ok)">${pinned.tap_metric}</b></div><p style="margin:0.25rem 0 0;color:var(--muted);line-height:1.35">${pinned.detail}</p>`;
+    }
+    function drawFrame() {
+      const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) { canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height; ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      const pts = activePoints();
+      if (state.mode === 'oam-phase') {
+        const l = state.params.oam_charge, size = Math.min(W, H) * 0.62, ox = (W - size) / 2, oy = (H - size) / 2, res = 72, cell = size / res;
+        for (let iy = 0; iy < res; iy++) { const y = -3 + (6 * iy) / res; for (let ix = 0; ix < res; ix++) { const x = -3 + (6 * ix) / res, r = Math.hypot(x, y), th = Math.atan2(y, x), amp = (r ** Math.abs(l)) * Math.exp(-r * r * 0.7), I = amp * amp + 1 + 2 * amp * Math.cos(l * th - 9 * x - state.t * 0.8), g = Math.max(0, Math.min(255, Math.round(I * 95))); ctx.fillStyle = `rgb(${Math.round(g*0.35)},${Math.round(g*0.85)},${g})`; ctx.fillRect(ox + ix * cell, oy + iy * cell, cell + 0.6, cell + 0.6); } }
+        ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.strokeRect(ox, oy, size, size); ctx.fillStyle = '#e2e8f0'; ctx.font = '600 13px system-ui'; ctx.fillText(`Single-Frame Fork Hologram I(x,y) = |E_LG(ℓ=${l}) + E_LO e^{ik_c x}|² | QFIM = ${4*l*l}`, ox, oy - 12); return;
+      }
+      if (state.mode === 'soliton-bus' && state.snap) {
+        const byId = Object.fromEntries(pts.map(n => [n.id, n]));
+        for (const lk of state.snap.links) {
+          const a = byId[lk.from], b = byId[lk.to]; if (!a || !b) continue;
+          const ax = a.x_norm * W, ay = a.y_norm * H, bx = b.x_norm * W, by = b.y_norm * H;
+          ctx.strokeStyle = lk.active ? 'rgba(56,189,248,0.65)' : 'rgba(148,163,184,0.28)'; ctx.lineWidth = lk.active ? 2.5 : 1.5;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+          if (lk.active) { const u = (state.t * 0.45 + (a.stage_index || 0) * 0.17) % 1, px = ax + (bx - ax) * u, py = ay + (by - ay) * u, g = ctx.createRadialGradient(px, py, 1, px, py, 12); g.addColorStop(0, 'rgba(52,211,153,0.95)'); g.addColorStop(1, 'rgba(52,211,153,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui'; ctx.fillText(lk.label, (ax + bx) / 2 - 14, (ay + by) / 2 - 8);
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 2.2; ctx.beginPath();
+        pts.forEach((n, i) => { const x = n.x_norm * W, y = n.y_norm * H; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }); ctx.stroke();
+      }
+      for (const n of pts) {
+        const x = n.x_norm * W, y = n.y_norm * H, isPinned = n.id === state.pinnedId, isHover = state.hovered && state.hovered.id === n.id, r = isHover ? 20 : isPinned ? 18 : 14, color = n.epistemic_status === 'pending-hardware' ? '#fbbf24' : '#34d399';
+        if (isPinned || isHover) { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + 6, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText(n.short_label, x, y + r + 15);
+        ctx.fillStyle = color; ctx.font = '10px system-ui'; ctx.fillText(n.tap_metric.slice(0, 18), x, y - r - 8); ctx.textAlign = 'start';
+      }
+    }
+    function loop() { if (state.running) state.t += 0.016; drawFrame(); requestAnimationFrame(loop); }
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let hit = null, best = 30;
+      for (const n of activePoints()) { const d = Math.hypot(mx - n.x_norm * rect.width, my - n.y_norm * rect.height); if (d < best) { best = d; hit = n; } }
+      state.hovered = hit;
+      if (hit) { tooltip.style.display = 'block'; tooltip.style.left = `${Math.min(rect.width - 250, mx + 14)}px`; tooltip.style.top = `${Math.max(8, my - 10)}px`; tooltip.innerHTML = `<h4>${hit.label}</h4><div class="kv"><span>I / Φ</span><b>${hit.intensity.toFixed(3)} / ${hit.phase_rad.toFixed(2)} rad</b></div><div class="kv"><span>V / P</span><b>${hit.voltage_v.toFixed(3)} V / ${hit.power_mw.toFixed(1)} mW</b></div><div class="kv"><span>ℓ / QFIM</span><b>${hit.oam_charge} / ${hit.qfim.toFixed(0)}</b></div><div class="kv"><span>Tap</span><b>${hit.measurement_tap}</b></div>`; } else { tooltip.style.display = 'none'; }
+    });
+    canvas.addEventListener('mouseleave', () => { state.hovered = null; tooltip.style.display = 'none'; });
+    canvas.addEventListener('click', () => { if (state.hovered) { state.pinnedId = state.hovered.id; renderUI(); } });
+    document.querySelectorAll('#modeTabs .tab').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#modeTabs .tab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.mode = btn.dataset.mode; const pts = activePoints(); if (pts.length && !pts.some(p => p.id === state.pinnedId)) state.pinnedId = pts[0].id; renderUI(); }));
+    document.getElementById('presetSelect').addEventListener('change', (e) => { state.params = { ...PRESETS[e.target.value] }; buildControls(); refreshSolitonBus(); });
+    document.getElementById('runAuditBtn').addEventListener('click', () => refreshSolitonBus());
+    document.getElementById('toggleAnimBtn').addEventListener('click', (e) => { state.running = !state.running; e.target.textContent = state.running ? 'Pause Pulses' : 'Resume Pulses'; });
+    buildControls(); refreshSolitonBus(); loop();
   </script>
 </body>
 </html>

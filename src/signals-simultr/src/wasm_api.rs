@@ -18,6 +18,8 @@ use signals_numerical_adapter::navier_stokes::{
 use signals_numerical_adapter::sato_grassmannian::{
     PlabicGrKNSolver, evaluate_akns_solitons, evaluate_ba_lax_pair,
 };
+use signals_numerical_adapter::phase_retrieval::run_oam_and_noisy_osid_audit;
+use signals_numerical_adapter::soliton_bus_arch::{SolitonBusParams, simulate_soliton_bus};
 use signals_numerical_adapter::tangential_swirl::SwirlMode;
 use signals_numerical_adapter::grassmannian_circuit_sim_ext::{
     run_circuit_sim_phase23_audit, solve_spice_dc_netlist,
@@ -568,6 +570,44 @@ pub fn simultr_spice_solve_dc_json(netlist: &str) -> String {
         .to_string(),
         Err(e) => serde_json::json!({ "error": e }).to_string(),
     }
+}
+
+/// Simulate the 7-stage integrated Soliton Bus Architecture (Cluster A3) with inline M0-M8 taps.
+#[wasm_bindgen]
+pub fn simultr_soliton_bus_json(params_json: &str) -> String {
+    let params = SolitonBusParams::from_json_loose(params_json);
+    match simulate_soliton_bus(&params) {
+        Ok(mut snap) => {
+            snap.backend = "signals-simultr-wasm".to_string();
+            snap.to_json()
+        }
+        Err(e) => serde_json::json!({ "error": e }).to_string(),
+    }
+}
+
+/// Export live zero-mean noisy TIE/iGPE OSID benchmarks & all 4 OAM parameter recovery methods.
+#[wasm_bindgen]
+pub fn simultr_oam_and_noisy_osid_audit_json() -> String {
+    let o = run_oam_and_noisy_osid_audit();
+    serde_json::json!({
+        "backend": "signals-simultr-wasm",
+        "noisy_tie_fd_err": o.noisy_tie_fd_err,
+        "noisy_tie_osid_err": o.noisy_tie_osid_err,
+        "noisy_tie_osid_gain": o.noisy_tie_osid_gain,
+        "noisy_igpe_fd_err": o.noisy_igpe_fd_err,
+        "noisy_igpe_osid_err": o.noisy_igpe_osid_err,
+        "noisy_igpe_osid_gain": o.noisy_igpe_osid_gain,
+        "oam_tie_signed_err_pos2": o.oam_tie_signed_err_pos2,
+        "oam_tie_signed_err_neg2": o.oam_tie_signed_err_neg2,
+        "oam_holo_max_charge_err": o.oam_holo_max_charge_err,
+        "oam_holo_all_7_exact": o.oam_holo_all_7_exact,
+        "oam_mplc_max_modal_err": o.oam_mplc_max_modal_err,
+        "oam_qfim_l1": o.oam_qfim_l1,
+        "oam_qfim_l3": o.oam_qfim_l3,
+        "oam_qfim_l5": o.oam_qfim_l5,
+        "oam_qfim_max_rel_err": o.oam_qfim_max_rel_err,
+    })
+    .to_string()
 }
 
 #[cfg(test)]
