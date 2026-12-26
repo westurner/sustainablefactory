@@ -11150,6 +11150,32 @@ example (x : Bool × Bool × Bool) (a b cin : Bool)
     x a b cin v_prev f_leak i_in v_th hv hf hi hth
   exact ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (c0 mu k v1 dx : ℝ) (hmu : 0 < mu) (hdx : dx ≠ 0) :
+    0 ≤ Signals.SolitonBus.bbmDispersionFreqSq c0 mu k ∧
+      Signals.SolitonBus.bbmDispersionFreqSq c0 mu k ≤ c0 ^ 2 / (4 * mu) ∧
+      Signals.SolitonBus.badBoussinesqDispersionFreqSq 2 (1 / 4) 10 < 0 ∧
+      (v1 - (-v1)) / (2 * dx) = v1 / dx ∧
+      ({ allFinite := true
+         initialMass := (34766 / 10000 : ℝ)
+         finalMass := 34766 / 10000
+         initialEnergy := 91005 / 10000
+         finalEnergy := 91005 / 10000
+         maxPeak := 14 / 10
+         clampCeiling := 248 / 100
+         maxEnergyRetention := 1
+         energyDriftTol := 1 / 1000
+         massDriftTol := 1 / 1000
+         reflectiveWallZeroFlux := true } :
+        Signals.SolitonBus.ModelTelemetrySnapshot).passes := by
+  have hbbm := Signals.SolitonBus.bbmDispersionFreqSq_nonneg_and_bounded c0 mu k hmu
+  have hbad := Signals.SolitonBus.badBoussinesqDispersionFreqSq_neg_of_high_k 2 (1 / 4) 10
+    (by norm_num) (by norm_num) (by norm_num)
+  have hwall := Signals.SolitonBus.reflective_odd_velocity_gradient v1 dx hdx
+  have htel := Signals.SolitonBus.inviscid_bbm_preserves_telemetry_diagnostics
+    (34766 / 10000) (91005 / 10000) (14 / 10) (248 / 100) (1 / 1000) (1 / 1000)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hbbm.1, hbbm.2, hbad, hwall, htel⟩
+
 end ATSCTests
 
 end SignalsTests

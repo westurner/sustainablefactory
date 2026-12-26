@@ -626,6 +626,342 @@ pub fn simulate_soliton_bus(raw: &SolitonBusParams) -> Result<SolitonBusSnapshot
     })
 }
 
+/// Standard model-telemetry diagnostic report mirroring `Signals.SolitonBus.ModelTelemetrySnapshot`
+/// (Lean 4) and `evaluateSolitonTelemetryDiagnostics` (JS).
+#[derive(Debug, Clone)]
+pub struct TelemetryDiagnosticReport {
+    pub label: String,
+    pub all_finite: bool,
+    pub bounded_peak: bool,
+    pub energy_non_increasing: bool,
+    pub mass_conserved: bool,
+    pub reflective_wall_zero_flux: bool,
+    pub max_peak: f64,
+    pub max_energy_retention: f64,
+    pub max_rel_energy_drift: f64,
+    pub max_rel_mass_drift: f64,
+    pub passed: bool,
+}
+
+impl TelemetryDiagnosticReport {
+    pub fn to_json(&self) -> String {
+        format!(
+            "{{\"label\":\"{}\",\"all_finite\":{},\"bounded_peak\":{},\"energy_non_increasing\":{},\"mass_conserved\":{},\"reflective_wall_zero_flux\":{},\"max_peak\":{},\"max_energy_retention\":{},\"max_rel_energy_drift\":{},\"max_rel_mass_drift\":{},\"passed\":{}}}",
+            json_esc(&self.label),
+            self.all_finite,
+            self.bounded_peak,
+            self.energy_non_increasing,
+            self.mass_conserved,
+            self.reflective_wall_zero_flux,
+            json_f64(self.max_peak),
+            json_f64(self.max_energy_retention),
+            json_f64(self.max_rel_energy_drift),
+            json_f64(self.max_rel_mass_drift),
+            self.passed,
+        )
+    }
+}
+
+fn sample_even(arr: &[f64], i: isize, periodic: bool) -> f64 {
+    let n = arr.len() as isize;
+    if periodic {
+        arr[i.rem_euclid(n) as usize]
+    } else if i < 0 {
+        arr[(-i) as usize]
+    } else if i >= n {
+        arr[(2 * (n - 1) - i) as usize]
+    } else {
+        arr[i as usize]
+    }
+}
+
+fn sample_odd(arr: &[f64], i: isize, periodic: bool) -> f64 {
+    let n = arr.len() as isize;
+    if periodic {
+        arr[i.rem_euclid(n) as usize]
+    } else if i < 0 {
+        -arr[(-i) as usize]
+    } else if i >= n {
+        -arr[(2 * (n - 1) - i) as usize]
+    } else {
+        arr[i as usize]
+    }
+}
+
+fn solve_tridiag_thomas(rhs: &[f64], diag: f64, off: f64, out: &mut [f64]) {
+    let n = rhs.len();
+    let mut cp = vec![0.0_f64; n];
+    let mut dp = vec![0.0_f64; n];
+    cp[0] = off / diag;
+    dp[0] = rhs[0] / diag;
+    for i in 1..n {
+        let denom = diag - off * cp[i - 1];
+        cp[i] = if i + 1 < n { off / denom } else { 0.0 };
+        dp[i] = (rhs[i] - off * dp[i - 1]) / denom;
+    }
+    out[n - 1] = dp[n - 1];
+    for i in (0..(n - 1)).rev() {
+        out[i] = dp[i] - cp[i] * out[i + 1];
+    }
+}
+
+fn apply_helmholtz_odd(rhs: &[f64], mu: f64, dx: f64, periodic: bool, out: &mut [f64]) {
+    let n = rhs.len();
+    if mu <= 1e-12 {
+        out.copy_from_slice(rhs);
+        if !periodic {
+            out[0] = 0.0;
+            out[n - 1] = 0.0;
+        }
+        return;
+    }
+    let s = mu / (dx * dx);
+    let diag = 1.0 + 2.0 * s;
+    let off = -s;
+    if periodic {
+        let gamma = -diag;
+        let mut cp = vec![0.0_f64; n];
+        let mut dp = vec![0.0_f64; n];
+        let mut z = vec![0.0_f64; n];
+        cp[0] = off / (diag - gamma);
+        dp[0] = rhs[0] / (diag - gamma);
+        for i in 1..n {
+            let d = if i + 1 == n { diag - (off * off) / gamma } else { diag };
+            let denom = d - off * cp[i - 1];
+            cp[i] = if i + 1 < n { off / denom } else { 0.0 };
+            dp[i] = (rhs[i] - off * dp[i - 1]) / denom;
+        }
+        out[n - 1] = dp[n - 1];
+        for i in (0..(n - 1)).rev() {
+            out[i] = dp[i] - cp[i] * out[i + 1];
+        }
+        let mut u_vec = vec![0.0_f64; n];
+        u_vec[0] = gamma;
+        u_vec[n - 1] = off;
+        cp[0] = off / (diag - gamma);
+        dp[0] = u_vec[0] / (diag - gamma);
+        for i in 1..n {
+            let d = if i + 1 == n { diag - (off * off) / gamma } else { diag };
+            let denom = d - off * cp[i - 1];
+            cp[i] = if i + 1 < n { off / denom } else { 0.0 };
+            dp[i] = (u_vec[i] - off * dp[i - 1]) / denom;
+        }
+        z[n - 1] = dp[n - 1];
+        for i in (0..(n - 1)).rev() {
+            z[i] = dp[i] - cp[i] * z[i + 1];
+        }
+        let factor = (out[0] + (off / gamma) * out[n - 1]) / (1.0 + z[0] + (off / gamma) * z[n - 1]);
+        for i in 0..n {
+            out[i] -= factor * z[i];
+        }
+    } else {
+        out[0] = 0.0;
+        out[n - 1] = 0.0;
+        solve_tridiag_thomas(&rhs[1..(n - 1)], diag, off, &mut out[1..(n - 1)]);
+    }
+}
+
+/// Runs the canonical Hamiltonian regularized BBM-Boussinesq solver (RK4 + K_odd + odd/even
+/// reflective parity) and evaluates all 5 standard model-telemetry diagnostic gates.
+pub fn run_bbm_boussinesq_telemetry_diagnostic(
+    label: &str,
+    periodic: bool,
+    nu: f64,
+    frames: usize,
+    energy_drift_tol: f64,
+    mass_drift_tol: f64,
+    bad_boussinesq_control: bool,
+) -> TelemetryDiagnosticReport {
+    let n = 160usize;
+    let span = 18.0_f64;
+    let dx = span / ((n - 1) as f64);
+    let c0 = 2.1847408743372747_f64;
+    let gamma = 0.42_f64;
+    let mu = 0.066_f64;
+    let dt = (1.0 / 60.0) / 6.0;
+    let substeps = 6usize;
+    let inv2dx = 1.0 / (2.0 * dx);
+    let invdx2 = 1.0 / (dx * dx);
+
+    let sech = |x: f64| -> f64 { 1.0 / x.abs().min(40.0).cosh() };
+    let mut u = vec![0.0_f64; n];
+    let mut v = vec![0.0_f64; n];
+    for i in 0..n {
+        let x = -0.5 * span + (i as f64) * dx;
+        let p1 = 0.72 * sech((x + 4.2) / 1.35).powi(2);
+        let p2 = 0.44 * sech((x - 4.2) / 1.75).powi(2);
+        u[i] = p1 + p2;
+        v[i] = c0 * (1.2304 * p1 - 1.1408 * p2);
+    }
+    if !periodic {
+        v[0] = 0.0;
+        v[n - 1] = 0.0;
+    }
+
+    let trap_mass = |uu: &[f64]| -> f64 {
+        let mut s = 0.0;
+        for (i, &val) in uu.iter().enumerate() {
+            let w = if !periodic && (i == 0 || i + 1 == n) { 0.5 } else { 1.0 };
+            s += w * val;
+        }
+        s * dx
+    };
+    let ham_energy = |uu: &[f64], vv: &[f64]| -> f64 {
+        let mut s = 0.0;
+        for i in 0..n {
+            let w = if !periodic && (i == 0 || i + 1 == n) { 0.5 } else { 1.0 };
+            let h_eff = (1.0 + gamma * uu[i]).max(0.20);
+            s += w * (0.5 * c0 * c0 * uu[i] * uu[i] + 0.5 * h_eff * vv[i] * vv[i]);
+        }
+        s * dx
+    };
+
+    let m0 = trap_mass(&u);
+    let e0 = ham_energy(&u, &v);
+    let mut max_peak = u.iter().fold(0.0_f64, |acc, &x| acc.max(x.abs()));
+    let mut max_ret = 1.0_f64;
+    let mut max_e_drift = 0.0_f64;
+    let mut max_m_drift = 0.0_f64;
+    let mut all_finite = m0.is_finite() && e0.is_finite();
+    let mut wall_ok = true;
+
+    let rhs = |uu: &[f64], vv: &[f64], du: &mut [f64], dv: &mut [f64]| {
+        if bad_boussinesq_control {
+            for i in 0..n {
+                let ui = i as isize;
+                let u_l = sample_even(uu, ui - 1, periodic);
+                let u_r = sample_even(uu, ui + 1, periodic);
+                let u_ll = sample_even(uu, ui - 2, periodic);
+                let u_rr = sample_even(uu, ui + 2, periodic);
+                let v_l = sample_even(vv, ui - 1, periodic);
+                let v_r = sample_even(vv, ui + 1, periodic);
+                let du_dx = (u_r - u_l) * inv2dx;
+                let dv_dx = (v_r - v_l) * inv2dx;
+                let d3u = (u_rr - 2.0 * u_r + 2.0 * u_l - u_ll) / (2.0 * dx * dx * dx);
+                du[i] = -dv_dx - gamma * (uu[i] * dv_dx + vv[i] * du_dx);
+                dv[i] = -c0 * c0 * du_dx - 0.45 * c0 * uu[i] * du_dx - c0 * 0.0224 * d3u;
+            }
+            return;
+        }
+        let mut p = vec![0.0_f64; n];
+        let mut q = vec![0.0_f64; n];
+        let mut dp = vec![0.0_f64; n];
+        let mut kq = vec![0.0_f64; n];
+        let mut kdp = vec![0.0_f64; n];
+        for i in 0..n {
+            let h_raw = 1.0 + gamma * uu[i];
+            let h_eff = h_raw.max(0.20);
+            p[i] = c0 * c0 * uu[i] + if h_raw > 0.20 { 0.5 * gamma * vv[i] * vv[i] } else { 0.0 };
+            q[i] = h_eff * vv[i];
+        }
+        for i in 0..n {
+            let ui = i as isize;
+            dp[i] = (sample_even(&p, ui + 1, periodic) - sample_even(&p, ui - 1, periodic)) * inv2dx;
+        }
+        apply_helmholtz_odd(&q, mu, dx, periodic, &mut kq);
+        apply_helmholtz_odd(&dp, mu, dx, periodic, &mut kdp);
+        for i in 0..n {
+            let ui = i as isize;
+            let dkq = (sample_odd(&kq, ui + 1, periodic) - sample_odd(&kq, ui - 1, periodic)) * inv2dx;
+            let d2u = (sample_even(uu, ui + 1, periodic) - 2.0 * uu[i] + sample_even(uu, ui - 1, periodic)) * invdx2;
+            let d2v = (sample_odd(vv, ui + 1, periodic) - 2.0 * vv[i] + sample_odd(vv, ui - 1, periodic)) * invdx2;
+            du[i] = -dkq + nu * d2u;
+            dv[i] = -kdp[i] + nu * d2v;
+        }
+        if !periodic {
+            dv[0] = 0.0;
+            dv[n - 1] = 0.0;
+        }
+    };
+
+    let (mut k1u, mut k1v) = (vec![0.0; n], vec![0.0; n]);
+    let (mut k2u, mut k2v) = (vec![0.0; n], vec![0.0; n]);
+    let (mut k3u, mut k3v) = (vec![0.0; n], vec![0.0; n]);
+    let (mut k4u, mut k4v) = (vec![0.0; n], vec![0.0; n]);
+    let (mut tu, mut tv) = (vec![0.0; n], vec![0.0; n]);
+
+    for _ in 0..frames {
+        for _ in 0..substeps {
+            if bad_boussinesq_control {
+                rhs(&u, &v, &mut k1u, &mut k1v);
+                for i in 0..n {
+                    u[i] = (u[i] + dt * k1u[i]).clamp(-2.5, 2.5);
+                    v[i] = (v[i] + dt * k1v[i]).clamp(-8.0, 8.0);
+                }
+            } else {
+                rhs(&u, &v, &mut k1u, &mut k1v);
+                for i in 0..n {
+                    tu[i] = u[i] + 0.5 * dt * k1u[i];
+                    tv[i] = v[i] + 0.5 * dt * k1v[i];
+                }
+                rhs(&tu, &tv, &mut k2u, &mut k2v);
+                for i in 0..n {
+                    tu[i] = u[i] + 0.5 * dt * k2u[i];
+                    tv[i] = v[i] + 0.5 * dt * k2v[i];
+                }
+                rhs(&tu, &tv, &mut k3u, &mut k3v);
+                for i in 0..n {
+                    tu[i] = u[i] + dt * k3u[i];
+                    tv[i] = v[i] + dt * k3v[i];
+                }
+                rhs(&tu, &tv, &mut k4u, &mut k4v);
+                for i in 0..n {
+                    u[i] = u[i] + (dt / 6.0) * (k1u[i] + 2.0 * k2u[i] + 2.0 * k3u[i] + k4u[i]);
+                    v[i] = v[i] + (dt / 6.0) * (k1v[i] + 2.0 * k2v[i] + 2.0 * k3v[i] + k4v[i]);
+                }
+                if !periodic {
+                    v[0] = 0.0;
+                    v[n - 1] = 0.0;
+                }
+            }
+        }
+        let peak = u.iter().fold(0.0_f64, |acc, &x| acc.max(x.abs()));
+        let m = trap_mass(&u);
+        let e = ham_energy(&u, &v);
+        if !peak.is_finite() || !m.is_finite() || !e.is_finite() {
+            all_finite = false;
+            break;
+        }
+        max_peak = max_peak.max(peak);
+        let ret = e / e0.max(1e-12);
+        max_ret = max_ret.max(ret);
+        max_e_drift = max_e_drift.max((e - e0).abs() / e0.max(1e-12));
+        max_m_drift = max_m_drift.max((m - m0).abs() / m0.abs().max(1.0));
+        if !periodic && (v[0] != 0.0 || v[n - 1] != 0.0) {
+            wall_ok = false;
+        }
+    }
+
+    let bounded_peak = max_peak < 2.48;
+    let energy_non_increasing = max_ret <= 1.0 + energy_drift_tol;
+    let mass_conserved = max_m_drift <= mass_drift_tol;
+    let passed = all_finite && bounded_peak && energy_non_increasing && mass_conserved && wall_ok;
+    TelemetryDiagnosticReport {
+        label: label.to_string(),
+        all_finite,
+        bounded_peak,
+        energy_non_increasing,
+        mass_conserved,
+        reflective_wall_zero_flux: wall_ok,
+        max_peak,
+        max_energy_retention: max_ret,
+        max_rel_energy_drift: max_e_drift,
+        max_rel_mass_drift: max_m_drift,
+        passed,
+    }
+}
+
+pub fn run_all_soliton_telemetry_diagnostics_json() -> String {
+    let reports = vec![
+        run_bbm_boussinesq_telemetry_diagnostic("bbm_periodic_inviscid", true, 0.0, 300, 1e-6, 1e-10, false),
+        run_bbm_boussinesq_telemetry_diagnostic("bbm_reflective_inviscid", false, 0.0, 300, 1e-4, 1e-3, false),
+        run_bbm_boussinesq_telemetry_diagnostic("bbm_reflective_viscous", false, 0.012, 300, 1e-4, 0.05, false),
+        run_bbm_boussinesq_telemetry_diagnostic("bad_boussinesq_control", false, 0.0, 160, 1e-3, 1e-2, true),
+    ];
+    let items: Vec<String> = reports.iter().map(|r| r.to_json()).collect();
+    format!("{{\"reports\":[{}]}}", items.join(","))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -665,5 +1001,25 @@ mod tests {
         assert!(!s.hud.cryo_within_budget);
         assert!(s.hud.lhat_net_readout_gain < 0.3);
         assert_eq!(s.warnings.len(), 3);
+    }
+
+    #[test]
+    fn bbm_boussinesq_telemetry_diagnostics_pass_and_catch_bad_boussinesq() {
+        let per = run_bbm_boussinesq_telemetry_diagnostic("bbm_periodic_inviscid", true, 0.0, 300, 1e-6, 1e-10, false);
+        assert!(per.passed, "periodic inviscid failed: {:?}", per);
+        assert!(per.max_rel_energy_drift < 1e-9);
+        assert!(per.max_rel_mass_drift < 1e-12);
+
+        let refl = run_bbm_boussinesq_telemetry_diagnostic("bbm_reflective_inviscid", false, 0.0, 300, 1e-4, 1e-3, false);
+        assert!(refl.passed, "reflective inviscid failed: {:?}", refl);
+        assert!(refl.reflective_wall_zero_flux);
+
+        let visc = run_bbm_boussinesq_telemetry_diagnostic("bbm_reflective_viscous", false, 0.012, 300, 1e-4, 0.05, false);
+        assert!(visc.passed, "reflective viscous failed: {:?}", visc);
+        assert!(visc.max_energy_retention <= 1.0 + 1e-4);
+
+        let bad = run_bbm_boussinesq_telemetry_diagnostic("bad_boussinesq_control", false, 0.0, 160, 1e-3, 1e-2, true);
+        assert!(!bad.passed, "ill-posed bad Boussinesq control must fail telemetry diagnostics!");
+        assert!(!bad.energy_non_increasing || !bad.bounded_peak);
     }
 }

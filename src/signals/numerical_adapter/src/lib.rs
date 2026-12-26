@@ -5064,6 +5064,12 @@ fn py_e_rel_zero_ladder<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_soliton_telemetry_diagnostics() -> String {
+    soliton_bus_arch::run_all_soliton_telemetry_diagnostics_json()
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -5852,6 +5858,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_e_rel_zero_ladder, m)?)?;
     m.add_function(wrap_pyfunction!(py_oam_and_noisy_osid_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_soliton_bus_simulate, m)?)?;
+    m.add_function(wrap_pyfunction!(py_soliton_telemetry_diagnostics, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
