@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+import signals_numerical_adapter as sna
 import sympy as sp
 
-import signals_numerical_adapter as sna
 from sustainablefactory.nash_equilibrium import (
     NASH_CHECK_FIGURES,
     NASH_CITATIONS,
     ReversiblePluckerOracle,
+    _int_det_exact,
     enumerate_plucker_nash,
     run_pyo3_and_sympy_nash_audit,
     verify_symbolic_nash_identities,
@@ -252,3 +253,44 @@ def test_cross_language_audit_and_citations():
     assert ra["zampetakis_15_matches"] is True
     assert ra["ihara_holonomy_1"] == 1
     assert ra["ihara_product_2"] == -1
+
+
+@pytest.mark.parametrize(
+    "mat",
+    [
+        [[7]],
+        [[2, 0], [0, 1]],
+        [[0, 1, 2], [3, 0, 4], [5, 6, 0]],
+        [[1, 2, 3], [2, 4, 6], [7, 8, 9]],
+        [[3, 1, 0, 2], [0, 0, 5, 1], [1, 2, 1, 0], [4, 1, 2, 3]],
+    ],
+)
+def test_bareiss_int_det_exact_matches_sympy(mat: list[list[int]]):
+    assert _int_det_exact(mat) == int(sp.Matrix(mat).det())
+
+
+def test_input_validation_guards():
+    with pytest.raises(ValueError):
+        zampetakis_centered_charge_check(4)
+    with pytest.raises(ValueError):
+        ReversiblePluckerOracle([], [])
+    with pytest.raises(ValueError):
+        ReversiblePluckerOracle([[1, 2]], [[1], [2]])
+    with pytest.raises(ValueError):
+        ReversiblePluckerOracle([[2, 0], [0, 1]], [[1, 0], [0, 2]]).run_grover(-1)
+    with pytest.raises(ValueError):
+        sna.py_nash_ihara_bass_and_cocycles(4, [(0, 9)], 0.25, [1])
+    with pytest.raises(ValueError):
+        sna.py_nash_ihara_bass_and_cocycles(4, [(0, 1)], 0.25, [2])
+    with pytest.raises(ValueError):
+        sna.py_nash_zampetakis_n_sources(10_000_000)
+    with pytest.raises(ValueError):
+        sna.py_nash_gxc_homotopy_track([1.0], [1.0], [1.0], [1.0], 1, 1, [0], [0], 0, 1e-6, 1e-8)
+    with pytest.raises(ValueError):
+        sna.py_nash_gxc_homotopy_track([1.0], [1.0], [1.0], [1.0], 1, 1, [5], [0], 10, 1e-6, 1e-8)
+    with pytest.raises(ValueError):
+        sna.py_nash_grover_qubit_estimate(0, 2, 1)
+    with pytest.raises(ValueError):
+        sna.py_nash_plabic_vrc_probe([1.0], 1, 0.0)
+    with pytest.raises(ValueError):
+        sna.py_nash_sweep_2x2_phase_diagram(0, -2.0, 4.0)

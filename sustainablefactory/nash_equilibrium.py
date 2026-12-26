@@ -90,8 +90,13 @@ def normalize_if_positive(
 
 
 def enumerate_plucker_nash(A: sp.Matrix, B: sp.Matrix) -> list[dict[str, Any]]:
-    """Enumerate all non-degenerate Nash equilibria of an ``m × n`` bimatrix game ``(A, B)``."""
+    """Enumerate all non-degenerate Nash equilibria of an ``m × n`` bimatrix game ``(A, B)``.
+
+    Payoff entries must be concrete numeric or rational values (not free SymPy symbols).
+    """
     m, n = A.shape
+    if m == 0 or n == 0:
+        raise ValueError("Payoff matrices A and B must be non-empty.")
     if B.shape != (m, n):
         raise ValueError("Payoff matrices A and B must have the same shape.")
 
@@ -147,7 +152,8 @@ def enumerate_plucker_nash(A: sp.Matrix, B: sp.Matrix) -> list[dict[str, Any]]:
 
 def zampetakis_centered_charge_check(N: int) -> dict[str, Any]:
     """Exhaustively check ``eq:charge`` over all triples ``(w1, w2, w3)`` with sum ``1 mod N``."""
-    assert N >= 3 and N % 2 == 1, "N must be an odd integer >= 3"
+    if N < 3 or N % 2 == 0:
+        raise ValueError(f"N must be an odd integer >= 3, got {N}")
     half = (N - 1) // 2
 
     def centered(v: int) -> int:
@@ -275,17 +281,33 @@ def verify_symbolic_nash_identities() -> dict[str, bool]:
 
 
 def _int_det_exact(mat: list[list[int]]) -> int:
-    """Exact division-free Bareiss-style determinant over Python arbitrary-precision ints."""
+    """Exact fraction-free Bareiss determinant over Python arbitrary-precision ints in O(k^3)."""
     k = len(mat)
+    if k == 0:
+        return 1
     if k == 1:
         return mat[0][0]
-    if k == 2:
-        return mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0]
-    total = 0
-    for j in range(k):
-        minor = [[mat[r][c] for c in range(k) if c != j] for r in range(1, k)]
-        total += ((-1) ** j) * mat[0][j] * _int_det_exact(minor)
-    return total
+    a = [row[:] for row in mat]
+    sign = 1
+    prev_pivot = 1
+    for i in range(k - 1):
+        if a[i][i] == 0:
+            swap_row = -1
+            for r in range(i + 1, k):
+                if a[r][i] != 0:
+                    swap_row = r
+                    break
+            if swap_row == -1:
+                return 0
+            a[i], a[swap_row] = a[swap_row], a[i]
+            sign = -sign
+        piv = a[i][i]
+        for r in range(i + 1, k):
+            for c in range(i + 1, k):
+                a[r][c] = (a[r][c] * piv - a[r][i] * a[i][c]) // prev_pivot
+            a[r][i] = 0
+        prev_pivot = piv
+    return sign * a[k - 1][k - 1]
 
 
 def _signed_minors_int(sub: list[list[int]]) -> tuple[list[int], int]:
@@ -302,10 +324,15 @@ class ReversiblePluckerOracle:
     """Bit-exact division-free integer oracle for Grover support-search simulation."""
 
     def __init__(self, A: list[list[int]], B: list[list[int]]) -> None:
+        if not A or not B or not A[0] or not B[0]:
+            raise ValueError("Payoff matrices A and B must be non-empty.")
+        m, n = len(A), len(A[0])
+        if len(B) != m or any(len(r) != n for r in A) or any(len(r) != n for r in B):
+            raise ValueError("Payoff matrices A and B must be rectangular with identical shape.")
         self.A = A
         self.B = B
-        self.m = len(A)
-        self.n = len(A[0])
+        self.m = m
+        self.n = n
         self.k_max = min(self.m, self.n)
         max_abs = max(abs(v) for row in A + B for v in row)
         bound = int(math.ceil((self.k_max ** (self.k_max / 2.0)) * (max_abs ** (self.k_max + 1)) * (self.k_max + 1) + 1))
@@ -355,6 +382,12 @@ class ReversiblePluckerOracle:
         return True
 
     def run_grover(self, n_iters: int) -> tuple[list[int], np.ndarray]:
+        if n_iters < 0:
+            raise ValueError(f"n_iters must be >= 0, got {n_iters}")
+        if self.m + self.n > 14:
+            raise ValueError(
+                f"Statevector simulation capped at m + n <= 14 (got {self.m + self.n})."
+            )
         dim = 1 << (self.m + self.n)
         marked = [
             idx

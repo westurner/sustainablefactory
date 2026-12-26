@@ -197,7 +197,11 @@ pub fn det_and_sign(k: usize, mat: &[f64], tol: f64) -> Option<(f64, i8)> {
     if swaps % 2 == 1 {
         det = -det;
     }
-    let sign = if det >= 0.0 { 1 } else { -1 };
+    let sign = if det.is_finite() && det != 0.0 {
+        if det > 0.0 { 1 } else { -1 }
+    } else {
+        return None;
+    };
     Some((det, sign))
 }
 
@@ -334,8 +338,7 @@ fn invert_spd_logdet(k: usize, g: &mut [f64], inv: &mut [f64]) -> Option<f64> {
     Some(logdet)
 }
 
-fn solve_ones(k: usize, mat: &[f64], tol: f64) -> Option<Vec<f64>> {
-    let (inv, _) = invert_matrix(k, mat, tol)?;
+fn mul_inv_ones(k: usize, inv: &[f64]) -> Vec<f64> {
     let mut w = vec![0.0_f64; k];
     for r in 0..k {
         let mut acc = 0.0_f64;
@@ -344,7 +347,7 @@ fn solve_ones(k: usize, mat: &[f64], tol: f64) -> Option<Vec<f64>> {
         }
         w[r] = acc;
     }
-    Some(w)
+    w
 }
 
 /// Shift payoffs so equilibrium value is bounded away from 0, certify support `(s1, s2)`,
@@ -359,7 +362,19 @@ pub fn certify_support(
     tol: f64,
 ) -> Option<NashEquilibriumCert> {
     let k = s1.len();
-    if k == 0 || k != s2.len() {
+    if k == 0 || k != s2.len() || m == 0 || n == 0 || a.len() != m * n || b.len() != m * n {
+        return None;
+    }
+    if s1.iter().any(|&i| i >= m) || s2.iter().any(|&j| j >= n) {
+        return None;
+    }
+    let mut s1_uniq = s1.to_vec();
+    let mut s2_uniq = s2.to_vec();
+    s1_uniq.sort_unstable();
+    s1_uniq.dedup();
+    s2_uniq.sort_unstable();
+    s2_uniq.dedup();
+    if s1_uniq.len() != k || s2_uniq.len() != k {
         return None;
     }
     let min_a = a.iter().copied().fold(f64::INFINITY, f64::min);
@@ -376,10 +391,10 @@ pub fn certify_support(
         }
     }
 
-    let (_, det_a) = invert_matrix(k, &a_sub, 1e-12)?;
-    let (_, det_bt) = invert_matrix(k, &bt_sub, 1e-12)?;
-    let wy = solve_ones(k, &a_sub, 1e-12)?;
-    let wx = solve_ones(k, &bt_sub, 1e-12)?;
+    let (a_inv, det_a) = invert_matrix(k, &a_sub, 1e-12)?;
+    let (bt_inv, det_bt) = invert_matrix(k, &bt_sub, 1e-12)?;
+    let wy = mul_inv_ones(k, &a_inv);
+    let wx = mul_inv_ones(k, &bt_inv);
 
     let sy: f64 = wy.iter().sum();
     let sx: f64 = wx.iter().sum();
@@ -618,12 +633,15 @@ pub fn qfim_mpemba_warm_start(
         }
     }
 
-    // Try full support first, then thresholded support sorted by weight
-    let all1: Vec<usize> = (0..m).collect();
-    let all2: Vec<usize> = (0..n).collect();
-    let mut nodes_checked = 1usize;
-    if m == n {
-        if let Some(cert) = certify_support(a, b, m, n, &all1, &all2, tol) {
+    // Extract candidate support genuinely from warm-start weights (no hardcoded full-support bias)
+    let mut nodes_checked = 0usize;
+    let thresh_x = 1.0 / (4.0 * (m as f64));
+    let thresh_y = 1.0 / (4.0 * (n as f64));
+    let ws_s1: Vec<usize> = (0..m).filter(|&i| x[i] > thresh_x).collect();
+    let ws_s2: Vec<usize> = (0..n).filter(|&j| y[j] > thresh_y).collect();
+    if !ws_s1.is_empty() && ws_s1.len() == ws_s2.len() {
+        nodes_checked += 1;
+        if let Some(cert) = certify_support(a, b, m, n, &ws_s1, &ws_s2, tol) {
             return Some(WarmStartResult {
                 x: cert.x,
                 y: cert.y,
@@ -645,6 +663,9 @@ pub fn qfim_mpemba_warm_start(
         let mut s2 = iy_ord[..k].to_vec();
         s1.sort_unstable();
         s2.sort_unstable();
+        if s1 == ws_s1 && s2 == ws_s2 {
+            continue;
+        }
         nodes_checked += 1;
         if let Some(cert) = certify_support(a, b, m, n, &s1, &s2, tol) {
             return Some(WarmStartResult {
@@ -1173,6 +1194,16 @@ pub fn gxc_homotopy_track(
     margin_tol: f64,
     tol: f64,
 ) -> Option<HomotopyResult> {
+    if steps == 0
+        || m == 0
+        || n == 0
+        || a0.len() != m * n
+        || b0.len() != m * n
+        || a1.len() != m * n
+        || b1.len() != m * n
+    {
+        return None;
+    }
     let mut cert = build_cached_cert(a0, b0, m, n, init_s1, init_s2, tol)?;
     let dt = 1.0 / (steps as f64);
     let da: Vec<f64> = a1.iter().zip(a0.iter()).map(|(x1, x0)| (x1 - x0) * dt).collect();
@@ -1268,7 +1299,8 @@ pub fn gxc_homotopy_track(
             }
         }
 
-        if min_prob > margin_tol && min_slack > margin_tol && max_reg <= 1e-4 {
+        let reg_gate = margin_tol.max(1e-6);
+        if step < steps && min_prob > margin_tol && min_slack > margin_tol && max_reg <= reg_gate {
             cert.x = x_pred;
             cert.y = y_pred;
             cert.u = u_pred;
@@ -1526,6 +1558,27 @@ mod tests {
         for eq in &res.equilibria {
             assert!(eq.max_dev_regret <= 1e-8);
             assert!(eq.active_prob_margin > 0.0);
+        }
+    }
+
+    #[rstest]
+    #[case(2, vec![2.0, 0.0, 0.0, 1.0])]
+    #[case(3, vec![0.0, -1.0, 1.0, 1.0, 0.0, -1.0, -1.0, 1.0, 0.0])]
+    #[case(4, vec![
+        3.0, 1.0, 0.5, 0.2,
+        0.5, 2.5, 1.0, 0.3,
+        1.0, 0.5, 2.2, 0.1,
+        0.2, 0.2, 0.2, 0.5,
+    ])]
+    fn test_plucker_kernel_minors_annihilates_augmented(#[case] k: usize, #[case] m: Vec<f64>) {
+        let (w, u_m) = plucker_kernel_minors(&m, k, 1e-12);
+        assert_eq!(w.len(), k);
+        for r in 0..k {
+            let mut dot = -u_m;
+            for c in 0..k {
+                dot += m[r * k + c] * w[c];
+            }
+            assert!(dot.abs() < 1e-11, "row {r} residual = {dot}");
         }
     }
 }

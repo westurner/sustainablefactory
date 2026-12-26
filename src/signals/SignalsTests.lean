@@ -11199,9 +11199,41 @@ example :
   exact ⟨hpos, (plucker_probs_sum_one _ hpos (by decide)).2.2⟩
 
 example :
-    ((1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ)) =
-    ((1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ)) := by
-  rfl
+    (0 ≤ (1 : ℚ) * (2 - 1) ↔ (1 : ℚ) / 3 ≤ 2 / 3) ∧
+    (0 ≤ (-1 : ℚ) * ((-2) - (-1)) ↔ (-1 : ℚ) / (-3) ≤ (-2) / (-3)) :=
+  ⟨division_free_br_iff (1 : ℚ) 3 2 1 (Or.inl rfl) (by norm_num),
+   division_free_br_iff (-1 : ℚ) (-3) (-2) (-1) (Or.inr rfl) (by norm_num)⟩
+
+example :
+    ((1 + (2 : ℚ) * 3 ^ 2) / (1 - 2 * 3 ^ 2)) ^ 2 -
+    2 * ((2 * (3 : ℚ)) / (1 - 2 * 3 ^ 2)) ^ 2 = 1 ∧
+    ((2 * (3 : ℚ)) / (1 - 2 * 3 ^ 2)) /
+    ((1 + (2 : ℚ) * 3 ^ 2) / (1 - 2 * 3 ^ 2) + 1) = 3 :=
+  ⟨conic_norm_eq_one (2 : ℚ) 3 (by norm_num),
+   conic_inverse_round_trip (2 : ℚ) 3 (by norm_num) (by norm_num)⟩
+
+example :
+    ∃ k : ℤ, (k = -1 ∨ k = 0 ∨ k = 1) ∧ 1 + (1 : ℤ) + 1 + (-3) = k * 15 :=
+  projective_charge_identity 15 (by omega) 1 1 14 1 1 (-3)
+    (by decide) (by decide) (by decide) (by decide)
+    (by omega) (by omega) (by omega)
+
+example (A dA : Matrix (Fin 2) (Fin 2) ℚ) (w dw : Fin 2 → ℚ) (ε : ℚ)
+    (hw : A.mulVec w = fun _ => 1)
+    (hdw : A.mulVec dw = -(dA.mulVec w)) :
+    (A + ε • dA).mulVec (w + ε • dw) - (fun _ => 1) = (ε ^ 2) • (dA.mulVec dw) :=
+  gxc_first_order_shift_residual A dA w dw ε hw hdw
+
+example :
+    let bos_u0 := (2 : ℚ) * (1 / 3) + 0 * (2 / 3)
+    let bos_u1 := (0 : ℚ) * (1 / 3) + 1 * (2 / 3)
+    let bos_v0 := (1 : ℚ) * (2 / 3) + 0 * (1 / 3)
+    let bos_v1 := (0 : ℚ) * (2 / 3) + 2 * (1 / 3)
+    let rps_u0 := (0 : ℚ) * (1 / 3) + (-1) * (1 / 3) + 1 * (1 / 3)
+    let mp_u0 := (1 : ℚ) * (1 / 2) + (-1) * (1 / 2)
+    bos_u0 = 2 / 3 ∧ bos_u1 = 2 / 3 ∧ bos_v0 = 2 / 3 ∧ bos_v1 = 2 / 3 ∧
+    rps_u0 = 0 ∧ mp_u0 = 0 :=
+  certified_check_figures
 
 example (p00 p01 p10 p11 : ℝ)
     (hQ : p00 * p11 - p01 * p10 = 0)

@@ -5103,6 +5103,9 @@ fn py_nash_sweep_2x2_phase_diagram<'py>(
     lo: f64,
     hi: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
+    if grid == 0 || !lo.is_finite() || !hi.is_finite() {
+        return Err(PyValueError::new_err("grid must be >= 1 and lo/hi must be finite"));
+    }
     let rep = nash_equilibrium::sweep_2x2_phase_diagram(grid, lo, hi);
     let d = PyDict::new(py);
     d.set_item("grid", rep.grid)?;
@@ -5158,8 +5161,8 @@ fn py_nash_gebr_dpp_multi<'py>(
     eps_reg: f64,
     tol: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    if a.len() != m * n || b.len() != m * n {
-        return Err(PyValueError::new_err("a and b must have length m * n"));
+    if m == 0 || n == 0 || k_ens == 0 || a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("m, n, k_ens must be >= 1 and a/b must have length m * n"));
     }
     let res = nash_equilibrium::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
     let list = PyList::empty(py);
@@ -5193,6 +5196,18 @@ fn py_nash_ihara_bass_and_cocycles<'py>(
     u: f64,
     cycle_signs: Vec<i8>,
 ) -> PyResult<Bound<'py, PyDict>> {
+    if num_vertices == 0 || !u.is_finite() {
+        return Err(PyValueError::new_err("num_vertices must be >= 1 and u must be finite"));
+    }
+    if edges.iter().any(|&(a, b)| a >= num_vertices || b >= num_vertices) {
+        return Err(PyValueError::new_err("edge vertex index out of bounds"));
+    }
+    if cycle_signs.iter().any(|&s| s != 1 && s != -1) {
+        return Err(PyValueError::new_err("cycle_signs entries must be +1 or -1"));
+    }
+    if edges.len() < num_vertices && (u.abs() - 1.0).abs() < 1e-15 {
+        return Err(PyValueError::new_err("u = +-1 is singular when |E| < |V|"));
+    }
     let r = nash_equilibrium::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
     let d = PyDict::new(py);
     d.set_item("bass_lhs", r.bass_lhs)?;
@@ -5222,6 +5237,21 @@ fn py_nash_gxc_homotopy_track<'py>(
     margin_tol: f64,
     tol: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
+    if steps == 0
+        || m == 0
+        || n == 0
+        || a0.len() != m * n
+        || b0.len() != m * n
+        || a1.len() != m * n
+        || b1.len() != m * n
+    {
+        return Err(PyValueError::new_err(
+            "invalid dimensions or steps=0 for homotopy tracker",
+        ));
+    }
+    if init_s1.iter().any(|&i| i >= m) || init_s2.iter().any(|&j| j >= n) {
+        return Err(PyValueError::new_err("initial support index out of bounds"));
+    }
     let r = nash_equilibrium::gxc_homotopy_track(
         &a0, &b0, &a1, &b1, m, n, &init_s1, &init_s2, steps, margin_tol, tol,
     )
@@ -5249,8 +5279,8 @@ fn py_nash_plabic_vrc_probe<'py>(
     k: usize,
     eps: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    if a_sub.len() != k * k {
-        return Err(PyValueError::new_err("a_sub must have length k * k"));
+    if k == 0 || a_sub.len() != k * k || !eps.is_finite() || eps <= 0.0 {
+        return Err(PyValueError::new_err("k must be >= 1, a_sub length k*k, and eps > 0"));
     }
     let r = nash_equilibrium::plabic_vrc_regularized_probe(&a_sub, k, eps);
     let d = PyDict::new(py);
@@ -5262,6 +5292,9 @@ fn py_nash_plabic_vrc_probe<'py>(
 #[cfg(feature = "python")]
 #[pyfunction]
 fn py_nash_zampetakis_n_sources<'py>(py: Python<'py>, n: i128) -> PyResult<Bound<'py, PyDict>> {
+    if n.abs() > 1_000_000 {
+        return Err(PyValueError::new_err("|n| must be <= 1_000_000 to avoid i128 overflow"));
+    }
     let r = nash_equilibrium::zampetakis_n_sources_check(n);
     let d = PyDict::new(py);
     d.set_item("n", r.n)?;
@@ -5280,6 +5313,9 @@ fn py_nash_grover_qubit_estimate<'py>(
     n: usize,
     max_abs_entry: u64,
 ) -> PyResult<Bound<'py, PyDict>> {
+    if m == 0 || n == 0 {
+        return Err(PyValueError::new_err("m and n must be >= 1"));
+    }
     let r = nash_equilibrium::grover_oracle_qubit_estimate(m, n, max_abs_entry);
     let d = PyDict::new(py);
     d.set_item("support_qubits", r.support_qubits)?;

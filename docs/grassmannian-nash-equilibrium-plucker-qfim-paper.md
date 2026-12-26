@@ -105,7 +105,7 @@ Connecting to `Signals.SatoGrassmannian`, adjacent support swaps act as low-rank
 
 On **random uniform bimatrix games** (`data/chats/Grassmannian-Nash-Equilibrium.md:1449-1468`), the chat's honest red-team benchmark showed that support-node reduction is real ($124 \to 37$ nodes at $n = 12$), yet pure Python loop overhead (~21 ms fixed cost) made naive enumeration faster on tiny $n = 4, 8$ instances with early pure equilibria.
 
-On **generalized Rock–Paper–Scissors** (odd $n$, no pure equilibrium, unique totally mixed NE at $x^* = y^* = (1/n, \dots, 1/n)$, shifted by $+2.0$ so $u = v = 2.0$), our Rust/`PyO3` kernel `py_nash_generalized_rps_warm_start` reproduces the chat's finding (`data/chats/Grassmannian-Nash-Equilibrium.md:1801-1822`): it locks onto the full support on **node 1** for every tested $n \in \{3, 5, 7, 15, 25\}$ with max error $< 10^{-13}$ against $1/n$ (and note: in this structured cyclic zero-sum game, checking the full support first directly succeeds on node 1, which is why the honest interpretation credits both the full-support candidate ordering and exact linear certification rather than claiming worst-case speedup on arbitrary games).
+On **generalized Rock–Paper–Scissors** (odd $n$, no pure equilibrium, unique totally mixed NE at $x^* = y^* = (1/n, \dots, 1/n)$, shifted by $+2.0$ so $u = v = 2.0$), our Rust/`PyO3` kernel `py_nash_generalized_rps_warm_start` reproduces the chat's finding (`data/chats/Grassmannian-Nash-Equilibrium.md:1801-1822`): extracting candidate strategies directly from the warm-start weights ($x_i > 1/(4m)$, $y_j > 1/(4n)$) with no hardcoded full-support priority, it certifies the unique equilibrium on **node 1** for every tested $n \in \{3, 5, 7, 15, 25\}$ with max error $< 10^{-13}$ against $1/n$, reusing the single inverse per player inside `certify_support` (2 inversions rather than 4).
 
 ---
 
@@ -125,7 +125,7 @@ $$
 b = \left\lceil \log_2\!\left( k_{\max}^{k_{\max}/2}\, M_{\max}^{k_{\max}+1}\, (k_{\max}+1) + 1 \right) \right\rceil + 2,
 $$
 
-the bit-exact division-free integer oracle `ReversiblePluckerOracle` in [`nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py) matches the Rust estimator `py_nash_grover_qubit_estimate` and the chat's check figures (`data/chats/Grassmannian-Nash-Equilibrium.md:3648-3698`):
+the bit-exact division-free integer oracle `ReversiblePluckerOracle` (using exact $O(k^3)$ fraction-free Bareiss determinants) in [`nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py) matches the Rust estimator `py_nash_grover_qubit_estimate` and the chat's check figures (`data/chats/Grassmannian-Nash-Equilibrium.md:3648-3698`):
 - **Battle of the Sexes ($2\times 2$):** `75` logical qubits, `3` marked support states, Grover probability $\ge 0.94$ after $1$ iteration.
 - **Rock–Paper–Scissors ($3\times 3$):** `84` logical qubits, unique marked state `[63]` (`|111⟩|111⟩`), Grover probability $\ge 0.99$ after $6$ iterations.
 
