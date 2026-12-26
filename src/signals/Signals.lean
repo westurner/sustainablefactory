@@ -33,6 +33,7 @@ public import Signals.Maxwell
 public import Signals.MultiArrayImaging
 public import Signals.MultipartiteEntanglement
 public import Signals.Nanolithography
+public import Signals.NashEquilibrium
 public import Signals.NavierStokes
 public import Signals.NonDestructive
 public import Signals.NuclearFusion

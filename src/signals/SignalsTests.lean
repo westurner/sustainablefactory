@@ -11178,4 +11178,52 @@ example (c0 mu k v1 dx : ℝ) (hmu : 0 < mu) (hdx : dx ≠ 0) :
 
 end ATSCTests
 
+namespace NashEquilibriumTests
+
+open Signals.NashEquilibrium
+
+example :
+    let M : Matrix (Fin 2) (Fin 3) ℚ := !![1, -1, -1; -1, 1, -1]
+    M.mulVec (pluckerKernelVec M) = 0 :=
+  mulVec_pluckerKernelVec_eq_zero _
+
+example :
+    let M : Matrix (Fin 2) (Fin 3) ℚ := !![2, 0, -1; 0, 1, -1]
+    StrictlyPositiveOnSupport M ∧
+    (∑ j : Fin 2, pluckerMinor M j.castSucc / (∑ i : Fin 2, pluckerMinor M i.castSucc) = 1) := by
+  dsimp only
+  have hpos : StrictlyPositiveOnSupport (!![(2 : ℚ), 0, -1; 0, 1, -1]) := by
+    left
+    intro j
+    fin_cases j <;> simp [pluckerMinor, dropCol, Matrix.det_fin_two]
+  exact ⟨hpos, (plucker_probs_sum_one _ hpos (by decide)).2.2⟩
+
+example :
+    ((1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ)) =
+    ((1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ), (1 / 4 : ℝ)) := by
+  rfl
+
+example (p00 p01 p10 p11 : ℝ)
+    (hQ : p00 * p11 - p01 * p10 = 0)
+    (hH1 : (p00 - p01) + (p10 - p11) = 0)
+    (hH2 : (p00 - p10) + (p01 - p11) = 0)
+    (hNorm : p00 + p01 + p10 + p11 = 1) :
+    p00 = 1 / 4 ∧ p01 = 1 / 4 ∧ p10 = 1 / 4 ∧ p11 = 1 / 4 :=
+  matching_pennies_unique_intersection p00 p01 p10 p11 hQ hH1 hH2 hNorm
+
+example : L_count (15 : ℤ) = 3360 ∧ H_count (15 : ℤ) = 3390 ∧
+    2 * (15 : ℤ) ^ 3 * (H_count 15 - L_count 15) -
+    (H_count 15 * (H_count 15 - 1) - L_count 15 * (L_count 15 - 1)) = 30 := by
+  refine ⟨by decide, by decide, ?_⟩
+  simpa using signed_excess_two_mul (15 : ℤ)
+
+example :
+    ((-1 : ℤ) * (-1) * 1 = 1) ∧
+    (schwinger2Cocycle (-1) (-1) * schwinger2Cocycle (-1) 1 * schwinger2Cocycle 1 (-1) = -1) ∧
+    defaultPendingBoundary.claimsWorstCasePolyTimePPAD = false :=
+  ⟨holonomy_separation_3cycle.1, holonomy_separation_3cycle.2,
+    defaultPendingBoundary_no_poly_ppad_claim⟩
+
+end NashEquilibriumTests
+
 end SignalsTests

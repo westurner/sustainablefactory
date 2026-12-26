@@ -27,6 +27,7 @@ pub mod mlgru_host;
 pub mod multi_array_imaging;
 pub mod multi_reference_noci;
 pub mod multipartite_entanglement;
+pub mod nash_equilibrium;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod orbital_splat;
@@ -5070,6 +5071,252 @@ fn py_soliton_telemetry_diagnostics() -> String {
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_nash_division_free_2x2<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != 4 || b.len() != 4 {
+        return Err(PyValueError::new_err("a and b must each have length 4"));
+    }
+    let ev = nash_equilibrium::division_free_2x2_eval(
+        [a[0], a[1], a[2], a[3]],
+        [b[0], b[1], b[2], b[3]],
+    );
+    let d = PyDict::new(py);
+    d.set_item("pure_mask", ev.pure_mask)?;
+    d.set_item("wy", ev.wy.to_vec())?;
+    d.set_item("wx", ev.wx.to_vec())?;
+    d.set_item("u_num", ev.u_num)?;
+    d.set_item("v_num", ev.v_num)?;
+    d.set_item("has_mixed", ev.has_mixed)?;
+    d.set_item("segre_residual", ev.segre_residual)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (grid=128, lo=-2.0, hi=4.0))]
+fn py_nash_sweep_2x2_phase_diagram<'py>(
+    py: Python<'py>,
+    grid: usize,
+    lo: f64,
+    hi: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let rep = nash_equilibrium::sweep_2x2_phase_diagram(grid, lo, hi);
+    let d = PyDict::new(py);
+    d.set_item("grid", rep.grid)?;
+    d.set_item("total_games", rep.total_games)?;
+    d.set_item("max_segre_residual", rep.max_segre_residual)?;
+    d.set_item("regimes", rep.regimes)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (n, shift=2.0, steps=200, lr=0.08, beta=0.15, tol=1e-9))]
+fn py_nash_generalized_rps_warm_start<'py>(
+    py: Python<'py>,
+    n: usize,
+    shift: f64,
+    steps: usize,
+    lr: f64,
+    beta: f64,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if n < 3 || n % 2 == 0 {
+        return Err(PyValueError::new_err("n must be an odd integer >= 3"));
+    }
+    let (a, b) = nash_equilibrium::generalized_rps_matrices(n, shift);
+    let ws = nash_equilibrium::qfim_mpemba_warm_start(&a, &b, n, n, steps, lr, beta, tol)
+        .ok_or_else(|| PyValueError::new_err("warm start did not certify equilibrium"))?;
+    let d = PyDict::new(py);
+    d.set_item("x", ws.x)?;
+    d.set_item("y", ws.y)?;
+    d.set_item("nodes_checked", ws.nodes_checked)?;
+    d.set_item("s1", ws.s1)?;
+    d.set_item("s2", ws.s2)?;
+    d.set_item("u", ws.u)?;
+    d.set_item("v", ws.v)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, k_ens=6, steps=350, lr=0.12, dpp_weight=0.06, eps_reg=1e-3, tol=1e-8))]
+#[allow(clippy::too_many_arguments)]
+fn py_nash_gebr_dpp_multi<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    k_ens: usize,
+    steps: usize,
+    lr: f64,
+    dpp_weight: f64,
+    eps_reg: f64,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let res = nash_equilibrium::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
+    let list = PyList::empty(py);
+    for eq in res.equilibria {
+        let ed = PyDict::new(py);
+        ed.set_item("s1", eq.s1)?;
+        ed.set_item("s2", eq.s2)?;
+        ed.set_item("x", eq.x)?;
+        ed.set_item("y", eq.y)?;
+        ed.set_item("u", eq.u)?;
+        ed.set_item("v", eq.v)?;
+        ed.set_item("orientation_sign", eq.orientation_sign)?;
+        ed.set_item("max_dev_regret", eq.max_dev_regret)?;
+        ed.set_item("active_prob_margin", eq.active_prob_margin)?;
+        ed.set_item("inactive_br_slack", eq.inactive_br_slack)?;
+        list.append(ed)?;
+    }
+    let d = PyDict::new(py);
+    d.set_item("equilibria", list)?;
+    d.set_item("iters_run", res.iters_run)?;
+    d.set_item("final_logdet_g", res.final_logdet_g)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_nash_ihara_bass_and_cocycles<'py>(
+    py: Python<'py>,
+    num_vertices: usize,
+    edges: Vec<(usize, usize)>,
+    u: f64,
+    cycle_signs: Vec<i8>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
+    let d = PyDict::new(py);
+    d.set_item("bass_lhs", r.bass_lhs)?;
+    d.set_item("bass_rhs", r.bass_rhs)?;
+    d.set_item("bass_abs_diff", r.bass_abs_diff)?;
+    d.set_item("spectral_radius_b", r.spectral_radius_b)?;
+    d.set_item("holonomy_1_cocycle", r.holonomy_1_cocycle)?;
+    d.set_item("product_2_cocycle", r.product_2_cocycle)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a0, b0, a1, b1, m, n, init_s1, init_s2, steps=400, margin_tol=1e-3, tol=1e-8))]
+#[allow(clippy::too_many_arguments)]
+fn py_nash_gxc_homotopy_track<'py>(
+    py: Python<'py>,
+    a0: Vec<f64>,
+    b0: Vec<f64>,
+    a1: Vec<f64>,
+    b1: Vec<f64>,
+    m: usize,
+    n: usize,
+    init_s1: Vec<usize>,
+    init_s2: Vec<usize>,
+    steps: usize,
+    margin_tol: f64,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::gxc_homotopy_track(
+        &a0, &b0, &a1, &b1, m, n, &init_s1, &init_s2, steps, margin_tol, tol,
+    )
+    .ok_or_else(|| PyValueError::new_err("homotopy tracker failed to certify path"))?;
+    let d = PyDict::new(py);
+    d.set_item("gxc_steps", r.gxc_steps)?;
+    d.set_item("full_solves", r.full_solves)?;
+    d.set_item("pivots", r.pivots)?;
+    d.set_item("end_s1", r.end_s1)?;
+    d.set_item("end_s2", r.end_s2)?;
+    d.set_item("end_x", r.end_x)?;
+    d.set_item("end_y", r.end_y)?;
+    d.set_item("end_u", r.end_u)?;
+    d.set_item("end_v", r.end_v)?;
+    d.set_item("drift_vs_cold", r.drift_vs_cold)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a_sub, k, eps=1e-6))]
+fn py_nash_plabic_vrc_probe<'py>(
+    py: Python<'py>,
+    a_sub: Vec<f64>,
+    k: usize,
+    eps: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a_sub.len() != k * k {
+        return Err(PyValueError::new_err("a_sub must have length k * k"));
+    }
+    let r = nash_equilibrium::plabic_vrc_regularized_probe(&a_sub, k, eps);
+    let d = PyDict::new(py);
+    d.set_item("real_shadow", r.real_shadow)?;
+    d.set_item("max_imag_leakage", r.max_imag_leakage)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_nash_zampetakis_n_sources<'py>(py: Python<'py>, n: i128) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::zampetakis_n_sources_check(n);
+    let d = PyDict::new(py);
+    d.set_item("n", r.n)?;
+    d.set_item("l_count", r.l_count)?;
+    d.set_item("h_count", r.h_count)?;
+    d.set_item("doubled_signed_excess", r.doubled_signed_excess)?;
+    d.set_item("matches_2n", r.matches_2n)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_nash_grover_qubit_estimate<'py>(
+    py: Python<'py>,
+    m: usize,
+    n: usize,
+    max_abs_entry: u64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::grover_oracle_qubit_estimate(m, n, max_abs_entry);
+    let d = PyDict::new(py);
+    d.set_item("support_qubits", r.support_qubits)?;
+    d.set_item("bit_width_b", r.bit_width_b)?;
+    d.set_item("minor_ancillas", r.minor_ancillas)?;
+    d.set_item("flag_qubits", r.flag_qubits)?;
+    d.set_item("scratch_qubits", r.scratch_qubits)?;
+    d.set_item("total_qubits", r.total_qubits)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_audit_nash_equilibrium<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::audit_nash_equilibrium_check_figures();
+    let d = PyDict::new(py);
+    d.set_item("bos_mixed_u", r.bos_mixed_u)?;
+    d.set_item("bos_mixed_v", r.bos_mixed_v)?;
+    d.set_item("bos_max_dev_regret", r.bos_max_dev_regret)?;
+    d.set_item("rps_max_err", r.rps_max_err)?;
+    d.set_item("gen_rps_15_err", r.gen_rps_15_err)?;
+    d.set_item("gen_rps_25_err", r.gen_rps_25_err)?;
+    d.set_item("phase_max_segre_residual", r.phase_max_segre_residual)?;
+    d.set_item("ihara_bass_abs_diff", r.ihara_bass_abs_diff)?;
+    d.set_item("ihara_holonomy_1", r.ihara_holonomy_1)?;
+    d.set_item("ihara_product_2", r.ihara_product_2)?;
+    d.set_item("homotopy_pivots", r.homotopy_pivots)?;
+    d.set_item("homotopy_drift", r.homotopy_drift)?;
+    d.set_item("vrc_max_imag_leakage", r.vrc_max_imag_leakage)?;
+    d.set_item("zampetakis_15_matches", r.zampetakis_15_matches)?;
+    d.set_item("bos_grover_total_qubits", r.bos_grover_total_qubits)?;
+    d.set_item("rps_grover_total_qubits", r.rps_grover_total_qubits)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -5859,6 +6106,16 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_oam_and_noisy_osid_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_soliton_bus_simulate, m)?)?;
     m.add_function(wrap_pyfunction!(py_soliton_telemetry_diagnostics, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_division_free_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_sweep_2x2_phase_diagram, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_generalized_rps_warm_start, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_gebr_dpp_multi, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_ihara_bass_and_cocycles, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_gxc_homotopy_track, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_plabic_vrc_probe, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_zampetakis_n_sources, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_grover_qubit_estimate, m)?)?;
+    m.add_function(wrap_pyfunction!(py_audit_nash_equilibrium, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
