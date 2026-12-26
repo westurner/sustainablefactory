@@ -330,6 +330,146 @@ def _copy_signals_blueprint(app, exception):
     shutil.copytree(source, destination, copy_function=link_or_copy)
 
 
+def _compute_simultr_rustdoc_input_hash(repo_root: Path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    simultr_dir = repo_root / "src" / "signals-simultr"
+    adapter_dir = repo_root / "src" / "signals" / "numerical_adapter"
+    tracked_files = sorted(
+        list((simultr_dir / "src").rglob("*.rs"))
+        + list((adapter_dir / "src").rglob("*.rs"))
+        + [
+            simultr_dir / "Cargo.toml",
+            simultr_dir / "Cargo.lock",
+            adapter_dir / "Cargo.toml",
+            adapter_dir / "Cargo.lock",
+        ]
+    )
+    for path in tracked_files:
+        if path.is_file():
+            digest.update(str(path.relative_to(repo_root)).encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(path.read_bytes())
+            digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _build_simultr_rustdoc(app):
+    """Build cached rustdoc HTML for signals-simultr and signals-numerical-adapter."""
+    if app.builder.format != "html":
+        return
+    if os.environ.get("SIMULTR_RUSTDOC_PREBUILT") == "1":
+        return
+
+    import logging
+
+    logger = logging.getLogger(__name__)
+    if shutil.which("cargo") is None:
+        logger.warning("cargo not found; skipping signals-simultr rustdoc build")
+        return
+
+    repo_root = Path(__file__).resolve().parents[1]
+    tmp_dir = repo_root / ".tmp"
+    if not tmp_dir.exists():
+        tmp_dir.mkdir(mode=0o1777)
+        tmp_dir.chmod(0o1777)
+
+    rustdoc_target = tmp_dir / "simultr-rustdoc"
+    doc_dir = rustdoc_target / "doc"
+    stamp_path = rustdoc_target / "inputs.sha256"
+    simultr_index = doc_dir / "signals_simultr" / "index.html"
+    adapter_index = doc_dir / "signals_numerical_adapter" / "index.html"
+
+    current_hash = _compute_simultr_rustdoc_input_hash(repo_root)
+    if (
+        os.environ.get("SIMULTR_RUSTDOC_FORCE_REBUILD") != "1"
+        and stamp_path.is_file()
+        and stamp_path.read_text(encoding="utf-8").strip() == current_hash
+        and simultr_index.is_file()
+        and adapter_index.is_file()
+    ):
+        return
+
+    log_path = tmp_dir / "simultr-rustdoc.log"
+    env = os.environ.copy()
+    env["TMPDIR"] = str(tmp_dir)
+    commands = [
+        [
+            "cargo",
+            "doc",
+            "--no-deps",
+            "--manifest-path",
+            str(repo_root / "src" / "signals-simultr" / "Cargo.toml"),
+            "--features",
+            "server sqlite media arrow hdf5 vortex",
+            "--target-dir",
+            str(rustdoc_target),
+        ],
+        [
+            "cargo",
+            "doc",
+            "--no-deps",
+            "--manifest-path",
+            str(repo_root / "src" / "signals" / "numerical_adapter" / "Cargo.toml"),
+            "--target-dir",
+            str(rustdoc_target),
+        ],
+    ]
+    with log_path.open("w", encoding="utf-8") as log_file:
+        for cmd in commands:
+            result = subprocess.run(
+                cmd,
+                cwd=repo_root,
+                env=env,
+                stdout=log_file,
+                stderr=subprocess.STDOUT,
+                check=False,
+            )
+            if result.returncode != 0:
+                tail = "\n".join(log_path.read_text(encoding="utf-8").splitlines()[-40:])
+                logger.warning(
+                    "simultr rustdoc build failed (see %s):\n%s", log_path, tail
+                )
+                return
+
+    rustdoc_target.mkdir(parents=True, exist_ok=True)
+    stamp_path.write_text(current_hash + "\n", encoding="utf-8")
+
+
+def _copy_simultr_rustdoc(app, exception):
+    if exception is not None or app.builder.format != "html":
+        return
+
+    repo_root = Path(__file__).resolve().parents[1]
+    source = repo_root / ".tmp" / "simultr-rustdoc" / "doc"
+    if not source.is_dir():
+        return
+    destination = Path(app.outdir) / "simultr-rust-api"
+    if destination.exists():
+        shutil.rmtree(destination)
+
+    def link_or_copy(src, dst):
+        try:
+            os.link(src, dst)
+        except OSError:
+            shutil.copy2(src, dst)
+
+    shutil.copytree(source, destination, copy_function=link_or_copy)
+
+
+# -- Autodoc & Napoleon configuration ----------------------------------------
+autodoc_default_options = {
+    "members": True,
+    "undoc-members": False,
+    "show-inheritance": True,
+}
+autodoc_typehints = "description"
+autodoc_member_order = "bysource"
+napoleon_google_docstring = True
+napoleon_numpy_docstring = True
+
+
 def _set_mathjax_assets_policy(app, pagename, templatename, context, doctree):
     app.set_html_assets_policy("always" if pagename == "references" else "per_page")
 
@@ -345,5 +485,7 @@ def setup(app):
     # Regenerate glossary.md from glossary.yaml at build start
     app.connect("builder-inited", lambda app: _regenerate_glossary(app))
     app.connect("builder-inited", _build_signals_blueprint)
+    app.connect("builder-inited", _build_simultr_rustdoc)
     app.connect('doctree-resolved', _replace_mermaid_newlines)
     app.connect("build-finished", _copy_signals_blueprint)
+    app.connect("build-finished", _copy_simultr_rustdoc)

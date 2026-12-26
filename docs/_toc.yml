@@ -23,6 +23,11 @@ chapters:
 - file: schema
 - file: visualization
 - file: cli_reference
+- file: simultr/index
+  sections:
+  - file: simultr/api-lean
+  - file: simultr/api-rust
+  - file: simultr/api-python
 - file: glossary
 - file: tools
 - file: plan-index
