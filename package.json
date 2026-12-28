@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "e2e": "sh e2etest.sh"
+    "e2e": "sh e2etest.sh",
+    "coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@cooljapan/oxirs": "^0.4.1"
