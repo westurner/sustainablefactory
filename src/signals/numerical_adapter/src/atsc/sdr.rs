@@ -2,6 +2,9 @@ use std::fs::File;
 use std::io::{self, BufReader, Read};
 use std::path::Path;
 
+#[cfg(feature = "soapy")]
+use num_complex::Complex;
+
 /// Hardware-agnostic IQ sample source (SoapySDR, offline `.cu8`/`.cs16`/`.cf32` file, or synthetic).
 pub trait IqSource {
     /// Fill `out` with up to `out.len()` normalized `[I, Q]` samples. Returns `Ok(0)` on EOF.
@@ -51,8 +54,26 @@ impl SoapyDriverSpec {
 #[cfg(feature = "soapy")]
 pub struct SoapySdrSource {
     _dev: soapysdr::Device,
-    stream: soapysdr::RxStream<[f32; 2]>,
+    stream: soapysdr::RxStream<Complex<f32>>,
+    sample_buf: Vec<Complex<f32>>,
     fs_hz: f64,
+}
+
+#[cfg(feature = "soapy")]
+fn read_soapy_samples(
+    out: &mut [[f32; 2]],
+    sample_buf: &mut Vec<Complex<f32>>,
+    mut read: impl FnMut(&mut [Complex<f32>]) -> io::Result<usize>,
+) -> io::Result<usize> {
+    if out.is_empty() {
+        return Ok(0);
+    }
+    sample_buf.resize(out.len(), Complex::new(0.0, 0.0));
+    let n = read(&mut sample_buf[..out.len()])?;
+    for (dst, sample) in out[..n].iter_mut().zip(&sample_buf[..n]) {
+        *dst = [sample.re, sample.im];
+    }
+    Ok(n)
 }
 
 #[cfg(feature = "soapy")]
@@ -82,12 +103,13 @@ impl SoapySdrSource {
             let _ = dev.set_gain_mode(soapysdr::Direction::Rx, channel, true);
         }
 
-        let mut stream = dev.rx_stream::<[f32; 2]>(&[channel]).map_err(map_err)?;
+        let mut stream = dev.rx_stream::<Complex<f32>>(&[channel]).map_err(map_err)?;
         stream.activate(None).map_err(map_err)?;
 
         Ok(Self {
             _dev: dev,
             stream,
+            sample_buf: Vec::new(),
             fs_hz,
         })
     }
@@ -96,9 +118,11 @@ impl SoapySdrSource {
 #[cfg(feature = "soapy")]
 impl IqSource for SoapySdrSource {
     fn read_block(&mut self, out: &mut [[f32; 2]]) -> io::Result<usize> {
-        self.stream
-            .read(&mut [out], 1_000_000)
-            .map_err(|e| io::Error::other(e.to_string()))
+        read_soapy_samples(out, &mut self.sample_buf, |buf| {
+            self.stream
+                .read(&mut [buf], 1_000_000)
+                .map_err(|e| io::Error::other(e.to_string()))
+        })
     }
 
     fn sample_rate_hz(&self) -> f64 {
@@ -213,6 +237,54 @@ mod tests {
     use std::io::Write;
     use tempfile::NamedTempFile;
 
+    #[cfg(feature = "soapy")]
+    #[test]
+    fn test_soapy_sample_buffer_preserves_iq_and_unread_output() {
+        use soapysdr::StreamSample;
+
+        assert_eq!(Complex::<f32>::STREAM_FORMAT, soapysdr::Format::CF32);
+
+        let mut sample_buf = Vec::new();
+        let mut out = [[9.0, 8.0]; 3];
+        let n = read_soapy_samples(&mut out, &mut sample_buf, |buf| {
+            assert_eq!(buf.len(), 3);
+            buf[0] = Complex::new(0.25, -0.75);
+            buf[1] = Complex::new(-0.5, 0.125);
+            buf[2] = Complex::new(1.0, 2.0);
+            Ok(2)
+        })
+        .unwrap();
+        assert_eq!(n, 2);
+        assert_eq!(out, [[0.25, -0.75], [-0.5, 0.125], [9.0, 8.0]]);
+        assert_eq!(sample_buf.len(), 3);
+
+        let n = read_soapy_samples(&mut out[..1], &mut sample_buf, |buf| {
+            assert_eq!(buf.len(), 1);
+            buf[0] = Complex::new(-1.0, 0.5);
+            Ok(1)
+        })
+        .unwrap();
+        assert_eq!(n, 1);
+        assert_eq!(out, [[-1.0, 0.5], [-0.5, 0.125], [9.0, 8.0]]);
+
+        let n = read_soapy_samples(&mut [], &mut sample_buf, |_| {
+            panic!("empty output should not read from the stream")
+        })
+        .unwrap();
+        assert_eq!(n, 0);
+
+        let n = read_soapy_samples(&mut out, &mut sample_buf, |_| Ok(0)).unwrap();
+        assert_eq!(n, 0);
+        assert_eq!(out, [[-1.0, 0.5], [-0.5, 0.125], [9.0, 8.0]]);
+
+        let err = read_soapy_samples(&mut out, &mut sample_buf, |_| {
+            Err(io::Error::new(io::ErrorKind::TimedOut, "stream timeout"))
+        })
+        .unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::TimedOut);
+        assert_eq!(out, [[-1.0, 0.5], [-0.5, 0.125], [9.0, 8.0]]);
+    }
+
     #[test]
     fn test_soapy_driver_spec_parsing() {
         let airspy = SoapyDriverSpec::parse("driver=airspy");
@@ -233,7 +305,8 @@ mod tests {
         f_cs16.write_all(&(-16384i16).to_le_bytes()).unwrap();
         f_cs16.flush().unwrap();
 
-        let mut src = FileIqSource::open(f_cs16.path(), IqFileFormat::Cs16, 8_000_000.0, 4).unwrap();
+        let mut src =
+            FileIqSource::open(f_cs16.path(), IqFileFormat::Cs16, 8_000_000.0, 4).unwrap();
         let mut out = [[0.0f32; 2]; 2];
         let n = src.read_block(&mut out).unwrap();
         assert_eq!(n, 1);
@@ -245,7 +318,8 @@ mod tests {
         f_cf32.write_all(&(-0.75f32).to_le_bytes()).unwrap();
         f_cf32.flush().unwrap();
 
-        let mut src2 = FileIqSource::open(f_cf32.path(), IqFileFormat::Cf32, 6_144_000.0, 4).unwrap();
+        let mut src2 =
+            FileIqSource::open(f_cf32.path(), IqFileFormat::Cf32, 6_144_000.0, 4).unwrap();
         let n2 = src2.read_block(&mut out).unwrap();
         assert_eq!(n2, 1);
         assert!((out[0][0] - 0.25).abs() < 1e-6);

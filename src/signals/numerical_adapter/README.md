@@ -21,7 +21,7 @@ Native Rust/PyO3/WASM numerical boundary for the Lean 4 `Signals` library: hybri
 | `vortex` | Enables `tokio` + `vortex` (files + zstd) and `jhtdb-vortex-export` (with `jhtdb`) |
 | `python` | Enables `pyo3` + `rayon` bindings |
 | `extension-module` | Builds the Python wheel (`maturin develop --release --features extension-module`) |
-| `soapy` | Enables optional `soapysdr` RF capture support |
+| `soapy` | Enables optional `soapysdr` RF capture support; requires SoapySDR development headers and `pkg-config` (e.g. `apt-get install libsoapysdr-dev pkg-config` on Debian/Ubuntu) |
 
 ## Install (from source)
 
@@ -66,6 +66,9 @@ cargo run --manifest-path src/signals/numerical_adapter/Cargo.toml \
 
 # Run tests
 cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --all-targets
+
+# Run SDR tests without hardware (requires the native SoapySDR development package)
+cargo test --manifest-path src/signals/numerical_adapter/Cargo.toml --features soapy --lib atsc::sdr::tests
 ```
 
 ## Contributing

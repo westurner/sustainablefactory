@@ -2506,6 +2506,7 @@ dependencies = [
  "hdf5-pure",
  "insta",
  "memmap2",
+ "num-complex",
  "pyo3",
  "rayon",
  "rstest",
