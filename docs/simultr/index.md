@@ -11,7 +11,7 @@ description: "Sphinx documentation hub for signals-simultr uniting Lean 4 doc-ge
 - **Formal proofs (`Lean 4`)**: `Signals` library (`doc-gen4` API reference & dependency blueprint)
 - **Compiled kernels (`Rust`)**: `signals-simultr` + `signals-numerical-adapter` (`rustdoc` API reference, `wgpu`, `axum`/`tokio` HTTP API, `wasm32` `wasm-bindgen`)
 - **Symbolic & oracle layer (`Python`)**: `sustainablefactory.*` (`SymPy`, 45-digit `mpmath`, `ngspice-42` co-simulation) + `signals_numerical_adapter` PyO3 wheel (`sphinx.ext.autodoc`)
-- **Interactive UIs**: standalone `src/signals-simultr/web/index.html` and React/Vite `src/particlewavefluid/src/subwaysim2/src/SolitonBusCircuitSim.jsx` (`/sim/solitonbuscircuitsim`)
+- **Interactive UIs**: standalone `src/signals-simultr/web/index.html` and the React/Vite quantum–OAM–soliton workbench (`QuantumSolitonWorkbench.jsx`), entered through the legacy `quantumcircuitsim`, `oamsolitonsim`, and `solitonbuscircuitsim` routes
 
 ```{mermaid}
 flowchart LR
@@ -22,6 +22,8 @@ flowchart LR
     S --> WEB["web/index.html\nParams / Canvas / HUD / Tooltips"]
     S --> PWF["particlewavefluid\nSolitonBusCircuitSim.jsx"]
 ```
+
+The three legacy React routes open one workbench shell with **Quantum Circuit**, **OAM / Hybrid**, and **Soliton Bus** views. Qubit and OAM views publish versioned, typed circuit snapshots through `quantumSolitonIntegrationModel.js`; the explicit **Send output to bus** action carries the snapshot to the Stage 6 readout panel. This is a telemetry handoff, not a simulated physical coupling: bus dynamics and circuit dynamics remain separate model results until a validated coupling model is available.
 
 ## API Documentation
 
