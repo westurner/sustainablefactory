@@ -62,7 +62,7 @@ VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp \
 | Feature | Purpose |
 | :--- | :--- |
 | `server` *(default)* | `axum`/`tokio` HTTP API + `wgpu = "24"` Plücker $Q_4$ compute pipeline |
-| `wasm` | `wasm-bindgen` exports targeting `wasm32-unknown-unknown` (22 `simultr_*` functions) |
+| `wasm` | `wasm-bindgen` exports targeting `wasm32-unknown-unknown` (23 `simultr_*` functions) |
 | `tauri-desktop` | Optional native desktop WebView shell (`tauri = "2"`) |
 | `sqlite` | `SimultrDb` (`rusqlite` bundled, WAL mode) for runs and scalar telemetry |
 | `hdf5` | `inspect_hdf5_file` via `hdf5-pure` |
